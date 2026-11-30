@@ -25,6 +25,28 @@ Known initial coverage is broad published-calendar coverage, not every local eve
 
 ## Weekly review log
 
+### 2026-11-29
+
+Starting point: `main` f845eb2, 556 listings (355 for 2026, 201 for 2027). Result: 570 listings (361 for 2026, 209 for 2027), 88 countries with known locations. `lastChecked` moved to 2026-11-29 only for the 326 listings re-verified today.
+
+Verified by standard public HTTP unless stated:
+
+- World Taekwondo calendar endpoint, 2026 and 2027 (TW and PT): no events added or removed; 224 keyed listings re-verified. Date differences against the calendar are explained and unchanged: Asian Games ranking wording, the Asian Para Games multi-sport range vs. the taekwondo window, and two TBC items kept as Dates TBA.
+- ITF Vienna current calendar: 24 existing listings re-verified (the Ulan-Ude, Tammisaari and Tallinn rows already existed under the same URLs). 5 added: Campeonato Navideño 2026 (Honduras), "Шумкар" (Bishkek), Krasnodar Krai Championships (Sochi), St. Petersburg ITF Open Veteran Championship, and ROMA OPEN 2027 (Anagni). Pernik, Ratmir and ANTID no longer appear on the current page; their listings keep their previous check dates.
+- AAU 2026-27 licensed events (official public page read by the reviewing coordinator through web retrieval; each linked flyer was downloaded from image.aausports.org and read before adding): 5 state events added, all non-major: NJ State Hanmadang & Sport Poomsae Qualifier (January 16, 2027, Elmwood Park), Oregon State Qualifier (February 27, 2027, Portland), New York Metropolitan State Championships (March 12–13, 2027, Carle Place), New England District Qualifier (April 10, 2027; no venue on the flyer, so To be announced), NJ State Championship (May 15, 2027, Hackensack). Season-only rows without a flyer year were not added.
+- AAU majors: the four listings were re-verified against Future Dates (official public page read by the reviewing coordinator through web retrieval). Conflicts between AAU pages are recorded in notes, not resolved by guessing: the 2027 Nationals (Future Dates: coming soon; licensed page: Fort Lauderdale, dates TBD) stay To be announced. The 2027 Team Trials (Future Dates: Houston; licensed page: Des Moines) now show location To be announced.
+- USATKD: the six 2027 majors are unchanged, with the city still TBA. 4 non-major programs added from the official USATKD calendar as rendered for the reviewing coordinator (each linked event page returns HTTP 200): Poomsae Seminar (December 5, 2026, Fort Worth), Cadet & Junior Sparring Camp (December 10–13, 2026, Los Angeles), Aspiring Athlete Sparring & Poomsae Camp (January 23–24, 2027, Charlotte), Level Up Sparring Camp (February 13–14, 2027, Chatsworth). Pan Am Club 2026 stays October 22–25, Daytona Beach per its event page and calendar; the outdated homepage banner (Dayton, October 21) is not used.
+- ATU: the 2027 Nationals stay Dates TBA (the countdown still says May 27, the announcement May 28–29).
+- ATA: the five 2027 majors are unchanged (Spring Nationals March 17–20, Fort Worth; Euro April 23–25, Lisbon; Worlds July 19–24, Phoenix, with the stale "2026" label note kept; Fall Nationals October 6–9, St. Louis; H.U. Lee Classic December 10–11, Little Rock).
+
+- ETU, Australian Taekwondo and Taekwondo Canada event APIs (`/wp-json/tribe/events/v1/events`): the 11, 18 and 4 URL-matched listings are unchanged. Nothing was added: the ETU European U21 Championships duplicates WT 27268 (Split), the Canada French-language pages duplicate existing English listings, and the Assistant Instructor Workshop (QC) ends today.
+- ITF Union, Lanzarote World Championships: still April 1–4, 2027. The registration deadline is now recorded as February 28, 2027, which the page states explicitly. The December 15 date applies to hotel rates and is not used.
+- PATU (partial): plain requests return HTTP 403. The reviewing coordinator read the public upcoming page, which lists one event. Only that listing, the Technical Taekwondo Festival (December 3–6, 2026, Santiago, Chile), is re-verified.
+- ITF sport (partial): the API returns HTTP 403 to plain requests. The reviewing coordinator read the default upcoming page, which lists six events. All six match existing listings and are re-verified: 50 years of TKD in Sri Lanka, AIITA Nationals 2026, Rwanda Seminar (December 29, 2026, Bugesera), International Do Course (Spanish, February 2027), Master Chand Seminar 2027 (stays Dates TBA despite a February 7 placeholder) and IIC New Zealand 2027.
+- Asian Taekwondo Union, limited review: only a 2026 calendar PDF is published, with no 2027 calendar. Cancellation rows could not be matched reliably from the extracted text, so nothing was changed.
+
+Not re-verified this week (previous check dates kept): the rest of the PATU and ITF sport listings, the 71 non-major ATA listings, and the AAU listings outside the majors and the five new flyers. The aausports.org pages still return HTTP 403 to plain requests. Evidence hashes are kept outside the release.
+
 ### 2026-11-22
 
 Starting point: `main` 4545951, 441 listings (334 for 2026, 107 for 2027), 74 countries with known locations. Result: 556 listings (355 for 2026, 201 for 2027), 88 countries with known locations. `lastChecked` was moved to 2026-11-22 only for the 290 listings re-verified against their official source today; every other listing keeps its previous check date.
