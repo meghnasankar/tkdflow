@@ -7,7 +7,7 @@ import {h,replaceChildren} from '../lib/dom.js';
 import {loadJSON} from '../lib/data.js';
 import {narratedMotion,narrationProblem} from '../animation/narrated-motion.js';
 import {turnFact} from '../lib/technique-facts.js';
-import {createLessonAudio} from '../lib/lesson-audio.js';
+import {createLessonAudio,tickClock} from '../lib/lesson-audio.js';
 import {cameraKeyAction,applyCameraAction,BUTTON_ACTIONS} from '../animation/camera-input.js';
 export async function mountLesson({POSES,LESSON,MOTION}){
 let narration=null;
@@ -28,7 +28,7 @@ voiceButton.textContent=narration?(voiceOn?'Voice on':'Voice off'):'No voice';
 voiceButton.setAttribute('aria-pressed',String(!!narration&&voiceOn));
 let replaySelection=false;
 function requestFrame(){if(raf===null)raf=requestAnimationFrame(tick);}
-function tick(now){raf=null;const dt=lastNow?Math.min(.1,(now-lastNow)/1000):0;lastNow=now;const ready=voice.update({time:player.time,playing:player.playing,rate:player.rate});const effectsReady=effects.update({time:player.time,playing:player.playing,rate:player.rate});if(player.playing&&ready&&effectsReady)player.advance(dt);view?.draw(player.time);if(player.playing)requestFrame();else lastNow=0;}
+function tick(now){raf=null;lastNow=tickClock({now,lastNow,player,voice,effects});view?.draw(player.time);if(player.playing)requestFrame();else lastNow=0;}
 function settleCanvas(){view?.draw(player.time);}
 /* ── first play: a large "Play lesson" button over the viewer, offered only once the character is ready.
    It runs the same toggle as the bar's Play. It goes away for good once playback first starts (by any
