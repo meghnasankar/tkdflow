@@ -362,3 +362,24 @@ test('push: both of the pusher\'s drawn hands rest on the protector for the whol
   }
   assert.ok(frames >= 30, 'every frame of the one-second push');
 });
+
+/* Kick footwork, measured on the drawn poses: a foot on the floor stays put. From contact until the kick has landed
+   (tc .. tc + 0.8 s) the kicker's planted feet slide at most 2 cm in all (the support foot pivots, it doesn't glide back),
+   and the kicker lands clear of the defender: no kicker foot within 0.4 m of a defender foot, now or at the clip's end. */
+test('kicks: no planted foot glides along the floor after contact, and the kicker lands clear of the defender\'s feet', () => {
+  const kicks = SCENARIOS.filter(s => /^(ball|heel)/.test((s.contact || s.miss)?.limb || ''));
+  assert.ok(kicks.length >= 9, 'every kick scenario is checked');
+  const planted = BODY.ankleHeight + .015, h = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
+  for (const s of kicks) {
+    const by = (s.contact || s.miss).by, other = by === 'blue' ? 'red' : 'blue';
+    let slide = 0;
+    for (const side of ['left', 'right']) { let prev = null;
+      for (let t = s.tc; t <= s.tc + .8 + 1e-9; t += 1 / 240) { const a = pose(s, by, t).legs[side].ankle; if (prev && prev[1] <= planted && a[1] <= planted) slide += h(a, prev); prev = a; } }
+    if (!s.fall) assert.ok(slide <= .02, `${s.id}: the kicker's planted feet slide ${(slide * 100).toFixed(1)} cm after contact (at most 2 cm)`);
+    for (const t of [s.tc + .8, s.duration]) {
+      if (s.fall && t >= s.fall.by) continue;
+      const a = pose(s, by, t), d = pose(s, other, t);
+      for (const x of ['left', 'right']) for (const y of ['left', 'right']) assert.ok(h(a.legs[x].ankle, d.legs[y].ankle) >= .4, `${s.id} at ${t.toFixed(2)} s: kicker's ${x} foot ${h(a.legs[x].ankle, d.legs[y].ankle).toFixed(2)} m from the defender's ${y} foot`);
+    }
+  }
+});

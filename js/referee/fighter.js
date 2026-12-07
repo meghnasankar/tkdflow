@@ -115,9 +115,21 @@ export function stateAt(keys, t) {
   for (let i = 1; i < keys.length; i++) if (t <= keys[i].t) {
     let a = keys[i - 1].state, b = keys[i].state; const sides = [...new Set([...Object.keys(a.handsWorld || {}), ...Object.keys(b.handsWorld || {})])];
     if (sides.length) { a = withWorldHands(a, sides); b = withWorldHands(b, sides); }
-    return mixValue(a, b, minimumJerk((t - keys[i - 1].t) / (keys[i].t - keys[i - 1].t)));
+    const v = minimumJerk((t - keys[i - 1].t) / (keys[i].t - keys[i - 1].t));
+    return stepLift(mixValue(a, b, v), keys[i].state, v);
   }
   return keys[keys.length - 1].state;
+}
+/* A foot that a key marks with `arc` (metres) steps to it: it lifts off the floor on the way, highest halfway, instead of
+   sliding along the floor. Only the segment that ends at that key lifts the foot; nothing else changes. */
+function stepLift(m, target, v) {
+  let out = m;
+  for (const side of ['left', 'right']) {
+    const arc = target.feet?.[side]?.arc; if (!arc) continue;
+    if (out === m) out = {...m, feet: {...m.feet}};
+    const f = out.feet[side]; out.feet[side] = {...f, pos: [f.pos[0], f.pos[1] + arc * 4 * v * (1 - v), f.pos[2]]};
+  }
+  return out;
 }
 
 /* ── state builders ── */

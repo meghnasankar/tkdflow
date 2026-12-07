@@ -36,7 +36,7 @@ function thighPoint(pose, from, depth = .012) {
 }
 
 /* A kick with leg `side` from attacker state A0 to defender state D (static during the strike), contact at tc. */
-const LAND_RANGE = 1.15;   // m, pelvis to pelvis after a kick lands back in stance
+const REACH = {min: .74, max: .80};   // m, kicking hip to ankle at contact: knee a little bent at close range .. leg extended
 function kick({A0, D, side, kind, region, tc, depth = .012, approach = .45, recover = .55, land = .25}) {
   const dp = solveFighter(D), facing = flat(sub(D.pelvis, A0.pelvis)), baseYaw = yawOf(facing), sx = side === 'left' ? 1 : -1;
   const turning = kind === 'back' || kind === 'spin';
@@ -47,10 +47,23 @@ function kick({A0, D, side, kind, region, tc, depth = .012, approach = .45, reco
   // Body at contact: roundhouse turns the hips (kicking side back), turning kicks spin past the back.
   const yaw = baseYaw + (kind === 'roundhouse' ? sx * 70 : kind === 'front' ? sx * 15 : kind === 'back' ? 180 : 200) * (kind === 'roundhouse' ? -1 : 1) * (kind === 'roundhouse' ? 1 : 1);
   const foot = footAt(strike, dir, {heel: turning, pole: kind === 'roundhouse' ? add(norm([dir[0], 0, dir[2]]), [0, 1, 0]) : [0, .3, 0].map((v, i) => v + facing[i])});
-  const hipToAnkle = .80, vert = foot.pos[1] - (.95 + BODY.hipOffset[1]), horiz = Math.sqrt(Math.max(.04, hipToAnkle ** 2 - vert ** 2));
-  const hipOffset = rotY([sx * BODY.hipOffset[0], 0, 0], yaw), pelvis = sub(sub([foot.pos[0], .95, foot.pos[2]], scale(facing, horiz)), [hipOffset[0], 0, hipOffset[2]]);
-  pelvis[1] = .95;
-  const support = side === 'left' ? 'right' : 'left', supportPos = add(sub(pelvis, scale(facing, .12)), scale(leftOf(yaw), -sx * .1));
+  // The kick is thrown from where the support foot already stands (it pivots there) when the target is in natural reach
+  // from that spot: the hips may settle back over the foot (up to 14 cm) at close range so that kicking hip to ankle is
+  // REACH.min .. REACH.max. A target out of that reach keeps the extended-leg strike pose on the kick line, and the
+  // support foot skips there (off the floor) on the way in.
+  const support = side === 'left' ? 'right' : 'left', vert = foot.pos[1] - (.95 + BODY.hipOffset[1]);
+  const hipOffset = rotY([sx * BODY.hipOffset[0], 0, 0], yaw), hip3 = [hipOffset[0], BODY.hipOffset[1], hipOffset[2]], lat = scale(leftOf(yaw), sx * .1), s0 = A0.feet[support].pos;
+  const pelvisAt = k => [s0[0] + facing[0] * k + lat[0], .95, s0[2] + facing[2] * k + lat[2]];
+  const reachAt = k => len(sub(foot.pos, add(pelvisAt(k), hip3)));
+  let k = .12; while (k > -.02 && reachAt(k) < REACH.min) k = Math.round((k - .01) * 100) / 100;
+  const planted = reachAt(k) >= REACH.min && reachAt(k) <= REACH.max;
+  let pelvis, supportPos;
+  if (planted) { pelvis = pelvisAt(k); supportPos = [s0[0], s0[1], s0[2]]; }
+  else {
+    const horiz = Math.sqrt(Math.max(.04, REACH.max ** 2 - vert ** 2));
+    pelvis = sub(sub([foot.pos[0], .95, foot.pos[2]], scale(facing, horiz)), [hipOffset[0], 0, hipOffset[2]]); pelvis[1] = .95;
+    supportPos = add(sub(pelvis, scale(facing, .12)), scale(leftOf(yaw), -sx * .1));
+  }
   const strikeState = {
     pelvis, yaw, chestYaw: yaw + (turning ? 0 : sx * -10), lean: turning ? 8 : -12,
     feet: {[side]: foot, [support]: {pos: [supportPos[0], BODY.ankleHeight, supportPos[2]], yaw: yaw + (kind === 'roundhouse' ? sx * 40 : 0), pitch: 0}},
@@ -60,11 +73,16 @@ function kick({A0, D, side, kind, region, tc, depth = .012, approach = .45, reco
   const chamber = structuredClone(strikeState), knee = add(scale(add(foot.pos, [pelvis[0], .95, pelvis[2]]), .5), [0, .1, 0]);
   chamber.feet[side] = {pos: add(sub(knee, scale(facing, .25)), [0, -.15, 0]), yaw: foot.yaw, pitch: 20, pole: foot.pole};
   chamber.yaw = (A0.yaw * .4 + yaw * .6); chamber.chestYaw = chamber.yaw;
-  // Landing: the kicker recoils to a clear fighting range (pelvis LAND_RANGE from the defender along the line between them),
-  // never lead foot onto the defender's lead foot. Landing at the strike pelvis left the two lead feet 0.31 m apart.
-  const toD = norm(flat(sub(D.pelvis, pelvis))), gap = Math.hypot(D.pelvis[0] - pelvis[0], D.pelvis[2] - pelvis[2]), back = Math.max(.05, LAND_RANGE - gap);
-  const landed = stance({x: pelvis[0] - toD[0] * back, z: pelvis[2] - toD[2] * back, yaw: A0.yaw, lead: side});
-  return {keys: [{t: 0, state: A0}, {t: tc - approach, state: A0}, {t: tc - .14, state: chamber}, {t: tc, state: strikeState}, {t: tc + recover * .5, state: chamber}, {t: tc + recover + land, state: landed}], strike, limb: `${turning ? 'heel' : 'ball'}:${side}`};
+  // Approach: the support foot skips in to where it kicks from (off the floor on the way, not sliding along it).
+  const skip = structuredClone(chamber), run = Math.hypot(supportPos[0] - s0[0], supportPos[2] - s0[2]);
+  if (run > .05) skip.feet[support].arc = Math.min(.06, Math.max(.02, .18 * run));
+  // Landing: the kicking leg retracts and comes down behind, back in the stance the kicker started in, while the support
+  // foot stays exactly where it kicked from (no sliding). The support foot is the new stance's lead foot, so the kicker
+  // lands about a leg's length back from the strike, at fighting range, never lead foot onto the defender's.
+  const ls = support === 'left' ? 1 : -1, f0 = forward(A0.yaw), l0 = leftOf(A0.yaw);
+  const base = sub(sub(supportPos, scale(f0, .26)), scale(l0, ls * .09));
+  const landed = stance({x: base[0], z: base[2], yaw: A0.yaw, lead: support});
+  return {keys: [{t: 0, state: A0}, {t: tc - approach, state: A0}, {t: tc - .14, state: skip}, {t: tc, state: strikeState}, {t: tc + recover * .5, state: chamber}, {t: tc + recover + land, state: landed}], strike, limb: `${turning ? 'heel' : 'ball'}:${side}`};
 }
 function punch({A0, D, side, region, tc, depth = .012}) {
   const dp = solveFighter(D), facing = flat(sub(D.pelvis, A0.pelvis));
