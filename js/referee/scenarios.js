@@ -179,10 +179,16 @@ S.push(retreatOut(40, 'wt-boundary', 'Stepping over the boundary line'));
 S.push(retreatOut(8, 'wt-boundary-last10', 'Stepping over the line with 8 seconds left'));
 { // Prolonged push: Blue keeps both hands on Red and drives Red over the line.
   const near = 3.25, red0 = stance({x: 0, z: near, yaw: 180}), blue0 = stance({x: 0, z: near - 1.25, yaw: 0});
-  const push = t => { const b = shifted(blue0, 0, .55 + t * .7); const r = solveFighter(shifted(red0, 0, t * .7)); b.handsWorld = {left: trunkSurface(r, -.5, .22, .02), right: trunkSurface(r, .5, .22, .02)}; b.lean = 8; return b; };
+  // The rig has no wrist bend, so the hand continues the forearm line: the wrist target stops a hand length short of the
+  // protector, so the hand rests on it (measured 0.8 / 1.6 mm clear) instead of going 5 cm into it. Blue's left-lead
+  // stance brings that shoulder closer, so its hand needs the longer set-back.
+  const PUSH_SETBACK = {left: .172, right: .10};
+  // A pushed fighter's guard opens wide and high, so the pusher's arms never pass through it.
+  const redOpen = {...red0, hands: {left: [.30, .55, .10], right: [-.30, .55, .10]}};
+  const push = t => { const b = shifted(blue0, 0, .55 + t * .7); const r = solveFighter(shifted(redOpen, 0, t * .7)); b.handsWorld = {left: trunkSurface(r, -.5, .22, -PUSH_SETBACK.left), right: trunkSurface(r, .5, .22, -PUSH_SETBACK.right)}; b.lean = 8; return b; };
   S.push(scenario({
     id: 'wt-pushed-out', profile: 'wt-2026', title: 'Pushed over the line', clock: 25, tc: 1.45,
-    keys: {blue: [{t: 0, state: blue0}, {t: .5, state: blue0}, {t: .9, state: push(0)}, {t: 1.9, state: push(1)}, {t: 3.2, state: shifted(blue0, 0, .8)}], red: [{t: 0, state: red0}, {t: .9, state: red0}, {t: 1.9, state: shifted(red0, 0, .7)}, {t: 3.2, state: shifted(red0, 0, .7)}]},
+    keys: {blue: [{t: 0, state: blue0}, {t: .5, state: blue0}, {t: .9, state: push(0)}, {t: 1.9, state: push(1)}, {t: 3.2, state: shifted(blue0, 0, .8)}], red: [{t: 0, state: red0}, {t: .6, state: red0}, {t: .9, state: redOpen}, {t: 1.9, state: shifted(redOpen, 0, .7)}, {t: 3.2, state: shifted(red0, 0, .7)}]},
     boundary: {fighter: 'red', side: 'right', line: ARENA.apothem}, push: {by: 'blue', on: 'red', from: .9, to: 1.9},
     evidence: {pss: '—', judges: '—'},
     facts: {attacker: 'blue', technique: null, target: null, contact: false, pss: false, judges: false, clock: 25, penalties: [{on: 'blue', act: 'push', why: 'pushing the opponent out of the boundary line with prolonged contact', cite: 'push'}], cleared: [{on: 'red', act: 'boundary', why: 'Hong crossed the line because of Chung’s prohibited push, so Hong gets no penalty', cite: 'boundary'}]},
