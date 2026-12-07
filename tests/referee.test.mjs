@@ -383,3 +383,24 @@ test('kicks: no planted foot glides along the floor after contact, and the kicke
     }
   }
 });
+
+/* Punches, on the drawn meshes: at contact the striking hand's skin, posed exactly as the arena draws it, touches the
+   target (its closest vertex within 5 mm of the surface) and is not buried in it (at most 25 mm into the padding). The
+   old fist point 7 cm past the wrist put the drawn fist 72–86 mm inside. */
+test('punches: the drawn fist lands on the protector or head protector, not buried in it', async () => {
+  const THREE = await import('../vendor/three/three.module.js'), {createAvatarCore} = await import('../js/animation/avatar-core.js');
+  const meta = JSON.parse(readFileSync(new URL('../assets/animation/avatar-v2.json', import.meta.url))), bin = readFileSync(new URL('../assets/animation/avatar-v2.bin', import.meta.url));
+  const core = createAvatarCore(THREE), av = core.buildAvatar(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength)), poser = core.createPoser(av), names = meta.bones.map(b => b.name);
+  let skin = null; av.root.traverse(o => { if (o.isSkinnedMesh && o.name === 'skin') skin = o; });
+  const a = skin.geometry.attributes, HAND = /^(hand|index\d|middle\d|ring\d|pinky\d|thumb\d)\.([LR])$/, side = new Map();
+  for (let i = 0; i < a.position.count; i++) { let w = -1, bi = 0; for (let k = 0; k < 4; k++) { const x = a.skinWeight.getComponent(i, k); if (x > w) { w = x; bi = a.skinIndex.getComponent(i, k); } } const m = HAND.exec(names[bi]); if (m) side.set(i, m[2]); }
+  const punches = SCENARIOS.filter(s => /^fist/.test(s.contact?.limb || ''));
+  assert.ok(punches.length >= 3, 'every punch scenario is checked');
+  for (const s of punches) {
+    const c = s.contact, other = c.by === 'blue' ? 'red' : 'blue', S = c.limb.endsWith('left') ? 'L' : 'R', b = pose(s, c.by, s.tc), d = pose(s, other, s.tc);
+    poser(b); av.root.updateMatrixWorld(true); let deepest = 9; const v = new THREE.Vector3();
+    for (const [i, sd] of side) { if (sd !== S) continue; v.fromBufferAttribute(a.position, i); skin.applyBoneTransform(i, v); v.applyMatrix4(skin.matrixWorld); deepest = Math.min(deepest, distanceToTarget(d, c.region, [v.x, v.y, v.z])); }
+    assert.ok(deepest <= .005, `${s.id}: the fist reaches the ${c.region} (closest skin ${(deepest * 1000).toFixed(1)} mm from it)`);
+    assert.ok(deepest >= -.025, `${s.id}: the fist is not buried (${(-deepest * 1000).toFixed(1)} mm into the ${c.region}, at most 25 mm)`);
+  }
+});

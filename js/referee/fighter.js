@@ -66,9 +66,12 @@ export function distanceToTarget(pose, region, p) {
 }
 
 /* The point that strikes: the ball of the foot for kicks, the heel/sole for back kicks, the fist for punches. */
+// The front of the drawn closed fist, measured on the shipped avatar: 163–169 mm past the wrist along the forearm
+// (referee/tools/fistprobe.mjs). A shorter point would aim every punch about 9 cm into its target.
+export const FIST = .165;
 export function strikePoint(pose, limb) {
   const [kind, side] = limb.split(':');
-  if (kind === 'fist') { const a = pose.arms[side]; return add(a.wrist, scale(norm(sub(a.wrist, a.elbow)), .07)); }
+  if (kind === 'fist') { const a = pose.arms[side]; return add(a.wrist, scale(norm(sub(a.wrist, a.elbow)), FIST)); }
   const l = pose.legs[side];
   if (kind === 'heel') return add(l.ankle, scale(norm(sub(l.ankle, l.knee)), .08));
   return add(l.ankle, scale(rotY(rotX([0, 0, 1], l.pitch), l.yaw), .11));   // ball of the foot
@@ -116,18 +119,21 @@ export function stateAt(keys, t) {
     let a = keys[i - 1].state, b = keys[i].state; const sides = [...new Set([...Object.keys(a.handsWorld || {}), ...Object.keys(b.handsWorld || {})])];
     if (sides.length) { a = withWorldHands(a, sides); b = withWorldHands(b, sides); }
     const v = minimumJerk((t - keys[i - 1].t) / (keys[i].t - keys[i - 1].t));
-    return stepLift(mixValue(a, b, v), keys[i].state, v);
+    return stepLift(mixValue(a, b, v), keys[i - 1].state, keys[i].state, v);
   }
   return keys[keys.length - 1].state;
 }
-/* A foot that a key marks with `arc` (metres) steps to it: it lifts off the floor on the way, highest halfway, instead of
-   sliding along the floor. Only the segment that ends at that key lifts the foot; nothing else changes. */
-function stepLift(m, target, v) {
+/* A foot that a key marks with `arc` (metres) steps to it instead of sliding along the floor: it lifts off, travels, and is
+   down at its new place by 80% of the segment (arriving with no speed), then stays put while the body settles. Only the
+   segment that ends at that key moves the foot this way; nothing else changes. */
+function stepLift(m, from, target, v) {
   let out = m;
   for (const side of ['left', 'right']) {
     const arc = target.feet?.[side]?.arc; if (!arc) continue;
     if (out === m) out = {...m, feet: {...m.feet}};
-    const f = out.feet[side]; out.feet[side] = {...f, pos: [f.pos[0], f.pos[1] + arc * 4 * v * (1 - v), f.pos[2]]};
+    // The foot is over its new place a little before it touches down (by 85% of its lift), so it sets down, not skids in.
+    const q = Math.min(1, v / .8), hq = Math.min(1, q / .85), h = hq * hq * (3 - 2 * hq), a = from.feet[side].pos, b = target.feet[side].pos, f = out.feet[side];
+    out.feet[side] = {...f, pos: [a[0] + (b[0] - a[0]) * h, f.pos[1] + arc * 4 * q * (1 - q), a[2] + (b[2] - a[2]) * h]};
   }
   return out;
 }

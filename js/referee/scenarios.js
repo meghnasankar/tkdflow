@@ -2,7 +2,7 @@
    round clock, sensor and judge evidence, and the facts the decision rests on. The movement is authored so the
    contact (or the miss, the line crossing, the fall) is visible and is checked by tests/referee.test.mjs. */
 import {add, sub, scale, norm, len, rotY, BODY} from '../animation/motion-math.js';
-import {stance, shifted, footAt, solveFighter, strikePoint, trunkCentre, headCentre, trunkSurface, toBody, TRUNK, HEAD, forward, leftOf} from './fighter.js';
+import {stance, shifted, footAt, solveFighter, strikePoint, trunkCentre, headCentre, trunkSurface, toBody, TRUNK, HEAD, forward, leftOf, FIST} from './fighter.js';
 
 /* Make the strike point of `limb` land exactly on `strike`: move the hand or foot by the remaining error, or, when the
    limb is at full reach, the whole body (pelvis and feet). Deterministic: a fixed number of passes. Steps are halved
@@ -84,21 +84,72 @@ function kick({A0, D, side, kind, region, tc, depth = .012, approach = .45, reco
   const landed = stance({x: base[0], z: base[2], yaw: A0.yaw, lead: support});
   return {keys: [{t: 0, state: A0}, {t: tc - approach, state: A0}, {t: tc - .14, state: skip}, {t: tc, state: strikeState}, {t: tc + recover * .5, state: chamber}, {t: tc + recover + land, state: landed}], strike, limb: `${turning ? 'heel' : 'ball'}:${side}`};
 }
+/* Closest distance between segments p0-p1 and q0-q1. */
+function segmentGap(p0, p1, q0, q1) {
+  const d1 = sub(p1, p0), d2 = sub(q1, q0), r = sub(p0, q0), a = d1[0] ** 2 + d1[1] ** 2 + d1[2] ** 2, e = d2[0] ** 2 + d2[1] ** 2 + d2[2] ** 2;
+  const dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2], f = dot(d2, r), c = dot(d1, r), b = dot(d1, d2), den = a * e - b * b;
+  let s = den > 1e-12 ? Math.min(1, Math.max(0, (b * f - c * e) / den)) : 0, t = (b * s + f) / e;
+  if (t < 0) { t = 0; s = Math.min(1, Math.max(0, -c / a)); } else if (t > 1) { t = 1; s = Math.min(1, Math.max(0, (b - c) / a)); }
+  return len(sub(add(p0, scale(d1, s)), add(q0, scale(d2, t))));
+}
+/* A stepping punch with hand `side` from attacker state A0 to defender state D (static during the strike), contact at tc.
+   The rear foot shuffles up behind the lead foot, then the lead foot steps in as the fist lands, from the distance where
+   the punching arm is almost straight (shoulder to fist PUNCH_REACH), so the two fighters' trunks, legs and guards stay
+   apart. Afterwards the attacker pushes back off the lead foot into stance over the rear foot. Every foot that moves
+   steps (lifts); none slides along the floor. A punch to the head lands on the side of the head protector, which is
+   open at the face. */
+const PUNCH_REACH = .50 + FIST;   // m, shoulder to the front of the fist: the arm (.57 m) a little short of straight
 function punch({A0, D, side, region, tc, depth = .012}) {
-  const dp = solveFighter(D), facing = flat(sub(D.pelvis, A0.pelvis));
-  const strike = surfacePoint(dp, region, add(A0.pelvis, [0, region === 'head' ? .55 : .35, 0]), depth);
-  const pelvis = sub([strike[0], .93, strike[2]], scale(facing, region === 'head' ? .30 : .38)), yaw = yawOf(facing), sx = side === 'left' ? 1 : -1;
-  const s = stance({x: pelvis[0], z: pelvis[2], yaw, lead: side === 'left' ? 'right' : 'left'});
-  s.chestYaw = yaw - sx * 25; s.handsWorld = {[side]: sub(strike, scale(norm(sub(strike, add(pelvis, [0, .45, 0]))), .07))};
-  landOn(s, `fist:${side}`, strike);
-  const back = stance({x: pelvis[0] - facing[0] * .2, z: pelvis[2] - facing[2] * .2, yaw, lead: side === 'left' ? 'right' : 'left'});
-  return {keys: [{t: 0, state: A0}, {t: tc - .4, state: A0}, {t: tc, state: s}, {t: tc + .5, state: back}], strike, limb: `fist:${side}`};
+  const dp = solveFighter(D), facing = flat(sub(D.pelvis, A0.pelvis)), yaw = yawOf(facing), sx = side === 'left' ? 1 : -1;
+  const lead = side === 'left' ? 'right' : 'left', rear = side, ls = lead === 'left' ? 1 : -1, f = forward(yaw), l = leftOf(yaw);
+  const across = (side === 'right' ? 1 : -1) * 50 * Math.PI / 180;   // the punching hand crosses to the defender's other side
+  // The strike stance for a target: at the distance where the arm is almost straight.
+  const stanceFor = strike => {
+    const at = r => { const pelvis = sub([strike[0], .93, strike[2]], scale(facing, r)), s = stance({x: pelvis[0], z: pelvis[2], yaw, lead});
+      s.chestYaw = yaw - sx * 25; s.handsWorld = {[side]: sub(strike, scale(norm(sub(strike, add(pelvis, [0, .45, 0]))), FIST))}; return s; };
+    let lo = .3, hi = 1.4; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (len(sub(strike, solveFighter(at(m)).arms[side].shoulder)) < PUNCH_REACH) lo = m; else hi = m; }
+    return at((lo + hi) / 2);
+  };
+  // How far the punching forearm and fist pass from the defender's arms (capsules sized to the jacket sleeves: forearm
+  // 6 cm, fist 5 cm, upper arm 6.5 cm).
+  const clearance = s => { const a = solveFighter(s).arms[side], fist = strikePoint(solveFighter(s), `fist:${side}`); let m = 9;
+    for (const k of ['left', 'right']) { const g = dp.arms[k], gf = add(g.wrist, scale(norm(sub(g.wrist, g.elbow)), FIST));
+      for (const [p0, p1, r0] of [[a.elbow, a.wrist, .06], [a.wrist, fist, .05]]) for (const [q0, q1, r1] of [[g.shoulder, g.elbow, .065], [g.elbow, g.wrist, .06], [g.wrist, gf, .05]]) m = Math.min(m, segmentGap(p0, p1, q0, q1) - r0 - r1); }
+    return m; };
+  let strike;
+  if (region === 'head') strike = surfacePoint(dp, 'head', add(headCentre(dp), rotY([Math.sin(across), .05, Math.cos(across)], D.chestYaw ?? D.yaw)), depth);
+  else {   // the trunk point the punch reaches past the guard: the clearest of the protector's front, nearest its centre
+    let best = null;
+    for (let ai = -6; ai <= 6; ai++) for (const y of [.14, .18, .22, .26]) { const a = ai * .1, p = trunkSurface(dp, a, y, depth), c = clearance(stanceFor(p)), score = Math.min(c, .03) - .02 * Math.abs(a);
+      if (!best || score > best.score) best = {p, score}; }
+    strike = best.p;
+  }
+  const hitStance = stanceFor(strike);
+  const step = d => Math.min(.06, Math.max(.025, .1 * d));
+  // Shuffle: the rear foot comes up behind the lead foot (keeping its side), the hips half way.
+  const shuffle = structuredClone(A0), rearTo = add(A0.feet[lead].pos, add(scale(f, -.16), scale(l, -ls * .22)));
+  shuffle.feet[rear] = {...shuffle.feet[rear], pos: [rearTo[0], BODY.ankleHeight, rearTo[2]], arc: step(Math.hypot(rearTo[0] - A0.feet[rear].pos[0], rearTo[2] - A0.feet[rear].pos[2]))};
+  shuffle.pelvis = add(A0.pelvis, scale(f, .5 * Math.hypot(rearTo[0] - A0.feet[rear].pos[0], rearTo[2] - A0.feet[rear].pos[2])));
+  // Step and punch: the lead foot steps in, a little to its own side so it lands beside the defender's lead foot, not on
+  // it; the rear foot stays where the shuffle put it.
+  const hit = hitStance;
+  hit.feet[rear] = {...hit.feet[rear], pos: [...shuffle.feet[rear].pos]};
+  hit.feet[lead] = {...hit.feet[lead], pos: add(hit.feet[lead].pos, scale(l, ls * .08))};
+  hit.feet[lead].arc = step(Math.hypot(hit.feet[lead].pos[0] - A0.feet[lead].pos[0], hit.feet[lead].pos[2] - A0.feet[lead].pos[2]));
+  landOn(hit, `fist:${side}`, strike);
+  hit.feet[rear].pos = [...shuffle.feet[rear].pos];   // landOn may nudge the body to land the fist; the rear foot stays planted
+  // Out: the lead foot pushes back into stance over the planted rear foot.
+  const r0 = hit.feet[rear].pos, base = add(add(r0, scale(f, .30)), scale(l, ls * .13)), out = stance({x: base[0], z: base[2], yaw, lead});
+  out.feet[lead].arc = step(Math.hypot(out.feet[lead].pos[0] - hit.feet[lead].pos[0], out.feet[lead].pos[2] - hit.feet[lead].pos[2]));
+  return {keys: [{t: 0, state: A0}, {t: tc - .45, state: A0}, {t: tc - .22, state: shuffle}, {t: tc, state: hit}, {t: tc + .45, state: out}], strike, limb: `fist:${side}`};
 }
 
 const BLUE0 = stance({x: 0, z: -.75, yaw: 0}), RED0 = stance({x: 0, z: .75, yaw: 180});
 const still = (s, d = 4) => [{t: 0, state: s}, {t: d, state: s}];
-/* Defender reacting a little after the contact (rocks back), so the hit reads in the replay. */
-const rock = (s, tc, back = .06) => { const f = forward(s.yaw); return [{t: 0, state: s}, {t: tc, state: s}, {t: tc + .25, state: shifted(s, -f[0] * back, -f[2] * back, {lean: -6})}, {t: tc + 1, state: s}]; };
+/* Defender reacting a little after the contact (rocks back), so the hit reads in the replay: the hips give and the trunk
+   leans back over planted feet; the feet don't slide. */
+const rock = (s, tc, back = .06) => { const f = forward(s.yaw), r = structuredClone(s); r.pelvis = [s.pelvis[0] - f[0] * back, s.pelvis[1], s.pelvis[2] - f[2] * back]; r.lean = -6;
+  return [{t: 0, state: s}, {t: tc, state: s}, {t: tc + .25, state: r}, {t: tc + 1, state: s}]; };
 
 function scenario(o) { return Object.freeze({duration: 3.2, ...o}); }
 
