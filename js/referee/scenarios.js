@@ -36,6 +36,7 @@ function thighPoint(pose, from, depth = .012) {
 }
 
 /* A kick with leg `side` from attacker state A0 to defender state D (static during the strike), contact at tc. */
+const LAND_RANGE = 1.15;   // m, pelvis to pelvis after a kick lands back in stance
 function kick({A0, D, side, kind, region, tc, depth = .012, approach = .45, recover = .55, land = .25}) {
   const dp = solveFighter(D), facing = flat(sub(D.pelvis, A0.pelvis)), baseYaw = yawOf(facing), sx = side === 'left' ? 1 : -1;
   const turning = kind === 'back' || kind === 'spin';
@@ -59,7 +60,10 @@ function kick({A0, D, side, kind, region, tc, depth = .012, approach = .45, reco
   const chamber = structuredClone(strikeState), knee = add(scale(add(foot.pos, [pelvis[0], .95, pelvis[2]]), .5), [0, .1, 0]);
   chamber.feet[side] = {pos: add(sub(knee, scale(facing, .25)), [0, -.15, 0]), yaw: foot.yaw, pitch: 20, pole: foot.pole};
   chamber.yaw = (A0.yaw * .4 + yaw * .6); chamber.chestYaw = chamber.yaw;
-  const landed = stance({x: pelvis[0] - facing[0] * .05, z: pelvis[2] - facing[2] * .05, yaw: A0.yaw, lead: side});
+  // Landing: the kicker recoils to a clear fighting range (pelvis LAND_RANGE from the defender along the line between them),
+  // never lead foot onto the defender's lead foot. Landing at the strike pelvis left the two lead feet 0.31 m apart.
+  const toD = norm(flat(sub(D.pelvis, pelvis))), gap = Math.hypot(D.pelvis[0] - pelvis[0], D.pelvis[2] - pelvis[2]), back = Math.max(.05, LAND_RANGE - gap);
+  const landed = stance({x: pelvis[0] - toD[0] * back, z: pelvis[2] - toD[2] * back, yaw: A0.yaw, lead: side});
   return {keys: [{t: 0, state: A0}, {t: tc - approach, state: A0}, {t: tc - .14, state: chamber}, {t: tc, state: strikeState}, {t: tc + recover * .5, state: chamber}, {t: tc + recover + land, state: landed}], strike, limb: `${turning ? 'heel' : 'ball'}:${side}`};
 }
 function punch({A0, D, side, region, tc, depth = .012}) {
