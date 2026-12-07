@@ -136,6 +136,18 @@ test('only real calendar dates are accepted everywhere', () => {
   assert.equal(validateEvents({ lastReviewed: '2026-11-15', events: [] }), null);
 });
 
+test('an ATA regional shows one class: title, class badge, notes and event link agree',()=>{
+ const regionals=data.events.filter(e=>e.organization==='ATA'&&/\bClass [ABC]\b/.test(e.name));
+ assert.ok(regionals.length>50);
+ for(const e of regionals){
+  const c=e.name.match(/\bClass ([ABC])\b/)[1];
+  assert.equal(e.organiserClass,`Class ${c}`,e.id);
+  assert.match(e.notes,new RegExp(`^ATA Class ${c}\\.`),e.id);
+  const linked=e.eventUrl.match(/\/class-([abc])\//);
+  if(linked)assert.equal(linked[1].toUpperCase(),c,e.id);
+  assert.equal(e.major,false,e.id);assert.equal(e.kind,'Tournament',e.id);
+ }
+});
 test('ATA class tiers are kept separate from a national or international level',()=>{
  for(const e of data.events.filter(e=>e.organization==='ATA'&&e.organiserClass&&!/national|world|state|district/i.test(e.name)))assert.equal(e.level,'unspecified',e.id);
 });

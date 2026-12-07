@@ -25,6 +25,59 @@ Known initial coverage is broad published-calendar coverage, not every local eve
 
 ## Weekly review log
 
+### 2026-12-06
+
+Starting point: `main` 11292370, 570 listings (361 for 2026, 209 for 2027), 88 countries with known locations. Result: 619 listings (382 for 2026, 237 for 2027), 88 countries with known locations. `lastChecked` moved to 2026-12-06 only for the listings re-verified today.
+
+Verified by standard public HTTP unless stated:
+
+- World Taekwondo calendar endpoint, 2026 and 2027 (TW and PT): no events added or removed; all 224 keyed listings re-verified. Three 2027 corrections, with the stored calendar date text updated to the current rows:
+  - German Open (Wiesbaden, poomsae) now September 25 (previously February 27).
+  - Asian Junior & Cadet Championships now end July 26 (previously July 27). The notes give the per-discipline days: Poomsae July 21–22, cadet Kyorugi July 23–24, junior Kyorugi July 25–26.
+  - Russian Open: in-person Kyorugi on September 25 and a separate virtual event on September 27 under the same listing.
+- The four explained calendar differences from earlier weeks are unchanged.
+- ITF Vienna current calendar: 26 listings re-verified. Added: Rostov Region Championship and Junior Championship (January 23–24, 2027, Rostov-on-Don). Excluded: one Local Tournament row (Johor).
+- AAU 2026-27 licensed events (official public page read by the reviewing coordinator through web retrieval). Each linked flyer was downloaded and read before adding; 11 added, all non-major:
+  - AAU × USA Taekwondo Joint Training Camp (December 12, 2026, Rock Hill, SC; registration by December 8).
+  - Tournament of Champions (December 13, 2026, Fort Myers, FL).
+  - Georgia State Championship (February 6, 2027, Austell).
+  - Super Regional South (February 6, 2027, Northlake, TX).
+  - Super Regional East (February 13, 2027, Sarasota, FL).
+  - Ohio State District Qualifier (April 3, 2027, Liberty Township; late registration closes March 29).
+  - Gulf District Championships (April 3, 2027, Huntsville, TX).
+  - Tennessee State Championship (April 17, 2027, Clarksville).
+  - Red River Qualifier – Oklahoma State Championship (April 17, 2027; the flyer says "Southern Oklahoma (TBA)", so the location is To be announced).
+  - Indiana State Championship (May 1, 2027, Columbus).
+  - Colorado State Championship (May 1, 2027, Aurora).
+- AAU flyers not added:
+  - The Niagara flyer is for May 9, 2026, and the PNW flyer for March 28, 2026. Both are past 2026 events, and no 2027 edition is inferred. The season page lists PNW on April 10 without a year, which conflicts with its flyer.
+- AAU majors: unchanged. The 2027 Nationals and Team Trials location conflicts stay To be announced.
+- USA Taekwondo (season page and calendar read in a browser by the reviewing coordinator):
+  - The six 2027 majors, three upcoming camps and seven 2026 archive listings are unchanged.
+  - The 2027 Team Trials city is now Memphis, TN, from the official 2027 Team Trials schedule linked from USA Taekwondo's season page; no venue is named.
+  - The December 5 Poomsae Seminar has left the upcoming list; its listing is kept as an archive record, not marked canceled.
+- ATU: the 2027 Nationals stay Dates TBA (countdown May 27; announcement May 28–29).
+- ATA schedule: the five 2027 majors are unchanged, with the stale "2026 Worlds" label note kept. Regional events were compared by their own event links, and dates were taken from the rendered schedule rows, not the link slugs:
+  - 56 existing listings matched.
+  - Highland, IN (Class C, same host): previously recorded January 30, now shown February 6, 2027. A separate March 27 Highland event by the same host also stays listed.
+  - Galveston, TX: previously April 9, now shown April 10, 2027.
+  - Eagan, MN: previously September 25–26, now shown September 24–25, 2027.
+  - Sandusky, OH: now Class B, as the current schedule and its event page show (previously recorded as Class A); the link was corrected to match.
+  - No separate rescheduling notices were found for these moves; the notes say only what the schedule shows. The reviewing coordinator confirmed the dates and hosts independently.
+  - 36 new Class A/B/C tournaments added from their own links, all non-major. A new test checks that each ATA regional's title, class badge, notes and event link name the same class. Three Class B events list "TBD" with no country (the schedule includes Canadian events), so their country is To be announced.
+- ETU, Australian Taekwondo and Taekwondo Canada event APIs: the 11, 18 and 4 URL-matched listings are unchanged. Nothing was added:
+  - The ETU European U21 Championships duplicate WT 27268.
+  - The Canada French-language pages duplicate existing listings.
+  - The Oakville Assistant Instructor Workshop is today.
+- ITF Union, Lanzarote: April 1–4, 2027, with registration until February 28, 2027, unchanged.
+- ITF sport (partial; the API returns HTTP 403 to plain requests). The reviewing coordinator read the first two upcoming pages (12 events) through web retrieval:
+  - 11 existing listings re-verified, including IIC USA, Argentina and Malaysia. Master Chand Seminar 2027 stays Dates TBA.
+  - 1 added: Kyrgyzstan Technical and Sparring Seminar (Bishkek). The header shows February 24, but the description schedules both seminars on February 24–25, which is the range used.
+
+- Asian Taekwondo Union calendar page: fetched; it still links only the 2026 event schedule PDF (no 2027 calendar). Nothing changed; World Taekwondo remains the primary source for Asian events.
+
+Not re-verified this week (previous check dates kept): PATU (its events API and pages return HTTP 403 to plain requests), the rest of the ITF sport listings beyond its first two pages, and AAU state events other than this week's flyers and the five added November 29. Raw evidence, flyers and parsers are kept outside the release.
+
 ### 2026-11-29
 
 Starting point: `main` f845eb2, 556 listings (355 for 2026, 201 for 2027). Result: 570 listings (361 for 2026, 209 for 2027), 88 countries with known locations. `lastChecked` moved to 2026-11-29 only for the 326 listings re-verified today.
