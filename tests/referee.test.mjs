@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {PROFILES, CITES, decide, countAfter} from '../js/referee/rules.js';
 import {SCENARIOS, ARENA} from '../js/referee/scenarios.js';
-import {solveFighter, stateAt, strikePoint, distanceToTarget, pastBoundary, trunkShellPoint, trunkRadius, trunkTop, toBody, TRUNK} from '../js/referee/fighter.js';
+import {solveFighter, stateAt, strikePoint, distanceToTarget, forward, pastBoundary, trunkShellPoint, trunkRadius, trunkTop, toBody, TRUNK} from '../js/referee/fighter.js';
 import {trunkProtector, placeProtector} from '../js/referee/arena.js';
 import {framing, cameraFor, project, legacyCamera, PRESETS, HOME, ZOOM} from '../js/referee/framing.js';
 import {BODY, len, sub} from '../js/animation/motion-math.js';
@@ -92,10 +92,6 @@ test('boundary, push and fall scenarios happen when the text says, and only the 
     for (let t = 0; t <= s.duration; t += 1 / 30) for (const side of ['left', 'right']) assert.ok(pastBoundary(pose(s, otherSide, t).legs[side], ARENA.apothem) < 0, `${s.id}: ${otherSide} stays inside`);
   }
   const pushed = SCENARIOS.find(s => s.push);
-  for (let t = pushed.push.from + .05; t < pushed.push.to; t += .1) {   // both hands stay on the trunk protector for the whole second
-    const b = pose(pushed, 'blue', t), r = pose(pushed, 'red', t);
-    for (const side of ['left', 'right']) assert.ok(distanceToTarget(r, 'trunk', strikePoint(b, `fist:${side}`)) < .06, `push contact at ${t.toFixed(2)} s`);
-  }
   assert.ok(pushed.push.to - pushed.push.from >= .99, 'a prolonged push, not one quick push');
   const fall = SCENARIOS.find(s => s.fall);
   assert.ok(pose(fall, fall.fall.fighter, fall.fall.by).pelvis[1] < .5, 'the fall puts the fighter down');
@@ -338,4 +334,31 @@ test('the camera keeps both whole fighters in the picture: default, Reset view, 
   assert.equal(HOME.zoom, 1); assert.ok(ZOOM.min < 1 && ZOOM.max > 1);
   const zoomedOut = cameraFor(framing(SCENARIOS[0]), {...HOME, zoom: ZOOM.min}, aspect);
   assert.ok(zoomedOut.distance < 9.5, 'zooming out stays inside the fog');
+});
+
+/* The push is checked on the drawn meshes, not a fist proxy: the rig's hand reaches ~15 cm past the wrist, so a
+   wrist + 7 cm point says nothing about whether the drawn hand touches. Every skin vertex of each of Blue's hands is posed
+   exactly as the arena draws it and measured against Red's trunk protector: through the whole push both hands touch it
+   (closest vertex within 5 mm) and none is inside. Negative controls: the same hands moved 2 cm toward Red, or 2 cm away,
+   must fail, so the gate can see both a buried hand and a hand that never arrives. */
+test('push: both of the pusher\'s drawn hands rest on the protector for the whole push, never inside it', async () => {
+  const THREE = await import('../vendor/three/three.module.js'), {createAvatarCore} = await import('../js/animation/avatar-core.js');
+  const meta = JSON.parse(readFileSync(new URL('../assets/animation/avatar-v2.json', import.meta.url))), bin = readFileSync(new URL('../assets/animation/avatar-v2.bin', import.meta.url));
+  const core = createAvatarCore(THREE), av = core.buildAvatar(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength)), poser = core.createPoser(av), names = meta.bones.map(b => b.name);
+  let skin = null; av.root.traverse(o => { if (o.isSkinnedMesh && o.name === 'skin') skin = o; });
+  const a = skin.geometry.attributes, HAND = /^(hand|index\d|middle\d|ring\d|pinky\d|thumb\d)\.([LR])$/, side = new Map();
+  for (let i = 0; i < a.position.count; i++) { let w = -1, bi = 0; for (let k = 0; k < 4; k++) { const x = a.skinWeight.getComponent(i, k); if (x > w) { w = x; bi = a.skinIndex.getComponent(i, k); } } const m = HAND.exec(names[bi]); if (m) side.set(i, m[2]); }
+  const hands = p => { poser(p); av.root.updateMatrixWorld(true); const out = {L: [], R: []}, v = new THREE.Vector3();
+    for (const [i, s] of side) { v.fromBufferAttribute(a.position, i); skin.applyBoneTransform(i, v); v.applyMatrix4(skin.matrixWorld); out[s].push([v.x, v.y, v.z]); } return out; };
+  const pushed = SCENARIOS.find(s => s.push), gate = (r, pts) => { const d = pts.map(q => distanceToTarget(r, 'trunk', q)); return {min: Math.min(...d), ok: Math.min(...d) >= 0 && Math.min(...d) <= .005}; };
+  let frames = 0;
+  for (let t = pushed.push.from; t <= pushed.push.to + 1e-9; t += 1 / 30) {
+    const b = pose(pushed, 'blue', t), r = pose(pushed, 'red', t), h = hands(b), fwd = forward(b.yaw);
+    for (const s of ['L', 'R']) {
+      const g = gate(r, h[s]); assert.ok(g.ok, `push ${t.toFixed(2)} s hand.${s}: closest skin ${(g.min * 1000).toFixed(1)} mm from the protector (must be 0–5 mm)`);
+      for (const k of [.02, -.02]) assert.ok(!gate(r, h[s].map(q => q.map((c, j) => c + fwd[j] * k))).ok, `control: hand.${s} moved ${k * 100} cm must fail`);
+    }
+    frames++;
+  }
+  assert.ok(frames >= 30, 'every frame of the one-second push');
 });
