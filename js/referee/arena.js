@@ -53,7 +53,7 @@ export function trunkProtector(colour) {
   return group;
 }
 export function placeProtector(group, pose) {
-  group.position.set(...pose.pelvis); group.rotation.set((pose.lean || 0) * Math.PI / 180, (pose.chestYaw ?? pose.yaw) * Math.PI / 180, 0);
+  group.position.set(...pose.pelvis); group.rotation.set((pose.lean || 0) * Math.PI / 180, (pose.chestYaw ?? pose.yaw) * Math.PI / 180, (pose.chestTilt || 0) * Math.PI / 180);
 }
 
 /* The head protector, attached to the head bone (placed from the rest pose). */
