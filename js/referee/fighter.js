@@ -217,15 +217,122 @@ function withWorldHands(s, sides) {
   for (const k of sides) if (!hw[k]) hw[k] = p.arms[k].wrist;
   return {...s, handsWorld: hw};
 }
+/* Optional fields (the head turned to the target, a high kick's side tilt, the knee's aim, a hand's opening or roll)
+   that one key sets and the other end of the segment leaves out. Left to mixValue such a field switched on at once as
+   its segment began and off at once after its key: every kick's head turned up to 75° in one frame as the chamber
+   began, its knee jumped up to 28 cm, and a head kick's tilted shoulders 15–18 cm. Now:
+   - one the later key adds comes in over the first half of the segment, from what the pose has without it (no tilt,
+     the head facing the chest's way, the knee aimed along its foot, a closed hand); by half way the pose is as before;
+   - one the earlier key sets is held to the end of the segment, as before, and fades out over FADE seconds after the
+     later key if that is the last (a kick's landing); otherwise it goes out across the segment. */
+const DEFAULTS = Object.freeze({tilt: 0, chestTilt: 0, headYaw: 0, lean: 0, elbowOut: .5}), FADE = .3;
+function withDefaults(s, o) {   // s, given at their defaults the optional fields o sets and s doesn't
+  let out = s; const edit = () => out === s ? (out = {...s}) : out;
+  for (const [k, v] of Object.entries(DEFAULTS)) if (!(k in s) && k in o) edit()[k] = v;
+  if (!('chestYaw' in s) && 'chestYaw' in o) edit().chestYaw = s.yaw;
+  for (const k of ['open', 'roll']) for (const side of SIDES) if (o[k] && side in o[k] && !(s[k] && side in s[k])) { edit(); out[k] = {...(out[k] || {}), [side]: 0}; }
+  for (const side of SIDES) if (o.feet?.[side]?.pole && s.feet?.[side] && !s.feet[side].pole) { edit(); out.feet = {...out.feet, [side]: {...s.feet[side], pole: forward(s.feet[side].yaw ?? s.yaw)}}; }
+  return out;
+}
+function added(k0, k1) {   // the optional fields k1 sets and k0 doesn't
+  return {scalars: [...Object.keys(DEFAULTS), 'chestYaw'].filter(k => k in k1 && !(k in k0)),
+    sided: ['open', 'roll'].flatMap(k => SIDES.filter(sd => k1[k] && sd in k1[k] && !(k0[k] && sd in k0[k])).map(sd => [k, sd])),
+    poles: SIDES.filter(sd => k1.feet[sd]?.pole && !k0.feet[sd]?.pole)};
+}
+function blendIn(m, a, b, add, w) {   // the added fields at weight w (a has them at their defaults)
+  if (!add.scalars.length && !add.sided.length && !add.poles.length) return m;
+  const out = {...m, feet: {...m.feet}};
+  for (const k of add.scalars) out[k] = a[k] + (b[k] - a[k]) * w;
+  for (const [k, sd] of add.sided) out[k] = {...out[k], [sd]: a[k][sd] + (b[k][sd] - a[k][sd]) * w};
+  for (const sd of add.poles) out.feet[sd] = {...out.feet[sd], pole: a.feet[sd].pole.map((x, j) => x + (b.feet[sd].pole[j] - x) * w)};
+  return out;
+}
+/* The knee's aim. A pole says only which way the knee bends off the line from the hip to the ankle. Blended between
+   keys as a vector it can sweep across that line, where the bend is undefined, and turn the knee over to the other
+   side at once: a head kick's knee jumped 74 cm in a frame as it folded back, and near misses swung the spinning and
+   back kicks' knees 30–49 cm in a frame. Where the blend would do either (turnsOver), the bend is turned instead:
+   - a pole the later key adds turns, about the leg line as it is, from the one the knee has without it to the key's,
+     with the field's weight (fully there by half way);
+   - otherwise each key's pole is taken as its bend (the part square to that key's own leg line); the first key's bend
+     is carried round with the leg line as it swings (the least turn that takes its line to the line now), plus a
+     steady part of the twist about the line the later key's bend still needs, the shorter way round.
+   Either way the bend stays square to the leg line and is exactly the key's at each key. Segments whose blend doesn't
+   turn the knee over keep it, and those in which neither key sets a pole are left as they were. */
+const crossV = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+function about(x, n, c, s) { return add(add(scale(x, c), scale(crossV(n, x), s)), scale(n, dot(n, x) * (1 - c))); }   // x turned about unit n (cos, sin)
+function carry(x, from, to) {   // x turned by the least rotation that takes unit `from` to unit `to`
+  const k = crossV(from, to), s = len(k), c = dot(from, to);
+  return s < 1e-9 ? x : about(x, scale(k, 1 / s), c, s);
+}
+function hipOf(s, side) { return add(s.pelvis, rotY(rotZ([sign(side) * BODY.hipOffset[0], BODY.hipOffset[1], 0], s.tilt || 0), s.yaw)); }
+const lineOf = (s, side) => norm(sub(s.feet[side].pos, hipOf(s, side)));
+function square(p, line) { const q = sub(p, scale(line, dot(p, line))), l = len(q); return l > 1e-9 ? scale(q, 1 / l) : null; }
+const aimOf = (s, side) => s.feet[side].pole || forward(s.feet[side].yaw ?? s.yaw);
+const turnCache = new WeakMap();
+/* Whether the vector blend turns the knee over in a segment, or swings it round nearly as fast: sampled 96 times, its
+   aim comes within 15% of the leg line (about 9°), its bend turns more than 45° from one sample to the next, or the
+   knee it gives moves faster than 25 m/s (a kicking knee moves at about 10). Remembered per pair of keys. */
+function turnsOver(k0, k1, side, mix, dt) {
+  let byK1 = turnCache.get(k0); if (!byK1) turnCache.set(k0, byK1 = new WeakMap());
+  let r = byK1.get(k1); if (!r) byK1.set(k1, r = {});
+  if (!(side in r)) {
+    let prev = null, knee = null; r[side] = false;
+    for (let j = 0; j <= 96 && !r[side]; j++) {
+      const s = mix(j / 96), p = norm(aimOf(s, side)), line = lineOf(s, side), b = square(p, line), k = solveFighter(s).legs[side].knee;
+      if (!b || len(sub(p, scale(line, dot(p, line)))) < .15 || (prev && dot(b, prev) < Math.SQRT1_2) || (knee && len(sub(k, knee)) > 25 * dt / 96)) r[side] = true;
+      prev = b; knee = k;
+    }
+  }
+  return r[side];
+}
+function aimKnees(m, k0, k1, a, b, add, v, wi, mix, dt) {
+  let out = m;
+  for (const side of SIDES) {
+    if (!k0.feet[side].pole && !k1.feet[side].pole) continue;
+    if (!turnsOver(k0, k1, side, mix, dt)) continue;
+    const now = lineOf(m, side); let bend;
+    if (add.poles.includes(side)) {   // a pole the later key adds: turn about the leg line as it is, by the field's weight
+      const p = square(aimOf(a, side), now), q = square(aimOf(b, side), now); if (!p || !q) continue;
+      const th = Math.atan2(dot(crossV(p, q), now), dot(p, q)); bend = about(p, now, Math.cos(th * wi), Math.sin(th * wi));
+    } else {
+      const la = lineOf(a, side), lb = lineOf(b, side), ba = square(aimOf(a, side), la), bb = square(aimOf(b, side), lb); if (!ba || !bb) continue;
+      const at = carry(ba, la, lb), twist = Math.atan2(dot(crossV(at, bb), lb), dot(at, bb));
+      bend = about(carry(ba, la, now), now, Math.cos(twist * v), Math.sin(twist * v));
+    }
+    if (out === m) out = {...m, feet: {...m.feet}};
+    out.feet[side] = {...m.feet[side], pole: bend};
+  }
+  return out;
+}
+/* After the last key: the fields the last segment held from the key before (the last key leaves them out) fade out
+   over FADE seconds; a held knee aim turns about the leg line to the one the knee has without it. */
+function fadeOut(keys, t) {
+  const n = keys.length, k1 = keys[n - 1].state; if (n < 2) return k1;
+  const k0 = keys[n - 2].state, held = added(k1, k0), u = Math.min(1, (t - keys[n - 1].t) / FADE);
+  if (u >= 1 || (!held.scalars.length && !held.sided.length && !held.poles.length)) return k1;
+  const w = minimumJerk(u), end = withDefaults(k1, k0), at1 = stateAt(keys, keys[n - 1].t), out = {...end, feet: {...end.feet}};
+  for (const k of held.scalars) out[k] = at1[k] + (end[k] - at1[k]) * w;
+  for (const [k, sd] of held.sided) out[k] = {...out[k], [sd]: at1[k][sd] + (end[k][sd] - at1[k][sd]) * w};
+  for (const sd of held.poles) {
+    const line = lineOf(end, sd), p = square(aimOf(at1, sd), line), q = square(aimOf(end, sd), line); if (!p || !q) continue;
+    const th = Math.atan2(dot(crossV(p, q), line), dot(p, q)); out.feet[sd] = {...out.feet[sd], pole: about(p, line, Math.cos(th * w), Math.sin(th * w))};
+  }
+  return out;
+}
 export function stateAt(keys, t) {
   if (t <= keys[0].t) return keys[0].state;
-  for (let i = 1; i < keys.length; i++) if (t <= keys[i].t) {
+  const n = keys.length; if (t > keys[n - 1].t) return fadeOut(keys, t);
+  for (let i = 1; i < n; i++) if (t <= keys[i].t) {
     let a = keys[i - 1].state, b = keys[i].state; const sides = [...new Set([...Object.keys(a.handsWorld || {}), ...Object.keys(b.handsWorld || {})])];
     if (sides.length) { a = withWorldHands(a, sides); b = withWorldHands(b, sides); }
-    const u = (t - keys[i - 1].t) / (keys[i].t - keys[i - 1].t), v = keys[i].ease === 'linear' ? u : minimumJerk(u), m = turnFeet(mixValue(a, b, v), a, b, v);
-    return stepLift(keys[i].via ? viaFeet(m, a, b, keys[i].via, v) : m, keys[i - 1].state, keys[i].state, v);
+    const k0 = keys[i - 1].state, k1 = keys[i].state, via = keys[i].via, ease = keys[i].ease === 'linear' ? x => x : minimumJerk, add = added(k0, k1);
+    a = withDefaults(a, b); if (i < n - 1) b = withDefaults(b, a);   // held to the last key, then faded out after it
+    const weights = x => [ease(x), minimumJerk(Math.min(1, x / .5))];
+    const mix = x => { const [w, wi] = weights(x); let m = turnFeet(mixValue(a, b, w), a, b, w); m = stepLift(via ? viaFeet(m, a, b, via, w) : m, k0, k1, w); return blendIn(m, a, b, add, wi); };
+    const u = (t - keys[i - 1].t) / (keys[i].t - keys[i - 1].t), [v, wi] = weights(u);
+    return aimKnees(mix(u), k0, k1, a, b, add, v, wi, mix, keys[i].t - keys[i - 1].t);
   }
-  return keys[keys.length - 1].state;
+  return keys[n - 1].state;
 }
 /* A foot turns between keys the short way (spherical interpolation of its whole turn), not angle by angle: a kicking foot
    whose yaw, pitch and roll all change, near pointing straight down or up, would otherwise spin about on the way. */

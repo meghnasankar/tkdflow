@@ -189,16 +189,17 @@ function kickKeys(kind, side, A0, best, tc, approach, recover, land, shape = SHA
   keys.push({t: tLand, state: landed, ...(down ? {via: down} : {})});
   return keys;
 }
-/* The smallest clearance over part of a kick's motion: from the defender (the striking foot on its target excepted at
-   contact) and from the kicker's own body (a raised knee may press the protector by up to 5 cm); a frame either side of
-   contact, the whole foot is off the target (it comes in onto it and snaps straight off). */
+/* The smallest clearance over part of a kick's motion, 60 times a second (as finely as the tests look; at 30 a thigh
+   pressing into the kicker's own body between two samples went unseen): from the defender (the striking foot on its
+   target excepted at contact) and from the kicker's own body (a raised knee may press the protector by up to 5 cm); a
+   frame either side of contact, the whole foot is off the target (it comes in onto it and snaps straight off). */
 function pathClearance(keys, dp, side, region, depth, tc, t0 = keys[2].t - .1, t1 = keys[keys.length - 1].t) {
   let g = 9, over = 0, bad = 0;
   const frame = (t, near) => { const ap = solveFighter(stateAt(keys, t)), other = kickClearance(ap, dp, side, region, depth, Math.abs(t - tc) < .031), own = selfGap(ap, side).gap + .05;
     let f = Math.min(other, own);
     if (near) for (const q of FOOT.hull) f = Math.min(f, 3 * (distanceToTarget(dp, region, footPoint(ap.legs[side], side, q)) - .01));
     g = Math.min(g, f); over += Math.max(0, -f); if (other < -.03 || own < 0) bad++; };
-  for (let t = t0; t <= t1 + 1e-9; t += 1 / 30) frame(t, false);
+  for (let t = t0; t <= t1 + 1e-9; t += 1 / 60) frame(t, false);
   for (const t of [tc - 1 / 30, tc + 1 / 30]) if (t >= t0 && t <= t1) frame(t, true);
   // Every frame that overlaps counts, not only the worst: the clearest path has the least overlap in all, then the
   // largest smallest gap.
@@ -207,10 +208,10 @@ function pathClearance(keys, dp, side, region, depth, tc, t0 = keys[2].t - .1, t
 /* The kick plans, as planKick finds them (tests/referee.test.mjs checks they are exactly what it finds), so the arena
    doesn't search when it loads. */
 export const KICK_PLANS = Object.freeze({
-  'blue-roundhouse-trunk': {target: {at: 'trunk', a: 1.2, y: .09}, Lh: .8, pelvisY: 1, tangent: -1, into: 20, shape: {cf: .15, cl: 0, cd: .25, pu: .2, kp: -.3, vl: 0, vu: 0, vn: .35, ol: 0, rd: 0, rcd: null, rpu: null, ll: 0}},
-  'blue-roundhouse-head': {target: {at: 'head', az: 80, el: 10}, Lh: .87, pelvisY: .98, tangent: -1, into: 15, shape: {cf: .3, cl: .15, cd: .25, pu: .2, kp: -.3, vl: 0, vu: 0, vn: .35, ol: 0, rd: 1, rcd: null, rpu: -.2, ll: 0}},
+  'blue-roundhouse-trunk': {target: {at: 'trunk', a: 1.2, y: .09}, Lh: .8, pelvisY: 1, tangent: -1, into: 20, shape: {cf: .3, cl: 0, cd: .25, pu: .2, kp: -.3, vl: 0, vu: 0, vn: .35, ol: 0, rd: 0, rcd: null, rpu: null, ll: 0}},
+  'blue-roundhouse-head': {target: {at: 'head', az: 80, el: 10}, Lh: .87, pelvisY: .98, tangent: -1, into: 15, shape: {cf: .3, cl: .3, cd: .25, pu: .7, kp: -.3, vl: 0, vu: 0, vn: .35, ol: .2, rd: 1, rcd: null, rpu: null, ll: 0}},
   'blue-back-trunk': {target: {at: 'trunk', a: .45, y: .23}, Lh: .8, pelvisY: .95, tangent: 1, into: 0, shape: {cf: .15, cl: .15, cd: .38, pu: .2, kp: .3, vl: 0, vu: 0, vn: .2, ol: 0, rd: 0, rcd: null, rpu: null, ll: .15}},
-  'blue-spin-head': {target: {at: 'head', az: -50, el: 0}, Lh: .87, pelvisY: .98, tangent: 1, into: 0, shape: {cf: .15, cl: .15, cd: .38, pu: .2, kp: .3, vl: 0, vu: 0, vn: .35, ol: 0, rd: 2, rcd: null, rpu: -.2, ll: 0}},
+  'blue-spin-head': {target: {at: 'head', az: -60, el: 0}, Lh: .87, pelvisY: 1.01, tangent: 1, into: 0, shape: {cf: .15, cl: .15, cd: .25, pu: .7, kp: .3, vl: 0, vu: .15, vn: .35, ol: .4, rd: 2, rcd: .5, rpu: null, ll: 0}},
   'red-roundhouse-thigh': {target: {at: 'thigh', leg: 'left', az: 80}, Lh: .8, pelvisY: 1, tangent: -1, into: 0, shape: {cf: .15, cl: .3, cd: .38, pu: .2, kp: .3, vl: 0, vu: .3, vn: .35, ol: 0, rd: 0, rcd: null, rpu: null, ll: 0}}
 });
 /* Where a kick lands: a spec names the place on the target (the head protector at an azimuth and elevation, the trunk
@@ -282,8 +283,10 @@ export function planKick({A0, D, side, kind, region, tc, approach = .45, recover
         if (!top || g > top.g + 1e-4) top = {g, sh}; }
       shape = top.sh; };
     // A low kick chambers low (the tucked foot at least 38 cm under the hip): the knee has no need to rise, and a high
-    // knee only presses into the kicker's own protector.
-    tryShape([.15, .30].flatMap(cf => [0, .15, .30].flatMap(cl => (region === 'below-waist' ? [.38, .5] : [.12, .25, .38]).flatMap(cd => [.2, .7].map(pu => ({cf, cl, cd, pu}))))), K(1), k => k[k.length - 1].t);
+    // knee only presses into the kicker's own protector. A turning kick to the trunk or head chambers high (the tucked
+    // foot at most 25 cm under the hip), the knee brought up toward the height it kicks at, as the kick is taught.
+    const tucks = region === 'below-waist' ? [.38, .5] : T.surface === 'instep' ? [.12, .25] : [.12, .25, .38];
+    tryShape([.15, .30].flatMap(cf => [0, .15, .30].flatMap(cl => tucks.flatMap(cd => [.2, .7].map(pu => ({cf, cl, cd, pu}))))), K(1), k => k[k.length - 1].t);
     tryShape([0, .2, .4, .6].flatMap(vl => [0, .15, .3].flatMap(vu => [.2, .35].flatMap(vn => (T.surface === 'instep' ? [.3, 0, -.3] : [.3]).map(kp => ({vl, vu, vn, kp}))))), K(2), K(5));
     tryShape([0, .2, .4].flatMap(ol => (T.spin ? [0, 1, 2, 3] : [0, 1, 2]).flatMap(rd => [null, .25, .5].flatMap(rcd => [null, -.2, .7].map(rpu => ({ol, rd, rcd, rpu}))))), K(3), k => k[k.length - 1].t);
     tryShape([0, .15, .3].map(ll => ({ll})), K(5), k => k[k.length - 1].t);
