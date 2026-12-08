@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {PROFILES, CITES, decide, countAfter} from '../js/referee/rules.js';
 import {SCENARIOS, ARENA, KICKS, KICK_PLANS, planKick} from '../js/referee/scenarios.js';
-import {solveFighter, stateAt, strikePoint, distanceToTarget, forward, pastBoundary, trunkShellPoint, trunkRadius, trunkTop, toBody, TRUNK, bodyGap, selfGap} from '../js/referee/fighter.js';
+import {solveFighter, stateAt, strikePoint, distanceToTarget, forward, leftOf, pastBoundary, trunkShellPoint, trunkRadius, trunkTop, toBody, TRUNK, bodyGap, selfGap} from '../js/referee/fighter.js';
 import {trunkProtector, placeProtector} from '../js/referee/arena.js';
 import {framing, cameraFor, project, legacyCamera, PRESETS, HOME, ZOOM} from '../js/referee/framing.js';
 import {BODY, len, sub} from '../js/animation/motion-math.js';
@@ -385,9 +385,10 @@ test('kicks: no planted foot glides along the floor after contact, and the kicke
 });
 
 /* Punches, on the drawn meshes: at contact the striking hand's skin, posed exactly as the arena draws it, touches the
-   target (its closest vertex within 5 mm of the surface) and is not buried in it (at most 25 mm into the padding). The
-   old fist point 7 cm past the wrist put the drawn fist 72–86 mm inside. */
-test('punches: the drawn fist lands on the protector or head protector, not buried in it', async () => {
+   target (its closest vertex within 5 mm of the surface) and is not buried in it (at most 25 mm into the padding); a
+   frame before and after, it is off the target, so it lands at the stated moment (a fist easing to a stop on the
+   surface touched 33 ms early). The old fist point 7 cm past the wrist put the drawn fist 72–86 mm inside. */
+test('punches: the drawn fist lands on the protector or head protector at the stated moment, not buried in it', async () => {
   const THREE = await import('../vendor/three/three.module.js'), {createAvatarCore} = await import('../js/animation/avatar-core.js');
   const meta = JSON.parse(readFileSync(new URL('../assets/animation/avatar-v2.json', import.meta.url))), bin = readFileSync(new URL('../assets/animation/avatar-v2.bin', import.meta.url));
   const core = createAvatarCore(THREE), av = core.buildAvatar(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength)), poser = core.createPoser(av), names = meta.bones.map(b => b.name);
@@ -396,12 +397,15 @@ test('punches: the drawn fist lands on the protector or head protector, not buri
   for (let i = 0; i < a.position.count; i++) { let w = -1, bi = 0; for (let k = 0; k < 4; k++) { const x = a.skinWeight.getComponent(i, k); if (x > w) { w = x; bi = a.skinIndex.getComponent(i, k); } } const m = HAND.exec(names[bi]); if (m) side.set(i, m[2]); }
   const punches = SCENARIOS.filter(s => /^fist/.test(s.contact?.limb || ''));
   assert.ok(punches.length >= 3, 'every punch scenario is checked');
-  for (const s of punches) {
-    const c = s.contact, other = c.by === 'blue' ? 'red' : 'blue', S = c.limb.endsWith('left') ? 'L' : 'R', b = pose(s, c.by, s.tc), d = pose(s, other, s.tc);
-    poser(b); av.root.updateMatrixWorld(true); let deepest = 9; const v = new THREE.Vector3();
+  const deepestAt = (s, t) => { const c = s.contact, other = c.by === 'blue' ? 'red' : 'blue', S = c.limb.endsWith('left') ? 'L' : 'R', d = pose(s, other, t);
+    poser(pose(s, c.by, t)); av.root.updateMatrixWorld(true); let deepest = 9; const v = new THREE.Vector3();
     for (const [i, sd] of side) { if (sd !== S) continue; v.fromBufferAttribute(a.position, i); skin.applyBoneTransform(i, v); v.applyMatrix4(skin.matrixWorld); deepest = Math.min(deepest, distanceToTarget(d, c.region, [v.x, v.y, v.z])); }
+    return deepest; };
+  for (const s of punches) {
+    const c = s.contact, deepest = deepestAt(s, s.tc);
     assert.ok(deepest <= .005, `${s.id}: the fist reaches the ${c.region} (closest skin ${(deepest * 1000).toFixed(1)} mm from it)`);
     assert.ok(deepest >= -.025, `${s.id}: the fist is not buried (${(-deepest * 1000).toFixed(1)} mm into the ${c.region}, at most 25 mm)`);
+    for (const t of [s.tc - 1 / 30, s.tc + 1 / 30]) assert.ok(deepestAt(s, t) > 0, `${s.id}: the fist is off the ${c.region} at ${t.toFixed(3)} s`);
   }
 });
 
@@ -462,6 +466,26 @@ test('kicks: the stored plans are the planner\'s, and the legs clear the defende
   }
 });
 
+/* Each kick swings the way its technique does, measured on the striking point over the last 50 ms before contact in the
+   kicker's starting frame: a turning (roundhouse) kick's instep comes round from the kicking side and lands moving
+   across toward the kicker's other side, on the side of the target that faces the kicking leg; a spinning hook's heel
+   sweeps on round toward the kicking side; a back kick's heel drives out at the target. The first planned low kick came
+   back outward onto the inside of the thigh (0.89 of its motion toward the kicking side), which this catches. */
+test('kicks: every foot swings onto its target the way its technique does', () => {
+  const kicks = SCENARIOS.filter(s => /^(instep|heel)/.test((s.contact || s.miss)?.limb || ''));
+  assert.ok(kicks.length >= 10, 'every kick scenario is checked');
+  for (const s of kicks) {
+    const c = s.contact || s.miss, [surface, side] = c.limb.split(':'), sx = side === 'left' ? 1 : -1, a0 = pose(s, c.by, 0);
+    const kind = surface === 'instep' ? 'turning' : /back kick/i.test(s.title) ? 'back' : /spinning kick/i.test(s.title) ? 'spinning' : null;
+    assert.ok(kind, `${s.id}: a turning, back or spinning kick`);
+    const v = sub(strikePoint(pose(s, c.by, s.tc), c.limb), strikePoint(pose(s, c.by, s.tc - .05), c.limb)), L = leftOf(a0.yaw), F = forward(a0.yaw);
+    const k = sx * (v[0] * L[0] + v[2] * L[2]) / len(v), f = (v[0] * F[0] + v[2] * F[2]) / len(v);
+    if (kind === 'turning') assert.ok(k <= -.5, `${s.id}: the instep lands moving across from the kicking side (${k.toFixed(2)} of its motion toward that side)`);
+    if (kind === 'spinning') assert.ok(k >= .3, `${s.id}: the heel sweeps on round toward the kicking side (${k.toFixed(2)} of its motion)`);
+    if (kind === 'back') assert.ok(f >= .7, `${s.id}: the heel drives out at the target (${f.toFixed(2)} of its motion forward)`);
+  }
+});
+
 /* Walking: no fighter skates. A foot is planted while its ankle is within 1.5 cm of standing height; over a whole
    exchange it moves at most 10 cm along the floor while planted (fighters step: a moving foot lifts). The published
    boundary and push exchanges slid the feet 0.7–3.4 m. A fall may scrape a foot. */
@@ -473,5 +497,49 @@ test('fighters step instead of gliding: planted feet hardly move along the floor
     for (const side of ['left', 'right']) { let prev = null;
       for (let t = 0; t <= s.duration + 1e-9; t += dt) { const a = pose(s, who, t).legs[side].ankle; if (prev && prev[1] <= planted && a[1] <= planted) slide += Math.hypot(a[0] - prev[0], a[2] - prev[2]); prev = a; } }
     assert.ok(slide <= .10, `${s.id}: ${who}'s planted feet slide ${(slide * 100).toFixed(1)} cm along the floor (at most 10 cm)`);
+  }
+});
+
+/* The two fighters' legs never pass through each other: in every exchange their thighs, shins and feet (fighter.js
+   capsules round the trousers as drawn) stay apart, pressing at most 3 cm as cloth does, as the kick check allows; a
+   kick's striking foot and shin on a thigh at contact excepted (the kick tests check that landing). Checked at 120 Hz.
+   Walking in step, the pusher's lead knee swung 5.8 cm into the pushed fighter's (the drawn trousers crossed in eight
+   frames), and a stepping punch's lead foot hopped again as the fist snapped back, its knee 4.2 cm into the defender's. */
+test('the fighters\' legs never pass through each other', () => {
+  const leg = n => /^(thigh|shin|foot)\./.test(n);
+  for (const s of SCENARIOS) {
+    const c = s.contact, k = /^(instep|heel|ball)/.test(c?.limb || '') ? (c.limb.endsWith('left') ? 'L' : 'R') : null, by = c?.by ?? 'blue', on = by === 'blue' ? 'red' : 'blue';
+    for (let t = 0; t <= s.duration + 1e-9; t += 1 / 120) {
+      const at = k && Math.abs(t - s.tc) < .031, g = bodyGap(pose(s, by, t), pose(s, on, t), (a, b) => !(leg(a) && leg(b)) || (at && (a === 'foot.' + k || a === 'shin.' + k)));
+      assert.ok(g.gap > -.03, `${s.id} at ${t.toFixed(3)} s: the ${by === 'blue' ? 'blue' : 'red'} ${g.a} ${(-g.gap * 100).toFixed(1)} cm into the other fighter's ${g.b}`);
+    }
+  }
+});
+
+/* Every foot a key sets on the floor gets there: the leg reaches it (the drawn ankle within 1 cm of its spot), so no
+   foot hangs in the air or trails behind a body that has moved on. The stepping punch's lunge carried the hips beyond
+   the planted rear foot's reach (it hung 11–14 cm off the floor), and the first stepping walk stretched strides beyond
+   the legs (feet up to 10 cm short of their spots). A fall is its own motion. */
+test('every foot a key puts on the floor reaches it', () => {
+  for (const s of SCENARIOS) for (const who of ['blue', 'red']) for (let t = 0; t <= s.duration + 1e-9; t += 1 / 120) {
+    if (s.fall?.fighter === who && t >= s.fall.by - .5) break;
+    const st = stateAt(s.keys[who], t), p = solveFighter(st);
+    for (const side of ['left', 'right']) { const q = st.feet[side].pos; if (q[1] > BODY.ankleHeight + .03) continue;
+      const a = p.legs[side].ankle, d = Math.hypot(a[0] - q[0], a[1] - q[1], a[2] - q[2]);
+      assert.ok(d <= .01, `${s.id} at ${t.toFixed(3)} s: ${who}'s ${side} foot is ${(d * 100).toFixed(1)} cm from its spot on the floor (the leg can't reach it)`); }
+  }
+});
+
+/* A stepping punch's lead foot lands with the fist and stays down while the fist snaps back; it next lifts to push back
+   out into stance. (The snap key had copied the landing step, so the foot hopped 5.6 cm straight after landing.) */
+test('punches: the stepping foot stays planted as the fist snaps back', () => {
+  const punches = SCENARIOS.filter(s => /^fist/.test(s.contact?.limb || ''));
+  assert.ok(punches.length >= 3, 'every punch scenario is checked');
+  for (const s of punches) {
+    const by = s.contact.by;
+    for (let t = s.tc; t <= s.tc + .05 + 1e-9; t += 1 / 240) for (const side of ['left', 'right']) {
+      const y = pose(s, by, t).legs[side].ankle[1];
+      assert.ok(y <= BODY.ankleHeight + .005, `${s.id} at ${t.toFixed(3)} s: the ${side} foot is ${((y - BODY.ankleHeight) * 100).toFixed(1)} cm off the floor`);
+    }
   }
 });

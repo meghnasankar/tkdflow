@@ -37,10 +37,10 @@ function surfacePoint(pose, region, from, depth = .012) {
    turning kick, the heel for back and spinning kicks) lands `depth` into the target with the leg nearly straight; the
    kicker stands where that leg reaches from, turned as the technique turns, the support foot under the hips, the kicking
    hip lifted and the trunk leaning away for a high kick. Of the places the technique can land (a side of the head
-   protector, never its open face; the front or side of the trunk protector; the front of a thigh), the planner takes the
-   one where the kicker's leg and body stay clearest of the defender's drawn body (fighter.js bodyGap) all through the
-   kick, the rest of the foot out of the target, so the leg passes round the guard instead of through it. The foot's path
-   in and out is bent round the defender (stateAt `via`). */
+   protector, never its open face; the front or side of the trunk protector; the outside of the thigh on the kicking leg's
+   side), the planner takes the one where the kicker's leg and body stay clearest of the defender's drawn body (fighter.js
+   bodyGap) all through the kick, the rest of the foot out of the target, so the leg passes round the guard instead of
+   through it. The foot's path in and out is bent round the defender (stateAt `via`). */
 const RAD = Math.PI / 180, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const wrap = d => ((d % 360) + 540) % 360 - 180;
 const rotZ = (v, deg) => { const c = Math.cos(deg * RAD), s = Math.sin(deg * RAD); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2]]; };
@@ -211,7 +211,7 @@ export const KICK_PLANS = Object.freeze({
   'blue-roundhouse-head': {target: {at: 'head', az: 80, el: 10}, Lh: .87, pelvisY: .98, tangent: -1, into: 15, shape: {cf: .3, cl: .15, cd: .25, pu: .2, kp: -.3, vl: 0, vu: 0, vn: .35, ol: 0, rd: 1, rcd: null, rpu: -.2, ll: 0}},
   'blue-back-trunk': {target: {at: 'trunk', a: .45, y: .23}, Lh: .8, pelvisY: .95, tangent: 1, into: 0, shape: {cf: .15, cl: .15, cd: .38, pu: .2, kp: .3, vl: 0, vu: 0, vn: .2, ol: 0, rd: 0, rcd: null, rpu: null, ll: .15}},
   'blue-spin-head': {target: {at: 'head', az: -50, el: 0}, Lh: .87, pelvisY: .98, tangent: 1, into: 0, shape: {cf: .15, cl: .15, cd: .38, pu: .2, kp: .3, vl: 0, vu: 0, vn: .35, ol: 0, rd: 2, rcd: null, rpu: -.2, ll: 0}},
-  'red-roundhouse-thigh': {target: {at: 'thigh', leg: 'left', az: -80}, Lh: .835, pelvisY: 1, tangent: 1, into: 0, shape: {cf: .15, cl: 0, cd: .25, pu: .2, kp: .3, vl: 0, vu: .15, vn: .35, ol: 0, rd: 0, rcd: null, rpu: null, ll: 0}}
+  'red-roundhouse-thigh': {target: {at: 'thigh', leg: 'left', az: 80}, Lh: .8, pelvisY: 1, tangent: -1, into: 0, shape: {cf: .15, cl: .3, cd: .38, pu: .2, kp: .3, vl: 0, vu: .3, vn: .35, ol: 0, rd: 0, rcd: null, rpu: null, ll: 0}}
 });
 /* Where a kick lands: a spec names the place on the target (the head protector at an azimuth and elevation, the trunk
    protector at an angle and height, or a thigh at an azimuth round it); this is that point `depth` in and its normal. */
@@ -246,12 +246,13 @@ export function planKick({A0, D, side, kind, region, tc, approach = .45, recover
   const T = TECH[kind], dp = solveFighter(D), facing = flat(sub(D.pelvis, A0.pelvis)), baseYaw = yawOf(facing), sx = side === 'left' ? 1 : -1, depth = .008;
   const support = side === 'left' ? 'right' : 'left', across = [-facing[2], 0, facing[0]], args = {A0, D, side, kind, region};
   // Which of the defender's sides the kick lands on: a turning kick lands on the side facing the kicking leg, a spinning
-  // hook on the other side.
+  // hook on the other side. A low turning kick lands on the outside of the defender's leg on that side, the first thing
+  // in its path (the other leg's thigh is behind it).
   const sideSign = Math.sign(dot(scale(leftOf(baseYaw), sx), leftOf(dp.chestYaw ?? dp.yaw))) * (kind === 'spin' ? -1 : 1);
   const targets = [];
   if (region === 'head') for (const az of [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150].slice(0, kind === 'spin' ? 11 : 8)) for (const el of [-10, 0, 10, 20, 30]) targets.push({at: 'head', az: sideSign * az, el});
   else if (region === 'trunk') for (const a of (T.sweep ? [-.2, 0, .2, .4, .6, .8, 1.0, 1.2].map(v => r3(sideSign * v)) : [-.45, -.3, -.15, 0, .15, .3, .45])) for (const y of [.09, .12, .15, .19, .23, .27]) targets.push({at: 'trunk', a, y});
-  else for (const leg of ['left', 'right']) for (const az of [0, 20, 40, 60, 80]) targets.push({at: 'thigh', leg, az: -sideSign * az});
+  else for (const az of [0, 20, 40, 60, 80]) targets.push({at: 'thigh', leg: sideSign > 0 ? 'left' : 'right', az: sideSign * az});
   const score = f => Math.min(f.gap, .05) - .06 * f.off + .05 * f.room;
   const tryOne = plan => {
     let b; try { b = strikeFor(args, plan, depth); } catch { return null; }
@@ -280,7 +281,9 @@ export function planKick({A0, D, side, kind, region, tc, approach = .45, recover
       for (const v of variants) { const sh = {...shape, ...v}, keys = kickKeys(kind, side, A0, f.b, tc, approach, recover, land, sh), g = pathClearance(keys, dp, side, region, depth, tc, t0(keys), t1(keys));
         if (!top || g > top.g + 1e-4) top = {g, sh}; }
       shape = top.sh; };
-    tryShape([.15, .30].flatMap(cf => [0, .15, .30].flatMap(cl => [.12, .25, .38].flatMap(cd => [.2, .7].map(pu => ({cf, cl, cd, pu}))))), K(1), k => k[k.length - 1].t);
+    // A low kick chambers low (the tucked foot at least 38 cm under the hip): the knee has no need to rise, and a high
+    // knee only presses into the kicker's own protector.
+    tryShape([.15, .30].flatMap(cf => [0, .15, .30].flatMap(cl => (region === 'below-waist' ? [.38, .5] : [.12, .25, .38]).flatMap(cd => [.2, .7].map(pu => ({cf, cl, cd, pu}))))), K(1), k => k[k.length - 1].t);
     tryShape([0, .2, .4, .6].flatMap(vl => [0, .15, .3].flatMap(vu => [.2, .35].flatMap(vn => (T.surface === 'instep' ? [.3, 0, -.3] : [.3]).map(kp => ({vl, vu, vn, kp}))))), K(2), K(5));
     tryShape([0, .2, .4].flatMap(ol => (T.spin ? [0, 1, 2, 3] : [0, 1, 2]).flatMap(rd => [null, .25, .5].flatMap(rcd => [null, -.2, .7].map(rpu => ({ol, rd, rcd, rpu}))))), K(3), k => k[k.length - 1].t);
     tryShape([0, .15, .3].map(ll => ({ll})), K(5), k => k[k.length - 1].t);
@@ -339,12 +342,21 @@ function punch({A0, D, side, region, tc, depth = .012}) {
   // Out: the lead foot pushes back into stance over the planted rear foot.
   const r0 = hit.feet[rear].pos, base = add(add(r0, scale(f, .30)), scale(l, ls * .13)), out = stance({x: base[0], z: base[2], yaw, lead});
   out.feet[lead].arc = step(Math.hypot(out.feet[lead].pos[0] - hit.feet[lead].pos[0], out.feet[lead].pos[2] - hit.feet[lead].pos[2]));
-  // The fist snaps back off the target as it lands, then the attacker pushes back out.
-  const snap = structuredClone(hit); snap.handsWorld[side] = add(hit.handsWorld[side], scale(norm(sub(solveFighter(hit).arms[side].shoulder, strike)), .05));
-  return {keys: [{t: 0, state: A0}, {t: tc - .45, state: A0}, {t: tc - .22, state: shuffle}, {t: tc, state: hit}, {t: tc + .05, state: snap}, {t: tc + .45, state: out}], strike, limb: `fist:${side}`};
+  // The fist drives in at speed: the lead foot lands 50 ms before contact with the fist 6 cm short, and the fist goes on
+  // at a steady pace (a punch doesn't slow to a stop at the surface), so it touches at the stated moment, not before.
+  // It snaps back off the target, then the attacker pushes back out. Once landed the lead foot stays planted (a copied
+  // step `arc` would hop it 5–6 cm, its knee swinging into the defender's lead leg).
+  const back = d => add(hit.handsWorld[side], scale(norm(sub(solveFighter(hit).arms[side].shoulder, strike)), d));
+  const reach = structuredClone(hit); reach.handsWorld[side] = back(.06); delete hit.feet[lead].arc;
+  const snap = structuredClone(hit); snap.handsWorld[side] = back(.05);
+  return {keys: [{t: 0, state: A0}, {t: tc - .45, state: A0}, {t: tc - .22, state: shuffle}, {t: tc - .05, state: reach}, {t: tc, state: hit, ease: 'linear'}, {t: tc + .05, state: snap}, {t: tc + .45, state: out}], strike, limb: `fist:${side}`};
 }
 
 const BLUE0 = stance({x: 0, z: -.75, yaw: 0}), RED0 = stance({x: 0, z: .75, yaw: 180});
+/* A puncher starts at punching range, 30 cm nearer than a kicker: from there the shuffle and the step in keep both feet
+   on the floor as the fist lands (from kicking range the lunge carried the hips past the planted rear foot's reach, and
+   that foot hung up to 14 cm off the floor). */
+const BLUE_NEAR = shifted(BLUE0, 0, .3), RED_NEAR = shifted(RED0, 0, -.3);
 /* A head kick scores because the guard on that side is down: Hong has dropped the lead hand to the side (a turning kick
    to the head lands on that side) or the rear hand (a spinning kick lands on the other side), so the kicking leg passes
    over it. */
@@ -369,7 +381,7 @@ const S = [];
   keys: {blue: k.keys, red: rock(RED0, 1.5)}, contact: {by: 'blue', limb: k.limb, region: 'trunk', on: 'red'},
   evidence: {pss: 'Hong’s trunk protector registered a valid hit at 1.50 s.', judges: '—'},
   facts: {attacker: 'blue', technique: 'kick', target: 'trunk', contact: true, pss: true, judges: false, clock: 42},
-  steps: ['Chung (blue) steps in with a right roundhouse kick.', 'The ball of the foot lands on Hong’s red trunk protector at 1.50 s.', 'The trunk PSS registers the impact.', 'Chung recovers to stance.'],
+  steps: ['Chung (blue) steps in with a right roundhouse kick.', 'The instep lands on Hong’s red trunk protector at 1.50 s.', 'The trunk PSS registers the impact.', 'Chung recovers to stance.'],
   options: [{label: 'Blue +1', outcome: {blue: 1, red: 0}}, {label: 'Blue +2', outcome: {blue: 2, red: 0}}, {label: 'Blue +4', outcome: {blue: 4, red: 0}}, {label: 'No points', outcome: {blue: 0, red: 0}}]
 })); }
 { const k = kickRed('roundhouse', 'head', {D: redFor('roundhouse', 'head')}); S.push(scenario({
@@ -380,7 +392,7 @@ const S = [];
   steps: ['Chung (blue) raises a right roundhouse kick high.', 'The foot lands on Hong’s head protector at 1.50 s.', 'The head PSS registers the impact.'],
   options: [{label: 'Blue +2', outcome: {blue: 2, red: 0}}, {label: 'Blue +3', outcome: {blue: 3, red: 0}}, {label: 'Blue +6', outcome: {blue: 6, red: 0}}, {label: 'Red +1', outcome: {blue: 0, red: 1}}]
 })); }
-{ const p = punch({A0: BLUE0, D: RED0, side: 'right', region: 'trunk', tc: 1.3}); S.push(scenario({
+{ const p = punch({A0: BLUE_NEAR, D: RED0, side: 'right', region: 'trunk', tc: 1.3}); S.push(scenario({
   id: 'wt-punch', profile: 'wt-2026', title: 'Straight punch to the trunk', clock: 75, tc: 1.3, duration: 2.6,
   keys: {blue: p.keys, red: rock(RED0, 1.3, .04)}, contact: {by: 'blue', limb: p.limb, region: 'trunk', on: 'red'},
   evidence: {pss: 'Sensing gloves: impact detected on Hong’s trunk protector at 1.30 s.', judges: 'Corner judges: technique validated (2 of 3).'},
@@ -412,7 +424,7 @@ const S = [];
   steps: ['Chung (blue) reaches with a right roundhouse kick.', 'The foot touches Hong’s trunk protector at 1.50 s without force; Hong doesn’t move.', 'The trunk PSS registers no valid hit.'],
   options: [{label: 'Blue +2 (it touched the protector)', outcome: {blue: 2, red: 0}}, {label: 'No points', outcome: {blue: 0, red: 0}}, {label: 'The judges award 2', outcome: {blue: 2, red: 0}}]
 })); }
-{ const p = punch({A0: RED0, D: BLUE0, side: 'right', region: 'head', tc: 1.3}); S.push(scenario({
+{ const p = punch({A0: RED_NEAR, D: BLUE0, side: 'right', region: 'head', tc: 1.3}); S.push(scenario({
   id: 'wt-hand-head', profile: 'wt-2026', title: 'A punch to the head', clock: 36, tc: 1.3, duration: 2.6,
   keys: {red: p.keys, blue: rock(BLUE0, 1.3, .04)}, contact: {by: 'red', limb: p.limb, region: 'head', on: 'blue'},
   evidence: {pss: 'No PSS score (hand techniques to the head are not permitted).', judges: '—'},
@@ -420,7 +432,7 @@ const S = [];
   steps: ['Hong (red) steps in with a right punch.', 'The fist hits Chung’s head protector at 1.30 s.'],
   options: [{label: 'Red +1', outcome: {blue: 0, red: 1}}, {label: 'Blue +1', outcome: {blue: 1, red: 0}}, {label: 'Red +3', outcome: {blue: 0, red: 3}}, {label: 'No decision', outcome: {blue: 0, red: 0}}]
 })); }
-{ const p = punch({A0: RED0, D: BLUE0, side: 'right', region: 'head', tc: 1.3}); S.push(scenario({
+{ const p = punch({A0: RED_NEAR, D: BLUE0, side: 'right', region: 'head', tc: 1.3}); S.push(scenario({
   id: 'wt-hand-head-last10', profile: 'wt-2026', title: 'A punch to the head with 6 seconds left', clock: 6, tc: 1.3, duration: 2.6,
   keys: {red: p.keys, blue: rock(BLUE0, 1.3, .04)}, contact: {by: 'red', limb: p.limb, region: 'head', on: 'blue'},
   evidence: {pss: 'No PSS score (hand techniques to the head are not permitted).', judges: '—'},
@@ -433,22 +445,25 @@ const S = [];
   keys: {red: k.keys, blue: rock(BLUE0, 1.5, .03)}, contact: {by: 'red', limb: k.limb, region: 'below-waist', on: 'blue'},
   evidence: {pss: 'No PSS score (below the trunk protector).', judges: '—'},
   facts: {attacker: 'red', technique: 'below-waist', target: null, contact: true, pss: false, judges: false, clock: 64},
-  steps: ['Hong (red) kicks low with the right foot.', 'The foot strikes the front of Chung’s thigh at 1.50 s; Chung was not lowering into the kick.'],
+  steps: ['Hong (red) kicks low with the right foot.', 'The foot strikes the outside of Chung’s left thigh at 1.50 s; Chung was not lowering into the kick.'],
   options: [{label: 'Blue +1', outcome: {blue: 1, red: 0}}, {label: 'Red +2', outcome: {blue: 0, red: 2}}, {label: 'No decision', outcome: {blue: 0, red: 0}}]
 })); }
-/* A fighter's walk from key time t0 to t1 in n steps, the feet taking turns (`first` steps first): the hips travel the
-   whole way smoothly (accelerating and slowing over the walk, steady between steps), and in each step one foot lifts and
-   moves while the other stays planted, so no foot slides along the floor. `body(p)` gives the state with the hips p of
-   the way (0..1); each foot covers the distance it moves in n / 2 steps. Returns the keys after t0. */
-function walk(body, t0, t1, n, first) {
-  const s0 = body(0), s1 = body(1), keys = [], other = first === 'left' ? 'right' : 'left', taken = {left: 0, right: 0};
+/* A fighter's walk from key time t0 to t1 in n steps, the feet taking turns: the hips travel the whole way smoothly
+   (accelerating and slowing over the walk, steady between steps), and in each step one foot lifts and moves while the
+   other stays planted, so no foot slides along the floor. The trailing foot (the rear one going forward, the lead one
+   going back) steps first, so the stance shortens instead of stretching, and each step lands the foot where the stance
+   puts it for the hips half a step on (the last two steps: the end stance): neither foot strays from under the hips by
+   more than half a step's travel, and both legs always reach the floor. `body(p)` gives the state with the hips p of the
+   way (0..1). Returns the keys after t0. */
+function walk(body, t0, t1, n) {
+  const s0 = body(0), dir = flat(sub(body(1).pelvis, s0.pelvis)), ahead = side => dot(sub(s0.feet[side].pos, s0.pelvis), dir);
+  const first = ahead('left') <= ahead('right') ? 'left' : 'right', other = first === 'left' ? 'right' : 'left';
+  const p = i => minimumJerk(Math.min(1, i / n)), at = {left: 0, right: 0}, keys = [];
   for (let i = 1; i <= n; i++) {
-    const s = body(minimumJerk(i / n)), foot = i % 2 ? first : other; taken[foot]++;
-    for (const side of ['left', 'right']) {
-      const f = Math.min(1, taken[side] / Math.ceil(n / 2)), a = s0.feet[side].pos, b = s1.feet[side].pos;
-      s.feet[side] = {...s.feet[side], pos: [a[0] + (b[0] - a[0]) * f, a[1], a[2] + (b[2] - a[2]) * f]};
-      if (side === foot) s.feet[side].arc = .05;
-    }
+    const s = body(p(i)), foot = i % 2 ? first : other;
+    at[foot] = i >= n - 1 ? 1 : (p(i) + p(i + 1)) / 2;
+    for (const side of ['left', 'right']) s.feet[side] = {...s.feet[side], pos: [...body(at[side]).feet[side].pos]};
+    s.feet[foot].arc = .05;
     keys.push({t: t0 + (t1 - t0) * i / n, state: s, ...(i < n ? {ease: 'linear'} : {})});
   }
   return keys;
@@ -461,9 +476,9 @@ function firstCross(keys, side, from, to) {
 /* Boundary crossings: near one side of the octagon (the line at z = 4.0). Red retreats with nobody pushing. */
 function retreatOut(clock, id, title) {
   const near = 3.25, red0 = stance({x: 0, z: near, yaw: 180}), blue0 = stance({x: 0, z: near - 1.5, yaw: 0});
-  // Red backs away in four steps, the rear foot first; Blue follows in two, the lead foot first.
-  const red = [{t: 0, state: red0}, {t: .6, state: red0}, ...walk(p => shifted(red0, 0, .55 * p), .6, 1.9, 4, 'right'), {t: 3.2, state: shifted(red0, 0, .55)}];
-  const blue = [{t: 0, state: blue0}, {t: .6, state: blue0}, ...walk(p => shifted(blue0, 0, .35 * p), .6, 1.9, 2, 'left'), {t: 3.2, state: shifted(blue0, 0, .35)}];
+  // Red backs away in six short steps; Blue follows in two.
+  const red = [{t: 0, state: red0}, {t: .6, state: red0}, ...walk(p => shifted(red0, 0, .55 * p), .6, 1.9, 6), {t: 3.2, state: shifted(red0, 0, .55)}];
+  const blue = [{t: 0, state: blue0}, {t: .6, state: blue0}, ...walk(p => shifted(blue0, 0, .35 * p), .6, 1.9, 2), {t: 3.2, state: shifted(blue0, 0, .35)}];
   const crossT = firstCross(red, 'right', .6, 3.2);   // the rear foot reaches the line (checked in tests)
   return scenario({
     id, profile: 'wt-2026', title, clock, tc: crossT,
@@ -487,14 +502,16 @@ S.push(retreatOut(8, 'wt-boundary-last10', 'Stepping over the line with 8 second
   const redOpen = {...red0, hands: {left: [.30, .55, .10], right: [-.30, .55, .10]}};
   // Vertical fists (thumbs up, roll ±90°): the knuckles, not the side of a drooping fist, rest on the protector. The hands
   // arrive and leave straight on and off the protector, already rolled, so no finger sweeps through it.
-  const push = (t, back = 0) => { const b = shifted(blue0, 0, .55 + t * .7); const r = solveFighter(shifted(redOpen, 0, t * .7)); b.handsWorld = {left: trunkSurface(r, -.5, .22, -PUSH_SETBACK.left - back), right: trunkSurface(r, .5, .22, -PUSH_SETBACK.right - back)}; b.lean = 8; b.roll = {left: 90, right: -90}; return b; };
-  // Blue steps in (lead foot, then rear) as the hands come up, pushes Red back 0.7 m over four steps each (Red's rear foot
-  // first, stepping back; Blue's lead foot first), lets go and steps back in two. Both fighters' hips move together, so
-  // the hands stay on the protector.
-  const approach = walk(p => { const b = shifted(blue0, 0, .55 * p); return p < 1 ? b : push(0, .10); }, .5, .8, 2, 'left');
-  const driven = walk(p => push(p), .9, 1.9, 4, 'left'), backOff = walk(p => shifted(blue0, 0, 1.25 - .45 * p), 2.2, 3.2, 2, 'right');
+  // This close the two lead legs are side by side, the knees 10 cm apart, and a knee bending to step swings into the
+  // other fighter's: Blue's lead foot steps 12 cm wider for the push (out to its own side) and back in after it.
+  const wide = s => { s.feet.left = {...s.feet.left, pos: add(s.feet.left.pos, scale(leftOf(s.yaw), .12))}; return s; };
+  const push = (t, back = 0) => { const b = wide(shifted(blue0, 0, .55 + t * .7)); const r = solveFighter(shifted(redOpen, 0, t * .7)); b.handsWorld = {left: trunkSurface(r, -.5, .22, -PUSH_SETBACK.left - back), right: trunkSurface(r, .5, .22, -PUSH_SETBACK.right - back)}; b.lean = 8; b.roll = {left: 90, right: -90}; return b; };
+  // Blue steps in as the hands come up, pushes Red back 0.7 m in six short steps each, lets go and steps back in two.
+  // Both fighters' hips move together (the same steps at the same moments), so the hands stay on the protector.
+  const approach = walk(p => { const b = shifted(blue0, 0, .55 * p); return p < 1 ? b : push(0, .10); }, .5, .8, 2);
+  const driven = walk(p => push(p), .9, 1.9, 6), backOff = walk(p => p > 0 ? shifted(blue0, 0, 1.25 - .45 * p) : wide(shifted(blue0, 0, 1.25)), 2.2, 3.2, 2);
   const blue = [{t: 0, state: blue0}, {t: .5, state: blue0}, ...approach, {t: .9, state: push(0)}, ...driven, {t: 2.2, state: push(1, .10)}, ...backOff];
-  const red = [{t: 0, state: red0}, {t: .6, state: red0}, {t: .9, state: redOpen}, ...walk(p => shifted(redOpen, 0, .7 * p), .9, 1.9, 4, 'right'), {t: 3.2, state: shifted(red0, 0, .7)}];
+  const red = [{t: 0, state: red0}, {t: .6, state: red0}, {t: .9, state: redOpen}, ...walk(p => shifted(redOpen, 0, .7 * p), .9, 1.9, 6), {t: 3.2, state: shifted(red0, 0, .7)}];
   S.push(scenario({
     id: 'wt-pushed-out', profile: 'wt-2026', title: 'Pushed over the line', clock: 25, tc: firstCross(red, 'right', .9, 3.2),
     keys: {blue, red},
