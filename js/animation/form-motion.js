@@ -63,10 +63,18 @@ function transportedBend(direction,neutral){
 }
 const smoothMin=(a,b,k=.018)=>Math.min(a,b)-k*Math.log1p(Math.exp(-Math.abs(a-b)/k));
 /* A hand keeps its arc round the shoulder, unless that arc would take it through the body: then it travels round the
-   front of the torso instead (both are the same at the ends, so the switch is per move, never within one). */
+   front of the torso instead (both are the same at the ends, so the switch is per move, never within one). The route
+   depends only on the two places, so it is worked out once per move, not on every frame: 0 the shoulder's arc, 1 round
+   the torso, 2 round the torso up to the top of the jacket. */
+const ROUTES=new Map();
+function handRoute(a,b,side){
+ const key=`${side}${a[0]},${a[1]},${a[2]};${b[0]},${b[1]},${b[2]}`;let route=ROUTES.get(key);
+ if(route===undefined){route=!pathCutsTorso(v=>shoulderArc(a,b,v,side))?0:aroundTorso(a,b,.5)?1:aroundTorso(a,b,.5,true)?2:0;if(ROUTES.size>=4096)ROUTES.clear();ROUTES.set(key,route);}
+ return route;
+}
 function sphericalHand(a,b,u,side){
- if(pathCutsTorso(v=>shoulderArc(a,b,v,side)))return aroundTorso(a,b,u)??aroundTorso(a,b,u,true)??shoulderArc(a,b,u,side);
- return shoulderArc(a,b,u,side);
+ const route=handRoute(a,b,side);
+ return route===1?aroundTorso(a,b,u):route===2?aroundTorso(a,b,u,true):shoulderArc(a,b,u,side);
 }
 function shoulderArc(a,b,u,side){
  const shoulder=[sign(side)*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0],va=sub(a,shoulder),vb=sub(b,shoulder),la=Math.hypot(...va),lb=Math.hypot(...vb),na=norm(va),nb=norm(vb),angle=Math.acos(clamp(dot(na,nb),-1,1));
@@ -488,6 +496,8 @@ export function createFormMotion(form){
  POSES.push({name:'Return to ready',korean:'',desc:'Return to the ready position. This closing transition is illustrative.',official:null,dir:'↑',kihap:false});
  const CHAPTERS=plans.map(({index,start,at,duration=0})=>({index,start,at,duration})),DURATION=at+.8;
  function indexAtTime(t){for(let i=1;i<plans.length;i++){if(t<plans[i].start)return i-1;if(t<=plans[i].at)return i;}return plans.length-1;}
+ // A movement's chamber (where the hands draw back to on the way) is fixed for the movement: built once, not every frame.
+ const chambers=new WeakMap(),chamberOf=p=>{let c=chambers.get(p);if(!c)chambers.set(p,c=chamber(p.actions,p.after.yaw));return c;};
  function stateAtTime(raw,durationScale=1,legacy=false){
   const t=clamp(raw,0,DURATION),index=indexAtTime(t),p=plans[index];if(index===0)return p.after;
   const u=clamp((t-p.start)/p.duration,0,1),deliberate=isDeliberate(p),impact=deliberate?1:IMPACT,drive=driveStart(p.duration,durationScale,!!p.kick,impact),q=phase(u,0,impact),a=p.before,b=p.after;
@@ -584,7 +594,7 @@ export function createFormMotion(form){
   if(p.footStages){const mid=scale(add(state.feet.left.pos,state.feet.right.pos),.5),startOffset=sub(a.pelvis,scale(add(a.feet.left.pos,a.feet.right.pos),.5)),endOffset=sub(b.pelvis,scale(add(b.feet.left.pos,b.feet.right.pos),.5));for(const c of [0,2])state.pelvis[c]=mid[c]+mix(startOffset[c],endOffset[c],q);}
   if(p.returning){state.pelvis[0]=mix(a.pelvis[0],(state.feet.left.pos[0]+state.feet.right.pos[0])/2,q);state.pelvis[2]=mix(a.pelvis[2],(state.feet.left.pos[2]+state.feet.right.pos[2])/2,q);}
   if(p.kick?.type.startsWith('jump-')||p.kick?.airborne||p.entry?.footAction==='jump-back'||p.entry?.travel==='hop'&&!p.kick){const lift=.15*arc(q);state.pelvis[1]+=lift;for(const s of sides)state.feet[s].pos[1]+=lift;}
-  const mid=chamber(p.actions,b.yaw),prepare=deliberate?.4:drive,arms=p.kick?.keepHands?{hands:structuredClone(a.hands),open:{...a.open},roll:{...a.roll},shape:{...a.shape},elbow:{...(a.elbow||{})}}:p.returning?mixArms(a,b,q):u<prepare?mixArms(a,mid,phase(u,0,prepare)):mixArms(mid,b,phase(u,prepare,impact));
+  const mid=chamberOf(p),prepare=deliberate?.4:drive,arms=p.kick?.keepHands?{hands:structuredClone(a.hands),open:{...a.open},roll:{...a.roll},shape:{...a.shape},elbow:{...(a.elbow||{})}}:p.returning?mixArms(a,b,q):u<prepare?mixArms(a,mid,phase(u,0,prepare)):mixArms(mid,b,phase(u,prepare,impact));
   // The elbow aim blends once over the whole movement (start to target, not via the chamber), so the elbow turns once.
   if(!p.kick?.keepHands&&!p.returning)arms.elbow=Object.fromEntries(sides.map(v=>[v,mixAim(a.elbow?.[v]??{d:defaultAim(a.hands[v],sign(v)),w:1},b.elbow?.[v]??{d:defaultAim(b.hands[v],sign(v)),w:1},phase(u,0,impact))]));
   Object.assign(state,arms);return state;
@@ -609,7 +619,7 @@ export function createFormMotion(form){
   const chambers=plans.map((p,i)=>{
    if(i===0||p.kick?.keepHands||p.returning)return null;
    const deliberate=isDeliberate(p),impact=deliberate?1:IMPACT,prepare=deliberate?.4:driveStart(p.duration,scales[i]||1,!!p.kick,impact),t=p.start+prepare*p.duration;
-   return t>p.start&&t<p.at?{t,hands:chamber(p.actions,p.after.yaw).hands}:null;
+   return t>p.start&&t<p.at?{t,hands:chamberOf(p).hands}:null;
   });
   const unwrap=(v,from)=>{while(v-from>Math.PI)v-=2*Math.PI;while(from-v>Math.PI)v+=2*Math.PI;return v;};
   for(const side of sides){
