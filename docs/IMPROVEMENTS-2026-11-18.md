@@ -3281,3 +3281,20 @@ The worst single frame now has 4 skin vertices more than 1 cm inside (Taebaek).
 - **Owner and instructor review:** the owner has not reviewed this batch yet, and the technique shapes still need instructor review.
 - **Coverage:** not every in-between frame of every lesson has been looked at.
 - **Out of scope:** sleeve and cloth clipping is unchanged (see Batch 54).
+
+## 8 December — in a kick, the free hands guard clear of the rising thigh
+
+A screen of every narrated lesson (10 samples a second, capsules round the drawn dobok: 10 cm round the thigh, 6–9.5 cm round the sleeves) found the kicking thigh rising through the performer's own forearms or fists in 20 of the 23 lessons: 15–125 frames a lesson more than 4 cm in, up to 17 cm. In a kick the free hands were held in front of the chest (16 cm out from the center line, 35 cm up, 23 cm forward), where the chambered knee rises.
+
+### Changes
+- **`js/animation/form-motion.js`:** in a kick or knee strike the free hands guard higher and wider (21 cm out, 42 cm up, 15 cm forward). The bending-ready stance keeps its own guard.
+- **`js/animation/taegeuk-1-motion.js`:** the same for its two front kicks (20 cm out, 40 cm up, 21 cm forward, the closest that keeps the forearms clear of the jacket).
+- A lower knee chamber was tried and dropped: the knee's carried turn moved the knees of later standing poses by up to 7 cm.
+
+### Result
+- Fourteen lessons have no frame with the thigh more than 4 cm into a forearm or fist; most others have 1–9. The rest are deliberate or remain: Taegeuk 7's crescent kick strikes its own palm, Keumgang's spin keeps the fist by the raised knee, Taegeuk 1 has 15 frames as the second kick lands into the low block, Won-Hyo 28 and Taegeuk 6 14.
+- Standing held poses are unchanged (0.000 mm in every lesson); only the hands held at a kick move.
+- Records updated deliberately: the motion and held-pose digests (19 lessons), the six thumbnails that show a kick (Taegeuk 4 and 6, Koryo, Pyongwon, Songahm 1 and 2, re-rendered per `docs/form-thumbnails.md`) and the social card, which embeds Taegeuk 4's.
+
+### Not verified
+- No owner or instructor review of the kick guard yet.

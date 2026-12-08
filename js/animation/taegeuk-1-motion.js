@@ -25,7 +25,7 @@ function armTargets(kind,side){
  const hands={left:[...neutral.left],right:[...neutral.right]},poles={left:[...basePoles.left],right:[...basePoles.right]};
  if(kind==='ready')return clearHands({hands,poles});
  if(kind==='kick'){
-  for(const s of ['left','right']){hands[s]=[sign(s)*.16,.35,.23];poles[s]=[sign(s)*.44,.20,.14];}
+  for(const s of ['left','right']){hands[s]=[sign(s)*.20,.40,.21];poles[s]=[sign(s)*.44,.20,.14];}
   return clearHands({hands,poles});
  }
  const other=side==='left'?'right':'left',sx=sign(side);hands[other]=[sign(other)*CHAMBER[0],CHAMBER[1],CHAMBER[2]];
