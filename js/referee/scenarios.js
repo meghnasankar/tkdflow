@@ -524,17 +524,31 @@ S.push(retreatOut(8, 'wt-boundary-last10', 'Stepping over the line with 8 second
     options: [{label: 'Blue +1 (red crossed the line)', outcome: {blue: 1, red: 0}}, {label: 'Red +1', outcome: {blue: 0, red: 1}}, {label: 'No decision', outcome: {blue: 0, red: 0}}]
   }));
 }
-{ // A scoring back kick, then the kicker loses balance and falls: down onto the seat behind the standing foot, which
-  // stays where it kicked from (it pivots as the body turns and drops; it doesn't scrape along the floor, as it did by
-  // 20 cm when the fallen pose was placed from the landing stance), the kicking leg coming down beside it.
-  const k = kickRed('back', 'trunk'); const last = k.keys[k.keys.length - 1].state, plant = k.keys[5].state.feet.left.pos;
-  const fallen = structuredClone(last); fallen.lean = 25; fallen.pelvis = [plant[0] - .18, .42, plant[2] - .32];
-  fallen.feet.left = {pos: [plant[0], BODY.ankleHeight, plant[2]], yaw: 0, pitch: 0, pole: [0, 1, .3]};
-  // The kicking foot comes down onto the floor (`arc`: it lands steeply), not along it; held there, it stays put.
-  fallen.feet.right = {pos: add(fallen.pelvis, [-.15, -.35, .1]).map((v, i) => i === 1 ? .07 : v), yaw: 0, pitch: 0, pole: [0, 1, .3], arc: .05};
-  fallen.handsWorld = {left: [fallen.pelvis[0] + .3, .02 + .03, fallen.pelvis[2] - .05], right: [fallen.pelvis[0] - .3, .05, fallen.pelvis[2] + .05]};
-  const lying = structuredClone(fallen); delete lying.feet.right.arc;
-  const keys = [...k.keys.slice(0, 6), {t: 2.15, state: fallen}, {t: 3.4, state: lying}];
+{ // A scoring back kick, then the kicker loses balance and falls: back onto the seat, on the floor, behind the standing
+  // foot. That foot stays where it kicked from (it doesn't scrape along the floor, as it did by 20 cm when the fallen
+  // pose was placed from the landing stance) and pivots with the body as the spin ends square to the opponent. The
+  // kicking leg comes down in front, nearly straight; the fighter sits back on fists braced on the floor behind the
+  // hips. The fallen pose is set out in its own body frame: the seat 65 cm behind the standing foot, the kicking foot
+  // 85 cm in front of the seat (a straighter leg keeps that thigh low as it swings round from the kick to the front,
+  // under the protector's edge), and the torso leaning back only 10°: the drawn protector turns about the pelvis and
+  // the avatar's chest about the spine above it, so a deeper lean pushes the jacket out through the front of the vest.
+  // (The fallen pose was a deep squat 42 cm up: nothing but the feet touched the floor, and the hands, reaching for a
+  // floor they couldn't reach, hung inside the thighs.)
+  const k = kickRed('back', 'trunk'); const last = k.keys[k.keys.length - 1].state, plant = k.keys[5].state.feet.left.pos, Y = last.yaw;
+  const at = (o, l, f, y) => { const p = add(add(o, scale(leftOf(Y), l)), scale(forward(Y), f)); p[1] = y; return p; }, knee = add([0, 1, 0], scale(forward(Y), .3));
+  // Each field set in one of the two keys is set in the other, so it blends instead of snapping: the head turns back
+  // from watching the kick, and the standing knee's aim goes from along its foot (the kick's key leaves it to the foot,
+  // so it is written out there as the same) to up and out, knees apart, as the foot pivots 105° with the body. A pole
+  // in the fallen key alone made that knee jump 35 cm as the fall began.
+  const k5 = structuredClone(k.keys[5]); k5.state.feet.left.pole = forward(k5.state.feet.left.yaw);
+  const fallen = {...structuredClone(last), pelvis: at(plant, -.18, -.65, .185), chestYaw: Y, lean: -10, tilt: 0, chestTilt: 0, headYaw: 0, open: {left: 0, right: 0}};
+  fallen.feet = {left: {pos: [...plant], yaw: Y + 35, pitch: 0, pole: add(knee, scale(leftOf(Y), .5))}, right: {pos: at(fallen.pelvis, -.17, .85, BODY.ankleHeight), yaw: Y - 15, pitch: 0, pole: knee}};
+  fallen.handsWorld = {left: at(fallen.pelvis, .28, -.25, .1), right: at(fallen.pelvis, -.28, -.25, .1)};
+  // The kicking foot travels with the body and comes down onto its spot, not along the floor: its path is bent through
+  // a point 8 cm above the spot. (An `arc` step would set it down early, while the seat is still high, folding that
+  // knee up into the protector.) Held there, it stays put.
+  const down = {right: at(fallen.pelvis, -.17, .85, BODY.ankleHeight + .08)};
+  const keys = [...k.keys.slice(0, 5), k5, {t: 2.15, state: fallen, via: down}, {t: 3.4, state: structuredClone(fallen)}];
   S.push(scenario({
     id: 'wt-turning-then-fall', profile: 'wt-2026', title: 'A scoring back kick, then a fall', clock: 19, tc: 1.5, duration: 3.4,
     keys: {blue: keys, red: rock(RED0, 1.5, .08)}, contact: {by: 'blue', limb: k.limb, region: 'trunk', on: 'red'}, fall: {fighter: 'blue', by: 2.15},
