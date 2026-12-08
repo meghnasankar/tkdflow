@@ -3210,3 +3210,74 @@ The extreme Keumgang 88.5 shoulder still tears without the Batch 48 motion work.
   - Only cloth weights and 882 face x-positions change (at most 2.86 mm).
   - No motion source changes.
 - **Frozen** for root to commit and publish.
+
+## 7 December — hands clear of the body in all 23 lessons, and corrected technique shapes
+
+The owner reported that the Jitae lesson looked wrong and that "hands are going through the body". Measured on the drawn meshes (the shipped avatar posed exactly as each narrated lesson plays, 10 samples a second; a hand or forearm skin vertex more than 1 cm inside that frame's posed jacket counts, and a frame with 30 or more counts), the published motion put a hand or forearm inside the performer's own body in every lesson.
+
+### What was wrong
+- **The chambered (reaction) fist rested inside the hip:** 15 cm from the center line, where the hip is 20 cm wide. In Taegeuk 1 the reaction fist was about 11 cm deep in every pose.
+- **No technique set its elbow:** every elbow came from one outward bend, so a fist at the hip pointed into it, and forearm blocks lay flat across the chest.
+- **Hands crossing the body arced round the shoulder,** straight through the belly (Won-Hyo's "fist before the right shoulder" to the hip was 10 cm deep).
+- **Technique shapes:** high blocks went straight up with the fist about 11 cm above the head; low blocks ended at the belt instead of over the front thigh; outside and forearm blocks were flat; the bull block went through the head.
+
+### Changes
+- **`js/animation/form-motion.js`** (22 lessons):
+  - Corrected wrist targets for the high-block, low-block, outside, inside and forearm-block families. The knifehand side block is turned once by its heading.
+  - Each technique sets an elbow aim, and every other hand place has a default. The elbow's swivel eases to it over each movement and stays still through holds. A punch's hip chamber is also a key, so the elbow is behind the body when the fist reaches the hip.
+  - Every place a hand rests is moved clear of the jacket once, when the pose is built. A hand keeps its arc round the shoulder unless that arc would pass through the body; only then does it travel round the front of the torso.
+- **`js/animation/torso.js`** (new, shared): the jacket measured on the avatar (half-width, front and back by height), and the clearance and routing that use it.
+- **`js/animation/taegeuk-1-motion.js`:**
+  - The reaction and chamber fists rest on the side of the hip, and every rest place is cleared.
+  - A straight move goes round the front of the torso only if it would cut through it.
+  - The elbow eases from the original side pole to behind the body for hip rest places, over each move. Taegeuk 1's own technique shapes are not changed in this batch.
+- **Published records, updated deliberately:**
+  - Motion and held-pose digests, with the tests' own hashing. Chapters and durations are unchanged in all 23 lessons.
+  - The 23 library thumbnails, re-rendered by `docs/form-thumbnails.md`.
+  - The social card, re-exported by `docs/social-preview.md`. Only the character region of the PNG changed.
+
+### Results (frames with a hand or forearm through the body)
+| Lesson | Frames | Published | Now |
+|---|---|---|---|
+| taegeuk-1 | 1,047 | 761 (112 held) | 0 |
+| taegeuk-2 | 1,540 | 889 (98 held) | 0 |
+| taegeuk-3 | 1,921 | 1,214 (154 held) | 0 |
+| taegeuk-4 | 1,746 | 597 (87 held) | 0 |
+| taegeuk-5 | 1,912 | 773 (120 held) | 0 |
+| taegeuk-6 | 1,793 | 759 (112 held) | 0 |
+| taegeuk-7 | 2,007 | 505 (77 held) | 0 |
+| taegeuk-8 | 2,233 | 1,140 (131 held) | 0 |
+| koryo | 2,851 | 1,134 (165 held) | 0 |
+| keumgang | 2,072 | 257 (33 held) | 0 |
+| taebaek | 2,553 | 1,388 (149 held) | 0 |
+| pyongwon | 1,875 | 597 (66 held) | 0 |
+| sipjin | 2,894 | 839 (106 held) | 0 |
+| jitae | 2,381 | 1,094 (224 held) | 0 |
+| chon-ji | 1,188 | 903 (103 held) | 0 |
+| dan-gun | 1,393 | 873 (96 held) | 0 |
+| do-san | 1,464 | 796 (100 held) | 0 |
+| won-hyo | 1,637 | 633 (72 held) | 0 |
+| yul-gok | 2,101 | 1,052 (142 held) | 0 |
+| joong-gun | 1,979 | 840 (116 held) | 0 |
+| songahm-1 | 1,107 | 603 (80 held) | 0 |
+| songahm-2 | 1,353 | 451 (65 held) | 0 |
+| songahm-3 | 1,530 | 700 (103 held) | 0 |
+| **All 23** | | **18,798 (2,511 held)** | **0** |
+
+The worst single frame now has 4 skin vertices more than 1 cm inside (Taebaek).
+
+### Checks
+- **New tests** (`tests/hands-clear-of-body.test.mjs`, 3):
+  - Every narrated lesson at 5 samples a second, plus every held pose, on the drawn meshes: no frame has more than 10 hand or forearm vertices inside the jacket. This test fails on the published motion (Taegeuk 1 at 7.92 s: 3,011 vertices).
+  - The torso table follows the jacket over all 748 held poses: never more than 1 cm narrower or 3 cm wider than the median cross-section.
+  - Negative control: a fist at the old reaction place is caught (more than 500 vertices); the same arm chambered on the side of the hip is clear.
+- **Existing gates unchanged and passing:** smoothness, flips, narration continuity, the Armwork close-up, foot contact and the Taegeuk 1 smoothness limits (2 m/s, 12 m/s² at 240 Hz).
+- **Visual:**
+  - Before and after renders of every remaining defect moment (10 lessons) and all 20 Taegeuk 1 poses.
+  - Filmstrips of punches, the high block and Won-Hyo's cross-body move.
+  - All 23 thumbnails against the published ones (full body visible, framing kept).
+
+### Not verified
+- **Owner and instructor review:** the owner has not reviewed this batch yet, and the technique shapes still need instructor review.
+- **Coverage:** not every in-between frame of every lesson has been looked at.
+- **Out of scope:** sleeve and cloth clipping is unchanged (see Batch 54).

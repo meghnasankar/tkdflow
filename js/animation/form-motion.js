@@ -2,6 +2,7 @@
    Geometry and timing are illustrative; source counts remain separate from poses. */
 import {BODY,clamp,add,sub,scale,norm,rotY,rotX,solveTwoBone,softArmTarget,minimumJerk} from './motion-math.js';
 import {IMPACT,isDeliberate,driveStart} from './technique-timing.js';
+import {CHAMBER,handClear,aroundTorso,pathCutsTorso} from './torso.js';
 const GROUNDED=.075;   // an ankle this low has its foot on the floor (ankle height is 0.07)
 const sides=['left','right'],sign=s=>s==='left'?1:-1,other=s=>s==='left'?'right':'left';
 const mix=(a,b,u)=>a+(b-a)*u,mix3=(a,b,u)=>a.map((v,i)=>mix(v,b[i],u));
@@ -61,7 +62,13 @@ function transportedBend(direction,neutral){
  return norm(add(add(neutral,kv),scale(cross(k,kv),1/Math.max(.001,1+c))));
 }
 const smoothMin=(a,b,k=.018)=>Math.min(a,b)-k*Math.log1p(Math.exp(-Math.abs(a-b)/k));
+/* A hand keeps its arc round the shoulder, unless that arc would take it through the body: then it travels round the
+   front of the torso instead (both are the same at the ends, so the switch is per move, never within one). */
 function sphericalHand(a,b,u,side){
+ if(pathCutsTorso(v=>shoulderArc(a,b,v,side)))return aroundTorso(a,b,u)??aroundTorso(a,b,u,true)??shoulderArc(a,b,u,side);
+ return shoulderArc(a,b,u,side);
+}
+function shoulderArc(a,b,u,side){
  const shoulder=[sign(side)*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0],va=sub(a,shoulder),vb=sub(b,shoulder),la=Math.hypot(...va),lb=Math.hypot(...vb),na=norm(va),nb=norm(vb),angle=Math.acos(clamp(dot(na,nb),-1,1));
  let direction;
  if(angle<.001)direction=norm(mix3(na,nb,u));
@@ -70,13 +77,13 @@ function sphericalHand(a,b,u,side){
  return add(shoulder,scale(direction,mix(la,lb,u)));
 }
 const targets={
- 'low-block':s=>[s*.12,.04,.37],
+ 'low-block':s=>[s*.18,.0,.34],
  'middle-punch':s=>[s*.15,.30,.52],
  'high-punch':s=>[s*.13,.53,.48],
- 'high-block':s=>[s*.14,.82,.16],
- 'inside-block':s=>[-s*.015,.37,.33],
- 'outside-block':s=>[s*.28,.42,.31],
- 'inner-forearm-outward-block':s=>[s*.28,.42,.31],
+ 'high-block':s=>[s*.04,.80,.27],
+ 'inside-block':s=>[s*.02,.42,.30],
+ 'outside-block':s=>[s*.27,.38,.28],
+ 'inner-forearm-outward-block':s=>[s*.27,.38,.28],
  'knifehand-block':s=>[s*.18,.37,.38],
  'knifehand-strike':s=>[-s*.03,.51,.42],
  'knifehand-inward-strike':s=>[-s*.03,.51,.42],
@@ -104,16 +111,16 @@ const targets={
  'forearm-guarding-block':s=>[s*.20,.40,.32],
  'upward-elbow':s=>[s*.07,.47,.10],
  'wrist-release':s=>[s*.13,.53,.30],
- 'knifehand-low-block':s=>[s*.12,.04,.37],
- 'knifehand-high-block':s=>[s*.14,.82,.16],
+ 'knifehand-low-block':s=>[s*.18,.0,.34],
+ 'knifehand-high-block':s=>[s*.04,.80,.27],
  'outside-high-block':s=>[s*.24,.59,.27],
  'palm-strike':s=>[s*.12,.51,.42],
- 'inside-knifehand-block':s=>[-s*.015,.37,.33],
+ 'inside-knifehand-block':s=>[s*.02,.42,.30],
  'side-punch':s=>[s*.15,.30,.52],
  'pulling-uppercut':s=>[s*.12,.38,.32],
  'arc-hand-strike':s=>[s*.12,.49,.43],
  'knee-break':s=>[s*.10,.02,.37],
- 'knifehand-side-block':s=>[s*.32,.35,.11],
+ 'knifehand-side-block':s=>[s*.46,.38,.12],
  'target-punch':s=>[s*.14,.33,.48],
  'grasp-chamber':s=>[s*.13,.17,.17],
  'low-upturned-spearhand':s=>[s*.13,.02,.36],
@@ -128,7 +135,7 @@ const targets={
 const openTypes=new Set(['knifehand-block','double-knifehand-block','twin-knifehand-block','knifehand-strike','knifehand-inward-strike','knifehand-outward-strike','knifehand-low-block','knifehand-high-block','inside-knifehand-block','spearhand','palm-block','palm-strike','upward-palm-block','hooking-block','reverse-knifehand-block','pressing-block','throat-strike','ridgehand-strike','low-spearhand','downward-palm-block','pushing-block','swallow-strike','knifehand-side-block','arc-hand-strike','knee-break','low-upturned-spearhand','grasp-chamber','knifehand-low-opening-block']);
 const compoundTypes=new Set(['double-knifehand-block','twin-knifehand-block','double-knifehand-low-block','twin-forearm-block','scissor-block','cross-low-block','knifehand-cross-low-block','double-uppercut','mountain-block','diamond-block','diamond-middle-block','opening-block','low-opening-block','knifehand-low-opening-block','assisted-block','twin-vertical-punch','x-rising-block','u-shape-block','double-punch','double-low-block','twin-low-block','wedging-block','large-hinge','swallow-strike','covered-ready','tongmilgi','assisted-high-side-block','double-side-elbow','bull-block','palm-assisted-outside-block','opening-mountain-block','rock-pushing','ridgehand-opening-block','fork-punch','assisted-backfist','ridgehand-guard','diamond-front-punch','assisted-inside-block']);
 export const SUPPORTED_TECHNIQUES=Object.freeze([...Object.keys(targets),...compoundTypes,'front-kick','side-kick','turning-side-kick','roundhouse-kick','crescent-kick','knee-strike','jump-front-kick','jump-side-kick','double-front-kick','bending-ready','ready']);
-function neutral(){return {hands:{left:[.085,.08,.21],right:[-.085,.08,.21]},open:{left:0,right:0},roll:{left:0,right:0},shape:{left:null,right:null}};}
+function neutral(){return {hands:{left:[.085,.08,.21],right:[-.085,.08,.21]},open:{left:0,right:0},roll:{left:0,right:0},shape:{left:null,right:null},elbow:{left:null,right:null}};}
 /* Which open hand a technique uses, for the character's fingers: knife-hand (sonnal) by default; spear-hand,
    palm and ridge-hand where the technique says so. The other hand of an assisted, target, elbow, spear or
    covered technique is a supporting palm; the second hand of a double, twin or guarding knife-hand block is a
@@ -143,6 +150,48 @@ function handShapeFor(type,primary){
  if(type.includes('ridgehand'))return 'ridge';
  return 'knife';
 }
+/* Where a technique's elbow belongs (chest coordinates, from the shoulder; x mirrored for the right arm). Blocks are
+   defined as much by the elbow as by the hand: an outside or wedging forearm block stands up on an elbow that points
+   down and forward, a high block's elbow is out to the side and forward with the forearm across above the forehead, a low
+   block's arm is nearly straight. By each held moment the elbow has swiveled about the shoulder-to-wrist line to its
+   aim (swivelToAims, below); a hand with no technique aim uses defaultAim. */
+const AIM={down:s=>[s*.35,-.75,.55],inside:s=>[s*.25,-.75,.6],high:s=>[s*.6,.3,.75],low:s=>[s*.7,-.1,-.3],shoulder:s=>[s*.95,-.15,.2]};
+const ELBOW_AIMS={
+ 'outside-block':'down','inner-forearm-outward-block':'down','outside-high-block':'down','hooking-block':'down','reverse-knifehand-block':'down','forearm-guarding-block':'down','knifehand-block':'down','circular-block':'down','wrist-release':'down',
+ 'inside-block':'inside','inside-knifehand-block':'inside',
+ 'high-block':'high','knifehand-high-block':'high','lifting-block':'high',
+ 'low-block':'low','knifehand-low-block':'low','low-side-block':'low','knee-break':'low',
+ 'knifehand-side-block':'down'
+};
+// Two-handed techniques: the aim of each hand (primary = the action's side, other = the other hand; both = both hands).
+const PAIR_AIMS={
+ 'twin-forearm-block':{both:'down'},'wedging-block':{both:'down'},'opening-block':{both:'down'},'ridgehand-opening-block':{both:'down'},
+ 'double-knifehand-block':{primary:'down'},'twin-knifehand-block':{primary:'down'},'assisted-block':{primary:'down'},'palm-assisted-outside-block':{primary:'down'},'assisted-high-side-block':{primary:'down'},'assisted-inside-block':{primary:'inside'},
+ 'u-shape-block':{primary:'down'},'scissor-block':{primary:'down',other:'low'},
+ 'x-rising-block':{both:'high'},'bull-block':{both:'high'},'swallow-strike':{other:'high'},
+ 'diamond-block':{primary:'high',other:'low'},'diamond-middle-block':{primary:'down',other:'high'},
+ 'double-knifehand-low-block':{primary:'low'},'low-opening-block':{both:'low'},'knifehand-low-opening-block':{both:'low'},'double-low-block':{both:'low'},'twin-low-block':{both:'low'},
+ 'mountain-block':{both:'shoulder'},'opening-mountain-block':{both:'shoulder'},'diamond-front-punch':{}
+};
+/* The elbow every other hand placement implies: a fist chambered at the hip draws its elbow back, a reaching arm keeps it
+   down, a hand in front of the body holds it down and a little out. Every hand has an aim, so the elbow always blends
+   from one natural place to the next instead of falling back on whatever the transported bend happened to be. */
+function defaultAim(hand,s){
+ if(hand[1]<.16&&hand[2]<.15)return [s*.25,-.55,-.8];
+ if(hand[2]>.4)return [s*.45,-.88,.15];
+ return [s*.45,-.85,.25];
+}
+function setElbowAims(state,action,side){
+ const {type}=action,o=other(side),aim=(hand,kind)=>{state.elbow[hand]=kind?{d:AIM[kind](sign(hand)),w:1}:null;};
+ if(ELBOW_AIMS[type])aim(side,ELBOW_AIMS[type]);
+ const pair=PAIR_AIMS[type];if(!pair)return;
+ if(pair.both){aim('left',pair.both);aim('right',pair.both);}
+ if(pair.primary)aim(side,pair.primary);
+ if(pair.other)aim(o,pair.other);
+ if(type==='diamond-block'&&action.highSide){aim(action.highSide,'high');aim(action.lowSide,'low');}
+ if(type==='diamond-front-punch'){aim(action.highSide||other(side),'high');}
+ if(type==='mountain-block'&&action.side!=='both'){aim(side,'shoulder');aim(o,'low');}
+}
 function armTargets(actions,bodyHeading=0){
  const state=neutral(),activeSides=new Set(actions.filter(a=>!a.type.includes('kick')&&!['knee-strike','bending-ready','ready'].includes(a.type)).flatMap(a=>a.side==='both'?sides:[a.side]));
  for(const action of actions){
@@ -151,18 +200,18 @@ function armTargets(actions,bodyHeading=0){
   if(type.includes('kick')||type==='knee-strike'||type==='bending-ready'){
    for(const v of sides)if(!activeSides.has(v))state.hands[v]=[sign(v)*.16,.35,.23];continue;
   }
-  if(!activeSides.has(o))state.hands[o]=[sign(o)*.15,.05,0];
+  if(!activeSides.has(o))state.hands[o]=[sign(o)*CHAMBER[0],CHAMBER[1],CHAMBER[2]];
   if(targets[type])state.hands[side]=targets[type](s);
   else if(type==='double-knifehand-block'||type==='twin-knifehand-block'){
    state.hands[side]=[s*.18,.37,.38];state.hands[o]=[-s*.04,.26,.21];
   }else if(type==='double-knifehand-low-block'){
-   state.hands[side]=[s*.13,.04,.37];state.hands[o]=[-s*.04,.25,.21];state.open.left=state.open.right=1;
+   state.hands[side]=[s*.18,.0,.34];state.hands[o]=[-s*.04,.25,.21];state.open.left=state.open.right=1;
   }else if(type==='twin-forearm-block'){
    state.hands[side]=[s*.22,.48,.29];state.hands[o]=[-s*.21,.73,.15];
   }else if(type==='scissor-block'){
-   state.hands[o]=[-s*.12,.04,.37];state.hands[side]=[s*.23,.43,.32];
+   state.hands[o]=[-s*.18,.0,.34];state.hands[side]=[s*.23,.43,.32];
   }else if(type==='cross-low-block'||type==='knifehand-cross-low-block'){
-   state.hands.left=[-.025,.02,.37];state.hands.right=[.025,.04,.35];
+   state.hands.left=[-.025,.0,.34];state.hands.right=[.025,.02,.32];
    if(type==='knifehand-cross-low-block')state.open.left=state.open.right=1;
   }else if(type==='double-uppercut'){
    state.hands.left=[.16,.31,.38];state.hands.right=[-.16,.31,.38];state.roll.left=90;state.roll.right=-90;
@@ -170,23 +219,23 @@ function armTargets(actions,bodyHeading=0){
    state.hands.left=[.38,.68,.05];state.hands.right=[-.38,.68,.05];
    if(action.side!=='both'&&type==='mountain-block'){state.hands[side]=[s*.35,.76,.09];state.hands[o]=[-s*.28,.06,.23];}
   }else if(type==='diamond-block'){
-   state.hands[side]=[s*.13,.82,.14];state.hands[o]=[-s*.23,-.06,.18];
+   state.hands[side]=[s*.04,.80,.27];state.hands[o]=[-s*.18,.0,.34];
   }else if(type==='diamond-middle-block'){
    state.hands[side]=[s*.24,.43,.30];state.hands[o]=[-s*.14,.69,.20];
   }else if(type==='opening-block'){
    state.hands.left=[.27,.43,.26];state.hands.right=[-.27,.43,.26];
   }else if(['low-opening-block','knifehand-low-opening-block','double-low-block','twin-low-block'].includes(type)){
-   state.hands.left=[.29,.10,.22];state.hands.right=[-.29,.10,.22];
+   state.hands.left=[.30,.0,.25];state.hands.right=[-.30,.0,.25];
    if(type==='knifehand-low-opening-block')state.open.left=state.open.right=1;
   }else if(['assisted-block','palm-assisted-outside-block','assisted-inside-block','assisted-high-side-block'].includes(type)){
    state.hands[side]=[s*.23,.43,.32];state.hands[o]=[s*.07,.24,.20];
-   if(type==='assisted-inside-block')state.hands[side]=[-s*.02,.39,.34];
+   if(type==='assisted-inside-block')state.hands[side]=[s*.02,.42,.30];
    if(type==='assisted-high-side-block')state.hands[side]=[s*.25,.58,.28];
    state.open[o]=1;
   }else if(type==='twin-vertical-punch'){
    state.hands.left=[.14,.48,.40];state.hands.right=[-.14,.48,.40];
   }else if(type==='x-rising-block'){
-   state.hands.left=[-.02,.78,.20];state.hands.right=[.02,.75,.19];
+   state.hands.left=[-.03,.78,.27];state.hands.right=[.03,.76,.26];
   }else if(type==='u-shape-block'){
    state.hands[side]=[s*.10,.59,.33];state.hands[o]=[s*.10,.12,.33];
   }else if(type==='double-punch'){
@@ -198,7 +247,7 @@ function armTargets(actions,bodyHeading=0){
   }else if(type==='double-side-elbow'){
    state.hands.left=[.16,.30,.05];state.hands.right=[-.16,.30,.05];
   }else if(type==='bull-block'){
-   state.hands.left=[.07,.81,.13];state.hands.right=[-.07,.81,.13];
+   state.hands.left=[.07,.80,.26];state.hands.right=[-.07,.80,.26];
   }else if(type==='rock-pushing'){
    state.hands.left=[.14,.55,.37];state.hands.right=[-.14,.55,.37];state.open.left=state.open.right=1;
   }else if(type==='ridgehand-opening-block'){
@@ -210,9 +259,9 @@ function armTargets(actions,bodyHeading=0){
   }else if(type==='ridgehand-guard'){
    state.hands[side]=[s*.17,.40,.37];state.hands[o]=[-s*.04,.27,.22];state.open.left=state.open.right=1;state.roll[side]=s*150;
   }else if(type==='diamond-front-punch'){
-   const high=action.highSide||other(side),punch=action.punchSide||side;state.hands[high]=[sign(high)*.13,.82,.15];state.hands[punch]=[sign(punch)*.14,.32,.51];
+   const high=action.highSide||other(side),punch=action.punchSide||side;state.hands[high]=[sign(high)*.04,.80,.27];state.hands[punch]=[sign(punch)*.14,.32,.51];
   }else if(type==='swallow-strike'){
-   state.hands[side]=[-s*.02,.52,.43];state.hands[o]=[-s*.13,.82,.15];state.open[o]=1;
+   state.hands[side]=[-s*.02,.52,.43];state.hands[o]=[-s*.04,.80,.27];state.open[o]=1;
   }else if(type==='covered-ready'||type==='tongmilgi'){
    state.hands.left=[.025,type==='covered-ready'?.52:.43,.23];state.hands.right=[-.025,type==='covered-ready'?.52:.43,.23];state.open.left=1;
   }else throw new Error(`Unsupported technique: ${type}`);
@@ -226,9 +275,12 @@ function armTargets(actions,bodyHeading=0){
   if(type==='grasp-chamber'&&action.side==='both'){state.hands.left=[.10,.17,.17];state.hands.right=[-.10,.17,.17];}
   if(type==='small-hinge'&&action.hipSide){const h=sign(action.hipSide);state.hands.left=[h*.16,.08,.05];state.hands.right=[h*.10,.12,.09];}
   if(type==='wrist-turn')state.roll[side]=s*160;
+  // A side block turned to its own heading is built pointing ahead (extended) and turned out to the side with the heading;
+  // one without a heading already points out to the side.
+  if(type==='knifehand-side-block'&&action.heading!==undefined)state.hands[side]=[s*.14,.38,.42];
   if(type==='target-grab')state.open[side]=1;
   if(type==='elbow-strike'&&action.mode==='rising'){state.hands[side]=[s*.06,.48,.10];state.hands[o]=[-s*.14,.05,0];}
-  if(type==='diamond-block'&&action.highSide){state.hands[action.highSide]=[sign(action.highSide)*.13,.82,.14];state.hands[action.lowSide]=[sign(action.lowSide)*.23,-.06,.18];}
+  if(type==='diamond-block'&&action.highSide){state.hands[action.highSide]=[sign(action.highSide)*.04,.80,.27];state.hands[action.lowSide]=[sign(action.lowSide)*.18,.0,.34];}
   if(action.highSide&&type==='mountain-block')state.hands[action.highSide][1]=.78;
   if(action.guarding&&type==='knifehand-block'){state.hands[o]=[-s*.04,.26,.21];state.open[o]=1;}
   if(action.otherHand==='opposite-shoulder')state.hands[o]=[s*.18,.43,.13];
@@ -238,9 +290,10 @@ function armTargets(actions,bodyHeading=0){
   if(action.height==='low')state.hands[side][1]=Math.min(.10,state.hands[side][1]);
   if(action.handShape==='open')state.open[side]=1;
   for(const v of sides)if(state.open[v]>=1&&!state.shape[v])state.shape[v]=handShapeFor(type,v===side);
-  if(action.heading!==undefined)for(const hand of action.side==='both'?sides:[side]){const shoulder=[sign(hand)*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0];state.hands[hand]=add(shoulder,rotY(sub(state.hands[hand],shoulder),action.heading-bodyHeading));}
+  setElbowAims(state,action,side);
+  if(action.heading!==undefined)for(const hand of action.side==='both'?sides:[side]){const shoulder=[sign(hand)*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0];state.hands[hand]=add(shoulder,rotY(sub(state.hands[hand],shoulder),action.heading-bodyHeading));if(state.elbow[hand])state.elbow[hand]={...state.elbow[hand],d:rotY(state.elbow[hand].d,action.heading-bodyHeading)};}
  }
- return state;
+ clearRestingHands(state);return state;
 }
 /* An open hand that changes technique (ridge-hand to knife-hand, say) blends between the two hand shapes on the same
    phase as the arm, rather than switching at one frame: `shapeFrom` and `shapeMix` say how far it has gone. The
@@ -256,9 +309,12 @@ function mixArms(a,b,u){return {
  open:Object.fromEntries(sides.map(s=>[s,mix(a.open[s],b.open[s],u)])),
  ...shapeBlend(a,b,u),
  roll:Object.fromEntries(sides.map(s=>[s,mix(a.roll[s],b.roll[s],u)])),
+ elbow:Object.fromEntries(sides.map(s=>[s,mixAim(a.elbow?.[s]??{d:defaultAim(a.hands[s],sign(s)),w:1},b.elbow?.[s]??{d:defaultAim(b.hands[s],sign(s)),w:1},u)])),
 };}
+/* Elbow aims blend in weight and direction; no aim is weight 0, so an aim fades in and out with the arm's phase. */
+function mixAim(a,b,u){if(!a&&!b)return null;const wa=(a?.w??0)*(1-u),wb=(b?.w??0)*u,w=wa+wb;if(w<1e-6)return null;const d=norm(add(scale(a?.d??b.d,wa),scale(b?.d??a.d,wb)));return {d,w};}
 function chamber(actions,bodyHeading){
- const a=armTargets(actions,bodyHeading);
+ const a=armTargets(actions,bodyHeading);a.elbow={left:null,right:null};
  for(const {type,side='left'}of actions){
   if(type.includes('kick')||type==='knee-strike'||type==='bending-ready'||type==='ready')continue;
   if(compoundTypes.has(type)){
@@ -268,10 +324,10 @@ function chamber(actions,bodyHeading){
    continue;
   }
   const s=sign(side);
-  a.hands[side]=type.includes('punch')?[s*.15,.06,0]:type==='inside-block'?[s*.33,.38,.25]:type==='high-block'?[-s*.10,.26,.20]:[-s*.10,.40,.17];
+  a.hands[side]=type.includes('punch')?[s*CHAMBER[0],CHAMBER[1]+.01,CHAMBER[2]]:type==='inside-block'?[s*.33,.38,.25]:type==='high-block'?[-s*.10,.26,.20]:[-s*.10,.40,.17];
   a.hands[other(side)]=[-s*.09,.19,.37];
  }
- return a;
+ clearRestingHands(a);return a;
 }
 const initial=(ready='parallel')=>{
  ready=typeof ready==='object'?ready.stance:ready;
@@ -345,12 +401,16 @@ function orderedFootStages(before,after,entry,entryStart,previousPlan){
  after.pelvis[0]=afterMid[0];after.pelvis[2]=afterMid[2];
  return stages;
 }
+/* Every place a hand is built to rest (a technique's end, a chamber) is moved out of the torso once, when the pose is
+   built: so each rest place is clear of the body, and the paths between them (round the torso) stay clear too. */
+function clearRestingHands(state){for(const v of sides)state.hands[v]=handClear(state.hands[v],[sign(v)*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0]);return state;}
+function signedAngle(from,to,axis){return Math.atan2(dot(cross(from,to),axis),dot(from,to));}
 function solve(state,t,planes=null,build=false){
- const {yaw,feet,hands,open,roll,shape={},shapeFrom={},shapeMix={},lean=0}=state,chestYaw=state.chestYaw??yaw,pelvis=[...state.pelvis];
+ const {yaw,feet,hands,open,roll,shape={},shapeFrom={},shapeMix={},lean=0,elbow={}}=state,chestYaw=state.chestYaw??yaw,pelvis=[...state.pelvis];
  // Keep support knees softly bent instead of hitting the straight-leg IK limit.
  for(const side of sides){const h=add(pelvis,rotY([sign(side)*BODY.hipOffset[0],BODY.hipOffset[1],0],yaw)),f=feet[side].pos,horizontal=Math.hypot(f[0]-h[0],f[2]-h[2]),cap=f[1]+Math.sqrt(Math.max(.012,.852**2-horizontal**2))-BODY.hipOffset[1];pelvis[1]=smoothMin(pelvis[1],cap);}
  const world=p=>add(pelvis,rotY(rotX(p,lean),chestYaw)),arms={},legs={};
- const nextPlanes={};
+ const nextPlanes={},nextAims={};
  function bendFor(key,direction,neutral){
   let bend=planes?.[key]?(build?transportBetween(planes[key].direction,direction,planes[key].bend):planes[key].bend):transportedBend(direction,neutral);
   bend=norm(sub(bend,scale(direction,dot(bend,direction))));nextPlanes[key]={direction,bend};return bend;
@@ -362,12 +422,12 @@ function solve(state,t,planes=null,build=false){
   const leg=solveTwoBone(hip,f.pos,BODY.thigh,BODY.shin,pole);
   legs[side]={hip,knee:leg.joint,ankle:leg.end,yaw:f.yaw,pitch:f.pitch,lateral:norm(cross(norm(sub(leg.joint,hip)),norm(sub(leg.end,leg.joint))))};
   const shoulder=world([sx*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0]);
-  const target=softArmTarget(shoulder,world(hands[side]),BODY.upperArm,BODY.forearm),direction=norm(rotY(sub(target,shoulder),-chestYaw)),elbowBend=rotY(bendFor(side+'-arm',direction,[sx,0,0]),chestYaw);
+  const target=softArmTarget(shoulder,world(hands[side]),BODY.upperArm,BODY.forearm),direction=norm(rotY(sub(target,shoulder),-chestYaw)),elbowBend=rotY(bendFor(side+'-arm',direction,[sx,0,0]),chestYaw);nextAims[side]=elbow[side]??{d:defaultAim(hands[side],sx),w:1};
   const arm=solveTwoBone(shoulder,target,BODY.upperArm,BODY.forearm,add(shoulder,scale(elbowBend,.6)));
   arms[side]={shoulder,elbow:arm.joint,wrist:arm.end,open:open[side],roll:roll[side],shape:shape[side]??null};
   if(shapeMix[side]<1)Object.assign(arms[side],{shapeFrom:shapeFrom[side]??null,shapeMix:shapeMix[side]});   // only while changing shape
  }
- return {t,pelvis,yaw,chestYaw,lean,headYaw:state.headYaw||0,breath:0,arms,legs,_planes:nextPlanes};
+ return {t,pelvis,yaw,chestYaw,lean,headYaw:state.headYaw||0,breath:0,arms,legs,_planes:nextPlanes,_aims:nextAims};
 }
 export function createFormMotion(form){
  if(!form.sequence?.length)throw new Error('A sourced movement sequence is required');
@@ -402,7 +462,7 @@ export function createFormMotion(form){
     after.yaw=kick.heading!==undefined?yaw:yaw+(side?-s*70:round?-s*40:0);after.lean=side?-5:-2;
     if(kick.type==='crescent-kick'){const target=other(moving);after.hands[target]=[-s*.02,.31,.48];after.open[target]=1;after.shape[target]='palm';}
    }
-   if(kick?.keepHands){after.hands=structuredClone(before.hands);after.open={...before.open};after.roll={...before.roll};after.shape={...before.shape};}
+   if(kick?.keepHands){after.hands=structuredClone(before.hands);after.open={...before.open};after.roll={...before.roll};after.shape={...before.shape};after.elbow={...(before.elbow||{})};}
    const bend=actions.find(a=>a.type==='bending-ready');
    if(bend){const raised=bend.side,support=other(raised);after.pelvis=add(before.feet[support].pos,rotY([sign(raised)*.04,.94,0],yaw));after.feet=structuredClone(before.feet);after.feet[raised]={pos:add(after.pelvis,rotY([sign(raised)*.11,-.37,.02],yaw)),yaw,pitch:0};}
    const rawTurn=g&&!part?yawDelta(before.yaw,after.yaw):(entry.turn??yawDelta(before.yaw,after.yaw));
@@ -522,16 +582,52 @@ export function createFormMotion(form){
   if(p.footStages){const mid=scale(add(state.feet.left.pos,state.feet.right.pos),.5),startOffset=sub(a.pelvis,scale(add(a.feet.left.pos,a.feet.right.pos),.5)),endOffset=sub(b.pelvis,scale(add(b.feet.left.pos,b.feet.right.pos),.5));for(const c of [0,2])state.pelvis[c]=mid[c]+mix(startOffset[c],endOffset[c],q);}
   if(p.returning){state.pelvis[0]=mix(a.pelvis[0],(state.feet.left.pos[0]+state.feet.right.pos[0])/2,q);state.pelvis[2]=mix(a.pelvis[2],(state.feet.left.pos[2]+state.feet.right.pos[2])/2,q);}
   if(p.kick?.type.startsWith('jump-')||p.kick?.airborne||p.entry?.footAction==='jump-back'||p.entry?.travel==='hop'&&!p.kick){const lift=.15*arc(q);state.pelvis[1]+=lift;for(const s of sides)state.feet[s].pos[1]+=lift;}
-  const mid=chamber(p.actions,b.yaw),prepare=deliberate?.4:drive,arms=p.kick?.keepHands?{hands:structuredClone(a.hands),open:{...a.open},roll:{...a.roll},shape:{...a.shape}}:p.returning?mixArms(a,b,q):u<prepare?mixArms(a,mid,phase(u,0,prepare)):mixArms(mid,b,phase(u,prepare,impact));
+  const mid=chamber(p.actions,b.yaw),prepare=deliberate?.4:drive,arms=p.kick?.keepHands?{hands:structuredClone(a.hands),open:{...a.open},roll:{...a.roll},shape:{...a.shape},elbow:{...(a.elbow||{})}}:p.returning?mixArms(a,b,q):u<prepare?mixArms(a,mid,phase(u,0,prepare)):mixArms(mid,b,phase(u,prepare,impact));
+  // The elbow aim blends once over the whole movement (start to target, not via the chamber), so the elbow turns once.
+  if(!p.kick?.keepHands&&!p.returning)arms.elbow=Object.fromEntries(sides.map(v=>[v,mixAim(a.elbow?.[v]??{d:defaultAim(a.hands[v],sign(v)),w:1},b.elbow?.[v]??{d:defaultAim(b.hands[v],sign(v)),w:1},phase(u,0,impact))]));
   Object.assign(state,arms);return state;
  }
  // Rotation-minimizing joint planes are prepared on the same deterministic
  // timeline. They follow the previous anatomical plane through side kicks
  // and overhead/cross-body paths, rather than switching poles at a threshold.
  const frameRate=90;
- function buildPlanes(scales=[]){const table=[];let previous=null;
-  for(let n=0;n<=Math.ceil(DURATION*frameRate);n++){const t=Math.min(DURATION,n/frameRate),scale=scales[indexAtTime(t)]||1,p=solve(stateAtTime(t,scale,true),t,previous,true);table.push(p._planes);previous=p._planes;}
+ function buildPlanes(scales=[]){const table=[],aims=[];let previous=null;
+  for(let n=0;n<=Math.ceil(DURATION*frameRate);n++){const t=Math.min(DURATION,n/frameRate),scale=scales[indexAtTime(t)]||1,p=solve(stateAtTime(t,scale,true),t,previous,true);table.push(p._planes);aims.push(p._aims);previous=p._planes;}
+  swivelToAims(table,aims,scales);
   return table;
+ }
+ /* Each arm's elbow swivels about the shoulder-to-wrist line, relative to the transported bend, to the place its technique
+    sets (its elbow aim) by the held moment of every movement: the swivel eases (minimum jerk) over the whole movement and
+    stays put through every hold, so a held pose never drifts and the turn is spread over the time the arm moves. It is
+    unwrapped from the previous movement's, so the elbow always swivels the short way. An aim nearly along the arm sets
+    no swivel (the elbow keeps its place). A fist drawn back to the hip on its way to the technique (a punch's chamber)
+    is a key too: there the elbow is behind the body, so the fist lies along the hip instead of pointing into it. */
+ function swivelToAims(table,aims,scales=[]){
+  const N=table.length,frameAt=t=>Math.min(N-1,Math.max(0,Math.round(t*frameRate)));
+  const chambers=plans.map((p,i)=>{
+   if(i===0||p.kick?.keepHands||p.returning)return null;
+   const deliberate=isDeliberate(p),impact=deliberate?1:IMPACT,prepare=deliberate?.4:driveStart(p.duration,scales[i]||1,!!p.kick,impact),t=p.start+prepare*p.duration;
+   return t>p.start&&t<p.at?{t,hands:chamber(p.actions,p.after.yaw).hands}:null;
+  });
+  const unwrap=(v,from)=>{while(v-from>Math.PI)v-=2*Math.PI;while(from-v>Math.PI)v+=2*Math.PI;return v;};
+  for(const side of sides){
+   const key=side+'-arm',angle=(n,aim)=>{const {direction,bend}=table[n][key];let d=sub(aim,scale(direction,dot(aim,direction)));const l=Math.hypot(...d);return l<.3?null:signedAngle(bend,scale(d,1/l),direction);};
+   const target=n=>aims[n][side]?angle(n,aims[n][side].d):null;
+   let phi=target(0)??0;const held=[phi],via=[null];
+   for(let i=1;i<plans.length;i++){
+    const c=chambers[i],h=c?.hands[side];let m=h&&h[1]<.16&&h[2]<.15?angle(frameAt(c.t),defaultAim(h,sign(side))):null;
+    if(m!==null)m=unwrap(m,phi);
+    let v=target(frameAt(plans[i].at));if(v===null)v=m??phi;v=unwrap(v,m??phi);
+    via.push(m===null?null:{t:c.t,phi:m});held.push(v);phi=v;
+   }
+   for(let n=0;n<N;n++){
+    const t=Math.min(DURATION,n/frameRate),i=indexAtTime(t),p=plans[i],k=via[i];
+    const f=i===0||t>=p.at?held[i]:!k?held[i-1]+(held[i]-held[i-1])*minimumJerk(clamp((t-p.start)/(p.at-p.start),0,1))
+     :t<k.t?held[i-1]+(k.phi-held[i-1])*minimumJerk(clamp((t-p.start)/(k.t-p.start),0,1)):k.phi+(held[i]-k.phi)*minimumJerk(clamp((t-k.t)/(p.at-k.t),0,1));
+    const {direction,bend}=table[n][key],c=Math.cos(f),sn=Math.sin(f);
+    table[n][key]={direction,bend:norm(add(add(scale(bend,c),scale(cross(direction,bend),sn)),scale(direction,dot(direction,bend)*(1-c))))};
+   }
+  }
  }
  const frames=buildPlanes();
  function planeAt(t,table=frames){
