@@ -43,8 +43,8 @@ export function trunkRadius(y, a) {
   return 1 / ((Math.abs(Math.sin(a)) / w) ** n + (Math.abs(Math.cos(a)) / d) ** n) ** (1 / n);
 }
 /* A point on the shell (body frame) at angle a and height fraction v (0 = bottom edge, 1 = top edge), pushed out by `out`. */
-export function trunkShellPoint(a, v, out = 0) {
-  const y = TRUNK.bottom + (trunkTop(a) - TRUNK.bottom) * v, r = trunkRadius(y, a) + out;
+export function trunkShellPoint(a, v, out = 0, bottom = TRUNK.bottom) {   // `bottom`: where the drawn edge starts (arena: a vest riding up)
+  const y = bottom + (trunkTop(a) - bottom) * v, r = trunkRadius(y, a) + out;
   return [Math.sin(a) * r, y, TRUNK.axisZ + Math.cos(a) * r];
 }
 /* The world point on a fighter's trunk protector at angle a and height y (body frame), `depth` metres into it. */

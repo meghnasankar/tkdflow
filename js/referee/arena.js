@@ -6,7 +6,7 @@ import {createAvatar} from '../animation/avatar.js';
 import {createLights} from '../animation/stage.js';
 import {attachCameraInput} from '../animation/camera-input.js';
 import {ARENA} from './scenarios.js';
-import {solveFighter, stateAt, strikePoint, trunkShellPoint, HEAD, pastBoundary} from './fighter.js';
+import {solveFighter, stateAt, strikePoint, trunkShellPoint, trunkRadius, toBody, TRUNK, HEAD, pastBoundary} from './fighter.js';
 import {HOME, PRESETS, ZOOM, FOV, framing, cameraFor} from './framing.js';
 
 export const COLOURS = Object.freeze({blue: 0x1d4fd8, red: 0xc8102e});
@@ -46,14 +46,51 @@ export function trunkProtector(colour) {
   shell.name = 'trunk-protector-shell'; shell.castShadow = true; group.add(shell);
   const trim = new THREE.MeshStandardMaterial({color: 0x1b1f24, roughness: .7});
   for (const v of [0, 1]) {
-    const pts = []; for (let i = 0; i < U; i++) pts.push(new THREE.Vector3(...trunkShellPoint(i / U * Math.PI * 2, v, .002)));
-    const edge = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), U, .009, 8, true), trim);
+    const edge = new THREE.Mesh(binding(i => trunkShellPoint(i / U * Math.PI * 2, v, .002)), trim);
     edge.name = v ? 'trunk-protector-top-binding' : 'trunk-protector-bottom-binding'; edge.castShadow = true; group.add(edge);
   }
   return group;
 }
+const binding = pointAt => { const U = SHELL_SEGMENTS.around, pts = []; for (let i = 0; i < U; i++) pts.push(new THREE.Vector3(...pointAt(i)));
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), U, .009, 8, true); };
 export function placeProtector(group, pose) {
   group.position.set(...pose.pelvis); group.rotation.set((pose.lean || 0) * Math.PI / 180, (pose.chestYaw ?? pose.yaw) * Math.PI / 180, (pose.chestTilt || 0) * Math.PI / 180);
+  if (pose.legs) rideUp(group, protectorBottoms(pose));
+}
+/* A raised knee doesn't go through the protector: the vest rides up over the thigh, as a real one does. At each angle
+   round the body the drawn bottom edge is lifted to just above the trouser leg, the lift spreading to the angles either
+   side as a stiff vest's does, by at most PROTECTOR_LIFT.max. The trouser leg as drawn (measured on the avatar through
+   every kick): up to 15.5 cm round the thigh bone over its upper 60%, narrowing to 12–13.5 cm at the knee; only the leg beyond the hip joint counts
+   (the trouser waist sits under the vest anyway). Every drawn point stays on the shell that scores (while the vest
+   rides up, less of it is covered); standing, nothing moves. The legs are taken into the chest frame the shell is
+   built in. */
+export const PROTECTOR_LIFT = Object.freeze({trouser: .158, knee: .136, margin: .012, spread: 25 * Math.PI / 180, max: .15, step: .005});
+function inTrouser(p, h, k) {
+  const L = PROTECTOR_LIFT, d = [k[0] - h[0], k[1] - h[1], k[2] - h[2]], u = ((p[0] - h[0]) * d[0] + (p[1] - h[1]) * d[1] + (p[2] - h[2]) * d[2]) / (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+  if (u <= 0 || u > 1) return false;
+  return Math.hypot(h[0] + d[0] * u - p[0], h[1] + d[1] * u - p[1], h[2] + d[2] * u - p[2]) < (u < .6 ? L.trouser : L.trouser + (L.knee - L.trouser) * (u - .6) / .4);
+}
+export function protectorBottoms(pose) {
+  const U = SHELL_SEGMENTS.around, L = PROTECTOR_LIFT, need = new Float64Array(U), bottoms = new Float64Array(U).fill(TRUNK.bottom);
+  // A thigh pointing down can't reach the vest: the highest its trouser leg rises is at the hip, by the trouser's radius
+  // times how far the thigh is from vertical. Standing, both are skipped and nothing is searched.
+  const thighs = ['left', 'right'].map(s => [toBody(pose, pose.legs[s].hip), toBody(pose, pose.legs[s].knee)]).filter(([h, k]) => {
+    const dy = (k[1] - h[1]) / Math.hypot(k[0] - h[0], k[1] - h[1], k[2] - h[2]); return dy >= 0 || h[1] + L.trouser * Math.sqrt(1 - dy * dy) >= TRUNK.bottom; });
+  if (!thighs.length) return bottoms;
+  for (let i = 0; i < U; i++) { const a = i / U * Math.PI * 2;
+    for (let y = TRUNK.bottom; y <= TRUNK.bottom + L.max + 1e-9; y += L.step) { const r = trunkRadius(y, a), p = [Math.sin(a) * r, y, TRUNK.axisZ + Math.cos(a) * r];
+      if (thighs.some(([h, k]) => inTrouser(p, h, k))) need[i] = y - TRUNK.bottom + L.margin; } }
+  for (let i = 0; i < U; i++) { let m = 0;
+    for (let j = 0; j < U; j++) { if (!need[j]) continue; const d = Math.abs(((i - j) / U * 2 + 3) % 2 - 1) * Math.PI; if (d < L.spread) m = Math.max(m, need[j] * Math.cos(d / L.spread * Math.PI / 2) ** 2); }
+    bottoms[i] += Math.min(L.max, m); }
+  return bottoms;
+}
+function rideUp(group, bottoms) {
+  const ud = group.userData; if (ud.bottoms && ud.bottoms.every((b, i) => Math.abs(b - bottoms[i]) < 1e-6)) return; ud.bottoms = bottoms;
+  const {around: U, up: V} = SHELL_SEGMENTS, shell = group.children.find(c => c.name === 'trunk-protector-shell'), P = shell.geometry.attributes.position;
+  for (let j = 0; j <= V; j++) for (let i = 0; i < U; i++) P.setXYZ(j * U + i, ...trunkShellPoint(i / U * Math.PI * 2, j / V, 0, bottoms[i]));
+  P.needsUpdate = true; shell.geometry.computeVertexNormals();
+  const edge = group.children.find(c => c.name === 'trunk-protector-bottom-binding'); edge.geometry.dispose(); edge.geometry = binding(i => trunkShellPoint(i / U * Math.PI * 2, 0, .002, bottoms[i]));
 }
 
 /* The head protector, attached to the head bone (placed from the rest pose). */

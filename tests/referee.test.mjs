@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {PROFILES, CITES, decide, countAfter} from '../js/referee/rules.js';
 import {SCENARIOS, ARENA, KICKS, KICK_PLANS, planKick} from '../js/referee/scenarios.js';
-import {solveFighter, stateAt, strikePoint, distanceToTarget, forward, leftOf, pastBoundary, trunkShellPoint, trunkRadius, trunkTop, toBody, TRUNK, bodyGap, selfGap} from '../js/referee/fighter.js';
-import {trunkProtector, placeProtector} from '../js/referee/arena.js';
+import {solveFighter, stateAt, strikePoint, distanceToTarget, forward, leftOf, pastBoundary, trunkShellPoint, trunkRadius, trunkTop, toBody, TRUNK, bodyGap, selfGap, footPoint} from '../js/referee/fighter.js';
+import {trunkProtector, placeProtector, protectorBottoms} from '../js/referee/arena.js';
 import {framing, cameraFor, project, legacyCamera, PRESETS, HOME, ZOOM} from '../js/referee/framing.js';
 import {BODY, len, sub} from '../js/animation/motion-math.js';
 
@@ -21,6 +21,21 @@ const EXPECTED = {
   'aau-grassroot-head-miss': {blue: 0, red: 0}, 'aau-youth-turning-head': {blue: 3, red: 0}
 };
 const pose = (s, who, t) => solveFighter(stateAt(s.keys[who], t));
+/* Mesh crossings for the drawn-mesh tests: triangle sets are flat lists of [x, y, z] corners, three per triangle; every
+   edge of A is tested against the triangles of B near it (found with a 2 cm grid). */
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const segTri = (p, q, a, b, c) => { const e1 = sub3(b, a), e2 = sub3(c, a), d = sub3(q, p), h = cross3(d, e2), det = dot3(e1, h); if (Math.abs(det) < 1e-14) return false;
+  const f = 1 / det, s = sub3(p, a), u = f * dot3(s, h); if (u < 0 || u > 1) return false; const k = cross3(s, e1), w = f * dot3(d, k); if (w < 0 || u + w > 1) return false; const r = f * dot3(e2, k); return r > 0 && r < 1; };
+function crossings(A, B) {
+  const cell = .02, grid = new Map(), key = (x, y, z) => `${x},${y},${z}`, c = x => Math.floor(x / cell);
+  for (let t = 0; t < B.length; t += 3) { const lo = [0, 1, 2].map(j => c(Math.min(B[t][j], B[t + 1][j], B[t + 2][j]))), hi = [0, 1, 2].map(j => c(Math.max(B[t][j], B[t + 1][j], B[t + 2][j])));
+    for (let x = lo[0]; x <= hi[0]; x++) for (let y = lo[1]; y <= hi[1]; y++) for (let z = lo[2]; z <= hi[2]; z++) { const k = key(x, y, z); let l = grid.get(k); if (!l) grid.set(k, l = []); l.push(t); } }
+  let n = 0;
+  for (let t = 0; t < A.length; t += 3) for (const [p, q] of [[A[t], A[t + 1]], [A[t + 1], A[t + 2]], [A[t + 2], A[t]]]) {
+    const lo = [0, 1, 2].map(j => c(Math.min(p[j], q[j]))), hi = [0, 1, 2].map(j => c(Math.max(p[j], q[j]))), seen = new Set();
+    for (let x = lo[0]; x <= hi[0]; x++) for (let y = lo[1]; y <= hi[1]; y++) for (let z = lo[2]; z <= hi[2]; z++) for (const b of grid.get(key(x, y, z)) || []) { if (seen.has(b)) continue; seen.add(b); if (segTri(p, q, B[b], B[b + 1], B[b + 2])) n++; } }
+  return n;
+}
 
 test('16 scenarios across the three dated profiles, each with exactly one correct answer from the rules', () => {
   assert.equal(SCENARIOS.length, 16);
@@ -365,7 +380,8 @@ test('push: both of the pusher\'s drawn hands rest on the protector for the whol
 
 /* Kick footwork, measured on the drawn poses: a foot on the floor stays put. From contact until the kick has landed
    (tc .. tc + 0.8 s) the kicker's planted feet slide at most 2 cm in all (the support foot pivots, it doesn't glide back),
-   and the kicker lands clear of the defender: no kicker foot within 0.4 m of a defender foot, now or at the clip's end. */
+   a kicker who falls included (the standing foot scraped 20 cm as the fall began), and the kicker lands clear of the
+   defender: no kicker foot within 0.4 m of a defender foot, now or at the clip's end. */
 test('kicks: no planted foot glides along the floor after contact, and the kicker lands clear of the defender\'s feet', () => {
   const kicks = SCENARIOS.filter(s => /^(instep|ball|heel)/.test((s.contact || s.miss)?.limb || ''));
   assert.ok(kicks.length >= 9, 'every kick scenario is checked');
@@ -375,7 +391,7 @@ test('kicks: no planted foot glides along the floor after contact, and the kicke
     let slide = 0;
     for (const side of ['left', 'right']) { let prev = null;
       for (let t = s.tc; t <= s.tc + .8 + 1e-9; t += 1 / 240) { const a = pose(s, by, t).legs[side].ankle; if (prev && prev[1] <= planted && a[1] <= planted) slide += h(a, prev); prev = a; } }
-    if (!s.fall) assert.ok(slide <= .02, `${s.id}: the kicker's planted feet slide ${(slide * 100).toFixed(1)} cm after contact (at most 2 cm)`);
+    assert.ok(slide <= .02, `${s.id}: the kicker's planted feet slide ${(slide * 100).toFixed(1)} cm after contact (at most 2 cm)`);
     for (const t of [s.tc + .8, s.duration]) {
       if (s.fall && t >= s.fall.by) continue;
       const a = pose(s, by, t), d = pose(s, other, t);
@@ -488,11 +504,11 @@ test('kicks: every foot swings onto its target the way its technique does', () =
 
 /* Walking: no fighter skates. A foot is planted while its ankle is within 1.5 cm of standing height; over a whole
    exchange it moves at most 10 cm along the floor while planted (fighters step: a moving foot lifts). The published
-   boundary and push exchanges slid the feet 0.7–3.4 m. A fall may scrape a foot. */
+   boundary and push exchanges slid the feet 0.7–3.4 m. A fall too: the standing foot pivots where it is (it scraped
+   24 cm in all when the fallen pose was placed from the landing stance). */
 test('fighters step instead of gliding: planted feet hardly move along the floor in any exchange', () => {
   const planted = BODY.ankleHeight + .015, dt = 1 / 240;
   for (const s of SCENARIOS) for (const who of ['blue', 'red']) {
-    if (s.fall?.fighter === who) continue;
     let slide = 0;
     for (const side of ['left', 'right']) { let prev = null;
       for (let t = 0; t <= s.duration + 1e-9; t += dt) { const a = pose(s, who, t).legs[side].ankle; if (prev && prev[1] <= planted && a[1] <= planted) slide += Math.hypot(a[0] - prev[0], a[2] - prev[2]); prev = a; } }
@@ -519,10 +535,9 @@ test('the fighters\' legs never pass through each other', () => {
 /* Every foot a key sets on the floor gets there: the leg reaches it (the drawn ankle within 1 cm of its spot), so no
    foot hangs in the air or trails behind a body that has moved on. The stepping punch's lunge carried the hips beyond
    the planted rear foot's reach (it hung 11–14 cm off the floor), and the first stepping walk stretched strides beyond
-   the legs (feet up to 10 cm short of their spots). A fall is its own motion. */
+   the legs (feet up to 10 cm short of their spots). A fall included. */
 test('every foot a key puts on the floor reaches it', () => {
   for (const s of SCENARIOS) for (const who of ['blue', 'red']) for (let t = 0; t <= s.duration + 1e-9; t += 1 / 120) {
-    if (s.fall?.fighter === who && t >= s.fall.by - .5) break;
     const st = stateAt(s.keys[who], t), p = solveFighter(st);
     for (const side of ['left', 'right']) { const q = st.feet[side].pos; if (q[1] > BODY.ankleHeight + .03) continue;
       const a = p.legs[side].ankle, d = Math.hypot(a[0] - q[0], a[1] - q[1], a[2] - q[2]);
@@ -541,5 +556,138 @@ test('punches: the stepping foot stays planted as the fist snaps back', () => {
       const y = pose(s, by, t).legs[side].ankle[1];
       assert.ok(y <= BODY.ankleHeight + .005, `${s.id} at ${t.toFixed(3)} s: the ${side} foot is ${((y - BODY.ankleHeight) * 100).toFixed(1)} cm off the floor`);
     }
+  }
+});
+
+/* Punches, on the drawn meshes: the punching arm goes past the defender's guard, not through it. Both fighters are posed
+   exactly as the arena draws them; every edge of the punching arm's skin and sleeve triangles (all three corners on that
+   arm's bones) is tested against the defender's arm triangles, and the other way round, from 0.15 s before contact to
+   0.1 s after, 120 times a second. The trunk punch's planner judged its target on the arm before the fist was placed
+   exactly; the arm as it landed then crossed the lead guard's sleeve for eight frames at impact. Capsules can't judge
+   this: round loose sleeves they overlap by 4 cm where the drawn sleeves only touch. */
+test('punches: the punching arm passes the defender\'s guard without going through it (drawn meshes)', async () => {
+  const THREE = await import('../vendor/three/three.module.js'), {createAvatarCore} = await import('../js/animation/avatar-core.js');
+  const meta = JSON.parse(readFileSync(new URL('../assets/animation/avatar-v2.json', import.meta.url))), bin = readFileSync(new URL('../assets/animation/avatar-v2.bin', import.meta.url));
+  const core = createAvatarCore(THREE), av = core.buildAvatar(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength)), poser = core.createPoser(av), names = meta.bones.map(b => b.name);
+  const ARM = /^(shoulder|upper|elbow|fore|hand|index\d|middle\d|ring\d|pinky\d|thumb\d)\.([LR])$/, meshes = [];
+  av.root.traverse(o => { if (o.isSkinnedMesh && (o.name === 'skin' || o.name === 'cloth')) meshes.push(o); });
+  // Each mesh's arm triangles, by side.
+  const arms = meshes.map(m => { const g = m.geometry, a = g.attributes, idx = g.index.array, out = {L: [], R: []};
+    const side = i => { let w = -1, bi = 0; for (let k = 0; k < 4; k++) { const x = a.skinWeight.getComponent(i, k); if (x > w) { w = x; bi = a.skinIndex.getComponent(i, k); } } return ARM.exec(names[bi])?.[2]; };
+    for (let t = 0; t < idx.length; t += 3) { const s0 = side(idx[t]); if (s0 && side(idx[t + 1]) === s0 && side(idx[t + 2]) === s0) out[s0].push(idx[t], idx[t + 1], idx[t + 2]); }
+    return out; });
+  // The posed triangles (world space) of the given sides, as flat coordinates.
+  const posed = (p, sides) => { poser(p); av.root.updateMatrixWorld(true); const v = new THREE.Vector3(), out = [];
+    meshes.forEach((m, k) => { const cache = new Map(), at = i => { let q = cache.get(i); if (!q) { m.getVertexPosition(i, v); v.applyMatrix4(m.matrixWorld); cache.set(i, q = [v.x, v.y, v.z]); } return q; };
+      for (const s of sides) { const list = arms[k][s]; for (let j = 0; j < list.length; j++) out.push(at(list[j])); } });
+    return out; };
+  const punches = SCENARIOS.filter(s => /^fist/.test(s.contact?.limb || ''));
+  assert.ok(punches.length >= 3, 'every punch scenario is checked');
+  for (const s of punches) {
+    const c = s.contact, S = c.limb.endsWith('left') ? 'L' : 'R';
+    for (let t = s.tc - .15; t <= s.tc + .1 + 1e-9; t += 1 / 120) {
+      const A = posed(pose(s, c.by, t), [S]), D = posed(pose(s, c.on, t), ['L', 'R']), n = crossings(A, D) + crossings(D, A);
+      assert.equal(n, 0, `${s.id} at ${t.toFixed(3)} s: the punching arm crosses the defender's arms (${n} edge crossings)`);
+    }
+  }
+});
+
+/* A raised knee doesn't go through the kicker's own protector: the vest rides up over the thigh (arena.js
+   protectorBottoms), as a real one does. On the drawn meshes, through every kick (0.45 s before contact to 0.8 s after,
+   60 times a second; a fall after the kick, to the end), no edge of either thigh's trouser triangles crosses the drawn
+   protector (shell and both bindings, placed exactly as the arena places it), nor the other way round; standing, the
+   protector doesn't move. With the fixed protector the kicking thigh's trousers went through it in 47–98 frames of a
+   kick at 120 Hz; in the old fallen pose, a deep squat, the standing thigh's went through it too. */
+test('kicks: a raised knee lifts the kicker\'s own protector instead of going through it (drawn meshes)', async () => {
+  for (const s of SCENARIOS) for (const who of ['blue', 'red']) assert.ok(protectorBottoms(pose(s, who, 0)).every(b => b === TRUNK.bottom), `${s.id} ${who}: the protector moves while standing`);
+  const THREE = await import('../vendor/three/three.module.js'), {createAvatarCore} = await import('../js/animation/avatar-core.js');
+  const meta = JSON.parse(readFileSync(new URL('../assets/animation/avatar-v2.json', import.meta.url))), bin = readFileSync(new URL('../assets/animation/avatar-v2.bin', import.meta.url));
+  const core = createAvatarCore(THREE), av = core.buildAvatar(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength)), poser = core.createPoser(av), names = meta.bones.map(b => b.name);
+  let cloth = null; av.root.traverse(o => { if (o.isSkinnedMesh && o.name === 'cloth') cloth = o; });
+  const g = cloth.geometry, a = g.attributes, idx = g.index.array, dom = i => { let w = -1, bi = 0; for (let k = 0; k < 4; k++) { const x = a.skinWeight.getComponent(i, k); if (x > w) { w = x; bi = a.skinIndex.getComponent(i, k); } } return names[bi]; };
+  const thigh = {L: [], R: []}; for (let t = 0; t < idx.length; t += 3) for (const S of ['L', 'R']) if ([0, 1, 2].every(j => dom(idx[t + j]) === 'thigh.' + S)) thigh[S].push(idx[t], idx[t + 1], idx[t + 2]);
+  const vest = trunkProtector(0x1d4fd8), v = new THREE.Vector3();
+  const placed = () => { const out = []; for (const m of vest.children) { const P = m.geometry.attributes.position, I = m.geometry.index.array; for (let j = 0; j < I.length; j++) { v.fromBufferAttribute(P, I[j]).applyMatrix4(m.matrixWorld); out.push([v.x, v.y, v.z]); } } return out; };
+  const kicks = SCENARIOS.filter(s => /^(instep|heel|ball)/.test((s.contact || s.miss)?.limb || ''));
+  assert.ok(kicks.length >= 10, 'every kick scenario is checked');
+  for (const s of kicks) {
+    const c = s.contact || s.miss;
+    for (let t = s.tc - .45; t <= (s.fall ? s.duration : s.tc + .8) + 1e-9; t += 1 / 60) {
+      const p = pose(s, c.by, t); poser(p); av.root.updateMatrixWorld(true); placeProtector(vest, p); vest.updateMatrixWorld(true);
+      const B = placed();
+      for (const S of ['L', 'R']) {
+        const A = []; for (const i of thigh[S]) { cloth.getVertexPosition(i, v); v.applyMatrix4(cloth.matrixWorld); A.push([v.x, v.y, v.z]); }
+        const n = crossings(A, B) + crossings(B, A);
+        assert.equal(n, 0, `${s.id} at ${t.toFixed(3)} s: the ${S === 'L' ? 'left' : 'right'} thigh's trousers go through the kicker's own protector (${n} edge crossings)`);
+      }
+    }
+  }
+});
+
+/* The fall after the back kick is a fall: the kicker goes down onto the seat with the fists braced on the floor behind
+   the hips. On the drawn meshes, from 0.2 s after contact to the end, 120 times a second, no edge of either arm's skin
+   or sleeve triangles crosses either leg's skin or trouser triangles, nor the other way round. While down (from the
+   stated time of the fall to the end, 30 times a second), the seat and both fists rest on the floor (their lowest drawn
+   points within 1.5 cm of it), nothing is more than 1 cm into it, and the jacket stays inside the protector. The fallen
+   pose was a deep squat 42 cm up: only the feet touched the floor, and the arms, reaching for a floor they couldn't
+   reach, hung inside the thighs (169 frames at 120 Hz). Leaning the torso far back instead pushed the jacket out
+   through the vest, which turns about the pelvis while the avatar's chest turns about the spine above it. */
+test('the fall: the kicker sits down onto the floor, fists braced behind, no arm through a leg (drawn meshes)', async () => {
+  const s = SCENARIOS.find(x => x.fall), who = s.fall.fighter;
+  const THREE = await import('../vendor/three/three.module.js'), {createAvatarCore} = await import('../js/animation/avatar-core.js');
+  const meta = JSON.parse(readFileSync(new URL('../assets/animation/avatar-v2.json', import.meta.url))), bin = readFileSync(new URL('../assets/animation/avatar-v2.bin', import.meta.url));
+  const core = createAvatarCore(THREE), av = core.buildAvatar(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength)), poser = core.createPoser(av), names = meta.bones.map(b => b.name), meshes = [];
+  av.root.traverse(o => { if (o.isSkinnedMesh && (o.name === 'skin' || o.name === 'cloth')) meshes.push(o); });
+  // Each mesh's vertices by dominant bone; its triangles of each arm, each leg (all three corners on that limb) and the trunk.
+  const ARM = /^(shoulder|upper|elbow|fore|hand|index\d|middle\d|ring\d|pinky\d|thumb\d)\.([LR])$/, LEG = /^(thigh|shin|foot)\.([LR])$/, FIST = /^(hand|index\d|middle\d|ring\d|pinky\d|thumb\d)\./;
+  const parts = meshes.map(m => { const a = m.geometry.attributes, idx = m.geometry.index.array, dom = [], tris = {armL: [], armR: [], legL: [], legR: [], trunk: []};
+    for (let i = 0; i < a.position.count; i++) { let w = -1, bi = 0; for (let k = 0; k < 4; k++) { const x = a.skinWeight.getComponent(i, k); if (x > w) { w = x; bi = a.skinIndex.getComponent(i, k); } } dom.push(names[bi]); }
+    const tag = i => { const r = ARM.exec(dom[i]) || LEG.exec(dom[i]); return r ? (ARM.test(dom[i]) ? 'arm' : 'leg') + r[2] : /^(pelvis|chest)$/.test(dom[i]) ? 'trunk' : null; };
+    for (let t = 0; t < idx.length; t += 3) { const k = tag(idx[t]); if (k && tag(idx[t + 1]) === k && tag(idx[t + 2]) === k) tris[k].push(idx[t], idx[t + 1], idx[t + 2]); }
+    return {dom, tris}; });
+  const v = new THREE.Vector3(), vest = trunkProtector(0x1d4fd8);
+  // The posed triangles of the named parts (flat corner lists) and, if asked, every vertex's height.
+  const posed = (p, keys, heights = false) => { poser(p); av.root.updateMatrixWorld(true); const out = Object.fromEntries(keys.map(k => [k, []])), y = [];
+    meshes.forEach((m, k) => { const cache = new Map(), at = i => { let q = cache.get(i); if (!q) { m.getVertexPosition(i, v); v.applyMatrix4(m.matrixWorld); cache.set(i, q = [v.x, v.y, v.z]); } return q; };
+      for (const key of keys) for (const i of parts[k].tris[key]) out[key].push(at(i));
+      if (heights) for (let i = 0; i < m.geometry.attributes.position.count; i++) y.push([parts[k].dom[i], at(i)[1]]); });
+    return {out, y}; };
+  for (let t = s.tc + .2; t <= s.duration + 1e-9; t += 1 / 120) {
+    const {out: P} = posed(pose(s, who, t), ['armL', 'armR', 'legL', 'legR']);
+    for (const A of ['armL', 'armR']) for (const L of ['legL', 'legR']) {
+      const n = crossings(P[A], P[L]) + crossings(P[L], P[A]);
+      assert.equal(n, 0, `${s.id} at ${t.toFixed(3)} s: the ${A === 'armL' ? 'left' : 'right'} arm goes through the ${L === 'legL' ? 'left' : 'right'} leg (${n} edge crossings)`);
+    }
+  }
+  for (let t = s.fall.by; t <= s.duration + 1e-9; t += 1 / 30) {
+    const p = pose(s, who, t), {out: P, y} = posed(p, ['trunk'], true), low = re => Math.min(...y.filter(([b]) => re.test(b)).map(([, h]) => h));
+    assert.ok(low(/^pelvis$/) <= .015, `${s.id} at ${t.toFixed(2)} s: the seat is ${(low(/^pelvis$/) * 100).toFixed(1)} cm off the floor`);
+    for (const S of ['L', 'R']) { const h = low(new RegExp(FIST.source + S + '$')); assert.ok(h <= .015, `${s.id} at ${t.toFixed(2)} s: the ${S === 'L' ? 'left' : 'right'} fist is ${(h * 100).toFixed(1)} cm off the floor`); }
+    assert.ok(low(/./) >= -.01, `${s.id} at ${t.toFixed(2)} s: the body is ${(-low(/./) * 100).toFixed(1)} cm into the floor`);
+    placeProtector(vest, p); vest.updateMatrixWorld(true);
+    const B = []; for (const m of vest.children) { const Q = m.geometry.attributes.position, I = m.geometry.index.array; for (let j = 0; j < I.length; j++) { v.fromBufferAttribute(Q, I[j]).applyMatrix4(m.matrixWorld); B.push([v.x, v.y, v.z]); } }
+    const n = crossings(P.trunk, B) + crossings(B, P.trunk);
+    assert.equal(n, 0, `${s.id} at ${t.toFixed(2)} s: the jacket comes through the protector (${n} edge crossings)`);
+  }
+});
+
+/* The fall is one movement. From 0.2 s after contact to the end, every millisecond: no joint (and no point 15 cm along
+   either foot) moves more than 2 cm, and no angle of the body or head turns more than 3° (a jump at 60 frames a second);
+   the standing foot stays turned within 60° of the body, pivoting with it. A knee pole and a head turn set in only one
+   of two keys made the standing knee jump 35 cm and the head turn 75° at once, and the foot spun 220° the other way. */
+test('the fall is one continuous movement: nothing jumps, and the standing foot pivots with the body', () => {
+  const s = SCENARIOS.find(x => x.fall), who = s.fall.fighter, K = s.keys[who], c = s.contact, standing = c.limb.endsWith('left') ? 'right' : 'left';
+  const points = p => [p.pelvis, ...['left', 'right'].flatMap(x => [p.legs[x].hip, p.legs[x].knee, p.legs[x].ankle, footPoint(p.legs[x], x, [0, 0, .15]), p.arms[x].shoulder, p.arms[x].elbow, p.arms[x].wrist])];
+  const angles = st => [st.yaw, st.chestYaw ?? st.yaw, st.lean || 0, st.tilt || 0, st.chestTilt || 0, st.headYaw || 0];
+  const wrap = d => ((d % 360) + 540) % 360 - 180;
+  let prev = stateAt(K, s.tc + .2), prevP = points(solveFighter(prev));
+  for (let i = 1; s.tc + .2 + i / 1000 <= s.duration + 1e-9; i++) {
+    const t = s.tc + .2 + i / 1000, st = stateAt(K, t), P = points(solveFighter(st));
+    const move = Math.max(...P.map((q, k) => len(sub(q, prevP[k])))), turn = Math.max(...angles(st).map((a, k) => Math.abs(a - angles(prev)[k])));
+    assert.ok(move <= .02, `${s.id} at ${t.toFixed(3)} s: a joint moves ${(move * 100).toFixed(1)} cm in 1 ms`);
+    assert.ok(turn <= 3, `${s.id} at ${t.toFixed(3)} s: the body or head turns ${turn.toFixed(1)}° in 1 ms`);
+    const foot = Math.abs(wrap((st.feet[standing].yaw ?? st.yaw) - st.yaw));
+    assert.ok(foot <= 60, `${s.id} at ${t.toFixed(3)} s: the standing foot is turned ${foot.toFixed(0)}° from the body`);
+    prev = st; prevP = P;
   }
 });
