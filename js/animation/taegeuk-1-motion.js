@@ -3,6 +3,7 @@
 import {POSES} from '../lessons/taegeuk-1-data.js';
 import {BODY,clamp,add,sub,scale,norm,rotY,rotX,solveTwoBone,softArmTarget,minimumJerk} from './motion-math.js';
 import {IMPACT,driveStart} from './technique-timing.js';
+import {CHAMBER,handClear,aroundTorso,pathCutsTorso} from './torso.js';
 const mix=(a,b,u)=>a+(b-a)*u,mix3=(a,b,u)=>a.map((v,i)=>mix(v,b[i],u));
 const phase=(u,a=0,b=1)=>minimumJerk((u-a)/(b-a));
 const arc=u=>Math.sin(Math.PI*clamp(u,0,1))**2;
@@ -16,26 +17,30 @@ const actions=[
 ];
 const neutral={left:[.085,.08,.21],right:[-.085,.08,.21]};
 const basePoles={left:[.45,.25,-.15],right:[-.45,.25,-.15]};
+/* Every place a hand rests is clear of the performer's own jacket (measured on the avatar, shared with the other
+   forms): the reaction fist rests on the side of the hip, not inside it. */
+const shoulderOf=s=>[sign(s)*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0];
+const clearHands=t=>{for(const s of ['left','right'])t.hands[s]=handClear(t.hands[s],shoulderOf(s));return t;};
 function armTargets(kind,side){
  const hands={left:[...neutral.left],right:[...neutral.right]},poles={left:[...basePoles.left],right:[...basePoles.right]};
- if(kind==='ready')return{hands,poles};
+ if(kind==='ready')return clearHands({hands,poles});
  if(kind==='kick'){
   for(const s of ['left','right']){hands[s]=[sign(s)*.16,.35,.23];poles[s]=[sign(s)*.44,.20,.14];}
-  return{hands,poles};
+  return clearHands({hands,poles});
  }
- const other=side==='left'?'right':'left',sx=sign(side);hands[other]=[sign(other)*.15,.05,0];
+ const other=side==='left'?'right':'left',sx=sign(side);hands[other]=[sign(other)*CHAMBER[0],CHAMBER[1],CHAMBER[2]];
  if(kind==='low'){hands[side]=[sx*.11,.04,.38];poles[side]=[sx*.48,.28,.05];}
  if(kind==='punch'){hands[side]=[sx*.15,.30,.52];poles[side]=[sx*.46,.25,.08];}
  if(kind==='inside'){hands[side]=[-sx*.015,.37,.33];poles[side]=[sx*.35,.16,.19];}
  if(kind==='high'){hands[side]=[sx*.14,.82,.16];poles[side]=[sx*.44,.57,.06];}
- return{hands,poles};
+ return clearHands({hands,poles});
 }
 function chamber(kind,side){
  if(kind==='ready'||kind==='kick')return armTargets(kind,side);
  const t=armTargets('punch',side),other=side==='left'?'right':'left',sx=sign(side);
  t.hands[other]=[sign(other)*.09,.18,.38];
- t.hands[side]=kind==='punch'?[sx*.15,.06,0]:kind==='inside'?[sx*.33,.38,.25]:kind==='high'?[-sx*.10,.26,.20]:[-sx*.12,.45,.15];
- t.poles[side]=[sx*.34,.18,.22];return t;
+ t.hands[side]=kind==='punch'?[sx*CHAMBER[0],CHAMBER[1]+.01,CHAMBER[2]]:kind==='inside'?[sx*.33,.38,.25]:kind==='high'?[-sx*.10,.26,.20]:[-sx*.12,.45,.15];
+ t.poles[side]=[sx*.34,.18,.22];return clearHands(t);
 }
 function deltaYaw(from,to,desc=''){
  let d=((to-from+540)%360)-180;
@@ -75,22 +80,34 @@ export function indexAtTime(t){
 }
 function armPath(plan,u,durationScale=1){
  const {kind,side,before,after}=plan;
- if(kind==='ready'||kind==='kick')return {hands:mixHands(before.hands,after.hands,phase(u)),poles:mixHands(before.poles,after.poles,phase(u))};
+ if(kind==='ready'||kind==='kick')return segment(before,after,phase(u));
  const mid=chamber(kind==='combo'?'low':kind,side),drive=driveStart(plan.duration,durationScale);
  if(kind==='combo'){
   const block=armTargets('low',side);
   const blockAt=.46,blockDrive=driveStart(plan.duration,durationScale,false,blockAt);
-  if(u<blockDrive)return {hands:mixHands(before.hands,mid.hands,phase(u,0,blockDrive)),poles:mixHands(before.poles,mid.poles,phase(u,0,blockDrive))};
-  if(u<blockAt)return {hands:mixHands(mid.hands,block.hands,phase(u,blockDrive,blockAt)),poles:mixHands(mid.poles,block.poles,phase(u,blockDrive,blockAt))};
-  return {hands:mixHands(block.hands,after.hands,phase(u,drive,IMPACT)),poles:mixHands(block.poles,after.poles,phase(u,drive,IMPACT))};
+  if(u<blockDrive)return segment(before,mid,phase(u,0,blockDrive));
+  if(u<blockAt)return segment(mid,block,phase(u,blockDrive,blockAt));
+  return segment(block,after,phase(u,drive,IMPACT));
  }
- if(u<drive)return {hands:mixHands(before.hands,mid.hands,phase(u,0,drive)),poles:mixHands(before.poles,mid.poles,phase(u,0,drive))};
- const v=phase(u,drive,IMPACT),hands=mixHands(mid.hands,after.hands,v);
- if(kind==='low'){hands[side][0]+=sign(side)*.04*arc(v);hands[side][2]+=.03*arc(v);}
- return {hands,poles:mixHands(mid.poles,after.poles,v)};
+ if(u<drive)return segment(before,mid,phase(u,0,drive));
+ const v=phase(u,drive,IMPACT),arms=segment(mid,after,v);
+ if(kind==='low'){arms.hands[side][0]+=sign(side)*.04*arc(v);arms.hands[side][2]+=.03*arc(v);}
+ return arms;
 }
 const mixHands=(a,b,u)=>Object.fromEntries(['left','right'].map(s=>[s,mix3(a[s],b[s],u)]));
-function solvePose({pelvis,yaw,feet,hands,poles,lean=0,twist=0,headYaw=0},t){
+/* A hand moves straight to its next place, unless that line would take it through the body: then it travels round the
+   front of the torso (the same at both ends, so the choice is per move, never within one). */
+const moveHand=(a,b,u)=>pathCutsTorso(v=>mix3(a,b,v))?aroundTorso(a,b,u)??aroundTorso(a,b,u,true)??mix3(a,b,u):mix3(a,b,u);
+const moveHands=(a,b,u)=>Object.fromEntries(['left','right'].map(s=>[s,moveHand(a[s],b[s],u)]));
+/* The elbow points out to the side (the lesson's original pole), and is behind the body when the fist rests at the hip,
+   so a chambered fist lies along the hip instead of pointing into it. Each move eases the elbow from its starting
+   place's setting to its ending place's over the move's own phase, like the hand, so it never swings faster than the arm. */
+const SIDE_POLE=[.62,.18,.22],HIP_POLE=[.33,.12,-.48],smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+const atHip=(hand,sx)=>smooth((sx*hand[0]-.12)/.10)*smooth((.28-hand[1])/.18)*smooth((.25-hand[2])/.20);
+const elbowPole=(w,sx)=>[sx*mix(SIDE_POLE[0],HIP_POLE[0],w),mix(SIDE_POLE[1],HIP_POLE[1],w),mix(SIDE_POLE[2],HIP_POLE[2],w)];
+const segment=(A,B,v)=>({hands:moveHands(A.hands,B.hands,v),poles:mixHands(A.poles,B.poles,v),
+ elbowAtHip:Object.fromEntries(['left','right'].map(s=>[s,mix(atHip(A.hands[s],sign(s)),atHip(B.hands[s],sign(s)),v)]))});
+function solvePose({pelvis,yaw,feet,hands,poles,elbowAtHip={},lean=0,twist=0,headYaw=0},t){
  const chestYaw=yaw+twist,chestToWorld=p=>add(pelvis,rotY(rotX(p,lean),chestYaw)),legs={},arms={};
  for(const side of ['left','right']){
   const sx=sign(side),foot=feet[side],hip=add(pelvis,rotY([sx*BODY.hipOffset[0],BODY.hipOffset[1],0],yaw));
@@ -103,7 +120,7 @@ function solvePose({pelvis,yaw,feet,hands,poles,lean=0,twist=0,headYaw=0},t){
   legs[side]={hip,knee:leg.joint,ankle:leg.end,yaw:foot.yaw,pitch:foot.pitch};
   const shoulder=chestToWorld([sx*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0]);
   const target=softArmTarget(shoulder,chestToWorld(hands[side]),BODY.upperArm,BODY.forearm);
-  const arm=solveTwoBone(shoulder,target,BODY.upperArm,BODY.forearm,chestToWorld([sx*.62,.18,.22]));
+  const arm=solveTwoBone(shoulder,target,BODY.upperArm,BODY.forearm,chestToWorld(elbowPole(elbowAtHip[side]??atHip(hands[side],sx),sx)));
   arms[side]={shoulder,elbow:arm.joint,wrist:arm.end};
  }
  return{t,pelvis,yaw,chestYaw,lean,headYaw,breath:0,arms,legs};
