@@ -1,7 +1,7 @@
 {
  "note": "The PNG exported from social-card.svg (docs/social-preview.md). Re-export the PNG and update both hashes together whenever the SVG or its embedded thumbnail changes.",
- "svgSha256": "a72ba0654a7854640e1392f07e99796279d3717ce69ccd29e63f43919e30fce0",
- "pngSha256": "fa72ed41a562f2a5fff32cd262b6f3b8921db18e6e1e8ff527adfbeb26925490",
+ "svgSha256": "611bf48b33133983a4504465018661f7ec228fffd07398afa77da00dea46b319",
+ "pngSha256": "5b5b4abc676d242421f4a3749d20982b530c944f3da0216415184d052c815aca",
  "thumbnail": "assets/forms/taegeuk-4.webp",
- "thumbnailSha256": "5c7cb194a16f8c448b2731a7707990c98c841d70d0e3f7b78f31b77898119797"
+ "thumbnailSha256": "1d92db7e159e40c2eff81be459825297ed7b90cd1d928d92a78bc6a0c0b4b22a"
 }

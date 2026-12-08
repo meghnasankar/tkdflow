@@ -206,7 +206,9 @@ function armTargets(actions,bodyHeading=0){
   const {type}=action,side=(action.side==='both'?action.leadSide:action.side)==='right'?'right':'left',s=sign(side),o=other(side);
   if(type==='ready')continue;
   if(type.includes('kick')||type==='knee-strike'||type==='bending-ready'){
-   for(const v of sides)if(!activeSides.has(v))state.hands[v]=[sign(v)*.16,.35,.23];continue;
+   // In a kick the free hands guard a little higher and wider than the chest, so the rising thigh clears the forearms;
+   // the bending-ready stance keeps its own guard.
+   for(const v of sides)if(!activeSides.has(v))state.hands[v]=type==='bending-ready'?[sign(v)*.16,.35,.23]:[sign(v)*.21,.42,.15];continue;
   }
   if(!activeSides.has(o))state.hands[o]=[sign(o)*CHAMBER[0],CHAMBER[1],CHAMBER[2]];
   if(targets[type])state.hands[side]=targets[type](s);
