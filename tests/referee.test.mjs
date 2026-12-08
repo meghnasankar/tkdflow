@@ -365,7 +365,8 @@ test('push: both of the pusher\'s drawn hands rest on the protector for the whol
 
 /* Kick footwork, measured on the drawn poses: a foot on the floor stays put. From contact until the kick has landed
    (tc .. tc + 0.8 s) the kicker's planted feet slide at most 2 cm in all (the support foot pivots, it doesn't glide back),
-   and the kicker lands clear of the defender: no kicker foot within 0.4 m of a defender foot, now or at the clip's end. */
+   a kicker who falls included (the standing foot scraped 20 cm as the fall began), and the kicker lands clear of the
+   defender: no kicker foot within 0.4 m of a defender foot, now or at the clip's end. */
 test('kicks: no planted foot glides along the floor after contact, and the kicker lands clear of the defender\'s feet', () => {
   const kicks = SCENARIOS.filter(s => /^(instep|ball|heel)/.test((s.contact || s.miss)?.limb || ''));
   assert.ok(kicks.length >= 9, 'every kick scenario is checked');
@@ -375,7 +376,7 @@ test('kicks: no planted foot glides along the floor after contact, and the kicke
     let slide = 0;
     for (const side of ['left', 'right']) { let prev = null;
       for (let t = s.tc; t <= s.tc + .8 + 1e-9; t += 1 / 240) { const a = pose(s, by, t).legs[side].ankle; if (prev && prev[1] <= planted && a[1] <= planted) slide += h(a, prev); prev = a; } }
-    if (!s.fall) assert.ok(slide <= .02, `${s.id}: the kicker's planted feet slide ${(slide * 100).toFixed(1)} cm after contact (at most 2 cm)`);
+    assert.ok(slide <= .02, `${s.id}: the kicker's planted feet slide ${(slide * 100).toFixed(1)} cm after contact (at most 2 cm)`);
     for (const t of [s.tc + .8, s.duration]) {
       if (s.fall && t >= s.fall.by) continue;
       const a = pose(s, by, t), d = pose(s, other, t);
@@ -488,11 +489,11 @@ test('kicks: every foot swings onto its target the way its technique does', () =
 
 /* Walking: no fighter skates. A foot is planted while its ankle is within 1.5 cm of standing height; over a whole
    exchange it moves at most 10 cm along the floor while planted (fighters step: a moving foot lifts). The published
-   boundary and push exchanges slid the feet 0.7–3.4 m. A fall may scrape a foot. */
+   boundary and push exchanges slid the feet 0.7–3.4 m. A fall too: the standing foot pivots where it is (it scraped
+   24 cm in all when the fallen pose was placed from the landing stance). */
 test('fighters step instead of gliding: planted feet hardly move along the floor in any exchange', () => {
   const planted = BODY.ankleHeight + .015, dt = 1 / 240;
   for (const s of SCENARIOS) for (const who of ['blue', 'red']) {
-    if (s.fall?.fighter === who) continue;
     let slide = 0;
     for (const side of ['left', 'right']) { let prev = null;
       for (let t = 0; t <= s.duration + 1e-9; t += dt) { const a = pose(s, who, t).legs[side].ankle; if (prev && prev[1] <= planted && a[1] <= planted) slide += Math.hypot(a[0] - prev[0], a[2] - prev[2]); prev = a; } }
@@ -519,10 +520,9 @@ test('the fighters\' legs never pass through each other', () => {
 /* Every foot a key sets on the floor gets there: the leg reaches it (the drawn ankle within 1 cm of its spot), so no
    foot hangs in the air or trails behind a body that has moved on. The stepping punch's lunge carried the hips beyond
    the planted rear foot's reach (it hung 11–14 cm off the floor), and the first stepping walk stretched strides beyond
-   the legs (feet up to 10 cm short of their spots). A fall is its own motion. */
+   the legs (feet up to 10 cm short of their spots). A fall included. */
 test('every foot a key puts on the floor reaches it', () => {
   for (const s of SCENARIOS) for (const who of ['blue', 'red']) for (let t = 0; t <= s.duration + 1e-9; t += 1 / 120) {
-    if (s.fall?.fighter === who && t >= s.fall.by - .5) break;
     const st = stateAt(s.keys[who], t), p = solveFighter(st);
     for (const side of ['left', 'right']) { const q = st.feet[side].pos; if (q[1] > BODY.ankleHeight + .03) continue;
       const a = p.legs[side].ankle, d = Math.hypot(a[0] - q[0], a[1] - q[1], a[2] - q[2]);
@@ -540,6 +540,51 @@ test('punches: the stepping foot stays planted as the fist snaps back', () => {
     for (let t = s.tc; t <= s.tc + .05 + 1e-9; t += 1 / 240) for (const side of ['left', 'right']) {
       const y = pose(s, by, t).legs[side].ankle[1];
       assert.ok(y <= BODY.ankleHeight + .005, `${s.id} at ${t.toFixed(3)} s: the ${side} foot is ${((y - BODY.ankleHeight) * 100).toFixed(1)} cm off the floor`);
+    }
+  }
+});
+
+/* Punches, on the drawn meshes: the punching arm goes past the defender's guard, not through it. Both fighters are posed
+   exactly as the arena draws them; every edge of the punching arm's skin and sleeve triangles (all three corners on that
+   arm's bones) is tested against the defender's arm triangles, and the other way round, from 0.15 s before contact to
+   0.1 s after, 120 times a second. The trunk punch's planner judged its target on the arm before the fist was placed
+   exactly; the arm as it landed then crossed the lead guard's sleeve for eight frames at impact. Capsules can't judge
+   this: round loose sleeves they overlap by 4 cm where the drawn sleeves only touch. */
+test('punches: the punching arm passes the defender\'s guard without going through it (drawn meshes)', async () => {
+  const THREE = await import('../vendor/three/three.module.js'), {createAvatarCore} = await import('../js/animation/avatar-core.js');
+  const meta = JSON.parse(readFileSync(new URL('../assets/animation/avatar-v2.json', import.meta.url))), bin = readFileSync(new URL('../assets/animation/avatar-v2.bin', import.meta.url));
+  const core = createAvatarCore(THREE), av = core.buildAvatar(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength)), poser = core.createPoser(av), names = meta.bones.map(b => b.name);
+  const ARM = /^(shoulder|upper|elbow|fore|hand|index\d|middle\d|ring\d|pinky\d|thumb\d)\.([LR])$/, meshes = [];
+  av.root.traverse(o => { if (o.isSkinnedMesh && (o.name === 'skin' || o.name === 'cloth')) meshes.push(o); });
+  // Each mesh's arm triangles, by side.
+  const arms = meshes.map(m => { const g = m.geometry, a = g.attributes, idx = g.index.array, out = {L: [], R: []};
+    const side = i => { let w = -1, bi = 0; for (let k = 0; k < 4; k++) { const x = a.skinWeight.getComponent(i, k); if (x > w) { w = x; bi = a.skinIndex.getComponent(i, k); } } return ARM.exec(names[bi])?.[2]; };
+    for (let t = 0; t < idx.length; t += 3) { const s0 = side(idx[t]); if (s0 && side(idx[t + 1]) === s0 && side(idx[t + 2]) === s0) out[s0].push(idx[t], idx[t + 1], idx[t + 2]); }
+    return out; });
+  // The posed triangles (world space) of the given sides, as flat coordinates.
+  const posed = (p, sides) => { poser(p); av.root.updateMatrixWorld(true); const v = new THREE.Vector3(), out = [];
+    meshes.forEach((m, k) => { const cache = new Map(), at = i => { let q = cache.get(i); if (!q) { m.getVertexPosition(i, v); v.applyMatrix4(m.matrixWorld); cache.set(i, q = [v.x, v.y, v.z]); } return q; };
+      for (const s of sides) { const list = arms[k][s]; for (let j = 0; j < list.length; j++) out.push(at(list[j])); } });
+    return out; };
+  const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const segTri = (p, q, a, b, c) => { const e1 = sub3(b, a), e2 = sub3(c, a), d = sub3(q, p), h = cross3(d, e2), det = dot3(e1, h); if (Math.abs(det) < 1e-14) return false;
+    const f = 1 / det, s = sub3(p, a), u = f * dot3(s, h); if (u < 0 || u > 1) return false; const k = cross3(s, e1), w = f * dot3(d, k); if (w < 0 || u + w > 1) return false; const r = f * dot3(e2, k); return r > 0 && r < 1; };
+  // Edges of one triangle set through the triangles of another, with a 2 cm grid to find the triangles near each edge.
+  const crossings = (A, B) => { const cell = .02, grid = new Map(), key = (x, y, z) => `${x},${y},${z}`, c = x => Math.floor(x / cell);
+    for (let t = 0; t < B.length; t += 3) { const lo = [0, 1, 2].map(j => c(Math.min(B[t][j], B[t + 1][j], B[t + 2][j]))), hi = [0, 1, 2].map(j => c(Math.max(B[t][j], B[t + 1][j], B[t + 2][j])));
+      for (let x = lo[0]; x <= hi[0]; x++) for (let y = lo[1]; y <= hi[1]; y++) for (let z = lo[2]; z <= hi[2]; z++) { const k = key(x, y, z); let l = grid.get(k); if (!l) grid.set(k, l = []); l.push(t); } }
+    let n = 0;
+    for (let t = 0; t < A.length; t += 3) for (const [p, q] of [[A[t], A[t + 1]], [A[t + 1], A[t + 2]], [A[t + 2], A[t]]]) {
+      const lo = [0, 1, 2].map(j => c(Math.min(p[j], q[j]))), hi = [0, 1, 2].map(j => c(Math.max(p[j], q[j]))), seen = new Set();
+      for (let x = lo[0]; x <= hi[0]; x++) for (let y = lo[1]; y <= hi[1]; y++) for (let z = lo[2]; z <= hi[2]; z++) for (const b of grid.get(key(x, y, z)) || []) { if (seen.has(b)) continue; seen.add(b); if (segTri(p, q, B[b], B[b + 1], B[b + 2])) n++; } }
+    return n; };
+  const punches = SCENARIOS.filter(s => /^fist/.test(s.contact?.limb || ''));
+  assert.ok(punches.length >= 3, 'every punch scenario is checked');
+  for (const s of punches) {
+    const c = s.contact, S = c.limb.endsWith('left') ? 'L' : 'R';
+    for (let t = s.tc - .15; t <= s.tc + .1 + 1e-9; t += 1 / 120) {
+      const A = posed(pose(s, c.by, t), [S]), D = posed(pose(s, c.on, t), ['L', 'R']), n = crossings(A, D) + crossings(D, A);
+      assert.equal(n, 0, `${s.id} at ${t.toFixed(3)} s: the punching arm crosses the defender's arms (${n} edge crossings)`);
     }
   }
 });

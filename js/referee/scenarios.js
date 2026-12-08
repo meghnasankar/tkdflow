@@ -319,9 +319,11 @@ function punch({A0, D, side, region, tc, depth = .012}) {
     return m; };
   let strike;
   if (region === 'head') strike = surfacePoint(dp, 'head', add(headCentre(dp), rotY([Math.sin(across), .05, Math.cos(across)], D.chestYaw ?? D.yaw)), depth);
-  else {   // the trunk point the punch reaches past the guard: the clearest of the protector's front, nearest its centre
+  else {   // the trunk point the punch reaches past the guard: the clearest of the protector's front, nearest its centre,
+    // judged on the arm as it lands (after landOn places the fist exactly), not on the rough stance before it: the rough
+    // stance said the forearm only touched the lead elbow where the landed arm went 7 cm into it (the sleeves crossed)
     let best = null;
-    for (let ai = -6; ai <= 6; ai++) for (const y of [.10, .12, .14, .18, .22, .26]) { const a = ai * .1, p = trunkSurface(dp, a, y, depth), c = clearance(stanceFor(p)), score = Math.min(c, .04) - .02 * Math.abs(a);
+    for (let ai = -6; ai <= 6; ai++) for (const y of [.10, .12, .14, .18, .22, .26]) { const a = ai * .1, p = trunkSurface(dp, a, y, depth), c = clearance(landOn(stanceFor(p), `fist:${side}`, p)), score = Math.min(c, .04) - .02 * Math.abs(a);
       if (!best || score > best.score) best = {p, score}; }
     strike = best.p;
   }
@@ -522,13 +524,17 @@ S.push(retreatOut(8, 'wt-boundary-last10', 'Stepping over the line with 8 second
     options: [{label: 'Blue +1 (red crossed the line)', outcome: {blue: 1, red: 0}}, {label: 'Red +1', outcome: {blue: 0, red: 1}}, {label: 'No decision', outcome: {blue: 0, red: 0}}]
   }));
 }
-{ // A scoring back kick, then the kicker loses balance and falls.
-  const k = kickRed('back', 'trunk'); const last = k.keys[k.keys.length - 1].state, f = forward(BLUE0.yaw);
-  const fallen = shifted(last, f[0] * .1, f[2] * .1, {lean: 25}); fallen.pelvis[1] = .42;
-  fallen.feet.left = {pos: add(fallen.pelvis, [.18, -.35, .32]).map((v, i) => i === 1 ? .07 : v), yaw: 0, pitch: 0, pole: [0, 1, .3]};
-  fallen.feet.right = {pos: add(fallen.pelvis, [-.15, -.35, .1]).map((v, i) => i === 1 ? .07 : v), yaw: 0, pitch: 0, pole: [0, 1, .3]};
+{ // A scoring back kick, then the kicker loses balance and falls: down onto the seat behind the standing foot, which
+  // stays where it kicked from (it pivots as the body turns and drops; it doesn't scrape along the floor, as it did by
+  // 20 cm when the fallen pose was placed from the landing stance), the kicking leg coming down beside it.
+  const k = kickRed('back', 'trunk'); const last = k.keys[k.keys.length - 1].state, plant = k.keys[5].state.feet.left.pos;
+  const fallen = structuredClone(last); fallen.lean = 25; fallen.pelvis = [plant[0] - .18, .42, plant[2] - .32];
+  fallen.feet.left = {pos: [plant[0], BODY.ankleHeight, plant[2]], yaw: 0, pitch: 0, pole: [0, 1, .3]};
+  // The kicking foot comes down onto the floor (`arc`: it lands steeply), not along it; held there, it stays put.
+  fallen.feet.right = {pos: add(fallen.pelvis, [-.15, -.35, .1]).map((v, i) => i === 1 ? .07 : v), yaw: 0, pitch: 0, pole: [0, 1, .3], arc: .05};
   fallen.handsWorld = {left: [fallen.pelvis[0] + .3, .02 + .03, fallen.pelvis[2] - .05], right: [fallen.pelvis[0] - .3, .05, fallen.pelvis[2] + .05]};
-  const keys = [...k.keys.slice(0, 6), {t: 2.15, state: fallen}, {t: 3.4, state: fallen}];
+  const lying = structuredClone(fallen); delete lying.feet.right.arc;
+  const keys = [...k.keys.slice(0, 6), {t: 2.15, state: fallen}, {t: 3.4, state: lying}];
   S.push(scenario({
     id: 'wt-turning-then-fall', profile: 'wt-2026', title: 'A scoring back kick, then a fall', clock: 19, tc: 1.5, duration: 3.4,
     keys: {blue: keys, red: rock(RED0, 1.5, .08)}, contact: {by: 'blue', limb: k.limb, region: 'trunk', on: 'red'}, fall: {fighter: 'blue', by: 2.15},
