@@ -1,8 +1,8 @@
 /* Referee practice scenarios: deterministic exchanges between Chung (blue) and Hong (red), each with its rule profile,
    round clock, sensor and judge evidence, and the facts the decision rests on. The movement is authored so the
    contact (or the miss, the line crossing, the fall) is visible and is checked by tests/referee.test.mjs. */
-import {add, sub, scale, norm, len, dot, clamp, rotY, BODY} from '../animation/motion-math.js';
-import {stance, shifted, solveFighter, stateAt, strikePoint, headCentre, trunkSurface, trunkNormal, toBody, distanceToTarget, bodyGap, selfGap, segmentGap, footPoint, footTurn, TRUNK, HEAD, FOOT, THIGH, forward, leftOf, FIST} from './fighter.js';
+import {add, sub, scale, norm, len, dot, clamp, rotY, minimumJerk, BODY} from '../animation/motion-math.js';
+import {stance, shifted, solveFighter, stateAt, pastBoundary, strikePoint, headCentre, trunkSurface, trunkNormal, toBody, distanceToTarget, bodyGap, selfGap, segmentGap, footPoint, footTurn, TRUNK, HEAD, FOOT, THIGH, forward, leftOf, FIST} from './fighter.js';
 
 /* Make the strike point of `limb` land exactly on `strike`: move the hand or foot by the remaining error, or, when the
    limb is at full reach, the whole body (pelvis and feet). Deterministic: a fixed number of passes. Steps are halved
@@ -436,14 +436,38 @@ const S = [];
   steps: ['Hong (red) kicks low with the right foot.', 'The foot strikes the front of Chung’s thigh at 1.50 s; Chung was not lowering into the kick.'],
   options: [{label: 'Blue +1', outcome: {blue: 1, red: 0}}, {label: 'Red +2', outcome: {blue: 0, red: 2}}, {label: 'No decision', outcome: {blue: 0, red: 0}}]
 })); }
+/* A fighter's walk from key time t0 to t1 in n steps, the feet taking turns (`first` steps first): the hips travel the
+   whole way smoothly (accelerating and slowing over the walk, steady between steps), and in each step one foot lifts and
+   moves while the other stays planted, so no foot slides along the floor. `body(p)` gives the state with the hips p of
+   the way (0..1); each foot covers the distance it moves in n / 2 steps. Returns the keys after t0. */
+function walk(body, t0, t1, n, first) {
+  const s0 = body(0), s1 = body(1), keys = [], other = first === 'left' ? 'right' : 'left', taken = {left: 0, right: 0};
+  for (let i = 1; i <= n; i++) {
+    const s = body(minimumJerk(i / n)), foot = i % 2 ? first : other; taken[foot]++;
+    for (const side of ['left', 'right']) {
+      const f = Math.min(1, taken[side] / Math.ceil(n / 2)), a = s0.feet[side].pos, b = s1.feet[side].pos;
+      s.feet[side] = {...s.feet[side], pos: [a[0] + (b[0] - a[0]) * f, a[1], a[2] + (b[2] - a[2]) * f]};
+      if (side === foot) s.feet[side].arc = .05;
+    }
+    keys.push({t: t0 + (t1 - t0) * i / n, state: s, ...(i < n ? {ease: 'linear'} : {})});
+  }
+  return keys;
+}
+/* The first moment any part of a fighter's foot is over the boundary line (the scenario's stated moment is when it is). */
+function firstCross(keys, side, from, to) {
+  for (let t = from; t <= to + 1e-9; t += 1 / 240) if (pastBoundary(solveFighter(stateAt(keys, t)).legs[side], ARENA.apothem) > 0) return Math.round(t * 1000) / 1000;
+  throw new Error('the foot never crosses the line');
+}
 /* Boundary crossings: near one side of the octagon (the line at z = 4.0). Red retreats with nobody pushing. */
 function retreatOut(clock, id, title) {
   const near = 3.25, red0 = stance({x: 0, z: near, yaw: 180}), blue0 = stance({x: 0, z: near - 1.5, yaw: 0});
-  const red1 = shifted(red0, 0, .55), blue1 = shifted(blue0, 0, .35);
-  const crossT = 1.42;   // the rear heel reaches the line (checked in tests)
+  // Red backs away in four steps, the rear foot first; Blue follows in two, the lead foot first.
+  const red = [{t: 0, state: red0}, {t: .6, state: red0}, ...walk(p => shifted(red0, 0, .55 * p), .6, 1.9, 4, 'right'), {t: 3.2, state: shifted(red0, 0, .55)}];
+  const blue = [{t: 0, state: blue0}, {t: .6, state: blue0}, ...walk(p => shifted(blue0, 0, .35 * p), .6, 1.9, 2, 'left'), {t: 3.2, state: shifted(blue0, 0, .35)}];
+  const crossT = firstCross(red, 'right', .6, 3.2);   // the rear foot reaches the line (checked in tests)
   return scenario({
     id, profile: 'wt-2026', title, clock, tc: crossT,
-    keys: {red: [{t: 0, state: red0}, {t: .6, state: red0}, {t: 1.9, state: red1}, {t: 3.2, state: red1}], blue: [{t: 0, state: blue0}, {t: .6, state: blue0}, {t: 1.9, state: blue1}, {t: 3.2, state: blue1}]},
+    keys: {red, blue},
     boundary: {fighter: 'red', side: 'right', line: ARENA.apothem},
     evidence: {pss: '—', judges: '—'},
     facts: {attacker: 'blue', technique: null, target: null, contact: false, pss: false, judges: false, clock, penalties: [{on: 'red', act: 'boundary', why: 'crossing the boundary line', cite: 'boundary'}]},
@@ -464,9 +488,16 @@ S.push(retreatOut(8, 'wt-boundary-last10', 'Stepping over the line with 8 second
   // Vertical fists (thumbs up, roll ±90°): the knuckles, not the side of a drooping fist, rest on the protector. The hands
   // arrive and leave straight on and off the protector, already rolled, so no finger sweeps through it.
   const push = (t, back = 0) => { const b = shifted(blue0, 0, .55 + t * .7); const r = solveFighter(shifted(redOpen, 0, t * .7)); b.handsWorld = {left: trunkSurface(r, -.5, .22, -PUSH_SETBACK.left - back), right: trunkSurface(r, .5, .22, -PUSH_SETBACK.right - back)}; b.lean = 8; b.roll = {left: 90, right: -90}; return b; };
+  // Blue steps in (lead foot, then rear) as the hands come up, pushes Red back 0.7 m over four steps each (Red's rear foot
+  // first, stepping back; Blue's lead foot first), lets go and steps back in two. Both fighters' hips move together, so
+  // the hands stay on the protector.
+  const approach = walk(p => { const b = shifted(blue0, 0, .55 * p); return p < 1 ? b : push(0, .10); }, .5, .8, 2, 'left');
+  const driven = walk(p => push(p), .9, 1.9, 4, 'left'), backOff = walk(p => shifted(blue0, 0, 1.25 - .45 * p), 2.2, 3.2, 2, 'right');
+  const blue = [{t: 0, state: blue0}, {t: .5, state: blue0}, ...approach, {t: .9, state: push(0)}, ...driven, {t: 2.2, state: push(1, .10)}, ...backOff];
+  const red = [{t: 0, state: red0}, {t: .6, state: red0}, {t: .9, state: redOpen}, ...walk(p => shifted(redOpen, 0, .7 * p), .9, 1.9, 4, 'right'), {t: 3.2, state: shifted(red0, 0, .7)}];
   S.push(scenario({
-    id: 'wt-pushed-out', profile: 'wt-2026', title: 'Pushed over the line', clock: 25, tc: 1.45,
-    keys: {blue: [{t: 0, state: blue0}, {t: .5, state: blue0}, {t: .8, state: push(0, .10)}, {t: .9, state: push(0)}, {t: 1.9, state: push(1)}, {t: 2.2, state: push(1, .10)}, {t: 3.2, state: shifted(blue0, 0, .8)}], red: [{t: 0, state: red0}, {t: .6, state: red0}, {t: .9, state: redOpen}, {t: 1.9, state: shifted(redOpen, 0, .7)}, {t: 3.2, state: shifted(red0, 0, .7)}]},
+    id: 'wt-pushed-out', profile: 'wt-2026', title: 'Pushed over the line', clock: 25, tc: firstCross(red, 'right', .9, 3.2),
+    keys: {blue, red},
     boundary: {fighter: 'red', side: 'right', line: ARENA.apothem}, push: {by: 'blue', on: 'red', from: .9, to: 1.9},
     evidence: {pss: '—', judges: '—'},
     facts: {attacker: 'blue', technique: null, target: null, contact: false, pss: false, judges: false, clock: 25, penalties: [{on: 'blue', act: 'push', why: 'pushing the opponent out of the boundary line with prolonged contact', cite: 'push'}], cleared: [{on: 'red', act: 'boundary', why: 'Hong crossed the line because of Chung’s prohibited push, so Hong gets no penalty', cite: 'boundary'}]},

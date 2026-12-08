@@ -201,7 +201,8 @@ export function solveFighter(s) {
   return {pelvis, yaw, chestYaw, lean, ...(tilt ? {tilt} : {}), ...(chestTilt ? {chestTilt} : {}), headYaw: s.headYaw || 0, breath: 0, arms, legs};
 }
 
-/* Keyframes [{t, state}] → state at time t, eased between keys (minimum jerk), so every replay is identical. */
+/* Keyframes [{t, state}] → state at time t, eased between keys (minimum jerk; a key marked `ease: 'linear'` is reached at
+   a steady pace, so a walk's hips don't stop at every step), so every replay is identical. */
 function mixValue(a, b, u) {
   if (typeof a === 'number' && typeof b === 'number') return a + (b - a) * u;
   if (Array.isArray(a) && Array.isArray(b)) return a.map((v, i) => mixValue(v, b[i], u));
@@ -221,7 +222,7 @@ export function stateAt(keys, t) {
   for (let i = 1; i < keys.length; i++) if (t <= keys[i].t) {
     let a = keys[i - 1].state, b = keys[i].state; const sides = [...new Set([...Object.keys(a.handsWorld || {}), ...Object.keys(b.handsWorld || {})])];
     if (sides.length) { a = withWorldHands(a, sides); b = withWorldHands(b, sides); }
-    const v = minimumJerk((t - keys[i - 1].t) / (keys[i].t - keys[i - 1].t)), m = turnFeet(mixValue(a, b, v), a, b, v);
+    const u = (t - keys[i - 1].t) / (keys[i].t - keys[i - 1].t), v = keys[i].ease === 'linear' ? u : minimumJerk(u), m = turnFeet(mixValue(a, b, v), a, b, v);
     return stepLift(keys[i].via ? viaFeet(m, a, b, keys[i].via, v) : m, keys[i - 1].state, keys[i].state, v);
   }
   return keys[keys.length - 1].state;

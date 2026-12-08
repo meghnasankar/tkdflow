@@ -461,3 +461,17 @@ test('kicks: the stored plans are the planner\'s, and the legs clear the defende
     }
   }
 });
+
+/* Walking: no fighter skates. A foot is planted while its ankle is within 1.5 cm of standing height; over a whole
+   exchange it moves at most 10 cm along the floor while planted (fighters step: a moving foot lifts). The published
+   boundary and push exchanges slid the feet 0.7–3.4 m. A fall may scrape a foot. */
+test('fighters step instead of gliding: planted feet hardly move along the floor in any exchange', () => {
+  const planted = BODY.ankleHeight + .015, dt = 1 / 240;
+  for (const s of SCENARIOS) for (const who of ['blue', 'red']) {
+    if (s.fall?.fighter === who) continue;
+    let slide = 0;
+    for (const side of ['left', 'right']) { let prev = null;
+      for (let t = 0; t <= s.duration + 1e-9; t += dt) { const a = pose(s, who, t).legs[side].ankle; if (prev && prev[1] <= planted && a[1] <= planted) slide += Math.hypot(a[0] - prev[0], a[2] - prev[2]); prev = a; } }
+    assert.ok(slide <= .10, `${s.id}: ${who}'s planted feet slide ${(slide * 100).toFixed(1)} cm along the floor (at most 10 cm)`);
+  }
+});
