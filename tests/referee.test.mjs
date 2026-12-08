@@ -5,8 +5,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {PROFILES, CITES, decide, countAfter} from '../js/referee/rules.js';
-import {SCENARIOS, ARENA} from '../js/referee/scenarios.js';
-import {solveFighter, stateAt, strikePoint, distanceToTarget, forward, pastBoundary, trunkShellPoint, trunkRadius, trunkTop, toBody, TRUNK} from '../js/referee/fighter.js';
+import {SCENARIOS, ARENA, KICKS, KICK_PLANS, planKick} from '../js/referee/scenarios.js';
+import {solveFighter, stateAt, strikePoint, distanceToTarget, forward, pastBoundary, trunkShellPoint, trunkRadius, trunkTop, toBody, TRUNK, bodyGap, selfGap} from '../js/referee/fighter.js';
 import {trunkProtector, placeProtector} from '../js/referee/arena.js';
 import {framing, cameraFor, project, legacyCamera, PRESETS, HOME, ZOOM} from '../js/referee/framing.js';
 import {BODY, len, sub} from '../js/animation/motion-math.js';
@@ -367,7 +367,7 @@ test('push: both of the pusher\'s drawn hands rest on the protector for the whol
    (tc .. tc + 0.8 s) the kicker's planted feet slide at most 2 cm in all (the support foot pivots, it doesn't glide back),
    and the kicker lands clear of the defender: no kicker foot within 0.4 m of a defender foot, now or at the clip's end. */
 test('kicks: no planted foot glides along the floor after contact, and the kicker lands clear of the defender\'s feet', () => {
-  const kicks = SCENARIOS.filter(s => /^(ball|heel)/.test((s.contact || s.miss)?.limb || ''));
+  const kicks = SCENARIOS.filter(s => /^(instep|ball|heel)/.test((s.contact || s.miss)?.limb || ''));
   assert.ok(kicks.length >= 9, 'every kick scenario is checked');
   const planted = BODY.ankleHeight + .015, h = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
   for (const s of kicks) {
@@ -402,5 +402,62 @@ test('punches: the drawn fist lands on the protector or head protector, not buri
     for (const [i, sd] of side) { if (sd !== S) continue; v.fromBufferAttribute(a.position, i); skin.applyBoneTransform(i, v); v.applyMatrix4(skin.matrixWorld); deepest = Math.min(deepest, distanceToTarget(d, c.region, [v.x, v.y, v.z])); }
     assert.ok(deepest <= .005, `${s.id}: the fist reaches the ${c.region} (closest skin ${(deepest * 1000).toFixed(1)} mm from it)`);
     assert.ok(deepest >= -.025, `${s.id}: the fist is not buried (${(-deepest * 1000).toFixed(1)} mm into the ${c.region}, at most 25 mm)`);
+  }
+});
+
+/* Kicks, on the drawn meshes: at contact the striking foot's skin (instep, heel or ball as the technique lands), posed
+   exactly as the arena draws it, touches the target (closest vertex within 5 mm of the surface) and is not buried in it
+   (at most 25 mm in); a frame before and after, it is off the target. The old strike point inside the foot put the drawn
+   toes 76–123 mm into the protector, head protector or thigh. */
+test('kicks: the drawn foot lands on the target, not buried in it, and comes straight off', async () => {
+  const THREE = await import('../vendor/three/three.module.js'), {createAvatarCore} = await import('../js/animation/avatar-core.js');
+  const meta = JSON.parse(readFileSync(new URL('../assets/animation/avatar-v2.json', import.meta.url))), bin = readFileSync(new URL('../assets/animation/avatar-v2.bin', import.meta.url));
+  const core = createAvatarCore(THREE), av = core.buildAvatar(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength)), poser = core.createPoser(av), names = meta.bones.map(b => b.name);
+  let skin = null, cloth = null; av.root.traverse(o => { if (o.isSkinnedMesh && o.name === 'skin') skin = o; if (o.isSkinnedMesh && o.name === 'cloth') cloth = o; });
+  const a = skin.geometry.attributes, FOOTB = /^foot\.([LR])$/, side = new Map(), cuff = new Map(), ca = cloth.geometry.attributes;
+  const dom = (g, i) => { let w = -1, bi = 0; for (let k = 0; k < 4; k++) { const x = g.skinWeight.getComponent(i, k); if (x > w) { w = x; bi = g.skinIndex.getComponent(i, k); } } return names[bi]; };
+  for (let i = 0; i < a.position.count; i++) { const m = FOOTB.exec(dom(a, i)); if (m) side.set(i, m[1]); }
+  for (let i = 0; i < ca.position.count; i++) { const m = /^(shin|foot)\.([LR])$/.exec(dom(ca, i)); if (m) cuff.set(i, m[2]); }
+  const kicks = SCENARIOS.filter(s => /^(instep|heel|ball)/.test(s.contact?.limb || ''));
+  assert.ok(kicks.length >= 9, 'every kick scenario is checked');
+  const deepestAt = (s, t) => { const c = s.contact, S = c.limb.endsWith('left') ? 'L' : 'R', d = pose(s, c.on, t); poser(pose(s, c.by, t)); av.root.updateMatrixWorld(true);
+    let deepest = 9; const v = new THREE.Vector3();
+    for (const [i, sd] of side) { if (sd !== S) continue; v.fromBufferAttribute(a.position, i); skin.applyBoneTransform(i, v); v.applyMatrix4(skin.matrixWorld); deepest = Math.min(deepest, distanceToTarget(d, c.region, [v.x, v.y, v.z])); }
+    return deepest; };
+  for (const s of kicks) {
+    const d = deepestAt(s, s.tc);
+    assert.ok(d <= .005, `${s.id}: the foot reaches the ${s.contact.region} (closest skin ${(d * 1000).toFixed(1)} mm from it)`);
+    assert.ok(d >= -.025, `${s.id}: the foot is not buried (${(-d * 1000).toFixed(1)} mm into the ${s.contact.region}, at most 25 mm)`);
+    for (const t of [s.tc - 1 / 30, s.tc + 1 / 30]) assert.ok(deepestAt(s, t) > 0, `${s.id}: the foot is off the ${s.contact.region} at ${t.toFixed(3)} s`);
+    // The trouser leg over the striking foot lands with it: its loose cuff may press into the target as cloth does, by at
+    // most 25 mm (the skin of the foot is checked above).
+    const c = s.contact, S = c.limb.endsWith('left') ? 'L' : 'R', dd = pose(s, c.on, s.tc); poser(pose(s, c.by, s.tc)); av.root.updateMatrixWorld(true);
+    let trouser = 9; const v = new THREE.Vector3();
+    for (const [i, sd] of cuff) { if (sd !== S) continue; cloth.getVertexPosition(i, v); v.applyMatrix4(cloth.matrixWorld); trouser = Math.min(trouser, distanceToTarget(dd, c.region, [v.x, v.y, v.z])); }
+    assert.ok(trouser >= -.025, `${s.id}: the trouser leg goes ${(-trouser * 1000).toFixed(1)} mm into the ${c.region} (at most 25 mm)`);
+  }
+});
+
+/* The kick plans are what the planner finds: where each kick lands, the leg's reach, the hip height, the approach and the
+   shape of the foot's path, chosen for clearance from the defender and from the kicker's own body (the arena loads the
+   stored plans instead of searching). Through every kick, the two fighters' drawn bodies (fighter.js capsules round the
+   dobok and gear) stay apart, the striking foot and shin on the target at contact excepted (the drawn trouser cuff there
+   is checked on the mesh above), and the kicking leg stays clear of
+   the kicker's own standing leg, arms, head and protector (a raised knee may press the protector by up to 5 cm). */
+test('kicks: the stored plans are the planner\'s, and the legs clear the defender and the kicker\'s own body', () => {
+  const names = new Set(KICKS.map(k => k.name));
+  assert.deepEqual([...names].sort(), Object.keys(KICK_PLANS).sort(), 'every kick has a stored plan, and every plan is used');
+  for (const name of names) assert.deepEqual(planKick(KICKS.find(k => k.name === name).args), KICK_PLANS[name], `${name}: the stored plan is the planner's`);
+  const parts = {head: ['head', 'neck'], trunk: ['trunk', 'chest'], 'below-waist': ['thigh.L', 'thigh.R']};
+  for (const s of SCENARIOS.filter(s => /^(instep|heel)/.test((s.contact || s.miss)?.limb || ''))) {
+    const c = s.contact || s.miss, side = c.limb.split(':')[1], k = side === 'left' ? 'L' : 'R';
+    for (let t = s.tc - .45; t <= s.tc + .8 + 1e-9; t += 1 / 60) {
+      if (s.fall && t > s.tc + .3) break;
+      const a = pose(s, c.by, t), d = pose(s, c.on, t), at = s.contact && Math.abs(t - s.tc) < .031;
+      const g = bodyGap(a, d, (x, y) => at && (x === 'foot.' + k || x === 'shin.' + k) && parts[c.region].includes(y));
+      assert.ok(g.gap > -.03, `${s.id} at ${t.toFixed(3)} s: ${g.a} ${(-g.gap * 100).toFixed(1)} cm into the defender's ${g.b}`);
+      const own = selfGap(a, side);
+      assert.ok(own.gap > -.05, `${s.id} at ${t.toFixed(3)} s: the kicking ${own.a} ${(-own.gap * 100).toFixed(1)} cm into the kicker's own ${own.b}`);
+    }
   }
 });

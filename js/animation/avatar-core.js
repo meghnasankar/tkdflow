@@ -121,10 +121,13 @@ function createPoser(av) {
   function apply(p0) {
     const p = lift ? {...p0, pelvis: raise(p0.pelvis), arms: Object.fromEntries(Object.entries(p0.arms).map(([k, a]) => [k, {...a, shoulder: raise(a.shoulder), elbow: raise(a.elbow), wrist: raise(a.wrist)}])), legs: Object.fromEntries(Object.entries(p0.legs).map(([k, l]) => [k, {...l, hip: raise(l.hip), knee: raise(l.knee), ankle: raise(l.ankle)}]))} : p0;
     world.clear();
+    // The pelvis and chest may also tilt sideways (`tilt`, `chestTilt`: about their own forward axis, as in a high kick
+    // that lifts the kicking hip and leans the trunk away); lessons never set them.
     const yawQ = new THREE.Quaternion().setFromAxisAngle(Y, p.yaw * Math.PI / 180);
-    const chestQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(p.lean * Math.PI / 180, p.chestYaw * Math.PI / 180, 0, 'YXZ'));
+    const pelvisQ = p.tilt ? yawQ.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), p.tilt * Math.PI / 180)) : yawQ;
+    const chestQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(p.lean * Math.PI / 180, p.chestYaw * Math.PI / 180, (p.chestTilt || 0) * Math.PI / 180, 'YXZ'));
     const pel = V(p.pelvis);
-    set('pelvis', pel.clone().add(R.pelvis.head.clone().sub(R.chest.head).applyQuaternion(yawQ)), yawQ);
+    set('pelvis', pel.clone().add(R.pelvis.head.clone().sub(R.chest.head).applyQuaternion(pelvisQ)), pelvisQ);
     set('chest', pel.clone(), chestQ);
     derive('neck'); world.get('neck').quat = chestQ.clone().multiply(new THREE.Quaternion().setFromAxisAngle(Y, (p.headYaw || 0) * Math.PI / 180)).multiply(R.neck.q);
     derive('head');
@@ -167,8 +170,9 @@ function createPoser(av) {
       set('thigh.' + S, hip, quatFromFrames(frame(knee.clone().sub(hip), lat), r0.thigh));
       set('shin.' + S, knee, quatFromFrames(frame(ank.clone().sub(knee), lat), r0.shin));
       // Feet: the lesson's yaw and pitch, measured against this mesh's own rest heading (the base foot toes out a little).
+      // A foot may also roll about its own length (the referee arena's turning kicks land on the instep); lessons never set it.
       const restYaw = (av.meta.feet?.[S]?.restHeadingDeg || 0) * Math.PI / 180;
-      const footRot = new THREE.Quaternion().setFromEuler(new THREE.Euler(l.pitch * Math.PI / 180, l.yaw * Math.PI / 180, 0, 'YXZ'));
+      const footRot = new THREE.Quaternion().setFromEuler(new THREE.Euler(l.pitch * Math.PI / 180, l.yaw * Math.PI / 180, (l.roll || 0) * Math.PI / 180, 'YXZ'));
       // Side kick: the sole (knife-foot and heel) faces the target along the shin. The lesson's own foot turn is kept
       // and only the smallest extra turn that points the sole along the shin is added, so the foot reads as a blade,
       // keeps the lesson's toe direction, and turns smoothly. It eases in as the kick rises and the foot turns (full

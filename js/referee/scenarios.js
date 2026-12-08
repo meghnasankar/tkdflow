@@ -1,8 +1,8 @@
 /* Referee practice scenarios: deterministic exchanges between Chung (blue) and Hong (red), each with its rule profile,
    round clock, sensor and judge evidence, and the facts the decision rests on. The movement is authored so the
    contact (or the miss, the line crossing, the fall) is visible and is checked by tests/referee.test.mjs. */
-import {add, sub, scale, norm, len, rotY, BODY} from '../animation/motion-math.js';
-import {stance, shifted, footAt, solveFighter, strikePoint, trunkCentre, headCentre, trunkSurface, toBody, TRUNK, HEAD, forward, leftOf, FIST} from './fighter.js';
+import {add, sub, scale, norm, len, dot, clamp, rotY, BODY} from '../animation/motion-math.js';
+import {stance, shifted, solveFighter, stateAt, strikePoint, headCentre, trunkSurface, trunkNormal, toBody, distanceToTarget, bodyGap, selfGap, segmentGap, footPoint, footTurn, TRUNK, HEAD, FOOT, THIGH, forward, leftOf, FIST} from './fighter.js';
 
 /* Make the strike point of `limb` land exactly on `strike`: move the hand or foot by the remaining error, or, when the
    limb is at full reach, the whole body (pelvis and feet). Deterministic: a fixed number of passes. Steps are halved
@@ -31,66 +31,263 @@ function surfacePoint(pose, region, from, depth = .012) {
   const f = toBody(pose, from), a = Math.atan2(f[0], f[2] - TRUNK.axisZ);
   return trunkSurface(pose, a, Math.min(.30, Math.max(.12, TRUNK.aimY + .3 * (f[1] - TRUNK.aimY))), depth);
 }
-function thighPoint(pose, from, depth = .012) {
-  const l = pose.legs.left, m = add(l.hip, scale(sub(l.knee, l.hip), .55)), d = flat(sub(from, m)); return add(m, scale(d, .08 - depth));
-}
 
-/* A kick with leg `side` from attacker state A0 to defender state D (static during the strike), contact at tc. */
-const REACH = {min: .74, max: .80};   // m, kicking hip to ankle at contact: knee a little bent at close range .. leg extended
-function kick({A0, D, side, kind, region, tc, depth = .012, approach = .45, recover = .55, land = .25}) {
-  const dp = solveFighter(D), facing = flat(sub(D.pelvis, A0.pelvis)), baseYaw = yawOf(facing), sx = side === 'left' ? 1 : -1;
-  const turning = kind === 'back' || kind === 'spin';
-  // Where the strike lands, seen from the attacker's side.
-  const from = add(A0.pelvis, scale(leftOf(baseYaw), kind === 'roundhouse' ? sx * .5 : 0));
-  const strike = region === 'below-waist' ? thighPoint(dp, from, depth) : surfacePoint(dp, region, add(from, [0, region === 'head' ? .25 : 0, 0]), depth);
-  const dir = kind === 'roundhouse' ? norm(sub(strike, add(from, [0, -.1, 0]))) : norm(sub(strike, add(A0.pelvis, [0, -.15, 0])));
-  // Body at contact: roundhouse turns the hips (kicking side back), turning kicks spin past the back.
-  const yaw = baseYaw + (kind === 'roundhouse' ? sx * 70 : kind === 'front' ? sx * 15 : kind === 'back' ? 180 : 200) * (kind === 'roundhouse' ? -1 : 1) * (kind === 'roundhouse' ? 1 : 1);
-  const foot = footAt(strike, dir, {heel: turning, pole: kind === 'roundhouse' ? add(norm([dir[0], 0, dir[2]]), [0, 1, 0]) : [0, .3, 0].map((v, i) => v + facing[i])});
-  // The kick is thrown from where the support foot already stands (it pivots there) when the target is in natural reach
-  // from that spot: the hips may settle back over the foot (up to 14 cm) at close range so that kicking hip to ankle is
-  // REACH.min .. REACH.max. A target out of that reach keeps the extended-leg strike pose on the kick line, and the
-  // support foot skips there (off the floor) on the way in.
-  const support = side === 'left' ? 'right' : 'left', vert = foot.pos[1] - (.95 + BODY.hipOffset[1]);
-  const hipOffset = rotY([sx * BODY.hipOffset[0], 0, 0], yaw), hip3 = [hipOffset[0], BODY.hipOffset[1], hipOffset[2]], lat = scale(leftOf(yaw), sx * .1), s0 = A0.feet[support].pos;
-  const pelvisAt = k => [s0[0] + facing[0] * k + lat[0], .95, s0[2] + facing[2] * k + lat[2]];
-  const reachAt = k => len(sub(foot.pos, add(pelvisAt(k), hip3)));
-  let k = .12; while (k > -.02 && reachAt(k) < REACH.min) k = Math.round((k - .01) * 100) / 100;
-  const planted = reachAt(k) >= REACH.min && reachAt(k) <= REACH.max;
-  let pelvis, supportPos;
-  if (planted) { pelvis = pelvisAt(k); supportPos = [s0[0], s0[1], s0[2]]; }
-  else {
-    const horiz = Math.sqrt(Math.max(.04, REACH.max ** 2 - vert ** 2));
-    pelvis = sub(sub([foot.pos[0], .95, foot.pos[2]], scale(facing, horiz)), [hipOffset[0], 0, hipOffset[2]]); pelvis[1] = .95;
-    supportPos = add(sub(pelvis, scale(facing, .12)), scale(leftOf(yaw), -sx * .1));
-  }
-  const strikeState = {
-    pelvis, yaw, chestYaw: yaw + (turning ? 0 : sx * -10), lean: turning ? 8 : -12,
-    feet: {[side]: foot, [support]: {pos: [supportPos[0], BODY.ankleHeight, supportPos[2]], yaw: yaw + (kind === 'roundhouse' ? sx * 40 : 0), pitch: 0}},
-    hands: {left: [.13, .40, .18], right: [-.13, .40, .18]}, open: {left: 0, right: 0}
-  };
-  landOn(strikeState, `${turning ? 'heel' : 'ball'}:${side}`, strike);
-  const chamber = structuredClone(strikeState), knee = add(scale(add(foot.pos, [pelvis[0], .95, pelvis[2]]), .5), [0, .1, 0]);
-  chamber.feet[side] = {pos: add(sub(knee, scale(facing, .25)), [0, -.15, 0]), yaw: foot.yaw, pitch: 20, pole: foot.pole};
-  chamber.yaw = (A0.yaw * .4 + yaw * .6); chamber.chestYaw = chamber.yaw;
-  // Approach: the support foot skips in to where it kicks from (off the floor on the way, not sliding along it).
-  const skip = structuredClone(chamber), run = Math.hypot(supportPos[0] - s0[0], supportPos[2] - s0[2]);
-  if (run > .05) skip.feet[support].arc = Math.min(.06, Math.max(.02, .18 * run));
-  // Landing: the kicking leg retracts and comes down behind, back in the stance the kicker started in, while the support
-  // foot stays exactly where it kicked from (no sliding). The support foot is the new stance's lead foot, so the kicker
-  // lands about a leg's length back from the strike, at fighting range, never lead foot onto the defender's.
-  const ls = support === 'left' ? 1 : -1, f0 = forward(A0.yaw), l0 = leftOf(A0.yaw);
-  const base = sub(sub(supportPos, scale(f0, .26)), scale(l0, ls * .09));
-  const landed = stance({x: base[0], z: base[2], yaw: A0.yaw, lead: support});
-  return {keys: [{t: 0, state: A0}, {t: tc - approach, state: A0}, {t: tc - .14, state: skip}, {t: tc, state: strikeState}, {t: tc + recover * .5, state: chamber}, {t: tc + recover + land, state: landed}], strike, limb: `${turning ? 'heel' : 'ball'}:${side}`};
+/* ── Kicks ──
+   A kick is planned from its moment of contact. The striking surface of the drawn foot (fighter.js FOOT: the instep for a
+   turning kick, the heel for back and spinning kicks) lands `depth` into the target with the leg nearly straight; the
+   kicker stands where that leg reaches from, turned as the technique turns, the support foot under the hips, the kicking
+   hip lifted and the trunk leaning away for a high kick. Of the places the technique can land (a side of the head
+   protector, never its open face; the front or side of the trunk protector; the front of a thigh), the planner takes the
+   one where the kicker's leg and body stay clearest of the defender's drawn body (fighter.js bodyGap) all through the
+   kick, the rest of the foot out of the target, so the leg passes round the guard instead of through it. The foot's path
+   in and out is bent round the defender (stateAt `via`). */
+const RAD = Math.PI / 180, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const wrap = d => ((d % 360) + 540) % 360 - 180;
+const rotZ = (v, deg) => { const c = Math.cos(deg * RAD), s = Math.sin(deg * RAD); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2]]; };
+/* turn: the leg's heading from the hips' facing toward the kicking side (degrees); chest: the chest turned back from the
+   hips toward the target; lean: + forward, − back; tilt/chestTilt: the kicking hip lifted and the trunk tilted away from
+   the leg (degrees) for kicks to the head; spin: the body turns its back through the kick (toward the kicking side) and
+   completes the turn to land facing the defender again. */
+const TECH = Object.freeze({
+  roundhouse: {surface: 'instep', sweep: true, wrap: 10, turn: 70, chest: 35, lean: -12, high: {lean: -16, tilt: 22, chestTilt: 30}},
+  back: {surface: 'heel', sweep: false, turn: 180, chest: 0, lean: 22, spin: true},
+  spin: {surface: 'heel', sweep: true, turn: 140, chest: 10, lean: 18, spin: true, high: {lean: 20, tilt: 22, chestTilt: 22}}
+});
+/* The defender's head protector at azimuth `az` (degrees round from the face toward the defender's left) and elevation
+   `el`: the point `depth` inside it and the outward normal. Its face is open (about 70° wide), so kicks land at |az| ≥ 50. */
+function headTarget(dp, az, el, depth) {
+  const n = rotY([Math.sin(az * RAD) * Math.cos(el * RAD), Math.sin(el * RAD), Math.cos(az * RAD) * Math.cos(el * RAD)], dp.chestYaw ?? dp.yaw);
+  return {point: add(headCentre(dp), scale(n, HEAD.radius - depth)), normal: n};
 }
-/* Closest distance between segments p0-p1 and q0-q1. */
-function segmentGap(p0, p1, q0, q1) {
-  const d1 = sub(p1, p0), d2 = sub(q1, q0), r = sub(p0, q0), a = d1[0] ** 2 + d1[1] ** 2 + d1[2] ** 2, e = d2[0] ** 2 + d2[1] ** 2 + d2[2] ** 2;
-  const dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2], f = dot(d2, r), c = dot(d1, r), b = dot(d1, d2), den = a * e - b * b;
-  let s = den > 1e-12 ? Math.min(1, Math.max(0, (b * f - c * e) / den)) : 0, t = (b * s + f) / e;
-  if (t < 0) { t = 0; s = Math.min(1, Math.max(0, -c / a)); } else if (t > 1) { t = 1; s = Math.min(1, Math.max(0, (b - c) / a)); }
-  return len(sub(add(p0, scale(d1, s)), add(q0, scale(d2, t))));
+/* The trunk protector at angle `a` (radians round its axis from the front, + toward the defender's left) and height `y`:
+   the point `depth` inside the shell, along the shell's own normal there. */
+function trunkTarget(dp, a, y, depth) {
+  const n = trunkNormal(dp, a, y); return {point: sub(trunkSurface(dp, a, y, 0), scale(n, depth)), normal: n};
+}
+/* A defender's thigh a little above the knee, on the side facing `from` turned `az` degrees round it (level). */
+function thighTarget(dp, side, from, az, depth) {
+  const l = dp.legs[side], m = add(l.hip, scale(sub(l.knee, l.hip), .6)), n = rotY(flat(sub(from, m)), az);
+  return {point: add(m, scale(n, THIGH - depth)), normal: n};
+}
+/* The striking foot's axes for a leg along `t` landing on a surface with outward normal `n`: a turning kick's foot lies
+   along the surface the way the leg comes in, wrapped a little round the target (`wrap` degrees), with the instep on it,
+   so neither the toes nor the trouser cuff at the ankle go in; a heel strike puts the sole flat on it, the toes down. */
+function strikeFoot(kind, t, n) {
+  const w = (TECH[kind].wrap || 0) * RAD;
+  if (TECH[kind].surface === 'instep') { const along = norm(sub(t, scale(n, dot(t, n)))), fwd = norm(sub(scale(along, Math.cos(w)), scale(n, Math.sin(w)))); return {fwd, up: norm(add(scale(n, -1), scale(fwd, dot(n, fwd))))}; }
+  if (kind === 'back') return {fwd: norm(add([0, -1, 0], scale(n, n[1]))), up: n};
+  let fwd = norm(cross(n, t)); if (fwd[1] > 0) fwd = scale(fwd, -1);
+  return {fwd, up: n};
+}
+/* The leg for a target: its direction `t` (hip to ankle, `Lh` long), the ankle and hip, and the foot's turn. A sweeping
+   kick's leg comes in `into` degrees off the target's surface (0: passing square to its normal; `tangent` picks the
+   side); a thrust drives along the normal. The leg rises at whatever angle puts the hip (lifted by the pelvis's `tilt`)
+   at the stance's height. */
+function legFor(kind, side, target, Lh, pelvisY, tangent, tilt, into = 0) {
+  const T = TECH[kind], n = target.normal, S = target.point, sx = side === 'left' ? 1 : -1, p = FOOT[T.surface], out = side === 'left' ? -p[0] : p[0];
+  const hipY = pelvisY + rotZ([sx * BODY.hipOffset[0], BODY.hipOffset[1], 0], tilt)[1];
+  let e = Math.asin(clamp((S[1] - hipY) / (Lh + .12), -.9, .9)), plan = null;
+  for (let it = 0; it < 12; it++) {
+    let dh;
+    if (T.sweep) {
+      const L = Math.hypot(n[0], n[2]); if (L < .3) return null;
+      const u = [n[0] / L, 0, n[2] / L], c = (-Math.sin(into * RAD) - Math.sin(e) * n[1]) / (Math.cos(e) * L); if (Math.abs(c) > .95) return null;
+      dh = add(scale(u, c), scale([-u[2], 0, u[0]], tangent * Math.sqrt(1 - c * c)));
+    } else dh = scale(flat(n), -1);
+    const t = [dh[0] * Math.cos(e), Math.sin(e), dh[2] * Math.cos(e)], ax = strikeFoot(kind, t, n), left = cross(ax.up, ax.fwd);
+    const ankle = sub(S, add(add(scale(left, out), scale(ax.up, p[1])), scale(ax.fwd, p[2]))), s = (ankle[1] - hipY) / Lh;
+    if (Math.abs(s) > .95) return null;
+    plan = {t, ankle, hip: sub(ankle, scale(t, Lh)), foot: footTurn(ax.fwd, ax.up)};
+    const e2 = Math.asin(s); if (Math.abs(e2 - e) < 1e-7) break; e = e2;
+  }
+  return plan;
+}
+/* The kicker's whole state at contact for a leg plan. */
+function strikeBody(kind, side, plan, A0, region, target, pelvisY) {
+  const T = TECH[kind], H = region === 'head' && T.high || {}, sx = side === 'left' ? 1 : -1, support = side === 'left' ? 'right' : 'left', th = flat(plan.t);
+  const tilt = sx * (H.tilt || 0), chestTilt = sx * (H.chestTilt || 0);
+  let yaw = yawOf(th) - sx * T.turn;
+  yaw = T.spin ? A0.yaw + sx * (((sx * (yaw - A0.yaw)) % 360 + 360) % 360) : A0.yaw + wrap(yaw - A0.yaw);
+  const pelvis = sub(plan.hip, rotY(rotZ([sx * BODY.hipOffset[0], BODY.hipOffset[1], 0], tilt), yaw));
+  // The support foot stands under its hip; when the hips ride high it rises onto the ball of the foot (heel up).
+  const sHip = add(pelvis, rotY(rotZ([-sx * BODY.hipOffset[0], BODY.hipOffset[1], 0], tilt), yaw)), sp = sub([sHip[0], BODY.ankleHeight, sHip[2]], scale(th, .07));
+  const reach = BODY.thigh + BODY.shin - .02, over = sHip[1] - Math.sqrt(Math.max(0, reach ** 2 - (sHip[0] - sp[0]) ** 2 - (sHip[2] - sp[2]) ** 2)) - BODY.ankleHeight;
+  const rise = clamp(over, 0, .07), heelUp = Math.asin(rise / .14) / RAD; sp[1] += rise;
+  const chestYaw = yaw + sx * T.chest, look = yawOf(flat(sub(target.point, pelvis)));
+  const pole = T.surface === 'instep' ? add(th, [0, .3, 0]) : [0, -1, 0];   // a turning kick's knee points along the kick
+  // Guard: a turning kick swings the kicking side's arm down and the other guards the face; a back or spinning kick keeps
+  // both up, the kicking side's in front of the face, clear of the folding knee.
+  const hands = T.surface === 'instep' ? {[side]: [sx * .22, .22, .04], [support]: [-sx * .07, .45, .20]} : {[side]: [sx * .05, .53, .20], [support]: [-sx * .12, .46, .15]};
+  return {
+    pelvis: [pelvis[0], pelvisY, pelvis[2]], yaw, chestYaw, lean: H.lean ?? T.lean, tilt, chestTilt, headYaw: clamp(wrap(look - chestYaw), -75, 75),
+    feet: {[side]: {pos: plan.ankle, ...plan.foot, pole}, [support]: {pos: sp, yaw: yaw + sx * 15, pitch: heelUp}}, hands, open: {left: 0, right: 0}
+  };
+}
+const TARGET_PARTS = {head: ['head', 'neck'], trunk: ['trunk', 'chest'], 'below-waist': ['thigh.L', 'thigh.R']};
+/* How clear a kicker's pose is of the defender: the bodies (at contact the striking foot, and the shin above it, on the
+   target excepted: an instep lands with the leg along the target, its trouser cuff beside it), and at contact the rest
+   of the foot, which stays out of the target (only the striking surface goes in, by `depth`). */
+function kickClearance(ap, dp, side, region, depth, contact) {
+  const k = side === 'left' ? 'L' : 'R', parts = TARGET_PARTS[region];
+  let g = bodyGap(ap, dp, (a, b) => contact && (a === 'foot.' + k || a === 'shin.' + k) && parts.includes(b)).gap;
+  if (contact) {
+    for (const q of FOOT.hull) g = Math.min(g, distanceToTarget(dp, region, footPoint(ap.legs[side], side, q)) + depth + .004);
+    // The lower shin lands with the instep: its loose trouser cuff (about 6 cm out from the shin toward the target, as
+    // drawn) may press up to 2.5 cm into the target, as cloth does, but no further.
+    const l = ap.legs[side];
+    for (let j = 0; j <= 3; j++) g = Math.min(g, distanceToTarget(dp, region, add(l.ankle, scale(sub(l.knee, l.ankle), .08 * j))) - .06 + .025);
+  }
+  return g;
+}
+/* The keys of a kick from its strike: chamber (the support foot already where it kicks from, skipping there off the
+   floor; the body turning; the kicking knee up, the foot tucked on the kicking side), the strike (the foot swinging out
+   round the defender and onto the target from outside it), a snap back off the target, the knee folding back in (the
+   foot leaving the way it came), and the landing back in the starting stance about the support foot, which stays where
+   it kicked from (a spinning kick completes its turn); the kicking foot comes down behind, round the standing leg.
+   `shape` places the tucked foot (forward, to the kicking side, below the hip) and bends the foot's path in, out and
+   down (how far to the kicking side, and up). */
+const SHAPE = Object.freeze({cf: .22, cl: 0, cd: .16, pu: .7, kp: .3, vl: 0, vu: 0, vn: .32, ol: 0, rd: 0, rcd: null, rpu: null, ll: 0});
+function kickKeys(kind, side, A0, best, tc, approach, recover, land, shape = SHAPE) {
+  const T = TECH[kind], sx = side === 'left' ? 1 : -1, support = side === 'left' ? 'right' : 'left', strike = structuredClone(best.st), {target} = best, n = target.normal, th = flat(best.plan.t), t = best.plan.t;
+  const s0 = A0.feet[support].pos, sp = strike.feet[support].pos, run = Math.hypot(sp[0] - s0[0], sp[2] - s0[2]), {cf, cl, cd, pu, kp, vl, vu, vn, ol, rd, rcd, rpu, ll} = {...SHAPE, ...shape};
+  // A turning kick's knee points along the kick, `kp` up (it matters on the way in and out; at the strike the leg is straight).
+  if (T.surface === 'instep') { strike.feet[side] = {...strike.feet[side], pole: add(th, [0, kp, 0])}; }
+  // In between, the body is part way there; the trunk leans away early (by the chamber), so the protector clears the knee.
+  const at = (u, yaw) => { const s = structuredClone(strike); s.yaw = yaw; s.chestYaw = yaw + sx * T.chest * u; s.lean = strike.lean * Math.min(1, 1.6 * u); s.tilt = strike.tilt * u; s.chestTilt = strike.chestTilt * u;
+    s.pelvis = add(scale(A0.pelvis, 1 - u), scale(strike.pelvis, u)); s.pelvis[1] = .95; return s; };
+  // The tucked foot, in a key's own body frame: forward (toward the target for a turning kick, the body's front for a
+  // spinning one), out to the kicking side, below the hip; the knee points along it and up.
+  const tuck = (s, ahead, down = cd, up = pu) => { const hip = add(s.pelvis, rotY([sx * BODY.hipOffset[0], BODY.hipOffset[1], 0], s.yaw)), out = scale(leftOf(s.yaw), sx), d = add(scale(ahead, cf), scale(out, cl));
+    return {pos: add(hip, add(d, [0, -down, 0])), pole: add(norm(add(d, [0, .001, 0])), [0, up, 0])}; };
+  // By the chamber a back kick has turned its back to the target (the leg then drives straight back), a spinning hook is
+  // two-thirds round (it keeps turning through the kick), a turning kick's hips are part way over.
+  const turned = kind === 'back' ? .9 : T.spin ? .65 : .6, chamber = at(kind === 'back' ? .85 : .6, A0.yaw + (strike.yaw - A0.yaw) * turned), ct = tuck(chamber, T.spin ? forward(chamber.yaw) : th);
+  chamber.feet[side] = T.spin ? {...strike.feet[side], ...ct} : {...ct, yaw: yawOf(th), pitch: 35, roll: 0};
+  if (run > .05) chamber.feet[support] = {...chamber.feet[support], arc: Math.min(.06, Math.max(.02, .18 * run))};
+  const side0 = scale(leftOf(strike.yaw), sx), lift = [0, vu, 0];
+  const via = {[side]: add(T.sweep ? add(target.point, add(scale(n, vn), scale(t, -.10))) : sub(target.point, scale(t, .30)), add(scale(side0, vl), lift))};
+  // Folding back in, the trunk comes up from its lean as the knee comes in.
+  const rechamber = at(.7, strike.yaw + (T.spin ? sx * 50 : (A0.yaw - strike.yaw) * .3)); rechamber.pelvis = [...strike.pelvis]; rechamber.pelvis[1] = .95; rechamber.feet[support] = {...strike.feet[support]}; rechamber.lean = strike.lean * .5;
+  // The leg folds back the way it kicked (`rd` 0), out to its own side (1) or in front of the body (2), or (3) a spinning
+  // kick's leg sweeps on through and drops, nearly straight, to the floor's height of a knee.
+  const rt = rd === 3 ? {pos: add([strike.feet[side].pos[0], .45, strike.feet[side].pos[2]], scale(add(t, [0, -t[1], 0]), -.25)), pole: [0, -.3, 0]}
+                      : tuck(rechamber, [th, scale(leftOf(rechamber.yaw), sx), forward(rechamber.yaw)][rd], rcd ?? cd, rpu ?? pu);
+  rechamber.feet[side] = T.spin ? {...strike.feet[side], ...rt} : {...rt, yaw: yawOf(th), pitch: 35, roll: 0};
+  const out = {[side]: add(target.point, add(add(scale(n, .25), scale(t, -.15)), scale(side0, ol)))};
+  const ls = support === 'left' ? 1 : -1, landYaw = A0.yaw + (T.spin ? sx * 360 : 0), f0 = forward(landYaw), l0 = leftOf(landYaw);
+  const base = sub(sub(sp, scale(f0, .26)), scale(l0, ls * .09)), landed = stance({x: base[0], z: base[2], yaw: landYaw, lead: support});
+  landed.feet[support] = {...landed.feet[support], pos: [...sp]}; landed.feet[side] = {...landed.feet[side], arc: .03};
+  const down = ll ? {[side]: add(scale(add(rechamber.feet[side].pos, landed.feet[side].pos), .5), add(scale(l0, -ls * ll), [0, .08, 0]))} : null;
+  // The foot comes straight off the target as it lands (a kick snaps back), then folds in.
+  const rebound = structuredClone(strike); rebound.feet[side].pos = add(strike.feet[side].pos, scale(n, .05));
+  const tRe = tc + recover * .4, tLand = tc + recover + land, keys = [{t: 0, state: A0}, {t: tc - approach, state: A0}, {t: tc - .17, state: chamber}, {t: tc, state: strike, via}, {t: tc + .05, state: rebound}, {t: tRe, state: rechamber, via: out}];
+  // A spinning kick turns on round to face the defender with the folded leg kept under its own hip (half way, a key), so
+  // the foot comes down behind on its own side instead of cutting across the standing leg.
+  if (T.spin) { const mid = at(.5, (rechamber.yaw + landYaw) / 2); mid.pelvis = add(scale(rechamber.pelvis, .5), scale(landed.pelvis, .5)); mid.lean = rechamber.lean * .4; mid.tilt = 0; mid.chestTilt = 0;
+    mid.feet[support] = {...rechamber.feet[support], yaw: (rechamber.feet[support].yaw + landed.feet[support].yaw) / 2, pitch: 0}; mid.feet[side] = {...tuck(mid, forward(mid.yaw)), yaw: mid.yaw, pitch: 30, roll: 0};
+    keys.push({t: (tRe + tLand) / 2, state: mid}); }
+  keys.push({t: tLand, state: landed, ...(down ? {via: down} : {})});
+  return keys;
+}
+/* The smallest clearance over part of a kick's motion: from the defender (the striking foot on its target excepted at
+   contact) and from the kicker's own body (a raised knee may press the protector by up to 5 cm); a frame either side of
+   contact, the whole foot is off the target (it comes in onto it and snaps straight off). */
+function pathClearance(keys, dp, side, region, depth, tc, t0 = keys[2].t - .1, t1 = keys[keys.length - 1].t) {
+  let g = 9, over = 0, bad = 0;
+  const frame = (t, near) => { const ap = solveFighter(stateAt(keys, t)), other = kickClearance(ap, dp, side, region, depth, Math.abs(t - tc) < .031), own = selfGap(ap, side).gap + .05;
+    let f = Math.min(other, own);
+    if (near) for (const q of FOOT.hull) f = Math.min(f, 3 * (distanceToTarget(dp, region, footPoint(ap.legs[side], side, q)) - .01));
+    g = Math.min(g, f); over += Math.max(0, -f); if (other < -.03 || own < 0) bad++; };
+  for (let t = t0; t <= t1 + 1e-9; t += 1 / 30) frame(t, false);
+  for (const t of [tc - 1 / 30, tc + 1 / 30]) if (t >= t0 && t <= t1) frame(t, true);
+  // Every frame that overlaps counts, not only the worst: the clearest path has the least overlap in all, then the
+  // largest smallest gap.
+  return Math.min(g, .05) - 2 * over - bad;
+}
+/* The kick plans, as planKick finds them (tests/referee.test.mjs checks they are exactly what it finds), so the arena
+   doesn't search when it loads. */
+export const KICK_PLANS = Object.freeze({
+  'blue-roundhouse-trunk': {target: {at: 'trunk', a: 1.2, y: .09}, Lh: .8, pelvisY: 1, tangent: -1, into: 20, shape: {cf: .15, cl: 0, cd: .25, pu: .2, kp: -.3, vl: 0, vu: 0, vn: .35, ol: 0, rd: 0, rcd: null, rpu: null, ll: 0}},
+  'blue-roundhouse-head': {target: {at: 'head', az: 80, el: 10}, Lh: .87, pelvisY: .98, tangent: -1, into: 15, shape: {cf: .3, cl: .15, cd: .25, pu: .2, kp: -.3, vl: 0, vu: 0, vn: .35, ol: 0, rd: 1, rcd: null, rpu: -.2, ll: 0}},
+  'blue-back-trunk': {target: {at: 'trunk', a: .45, y: .23}, Lh: .8, pelvisY: .95, tangent: 1, into: 0, shape: {cf: .15, cl: .15, cd: .38, pu: .2, kp: .3, vl: 0, vu: 0, vn: .2, ol: 0, rd: 0, rcd: null, rpu: null, ll: .15}},
+  'blue-spin-head': {target: {at: 'head', az: -50, el: 0}, Lh: .87, pelvisY: .98, tangent: 1, into: 0, shape: {cf: .15, cl: .15, cd: .38, pu: .2, kp: .3, vl: 0, vu: 0, vn: .35, ol: 0, rd: 2, rcd: null, rpu: -.2, ll: 0}},
+  'red-roundhouse-thigh': {target: {at: 'thigh', leg: 'left', az: -80}, Lh: .835, pelvisY: 1, tangent: 1, into: 0, shape: {cf: .15, cl: 0, cd: .25, pu: .2, kp: .3, vl: 0, vu: .15, vn: .35, ol: 0, rd: 0, rcd: null, rpu: null, ll: 0}}
+});
+/* Where a kick lands: a spec names the place on the target (the head protector at an azimuth and elevation, the trunk
+   protector at an angle and height, or a thigh at an azimuth round it); this is that point `depth` in and its normal. */
+function targetOf(dp, A0, spec, depth) {
+  if (spec.at === 'head') return headTarget(dp, spec.az, spec.el, depth);
+  if (spec.at === 'trunk') return trunkTarget(dp, spec.a, spec.y, depth);
+  return thighTarget(dp, spec.leg, A0.pelvis, spec.az, depth);
+}
+/* The strike of a kick plan at a depth: the same place on the target, leg length, hip height and approach. */
+function strikeFor({A0, D, side, kind, region}, plan, depth) {
+  const dp = solveFighter(D), sx = side === 'left' ? 1 : -1, H = region === 'head' && TECH[kind].high || {};
+  const target = targetOf(dp, A0, plan.target, depth), leg = legFor(kind, side, target, plan.Lh, plan.pelvisY, plan.tangent, sx * (H.tilt || 0), plan.into);
+  if (!leg) throw new Error(`the ${kind} kick plan doesn't reach its target`);
+  return {target, plan: leg, st: strikeBody(kind, side, leg, A0, region, target, plan.pelvisY)};
+}
+/* A kick with leg `side` from attacker state A0 to defender state D (static during the strike), contact at tc, landing
+   `depth` into the target (negative: short of it), as the named plan in KICK_PLANS lays it out (planKick finds it). */
+export const KICKS = [];
+function kick(args) {
+  const {A0, side, kind, tc, depth = .012, approach = .45, recover = .55, land = .25, plan: name} = args;
+  KICKS.push({name, args: {...args, depth}});
+  const plan = KICK_PLANS[name] ?? planKick(args), best = strikeFor(args, plan, depth);
+  return {keys: kickKeys(kind, side, A0, best, tc, approach, recover, land, plan.shape), strike: best.target.point, limb: `${TECH[kind].surface}:${side}`};
+}
+const r3 = v => Math.round(v * 1000) / 1000;
+/* The planner: of the places the technique can land, with leg lengths .80–.87 m, hip heights and approaches, the strike
+   whose leg and body stay clearest of the defender (near the line between the fighters, with room between them); then,
+   for its whole motion from the chamber to the landing, the clearest shape of the path, a part at a time (where the
+   foot tucks, how it swings in, comes out and comes down), clear of the defender and of the kicker's own body. Run by
+   the tests, which check that KICK_PLANS holds exactly what it finds. */
+export function planKick({A0, D, side, kind, region, tc, approach = .45, recover = .55, land = .25}) {
+  const T = TECH[kind], dp = solveFighter(D), facing = flat(sub(D.pelvis, A0.pelvis)), baseYaw = yawOf(facing), sx = side === 'left' ? 1 : -1, depth = .008;
+  const support = side === 'left' ? 'right' : 'left', across = [-facing[2], 0, facing[0]], args = {A0, D, side, kind, region};
+  // Which of the defender's sides the kick lands on: a turning kick lands on the side facing the kicking leg, a spinning
+  // hook on the other side.
+  const sideSign = Math.sign(dot(scale(leftOf(baseYaw), sx), leftOf(dp.chestYaw ?? dp.yaw))) * (kind === 'spin' ? -1 : 1);
+  const targets = [];
+  if (region === 'head') for (const az of [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150].slice(0, kind === 'spin' ? 11 : 8)) for (const el of [-10, 0, 10, 20, 30]) targets.push({at: 'head', az: sideSign * az, el});
+  else if (region === 'trunk') for (const a of (T.sweep ? [-.2, 0, .2, .4, .6, .8, 1.0, 1.2].map(v => r3(sideSign * v)) : [-.45, -.3, -.15, 0, .15, .3, .45])) for (const y of [.09, .12, .15, .19, .23, .27]) targets.push({at: 'trunk', a, y});
+  else for (const leg of ['left', 'right']) for (const az of [0, 20, 40, 60, 80]) targets.push({at: 'thigh', leg, az: -sideSign * az});
+  const score = f => Math.min(f.gap, .05) - .06 * f.off + .05 * f.room;
+  const tryOne = plan => {
+    let b; try { b = strikeFor(args, plan, depth); } catch { return null; }
+    const ap = solveFighter(b.st), sl = ap.legs[support];
+    if (len(sub(sl.hip, sl.ankle)) > BODY.thigh + BODY.shin - .01) return null;   // the support leg can't reach the floor
+    if (dot(sub(b.st.pelvis, dp.pelvis), facing) > -.5) return null;               // the kicker stays on its own side
+    const off = Math.abs(dot(sub(b.st.pelvis, A0.pelvis), across)), room = Math.min(.3, Math.hypot(b.st.pelvis[0] - dp.pelvis[0], b.st.pelvis[2] - dp.pelvis[2]) - .5);
+    return {plan, b, off, room, gap: kickClearance(ap, dp, side, region, depth, true)};
+  };
+  const tangents = T.sweep ? [1, -1] : [1], intos = !T.sweep ? [0] : region === 'head' ? [0, 15] : [0, 20, 40];
+  const Lhs = [.80, .835, .87], heights = region === 'head' ? [.95, .98, 1.01, 1.04] : [.95, .975, 1.0];
+  // Coarse: every place on the target with a middling leg and hip height; then the best places in full.
+  const coarse = targets.map(target => { let b = null; for (const tangent of tangents) for (const into of intos.slice(0, 2)) { const f = tryOne({target, Lh: .835, pelvisY: heights[2], tangent, into}); if (f && (!b || score(f) > score(b))) b = f; } return b; }).filter(Boolean);
+  coarse.sort((a, b) => score(b) - score(a));
+  const found = [];
+  for (const c of coarse.slice(0, 6)) for (const Lh of Lhs) for (const pelvisY of heights) for (const tangent of tangents) for (const into of intos) { const f = tryOne({target: c.plan.target, Lh, pelvisY, tangent, into}); if (f) found.push(f); }
+  if (!found.length) throw new Error(`no ${kind} kick to the ${region} fits`);
+  found.sort((a, b) => score(b) - score(a));
+  // Then, for the few best strikes, the shape of the path a part at a time (where the foot tucks, how it swings in, comes
+  // out and comes down), and of those the kick whose whole motion stays clearest.
+  const K = i => k => k[i].t;
+  let best = null;
+  for (const f of found.slice(0, 4)) {
+    let shape = {...SHAPE};
+    const tryShape = (variants, t0, t1) => { let top = null;
+      for (const v of variants) { const sh = {...shape, ...v}, keys = kickKeys(kind, side, A0, f.b, tc, approach, recover, land, sh), g = pathClearance(keys, dp, side, region, depth, tc, t0(keys), t1(keys));
+        if (!top || g > top.g + 1e-4) top = {g, sh}; }
+      shape = top.sh; };
+    tryShape([.15, .30].flatMap(cf => [0, .15, .30].flatMap(cl => [.12, .25, .38].flatMap(cd => [.2, .7].map(pu => ({cf, cl, cd, pu}))))), K(1), k => k[k.length - 1].t);
+    tryShape([0, .2, .4, .6].flatMap(vl => [0, .15, .3].flatMap(vu => [.2, .35].flatMap(vn => (T.surface === 'instep' ? [.3, 0, -.3] : [.3]).map(kp => ({vl, vu, vn, kp}))))), K(2), K(5));
+    tryShape([0, .2, .4].flatMap(ol => (T.spin ? [0, 1, 2, 3] : [0, 1, 2]).flatMap(rd => [null, .25, .5].flatMap(rcd => [null, -.2, .7].map(rpu => ({ol, rd, rcd, rpu}))))), K(3), k => k[k.length - 1].t);
+    tryShape([0, .15, .3].map(ll => ({ll})), K(5), k => k[k.length - 1].t);
+    const keys = kickKeys(kind, side, A0, f.b, tc, approach, recover, land, shape), g = Math.min(f.gap, pathClearance(keys, dp, side, region, depth, tc)), sc = g - .06 * f.off + .05 * f.room;
+    if (!best || sc > best.sc + 1e-6) best = {plan: f.plan, shape, sc};
+  }
+  return {...best.plan, shape: best.shape};
 }
 /* A stepping punch with hand `side` from attacker state A0 to defender state D (static during the strike), contact at tc.
    The rear foot shuffles up behind the lead foot, then the lead foot steps in as the fist lands, from the distance where
@@ -110,17 +307,18 @@ function punch({A0, D, side, region, tc, depth = .012}) {
     let lo = .3, hi = 1.4; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (len(sub(strike, solveFighter(at(m)).arms[side].shoulder)) < PUNCH_REACH) lo = m; else hi = m; }
     return at((lo + hi) / 2);
   };
-  // How far the punching forearm and fist pass from the defender's arms (capsules sized to the jacket sleeves: forearm
-  // 6 cm, fist 5 cm, upper arm 6.5 cm).
+  // How far the punching forearm and fist pass from the defender's arms (capsules round the jacket sleeves as drawn at
+  // their widest, referee/tools/limbradii.mjs: forearm 8.5 cm with the cuff, fist 5 cm, upper arm 10 cm, elbow 11 cm), so
+  // the sleeves don't brush.
   const clearance = s => { const a = solveFighter(s).arms[side], fist = strikePoint(solveFighter(s), `fist:${side}`); let m = 9;
     for (const k of ['left', 'right']) { const g = dp.arms[k], gf = add(g.wrist, scale(norm(sub(g.wrist, g.elbow)), FIST));
-      for (const [p0, p1, r0] of [[a.elbow, a.wrist, .06], [a.wrist, fist, .05]]) for (const [q0, q1, r1] of [[g.shoulder, g.elbow, .065], [g.elbow, g.wrist, .06], [g.wrist, gf, .05]]) m = Math.min(m, segmentGap(p0, p1, q0, q1) - r0 - r1); }
+      for (const [p0, p1, r0] of [[a.elbow, a.wrist, .085], [a.wrist, fist, .05]]) for (const [q0, q1, r1] of [[g.shoulder, g.elbow, .10], [g.elbow, g.elbow, .11], [g.elbow, g.wrist, .085], [g.wrist, gf, .05]]) m = Math.min(m, segmentGap(p0, p1, q0, q1) - r0 - r1); }
     return m; };
   let strike;
   if (region === 'head') strike = surfacePoint(dp, 'head', add(headCentre(dp), rotY([Math.sin(across), .05, Math.cos(across)], D.chestYaw ?? D.yaw)), depth);
   else {   // the trunk point the punch reaches past the guard: the clearest of the protector's front, nearest its centre
     let best = null;
-    for (let ai = -6; ai <= 6; ai++) for (const y of [.14, .18, .22, .26]) { const a = ai * .1, p = trunkSurface(dp, a, y, depth), c = clearance(stanceFor(p)), score = Math.min(c, .03) - .02 * Math.abs(a);
+    for (let ai = -6; ai <= 6; ai++) for (const y of [.10, .12, .14, .18, .22, .26]) { const a = ai * .1, p = trunkSurface(dp, a, y, depth), c = clearance(stanceFor(p)), score = Math.min(c, .04) - .02 * Math.abs(a);
       if (!best || score > best.score) best = {p, score}; }
     strike = best.p;
   }
@@ -141,10 +339,18 @@ function punch({A0, D, side, region, tc, depth = .012}) {
   // Out: the lead foot pushes back into stance over the planted rear foot.
   const r0 = hit.feet[rear].pos, base = add(add(r0, scale(f, .30)), scale(l, ls * .13)), out = stance({x: base[0], z: base[2], yaw, lead});
   out.feet[lead].arc = step(Math.hypot(out.feet[lead].pos[0] - hit.feet[lead].pos[0], out.feet[lead].pos[2] - hit.feet[lead].pos[2]));
-  return {keys: [{t: 0, state: A0}, {t: tc - .45, state: A0}, {t: tc - .22, state: shuffle}, {t: tc, state: hit}, {t: tc + .45, state: out}], strike, limb: `fist:${side}`};
+  // The fist snaps back off the target as it lands, then the attacker pushes back out.
+  const snap = structuredClone(hit); snap.handsWorld[side] = add(hit.handsWorld[side], scale(norm(sub(solveFighter(hit).arms[side].shoulder, strike)), .05));
+  return {keys: [{t: 0, state: A0}, {t: tc - .45, state: A0}, {t: tc - .22, state: shuffle}, {t: tc, state: hit}, {t: tc + .05, state: snap}, {t: tc + .45, state: out}], strike, limb: `fist:${side}`};
 }
 
 const BLUE0 = stance({x: 0, z: -.75, yaw: 0}), RED0 = stance({x: 0, z: .75, yaw: 180});
+/* A head kick scores because the guard on that side is down: Hong has dropped the lead hand to the side (a turning kick
+   to the head lands on that side) or the rear hand (a spinning kick lands on the other side), so the kicking leg passes
+   over it. */
+const LOW = {lead: [.21, .17, .13], rear: [-.21, .17, .10]};
+const RED_LEAD_LOW = stance({x: 0, z: .75, yaw: 180, hands: {left: LOW.lead, right: [-.09, .40, .22]}});
+const RED_REAR_LOW = stance({x: 0, z: .75, yaw: 180, hands: {left: [.11, .44, .30], right: LOW.rear}});
 const still = (s, d = 4) => [{t: 0, state: s}, {t: d, state: s}];
 /* Defender reacting a little after the contact (rocks back), so the hit reads in the replay: the hips give and the trunk
    leans back over planted feet; the feet don't slide. */
@@ -153,7 +359,8 @@ const rock = (s, tc, back = .06) => { const f = forward(s.yaw), r = structuredCl
 
 function scenario(o) { return Object.freeze({duration: 3.2, ...o}); }
 
-const kickRed = (kind, region, extra = {}) => kick({A0: BLUE0, D: RED0, side: 'right', kind, region, tc: 1.5, ...extra});
+const kickRed = (kind, region, extra = {}) => kick({A0: BLUE0, D: RED0, side: 'right', kind, region, tc: 1.5, plan: `blue-${kind}-${region}`, ...extra});
+const redFor = (kind, region) => region !== 'head' ? RED0 : kind === 'spin' ? RED_REAR_LOW : RED_LEAD_LOW;
 const S = [];
 
 /* ── WT, 1 November 2026 ── */
@@ -165,9 +372,9 @@ const S = [];
   steps: ['Chung (blue) steps in with a right roundhouse kick.', 'The ball of the foot lands on Hong’s red trunk protector at 1.50 s.', 'The trunk PSS registers the impact.', 'Chung recovers to stance.'],
   options: [{label: 'Blue +1', outcome: {blue: 1, red: 0}}, {label: 'Blue +2', outcome: {blue: 2, red: 0}}, {label: 'Blue +4', outcome: {blue: 4, red: 0}}, {label: 'No points', outcome: {blue: 0, red: 0}}]
 })); }
-{ const k = kickRed('roundhouse', 'head'); S.push(scenario({
+{ const k = kickRed('roundhouse', 'head', {D: redFor('roundhouse', 'head')}); S.push(scenario({
   id: 'wt-head-kick', profile: 'wt-2026', title: 'Roundhouse kick to the head', clock: 51, tc: 1.5,
-  keys: {blue: k.keys, red: rock(RED0, 1.5, .04)}, contact: {by: 'blue', limb: k.limb, region: 'head', on: 'red'},
+  keys: {blue: k.keys, red: rock(redFor('roundhouse', 'head'), 1.5, .04)}, contact: {by: 'blue', limb: k.limb, region: 'head', on: 'red'},
   evidence: {pss: 'Hong’s head protector registered a valid hit at 1.50 s.', judges: '—'},
   facts: {attacker: 'blue', technique: 'kick', target: 'head', contact: true, pss: true, judges: false, clock: 51},
   steps: ['Chung (blue) raises a right roundhouse kick high.', 'The foot lands on Hong’s head protector at 1.50 s.', 'The head PSS registers the impact.'],
@@ -189,9 +396,9 @@ const S = [];
   steps: ['Chung (blue) spins, turning head and shoulders, into a back kick.', 'The heel lands on Hong’s trunk protector at 1.50 s.', 'The trunk PSS registers the impact; the judges confirm the turning kick.'],
   options: [{label: 'Blue +2', outcome: {blue: 2, red: 0}}, {label: 'Blue +3', outcome: {blue: 3, red: 0}}, {label: 'Blue +4', outcome: {blue: 4, red: 0}}, {label: 'Blue +6', outcome: {blue: 6, red: 0}}]
 })); }
-{ const k = kickRed('spin', 'head'); S.push(scenario({
+{ const k = kickRed('spin', 'head', {D: redFor('spin', 'head')}); S.push(scenario({
   id: 'wt-turning-head', profile: 'wt-2026', title: 'Spinning kick to the head', clock: 58, tc: 1.5,
-  keys: {blue: k.keys, red: rock(RED0, 1.5, .04)}, contact: {by: 'blue', limb: k.limb, region: 'head', on: 'red'},
+  keys: {blue: k.keys, red: rock(redFor('spin', 'head'), 1.5, .04)}, contact: {by: 'blue', limb: k.limb, region: 'head', on: 'red'},
   evidence: {pss: 'Hong’s head protector registered a valid hit at 1.50 s.', judges: 'Corner judges: turning kick confirmed.'},
   facts: {attacker: 'blue', technique: 'turning-kick', target: 'head', contact: true, pss: true, judges: true, clock: 58},
   steps: ['Chung (blue) spins into a high turning kick.', 'The heel lands on Hong’s head protector at 1.50 s.', 'The head PSS registers the impact; the judges confirm the turning kick.'],
@@ -221,7 +428,7 @@ const S = [];
   steps: ['With 6 seconds left in the round, Hong (red) steps in with a right punch.', 'The fist hits Chung’s head protector at 1.30 s.'],
   options: [{label: 'Blue +1', outcome: {blue: 1, red: 0}}, {label: 'Blue +2 (last ten seconds)', outcome: {blue: 2, red: 0}}, {label: 'Red +1', outcome: {blue: 0, red: 1}}]
 })); }
-{ const k = kick({A0: RED0, D: BLUE0, side: 'right', kind: 'front', region: 'below-waist', tc: 1.5}); S.push(scenario({
+{ const k = kick({A0: RED0, D: BLUE0, side: 'right', kind: 'roundhouse', region: 'below-waist', tc: 1.5, depth: .004, plan: 'red-roundhouse-thigh'}); S.push(scenario({
   id: 'wt-below-waist', profile: 'wt-2026', title: 'A kick to the thigh', clock: 64, tc: 1.5,
   keys: {red: k.keys, blue: rock(BLUE0, 1.5, .03)}, contact: {by: 'red', limb: k.limb, region: 'below-waist', on: 'blue'},
   evidence: {pss: 'No PSS score (below the trunk protector).', judges: '—'},
@@ -273,7 +480,7 @@ S.push(retreatOut(8, 'wt-boundary-last10', 'Stepping over the line with 8 second
   fallen.feet.left = {pos: add(fallen.pelvis, [.18, -.35, .32]).map((v, i) => i === 1 ? .07 : v), yaw: 0, pitch: 0, pole: [0, 1, .3]};
   fallen.feet.right = {pos: add(fallen.pelvis, [-.15, -.35, .1]).map((v, i) => i === 1 ? .07 : v), yaw: 0, pitch: 0, pole: [0, 1, .3]};
   fallen.handsWorld = {left: [fallen.pelvis[0] + .3, .02 + .03, fallen.pelvis[2] - .05], right: [fallen.pelvis[0] - .3, .05, fallen.pelvis[2] + .05]};
-  const keys = [...k.keys.slice(0, 5), {t: 2.15, state: fallen}, {t: 3.4, state: fallen}];
+  const keys = [...k.keys.slice(0, 6), {t: 2.15, state: fallen}, {t: 3.4, state: fallen}];
   S.push(scenario({
     id: 'wt-turning-then-fall', profile: 'wt-2026', title: 'A scoring back kick, then a fall', clock: 19, tc: 1.5, duration: 3.4,
     keys: {blue: keys, red: rock(RED0, 1.5, .08)}, contact: {by: 'blue', limb: k.limb, region: 'trunk', on: 'red'}, fall: {fighter: 'blue', by: 2.15},
@@ -285,25 +492,25 @@ S.push(retreatOut(8, 'wt-boundary-last10', 'Stepping over the line with 8 second
 }
 
 /* ── AAU, 1 November 2026 ── */
-{ const k = kickRed('roundhouse', 'head', {depth: .006}); S.push(scenario({
+{ const k = kickRed('roundhouse', 'head', {depth: .006, D: redFor('roundhouse', 'head')}); S.push(scenario({
   id: 'aau-grassroot-head-touch', profile: 'aau-grassroot', title: 'Grassroot: a kick that touches the head', clock: 30, tc: 1.5,
-  keys: {blue: k.keys, red: still(RED0)}, contact: {by: 'blue', limb: k.limb, region: 'head', on: 'red'},
+  keys: {blue: k.keys, red: still(redFor('roundhouse', 'head'))}, contact: {by: 'blue', limb: k.limb, region: 'head', on: 'red'},
   evidence: {pss: 'Light touch on Hong’s head protector at 1.50 s.', judges: '—'},
   facts: {attacker: 'blue', technique: 'kick', target: 'head', contact: true, pss: true, judges: false, clock: 30},
   steps: ['In a Grassroot division, Chung (blue) throws a right roundhouse kick high.', 'The foot lightly touches Hong’s head protector at 1.50 s.'],
   options: [{label: 'Blue +3', outcome: {blue: 3, red: 0}}, {label: 'Red +1', outcome: {blue: 0, red: 1}}, {label: 'Verbal warning only', outcome: {blue: 0, red: 0}}]
 })); }
-{ const k = kickRed('roundhouse', 'head', {depth: -.10}); S.push(scenario({
+{ const k = kickRed('roundhouse', 'head', {depth: -.10, D: redFor('roundhouse', 'head')}); S.push(scenario({
   id: 'aau-grassroot-head-miss', profile: 'aau-grassroot', title: 'Grassroot: a head kick that misses', clock: 44, tc: 1.5,
-  keys: {blue: k.keys, red: still(RED0)}, miss: {by: 'blue', limb: k.limb, region: 'head', on: 'red', clearance: .08},
+  keys: {blue: k.keys, red: still(redFor('roundhouse', 'head'))}, miss: {by: 'blue', limb: k.limb, region: 'head', on: 'red', clearance: .08},
   evidence: {pss: 'No contact.', judges: '—'},
   facts: {attacker: 'blue', technique: 'kick', target: 'head', contact: false, pss: false, judges: false, clock: 44},
   steps: ['In a Grassroot division, Chung (blue) throws a strong right roundhouse kick at head height.', 'The foot passes about 10 cm short of Hong’s head protector at 1.50 s; there is no contact.'],
   options: [{label: 'Red +1', outcome: {blue: 0, red: 1}}, {label: 'No points; the referee may give a verbal warning', outcome: {blue: 0, red: 0}}, {label: 'Blue +3', outcome: {blue: 3, red: 0}}]
 })); }
-{ const k = kickRed('spin', 'head', {depth: .006}); S.push(scenario({
+{ const k = kickRed('spin', 'head', {depth: .006, D: redFor('spin', 'head')}); S.push(scenario({
   id: 'aau-youth-turning-head', profile: 'aau-youth', title: 'Youth color belt: a light spinning kick to the head', clock: 50, tc: 1.5,
-  keys: {blue: k.keys, red: still(RED0)}, contact: {by: 'blue', limb: k.limb, region: 'head', on: 'red'},
+  keys: {blue: k.keys, red: still(redFor('spin', 'head'))}, contact: {by: 'blue', limb: k.limb, region: 'head', on: 'red'},
   evidence: {pss: 'Light, controlled contact on Hong’s head protector at 1.50 s.', judges: 'Technical judge: turning kick.'},
   facts: {attacker: 'blue', technique: 'turning-kick', target: 'head', contact: true, pss: true, judges: true, clock: 50},
   steps: ['In a 12–17 color-belt Olympic-style division, Chung (blue) spins into a high turning kick.', 'The heel touches Hong’s head protector lightly, with control, at 1.50 s.'],
