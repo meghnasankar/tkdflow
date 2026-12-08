@@ -691,3 +691,29 @@ test('the fall is one continuous movement: nothing jumps, and the standing foot 
     prev = st; prevP = P;
   }
 });
+
+/* Nothing in any exchange jumps. Every exchange, both fighters, every millisecond: where a joint (or a point 15 cm along a
+   foot) moves more than 1 cm, or the body or head turns more than 1°, in that millisecond, the move is split into
+   quarter-milliseconds. A real movement, however fast, spreads over them; a jump lands in one, because a jump keeps its
+   size however finely it is sampled. Before, every kick's head turned up to 75° in one frame as the chamber began and
+   its knee jumped up to 28 cm (fields set in one key and not the one before), and the head kicks' knee flipped 42 cm
+   as it folded back (a knee aim blended along the leg line, where the bend is undefined). */
+test('motion is continuous: in no exchange does a joint, a foot or the head jump from one frame to the next', () => {
+  const points = p => [p.pelvis, ...['left', 'right'].flatMap(x => [p.legs[x].hip, p.legs[x].knee, p.legs[x].ankle, footPoint(p.legs[x], x, [0, 0, .15]), p.arms[x].shoulder, p.arms[x].elbow, p.arms[x].wrist])];
+  const angles = st => [st.yaw, st.chestYaw ?? st.yaw, st.lean || 0, st.tilt || 0, st.chestTilt || 0, st.headYaw || 0];
+  const move = (A, B) => Math.max(...A.map((q, k) => len(sub(q, B[k])))), turn = (a, b) => Math.max(...a.map((x, k) => Math.abs(x - b[k])));
+  for (const s of SCENARIOS) for (const who of ['blue', 'red']) {
+    const at = t => { const st = stateAt(s.keys[who], t); return {p: points(solveFighter(st)), a: angles(st)}; };
+    let prev = at(0);
+    for (let i = 1; i / 1000 <= s.duration + 1e-9; i++) {
+      const t = i / 1000, now = at(t), d = move(now.p, prev.p), r = turn(now.a, prev.a);
+      if (d > .01 || r > 1) {
+        let q = prev, dq = 0, rq = 0;
+        for (let j = 1; j <= 4; j++) { const c = j === 4 ? now : at(t - .001 + j * .00025); dq = Math.max(dq, move(c.p, q.p)); rq = Math.max(rq, turn(c.a, q.a)); q = c; }
+        assert.ok(d <= .01 || dq <= .6 * d, `${s.id} ${who} at ${t.toFixed(3)} s: a joint jumps ${(dq * 100).toFixed(1)} cm in a quarter of a millisecond`);
+        assert.ok(r <= 1 || rq <= .6 * r, `${s.id} ${who} at ${t.toFixed(3)} s: the body or head turns ${rq.toFixed(1)}° at once`);
+      }
+      prev = now;
+    }
+  }
+});
