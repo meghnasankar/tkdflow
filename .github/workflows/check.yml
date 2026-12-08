@@ -17,7 +17,9 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # The full suite takes 5-7 minutes on the runner (every lesson is checked frame by frame); 20 minutes leaves room
+    # for a slower runner without letting a stuck job run for long.
+    timeout-minutes: 20
     steps:
       # Pinned to full commit SHAs (immutable); the comment names the release. Sources: the action's release page,
       # action.yml and README at that commit (both actions run on node24 and need Actions Runner v2.327.1 or later).

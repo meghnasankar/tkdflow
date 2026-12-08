@@ -3298,3 +3298,14 @@ A screen of every narrated lesson (10 samples a second, capsules round the drawn
 
 ### Not verified
 - No owner or instructor review of the kick guard yet.
+
+## 8 December — the CI check job may run for up to 20 minutes
+
+The release checks (`.github/workflows/check.yml`) stopped the job after 10 minutes. On the GitHub runner the full suite took about 4–5 minutes in early December and 5–7 minutes once the form-lesson changes above shipped, because every lesson is checked frame by frame; the first version of those changes ran past 10 minutes and its checks were cancelled. With about 3 minutes to spare, a slower runner could fail an unrelated change, such as a weekly events update.
+
+### Changes
+- **`.github/workflows/check.yml`:** `timeout-minutes: 20`, with a comment saying why. Everything else is unchanged: the triggers, read-only permissions, pinned actions, `node-version: 24`, `cache: npm` and the two steps.
+- **`tests/site.test.mjs`:** the workflow test now pins 20 minutes.
+
+### Result
+- A run that takes up to 20 minutes passes; a stuck job is still stopped. The owner approved the new limit on 8 December.

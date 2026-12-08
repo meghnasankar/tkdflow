@@ -302,7 +302,7 @@ test('CI workflow runs the release checks with read-only permissions', () => {
     {action: 'actions/checkout', ref: '3d3c42e5aac5ba805825da76410c181273ba90b1', version: 'v7.0.1'},
     {action: 'actions/setup-node', ref: '949feb2413d6458794dcd2491c4babbbce0c15c1', version: 'v7.1.0'}
   ]);
-  assert.match(yml, /cache: npm/); assert.match(yml, /timeout-minutes: 10/);
+  assert.match(yml, /cache: npm/); assert.match(yml, /timeout-minutes: 20/);
   assert.match(yml, /^on:\n {2}push:\n {2}pull_request:\n/m, 'ordinary push and pull_request triggers only');
   assert.doesNotMatch(yml, /pull_request_target|workflow_run|allow-unsafe-pr-checkout|package-manager-cache|registry-url/);
   assert.doesNotMatch(yml, /secrets\./, 'the check job needs no secrets');
