@@ -168,8 +168,8 @@ export function createProceduralAvatar({onReady,onError}={}){
   zAxis.crossVectors(xAxis,yAxis).normalize();xAxis.crossVectors(yAxis,zAxis).normalize();
   q.setFromRotationMatrix(frame.makeBasis(xAxis,yAxis,zAxis));
  };
- // This fallback's hand rests 68° further palm-down about the forearm than the detailed avatar's (measured at every turned
- // hand in the lessons), so its roll is offset by that much: a turned hand then faces the same way in both.
+ // This fallback's hand rests 68° further palm-down about the forearm than the detailed avatar's, at every hand in the
+ // lessons, turned or not, so its roll is offset by that much: each hand then faces the same way in both.
  const WRIST_OFFSET=68;
  function applyPose(pose){if(!rig)return;
   rig.face.userData.setKihap(pose.kihap||0);

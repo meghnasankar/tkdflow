@@ -2,15 +2,18 @@
    hand carries a roll. Checked here (docs/IMPROVEMENTS-2026-11-18.md, 9 December):
    - Each hand faces the way its sources describe. A roll of -sign(side)·r turns a palm up (supinates) and +sign(side)·r
      turns it down; every turned hand except the wrist turn used to have the sign backwards, so the uppercuts ended thumb
-     down with the palm toward the opponent and the upturned spear-hands palm down.
+     down (the pulling uppercuts' palms toward the opponent, the double uppercuts' out and forward) and the upturned
+     spear-hands palm out and down.
    - The drawn wrist keeps its width. The poser shares the roll with the forearm (avatar-core.js FOREARM_TWIST); when the hand
-     took it alone, the wrist, weighted half to each bone, narrowed to a third of its width at 150–160° and three quarters
-     at 90°. The sleeve round the elbow, which takes the forearm's share, keeps its width too and is not dented.
+     took it alone, the wrist, weighted about half to each bone, kept a quarter to a third of its width at 150–160° and under
+     three quarters at 90°. The sleeve round the elbow, where the elbow helper takes half of the forearm's share, keeps its
+     width too; only a few of its vertices near the elbow are drawn in.
    - Referee practice's push rests thumbs-up fists on the protector (it showed thumbs-down fists).
-   - The fallback avatar, shown when the detailed one can't load, turns each hand the same way.
+   - The fallback avatar, shown when the detailed one can't load, faces every hand, turned or not, as the detailed one does.
    Directions are in the chest frame with x toward the hand's own side (out), y up and z forward. The palm is the hand bone's
    palm side, calibrated from a closed fist (the folded fingertips lie on it); the thumb edge runs across the knuckles from
-   the little finger's to the index finger's, square to the hand. */
+   the little finger's to the index finger's, square to the hand. Widths are distances from the drawn arm's axis, through
+   the posed shoulder, elbow and wrist bones (the poser draws the lesson's joints 9 mm higher, apply.lift). */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {THREE, av, apply, meshes, meta, boneIndex, motions, forms} from './helpers/detailed-avatar.mjs';
@@ -32,8 +35,12 @@ const RINGS = Object.fromEntries(['L', 'R'].map(S => [S, {
 /* A point's distance from the arm's axis (shoulder to elbow to wrist, whichever segment is nearer). */
 const seg = (q, A, B) => { const d = B.map((x, i) => x - A[i]), t = Math.max(0, Math.min(1, q.reduce((s, x, i) => s + (x - A[i]) * d[i], 0) / d.reduce((s, x) => s + x * x, 0))); return Math.hypot(...q.map((x, i) => x - (A[i] + d[i] * t))); };
 const axisDistance = (q, a) => Math.min(seg(q, a.shoulder, a.elbow), seg(q, a.elbow, a.wrist));
-/* Each vertex's distance from the arm's axis at a pose. */
-const radii = (p, side, mesh, verts) => { apply(p); av.root.updateMatrixWorld(true); return verts.map(i => { meshes[mesh].getVertexPosition(i, v); return axisDistance([v.x, v.y, v.z], p.arms[side]); }); };
+/* Each vertex's distance from the drawn arm's axis at a pose: shoulder to elbow to wrist where the posed bones put them. */
+const radii = (p, side, mesh, verts) => {
+  apply(p); av.root.updateMatrixWorld(true);
+  const S = side === 'left' ? 'L' : 'R', arm = {shoulder: world(`upper.${S}`).toArray(), elbow: world(`fore.${S}`).toArray(), wrist: world(`hand.${S}`).toArray()};
+  return verts.map(i => { meshes[mesh].getVertexPosition(i, v); return axisDistance([v.x, v.y, v.z], arm); });
+};
 /* Mean distance of a ring from the arm's axis. */
 function width(p, side, which) {
   const {mesh, verts} = RINGS[side === 'left' ? 'L' : 'R'][which];
@@ -108,8 +115,8 @@ test('each turned hand faces the way its sources describe', () => {
 });
 
 test('the facing check sees a turn in the wrong direction (negative control)', () => {
-  // The same hands turned the other way round, as they were: every one must fail its expectation.
-  for (const c of cases.filter(x => x.type !== 'wrist-turn')) {
+  // The same hands turned the other way round (the way main turned all but the wrist turns): every one must fail.
+  for (const c of cases) {
     const a = c.p.arms[c.side], q = {...c.p, arms: {...c.p.arms, [c.side]: {...a, roll: -a.roll}}};
     assert.ok(!EXPECT[c.type][1](facing(q, c.side), a), `${label(c)}: the opposite turn should not pass`);
   }
@@ -126,9 +133,9 @@ test('a turned hand keeps the drawn wrist, and the sleeve round the elbow, at th
 
 test('the forearm\'s share of the turn does not dent the sleeve round the elbow', () => {
   // Cloth that blends the upper arm (unturned), the elbow helper (half turned) and the forearm draws in toward the arm when
-  // the forearm turns. At the shared .5 at most 33 of a sleeve's 415–430 vertices lose more than 30% of their distance from
-  // the arm (by up to 3 cm, round the point of the elbow), which close-ups show only as a slight flattening there. A share
-  // of .6 puts 48 there and visibly narrows the point of the elbow; .7 puts 64.
+  // the forearm turns. At the shared .5 at most 36 of a sleeve's 415–430 vertices lose more than 30% of their distance from
+  // the arm (by up to 3.2 cm, near the elbow), which close-ups show only as a slight flattening of the elbow's point. A share
+  // of .6 puts 50 there and visibly narrows the point of the elbow; .7 puts 66.
   for (const c of cases) {
     const S = c.side === 'left' ? 'L' : 'R', a = c.p.arms[c.side], zero = {...c.p, arms: {...c.p.arms, [c.side]: {...a, roll: 0}}};
     const now = radii(c.p, c.side, 'cloth', SLEEVE[S]), rest = radii(zero, c.side, 'cloth', SLEEVE[S]), dented = now.filter((r, k) => r < .7 * rest[k]).length;
@@ -136,9 +143,9 @@ test('the forearm\'s share of the turn does not dent the sleeve round the elbow'
   }
 });
 
-test('the fallback avatar turns each hand the same way', async () => {
-  // The procedural avatar shown when the detailed one can't load (js/animation/avatar.js) rests its hand 68° further palm
-  // down about the forearm; its roll allows for that (WRIST_OFFSET), or every turned hand would face 68° off.
+test('the fallback avatar faces every hand as the detailed one does', async () => {
+  // The procedural avatar shown when the detailed one can't load (js/animation/avatar.js) rests every hand 68° further palm
+  // down about the forearm, turned or not; its roll allows for that (WRIST_OFFSET), or every hand would face 68° off.
   const saved = {Image: globalThis.Image, document: globalThis.document}, ctx = new Proxy({}, {get: () => () => ({}), set: () => true});
   globalThis.document = {createElement: () => ({width: 0, height: 0, getContext: () => ctx})};   // it draws cloth textures
   globalThis.Image = class { constructor() { this.width = 64; this.height = 64; } set src(_) { queueMicrotask(() => this.onload?.()); } };
@@ -146,13 +153,28 @@ test('the fallback avatar turns each hand the same way', async () => {
     const {createProceduralAvatar} = await import('../js/animation/avatar.js');
     const P = await new Promise((resolve, reject) => { const a = createProceduralAvatar({onReady: () => resolve(a), onError: reject}); });
     const wrists = {}; P.root.traverse(o => { if (/^(left|right)-wrist$/.test(o.name)) wrists[o.name] = o; });
+    const fallback = (p, side) => {
+      P.applyPose(p); P.root.updateMatrixWorld(true);
+      const q = wrists[`${side}-wrist`].getWorldQuaternion(new THREE.Quaternion()), s = side === 'left' ? 1 : -1;
+      const dir = u => { u.applyQuaternion(q); const k = rotY([u.x, u.y, u.z], -(p.chestYaw ?? p.yaw)); return [s * k[0], k[1], k[2]]; };
+      return {palm: dir(new THREE.Vector3(0, -1, 0)), thumb: dir(new THREE.Vector3(0, 0, 1))};
+    };
+    // Every held hand of every lesson, turned or not.
+    let held = 0;
+    for (const fm of forms) {
+      const m = motions[fm.id];
+      m.CHAPTERS.forEach((ch, i) => {
+        const p = m.poseAtTime(ch.at ?? ch.start);
+        for (const side of ['left', 'right']) {
+          const f = fallback(p, side), d = facing(p, side), off = Math.acos(Math.min(1, f.palm.reduce((t, x, k) => t + x * d.palm[k], 0))) * 180 / Math.PI;
+          assert.ok(off <= 10, `${fm.id} pose ${i + 1} ${side} (roll ${p.arms[side].roll || 0}): the fallback's palm faces ${off.toFixed(0)}° away from the detailed avatar's`);
+          held++;
+        }
+      });
+    }
+    assert.ok(held > 1400, `only ${held} held hands were checked`);
     for (const c of cases) {
-      P.applyPose(c.p); P.root.updateMatrixWorld(true);
-      const q = wrists[`${c.side}-wrist`].getWorldQuaternion(new THREE.Quaternion()), s = c.side === 'left' ? 1 : -1;
-      const dir = u => { u.applyQuaternion(q); const k = rotY([u.x, u.y, u.z], -(c.p.chestYaw ?? c.p.yaw)); return [s * k[0], k[1], k[2]]; };
-      const f = {palm: dir(new THREE.Vector3(0, -1, 0)), thumb: dir(new THREE.Vector3(0, 0, 1))}, d = facing(c.p, c.side);
-      const off = Math.acos(Math.min(1, f.palm.reduce((t, x, i) => t + x * d.palm[i], 0))) * 180 / Math.PI;
-      assert.ok(off <= 10, `${label(c)}: the fallback's palm faces ${off.toFixed(0)}° away from the detailed avatar's`);
+      const f = fallback(c.p, c.side);
       assert.ok(EXPECT[c.type][1](f, c.p.arms[c.side]), `${label(c)}: the fallback's hand should be ${EXPECT[c.type][0]}; palm ${fmt(f.palm)}, thumb edge ${fmt(f.thumb)}`);
     }
   } finally { globalThis.Image = saved.Image; globalThis.document = saved.document; }

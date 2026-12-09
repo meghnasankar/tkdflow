@@ -319,7 +319,8 @@ function armTargets(actions,bodyHeading=0){
   if(type==='reverse-knifehand-block')state.roll[side]=-s*150;
   if(type==='grasp-chamber'&&action.side==='both'){state.hands.left=[.10,.17,.17];state.hands.right=[-.10,.17,.17];}
   if(type==='small-hinge'&&action.hipSide){const h=sign(action.hipSide);state.hands.left=[h*.16,.08,.05];state.hands.right=[h*.10,.12,.09];}
-  // Sipjin's wrist turn: the hand opens and, as it finishes opening, turns inward, palm down (the DTaF book).
+  // Sipjin's wrist turn: the hand opens and turns inward, palm down (the DTaF book turns it as the hand finishes opening;
+  // here the two run together).
   if(type==='wrist-turn'){state.roll[side]=s*25;state.open[side]=1;}
   // A side block turned to its own heading is built pointing ahead (extended) and turned out to the side with the heading;
   // one without a heading already points out to the side.

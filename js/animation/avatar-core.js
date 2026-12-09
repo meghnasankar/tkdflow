@@ -97,8 +97,8 @@ function swingOnly(q) {
 }
 /* A hand's roll is shared with its forearm: the forearm turns FOREARM_TWIST of it about its own length and the hand the
    rest, as a real forearm turns along its length. The drawn wrist is weighted about half to each bone, so a roll taken by
-   the hand alone narrowed it to about a third of its width at 150–160°. The sleeve round the elbow, which blends the
-   unturned upper arm with the forearm, draws in as the forearm's share grows. At .5 the wrist keeps at least 82% of its
+   the hand alone left it a quarter to a third of its width at 150–160°. The sleeve round the elbow, which blends the
+   unturned upper arm with the forearm, draws in as the forearm's share grows. At .5 the wrist keeps at least 80% of its
    width at the lessons' turns and the elbow's sleeve 90%; in close-ups a share of .4 thins the wrist and .6 narrows the
    point of the elbow (tests/turned-hands.test.mjs holds both). */
 const FOREARM_TWIST = .5;
