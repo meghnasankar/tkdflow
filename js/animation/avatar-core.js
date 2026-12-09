@@ -95,6 +95,13 @@ function swingOnly(q) {
   const twist = new THREE.Quaternion(0, q.y, 0, q.w); if (twist.lengthSq() < 1e-12) return q.clone(); twist.normalize();
   return q.clone().multiply(twist.invert());
 }
+/* A hand's roll is shared with its forearm: the forearm turns FOREARM_TWIST of it about its own length and the hand the
+   rest, as a real forearm turns along its length. The drawn wrist is weighted about half to each bone, so a roll taken by
+   the hand alone narrowed it to about a third of its width at 150–160°. The sleeve round the elbow, which blends the
+   unturned upper arm with the forearm, draws in as the forearm's share grows. At .5 the wrist keeps at least 82% of its
+   width at the lessons' turns and the elbow's sleeve 90%; in close-ups a share of .4 thins the wrist and .6 narrows the
+   point of the elbow (tests/turned-hands.test.mjs holds both). */
+const FOREARM_TWIST = .5;
 function createPoser(av) {
   const R = av.rest, bonesMeta = av.meta.bones, rules = av.meta.handRules, sides = [['left', 'L'], ['right', 'R']], rest0 = {};
   const dir0 = n => R[n].tail.clone().sub(R[n].head);
@@ -137,11 +144,17 @@ function createPoser(av) {
       let n = new THREE.Vector3().crossVectors(up, lo);
       if (n.lengthSq() < 1e-6) n = r0.n0.clone().applyQuaternion(chestQ);      // a straight arm keeps the chest's frame
       set('upper.' + S, sh, quatFromFrames(frame(up, n), r0.upper)); set('fore.' + S, el, quatFromFrames(frame(lo, n), r0.fore));
+      // The hand's roll (radians below): the forearm turns FOREARM_TWIST of it about its own length (its +Y) and the hand
+      // the rest. The hand's rest frame differs from the forearm's only by a turn about that same axis, so the hand and
+      // fingers end exactly where the whole roll put them.
+      const roll = (a.roll || 0) * Math.PI / 180;
+      if (roll) world.get('fore.' + S).quat.multiply(new THREE.Quaternion().setFromAxisAngle(Y, FOREARM_TWIST * roll));
       // Helper bones take half of the joint's turn (the Blender rig's half-strength copy rotation), so the jacket folds
       // round a raised shoulder and a bent elbow instead of collapsing into fins. The shoulder helper takes half of the
       // arm's swing but none of its roll about the upper arm (its rest frame is the upper arm's, so +Y is along the
       // arm): the cloth round the shoulder, shared with the chest, isn't wrung when the arm rolls to cross the chest or
-      // turn a block, and the sleeve itself (weighted to the upper arm) rolls with the arm.
+      // turn a block, and the sleeve itself (weighted to the upper arm) rolls with the arm. The elbow helper, derived from
+      // the forearm, also takes half of the forearm's twist, so the sleeve turns by degrees from the upper arm to the cuff.
       if (R['shoulder.' + S]) {
         const restUp = R.chest.q.clone().invert().multiply(R['upper.' + S].q), actualUp = world.get('chest').quat.clone().invert().multiply(world.get('upper.' + S).quat);
         derive('shoulder.' + S, new THREE.Quaternion().slerp(swingOnly(restUp.invert().multiply(actualUp)), .5));
@@ -150,7 +163,7 @@ function createPoser(av) {
         const restFore = R['upper.' + S].q.clone().invert().multiply(R['fore.' + S].q), actual = world.get('upper.' + S).quat.clone().invert().multiply(world.get('fore.' + S).quat);
         derive('elbow.' + S, new THREE.Quaternion().slerp(restFore.invert().multiply(actual), .5));
       }
-      derive('hand.' + S, new THREE.Quaternion().setFromAxisAngle(Y, (a.roll || 0) * Math.PI / 180));   // wrist roll about the hand's own axis
+      derive('hand.' + S, new THREE.Quaternion().setFromAxisAngle(Y, (1 - FOREARM_TWIST) * roll));   // the rest of the roll, about the hand's own axis
       // Hands: the baked shapes. A closed hand is the fist; an open hand is its technique's shape (knife-hand by
       // default; spear, palm or ridge where the lesson marks it); partly open hands blend between the two.
       // A hand changing from one open shape to another (shapeFrom → shape, shapeMix 0 → 1) blends both presets, and their

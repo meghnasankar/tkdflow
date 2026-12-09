@@ -168,6 +168,9 @@ export function createProceduralAvatar({onReady,onError}={}){
   zAxis.crossVectors(xAxis,yAxis).normalize();xAxis.crossVectors(yAxis,zAxis).normalize();
   q.setFromRotationMatrix(frame.makeBasis(xAxis,yAxis,zAxis));
  };
+ // This fallback's hand rests 68° further palm-down about the forearm than the detailed avatar's (measured at every turned
+ // hand in the lessons), so its roll is offset by that much: a turned hand then faces the same way in both.
+ const WRIST_OFFSET=68;
  function applyPose(pose){if(!rig)return;
   rig.face.userData.setKihap(pose.kihap||0);
   const {pelvis,chest,arms,legs,neck}=rig;pelvis.position.set(...pose.pelvis);rootQ.setFromAxisAngle(axisY,pose.yaw*RAD);pelvis.quaternion.copy(rootQ);
@@ -177,7 +180,7 @@ export function createProceduralAvatar({onReady,onError}={}){
    // The elbow plane supplies a common roll frame for sleeve, forearm and fist.
    // Shortest-arc rotations alone left the hands twisting independently.
    armFrame(upper,normal,a.sign,upperQ);armFrame(lower,normal,a.sign,lowerQ);
-   a.upper.quaternion.copy(chestQ).invert().multiply(upperQ);a.lower.quaternion.copy(upperQ).invert().multiply(lowerQ);a.wrist.quaternion.setFromAxisAngle(new THREE.Vector3(a.sign,0,0),(p.roll||0)*RAD);
+   a.upper.quaternion.copy(chestQ).invert().multiply(upperQ);a.lower.quaternion.copy(upperQ).invert().multiply(lowerQ);a.wrist.quaternion.setFromAxisAngle(new THREE.Vector3(a.sign,0,0),((p.roll||0)-a.sign*WRIST_OFFSET)*RAD);
    for(let i=0;i<a.fingers.length;i++){const finger=a.fingers[i],open=THREE.MathUtils.clamp(p.open||0,0,1);finger.scale.x=1+open*(1.9-Math.abs(i-1.5)*.2);finger.position.x=a.sign*(.078+.016*open);}
    const l=legs[side],leg=pose.legs[side],lateral=leg.lateral?new THREE.Vector3(...leg.lateral):new THREE.Vector3(1,0,0).applyAxisAngle(axisY,leg.yaw*RAD);
    legFrame(direction(leg.hip,leg.knee),lateral,upperQ);legFrame(direction(leg.knee,leg.ankle),lateral,lowerQ);

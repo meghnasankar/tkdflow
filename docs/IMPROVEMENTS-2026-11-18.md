@@ -3606,3 +3606,68 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 - **Koryo:** its tongmilgi ready stance was already right.
 - **`tests/hand-shapes.test.mjs`:** a held technique shows the hand its name says. Knife-hand, spear-hand, ridge-hand, palm and pushing techniques use an open hand; punches and fist strikes use a fist. Only the technique's own hand or hands are checked. It fails on the previous motion (Pyongwon pose 3, right hand).
 - **Records:** the published-motion and held-pose records are updated for Pyongwon.
+
+## 9 December — a turned hand shares the turn with its forearm
+
+### Problem
+- **How the avatar turned a hand:** it turned the hand bone alone. The drawn wrist is weighted half to the forearm and half to the hand, so it narrowed to about cos(roll / 2) of its width.
+- **How much it narrowed:** a third of its width was left at Sipjin's 160° wrist turns and at the 150° ridge-hands and reverse knife-hands, and three quarters at the 90° uppercuts.
+
+### Change
+- **`js/animation/avatar-core.js` (`FOREARM_TWIST = .5`):** the forearm turns half of the roll about its own length and the hand the other half, as a real forearm turns along its length.
+  - The hand and fingers end exactly where they did, within a thousandth of a degree: the hand's rest frame differs from the forearm's only by a turn about that axis.
+  - The elbow helper takes half of the forearm's share, so the sleeve turns by degrees from the upper arm to the cuff.
+- **Result:** turned wrists now keep at least 82% of their width (they kept 33–75%). The sleeve round the elbow keeps at least 90% on average.
+- **Choosing the share:**
+  - Cloth that blends the unturned upper arm with the forearm draws in round the point of the elbow, more as the share grows. At .5, at most 33 of a sleeve's vertices lose more than 30% of their distance from the arm, by up to 3 cm; at .6, 48.
+  - Close-ups of the most turned arm (Joong-Gun 5) at shares of .4, .5 and .6: the wrist thinned visibly at .4, and the point of the elbow narrowed at .6. At .5 both keep close to their shape; seen from behind, the point of the elbow flattens slightly.
+- **Who it affects:** the form lessons and referee practice share this poser. Hands with no roll draw exactly as before, so no thumbnail or social card changes.
+- **`js/animation/avatar.js`:** the fallback avatar, shown when the detailed one can't load, rests its hand 68° further palm down. Its roll is now offset by that much, so every turned hand faces the same way in both, within a degree.
+
+## 9 December — turned hands turn the way their sources describe
+
+### Problem
+On this rig a roll of +sign(side) · r turns the palm down, so every turned hand but one was turned the wrong way:
+- **Double uppercuts** (Taegeuk Chil Jang poses 21 and 25, Joong-Gun 13): thumb down, palms out and forward.
+- **Pulling uppercuts** (Taegeuk Pal Jang 11 and 13, Taebaek 18 and 25): the palm faced the opponent.
+- **Koryo's low upturned spear-hands** (poses 32 and 40): palm out and down. The narration says "with the palm turned upward".
+- **Ridge-hands and reverse knife-hands:**
+  - Sipjin's ridge-hands (poses 28 and 44) and Joong-Gun's reverse knife-hands (poses 2 and 5, held through the kicks at 3 and 6) faced out to the side.
+  - The reverse knife-hand, and one hand of the ridge-hand opening block, used the knife shape, so the thumb stuck out along the leading edge.
+- **Sipjin's wrist turns** (poses 4, 13 and 22): turned 160°, as a fist.
+- **Referee practice's push:** thumbs-down fists, against its own comment, "thumbs up".
+
+### Change (`js/animation/form-motion.js`, `js/referee/scenarios.js`)
+- **Double uppercut:** left −145°, right +145°, palm up. Sources: Kukkiwon's technical terminology (2012), where *jeocheo-jireugi* is the turn-over punch; Sun Bae's handbook names it the twin upset punch.
+- **Pulling uppercut:** −sign · 130°, palm up and toward the face. Kukkiwon: the fist turned over, driven to the chin.
+- **Low upturned spear-hand:** −sign · 150°, palm up. The DTaF book (Koryo 18 and 23); Kukkiwon's *jeocheo-jjireugi*.
+- **Ridge-hands:**
+  - **Opening block:** left −130°, right +130°. The thumb edges lead outward and the palms turn up toward the performer, as far as the upright forearms allow.
+  - **Guard:** −sign · 150°. The front hand's thumb edge is level and leads out, palm turned up.
+  - **Sources:** Kukkiwon's *sonnaldeung*, the thumb-side edge with the thumb tucked; Frontline's Sipjin notes ("hands facing toward you"); the DTaF book's side photos, edge-on.
+- **Reverse knife-hand block:** −sign · 150°. The thumb edge leads out and the palm turns up as far as the raised hand allows. Southbury: "the palm ends facing upward".
+- **Ridge shape:** the reverse knife-hand and both hands of the ridge-hand opening block now use it, with the thumb tucked (Southbury; Kukkiwon).
+- **Wrist turn:** sign · 25° with an open hand. The DTaF book's note on Sipjin 3, 8 and 13: the hand opens and turns inward, palm down.
+- **Referee push:** left −45°, right +45°, giving thumbs-up fists. Their set-back changed so the knuckles rest 2.5 and 1.8 mm off the protector.
+- **Text:** Koryo's narration ("palm turned upward") and Taegeuk Chil Jang's notes ("upturned punches") now match the motion.
+
+### Checks
+- **New `tests/turned-hands.test.mjs`:** runs on the drawn meshes. It checks:
+  - every held hand that carries a roll (22, including the two kicks that keep the reverse knife-hand), each tied to a technique;
+  - that each faces as described, measured from the palm and from the thumb edge across the knuckles;
+  - a negative control: the same hands turned the other way all fail;
+  - that every turned hand keeps at least 75% of its wrist's width and the sleeve round the elbow at least 80%, with no more than 40 sleeve vertices drawn in by over 30% (so a share of .4 or .6 fails);
+  - that the referee push's fists stand thumbs up;
+  - that the fallback avatar's hands face the same way as the detailed one's, within 10°.
+  - It fails on each of 16 deliberate regressions: main's code, a sign or an amount changed back, the wrist turn as a fist, the turn shared at 0, .4, .6, .8 or 1, the kicks losing the block's turn, main's push restored, and the fallback's offset removed.
+- **Records:** the published-motion and held-pose records are updated for the six lessons.
+- **Referee tests:** 36/36, including the push resting on the protector.
+- **Looked at:** all 18 turned-hand poses before and after, close up and whole body, and the elbows and wrists at shares of 0, .4, .5 and .6.
+
+### Not yet
+- **PR #103's supporting fists:** they are turned 110°, about halfway to palm up. Once both changes are on main they can turn fully palm up (about 150°).
+- **The free hand:** in Taegeuk Pal Jang 11 and 13 and Koryo 32 and 40 it goes to the hip, where the sources pull it to the opposite shoulder. In Sipjin 4, 13 and 22 it waits at the hip, where the DTaF book slides it over the turned hand.
+- **Spear-hands:** every spear-hand is drawn about 50° from vertical. Taebaek 20 is marked vertical in its lesson data, and Kukkiwon's *sewo-jjireugi* thrusts with the fingertips turned vertically up.
+- **Joong-Gun pose 12:** its twin vertical punch is drawn about 40° short of vertical.
+- **Double uppercuts:** the fists still pass through each other as the arms cross in the wind-up, a little deeper now that they are turned over.
+- **The baked fist:** seen palm up from close by, it looks hollow between the curled fingers and the palm. The fists are the asset's.
