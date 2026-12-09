@@ -634,6 +634,13 @@ export function createFormMotion(form){
   const mid=chamberOf(p),prepare=deliberate?.4:drive,arms=p.kick?.keepHands?{hands:structuredClone(a.hands),open:{...a.open},roll:{...a.roll},shape:{...a.shape},elbow:{...(a.elbow||{})}}:p.returning?mixArms(a,b,q):u<prepare?mixArms(a,mid,phase(u,0,prepare)):mixArms(mid,b,phase(u,prepare,impact));
   // The elbow aim blends once over the whole movement (start to target, not via the chamber), so the elbow turns once.
   if(!p.kick?.keepHands&&!p.returning)arms.elbow=Object.fromEntries(sides.map(v=>[v,mixAim(a.elbow?.[v]??{d:defaultAim(a.hands[v],sign(v)),w:1},b.elbow?.[v]??{d:defaultAim(b.hands[v],sign(v)),w:1},phase(u,0,impact))]));
+  // In a turn the eyes lead: the head turns toward the new direction early (it is there by 55% of the way to the
+  // strike, the body by the strike), as far as the neck turns, and the body catches up. It is 0 at both ends, so every
+  // held pose is unchanged. A land-then-turn plan (its turn starts late, after the landing) keeps the head with the body.
+  if(!legacy&&!p.returning&&Math.abs(p.dyaw)>=45&&!(p.footStages&&stagePlan(p).turnFrom)){
+   const lead=phase(u,0,impact*.55)-q;
+   state.headYaw=clamp((state.headYaw||0)+p.dyaw*lead,-65,65);
+  }
   Object.assign(state,arms);return state;
  }
  // Rotation-minimizing joint planes are prepared on the same deterministic
