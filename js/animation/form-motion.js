@@ -168,9 +168,12 @@ function neutral(){return {hands:{left:[.085,.08,.21],right:[-.085,.08,.21]},ope
 function handShapeFor(type,primary){
  if(type==='swallow-strike'||type==='tongmilgi')return 'knife';
  if(type==='covered-ready')return 'palm';
+ // The ridge edge (sonnal deung, ITF sonkal dung: the reverse knife-hand) is the thumb side with the thumb tucked; both hands
+ // of the ridge-hand opening block use it.
+ if(type==='ridgehand-opening-block'||(primary&&type==='reverse-knifehand-block'))return 'ridge';
  if(!primary)return /knifehand|^twin|^double|opening/.test(type)&&!/assisted|palm|spear/.test(type)?'knife':'palm';
  if(type.includes('spear'))return 'spear';
- if(type.includes('palm')||type==='rock-pushing'||type==='target-grab')return 'palm';
+ if(type.includes('palm')||type==='rock-pushing'||type==='target-grab'||type==='wrist-turn')return 'palm';
  if(type.includes('ridgehand'))return 'ridge';
  return 'knife';
 }
@@ -248,7 +251,9 @@ function armTargets(actions,bodyHeading=0){
    state.hands.left=[-.025,.0,.34];state.hands.right=[.025,.02,.32];
    if(type==='knifehand-cross-low-block')state.open.left=state.open.right=1;
   }else if(type==='double-uppercut'){
-   state.hands.left=[.16,.31,.38];state.hands.right=[-.16,.31,.38];state.roll.left=90;state.roll.right=-90;
+   // Both fists turned over (jeocheo), palm side up: a roll of -sign(side)·r turns a palm up (supinates), +sign(side)·r
+   // turns it down; at roll 0 these fists already lie part way palm down, so palm up takes 145°.
+   state.hands.left=[.16,.31,.38];state.hands.right=[-.16,.31,.38];state.roll.left=-145;state.roll.right=145;
   }else if(type==='mountain-block'||type==='opening-mountain-block'){
    state.hands.left=[.38,.68,.05];state.hands.right=[-.38,.68,.05];
    if(action.side!=='both'&&type==='mountain-block'){state.hands[side]=[s*.35,.76,.09];state.hands[o]=[-s*.28,.06,.23];}
@@ -285,13 +290,13 @@ function armTargets(actions,bodyHeading=0){
   }else if(type==='rock-pushing'){
    state.hands.left=[.14,.55,.37];state.hands.right=[-.14,.55,.37];state.open.left=state.open.right=1;
   }else if(type==='ridgehand-opening-block'){
-   state.hands.left=[.27,.43,.29];state.hands.right=[-.27,.43,.29];state.open.left=state.open.right=1;state.roll.left=150;state.roll.right=-150;
+   state.hands.left=[.27,.43,.29];state.hands.right=[-.27,.43,.29];state.open.left=state.open.right=1;state.roll.left=-130;state.roll.right=130;   // thumb (ridge) edges out, palms turned up toward the performer
   }else if(type==='fork-punch'){
    const front=action.frontSide||side;state.hands[front]=[sign(front)*.13,.47,.45];state.hands[other(front)]=[sign(other(front))*.13,.20,.43];
   }else if(type==='assisted-backfist'){
    state.hands[side]=[s*.17,.56,.37];state.hands[o]=[s*.09,.37,.27];state.open[o]=1;
   }else if(type==='ridgehand-guard'){
-   state.hands[side]=[s*.17,.40,.37];state.hands[o]=[-s*.04,.27,.22];state.open.left=state.open.right=1;state.roll[side]=s*150;
+   state.hands[side]=[s*.17,.40,.37];state.hands[o]=[-s*.04,.27,.22];state.open.left=state.open.right=1;state.roll[side]=-s*150;   // the front ridge hand: thumb edge level and leading out, palm turned up
   }else if(type==='diamond-front-punch'){
    const high=action.highSide||other(side),punch=action.punchSide||side;state.hands[high]=[sign(high)*.04,.80,.27];state.hands[punch]=[sign(punch)*.14,.32,.51];
   }else if(type==='swallow-strike'){
@@ -307,11 +312,16 @@ function armTargets(actions,bodyHeading=0){
   if(type==='elbow-strike'){state.hands[o]=[-s*.02,.42,.33];state.open[o]=1;}
   if(type==='target-punch'||type==='target-hammerfist'){state.hands[o]=[s*.11,type==='target-punch'?.32:.10,.48];state.open[o]=1;}
   if(type==='knee-break'){state.hands[o]=[-s*.04,.22,.38];state.open[o]=1;}
-  if(type==='low-upturned-spearhand'||type==='pulling-uppercut')state.roll[side]=s*90;
-  if(type==='reverse-knifehand-block')state.roll[side]=s*150;
+  // Turned-over hands (jeocheo): the low upturned spear-hand faces palm up; the pulling uppercut's fist turns over, palm up
+  // and toward the face. The reverse knife-hand leads with its thumb edge, its palm turned up as far as the raised hand allows.
+  if(type==='low-upturned-spearhand')state.roll[side]=-s*150;
+  if(type==='pulling-uppercut')state.roll[side]=-s*130;
+  if(type==='reverse-knifehand-block')state.roll[side]=-s*150;
   if(type==='grasp-chamber'&&action.side==='both'){state.hands.left=[.10,.17,.17];state.hands.right=[-.10,.17,.17];}
   if(type==='small-hinge'&&action.hipSide){const h=sign(action.hipSide);state.hands.left=[h*.16,.08,.05];state.hands.right=[h*.10,.12,.09];}
-  if(type==='wrist-turn')state.roll[side]=s*160;
+  // Sipjin's wrist turn: the hand opens and turns inward, palm down (the DTaF book turns it as the hand finishes opening;
+  // here the two run together).
+  if(type==='wrist-turn'){state.roll[side]=s*25;state.open[side]=1;}
   // A side block turned to its own heading is built pointing ahead (extended) and turned out to the side with the heading;
   // one without a heading already points out to the side.
   if(type==='knifehand-side-block'&&action.heading!==undefined)state.hands[side]=[s*.14,.38,.42];
