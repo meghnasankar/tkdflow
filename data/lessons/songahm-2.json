@@ -19,7 +19,8 @@
         {
           "type": "assisted-block",
           "side": "left",
-          "height": "high"
+          "height": "high",
+          "otherHand": "chest-center"
         }
       ],
       "footAction": "step-right-back",
@@ -212,7 +213,8 @@
         {
           "type": "assisted-block",
           "side": "right",
-          "height": "high"
+          "height": "high",
+          "otherHand": "chest-center"
         }
       ],
       "footAction": "land-right",
@@ -409,7 +411,8 @@
         {
           "type": "assisted-block",
           "side": "left",
-          "height": "high"
+          "height": "high",
+          "otherHand": "chest-center"
         }
       ],
       "footAction": "land-left",

@@ -161,8 +161,9 @@ const compoundTypes=new Set(['double-knifehand-block','twin-knifehand-block','do
 export const SUPPORTED_TECHNIQUES=Object.freeze([...Object.keys(targets),...compoundTypes,'front-kick','side-kick','turning-side-kick','roundhouse-kick','crescent-kick','knee-strike','jump-front-kick','jump-side-kick','double-front-kick','bending-ready','ready']);
 function neutral(){return {hands:{left:[.085,.08,.21],right:[-.085,.08,.21]},open:{left:0,right:0},roll:{left:0,right:0},shape:{left:null,right:null},elbow:{left:null,right:null}};}
 /* Which open hand a technique uses, for the character's fingers: knife-hand (sonnal) by default; spear-hand,
-   palm and ridge-hand where the technique says so. The other hand of an assisted, target, elbow, spear or
-   covered technique is a supporting palm; the second hand of a double, twin or guarding knife-hand block is a
+   palm and ridge-hand where the technique says so. The other hand of the palm-supported block and of a target,
+   elbow, spear or covered technique is a supporting palm (an assisted block or backfist is supported by a fist,
+   which has no open shape); the second hand of a double, twin or guarding knife-hand block is a
    knife-hand. Ready stances: both pushing hands of tongmilgi are knife-hands; a covering or overlapped hand is a
    palm. Shape only changes the fingers; positions and timing come from the same data as before. */
 function handShapeFor(type,primary){
@@ -224,6 +225,41 @@ function sideTarget(actions,chestYaw){
  const a=actions.find(x=>x.heading!==undefined&&!x.type.includes('kick')&&x.type!=='knee-strike'&&Math.abs(yawDelta(chestYaw,x.heading))>=60);
  return a?.heading;
 }
+/* An assisted technique's supporting fist, after its sources (docs/IMPROVEMENTS-2026-11-18.md, 9 December, names them and
+   says how much each supports):
+   - Kukkiwon's assisted blocks (geodeureo makgi, Taegeuk Pal Jang): the elbow out to the side, the forearm level across
+     the body (Sun Bae's handbook: the arm parallel with the shoulders, the wrist a fist's width from the solar plexus at the
+     blocking elbow's height), the fist short of the blocking elbow (Taekwondo Preschool: they do not touch); in the low
+     block the wrist on the center line.
+   - The ITF double forearm block (the high assisted blocks of Joong-Gun and Yul-Gok): the forearm level across the chest,
+     the little finger's knuckle at the blocking elbow, at its height (the Encyclopedia of Taekwon-Do; Southbury's notes).
+   - The ATA double block (Songahm 2, marked otherHand 'chest-center' in the lesson data): the elbow down at the side, the
+     forearm angled up and across, the fist upright at the center of the chest, clear of the blocking arm (ATA's own form
+     video and its MAK manual drawing).
+   - Jitae's assisted inside block: on the center line at the solar plexus (NBTKDA's height; the lesson's DTaF photo shows
+     the hand lower, in front of the stomach, at a blocking elbow that there ends near the center line).
+   - Pyongwon's assisted high side block: the forearm level across the body, the fist halfway to the raised arm's shoulder
+     (the lesson's DTaF photos).
+   - Sipjin's assisted backfist (DTaF: "the assisting fist"): in front of the solar plexus (EMA's curriculum, a fan wiki).
+     DTaF's photo has it under the striking elbow, which there ends in front of the chest; this avatar's backfist ends its
+     elbow out to the side, so the fist keeps to the center.
+   Facing (roll): palm down in Pyongwon; upright, thumb side on top, in the ATA block; turned toward palm up in the others,
+   which school notes and a fan wiki describe as palm up (no federation text gives the facing). Those fists turn 110°, about
+   halfway from upright to palm up: the avatar turns only the hand bone, with no forearm twist, and a hand turned further
+   pinches the drawn wrist. `at` is the wrist's target in the chest frame, x toward the blocking (or striking) side;
+   clearRestingHands then pushes the fist out past the widened torso, which moves these targets forward by 8 cm
+   (Pyongwon), 7 (the low block), 5 (the middle block), 4 (Jitae, the ATA block), 3 (the backfist) and 1.5 (the ITF
+   block), so a smaller z than that changes nothing. `roll` is in degrees, mirrored for the other side; `aim` is the
+   supporting elbow's direction (as AIM, mirrored). The places were set on the drawn avatar so the fist is not buried in the blocking sleeve
+   (tests/assisted-support.test.mjs). The palm-supported block (sonbadak geodeureo makgi) keeps its open palm. */
+const SIDE_ELBOW=[.9,-.4,.1];
+const SUPPORT_FIST={
+ 'assisted-block':{middle:{at:[.03,.22,.19],roll:110,aim:SIDE_ELBOW},low:{at:[0,.23,.17],roll:110,aim:SIDE_ELBOW},high:{at:[.065,.30,.25],roll:110,aim:SIDE_ELBOW}},
+ 'assisted-inside-block':{middle:{at:[-.08,.24,.19],roll:110,aim:SIDE_ELBOW}},
+ 'assisted-high-side-block':{middle:{at:[0,.27,.16],roll:-20,aim:[.75,-.45,.45]}},
+ 'assisted-backfist':{middle:{at:[-.06,.24,.22],roll:110}},
+ 'chest-center':{at:[-.09,.29,.20],roll:60,aim:[.7,-.7,.1]}
+};
 function armTargets(actions,bodyHeading=0){
  const state=neutral(),activeSides=new Set(actions.filter(a=>!a.type.includes('kick')&&!['knee-strike','bending-ready','ready'].includes(a.type)).flatMap(a=>a.side==='both'?sides:[a.side]));
  for(const action of actions){
@@ -265,7 +301,9 @@ function armTargets(actions,bodyHeading=0){
    state.hands[side]=[s*.23,.43,.32];state.hands[o]=[s*.07,.24,.20];
    if(type==='assisted-inside-block')state.hands[side]=[s*.02,.42,.30];
    if(type==='assisted-high-side-block')state.hands[side]=[s*.25,.58,.28];
-   state.open[o]=1;
+   // An assisted block (geodeureo makgi) is supported by the other fist (placed below, SUPPORT_FIST); only the
+   // palm-supported block (sonbadak geodeureo makgi) supports with the open palm.
+   if(type==='palm-assisted-outside-block')state.open[o]=1;
   }else if(type==='twin-vertical-punch'){
    state.hands.left=[.14,.48,.40];state.hands.right=[-.14,.48,.40];
   }else if(type==='x-rising-block'){
@@ -289,7 +327,7 @@ function armTargets(actions,bodyHeading=0){
   }else if(type==='fork-punch'){
    const front=action.frontSide||side;state.hands[front]=[sign(front)*.13,.47,.45];state.hands[other(front)]=[sign(other(front))*.13,.20,.43];
   }else if(type==='assisted-backfist'){
-   state.hands[side]=[s*.17,.56,.37];state.hands[o]=[s*.09,.37,.27];state.open[o]=1;
+   state.hands[side]=[s*.17,.56,.37];state.hands[o]=[s*.09,.37,.27];
   }else if(type==='ridgehand-guard'){
    state.hands[side]=[s*.17,.40,.37];state.hands[o]=[-s*.04,.27,.22];state.open.left=state.open.right=1;state.roll[side]=s*150;
   }else if(type==='diamond-front-punch'){
@@ -327,9 +365,12 @@ function armTargets(actions,bodyHeading=0){
   if(type==='palm-block'&&(action.level==='downward'||action.height==='downward'))state.hands[side]=[s*.10,.13,.32];
   if(type==='backfist'&&action.height==='middle')state.hands[side][1]=.30;
   if(action.height==='low')state.hands[side][1]=Math.min(.10,state.hands[side][1]);
-  // An assisted block is supported by the other hand: its fist (an open hand in the palm-assisted block) sits at the inside of
-  // the blocking arm's elbow, the forearm across the body, at the height the block is made.
-  if(type==='assisted-block'||type==='palm-assisted-outside-block')state.hands[o]=action.height==='high'?[s*.15,.30,.31]:action.height==='low'?[s*.19,.21,.18]:[s*.145,.23,.20];
+  // The palm-supported block's open palm lies across the inside of the blocking arm's elbow (the DTaF book puts it against
+  // the outer side of the blocking wrist, EMA's curriculum at the elbow: a separate change).
+  if(type==='palm-assisted-outside-block')state.hands[o]=[s*.145,.23,.20];
+  // An assisted technique's supporting fist, where its sources put it and turned as they describe (SUPPORT_FIST).
+  const support=action.otherHand==='chest-center'?SUPPORT_FIST['chest-center']:SUPPORT_FIST[type]?.[action.height==='high'||action.height==='low'?action.height:'middle'];
+  if(support){state.hands[o]=[s*support.at[0],support.at[1],support.at[2]];state.roll[o]=s*support.roll;state.open[o]=0;if(support.aim)state.elbow[o]={d:[sign(o)*support.aim[0],support.aim[1],support.aim[2]],w:1};}
   if(action.handShape==='open')state.open[side]=1;
   for(const v of sides)if(state.open[v]>=1&&!state.shape[v])state.shape[v]=handShapeFor(type,v===side);
   setElbowAims(state,action,side);
@@ -366,6 +407,8 @@ function chamber(actions,bodyHeading){
    if(!['covered-ready','tongmilgi','rock-pushing','small-hinge','large-hinge'].includes(type)){
     a.hands.left=[-.065,.36,.24];a.hands.right=[.065,.40,.22];
    }
+   // A supporting fist crosses in the wind-up unturned and turns over on its way out to the support (SUPPORT_FIST).
+   if(SUPPORT_FIST[type])a.roll[other(side)]=0;
    continue;
   }
   const s=sign(side);
