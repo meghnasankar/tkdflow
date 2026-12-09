@@ -614,7 +614,7 @@ export function createFormMotion(form){
     }
     // A front kick turns its knee forward along the kick early in the lift, while the leg is still almost straight, and
     // lets it go as the foot lands.
-    const frontKick=k=>!!k&&/^(jump-)?front-kick$/.test(k.type),prev=plans[index-1];state.kneeUp={};
+    const frontKick=k=>!!k&&/^((jump-)?front-kick|knee-strike)$/.test(k.type),prev=plans[index-1];state.kneeUp={};
     for(const side of sides){
      const lift0=supportStep?drive*.5:0,lifting=frontKick(p.kick)&&side===p.moving?phase(u,lift0,lift0+.6*(drive-lift0)):0,landing=frontKick(prev?.kick)&&side===prev.moving&&!p.returning?1-phase(u,.38,impact):0;
      if(lifting>0||landing>0)state.kneeUp[side]=lifting>=landing?{w:lifting,yaw:p.kickYaw??p.after.yaw}:{w:landing,yaw:prev.kickYaw??prev.after.yaw};
@@ -635,7 +635,34 @@ export function createFormMotion(form){
  function buildPlanes(scales=[]){const table=[],aims=[];let previous=null;
   for(let n=0;n<=Math.ceil(DURATION*frameRate);n++){const t=Math.min(DURATION,n/frameRate),scale=scales[indexAtTime(t)]||1,p=solve(stateAtTime(t,scale,true),t,previous,true);table.push(p._planes);aims.push(p._aims);previous=p._planes;}
   swivelToAims(table,aims,scales);
+  swivelKnees(table,scales);
   return table;
+ }
+ /* Each leg's knee plane swivels about the hip-to-ankle line, relative to the transported bend, so that at the held moment
+    of every movement a planted leg's knee bends over its own toes (the way its foot points). Without this the carried
+    plane drifted round the leg over a lesson's many turns, and stances were held with knees pointing across their feet.
+    Like the elbows' swivel it eases (minimum jerk) over the whole movement and stays put through every hold, the short
+    way. A leg in the air at the held moment (a kick, a crane or bending-ready stance) eases back to the carried plane
+    itself, which is how those kicks were drawn and approved (the front kick's own aim, kneeUp, is applied on top). */
+ function swivelKnees(table,scales=[]){
+  const N=table.length,frameAt=t=>Math.min(N-1,Math.max(0,Math.round(t*frameRate)));
+  const unwrap=(v,from)=>{while(v-from>Math.PI)v-=2*Math.PI;while(from-v>Math.PI)v+=2*Math.PI;return v;};
+  const heldStates=plans.map((p,i)=>stateAtTime(i===0?0:p.at,scales[i]||1,true));
+  for(const side of sides){
+   const key=side+'-leg',target=i=>{
+    const s=heldStates[i],f=s.feet[side];if(f.pos[1]>GROUNDED+.02)return 0;   // in the air (a kick, a raised foot): the carried plane
+    const {direction,bend}=table[frameAt(i===0?0:plans[i].at)][key],toes=rotY([0,0,1],(f.yaw??s.yaw)-s.yaw);
+    const d=sub(toes,scale(direction,dot(toes,direction))),l=Math.hypot(...d);return l<.3?null:signedAngle(bend,scale(d,1/l),direction);
+   };
+   let phi=target(0)??0;const held=[phi];
+   for(let i=1;i<plans.length;i++){let v=target(i);v=v===null?phi:unwrap(v,phi);held.push(v);phi=v;}
+   for(let n=0;n<N;n++){
+    const t=Math.min(DURATION,n/frameRate),i=indexAtTime(t),p=plans[i];
+    const f=i===0||t>=p.at?held[i]:held[i-1]+(held[i]-held[i-1])*minimumJerk(clamp((t-p.start)/(p.at-p.start),0,1));
+    const {direction,bend}=table[n][key],c=Math.cos(f),sn=Math.sin(f);
+    table[n][key]={direction,bend:norm(add(add(scale(bend,c),scale(cross(direction,bend),sn)),scale(direction,dot(direction,bend)*(1-c))))};
+   }
+  }
  }
  /* Each arm's elbow swivels about the shoulder-to-wrist line, relative to the transported bend, to the place its technique
     sets (its elbow aim) by the held moment of every movement: the swivel eases (minimum jerk) over the whole movement and
