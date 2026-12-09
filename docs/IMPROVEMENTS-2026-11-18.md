@@ -3606,3 +3606,60 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 - **Koryo:** its tongmilgi ready stance was already right.
 - **`tests/hand-shapes.test.mjs`:** a held technique shows the hand its name says. Knife-hand, spear-hand, ridge-hand, palm and pushing techniques use an open hand; punches and fist strikes use a fist. Only the technique's own hand or hands are checked. It fails on the previous motion (Pyongwon pose 3, right hand).
 - **Records:** the published-motion and held-pose records are updated for Pyongwon.
+
+## 9 December — an assisted technique is supported by a fist, placed and turned after its sources
+
+### Change
+- **The owner's decision:** an assisted technique's supporting hand is a fist, not an open palm. Only the palm-supported block keeps its open palm, as its name says (Kukkiwon *sonbadak geodeureo makgi*, in Sipjin).
+- **Lessons:**
+  - Taegeuk Pal Jang poses 2 and 26.
+  - Joong-Gun poses 21 and 24, and Yul-Gok poses 38 and 39.
+  - Songahm 2 poses 2, 13 and 24.
+  - Jitae pose 19 and Pyongwon poses 11 and 24.
+  - Sipjin's assisted backfist (pose 41).
+- **Placement** (`SUPPORT_FIST` in `js/animation/form-motion.js`). The supporting elbow goes out to the side, so the forearm lies level across the body, a fist's width in front of it.
+  - **Kukkiwon's assisted blocks (Taegeuk Pal Jang):** the arm is parallel with the shoulders, and the wrist is at the blocking elbow's height, a fist's width from the solar plexus. The fist stops short of the blocking elbow. In the low block the wrist is on the center line. Sources: Sun Bae's handbook gives the wrist's place and height and the arm's line; Michigan State's curriculum calls both blocks double-fisted.
+  - **The ITF double forearm block (Joong-Gun, Yul-Gok):** the little finger's knuckle is at the blocking elbow, at its height. Sources: the Encyclopedia of Taekwon-Do's definition and Southbury's notes.
+  - **The ATA double block (Songahm 2):** upright, thumb side on top, at the center of the chest, clear of the arm. The lesson data marks these three blocks (`otherHand: "chest-center"`). Sources: ATA's own video at move 23 and ATA schools' demonstrations; the official sheets name the technique only.
+  - **Jitae's assisted inside block:** at the solar plexus (NBTKDA). The lesson's DTaF photo has the hand at the blocking elbow, which there ends in front of the stomach. This avatar's inside block ends its elbow farther out, so the fist keeps the photo's place in front of the body.
+  - **Pyongwon's assisted high side block:** in front of the body, halfway to the raised arm's shoulder (the lesson's DTaF photos).
+  - **Sipjin's assisted backfist:** under the striking elbow. The Danish federation's book calls this hand "the assisting fist".
+- **Facing:**
+  - **Pyongwon:** palm down (a school page and a fan wiki).
+  - **The ATA block:** upright (ATA's video).
+  - **The others:** palm up. For the ITF block one school note says so; for the rest, school pages and a fan wiki. No federation text gives the facing.
+- **Turn limit:** a palm-up fist is turned 110°, about as far as a forearm turns. The avatar has no forearm twist, so a hand turned further pinches the drawn wrist; at 135–140° it kept only a third of its width.
+- **In motion:** the supporting fist crosses the wind-up unturned and turns over on its way out.
+  - At the held moment it is clear of the blocking sleeve. Before, the open hand stayed in the sleeve through the hold.
+  - In the wind-up it still crosses the other sleeve for a few frames, as the hands did before.
+- **Unchanged:** Sipjin's palm-supported block, and everything else in the motion. Seven lessons differ, only in the supporting arm and only during these techniques.
+
+### How it got here
+- **Hand-only version:** closing the hand alone left the fist where the palm had rested, turned palm down. At Taegeuk Pal Jang poses 2 and 26 and Jitae pose 19, 60 to 78% of the fist was then in the blocking sleeve.
+- **First rework:**
+  - It turned the fists fully palm up (135–140°), which pinched the drawn wrists to a third of their width.
+  - Its ATA fist was half palm up: the facing check measured the thumb's bones, which fold over the palm in a fist, instead of the knuckles.
+- Independent review found both before release.
+
+### Checks
+- **New `tests/assisted-support.test.mjs`:** runs on the drawn meshes, the shipped avatar posed by the real poser. It checks that the supporting fist:
+  - is not buried in the blocking sleeve: at most 1% of its skin inside, no deeper than 1.5 cm;
+  - faces as described (palm up, upright or palm down), measured across the knuckles;
+  - keeps at least 55% of its wrist's width;
+  - sits where its sources put it, the forearm level (12° at most) and a fist's width in front of the body;
+  - crosses the wind-up unturned.
+  - It also checks that the ATA blocks are the Songahm forms' and are marked as such, and has a negative control: the old placement is seen as buried.
+  - It fails on the previous motion, on the hand-only version and on the first rework.
+  - Ten deliberate regressions each fail it, among them dropping the data mark, the wind-up rule or the elbow aim, turning further, and sliding a fist.
+- **`tests/hand-shapes.test.mjs`:** the supporting hand of every assisted block and of the assisted backfist is a fist; the palm-supported block's is the open palm.
+- **`tests/assisted-block-support.test.mjs`:** now covers only the palm-supported block, and says where that palm should go.
+- **Records:** the published-motion and held-pose records are updated for the seven lessons.
+- **Looked at:** all 16 assisted poses, before and after: close up from two sides, and the whole body from the front and side.
+
+### Not yet
+- **Sipjin's palm-supported block:** its sources put the palm against the blocking wrist. It still lies across the inside of the elbow, a third of it in the sleeve.
+- **Taegeuk Chil Jang poses 8 to 13:** the lesson data marks these as assisted, but they are drawn without a supporting hand.
+  - Its palm blocks and backfists (poses 10 to 13) are supported by a fist under the elbow in its sources.
+  - Its knife-hand low blocks (poses 8 and 9) are knife-hand guarding blocks.
+- **Turned hands:** the avatar turns only the hand bone, so every turned hand narrows its wrist (uppercuts, ridge-hands, wrist turns). Sharing the turn with the forearm would let these fists turn fully palm up. The uppercuts and low upturned spear-hands also turn the palm the wrong way: down instead of up.
+- **Wind-up:** the supporting fist still crosses the other sleeve for a few frames as the arms uncross.
