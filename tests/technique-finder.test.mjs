@@ -65,7 +65,7 @@ test('groups use the lessons’ own wording; combined poses sit in each of their
  }
  const t1=key=>index.groups.find(g=>g.key===key).forms.find(f=>f.id==='taegeuk-1').rows;
  const combined=t1('low block').find(r=>r.n===6);
- assert.equal(combined.name,'Low Block + Middle Punch');assert.equal(combined.label,'Movements 5–6');
+ assert.equal(combined.name,'Low block + middle punch');assert.equal(combined.label,'Movements 5–6');
  assert.ok(t1('middle punch').some(r=>r.n===6),'the combined Taegeuk Il Jang pose is in both groups');
  assert.equal(t1('front kick').find(r=>r.n===13).label,'Movement 14 (kick)');
  const v=view('아래막기');

@@ -44,6 +44,8 @@
 .sort-field { flex: 0 1 230px; min-width: 0; }
 .sort-field select { width: 100%; min-height: 48px; }
 .results-summary { font-size: .9rem; color: var(--gray-600); margin-bottom: 16px; min-height: 1.4em; }
+.technique-hint { font-size: .9rem; color: var(--gray-600); margin: -8px 0 16px; }
+.technique-hint a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 
 .style-header {
   display: flex; align-items: center; gap: 14px;
