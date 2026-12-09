@@ -3598,3 +3598,11 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 ### Change
 - **`tests/held-fist-clear.test.mjs`:** at every held pose of every lesson, no fist is more than 8 cm into the other arm's upper arm or the head. It is measured with the capsules round the drawn dobok that the referee practice uses (`js/referee/fighter.js`), where touching sleeves overlap by up to about 7 cm.
 - **Why:** two fists were found inside the other arm tonight, the high assisted blocks' supporting hand (11.6 cm) and Won-Hyo's fist in front of the opposite shoulder (8.4 cm). The test fails on the motion from before those fixes and passes now; the deepest remaining contact is 7.6 cm (Jitae's assisted inside block, a deliberate touch).
+
+## 9 December — Pyongwon's tongmilgi pushes with both hands open
+
+### Change
+- **Pyongwon pose 3, tongmilgi:** the narration says "Bring both open hands together in front of your chest", but the movement opened only the left hand, so the right pushed as a fist. It shared code with the covered-fist ready stance, where only the left hand opens. Now both hands open, as the code's own comment on hand shapes says.
+- **Koryo:** its tongmilgi ready stance was already right.
+- **`tests/hand-shapes.test.mjs`:** a held technique shows the hand its name says. Knife-hand, spear-hand, ridge-hand, palm and pushing techniques use an open hand; punches and fist strikes use a fist. Only the technique's own hand or hands are checked. It fails on the previous motion (Pyongwon pose 3, right hand).
+- **Records:** the published-motion and held-pose records are updated for Pyongwon.

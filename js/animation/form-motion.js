@@ -298,6 +298,8 @@ function armTargets(actions,bodyHeading=0){
    state.hands[side]=[-s*.02,.52,.43];state.hands[o]=[-s*.04,.80,.27];state.open[o]=1;
   }else if(type==='covered-ready'||type==='tongmilgi'){
    state.hands.left=[.025,type==='covered-ready'?.52:.43,.23];state.hands.right=[-.025,type==='covered-ready'?.52:.43,.23];state.open.left=1;
+   // Tongmilgi pushes with both open hands ("bring both open hands together"); the covered fist keeps its right fist.
+   if(type==='tongmilgi')state.open.right=1;
   }else throw new Error(`Unsupported technique: ${type}`);
   if(openTypes.has(type)){state.open[side]=1;if(type.includes('double')||type.includes('twin'))state.open[o]=1;}
   if(type==='spearhand'&&!activeSides.has(o)){state.hands[o]=[s*.07,.24,.26];state.open[o]=1;}
