@@ -3472,3 +3472,12 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 ### Changes
 - **Dead source link:** a link check of the site's 96 external links found one dead source. Sipjin's third source, Elite Martial Arts Centers' own Sipjin curriculum, now answers 404. It points to the Internet Archive's copy from 9 August 2026, labelled as such (`data/lessons/sipjin.json`, `sipjin.html`, its companion). The other links answer, or block automated checks only (bot protection).
 - **Technique finder count:** the finder counted "702 study poses", while the companions count all 748. The finder now says "702 technique poses … (each lesson’s opening and closing ready poses aren’t counted)" (`scripts/build-technique-index.mjs`, its test).
+
+## 9 December — tests that keep tonight's motion fixes in place
+
+### Changes
+- **`tests/legs-and-gaze.test.mjs`:** four checks on the posed skeleton of every lesson, together about 40 ms. Each fails on the motion from before these fixes (ed34804) and passes now:
+  - **Stance knees:** every planted, bent stance leg holds its knee within 30° of the way its foot points.
+  - **Front-kick knees:** a front kick keeps its knee within 2 cm of the kick's own plane, at the chamber and at the strike.
+  - **Kick gaze:** at a kick's held moment the head looks along the kick, as far as the neck turns.
+  - **Head lead:** in a turn of 90–180° (without an authored gaze swinging across it), part way through, the head is nearer the new direction than the body.
