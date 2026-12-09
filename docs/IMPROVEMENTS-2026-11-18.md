@@ -3451,3 +3451,17 @@ ITF names a bending ready stance after the leg that stands, the bent supporting 
   - The page title follows the other lessons ("Taegeuk Il Jang — 3D study lesson | TKDflow"; it was "Taegeuk Il Jang (태극 1장) lesson — TKDflow").
   - Its hand-written pose names are in sentence case like every other lesson's ("Left low block", "Low block + middle punch", "Left middle punch — KIHAP!").
   - Its companion, the technique finder and its thumbnail record were regenerated; the technique-finder test's expected name was updated to match.
+## 9 December — in a turn the eyes lead
+
+In poomsae you look before you turn. The lessons turned the head with the body, so at every turn the character faced its new direction only when its body got there.
+
+### Changes
+- **`js/animation/form-motion.js`:** in a turn of 45° or more, the head turns toward the new direction early in the movement and the body catches up.
+  - The head is there by 55% of the way to the strike, the body by the strike, as far as the neck turns (65°).
+  - The lead is zero at both ends, so every held pose is unchanged: only the frames in between move.
+  - A land-then-turn movement, whose turn starts late after the landing, keeps the head with the body.
+- **Records updated deliberately:** the motion digests. The held-pose digests are unchanged.
+
+### Result
+- Turns read as "look, then turn". Example: Taegeuk Sam Jang's 180° turn into the right low block (pose 6), rendered before and after.
+- All smoothness and continuity tests pass.
