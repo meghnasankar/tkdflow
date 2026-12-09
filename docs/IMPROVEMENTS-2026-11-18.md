@@ -3439,3 +3439,15 @@ ITF names a bending ready stance after the leg that stands, the bent supporting 
 
 ### Sources
 - ITF pattern texts for Won-Hyo (movement 7) and Yul-Gok, as cited by the lessons' own references.
+
+## 9 December — library technique searches point to the technique finder; Taegeuk Il Jang reads like the other lessons
+
+### Changes
+- **Forms library (`js/pages/forms.js`, `forms.html`, `css/forms.css`):**
+  - When a search matches no form's name, it is most likely a technique ("side kick"), and the library can only find forms whose own text mentions it (4 of the 10 lessons with a side kick).
+  - The results now say "Looking for a technique? See every lesson pose for “side kick”", linking to the technique finder, which lists every such pose.
+  - A form-name search shows no hint, and a search with no results keeps its existing link.
+- **Taegeuk Il Jang:**
+  - The page title follows the other lessons ("Taegeuk Il Jang — 3D study lesson | TKDflow"; it was "Taegeuk Il Jang (태극 1장) lesson — TKDflow").
+  - Its hand-written pose names are in sentence case like every other lesson's ("Left low block", "Low block + middle punch", "Left middle punch — KIHAP!").
+  - Its companion, the technique finder and its thumbnail record were regenerated; the technique-finder test's expected name was updated to match.
