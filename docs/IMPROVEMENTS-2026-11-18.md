@@ -3507,7 +3507,7 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 ## 9 December — an assisted block's supporting hand sits at the blocking elbow
 
 ### Problem
-- **Supporting hand too far away:** in the 12 assisted blocks (Taegeuk Pal Jang, Yul-Gok, Joong-Gun, Songahm Ee Jang, and Sipjin's palm-assisted blocks), the supporting hand waited in front of the belly, 17 to 26 cm from the blocking arm's elbow. The narration says the block is "supported by the other hand".
+- **Supporting hand too far away:** in the 12 assisted blocks (Taegeuk Pal Jang, Yul-Gok, Joong-Gun, Songahm 2, and Sipjin's palm-assisted blocks), the supporting hand waited in front of the belly, 17 to 26 cm from the blocking arm's elbow. The narration says the block is "supported by the other hand".
 
 ### Changes (`js/animation/form-motion.js`)
 - **Supporting hand position:** it now sits at the inside of the blocking arm's elbow, with the forearm across the body. Its height follows the block: middle, high (the ITF double forearm blocks) or low.
@@ -3522,3 +3522,10 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
   - No new arm contact with the head.
   - In transit, the arms cross in the same X wind-up as before: frames with forearms more than 6 cm into each other during assisted blocks went from 313 to 332.
 - **Not changed:** Pyongwon's assisted high side block (its supporting hand stays in front of the body). Its exact form needs a source.
+
+## 9 December — Pyongwon's rising elbow strikes are named as such
+
+### Change
+- **Pyongwon poses 6 and 19:** the rising elbow strikes ("Drive your right elbow upward") were named like the turning elbow strike into the palm ("Right elbow strike"). Their names now say "Right rising elbow strike" and "Left rising elbow strike", matching their narration and the lesson data (`mode: rising`).
+- **Where it shows:** in the lesson and its companion page. In the technique finder they stay in the elbow strike group.
+- **Code:** `js/animation/form-motion.js` builds the name. `npm run sync` regenerated `companions/pyongwon.html` and `techniques.html`. Motion and held poses are unchanged.

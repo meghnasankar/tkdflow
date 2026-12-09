@@ -524,7 +524,8 @@ export function createFormMotion(form){
    const duration=entry.duration||entry.tempo==='slow'||entry.slow?Math.max(entry.duration||5,Math.abs(dyaw)/60):Math.max(kick?3.2:footStages?Math.max(3,(footStages.length-1)*2.3):3,Math.abs(dyaw)/60);
    const start=time+(plans.length===1?1.3:.55),at=start+duration,index=plans.length;
    plans.push({index,start,at,duration,before,after,actions,moving,support,kick,kickYaw,dyaw,footStages,returning:false,step:(g===0||airborneBefore)&&moving!==null&&entry.footAction!=='stay',entry});
-   const names=actions.map(a=>a.label||sentence(`${a.side&&a.side!=='both'?a.side+' ':''}${techniqueWords(a.type)}`));
+   // A rising elbow strike (palgup olligi) is named as one, apart from the turning elbow strike into the palm.
+   const names=actions.map(a=>a.label||sentence(`${a.side&&a.side!=='both'?a.side+' ':''}${a.type==='elbow-strike'&&a.mode==='rising'?'rising elbow strike':techniqueWords(a.type)}`));
    POSES.push({name:entry.label&&groups.length===1?entry.label:names.join(' + '),korean:entry.korean||'',desc:entry.notes||`${sentence(techniqueWords(entry.stance||'front'))} stance. ${names.join(' and ')}.`,official:[entry.n],subpose:groups.length>1?String(g+1):null,dir:['↑','←','↓','→'][((Math.round(yaw/90)%4)+4)%4],kihap:actions.some(a=>a.kihap)||!!entry.kihap&&g===groups.length-1});
    before=after;time=at+(entry.holdSeconds||0);
   }
