@@ -39,7 +39,7 @@ function difficultyDots(level, label) {
     h('span', { class: 'label', 'aria-hidden': 'true' }, label));
 }
 
-function card(f) {
+function card(f, heading = 'h3') {
   const tags = f.tags.map((t, i) => h('span', { class: `badge ${safeClass(f.tagStyles?.[i], BADGE_CLASSES, 'badge-navy')}` }, t.startsWith('⬛') ? icon('belt') : null, t.replace(/^⬛\s*/,'')));
   const action = f.lessonUrl
     ? h('a', { class: 'btn btn-gold btn-sm', href: f.lessonUrl, 'data-fk': `open:${f.id}` }, 'Open lesson', h('span', { class: 'sr-only' }, `: ${f.name}`))
@@ -56,7 +56,7 @@ function card(f) {
     visual,
     h('div', { class: 'form-card-body' },
       h('div', { class: 'form-tag-row' }, ...tags),
-      h('h3', {}, f.name),
+      h(heading, { class: 'form-card-title' }, f.name),
       h('p', { class: 'kr-name' }, h('span', { lang: 'ko' }, f.koreanName), f.meaning ? ` — ${f.meaning}` : ''),
       difficultyDots(f.difficulty, f.difficultyLabel),
       h('p', { class: 'meta-line' }, `${f.moves} movements · ${f.beltLabel}`),
@@ -93,8 +93,12 @@ function renderFilters() {
     [{ id: 'all', label: 'Any belt' }, ...BELT_FAMILIES.map((b) => ({ id: b.id, label: b.label, color: b.color }))],
     state.belt, facetCounts(forms, state, 'belt'), (belt) => setState({ belt }));
   radioGroup($('level-options'), 'level', LEVELS, state.level, facetCounts(forms, state, 'level'), (level) => setState({ level }));
+  // While every form in the library has a lesson, the "has a lesson" filter would change nothing: it isn't shown.
+  const lessonFilter = !forms.every((f) => f.lessonUrl);
+  const lessonLabel = $('lesson-only').closest('label');
+  if (lessonLabel) lessonLabel.hidden = !lessonFilter;
   $('lesson-only').checked = state.lesson;
-  const active = ['org', 'belt', 'level'].filter((k) => state[k] !== 'all').length + (state.lesson ? 1 : 0) + (state.q.trim() ? 1 : 0);
+  const active = ['org', 'belt', 'level'].filter((k) => state[k] !== 'all').length + (state.lesson && lessonFilter ? 1 : 0) + (state.q.trim() ? 1 : 0);
   $('filter-count').textContent = active ? `(${active} active)` : '';
   $('clear-filters').hidden = isDefaultState({ ...state, sort: DEFAULT_STATE.sort });
   const selections = [];
@@ -102,7 +106,7 @@ function renderFilters() {
   if (state.org !== 'all') selections.push({key:'org',label:ORGS.find(o=>o.id===state.org).label});
   if (state.belt !== 'all') selections.push({key:'belt',label:`Belt: ${BELT_FAMILIES.find(b=>b.id===state.belt).label}`});
   if (state.level !== 'all') selections.push({key:'level',label:`Difficulty: ${LEVELS.find(l=>l.id===state.level).label}`});
-  if (state.lesson) selections.push({key:'lesson',label:'Step-by-step lessons'});
+  if (state.lesson && lessonFilter) selections.push({key:'lesson',label:'Step-by-step lessons'});
   renderFilterChips($('forms-active-filters'),selections,key=>setState({[key]:DEFAULT_STATE[key]}),clearAll);
 }
 
@@ -128,7 +132,7 @@ function renderResults() {
   // Series groups only for the plain curriculum view: a ranked search or a chosen
   // sort is shown flat, in exactly the order applyState returns.
   if (state.sort !== 'curriculum' || ranksBySearch(state)) {
-    replaceChildren(grid, h('div', { class: 'forms-grid' }, ...results.map(card)));
+    replaceChildren(grid, h('div', { class: 'forms-grid' }, ...results.map((f) => card(f))));
     return;
   }
   const groups = new Map();
@@ -146,7 +150,7 @@ function renderResults() {
         h('div', {}, h('h3', {}, first.seriesHeader), h('p', {}, first.seriesDesc))));
       lastHeader = first.seriesHeader;
     }
-    nodes.push(h('h4', { class: 'series-title' }, series), h('div', { class: 'forms-grid' }, ...list.map(card)));
+    nodes.push(h('h4', { class: 'series-title' }, series), h('div', { class: 'forms-grid' }, ...list.map((f) => card(f, 'h5'))));   // under the series heading
   }
   replaceChildren(grid, ...nodes);
 }

@@ -542,7 +542,8 @@
         }
       ],
       "travel": "in-place",
-      "notes": "Keep horse stance; left knifehand side block. Lehigh overview incorrectly duplicates elbow in this row; Sun Bae diagram/table and NBTKDA show knifehand.",
+      "notes": "Keep the horse stance; left knifehand side block.",
+      "sourceNote": "Keep horse stance; left knifehand side block. Lehigh overview incorrectly duplicates elbow in this row; Sun Bae diagram/table and NBTKDA show knifehand.",
       "movingFoot": null,
       "footworkEvidence": "Same stance as previous action; hand technique with feet retained. Sun Bae/Lehigh sequence.",
       "heading": 180.0,
@@ -562,7 +563,7 @@
         }
       ],
       "travel": "step",
-      "notes": "Right side punch in horse stance; torso faces90 degrees from punch direction, eyes follow fist. Do not use a forward-facing straight punch.",
+      "notes": "Right side punch in a horse stance; the torso faces 90 degrees from the punch direction, and the eyes follow the fist. It isn’t a forward-facing straight punch.",
       "kihap": true,
       "heading": 180.0,
       "footAction": "step-right",

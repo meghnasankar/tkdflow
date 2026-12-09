@@ -17,6 +17,7 @@ export const BELT_LEVELS = Object.freeze([
 /** Colour families used by catalogue filters and badges. */
 export const BELT_FAMILIES = Object.freeze([
   { id: 'white', label: 'White', color: '#E5E7EB' },
+  { id: 'orange', label: 'Orange', color: '#F28C28' },
   { id: 'yellow', label: 'Yellow', color: '#F5C518' },
   { id: 'green', label: 'Green', color: '#2E8B57' },
   { id: 'blue', label: 'Blue', color: '#1A56A0' },

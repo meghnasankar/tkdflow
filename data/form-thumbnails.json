@@ -440,11 +440,11 @@
       "series": "BLACK BELT FORM",
       "number": null,
       "trigram": null,
-      "meaning": "Ten Perfections",
+      "meaning": "Ten Symbols of Longevity",
       "name": "Sipjin",
       "alt": "Sipjin: the lesson character performing rock pushing.",
-      "bytes": 15110,
-      "assetSha256": "516470399872ccf5b866e2e190cee3b905fdf8cf898ad32d19092a965b5ee845",
+      "bytes": 16010,
+      "assetSha256": "a4a60238b24afb90e84ce8617dd67d127a572c558bbe6fb08b952d1b7995db35",
       "renderProof": {
         "alphaBounds": {
           "bottom": 913,
@@ -720,11 +720,11 @@
       "series": "SONGAHM",
       "number": 1,
       "trigram": null,
-      "meaning": "Pine tree & rock",
+      "meaning": "Pine Tree & Rock",
       "name": "Songahm 1",
       "alt": "Songahm 1: the lesson character performing right side kick.",
-      "bytes": 14158,
-      "assetSha256": "6488dbd3ff4314996f464582873169f25144d58f94fd997a97baf55f3957bb14",
+      "bytes": 14188,
+      "assetSha256": "a535d4f3798c210b40d71a56a0d251102af97a812d70b354032472a8a477b99c",
       "renderProof": {
         "alphaBounds": {
           "bottom": 876,
@@ -755,11 +755,11 @@
       "series": "SONGAHM",
       "number": 2,
       "trigram": null,
-      "meaning": "Pine tree & rock",
+      "meaning": "Pine Tree & Rock",
       "name": "Songahm 2",
       "alt": "Songahm 2: the lesson character performing right roundhouse kick.",
-      "bytes": 14458,
-      "assetSha256": "7832fefd11aaae044964f9e51b0d4695c126a6940a6910f616668eaa39f3e17b",
+      "bytes": 14582,
+      "assetSha256": "2e9c92446bf2dfb11c91287d21d687140d642ba064775fbc6e17d1fe9a03df5f",
       "renderProof": {
         "alphaBounds": {
           "bottom": 872,
@@ -790,11 +790,11 @@
       "series": "SONGAHM",
       "number": 3,
       "trigram": null,
-      "meaning": "Pine tree & rock",
+      "meaning": "Pine Tree & Rock",
       "name": "Songahm 3",
       "alt": "Songahm 3: the lesson character performing right spearhand.",
-      "bytes": 15140,
-      "assetSha256": "c413b8fd6bc5c768007e0201c28628d70fc1c57ed1d93471f08e815824a62bf1",
+      "bytes": 15096,
+      "assetSha256": "1910f34c7e2edf6e171493a10c5b6e643f4434666aa83ea904749ad3cc7413bc",
       "renderProof": {
         "alphaBounds": {
           "bottom": 876,

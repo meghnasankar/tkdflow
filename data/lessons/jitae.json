@@ -318,7 +318,8 @@
       "gazeHeading": 90,
       "turn": 90,
       "step": "left",
-      "notes": "Diagram-grounded interpretation: turn left into sideways horse, rather than contradictory prose chestGa.",
+      "notes": "Turn left into a sideways horse stance.",
+      "sourceNote": "Diagram-grounded interpretation: turn left into sideways horse, rather than contradictory prose chestGa.",
       "footAction": "step-left",
       "simultaneous": false
     },

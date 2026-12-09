@@ -3347,3 +3347,29 @@ Two defects in the shared lesson motion (`js/animation/form-motion.js`), measure
 
 ### Not verified
 - No owner or instructor review yet.
+
+## 9 December — content corrections from a site audit
+
+A read-only audit compared the site's content with its cited sources. Each finding below was checked again before anything changed.
+
+### Changes
+- **Songahm belts:** Songahm 2 and 3 were listed as yellow- and green-belt forms. The ATA sheets their lessons cite are the 8th-grade orange-belt and 7th-grade yellow-belt forms, so the library now says Orange Belt and Yellow Belt, and the belt filter has an Orange choice.
+- **Meanings:**
+  - Sipjin's "Ten Perfections" is now "Ten Symbols of Longevity". Kukkiwon describes Sipjin as the ten symbols of long life, and the card's own description already spoke of longevity.
+  - The three Songahm forms show "Pine Tree & Rock" in the library, as their thumbnails already did.
+  - Four thumbnails were re-rendered for the new text (per `docs/form-thumbnails.md`).
+- **Labels:** Jitae's level reads "Expert", like every other level-5 form. The ITF series heading spells "International Taekwon-Do Federation", as the ITF does.
+- **Referee guide (WT Competition Rules in force from 1 November 2026):**
+  - A coach's appeal is kept when it succeeds, and the Technical Delegate may set a different number (Art. 21.6).
+  - Coaches can't challenge sensor scores, but when a kick to the head scores nothing, the center referee alone may ask for a replay (Art. 12.2.3 and 21.3.2).
+- **Lesson descriptions:**
+  - Eight pose descriptions were internal source notes, for example "Federation English PDF erroneously repeats left at 17" and "use Sun Bae diagram for pose". They now describe the move, and the source remark is kept in a `sourceNote` field that isn't shown.
+  - Missing spaces ("faces90", "the180turn") are fixed.
+- **Forms library:**
+  - Cards under a series heading are level-5 headings. They were level 3, above their own level-4 series heading.
+  - The "Has a step-by-step lesson" filter is hidden while every form has a lesson, since it changed nothing.
+- **About page:** a sentence fragment is fixed.
+
+### Checked and left as they are
+- **Glossary:** it shows Hangul only where its cited Kukkiwon source gives it, so Poomsae and Gyeorugi stay without.
+- **Narration-dependent items:** Taegeuk Pal Jang's kihap placement and the ITF bending-ready stance names would need the narration audio re-recorded.
