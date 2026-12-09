@@ -2,7 +2,7 @@
    hand carries a roll. Checked here (docs/IMPROVEMENTS-2026-11-18.md, 9 December):
    - Each hand faces the way its sources describe. A roll of -sign(side)·r turns a palm up (supinates) and +sign(side)·r
      turns it down; every turned hand except the wrist turn used to have the sign backwards, so the uppercuts ended thumb
-     down (the pulling uppercuts' palms toward the opponent, the double uppercuts' out and forward) and the upturned
+     down (the pulling uppercuts' palms toward the opponent, the double uppercuts' out, forward and down) and the upturned
      spear-hands palm out and down.
    - The drawn wrist keeps its width. The poser shares the roll with the forearm (avatar-core.js FOREARM_TWIST); when the hand
      took it alone, the wrist, weighted about half to each bone, kept a quarter to a third of its width at 150–160° and under
@@ -131,7 +131,7 @@ test('a turned hand keeps the drawn wrist, and the sleeve round the elbow, at th
   }
 });
 
-test('the forearm\'s share of the turn does not dent the sleeve round the elbow', () => {
+test('the forearm\'s share of the turn dents the sleeve round the elbow only slightly', () => {
   // Cloth that blends the upper arm (unturned), the elbow helper (half turned) and the forearm draws in toward the arm when
   // the forearm turns. At the shared .5 at most 36 of a sleeve's 415–430 vertices lose more than 30% of their distance from
   // the arm (by up to 3.2 cm, near the elbow), which close-ups show only as a slight flattening of the elbow's point. A share

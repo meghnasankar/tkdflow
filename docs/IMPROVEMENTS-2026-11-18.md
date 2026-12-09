@@ -3620,7 +3620,7 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 - **Result:** turned wrists now keep at least 80% of their width (they kept 24–72%). The sleeve round the elbow keeps at least 90% on average.
 - **Choosing the share:**
   - Cloth that blends the unturned upper arm with the forearm draws in near the elbow, more as the share grows. At .5, at most 36 of a sleeve's 415–430 vertices lose more than 30% of their distance from the arm, by up to 3.2 cm; at .6, 50.
-  - Close-ups of the most dented arm (Joong-Gun 5, turned 150°) at shares of .4, .5 and .6: the wrist thinned visibly at .4, and the point of the elbow narrowed at .6. At .5 both keep close to their shape; seen from behind, the point of the elbow flattens slightly.
+  - Close-ups of the most deeply dented arm (Joong-Gun 5, turned 150°, the 3.2 cm dent) at shares of .4, .5 and .6: the wrist thinned visibly at .4, and the point of the elbow narrowed at .6. At .5 both keep close to their shape; seen from behind, the point of the elbow flattens slightly.
 - **Who it affects:** the form lessons and referee practice share this poser. On the detailed avatar, hands with no roll draw exactly as before, so no thumbnail or social card changes.
 - **`js/animation/avatar.js`:** the fallback avatar, shown when the detailed one can't load, rested every hand 68° further palm down than the detailed avatar, turned or not. Its roll is now offset by that much, so all 1,496 held hands in the lessons, 22 of them turned, face the same way in both, within a degree.
 
@@ -3628,7 +3628,7 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 
 ### Problem
 On this rig a roll of +sign(side) · r turns the palm down, so every turned hand but one was turned the wrong way:
-- **Double uppercuts** (Taegeuk Chil Jang poses 21 and 25, Joong-Gun 13): thumb down, palms out and forward.
+- **Double uppercuts** (Taegeuk Chil Jang poses 21 and 25, Joong-Gun 13): thumb down, palms out, forward and down.
 - **Pulling uppercuts** (Taegeuk Pal Jang 11 and 13, Taebaek 18 and 25): the palm faced the opponent.
 - **Koryo's low upturned spear-hands** (poses 32 and 40): palm out and down. The narration says "with the palm turned upward".
 - **Ridge-hands and reverse knife-hands:**
@@ -3665,7 +3665,7 @@ On this rig a roll of +sign(side) · r turns the palm down, so every turned hand
 - **Looked at:** all 18 turned-hand poses before and after, close up and whole body, and the elbows and wrists at shares of 0, .4, .5 and .6.
 
 ### Not yet
-- **PR #103's supporting fists:** they are turned 110°, which leaves the palm 33–50° short of straight up. Once both changes are on main they can turn fully palm up (about 150°).
+- **PR #103's supporting fists:** they are turned 110°, which leaves the palm 33–50° short of straight up. Once both changes are on main they can turn fully palm up (about 150°). Whichever of the two merges second must also give `tests/turned-hands.test.mjs` an expected facing for those fists (and its count of turned hands), or its coverage check fails; it must re-record the Taegeuk Pal Jang, Sipjin and Joong-Gun records too.
 - **The free hand:** in Taegeuk Pal Jang 11 and 13 and Koryo 32 and 40 it goes to the hip, where the sources pull it to the opposite shoulder. In Sipjin 4, 13 and 22 it waits at the hip, where the DTaF book slides it over the turned hand.
 - **Spear-hands:** the motion ignores the lesson data's `orientation` marks, and every spear-hand is drawn about 50° from vertical.
   - Taebaek pose 32 (movement 20 in its lesson data) is marked vertical, as in Kukkiwon's *sewo-jjireugi*, which thrusts with the fingertips turned vertically up.
