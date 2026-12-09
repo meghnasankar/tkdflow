@@ -297,7 +297,8 @@
         }
       ],
       "travel": "step",
-      "notes": "Left roundhouse faces original front with kihap, then land right low block on leftward branch; counts grouped by19-count convention.",
+      "notes": "Left roundhouse kick toward the original front, with a kihap; then land facing left in a right low block.",
+      "sourceNote": "Left roundhouse faces original front with kihap, then land right low block on leftward branch; counts grouped by19-count convention.",
       "kihap": false,
       "heading": 90.0,
       "footAction": "step-right",

@@ -7,7 +7,7 @@ export const ORGS = Object.freeze([
   { id: 'itf', label: 'ITF' },
   { id: 'ata', label: 'ATA / Songahm' },
 ]);
-export const BELTS = Object.freeze(['all', 'white', 'yellow', 'green', 'blue', 'red', 'black']);
+export const BELTS = Object.freeze(['all', 'white', 'orange', 'yellow', 'green', 'blue', 'red', 'black']);
 export const LEVELS = Object.freeze([
   { id: 'all', label: 'Any difficulty' },
   { id: '1', label: 'Beginner' }, { id: '2', label: 'Beginner+' }, { id: '3', label: 'Intermediate' },

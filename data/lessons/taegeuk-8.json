@@ -126,7 +126,8 @@
         }
       ],
       "travel": "step",
-      "notes": "Single mountain block: right high/outward arm and left low arm, gaze left relative trunk. Feet/body angled; use Sun Bae diagram for pose.",
+      "notes": "Single mountain block: the right arm high and outward, the left arm low; look left. The feet and body are angled.",
+      "sourceNote": "Single mountain block: right high/outward arm and left low arm, gaze left relative trunk. Feet/body angled; use Sun Bae diagram for pose.",
       "heading": 270.0,
       "footAction": "step-right",
       "simultaneous": false
@@ -485,7 +486,7 @@
         }
       ],
       "travel": "step",
-      "notes": "270-degree left turn onto first upper branch; not a90-degree shortcut.",
+      "notes": "Turn 270 degrees to the left onto the first upper branch, not a 90-degree shortcut.",
       "heading": 90.0,
       "footAction": "step-left",
       "simultaneous": false

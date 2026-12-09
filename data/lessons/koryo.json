@@ -302,7 +302,7 @@
       ],
       "turn": -180,
       "step": "left",
-      "notes": "Left foot passes beyond right before the180turn; right remains lead after turn.",
+      "notes": "The left foot passes beyond the right before the 180-degree turn; the right foot stays in the lead after the turn.",
       "footAction": "step-left",
       "simultaneous": false
     },

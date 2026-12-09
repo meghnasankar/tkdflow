@@ -127,7 +127,7 @@ test('Library cards: the picture is a plain named link to the lesson; the footer
   const cards=env.doc.querySelectorAll('.form-card');assert.equal(cards.length,forms.length,'one card per form');
   const interactive='a,button,input,select,textarea,[tabindex]';
   for(const card of cards){
-   const f=forms.find(x=>card.querySelector('h3').textContent===x.name);assert.ok(f,'each card is a catalogued form');
+   const f=forms.find(x=>card.querySelector('.form-card-title').textContent===x.name);assert.ok(f,'each card is a catalogued form');
    const pic=card.children[0];assert.ok(pic.classList.contains('form-card-visual'));
    if(f.lessonUrl){
     assert.equal(pic.tagName,'A','the picture is a link');assert.equal(pic.getAttribute('href'),f.lessonUrl,'to the lesson');
