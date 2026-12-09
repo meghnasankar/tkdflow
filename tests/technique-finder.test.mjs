@@ -54,7 +54,7 @@ test('all 23 lessons are covered: every mid-form pose appears, only the opening 
  assert.equal(seen.size,expected);
  const stats=indexStats(index);
  assert.equal(stats.poses,expected,'summary counts each (form, pose) once');
- assert.match(main,new RegExp(`<p class="tf-stats">${expected} study poses from all ${lessons.length} lessons, in ${stats.groups} technique groups\\.</p>`));
+ assert.match(main,new RegExp(`<p class="tf-stats">${expected} technique poses from all ${lessons.length} lessons, in ${stats.groups} technique groups \\(each lesson’s opening and closing ready poses aren’t counted\\)\\.</p>`));
  assert.ok(index.groups.some(g=>g.key==='bending ready')&&index.groups.some(g=>g.key==='covered ready'),'mid-form ready techniques are kept');
 });
 

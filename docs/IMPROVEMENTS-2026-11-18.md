@@ -3466,3 +3466,9 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 ### Result
 - Turns read as "look, then turn". Example: Taegeuk Sam Jang's 180° turn into the right low block (pose 6), rendered before and after.
 - All smoothness and continuity tests pass.
+
+## 9 December — a dead source link, and the technique finder's count
+
+### Changes
+- **Dead source link:** a link check of the site's 96 external links found one dead source. Sipjin's third source, Elite Martial Arts Centers' own Sipjin curriculum, now answers 404. It points to the Internet Archive's copy from 9 August 2026, labelled as such (`data/lessons/sipjin.json`, `sipjin.html`, its companion). The other links answer, or block automated checks only (bot protection).
+- **Technique finder count:** the finder counted "702 study poses", while the companions count all 748. The finder now says "702 technique poses … (each lesson’s opening and closing ready poses aren’t counted)" (`scripts/build-technique-index.mjs`, its test).
