@@ -3592,3 +3592,9 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 ### Checks
 - **`tests/legs-and-gaze.test.mjs`:** a fifth check. Every hand technique aimed well to the side has the head toward it, as far as the neck turns. It fails on the previous motion (Do-San pose 24: 90° away).
 - **Looked at:** Do-San 24, Songahm 1 pose 9, Songahm 2 pose 19 and Yul-Gok 37, before and after.
+
+## 9 December — a test that no held fist sits inside the other arm or the head
+
+### Change
+- **`tests/held-fist-clear.test.mjs`:** at every held pose of every lesson, no fist is more than 8 cm into the other arm's upper arm or the head. It is measured with the capsules round the drawn dobok that the referee practice uses (`js/referee/fighter.js`), where touching sleeves overlap by up to about 7 cm.
+- **Why:** two fists were found inside the other arm tonight, the high assisted blocks' supporting hand (11.6 cm) and Won-Hyo's fist in front of the opposite shoulder (8.4 cm). The test fails on the motion from before those fixes and passes now; the deepest remaining contact is 7.6 cm (Jitae's assisted inside block, a deliberate touch).
