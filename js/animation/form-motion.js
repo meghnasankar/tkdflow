@@ -498,6 +498,9 @@ export function createFormMotion(form){
     after.feet[moving]={pos:add(after.pelvis,rotY([s*.095,height,knee?.30:.80],kickYaw)),yaw:kickYaw+(side?s*90:round?s*65:0),pitch:side?-85:round?-10:-50};
     after.yaw=kick.heading!==undefined?yaw:yaw+(side?-s*70:round?-s*40:0);after.lean=side?-5:-2;
     if(kick.type==='crescent-kick'){const target=other(moving);after.hands[target]=[-s*.02,.31,.48];after.open[target]=1;after.shape[target]='palm';}
+    // In a kick the eyes are on the target: the head turns toward the kick (as far as the neck turns), whatever the
+    // movement's own gaze, which is for where the movement ends (after a turn, say), not for the kick on the way.
+    after.headYaw=clamp(yawDelta(chestYaw,kickYaw),-65,65);
    }
    if(kick?.keepHands){after.hands=structuredClone(before.hands);after.open={...before.open};after.roll={...before.roll};after.shape={...before.shape};after.elbow={...(before.elbow||{})};}
    const bend=actions.find(a=>a.type==='bending-ready');

@@ -3410,3 +3410,32 @@ The shared lesson motion builds a pose's name and description from the technique
 
 ### Result
 - No motion changes; digests are unchanged.
+
+## 9 December — in every kick the eyes are on the target
+
+A movement's gaze in the lesson data is set for where the movement ends, for example after a turn. It was also applied to a kick on the way, and a kick in a movement with no gaze kept the head facing the chest.
+
+### What was wrong
+- **Koryo and Pyongwon:** four side and turning side kicks looked 58–72° away from the kick.
+- **Jitae:** one side kick looked away from the kicking foot (162°).
+- **Songahm 1:** both side kicks faced forward while the foot went out to the side (97°).
+
+### Changes
+- **`js/animation/form-motion.js`:** at a kick's held moment the head turns toward the kick, as far as the neck turns (the usual 65° from the chest). The movement's own gaze still applies once the kick has landed.
+- **Records updated deliberately:**
+  - The motion and held-pose digests (Koryo, Pyongwon, Jitae, Songahm 1).
+  - Those lessons' two thumbnails that show such a kick (Pyongwon, Songahm 1), re-rendered per `docs/form-thumbnails.md`.
+
+### Result
+- All 104 held kicks look along the kick, or as close as the neck allows. Jitae's and Songahm 1's side kicks, thrown 90° from the chest, stop 25° short.
+
+## 9 December — ITF bending-ready stances named by the supporting leg
+
+ITF names a bending ready stance after the leg that stands, the bent supporting leg. In Won-Hyo, for example, the left foot is drawn up to the right knee "forming a right bending ready stance". The lessons named it after the raised leg instead: Won-Hyo poses 8 and 26 and Yul-Gok poses 23 and 26 read "Left/Right bending ready" for the opposite side.
+
+### Changes
+- **`data/lessons/won-hyo.json`, `data/lessons/yul-gok.json`:** the four bending-ready moves carry a label, "Right bending ready stance" with the left foot raised, and "Left bending ready stance" with the right foot raised.
+- **Regenerated:** the companions, the technique finder, and Won-Hyo's thumbnail record and alt text. The spoken cues already say "Chamber your left leg beside the supporting knee", so the audio is unchanged.
+
+### Sources
+- ITF pattern texts for Won-Hyo (movement 7) and Yul-Gok, as cited by the lessons' own references.

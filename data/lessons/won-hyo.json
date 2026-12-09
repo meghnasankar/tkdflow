@@ -122,7 +122,8 @@
       "actions": [
         {
           "type": "bending-ready",
-          "side": "left"
+          "side": "left",
+          "label": "Right bending ready stance"
         }
       ],
       "footAction": "close-and-chamber-left",
@@ -438,7 +439,8 @@
       "actions": [
         {
           "type": "bending-ready",
-          "side": "right"
+          "side": "right",
+          "label": "Left bending ready stance"
         }
       ],
       "footAction": "chamber-right",

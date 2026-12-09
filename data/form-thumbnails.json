@@ -408,13 +408,13 @@
       "meaning": "A Vast Plain",
       "name": "Pyongwon",
       "alt": "Pyongwon: the lesson character performing left turning side kick.",
-      "bytes": 17646,
-      "assetSha256": "56e7ad01ce12f0f81e71339fcab1c49ddca827e1eae845c12c3c060b5555d89a",
+      "bytes": 17742,
+      "assetSha256": "f56be50f38ffb3148860aef0ee796c554be71e7659b8c92f79e01146110c090d",
       "renderProof": {
         "alphaBounds": {
           "bottom": 841,
-          "count": 95587,
-          "left": 347,
+          "count": 95820,
+          "left": 346,
           "right": 760,
           "top": 122
         },
@@ -605,7 +605,7 @@
       "height": 540,
       "poseIndex": 7,
       "poseNumber": 8,
-      "poseName": "Left bending ready",
+      "poseName": "Right bending ready stance",
       "referenceCounts": [
         7
       ],
@@ -617,7 +617,7 @@
       "trigram": null,
       "meaning": "Buddhist Monk",
       "name": "Won-Hyo",
-      "alt": "Won-Hyo: the lesson character performing left bending ready.",
+      "alt": "Won-Hyo: the lesson character performing right bending ready stance.",
       "bytes": 16098,
       "assetSha256": "fee2c3663813020577079572690e0c89315a123c108b32c7156901d511fbb137",
       "renderProof": {
@@ -723,15 +723,15 @@
       "meaning": "Pine Tree & Rock",
       "name": "Songahm 1",
       "alt": "Songahm 1: the lesson character performing right side kick.",
-      "bytes": 14358,
-      "assetSha256": "ca0ace69045fa7a0acde8a0d8abbd4af36d9a45be04b2ec6f9d96592b6daaaa0",
+      "bytes": 14572,
+      "assetSha256": "899488c5f2a503b2ab7dc923f7aa4d8b739d7f5b76cc05fe90a129b19783a241",
       "renderProof": {
         "alphaBounds": {
           "bottom": 879,
-          "count": 129541,
-          "left": 259,
-          "right": 785,
-          "top": 104
+          "count": 130594,
+          "left": 254,
+          "right": 781,
+          "top": 102
         },
         "cameraAngle": -25,
         "id": "songahm-1",
