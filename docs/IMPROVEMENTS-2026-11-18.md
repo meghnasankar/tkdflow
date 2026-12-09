@@ -3503,3 +3503,22 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
   - No new arm contact with the head.
   - No hand or forearm in the jacket.
 - **Not changed:** Koryo's elbow strikes keep the lesson data's facing (the body turned to the strike). One teaching source describes them as side-on, assisted elbow strikes; an instructor should settle that.
+
+## 9 December — an assisted block's supporting hand sits at the blocking elbow
+
+### Problem
+- **Supporting hand too far away:** in the 12 assisted blocks (Taegeuk Pal Jang, Yul-Gok, Joong-Gun, Songahm Ee Jang, and Sipjin's palm-assisted blocks), the supporting hand waited in front of the belly, 17 to 26 cm from the blocking arm's elbow. The narration says the block is "supported by the other hand".
+
+### Changes (`js/animation/form-motion.js`)
+- **Supporting hand position:** it now sits at the inside of the blocking arm's elbow, with the forearm across the body. Its height follows the block: middle, high (the ITF double forearm blocks) or low.
+- **Distance to the elbow:** 6 to 13 cm, measured from the hand's centre to the elbow joint.
+- **Unchanged:** the hand shape. The supporting hand stays open, as before.
+- **Records:** the published-motion and held-pose records are updated for the 5 lessons. No library thumbnail shows an assisted block.
+
+### Checks
+- **`tests/assisted-block-support.test.mjs`:** every assisted block's supporting hand is within 14 cm of the blocking elbow. On the previous motion it fails (19 cm at Taegeuk Pal Jang's first move).
+- **Screens:**
+  - No hand or forearm enters the jacket.
+  - No new arm contact with the head.
+  - In transit, the arms cross in the same X wind-up as before: frames with forearms more than 6 cm into each other during assisted blocks went from 313 to 332.
+- **Not changed:** Pyongwon's assisted high side block (its supporting hand stays in front of the body). Its exact form needs a source.
