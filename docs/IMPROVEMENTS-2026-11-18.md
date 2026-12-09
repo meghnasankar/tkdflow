@@ -3328,3 +3328,22 @@ Taegeuk Il Jang has its own motion module, so the December technique-shape fix f
 
 ### Not verified
 - No owner or instructor review yet.
+
+## 9 December — front kicks point the knee along the kick, and a leg coming down from a kick keeps its knee out of the arms
+
+Two defects in the shared lesson motion (`js/animation/form-motion.js`), measured on every narrated lesson:
+- **Front kicks with the knee across the body.** The knee's bend direction is carried through a whole lesson, and after many turns it had drifted round the leg. In 22 front kicks across 12 lessons (among them Koryo, Taegeuk Sa, O, Yuk and Pal Jang, Taebaek, Songahm 2 and 3, Won-Hyo and Do-San) the chambered knee pointed 10–41 cm across the body instead of forward, and the leg was still twisted 4–16 cm at the strike. In Won-Hyo's low front kick the thigh crossed in front of the standing leg into the other fist.
+- **Landings that lift the knee into the arms.** A foot coming down from a kick went through a fold point 24 cm under the hips, so the knee rose up to 30 cm above the hips while the arms moved into the next technique: the thigh went through a forearm or fist in 10 lessons, up to 14 cm in, 175 frames more than 4 cm in (at 20 a second). Keumgang's foot coming down from the crane stance climbed 28 cm before it came down.
+
+### Changes
+- **Front kicks:** a front kick (and a jumping front kick) turns its knee toward forward-and-up along the kick early in the lift, while the leg is still almost straight, and lets it go as the foot lands. The carried knee planes are not changed, so every pose outside a front kick is exactly as before.
+- **Landings:** a foot coming down from a kick folds back with the thigh about level (the foot 40 cm under the hips and 25 cm in front of them) before stepping down; a foot already that low, as from Keumgang's crane stance, comes straight down.
+- **Records updated deliberately:** the motion digests (20 lessons) and the held-pose digests (19 lessons: the knee of every held front kick). No library thumbnail shows a front kick.
+
+### Result
+- Every front kick's knee is in line with the kick at the chamber and at the strike: 0.0 cm to the side, from up to 41 cm and 16 cm.
+- Legs against arms: those 175 frames → none. The one lesson with frames more than 4 cm in is Taegeuk Chil Jang, whose crescent kick meets the opposite palm by design: as the leg comes down the knee passes just under that forearm (65 → 37 frames).
+- All motion smoothness, flip and retargeting tests pass unchanged.
+
+### Not verified
+- No owner or instructor review yet.
