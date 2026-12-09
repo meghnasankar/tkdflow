@@ -3399,3 +3399,14 @@ The shared lesson motion carries each knee's bend direction along the whole less
 
 ### Not verified
 - No owner or instructor review yet.
+
+## 9 December — pose names and descriptions in sentence case
+
+The shared lesson motion builds a pose's name and description from the technique and stance ids. In the 22 shared lessons, 91 of the 728 pose names started in lowercase ("twin low block", "x rising block", "rock pushing"), and 604 of the 605 generated descriptions read like "walking stance. Left low block." or "rear-foot stance. …". Those words appear under the player, in the read-and-print companions, in the technique finder ("Pose 14 · x rising block") and in the thumbnail records.
+
+### Changes
+- **`js/animation/form-motion.js`:** names and generated descriptions start with a capital, and stance ids lose their hyphen: "Twin low block", "X rising block", "Right U shape block", "Walking stance. Left low block.", "Rear foot stance. …".
+- **Regenerated:** the companions and the technique finder (`npm run sync`), and the thumbnail records' pose names. The images and their alt text are unchanged (the alt text was already lowercase).
+
+### Result
+- No motion changes; digests are unchanged.

@@ -430,7 +430,7 @@
       "height": 540,
       "poseIndex": 26,
       "poseNumber": 27,
-      "poseName": "rock pushing",
+      "poseName": "Rock pushing",
       "referenceCounts": [
         15
       ],
@@ -465,7 +465,7 @@
       "height": 540,
       "poseIndex": 16,
       "poseNumber": 17,
-      "poseName": "diamond front punch",
+      "poseName": "Diamond front punch",
       "referenceCounts": [
         11
       ],
@@ -570,7 +570,7 @@
       "height": 540,
       "poseIndex": 13,
       "poseNumber": 14,
-      "poseName": "wedging block",
+      "poseName": "Wedging block",
       "referenceCounts": [
         13
       ],
@@ -675,7 +675,7 @@
       "height": 540,
       "poseIndex": 31,
       "poseNumber": 32,
-      "poseName": "Right u shape block",
+      "poseName": "Right U shape block",
       "referenceCounts": [
         31
       ],

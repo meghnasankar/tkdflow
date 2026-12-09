@@ -18,6 +18,11 @@ function stepPath(from,to,local){
  pos[1]+=STEP_LIFT*Math.min(phase(local,0,.35),1-phase(local,.65,1));
  return {pos,across};
 }
+/* Pose names and descriptions in sentence case: "Twin low block", "Walking stance. Left low block." (the technique and
+   stance ids are lowercase with hyphens: "twin-low-block", "rear-foot"). The lettered blocks keep their capital letter
+   after a side: "Right U shape block", "X rising block". */
+const sentence=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const techniqueWords=id=>id.replaceAll('-',' ').replace(/\b([ux]) (?=shape|rising|low|block)/,(m,c)=>c.toUpperCase()+' ');
 /* A lifted foot comes down by folding the leg back under its knee, the thigh about level (the foot 40 cm under the hips
    and 25 cm in front of them), and then stepping down; a foot already that low, as in a crane stance, comes straight
    down, travelling before it settles. (The fold was 24 cm under the hips and 15 cm in front: the knee rose up to 30 cm above the hips while the arms
@@ -506,8 +511,8 @@ export function createFormMotion(form){
    const duration=entry.duration||entry.tempo==='slow'||entry.slow?Math.max(entry.duration||5,Math.abs(dyaw)/60):Math.max(kick?3.2:footStages?Math.max(3,(footStages.length-1)*2.3):3,Math.abs(dyaw)/60);
    const start=time+(plans.length===1?1.3:.55),at=start+duration,index=plans.length;
    plans.push({index,start,at,duration,before,after,actions,moving,support,kick,kickYaw,dyaw,footStages,returning:false,step:(g===0||airborneBefore)&&moving!==null&&entry.footAction!=='stay',entry});
-   const names=actions.map(a=>a.label||`${a.side&&a.side!=='both'?a.side[0].toUpperCase()+a.side.slice(1)+' ':''}${a.type.replaceAll('-',' ')}`);
-   POSES.push({name:entry.label&&groups.length===1?entry.label:names.join(' + '),korean:entry.korean||'',desc:entry.notes||`${entry.stance||'Front'} stance. ${names.join(' and ')}.`,official:[entry.n],subpose:groups.length>1?String(g+1):null,dir:['↑','←','↓','→'][((Math.round(yaw/90)%4)+4)%4],kihap:actions.some(a=>a.kihap)||!!entry.kihap&&g===groups.length-1});
+   const names=actions.map(a=>a.label||sentence(`${a.side&&a.side!=='both'?a.side+' ':''}${techniqueWords(a.type)}`));
+   POSES.push({name:entry.label&&groups.length===1?entry.label:names.join(' + '),korean:entry.korean||'',desc:entry.notes||`${sentence(techniqueWords(entry.stance||'front'))} stance. ${names.join(' and ')}.`,official:[entry.n],subpose:groups.length>1?String(g+1):null,dir:['↑','←','↓','→'][((Math.round(yaw/90)%4)+4)%4],kihap:actions.some(a=>a.kihap)||!!entry.kihap&&g===groups.length-1});
    before=after;time=at+(entry.holdSeconds||0);
   }
  }
