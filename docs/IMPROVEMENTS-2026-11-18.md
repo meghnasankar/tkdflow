@@ -3529,3 +3529,14 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 - **Pyongwon poses 6 and 19:** the rising elbow strikes ("Drive your right elbow upward") were named like the turning elbow strike into the palm ("Right elbow strike"). Their names now say "Right rising elbow strike" and "Left rising elbow strike", matching their narration and the lesson data (`mode: rising`).
 - **Where it shows:** in the lesson and its companion page. In the technique finder they stay in the elbow strike group.
 - **Code:** `js/animation/form-motion.js` builds the name. `npm run sync` regenerated `companions/pyongwon.html` and `techniques.html`. Motion and held poses are unchanged.
+
+## 9 December — the high assisted blocks' supporting hand sits in front of the elbow, not inside it
+
+### Problem
+- **Hand inside the elbow:** after the assisted-block change above, the seven high assisted blocks (the ITF double forearm blocks of Yul-Gok and Joong-Gun, and Songahm 2's) put the supporting hand 6 cm from the blocking arm's elbow joint, inside the sleeve. A screen of hands against the other arm found it: capsules 11.6 cm deep, where the middle blocks touch at 4 to 5.5 cm.
+
+### Change
+- **High blocks:** the supporting hand now sits in front of the blocking elbow, the forearm across the chest, 11 cm from the joint (capsules 1.8 to 3.3 cm: touching).
+- **Middle blocks** (Taegeuk Pal Jang's first move, Sipjin's palm-assisted blocks): the hand moves 1.5 cm inward, from slightly into the sleeve (5.5 cm) to touching it (4.5 cm). The low block is unchanged.
+- **Test:** `tests/assisted-block-support.test.mjs` also requires the supporting hand to stay more than 8 cm from the elbow joint (out of the arm). It fails on the previous motion (6 cm at Yul-Gok pose 38).
+- **Records:** the published-motion and held-pose records are updated for the 5 lessons.
