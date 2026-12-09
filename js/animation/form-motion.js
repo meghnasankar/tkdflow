@@ -317,6 +317,9 @@ function armTargets(actions,bodyHeading=0){
   if(type==='palm-block'&&(action.level==='downward'||action.height==='downward'))state.hands[side]=[s*.10,.13,.32];
   if(type==='backfist'&&action.height==='middle')state.hands[side][1]=.30;
   if(action.height==='low')state.hands[side][1]=Math.min(.10,state.hands[side][1]);
+  // An assisted block is supported by the other hand: its fist (an open hand in the palm-assisted block) sits at the inside of
+  // the blocking arm's elbow, the forearm across the body, at the height the block is made.
+  if(type==='assisted-block'||type==='palm-assisted-outside-block')state.hands[o]=action.height==='high'?[s*.16,.32,.23]:action.height==='low'?[s*.19,.21,.18]:[s*.16,.23,.20];
   if(action.handShape==='open')state.open[side]=1;
   for(const v of sides)if(state.open[v]>=1&&!state.shape[v])state.shape[v]=handShapeFor(type,v===side);
   setElbowAims(state,action,side);
