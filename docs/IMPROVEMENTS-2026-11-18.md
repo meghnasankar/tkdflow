@@ -3540,3 +3540,14 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 - **Middle blocks** (Taegeuk Pal Jang's first move, Sipjin's palm-assisted blocks): the hand moves 1.5 cm inward, from slightly into the sleeve (5.5 cm) to touching it (4.5 cm). The low block is unchanged.
 - **Test:** `tests/assisted-block-support.test.mjs` also requires the supporting hand to stay more than 8 cm from the elbow joint (out of the arm). It fails on the previous motion (6 cm at Yul-Gok pose 38).
 - **Records:** the published-motion and held-pose records are updated for the 5 lessons.
+
+## 9 December — Won-Hyo's inward knifehand strikes: the other fist in front of the shoulder, not in the striking arm
+
+### Problem
+- **Fist in the striking arm:** in Won-Hyo's four inward knifehand strikes (poses 3, 6, 15 and 18), the other fist is held "in front of the opposite shoulder". It sat on the striking arm's upper arm, which leaves that same shoulder forward and down. The fist was inside the sleeve (capsules 8.4 cm deep).
+
+### Change
+- **Fist position:** the fist now sits at the front of the opposite shoulder, at collarbone height, above the striking arm's upper arm. Capsules overlap 3.5 cm: touching, not inside.
+- **Code:** `js/animation/form-motion.js` (`otherHand: 'opposite-shoulder'`, used only by Won-Hyo).
+- **Records:** the published-motion and held-pose records are updated for Won-Hyo.
+- **Checks:** no new arm contact with the head; held-pose fist contacts over 3 cm fall by 4 more.

@@ -312,7 +312,9 @@ function armTargets(actions,bodyHeading=0){
   if(type==='diamond-block'&&action.highSide){state.hands[action.highSide]=[sign(action.highSide)*.04,.80,.27];state.hands[action.lowSide]=[sign(action.lowSide)*.18,.0,.34];}
   if(action.highSide&&type==='mountain-block')state.hands[action.highSide][1]=.78;
   if(action.guarding&&type==='knifehand-block'){state.hands[o]=[-s*.04,.26,.21];state.open[o]=1;}
-  if(action.otherHand==='opposite-shoulder')state.hands[o]=[s*.18,.43,.13];
+  // "The other fist in front of the opposite shoulder": at the front of that shoulder, above the striking arm's upper arm
+  // (which leaves the same shoulder forward and down), not on it.
+  if(action.otherHand==='opposite-shoulder')state.hands[o]=[s*.15,.50,.12];
   if(action.height==='high'&&!['high-block','knifehand-high-block','x-rising-block'].includes(type)){for(const hand of action.side==='both'?sides:[side])state.hands[hand][1]=Math.max(['outside-block','inner-forearm-outward-block','assisted-block','wedging-block'].includes(type)?.60:.51,state.hands[hand][1]);}
   if(type==='palm-block'&&(action.level==='downward'||action.height==='downward'))state.hands[side]=[s*.10,.13,.32];
   if(type==='backfist'&&action.height==='middle')state.hands[side][1]=.30;
