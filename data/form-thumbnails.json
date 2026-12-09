@@ -399,7 +399,7 @@
       "referenceCounts": [
         6
       ],
-      "sourcePoseSha256": "22c03163cfcf50f26d2f9df233259debd03bd8a26f20a08242978e4d91bc5e53",
+      "sourcePoseSha256": "4576673ec7fc6034ce43cee6dc42621845996b43d12b6e69b768ec00453a10ad",
       "theme": "plain",
       "cameraAngle": 60,
       "series": "BLACK BELT FORM",
@@ -408,19 +408,19 @@
       "meaning": "A Vast Plain",
       "name": "Pyongwon",
       "alt": "Pyongwon: the lesson character performing left turning side kick.",
-      "bytes": 17742,
-      "assetSha256": "f56be50f38ffb3148860aef0ee796c554be71e7659b8c92f79e01146110c090d",
+      "bytes": 17752,
+      "assetSha256": "241e67c3706c7b2ad5bc2bcbdfbe99b881ca230dcb2a8b5c2c2e5db6c9bc8fdd",
       "renderProof": {
         "alphaBounds": {
           "bottom": 841,
-          "count": 95820,
+          "count": 95915,
           "left": 346,
-          "right": 760,
+          "right": 759,
           "top": 122
         },
         "cameraAngle": 60,
         "id": "pyongwon",
-        "poseHash": "22c03163cfcf50f26d2f9df233259debd03bd8a26f20a08242978e4d91bc5e53"
+        "poseHash": "4576673ec7fc6034ce43cee6dc42621845996b43d12b6e69b768ec00453a10ad"
       }
     },
     {
@@ -644,7 +644,7 @@
       "referenceCounts": [
         24
       ],
-      "sourcePoseSha256": "c39c3720c577fdcc4293a03792d423b803d3444a6b23fb35107507c36839d9ca",
+      "sourcePoseSha256": "08fd5d21045acef7188ac9dd9dd9f852d3787cfd1fc8b7995aa395e4e69c15d8",
       "theme": "ink",
       "cameraAngle": -35,
       "series": "ITF PATTERN",
@@ -653,8 +653,8 @@
       "meaning": "Yi I, Confucian Scholar",
       "name": "Yul-Gok",
       "alt": "Yul-Gok: the lesson character performing right elbow strike.",
-      "bytes": 16098,
-      "assetSha256": "e4daa0e19fc8dc05221ed9a5f729287d49f3cf2372a93294c73922860e3ee550",
+      "bytes": 16094,
+      "assetSha256": "48fdc67a6818663a3107da2acdc98e9dfe4c1f4d754658d8254c070d73b11d32",
       "renderProof": {
         "alphaBounds": {
           "bottom": 908,
@@ -665,7 +665,7 @@
         },
         "cameraAngle": -35,
         "id": "yul-gok",
-        "poseHash": "c39c3720c577fdcc4293a03792d423b803d3444a6b23fb35107507c36839d9ca"
+        "poseHash": "08fd5d21045acef7188ac9dd9dd9f852d3787cfd1fc8b7995aa395e4e69c15d8"
       }
     },
     {

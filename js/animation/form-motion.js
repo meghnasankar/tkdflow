@@ -387,8 +387,12 @@ function stanceFeet(before,entry,yaw){
  if(!(stance in lengths))throw new Error(`Unsupported stance: ${stance}`);
  const distance=lengths[stance];
  const width=stance==='horse'||stance==='wide-parallel'?.54:stance==='cross'?-.06:stance==='closed'?.045:.20;
- if(moving===null){for(const side of sides)feet[side].yaw+=yawDelta(before.yaw,yaw);}
- else if(inplace&&entry.stance===before.stance){
+ // A stance kept in place through a turn keeps its feet, unless the turn would leave them crossed (the left foot on the
+ // body's right): after an about-face the front foot of a stepped stance ends up on the wrong side, so the feet are set
+ // again round the same centre, each on its own side, as the performer's pivot on the balls of the feet does.
+ const crossed=width>0&&rotY(sub(feet.left.pos,feet.right.pos),-yaw)[0]<0;
+ if(moving===null&&!crossed){for(const side of sides)feet[side].yaw+=yawDelta(before.yaw,yaw);}
+ else if(inplace&&entry.stance===before.stance&&!crossed){
   if(action!=='stay')for(const side of sides)feet[side].yaw+=yawDelta(before.yaw,yaw);
  }else if(inplace){
   const center=scale(add(feet.left.pos,feet.right.pos),.5);
