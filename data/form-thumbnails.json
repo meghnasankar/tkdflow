@@ -154,7 +154,7 @@
       "referenceCounts": [
         10
       ],
-      "sourcePoseSha256": "795994f542ec80ae9d3aeb782b0adc61f1d72e2a72f88e0ad1863f604c5318ca",
+      "sourcePoseSha256": "611ab8ea8f00520c61e16377f312b4272ae24cb71eeaeb604f27547d736e8bd9",
       "theme": "wind",
       "cameraAngle": -35,
       "series": "TAEGEUK",
@@ -163,19 +163,19 @@
       "meaning": "Wind & Gentleness",
       "name": "Taegeuk Oh Jang",
       "alt": "Taegeuk Oh Jang: the lesson character performing right elbow strike.",
-      "bytes": 17538,
-      "assetSha256": "24de55ad680d932d7493956b466af81750457e79a4f1860199f18ca01ab24a96",
+      "bytes": 17076,
+      "assetSha256": "400be1ed80652199bb22b418ad5d0657aa84a6f7893026865de7d8cf611faafa",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 917,
-          "count": 98579,
-          "left": 461,
-          "right": 712,
-          "top": 113
+          "bottom": 938,
+          "count": 108760,
+          "left": 415,
+          "right": 656,
+          "top": 101
         },
         "cameraAngle": -35,
         "id": "taegeuk-5",
-        "poseHash": "795994f542ec80ae9d3aeb782b0adc61f1d72e2a72f88e0ad1863f604c5318ca"
+        "poseHash": "611ab8ea8f00520c61e16377f312b4272ae24cb71eeaeb604f27547d736e8bd9"
       }
     },
     {
@@ -644,7 +644,7 @@
       "referenceCounts": [
         24
       ],
-      "sourcePoseSha256": "4f0e1333b7997fcae79280bbf78f5edafdd8a7a75ea31d53f9768e71e8de26c6",
+      "sourcePoseSha256": "c39c3720c577fdcc4293a03792d423b803d3444a6b23fb35107507c36839d9ca",
       "theme": "ink",
       "cameraAngle": -35,
       "series": "ITF PATTERN",
@@ -653,19 +653,19 @@
       "meaning": "Yi I, Confucian Scholar",
       "name": "Yul-Gok",
       "alt": "Yul-Gok: the lesson character performing right elbow strike.",
-      "bytes": 16268,
-      "assetSha256": "756774a976d0d6b74b1c0bd3d028c80755f7fb75bc903867ac4db9e18db504fe",
+      "bytes": 16098,
+      "assetSha256": "e4daa0e19fc8dc05221ed9a5f729287d49f3cf2372a93294c73922860e3ee550",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 890,
-          "count": 114209,
-          "left": 444,
-          "right": 706,
-          "top": 106
+          "bottom": 908,
+          "count": 124946,
+          "left": 397,
+          "right": 649,
+          "top": 95
         },
         "cameraAngle": -35,
         "id": "yul-gok",
-        "poseHash": "4f0e1333b7997fcae79280bbf78f5edafdd8a7a75ea31d53f9768e71e8de26c6"
+        "poseHash": "c39c3720c577fdcc4293a03792d423b803d3444a6b23fb35107507c36839d9ca"
       }
     },
     {

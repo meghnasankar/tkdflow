@@ -3481,3 +3481,25 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
   - **Front-kick knees:** a front kick keeps its knee within 2 cm of the kick's own plane, at the chamber and at the strike.
   - **Kick gaze:** at a kick's held moment the head looks along the kick, as far as the neck turns.
   - **Head lead:** in a turn of 90–180° (without an authored gaze swinging across it), part way through, the head is nearer the new direction than the body.
+
+## 9 December — strikes into the open hand meet the hand
+
+### Problem
+- **Turning elbow strikes** (15, in Taegeuk Oh, Chil and Pal Jang, Koryo, Taebaek, Pyongwon and Yul-Gok): the elbow stopped low, at the belly, and the open "target" hand reached past it toward the far side, 23 cm from the elbow. The forearms crossed through each other for 282 frames.
+- **Koryo's target punches (poses 29 and 37):** they ended 62 cm from the open hand. The punch to the side turned the fist round its own shoulder, so it ended beside the far shoulder in the chest's plane, while the target hand stayed in front of the chest.
+
+### Changes (`js/animation/form-motion.js`)
+- **Turning elbow strikes:**
+  - The striking fist folds back toward the far shoulder and the elbow is aimed forward (a new `front` elbow aim), so the elbow comes up to shoulder height in front of the chest.
+  - The open hand waits just in front of it, so the elbow lands in the palm.
+  - Rising elbow strikes are unchanged.
+- **A target punch to the side:** the fist and the open hand meet in front of the far shoulder, where the punching arm reaches across in front of the chest. The open hand, already out from the block before it, goes straight there instead of dipping to the belly.
+- **Records:** the published-motion and held-pose records are updated for the 7 lessons. The Taegeuk Oh Jang and Yul-Gok library thumbnails, which show a right elbow strike, are re-rendered in the thumbnail studio; only those two manifest records changed.
+
+### Checks
+- **`tests/strike-into-hand.test.mjs`:** every turning elbow strike's elbow is within 12 cm of the open hand, at least 40 cm up and 20 cm forward; every target punch's fist is within 8 cm of the open hand. It fails on the previous motion (23 cm, 62 cm).
+- **Screens:**
+  - Forearm-through-forearm frames during elbow strikes: 282 → 0.
+  - No new arm contact with the head.
+  - No hand or forearm in the jacket.
+- **Not changed:** Koryo's elbow strikes keep the lesson data's facing (the body turned to the strike). One teaching source describes them as side-on, assisted elbow strikes; an instructor should settle that.

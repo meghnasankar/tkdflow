@@ -117,7 +117,7 @@ const targets={
  'upward-palm-block':s=>[s*.11,.35,.35],
  'backfist':s=>[s*.20,.55,.39],
  'hammerfist':s=>[s*.21,.10,.35],
- 'elbow-strike':s=>[-s*.14,.33,.19],
+ 'elbow-strike':s=>[-s*.17,.44,.13],
  'hooking-block':s=>[s*.19,.47,.37],
  'reverse-knifehand-block':s=>[s*.25,.48,.32],
  'pressing-block':s=>[s*.12,.13,.34],
@@ -179,7 +179,7 @@ function handShapeFor(type,primary){
    down and forward, a high block's elbow is out to the side and forward with the forearm across above the forehead, a low
    block's arm is nearly straight. By each held moment the elbow has swiveled about the shoulder-to-wrist line to its
    aim (swivelToAims, below); a hand with no technique aim uses defaultAim. */
-const AIM={down:s=>[s*.35,-.75,.55],inside:s=>[s*.25,-.75,.6],high:s=>[s*.6,.3,.75],low:s=>[s*.7,-.1,-.3],shoulder:s=>[s*.95,-.15,.2]};
+const AIM={down:s=>[s*.35,-.75,.55],inside:s=>[s*.25,-.75,.6],high:s=>[s*.6,.3,.75],low:s=>[s*.7,-.1,-.3],shoulder:s=>[s*.95,-.15,.2],front:s=>[-s*.25,.05,1]};
 const ELBOW_AIMS={
  'outside-block':'down','inner-forearm-outward-block':'down','outside-high-block':'down','hooking-block':'down','reverse-knifehand-block':'down','forearm-guarding-block':'down','knifehand-block':'down','circular-block':'down','wrist-release':'down',
  'inside-block':'inside','inside-knifehand-block':'inside',
@@ -208,6 +208,8 @@ function defaultAim(hand,s){
 function setElbowAims(state,action,side){
  const {type}=action,o=other(side),aim=(hand,kind)=>{state.elbow[hand]=kind?{d:AIM[kind](sign(hand)),w:1}:null;};
  if(ELBOW_AIMS[type])aim(side,ELBOW_AIMS[type]);
+ // A turning elbow strike drives the elbow forward across the front of the chest, at shoulder height.
+ if(type==='elbow-strike'&&action.mode!=='rising')aim(side,'front');
  const pair=PAIR_AIMS[type];if(!pair)return;
  if(pair.both){aim('left',pair.both);aim('right',pair.both);}
  if(pair.primary)aim(side,pair.primary);
@@ -293,7 +295,8 @@ function armTargets(actions,bodyHeading=0){
   }else throw new Error(`Unsupported technique: ${type}`);
   if(openTypes.has(type)){state.open[side]=1;if(type.includes('double')||type.includes('twin'))state.open[o]=1;}
   if(type==='spearhand'&&!activeSides.has(o)){state.hands[o]=[s*.07,.24,.26];state.open[o]=1;}
-  if(type==='elbow-strike'){state.hands[o]=[s*.25,.33,.34];state.open[o]=1;}
+  // The open hand is the target: it waits just in front of the elbow, so the elbow lands in the palm.
+  if(type==='elbow-strike'){state.hands[o]=[-s*.02,.42,.33];state.open[o]=1;}
   if(type==='target-punch'||type==='target-hammerfist'){state.hands[o]=[s*.11,type==='target-punch'?.32:.10,.48];state.open[o]=1;}
   if(type==='knee-break'){state.hands[o]=[-s*.04,.22,.38];state.open[o]=1;}
   if(type==='low-upturned-spearhand'||type==='pulling-uppercut')state.roll[side]=s*90;
@@ -317,7 +320,10 @@ function armTargets(actions,bodyHeading=0){
   if(action.handShape==='open')state.open[side]=1;
   for(const v of sides)if(state.open[v]>=1&&!state.shape[v])state.shape[v]=handShapeFor(type,v===side);
   setElbowAims(state,action,side);
-  if(action.heading!==undefined)for(const hand of action.side==='both'?sides:[side]){const shoulder=[sign(hand)*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0];state.hands[hand]=add(shoulder,rotY(sub(state.hands[hand],shoulder),action.heading-bodyHeading));if(state.elbow[hand])state.elbow[hand]={...state.elbow[hand],d:rotY(state.elbow[hand].d,action.heading-bodyHeading)};}
+  // A target punch to the side crosses the body: the fist and the open hand meet in front of the far shoulder, where the
+  // punching arm reaches (straight ahead, it is in front of the chest). The hands are placed here, not turned below.
+  if(type==='target-punch'&&action.heading!==undefined){const u=rotY([0,0,1],action.heading-bodyHeading),meet=[.22*u[0],.38,.30+.18*u[2]];state.hands[side]=meet;state.hands[o]=add(meet,[.06*u[0],0,.06*u[2]]);state.open[o]=1;}
+  else if(action.heading!==undefined)for(const hand of action.side==='both'?sides:[side]){const shoulder=[sign(hand)*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0];state.hands[hand]=add(shoulder,rotY(sub(state.hands[hand],shoulder),action.heading-bodyHeading));if(state.elbow[hand])state.elbow[hand]={...state.elbow[hand],d:rotY(state.elbow[hand].d,action.heading-bodyHeading)};}
  }
  clearRestingHands(state);return state;
 }
@@ -351,7 +357,8 @@ function chamber(actions,bodyHeading){
   }
   const s=sign(side);
   a.hands[side]=type.includes('punch')?[s*CHAMBER[0],CHAMBER[1]+.01,CHAMBER[2]]:type==='inside-block'?[s*.33,.38,.25]:type==='high-block'?[-s*.10,.26,.20]:[-s*.10,.40,.17];
-  a.hands[other(side)]=[-s*.09,.19,.37];
+  // A target punch's open hand is already out from the block before it: it goes straight to the target, not via the belly.
+  if(type!=='target-punch')a.hands[other(side)]=[-s*.09,.19,.37];
  }
  clearRestingHands(a);return a;
 }
