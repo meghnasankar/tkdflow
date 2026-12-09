@@ -3373,3 +3373,29 @@ A read-only audit compared the site's content with its cited sources. Each findi
 ### Checked and left as they are
 - **Glossary:** it shows Hangul only where its cited Kukkiwon source gives it, so Poomsae and Gyeorugi stay without.
 - **Narration-dependent items:** Taegeuk Pal Jang's kihap placement and the ITF bending-ready stance names would need the narration audio re-recorded.
+
+## 9 December — stances: every planted knee bends over its own toes
+
+The shared lesson motion carries each knee's bend direction along the whole lesson (so a knee never flips between frames). After many turns, that carried direction had drifted round the leg. Held stances showed it: measured over every held pose of the 22 shared lessons, 431 of the 1,372 bent stance legs had the knee pointing more than 30° away from the foot. Back stances were the worst: their rear knee was a median 37° off the rear foot, and many front-stance knees were 50–80° off. Legs looked knock-kneed or crossed, for example in Koryo's back stances, Keumgang's horse stance, Yul-Gok, Joong-Gun and Taegeuk Pal Jang.
+
+### Changes
+- **`js/animation/form-motion.js`:** each leg's knee plane now swivels about the hip-to-ankle line, as the elbows already do.
+  - At the held moment of every movement, a planted leg's knee bends over the toes of its own foot.
+  - The swivel eases (minimum jerk) over the whole movement, stays put through every hold and goes the short way.
+  - A leg in the air at its held moment (a kick, a raised foot) eases back to the carried plane, so kicks look as approved.
+  - A first try that settled the knee frame by frame was dropped: it swung the knee too fast just after a foot landed.
+- **Knee strikes:** they point the knee forward and up, like front kicks.
+- **Records updated deliberately:**
+  - The motion and held-pose digests (22 lessons; Taegeuk Il Jang has its own motion, unchanged).
+  - The 22 thumbnails whose stance legs changed, re-rendered per `docs/form-thumbnails.md`.
+  - The social card, which embeds Taegeuk Sa Jang's thumbnail, re-exported per `docs/social-preview.md`.
+
+### Result
+- Bent stance legs with the knee more than 30° off the foot: 431 → 0. None is more than 15° off.
+- Front kicks keep their knee in line with the kick (0.0 cm).
+- Legs against arms: unchanged. The only frames more than 4 cm in are still Taegeuk Chil Jang's crescent kick meeting its palm by design.
+- All motion smoothness, flip and retargeting tests pass unchanged.
+- Feet, hips and hands are where they were; only the knees move.
+
+### Not verified
+- No owner or instructor review yet.
