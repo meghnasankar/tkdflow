@@ -1,6 +1,7 @@
 /* An assisted block is supported by the other hand (the narration: "supported by the other hand"): the supporting hand
-   sits at the inside of the blocking arm's elbow, at the posed skeleton the lesson pages draw. It used to wait in front of
-   the belly, 17 to 26 cm from the elbow it supports. */
+   sits at the inside of the blocking arm's elbow, at the posed skeleton the lesson pages draw: near enough to touch it (it
+   used to wait in front of the belly, 17 to 26 cm away), not inside it (the high blocks' hand was once 6 cm from the
+   elbow joint, inside the sleeve). */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -20,7 +21,7 @@ test('an assisted block’s supporting hand sits at the blocking arm’s elbow',
       if (!a) return;
       const p = m.poseAtTime(m.CHAPTERS[i].at), support = p.arms[a.side === 'left' ? 'right' : 'left'];
       const hand = add(support.wrist, unit(sub(support.wrist, support.elbow)).map(v => v * .07)), d = len(sub(hand, p.arms[a.side].elbow));
-      assert.ok(d < .14, `${f.id} pose ${i + 1}: the supporting hand is ${(d * 100).toFixed(0)} cm from the blocking elbow`);
+      assert.ok(d < .14 && d > .08, `${f.id} pose ${i + 1}: the supporting hand is ${(d * 100).toFixed(0)} cm from the blocking elbow`);
       blocks++;
     });
   }
