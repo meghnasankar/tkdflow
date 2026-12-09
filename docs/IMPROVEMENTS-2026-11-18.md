@@ -3572,3 +3572,23 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 - **Foot-contact tests:** they all pass. Planted feet don't slide.
 - **Looked at:** the pivots into Pyongwon pose 5 and Taegeuk Pal Jang pose 11, frame by frame. The legs cross only mid-turn, and both stances end uncrossed.
 - **Not changed:** Koryo poses 36 and 37, where the horse stance's feet are front to back relative to the chest. That follows from the elbow strike's facing in the lesson data, which is listed for an instructor.
+
+## 9 December — the eyes follow a hand technique to the side
+
+### Problem
+- **Head left facing ahead:** a hand technique aimed well to the side of the chest left the head looking straight ahead, unless the lesson data gave it a gaze of its own. In 15 held poses the head was 90° away from the technique:
+  - Do-San's knifehand strikes in a horse stance.
+  - Yul-Gok's side backfist.
+  - Songahm 1's outward blocks and knifehand strikes.
+  - Songahm 2's low blocks and backfists.
+  - Songahm 3's knifehand strikes and backfists.
+- **Missing rule:** kicks already look at their target. Hand techniques had no such rule.
+
+### Change
+- **Head turn:** in `js/animation/form-motion.js`, a hand technique 60° or more to the side of the chest, with no gaze in the lesson data, turns the head toward it, as far as the neck turns (65°).
+- **Unchanged:** techniques that already have a gaze in the data.
+- **Records:** the published-motion and held-pose records are updated for the 5 lessons.
+
+### Checks
+- **`tests/legs-and-gaze.test.mjs`:** a fifth check. Every hand technique aimed well to the side has the head toward it, as far as the neck turns. It fails on the previous motion (Do-San pose 24: 90° away).
+- **Looked at:** Do-San 24, Songahm 1 pose 9, Songahm 2 pose 19 and Yul-Gok 37, before and after.
