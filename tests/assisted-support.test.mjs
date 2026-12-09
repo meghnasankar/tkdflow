@@ -2,15 +2,17 @@
    pose. What it should do (js/animation/form-motion.js SUPPORT_FIST; the sources and how much each says:
    docs/IMPROVEMENTS-2026-11-18.md, 9 December):
    - it is not buried in the blocking (or striking) arm's sleeve;
-   - it faces palm up, upright with the thumb side on top (the ATA double block, in the Songahm forms) or palm down
-     (Pyongwon's assisted high side block), and its wrist is not turned so far that the drawn wrist pinches;
-   - its forearm lies about level, a fist's width in front of the body, and the fist sits where each source puts it;
+   - it stands upright with the thumb side on top (the ATA double block, in the Songahm forms), faces palm down (Pyongwon's
+     assisted high side block) or is turned toward palm up (the rest: about halfway, as far as the drawn wrist allows), and
+     its wrist is not turned so far that the drawn wrist pinches;
+   - its forearm lies about level (in the ATA block it angles up from an elbow kept down), a fist's width in front of the
+     body, and the fist sits where each source puts it;
    - it crosses the wind-up unturned and turns over on its way out.
    The sleeve is the blocking arm's cloth (triangles whose corners all belong to its upper arm, elbow or forearm), closed with
    a fan over each opening; a hand skin vertex is inside when the sleeve winds round it (generalized winding number). Heights
    are above the pose's pelvis point (about 7 cm above the hip joints): there the shoulders are 46 cm up, the solar plexus
    about 28 cm and mid-sternum about 35. Not covered yet: Sipjin's palm-supported block (its open palm lies across the
-   inside of the blocking elbow, where its sources put it against the blocking wrist) and Taegeuk Chil Jang's assisted
+   inside of the blocking elbow; the DTaF book puts it against the blocking wrist) and Taegeuk Chil Jang's assisted
    moves, which have no supporting hand yet. */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -127,12 +129,14 @@ test('the supporting fist is not buried in the blocking arm\'s sleeve (drawn mes
   for (const [c, r] of measured) assert.ok(r.share <= .01 && r.deepest <= .015, `${label(c)}: ${r.inside} of the fist's skin vertices (${(r.share * 100).toFixed(1)}%) are inside the sleeve, up to ${cm(r.deepest)} deep`);
 });
 
-test('the supporting fist faces as described: palm up, upright in the ATA block, palm down in Pyongwon', () => {
+test('the supporting fist faces as described: upright in the ATA block, palm down in Pyongwon, turned toward palm up elsewhere', () => {
   for (const [c, r] of measured) {
     const f = r.palm.map(x => x.toFixed(2)), t = r.thumb.map(x => x.toFixed(2));
     if (ata(c)) assert.ok(r.thumb[1] >= .9 && Math.abs(r.palm[1]) <= .3, `${label(c)}: should stand upright, thumb side on top; palm ${f}, thumb side ${t}`);
-    else if (c.a.type === 'assisted-high-side-block') assert.ok(r.palm[1] <= -.9, `${label(c)}: should face palm down; palm ${f}`);
-    else assert.ok(r.palm[1] >= .6, `${label(c)}: should face palm up; palm ${f}`);
+    else if (c.a.type === 'assisted-high-side-block') assert.ok(r.palm[1] <= -.97, `${label(c)}: should face palm down; palm ${f}`);
+    // Turned toward palm up: the palm at least 37° above level. (Fully palm up needs about 150° of roll on this arm,
+    // which the drawn wrist can't show without pinching: see the next test.)
+    else assert.ok(r.palm[1] >= .6, `${label(c)}: should be turned toward palm up; palm ${f}`);
   }
 });
 
@@ -144,7 +148,8 @@ test('the supporting wrist is not turned so far that the drawn wrist pinches', (
 test('the supporting fist sits where its sources put it', () => {
   for (const [c, r] of measured) {
     const at = label(c), {fist: F, wrist: W, elbow: E} = r;
-    assert.ok(Math.abs(r.tilt) <= 12, `${at}: the supporting forearm lies about level (${r.tilt.toFixed(0)}°)`);
+    if (ata(c)) assert.ok(r.tilt >= 8 && r.tilt <= 25, `${at}: the elbow down at the side, the forearm angled up and across (${r.tilt.toFixed(0)}°)`);
+    else assert.ok(Math.abs(r.tilt) <= 12, `${at}: the supporting forearm lies about level (${r.tilt.toFixed(0)}°)`);
     assert.ok(r.inFront >= .06 && r.inFront <= .16, `${at}: the fist is a fist's width in front of the body (${cm(r.inFront)})`);
     if (ata(c)) {   // ATA double block
       assert.ok(Math.abs(F[0]) <= .03 && F[1] >= .28 && F[1] <= .35 && r.gap >= .05, `${at}: at the center of the chest, clear of the arm (fist ${F.map(cm)}, gap ${cm(r.gap)})`);
@@ -158,8 +163,8 @@ test('the supporting fist sits where its sources put it', () => {
       assert.ok(Math.abs(F[0]) <= .05 && F[1] >= .22 && F[1] <= .30, `${at}: at the solar plexus (fist ${F.map(cm)})`);
     } else if (c.a.type === 'assisted-high-side-block') {
       assert.ok(F[0] >= .05 && F[0] <= .13 && F[1] >= .22 && F[1] <= .30 && r.along[0] >= .8, `${at}: in front of the body halfway to the raised arm's shoulder, toward the raised arm (fist ${F.map(cm)}, pointing ${r.along.map(x => x.toFixed(2))})`);
-    } else {   // assisted backfist
-      assert.ok(E[1] - F[1] >= .03 && Math.hypot(...F.map((x, k) => x - E[k])) <= .13, `${at}: under the striking elbow (fist ${F.map(cm)}, elbow ${E.map(cm)})`);
+    } else {   // assisted backfist: in front of the solar plexus, below the striking arm
+      assert.ok(Math.abs(F[0]) <= .06 && F[1] >= .24 && F[1] <= .31 && F[1] < E[1], `${at}: in front of the solar plexus, below the striking elbow (fist ${F.map(cm)}, elbow ${E.map(cm)})`);
     }
   }
 });

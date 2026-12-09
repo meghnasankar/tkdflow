@@ -1,8 +1,9 @@
 /* The palm-supported block (Sipjin) is supported by the other hand's open palm ("support it with your palm"). The palm sits
    at the inside of the blocking arm's elbow, 8 to 14 cm from the joint at the posed skeleton the lesson pages draw. This
    pins where it is today, not where it belongs: on the drawn meshes a third of the palm lies in the blocking sleeve, and
-   Sipjin's sources put the palm against the blocking wrist (a separate change). (Until 9 December every assisted block was
-   supported by an open palm here; the assisted blocks are now supported by a fist: tests/assisted-support.test.mjs.) */
+   the DTaF book puts the palm against the outer side of the blocking wrist (EMA's curriculum: at the elbow; a separate
+   change). Until 9 December every assisted block was supported by an open palm here; the assisted blocks are now
+   supported by a fist: tests/assisted-support.test.mjs. */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';

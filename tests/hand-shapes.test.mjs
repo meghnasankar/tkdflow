@@ -35,8 +35,10 @@ test('a held technique shows the hand its name says (open or fist)', () => {
 /* The supporting hand of an assisted block (Kukkiwon geodeureo makgi, ITF double forearm block, ATA double block) and of
    Sipjin's assisted backfist (the Danish federation's book calls it "the assisting fist") is a fist; only the
    palm-supported block (sonbadak geodeureo makgi) supports with the open palm. All of them used to support with an open
-   palm. Where each fist sits and which way it faces: tests/assisted-support.test.mjs. (Taegeuk Chil Jang's assisted moves,
-   marked "assisted" in its lesson data, are drawn without a supporting hand so far.) */
+   palm. Where each fist sits and which way it faces: tests/assisted-support.test.mjs. Other moves marked "assisted" in the
+   lesson data keep their open hand on purpose: Taegeuk Sa Jang's spear-hands press the other palm under the elbow, and
+   Taegeuk O Jang's elbow strikes drive into it. Taegeuk Chil Jang's assisted moves are drawn without a supporting hand so
+   far. */
 const SUPPORT = {'assisted-block': 'fist', 'assisted-inside-block': 'fist', 'assisted-high-side-block': 'fist', 'assisted-backfist': 'fist', 'palm-assisted-outside-block': 'palm'};
 
 test('an assisted block or backfist is supported by a fist, the palm-supported block by the open palm', () => {

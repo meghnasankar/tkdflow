@@ -225,36 +225,40 @@ function sideTarget(actions,chestYaw){
  const a=actions.find(x=>x.heading!==undefined&&!x.type.includes('kick')&&x.type!=='knee-strike'&&Math.abs(yawDelta(chestYaw,x.heading))>=60);
  return a?.heading;
 }
-/* An assisted technique's supporting fist, after its sources (docs/IMPROVEMENTS-2026-11-18.md, 9 December, names each
-   source and how much it says). The supporting elbow goes out to the side so the forearm lies level across the body, a
-   fist's width in front of it:
-   - Kukkiwon's assisted blocks (geodeureo makgi, Taegeuk Pal Jang; Sun Bae's handbook): the arm parallel with the
-     shoulders, the wrist at the blocking elbow's height a fist's width from the solar plexus, the fist reaching toward the
-     inside of the blocking elbow without touching it; in the low block the wrist is on the center line.
-   - The ITF double forearm block (the high assisted blocks of Joong-Gun and Yul-Gok; the Encyclopedia of Taekwon-Do): the
-     little finger's knuckle at the blocking elbow, at its height.
-   - The ATA double block (Songahm 2, marked otherHand 'chest-center' in the lesson data; ATA's own video): upright, thumb on
-     top, at the center of the chest between the solar plexus and the sternum, clear of the blocking arm.
-   - Jitae's assisted inside block: at the solar plexus, below the blocking forearm. (The lesson's DTaF photo has the hand
-     at the blocking elbow, which there ends in front of the stomach; this avatar's inside block ends its elbow farther
-     out, so the fist keeps the photo's place in front of the body.)
-   - Pyongwon's assisted high side block: in front of the body halfway to the raised arm's shoulder, toward the raised arm.
-   - Sipjin's assisted backfist (DTaF: "the assisting fist"): under the striking elbow.
-   Facing: palm down in Pyongwon (a school page and a fan wiki), upright in the ATA block, palm up in the others (a school
-   note for the ITF block, school pages and a fan wiki for the rest; no federation text gives it). A palm-up fist is turned
-   110°, about as far as a forearm turns: the avatar has no forearm twist, so a hand turned further pinches its wrist.
-   `at` is the wrist's target in the chest frame, x toward the blocking (or striking) side (clearRestingHands may still
-   push it a few centimeters forward, out of the torso); `roll` turns the fist (degrees, mirrored for the other side); `aim`
-   is the supporting elbow's direction (as AIM, mirrored). The places were set on the drawn avatar so the fist is not buried
-   in the blocking sleeve (tests/assisted-support.test.mjs). The palm-supported block (sonbadak geodeureo makgi) keeps its
-   open palm. */
+/* An assisted technique's supporting fist, after its sources (docs/IMPROVEMENTS-2026-11-18.md, 9 December, names them and
+   says how much each supports):
+   - Kukkiwon's assisted blocks (geodeureo makgi, Taegeuk Pal Jang): the elbow out to the side, the forearm level across
+     the body (Sun Bae's handbook: the arm parallel with the shoulders, the wrist a fist's width from the solar plexus at the
+     blocking elbow's height), the fist short of the blocking elbow (Taekwondo Preschool: they do not touch); in the low
+     block the wrist on the center line.
+   - The ITF double forearm block (the high assisted blocks of Joong-Gun and Yul-Gok): the forearm level across the chest,
+     the little finger's knuckle at the blocking elbow, at its height (the Encyclopedia of Taekwon-Do; Southbury's notes).
+   - The ATA double block (Songahm 2, marked otherHand 'chest-center' in the lesson data): the elbow down at the side, the
+     forearm angled up and across, the fist upright at the center of the chest, clear of the blocking arm (ATA's own form
+     video and its MAK manual drawing).
+   - Jitae's assisted inside block: on the center line at the solar plexus (NBTKDA's height; the lesson's DTaF photo shows
+     the hand lower, in front of the stomach, at a blocking elbow that there ends near the center line).
+   - Pyongwon's assisted high side block: the forearm level across the body, the fist halfway to the raised arm's shoulder
+     (the lesson's DTaF photos).
+   - Sipjin's assisted backfist (DTaF: "the assisting fist"): in front of the solar plexus (EMA's curriculum, a fan wiki).
+     DTaF's photo has it under the striking elbow, which there ends in front of the chest; this avatar's backfist ends its
+     elbow out to the side, so the fist keeps to the center.
+   Facing (roll): palm down in Pyongwon; upright, thumb side on top, in the ATA block; turned toward palm up in the others,
+   which school notes and a fan wiki describe as palm up (no federation text gives the facing). Those fists turn 110°, about
+   halfway from upright to palm up: the avatar turns only the hand bone, with no forearm twist, and a hand turned further
+   pinches the drawn wrist. `at` is the wrist's target in the chest frame, x toward the blocking (or striking) side;
+   clearRestingHands then pushes the fist out past the widened torso, which moves these targets forward by 8 cm
+   (Pyongwon), 7 (the low block), 5 (the middle block), 4 (Jitae, the ATA block), 3 (the backfist) and 1.5 (the ITF
+   block), so a smaller z than that changes nothing. `roll` is in degrees, mirrored for the other side; `aim` is the
+   supporting elbow's direction (as AIM, mirrored). The places were set on the drawn avatar so the fist is not buried in the blocking sleeve
+   (tests/assisted-support.test.mjs). The palm-supported block (sonbadak geodeureo makgi) keeps its open palm. */
 const SIDE_ELBOW=[.9,-.4,.1];
 const SUPPORT_FIST={
  'assisted-block':{middle:{at:[.03,.22,.19],roll:110,aim:SIDE_ELBOW},low:{at:[0,.23,.17],roll:110,aim:SIDE_ELBOW},high:{at:[.065,.30,.25],roll:110,aim:SIDE_ELBOW}},
  'assisted-inside-block':{middle:{at:[-.08,.24,.19],roll:110,aim:SIDE_ELBOW}},
- 'assisted-high-side-block':{middle:{at:[0,.27,.16],roll:-40,aim:[.75,-.45,.45]}},
- 'assisted-backfist':{middle:{at:[.09,.23,.27],roll:110}},
- 'chest-center':{at:[-.09,.30,.24],roll:75,aim:[.95,-.15,.2]}
+ 'assisted-high-side-block':{middle:{at:[0,.27,.16],roll:-20,aim:[.75,-.45,.45]}},
+ 'assisted-backfist':{middle:{at:[-.06,.24,.22],roll:110}},
+ 'chest-center':{at:[-.09,.29,.20],roll:60,aim:[.7,-.7,.1]}
 };
 function armTargets(actions,bodyHeading=0){
  const state=neutral(),activeSides=new Set(actions.filter(a=>!a.type.includes('kick')&&!['knee-strike','bending-ready','ready'].includes(a.type)).flatMap(a=>a.side==='both'?sides:[a.side]));
@@ -361,8 +365,8 @@ function armTargets(actions,bodyHeading=0){
   if(type==='palm-block'&&(action.level==='downward'||action.height==='downward'))state.hands[side]=[s*.10,.13,.32];
   if(type==='backfist'&&action.height==='middle')state.hands[side][1]=.30;
   if(action.height==='low')state.hands[side][1]=Math.min(.10,state.hands[side][1]);
-  // The palm-supported block's open palm lies across the inside of the blocking arm's elbow (its sources put it against the
-  // blocking wrist: a separate change).
+  // The palm-supported block's open palm lies across the inside of the blocking arm's elbow (the DTaF book puts it against
+  // the outer side of the blocking wrist, EMA's curriculum at the elbow: a separate change).
   if(type==='palm-assisted-outside-block')state.hands[o]=[s*.145,.23,.20];
   // An assisted technique's supporting fist, where its sources put it and turned as they describe (SUPPORT_FIST).
   const support=action.otherHand==='chest-center'?SUPPORT_FIST['chest-center']:SUPPORT_FIST[type]?.[action.height==='high'||action.height==='low'?action.height:'middle'];
