@@ -1,7 +1,7 @@
 /* Complete visual conversion of the existing twenty-pose lesson.
    Draft study aid: not instructor-reviewed. One clock drives the shared rig. */
 import {POSES} from '../lessons/taegeuk-1-data.js';
-import {BODY,clamp,add,sub,scale,norm,rotY,rotX,solveTwoBone,softArmTarget,minimumJerk} from './motion-math.js';
+import {BODY,clamp,add,sub,scale,dot,norm,rotY,rotX,solveTwoBone,softArmTarget,minimumJerk} from './motion-math.js';
 import {IMPACT,driveStart} from './technique-timing.js';
 import {CHAMBER,handClear,aroundTorso,pathCutsTorso} from './torso.js';
 const mix=(a,b,u)=>a+(b-a)*u,mix3=(a,b,u)=>a.map((v,i)=>mix(v,b[i],u));
@@ -21,19 +21,26 @@ const basePoles={left:[.45,.25,-.15],right:[-.45,.25,-.15]};
    forms): the reaction fist rests on the side of the hip, not inside it. */
 const shoulderOf=s=>[sign(s)*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0];
 const clearHands=t=>{for(const s of ['left','right'])t.hands[s]=handClear(t.hands[s],shoulderOf(s));return t;};
+/* The blocks take the same shapes as in the other form lessons (form-motion.js 'high-block' and 'low-block', with
+   their elbow aims): a high block's forearm lies across above the forehead, the fist a little in front of it and the
+   elbow out to the side and forward; a low block's fist ends over the front thigh, the arm long and the elbow out and
+   a little back. An aim is the point the elbow bends toward, in the chest's frame: the shoulder plus half the shared
+   aim direction. */
+const aimPoint=(sx,d)=>{const l=Math.hypot(...d);return[sx*(BODY.shoulderOffset[0]+.5*d[0]/l),BODY.shoulderOffset[1]+.5*d[1]/l,.5*d[2]/l];};
+const HIGH_AIM=sx=>aimPoint(sx,[.6,.3,.75]),LOW_AIM=sx=>aimPoint(sx,[.7,-.1,-.3]);
 function armTargets(kind,side){
- const hands={left:[...neutral.left],right:[...neutral.right]},poles={left:[...basePoles.left],right:[...basePoles.right]};
- if(kind==='ready')return clearHands({hands,poles});
+ const hands={left:[...neutral.left],right:[...neutral.right]},poles={left:[...basePoles.left],right:[...basePoles.right]},aims={left:null,right:null};
+ if(kind==='ready')return clearHands({hands,poles,aims});
  if(kind==='kick'){
   for(const s of ['left','right']){hands[s]=[sign(s)*.20,.40,.21];poles[s]=[sign(s)*.44,.20,.14];}
-  return clearHands({hands,poles});
+  return clearHands({hands,poles,aims});
  }
  const other=side==='left'?'right':'left',sx=sign(side);hands[other]=[sign(other)*CHAMBER[0],CHAMBER[1],CHAMBER[2]];
- if(kind==='low'){hands[side]=[sx*.11,.04,.38];poles[side]=[sx*.48,.28,.05];}
+ if(kind==='low'){hands[side]=[sx*.18,0,.34];poles[side]=[sx*.48,.28,.05];aims[side]=LOW_AIM(sx);}
  if(kind==='punch'){hands[side]=[sx*.15,.30,.52];poles[side]=[sx*.46,.25,.08];}
  if(kind==='inside'){hands[side]=[-sx*.015,.37,.33];poles[side]=[sx*.35,.16,.19];}
- if(kind==='high'){hands[side]=[sx*.14,.82,.16];poles[side]=[sx*.44,.57,.06];}
- return clearHands({hands,poles});
+ if(kind==='high'){hands[side]=[sx*.04,.80,.27];poles[side]=[sx*.44,.57,.06];aims[side]=HIGH_AIM(sx);}
+ return clearHands({hands,poles,aims});
 }
 function chamber(kind,side){
  if(kind==='ready'||kind==='kick')return armTargets(kind,side);
@@ -105,9 +112,11 @@ const moveHands=(a,b,u)=>Object.fromEntries(['left','right'].map(s=>[s,moveHand(
 const SIDE_POLE=[.62,.18,.22],HIP_POLE=[.33,.12,-.48],smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
 const atHip=(hand,sx)=>smooth((sx*hand[0]-.12)/.10)*smooth((.28-hand[1])/.18)*smooth((.25-hand[2])/.20);
 const elbowPole=(w,sx)=>[sx*mix(SIDE_POLE[0],HIP_POLE[0],w),mix(SIDE_POLE[1],HIP_POLE[1],w),mix(SIDE_POLE[2],HIP_POLE[2],w)];
+/* A held place's elbow: a block's own aim, else out to the side, or behind the body for a fist at the hip. */
+const poleOf=(S,s)=>S.aims?.[s]??elbowPole(atHip(S.hands[s],sign(s)),sign(s));
 const segment=(A,B,v)=>({hands:moveHands(A.hands,B.hands,v),poles:mixHands(A.poles,B.poles,v),
- elbowAtHip:Object.fromEntries(['left','right'].map(s=>[s,mix(atHip(A.hands[s],sign(s)),atHip(B.hands[s],sign(s)),v)]))});
-function solvePose({pelvis,yaw,feet,hands,poles,elbowAtHip={},lean=0,twist=0,headYaw=0},t){
+ elbowPoles:Object.fromEntries(['left','right'].map(s=>[s,mix3(poleOf(A,s),poleOf(B,s),v)]))});
+function solvePose({pelvis,yaw,feet,hands,poles,aims,elbowPoles,lean=0,twist=0,headYaw=0},t){
  const chestYaw=yaw+twist,chestToWorld=p=>add(pelvis,rotY(rotX(p,lean),chestYaw)),legs={},arms={};
  for(const side of ['left','right']){
   const sx=sign(side),foot=feet[side],hip=add(pelvis,rotY([sx*BODY.hipOffset[0],BODY.hipOffset[1],0],yaw));
@@ -120,11 +129,24 @@ function solvePose({pelvis,yaw,feet,hands,poles,elbowAtHip={},lean=0,twist=0,hea
   legs[side]={hip,knee:leg.joint,ankle:leg.end,yaw:foot.yaw,pitch:foot.pitch};
   const shoulder=chestToWorld([sx*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0]);
   const target=softArmTarget(shoulder,chestToWorld(hands[side]),BODY.upperArm,BODY.forearm);
-  const arm=solveTwoBone(shoulder,target,BODY.upperArm,BODY.forearm,chestToWorld(elbowPole(elbowAtHip[side]??atHip(hands[side],sx),sx)));
+  const arm=solveTwoBone(shoulder,target,BODY.upperArm,BODY.forearm,chestToWorld(elbowPoles?.[side]??poleOf({hands,aims},side)));
   arms[side]={shoulder,elbow:arm.joint,wrist:arm.end};
  }
  return{t,pelvis,yaw,chestYaw,lean,headYaw,breath:0,arms,legs};
 }
+/* A kicking leg moves by its joints, not along a straight line of the foot: the thigh and the shin each turn steadily
+   from one held shape to the next, the knee bent forward in the leg's own plane as solvePose bends it. (A straight foot
+   path from the chamber out to the kick folded the leg tighter half way, lifting the knee 18 cm above its chamber into
+   the guarding fist.) Positions are in the body's frame: pelvis origin, x = left, z = forward. */
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const turn=(a,b,v)=>{const w=Math.acos(clamp(dot(a,b),-1,1));if(w<1e-6)return norm(mix3(a,b,v));const s=Math.sin(w);return add(scale(a,Math.sin((1-v)*w)/s),scale(b,Math.sin(v*w)/s));};
+function legShape(sx,foot){
+ const hip=[sx*BODY.hipOffset[0],BODY.hipOffset[1],0],v=sub(foot,hip),d=Math.min(Math.hypot(...v),BODY.thigh+BODY.shin-1e-6),dir=norm(v);
+ const a=(BODY.thigh**2-BODY.shin**2+d*d)/(2*d),r=Math.sqrt(Math.max(0,BODY.thigh**2-a*a)),knee=add(hip,add(scale(dir,a),scale(norm(cross(dir,[1,0,0])),r)));
+ return{hip,thigh:norm(sub(knee,hip)),shin:norm(sub(foot,knee))};
+}
+const legBetween=(sx,from,to,v)=>{const A=legShape(sx,from),B=legShape(sx,to);return add(A.hip,add(scale(turn(A.thigh,B.thigh,v),BODY.thigh),scale(turn(A.shin,B.shin,v),BODY.shin)));};
+const KICK_CHAMBER=sx=>[sx*.095,-.30,.40],KICK_FOOT=sx=>[sx*.095,.13,.83],KICK_FOLD=sx=>[sx*.095,-.38,.27];
 export function poseAtTime(rawT,{durationScale=1}={}){
  const t=clamp(rawT,0,DURATION),i=indexAtTime(t),plan=plans[i];
  if(i===0)return solvePose(initial,t);
@@ -137,13 +159,15 @@ export function poseAtTime(rawT,{durationScale=1}={}){
   let pos;
   if(i===19){const f=phase(u,side==='right'?0:.45,side==='right'?.55:1);pos=mix3(a.pos,b.pos,f);pos[1]+=.065*arc(f);}
   else if(plan.kind==='kick'&&side===plan.side){
-   const knee=add(pelvis,rotY([sign(side)*.095,-.22,.14],yaw)),end=add(pelvis,rotY([sign(side)*.095,.13,.83],yaw));
-   const drive=driveStart(plan.duration,durationScale,true);pos=u<drive?mix3(a.pos,knee,phase(u,0,drive)):mix3(knee,end,phase(u,drive,IMPACT));
+   const sx=sign(side),body=p=>add(pelvis,rotY(p,yaw)),drive=driveStart(plan.duration,durationScale,true);
+   pos=u<drive?mix3(a.pos,body(KICK_CHAMBER(sx)),phase(u,0,drive)):body(legBetween(sx,KICK_CHAMBER(sx),KICK_FOOT(sx),phase(u,drive,IMPACT)));
   }else if(side===plan.support){
    const ball=add(a.pos,rotY([0,0,BODY.ballOffset],a.yaw));pos=sub(ball,rotY([0,0,BODY.ballOffset],fyaw));
   }else if(plan.landing){
-   const chamber=add(pelvis,rotY([sign(side)*.095,-.22,.14],yaw));
-   pos=u<.35?mix3(a.pos,chamber,phase(u,0,.35)):mix3(chamber,b.pos,phase(u,.35,IMPACT));
+   // After the kick the leg folds back with the thigh about level and the shin hanging under the knee, then steps
+   // down: the knee does not rise above the kick, so the thigh stays clear of the fist pulling back to the hip.
+   const sx=sign(side),body=p=>add(pelvis,rotY(p,yaw)),from=rotY(sub(a.pos,plan.before.pelvis),-plan.before.yaw);
+   pos=u<.35?body(legBetween(sx,from,KICK_FOLD(sx),phase(u,0,.35))):mix3(body(KICK_FOLD(sx)),b.pos,phase(u,.35,IMPACT));
   }else{
    pos=mix3(a.pos,b.pos,step);pos[1]+=.068*arc(step);
    const detour=rotY([sign(side)*.04*arc(step),0,0],yaw);pos=add(pos,detour);

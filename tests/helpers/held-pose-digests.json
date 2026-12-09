@@ -1,6 +1,6 @@
 {
- "note": "sha256 of every lesson's held poses (each chapter's endpoint: all joints, angles, open, roll and hand shape), plus its chapters and duration. Recorded from the published Batch 38 motion and updated in December 2026 for the technique-shape and hands-clear-of-body fixes, which deliberately move held hands and elbows, and for the kick guard fix, which moves the free hands held at a kick (no other held pose changes); chapters and durations are unchanged. Fixes to frames in transit only must not change these.",
- "taegeuk-1": "89e9de6056ba69df846c435f9d231502d0cba1754821ecea707488d0097d0c3d",
+ "note": "sha256 of every lesson's held poses (each chapter's endpoint: all joints, angles, open, roll and hand shape), plus its chapters and duration. Recorded from the published Batch 38 motion and updated in December 2026 for the technique-shape and hands-clear-of-body fixes, which deliberately move held hands and elbows, for the kick guard fix, which moves the free hands held at a kick, and for Taegeuk Il Jang's block shapes, which move its high- and low-block arms to the other lessons' shapes (no other held pose changes); chapters and durations are unchanged. Fixes to frames in transit only must not change these.",
+ "taegeuk-1": "dd0a058c3d535e8afc54217f110fc56b13712aac40276c309a4693946f7cf069",
  "taegeuk-2": "127a6d274d396e99b2aed6f4d2f4780920653f284776d7f53ecd7acfecba88fa",
  "taegeuk-3": "f4d9a602f0638b8977db16a880a3feb7253f386985fccb3888c3413ef751c55c",
  "taegeuk-4": "2fe4d88203ebface79eaec00397d92e16db48d2c4cacfcfbbe3057cac7288d69",
