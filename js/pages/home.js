@@ -3,9 +3,13 @@ import { ACCOUNTS } from '../config.js';
 import { accountsConfigured } from '../lib/account-service.js';
 import { loadJSON } from '../lib/data.js';
 import { destinationFor } from '../lib/catalog.js';
-import { eventsTeaser } from '../lib/events.js';
+import { filterEvents } from '../lib/events.js';
 import { validateForms, validateEvents } from '../lib/validators.js';
-import { h, replaceChildren, safeGradient } from '../lib/dom.js';
+import {getLearningService,learningMessage} from '../lib/learning-service.js';
+import {learningCard} from '../lib/learning-ui.js';
+import {icon} from '../lib/icons.js';
+import {createCtaRenderer} from '../lib/home-cta.js';
+import { h, replaceChildren } from '../lib/dom.js';
 
 const FEATURED = ['taegeuk-1', 'taegeuk-4', 'koryo', 'keumgang', 'chon-ji', 'do-san', 'songahm-1', 'taebaek'];
 const $ = (id) => document.getElementById(id);
@@ -19,9 +23,11 @@ async function forms() {
     set('styles', new Set(data.map((f) => f.category)).size);
     set('lessons', data.filter((f) => f.lessonUrl).length);
     const picks = FEATURED.map((id) => data.find((f) => f.id === id)).filter(Boolean);
+    const learning=getLearningService();
+    learning.subscribe(state=>{const records=new Map(state.records.map(r=>[r.form_id,r]));const recent=data.filter(f=>records.get(f.id)?.last_pose!=null&&!records.get(f.id).practised).sort((a,b)=>(records.get(b.id).studied_at||'').localeCompare(records.get(a.id).studied_at||'')).slice(0,3);$('home-learning').hidden=!recent.length;$('home-learning-status').textContent=learningMessage(state);$('home-learning-cards').replaceChildren(...recent.map(f=>learningCard(f,records.get(f.id),state,learning)));});
     replaceChildren(list, ...picks.map((f) => h('li', {},
       h('a', { class: 'form-mini-card', href: destinationFor(f) },
-        h('div', { class: 'form-mini-visual', style: { background: safeGradient(f.bgGradient, '') || null }, 'aria-hidden': 'true' }, f.emoji || ''),
+        h('div', { class: 'form-mini-visual', 'aria-hidden': 'true' }, f.thumbnail ? h('img',{src:f.thumbnail.src,width:f.thumbnail.width,height:f.thumbnail.height,alt:'',loading:'lazy',decoding:'async'}) : icon('forms')),
         h('div', { class: 'form-mini-body' },
           h('h3', {}, f.name),
           h('p', { class: 'sub' }, h('span', { lang: 'ko' }, f.koreanName), ` · ${f.organization} · ${f.difficultyLabel}`),
@@ -35,20 +41,24 @@ async function forms() {
 async function events() {
   try {
     const doc = await loadJSON('/data/competitions.json', { validate: validateEvents });
-    const t = eventsTeaser(doc.events);
-    $('events-state').textContent = t.label;
-    $('events-state').className = `feature-state ${t.state === 'available' ? 'available' : 'progress'}`;
-    $('events-teaser').textContent = t.text;
+    const upcoming = filterEvents(doc.events, { status: 'upcoming' }).filter((e) => e.source);
+    if (upcoming.length) {
+      $('events-state').textContent = 'Available';
+      $('events-state').className = 'feature-state available';
+      $('events-teaser').textContent = `${upcoming.length} upcoming or announced event${upcoming.length === 1 ? '' : 's'} listed, each with the organizer’s official page.`;
+    }
   } catch { /* the static teaser text stays accurate */ }
 }
 
+/* Closing banner follows the shared learning service, which already tracks
+   sign-in, sign-out, token expiry, other tabs and the age screen through the
+   one account client. Loading shows the neutral library banner immediately. */
 function cta() {
-  if (!accountsConfigured() || !ACCOUNTS.signupEnabled) return;
-  $('cta-title').textContent = 'Create a free account';
-  $('cta-text').textContent = 'Create and edit your member profile. Free, with no ads.';
-  replaceChildren($('cta-actions'),
-    h('a', { href: '/auth.html?mode=register', class: 'btn btn-primary btn-lg' }, 'Create a free account'),
-    h('a', { href: '/about.html', class: 'btn btn-lg btn-ghost-dark' }, 'About TKDflow'));
+  getLearningService().subscribe(createCtaRenderer((next) => {
+    $('cta-title').textContent = next.title;
+    $('cta-text').textContent = next.text;
+    replaceChildren($('cta-actions'), ...next.actions.map((a) => h('a', { href: a.href, class: `btn btn-lg ${a.primary ? 'btn-primary' : 'btn-ghost-dark'}` }, a.label)));
+  }, () => ({ configured: accountsConfigured(), signupEnabled: ACCOUNTS.signupEnabled })));
 }
 
 forms();

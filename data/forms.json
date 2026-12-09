@@ -3,10 +3,14 @@
     "id": "taegeuk-1",
     "name": "Taegeuk Il Jang",
     "koreanName": "태극 1장",
+    "aliases": [
+      "Taeguk 1",
+      "Taeguk Il Jang"
+    ],
     "meaning": "Heaven & Light",
     "organization": "WT",
     "category": "wt",
-    "series": "Taegeuk Series (Colour Belt)",
+    "series": "Taegeuk Series (Color Belt)",
     "seriesIcon": "☯️",
     "seriesHeader": "World Taekwondo (WT) / Kukkiwon Poomsae",
     "seriesDesc": "Kukkiwon poomsae, the forms used in World Taekwondo (WT) competition",
@@ -20,7 +24,7 @@
     "bgGradient": "linear-gradient(135deg,#0D1B2A,#1a3a5c)",
     "tags": [
       "WT",
-      "Colour Belt"
+      "Color Belt"
     ],
     "tagStyles": [
       "badge-navy",
@@ -31,16 +35,28 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "thumbnail": {
+      "src": "/assets/forms/taegeuk-1.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Taegeuk Il Jang: the lesson character performing left low block."
     }
   },
   {
     "id": "taegeuk-2",
     "name": "Taegeuk Yi Jang",
     "koreanName": "태극 2장",
+    "aliases": [
+      "Taegeuk I Jang",
+      "Taegeuk Ee Jang",
+      "Taeguk 2",
+      "Taeguk Yi Jang"
+    ],
     "meaning": "Lake & Joy",
     "organization": "WT",
     "category": "wt",
-    "series": "Taegeuk Series (Colour Belt)",
+    "series": "Taegeuk Series (Color Belt)",
     "seriesIcon": "☯️",
     "seriesHeader": "World Taekwondo (WT) / Kukkiwon Poomsae",
     "seriesDesc": "Kukkiwon poomsae, the forms used in World Taekwondo (WT) competition",
@@ -54,7 +70,7 @@
     "bgGradient": "linear-gradient(135deg,#0d1a0d,#1a3a1a)",
     "tags": [
       "WT",
-      "Colour Belt"
+      "Color Belt"
     ],
     "tagStyles": [
       "badge-navy",
@@ -64,16 +80,27 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "taegeuk-2.html",
+    "thumbnail": {
+      "src": "/assets/forms/taegeuk-2.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Taegeuk Yi Jang: the lesson character performing left high block."
     }
   },
   {
     "id": "taegeuk-3",
     "name": "Taegeuk Sam Jang",
     "koreanName": "태극 3장",
+    "aliases": [
+      "Taeguk 3",
+      "Taeguk Sam Jang"
+    ],
     "meaning": "Fire & Sun",
     "organization": "WT",
     "category": "wt",
-    "series": "Taegeuk Series (Colour Belt)",
+    "series": "Taegeuk Series (Color Belt)",
     "seriesIcon": "☯️",
     "seriesHeader": "World Taekwondo (WT) / Kukkiwon Poomsae",
     "seriesDesc": "Kukkiwon poomsae, the forms used in World Taekwondo (WT) competition",
@@ -87,7 +114,7 @@
     "bgGradient": "linear-gradient(135deg,#1a0d2d,#2e1a4a)",
     "tags": [
       "WT",
-      "Colour Belt"
+      "Color Belt"
     ],
     "tagStyles": [
       "badge-navy",
@@ -97,16 +124,27 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "taegeuk-3.html",
+    "thumbnail": {
+      "src": "/assets/forms/taegeuk-3.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Taegeuk Sam Jang: the lesson character performing right knifehand strike."
     }
   },
   {
     "id": "taegeuk-4",
     "name": "Taegeuk Sa Jang",
     "koreanName": "태극 4장",
+    "aliases": [
+      "Taeguk 4",
+      "Taeguk Sa Jang"
+    ],
     "meaning": "Thunder & Dignity",
     "organization": "WT",
     "category": "wt",
-    "series": "Taegeuk Series (Colour Belt)",
+    "series": "Taegeuk Series (Color Belt)",
     "seriesIcon": "☯️",
     "seriesHeader": "World Taekwondo (WT) / Kukkiwon Poomsae",
     "seriesDesc": "Kukkiwon poomsae, the forms used in World Taekwondo (WT) competition",
@@ -120,7 +158,7 @@
     "bgGradient": "linear-gradient(135deg,#1a1a0d,#3a3a1a)",
     "tags": [
       "WT",
-      "Colour Belt"
+      "Color Belt"
     ],
     "tagStyles": [
       "badge-navy",
@@ -130,16 +168,27 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "taegeuk-4.html",
+    "thumbnail": {
+      "src": "/assets/forms/taegeuk-4.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Taegeuk Sa Jang: the lesson character performing left side kick."
     }
   },
   {
     "id": "taegeuk-5",
     "name": "Taegeuk Oh Jang",
     "koreanName": "태극 5장",
+    "aliases": [
+      "Taeguk 5",
+      "Taeguk Oh Jang"
+    ],
     "meaning": "Wind & Gentleness",
     "organization": "WT",
     "category": "wt",
-    "series": "Taegeuk Series (Colour Belt)",
+    "series": "Taegeuk Series (Color Belt)",
     "seriesIcon": "☯️",
     "seriesHeader": "World Taekwondo (WT) / Kukkiwon Poomsae",
     "seriesDesc": "Kukkiwon poomsae, the forms used in World Taekwondo (WT) competition",
@@ -153,7 +202,7 @@
     "bgGradient": "linear-gradient(135deg,#0d1a2d,#1a2e4a)",
     "tags": [
       "WT",
-      "Colour Belt"
+      "Color Belt"
     ],
     "tagStyles": [
       "badge-navy",
@@ -163,30 +212,41 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "taegeuk-5.html",
+    "thumbnail": {
+      "src": "/assets/forms/taegeuk-5.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Taegeuk Oh Jang: the lesson character performing right elbow strike."
     }
   },
   {
     "id": "taegeuk-6",
     "name": "Taegeuk Yuk Jang",
     "koreanName": "태극 6장",
+    "aliases": [
+      "Taeguk 6",
+      "Taeguk Yuk Jang"
+    ],
     "meaning": "Water & Softness",
     "organization": "WT",
     "category": "wt",
-    "series": "Taegeuk Series (Colour Belt)",
+    "series": "Taegeuk Series (Color Belt)",
     "seriesIcon": "☯️",
     "seriesHeader": "World Taekwondo (WT) / Kukkiwon Poomsae",
     "seriesDesc": "Kukkiwon poomsae, the forms used in World Taekwondo (WT) competition",
     "seriesBg": "",
     "belt": "blue",
     "beltLabel": "Blue Belt",
-    "moves": 23,
+    "moves": 19,
     "difficulty": 3,
     "difficultyLabel": "Intermediate",
     "emoji": "💧",
     "bgGradient": "linear-gradient(135deg,#1a0d0d,#3d1a1a)",
     "tags": [
       "WT",
-      "Colour Belt"
+      "Color Belt"
     ],
     "tagStyles": [
       "badge-navy",
@@ -196,16 +256,27 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "taegeuk-6.html",
+    "thumbnail": {
+      "src": "/assets/forms/taegeuk-6.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Taegeuk Yuk Jang: the lesson character performing left roundhouse kick."
     }
   },
   {
     "id": "taegeuk-7",
     "name": "Taegeuk Chil Jang",
     "koreanName": "태극 7장",
+    "aliases": [
+      "Taeguk 7",
+      "Taeguk Chil Jang"
+    ],
     "meaning": "Mountain & Stillness",
     "organization": "WT",
     "category": "wt",
-    "series": "Taegeuk Series (Colour Belt)",
+    "series": "Taegeuk Series (Color Belt)",
     "seriesIcon": "☯️",
     "seriesHeader": "World Taekwondo (WT) / Kukkiwon Poomsae",
     "seriesDesc": "Kukkiwon poomsae, the forms used in World Taekwondo (WT) competition",
@@ -219,7 +290,7 @@
     "bgGradient": "linear-gradient(135deg,#0d1a1a,#1a3a3a)",
     "tags": [
       "WT",
-      "Colour Belt"
+      "Color Belt"
     ],
     "tagStyles": [
       "badge-navy",
@@ -229,16 +300,27 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "taegeuk-7.html",
+    "thumbnail": {
+      "src": "/assets/forms/taegeuk-7.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Taegeuk Chil Jang: the lesson character performing left scissor block."
     }
   },
   {
     "id": "taegeuk-8",
     "name": "Taegeuk Pal Jang",
     "koreanName": "태극 8장",
+    "aliases": [
+      "Taeguk 8",
+      "Taeguk Pal Jang"
+    ],
     "meaning": "Earth & Infinity",
     "organization": "WT",
     "category": "wt",
-    "series": "Taegeuk Series (Colour Belt)",
+    "series": "Taegeuk Series (Color Belt)",
     "seriesIcon": "☯️",
     "seriesHeader": "World Taekwondo (WT) / Kukkiwon Poomsae",
     "seriesDesc": "Kukkiwon poomsae, the forms used in World Taekwondo (WT) competition",
@@ -258,16 +340,27 @@
       "badge-navy",
       "badge-red"
     ],
-    "description": "Earth and infinity — the final colour belt form, gateway to the black belt curriculum.",
+    "description": "Earth and infinity — the final color belt form, gateway to the black belt curriculum.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "taegeuk-8.html",
+    "thumbnail": {
+      "src": "/assets/forms/taegeuk-8.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Taegeuk Pal Jang: the lesson character performing right mountain block."
     }
   },
   {
     "id": "koryo",
     "name": "Koryo",
     "koreanName": "고려",
+    "aliases": [
+      "Koryeo",
+      "Goryeo"
+    ],
     "meaning": "The Goryeo Kingdom",
     "organization": "WT",
     "category": "wt",
@@ -295,12 +388,22 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "koryo.html",
+    "thumbnail": {
+      "src": "/assets/forms/koryo.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Koryo: the lesson character performing right side kick."
     }
   },
   {
     "id": "keumgang",
     "name": "Keumgang",
     "koreanName": "금강",
+    "aliases": [
+      "Geumgang"
+    ],
     "meaning": "Diamond Mountain",
     "organization": "WT",
     "category": "wt",
@@ -328,6 +431,13 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "keumgang.html",
+    "thumbnail": {
+      "src": "/assets/forms/keumgang.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Keumgang: the lesson character performing left diamond block."
     }
   },
   {
@@ -361,12 +471,22 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "taebaek.html",
+    "thumbnail": {
+      "src": "/assets/forms/taebaek.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Taebaek: the lesson character performing left knifehand high block + right knifehand strike."
     }
   },
   {
     "id": "pyongwon",
     "name": "Pyongwon",
     "koreanName": "평원",
+    "aliases": [
+      "Pyeongwon"
+    ],
     "meaning": "A Vast Plain",
     "organization": "WT",
     "category": "wt",
@@ -377,7 +497,7 @@
     "seriesBg": "",
     "belt": "black",
     "beltLabel": "4th Dan+",
-    "moves": 25,
+    "moves": 21,
     "difficulty": 5,
     "difficultyLabel": "Expert",
     "emoji": "🌾",
@@ -394,13 +514,23 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "pyongwon.html",
+    "thumbnail": {
+      "src": "/assets/forms/pyongwon.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Pyongwon: the lesson character performing left turning side kick."
     }
   },
   {
     "id": "sipjin",
     "name": "Sipjin",
     "koreanName": "십진",
-    "meaning": "Ten Perfections",
+    "aliases": [
+      "Shipjin"
+    ],
+    "meaning": "Ten Symbols of Longevity",
     "organization": "WT",
     "category": "wt",
     "series": "Black Belt Poomsae (Kukkiwon)",
@@ -410,7 +540,7 @@
     "seriesBg": "",
     "belt": "black",
     "beltLabel": "5th Dan+",
-    "moves": 31,
+    "moves": 28,
     "difficulty": 5,
     "difficultyLabel": "Expert",
     "emoji": "🌀",
@@ -427,6 +557,13 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "sipjin.html",
+    "thumbnail": {
+      "src": "/assets/forms/sipjin.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Sipjin: the lesson character performing rock pushing."
     }
   },
   {
@@ -445,7 +582,7 @@
     "beltLabel": "6th Dan+",
     "moves": 28,
     "difficulty": 5,
-    "difficultyLabel": "Master",
+    "difficultyLabel": "Expert",
     "emoji": "🌏",
     "bgGradient": "linear-gradient(135deg,#2d1218,#1a0d0d)",
     "tags": [
@@ -460,18 +597,28 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "jitae.html",
+    "thumbnail": {
+      "src": "/assets/forms/jitae.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Jitae: the lesson character performing diamond front punch."
     }
   },
   {
     "id": "chon-ji",
     "name": "Chon-Ji",
     "koreanName": "천지",
+    "aliases": [
+      "Cheon-Ji"
+    ],
     "meaning": "Heaven & Earth",
     "organization": "ITF",
     "category": "itf",
     "series": "ITF Chang Hon Patterns",
     "seriesIcon": "⚡",
-    "seriesHeader": "ITF — International Taekwondo Federation Patterns",
+    "seriesHeader": "ITF — International Taekwon-Do Federation Patterns",
     "seriesDesc": "Traditional Chang Hon-style patterns from the ITF system",
     "seriesBg": "linear-gradient(135deg,#1a2a0d,#2a4a1a)",
     "belt": "white",
@@ -493,18 +640,25 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "chon-ji.html",
+    "thumbnail": {
+      "src": "/assets/forms/chon-ji.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Chon-Ji: the lesson character performing left low block."
     }
   },
   {
     "id": "dan-gun",
     "name": "Dan-Gun",
     "koreanName": "단군",
-    "meaning": "Founder of Korea",
+    "meaning": "Legendary founder",
     "organization": "ITF",
     "category": "itf",
     "series": "ITF Chang Hon Patterns",
     "seriesIcon": "⚡",
-    "seriesHeader": "ITF — International Taekwondo Federation Patterns",
+    "seriesHeader": "ITF — International Taekwon-Do Federation Patterns",
     "seriesDesc": "Traditional Chang Hon-style patterns from the ITF system",
     "seriesBg": "linear-gradient(135deg,#1a2a0d,#2a4a1a)",
     "belt": "yellow",
@@ -522,10 +676,17 @@
       "badge-green",
       "badge-navy"
     ],
-    "description": "Named after the holy Dan-Gun, the founder of Korea in 2333 BC.",
+    "description": "Named after Dan-Gun (Dangun), the legendary founder of Gojoseon in Korean tradition.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "dan-gun.html",
+    "thumbnail": {
+      "src": "/assets/forms/dan-gun.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Dan-Gun: the lesson character performing left twin forearm block."
     }
   },
   {
@@ -537,7 +698,7 @@
     "category": "itf",
     "series": "ITF Chang Hon Patterns",
     "seriesIcon": "⚡",
-    "seriesHeader": "ITF — International Taekwondo Federation Patterns",
+    "seriesHeader": "ITF — International Taekwon-Do Federation Patterns",
     "seriesDesc": "Traditional Chang Hon-style patterns from the ITF system",
     "seriesBg": "linear-gradient(135deg,#1a2a0d,#2a4a1a)",
     "belt": "yellow",
@@ -559,6 +720,13 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "do-san.html",
+    "thumbnail": {
+      "src": "/assets/forms/do-san.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Do-San: the lesson character performing wedging block."
     }
   },
   {
@@ -570,7 +738,7 @@
     "category": "itf",
     "series": "ITF Chang Hon Patterns",
     "seriesIcon": "⚡",
-    "seriesHeader": "ITF — International Taekwondo Federation Patterns",
+    "seriesHeader": "ITF — International Taekwon-Do Federation Patterns",
     "seriesDesc": "Traditional Chang Hon-style patterns from the ITF system",
     "seriesBg": "linear-gradient(135deg,#1a2a0d,#2a4a1a)",
     "belt": "green",
@@ -588,10 +756,17 @@
       "badge-green",
       "badge-navy"
     ],
-    "description": "Named after the monk Won-Hyo who introduced Buddhism to the Silla Dynasty in 686 AD.",
+    "description": "Named after Wonhyo (617–686), a Buddhist monk and scholar of the Silla kingdom.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "won-hyo.html",
+    "thumbnail": {
+      "src": "/assets/forms/won-hyo.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Won-Hyo: the lesson character performing right bending ready stance."
     }
   },
   {
@@ -603,7 +778,7 @@
     "category": "itf",
     "series": "ITF Chang Hon Patterns",
     "seriesIcon": "⚡",
-    "seriesHeader": "ITF — International Taekwondo Federation Patterns",
+    "seriesHeader": "ITF — International Taekwon-Do Federation Patterns",
     "seriesDesc": "Traditional Chang Hon-style patterns from the ITF system",
     "seriesBg": "linear-gradient(135deg,#1a2a0d,#2a4a1a)",
     "belt": "green",
@@ -625,18 +800,28 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "yul-gok.html",
+    "thumbnail": {
+      "src": "/assets/forms/yul-gok.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Yul-Gok: the lesson character performing right elbow strike."
     }
   },
   {
     "id": "joong-gun",
     "name": "Joong-Gun",
     "koreanName": "중근",
+    "aliases": [
+      "Jung-Geun"
+    ],
     "meaning": "Ahn Joong-Gun",
     "organization": "ITF",
     "category": "itf",
     "series": "ITF Chang Hon Patterns",
     "seriesIcon": "⚡",
-    "seriesHeader": "ITF — International Taekwondo Federation Patterns",
+    "seriesHeader": "ITF — International Taekwon-Do Federation Patterns",
     "seriesDesc": "Traditional Chang Hon-style patterns from the ITF system",
     "seriesBg": "linear-gradient(135deg,#1a2a0d,#2a4a1a)",
     "belt": "blue",
@@ -658,13 +843,20 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "joong-gun.html",
+    "thumbnail": {
+      "src": "/assets/forms/joong-gun.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Joong-Gun: the lesson character performing right u shape block."
     }
   },
   {
     "id": "songahm-1",
     "name": "Songahm 1",
     "koreanName": "송암 1",
-    "meaning": "",
+    "meaning": "Pine Tree & Rock",
     "organization": "ATA",
     "category": "ata",
     "series": "ATA Songahm Series",
@@ -691,13 +883,20 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "songahm-1.html",
+    "thumbnail": {
+      "src": "/assets/forms/songahm-1.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Songahm 1: the lesson character performing right side kick."
     }
   },
   {
     "id": "songahm-2",
     "name": "Songahm 2",
     "koreanName": "송암 2",
-    "meaning": "",
+    "meaning": "Pine Tree & Rock",
     "organization": "ATA",
     "category": "ata",
     "series": "ATA Songahm Series",
@@ -705,8 +904,8 @@
     "seriesHeader": "ATA / Songahm Taekwondo Forms",
     "seriesDesc": "American Taekwondo Association — Songahm-style curriculum",
     "seriesBg": "linear-gradient(135deg,#8a1a1a,#5a0d0d)",
-    "belt": "yellow",
-    "beltLabel": "Yellow Belt",
+    "belt": "orange",
+    "beltLabel": "Orange Belt",
     "moves": 23,
     "difficulty": 2,
     "difficultyLabel": "Beginner+",
@@ -714,7 +913,7 @@
     "bgGradient": "linear-gradient(135deg,#1a1a0d,#2e2e0d)",
     "tags": [
       "ATA",
-      "Yellow Belt"
+      "Orange Belt"
     ],
     "tagStyles": [
       "badge-red",
@@ -724,13 +923,20 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "songahm-2.html",
+    "thumbnail": {
+      "src": "/assets/forms/songahm-2.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Songahm 2: the lesson character performing right roundhouse kick."
     }
   },
   {
     "id": "songahm-3",
     "name": "Songahm 3",
     "koreanName": "송암 3",
-    "meaning": "",
+    "meaning": "Pine Tree & Rock",
     "organization": "ATA",
     "category": "ata",
     "series": "ATA Songahm Series",
@@ -738,8 +944,8 @@
     "seriesHeader": "ATA / Songahm Taekwondo Forms",
     "seriesDesc": "American Taekwondo Association — Songahm-style curriculum",
     "seriesBg": "linear-gradient(135deg,#8a1a1a,#5a0d0d)",
-    "belt": "green",
-    "beltLabel": "Green Belt",
+    "belt": "yellow",
+    "beltLabel": "Yellow Belt",
     "moves": 28,
     "difficulty": 3,
     "difficultyLabel": "Intermediate",
@@ -747,7 +953,7 @@
     "bgGradient": "linear-gradient(135deg,#0d1a0d,#1a3a1a)",
     "tags": [
       "ATA",
-      "Green Belt"
+      "Yellow Belt"
     ],
     "tagStyles": [
       "badge-red",
@@ -757,6 +963,13 @@
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
+    },
+    "lessonUrl": "songahm-3.html",
+    "thumbnail": {
+      "src": "/assets/forms/songahm-3.webp",
+      "width": 960,
+      "height": 540,
+      "alt": "Songahm 3: the lesson character performing right spearhand."
     }
   }
 ]

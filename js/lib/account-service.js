@@ -8,7 +8,7 @@
 import { ACCOUNTS } from '../config.js';
 import { publicKeyProblem } from './key-check.js';
 
-let pending = null;
+
 
 export function accountsConfigured(cfg = ACCOUNTS) {
   return Boolean(cfg.enabled && cfg.supabaseUrl && cfg.supabaseAnonKey);
@@ -24,12 +24,44 @@ export function sessionStorageKey(cfg = ACCOUNTS) {
   }
 }
 
+/** Logout proof, strict: 'present', 'absent', or 'unknown' when the stored
+ *  session can't be read (no key, no storage, or a throwing getter). Unreadable
+ *  storage is never proof of absence. Reads; never writes or removes anything. */
+export function storedSessionState(cfg = ACCOUNTS, storage) {
+  const key = sessionStorageKey(cfg);
+  if (!key) return 'unknown';
+  try {
+    if (storage === undefined) storage = globalThis.localStorage;
+    if (!storage) return 'unknown';
+    return storage.getItem(key) ? 'present' : 'absent';
+  } catch {
+    return 'unknown';
+  }
+}
+
+/** The same honest wording wherever a Log out is checked (header, profile). */
+export const LOGOUT_MESSAGES = Object.freeze({
+  unknown: 'Couldn’t confirm that you’re logged out in this browser. Try again.',
+  unavailable: 'Log out isn’t available right now. Reload this page and try again.',
+  error: 'Couldn’t log out. Try again.',
+});
+
+/** A Log out attempt counts as done only when the stored session is confirmed
+ *  absent; otherwise the visitor stays where they are with a message. */
+export function logoutVerdict(state, kind = 'error') {
+  if (state === 'absent') return { verified: true, message: '' };
+  if (state === 'unknown') return { verified: false, message: LOGOUT_MESSAGES.unknown };
+  return { verified: false, message: kind === 'unavailable' ? LOGOUT_MESSAGES.unavailable : LOGOUT_MESSAGES.error };
+}
+
 /** Cheap check used by the navbar: is there a stored session at all?
  *  (The profile page validates it properly.) */
-export function hasStoredSession(cfg = ACCOUNTS, storage = globalThis.localStorage) {
+export function hasStoredSession(cfg = ACCOUNTS, storage) {
   const key = sessionStorageKey(cfg);
   if (!key) return false;
   try {
+    // The browser may throw from the localStorage getter itself.
+    if (storage === undefined) storage = globalThis.localStorage;
     return Boolean(storage?.getItem(key));
   } catch {
     return false;
@@ -121,10 +153,26 @@ export async function initAccountService(cfg = ACCOUNTS, deps = {}) {
   }
 }
 
-export function getAccountService() {
-  if (!pending) pending = initAccountService();
-  return pending;
+/** One shared start-up attempt per page. `get()` returns it (starting it once).
+ *  `retry()` is an explicit "try again": only an attempt that has finished as
+ *  unavailable is started once more (and shared again). An attempt still in
+ *  progress, a ready client or switched-off accounts are returned unchanged, so a
+ *  healthy client is never created twice and simultaneous retries share one attempt. */
+export function createServiceCache(start) {
+  let pending = null, settled = null;
+  const get = () => {
+    if (!pending) {
+      const attempt = start();
+      pending = attempt;
+      attempt.then((result) => { if (pending === attempt) settled = result; });
+    }
+    return pending;
+  };
+  return { get, retry() { if (settled?.status === 'unavailable') { pending = null; settled = null; } return get(); } };
 }
+const shared = createServiceCache(() => initAccountService());
+export function getAccountService() { return shared.get(); }
+export function retryAccountService() { return shared.retry(); }
 
 /** Turn a Supabase/PostgREST error into a safe, user-facing sentence. */
 export function friendlyError(error, fallback = 'Something went wrong. Please try again.') {
@@ -133,6 +181,8 @@ export function friendlyError(error, fallback = 'Something went wrong. Please tr
   if (error.code === 'timeout' || error.name === 'TimeoutError') {
     return 'The account service took too long to respond. Please try again.';
   }
+  if (/wait a day before suggesting another school/i.test(msg)) return 'Please wait a day before suggesting another school. Your previous school is still saved.';
+  if (/School unavailable/i.test(msg)) return 'That school is no longer available. Choose another school or add its details.';
   if (error.code === '23505') return 'That username is already taken. Try another.';
   if (error.code === '23514') return 'One of the values is not allowed. Check the highlighted fields.';
   if (error.code === '42501' || /permission denied|row-level security/i.test(msg)) {

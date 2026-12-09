@@ -1,0 +1,639 @@
+{
+  "version": 1,
+  "lessonId": "won-hyo",
+  "audioSrc": "/assets/narration/won-hyo.mp3",
+  "duration": 163.664146,
+  "chapters": [
+    {
+      "index": 0,
+      "start": 0,
+      "at": 0,
+      "duration": 0
+    },
+    {
+      "index": 1,
+      "start": 3.467075,
+      "at": 11.189729,
+      "duration": 7.722654
+    },
+    {
+      "index": 2,
+      "start": 11.739729,
+      "at": 14.763593,
+      "duration": 3.023864
+    },
+    {
+      "index": 3,
+      "start": 15.313593,
+      "at": 18.420817,
+      "duration": 3.107224
+    },
+    {
+      "index": 4,
+      "start": 18.970817,
+      "at": 26.57086,
+      "duration": 7.600043
+    },
+    {
+      "index": 5,
+      "start": 27.12086,
+      "at": 30.12086,
+      "duration": 3
+    },
+    {
+      "index": 6,
+      "start": 30.67086,
+      "at": 33.67086,
+      "duration": 3
+    },
+    {
+      "index": 7,
+      "start": 34.22086,
+      "at": 40.499908,
+      "duration": 6.279048
+    },
+    {
+      "index": 8,
+      "start": 41.049908,
+      "at": 44.765435,
+      "duration": 3.715527
+    },
+    {
+      "index": 9,
+      "start": 45.315435,
+      "at": 50.413103,
+      "duration": 5.097668
+    },
+    {
+      "index": 10,
+      "start": 50.963103,
+      "at": 55.548893,
+      "duration": 4.58579
+    },
+    {
+      "index": 11,
+      "start": 56.098893,
+      "at": 60.448963,
+      "duration": 4.35007
+    },
+    {
+      "index": 12,
+      "start": 60.998963,
+      "at": 67.672864,
+      "duration": 6.673901
+    },
+    {
+      "index": 13,
+      "start": 68.222864,
+      "at": 77.744352,
+      "duration": 9.521488
+    },
+    {
+      "index": 14,
+      "start": 78.294352,
+      "at": 81.318216,
+      "duration": 3.023864
+    },
+    {
+      "index": 15,
+      "start": 81.868216,
+      "at": 84.97544,
+      "duration": 3.107224
+    },
+    {
+      "index": 16,
+      "start": 85.52544,
+      "at": 93.125483,
+      "duration": 7.600043
+    },
+    {
+      "index": 17,
+      "start": 93.675483,
+      "at": 96.675483,
+      "duration": 3
+    },
+    {
+      "index": 18,
+      "start": 97.225483,
+      "at": 100.225483,
+      "duration": 3
+    },
+    {
+      "index": 19,
+      "start": 100.775483,
+      "at": 107.020759,
+      "duration": 6.245276
+    },
+    {
+      "index": 20,
+      "start": 107.570759,
+      "at": 111.700605,
+      "duration": 4.129846
+    },
+    {
+      "index": 21,
+      "start": 112.250605,
+      "at": 118.191162,
+      "duration": 5.940557
+    },
+    {
+      "index": 22,
+      "start": 118.741162,
+      "at": 122.291265,
+      "duration": 3.550103
+    },
+    {
+      "index": 23,
+      "start": 122.841265,
+      "at": 126.750832,
+      "duration": 3.909567
+    },
+    {
+      "index": 24,
+      "start": 127.300832,
+      "at": 133.379441,
+      "duration": 6.078609
+    },
+    {
+      "index": 25,
+      "start": 133.929441,
+      "at": 136.929441,
+      "duration": 3
+    },
+    {
+      "index": 26,
+      "start": 137.479441,
+      "at": 141.249768,
+      "duration": 3.770327
+    },
+    {
+      "index": 27,
+      "start": 141.799768,
+      "at": 150.629592,
+      "duration": 8.829824
+    },
+    {
+      "index": 28,
+      "start": 151.179592,
+      "at": 157.714146,
+      "duration": 6.534554
+    },
+    {
+      "index": 29,
+      "start": 158.364146,
+      "at": 162.864146,
+      "duration": 4.5
+    }
+  ],
+  "cues": [
+    {
+      "index": 0,
+      "text": "Stand with your feet together and hands near your face.",
+      "start": 0.12,
+      "end": 3.167074829931973,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 1,
+      "text": "Turn left into a back stance. Raise one forearm high while the other forearm blocks forward.",
+      "start": 3.547075,
+      "end": 9.634104,
+      "turn": {
+        "side": "left",
+        "degrees": 90
+      },
+      "kihap": false
+    },
+    {
+      "index": 2,
+      "text": "Strike inward with your right knifehand.",
+      "start": 11.819729,
+      "end": 13.959774,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 3,
+      "text": "Punch to the middle with your left fist.",
+      "start": 15.393593,
+      "end": 17.603661,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 4,
+      "text": "Turn right into a back stance. Raise one forearm high while the other forearm blocks forward.",
+      "start": 19.050817,
+      "end": 25.034853,
+      "turn": {
+        "side": "right",
+        "degrees": 180
+      },
+      "kihap": false
+    },
+    {
+      "index": 5,
+      "text": "Strike inward with your left knifehand.",
+      "start": 27.20086,
+      "end": 29.154919,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 6,
+      "text": "Punch to the middle with your right fist.",
+      "start": 30.75086,
+      "end": 32.647912,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 7,
+      "text": "Turn left into a one-leg stance. Chamber your left leg beside the supporting knee.",
+      "start": 34.30086,
+      "end": 40.179908,
+      "turn": {
+        "side": "left",
+        "degrees": 90
+      },
+      "kihap": false
+    },
+    {
+      "index": 8,
+      "text": "Chamber your left knee, then extend a side kick.",
+      "start": 41.129908,
+      "end": 43.850951,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 9,
+      "text": "Land in a back stance. Extend your left knifehand to block.",
+      "start": 45.395435,
+      "end": 49.277476,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 10,
+      "text": "Set a back stance. Extend your right knifehand to block.",
+      "start": 51.043103,
+      "end": 54.495166,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 11,
+      "text": "Set a back stance. Extend your left knifehand to block.",
+      "start": 56.178893,
+      "end": 59.432952,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 12,
+      "text": "Set a walking stance. Thrust your right fingertips forward with the other hand supporting.",
+      "start": 61.078963,
+      "end": 66.28504,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 13,
+      "text": "Make a three-quarter turn to your left, then set a back stance. Raise one forearm high while the other forearm blocks forward.",
+      "start": 68.302864,
+      "end": 75.900914,
+      "turn": {
+        "side": "left",
+        "degrees": 270
+      },
+      "kihap": false
+    },
+    {
+      "index": 14,
+      "text": "Strike inward with your right knifehand.",
+      "start": 78.374352,
+      "end": 80.514397,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 15,
+      "text": "Punch to the middle with your left fist.",
+      "start": 81.948216,
+      "end": 84.158284,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 16,
+      "text": "Turn right into a back stance. Raise one forearm high while the other forearm blocks forward.",
+      "start": 85.60544,
+      "end": 91.589476,
+      "turn": {
+        "side": "right",
+        "degrees": 180
+      },
+      "kihap": false
+    },
+    {
+      "index": 17,
+      "text": "Strike inward with your left knifehand.",
+      "start": 93.755483,
+      "end": 95.709542,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 18,
+      "text": "Punch to the middle with your right fist.",
+      "start": 97.305483,
+      "end": 99.202535,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 19,
+      "text": "Turn left into a walking stance. Guide your right forearm around in a circular block.",
+      "start": 100.855483,
+      "end": 105.701515,
+      "turn": {
+        "side": "left",
+        "degrees": 90
+      },
+      "kihap": false
+    },
+    {
+      "index": 20,
+      "text": "Chamber your right knee, then extend a low front kick.",
+      "start": 107.650759,
+      "end": 110.719829,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 21,
+      "text": "Land in a walking stance. Punch to the middle with your left fist.",
+      "start": 112.330605,
+      "end": 116.920673,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 22,
+      "text": "Guide your left forearm around in a circular block.",
+      "start": 118.821162,
+      "end": 121.403248,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 23,
+      "text": "Chamber your left knee, then extend a low front kick.",
+      "start": 122.921265,
+      "end": 125.805301,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 24,
+      "text": "Land in a walking stance. Punch to the middle with your right fist.",
+      "start": 127.380832,
+      "end": 132.086864,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 25,
+      "text": "Chamber your right leg beside the supporting knee.",
+      "start": 134.009441,
+      "end": 136.451482,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 26,
+      "text": "Chamber your right knee, then extend a side kick.",
+      "start": 137.559441,
+      "end": 140.326516,
+      "turn": null,
+      "kihap": false
+    },
+    {
+      "index": 27,
+      "text": "Make a three-quarter turn to your left, then set a back stance. Set your left forearm forward with the other arm guarding.",
+      "start": 141.879768,
+      "end": 148.89682,
+      "turn": {
+        "side": "left",
+        "degrees": 270
+      },
+      "kihap": false
+    },
+    {
+      "index": 28,
+      "text": "Turn right into a back stance. Set your right forearm forward with the other arm guarding.",
+      "start": 151.259592,
+      "end": 156.348617,
+      "turn": {
+        "side": "right",
+        "degrees": 180
+      },
+      "kihap": false
+    },
+    {
+      "index": 29,
+      "text": "Return to the ready position.",
+      "start": 158.444146,
+      "end": 160.108228,
+      "turn": null,
+      "kihap": false
+    }
+  ],
+  "effectsSrc": "/assets/narration/won-hyo-effects.mp3",
+  "effects": [
+    {
+      "type": "hand-swish",
+      "pose": 1,
+      "start": 9.810941,
+      "end": 9.979104,
+      "impact": 9.954104
+    },
+    {
+      "type": "hand-swish",
+      "pose": 2,
+      "start": 14.136611,
+      "end": 14.304775,
+      "impact": 14.279775
+    },
+    {
+      "type": "hand-swish",
+      "pose": 3,
+      "start": 17.780498,
+      "end": 17.948661,
+      "impact": 17.923661
+    },
+    {
+      "type": "hand-swish",
+      "pose": 4,
+      "start": 25.21169,
+      "end": 25.379853,
+      "impact": 25.354853
+    },
+    {
+      "type": "hand-swish",
+      "pose": 5,
+      "start": 29.497697,
+      "end": 29.66586,
+      "impact": 29.64086
+    },
+    {
+      "type": "hand-swish",
+      "pose": 6,
+      "start": 33.047697,
+      "end": 33.21586,
+      "impact": 33.19086
+    },
+    {
+      "type": "kick-swish",
+      "pose": 8,
+      "start": 43.803933,
+      "end": 44.195951,
+      "impact": 44.170951
+    },
+    {
+      "type": "hand-swish",
+      "pose": 9,
+      "start": 49.454313,
+      "end": 49.622476,
+      "impact": 49.597476
+    },
+    {
+      "type": "hand-swish",
+      "pose": 10,
+      "start": 54.672003,
+      "end": 54.840167,
+      "impact": 54.815167
+    },
+    {
+      "type": "hand-swish",
+      "pose": 11,
+      "start": 59.609789,
+      "end": 59.777952,
+      "impact": 59.752952
+    },
+    {
+      "type": "hand-swish",
+      "pose": 12,
+      "start": 66.461877,
+      "end": 66.63004,
+      "impact": 66.60504
+    },
+    {
+      "type": "hand-swish",
+      "pose": 13,
+      "start": 76.077751,
+      "end": 76.245914,
+      "impact": 76.220914
+    },
+    {
+      "type": "hand-swish",
+      "pose": 14,
+      "start": 80.691234,
+      "end": 80.859398,
+      "impact": 80.834398
+    },
+    {
+      "type": "hand-swish",
+      "pose": 15,
+      "start": 84.335121,
+      "end": 84.503284,
+      "impact": 84.478284
+    },
+    {
+      "type": "hand-swish",
+      "pose": 16,
+      "start": 91.766313,
+      "end": 91.934476,
+      "impact": 91.909476
+    },
+    {
+      "type": "hand-swish",
+      "pose": 17,
+      "start": 96.05232,
+      "end": 96.220483,
+      "impact": 96.195483
+    },
+    {
+      "type": "hand-swish",
+      "pose": 18,
+      "start": 99.60232,
+      "end": 99.770483,
+      "impact": 99.745483
+    },
+    {
+      "type": "hand-swish",
+      "pose": 19,
+      "start": 105.878352,
+      "end": 106.046515,
+      "impact": 106.021515
+    },
+    {
+      "type": "kick-swish",
+      "pose": 20,
+      "start": 110.672811,
+      "end": 111.06483,
+      "impact": 111.03983
+    },
+    {
+      "type": "hand-swish",
+      "pose": 21,
+      "start": 117.09751,
+      "end": 117.265673,
+      "impact": 117.240673
+    },
+    {
+      "type": "hand-swish",
+      "pose": 22,
+      "start": 121.580085,
+      "end": 121.748249,
+      "impact": 121.723249
+    },
+    {
+      "type": "kick-swish",
+      "pose": 23,
+      "start": 125.758283,
+      "end": 126.150301,
+      "impact": 126.125301
+    },
+    {
+      "type": "hand-swish",
+      "pose": 24,
+      "start": 132.2637,
+      "end": 132.431864,
+      "impact": 132.406864
+    },
+    {
+      "type": "kick-swish",
+      "pose": 26,
+      "start": 140.279498,
+      "end": 140.671516,
+      "impact": 140.646516
+    },
+    {
+      "type": "hand-swish",
+      "pose": 27,
+      "start": 149.073657,
+      "end": 149.24182,
+      "impact": 149.21682
+    },
+    {
+      "type": "hand-swish",
+      "pose": 28,
+      "start": 156.525454,
+      "end": 156.693617,
+      "impact": 156.668617
+    }
+  ]
+}

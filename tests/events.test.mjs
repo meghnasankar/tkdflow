@@ -3,110 +3,39 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   zonedToUtc, eventStatus, registrationState, filterEvents, overlapsMonth, currentMonth, countdownParts, createTicker, eventRecordProblem,
-  needsTicking, isCalendarDate, eventsTeaser,
+  needsTicking, isCalendarDate, eventFacetCounts, eventStatuses, eventFiltersFromParams, eventFiltersToParams,
 } from '../js/lib/events.js';
 import { validateEvents } from '../js/lib/validators.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/competitions.json', import.meta.url), 'utf8'));
-// The five unsourced 2025 listings that used to ship; kept as a fixture for archive/date cases.
-const legacy = JSON.parse(readFileSync(new URL('./fixtures/legacy-events-2025.json', import.meta.url), 'utf8'));
 const REVIEW_DATE = new Date('2026-11-15T12:00:00Z');
 const ev = (over) => ({ id: 'x', name: 'Test Open', level: 'local', style: 'wt', eventTypes: ['poomsae'], start: '2026-12-05', end: '2026-12-06',
   timezone: 'America/New_York', location: 'Boston, USA', country: 'United States', source: null, lastChecked: null, ...over });
 
-test('shipped listings are valid, sourced from the organiser and claim nothing the source did not state', () => {
-  assert.equal(validateEvents(data), null);
-  assert.equal(data.events.length, 3);
+test('shipped listings have official sources, dates and no hard-coded registration claims', () => {
+  for (const e of data.events) assert.equal(eventRecordProblem(e), null);
+  assert.ok(data.lastReviewed);
+});
+
+test('published catalogue spans both requested years with official links and major national events', () => {
+  assert.ok(data.events.length >= 400);
+  assert.equal(new Set(data.events.map(e=>e.id)).size, data.events.length);
   for (const e of data.events) {
-    assert.equal(eventRecordProblem(e), null, e.id);
-    assert.match(e.source, /^https:\/\/atamartialarts\.com\//, `${e.id} links the organiser's own site`);
-    assert.equal(e.lastChecked, '2026-11-15');
-    assert.equal(e.registrationDeadline, null, `${e.id}: no deadline without primary evidence`);
-    assert.deepEqual(e.eventTypes, [], `${e.id}: no invented event types`);
-    assert.ok(['America/Chicago', 'America/New_York'].includes(e.timezone));
-    assert.equal(e.style, 'ata');
+    assert.ok([2026,2027].includes(e.year));assert.match(e.source,/^https:\/\//);assert.match(e.eventUrl,/^https:\/\//);assert.ok(isCalendarDate(e.lastChecked));
   }
-  const huLee = data.events.find((e) => e.id === 'ata-hu-lee-classic-2026');
-  assert.deepEqual([huLee.start, huLee.end, huLee.location], ['2026-12-04', '2026-12-05', 'Statehouse Convention Center, Little Rock, Arkansas, United States']);
-  assert.equal(huLee.level, 'unspecified', 'organiser tier is not mapped to a TKDflow level');
-  assert.equal(huLee.organiserClass, 'Class A+');
-  const spring = data.events.find((e) => e.id === 'ata-spring-nationals-2027');
-  assert.deepEqual([spring.start, spring.end, spring.location, spring.level],
-    ['2027-03-17', '2027-03-20', 'Fort Worth Convention Center, Fort Worth, Texas, United States', 'national']);
+  for(const org of ['AAU','USATKD','ATU'])assert.ok(data.events.some(e=>e.organization===org&&e.major),org);
+  assert.ok(filterEvents(data.events,{status:'upcoming'},REVIEW_DATE).length>0);
+  assert.ok(filterEvents(data.events,{status:'past'},REVIEW_DATE).length>0);
 });
 
-test('legacy fixture: on the review date every old unsourced listing is past and none is open or upcoming', () => {
-  assert.equal(validateEvents(legacy), null);
-  for (const e of legacy.events) {
-    assert.equal(eventStatus(e, REVIEW_DATE), 'past', e.id);
-    assert.equal(registrationState(e, REVIEW_DATE), 'event-finished');
-  }
-  assert.equal(filterEvents(legacy.events, { status: 'upcoming' }, REVIEW_DATE).length, 0);
-  assert.equal(filterEvents(legacy.events, { status: 'past' }, REVIEW_DATE).length, legacy.events.length);
-  assert.ok(legacy.events.every((e) => e.source === null), 'fixture keeps the unsourced shape it had');
-});
-
-test('on the review date all shipped events are upcoming, with check-with-organiser wording', () => {
-  assert.deepEqual(filterEvents(data.events, { status: 'upcoming' }, REVIEW_DATE).map((e) => e.id),
-    ['ata-atlantic-city-class-b-2026', 'ata-hu-lee-classic-2026', 'ata-spring-nationals-2027']);
-  assert.equal(filterEvents(data.events, { status: 'past' }, REVIEW_DATE).length, 0);
-  for (const e of data.events) assert.equal(registrationState(e, REVIEW_DATE), 'see-organiser');
-});
-
-test('shipped events move to the archive from their real local dates (America/Chicago)', () => {
-  const [huLee, spring] = ['ata-hu-lee-classic-2026', 'ata-spring-nationals-2027'].map((id) => data.events.find((e) => e.id === id));
-  // H.U. Lee Classic: CST (UTC−6). Starts 00:00 4 Dec local, ends after 5 Dec local.
-  assert.equal(eventStatus(huLee, new Date('2026-12-04T05:59:00Z')), 'upcoming');
-  assert.equal(eventStatus(huLee, new Date('2026-12-04T06:00:00Z')), 'ongoing');
-  assert.equal(eventStatus(huLee, new Date('2026-12-06T05:59:00Z')), 'ongoing');
-  assert.equal(eventStatus(huLee, new Date('2026-12-06T06:00:00Z')), 'past');
-  assert.equal(registrationState(huLee, new Date('2026-12-06T06:00:00Z')), 'event-finished');
-  // Spring Nationals: CDT (UTC−5) after the 14 Mar 2027 DST change.
-  assert.equal(eventStatus(spring, new Date('2027-03-17T04:59:00Z')), 'upcoming');
-  assert.equal(eventStatus(spring, new Date('2027-03-17T05:00:00Z')), 'ongoing');
-  assert.equal(eventStatus(spring, new Date('2027-03-21T04:59:00Z')), 'ongoing');
-  assert.equal(eventStatus(spring, new Date('2027-03-21T05:00:00Z')), 'past');
-  const between = new Date('2027-01-10T12:00:00Z');
-  assert.deepEqual(filterEvents(data.events, { status: 'upcoming' }, between).map((e) => e.id), ['ata-spring-nationals-2027']);
-  assert.deepEqual(filterEvents(data.events, { status: 'past' }, between).map((e) => e.id), ['ata-hu-lee-classic-2026', 'ata-atlantic-city-class-b-2026']);
-  const after = new Date('2027-04-01T12:00:00Z');
-  assert.equal(filterEvents(data.events, { status: 'upcoming' }, after).length, 0);
-  assert.deepEqual(filterEvents(data.events, { status: 'past' }, after).map((e) => e.id),
-    ['ata-spring-nationals-2027', 'ata-hu-lee-classic-2026', 'ata-atlantic-city-class-b-2026'], 'archive lists newest first');
-  assert.equal(needsTicking(data.events, after), false);
-});
-
-test('home teaser counts only sourced, not-yet-past events and says so honestly when none remain', () => {
-  const now = eventsTeaser(data.events, REVIEW_DATE);
-  assert.equal(now.state, 'available');
-  assert.match(now.text, /^3 upcoming events listed, each linked to the organiser’s official page/);
-  assert.match(eventsTeaser(data.events, new Date('2027-01-10T12:00:00Z')).text, /^1 upcoming event listed/);
-  const later = eventsTeaser(data.events, new Date('2027-04-01T12:00:00Z'));
-  assert.equal(later.state, 'none');
-  assert.match(later.text, /No upcoming listings/);
-  assert.equal(eventsTeaser([ev({ start: '2026-12-05', end: '2026-12-06' })], REVIEW_DATE).state, 'none', 'unsourced events are not advertised');
-});
-
-test('level, style, event type and organiser class are validated; unspecified level filters on its own', () => {
-  assert.match(eventRecordProblem(ev({ level: 'regional' })), /level must be one of/);
-  assert.match(eventRecordProblem(ev({ style: 'kickboxing' })), /style must be one of/);
-  assert.match(eventRecordProblem(ev({ eventTypes: ['forms-and-more'] })), /unknown event type/);
-  assert.match(eventRecordProblem(ev({ organiserClass: 'Class A+' })), /needs an official source/);
-  const sourced = { source: 'https://example.org/e', lastChecked: '2026-11-15' };
-  assert.match(eventRecordProblem(ev({ ...sourced, organiserClass: '' })), /organiserClass/);
-  assert.match(eventRecordProblem(ev({ ...sourced, organiserClass: 'x'.repeat(41) })), /organiserClass/);
-  assert.equal(eventRecordProblem(ev({ ...sourced, level: 'unspecified', organiserClass: 'Class A+' })), null);
-  assert.deepEqual(filterEvents(data.events, { level: 'unspecified' }, REVIEW_DATE).map((e) => e.id), ['ata-hu-lee-classic-2026']);
-  assert.deepEqual(filterEvents(data.events, { level: 'national', style: 'ata' }, REVIEW_DATE).map((e) => e.id), ['ata-spring-nationals-2027']);
-});
-
-test('Atlantic City listing has primary evidence and archives at New Jersey midnight', () => {
-  const event = data.events.find((e) => e.id === 'ata-atlantic-city-class-b-2026');
-  assert.deepEqual([event.start, event.end, event.timezone, event.level, event.organiserClass],
-    ['2026-11-20', '2026-11-21', 'America/New_York', 'local', 'Class B']);
-  assert.equal(event.source, 'https://atamartialarts.com/events/event-schedule/class-b/1120-212026-nj-class-b/');
-  assert.equal(eventStatus(event, new Date('2026-11-22T04:59:00Z')), 'ongoing');
-  assert.equal(eventStatus(event, new Date('2026-11-22T05:00:00Z')), 'past');
+test('unannounced dates stay undated and compose with year, organization, region and major filters',()=>{
+ const tba=ev({id:'tba',start:null,end:null,year:2027,dateStatus:'tba',organization:'AAU',region:'North America',major:true,source:'https://aausports.org/taekwondo/future-dates/',lastChecked:'2026-11-16'});
+ assert.equal(eventRecordProblem(tba),null);assert.equal(eventStatus(tba,REVIEW_DATE),'announced');assert.equal(overlapsMonth(tba,'2027-07'),false);
+ assert.deepEqual(filterEvents([tba],{year:'2027',organization:'AAU',region:'North America',major:true},REVIEW_DATE),[tba]);
+ assert.equal(filterEvents([tba],{year:'2026'},REVIEW_DATE).length,0);
+ assert.equal(filterEvents([tba],{month:'2027-07'},REVIEW_DATE).length,0);
+ assert.equal(needsTicking([tba],REVIEW_DATE),false);
+ const cancelled=ev({status:'cancelled'});assert.equal(filterEvents([cancelled],{},REVIEW_DATE).length,0);assert.equal(filterEvents([cancelled],{status:'all'},REVIEW_DATE).length,1);
 });
 
 test('time zones: an event ends at local midnight, not UTC midnight', () => {
@@ -189,8 +118,7 @@ test('the timer keeps running while only ongoing events remain, and stops once a
   assert.equal(needsTicking([e], new Date('2026-12-04T12:00:00Z')), true);   // upcoming
   assert.equal(needsTicking([e], new Date('2026-12-06T12:00:00Z')), true);   // ongoing only
   assert.equal(needsTicking([e], new Date('2026-12-08T12:00:00Z')), false);  // past
-  assert.equal(needsTicking(legacy.events, REVIEW_DATE), false);
-  assert.equal(needsTicking(data.events, REVIEW_DATE), true, 'shipped upcoming events keep the countdown live');
+  assert.equal(needsTicking(data.events, REVIEW_DATE), true);
 });
 
 test('only real calendar dates are accepted everywhere', () => {
@@ -206,4 +134,82 @@ test('only real calendar dates are accepted everywhere', () => {
   assert.match(validateEvents({ lastReviewed: '2026-11-31', events: [] }), /lastReviewed/);
   assert.match(validateEvents({ lastReviewed: '15/11/2026', events: [] }), /lastReviewed/);
   assert.equal(validateEvents({ lastReviewed: '2026-11-15', events: [] }), null);
+});
+
+test('an ATA regional shows one class: title, class badge, notes and event link agree',()=>{
+ const regionals=data.events.filter(e=>e.organization==='ATA'&&/\bClass [ABC]\b/.test(e.name));
+ assert.ok(regionals.length>50);
+ for(const e of regionals){
+  const c=e.name.match(/\bClass ([ABC])\b/)[1];
+  assert.equal(e.organiserClass,`Class ${c}`,e.id);
+  assert.match(e.notes,new RegExp(`^ATA Class ${c}\\.`),e.id);
+  const linked=e.eventUrl.match(/\/class-([abc])\//);
+  if(linked)assert.equal(linked[1].toUpperCase(),c,e.id);
+  assert.equal(e.major,false,e.id);assert.equal(e.kind,'Tournament',e.id);
+ }
+});
+test('ATA class tiers are kept separate from a national or international level',()=>{
+ for(const e of data.events.filter(e=>e.organization==='ATA'&&e.organiserClass&&!/national|world|state|district/i.test(e.name)))assert.equal(e.level,'unspecified',e.id);
+});
+
+
+test('event search matches separate words, accents, country aliases and visible discipline labels',()=>{
+ const fixture=ev({name:'National Open',location:'São Paulo',country:'Brazil',countryCode:'BR',eventTypes:['patterns']});
+ assert.equal(filterEvents([fixture],{q:'Paulo Sao'},REVIEW_DATE).length,1);
+ assert.equal(filterEvents([fixture],{q:'tul'},REVIEW_DATE).length,1);
+ assert.equal(filterEvents([fixture],{q:'missing word'},REVIEW_DATE).length,0);
+ const usa=ev({countryCode:'US'});assert.equal(filterEvents([usa],{q:'USA'},REVIEW_DATE).length,1);
+ assert.equal(filterEvents([ev({country:'Australia',countryCode:'AU',location:'Sydney'})],{q:'US'},REVIEW_DATE).length,0);
+ assert.equal(filterEvents([ev({country:'United Kingdom',countryCode:'GB'})],{q:'UK'},REVIEW_DATE).length,1);
+});
+test('event facet counts keep every other filter and match the resulting event list',()=>{
+ const state={status:'all',country:'United States',year:'2026'},statuses=eventStatuses(data.events,REVIEW_DATE);
+ for(const facet of ['country','organization','year','type','style','region','level','kind','status']) {
+  const counts=eventFacetCounts(data.events,state,facet,REVIEW_DATE,statuses);
+  for(const [value,count]of Object.entries(counts)) {
+   if(value==='all'&&facet==='type')continue;
+   assert.equal(filterEvents(data.events,{...state,[facet]:value},REVIEW_DATE,statuses).length,count,`${facet}:${value}`);
+  }
+ }
+});
+test('event filters reject malformed URL values and round-trip valid selections',()=>{
+ const state=eventFiltersFromParams('?status=all&country=United+States&organization=AAU&year=2027&major=1&q=National',data.events);
+ assert.equal(state.country,'United States');assert.equal(state.status,'all');assert.equal(state.major,true);
+ assert.deepEqual(eventFiltersFromParams(eventFiltersToParams(state),data.events),state);
+ const invalid=eventFiltersFromParams('?month=2026-99&status=bogus&country=bogus&year=9999&major=false',data.events);
+ assert.equal(invalid.month,'');assert.equal(invalid.status,'upcoming');assert.equal(invalid.country,'all');assert.equal(invalid.year,'all');assert.equal(invalid.major,false);
+});
+test('facet years count a cross-year event in both years and exclude undated events from months',()=>{
+ const list=[ev({year:2026,start:'2026-12-30',end:'2027-01-02'}),ev({year:2027,start:null,end:null,dateStatus:'tba'})];
+ const counts=eventFacetCounts(list,{status:'all'},'year',REVIEW_DATE);
+ assert.equal(counts['2026'],1);assert.equal(counts['2027'],2);
+ assert.equal(filterEvents(list,{status:'all',month:'2027-01'},REVIEW_DATE).length,1);
+});
+
+test('the 2027 ATU National Championships is listed as announced with dates TBA, never as a confirmed date', async () => {
+  const { canExportEvent } = await import('../js/lib/event-calendar.js');
+  const atu = data.events.find((e) => e.id === 'atu-atu-national-championships-2027');
+  assert.ok(atu, 'listed');
+  assert.equal(eventRecordProblem(atu), null);
+  assert.deepEqual([atu.dateStatus, atu.start, atu.end, atu.year], ['tba', null, null, 2027]);
+  assert.equal(eventStatus(atu, REVIEW_DATE), 'announced');
+  assert.equal(canExportEvent(atu), false, 'no calendar download for unconfirmed dates');
+  assert.equal(new URL(atu.source).hostname, 'www.joinatu.com');
+  // The notes say why the dates are pending, naming both official dates that disagree.
+  assert.match(atu.notes, /pending confirmation/);
+  assert.match(atu.notes, /May 28–29, 2027/); assert.match(atu.notes, /May 27, 2027/);
+  assert.deepEqual(atu.eventTypes, [], 'no event types claimed from an ambiguous page');
+  const found = (f) => filterEvents(data.events, f, REVIEW_DATE).some((e) => e.id === atu.id);
+  assert.ok(found({ organization: 'ATU', year: '2027' }), 'in the default upcoming view for ATU 2027');
+  assert.ok(found({ status: 'announced', organization: 'ATU' }), 'under Dates TBA');
+  assert.ok(found({ q: 'duluth ATU' }), 'searchable by place and organizer');
+  assert.ok(found({ major: true, organization: 'ATU', year: '2027' }), 'flagged as a major championship');
+  assert.ok(!found({ month: '2027-05' }), 'not placed in a month it has not confirmed');
+});
+
+test('the 2026 ATU record keeps its dates and no longer says no 2027 edition was announced; the coverage note counts the listings', () => {
+  const atu2026 = data.events.find((e) => e.id === 'atu-atu-national-championships-2026');
+  assert.deepEqual([atu2026.start, atu2026.end], ['2026-05-22', '2026-05-23']);
+  assert.doesNotMatch(atu2026.notes, /No official 2027/);
+  assert.equal(Number(data.note.match(/^(\d+) listings/)[1]), data.events.length, 'the coverage note’s count matches the data');
 });

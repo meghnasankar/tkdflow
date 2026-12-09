@@ -1,0 +1,361 @@
+{
+  "provider": "ElevenLabs",
+  "voice": "Sarah",
+  "model": "eleven_multilingual_v2",
+  "stockVoice": true,
+  "voiceCloning": false,
+  "generationCharacters": 30262,
+  "uniqueUtterances": 413,
+  "generationRequests": 7,
+  "accountOrPlanChanges": false,
+  "soundEffects": [
+    {
+      "name": "hand-swish",
+      "provider": "ElevenLabs",
+      "model": "eleven_text_to_sound_v2",
+      "bytes": 3178,
+      "sha256": "d546db3ee6e75f8e5574752b56f6fe5d0527e711080d5bacbfbc9987b77234d3",
+      "duration": 0.16816326530612244
+    },
+    {
+      "name": "kick-swish",
+      "provider": "ElevenLabs",
+      "model": "eleven_text_to_sound_v2",
+      "bytes": 5999,
+      "sha256": "816021d3fb0b6f897d7792eaeab408516b1b9c04468b792cd9aad278e52d8c40",
+      "duration": 0.3920181405895692
+    },
+    {
+      "name": "kihap",
+      "provider": "ElevenLabs",
+      "model": "eleven_text_to_sound_v2",
+      "bytes": 9448,
+      "sha256": "997ce2c03dafa5708d8993c58709973ed1901230b8c6da88f57b75779a94fd74",
+      "duration": 0.7
+    }
+  ],
+  "files": [
+    {
+      "lessonId": "taegeuk-1",
+      "cues": 20,
+      "duration": 104.638516,
+      "audio_duration": 104.678549,
+      "bytes": 1257056,
+      "sha256": "8d345a2d6f619911764ca76cc431a0871fc6cc82cfd9a79388836765d832dae3",
+      "effects": {
+        "bytes": 122234,
+        "sha256": "e06c4f9a1879a99b6aca57726c6cf7f79118fdc6aae6318d1e832b3cc1adcf2f",
+        "events": 21,
+        "kihaps": 1
+      }
+    },
+    {
+      "lessonId": "taegeuk-2",
+      "cues": 25,
+      "duration": 153.941135,
+      "audio_duration": 153.981179,
+      "bytes": 1848573,
+      "sha256": "225516a5d6e2917150e89c9d92607f97da3baac2e0b1b820d6c5c21514d793f6",
+      "effects": {
+        "bytes": 173168,
+        "sha256": "74312388c17ac0af08961636919380651ff92b4769b9d01074d27ea68bfb8c2e",
+        "events": 24,
+        "kihaps": 1
+      }
+    },
+    {
+      "lessonId": "taegeuk-3",
+      "cues": 36,
+      "duration": 192.048743,
+      "audio_duration": 192.088753,
+      "bytes": 2305924,
+      "sha256": "4bb4ccef8dde0666c14b22c26fce09621846c56d84ba0049e418df63eab5a6fe",
+      "effects": {
+        "bytes": 219350,
+        "sha256": "b84b846b1cd63d0c28888845922a28f598f170b17d391f5f28562fd1a7c90d78",
+        "events": 35,
+        "kihaps": 1
+      }
+    },
+    {
+      "lessonId": "taegeuk-4",
+      "cues": 31,
+      "duration": 174.585648,
+      "audio_duration": 174.625669,
+      "bytes": 2096213,
+      "sha256": "e72bcdf21e6cdeedf6bf8b3ee6a1f5c34e8983abf99baadeaa68324c95b6ed0c",
+      "effects": {
+        "bytes": 198052,
+        "sha256": "bf30ba533c5181c5cd0b6e8b9511968b35fad31becd0d090524ea8f92d5a978a",
+        "events": 30,
+        "kihaps": 1
+      }
+    },
+    {
+      "lessonId": "taegeuk-5",
+      "cues": 34,
+      "duration": 191.106069,
+      "audio_duration": 191.146077,
+      "bytes": 2294639,
+      "sha256": "360849d6b036be9c30b5c3834436994e5aaaead1caca04fd8a17098f95df9dde",
+      "effects": {
+        "bytes": 216880,
+        "sha256": "ab0cd4576a3121bb80eb86d9055ad28ba92dd79adba7292f4b58a729961e7f0e",
+        "events": 33,
+        "kihaps": 1
+      }
+    },
+    {
+      "lessonId": "taegeuk-6",
+      "cues": 33,
+      "duration": 179.247297,
+      "audio_duration": 179.287302,
+      "bytes": 2152324,
+      "sha256": "28969516c34f307ad6459ed14a150d365513c99114c582bafb946683550000d8",
+      "effects": {
+        "bytes": 203621,
+        "sha256": "d9c7a982ea5a5286cf3b701cd1470f58a93694dae4c4ce108cc86b1920a6da48",
+        "events": 31,
+        "kihaps": 1
+      }
+    },
+    {
+      "lessonId": "taegeuk-7",
+      "cues": 35,
+      "duration": 200.673579,
+      "audio_duration": 200.713605,
+      "bytes": 2409369,
+      "sha256": "8affb642988b3502f618805a153ecb69d62962f090ac8e39c0e3f43952934ab6",
+      "effects": {
+        "bytes": 226655,
+        "sha256": "f48ed8deda2ea727bae369f88e2c70a7fe9295d5d7b3fdd6fcecac1acb4a4d69",
+        "events": 33,
+        "kihaps": 1
+      }
+    },
+    {
+      "lessonId": "taegeuk-8",
+      "cues": 40,
+      "duration": 223.24518,
+      "audio_duration": 223.285215,
+      "bytes": 2680207,
+      "sha256": "af2c8a86f177b46295e97347cf81b77cbadaae1688a1a441d4820a4b6bffa77e",
+      "effects": {
+        "bytes": 254846,
+        "sha256": "385dfb383c54592eda360c70a54238a78b8ec63843f641aa6a9080982a6413bf",
+        "events": 38,
+        "kihaps": 2
+      }
+    },
+    {
+      "lessonId": "koryo",
+      "cues": 52,
+      "duration": 285.000306,
+      "audio_duration": 285.040317,
+      "bytes": 3421248,
+      "sha256": "351f84a60a43b6d6b04b6613aef3a55158d07e32afe1aac600efc99845d51fd5",
+      "effects": {
+        "bytes": 325387,
+        "sha256": "8fbfeb9ebe3449eac42c6dc03e1eb3b9da2c07e88a94131d3585b7f5698f7da9",
+        "events": 51,
+        "kihaps": 2
+      }
+    },
+    {
+      "lessonId": "keumgang",
+      "cues": 29,
+      "duration": 207.12321,
+      "audio_duration": 207.16322,
+      "bytes": 2486796,
+      "sha256": "b35c66d792cd67f010e19d8336f5128bce65f322fee35b7f10620c05b5ac9602",
+      "effects": {
+        "bytes": 229227,
+        "sha256": "445b2707689c4ce81cd38eb6e5a9e76c69bcf121165b439dfc70659754129813",
+        "events": 25,
+        "kihaps": 2
+      }
+    },
+    {
+      "lessonId": "taebaek",
+      "cues": 44,
+      "duration": 255.28834,
+      "audio_duration": 255.328345,
+      "bytes": 3064834,
+      "sha256": "881ea7536bb4a848842e727765cd781f94391562efbafd2b590b070e8fc57cd2",
+      "effects": {
+        "bytes": 291326,
+        "sha256": "3a3cd92f69551bcdbb2f0709176b06a7eca634fb72ac04e738328c2ad7506c4e",
+        "events": 44,
+        "kihaps": 2
+      }
+    },
+    {
+      "lessonId": "pyongwon",
+      "cues": 33,
+      "duration": 187.467251,
+      "audio_duration": 187.508005,
+      "bytes": 2251067,
+      "sha256": "a7ea07c1cdb4f17b6956af5b5ba6619b3ca20e725fd802dfd404ecded0145fc4",
+      "effects": {
+        "bytes": 213627,
+        "sha256": "c92bfeb8756e0dc0fec47229f1e14feba370cf4d7bcf033c2a118dfccd00965d",
+        "events": 31,
+        "kihaps": 2
+      }
+    },
+    {
+      "lessonId": "sipjin",
+      "cues": 47,
+      "duration": 289.307598,
+      "audio_duration": 289.347619,
+      "bytes": 3472971,
+      "sha256": "98a88b8a4ecf4bba1951bf1637ea60775e17ea4fb4759bbb842900c515586655",
+      "effects": {
+        "bytes": 327729,
+        "sha256": "40563af69f8b34fb6abc146217edb3aee490b8ebb52268b7b5dccb3182043c4e",
+        "events": 45,
+        "kihaps": 3
+      }
+    },
+    {
+      "lessonId": "jitae",
+      "cues": 40,
+      "duration": 238.085912,
+      "audio_duration": 238.125941,
+      "bytes": 2858257,
+      "sha256": "550b55779a5b018eca39ee461a2a06404d2a76d4276cb6a2953af0b94094f08d",
+      "effects": {
+        "bytes": 268369,
+        "sha256": "9764643f74788081126f998ebd1af7772c3a55b3f9ef0aff4f0b08ba893def7e",
+        "events": 36,
+        "kihaps": 2
+      }
+    },
+    {
+      "lessonId": "chon-ji",
+      "cues": 21,
+      "duration": 118.749287,
+      "audio_duration": 118.789297,
+      "bytes": 1426329,
+      "sha256": "b3b0fb33ec6ad7212c7683c86df76ef958973552338bc2ba3860c5461e2affc6",
+      "effects": {
+        "bytes": 132894,
+        "sha256": "e93fef54587a6d711fabae69ef425beafe8240f5e82ded78797499ecedd2c972",
+        "events": 19,
+        "kihaps": 0
+      }
+    },
+    {
+      "lessonId": "dan-gun",
+      "cues": 23,
+      "duration": 139.260099,
+      "audio_duration": 139.300136,
+      "bytes": 1672403,
+      "sha256": "29baae7b391f95e892187727711afa8c3fed5d39228bd7927c095fad0e9ce1fd",
+      "effects": {
+        "bytes": 154342,
+        "sha256": "bb1d1754a313f7b24882ebcb7dcbd8cd7272954b3b6c81013c03d8fd0709816f",
+        "events": 21,
+        "kihaps": 0
+      }
+    },
+    {
+      "lessonId": "do-san",
+      "cues": 26,
+      "duration": 146.319771,
+      "audio_duration": 146.359773,
+      "bytes": 1757039,
+      "sha256": "66971d0ab56cd4dbdb7588ffbbe9897445a41127e59f861ca8fe48a355e9d5f8",
+      "effects": {
+        "bytes": 163622,
+        "sha256": "d71d8980918732830c1db50448da37e05b46026f5e69b641d267da1ad072cba8",
+        "events": 24,
+        "kihaps": 0
+      }
+    },
+    {
+      "lessonId": "won-hyo",
+      "cues": 30,
+      "duration": 163.664146,
+      "audio_duration": 163.704172,
+      "bytes": 1965183,
+      "sha256": "9f38fe8b25e78cc6bf1bd3ee003a2cdaa2b60e4582e90d726786e0d6395119f5",
+      "effects": {
+        "bytes": 183262,
+        "sha256": "88bea540250d684996c800cf1bc1f36f4eee82c907596e102de5adc0d4e1bed1",
+        "events": 26,
+        "kihaps": 0
+      }
+    },
+    {
+      "lessonId": "yul-gok",
+      "cues": 40,
+      "duration": 210.005619,
+      "audio_duration": 210.045624,
+      "bytes": 2521278,
+      "sha256": "f23d0c7db8987196659fb66ad9f2bc5cdd0b8c02f61b3ecd8a38c2533590f771",
+      "effects": {
+        "bytes": 231517,
+        "sha256": "fdb180497476d3aaa4c83ce21d62ba89f6c36e9e166552e6a7d1fb65e97663a9",
+        "events": 30,
+        "kihaps": 0
+      }
+    },
+    {
+      "lessonId": "joong-gun",
+      "cues": 34,
+      "duration": 197.837284,
+      "audio_duration": 197.877324,
+      "bytes": 2375201,
+      "sha256": "1e2e3a912eff03906cfa06a6954dc9ebff6f9e965d9573f970f0352167c93d86",
+      "effects": {
+        "bytes": 218562,
+        "sha256": "316b69958b1b4bd8fc840ffd5f972077bcc103ca9b48e4c80fb65a3d641f8f13",
+        "events": 29,
+        "kihaps": 0
+      }
+    },
+    {
+      "lessonId": "songahm-1",
+      "cues": 20,
+      "duration": 110.664627,
+      "audio_duration": 110.704671,
+      "bytes": 1329154,
+      "sha256": "e452a1a3559672bacc17a4ba354f77f07dc7e61a7f4e93673cca769979707b1f",
+      "effects": {
+        "bytes": 128651,
+        "sha256": "eebe6183d72619c995f7391fc10745ec4616a0c049f4502c5b8266eaf028535d",
+        "events": 20,
+        "kihaps": 2
+      }
+    },
+    {
+      "lessonId": "songahm-2",
+      "cues": 25,
+      "duration": 135.269776,
+      "audio_duration": 135.309796,
+      "bytes": 1624442,
+      "sha256": "b9f94ba87e9a47d613c8c7548b041262d1a43c12cfcf36b7074213adfb6a20ae",
+      "effects": {
+        "bytes": 157204,
+        "sha256": "a9cf4da20df471cc0efb664a3274feb5dddba6849ef68a172ab0bdbbc728d022",
+        "events": 25,
+        "kihaps": 2
+      }
+    },
+    {
+      "lessonId": "songahm-3",
+      "cues": 30,
+      "duration": 152.917786,
+      "audio_duration": 152.957823,
+      "bytes": 1836347,
+      "sha256": "89144397d5c1268794444ce6c3b8d6aa4edef6d46cd15c1877fdf22e3d16d495",
+      "effects": {
+        "bytes": 181208,
+        "sha256": "e620376d2579f241e220156908c30b70decf07b463c2d4d57594e54539a2ebf9",
+        "events": 31,
+        "kihaps": 3
+      }
+    }
+  ]
+}

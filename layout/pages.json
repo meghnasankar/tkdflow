@@ -1,55 +1,574 @@
 {
   "origin": "https://tkdflow.com",
+  "lang": "en-US",
   "pages": [
     {
-      "file": "index.html", "key": "home", "path": "/", "sitemap": true,
+      "file": "index.html",
+      "key": "home",
+      "path": "/",
+      "sitemap": true,
       "title": "TKDflow — Taekwondo forms library and lessons",
-      "description": "A free taekwondo forms catalogue covering WT/Kukkiwon, ITF and ATA patterns, with an interactive step-by-step lesson for Taegeuk Il Jang."
+      "description": "A free taekwondo forms library with interactive 3D study lessons for WT/Kukkiwon, ITF and ATA patterns."
     },
     {
-      "file": "forms.html", "key": "forms", "path": "/forms.html", "sitemap": true,
+      "file": "start-here.html",
+      "key": "start",
+      "path": "/start-here.html",
+      "sitemap": true,
+      "title": "Start here: a beginner’s guide to taekwondo forms — TKDflow",
+      "description": "New to taekwondo forms? Practical paths for new students, parents and returning learners: how WT/Kukkiwon, ITF and ATA differ, finding your form, reading poses and directions, and using the free lessons."
+    },
+    {
+      "file": "forms.html",
+      "key": "forms",
+      "path": "/forms.html",
+      "sitemap": true,
       "title": "Forms Library — TKDflow",
       "description": "Search and filter taekwondo forms by style, belt and difficulty. WT/Kukkiwon poomsae, ITF patterns and ATA Songahm forms."
     },
     {
-      "file": "taegeuk-1.html", "key": "forms", "path": "/taegeuk-1.html", "sitemap": true,
-      "title": "Taegeuk Il Jang (태극 1장) lesson — TKDflow",
-      "description": "Step through Taegeuk Il Jang movement by movement with an animated figure, Korean terms and directions."
+      "file": "techniques.html",
+      "key": "forms",
+      "path": "/techniques.html",
+      "sitemap": true,
+      "title": "Find a technique in the form lessons — TKDflow",
+      "description": "Search the blocks, strikes and kicks named in every TKDflow form lesson and open each lesson paused on the exact study pose."
     },
     {
-      "file": "community.html", "key": "community", "path": "/community.html", "sitemap": true,
-      "title": "Community (preview) — TKDflow",
-      "description": "A preview of the planned TKDflow community space. Posting is not open yet."
+      "file": "companions.html",
+      "key": "forms",
+      "path": "/companions.html",
+      "sitemap": true,
+      "title": "Read and print companions for every lesson — TKDflow",
+      "description": "Every TKDflow form lesson as plain text to read or print: study poses, count labels, turns, kihap and spoken instructions, each linked to the paused lesson."
     },
     {
-      "file": "forum.html", "key": "forum", "path": "/forum.html", "sitemap": true,
-      "title": "Forum (preview) — TKDflow",
-      "description": "A preview of the planned TKDflow discussion forum, shown with example threads. Posting is not open yet."
+      "file": "school-forms.html",
+      "key": "forms",
+      "path": "/school-forms.html",
+      "sitemap": true,
+      "title": "My school’s forms — TKDflow",
+      "description": "Write down your own school’s belt or level names in your order, add the forms for each and print the list. Saved only in your browser; no account needed."
     },
     {
-      "file": "competitions.html", "key": "events", "path": "/competitions.html", "sitemap": true,
-      "title": "Events — TKDflow",
-      "description": "Upcoming taekwondo competitions, each linked to the organiser’s official page with the date it was last checked."
+      "file": "compare.html",
+      "key": "forms",
+      "path": "/compare.html",
+      "sitemap": true,
+      "title": "Compare two forms — TKDflow",
+      "description": "Choose two taekwondo forms and see their style, series, typical belt or level and lesson counts side by side, with links to each lesson and its printable text."
     },
     {
-      "file": "about.html", "key": "about", "path": "/about.html", "sitemap": true,
+      "file": "glossary.html",
+      "key": "forms",
+      "path": "/glossary.html",
+      "sitemap": true,
+      "title": "Taekwondo words explained — TKDflow",
+      "description": "Short, plain-English meanings for 12 Korean taekwondo terms from Kukkiwon’s terminology reference, such as Chagi, Makgi and Junbi-jase, with source pages and lesson examples where the forms have them."
+    },
+    {
+      "file": "history.html",
+      "key": "forms",
+      "path": "/history.html",
+      "sitemap": true,
+      "title": "A short history of taekwondo — TKDflow",
+      "description": "How modern taekwondo took shape, from the post-war Korean kwans to a national association, Kukkiwon, World Taekwondo, the ITF and the Olympic and Paralympic Games, with each date sourced to the organization that records it."
+    },
+    {
+      "file": "videos.html",
+      "key": "forms",
+      "path": "/videos.html",
+      "sitemap": true,
+      "title": "Watch and learn: a taekwondo video gallery — TKDflow",
+      "description": "Seven taekwondo videos chosen for what they teach, from Kukkiwon, ITF and ATA forms explained move by move to Olympic sparring, each with the publisher named and what to watch for."
+    },
+    {
+      "file": "companions/taegeuk-1.html",
+      "key": "forms",
+      "path": "/companions/taegeuk-1.html",
+      "sitemap": true,
+      "title": "Taegeuk Il Jang — read and print companion — TKDflow",
+      "description": "Taegeuk Il Jang (WT/Kukkiwon) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/taegeuk-2.html",
+      "key": "forms",
+      "path": "/companions/taegeuk-2.html",
+      "sitemap": true,
+      "title": "Taegeuk Yi Jang — read and print companion — TKDflow",
+      "description": "Taegeuk Yi Jang (WT/Kukkiwon) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/taegeuk-3.html",
+      "key": "forms",
+      "path": "/companions/taegeuk-3.html",
+      "sitemap": true,
+      "title": "Taegeuk Sam Jang — read and print companion — TKDflow",
+      "description": "Taegeuk Sam Jang (WT/Kukkiwon) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/taegeuk-4.html",
+      "key": "forms",
+      "path": "/companions/taegeuk-4.html",
+      "sitemap": true,
+      "title": "Taegeuk Sa Jang — read and print companion — TKDflow",
+      "description": "Taegeuk Sa Jang (WT/Kukkiwon) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/taegeuk-5.html",
+      "key": "forms",
+      "path": "/companions/taegeuk-5.html",
+      "sitemap": true,
+      "title": "Taegeuk Oh Jang — read and print companion — TKDflow",
+      "description": "Taegeuk Oh Jang (WT/Kukkiwon) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/taegeuk-6.html",
+      "key": "forms",
+      "path": "/companions/taegeuk-6.html",
+      "sitemap": true,
+      "title": "Taegeuk Yuk Jang — read and print companion — TKDflow",
+      "description": "Taegeuk Yuk Jang (WT/Kukkiwon) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/taegeuk-7.html",
+      "key": "forms",
+      "path": "/companions/taegeuk-7.html",
+      "sitemap": true,
+      "title": "Taegeuk Chil Jang — read and print companion — TKDflow",
+      "description": "Taegeuk Chil Jang (WT/Kukkiwon) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/taegeuk-8.html",
+      "key": "forms",
+      "path": "/companions/taegeuk-8.html",
+      "sitemap": true,
+      "title": "Taegeuk Pal Jang — read and print companion — TKDflow",
+      "description": "Taegeuk Pal Jang (WT/Kukkiwon) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/koryo.html",
+      "key": "forms",
+      "path": "/companions/koryo.html",
+      "sitemap": true,
+      "title": "Koryo — read and print companion — TKDflow",
+      "description": "Koryo (WT/Kukkiwon) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/keumgang.html",
+      "key": "forms",
+      "path": "/companions/keumgang.html",
+      "sitemap": true,
+      "title": "Keumgang — read and print companion — TKDflow",
+      "description": "Keumgang (WT/Kukkiwon) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/taebaek.html",
+      "key": "forms",
+      "path": "/companions/taebaek.html",
+      "sitemap": true,
+      "title": "Taebaek — read and print companion — TKDflow",
+      "description": "Taebaek (WT/Kukkiwon) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/pyongwon.html",
+      "key": "forms",
+      "path": "/companions/pyongwon.html",
+      "sitemap": true,
+      "title": "Pyongwon — read and print companion — TKDflow",
+      "description": "Pyongwon (WT/Kukkiwon) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/sipjin.html",
+      "key": "forms",
+      "path": "/companions/sipjin.html",
+      "sitemap": true,
+      "title": "Sipjin — read and print companion — TKDflow",
+      "description": "Sipjin (WT/Kukkiwon) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/jitae.html",
+      "key": "forms",
+      "path": "/companions/jitae.html",
+      "sitemap": true,
+      "title": "Jitae — read and print companion — TKDflow",
+      "description": "Jitae (WT/Kukkiwon) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/chon-ji.html",
+      "key": "forms",
+      "path": "/companions/chon-ji.html",
+      "sitemap": true,
+      "title": "Chon-Ji — read and print companion — TKDflow",
+      "description": "Chon-Ji (ITF) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/dan-gun.html",
+      "key": "forms",
+      "path": "/companions/dan-gun.html",
+      "sitemap": true,
+      "title": "Dan-Gun — read and print companion — TKDflow",
+      "description": "Dan-Gun (ITF) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/do-san.html",
+      "key": "forms",
+      "path": "/companions/do-san.html",
+      "sitemap": true,
+      "title": "Do-San — read and print companion — TKDflow",
+      "description": "Do-San (ITF) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/won-hyo.html",
+      "key": "forms",
+      "path": "/companions/won-hyo.html",
+      "sitemap": true,
+      "title": "Won-Hyo — read and print companion — TKDflow",
+      "description": "Won-Hyo (ITF) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/yul-gok.html",
+      "key": "forms",
+      "path": "/companions/yul-gok.html",
+      "sitemap": true,
+      "title": "Yul-Gok — read and print companion — TKDflow",
+      "description": "Yul-Gok (ITF) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/joong-gun.html",
+      "key": "forms",
+      "path": "/companions/joong-gun.html",
+      "sitemap": true,
+      "title": "Joong-Gun — read and print companion — TKDflow",
+      "description": "Joong-Gun (ITF) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/songahm-1.html",
+      "key": "forms",
+      "path": "/companions/songahm-1.html",
+      "sitemap": true,
+      "title": "Songahm 1 — read and print companion — TKDflow",
+      "description": "Songahm 1 (ATA Songahm) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/songahm-2.html",
+      "key": "forms",
+      "path": "/companions/songahm-2.html",
+      "sitemap": true,
+      "title": "Songahm 2 — read and print companion — TKDflow",
+      "description": "Songahm 2 (ATA Songahm) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "companions/songahm-3.html",
+      "key": "forms",
+      "path": "/companions/songahm-3.html",
+      "sitemap": true,
+      "title": "Songahm 3 — read and print companion — TKDflow",
+      "description": "Songahm 3 (ATA Songahm) as plain text to read or print: every study pose with its count label, turn, kihap and spoken instruction, linked to the paused lesson."
+    },
+    {
+      "file": "taegeuk-1.html",
+      "key": "forms",
+      "path": "/taegeuk-1.html",
+      "sitemap": true,
+      "title": "Taegeuk Il Jang — 3D study lesson | TKDflow",
+      "description": "Study Taegeuk Il Jang with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "community.html",
+      "key": "community",
+      "path": "/community.html",
+      "sitemap": true,
+      "title": "Community — TKDflow",
+      "description": "Ask questions, compare taekwondo curricula and explore learning resources in the TKDflow community."
+    },
+    {
+      "file": "forum.html",
+      "key": "community",
+      "path": "/forum.html",
+      "sitemap": false,
+      "title": "Community — TKDflow",
+      "description": "Discussions and learning resources are now together in the TKDflow community.",
+      "noindex": true,
+      "canonical": false
+    },
+    {
+      "file": "competitions.html",
+      "key": "events",
+      "path": "/competitions.html",
+      "sitemap": true,
+      "title": "Taekwondo events 2026–2027 — TKDflow",
+      "description": "Search official worldwide taekwondo events for 2026 and 2027 by year, country, organization, discipline and major championship."
+    },
+    {
+      "file": "first-tournament.html",
+      "key": "events",
+      "path": "/first-tournament.html",
+      "sitemap": true,
+      "title": "Your first taekwondo tournament — TKDflow",
+      "description": "Step-by-step checklists and plain explanations for a first USA Taekwondo, AAU Taekwondo or American Taekwondo United tournament, for forms and sparring."
+    },
+    {
+      "file": "referee.html",
+      "key": "referee",
+      "path": "/referee.html",
+      "sitemap": true,
+      "title": "Referee practice: score sparring exchanges in 3D — TKDflow",
+      "description": "Watch sparring exchanges in a 3D arena and decide the points and penalties under World Taekwondo’s November 2026 rules and AAU Taekwondo’s youth and Grassroot profiles, with the official who decides and the article for each call."
+    },
+    {
+      "file": "referee-guide.html",
+      "key": "referee",
+      "path": "/referee-guide.html",
+      "sitemap": true,
+      "title": "A practical guide to refereeing taekwondo sparring — TKDflow",
+      "description": "Who decides what, how a bout runs, what scores, Gam-jeom penalties and exceptions, commands, stoppages and video review under World Taekwondo’s November 2026 rules, plus AAU youth and Grassroot head-contact rules, with article and page references."
+    },
+    {
+      "file": "about.html",
+      "key": "about",
+      "path": "/about.html",
+      "sitemap": true,
       "title": "About & project status — TKDflow",
-      "description": "What TKDflow offers today, which features are paused or in preview, and how content is reviewed."
+      "description": "Discover TKDflow, Meghna Sankar’s approach to taekwondo education, and the people and sources behind the project."
     },
     {
-      "file": "auth.html", "key": "auth", "path": "/auth.html", "sitemap": false, "noindex": true,
+      "file": "founder.html",
+      "key": "about",
+      "path": "/founder.html",
+      "sitemap": true,
+      "title": "Meghna Sankar — Founder of TKDflow",
+      "description": "Meghna Sankar is a second-degree Kukkiwon black belt who has trained in taekwondo since age five, and the founder of TKDflow, a free study companion for taekwondo forms."
+    },
+    {
+      "file": "auth.html",
+      "key": "auth",
+      "path": "/auth.html",
+      "sitemap": false,
+      "noindex": true,
       "title": "Sign in — TKDflow",
       "description": "Sign in to your TKDflow account."
     },
     {
-      "file": "profile.html", "key": "profile", "path": "/profile.html", "sitemap": false, "noindex": true,
+      "file": "profile.html",
+      "key": "profile",
+      "path": "/profile.html",
+      "sitemap": false,
+      "noindex": true,
       "title": "My profile — TKDflow",
       "description": "Manage your TKDflow profile."
     },
     {
-      "file": "404.html", "key": "404", "path": "/404.html", "sitemap": false, "noindex": true, "canonical": false,
+      "file": "404.html",
+      "key": "404",
+      "path": "/404.html",
+      "sitemap": false,
+      "noindex": true,
+      "canonical": false,
       "title": "Page not found — TKDflow",
       "description": "The page you were looking for could not be found."
+    },
+    {
+      "file": "taegeuk-2.html",
+      "key": "forms",
+      "path": "/taegeuk-2.html",
+      "sitemap": true,
+      "title": "Taegeuk Yi Jang — 3D study lesson | TKDflow",
+      "description": "Study Taegeuk Yi Jang with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "taegeuk-3.html",
+      "key": "forms",
+      "path": "/taegeuk-3.html",
+      "sitemap": true,
+      "title": "Taegeuk Sam Jang — 3D study lesson | TKDflow",
+      "description": "Study Taegeuk Sam Jang with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "taegeuk-4.html",
+      "key": "forms",
+      "path": "/taegeuk-4.html",
+      "sitemap": true,
+      "title": "Taegeuk Sa Jang — 3D study lesson | TKDflow",
+      "description": "Study Taegeuk Sa Jang with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "taegeuk-5.html",
+      "key": "forms",
+      "path": "/taegeuk-5.html",
+      "sitemap": true,
+      "title": "Taegeuk Oh Jang — 3D study lesson | TKDflow",
+      "description": "Study Taegeuk Oh Jang with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "taegeuk-6.html",
+      "key": "forms",
+      "path": "/taegeuk-6.html",
+      "sitemap": true,
+      "title": "Taegeuk Yuk Jang — 3D study lesson | TKDflow",
+      "description": "Study Taegeuk Yuk Jang with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "taegeuk-7.html",
+      "key": "forms",
+      "path": "/taegeuk-7.html",
+      "sitemap": true,
+      "title": "Taegeuk Chil Jang — 3D study lesson | TKDflow",
+      "description": "Study Taegeuk Chil Jang with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "taegeuk-8.html",
+      "key": "forms",
+      "path": "/taegeuk-8.html",
+      "sitemap": true,
+      "title": "Taegeuk Pal Jang — 3D study lesson | TKDflow",
+      "description": "Study Taegeuk Pal Jang with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "chon-ji.html",
+      "key": "forms",
+      "path": "/chon-ji.html",
+      "sitemap": true,
+      "title": "Chon-Ji — 3D study lesson | TKDflow",
+      "description": "Study Chon-Ji with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "dan-gun.html",
+      "key": "forms",
+      "path": "/dan-gun.html",
+      "sitemap": true,
+      "title": "Dan-Gun — 3D study lesson | TKDflow",
+      "description": "Study Dan-Gun with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "do-san.html",
+      "key": "forms",
+      "path": "/do-san.html",
+      "sitemap": true,
+      "title": "Do-San — 3D study lesson | TKDflow",
+      "description": "Study Do-San with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "won-hyo.html",
+      "key": "forms",
+      "path": "/won-hyo.html",
+      "sitemap": true,
+      "title": "Won-Hyo — 3D study lesson | TKDflow",
+      "description": "Study Won-Hyo with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "yul-gok.html",
+      "key": "forms",
+      "path": "/yul-gok.html",
+      "sitemap": true,
+      "title": "Yul-Gok — 3D study lesson | TKDflow",
+      "description": "Study Yul-Gok with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "joong-gun.html",
+      "key": "forms",
+      "path": "/joong-gun.html",
+      "sitemap": true,
+      "title": "Joong-Gun — 3D study lesson | TKDflow",
+      "description": "Study Joong-Gun with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "songahm-1.html",
+      "key": "forms",
+      "path": "/songahm-1.html",
+      "sitemap": true,
+      "title": "Songahm 1 — 3D study lesson | TKDflow",
+      "description": "Study Songahm 1 with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "songahm-2.html",
+      "key": "forms",
+      "path": "/songahm-2.html",
+      "sitemap": true,
+      "title": "Songahm 2 — 3D study lesson | TKDflow",
+      "description": "Study Songahm 2 with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "songahm-3.html",
+      "key": "forms",
+      "path": "/songahm-3.html",
+      "sitemap": true,
+      "title": "Songahm 3 — 3D study lesson | TKDflow",
+      "description": "Study Songahm 3 with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "keumgang.html",
+      "key": "forms",
+      "path": "/keumgang.html",
+      "sitemap": true,
+      "title": "Keumgang — 3D study lesson | TKDflow",
+      "description": "Study Keumgang with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "koryo.html",
+      "key": "forms",
+      "path": "/koryo.html",
+      "sitemap": true,
+      "title": "Koryo — 3D study lesson | TKDflow",
+      "description": "Study Koryo with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "taebaek.html",
+      "key": "forms",
+      "path": "/taebaek.html",
+      "sitemap": true,
+      "title": "Taebaek — 3D study lesson | TKDflow",
+      "description": "Study Taebaek with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "pyongwon.html",
+      "key": "forms",
+      "path": "/pyongwon.html",
+      "sitemap": true,
+      "title": "Pyongwon — 3D study lesson | TKDflow",
+      "description": "Study Pyongwon with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "sipjin.html",
+      "key": "forms",
+      "path": "/sipjin.html",
+      "sitemap": true,
+      "title": "Sipjin — 3D study lesson | TKDflow",
+      "description": "Study Sipjin with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "jitae.html",
+      "key": "forms",
+      "path": "/jitae.html",
+      "sitemap": true,
+      "title": "Jitae — 3D study lesson | TKDflow",
+      "description": "Study Jitae with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+    },
+    {
+      "file": "learning.html",
+      "key": "forms",
+      "path": "/learning.html",
+      "sitemap": false,
+      "noindex": true,
+      "title": "My learning — TKDflow",
+      "description": "Your private saved taekwondo forms and lesson study positions."
+    },
+    {
+      "file": "lesson-faq.html",
+      "key": "forms",
+      "path": "/lesson-faq.html",
+      "sitemap": true,
+      "title": "Lesson questions & answers — TKDflow",
+      "description": "Answers from TKDflow community moderators to common questions about the taekwondo form lessons, linked to the poses they explain."
+    },
+    {
+      "file": "lesson-help.html",
+      "key": "forms",
+      "path": "/lesson-help.html",
+      "sitemap": false,
+      "noindex": true,
+      "title": "My lesson questions — TKDflow",
+      "description": "Your private lesson questions, their review status and moderator replies."
     }
   ]
 }

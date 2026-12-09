@@ -1,15 +1,23 @@
+import {bounded} from '../lib/account-ops.js';
 /* profile.html controller. All member text is rendered with textContent.
    A SessionGuard discards results that arrive for a user who is no longer
-   the signed-in user (sign-out or account switch in another tab). */
+   the signed-in user (sign-out or account switch in another tab).
+   Age policy (docs/account-age-policy.md): a tab with a known under-13 result
+   never starts the account client here, and a stored legacy profile with an
+   age under 13 is HELD — not shown, not editable, nothing written, converted
+   or deleted. */
+import { loadSchoolDirectory } from '../lib/school-directory.js';
+import { initSchoolReview, showSchoolSubmission } from '../lib/school-review.js';
 import { ACCOUNTS } from '../config.js';
-import { getAccountService, accountsConfigured, hasStoredSession } from '../lib/account-service.js';
+import { getAccountService, accountsConfigured, storedSessionState, logoutVerdict } from '../lib/account-service.js';
 import { initials } from '../lib/profile-model.js';
-import { fetchSchoolNames, currentSession } from '../lib/account-ops.js';
+import { currentSession } from '../lib/account-ops.js';
 import { SessionGuard, loadOwnProfile, saveProfile, requestReset, logout } from '../lib/auth-flows.js';
 import {
-  populateBelts, populateSchools, wireNewSchool, readProfileForm, showFieldErrors, createStatus, withBusy,
+  populateBelts, schoolPicker, readProfileForm, showFieldErrors, createStatus, withBusy,
 } from '../lib/profile-form.js';
 import { beltColor } from '../lib/belts.js';
+import { sharedEligibilityStore, INELIGIBLE } from '../lib/age-gate.js';
 import { h, replaceChildren } from '../lib/dom.js';
 
 const $ = (id) => document.getElementById(id);
@@ -20,15 +28,41 @@ let client = null;
 let original = null;   // last saved profile values
 let joinedAt = null;
 let email = '';
+const eligibility = sharedEligibilityStore();   // shared with the site header, which follows an under-13 hold at once
+
+const publicLinks = () => [
+  h('a', { class: 'btn btn-primary', href: '/forms.html' }, 'Browse the forms library'),
+  h('a', { class: 'btn btn-secondary', href: '/taegeuk-1.html' }, 'Open the Taegeuk Il Jang lesson'),
+];
+
+const HELD_TITLE = 'This account is on hold';
+const HELD_TEXT =
+  'TKDflow individual accounts are for ages 13 and over. The age recorded on this profile is under 13, so the profile '
+  + 'can’t be viewed or edited here. Nothing has been deleted; the site owner will '
+  + 'review held accounts before member accounts reopen. The forms library and lessons work without signing in.';
+
+function showHeld() {
+  eligibility.record('under-13');
+  guard.switchTo(null);                         // invalidate pending profile/school responses
+  original = null;
+  email = '';
+  joinedAt = null;
+  replaceChildren($('edit-form'));               // drop any form fields from the page
+  showState(HELD_TITLE, HELD_TEXT, publicLinks());
+}
 
 function showState(title, text, actions = []) {
   $('profile-wrap').hidden = true;
+  $('school-review').hidden = true;
+  $('school-review-list').replaceChildren();
   $('profile-state').hidden = false;
   $('state-title').textContent = title;
   $('state-text').textContent = text;
   replaceChildren($('state-actions'), ...actions);
   replaceChildren($('hero-inner'), h('p', { text: title }));
 }
+
+const showPublic = () => showState('You can use TKDflow without an account', 'Accounts aren’t available for you, but the forms library and lessons are free to use without an account or entering account details.', publicLinks());
 
 const retryButton = (label, fn) => h('button', { type: 'button', class: 'btn btn-primary', on: { click: fn } }, label);
 
@@ -56,20 +90,17 @@ function fillForm(p) {
   $('p-username').value = p.username || '';
   $('p-age').value = p.age ?? '';
   populateBelts($('p-belt'), p.belt_level || '');
-  populateSchools($('p-school'), [], p.school_name || '');
-  $('p-school-new').value = '';
+  schoolPicker('p').setProfile(p);
   showFieldErrors('p', {});
 }
 
 async function loadSchools() {
-  const t = guard.token();
-  const { data, error } = await fetchSchoolNames(client);
-  if (!guard.isCurrent(t)) return;
-  // Re-populate around the CURRENT selection — never reset an edit in progress.
-  populateSchools($('p-school'), data, $('p-school').value, { unavailable: Boolean(error) });
-  const help = $('p-school-help');
-  help.hidden = !error;
-  help.textContent = error ? 'The school list could not load. Your current school is kept; you can still add a new one.' : '';
+  const token = guard.token();
+  const data = await loadSchoolDirectory(client);
+  if (!guard.isCurrent(token)) return;
+  schoolPicker('p').setData(data);
+  initSchoolReview(client,data,()=>guard.isCurrent(token));
+  showSchoolSubmission(client,()=>guard.isCurrent(token));
 }
 
 async function load() {
@@ -80,14 +111,42 @@ async function load() {
   if (outcome.kind === 'signed-out') { location.assign('/auth.html'); return; }
   if (outcome.kind === 'error') { showState('Your profile could not be loaded', outcome.message, [retryButton('Try again', load)]); return; }
   if (outcome.kind === 'missing') { location.assign('/auth.html?mode=complete'); return; }
+  if (outcome.kind === 'held') {
+    showHeld();
+    await logout(client, { stillSignedIn: () => storedSessionState() !== 'absent' });   // local sign-out attempt only; the record is untouched
+    return;
+  }
   const p = outcome.profile;
   joinedAt = p.created_at || null;
-  original = { full_name: p.full_name, username: p.username, age: p.age ?? null, belt_level: p.belt_level ?? null, school_name: p.school_name ?? null };
+  original = { full_name: p.full_name, username: p.username, age: p.age ?? null, belt_level: p.belt_level ?? null, school_name: p.school_name ?? null, ...Object.fromEntries(['school_directory_id','school_country','school_region','school_city','school_website'].map(key=>[key,p[key]??null])) };
   renderProfile(original);
   fillForm(original);
   $('profile-state').hidden = true;
   $('profile-wrap').hidden = false;
   loadSchools();
+}
+
+// Show the provider actually linked to this account, rather than a second
+// connect prompt after a successful Google sign-in.
+let googleConnectionCheck = 0;
+async function updateGoogleConnection() {
+  const button = $('connect-google');
+  const status = $('google-link-status');
+  button.hidden = true;
+  if (!ACCOUNTS.googleEnabled) { status.textContent = ''; return; }
+  const token = guard.token();
+  const check = ++googleConnectionCheck;
+  status.textContent = 'Checking Google connection…';
+  const { data, error } = await bounded(() => client.auth.getUserIdentities(), { label: 'Google connection' });
+  if (!guard.isCurrent(token) || check !== googleConnectionCheck) return;
+  if (error) {
+    status.textContent = 'Your Google connection could not be checked. Reload this page to try again.';
+    return;
+  }
+  const connected = Array.isArray(data?.identities) && data.identities.some((identity) => identity?.provider === 'google');
+  button.hidden = connected;
+  button.disabled = false;
+  status.textContent = connected ? 'Google is connected. You can sign in with Google.' : '';
 }
 
 async function onSave(e) {
@@ -97,11 +156,17 @@ async function onSave(e) {
   await withBusy($('btn-save'), 'Saving…', async () => {
     const outcome = await saveProfile(client, guard, original, readProfileForm('p'));
     if (outcome.kind === 'stale') return;
+    if (outcome.kind === 'held') {
+      showHeld();
+      await logout(client, { stillSignedIn: () => storedSessionState() !== 'absent' });
+      return;
+    }
     if (outcome.kind === 'saved') {
       original = outcome.profile;
       renderProfile(original);
-      populateSchools($('p-school'), [...$('p-school').options].map((o) => o.value), original.school_name || '');
-      $('p-school-new').value = '';
+      schoolPicker('p').setProfile(original);
+      const token=guard.token();
+      showSchoolSubmission(client,()=>guard.isCurrent(token));
       msg.show('Profile updated.', 'success');
       return;
     }
@@ -121,16 +186,41 @@ async function onReset() {
   });
 }
 
+/** Log out of this device (the SDK's local sign-out only; nothing is removed by
+ *  hand). The home page loads only when the stored session is confirmed absent.
+ *  This attempt's answer is used only if this page's identity is unchanged, or
+ *  changed exactly once, to signed out (the expected effect of this sign-out).
+ *  After any other change (signed out then back in, another account) the auth
+ *  listener is in charge and this answer is dropped. That protects the page and
+ *  its redirect from a stale answer; it can't recall a sign-out request the SDK
+ *  has already started. An under-13 result recorded meanwhile shows the public
+ *  route instead. */
 async function onLogout() {
   msg.clear();
+  const start = guard.token();
   await withBusy($('btn-logout'), 'Logging out…', async () => {
-    const outcome = await logout(client, { stillSignedIn: () => hasStoredSession() });
-    if (outcome.kind !== 'signed-out') { msg.show(outcome.message, 'error'); return; }   // never redirect while a session remains
-    location.assign('/');
+    await logout(client, { stillSignedIn: () => storedSessionState() !== 'absent' });
+    const expected = guard.isCurrent(start) || (guard.userId === null && guard.generation === start.generation + 1);
+    if (!expected) return;
+    if (eligibility.read() === INELIGIBLE) { showPublic(); return; }
+    const verdict = logoutVerdict(storedSessionState());
+    if (verdict.verified) { location.assign('/'); return; }
+    msg.show(verdict.message, 'error');
   });
 }
 
+/** After this page's session ends: private fields are hidden at once, and the
+ *  text says only what the stored session confirms. */
+const SIGNED_OUT = {
+  absent: ['You have been signed out', 'Sign in again to see your profile.'],
+  present: ['You’re signed out on this page', 'This browser may still keep your sign-in. Reload this page to check.'],
+  unknown: ['You’re signed out on this page', 'Couldn’t confirm that you’re logged out in this browser. Reload this page to check.'],
+};
+
 async function main() {
+  // Known under-13 result in this tab: public routes only, before any profile
+  // form is shown or the account client starts.
+  if (eligibility.read() === INELIGIBLE) { showPublic(); return; }
   if (!accountsConfigured()) {
     showState('Member accounts are paused', ACCOUNTS.disabledReason, [
       h('a', { class: 'btn btn-primary', href: '/forms.html' }, 'Browse the forms library'),
@@ -145,26 +235,37 @@ async function main() {
     return;
   }
   client = service.client;
+  $('connect-google').addEventListener('click',async()=>{
+    $('connect-google').disabled=true;
+    const result=await bounded(()=>client.auth.linkIdentity({provider:'google',options:{redirectTo:`${location.origin}/profile.html`}}),{label:'Connecting Google'});
+    if(result.error){$('google-link-status').textContent='Google could not be connected. Please try again.';$('connect-google').disabled=false;}
+  });
   const { session, error } = await currentSession(client);
   if (error) { showState('We couldn’t check your sign-in', 'Please try again.', [retryButton('Try again', () => location.reload())]); return; }
   if (!session) { location.assign('/auth.html'); return; }
   guard.switchTo(session.user.id);
   email = session.user.email || '';
+  updateGoogleConnection();
 
   client.auth.onAuthStateChange((event, next) => {
     setTimeout(() => {
+      // An under-13 result recorded in this tab meanwhile: the public route only, no account states.
+      if (eligibility.read() === INELIGIBLE) { guard.switchTo(null); showPublic(); return; }
       const nextId = next?.user?.id ?? null;
+      if (nextId === guard.userId && event === 'USER_UPDATED') { updateGoogleConnection(); return; }
       if (!guard.switchTo(nextId)) return;
       if (!nextId) {
-        showState('You have been signed out', 'Sign in again to see your profile.', [h('a', { class: 'btn btn-primary', href: '/auth.html' }, 'Sign in')]);
+        const [title, text] = SIGNED_OUT[storedSessionState()];
+        showState(title, text, [h('a', { class: 'btn btn-primary', href: '/auth.html' }, 'Sign in')]);
         return;
       }
       email = next.user.email || '';
+      updateGoogleConnection();
       load();
     }, 0);
   });
 
-  wireNewSchool($('p-school'), $('p-school-new-wrap'), $('p-school-new'));
+  schoolPicker('p');
   $('edit-form').addEventListener('submit', onSave);
   $('btn-reset').addEventListener('click', onReset);
   $('btn-logout').addEventListener('click', onLogout);

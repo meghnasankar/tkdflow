@@ -1,278 +1,153 @@
-/* Live-site checker. The "deployment" is the local preview server serving
-   this checkout, so a passing run proves the checks are not false alarms;
-   each negative case swaps in one faulty response. No network access. */
-import { test, describe, before, after } from 'node:test';
+/* The read-only live checker (npm run check:live), exercised against the real
+   local preview server, which applies vercel.json headers, redirects and the
+   private-path rules. A wrapper changes single responses to prove each kind of
+   difference is reported. Also: every dot-file in the checkout is excluded from
+   deployment, so production can't serve one (it served /.gitattributes). */
+import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { spawn } from 'node:child_process';
-import { createPreviewServer } from '../scripts/serve.mjs';
-import {
-  parseBase, parseArgs, fetchBounded, runLiveChecks, formatReport, MISSING_PATH, LiveError,
-} from '../scripts/check-live.mjs';
+import {readFileSync,readdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {createPreviewServer} from '../scripts/serve.mjs';
+import {runLiveChecks,privatePaths,parseArgs,parseOrigin,publicFileProblem,headerExpectations,UsageError} from '../scripts/check-live.mjs';
+import {mkdtempSync,mkdirSync,writeFileSync,symlinkSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 
-let enforced; let reportOnly; let base; let roBase;
+const ROOT=fileURLToPath(new URL('..',import.meta.url));
+let server,origin;
+before(async()=>{server=await createPreviewServer({root:ROOT});await new Promise(r=>server.listen(0,'127.0.0.1',r));origin=`http://127.0.0.1:${server.address().port}`;});
+after(()=>new Promise(r=>server.close(r)));
+const failures=results=>results.filter(r=>!r.pass).map(r=>r.name);
 
-before(async () => {
-  enforced = await createPreviewServer();
-  reportOnly = await createPreviewServer({ reportOnly: true });
-  await Promise.all([enforced, reportOnly].map((s) => new Promise((r) => s.listen(0, '127.0.0.1', r))));
-  base = `http://127.0.0.1:${enforced.address().port}`;
-  roBase = `http://127.0.0.1:${reportOnly.address().port}`;
-});
-after(() => { enforced?.close(); reportOnly?.close(); });
-
-/** Real responses from the preview server, except the overridden paths. */
-function faulty(overrides) {
-  return (url, opts) => {
-    const path = new URL(url).pathname;
-    const o = overrides[path];
-    return o ? o(url, opts) : fetch(url, opts);
-  };
-}
-/** A copy of the real response for `path` with headers/body/status changed. */
-const tweak = (change) => async (url, opts) => {
-  const real = await fetch(url, opts);
-  const headers = new Headers(real.headers);
-  const body = Buffer.from(await real.arrayBuffer());
-  const out = change({ status: real.status, headers, body }) ?? { status: real.status, headers, body };
-  return new Response(out.body, { status: out.status, headers: out.headers });
-};
-const html = (body, status = 200) => () => new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8' } });
-const failedNames = (s) => s.results.filter((r) => !r.ok).map((r) => r.name);
-const detailOf = (s, name) => s.results.find((r) => r.name === name).detail;
-
-describe('a correct deployment passes', () => {
-  test('enforced preview passes every check when enforced CSP is expected', async () => {
-    const s = await runLiveChecks({ base, cspMode: 'enforced' });
-    assert.deepEqual(failedNames(s), [], formatReport(s));
-    assert.ok(s.results.length >= 25);
-  });
-
-  test('report-only baseline passes when report-only is expected', async () => {
-    const s = await runLiveChecks({ base: roBase, cspMode: 'report-only' });
-    assert.deepEqual(failedNames(s), [], formatReport(s));
-  });
-
-  test('the CSP mode must match: enforced vs report-only are told apart both ways', async () => {
-    const a = await runLiveChecks({ base: roBase, cspMode: 'enforced' });
-    assert.deepEqual(failedNames(a), ['headers /', 'headers on 404']);
-    assert.match(detailOf(a, 'headers /'), /content-security-policy missing \(got content-security-policy-report-only\)/);
-    const b = await runLiveChecks({ base, cspMode: 'report-only' });
-    assert.deepEqual(failedNames(b), ['headers /', 'headers on 404']);
-  });
+test('every dot-file and dot-folder in the checkout is excluded from deployment',()=>{
+ const ignored=new Set(readFileSync(new URL('../.vercelignore',import.meta.url),'utf8').split('\n').map(l=>l.trim().replace(/^\//,'')).filter(l=>l&&!l.startsWith('#')));
+ const dots=readdirSync(ROOT).filter(n=>n.startsWith('.')&&!['.git','.vercelignore'].includes(n));
+ assert.ok(dots.includes('.gitattributes'));
+ for(const n of dots)assert.ok(ignored.has(n),`${n} is listed in .vercelignore`);
+ const paths=privatePaths(ROOT);
+ for(const p of ['.gitattributes','.gitignore','.vercelignore','vercel.json','SETUP.md','supabase-setup.sql'])assert.ok(paths.includes(p),`checks /${p}`);
+ assert.ok(paths.some(p=>p.startsWith('.github/'))&&paths.some(p=>p.startsWith('supabase/'))&&paths.some(p=>p.startsWith('tests/')),'a real file inside each private folder');
 });
 
-describe('real failures are reported', () => {
-  test('bad status on a page, an asset and the 404 path', async () => {
-    const s = await runLiveChecks({ base, cspMode: 'enforced', fetchImpl: faulty({
-      '/forms.html': () => new Response('oops', { status: 500 }),
-      '/assets/og-image.png': () => new Response('', { status: 404 }),
-      [MISSING_PATH]: tweak((r) => ({ ...r, status: 200 })),
-    }) });
-    assert.match(detailOf(s, 'page /forms.html'), /status 500/);
-    assert.match(detailOf(s, 'og-image.png'), /status 404/);
-    assert.match(detailOf(s, 'branded 404'), /status 200, expected 404/);
-  });
-
-  test('missing or altered security headers', async () => {
-    const s = await runLiveChecks({ base, cspMode: 'enforced', fetchImpl: faulty({
-      '/': tweak(({ headers }) => {
-        headers.delete('x-frame-options');
-        headers.set('referrer-policy', 'unsafe-url');
-        headers.set('content-security-policy', `${headers.get('content-security-policy')}; script-src 'unsafe-inline'`);
-      }),
-      [MISSING_PATH]: tweak(({ headers }) => { headers.set('content-security-policy-report-only', 'x'); }),
-    }) });
-    const d = detailOf(s, 'headers /');
-    assert.match(d, /x-frame-options missing/);
-    assert.match(d, /referrer-policy differs/);
-    assert.match(d, /content-security-policy policy differs/);
-    assert.match(detailOf(s, 'headers on 404'), /both CSP headers sent/);
-  });
-
-  test('false-positive HTML: substitute pages, SPA fallbacks and unbranded 404s are caught', async () => {
-    const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-    const s = await runLiveChecks({ base, cspMode: 'enforced', fetchImpl: faulty({
-      '/forms.html': html(home),                                   // fallback served the home page
-      '/about.html': html('<html><title>Login – Vercel</title></html>'), // protection/login wall with 200
-      '/data/forms.json': html(home),                              // SPA fallback instead of JSON
-      [MISSING_PATH]: html('<h1>404: NOT_FOUND</h1>', 404),        // platform default 404
-      '/robots.txt': html(home),
-    }) });
-    assert.match(detailOf(s, 'page /forms.html'), /unexpected page title/);
-    assert.match(detailOf(s, 'page /about.html'), /unexpected page title/);
-    assert.match(detailOf(s, 'data/forms.json'), /expected application\/json/);
-    assert.match(detailOf(s, 'branded 404'), /no <title>/);
-    assert.match(detailOf(s, 'robots.txt'), /expected text\/plain|robots/);
-  });
-
-  test('malformed responses: bad JSON, wrong image bytes, broken or foreign redirects', async () => {
-    const s = await runLiveChecks({ base, cspMode: 'enforced', fetchImpl: faulty({
-      '/data/competitions.json': () => new Response('{"events": [', { headers: { 'content-type': 'application/json' } }),
-      '/data/forum.json': () => new Response('[]', { headers: { 'content-type': 'application/json' } }),
-      '/assets/og-image.png': () => new Response('<svg/>', { headers: { 'content-type': 'image/png' } }),
-      '/favicon.ico': () => new Response(Buffer.from('89504e470d0a1a0a00000000', 'hex'), { headers: { 'content-type': 'image/x-icon' } }),
-      '/index.html': () => new Response(null, { status: 308 }),
-    }) });
-    assert.match(detailOf(s, 'data/competitions.json'), /not valid JSON/);
-    assert.match(detailOf(s, 'data/forum.json'), /unexpected shape/);
-    assert.match(detailOf(s, 'og-image.png'), /not a valid 1200×630 PNG/);
-    assert.match(detailOf(s, 'favicon.ico'), /not a valid ICO/);
-    assert.match(detailOf(s, 'redirect /index.html → /'), /without a Location/);
-    const elsewhere = await runLiveChecks({ base, cspMode: 'enforced', fetchImpl: faulty({
-      '/index.html': () => new Response(null, { status: 308, headers: { location: 'https://example.invalid/' } }),
-    }) });
-    assert.match(detailOf(elsewhere, 'redirect /index.html → /'), /somewhere other than \//);
-    const temporary = await runLiveChecks({ base, cspMode: 'enforced', fetchImpl: faulty({
-      '/index.html': () => new Response(null, { status: 302, headers: { location: '/' } }),
-    }) });
-    assert.match(detailOf(temporary, 'redirect /index.html → /'), /expected a permanent redirect/);
-  });
-
-  test('duplicate/computed account properties and appended code cannot masquerade as the reviewed config', async () => {
-    for (const edit of [
-      (s) => s.replace('  enabled: false,', '  enabled: false,\n  enabled: true,'),
-      (s) => s.replace('  enabled: false,', "  enabled: false,\n  ['enabled']: true,"),
-      (s) => s + '\nglobalThis.notTheReviewedFile = true;\n',
-    ]) {
-      const summary = await runLiveChecks({ base, cspMode: 'enforced', fetchImpl: faulty({
-        '/js/config.js': tweak(({ status, headers, body }) => ({ status, headers, body: Buffer.from(edit(body.toString('utf8'))) })),
-      }) });
-      assert.match(detailOf(summary, 'accounts off (js/config.js)'), /differs from the reviewed file/);
-    }
-  });
-
-  test('accounts switched on, keys filled in, or a privileged key are failures; config is read as text only', async () => {
-    const cfg = (edit) => tweak(({ status, headers, body }) => ({ status, headers, body: Buffer.from(edit(body.toString('utf8'))) }));
-    const on = await runLiveChecks({ base, cspMode: 'enforced', fetchImpl: faulty({
-      '/js/config.js': cfg((t) => t.replace('  enabled: false,', '  enabled: true,').replace("googleEnabled: false", 'googleEnabled: true')),
-    }) });
-    assert.match(detailOf(on, 'accounts off (js/config.js)'), /not confirmed off\/empty: enabled, googleEnabled/);
-    const url = await runLiveChecks({ base, cspMode: 'enforced', fetchImpl: faulty({
-      '/js/config.js': cfg((t) => t.replace("supabaseUrl: '',", "supabaseUrl: 'https://abc.supabase.co',")),
-    }) });
-    assert.match(detailOf(url, 'accounts off (js/config.js)'), /supabaseUrl/);
-    // Synthetic secret-format key (same fixture style as key-check tests).
-    const secret = await runLiveChecks({ base, cspMode: 'enforced', fetchImpl: faulty({
-      '/js/config.js': cfg((t) => `${t}\n// sb_secret_${'x'.repeat(32)}\n`),
-    }) });
-    assert.match(detailOf(secret, 'accounts off (js/config.js)'), /privileged/);
-    globalThis.__liveCheckRan = false;
-    const evil = await runLiveChecks({ base, cspMode: 'enforced', fetchImpl: faulty({
-      '/js/config.js': cfg(() => 'globalThis.__liveCheckRan = true;'),
-    }) });
-    assert.equal(globalThis.__liveCheckRan, false, 'remote JavaScript is never evaluated');
-    assert.match(detailOf(evil, 'accounts off (js/config.js)'), /cannot confirm/);
-  });
+test('a deployment that matches this checkout passes every check, read-only',async()=>{
+ const methods=new Set();
+ const results=await runLiveChecks({origin,root:ROOT,fetchImpl:(url,init)=>{methods.add(init.method);return fetch(url,init);}});
+ assert.deepEqual(failures(results),[]);
+ assert.ok(results.length>150,'pages, scripts, styles, headers, redirects and private paths');
+ assert.deepEqual([...methods],['GET']);
 });
 
-describe('bounded requests', () => {
-  test('a request that never answers times out', async () => {
-    const t0 = Date.now();
-    await assert.rejects(fetchBounded('http://x.invalid/', { fetchImpl: () => new Promise(() => {}), timeoutMs: 50 }),
-      (e) => e instanceof LiveError && e.kind === 'timeout');
-    assert.ok(Date.now() - t0 < 1000);
-  });
-
-  test('headers that arrive but a body that never ends also times out', async () => {
-    const stalled = () => Promise.resolve(new Response(new ReadableStream({ start(c) { c.enqueue(new Uint8Array([60])); } })));
-    await assert.rejects(fetchBounded('http://x.invalid/', { fetchImpl: stalled, timeoutMs: 50 }), (e) => e.kind === 'timeout');
-  });
-
-  test('the abort signal reaches the request', async () => {
-    let signal;
-    const hang = (_u, opts) => { signal = opts.signal; return new Promise(() => {}); };
-    await assert.rejects(fetchBounded('http://x.invalid/', { fetchImpl: hang, timeoutMs: 20 }));
-    assert.equal(signal.aborted, true);
-  });
-
-  test('oversized bodies are cut off, declared or streamed', async () => {
-    const declared = () => Promise.resolve(new Response('x', { headers: { 'content-length': '999999999' } }));
-    await assert.rejects(fetchBounded('http://x.invalid/', { fetchImpl: declared, maxBytes: 1000 }), (e) => e.kind === 'too-large');
-    const streamed = () => Promise.resolve(new Response(new ReadableStream({
-      pull(c) { c.enqueue(new Uint8Array(4096)); },
-    })));
-    await assert.rejects(fetchBounded('http://x.invalid/', { fetchImpl: streamed, maxBytes: 10_000, timeoutMs: 2000 }), (e) => e.kind === 'too-large');
-  });
-
-  test('network errors and broken bodies become failures, not crashes, in a full run', async () => {
-    const s = await runLiveChecks({ base, cspMode: 'enforced', timeoutMs: 200, fetchImpl: faulty({
-      '/': () => Promise.reject(new TypeError('fetch failed')),
-      '/styles.css': () => new Promise(() => {}),
-      '/js/site.js': () => Promise.resolve(new Response(new ReadableStream({ pull(c) { c.error(new Error('reset')); } }))),
-    }) });
-    assert.match(detailOf(s, 'page /'), /^network:/);
-    assert.match(detailOf(s, 'headers /'), /^network:/);
-    assert.match(detailOf(s, 'styles.css'), /^timeout:/);
-    assert.match(detailOf(s, 'js/site.js'), /^network:/);
-    assert.equal(failedNames(s).length, 4);
-  });
-
-  test('redirects are not followed and no credentials are sent', async () => {
-    let seen;
-    await fetchBounded('http://x.invalid/', { fetchImpl: (_u, opts) => { seen = opts; return Promise.resolve(new Response('')); } });
-    assert.equal(seen.redirect, 'manual');
-    assert.equal(seen.credentials, 'omit');
-    assert.equal(seen.method, 'GET');
-    assert.deepEqual(Object.keys(seen.headers), ['user-agent']);
-  });
+test('changed bytes, a missing header, a wrong redirect and a served private file are each reported',async()=>{
+ const tamper=async(url,init)=>{
+  const u=new URL(url);
+  if(u.pathname==='/.gitattributes')return new Response('* text=auto\n',{status:200});
+  const r=await fetch(url,init);
+  if(u.pathname==='/js/site.js')return new Response((await r.text())+'\n',{status:200,headers:r.headers});
+  if(u.pathname==='/'){const h=new Headers(r.headers);h.delete('x-content-type-options');return new Response(await r.arrayBuffer(),{status:r.status,headers:h});}
+  if(u.pathname==='/forum.html')return new Response(null,{status:301,headers:{location:'/community.html'}});
+  return r;
+ };
+ const failed=failures(await runLiveChecks({origin,root:ROOT,fetchImpl:tamper}));
+ assert.ok(failed.includes('private /.gitattributes'),'served dot-file');
+ assert.ok(failed.includes('file /js/site.js'),'changed bytes');
+ assert.ok(failed.includes('header X-Content-Type-Options on /')||failed.some(n=>/^header x-content-type-options on \/$/i.test(n)),'missing header');
+ assert.ok(failed.includes('redirect /forum.html'),'wrong redirect status');
+ assert.equal(failed.length,4,`only the tampered responses fail: ${failed.join(', ')}`);
 });
 
-describe('arguments and output', () => {
-  test('base must be an https origin (http only on loopback), without credentials or paths', () => {
-    assert.deepEqual(parseBase('https://tkdflow.com'), { origin: 'https://tkdflow.com' });
-    assert.deepEqual(parseBase('https://tkdflow.com/'), { origin: 'https://tkdflow.com' });
-    assert.deepEqual(parseBase('http://127.0.0.1:8901'), { origin: 'http://127.0.0.1:8901' });
-    for (const bad of ['http://tkdflow.com', 'https://user:pw@tkdflow.com', 'https://tkdflow.com/forms.html', 'https://tkdflow.com/?x=1', 'ftp://tkdflow.com', 'tkdflow.com', '']) {
-      assert.ok(parseBase(bad).error, bad);
-    }
-  });
+test('npm run check:live exists and the command exits 0 against a matching deployment',async()=>{
+ assert.equal(JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).scripts['check:live'],'node scripts/check-live.mjs');
+ const r=await new Promise(resolve=>{
+  // spawnSync would block this process's own preview server, so run it asynchronously.
+  import('node:child_process').then(({spawn})=>{const c=spawn(process.execPath,['scripts/check-live.mjs','--origin',origin],{cwd:ROOT});let out='';c.stdout.on('data',d=>out+=d);c.on('close',code=>resolve({code,out}));});
+ });
+ assert.equal(r.code,0,r.out);assert.match(r.out,/^(\d+)\/\1 live checks passed for http:\/\/127\.0\.0\.1:\d+\.$/m);
+});
 
-  test('the CSP mode is mandatory and explicit; unknown arguments are refused', () => {
-    assert.match(parseArgs([]).error, /--csp/);
-    assert.match(parseArgs(['--csp', 'maybe']).error, /--csp/);
-    for (const mode of ['constructor', 'toString', '__proto__']) assert.match(parseArgs(['--csp', mode]).error, /--csp/);
-    assert.match(parseArgs(['--csp', 'enforced', '--token', 'x']).error, /unknown argument/);
-    assert.deepEqual(parseArgs(['--csp', 'report-only']), { base: 'https://tkdflow.com', cspMode: 'report-only', json: null });
-    assert.match(parseArgs(['--csp', 'enforced', '--json']).error, /--json/);
-  });
+test('the documented options work: --csp, --base (or --origin), --json; anything else is a usage error',async()=>{
+ assert.deepEqual(parseArgs(['--csp','report-only','--base','https://example.vercel.app/','--json','out.json','js/site.js']),{files:['js/site.js'],csp:'report-only',origin:'https://example.vercel.app',json:'out.json'});
+ assert.equal(parseArgs(['--origin','http://127.0.0.1:9']).origin,'http://127.0.0.1:9');
+ for(const bad of [['--csp','off'],['--base','https://x.example/path'],['--base'],['--nope']])assert.throws(()=>parseArgs(bad),bad.join(' '));
+ const report=failures(await runLiveChecks({origin,root:ROOT,csp:'report-only'}));
+ assert.ok(report.includes('header Content-Security-Policy-Report-Only on /')&&report.includes('header Content-Security-Policy on /'),'an enforcing deployment fails a report-only expectation');
+ const {spawn}=await import('node:child_process');
+ const code=await new Promise(r=>spawn(process.execPath,['scripts/check-live.mjs','--csp','maybe'],{cwd:ROOT}).on('close',r));
+ assert.equal(code,2,'usage error exit code');
+});
 
-  test('report never echoes response bodies', async () => {
-    const s = await runLiveChecks({ base, cspMode: 'enforced', fetchImpl: faulty({
-      '/forms.html': html('<title>SENSITIVE-BODY-MARKER</title>'),
-      '/data/forms.json': () => new Response('SENSITIVE-BODY-MARKER', { headers: { 'content-type': 'application/json' } }),
-    }) });
-    const out = formatReport(s) + JSON.stringify(s);
-    assert.doesNotMatch(out, /SENSITIVE-BODY-MARKER/);
-    assert.match(formatReport(s), /^FAIL {2}page \/forms\.html — /m);
-    assert.match(formatReport(s), /FAILED: \d+\/\d+ checks passed/);
-  });
+test('every npm script named in SETUP.md and docs/RELEASE.md exists',()=>{
+ const scripts=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).scripts;
+ for(const doc of ['SETUP.md','docs/RELEASE.md']){
+  const named=[...readFileSync(new URL('../'+doc,import.meta.url),'utf8').matchAll(/npm run ([\w:-]+)/g)].map(m=>m[1]);
+  assert.ok(named.includes('check:live'),`${doc} names check:live`);
+  for(const n of named)assert.ok(scripts[n],`${doc}: npm run ${n} exists`);
+ }
+});
 
-  test('CLI: exit 0 and JSON evidence on success, 1 on a real failure, 2 on bad usage', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'tkd-live-'));
-    const run = (args) => new Promise((resolve) => {
-      const child = spawn(process.execPath, [new URL('../scripts/check-live.mjs', import.meta.url).pathname, ...args]);
-      let out = '';
-      child.stdout.on('data', (d) => { out += d; });
-      child.stderr.on('data', (d) => { out += d; });
-      child.on('close', (code) => resolve({ code, out }));
-    });
-    try {
-      const evidence = join(dir, 'evidence.json');
-      const ok = await run(['--base', base, '--csp', 'enforced', '--json', evidence]);
-      assert.equal(ok.code, 0, ok.out);
-      assert.match(ok.out, /^OK: \d+\/\d+ checks passed/m);
-      const doc = JSON.parse(readFileSync(evidence, 'utf8'));
-      assert.equal(doc.failed, 0);
-      assert.equal(doc.cspMode, 'enforced');
-      assert.ok(doc.results.every((r) => r.ok && typeof r.status === 'number'));
-      const wrongMode = await run(['--base', base, '--csp', 'report-only']);
-      assert.equal(wrongMode.code, 1);
-      assert.match(wrongMode.out, /FAIL {2}headers \//);
-      const usage = await run(['--base', 'http://tkdflow.com', '--csp', 'enforced']);
-      assert.equal(usage.code, 2);
-    } finally { rmSync(dir, { recursive: true, force: true }); }
-  });
+test('--base accepts only a bare https origin (http only on loopback)',()=>{
+ assert.equal(parseOrigin('https://tkdflow.com/'),'https://tkdflow.com');
+ assert.equal(parseOrigin('http://127.0.0.1:9002'),'http://127.0.0.1:9002');
+ for(const bad of ['https://user:pw@tkdflow.com','https://tkdflow.com@evil.example','https://tkdflow.com/docs','https://tkdflow.com/?q=1','https://tkdflow.com/#x','http://tkdflow.com','ftp://tkdflow.com','//tkdflow.com','javascript:alert(1)','tkdflow.com',''])
+  assert.throws(()=>parseOrigin(bad),UsageError,bad);
+});
+
+test('named files must be permitted public files of this checkout',()=>{
+ for(const ok of ['js/site.js','/js/site.js','assets/icons.svg','data/forms.json'])assert.equal(publicFileProblem(ROOT,ok),null,ok);
+ const refused={
+  'https://evil.example/x.js':'URLs','//evil.example/x.js':'URLs','C:/x.js':'URLs',
+  '../package.json':'plain','js/../package.json':'plain','js//site.js':'plain','js\\site.js':'characters','js/%2e%2e/x.js':'characters','js/site.js?x':'characters',
+  '.gitattributes':'dot','js/.hidden.js':'dot','.github/workflows/check.yml':'dot',
+  'package.json':'development','tests/site.test.mjs':'development','supabase/community.sql':'development','SETUP.md':'development','vercel.json':'development','docs/RELEASE.md':'development','scripts/serve.mjs':'development',
+  'js/missing.js':'checkout','js':'type','LICENSE':'type',
+ };
+ for(const [path,why] of Object.entries(refused)){const p=publicFileProblem(ROOT,path);assert.ok(p,`${path} refused`);assert.match(p,new RegExp(why),`${path}: ${p}`);}
+});
+
+test('symlinks and files outside the checkout are refused, and refusal happens before any request',async()=>{
+ // Both directories are new and unique; nothing outside them is created or removed.
+ const root=mkdtempSync(join(tmpdir(),'check-live-root-')),outside=mkdtempSync(join(tmpdir(),'check-live-outside-'));
+ try{
+  mkdirSync(join(root,'js'));writeFileSync(join(root,'js/real.js'),'ok');writeFileSync(join(outside,'secret.txt'),'secret');
+  symlinkSync(join(outside,'secret.txt'),join(root,'js/link.js'));symlinkSync(outside,join(root,'linked'));
+  assert.equal(publicFileProblem(root,'js/real.js'),null);
+  assert.match(publicFileProblem(root,'js/link.js'),/symlink/);
+  assert.match(publicFileProblem(root,'linked/secret.txt'),/symlink/);
+ }finally{rmSync(root,{recursive:true,force:true});rmSync(outside,{recursive:true,force:true});}
+ let requests=0;
+ await assert.rejects(runLiveChecks({origin,root:ROOT,files:['../package.json'],fetchImpl:async()=>{requests++;}}),UsageError);
+ await assert.rejects(runLiveChecks({origin:'https://u:p@tkdflow.com',root:ROOT,fetchImpl:async()=>{requests++;}}),UsageError);
+ assert.equal(requests,0,'nothing is fetched or hashed for a refused input');
+ assert.throws(()=>parseArgs(Array.from({length:101},(_,i)=>`js/f${i}.js`)),UsageError,'at most 100 named files');
+ const {spawn}=await import('node:child_process');
+ const run=args=>new Promise(r=>{const c=spawn(process.execPath,['scripts/check-live.mjs',...args],{cwd:ROOT});let err='';c.stderr.on('data',d=>err+=d);c.on('close',code=>r({code,err}));});
+ for(const args of [['.gitattributes'],['--base','https://tkdflow.com/x'],['--json','out.txt'],['-x']]){const r=await run(args);assert.equal(r.code,2,args.join(' '));assert.match(r.err,/^Usage error: /);}
+});
+
+test('a response larger than the local file is not read to the end, and favicon headers are checked',async()=>{
+ const exp=headerExpectations(JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8')));
+ assert.deepEqual(exp.map(e=>e.path),['/','/styles.css','/favicon.svg','/favicon.ico']);
+ const fav=exp.find(e=>e.path==='/favicon.svg').headers;
+ assert.ok(fav.some(h=>h.key==='Cache-Control'&&h.value==='public, max-age=86400')&&fav.some(h=>h.key==='Content-Security-Policy'),'favicon gets its own cache rule and the global headers');
+ let pulled=0;
+ const endless=()=>new ReadableStream({pull(c){pulled++;c.enqueue(new Uint8Array(64*1024));}});
+ const tamper=async(url,init)=>{const u=new URL(url);
+  if(u.pathname==='/js/site.js')return new Response(endless(),{status:200});
+  const r=await fetch(url,init);
+  if(u.pathname==='/favicon.svg'){const h=new Headers(r.headers);h.set('cache-control','no-store');return new Response(await r.arrayBuffer(),{status:r.status,headers:h});}
+  return r;};
+ const results=await runLiveChecks({origin,root:ROOT,fetchImpl:tamper});
+ const failed=results.filter(r=>!r.pass);
+ assert.deepEqual(failed.map(r=>r.name).sort(),['file /js/site.js','header Cache-Control on /favicon.svg']);
+ assert.match(failed.find(r=>r.name==='file /js/site.js').detail,/larger/);
+ assert.ok(pulled<40,`stopped reading early (${pulled} chunks)`);
+});
+
+test('a header sample that is not 200 fails, even when it carries the expected headers',async()=>{
+ const notFound=async(url,init)=>{const u=new URL(url),r=await fetch(url,init);
+  if(u.pathname==='/styles.css'||u.pathname==='/favicon.ico')return new Response('missing',{status:404,headers:r.headers});
+  return r;};
+ const failed=(await runLiveChecks({origin,root:ROOT,fetchImpl:notFound})).filter(r=>!r.pass).map(r=>r.name);
+ assert.ok(failed.includes('status /styles.css')&&failed.includes('status /favicon.ico'),failed.join(', '));
+ assert.ok(failed.includes('header Content-Security-Policy on /styles.css')&&failed.includes('header Cache-Control on /favicon.ico'),'matching headers on a 404 do not pass');
+ assert.ok(!failed.some(n=>/ on \/$| \/$|favicon\.svg/.test(n)),'the 200 samples still pass');
 });

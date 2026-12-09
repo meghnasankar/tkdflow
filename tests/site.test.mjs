@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { join, extname } from 'node:path';
 import { manifest, renderPage, renderSitemap } from '../scripts/sync-layout.mjs';
 import { ACCOUNTS } from '../js/config.js';
@@ -69,14 +70,32 @@ test('no placeholder or dead links; every local link and asset exists', () => {
       const file = path === '/' || path === '' ? 'index.html' : path.replace(/^\//, '');
       assert.ok(existsSync(join(ROOT, file)), `${p.file}: ${attr}="${raw}" → ${file} does not exist`);
       const hash = raw.split('#')[1];
-      if (hash && file.endsWith('.html')) assert.match(read(file), new RegExp(`id="${hash}"`), `${p.file}: anchor #${hash} missing in ${file}`);
+      if (hash && (file.endsWith('.html') || file === 'assets/icons.svg')) assert.match(read(file), new RegExp(`id="${hash}"`), `${p.file}: anchor #${hash} missing in ${file}`);
     }
+  }
+});
+
+test('homepage Explore section offers each learner task once, including the newer tools', () => {
+  const html = read('index.html');
+  const start = html.indexOf('aria-labelledby="status-title"'), section = html.slice(start, html.indexOf('</section>', start));
+  const cards = section.split('<li class="feature-item">').slice(1);
+  assert.equal(cards.length, 6, 'six task cards');
+  const hrefs = [...section.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(hrefs).size, hrefs.length, 'no destination is offered twice');
+  for (const href of ['/forms.html', '/techniques.html', '/companions.html', '/learning.html', '/school-forms.html', '/community.html', '/lesson-faq.html', '/competitions.html', '/first-tournament.html']) assert.ok(hrefs.includes(href), `Explore links to ${href}`);
+  for (const card of cards) assert.match(card, /<use href="\/assets\/icons\.svg#[a-z]+"><\/use>/, 'each card has a sprite icon');
+  const events = cards.filter((c) => c.includes('href="/competitions.html"'));
+  assert.equal(events.length, 1);
+  for (const id of ['events-state', 'events-teaser']) {
+    assert.equal(html.split(`id="${id}"`).length, 2, `#${id} exists once`);
+    assert.ok(events[0].includes(`id="${id}"`), `#${id} stays on the Events card`);
+    assert.match(read('js/pages/home.js'), new RegExp(`\\$\\('${id}'\\)`), `home.js still updates #${id}`);
   }
 });
 
 test('every page has language, title, description, canonical/robots and landmarks', () => {
   for (const p of pages) {
-    assert.match(p.html, /<html lang="en">/, p.file);
+    assert.match(p.html, /<html lang="en-US">/, p.file);
     assert.match(p.html, /<title>[^<]{10,}<\/title>/, p.file);
     assert.match(p.html, /<meta name="description" content="[^"]{20,}">/, p.file);
     assert.match(p.html, /<meta property="og:title"/, p.file);
@@ -95,7 +114,7 @@ test('the mobile menu control is present on every page and styled to open', () =
     assert.match(p.html, /<script type="module" src="\/js\/site\.js"><\/script>/, p.file);
   }
   const css = read('styles.css');
-  const mobile = css.slice(css.indexOf('@media (max-width: 768px)'));
+  const mobile = css.slice(css.indexOf('@media (max-width: 860px)'));
   assert.match(mobile, /\.nav-links\.open\s*\{\s*display:\s*flex/);
   assert.match(mobile, /\.nav-toggle\s*\{\s*display:\s*inline-flex/);
 });
@@ -141,11 +160,14 @@ test('no unsupported statistics or claims ship in pages or data', () => {
   ];
   const files = [...pages.map((p) => [p.file, p.html]), ...walk('data', ['.json']).map((f) => [f, read(f)])];
   for (const [file, text] of files) for (const re of banned) assert.doesNotMatch(text, re, `${file} contains ${re}`);
-  for (const [file, text] of files) assert.doesNotMatch(text, EMAIL_ADDRESS, `${file} contains an email address`);
+  for (const [file, text] of files) {
+    const guarded = file === 'about.html' ? text.replace(/support@tkdflow\.com/g, '') : text;
+    assert.doesNotMatch(guarded, EMAIL_ADDRESS, file + ' contains an unapproved email address');
+  }
 });
 
 test('account config is safe to ship', () => {
-  assert.match(ACCOUNTS.sdk.url, /@supabase\/supabase-js@\d+\.\d+\.\d+\//, 'SDK must be pinned to an exact version');
+  assert.match(ACCOUNTS.sdk.url, /^\/vendor\/supabase\/supabase-\d+\.\d+\.\d+\.js$/, 'local SDK must be pinned to an exact version');
   assert.match(ACCOUNTS.sdk.integrity, /^sha384-[A-Za-z0-9+/=]{64}$/, 'SDK needs an SRI hash');
   // Checked whether or not accounts are enabled.
   assert.equal(publicKeyProblem(ACCOUNTS.supabaseAnonKey), null, 'config key must be a public anon/publishable key');
@@ -165,7 +187,7 @@ test('deployment headers are configured and the CSP blocks inline code', () => {
   assert.ok(csp, 'a CSP is defined');
   assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval/);
   assert.match(csp, /frame-ancestors 'none'/);
-  assert.match(csp, /script-src 'self' https:\/\/cdn\.jsdelivr\.net/);
+  assert.match(csp, /script-src 'self';/);
   assert.ok(existsSync(join(ROOT, 'robots.txt')) && existsSync(join(ROOT, 'favicon.ico')) && existsSync(join(ROOT, '404.html')));
 });
 
@@ -179,10 +201,10 @@ test('release guard: the deployment enforces a narrow CSP and never falls back t
     .map((d) => { const [name, ...src] = d.split(/\s+/); return [name, src]; }));
   assert.deepEqual(directives, {
     'default-src': ["'self'"],
-    'script-src': ["'self'", 'https://cdn.jsdelivr.net'],
-    'style-src': ["'self'", 'https://fonts.googleapis.com'],
-    'font-src': ['https://fonts.gstatic.com'],
-    'img-src': ["'self'", 'data:'],
+    'script-src': ["'self'"],
+    'style-src': ["'self'"],
+    'font-src': ["'self'"],
+    'img-src': ["'self'", 'data:', 'https://i.ytimg.com'],   // video gallery thumbnails only (videos.html)
     'connect-src': ["'self'", 'https://*.supabase.co'],
     'frame-ancestors': ["'none'"],
     'base-uri': ["'self'"],
@@ -192,11 +214,27 @@ test('release guard: the deployment enforces a narrow CSP and never falls back t
   }, 'only these sources: no unsafe-*, no extra hosts (e.g. vercel.live), no wildcards beyond Supabase');
   // Enforced style-src blocks style attributes; scripts may only use CSSOM (el.style.setProperty).
   for (const f of walk('js', ['.js'])) assert.doesNotMatch(read(f), /setAttribute\(\s*['"]style['"]/, `${f} sets a style attribute`);
-  // The future-account SDK stays pinned: exact version on the allowed CDN, with SRI.
-  const sdk = new URL(ACCOUNTS.sdk.url);
-  assert.ok(directives['script-src'].includes(sdk.origin), 'SDK host is allowed by script-src');
-  assert.match(sdk.pathname, /@\d+\.\d+\.\d+\//, 'SDK URL pins an exact version');
-  assert.match(ACCOUNTS.sdk.integrity, /^sha384-[A-Za-z0-9+/]{64}$/, 'SDK has an SRI hash');
+  // The locally served SDK retains the reviewed package's exact bytes and SRI.
+  assert.match(ACCOUNTS.sdk.url, /^\/vendor\/supabase\/supabase-\d+\.\d+\.\d+\.js$/);
+  const sdkBytes = readFileSync(join(ROOT, ACCOUNTS.sdk.url.slice(1)));
+  assert.equal('sha384-' + createHash('sha384').update(sdkBytes).digest('base64'), ACCOUNTS.sdk.integrity);
+  assert.ok(existsSync(join(ROOT, 'vendor/supabase/LICENSE')), 'SDK license ships with the asset');
+});
+
+test('fonts load locally, preserve licensed files, and add no outside requests to public pages', () => {
+  const css = read('css/fonts.css');
+  const urls = [...css.matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
+  assert.ok(urls.length > 0);
+  assert.doesNotMatch(css, /@import|https?:\/\//);
+  for (const url of urls) {
+    assert.match(url, /^\/assets\/fonts\/[a-z0-9-]+\.woff2$/);
+    assert.equal(readFileSync(join(ROOT, url.slice(1))).subarray(0, 4).toString(), 'wOF2', url);
+  }
+  for (const page of pages) {
+    assert.match(page.html, /href="\/css\/fonts\.css"/, page.file);
+    assert.doesNotMatch(page.html, /fonts\.googleapis\.com|fonts\.gstatic\.com/, page.file);
+  }
+  for (const license of ['Inter-OFL.txt', 'Noto-Sans-KR-OFL.txt']) assert.match(read('assets/fonts/' + license), /SIL OPEN FONT LICENSE/);
 });
 
 test('no privileged Supabase key appears in any shipped file', () => {
@@ -218,18 +256,28 @@ function pngSize(buf) {
 }
 
 test('social preview image exists, is 1200×630 and is declared on every page', () => {
-  const png = readFileSync(join(ROOT, 'assets/og-image.png'));
+  const png = readFileSync(join(ROOT, 'assets/og-animation-v2.png'));
   assert.deepEqual(pngSize(png), { width: 1200, height: 630 });
   assert.ok(png.length < 1_000_000, 'keep the social card under 1 MB');
   const svg = read('assets/social-card.svg');
   assert.match(svg, /width="1200" height="630" viewBox="0 0 1200 630"/);
   assert.match(svg, /<title id="t">/);
+  const pose = svg.match(/data-source="assets\/forms\/taegeuk-4\.webp"[^>]+href="data:image\/webp;base64,([^"]+)"/);
+  assert.ok(pose, 'social card reuses the current animation thumbnail');
+  assert.ok(Buffer.from(pose[1], 'base64').equals(readFileSync(join(ROOT, 'assets/forms/taegeuk-4.webp'))));
+  assert.ok(png.equals(readFileSync(join(ROOT, 'assets/og-image.png'))), 'legacy image address also serves the updated character');
+  // The PNG is the recorded export of this exact SVG and thumbnail (a new character or thumbnail needs a re-export).
+  const render = JSON.parse(read('docs/social-card-render.json')), sha = b => createHash('sha256').update(b).digest('hex');
+  assert.equal(sha(readFileSync(join(ROOT, 'assets/social-card.svg'))), render.svgSha256, 'social-card.svg changed without a re-export');
+  assert.equal(sha(png), render.pngSha256, 'og-animation-v2.png is not the recorded export');
+  assert.equal(sha(readFileSync(join(ROOT, render.thumbnail))), render.thumbnailSha256);
   for (const p of pages) {
-    assert.match(p.html, /<meta property="og:image" content="https:\/\/tkdflow\.com\/assets\/og-image\.png">/, p.file);
+    assert.match(p.html, /<meta property="og:image" content="https:\/\/tkdflow\.com\/assets\/og-animation-v2\.png">/, p.file);
     assert.match(p.html, /<meta property="og:image:width" content="1200">/, p.file);
     assert.match(p.html, /<meta property="og:image:height" content="630">/, p.file);
     assert.match(p.html, /<meta property="og:image:alt" content="[^"]{10,}">/, p.file);
     assert.match(p.html, /<meta name="twitter:card" content="summary_large_image">/, p.file);
+    assert.match(p.html, /<meta name="twitter:image" content="https:\/\/tkdflow\.com\/assets\/og-animation-v2\.png">/, p.file);
   }
 });
 
@@ -248,6 +296,15 @@ test('CI workflow runs the release checks with read-only permissions', () => {
   assert.match(yml, /run: npm ci/);
   assert.match(yml, /run: npm run check/);
   assert.match(yml, /persist-credentials: false/);
+  // Third-party actions are pinned to full commit SHAs with the release named in a comment (no movable tags).
+  const uses = [...yml.matchAll(/uses: ([^\s@]+)@(\S+)(?: # (v\d+\.\d+\.\d+))?/g)].map(m => ({action: m[1], ref: m[2], version: m[3]}));
+  assert.deepEqual(uses, [
+    {action: 'actions/checkout', ref: '3d3c42e5aac5ba805825da76410c181273ba90b1', version: 'v7.0.1'},
+    {action: 'actions/setup-node', ref: '949feb2413d6458794dcd2491c4babbbce0c15c1', version: 'v7.1.0'}
+  ]);
+  assert.match(yml, /cache: npm/); assert.match(yml, /timeout-minutes: 20/);
+  assert.match(yml, /^on:\n {2}push:\n {2}pull_request:\n/m, 'ordinary push and pull_request triggers only');
+  assert.doesNotMatch(yml, /pull_request_target|workflow_run|allow-unsafe-pr-checkout|package-manager-cache|registry-url/);
   assert.doesNotMatch(yml, /secrets\./, 'the check job needs no secrets');
   assert.ok(existsSync(join(ROOT, 'package-lock.json')), 'npm ci needs a lockfile');
 });
@@ -262,7 +319,29 @@ test('release runbook exists, is linked, and invents no owners or contacts', () 
   assert.match(runbook, /Never restore the old public policies/);
   assert.match(runbook, /320, 375, 390, 768 and 1280/);
   assert.ok((runbook.match(/\*\*TBD\*\*/g) || []).length >= 8, 'unknown owners/settings stay TBD');
-  assert.doesNotMatch(runbook, EMAIL_ADDRESS, 'no invented email addresses');
+  const contacts = runbook.match(new RegExp(EMAIL_ADDRESS.source, 'gi')) || [];
+  assert.deepEqual([...new Set(contacts.map((address) => address.toLowerCase()))], ['support@tkdflow.com'],
+    'only the owner-approved public support alias; never a private destination inbox');
   assert.match(read('SETUP.md'), /\(docs\/RELEASE\.md\)/);
   assert.match(read('docs/audit-tracker.md'), /\(RELEASE\.md\)/);
+});
+
+test('public files carry no voluntary AI or tool credits; provenance stays in development-only docs', () => {
+  // Everything deployable: not a dot-file, not excluded by .vercelignore, not vendor code (which keeps its own required notices).
+  const ignored = new Set(read('.vercelignore').split('\n').map((l) => l.trim().replace(/^\//, '')).filter((l) => l && !l.startsWith('#')));
+  const TEXT = /\.(html|js|mjs|css|json|svg|xml|txt|webmanifest)$/;
+  const walkPublic = (dir) => readdirSync(join(ROOT, dir)).flatMap((name) => {
+    const rel = dir ? `${dir}/${name}` : name;
+    if (name.startsWith('.') || (!dir && (ignored.has(name) || name === 'vercel.json' || name === 'vendor'))) return [];
+    return statSync(join(ROOT, rel)).isDirectory() ? walkPublic(rel) : TEXT.test(name) ? [rel] : [];
+  });
+  const files = walkPublic('');
+  assert.ok(files.includes('koryo.html') && files.includes('companions/koryo.html') && files.includes('data/narration/koryo.json') && files.includes('js/animation/avatar.js'));
+  const CREDIT = /eleven ?labs|eleven_[a-z0-9_]+|nano ?banana|stock (sarah )?voice|text-to-speech|voice was generated|generated with|voice-credit/i;
+  for (const f of files) assert.doesNotMatch(read(f), CREDIT, `${f} carries a tool credit`);
+  assert.ok(!existsSync(join(ROOT, 'data/narration/catalog.json')), 'the generation catalog is not deployed');
+  const catalog = JSON.parse(read('docs/narration/catalog.json'));
+  assert.equal(catalog.provider, 'ElevenLabs', 'provenance is kept in docs/narration/catalog.json');
+  assert.ok(ignored.has('docs'), 'docs/ is excluded from deployment');
+  assert.doesNotMatch(read('scripts/build-companions.mjs'), CREDIT, 'the companion generator cannot add it back');
 });

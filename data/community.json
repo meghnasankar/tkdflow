@@ -1,46 +1,160 @@
 {
-  "status": "preview",
-  "note": "Example post types only. These are not real members, media or engagement; posting is not available yet.",
   "posts": [
     {
-      "id": "example-technique",
-      "category": "Poomsae",
-      "kind": "Technique breakdown",
-      "title": "Breaking down a transition in a black-belt poomsae",
-      "body": "A member could share a slow-motion clip and explain foot placement, hip rotation and chamber position for one tricky transition.",
-      "tags": ["Poomsae", "Technique"]
+      "id": "start-here",
+      "category": "Forms & curriculum",
+      "kind": "Beginner guide",
+      "title": "New to taekwondo forms? Start here",
+      "body": "How WT/Kukkiwon, ITF and ATA forms differ, how to find your school’s form, what the animation’s poses and left/right mean, and how to use the lessons.",
+      "url": "start-here.html",
+      "tags": [
+        "Beginners",
+        "Parents"
+      ]
     },
     {
-      "id": "example-grading",
-      "category": "Poomsae",
-      "kind": "Grading preparation",
-      "title": "Walking through a colour-belt form before a grading",
-      "body": "A step-by-step walkthrough of stances, transitions and kihap positions, with questions for experienced members.",
-      "tags": ["Grading", "Colour belt"]
+      "id": "forms",
+      "category": "Forms & curriculum",
+      "kind": "Study guide",
+      "title": "Find a form and study its movement sequence",
+      "body": "Compare WT/Kukkiwon, ITF and ATA forms, then use the full-body animation, voice instructions and a camera you can turn to any side.",
+      "url": "forms.html",
+      "tags": [
+        "23 forms",
+        "3D lessons"
+      ]
     },
     {
-      "id": "example-progress",
-      "category": "Training",
-      "kind": "Progress update",
-      "title": "Comparing the same stance a year apart",
-      "body": "Two photos taken a year apart, discussing changes in stance depth and balance.",
-      "tags": ["Training", "Stances"]
+      "id": "techniques",
+      "category": "Forms & curriculum",
+      "kind": "Technique finder",
+      "title": "Find a technique in every lesson",
+      "body": "Search blocks, strikes and kicks across all form lessons and open each lesson paused on the exact study pose.",
+      "url": "techniques.html",
+      "tags": [
+        "All lessons",
+        "Study poses"
+      ]
     },
     {
-      "id": "example-competition",
-      "category": "Competition",
-      "kind": "Competition highlight",
-      "title": "Sharing a competition performance with section notes",
-      "body": "A performance video with timestamps for each section and notes on preparation.",
-      "tags": ["Competition", "Poomsae"]
+      "id": "companions",
+      "category": "Forms & curriculum",
+      "kind": "Lesson companion",
+      "title": "Read or print any lesson as text",
+      "body": "Every form lesson as plain text: study poses with their count labels, turns, kihap and spoken instructions, each linked to the paused lesson.",
+      "url": "companions.html",
+      "tags": [
+        "All lessons",
+        "Print"
+      ]
     },
     {
-      "id": "example-tip",
-      "category": "Technique Tips",
-      "kind": "Technique tip",
-      "title": "A drill for checking front-stance width",
-      "body": "A short written tip describing a simple drill and inviting feedback from instructors.",
-      "tags": ["Beginner tips", "Stances"]
+      "id": "compare",
+      "category": "Forms & curriculum",
+      "kind": "Study guide",
+      "title": "Compare two forms side by side",
+      "body": "Choose two forms to see their style, series, typical belt or level and lesson counts together, with links to each lesson and its printable text.",
+      "url": "compare.html",
+      "tags": [
+        "All lessons",
+        "Compare"
+      ]
+    },
+    {
+      "id": "glossary",
+      "category": "Forms & curriculum",
+      "kind": "Study guide",
+      "title": "Taekwondo words explained",
+      "body": "Short, plain-English meanings for common Korean taekwondo terms, with the Kukkiwon source and lesson examples where the forms have them.",
+      "url": "glossary.html",
+      "tags": [
+        "Beginners",
+        "Terms"
+      ]
+    },
+    {
+      "id": "school-forms",
+      "category": "Forms & curriculum",
+      "kind": "Personal organizer",
+      "title": "Write down your school’s forms",
+      "body": "List your school’s own belt or level names in your order with the forms for each, then print it. Saved only in your browser; no account needed.",
+      "url": "school-forms.html",
+      "tags": [
+        "Private",
+        "Printable"
+      ]
+    },
+    {
+      "id": "events",
+      "category": "Competitions",
+      "kind": "Events calendar",
+      "title": "Find your next taekwondo event",
+      "body": "Search official 2026–2027 listings, highlight major championships and follow the organizer’s event page.",
+      "url": "competitions.html",
+      "tags": [
+        "Worldwide",
+        "Official sources"
+      ]
+    },
+    {
+      "id": "first-tournament",
+      "category": "Competitions",
+      "kind": "Competition guide",
+      "title": "Prepare for your first tournament",
+      "body": "Step-by-step checklists for USA Taekwondo, AAU and American Taekwondo United events, for forms and sparring, with links to each organization's official pages.",
+      "url": "first-tournament.html",
+      "tags": [
+        "USAT · AAU · ATU",
+        "Checklists"
+      ]
+    },
+    {
+      "id": "referee-guide",
+      "category": "Competitions",
+      "kind": "Referee guide",
+      "title": "How sparring is refereed and scored",
+      "body": "Who decides what (sensors, judges, center referee), how a bout runs, 1/2/3/4/6 scoring, Gam-jeom penalties and their exceptions, commands, reviews, and the AAU youth and Grassroot head-contact rules, each with its article and page.",
+      "url": "referee-guide.html",
+      "tags": [
+        "Sparring",
+        "Referees"
+      ]
+    },
+    {
+      "id": "referee-practice",
+      "category": "Competitions",
+      "kind": "Practice",
+      "title": "Referee practice in a 3D arena",
+      "body": "Watch 16 sparring exchanges and decide what the scoreboard should show under World Taekwondo’s November 2026 rules or AAU youth and Grassroot rules, then see which official decides it and why.",
+      "url": "referee.html",
+      "tags": [
+        "Sparring",
+        "Referees"
+      ]
+    },
+    {
+      "id": "founder",
+      "category": "About the project",
+      "kind": "Founder story",
+      "title": "Meet Meghna and the idea behind TKDflow",
+      "body": "Learn why a student who trained across different schools wanted a clearer, more open taekwondo learning resource.",
+      "url": "founder.html",
+      "tags": [
+        "Meghna Sankar",
+        "Our purpose"
+      ]
+    },
+    {
+      "id": "questions",
+      "category": "Learning together",
+      "kind": "Discussion guide",
+      "title": "Ask one clear question at a time",
+      "body": "Use a specific form name, organization and pose link so others can understand the movement or curriculum you mean.",
+      "url": "community.html?category=technique-qa",
+      "tags": [
+        "Questions",
+        "Respectful feedback"
+      ]
     }
   ]
 }

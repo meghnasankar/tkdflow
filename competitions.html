@@ -1,31 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <!-- layout:head -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Events — TKDflow</title>
-<meta name="description" content="Upcoming taekwondo competitions, each linked to the organiser’s official page with the date it was last checked.">
+<title>Taekwondo events 2026–2027 — TKDflow</title>
+<meta name="description" content="Search official worldwide taekwondo events for 2026 and 2027 by year, country, organization, discipline and major championship.">
 <link rel="canonical" href="https://tkdflow.com/competitions.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TKDflow">
-<meta property="og:title" content="Events — TKDflow">
-<meta property="og:description" content="Upcoming taekwondo competitions, each linked to the organiser’s official page with the date it was last checked.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Taekwondo events 2026–2027 — TKDflow">
+<meta property="og:description" content="Search official worldwide taekwondo events for 2026 and 2027 by year, country, organization, discipline and major championship.">
 <meta property="og:url" content="https://tkdflow.com/competitions.html">
-<meta property="og:image" content="https://tkdflow.com/assets/og-image.png">
+<meta property="og:image" content="https://tkdflow.com/assets/og-animation-v2.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TKDflow logo with the text: Taekwondo forms library. Learn step by step.">
+<meta property="og:image:alt" content="TKDflow: Learn the forms. Step by step. The full-body animated black-belt character performs a side kick.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://tkdflow.com/assets/og-image.png">
-<meta name="twitter:image:alt" content="TKDflow logo with the text: Taekwondo forms library. Learn step by step.">
+<meta name="twitter:image" content="https://tkdflow.com/assets/og-animation-v2.png">
+<meta name="twitter:image:alt" content="TKDflow: Learn the forms. Step by step. The full-body animated black-belt character performs a side kick.">
 <meta name="theme-color" content="#0D1B2A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&amp;family=Noto+Sans+KR:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <script type="module" src="/js/site.js"></script>
 <!-- /layout:head -->
@@ -49,8 +48,8 @@
         <li><a href="/" data-nav="home">Home</a></li>
         <li><a href="/forms.html" data-nav="forms">Forms Library</a></li>
         <li><a href="/community.html" data-nav="community">Community</a></li>
-        <li><a href="/forum.html" data-nav="forum">Forum</a></li>
         <li><a href="/competitions.html" data-nav="events" class="active" aria-current="page">Events</a></li>
+        <li><a href="/referee-guide.html" data-nav="referee">Referee training</a></li>
         <li class="nav-account" id="nav-account"><a href="/auth.html" class="btn btn-secondary btn-sm nav-account-link">Account</a></li>
       </ul>
     </nav>
@@ -63,37 +62,46 @@
     <div class="container">
       <p class="section-label on-dark">Events</p>
       <h1>Taekwondo events</h1>
-      <p>Competition listings appear here only with a link to the organiser’s official page and the date it was last checked. Always confirm dates, eligibility and registration with the organiser.</p>
+      <p>Explore 2026 and 2027 tournaments worldwide. Find major championships, compare organizations, and go straight to the official event page.</p>
     </div>
   </div>
 
   <div class="container">
     <div class="notice notice-info preview-notice" id="events-notice">
-      <p><strong>Check with the organiser before you register or travel.</strong> Each listing shows only what the organiser’s official page stated on the “last checked” date. Event types, eligibility, fees and registration details are not listed unless the organiser states them. Listings move to the Past tab once their dates have passed. Event submissions are not open yet.</p>
+      <p id="events-overview">Official event listings for 2026–2027.</p><p class="events-guide-link">First tournament? <a href="/first-tournament.html">Read the first-tournament guide</a> for checklists for USA Taekwondo, AAU and ATU events. Learning how sparring is scored? Read the <a href="/referee-guide.html">referee guide</a> or try the <a href="/referee.html">3D referee practice</a>.</p><details class="calendar-coverage"><summary>Sources and coverage</summary><p id="events-coverage"></p></details>
     </div>
 
+    <nav class="major-shortcuts" aria-label="Major national championships"><a href="/competitions.html?organization=USATKD&amp;major=1&amp;status=all"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#trophy"></use></svg> USATKD majors</a><a href="/competitions.html?organization=AAU&amp;major=1&amp;status=all"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#trophy"></use></svg> AAU majors</a><a href="/competitions.html?organization=ATU&amp;major=1&amp;status=all"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#trophy"></use></svg> ATU Nationals</a></nav>
     <section class="events-section" aria-labelledby="events-title">
       <h2 class="sr-only" id="events-title">Event listings</h2>
       <div class="tabs" role="group" aria-label="Show">
         <button type="button" class="tab-btn" data-status="upcoming" aria-pressed="true">Upcoming</button>
-        <button type="button" class="tab-btn" data-status="past" aria-pressed="false">Past (archive)</button>
+        <button type="button" class="tab-btn" data-status="past" aria-pressed="false">Past events</button>
+        <button type="button" class="tab-btn" data-status="announced" aria-pressed="false">Dates TBA</button>
         <button type="button" class="tab-btn" data-status="all" aria-pressed="false">All</button>
       </div>
 
       <form class="event-filters" id="event-filters" role="search">
         <div class="filter-field">
           <label for="ev-q">Search</label>
-          <div class="search-bar"><span aria-hidden="true">🔍</span><input type="search" id="ev-q" autocomplete="off" placeholder="Name, city or country"></div>
+          <div class="search-bar"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><input type="search" id="ev-q" autocomplete="off" placeholder="Event, city, country or discipline"></div>
         </div>
-        <div class="filter-field"><label for="ev-style">Style</label><select id="ev-style" class="select-input"></select></div>
-        <div class="filter-field"><label for="ev-level">Level</label><select id="ev-level" class="select-input"></select></div>
+        <div class="filter-field"><label for="ev-year">Year</label><select id="ev-year" class="select-input"></select></div>
+
+        <div class="filter-field"><label for="ev-organization">Organization</label><select id="ev-organization" class="select-input"></select></div>
+
+
+
         <div class="filter-field"><label for="ev-country">Country</label><select id="ev-country" class="select-input"></select></div>
-        <div class="filter-field"><label for="ev-type">Event type</label><select id="ev-type" class="select-input"></select></div>
-        <div class="filter-field"><label for="ev-month">Month</label><input type="month" id="ev-month" class="select-input"></div>
+
+
+        <details class="event-advanced"><summary>More filters <span id="event-filter-count"></span></summary><div class="advanced-grid"><div class="filter-field"><label for="ev-region">Region</label><select id="ev-region" class="select-input"></select></div><div class="filter-field"><label for="ev-kind">Event format</label><select id="ev-kind" class="select-input"></select></div><div class="filter-field"><label for="ev-style">Style</label><select id="ev-style" class="select-input"></select></div><div class="filter-field"><label for="ev-level">Level</label><select id="ev-level" class="select-input"></select></div><div class="filter-field"><label for="ev-type">Discipline</label><select id="ev-type" class="select-input"></select></div><div class="filter-field"><label for="ev-month">Month</label><input type="month" id="ev-month" class="select-input"></div></div></details>
+        <div class="filter-field"><label class="major-filter" for="ev-major"><input type="checkbox" id="ev-major"> Major championships only</label></div>
         <div class="filter-field"><button type="button" class="btn btn-secondary btn-sm" id="ev-this-month">This month</button></div>
         <div class="filter-field"><button type="reset" class="btn btn-secondary btn-sm" id="ev-clear">Clear filters</button></div>
       </form>
 
+      <div class="active-filters" id="events-active-filters" role="group" aria-label="Active event filters" hidden></div>
       <p class="results-summary" id="events-summary" aria-live="polite"></p>
       <div id="events-list"></div>
       <p class="results-summary" id="events-reviewed"></p>
@@ -107,27 +115,39 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <p class="logo">TKDflow<span>.</span></p>
-        <p>A free taekwondo forms catalogue and training resource. Lesson content is awaiting review by a qualified instructor.</p>
+        <p>A free taekwondo learning resource created by Meghna Sankar from her training and research.</p>
       </div>
       <div class="footer-col">
         <h2>Learn</h2>
         <ul>
+          <li><a href="/start-here.html">Start here</a></li>
+          <li><a href="/history.html">History of taekwondo</a></li>
+          <li><a href="/videos.html">Video gallery</a></li>
           <li><a href="/forms.html">Forms library</a></li>
+          <li><a href="/techniques.html">Find a technique</a></li>
+          <li><a href="/companions.html">Read and print companions</a></li>
+          <li><a href="/school-forms.html">My school’s forms</a></li>
+          <li><a href="/learning.html">Saved forms &amp; progress</a></li>
+          <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>
           <li><a href="/taegeuk-1.html">Taegeuk Il Jang lesson</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h2>Community</h2>
         <ul>
-          <li><a href="/community.html">Community preview</a></li>
-          <li><a href="/forum.html">Forum preview</a></li>
+          <li><a href="/community.html">Discussions</a></li>
+          <li><a href="/community.html?view=resources">Learning resources</a></li>
           <li><a href="/competitions.html">Events</a></li>
+          <li><a href="/first-tournament.html">First tournament guide</a></li>
+          <li><a href="/referee-guide.html">Referee guide</a></li>
+          <li><a href="/referee.html">Referee practice</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h2>About</h2>
         <ul>
           <li><a href="/about.html">About &amp; project status</a></li>
+          <li><a href="/founder.html">Meet Meghna</a></li>
           <li><a href="/about.html#privacy">Privacy</a></li>
           <li><a href="/about.html#contact">Contact</a></li>
         </ul>

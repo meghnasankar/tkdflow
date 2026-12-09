@@ -18,6 +18,7 @@ export function zonedToUtc(dateStr, timeStr, timeZone) {
 }
 
 export function eventWindow(ev) {
+  if (!ev.start || !ev.end) return { start: null, end: null };
   const start = zonedToUtc(ev.start, '00:00', ev.timezone);
   const endDay = new Date(Date.UTC(...ev.end.split('-').map((n, i) => (i === 1 ? Number(n) - 1 : Number(n)))));
   endDay.setUTCDate(endDay.getUTCDate() + 1);
@@ -26,6 +27,8 @@ export function eventWindow(ev) {
 }
 
 export function eventStatus(ev, now = new Date()) {
+  if (['cancelled', 'postponed'].includes(ev.status)) return ev.status;
+  if (!ev.start || !ev.end) return 'announced';
   const { start, end } = eventWindow(ev);
   if (now >= end) return 'past';
   if (now >= start) return 'ongoing';
@@ -47,7 +50,7 @@ export function registrationState(ev, now = new Date()) {
 /** True while any event can still change state (starts, ends or closes
  *  registration) — the page keeps its single timer running until then. */
 export function needsTicking(events, now = new Date()) {
-  return events.some((ev) => eventStatus(ev, now) !== 'past');
+  return events.some((ev) => ['upcoming', 'ongoing'].includes(eventStatus(ev, now)));
 }
 
 /** A real calendar date in YYYY-MM-DD form (rejects 2026-02-30, 2026-13-01). */
@@ -58,27 +61,67 @@ export function isCalendarDate(value) {
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
 }
 
-export const DEFAULT_FILTERS = Object.freeze({ status: 'upcoming', style: 'all', level: 'all', country: 'all', type: 'all', month: '', q: '' });
+export const DEFAULT_FILTERS = Object.freeze({ status: 'upcoming', style: 'all', level: 'all', country: 'all', type: 'all', month: '', q: '', year: 'all', region: 'all', organization: 'all', major: false, kind: 'all' });
 
-/** Every filter is independent; changing one never resets another. */
-export function filterEvents(events, filters, now = new Date()) {
-  const f = { ...DEFAULT_FILTERS, ...filters };
-  const q = f.q.trim().toLowerCase();
-  return events.filter((ev) => {
-    const status = eventStatus(ev, now);
-    if (f.status === 'upcoming' && status === 'past') return false;
-    if (f.status === 'past' && status !== 'past') return false;
-    if (f.style !== 'all' && ev.style !== f.style) return false;
-    if (f.level !== 'all' && ev.level !== f.level) return false;
-    if (f.country !== 'all' && ev.country !== f.country) return false;
-    if (f.type !== 'all' && !(ev.eventTypes || []).includes(f.type)) return false;
-    if (f.month && !overlapsMonth(ev, f.month)) return false;
-    if (q && !`${ev.name} ${ev.location} ${ev.country}`.toLowerCase().includes(q)) return false;
-    return true;
-  }).sort((a, b) => (f.status === 'past' ? b.start.localeCompare(a.start) : a.start.localeCompare(b.start)));
+/** Search the visible event vocabulary, accepting accents, punctuation and any word order. */
+const searchText = value => String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+export function matchesEventQuery(ev, query) {
+  const aliases = {US:'USA United States America',GB:'UK Great Britain United Kingdom',KR:'Korea South Korea',AE:'UAE United Arab Emirates'};
+  const text=searchText([ev.name,ev.location,ev.country,ev.countryCode,aliases[ev.countryCode],ev.organization,ev.region,ev.kind,ev.style,{wt:'Kukkiwon',ata:'Songahm',itf:'Chang Hon'}[ev.style],ev.level,ev.level==='local'?'regional':'',...(ev.eventTypes || []).map(type=>({poomsae:'poomsae forms',patterns:'patterns tul'}[type]||type))].join(' '));
+  const words=text.split(/\s+/);
+  return searchText(query).split(/\s+/).filter(Boolean).every(term=>term.length<=2?words.includes(term):text.includes(term));
+}
+function matchesEvent(ev,f,status,skip) {
+  if(skip!=='status') {
+    if(f.status==='upcoming'&&!['upcoming','ongoing','announced'].includes(status))return false;
+    if(f.status==='announced'&&status!=='announced')return false;
+    if(f.status==='past'&&status!=='past')return false;
+  }
+  if(skip!=='year'&&f.year!=='all'&&!(ev.start?ev.start.slice(0,4)<=String(f.year)&&ev.end.slice(0,4)>=String(f.year):String(ev.year)===String(f.year)))return false;
+  for(const key of ['region','organization','kind','style','level','country'])if(skip!==key&&f[key]!=='all'&&ev[key]!==f[key])return false;
+  if(skip!=='major'&&f.major&&!ev.major)return false;
+  if(skip!=='type'&&f.type!=='all'&&!(ev.eventTypes||[]).includes(f.type))return false;
+  if(skip!=='month'&&f.month&&!overlapsMonth(ev,f.month))return false;
+  if(skip!=='q'&&f.q&&!matchesEventQuery(ev,f.q))return false;
+  return true;
+}
+/** A shared status snapshot avoids repeated time-zone calculations across facets. */
+export function eventStatuses(events,now=new Date()) { return new Map(events.map(ev=>[ev,eventStatus(ev,now)])); }
+export function filterEvents(events, filters, now = new Date(), statuses = eventStatuses(events,now)) {
+  const f={...DEFAULT_FILTERS,...filters};
+  return events.filter(ev=>matchesEvent(ev,f,statuses.get(ev))).sort((a,b)=>f.status==='past'?(b.start||'').localeCompare(a.start||''):(a.start||`${a.year}-99-99`).localeCompare(b.start||`${b.year}-99-99`));
+}
+/** Counts keep every other selection; zero-result options remain visible. */
+export function eventFacetCounts(events,filters,facet,now=new Date(),statuses=eventStatuses(events,now)) {
+  const f={...DEFAULT_FILTERS,...filters},counts={all:0};
+  for(const ev of events) {
+    if(!matchesEvent(ev,f,statuses.get(ev),facet))continue;
+    counts.all++;
+    let values;
+    if(facet==='status') {const status=statuses.get(ev);values=[...(['upcoming','ongoing','announced'].includes(status)?['upcoming']:[]),...(['past','announced'].includes(status)?[status]:[])];}
+    else if(facet==='type')values=ev.eventTypes||[];
+    else if(facet==='year') {values=[];for(let year=Number(ev.start?.slice(0,4)||ev.year);year<=Number(ev.end?.slice(0,4)||ev.year);year++)values.push(String(year));}
+    else values=[ev[facet]];
+    for(const value of new Set(values.filter(v=>v!==null&&v!==undefined&&v!=='')))counts[value]=(counts[value]||0)+1;
+  }
+  return counts;
+}
+export function eventFiltersFromParams(params,events) {
+  const p=params instanceof URLSearchParams?params:new URLSearchParams(params), f={...DEFAULT_FILTERS};
+  for(const key of ['style','level','country','region','organization','kind'])if(events.some(ev=>ev[key]===p.get(key)))f[key]=p.get(key);
+  if(events.some(ev=>String(ev.year)===p.get('year')))f.year=p.get('year');
+  if(events.some(ev=>ev.eventTypes?.includes(p.get('type'))))f.type=p.get('type');
+  if(['upcoming','past','all','announced'].includes(p.get('status')))f.status=p.get('status');
+  if(/^\d{4}-(0[1-9]|1[0-2])$/.test(p.get('month')||''))f.month=p.get('month');
+  f.major=p.get('major')==='1'; f.q=(p.get('q')||'').slice(0,120);
+  return f;
+}
+export function eventFiltersToParams(filters) {
+  const p=new URLSearchParams();for(const [key,value]of Object.entries(filters))if(value!==DEFAULT_FILTERS[key]&&value!=='')p.set(key,key==='major'?'1':value);return p;
 }
 
 export function overlapsMonth(ev, month) {
+  if (!ev.start || !ev.end) return false;
   const first = `${month}-01`;
   const [y, m] = month.split('-').map(Number);
   const next = m === 12 ? `${y + 1}-01-01` : `${y}-${String(m + 1).padStart(2, '0')}-01`;
@@ -109,44 +152,19 @@ export function createTicker(onTick, { intervalMs = 30000, setIntervalImpl = set
   };
 }
 
-/** Levels TKDflow can state. 'unspecified' = the organiser's own tier
- *  (e.g. an ATA "Class A+") is not mapped to one of these; never guess. */
-export const LEVELS = Object.freeze(['local', 'national', 'international', 'unspecified']);
-export const STYLES = Object.freeze(['wt', 'itf', 'ata', 'open']);
-export const EVENT_TYPES = Object.freeze(['poomsae', 'patterns', 'sparring', 'breaking', 'special-techniques', 'power-test']);
-
-/** Home-page teaser from the live event list (sourced, not-yet-past events). */
-export function eventsTeaser(events, now = new Date()) {
-  const upcoming = filterEvents(events, { status: 'upcoming' }, now).filter((e) => e.source);
-  if (!upcoming.length) {
-    return { state: 'none', label: 'No upcoming listings', text: 'No upcoming listings right now. Past listings stay in the archive with their official links.' };
-  }
-  const n = upcoming.length;
-  return {
-    state: 'available',
-    label: 'Available',
-    text: `${n} upcoming event${n === 1 ? '' : 's'} listed, each linked to the organiser’s official page with the date it was last checked.`,
-  };
-}
-
 export function eventRecordProblem(ev) {
-  for (const k of ['id', 'name', 'level', 'style', 'start', 'end', 'timezone', 'location', 'country']) {
+  for (const k of ['id', 'name', 'level', 'style', 'timezone', 'location', 'country']) {
     if (typeof ev[k] !== 'string' || !ev[k]) return `${ev.id || '?'}: "${k}" is required`;
   }
-  if (!LEVELS.includes(ev.level)) return `${ev.id}: level must be one of ${LEVELS.join(', ')}`;
-  if (!STYLES.includes(ev.style)) return `${ev.id}: style must be one of ${STYLES.join(', ')}`;
-  if (ev.organiserClass != null && (typeof ev.organiserClass !== 'string' || !ev.organiserClass.trim() || ev.organiserClass.length > 40)) {
-    return `${ev.id}: organiserClass must be the organiser's own short label (1–40 characters) or absent`;
-  }
-  if (ev.organiserClass != null && !ev.source) return `${ev.id}: organiserClass needs an official source`;
-  if (!isCalendarDate(ev.start) || !isCalendarDate(ev.end) || ev.end < ev.start) return `${ev.id}: start/end must be real dates (YYYY-MM-DD), end on or after start`;
+  const tba = ev.dateStatus === 'tba' && ev.start === null && ev.end === null && Number.isInteger(ev.year);
+  if (!tba && (!isCalendarDate(ev.start) || !isCalendarDate(ev.end) || ev.end < ev.start)) return `${ev.id}: start/end must be real dates (YYYY-MM-DD), end on or after start`;
   for (const k of ['registrationDeadline', 'lastChecked']) {
     if (ev[k] != null && !isCalendarDate(ev[k])) return `${ev.id}: "${k}" must be a real date (YYYY-MM-DD) or null`;
   }
-  if (ev.registrationDeadline && ev.registrationDeadline > ev.end) return `${ev.id}: registrationDeadline is after the event ends`;
+  if (ev.registrationDeadline && (!ev.end || ev.registrationDeadline > ev.end)) return `${ev.id}: registrationDeadline is after the event ends`;
   if (ev.eventTypes != null && !Array.isArray(ev.eventTypes)) return `${ev.id}: eventTypes must be a list`;
-  if ((ev.eventTypes || []).some((t) => !EVENT_TYPES.includes(t))) return `${ev.id}: unknown event type`;
   try { new Intl.DateTimeFormat('en-US', { timeZone: ev.timezone }); } catch { return `${ev.id}: bad timezone`; }
+  if (ev.eventUrl != null && !/^https:\/\//.test(ev.eventUrl)) return `${ev.id}: eventUrl must be an https URL`;
   if (ev.source != null && !/^https:\/\//.test(ev.source)) return `${ev.id}: source must be an https URL`;
   if (ev.source && !ev.lastChecked) return `${ev.id}: a source needs a lastChecked date`;
   for (const banned of ['contact', 'entryFee', 'registrationLabel', 'registrationStatus']) {
