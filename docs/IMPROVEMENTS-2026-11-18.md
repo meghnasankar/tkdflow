@@ -3551,3 +3551,24 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 - **Code:** `js/animation/form-motion.js` (`otherHand: 'opposite-shoulder'`, used only by Won-Hyo).
 - **Records:** the published-motion and held-pose records are updated for Won-Hyo.
 - **Checks:** no new arm contact with the head; held-pose fist contacts over 3 cm fall by 4 more.
+
+## 9 December — a stance kept in place through an about-face no longer crosses the legs
+
+### Problem
+- **Crossed legs after an about-face:** a stance kept in place through a turn kept both feet where they were. After an about-face, the front foot of a stepped stance ended up on the body's wrong side, so the legs crossed:
+  - Pyongwon pose 5, a back stance after a 180° pivot: the thighs ran through each other.
+  - Taegeuk Pal Jang poses 11 and 13, the pulling uppercuts in a front stance after turning on planted feet: 20 cm crossed.
+  - Yul-Gok poses 16 to 18: 10 cm crossed.
+
+### Change
+- **Feet set again:** `stanceFeet` in `js/animation/form-motion.js` now sets the feet again round the same centre, each on its own side, when keeping them would leave the left foot on the body's right. This is what the performer's pivot on the balls of the feet does.
+- **Unchanged:** turns that keep the feet uncrossed, and cross, closed and crane stances.
+- **Footprints:** the later footprints of those three lessons move a little, by up to the stance width.
+- **Thumbnails:** the Pyongwon and Yul-Gok library thumbnails come from poses after the change. They are re-rendered and look the same.
+- **Records:** the published-motion and held-pose records are updated for the 3 lessons.
+
+### Checks
+- **`tests/stance-feet-uncrossed.test.mjs`:** no held stance has the left foot more than 2 cm to the right of the right foot. It fails on the previous motion (Taegeuk Pal Jang pose 11: 20 cm).
+- **Foot-contact tests:** they all pass. Planted feet don't slide.
+- **Looked at:** the pivots into Pyongwon pose 5 and Taegeuk Pal Jang pose 11, frame by frame. The legs cross only mid-turn, and both stances end uncrossed.
+- **Not changed:** Koryo poses 36 and 37, where the horse stance's feet are front to back relative to the chest. That follows from the elbow strike's facing in the lesson data, which is listed for an instructor.
