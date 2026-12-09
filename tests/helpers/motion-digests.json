@@ -1,6 +1,6 @@
 {
  "note": "sha256 of every lesson sampled at 10 fps (positions, angles, open and roll; not the hand-shape labels or blends), recorded after the planted-pivot and lifted-step fixes, the staged land-then-turn and jump-back fixes, the December 2026 technique-shape and hands-clear-of-body fixes, the kick guard fix (in a kick the free hands are held higher and wider, so the rising thigh clears the forearms), Taegeuk Il Jang's block and front-kick fixes, the kick fixes for the other lessons (a front kick's knee points forward along the kick; a leg coming down from a kick folds with the thigh about level instead of lifting the knee into the arms, and a foot already low, as in a crane stance, comes straight down), the stance-knee fix (every planted leg's knee bends over its own toes at each held moment; knee strikes point the knee forward like front kicks), the kick gaze fix (in every kick the head turns toward the kick) and the turning gaze (in a turn the head leads, toward the new direction). Held poses are pinned separately by held-pose-digests.json; a deliberate motion change updates these.",
- "taegeuk-1": "df2a9b224c13a6ca5465a4607a91655f0b1203bf992c2ee68771f2248e2e6fc1",
+ "taegeuk-1": "c7b0bc47fab0fcd543407f1d5be4141e0a8be026621f096653ff36e16f987c6e",
  "taegeuk-2": "f1e546d7bb7b3f58afaf6a1c59b89c93bf82c91684c752cf83b3090b246152f1",
  "taegeuk-3": "b76416f5a4541c2e6a3229e766f7472e53dd60297c1bb355b5f3d9abfb1911f1",
  "taegeuk-4": "46c87e355ba31f6162dfe00f7466c5a859950118b464fe92e3fb736676acbf83",

@@ -147,6 +147,10 @@ function legShape(sx,foot){
 }
 const legBetween=(sx,from,to,v)=>{const A=legShape(sx,from),B=legShape(sx,to);return add(A.hip,add(scale(turn(A.thigh,B.thigh,v),BODY.thigh),scale(turn(A.shin,B.shin,v),BODY.shin)));};
 const KICK_CHAMBER=sx=>[sx*.095,-.30,.40],KICK_FOOT=sx=>[sx*.095,.13,.83],KICK_FOLD=sx=>[sx*.095,-.38,.27];
+/* In a turn the eyes lead, as in the other lessons: in a turn of 45° or more the head turns toward the new direction
+   early (there by 55% of the way to the strike, the body by the strike), as far as the neck turns, and the body catches
+   up; smaller turns keep the slight glance of before. It is zero at both ends, so every held pose is unchanged. */
+const headLead=(plan,u,q)=>Math.abs(plan.dyaw)>=45?clamp(plan.dyaw*(phase(u,0,IMPACT*.55)-q),-65,65):clamp(plan.dyaw*.045,-8,8)*arc(q);
 export function poseAtTime(rawT,{durationScale=1}={}){
  const t=clamp(rawT,0,DURATION),i=indexAtTime(t),plan=plans[i];
  if(i===0)return solvePose(initial,t);
@@ -176,7 +180,7 @@ export function poseAtTime(rawT,{durationScale=1}={}){
  }
  if(i===19){pelvis[0]=(feet.left.pos[0]+feet.right.pos[0])/2;pelvis[2]=(feet.left.pos[2]+feet.right.pos[2])/2;pelvis[1]=mix(plan.before.pelvis[1],1,q)-.04*arc(q);}
  const arms=armPath(plan,u,durationScale),lean=mix(plan.before.lean||0,plan.after.lean||0,q)+.6*arc(q);
- return solvePose({pelvis,yaw,feet,...arms,lean:i===19?lean+6*arc(phase(u,.6,1)):lean,twist:-3*arc(q),headYaw:clamp(plan.dyaw*.045,-8,8)*arc(q)},t);
+ return solvePose({pelvis,yaw,feet,...arms,lean:i===19?lean+6*arc(phase(u,.6,1)):lean,twist:-3*arc(q),headYaw:headLead(plan,u,q)},t);
 }
 export function poseAtIndex(i){return poseAtTime(CHAPTERS[clamp(Math.trunc(i),0,CHAPTERS.length-1)].at);}
 

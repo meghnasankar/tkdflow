@@ -3460,7 +3460,8 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
   - The head is there by 55% of the way to the strike, the body by the strike, as far as the neck turns (65°).
   - The lead is zero at both ends, so every held pose is unchanged: only the frames in between move.
   - A land-then-turn movement, whose turn starts late after the landing, keeps the head with the body.
-- **Records updated deliberately:** the motion digests. The held-pose digests are unchanged.
+- **`js/animation/taegeuk-1-motion.js`:** Taegeuk Il Jang does the same. It had only a slight 8° glance in each turn; smaller turns keep that glance.
+- **Records updated deliberately:** the motion digests (all 23 lessons). The held-pose digests are unchanged.
 
 ### Result
 - Turns read as "look, then turn". Example: Taegeuk Sam Jang's 180° turn into the right low block (pose 6), rendered before and after.
