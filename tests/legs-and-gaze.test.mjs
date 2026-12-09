@@ -4,7 +4,8 @@
    - a front kick's knee stays in the kick's own plane at the chamber and at the strike (it used to chamber up to 41 cm
      across the body);
    - at a kick's held moment the head looks along the kick, as far as the neck turns (some kicks looked away);
-   - in a big turn the eyes lead: part way through, the head is nearer the new direction than the body is. */
+   - in a big turn the eyes lead: part way through, the head is nearer the new direction than the body is;
+   - a hand technique aimed well to the side of the chest has the head looking toward it (it used to look ahead). */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -81,4 +82,22 @@ test('in a big turn the eyes lead: part way through, the head is nearer the new 
     turns++;
   });
   assert.ok(turns > 40, 'the check sees the turns');
+});
+
+test('a hand technique aimed well to the side of the chest has the head looking toward it, as far as the neck turns', () => {
+  let techniques = 0;
+  for (const [id, m] of motions) {
+    if (id === 'taegeuk-1') continue;
+    m.referencePlans.forEach((p, i) => {
+      for (const a of p.actions || []) {
+        if (a.heading === undefined || /kick|knee/.test(a.type)) continue;
+        const s = m.poseAtTime(m.CHAPTERS[i].at), off = wrap(a.heading - s.chestYaw);
+        if (Math.abs(off) < 60) continue;
+        const look = wrap(s.chestYaw + (s.headYaw || 0) - a.heading);
+        assert.ok(Math.abs(look) <= Math.max(30, Math.abs(off) - 65 + 5), `${id} pose ${i + 1} (${a.type}) looks ${look.toFixed(0)}° away from its technique`);
+        techniques++;
+      }
+    });
+  }
+  assert.ok(techniques >= 25, `side techniques checked: ${techniques}`);
 });

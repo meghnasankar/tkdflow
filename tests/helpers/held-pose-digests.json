@@ -1,5 +1,5 @@
 {
- "note": "sha256 of every lesson's held poses (each chapter's endpoint: all joints, angles, open, roll and hand shape), plus its chapters and duration. Recorded from the published Batch 38 motion and updated in December 2026 for the technique-shape and hands-clear-of-body fixes, which deliberately move held hands and elbows, for the kick guard fix, which moves the free hands held at a kick, for Taegeuk Il Jang's block shapes, for the front-kick knee fix, which turns the kicking knee forward along the kick in every held front kick, for the stance-knee fix, which turns each planted leg's knee over its own toes, for the kick gaze fix, which turns the head toward the kick in every held kick (feet, hips and hands unchanged), for the strike-into-the-hand fix, which raises each turning elbow strike's elbow to shoulder height with the open hand in front of it and brings each Koryo target punch's fist into the open hand, and for the assisted-block fix, which moves each assisted block's supporting hand to the blocking arm's elbow (in front of it in the high blocks), and for Won-Hyo's inward knifehand strikes, which raise the other fist off the striking arm to the front of the opposite shoulder, and for the uncrossed-stance fix, which sets the feet of a stance kept in place through an about-face again so the legs do not cross (and so moves the later footprints of those lessons a little); chapters and durations are unchanged. Fixes to frames in transit only must not change these.",
+ "note": "sha256 of every lesson's held poses (each chapter's endpoint: all joints, angles, open, roll and hand shape), plus its chapters and duration. Recorded from the published Batch 38 motion and updated in December 2026 for the technique-shape and hands-clear-of-body fixes, which deliberately move held hands and elbows, for the kick guard fix, which moves the free hands held at a kick, for Taegeuk Il Jang's block shapes, for the front-kick knee fix, which turns the kicking knee forward along the kick in every held front kick, for the stance-knee fix, which turns each planted leg's knee over its own toes, for the kick gaze fix, which turns the head toward the kick in every held kick (feet, hips and hands unchanged), for the strike-into-the-hand fix, which raises each turning elbow strike's elbow to shoulder height with the open hand in front of it and brings each Koryo target punch's fist into the open hand, and for the assisted-block fix, which moves each assisted block's supporting hand to the blocking arm's elbow (in front of it in the high blocks), and for Won-Hyo's inward knifehand strikes, which raise the other fist off the striking arm to the front of the opposite shoulder, and for the uncrossed-stance fix, which sets the feet of a stance kept in place through an about-face again so the legs do not cross (and so moves the later footprints of those lessons a little), and for the side-gaze fix, which turns the head toward a hand technique aimed well to the side; chapters and durations are unchanged. Fixes to frames in transit only must not change these.",
  "taegeuk-1": "dd0a058c3d535e8afc54217f110fc56b13712aac40276c309a4693946f7cf069",
  "taegeuk-2": "e9867cbc7c67767356ef6e126659c4fbfde47d9f1a7cda4b8bb1aa177d0397b1",
  "taegeuk-3": "80498efc9c0ab565f0d0a62c5070b24982fbb3210266eb8311ee97fb82ed7209",
@@ -16,11 +16,11 @@
  "jitae": "6b03514d017cc7ccc645a5e972a079b26ed8d233d871e959eeec45e58e55468b",
  "chon-ji": "ead72b96b14ac83c8d7d2e0c89a0974f7ec69344b30b4b59fdc3877b8fba3c34",
  "dan-gun": "e648975e65cb1de873aa1ab6e2cd1ec977e60978e392c9359cf5d8f5be6dc5b6",
- "do-san": "ce73a9e4fd910042d5914f90cc5fb8677edcac564bb25a0ddb26512eb7222bc0",
+ "do-san": "1cad39cd50b657f44a914f4915f1713887074ca1ea585f3a8920971570c1f94c",
  "won-hyo": "0cedb34021587ed2ac40a945b24e00f06af767b999dd8c2e2057626a0de3c1a7",
- "yul-gok": "30418c49d30906574e24cfbbd4a71eb6c18369dc8779115c081b8dbf8bfb1999",
+ "yul-gok": "f294b45afdd5c462be747e48e2000a653717cfaad7202a37cec43bb824dff342",
  "joong-gun": "c8d10c9e0061554317bc8b1c117060b1d2b4091c7c6ad5cbb19b6c7196d5add7",
- "songahm-1": "fa7e6bd6d91db285a434ce1bdaf9f23e122c656f3a6c488e8fdbfe9d14957b3e",
- "songahm-2": "ff096b2e706896829b4de0fd1ffe6768d71a8bd959e1ecaf4283f5289c0a47b8",
- "songahm-3": "3db89679147f8bd05fe7705b4dbbbbc0b6df441075d1b2c397e14991ed5570e3"
+ "songahm-1": "383937dee8f6707349c34166d8d9bc7f44bfbb03eb3d880cdaeefddc8edf8e18",
+ "songahm-2": "569dbe455d3c70c01e9993c5768744288e99cb1a06226617629b2c88c966d87c",
+ "songahm-3": "682588c00b5c87c4a1e018dbaeb3ec0161575abf59cfb8eb91905198af0636f6"
 }

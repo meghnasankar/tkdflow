@@ -218,6 +218,12 @@ function setElbowAims(state,action,side){
  if(type==='diamond-front-punch'){aim(action.highSide||other(side),'high');}
  if(type==='mountain-block'&&action.side!=='both'){aim(side,'shoulder');aim(o,'low');}
 }
+// The eyes go where the technique goes: a hand technique turned well to the side of the chest (60° or more), with no
+// gaze of its own in the lesson data, takes the head round toward it, as kicks do.
+function sideTarget(actions,chestYaw){
+ const a=actions.find(x=>x.heading!==undefined&&!x.type.includes('kick')&&x.type!=='knee-strike'&&Math.abs(yawDelta(chestYaw,x.heading))>=60);
+ return a?.heading;
+}
 function armTargets(actions,bodyHeading=0){
  const state=neutral(),activeSides=new Set(actions.filter(a=>!a.type.includes('kick')&&!['knee-strike','bending-ready','ready'].includes(a.type)).flatMap(a=>a.side==='both'?sides:[a.side]));
  for(const action of actions){
@@ -501,7 +507,7 @@ export function createFormMotion(form){
    const moving=kick?.side||movingFoot(entry),support=other(moving);
    const airborneBefore=sides.some(s=>before.feet[s].pos[1]>.15);
    const chestYaw=entry.chestHeading??yaw;
-   const after={yaw,chestYaw,...(g&&!airborneBefore&&!part?{feet:structuredClone(before.feet),pelvis:[...before.pelvis]}:stanceFeet(before,entry,yaw)),...armTargets(actions,chestYaw),lean:0,stance:entry.stance,headYaw:clamp(yawDelta(chestYaw,entry.gazeHeading??chestYaw),-65,65)};
+   const after={yaw,chestYaw,...(g&&!airborneBefore&&!part?{feet:structuredClone(before.feet),pelvis:[...before.pelvis]}:stanceFeet(before,entry,yaw)),...armTargets(actions,chestYaw),lean:0,stance:entry.stance,headYaw:clamp(yawDelta(chestYaw,entry.gazeHeading??sideTarget(actions,chestYaw)??chestYaw),-65,65)};
    const kickYaw=kick?.heading??yaw;
    if(kick){
     const s=sign(moving),advance=/advance/.test(entry.footAction||'')?.28:/close.*kick/.test(entry.footAction||'')?-.20:0;
