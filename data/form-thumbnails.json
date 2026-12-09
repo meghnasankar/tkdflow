@@ -14,7 +14,7 @@
       "referenceCounts": [
         1
       ],
-      "sourcePoseSha256": "8f7fab5f26d8441423bb80ae78d61e803c3da3bc106bec3d93085090f56d8931",
+      "sourcePoseSha256": "5bcf23e8783ee577db75a084ed8e9b2f784ffa7b10a58605d65fc29e397dfa29",
       "theme": "sky",
       "cameraAngle": 30,
       "series": "TAEGEUK",
@@ -23,19 +23,19 @@
       "meaning": "Heaven & Light",
       "name": "Taegeuk Il Jang",
       "alt": "Taegeuk Il Jang: the lesson character performing left low block.",
-      "bytes": 14330,
-      "assetSha256": "88ea4103d5ee5f7d1c11fe4d6b9ead2016705c9f35e23438e0c0446210c18cf1",
+      "bytes": 14174,
+      "assetSha256": "158adc3daa94cf83254b5e46f1edc5a342d36e4288e6e60db8eec9b642cdb525",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 920,
-          "count": 105074,
-          "left": 443,
-          "right": 665,
-          "top": 99
+          "bottom": 923,
+          "count": 108857,
+          "left": 435,
+          "right": 672,
+          "top": 98
         },
         "cameraAngle": 30,
         "id": "taegeuk-1",
-        "poseHash": "8f7fab5f26d8441423bb80ae78d61e803c3da3bc106bec3d93085090f56d8931"
+        "poseHash": "5bcf23e8783ee577db75a084ed8e9b2f784ffa7b10a58605d65fc29e397dfa29"
       }
     },
     {

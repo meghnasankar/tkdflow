@@ -3309,3 +3309,22 @@ The release checks (`.github/workflows/check.yml`) stopped the job after 10 minu
 
 ### Result
 - A run that takes up to 20 minutes passes; a stuck job is still stopped. The owner approved the new limit on 8 December.
+
+## 9 December — Taegeuk Il Jang: the blocks take the shared shapes, and the front kicks stay clear of the guarding fists
+
+Taegeuk Il Jang has its own motion module, so the December technique-shape fix for the other 22 lessons had not reached its blocks: the high block lifted the arm almost straight up with the fist above the head, and the low block stopped the fist at the belt. Its front kicks also brought the thigh into the fists. A straight foot path from the chamber out to the kick folded the leg tighter half way, lifting the knee 18 cm above its chamber, and after each kick the knee re-chambered about 30 cm above the hip while the punching fist pulled back to it: up to 9.2 cm into the fist, 29 frames (at 20 a second) more than 4 cm in.
+
+### Changes
+- **`js/animation/taegeuk-1-motion.js`:**
+  - High block: the fist ends a little in front of and above the forehead near the center line, with the elbow aimed out and forward. Low block: the fist ends over the front thigh, the arm long, the elbow out and a little back. These are the same targets and elbow aims as `form-motion.js` uses for `high-block` and `low-block`.
+  - Front kicks: the leg moves by its joints (the thigh and the shin each turn steadily) from a natural chamber, knee up and shin hanging under it, out to the kick. After the kick it folds back with the thigh about level and the shin under the knee, then steps down.
+- Records updated deliberately: the motion and held-pose digests (Taegeuk Il Jang only) and its library thumbnail (pose 2, the left low block), re-rendered per `docs/form-thumbnails.md`.
+
+### Result
+- Legs against arms (the screen in the entry above): Taegeuk Il Jang 29 frames, worst 9.2 cm in → none; the closest is 2.2 cm clear.
+- In each kick the knee peaks at its chamber height instead of 18 cm above it.
+- The lesson's stricter smoothness limits (2 m/s and 12 m/s² for every joint, at 240 samples a second) still hold.
+- Only Taegeuk Il Jang's held high- and low-block poses change. Its chapters and durations, and every other lesson, are unchanged.
+
+### Not verified
+- No owner or instructor review yet.
