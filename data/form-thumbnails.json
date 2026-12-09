@@ -605,7 +605,7 @@
       "height": 540,
       "poseIndex": 7,
       "poseNumber": 8,
-      "poseName": "Left bending ready",
+      "poseName": "Right bending ready stance",
       "referenceCounts": [
         7
       ],
@@ -617,7 +617,7 @@
       "trigram": null,
       "meaning": "Buddhist Monk",
       "name": "Won-Hyo",
-      "alt": "Won-Hyo: the lesson character performing left bending ready.",
+      "alt": "Won-Hyo: the lesson character performing right bending ready stance.",
       "bytes": 16098,
       "assetSha256": "fee2c3663813020577079572690e0c89315a123c108b32c7156901d511fbb137",
       "renderProof": {

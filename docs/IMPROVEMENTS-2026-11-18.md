@@ -3428,3 +3428,14 @@ A movement's gaze in the lesson data is set for where the movement ends, for exa
 
 ### Result
 - All 104 held kicks look along the kick, or as close as the neck allows. Jitae's and Songahm 1's side kicks, thrown 90° from the chest, stop 25° short.
+
+## 9 December — ITF bending-ready stances named by the supporting leg
+
+ITF names a bending ready stance after the leg that stands, the bent supporting leg. In Won-Hyo, for example, the left foot is drawn up to the right knee "forming a right bending ready stance". The lessons named it after the raised leg instead: Won-Hyo poses 8 and 26 and Yul-Gok poses 23 and 26 read "Left/Right bending ready" for the opposite side.
+
+### Changes
+- **`data/lessons/won-hyo.json`, `data/lessons/yul-gok.json`:** the four bending-ready moves carry a label, "Right bending ready stance" with the left foot raised, and "Left bending ready stance" with the right foot raised.
+- **Regenerated:** the companions, the technique finder, and Won-Hyo's thumbnail record and alt text. The spoken cues already say "Chamber your left leg beside the supporting knee", so the audio is unchanged.
+
+### Sources
+- ITF pattern texts for Won-Hyo (movement 7) and Yul-Gok, as cited by the lessons' own references.
