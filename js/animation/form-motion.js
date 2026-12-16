@@ -407,7 +407,7 @@ function stanceFeet(before,entry,yaw){
   for(const side of sides){feet[side]={pos:add(center,rotY([sign(side)*width/2,0,(side===lead?1:-1)*distance/2],yaw)),yaw,pitch:0};feet[side].pos[1]=.07;}
  }else{
   const support=other(moving),ball=add(feet[support].pos,rotY([0,0,BODY.ballOffset],feet[support].yaw));
-  const rearYaw=yaw+(stance==='back'||stance==='fixed'?s*75:stance==='front'?sign(rear)*12:0);
+  const rearYaw=yaw+(stance==='back'||stance==='fixed'?sign(rear)*75:stance==='front'?sign(rear)*12:0);
   const supportYaw=support===rear?rearYaw:yaw;
   feet[support]={pos:sub(ball,rotY([0,0,BODY.ballOffset],supportYaw)),yaw:supportYaw,pitch:0};
   if(moving===lead)feet[lead]={pos:add(feet[rear].pos,rotY([s*width,0,distance],yaw)),yaw,pitch:0};
@@ -446,6 +446,9 @@ function orderedFootStages(before,after,entry,entryStart,previousPlan){
   else continue;
   feet[side].pos[1]=.07;stages.push(structuredClone(feet));
  }
+ // A support-pivot foot stays planted and turns on its ball to its stance direction during the step (it used to be left out,
+ // so it kept facing the old way while the body turned).
+ if(stages.length>1&&Array.isArray(entry.footwork))for(const x of entry.footwork)if(x.action==='support-pivot'&&sides.includes(x.foot)){feet[x.foot]={...after.feet[x.foot],pos:[...after.feet[x.foot].pos]};stages[stages.length-1]=structuredClone(feet);}
  if(stages.length<2)return null;
  after.feet=structuredClone(feet);const afterMid=scale(add(feet.left.pos,feet.right.pos),.5);
  after.pelvis[0]=afterMid[0];after.pelvis[2]=afterMid[2];
@@ -528,7 +531,9 @@ export function createFormMotion(form){
    }
    if(kick?.keepHands){after.hands=structuredClone(before.hands);after.open={...before.open};after.roll={...before.roll};after.shape={...before.shape};after.elbow={...(before.elbow||{})};}
    const bend=actions.find(a=>a.type==='bending-ready');
-   if(bend){const raised=bend.side,support=other(raised);after.pelvis=add(before.feet[support].pos,rotY([sign(raised)*.04,.94,0],yaw));after.feet=structuredClone(before.feet);after.feet[raised]={pos:add(after.pelvis,rotY([sign(raised)*.11,-.37,.02],yaw)),yaw,pitch:0};}
+   if(bend){const raised=bend.side,support=other(raised);after.pelvis=add(before.feet[support].pos,rotY([sign(raised)*.04,.94,0],yaw));after.feet=structuredClone(before.feet);after.feet[raised]={pos:add(after.pelvis,rotY([sign(raised)*.11,-.37,.02],yaw)),yaw,pitch:0};
+    // A bending-ready stance entered with a big turn pivots its supporting foot with the body (it used to keep pointing behind).
+    if(Math.abs(yawDelta(after.feet[support].yaw,yaw))>90)after.feet[support].yaw=yaw;}
    const rawTurn=g&&!part?yawDelta(before.yaw,after.yaw):(entry.turn??yawDelta(before.yaw,after.yaw));
    const dyaw=Math.abs(yawDelta(before.yaw+rawTurn,after.yaw))<1?rawTurn:rawTurn+yawDelta(before.yaw+rawTurn,after.yaw);
    // A foot that ends this move on the floor stands flat: kick, bend and stance plans clone the previous feet, and must not inherit a kick's pitch.

@@ -3606,3 +3606,28 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 - **Koryo:** its tongmilgi ready stance was already right.
 - **`tests/hand-shapes.test.mjs`:** a held technique shows the hand its name says. Knife-hand, spear-hand, ridge-hand, palm and pushing techniques use an open hand; punches and fist strikes use a fist. Only the technique's own hand or hands are checked. It fails on the previous motion (Pyongwon pose 3, right hand).
 - **Records:** the published-motion and held-pose records are updated for Pyongwon.
+
+## 9 December — back stances turn the rear foot out
+
+### Problem
+- **The rear foot turned in:** a back stance, L-stance or fixed stance turned its rear foot 75° toward the front foot instead of away from it (`js/animation/form-motion.js`, `stanceFeet`: the turn took the lead leg's sign, where the front stance takes the rear leg's). The rear knee, which bends over its own toes, then fell about 21 cm inward across the front leg, so the legs looked knock-kneed and crossed from the front.
+- **How many:** 110 held legs in 20 lessons, among them every L-stance in Joong-Gun (poses 2, 5, 8, 10, 15, 18, 22, 25, 27, 29, 32 and 33), Won-Hyo, Jitae, Taebaek, Sipjin and Dan-Gun.
+- **Two more, found by the same scan:**
+  - Taegeuk Yuk Jang pose 27: the left foot pivots while the right steps back into the turn (`support-pivot` in the lesson data), but the pivot was dropped, so that foot pointed 90° across the stance.
+  - Yul-Gok pose 26: the bending-ready stance entered with a 180° turn kept its standing foot pointing the old way, behind the body.
+
+### Change
+- **Rear foot:** turned 75° outward, by the rear leg's sign, as the front stance's 12° already was.
+- **Pivoting foot:** turns on its ball to the stance's direction during the step.
+- **Bending-ready stance:** a standing foot that would point more than 90° away from the body turns with it.
+- **Records:** the motion and held-pose records are updated for 20 lessons.
+- **Thumbnails:** 11 library thumbnails show one of these stances and are re-rendered (Taegeuk Sa Jang and O Jang, Koryo, Pyongwon, Sipjin, Jitae, Dan-Gun, Do-San, Won-Hyo, Joong-Gun, Songahm 3). The other 12 are unchanged, byte for byte. The social card, which embeds Taegeuk Sa Jang's thumbnail, is re-exported.
+
+### Checks
+- **New `tests/back-stance-rear-foot.test.mjs`:** at every held back stance, L-stance and fixed stance (kicks excepted), no foot turns more than 20° toward the other leg and no knee falls more than 5 cm inward. It fails on main.
+- **Scan of all 1,496 held legs:** 126 turned in or had the knee fall inward on main; 14 remain, all deliberate: 10 are kicks, whose supporting foot pivots (up to 180° in a side kick), and Koryo's horse stances at poses 36 and 37, whose legs are sound.
+- **Looked at:** every Joong-Gun pose from the front, the side and above, before and after; Taegeuk Yuk Jang 27 and Yul-Gok 26 before and after; the 11 thumbnails and the social card.
+
+### Not yet
+- **Koryo poses 36 and 37:** the upper body turns 90° on the hips toward the side block, which looks twisted.
+- **The bending-ready stance's turn** has no test of its own.
