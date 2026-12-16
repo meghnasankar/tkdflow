@@ -500,17 +500,18 @@ S.push(retreatOut(8, 'wt-boundary-last10', 'Stepping over the line with 8 second
 { // Prolonged push: Blue keeps both hands on Red and drives Red over the line.
   const near = 3.25, red0 = stance({x: 0, z: near, yaw: 180}), blue0 = stance({x: 0, z: near - 1.25, yaw: 0});
   // The rig has no wrist bend, so the hand continues the forearm line: the wrist target stops a hand length short of the
-  // protector, so the hand rests on it (measured 0.8 / 1.6 mm clear) instead of going 5 cm into it. Blue's left-lead
+  // protector, so the hand rests on it (measured 2.5 / 1.8 mm clear) instead of going into it. Blue's left-lead
   // stance brings that shoulder closer, so its hand needs the longer set-back.
-  const PUSH_SETBACK = {left: .154, right: .128};
+  const PUSH_SETBACK = {left: .178, right: .116};
   // A pushed fighter's guard opens wide and high, so the pusher's arms never pass through it.
   const redOpen = {...red0, hands: {left: [.30, .55, .10], right: [-.30, .55, .10]}};
-  // Vertical fists (thumbs up, roll ±90°): the knuckles, not the side of a drooping fist, rest on the protector. The hands
+  // Vertical fists (thumbs up): the knuckles, not the side of a drooping fist, rest on the protector. A roll of -sign(side)·r
+  // turns a palm up, so thumbs up takes left -45°, right +45° here (±90° in the other sense had turned them thumbs down). The hands
   // arrive and leave straight on and off the protector, already rolled, so no finger sweeps through it.
   // This close the two lead legs are side by side, the knees 10 cm apart, and a knee bending to step swings into the
   // other fighter's: Blue's lead foot steps 12 cm wider for the push (out to its own side) and back in after it.
   const wide = s => { s.feet.left = {...s.feet.left, pos: add(s.feet.left.pos, scale(leftOf(s.yaw), .12))}; return s; };
-  const push = (t, back = 0) => { const b = wide(shifted(blue0, 0, .55 + t * .7)); const r = solveFighter(shifted(redOpen, 0, t * .7)); b.handsWorld = {left: trunkSurface(r, -.5, .22, -PUSH_SETBACK.left - back), right: trunkSurface(r, .5, .22, -PUSH_SETBACK.right - back)}; b.lean = 8; b.roll = {left: 90, right: -90}; return b; };
+  const push = (t, back = 0) => { const b = wide(shifted(blue0, 0, .55 + t * .7)); const r = solveFighter(shifted(redOpen, 0, t * .7)); b.handsWorld = {left: trunkSurface(r, -.5, .22, -PUSH_SETBACK.left - back), right: trunkSurface(r, .5, .22, -PUSH_SETBACK.right - back)}; b.lean = 8; b.roll = {left: -45, right: 45}; return b; };
   // Blue steps in as the hands come up, pushes Red back 0.7 m in six short steps each, lets go and steps back in two.
   // Both fighters' hips move together (the same steps at the same moments), so the hands stay on the protector.
   const approach = walk(p => { const b = shifted(blue0, 0, .55 * p); return p < 1 ? b : push(0, .10); }, .5, .8, 2);
