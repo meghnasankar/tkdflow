@@ -147,7 +147,7 @@ test('content keeps organizations distinct and avoids unsupported or universal c
  assert.doesNotMatch(text,/you (are|will be) (eligible|qualified|ready)/i);
  assert.equal((text.match(/current packet|event’s official packet/g)||[]).length<=3,true,'one clear packet note, not repeated cautions');
  assert.match(text,/Exact 2027 dates and locations were still to be announced/);
- assert.match(text,/No official 2027 ATU national championship announcement was found/);
+ assert.match(text,/ATU announced May 28–29, 2027, for Nationals at the Gas South Convention Center in Duluth, Georgia/);
 });
 
 test('the page is useful without JavaScript and filters/print are enhancements',()=>{
