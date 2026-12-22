@@ -1,13 +1,13 @@
 /* Sparring fighters for the referee practice arena: a small pose solver that produces the same pose format the
    lesson character's poser reads (avatar-core.js), keyframe interpolation, and the scoring-target geometry
    (trunk protector, head) and striking points used both to draw contact and to test it. */
-import {BODY, add, sub, scale, dot, len, norm, rotY, rotX, solveTwoBone, softArmTarget, minimumJerk, clamp} from '../animation/motion-math.js';
+import {BODY, add, sub, scale, dot, len, norm, rotY, rotX, rotZ, footAxes, footTurn, solveTwoBone, softArmTarget, minimumJerk, clamp} from '../animation/motion-math.js';
+export {footAxes, footTurn};
 
 const SIDES = ['left', 'right'], sign = s => (s === 'left' ? 1 : -1);
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 export const forward = yaw => rotY([0, 0, 1], yaw);
 export const leftOf = yaw => rotY([1, 0, 0], yaw);
-const rotZ = (v, deg) => { const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2]]; };
 
 /* Scoring areas, in the fighter's body frame (x left, y up, z forward from the pelvis), turned by the chest's side tilt,
    lean and yaw (in that order, as the poser turns the chest).
@@ -26,8 +26,15 @@ export const HEAD = Object.freeze({centre: [0, .70, .05], radius: .13});
 export const THIGH = .11;
 const bodyPoint = (pose, p) => add(pose.pelvis, rotY(rotX(rotZ(p, pose.chestTilt || 0), pose.lean || 0), pose.chestYaw ?? pose.yaw));
 export const toBody = (pose, p) => rotZ(rotX(rotY(sub(p, pose.pelvis), -(pose.chestYaw ?? pose.yaw)), -(pose.lean || 0)), -(pose.chestTilt || 0));
-export const trunkCentre = pose => bodyPoint(pose, [0, TRUNK.aimY, TRUNK.axisZ]);
-export const headCentre = pose => bodyPoint(pose, HEAD.centre);
+/* The head protector turns with the head, about the neck (its axis is 1.6 cm in front of the pelvis's). */
+const NECK_Z = .016;
+export const headCentre = pose => { const c = rotY([HEAD.centre[0], 0, HEAD.centre[2] - NECK_Z], pose.headYaw || 0); return bodyPoint(pose, [c[0], HEAD.centre[1], c[2] + NECK_Z]); };
+/** Where a point of a fighter's head, trunk or thigh in the pose `was` has gone by the pose `now`: a contact marker stays on the
+    fighter who was struck, whichever way they are knocked. */
+export function carried(region, was, now, p) {
+  if (region === 'head') { const faces = q => (q.chestYaw ?? q.yaw) + (q.headYaw || 0); return add(headCentre(now), rotY(sub(p, headCentre(was)), faces(now) - faces(was))); }
+  return region === 'trunk' ? bodyPoint(now, toBody(was, p)) : add(p, sub(now.pelvis, was.pelvis));
+}
 
 /* The shell's top edge at angle a (radians about the axis, 0 = straight ahead, positive to the fighter's left). */
 export function trunkTop(a) {
@@ -90,21 +97,10 @@ export const FOOT = Object.freeze({
   instep: Object.freeze([-.03, -.015, .10]), ball: Object.freeze([-.03, -.066, .14]), heel: Object.freeze([-.005, -.078, -.04]),
   hull: Object.freeze([[0, -.07, -.065], [-.005, -.078, -.04], [-.03, -.075, .14], [-.035, -.05, .185], [-.03, -.02, .15], [-.03, -.015, .10], [-.005, .03, .05]].map(Object.freeze))
 });
-/* A foot's axes in the world: its yaw, pitch and roll turn the foot as the avatar's poser does (Euler YXZ). */
-export function footAxes(f) {
-  const R = v => rotY(rotX(rotZ(v, f.roll || 0), f.pitch || 0), f.yaw || 0);
-  return {left: R([1, 0, 0]), up: R([0, 1, 0]), fwd: R([0, 0, 1])};
-}
 /* A point of the drawn foot ([outward, up, forward] as in FOOT) in the world, for a leg or a foot state at `ankle`. */
 export function footPoint(f, side, p, ankle = f.ankle ?? f.pos) {
   const a = footAxes(f), out = side === 'left' ? -p[0] : p[0];
   return add(ankle, add(add(scale(a.left, out), scale(a.up, p[1])), scale(a.fwd, p[2])));
-}
-/* The foot yaw, pitch and roll whose forward and up axes are `fwd` and (as near as possible, at right angles) `up`. */
-export function footTurn(fwd, up) {
-  const f = norm(fwd), yaw = Math.atan2(f[0], f[2]) * 180 / Math.PI, pitch = -Math.asin(clamp(f[1], -1, 1)) * 180 / Math.PI;
-  const a = footAxes({yaw, pitch, roll: 0}), roll = Math.atan2(-dot(up, a.left), dot(up, a.up)) * 180 / Math.PI;
-  return {yaw, pitch, roll};
 }
 export function strikePoint(pose, limb) {
   const [kind, side] = limb.split(':');
@@ -166,17 +162,25 @@ export function bodyGap(A, B, skip = () => false) {
 /* How clear a kicking leg (`side`) is of its own fighter's body: its shin and foot, and the half of the thigh toward the
    knee, against the standing leg, the arms, the head and the trunk (the protector shell and the chest above it). A
    knee raised to the chest may touch the protector, so a few centimetres of give are the caller's to allow. */
-export function selfGap(pose, side) {
+export function selfGap(pose, side, split = false) {
   const k = side === 'left' ? 'L' : 'R', o = side === 'left' ? 'R' : 'L', all = bodyCapsules(pose);
   const leg = all.filter(c => c.name === 'shin.' + k || c.name === 'foot.' + k).concat(all.filter(c => c.name === 'thigh.' + k).map(c => ({...c, a: add(c.a, scale(sub(c.b, c.a), .5))})));
   const rest = all.filter(c => ['thigh.' + o, 'shin.' + o, 'foot.' + o, 'upper.L', 'upper.R', 'fore.L', 'fore.R', 'fist.L', 'fist.R', 'head', 'neck', 'chest'].includes(c.name));
-  let best = {gap: Infinity, a: null, b: null};
+  let best = {gap: Infinity, a: null, b: null}, soft = Infinity, hard = Infinity;
+  const note = (g, a, b) => { if (b === 'trunk' || b === 'chest') soft = Math.min(soft, g); else hard = Math.min(hard, g); if (g < best.gap) best = {gap: g, a, b}; };
   for (const x of leg) {
-    for (const y of rest) { const g = segmentGap(x.a, x.b, y.a, y.b) - x.r - y.r; if (g < best.gap) best = {gap: g, a: x.name, b: y.name}; }
-    for (let j = 0; j <= 4; j++) { const g = distanceToTarget(pose, 'trunk', add(x.a, scale(sub(x.b, x.a), j / 4))) - x.r; if (g < best.gap) best = {gap: g, a: x.name, b: 'trunk'}; }
+    for (const y of rest) { const g = segmentGap(x.a, x.b, y.a, y.b) - x.r - y.r; note(g, x.name, y.name); }
+    for (let j = 0; j <= 4; j++) { const g = distanceToTarget(pose, 'trunk', add(x.a, scale(sub(x.b, x.a), j / 4))) - x.r; note(g, x.name, 'trunk'); }
   }
-  return best;
+  // The kicker's own hips: the kicking foot and the lower shin go round them, not through them.
+  const l = pose.legs[side], hips = all.find(c => c.name === 'hips'), low = add(l.knee, scale(sub(l.ankle, l.knee), .6));
+  for (const x of [{name: 'shin.' + k, a: low, b: l.ankle, r: .075}, ...all.filter(c => c.name === 'foot.' + k)]) { const g = segmentGap(x.a, x.b, hips.a, hips.b) - x.r - hips.r; note(g, x.name, 'hips'); }
+  return split ? {soft, hard} : best;
 }
+
+/** How far a kicking leg is from touching its own fighter too hard: a knee raised to the chest presses the padded protector (by up to
+    4.2 cm); the standing leg, the arms, the head and the hips give no more than cloth does (1.5 cm). Negative: too far in. */
+export function ownRoom(pose, side) { const g = selfGap(pose, side, true); return Math.min(g.soft + .042, g.hard + .015); }
 
 /* Fighter state → pose. State: pelvis [x, y, z], yaw, chestYaw (absolute), lean, tilt and chestTilt (the pelvis's and the
    chest's side tilt, degrees about their forward axis: + lifts the left side), feet {side: {pos, yaw, pitch, roll?, pole?}},
@@ -201,6 +205,13 @@ export function solveFighter(s) {
   return {pelvis, yaw, chestYaw, lean, ...(tilt ? {tilt} : {}), ...(chestTilt ? {chestTilt} : {}), headYaw: s.headYaw || 0, breath: 0, arms, legs};
 }
 
+/* How a segment's time runs: from rest to rest (minimum jerk) unless its key says otherwise (`ease`): 'linear' a steady pace;
+   'strike' from rest to the key at speed; 'fall' as a body falls; 'hit' at speed from the first moment, then settling;
+   {step, of} one step of a walk of so many, whose hips run through the steps on one smooth curve. */
+const timeLaw = e => {
+  if (!e) return minimumJerk; if (e === 'linear') return x => x; if (e === 'strike') return strikeEase; if (e === 'fall') return x => x * x; if (e === 'hit') return x => 1 - (1 - x) ** 2;
+  const p = x => minimumJerk(x / e.of), p0 = p(e.step - 1), p1 = p(e.step); return x => (p(e.step - 1 + x) - p0) / (p1 - p0);
+};
 /* Keyframes [{t, state}] → state at time t, eased between keys (minimum jerk; a key marked `ease: 'linear'` is reached at
    a steady pace, so a walk's hips don't stop at every step), so every replay is identical. */
 function mixValue(a, b, u) {
@@ -267,6 +278,8 @@ function carry(x, from, to) {   // x turned by the least rotation that takes uni
 function hipOf(s, side) { return add(s.pelvis, rotY(rotZ([sign(side) * BODY.hipOffset[0], BODY.hipOffset[1], 0], s.tilt || 0), s.yaw)); }
 const lineOf = (s, side) => norm(sub(s.feet[side].pos, hipOf(s, side)));
 function square(p, line) { const q = sub(p, scale(line, dot(p, line))), l = len(q); return l > 1e-9 ? scale(q, 1 / l) : null; }
+// A knee's aim goes round with the hips between two keys, not as a direction in the room: the knee points where the hips take it.
+const bodyAim = (a, b, side, yaw, u) => { const q = s => rotY(aimOf(s, side), -s.yaw), pa = q(a), pb = q(b); return rotY(pa.map((x, j) => x + (pb[j] - x) * u), yaw); };
 const aimOf = (s, side) => s.feet[side].pole || forward(s.feet[side].yaw ?? s.yaw);
 const turnCache = new WeakMap();
 /* Whether the vector blend turns the knee over in a segment, or swings it round nearly as fast: sampled 96 times, its
@@ -292,7 +305,7 @@ function aimKnees(m, k0, k1, a, b, add, v, wi, mix, dt) {
     if (!turnsOver(k0, k1, side, mix, dt)) continue;
     const now = lineOf(m, side); let bend;
     if (add.poles.includes(side)) {   // a pole the later key adds: turn about the leg line as it is, by the field's weight
-      const p = square(aimOf(a, side), now), q = square(aimOf(b, side), now); if (!p || !q) continue;
+      const p = square(rotY(aimOf(a, side), m.yaw - a.yaw), now), q = square(rotY(aimOf(b, side), m.yaw - b.yaw), now); if (!p || !q) continue;
       const th = Math.atan2(dot(crossV(p, q), now), dot(p, q)); bend = about(p, now, Math.cos(th * wi), Math.sin(th * wi));
     } else {
       const la = lineOf(a, side), lb = lineOf(b, side), ba = square(aimOf(a, side), la), bb = square(aimOf(b, side), lb); if (!ba || !bb) continue;
@@ -319,18 +332,40 @@ function fadeOut(keys, t) {
   }
   return out;
 }
+/** When the fighters of an exchange are on the move: from the end of the pose each starts in to the last key that changes one. */
+export function moving(scenario) {
+  const spans = Object.values(scenario.keys).map(keys => { const n = keys.length; let i = 0, j = n - 1; while (i < n - 1 && keys[i + 1].state === keys[0].state) i++; if (i === n - 1) return null; while (keys[j - 1].state === keys[n - 1].state) j--; return {from: keys[i].t, to: keys[j].t}; }).filter(Boolean);
+  return {from: Math.min(scenario.duration, ...spans.map(s => s.from)), to: Math.max(0, ...spans.map(s => s.to))};
+}
+/** How fast an exchange plays at its time `t` when `rate` is chosen: slow motion is for the exchange itself. Before anyone moves and
+    once both stand still again (`span`, from `moving`), time runs at full speed; at a quarter speed nothing happened for four
+    seconds after Play. */
+export const paceAt = (t, rate, span) => t < span.from - .2 || t > span.to + .3 ? Math.max(1, rate) : rate;
 export function stateAt(keys, t) {
   if (t <= keys[0].t) return keys[0].state;
   const n = keys.length; if (t > keys[n - 1].t) return fadeOut(keys, t);
   for (let i = 1; i < n; i++) if (t <= keys[i].t) {
     let a = keys[i - 1].state, b = keys[i].state; const sides = [...new Set([...Object.keys(a.handsWorld || {}), ...Object.keys(b.handsWorld || {})])];
     if (sides.length) { a = withWorldHands(a, sides); b = withWorldHands(b, sides); }
-    const k0 = keys[i - 1].state, k1 = keys[i].state, via = keys[i].via, ease = keys[i].ease === 'linear' ? x => x : minimumJerk, add = added(k0, k1);
+    const k0 = keys[i - 1].state, k1 = keys[i].state, via = keys[i].via, ease = timeLaw(keys[i].ease), add = added(k0, k1);
     a = withDefaults(a, b); if (i < n - 1) b = withDefaults(b, a);   // held to the last key, then faded out after it
     const weights = x => [ease(x), minimumJerk(Math.min(1, x / .5))];
-    const mix = x => { const [w, wi] = weights(x); let m = turnFeet(mixValue(a, b, w), a, b, w); m = stepLift(via ? viaFeet(m, a, b, via, w) : m, k0, k1, w); return blendIn(m, a, b, add, wi); };
+    // `strike`: the kicking foot reaches this key at speed while the body settles (`speed` times the segment's average); `snap`:
+    // it leaves the last key at speed; `drive`: the punching hand does the same; `handVia`: a hand's way bends through a point;
+    // `settle`: a swinging leg takes its shape for this key without a jolt, while the body arrives at speed.
+    const {snap, swing, drive, handVia, speed, settle} = keys[i], hit = keys[i].strike || snap, aimed = SIDES.filter(sd => k0.feet[sd].pole || k1.feet[sd].pole);
+    const mix = x => {
+      const [w, wi] = weights(x), wf = snap ? 1 - strikeEase(1 - x, speed) : hit && !keys[i].ease ? strikeEase(x, speed) : w;
+      let m = turnFeet(mixValue(a, b, w), a, b, w, hit, wf);
+      m = stepLift(pivotFeet(via ? viaFeet(m, a, b, via, wf) : m, k0, k1, w), k0, k1, x); m = blendIn(m, a, b, add, wi);
+      if (drive) m = {...m, handsWorld: {...m.handsWorld, [drive]: mixValue(a.handsWorld[drive], b.handsWorld[drive], strikeEase(x))}};
+      if (handVia) { const k = m.handsWorld ? 'handsWorld' : 'hands';   // the point is in the same frame as the hands: the world's, or the body's
+        m = {...m, [k]: {...m[k], ...Object.fromEntries(Object.entries(handVia).map(([sd, c]) => { const h = sd === drive ? strikeEase(x) : w; return [sd, a[k][sd].map((p, j) => (1 - h) ** 2 * p + 2 * h * (1 - h) * c[j] + h * h * b[k][sd][j])]; }))}}; }
+      for (const sd of aimed) m = {...m, feet: {...m.feet, [sd]: {...m.feet[sd], pole: bodyAim(a, b, sd, m.yaw, add.poles.includes(sd) ? wi : w)}}};
+      return swing ? swingLeg(m, a, b, swing, settle ? minimumJerk(x) : w, settle ? minimumJerk(x) : wf, keys[i].onShin) : m;
+    };
     const u = (t - keys[i - 1].t) / (keys[i].t - keys[i - 1].t), [v, wi] = weights(u);
-    return aimKnees(mix(u), k0, k1, a, b, add, v, wi, mix, keys[i].t - keys[i - 1].t);
+    return swing ? mix(u) : aimKnees(mix(u), k0, k1, a, b, add, v, wi, mix, keys[i].t - keys[i - 1].t);
   }
   return keys[n - 1].state;
 }
@@ -348,10 +383,39 @@ function footEuler(q, yawNear) {
   yaw += 360 * Math.round((yawNear - yaw) / 360);
   return {yaw, pitch, roll};
 }
-function turnFeet(m, a, b, v) {
+/* A kicking leg swings from its hip: between two keys marked `swing: side` its thigh turns and its knee bends in the hips'
+   frame (the thigh's whole turn the short way, the knee's bend on its own), and the foot goes where the leg takes it. A
+   foot drawn along a line or a curve instead can pass by the hip joint, where the knee whips round to keep up. */
+const rows = (x, y, z) => { const m = [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]], t = m[0] + m[4] + m[8]; let q;
+  if (t > 0) { const s = .5 / Math.sqrt(t + 1); q = [(m[7] - m[5]) * s, (m[2] - m[6]) * s, (m[3] - m[1]) * s, .25 / s]; }
+  else if (m[0] > m[4] && m[0] > m[8]) { const s = 2 * Math.sqrt(1 + m[0] - m[4] - m[8]); q = [.25 * s, (m[1] + m[3]) / s, (m[2] + m[6]) / s, (m[7] - m[5]) / s]; }
+  else if (m[4] > m[8]) { const s = 2 * Math.sqrt(1 + m[4] - m[0] - m[8]); q = [(m[1] + m[3]) / s, .25 * s, (m[5] + m[7]) / s, (m[2] - m[6]) / s]; }
+  else { const s = 2 * Math.sqrt(1 + m[8] - m[0] - m[4]); q = [(m[2] + m[6]) / s, (m[5] + m[7]) / s, .25 * s, (m[3] - m[1]) / s]; } return q; };
+const qrot = (q, v) => { const u = [q[0], q[1], q[2]], t = scale(crossV(u, v), 2); return add(add(v, scale(t, q[3])), crossV(u, t)); };
+function legTurn(s, side) {   // the thigh's turn in the hips' frame (y down the thigh, z toward the kneecap) and the knee's bend
+  const l = solveFighter(s).legs[side], inv = v => rotZ(rotY(v, -s.yaw), -(s.tilt || 0)), th = norm(inv(sub(l.knee, l.hip))), sh = norm(inv(sub(l.ankle, l.knee)));
+  const front = norm(inv(square(aimOf(s, side), norm(sub(l.ankle, l.hip))) || [0, 0, 1])), z = norm(sub(front, scale(th, dot(front, th))));
+  const bend = Math.acos(clamp(dot(th, sh), -1, 1)), out = v => rotY(rotZ(v, s.tilt || 0), s.yaw);
+  return {q: rows(crossV(th, z), th, z), bend, foot: qmul(qinv(shinTurn(out(th), out(z), bend)), footQuat(s.feet[side]))};
+}
+const qinv = q => [-q[0], -q[1], -q[2], q[3]];
+const shinTurn = (th, z, bend) => { const y = add(scale(th, Math.cos(bend)), scale(z, -Math.sin(bend))), f = add(scale(z, Math.cos(bend)), scale(th, Math.sin(bend))); return rows(crossV(y, f), y, f); };
+const slerp = (a, b0, w) => { let b = b0, c = a.reduce((x, y, k) => x + y * b[k], 0); if (c < 0) { b = b.map(x => -x); c = -c; } const t = Math.acos(Math.min(1, c)), sa = t < 1e-6 ? 1 - w : Math.sin((1 - w) * t) / Math.sin(t), sb = t < 1e-6 ? w : Math.sin(w * t) / Math.sin(t); return norm4(a.map((x, k) => sa * x + sb * b[k])); };
+function swingLeg(m, a, b, side, wq, wb, onShin) {
+  const A = legTurn(a, side), B = legTurn(b, side), q = slerp(A.q, B.q, wq);
+  const bend = A.bend + (B.bend - A.bend) * wb, out = v => rotY(rotZ(v, m.tilt || 0), m.yaw), th = out(qrot(q, [0, 1, 0])), z = out(qrot(q, [0, 0, 1])), hip = hipOf(m, side);
+  const knee = add(hip, scale(th, BODY.thigh)), ankle = add(knee, scale(add(scale(th, Math.cos(bend)), scale(z, -Math.sin(bend))), BODY.shin));
+  // The foot turns on its own shin (the ankle's bend goes from one key's to the other's). A back kick keeps its toes down
+  // in the world instead: turned on the shin they would reach the protector before the heel.
+  const foot = !onShin ? {} : footEuler(qmul(shinTurn(th, z, bend), slerp(A.foot, B.foot, wb)), m.feet[side].yaw);
+  return {...m, feet: {...m.feet, [side]: {...m.feet[side], ...foot, pos: ankle, pole: z}}};
+}
+// From rest, reaching the key at `s` times the segment's average speed: a kick or a punch is at its fastest as it lands.
+const strikeEase = (x, s = 1.7) => x * x * ((s - 2) * x + 3 - s);
+function turnFeet(m, a, b, v0, hit, vf) {
   let out = m;
   for (const side of SIDES) {
-    const fa = a.feet[side], fb = b.feet[side];
+    const fa = a.feet[side], fb = b.feet[side], v = side === hit ? vf : v0;
     if (!(fa.roll || fb.roll || Math.abs((fa.pitch || 0) - (fb.pitch || 0)) > 45)) continue;   // plain steps: angle by angle, as always
     let qa = footQuat(fa), qb = footQuat(fb), c = qa.reduce((s, x, k) => s + x * qb[k], 0);
     if (c < 0) { qb = qb.map(x => -x); c = -c; }
@@ -375,6 +439,19 @@ function viaFeet(m, a, b, via, v) {
   }
   return out;
 }
+/* A standing foot turns on the ball of the foot, which stays where it is on the mat, and the heel swings round it (turned about its
+   ankle, the ball swept up to 36 cm over the mat after a spinning kick). `pivoted`: where the ankle is after such a turn. */
+const ballFrom = yaw => rotY([0, 0, BODY.ballOffset], yaw);
+export const pivoted = (pos, from, to) => sub(add(pos, ballFrom(from)), ballFrom(to));
+function pivotFeet(m, k0, k1, v) {
+  let out = m;
+  for (const side of SIDES) {
+    const a = k0.feet[side], b = k1.feet[side]; if (b.arc || a.pos[1] > .16 || b.pos[1] > .16 || Math.abs(b.yaw - a.yaw) < 1) continue;
+    const p = add(a.pos, ballFrom(a.yaw)), q = add(b.pos, ballFrom(b.yaw)), f = m.feet[side], at = sub(add(scale(p, 1 - v), scale(q, v)), ballFrom(f.yaw));
+    if (out === m) out = {...m, feet: {...m.feet}}; out.feet[side] = {...f, pos: [at[0], f.pos[1], at[2]]};
+  }
+  return out;
+}
 /* A foot that a key marks with `arc` (metres) steps to it instead of sliding along the floor: it lifts off, travels, and is
    down at its new place by 80% of the segment (arriving with no speed), then stays put while the body settles. Only the
    segment that ends at that key moves the foot this way; nothing else changes. */
@@ -385,18 +462,19 @@ function stepLift(m, from, target, v) {
     if (out === m) out = {...m, feet: {...m.feet}};
     // The foot is over its new place a little before it touches down (by 85% of its lift), so it sets down, not skids in.
     const q = Math.min(1, v / .8), hq = Math.min(1, q / .85), h = hq * hq * (3 - 2 * hq), a = from.feet[side].pos, b = target.feet[side].pos, f = out.feet[side];
-    out.feet[side] = {...f, pos: [a[0] + (b[0] - a[0]) * h, f.pos[1] + arc * 4 * q * (1 - q), a[2] + (b[2] - a[2]) * h]};
+    const turned = (from.feet[side].roll || target.feet[side].roll || Math.abs((from.feet[side].pitch || 0) - (target.feet[side].pitch || 0)) > 45) ? f.yaw : from.feet[side].yaw + (target.feet[side].yaw - from.feet[side].yaw) * h;   // it turns in the air, not on the mat
+    out.feet[side] = {...f, yaw: turned, pos: [a[0] + (b[0] - a[0]) * h, f.pos[1] + arc * 4 * q * (1 - q), a[2] + (b[2] - a[2]) * h]};
   }
   return out;
 }
 
 /* ── state builders ── */
-const GUARD = {left: [.11, .44, .30], right: [-.09, .40, .22]};
+const GUARD = {left: [.11, .44, .30], right: [-.12, .42, .24]};
 export function stance({x, z, yaw, lead = 'left', y = .93, twist = 25, lean = 0, hands = GUARD}) {
   const f = forward(yaw), l = leftOf(yaw), base = [x, 0, z], ls = lead === 'left' ? 1 : -1;
   const leadFoot = add(add(base, scale(f, .26)), scale(l, ls * .09)), rearFoot = add(add(base, scale(f, -.30)), scale(l, -ls * .13));
   return {
-    pelvis: [x, y, z], yaw, chestYaw: yaw - ls * twist, lean,
+    pelvis: [x, y, z], yaw, chestYaw: yaw - ls * twist, headYaw: ls * twist, lean, elbowOut: .8,   // the face on the opponent, not along the turned chest
     feet: {[lead]: {pos: [leadFoot[0], BODY.ankleHeight, leadFoot[2]], yaw: yaw - ls * 15, pitch: 0}, [lead === 'left' ? 'right' : 'left']: {pos: [rearFoot[0], BODY.ankleHeight, rearFoot[2]], yaw: yaw - ls * 45, pitch: 0}},
     hands: structuredClone(lead === 'left' ? hands : {left: [-hands.right[0], hands.right[1], hands.right[2]], right: [-hands.left[0], hands.left[1], hands.left[2]]}),
     open: {left: 0, right: 0}
@@ -407,13 +485,6 @@ export function shifted(s, dx, dz, extra = {}) {
   const t = structuredClone(s); t.pelvis[0] += dx; t.pelvis[2] += dz;
   for (const side of SIDES) { t.feet[side].pos[0] += dx; t.feet[side].pos[2] += dz; }
   return Object.assign(t, extra);
-}
-/* Put a foot so that its strike point lands on `strike`, pointing along `dir` (pitch from dir's rise), knee toward `pole`. */
-export function footAt(strike, dir, {pole, heel = false} = {}) {
-  const d = norm(dir), yaw = Math.atan2(d[0], d[2]) * 180 / Math.PI;
-  if (heel) return {pos: sub(strike, scale(d, .08)), yaw, pitch: -85, pole};
-  const pitch = clamp(-Math.asin(clamp(d[1], -1, 1)) * 180 / Math.PI, -45, 60);
-  return {pos: sub(strike, scale(rotY(rotX([0, 0, 1], pitch), yaw), .11)), yaw, pitch, pole};
 }
 /* The sole's furthest points (heel and toe tip) in world space, for boundary-line checks: any part of the foot counts. */
 export function solePoints(leg) {
@@ -426,4 +497,3 @@ export function pastBoundary(leg, apothem) {
   for (const p of solePoints(leg)) for (let k = 0; k < 8; k++) { const n = rotY([0, 0, 1], k * 45); worst = Math.max(worst, dot(p, n) - apothem); }
   return worst;
 }
-export const SOLVER = {GUARD, SIDES};

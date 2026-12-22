@@ -34,6 +34,9 @@ export function mountLessonLearning({id,title,count,player}) {
  const learningLink=h('a',{href:'/learning.html',class:'text-link'},'My learning');
  holder.append(actions,position,status,retry,learningLink);
  document.querySelector('.lesson-layout').before(holder);
+ // This box goes in above the player after the browser has already gone to #player: keep the player where the link put it, until
+ // the visitor touches the page.
+ if(location.hash==='#player'&&typeof ResizeObserver==='function'){const card=document.getElementById('player'),keep=new ResizeObserver(()=>card?.scrollIntoView({block:'start',behavior:'instant'})),free=()=>keep.disconnect();keep.observe(holder);for(const e of ['wheel','touchstart','pointerdown','keydown'])addEventListener(e,free,{once:true,passive:true});setTimeout(free,4000);}
  let interacted=false,ready=false,generation=null,lastStored=null;
  const explicitPose=new URLSearchParams(location.search).has('pose');
  const observe=({index,cause})=>{

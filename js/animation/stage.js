@@ -20,14 +20,18 @@ export function createStage({size=3.2}={}) {
   return group;
 }
 
-export function createLights(scene) {
+/** Lights the scene. The shadow covers about 4 m round the place last given to `follow` (5 m with `wide`, for two fighters, whose
+    rear foot fell outside it after a spinning kick), so a performer who travels across
+    the mat keeps a whole shadow (it was fixed at the start: in most forms the shadow was cut off or missing for a third of
+    the lesson). It moves in whole shadow pixels, so its edge doesn't shimmer. */
+export function createLights(scene, {wide = false} = {}) {
   scene.add(new THREE.HemisphereLight(0xf5f8ff, 0x6f8190, 1.7));
   const key = new THREE.DirectionalLight(0xfff2e5, 1.9);
   key.position.set(-1.5, 7, 2);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
-  key.shadow.camera.left = -2; key.shadow.camera.right = 2;
-  key.shadow.camera.top = 2.6; key.shadow.camera.bottom = -1;
+  key.shadow.camera.left = wide ? -2.6 : -2; key.shadow.camera.right = wide ? 2.6 : 2;
+  key.shadow.camera.top = wide ? 2.9 : 2.6; key.shadow.camera.bottom = wide ? -1.8 : -1;
   key.shadow.camera.near = 1; key.shadow.camera.far = 12;
   key.shadow.bias = -0.0002; key.shadow.normalBias = 0.005; key.shadow.radius = 6; key.shadow.blurSamples=8;
   key.target.position.set(0.15, 0.8, -0.05);
@@ -38,6 +42,14 @@ export function createLights(scene) {
   const fill = new THREE.DirectionalLight(0xffeee6, 0.75);
   fill.position.set(-3, 1.5, 2.5);
   scene.add(fill);
+  const from = key.position.clone(), to = key.target.position.clone(), back = from.clone().sub(to).normalize();
+  const right = new THREE.Vector3(0, 1, 0).cross(back).normalize(), up = back.clone().cross(right), {camera, mapSize} = key.shadow;
+  const px = (camera.right - camera.left) / mapSize.x, py = (camera.top - camera.bottom) / mapSize.y;
+  return {key, follow([x, , z]) {
+    const move = new THREE.Vector3(x, 0, z), a = Math.round(move.dot(right) / px) * px, b = Math.round(move.dot(up) / py) * py;
+    const shift = right.clone().multiplyScalar(a).addScaledVector(up, b).addScaledVector(back, move.dot(back));
+    key.position.copy(from).add(shift); key.target.position.copy(to).add(shift);
+  }};
 }
 
 export function createContactShadows(){

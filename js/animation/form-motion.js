@@ -1,23 +1,59 @@
 /* Source-specific movement plans, retargeted to the approved connected rig.
    Geometry and timing are illustrative; source counts remain separate from poses. */
-import {BODY,clamp,add,sub,scale,norm,rotY,rotX,solveTwoBone,softArmTarget,minimumJerk} from './motion-math.js';
-import {IMPACT,isDeliberate,driveStart} from './technique-timing.js';
-import {CHAMBER,handClear,aroundTorso,pathCutsTorso} from './torso.js';
-const GROUNDED=.075;   // an ankle this low has its foot on the floor (ankle height is 0.07)
+import {BODY,clamp,add,sub,scale,norm,rotY,rotX,rotZ,footAxes,footTurn,solveTwoBone,minimumJerk} from './motion-math.js';
+import {IMPACT,isDeliberate,driveStart,stepsBack} from './technique-timing.js';
+import {STEPS,armJoints,armPlaces,clearWay,jointsBetween,shoulderOf,strain} from './arm-motion.js';
+import {TECHNIQUES,blankArms,bodyHand,chestTurn,coilOf,holdArms,putHand,windArms} from './techniques.js';
+import {SOLE_TIP,hipSink,legReach,passingPelvis,sinkShape,stancePelvis,stanceShape,tipHeel,withinReach} from './stances.js';
+const GROUNDED=.075;   // an ankle this low has its foot flat on the floor (ankle height is 0.07)
+/* How a kicking foot goes from the floor to its chamber, as shares of the time it has: when it starts across and when it is far enough ahead,
+   how much of the rise it makes at once and when it starts the rest, and how far it swings out on its own side (m). A side kick's chamber is in
+   front of the body, on the far side of the standing leg, so its foot comes ahead low, then rises and crosses; a roundhouse, whose hips turn
+   as the knee comes up, also comes ahead first. From the standing knee (a crane stance) a side kick only crosses a little later. (Going there straight, the foot went 13 cm into the standing thigh, the knee 8 cm.) */
+const STRAIGHT_UP={across:.15,ahead:1,low:0,rise:0,bow:.05},FOOT_UP={side:{across:.36,ahead:.78,low:.4,rise:.28,bow:.15},roundhouse:{across:.15,ahead:.8,low:.1,rise:.44,bow:.05}},FROM_KNEE={side:{...STRAIGHT_UP,across:.35}};
+const FEET_FIRST=.32;   // the share of a slow movement in which its feet close, where the hands wait for them (Taegeuk 7's covered fist)
+const RAISED=.15;      // above this a foot is in the air; between the two it stands on its ball, the heel up
 const sides=['left','right'],sign=s=>s==='left'?1:-1,other=s=>s==='left'?'right':'left';
 const mix=(a,b,u)=>a+(b-a)*u,mix3=(a,b,u)=>a.map((v,i)=>mix(v,b[i],u));
 const phase=(u,a=0,b=1)=>minimumJerk((u-a)/(b-a));
 const arc=u=>Math.sin(Math.PI*clamp(u,0,1))**2;
-/* A step leaves the floor before it travels and is set down after it arrives: the foot rises over the first 35% of the
-   step, moves across between 12% and 88%, and comes down over the last 35%. By the time it starts to travel it is
-   already about 1.5 cm up, so it never slides along the floor; the end points and the step's timing are unchanged. */
+/* A step leaves the floor as it starts to travel, off its toes (the heel has peeled up: takeStep), and is set down after it
+   arrives: the foot rises over the first quarter, is across by 82%, and comes down over the last 27%, as the technique
+   lands. `round` (stepRound) takes it round the standing leg. */
 const STEP_LIFT=.065;
-function stepPath(from,to,local){
+const STAMP_LIFT=.34;   // a stamping foot is raised to the other knee first
+function stepPath(from,to,local,round,stamp){
  if(local<=0)return {pos:[...from],across:0};if(local>=1)return {pos:[...to],across:1};
- const across=phase(local,.12,.88),pos=mix3(from,to,across);
- pos[1]+=STEP_LIFT*Math.min(phase(local,0,.35),1-phase(local,.65,1));
+ const across=phase(local,.03,.82),pos=mix3(from,to,across);
+ if(round){const w=aside(across,round.at);pos[0]+=round.out[0]*w;pos[2]+=round.out[2]*w;}
+ pos[1]+=stamp?STAMP_LIFT*Math.min(phase(local,0,.50),1-phase(local,.62,1)):STEP_LIFT*Math.min(phase(local,0,.25),1-phase(local,.73,1));
  return {pos,across};
 }
+/* A foot that steps past the standing one goes round it on its own side of the body, CLEAR_STEP apart (ankle to ankle), not
+   through it: in a half turn the straight line between its two places runs over the standing foot. `bodyYaw(v)` is the way
+   the hips face when the foot is v of the way across; `front`: the way the body faces, for a foot that crosses in front of the
+   other one. Nothing is added to a step that stays clear, or that ends beside the
+   standing foot. */
+const CLEAR_STEP=.17,CLEAR_TOES=.25;
+// How far out of its line the foot is when it is x of the way across, most about where it passes the standing foot (`at`).
+function aside(x,at){const m=clamp(at,.34,.66);return x<m?phase(x/m):phase((1-x)/(1-m));}
+function stepRound(from,to,stand,side,bodyYaw,front){
+ const d=[to[0]-from[0],0,to[2]-from[2]],L=Math.hypot(d[0],d[2]);if(L<.15)return null;
+ const v=((stand[0]-from[0])*d[0]+(stand[2]-from[2])*d[2])/(L*L);if(v<.1||v>.9)return null;
+ const body=front===undefined?rotY([sign(side),0,0],bodyYaw(v)):rotY([0,0,1],front);let n=[d[2]/L,0,-d[0]/L];if(dot(n,body)<0)n=scale(n,-1);
+ const gap=(from[0]+d[0]*v-stand[0])*n[0]+(from[2]+d[2]*v-stand[2])*n[2];
+ // Close to either end it only has to clear the standing foot by as much as it does there.
+ const most=front===undefined?CLEAR_STEP:CLEAR_TOES,near=p=>Math.min(most,Math.hypot(p[0]-stand[0],p[2]-stand[2])),clear=v<.4?mix(near(from),most,phase(v/.4)):v>.6?mix(near(to),most,phase((1-v)/.4)):most;
+ // A foot that is meant to cross in front, or that passes well over on the far side near either end, goes clear of it there; half way along
+ // it would go through the standing knee, so it comes back round on its own side.
+ const own=gap>-.10||front===undefined&&v>.35&&v<.7,need=(own?clear-gap:gap+clear)/Math.max(.5,aside(v,v));
+ return need>.005?{at:v,out:scale(n,own?need:-need)}:null;
+}
+/* On the floor the heel of a stepping foot peels up before the foot leaves it, as the weight goes over the other leg. */
+const PEEL=33,LIFT_AT=.30,PEEL_TIP=.18;
+/* A standing foot with its heel peeled up by `peel` degrees more than it stands. */
+const peeled=(f,peel)=>{if(!(peel>0))return f.pos;const tip=peel+(f.flat?f.pitch:0);return tipHeel(flatOf(f),f.yaw,tip,mix(SOLE_TIP,PEEL_TIP,peel/tip));};
+function peelOf(x,local,length){return PEEL*clamp((length-.15)/.35,0,1)*phase(x,LIFT_AT*.2,LIFT_AT+.08)*(1-phase(local,.08,.55));}
 /* Pose names and descriptions in sentence case: "Twin low block", "Walking stance. Left low block." (the technique and
    stance ids are lowercase with hyphens: "twin-low-block", "rear-foot"). The lettered blocks keep their capital letter
    after a side: "Right U shape block", "X rising block". */
@@ -26,42 +62,115 @@ const techniqueWords=id=>id.replaceAll('-',' ').replace(/\b([ux]) (?=shape|risin
 /* A lifted foot comes down by folding the leg back under its knee, the thigh about level (the foot 40 cm under the hips
    and 25 cm in front of them), and then stepping down; a foot already that low, as in a crane stance, comes straight
    down, travelling before it settles. (The fold was 24 cm under the hips and 15 cm in front: the knee rose up to 30 cm above the hips while the arms
-   moved into the next technique, through the thigh.) The published paths that carry the knee planes (stateAtTime's
-   legacy branch) keep the old fold, so every held pose is unchanged. */
+   moved into the next technique, through the thigh.) */
 const FOLD=[.10,-.40,.25];
-function landFoot(from,to,side,state,startPelvisY,u,end){
- if(from[1]-startPelvisY<FOLD[1]+.10){const r=mix3(from,to,phase(u,0,end*.85));r[1]=mix(from[1],to[1],phase(u,0,end));return r;}
- const fold=add(state.pelvis,rotY([sign(side)*FOLD[0],FOLD[1],FOLD[2]],state.yaw));
- return u<.38?mix3(from,fold,phase(u,0,.38)):mix3(fold,to,phase(u,.38,end));
+const hipAt=(s,side)=>add(s.pelvis,rotY(rotZ([sign(side)*BODY.hipOffset[0],BODY.hipOffset[1],0],s.tilt||0),s.yaw));
+const kneeBend=r=>Math.acos(clamp((r*r-BODY.thigh**2-BODY.shin**2)/(2*BODY.thigh*BODY.shin),-1,1))*180/Math.PI;
+/* A leg part way between two places (from the hip, in the body's frame), its knee bending and its direction turning steadily:
+   a straight leg drawn in along a line whips its knee. */
+function legBetween(a,b,u,last=kneeBend(Math.hypot(...b))){
+ const na=norm(a),nb=norm(b),angle=Math.acos(clamp(dot(na,nb),-1,1)),reach=legReach(mix(kneeBend(Math.hypot(...a)),last,u));
+ return scale(angle<.01?norm(mix3(na,nb,u)):add(scale(na,Math.sin((1-u)*angle)/Math.sin(angle)),scale(nb,Math.sin(u*angle)/Math.sin(angle))),reach);
+}
+/* A kicking foot that comes straight down to stand for the next kick: one swing from the hip, the knee bending on the way.
+   `last`: the bend it ends with, where that is known (else it follows from where the hips are). */
+function setDown(from,to,side,state,start,u,end,last){
+ const hip=hipAt(state,side),v0=rotY(sub(from,hipAt(start,side)),-start.yaw),v1=rotY(sub(to,hip),-state.yaw);
+ const at=w=>{const v=legBetween(v0,v1,w,last),r=Math.hypot(...v),bend=kneeBend(r)+60*arc(w);return add(hip,rotY(scale(v,legReach(bend<115?bend:115+35*(1-Math.exp((115-bend)/35)))/r),state.yaw));};
+ const x=phase(u,0,end*.84),y=phase(u,0,end),across=at(x),down=at(y),miss=last===undefined?[0,0,0]:sub(to,at(1));   // over its spot before it is set down
+ return [across[0]+miss[0]*x,down[1]+miss[1]*y+.038*arc(u/end),across[2]+miss[2]*x];   // (a little higher on the way, so that it never dips into the floor)
+}
+function landFoot(from,to,side,state,start,u,end){
+ if(from[1]-start.pelvis[1]<FOLD[1]-.05){const r=mix3(from,to,phase(u,0,end*.85));r[1]=mix(from[1],to[1],phase(u,0,end));return r;}
+ const hip=hipAt(state,side),tuck=[sign(side)*(FOLD[0]-BODY.hipOffset[0]),FOLD[1]-BODY.hipOffset[1],FOLD[2]],fold=add(hip,rotY(tuck,state.yaw));
+ const folded=.46*end;
+ if(u<folded)return add(hip,rotY(legBetween(rotY(sub(from,hipAt(start,side)),-start.yaw),tuck,phase(u,0,folded)),state.yaw));
+ const r=mix3(fold,to,phase(u,folded,mix(folded,end,.86)));r[1]=mix(fold[1],to[1],phase(u,folded,end));return r;   // over its spot before it is set down
 }
 /* The floor points of a foot (heel and ball on the sole, relative to the ankle along the foot). A grounded foot that
    turns keeps whichever of them stays put between the move's two ends (the ball for a pivot on the ball), and its
    ankle swings round that point, instead of the ankle and the turn being blended separately. */
 const SOLE={ball:[0,0,BODY.ballOffset],heel:[0,0,-.06]};
-function travels(from,to){return Math.min(...Object.values(SOLE).map(l=>{const a=add(from.pos,rotY(l,from.yaw)),b=add(to.pos,rotY(l,to.yaw));return Math.hypot(b[0]-a[0],b[2]-a[2]);}))>.03;}
+/* A foot on its ball, the heel up, keeps where it would stand flat (`flat`): its steps and pivots are worked out from there. */
+const onBallTo=(f,to)=>sub(add(flatOf(f),rotY([0,0,BODY.ballOffset],f.yaw)),rotY([0,0,BODY.ballOffset],to));   // where its ankle is once a foot has turned on its ball
+const flatOf=f=>f.flat??f.pos,flattened=f=>f.flat?{pos:[...f.flat],yaw:f.yaw,pitch:0}:{...f,pos:[...f.pos]};
+function travels(from,to){return Math.min(...Object.values(SOLE).map(l=>{const a=add(flatOf(from),rotY(l,from.yaw)),b=add(flatOf(to),rotY(l,to.yaw));return Math.hypot(b[0]-a[0],b[2]-a[2]);}))>.03;}
 /* Staged footwork (land, then step or turn): each foot turns only in the stages where it lands or steps, by the share of
    its total turn those stages need (the stage end points' yaws), so a foot that stays put in a stage is not dragged
    round on the floor; a foot that only adjusts in place pivots on its ball or heel. After a landing, the body's turn
    waits for the landing to finish. Totals are kept exactly, so every held pose is unchanged. */
+/* How far a foot turns in a movement: with the hips in a half turn or more (as far as they still have to go: a turning kick has done most of
+   it), the way the body goes where the foot's own turn is half way round (it spun the other way round under a turning body), else the short way. */
+const footTurnOf=(p,f,end)=>{
+ const way=Math.abs(p.dyaw)>=179?p.hipTurn:p.dyaw&&Math.abs(Math.abs(yawDelta(f.yaw,end.yaw))-180)<1?p.dyaw:0;
+ return way?way+yawDelta(f.yaw+way,end.yaw):yawDelta(f.yaw,end.yaw);
+};
 function stagePlan(p){
  if(p._stage)return p._stage;
  const S=p.footStages,n=S.length-1,feet={};
  const landing=[];for(let j=0;j<n;j++)if(sides.some(s=>S[j][s].pos[1]>.15&&S[j+1][s].pos[1]<.15))landing.push(j);
  const turnFrom=landing.length&&landing.at(-1)<n-1?landing.at(-1)+1:0;
  for(const side of sides){
-  const f=p.before.feet[side],end=p.after.feet[side],total=Math.abs(p.dyaw)>=270?p.dyaw+yawDelta(f.yaw+p.dyaw,end.yaw):yawDelta(f.yaw,end.yaw),kinds=[],turns=[];
-  for(let j=0;j<n;j++){const a=S[j][side],b=S[j+1][side];kinds.push(a.pos[1]>.15&&b.pos[1]<.15?'land':travels(a,b)?'step':'planted');turns.push(yawDelta(a.yaw,b.yaw));}
-  const sum=turns.reduce((x,y)=>x+y,0);if(Math.abs(total-sum)>1e-9){let k=kinds.findIndex(x=>x!=='planted');if(k<0)k=n-1;turns[k]+=total-sum;}
+  const f=p.before.feet[side],end=p.after.feet[side],total=footTurnOf(p,f,end),kinds=[],turns=[];
+  for(let j=0;j<n;j++){const a=S[j][side],b=S[j+1][side];kinds.push(a.pos[1]>.15&&b.pos[1]<.15?'land':travels(a,b)?'step':'planted');const d=yawDelta(a.yaw,b.yaw);turns.push(Math.abs(Math.abs(d)-180)<1&&p.dyaw?180*Math.sign(p.dyaw):d);}
+  const sum=turns.reduce((x,y)=>x+y,0);if(Math.abs(total-sum)>1e-9){let k=kinds.findIndex((x,j)=>j>=turnFrom&&x!=='planted');if(k<0)k=Math.max(turnFrom,n-1);turns[k]+=total-sum;}
   feet[side]={kinds,turns};
  }
  return p._stage={n,turnFrom,feet};
 }
+/* One foot's step, x from 0 to 1: the heel peels, the foot lifts, goes round the standing one and is set down. `turn` is how
+   far it turns on the way (in the air), `stand` the ankle of the standing foot, `wait` how long the hips wait before
+   they turn (hipsWait). */
+function takeStep(f,end,turn,x,side,stand,bodyYaw,{stamp,front,mid,stood,round=0,wait=0}={}){
+ if(x<=0)return {pos:[...f.pos],across:0,turned:0,pitch:f.pitch||0};if(x>=1)return {pos:[...end.pos],across:1,turned:1,pitch:end.pitch||0};
+ const from=flatOf(f),to=flatOf(end),length=Math.hypot(to[0]-from[0],to[2]-from[2]),wide=Math.abs(turn)>90?.38:UNCROSS,out=stood&&front===undefined?uncross(from,to,stood,side,bodyYaw(0),wide,Math.max(wide,round>45?.34:0),!!f.flat):null;
+ if(out){   // it is already up on its ball: no more peel, straight back off the standing leg, then across
+  const late=clamp((Math.abs(turn)-60)/60,0,1),back=phase(x,.05,.34)*(1-phase(x,mix(.48,.62,late),mix(.86,.94,late))),across=phase(x,.24,mix(.86,.94,late)),pos=mix3(from,to,across),tip=mix(f.flat?f.pitch:0,end.flat?end.pitch:0,across);pos[0]+=out[0]*back;pos[2]+=out[2]*back;pos[1]+=STEP_LIFT*Math.min(phase(x,0,.22),1-phase(x,.76,1));
+  return {pos:tip>0?tipHeel(pos,f.yaw+turn*across,tip):pos,across,turned:across,pitch:tip};
+ }
+ // (out of a long stance, and in a turn, it leaves the floor sooner: the hips going over the other foot and round would pull its
+ // leg straight and the body down)
+ const lift=LIFT_AT*clamp((length-.15)/.35,0,1)*(1-.44*Math.max(clamp((Math.hypot(from[0]-stand[0],from[2]-stand[2])-.80)/.28,0,1),clamp((Math.abs(turn)-60)/90,0,1))),local=clamp((x-lift)/(1-lift),0,1);
+ const step=stepPath(from,to,local,wider(stepRound(from,to,stand,side,bodyYaw,front),mid&&stepRound(from,to,mid,side,bodyYaw,front)),stamp),peel=peelOf(x,local,length),tip=peel+mix(f.flat?f.pitch:0,end.flat?end.pitch:0,step.across),turned=wait?phase(local,.03+.8*wait,.86):step.across;
+ return {pos:tip>0?tipHeel(step.pos,f.yaw+turn*turned,tip,mix(SOLE_TIP,PEEL_TIP,peel/tip)):step.pos,across:step.across,turned,pitch:tip};
+}
+/* The moment of a step (0 to 1) at which the foot is `v` of the way across. */
+function momentAcross(v,at){let a=0,b=1;for(let k=0;k<14;k++){const m=(a+b)/2;if(at(m)<v)a=m;else b=m;}return (a+b)/2;}
+/* A foot that starts crossed close behind (or in front of) the standing one, on its far side, first draws straight away from it, UNCROSS
+   clear of it (more under a body that turns, whose knees come round, and `behind` a standing foot that turns itself, whose heel does), and only
+   then goes over to its own side: straight across, it went through the standing shin. */
+const UNCROSS=.25;
+function uncross(from,to,stand,side,yaw,clear,behind,onBall){
+ const at=p=>{const r=rotY([p[0]-stand[0],0,p[2]-stand[2]],-yaw);return [sign(side)*r[0],r[2]];},[lateral,depth]=at(from);
+ if(Math.hypot(lateral,depth)>.32||lateral>(Math.abs(depth)>.08?onBall&&depth<0?.13:.07:.02)||Math.hypot(to[0]-from[0],to[2]-from[2])<.15)return null;
+ return rotY([0,0,depth>0?Math.max(0,clear-depth):Math.min(0,-behind-depth)],yaw);
+}
+const SUPPORT_STEP=.60;   // the share of the time before a kick goes out in which the standing foot steps first
+const between=(a,b)=>mix3(flatOf(a),flatOf(b),.5),reachOf=(a,b)=>Math.hypot(flatOf(a)[0]-flatOf(b)[0],flatOf(a)[2]-flatOf(b)[2]);
+/* Where the hips are over a standing foot, for the weight to be on it: over the middle of the foot, a little to the other
+   leg's side. */
+function hipsOver(foot,side,yaw){const c=add(flatOf(foot),rotY([0,0,.05],foot.yaw)),o=rotY([-sign(side)*.04,0,0],yaw);return [c[0]+o[0],0,c[2]+o[2]];}
+/* The hips' way through a step (x from 0 to 1): first over the foot that stays, while the other leaves the floor, then on to
+   the new stance. `k` is how much of a step it is (a small adjustment hardly shifts the weight); `reach` how far the leg
+   that leaves has to stretch for the hips to get there: from a long stance they go over the standing foot later, with the
+   other foot already on its way, or that leg would be pulled straight and the body down. */
+function hipsThrough(from,to,over,k,reach,x){
+ const straight=mix3(from,to,phase(x));if(!(k>0))return straight;
+ const long=clamp((reach-.50)/.30,0,1),a=phase(x,0,mix(.50,.84,long)),b=phase(x,mix(.40,.16,long),1),way=i=>from[i]+(over[i]-from[i])*a+(to[i]-over[i])*b;
+ return [mix(straight[0],way(0),k),straight[1],mix(straight[2],way(2),k)];
+}
 function anchoredFoot(from,to,q,yaw){
  if(q<=0)return [...from.pos];if(q>=1)return [...to.pos];   // the move's end points exactly
  let best=null;
- for(const local of Object.values(SOLE)){const a=add(from.pos,rotY(local,from.yaw)),b=add(to.pos,rotY(local,to.yaw)),d=Math.hypot(b[0]-a[0],b[2]-a[2]);if(!best||d<best.d)best={local,a,b,d};}
- const pos=sub(mix3(best.a,best.b,q),rotY(best.local,yaw));pos[1]=mix(from.pos[1],to.pos[1],q);return pos;
+ const f=flatOf(from),t=flatOf(to);
+ for(const local of Object.values(SOLE)){const a=add(f,rotY(local,from.yaw)),b=add(t,rotY(local,to.yaw)),d=Math.hypot(b[0]-a[0],b[2]-a[2]);if(!best||d<best.d)best={local,a,b,d};}
+ const pos=sub(mix3(best.a,best.b,q),rotY(best.local,yaw));pos[1]=mix(f[1],t[1],q);
+ return from.flat||to.flat?tipHeel(pos,yaw,mix(from.flat?from.pitch:0,to.flat?to.pitch:0,q)):pos;
 }
+/* Where a standing foot's ankle is half way through its pivot: it swings round on the ball, up to 9 cm off the line between its two places.
+   A step goes round whichever of the two needs more room. */
+const standMid=(a,b,turn)=>anchoredFoot(a,b,.5,a.yaw+turn/2);
+const wider=(a,b)=>!b?a:!a?b:a.out[0]*b.out[0]+a.out[2]*b.out[2]<0?a:Math.hypot(...b.out)>Math.hypot(...a.out)?b:a;
 const yawDelta=(a,b)=>((b-a+540)%360)-180;
 function movingFoot(entry){
  if(Object.hasOwn(entry,'movingFoot'))return entry.movingFoot;
@@ -77,130 +186,6 @@ function transportedBend(direction,neutral){
  const k=[-direction[2],0,direction[0]],c=-direction[1],kv=cross(k,neutral);
  return norm(add(add(neutral,kv),scale(cross(k,kv),1/Math.max(.001,1+c))));
 }
-const smoothMin=(a,b,k=.018)=>Math.min(a,b)-k*Math.log1p(Math.exp(-Math.abs(a-b)/k));
-/* A hand keeps its arc round the shoulder, unless that arc would take it through the body: then it travels round the
-   front of the torso instead (both are the same at the ends, so the switch is per move, never within one). The route
-   depends only on the two places, so it is worked out once per move, not on every frame: 0 the shoulder's arc, 1 round
-   the torso, 2 round the torso up to the top of the jacket. */
-const ROUTES=new Map();
-function handRoute(a,b,side){
- const key=`${side}${a[0]},${a[1]},${a[2]};${b[0]},${b[1]},${b[2]}`;let route=ROUTES.get(key);
- if(route===undefined){route=!pathCutsTorso(v=>shoulderArc(a,b,v,side))?0:aroundTorso(a,b,.5)?1:aroundTorso(a,b,.5,true)?2:0;if(ROUTES.size>=4096)ROUTES.clear();ROUTES.set(key,route);}
- return route;
-}
-function sphericalHand(a,b,u,side){
- const route=handRoute(a,b,side);
- return route===1?aroundTorso(a,b,u):route===2?aroundTorso(a,b,u,true):shoulderArc(a,b,u,side);
-}
-function shoulderArc(a,b,u,side){
- const shoulder=[sign(side)*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0],va=sub(a,shoulder),vb=sub(b,shoulder),la=Math.hypot(...va),lb=Math.hypot(...vb),na=norm(va),nb=norm(vb),angle=Math.acos(clamp(dot(na,nb),-1,1));
- let direction;
- if(angle<.001)direction=norm(mix3(na,nb,u));
- else if(angle>Math.PI-.12){const middle=[0,-.15,.9887],first=u<.5,from=first?na:middle,to=first?middle:nb,v=minimumJerk(first?u*2:(u-.5)*2),theta=Math.acos(clamp(dot(from,to),-1,1));direction=norm(add(scale(from,Math.sin((1-v)*theta)),scale(to,Math.sin(v*theta))));}
- else direction=add(scale(na,Math.sin((1-u)*angle)/Math.sin(angle)),scale(nb,Math.sin(u*angle)/Math.sin(angle)));
- return add(shoulder,scale(direction,mix(la,lb,u)));
-}
-const targets={
- 'low-block':s=>[s*.18,.0,.34],
- 'middle-punch':s=>[s*.15,.30,.52],
- 'high-punch':s=>[s*.13,.53,.48],
- 'high-block':s=>[s*.04,.80,.27],
- 'inside-block':s=>[s*.02,.42,.30],
- 'outside-block':s=>[s*.27,.38,.28],
- 'inner-forearm-outward-block':s=>[s*.27,.38,.28],
- 'knifehand-block':s=>[s*.18,.37,.38],
- 'knifehand-strike':s=>[-s*.03,.51,.42],
- 'knifehand-inward-strike':s=>[-s*.03,.51,.42],
- 'knifehand-outward-strike':s=>[s*.31,.49,.31],
- 'spearhand':s=>[s*.10,.34,.49],
- 'palm-block':s=>[s*.10,.29,.36],
- 'upward-palm-block':s=>[s*.11,.35,.35],
- 'backfist':s=>[s*.20,.55,.39],
- 'hammerfist':s=>[s*.21,.10,.35],
- 'elbow-strike':s=>[-s*.17,.44,.13],
- 'hooking-block':s=>[s*.19,.47,.37],
- 'reverse-knifehand-block':s=>[s*.25,.48,.32],
- 'pressing-block':s=>[s*.12,.13,.34],
- 'angle-punch':s=>[-s*.11,.43,.27],
- 'uppercut':s=>[s*.12,.37,.31],
- 'throat-strike':s=>[s*.12,.49,.43],
- 'ridgehand-strike':s=>[-s*.06,.51,.39],
- 'low-spearhand':s=>[s*.12,.03,.38],
- 'downward-palm-block':s=>[s*.11,.11,.37],
- 'pushing-block':s=>[s*.13,.38,.40],
- 'horizontal-punch':s=>[s*.24,.35,.43],
- 'knuckle-strike':s=>[s*.14,.42,.39],
- 'measuring-punch':s=>[s*.15,.30,.47],
- 'circular-block':s=>[s*.10,.32,.40],
- 'forearm-guarding-block':s=>[s*.20,.40,.32],
- 'upward-elbow':s=>[s*.07,.47,.10],
- 'wrist-release':s=>[s*.13,.53,.30],
- 'knifehand-low-block':s=>[s*.18,.0,.34],
- 'knifehand-high-block':s=>[s*.04,.80,.27],
- 'outside-high-block':s=>[s*.24,.59,.27],
- 'palm-strike':s=>[s*.12,.51,.42],
- 'inside-knifehand-block':s=>[s*.02,.42,.30],
- 'side-punch':s=>[s*.15,.30,.52],
- 'pulling-uppercut':s=>[s*.12,.38,.32],
- 'arc-hand-strike':s=>[s*.12,.49,.43],
- 'knee-break':s=>[s*.10,.02,.37],
- 'knifehand-side-block':s=>[s*.46,.38,.12],
- 'target-punch':s=>[s*.14,.33,.48],
- 'grasp-chamber':s=>[s*.13,.17,.17],
- 'low-upturned-spearhand':s=>[s*.13,.02,.36],
- 'target-hammerfist':s=>[s*.16,.11,.38],
- 'small-hinge':s=>[s*.24,.33,.18],
- 'pulling-backfist':s=>[s*.20,.53,.33],
- 'wrist-turn':s=>[s*.18,.38,.31],
- 'target-grab':s=>[s*.17,.38,.43],
- 'lifting-block':s=>[s*.13,.53,.40],
- 'low-side-block':s=>[s*.22,.04,.30],
-};
-const openTypes=new Set(['knifehand-block','double-knifehand-block','twin-knifehand-block','knifehand-strike','knifehand-inward-strike','knifehand-outward-strike','knifehand-low-block','knifehand-high-block','inside-knifehand-block','spearhand','palm-block','palm-strike','upward-palm-block','hooking-block','reverse-knifehand-block','pressing-block','throat-strike','ridgehand-strike','low-spearhand','downward-palm-block','pushing-block','swallow-strike','knifehand-side-block','arc-hand-strike','knee-break','low-upturned-spearhand','grasp-chamber','knifehand-low-opening-block']);
-const compoundTypes=new Set(['double-knifehand-block','twin-knifehand-block','double-knifehand-low-block','twin-forearm-block','scissor-block','cross-low-block','knifehand-cross-low-block','double-uppercut','mountain-block','diamond-block','diamond-middle-block','opening-block','low-opening-block','knifehand-low-opening-block','assisted-block','twin-vertical-punch','x-rising-block','u-shape-block','double-punch','double-low-block','twin-low-block','wedging-block','large-hinge','swallow-strike','covered-ready','tongmilgi','assisted-high-side-block','double-side-elbow','bull-block','palm-assisted-outside-block','opening-mountain-block','rock-pushing','ridgehand-opening-block','fork-punch','assisted-backfist','ridgehand-guard','diamond-front-punch','assisted-inside-block']);
-export const SUPPORTED_TECHNIQUES=Object.freeze([...Object.keys(targets),...compoundTypes,'front-kick','side-kick','turning-side-kick','roundhouse-kick','crescent-kick','knee-strike','jump-front-kick','jump-side-kick','double-front-kick','bending-ready','ready']);
-function neutral(){return {hands:{left:[.085,.08,.21],right:[-.085,.08,.21]},open:{left:0,right:0},roll:{left:0,right:0},shape:{left:null,right:null},elbow:{left:null,right:null}};}
-/* Which open hand a technique uses, for the character's fingers: knife-hand (sonnal) by default; spear-hand,
-   palm and ridge-hand where the technique says so. The other hand of the palm-supported block and of a target,
-   elbow, spear or covered technique is a supporting palm (an assisted block or backfist is supported by a fist,
-   which has no open shape); the second hand of a double, twin or guarding knife-hand block is a
-   knife-hand. Ready stances: both pushing hands of tongmilgi are knife-hands; a covering or overlapped hand is a
-   palm. Shape only changes the fingers; positions and timing come from the same data as before. */
-function handShapeFor(type,primary){
- if(type==='swallow-strike'||type==='tongmilgi')return 'knife';
- if(type==='covered-ready')return 'palm';
- // The ridge edge (sonnal deung, ITF sonkal dung: the reverse knife-hand) is the thumb side with the thumb tucked; both hands
- // of the ridge-hand opening block use it.
- if(type==='ridgehand-opening-block'||(primary&&type==='reverse-knifehand-block'))return 'ridge';
- if(!primary)return /knifehand|^twin|^double|opening/.test(type)&&!/assisted|palm|spear/.test(type)?'knife':'palm';
- if(type.includes('spear'))return 'spear';
- if(type.includes('palm')||type==='rock-pushing'||type==='target-grab'||type==='wrist-turn')return 'palm';
- if(type.includes('ridgehand'))return 'ridge';
- return 'knife';
-}
-/* Where a technique's elbow belongs (chest coordinates, from the shoulder; x mirrored for the right arm). Blocks are
-   defined as much by the elbow as by the hand: an outside or wedging forearm block stands up on an elbow that points
-   down and forward, a high block's elbow is out to the side and forward with the forearm across above the forehead, a low
-   block's arm is nearly straight. By each held moment the elbow has swiveled about the shoulder-to-wrist line to its
-   aim (swivelToAims, below); a hand with no technique aim uses defaultAim. */
-const AIM={down:s=>[s*.35,-.75,.55],inside:s=>[s*.25,-.75,.6],high:s=>[s*.6,.3,.75],low:s=>[s*.7,-.1,-.3],shoulder:s=>[s*.95,-.15,.2],front:s=>[-s*.25,.05,1]};
-const ELBOW_AIMS={
- 'outside-block':'down','inner-forearm-outward-block':'down','outside-high-block':'down','hooking-block':'down','reverse-knifehand-block':'down','forearm-guarding-block':'down','knifehand-block':'down','circular-block':'down','wrist-release':'down',
- 'inside-block':'inside','inside-knifehand-block':'inside',
- 'high-block':'high','knifehand-high-block':'high','lifting-block':'high',
- 'low-block':'low','knifehand-low-block':'low','low-side-block':'low','knee-break':'low',
- 'knifehand-side-block':'down'
-};
-// Two-handed techniques: the aim of each hand (primary = the action's side, other = the other hand; both = both hands).
-const PAIR_AIMS={
- 'twin-forearm-block':{both:'down'},'wedging-block':{both:'down'},'opening-block':{both:'down'},'ridgehand-opening-block':{both:'down'},
- 'double-knifehand-block':{primary:'down'},'twin-knifehand-block':{primary:'down'},'assisted-block':{primary:'down'},'palm-assisted-outside-block':{primary:'down'},'assisted-high-side-block':{primary:'down'},'assisted-inside-block':{primary:'inside'},
- 'u-shape-block':{primary:'down'},'scissor-block':{primary:'down',other:'low'},
- 'x-rising-block':{both:'high'},'bull-block':{both:'high'},'swallow-strike':{other:'high'},
- 'diamond-block':{primary:'high',other:'low'},'diamond-middle-block':{primary:'down',other:'high'},
- 'double-knifehand-low-block':{primary:'low'},'low-opening-block':{both:'low'},'knifehand-low-opening-block':{both:'low'},'double-low-block':{both:'low'},'twin-low-block':{both:'low'},
- 'mountain-block':{both:'shoulder'},'opening-mountain-block':{both:'shoulder'},'diamond-front-punch':{}
-};
 /* The elbow every other hand placement implies: a fist chambered at the hip draws its elbow back, a reaching arm keeps it
    down, a hand in front of the body holds it down and a little out. Every hand has an aim, so the elbow always blends
    from one natural place to the next instead of falling back on whatever the transported bend happened to be. */
@@ -209,187 +194,11 @@ function defaultAim(hand,s){
  if(hand[2]>.4)return [s*.45,-.88,.15];
  return [s*.45,-.85,.25];
 }
-function setElbowAims(state,action,side){
- const {type}=action,o=other(side),aim=(hand,kind)=>{state.elbow[hand]=kind?{d:AIM[kind](sign(hand)),w:1}:null;};
- if(ELBOW_AIMS[type])aim(side,ELBOW_AIMS[type]);
- // A turning elbow strike drives the elbow forward across the front of the chest, at shoulder height.
- if(type==='elbow-strike'&&action.mode!=='rising')aim(side,'front');
- const pair=PAIR_AIMS[type];if(!pair)return;
- if(pair.both){aim('left',pair.both);aim('right',pair.both);}
- if(pair.primary)aim(side,pair.primary);
- if(pair.other)aim(o,pair.other);
- if(type==='diamond-block'&&action.highSide){aim(action.highSide,'high');aim(action.lowSide,'low');}
- if(type==='diamond-front-punch'){aim(action.highSide||other(side),'high');}
- if(type==='mountain-block'&&action.side!=='both'){aim(side,'shoulder');aim(o,'low');}
-}
 // The eyes go where the technique goes: a hand technique turned well to the side of the chest (60° or more), with no
 // gaze of its own in the lesson data, takes the head round toward it, as kicks do.
 function sideTarget(actions,chestYaw){
  const a=actions.find(x=>x.heading!==undefined&&!x.type.includes('kick')&&x.type!=='knee-strike'&&Math.abs(yawDelta(chestYaw,x.heading))>=60);
  return a?.heading;
-}
-/* An assisted technique's supporting fist, after its sources (docs/IMPROVEMENTS-2026-11-18.md, 9 December, names them and
-   says how much each supports):
-   - Kukkiwon's assisted blocks (geodeureo makgi, Taegeuk Pal Jang): the elbow out to the side, the forearm level across
-     the body (Sun Bae's handbook: the arm parallel with the shoulders, the wrist a fist's width from the solar plexus at the
-     blocking elbow's height), the fist short of the blocking elbow (Taekwondo Preschool: they do not touch); in the low
-     block the wrist on the center line.
-   - The ITF double forearm block (the high assisted blocks of Joong-Gun and Yul-Gok): the forearm level across the chest,
-     the little finger's knuckle at the blocking elbow, at its height (the Encyclopedia of Taekwon-Do; Southbury's notes).
-   - The ATA double block (Songahm 2, marked otherHand 'chest-center' in the lesson data): the elbow down at the side, the
-     forearm angled up and across, the fist upright at the center of the chest, clear of the blocking arm (ATA's own form
-     video and its MAK manual drawing).
-   - Jitae's assisted inside block: on the center line at the solar plexus (NBTKDA's height; the lesson's DTaF photo shows
-     the hand lower, in front of the stomach, at a blocking elbow that there ends near the center line).
-   - Pyongwon's assisted high side block: the forearm level across the body, the fist halfway to the raised arm's shoulder
-     (the lesson's DTaF photos).
-   - Sipjin's assisted backfist (DTaF: "the assisting fist"): in front of the solar plexus (EMA's curriculum, a fan wiki).
-     DTaF's photo has it under the striking elbow, which there ends in front of the chest; this avatar's backfist ends its
-     elbow out to the side, so the fist keeps to the center.
-   Facing (roll): palm down in Pyongwon; upright, thumb side on top, in the ATA block; turned toward palm up in the others,
-   which school notes and a fan wiki describe as palm up (no federation text gives the facing). Those fists turn 110°, about
-   halfway from upright to palm up: the avatar turns only the hand bone, with no forearm twist, and a hand turned further
-   pinches the drawn wrist. `at` is the wrist's target in the chest frame, x toward the blocking (or striking) side;
-   clearRestingHands then pushes the fist out past the widened torso, which moves these targets forward by 8 cm
-   (Pyongwon), 7 (the low block), 5 (the middle block), 4 (Jitae, the ATA block), 3 (the backfist) and 1.5 (the ITF
-   block), so a smaller z than that changes nothing. `roll` is in degrees, mirrored for the other side; `aim` is the
-   supporting elbow's direction (as AIM, mirrored). The places were set on the drawn avatar so the fist is not buried in the blocking sleeve
-   (tests/assisted-support.test.mjs). The palm-supported block (sonbadak geodeureo makgi) keeps its open palm. */
-const SIDE_ELBOW=[.9,-.4,.1];
-const SUPPORT_FIST={
- 'assisted-block':{middle:{at:[.03,.22,.19],roll:110,aim:SIDE_ELBOW},low:{at:[0,.23,.17],roll:110,aim:SIDE_ELBOW},high:{at:[.065,.30,.25],roll:110,aim:SIDE_ELBOW}},
- 'assisted-inside-block':{middle:{at:[-.08,.24,.19],roll:110,aim:SIDE_ELBOW}},
- 'assisted-high-side-block':{middle:{at:[0,.27,.16],roll:-20,aim:[.75,-.45,.45]}},
- 'assisted-backfist':{middle:{at:[-.06,.24,.22],roll:110}},
- 'chest-center':{at:[-.09,.29,.20],roll:60,aim:[.7,-.7,.1]}
-};
-function armTargets(actions,bodyHeading=0){
- const state=neutral(),activeSides=new Set(actions.filter(a=>!a.type.includes('kick')&&!['knee-strike','bending-ready','ready'].includes(a.type)).flatMap(a=>a.side==='both'?sides:[a.side]));
- for(const action of actions){
-  const {type}=action,side=(action.side==='both'?action.leadSide:action.side)==='right'?'right':'left',s=sign(side),o=other(side);
-  if(type==='ready')continue;
-  if(type.includes('kick')||type==='knee-strike'||type==='bending-ready'){
-   // In a kick the free hands guard a little higher and wider than the chest, so the rising thigh clears the forearms;
-   // the bending-ready stance keeps its own guard.
-   for(const v of sides)if(!activeSides.has(v))state.hands[v]=type==='bending-ready'?[sign(v)*.16,.35,.23]:[sign(v)*.21,.42,.15];continue;
-  }
-  if(!activeSides.has(o))state.hands[o]=[sign(o)*CHAMBER[0],CHAMBER[1],CHAMBER[2]];
-  if(targets[type])state.hands[side]=targets[type](s);
-  else if(type==='double-knifehand-block'||type==='twin-knifehand-block'){
-   state.hands[side]=[s*.18,.37,.38];state.hands[o]=[-s*.04,.26,.21];
-  }else if(type==='double-knifehand-low-block'){
-   state.hands[side]=[s*.18,.0,.34];state.hands[o]=[-s*.04,.25,.21];state.open.left=state.open.right=1;
-  }else if(type==='twin-forearm-block'){
-   state.hands[side]=[s*.22,.48,.29];state.hands[o]=[-s*.21,.73,.15];
-  }else if(type==='scissor-block'){
-   state.hands[o]=[-s*.18,.0,.34];state.hands[side]=[s*.23,.43,.32];
-  }else if(type==='cross-low-block'||type==='knifehand-cross-low-block'){
-   state.hands.left=[-.025,.0,.34];state.hands.right=[.025,.02,.32];
-   if(type==='knifehand-cross-low-block')state.open.left=state.open.right=1;
-  }else if(type==='double-uppercut'){
-   // Both fists turned over (jeocheo), palm side up: a roll of -sign(side)·r turns a palm up (supinates), +sign(side)·r
-   // turns it down; at roll 0 these fists already lie part way palm down, so palm up takes 145°.
-   state.hands.left=[.16,.31,.38];state.hands.right=[-.16,.31,.38];state.roll.left=-145;state.roll.right=145;
-  }else if(type==='mountain-block'||type==='opening-mountain-block'){
-   state.hands.left=[.38,.68,.05];state.hands.right=[-.38,.68,.05];
-   if(action.side!=='both'&&type==='mountain-block'){state.hands[side]=[s*.35,.76,.09];state.hands[o]=[-s*.28,.06,.23];}
-  }else if(type==='diamond-block'){
-   state.hands[side]=[s*.04,.80,.27];state.hands[o]=[-s*.18,.0,.34];
-  }else if(type==='diamond-middle-block'){
-   state.hands[side]=[s*.24,.43,.30];state.hands[o]=[-s*.14,.69,.20];
-  }else if(type==='opening-block'){
-   state.hands.left=[.27,.43,.26];state.hands.right=[-.27,.43,.26];
-  }else if(['low-opening-block','knifehand-low-opening-block','double-low-block','twin-low-block'].includes(type)){
-   state.hands.left=[.30,.0,.25];state.hands.right=[-.30,.0,.25];
-   if(type==='knifehand-low-opening-block')state.open.left=state.open.right=1;
-  }else if(['assisted-block','palm-assisted-outside-block','assisted-inside-block','assisted-high-side-block'].includes(type)){
-   state.hands[side]=[s*.23,.43,.32];state.hands[o]=[s*.07,.24,.20];
-   if(type==='assisted-inside-block')state.hands[side]=[s*.02,.42,.30];
-   if(type==='assisted-high-side-block')state.hands[side]=[s*.25,.58,.28];
-   // An assisted block (geodeureo makgi) is supported by the other fist (placed below, SUPPORT_FIST); only the
-   // palm-supported block (sonbadak geodeureo makgi) supports with the open palm.
-   if(type==='palm-assisted-outside-block')state.open[o]=1;
-  }else if(type==='twin-vertical-punch'){
-   state.hands.left=[.14,.48,.40];state.hands.right=[-.14,.48,.40];
-  }else if(type==='x-rising-block'){
-   state.hands.left=[-.03,.78,.27];state.hands.right=[.03,.76,.26];
-  }else if(type==='u-shape-block'){
-   state.hands[side]=[s*.10,.59,.33];state.hands[o]=[s*.10,.12,.33];
-  }else if(type==='double-punch'){
-   state.hands.left=[.14,.32,.49];state.hands.right=[-.14,.32,.49];
-  }else if(type==='wedging-block'){
-   state.hands.left=[.26,.49,.26];state.hands.right=[-.26,.49,.26];
-  }else if(type==='large-hinge'){
-   state.hands.left=[.38,.34,.03];state.hands.right=[-.38,.34,.03];
-  }else if(type==='double-side-elbow'){
-   state.hands.left=[.16,.30,.05];state.hands.right=[-.16,.30,.05];
-  }else if(type==='bull-block'){
-   state.hands.left=[.07,.80,.26];state.hands.right=[-.07,.80,.26];
-  }else if(type==='rock-pushing'){
-   state.hands.left=[.14,.55,.37];state.hands.right=[-.14,.55,.37];state.open.left=state.open.right=1;
-  }else if(type==='ridgehand-opening-block'){
-   state.hands.left=[.27,.43,.29];state.hands.right=[-.27,.43,.29];state.open.left=state.open.right=1;state.roll.left=-130;state.roll.right=130;   // thumb (ridge) edges out, palms turned up toward the performer
-  }else if(type==='fork-punch'){
-   const front=action.frontSide||side;state.hands[front]=[sign(front)*.13,.47,.45];state.hands[other(front)]=[sign(other(front))*.13,.20,.43];
-  }else if(type==='assisted-backfist'){
-   state.hands[side]=[s*.17,.56,.37];state.hands[o]=[s*.09,.37,.27];
-  }else if(type==='ridgehand-guard'){
-   state.hands[side]=[s*.17,.40,.37];state.hands[o]=[-s*.04,.27,.22];state.open.left=state.open.right=1;state.roll[side]=-s*150;   // the front ridge hand: thumb edge level and leading out, palm turned up
-  }else if(type==='diamond-front-punch'){
-   const high=action.highSide||other(side),punch=action.punchSide||side;state.hands[high]=[sign(high)*.04,.80,.27];state.hands[punch]=[sign(punch)*.14,.32,.51];
-  }else if(type==='swallow-strike'){
-   state.hands[side]=[-s*.02,.52,.43];state.hands[o]=[-s*.04,.80,.27];state.open[o]=1;
-  }else if(type==='covered-ready'||type==='tongmilgi'){
-   state.hands.left=[.025,type==='covered-ready'?.52:.43,.23];state.hands.right=[-.025,type==='covered-ready'?.52:.43,.23];state.open.left=1;
-   // Tongmilgi pushes with both open hands ("bring both open hands together"); the covered fist keeps its right fist.
-   if(type==='tongmilgi')state.open.right=1;
-  }else throw new Error(`Unsupported technique: ${type}`);
-  if(openTypes.has(type)){state.open[side]=1;if(type.includes('double')||type.includes('twin'))state.open[o]=1;}
-  if(type==='spearhand'&&!activeSides.has(o)){state.hands[o]=[s*.07,.24,.26];state.open[o]=1;}
-  // The open hand is the target: it waits just in front of the elbow, so the elbow lands in the palm.
-  if(type==='elbow-strike'){state.hands[o]=[-s*.02,.42,.33];state.open[o]=1;}
-  if(type==='target-punch'||type==='target-hammerfist'){state.hands[o]=[s*.11,type==='target-punch'?.32:.10,.48];state.open[o]=1;}
-  if(type==='knee-break'){state.hands[o]=[-s*.04,.22,.38];state.open[o]=1;}
-  // Turned-over hands (jeocheo): the low upturned spear-hand faces palm up; the pulling uppercut's fist turns over, palm up
-  // and toward the face. The reverse knife-hand leads with its thumb edge, its palm turned up as far as the raised hand allows.
-  if(type==='low-upturned-spearhand')state.roll[side]=-s*150;
-  if(type==='pulling-uppercut')state.roll[side]=-s*130;
-  if(type==='reverse-knifehand-block')state.roll[side]=-s*150;
-  if(type==='grasp-chamber'&&action.side==='both'){state.hands.left=[.10,.17,.17];state.hands.right=[-.10,.17,.17];}
-  if(type==='small-hinge'&&action.hipSide){const h=sign(action.hipSide);state.hands.left=[h*.16,.08,.05];state.hands.right=[h*.10,.12,.09];}
-  // Sipjin's wrist turn: the hand opens and turns inward, palm down (the DTaF book turns it as the hand finishes opening;
-  // here the two run together).
-  if(type==='wrist-turn'){state.roll[side]=s*25;state.open[side]=1;}
-  // A side block turned to its own heading is built pointing ahead (extended) and turned out to the side with the heading;
-  // one without a heading already points out to the side.
-  if(type==='knifehand-side-block'&&action.heading!==undefined)state.hands[side]=[s*.14,.38,.42];
-  if(type==='target-grab')state.open[side]=1;
-  if(type==='elbow-strike'&&action.mode==='rising'){state.hands[side]=[s*.06,.48,.10];state.hands[o]=[-s*.14,.05,0];}
-  if(type==='diamond-block'&&action.highSide){state.hands[action.highSide]=[sign(action.highSide)*.04,.80,.27];state.hands[action.lowSide]=[sign(action.lowSide)*.18,.0,.34];}
-  if(action.highSide&&type==='mountain-block')state.hands[action.highSide][1]=.78;
-  if(action.guarding&&type==='knifehand-block'){state.hands[o]=[-s*.04,.26,.21];state.open[o]=1;}
-  // "The other fist in front of the opposite shoulder": at the front of that shoulder, above the striking arm's upper arm
-  // (which leaves the same shoulder forward and down), not on it.
-  if(action.otherHand==='opposite-shoulder')state.hands[o]=[s*.15,.50,.12];
-  if(action.height==='high'&&!['high-block','knifehand-high-block','x-rising-block'].includes(type)){for(const hand of action.side==='both'?sides:[side])state.hands[hand][1]=Math.max(['outside-block','inner-forearm-outward-block','assisted-block','wedging-block'].includes(type)?.60:.51,state.hands[hand][1]);}
-  if(type==='palm-block'&&(action.level==='downward'||action.height==='downward'))state.hands[side]=[s*.10,.13,.32];
-  if(type==='backfist'&&action.height==='middle')state.hands[side][1]=.30;
-  if(action.height==='low')state.hands[side][1]=Math.min(.10,state.hands[side][1]);
-  // The palm-supported block's open palm lies across the inside of the blocking arm's elbow (the DTaF book puts it against
-  // the outer side of the blocking wrist, EMA's curriculum at the elbow: a separate change).
-  if(type==='palm-assisted-outside-block')state.hands[o]=[s*.145,.23,.20];
-  // An assisted technique's supporting fist, where its sources put it and turned as they describe (SUPPORT_FIST).
-  const support=action.otherHand==='chest-center'?SUPPORT_FIST['chest-center']:SUPPORT_FIST[type]?.[action.height==='high'||action.height==='low'?action.height:'middle'];
-  if(support){state.hands[o]=[s*support.at[0],support.at[1],support.at[2]];state.roll[o]=s*support.roll;state.open[o]=0;if(support.aim)state.elbow[o]={d:[sign(o)*support.aim[0],support.aim[1],support.aim[2]],w:1};}
-  if(action.handShape==='open')state.open[side]=1;
-  for(const v of sides)if(state.open[v]>=1&&!state.shape[v])state.shape[v]=handShapeFor(type,v===side);
-  setElbowAims(state,action,side);
-  // A target punch to the side crosses the body: the fist and the open hand meet in front of the far shoulder, where the
-  // punching arm reaches (straight ahead, it is in front of the chest). The hands are placed here, not turned below.
-  if(type==='target-punch'&&action.heading!==undefined){const u=rotY([0,0,1],action.heading-bodyHeading),meet=[.22*u[0],.38,.30+.18*u[2]];state.hands[side]=meet;state.hands[o]=add(meet,[.06*u[0],0,.06*u[2]]);state.open[o]=1;}
-  else if(action.heading!==undefined)for(const hand of action.side==='both'?sides:[side]){const shoulder=[sign(hand)*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0];state.hands[hand]=add(shoulder,rotY(sub(state.hands[hand],shoulder),action.heading-bodyHeading));if(state.elbow[hand])state.elbow[hand]={...state.elbow[hand],d:rotY(state.elbow[hand].d,action.heading-bodyHeading)};}
- }
- clearRestingHands(state);return state;
 }
 /* An open hand that changes technique (ridge-hand to knife-hand, say) blends between the two hand shapes on the same
    phase as the arm, rather than switching at one frame: `shapeFrom` and `shapeMix` say how far it has gone. The
@@ -400,284 +209,538 @@ function shapeBlend(a,b,u){
  for(const s of sides){const to=(b.open[s]>0?b.shape?.[s]:a.shape?.[s])??null,from=a.open[s]>0&&b.open[s]>0?(a.shape?.[s]??null):to;shape[s]=to;shapeFrom[s]=from;shapeMix[s]=from===to?1:u;}
  return {shape,shapeFrom,shapeMix};
 }
-function mixArms(a,b,u){return {
- hands:Object.fromEntries(sides.map(s=>[s,sphericalHand(a.hands[s],b.hands[s],u,s)])),
- open:Object.fromEntries(sides.map(s=>[s,mix(a.open[s],b.open[s],u)])),
+/* An arm pose's joints (arm-motion.js), worked out once for each pose. */
+const JOINTS=new WeakMap();
+function jointsOf(pose){let j=JOINTS.get(pose);if(!j)JOINTS.set(pose,j=Object.fromEntries(sides.map(s=>[s,armJoints(s,pose.hands[s],(pose.elbow?.[s]??{d:defaultAim(pose.hands[s],sign(s))}).d)])));return j;}
+/* The way from one arm pose to the next; out of a wind-up that asks for a circle (`round`) the hands close only from shoulder height, half way round. */
+const wayBetween=(a,b,time,legs)=>{const way=clearWay(jointsOf(a),jointsOf(b),a.open,b.open,time,legs,a.round);return a.round?{...way,closing:.5}:way;};
+function mixArms(a,b,u,way){const A=jointsOf(a),B=jointsOf(b);return {
+ joints:Object.fromEntries(sides.map(s=>[s,jointsBetween(s,A[s],B[s],u,way?.[s])])),
+ open:Object.fromEntries(sides.map(s=>[s,mix(a.open[s],b.open[s],way?.closing?clamp((u-way.closing)/(1-way.closing),0,1):u)])),
  ...shapeBlend(a,b,u),
  roll:Object.fromEntries(sides.map(s=>[s,mix(a.roll[s],b.roll[s],u)])),
- elbow:Object.fromEntries(sides.map(s=>[s,mixAim(a.elbow?.[s]??{d:defaultAim(a.hands[s],sign(s)),w:1},b.elbow?.[s]??{d:defaultAim(b.hands[s],sign(s)),w:1},u)])),
+ bend:Object.fromEntries(sides.map(s=>[s,mix(a.bend?.[s]||0,b.bend?.[s]||0,u)])),
 };}
-/* Elbow aims blend in weight and direction; no aim is weight 0, so an aim fades in and out with the arm's phase. */
-function mixAim(a,b,u){if(!a&&!b)return null;const wa=(a?.w??0)*(1-u),wb=(b?.w??0)*u,w=wa+wb;if(w<1e-6)return null;const d=norm(add(scale(a?.d??b.d,wa),scale(b?.d??a.d,wb)));return {d,w};}
-function chamber(actions,bodyHeading){
- const a=armTargets(actions,bodyHeading);a.elbow={left:null,right:null};
- for(const {type,side='left'}of actions){
-  if(type.includes('kick')||type==='knee-strike'||type==='bending-ready'||type==='ready')continue;
-  if(compoundTypes.has(type)){
-   if(!['covered-ready','tongmilgi','rock-pushing','small-hinge','large-hinge'].includes(type)){
-    a.hands.left=[-.065,.36,.24];a.hands.right=[.065,.40,.22];
-   }
-   // A supporting fist crosses in the wind-up unturned and turns over on its way out to the support (SUPPORT_FIST).
-   if(SUPPORT_FIST[type])a.roll[other(side)]=0;
-   continue;
-  }
-  const s=sign(side);
-  a.hands[side]=type.includes('punch')?[s*CHAMBER[0],CHAMBER[1]+.01,CHAMBER[2]]:type==='inside-block'?[s*.33,.38,.25]:type==='high-block'?[-s*.10,.26,.20]:[-s*.10,.40,.17];
-  // A target punch's open hand is already out from the block before it: it goes straight to the target, not via the belly.
-  if(type!=='target-punch')a.hands[other(side)]=[-s*.09,.19,.37];
- }
- clearRestingHands(a);return a;
+/* How each kick ends, in degrees from the kick's own direction, away from the kicking side: how far the hips and the chest turn
+   (a side kick is thrown side-on, a roundhouse with the hips turned over), where the standing foot's toes point; tilt, trunk:
+   the kicking hip lifts and the trunk leans away; lean: + forward; knee: the kicking knee's last bend (straight, not
+   locked). In metres: height of the ankle over the pelvis, how far to the kicking side of the middle it lands (across), and
+   where the pelvis is over the standing ankle, for the weight to be on that foot (over: toward the kicking side, toward the
+   target). */
+const KICKS={
+ front:{hips:0,chest:0,stand:0,tilt:0,trunk:0,lean:-5,knee:13,height:.10,across:.05,over:[.025,.015]},
+ side:{hips:85,chest:65,stand:140,tilt:9,trunk:13,lean:0,knee:12,height:.10,across:0,over:[0,-.045]},
+ roundhouse:{hips:65,chest:35,stand:105,tilt:8,trunk:10,lean:-5,knee:16,height:.10,across:0,over:[-.01,-.04]},
+ crescent:{hips:0,chest:0,stand:20,tilt:0,trunk:0,lean:-4,knee:16,height:.10,across:.06,over:[.01,.02]},
+ knee:{hips:0,chest:0,stand:0,tilt:0,trunk:0,lean:-2,knee:90,height:-.12,across:.095,over:[.02,.02]},
+};
+/* A kick to the face (`level: 'high'`): the ankle at chin height, the hips and trunk leaning further away for it. */
+const HIGH={front:{height:.50,lean:-11,knee:15},side:{height:.48,tilt:26,trunk:26},roundhouse:{height:.50,tilt:24,trunk:20,lean:-3},crescent:{height:.50,lean:-8,knee:42,across:.045}};
+for(const k of Object.keys(HIGH))HIGH[k]={...KICKS[k],...HIGH[k]};
+const kindOf=k=>k.type==='knee-strike'?'knee':k.type.includes('side')?'side':k.type.includes('roundhouse')?'roundhouse':k.type.includes('crescent')?'crescent':'front';
+const kickShape=k=>((k.height||k.level)==='high'?HIGH:KICKS)[kindOf(k)];
+/* Where the kneecap points when the hip isn't rolled in or out, for a leg along `v` (both in the hips' own frame): forward for
+   a hanging leg and for one raised to the side, up for one raised forward, down for one raised behind. */
+const kneeAhead=v=>transportedBend(v,[0,0,1]);
+/* The kicking foot for a leg along `t` with its kneecap toward `front`. Front kick: the toes bent back (`toes`)
+   from the extended foot, so that the ball of the foot leads, at the same angle to the leg
+   in a low, middle or high kick. Side kick: the sole faces the target and the blade of the foot is level, toes to the front of
+   the body. Roundhouse: the foot is pointed along the leg with the instep leading. */
+function footAtKick(kind,t,front,kickYaw,s){
+ if(kind==='side')return footTurn(front,scale(t,-1));
+ if(kind==='roundhouse'){const r=62*Math.PI/180,c=Math.cos(r),n=Math.sin(r);return footTurn(add(scale(front,c),scale(t,n)),add(scale(t,-c),scale(front,n)));}
+ if(kind==='crescent')return footTurn(rotY([0,.88,.47],kickYaw),rotY([s*.75,.15,-.60],kickYaw));   // toes up, the sole turned in toward the palm it meets
+ if(kind==='knee')return {yaw:kickYaw,pitch:30};   // hangs from the raised knee
+ return {yaw:kickYaw,pitch:-Math.round(39+Math.asin(t[1])*180/Math.PI),toes:55};
 }
-const initial=(ready='parallel')=>{
- ready=typeof ready==='object'?ready.stance:ready;
- const p={yaw:0,pelvis:[0,1,0],feet:{left:{pos:[.15,.07,0],yaw:0,pitch:0},right:{pos:[-.15,.07,0],yaw:0,pitch:0}},...neutral(),lean:0};
- if(ready.startsWith('closed')){p.feet.left.pos[0]=.035;p.feet.right.pos[0]=-.035;p.hands.left=[.025,ready==='closed-A'?.52:.12,.22];p.hands.right=[-.025,ready==='closed-A'?.52:.12,.22];p.open.left=1;p.shape.left='palm';}
- if(ready==='tongmilgi'){p.hands.left=[.04,.43,.25];p.hands.right=[-.04,.43,.25];p.open.left=p.open.right=1;p.shape.left=p.shape.right='knife';}
- if(ready==='overlapped-hands-closed'){p.feet.left.pos[0]=.035;p.feet.right.pos[0]=-.035;p.hands.left=[.02,.05,.22];p.hands.right=[-.02,.05,.22];p.open.left=p.open.right=1;p.shape.left=p.shape.right='palm';}
+/* How far the hips and chest turn from the way a stance faces (degrees, + to the left), for the technique done in it
+   (techniques.js chestTurn): the hips go with the chest as far as the stance itself turns them. */
+function bodyTurn(shape,lead,actions,tradition,facing){
+ const half=shape.half,chest=chestTurn({actions,lead,half:half?.chest||0,always:!!half?.always,tradition,facing}),most=half?.hips||0;
+ return {chest,hips:clamp(chest,-most,most)};
+}
+/* The ready stances: where the hands are and what they do. Parallel (Kukkiwon, ITF): the fists about 5 cm apart, 7 cm from the
+   lower abdomen; the ATA's natural ready position: a fist beside each hip; close ready stance A and B (ITF): the left hand
+   round the right fist, in front of the mouth or the navel; tongmilgi (Koryo): the open hands as if holding a face; the
+   overlapped hands (Pyongwon): the left palm over the back of the right hand. */
+const READY={
+ parallel:{both:{at:[.15,.065,.235],palm:[-.5,-.1,-.85],aim:[.55,-.8,-.1]}},
+ ata:{both:{at:[.35,-.055,.07],palm:[-.9,0,-.4],aim:[.5,-.3,-.8]}},
+ 'closed-A':{left:{at:[.10,.485,.385],palm:[-.85,-.1,-.5],aim:'down',open:'palm'},right:{at:[.055,.48,.36],palm:[-.1,-.5,-.85],aim:'down'}},
+ 'closed-B':{left:{at:[.125,.10,.31],palm:[-.6,-.1,-.8],aim:'guard',open:'palm'},right:{at:[.10,.09,.265],palm:[-.1,-.4,-.9],aim:'guard'}},
+ tongmilgi:{both:{at:[.125,.47,.42],palm:[-1,-.1,.15],aim:[-.25,-1,.1],open:'palm'}},
+ 'overlapped-hands-closed':{left:{at:[.10,.06,.265],palm:[-.2,0,-1],aim:'guard',open:'palm'},right:{at:[.10,.055,.23],palm:[-.2,0,-1],aim:'guard',open:'palm'}},
+};
+const initial=(ready='parallel',tradition='wt')=>{
+ ready=(typeof ready==='object'?ready?.stance:ready)||'parallel';
+ const together=ready.startsWith('closed')||ready==='overlapped-hands-closed',shape=stanceShape(tradition,together?'closed':'parallel'),half=shape.width/2,arms=blankArms(),hands=ready==='parallel'&&tradition==='ata'?READY.ata:READY[ready];
+ for(const s of sides)putHand(arms,s,bodyHand(s,hands[s]??hands.both));
+ const p={yaw:0,facing:0,chestYaw:0,feet:{left:{pos:[half,.07,0],yaw:0,pitch:0},right:{pos:[-half,.07,0],yaw:0,pitch:0}},...arms,lean:0};p.pelvis=stancePelvis(p.feet,shape,'left',0);
  return p;
 };
-function stanceFeet(before,entry,yaw){
- const feet=Object.fromEntries(sides.map(s=>[s,{...before.feet[s],pos:[...before.feet[s].pos]}]));
+/* The geometry a movement's stance uses: its own name, or a closer one (`shape` in the lesson data: the angled front stance of
+   Taegeuk 8's mountain blocks). A cross stance is a front cross where a foot steps over sideways, else a rear cross, where the
+   other foot closes behind the one that landed. */
+const shapeOf=entry=>entry.shape??(entry.stance==='cross'?entry.step?'cross-front':'cross-rear':entry.stance||'front');
+/* The feet of a stance with the foot that rests on its ball (a rear foot, cat or X-stance) tipped up at the heel. */
+function onBall(feet,shape,lead){
+ for(const side of sides){const tip=shape.heel?.[side===lead?'lead':'rear'];if(tip&&feet[side].pos[1]<=GROUNDED)feet[side]={...feet[side],flat:[...feet[side].pos],pos:tipHeel(feet[side].pos,feet[side].yaw,tip),pitch:tip,knee:-sign(side)*(shape.in?.[side===lead?'lead':'rear']??0)};}
+ return feet;
+}
+/* Standing on one leg with the other foot at its knee: the crane stance (the arch of the raised foot against the inner side of
+   the standing knee, toes down, that knee bent as in a horse stance) and the ITF's bending ready stance (the raised heel beside
+   it, the foot level). `foot`: where the standing foot points; `knee`: its knee's bend; `ankle`: the raised ankle from the
+   standing knee (toward its own side, up, forward), in the body's frame. */
+function onOneLeg(from,support,yaw,{foot,knee,ankle,pitch,ball,toes}){
+ const raised=other(support),s=sign(raised),stood=flattened(from[support]),feet={};
+ stood.pos[1]=BODY.ankleHeight;const pivot=add(stood.pos,rotY([0,0,BODY.ballOffset],stood.yaw));
+ feet[support]={pos:ball||Math.abs(yawDelta(stood.yaw,foot))>1?sub(pivot,rotY([0,0,BODY.ballOffset],foot)):stood.pos,yaw:foot,pitch:0};
+ const reach=legReach(knee),pelvis=add(feet[support].pos,rotY([s*.005,0,.02],yaw)),hip=add(pelvis,rotY([-s*BODY.hipOffset[0],0,0],yaw)),flat=Math.hypot(hip[0]-feet[support].pos[0],hip[2]-feet[support].pos[2]);
+ pelvis[1]=BODY.ankleHeight+Math.sqrt(reach**2-flat**2)-BODY.hipOffset[1];hip[1]=pelvis[1]+BODY.hipOffset[1];
+ const joint=solveTwoBone(hip,feet[support].pos,BODY.thigh,BODY.shin,add(hip,rotY([0,0,1],foot))).joint;
+ feet[raised]={pos:add(joint,rotY([s*ankle[0],ankle[1],ankle[2]],yaw)),yaw,pitch,...(toes?{toes}:{})};
+ return {feet,pelvis};
+}
+function stanceFeet(before,entry,yaw,tradition){
+ const feet=Object.fromEntries(sides.map(s=>[s,flattened(before.feet[s])]));
  // A stance endpoint is grounded. A previous kicking ankle must never be
  // reused as an elevated support point for the following landing or retreat.
  for(const side of sides)feet[side].pos[1]=BODY.ankleHeight;
  const action=entry.footAction||'',moving=movingFoot(entry);
  const lead=entry.lead||moving||'left',rear=other(lead),s=sign(lead),stance=entry.stance||'front';
  const inplace=moving===null||entry.footwork==='in-place'||entry.footwork==='inplace'||entry.step===false||action==='stay'||action==='pivot';
- const lengths={walking:.34,front:.52,back:.47,fixed:.47,horse:0,cat:.30,'rear-foot':.30,low:.59,cross:.09,parallel:0,'wide-parallel':0,closed:0,crane:0};
- if(!(stance in lengths))throw new Error(`Unsupported stance: ${stance}`);
- const distance=lengths[stance];
- const width=stance==='horse'||stance==='wide-parallel'?.54:stance==='cross'?-.06:stance==='closed'?.045:.20;
+ // The crane's feet are set below from the standing leg; the other stances take their shape from stances.js.
+ const shape=stance==='crane'?{length:0,width:.20,turn:{lead:0,rear:0}}:stanceShape(tradition,shapeOf(entry)),{length:distance,width}=shape;
+ const turned=side=>yaw+sign(side)*(side===lead?shape.turn.lead:shape.turn.rear);
  // A stance kept in place through a turn keeps its feet, unless the turn would leave them crossed (the left foot on the
  // body's right): after an about-face the front foot of a stepped stance ends up on the wrong side, so the feet are set
  // again round the same centre, each on its own side, as the performer's pivot on the balls of the feet does.
  const crossed=width>0&&rotY(sub(feet.left.pos,feet.right.pos),-yaw)[0]<0;
- if(moving===null&&!crossed){for(const side of sides)feet[side].yaw+=yawDelta(before.yaw,yaw);}
+ if(moving===null&&!crossed){if(Math.abs(yawDelta(before.facing,yaw))>1)for(const side of sides){const to=turned(side),ball=add(feet[side].pos,rotY([0,0,BODY.ballOffset],feet[side].yaw));feet[side]={pos:sub(ball,rotY([0,0,BODY.ballOffset],to)),yaw:to,pitch:0};}}
  else if(inplace&&entry.stance===before.stance&&!crossed){
-  if(action!=='stay')for(const side of sides)feet[side].yaw+=yawDelta(before.yaw,yaw);
+  if(action!=='stay')for(const side of sides)feet[side].yaw+=yawDelta(before.facing,yaw);
  }else if(inplace){
   const center=scale(add(feet.left.pos,feet.right.pos),.5);
-  for(const side of sides){feet[side]={pos:add(center,rotY([sign(side)*width/2,0,(side===lead?1:-1)*distance/2],yaw)),yaw,pitch:0};feet[side].pos[1]=.07;}
+  for(const side of sides){feet[side]={pos:add(center,rotY([sign(side)*width/2,0,(side===lead?1:-1)*distance/2],yaw)),yaw:turned(side),pitch:0};feet[side].pos[1]=.07;}
  }else{
   const support=other(moving),ball=add(feet[support].pos,rotY([0,0,BODY.ballOffset],feet[support].yaw));
-  const rearYaw=yaw+(stance==='back'||stance==='fixed'?sign(rear)*75:stance==='front'?sign(rear)*12:0);
-  const supportYaw=support===rear?rearYaw:yaw;
+  const supportYaw=turned(support);
   feet[support]={pos:sub(ball,rotY([0,0,BODY.ballOffset],supportYaw)),yaw:supportYaw,pitch:0};
-  if(moving===lead)feet[lead]={pos:add(feet[rear].pos,rotY([s*width,0,distance],yaw)),yaw,pitch:0};
-  else feet[rear]={pos:sub(feet[lead].pos,rotY([s*width,0,distance],yaw)),yaw:rearYaw,pitch:0};
+  if(moving===lead)feet[lead]={pos:add(feet[rear].pos,rotY([s*width,0,distance],yaw)),yaw:turned(lead),pitch:0};
+  else feet[rear]={pos:sub(feet[lead].pos,rotY([s*width,0,distance],yaw)),yaw:turned(rear),pitch:0};
+  if(entry.nudge)feet[moving].pos=add(feet[moving].pos,scale([entry.nudge[0],0,entry.nudge[1]],shape.give??1));
  }
- let weight=stance==='back'||stance==='cat'||stance==='rear-foot'?.22:.5;
- const pelvis=mix3(feet[rear].pos,feet[lead].pos,weight);
- pelvis[1]=stance==='horse'||stance==='low'?.91:stance==='front'?.95:.98;
  if(stance==='crane'){
-  const raised=entry.lift||lead,support=other(raised),sx=sign(raised);
-  feet[support]={...before.feet[support],pos:[...before.feet[support].pos],yaw};feet[support].pos[1]=.07;
-  pelvis.splice(0,3,...add(feet[support].pos,rotY([sx*.04,.94,0],yaw)));
-  feet[raised]={pos:add(pelvis,rotY([sx*.10,-.37,.02],yaw)),yaw,pitch:65};
+  // After a kick the raised foot's place is the other one's: in a leg swap the kicking foot comes down where that stood.
+  const raised=entry.lift||lead,support=other(raised),from=before.feet[support].pos[1]>RAISED?{...before.feet,[support]:{...flattened(before.feet[raised]),pos:add(flatOf(before.feet[raised]),rotY([sign(support)*.10,0,0],yaw)),yaw:before.feet[raised].yaw}}:before.feet;
+  return {...onOneLeg(from,support,yaw,{foot:yaw,knee:61,ankle:[.10,.085,-.035],pitch:58}),lead};
  }
- return {feet,pelvis};
+ const pelvis=stancePelvis(feet,shape,lead,yaw);
+ return {feet:onBall(feet,shape,lead),pelvis,lead};
 }
-function orderedFootStages(before,after,entry,entryStart,previousPlan){
+/* A full turn along a line (Keumgang): two half turns, not a spin on the spot. The far foot swings round the near one and is set
+   down a foot's length beyond it, then the near foot swings on to the width of the stance. */
+function spinStages(before,after,entry,tradition){
+ const shape=stanceShape(tradition,shapeOf(entry)),yaw=after.facing,way=rotY([0,0,1],entry.travelHeading),near=dot(way,rotY([1,0,0],yaw))>0?'left':'right',far=other(near),half=Math.sign(entry.spin)*180;
+ const s0=structuredClone(before.feet),pivot=(f,turn)=>{const ball=add(flatOf(f),rotY([0,0,BODY.ballOffset],f.yaw));return {pos:sub(ball,rotY([0,0,BODY.ballOffset],f.yaw+turn)),yaw:f.yaw+turn,pitch:0};};
+ const s1={[near]:pivot(s0[near],half)},line=add(s1[near].pos,scale(way,.33));s1[far]={pos:[line[0],BODY.ankleHeight,line[2]],yaw:s0[far].yaw+half,pitch:0};
+ const s2={[far]:pivot(s1[far],half)},end=add(s2[far].pos,scale(way,shape.width));s2[near]={pos:[end[0],BODY.ankleHeight,end[2]],yaw:s1[near].yaw+half,pitch:0};
+ const level=f=>({...f,yaw:((f.yaw-yaw+540)%360+360)%360-180+yaw});
+ after.feet={left:level(s2.left),right:level(s2.right)};after.pelvis=stancePelvis(after.feet,shape,near,yaw,after.yaw);
+ return [s0,s1,s2];
+}
+const LAND_AHEAD=.58;   // m: how far in front of the standing foot a kicking foot comes down to take the next step from
+function orderedFootStages(before,after,entry,entryStart,previousPlan,tradition){
+ const lead0=entry.lead||'left';
  let instructions=Array.isArray(entry.footwork)&&entry.footwork.every(x=>x.phase===undefined)?entry.footwork.filter(x=>x.foot!=='both'&&x.action!=='support-pivot'):[];
  const combo=/^land-(left|right)-then-step-(left|right)$/.exec(entry.footAction||'');
  if(combo)instructions=[{foot:combo[1],action:'return-source'},{foot:combo[2],action:'step-final'}];
- if(entry.footAction==='land-then-turn-left')instructions=[{foot:previousPlan?.kick?.side||'right',action:'return-source'},{foot:'left',action:'step-final'}];
+ // (a kick thrown from standing on one leg comes down ahead: its foot was raised beside the standing one, where there is no room for it)
+ if(entry.footAction==='land-then-turn-left')instructions=[{foot:previousPlan?.kick?.side||'right',action:previousPlan?.kick&&previousPlan.before.feet[previousPlan.kick.side].pos[1]>RAISED?'land-ahead':'return-source'},{foot:'left',action:'step-final'}];
+ // "Bring the left foot to the right foot and then move the right foot": the other foot closes, then the named one steps.
+ const closing=/^close-then-step-(left|right)$/.exec(entry.footAction||'');
+ if(closing)instructions=[{foot:other(closing[1]),action:'close-beside'},{foot:closing[1],action:'step-final'}];
+ // After a kick or a knee strike, forward into a rear cross stance: that foot stamps down well ahead, the other closes behind it.
+ if(!instructions.length&&previousPlan?.kick&&/^cross-(rear|stamp)$/.test(shapeOf(entry))&&before.feet[lead0].pos[1]>RAISED)instructions=[{foot:lead0,action:'stamp-ahead'},{foot:other(lead0),action:'step-final'}];
+ // The kicking foot comes down a step ahead and the other foot then steps (both used to travel through the air at once).
+ const moving=movingFoot(entry),landing=moving&&other(moving);
+ if(!instructions.length&&previousPlan?.kick&&landing&&before.feet[landing].pos[1]>RAISED&&before.feet[moving].pos[1]<RAISED&&entry.stance!=='crane')instructions=[{foot:landing,action:'land-ahead'},{foot:moving,action:'step-final'}];
+ if(entry.spin&&entry.travelHeading!==undefined)return spinStages(before,after,entry,tradition);
  if(!instructions.length)return null;
- const stages=[structuredClone(before.feet)];let feet=structuredClone(before.feet);
+ const stages=[structuredClone(before.feet)];let feet={left:flattened(before.feet.left),right:flattened(before.feet.right)};
+ // The steps that set the final stance use its own length and width; one step back first is a back stance's.
+ const shape=stanceShape(tradition,shapeOf(entry)),lead=entry.lead||'left',back=stanceShape(tradition,'back').length;
+ const turnOf=side=>sign(side)*(side===lead?shape.turn.lead:shape.turn.rear);
  for(const instruction of instructions){
-  const side=instruction.foot;if(!sides.includes(side))continue;const o=other(side),s=sign(side),yaw=entry.heading??entry.facing??after.yaw;
-  if(instruction.action==='kick-and-return')feet[side]={...entryStart.feet[side],pos:[...entryStart.feet[side].pos]};
-  else if(instruction.action==='return-source'){const source=previousPlan?.kick?previousPlan.before:entryStart;feet[side]={...source.feet[side],pos:[...source.feet[side].pos]};}
-  else if(instruction.action==='step-final')feet=stanceFeet({...before,feet}, {...entry,movingFoot:side,footwork:undefined},yaw).feet;
-  else if(instruction.action==='step-back')feet[side]={pos:add(feet[o].pos,rotY([s*.20,0,-.48],yaw)),yaw,pitch:0};
-  else if(instruction.action==='step-back-turn')feet[side]={...after.feet[side],pos:[...after.feet[side].pos]};
-  else if(instruction.action==='draw-front')feet[side]={pos:add(feet[o].pos,rotY([s*.20,0,.30],yaw)),yaw,pitch:0};
+  const side=instruction.foot;if(!sides.includes(side))continue;const o=other(side),s=sign(side),yaw=entry.heading??entry.facing??after.facing;
+  if(instruction.action==='kick-and-return')feet[side]={...flattened(entryStart.feet[side]),yaw:yaw+turnOf(side)};   // it lands turned for the new stance
+  else if(instruction.action==='close-beside')feet[side]={pos:add(feet[o].pos,rotY([s*.11,0,0],before.facing)),yaw:before.facing,pitch:0};
+  else if(instruction.action==='stamp-ahead')feet[side]={pos:add(feet[o].pos,rotY([s*.05,0,.62],yaw)),yaw:yaw+turnOf(side),pitch:0};
+  else if(instruction.action==='land-ahead')feet[side]={pos:add(feet[o].pos,rotY([s*.10,0,LAND_AHEAD],previousPlan.kickYaw)),yaw:previousPlan.kickYaw,pitch:0};
+  else if(instruction.action==='return-source'){const source=previousPlan?.kick?previousPlan.before:entryStart;feet[side]=flattened(source.feet[side]);}
+  else if(instruction.action==='step-final'){feet=stanceFeet({...before,feet}, {...entry,movingFoot:side,footwork:undefined},yaw,tradition).feet;for(const x of sides)if(feet[x].flat)feet[x]=flattened(feet[x]);}   // (its heel is raised once, below)
+  // "Move the left foot on line AB, and then turn clockwise": the front foot steps across to where it will turn on its ball, both feet half
+  // way round by then, and the body turns over them.
+  else if(instruction.action==='step-across'){const half=yawDelta(0,(entry.turn||0)/2),on=(f,to)=>({pos:onBallTo(f,to),yaw:to,pitch:0});feet={[side]:on(after.feet[side],before.feet[side].yaw+half),[o]:on(before.feet[o],before.feet[o].yaw+half)};}
+  else if(instruction.action==='turn-on-balls'){}   // (both feet stay: the last stage turns each to its place in the stance)
+  else if(instruction.action==='step-back')feet[side]={pos:add(feet[o].pos,rotY([s*shape.width,0,-back],yaw)),yaw,pitch:0};
+  else if(instruction.action==='step-back-turn')feet[side]=flattened(after.feet[side]);
+  else if(instruction.action==='draw-front')feet[side]={pos:add(feet[o].pos,rotY([s*shape.width,0,shape.length],yaw)),yaw,pitch:0};
   else if(instruction.action==='small-forward-step')feet[side]={pos:add(feet[side].pos,rotY([0,0,.14],yaw)),yaw,pitch:0};
-  else if(instruction.action==='follow-close')feet[side]={pos:add(feet[o].pos,rotY([s*.20,0,-.34],yaw)),yaw,pitch:0};
-  else if(instruction.action==='cross-in-front')feet[side]={pos:add(feet[o].pos,rotY([-s*.05,0,.10],yaw)),yaw,pitch:0};
-  else if(instruction.action==='step-open')feet[side]={pos:add(feet[o].pos,rotY([s*.20,0,-.52],yaw)),yaw,pitch:0};
+  else if(instruction.action==='follow-close')feet[side]={pos:add(feet[o].pos,rotY([s*shape.width,0,-shape.length],yaw)),yaw,pitch:0};
+  else if(instruction.action==='cross-in-front'){   // (the standing foot turns half as far on its ball, so that its knee is not left out to the side of a body that turns)
+   const way=entry.chestHeading??yaw,half=feet[o].yaw+yawDelta(feet[o].yaw,way)/2;feet={[side]:{pos:add(feet[o].pos,rotY([-s*.16,0,.21],way)),yaw:way,pitch:0},[o]:{pos:onBallTo(feet[o],half),yaw:half,pitch:0}};
+  }
+  else if(instruction.action==='step-open')feet[side]={pos:add(onBallTo(feet[o],yaw+turnOf(o)),rotY([s*shape.width,0,-shape.length],yaw)),yaw,pitch:0};   // (measured from where the other foot stands once it has turned)
   else continue;
-  feet[side].pos[1]=.07;stages.push(structuredClone(feet));
+  feet[side].pos[1]=.07;for(const f of Object.values(feet))if(f.pos[1]<=GROUNDED&&!f.flat){f.pitch=0;delete f.roll;}stages.push(structuredClone(feet));
+  if(instruction.action==='cross-in-front'){const way=entry.chestHeading??yaw;stages.at(-1).front={[side]:way};stages.at(-1).hips=way;}
  }
  // A support-pivot foot stays planted and turns on its ball to its stance direction during the step (it used to be left out,
  // so it kept facing the old way while the body turned).
- if(stages.length>1&&Array.isArray(entry.footwork))for(const x of entry.footwork)if(x.action==='support-pivot'&&sides.includes(x.foot)){feet[x.foot]={...after.feet[x.foot],pos:[...after.feet[x.foot].pos]};stages[stages.length-1]=structuredClone(feet);}
+ if(stages.length>1&&Array.isArray(entry.footwork))for(const x of entry.footwork)if(x.action==='support-pivot'&&sides.includes(x.foot)){feet[x.foot]=flattened(after.feet[x.foot]);stages[stages.length-1]=structuredClone(feet);}
  if(stages.length<2)return null;
- after.feet=structuredClone(feet);const afterMid=scale(add(feet.left.pos,feet.right.pos),.5);
- after.pelvis[0]=afterMid[0];after.pelvis[2]=afterMid[2];
+ const yaw=after.facing;
+ // A kicking foot put back where it was leaves the feet the last stance's distance apart: the front foot then draws in to
+ // this one's ("set the foot down where it was, drawing the front foot in a little": Taegeuk Yuk Jang's back stances). (Less than 6 cm
+ // is only the form's own shift toward where it began, no step.)
+ const place=add(feet[other(lead)].pos,rotY([sign(lead)*shape.width,0,shape.length],yaw));
+ if(instructions.length===1&&instructions[0].action==='kick-and-return'&&instructions[0].foot!==lead&&Math.hypot(...sub(place,feet[lead].pos))>.06){feet[lead]={pos:place,yaw:yaw+turnOf(lead),pitch:0};stages.push(structuredClone(feet));}
+ // Each foot ends turned as the stance has it; one that is already down turns there on its ball.
+ const last=stages[stages.length-2];
+ for(const side of sides){const to=yaw+turnOf(side),still=Math.hypot(...sub(feet[side].pos,last[side].pos))<.01,ball=add(feet[side].pos,rotY([0,0,BODY.ballOffset],feet[side].yaw));feet[side]={...feet[side],pos:still?sub(ball,rotY([0,0,BODY.ballOffset],to)):feet[side].pos,yaw:to};}
+ after.pelvis=stancePelvis(feet,shape,lead,yaw,after.yaw);stages[stages.length-1]=structuredClone(onBall(feet,shape,lead));after.feet=structuredClone(feet);
  return stages;
 }
-/* Every place a hand is built to rest (a technique's end, a chamber) is moved out of the torso once, when the pose is
-   built: so each rest place is clear of the body, and the paths between them (round the torso) stay clear too. */
-function clearRestingHands(state){for(const v of sides)state.hands[v]=handClear(state.hands[v],[sign(v)*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0]);return state;}
+/* The head turned `extra` degrees further on the chest, as far as the neck goes (NECK): it slows as it nears the end of its range (it used to
+   stop dead there in a turn, and to go up to 12° past it as the chest wound up under it). */
+const NECK=65;
+function headTurned(now=0,extra){
+ const way=Math.sign(extra),room=Math.max(1,NECK-now*way);return clamp(now+way*room*(1-Math.exp(-Math.abs(extra)/room)),-NECK,NECK);
+}
 function signedAngle(from,to,axis){return Math.atan2(dot(cross(from,to),axis),dot(from,to));}
-/* In a front kick the knee points forward and up along the kick: the knee plane carried through the lesson (which can
-   drift a long way round the leg after many turns, so that a chambered knee pointed across the body) is turned about the
-   leg toward the kick's forward-and-up, by the weight the kick gives it (stateAtTime: in as the leg lifts, out as it
-   lands). Forward-and-up stays well defined for a hanging leg as well as a raised one. The carried planes themselves are
-   not changed, so every pose outside a front kick is exactly as before. */
-function kneeUp(bend,v,aim,yaw){
- if(!(aim?.w>0))return bend;
- const k=add([0,1,0],rotY([0,0,1],aim.yaw-yaw)),up=sub(k,scale(v,dot(k,v))),l=Math.hypot(...up);if(l<1e-6)return bend;
- const target=scale(up,1/l),angle=Math.atan2(dot(cross(bend,target),v),dot(bend,target))*aim.w;
+/* A raised leg's knee points where its hip joint turns it (kneeAhead): forward and up in a front kick, to the front of the
+   body in a side kick. The knee plane carried through the lesson, which can drift a long way round the leg after many turns
+   (a chambered knee pointed across the body), is turned about the leg toward that by the weight the movement gives it
+   (stateAtTime: in as the leg lifts, out as it lands). */
+function kneeFront(bend,v,w){
+ if(!(w>0))return bend;
+ const target=kneeAhead(v),angle=Math.atan2(dot(cross(bend,target),v),dot(bend,target))*w;
  return norm(add(scale(bend,Math.cos(angle)),scale(cross(v,bend),Math.sin(angle))));
 }
+/* A foot in the air hangs from its ankle: its toes come no nearer to the shin than an ankle bends (ANKLE degrees between the toes and the
+   way up the shin, round the ankle's own hinge; 90 is a right angle), however far the knee folds. It used to stay level with the floor under
+   a folded leg, and lay against its own shin in every kick's chamber. In a step, close to the floor, the toes drop as far as they can
+   without touching it, once the ankle is bent past STEP_ANKLE: under a leg that passes low, the shin leans far over the foot. */
+const ANKLE=80,STEP_ANKLE=66;
+const TOE_REACH=Math.hypot(BODY.ankleHeight,SOLE_TIP),TOE_SLOPE=Math.atan2(BODY.ankleHeight,SOLE_TIP);
+const toeRoom=(height,pitch)=>Math.max(0,(Math.asin(clamp((height-.016)/TOE_REACH,-1,1))-TOE_SLOPE)*180/Math.PI-Math.max(0,pitch));   // how much further they can drop, in degrees
+const lesser=(a,b)=>a>0&&b>0?a*b/(a**4+b**4)**.25:0,greater=(a,b)=>(a**4+b**4)**.25,past=(x,soft)=>x>soft?x:x<-soft?0:(x+soft)**2/(4*soft);   // smooth min, max and max(0,x)
+function hangFoot(f,hip,leg){
+ const height=leg.end[1],lifted=phase((height-RAISED)/.12),room=toeRoom(height,f.pitch||0);if(!(lifted>0||room>0))return f;
+ const up=norm(sub(leg.joint,leg.end)),thigh=norm(sub(leg.joint,hip)),ahead=sub(thigh,scale(up,dot(thigh,up))),bent=Math.hypot(...ahead);if(bent<.05)return f;   // (a straight leg has no hinge to go by)
+ const front=scale(ahead,1/bent),{fwd,up:top}=footAxes(f),along=dot(fwd,up),out=dot(fwd,front),angle=Math.atan2(out,along)*180/Math.PI;
+ const by=greater(past(ANKLE-angle,12)*lifted,lesser(past(STEP_ANKLE-angle,12),room))*phase((bent-.05)/.35)*phase((Math.hypot(along,out)-.2)/.4);if(!(by>0)||angle<-110)return f;
+ const axis=cross(up,front),c=Math.cos(by*Math.PI/180),sn=Math.sin(by*Math.PI/180),turned=v=>add(add(scale(v,c),scale(cross(axis,v),sn)),scale(axis,dot(axis,v)*(1-c)));
+ return footTurn(turned(fwd),turned(top));
+}
+/* A leg turns from the hip, its knee with its foot: the knee (its direction from the line hip to ankle, `bend`) keeps within KNEE_TURN degrees of
+   where the foot points, slowing as it nears it. In every held pose the two are in line; on the way, a foot that came down turned for its
+   next stance, or a body that turned over one, left the knee pointing up to 108° away. */
+const KNEE_TURN=[35,60];
+function kneeWithFoot(bend,hip,f){
+ const v=norm(sub(f.pos,hip)),fwd=footAxes(f).fwd,flat=sub(fwd,scale(v,dot(fwd,v))),clear=phase((Math.hypot(...flat)-.35)/.3);if(!(clear>0))return bend;
+ const side=signedAngle(norm(flat),bend,v)*180/Math.PI,off=Math.abs(side),room=KNEE_TURN[1]-KNEE_TURN[0];if(off<=KNEE_TURN[0])return bend;
+ const past=off-KNEE_TURN[0],back=(past-room*(1-Math.exp(-past/room)))*clear*(1-phase((off-130)/50))*Math.sign(side)*Math.PI/180;   // (straight behind it, neither way round is nearer)
+ return norm(add(scale(bend,Math.cos(back)),scale(cross(v,bend),-Math.sin(back))));
+}
 function solve(state,t,planes=null,build=false){
- const {yaw,feet,hands,open,roll,shape={},shapeFrom={},shapeMix={},lean=0,elbow={}}=state,chestYaw=state.chestYaw??yaw,pelvis=[...state.pelvis];
- // Keep support knees softly bent instead of hitting the straight-leg IK limit.
- for(const side of sides){const h=add(pelvis,rotY([sign(side)*BODY.hipOffset[0],BODY.hipOffset[1],0],yaw)),f=feet[side].pos,horizontal=Math.hypot(f[0]-h[0],f[2]-h[2]),cap=f[1]+Math.sqrt(Math.max(.012,.852**2-horizontal**2))-BODY.hipOffset[1];pelvis[1]=smoothMin(pelvis[1],cap);}
- const world=p=>add(pelvis,rotY(rotX(p,lean),chestYaw)),arms={},legs={};
- const nextPlanes={},nextAims={};
+ const {yaw,feet,open,roll,bend:wristBend={},shape={},shapeFrom={},shapeMix={},lean=0,tilt=0,chestTilt=0}=state,chestYaw=state.chestYaw??yaw,pelvis=withinReach(state.pelvis,feet,yaw);
+ const world=p=>add(pelvis,rotY(rotX(chestTilt?rotZ(p,chestTilt):p,lean),chestYaw)),arms={},legs={},nextPlanes={};
  function bendFor(key,direction,neutral){
   let bend=planes?.[key]?(build?transportBetween(planes[key].direction,direction,planes[key].bend):planes[key].bend):transportedBend(direction,neutral);
   bend=norm(sub(bend,scale(direction,dot(bend,direction))));nextPlanes[key]={direction,bend};return bend;
  }
  for(const side of sides){
-  const sx=sign(side),f=feet[side],hip=add(pelvis,rotY([sx*BODY.hipOffset[0],BODY.hipOffset[1],0],yaw));
-  const v=norm(rotY(sub(f.pos,hip),-yaw)),bend=rotY(kneeUp(bendFor(side+'-leg',v,[0,0,1]),v,state.kneeUp?.[side],yaw),yaw);
-  const pole=add(hip,scale(bend,.6));
-  const leg=solveTwoBone(hip,f.pos,BODY.thigh,BODY.shin,pole);
-  legs[side]={hip,knee:leg.joint,ankle:leg.end,yaw:f.yaw,pitch:f.pitch,lateral:norm(cross(norm(sub(leg.joint,hip)),norm(sub(leg.end,leg.joint))))};
-  const shoulder=world([sx*BODY.shoulderOffset[0],BODY.shoulderOffset[1],0]);
-  const target=softArmTarget(shoulder,world(hands[side]),BODY.upperArm,BODY.forearm),direction=norm(rotY(sub(target,shoulder),-chestYaw)),elbowBend=rotY(bendFor(side+'-arm',direction,[sx,0,0]),chestYaw);nextAims[side]=elbow[side]??{d:defaultAim(hands[side],sx),w:1};
-  const arm=solveTwoBone(shoulder,target,BODY.upperArm,BODY.forearm,add(shoulder,scale(elbowBend,.6)));
-  arms[side]={shoulder,elbow:arm.joint,wrist:arm.end,open:open[side],roll:roll[side],shape:shape[side]??null};
+  const sx=sign(side),f=feet[side],hip=add(pelvis,rotY(tilt?rotZ([sx*BODY.hipOffset[0],BODY.hipOffset[1],0],tilt):[sx*BODY.hipOffset[0],BODY.hipOffset[1],0],yaw));
+  const v=norm(rotY(sub(f.pos,hip),-yaw)),bend=rotY(kneeFront(bendFor(side+'-leg',v,[0,0,1]),v,state.kneeFront?.[side]),yaw);
+  if(build)continue;   // (only the knees' planes are carried along the lesson)
+  const leg=solveTwoBone(hip,f.pos,BODY.thigh,BODY.shin,add(hip,scale(state.kicking===side?bend:kneeWithFoot(bend,hip,f),.6)));
+  const foot=hangFoot(f,hip,leg);
+  legs[side]={hip,knee:leg.joint,ankle:leg.end,yaw:foot.yaw,pitch:foot.pitch,...(foot.roll?{roll:foot.roll}:{}),...(f.toes?{toes:f.toes}:{}),lateral:norm(cross(norm(sub(leg.joint,hip)),norm(sub(leg.end,leg.joint))))};
+  const arm=armPlaces(side,(state.joints??jointsOf(state))[side]);
+  arms[side]={shoulder:world(shoulderOf(side)),elbow:world(arm.elbow),wrist:world(arm.wrist),open:open[side],roll:roll[side],...(wristBend[side]?{bend:wristBend[side]}:{}),shape:shape[side]??null};
   if(shapeMix[side]<1)Object.assign(arms[side],{shapeFrom:shapeFrom[side]??null,shapeMix:shapeMix[side]});   // only while changing shape
  }
- return {t,pelvis,yaw,chestYaw,lean,headYaw:state.headYaw||0,breath:0,arms,legs,_planes:nextPlanes,_aims:nextAims};
+ if(build)return nextPlanes;
+ return {t,pelvis,yaw,chestYaw,lean,...(tilt?{tilt}:{}),...(chestTilt?{chestTilt}:{}),headYaw:state.headYaw||0,breath:0,arms,legs};
 }
+const COMBO_AT=.46;   // where in a two-technique movement the first one lands, with the step
+const support0=entry=>other(entry.lift||entry.lead||'left');   // the standing foot of a crane stance
+/* A form ends where it began. With every stance at exactly its own length the steps of a lesson don't quite add up to that (turns on
+   the ball of the foot move the performer a hand's width each), so each step lands up to NUDGE longer, shorter or further across,
+   by the same small amount in the room (less in a stance whose feet have to stay on one line: `give`, stances.js), which brings the
+   performer back: exactly, where that is enough. */
+const NUDGE=.035;
 export function createFormMotion(form){
+ const end=nudge=>{const p=buildMotion({...form,nudge}).referencePlans.at(-1).after.pelvis;return [p[0],p[2]];};
+ const drift=end([0,0]),steps=(end([.01,0])[0]-drift[0])/.01,each=steps>1?Math.hypot(...drift)/steps:0,most=form.closes?Infinity:NUDGE;
+ return buildMotion({...form,nudge:each>0?drift.map(d=>-d/steps*Math.min(1,most/each)):[0,0]});
+}
+function buildMotion(form){
  if(!form.sequence?.length)throw new Error('A sourced movement sequence is required');
- const ready=initial(form.ready),plans=[{index:0,start:0,at:0,before:ready,after:ready,actions:[{type:'ready'}]}];
+ const tradition=form.tradition||'wt',ready=initial(form.ready,tradition),plans=[{index:0,start:0,at:0,before:ready,after:ready,actions:[{type:'ready'}]}];
  const POSES=[{name:'Ready stance',korean:'',desc:form.readyNote||'Face the starting direction in the ready position shown for this reference.',official:null,dir:'↑',kihap:false}];
- let before=plans[0].after,time=0;
+ let before=plans[0].after,time=0,quick=0;
+ // The pace its sources give a movement, said with it: slow ones last about their stated time, and the ITF's fast, continuous and connecting
+ // motions each join two.
+ const noteOf=(entry,part)=>(Array.isArray(entry.notes)?entry.notes[part]:entry.notes)||'';   // (a movement of several poses may have a note for each)
+ const JOINED={fast:[' Fast, joined to the next movement.',' Fast, straight after the movement before.'],continuous:[' Continuous: no pause before the next movement.',' Continuous: no pause after the movement before.'],connecting:[' Connecting: one motion with the next movement.',' Connecting: one motion with the movement before.']};
+ const paceNote=(entry,seconds)=>{const joined=JOINED[entry.tempo];if(!joined)quick=0;if(entry.tempo==='slow'||entry.slow||entry.duration>=5)return ` Slow: about ${Math.round(seconds)} seconds.`;if(!joined||tradition!=='itf')return '';return joined[1-++quick%2];};
  for(const rawEntry of form.sequence){
   const entryStart=before;
-  const groups=rawEntry.simultaneous?[rawEntry.actions]:rawEntry.actions.some(a=>a.phase!==undefined)?[...new Set(rawEntry.actions.map(a=>a.phase||0))].map(phase=>rawEntry.actions.filter(a=>(a.phase||0)===phase)):rawEntry.actions.map(a=>[a]);
+  const groups=rawEntry.simultaneous||rawEntry.combo?[rawEntry.actions]:rawEntry.actions.some(a=>a.phase!==undefined)?[...new Set(rawEntry.actions.map(a=>a.phase||0))].map(phase=>rawEntry.actions.filter(a=>(a.phase||0)===phase)):rawEntry.actions.map(a=>[a]);
   for(let g=0;g<groups.length;g++){
    const part=rawEntry.footwork?.find?.(f=>f.phase===(groups[g][0].phase??g));
-   const entry={...rawEntry,...part,turn:g?undefined:rawEntry.spin??rawEntry.turn};
+   const entry={...rawEntry,...part,nudge:form.nudge,turn:g?undefined:rawEntry.spin??rawEntry.turn};
+   // A part's own heading is the way its step goes. In a horse or cross stance the performer travels sideways, so the body
+   // stays across that line: as the movement says (a horse stance), or as it was (a foot crossing over on the way).
+   if(part?.heading!==undefined&&(part.stance==='horse'||part.stance==='cross'&&part.step)){const across=part.stance==='cross'?before.facing:rawEntry.heading;if(across!==undefined&&Math.abs(Math.abs(yawDelta(part.heading,across))-90)<1)entry.heading=across;}
    if(groups[g][0].turn!==undefined)entry.turn=groups[g][0].turn;
    if(part?.step)entry.footAction='step-'+part.step;
-   const actions=groups[g].map(a=>({...a,leadSide:entry.lead}));for(const a of actions)if(!SUPPORTED_TECHNIQUES.includes(a.type))throw new Error(`${form.id} movement ${entry.n}: unknown ${a.type}`);
-   const yaw=actions[0].facing??entry.heading??entry.facing??before.yaw+(g?0:entry.turn||0);
+   const actions=groups[g].map(a=>({...a,leadSide:entry.lead}));for(const a of actions)if(!TECHNIQUES.includes(a.type))throw new Error(`${form.id} movement ${entry.n}: unknown ${a.type}`);
+   const yaw=actions[0].facing??entry.heading??entry.facing??before.facing+(g?0:entry.turn||0);   // the way the stance faces
    const kick=actions.find(a=>a.type.includes('kick')||a.type==='knee-strike');
    const moving=kick?.side||movingFoot(entry),support=other(moving);
    const airborneBefore=sides.some(s=>before.feet[s].pos[1]>.15);
-   const chestYaw=entry.chestHeading??yaw;
-   const after={yaw,chestYaw,...(g&&!airborneBefore&&!part?{feet:structuredClone(before.feet),pelvis:[...before.pelvis]}:stanceFeet(before,entry,yaw)),...armTargets(actions,chestYaw),lean:0,stance:entry.stance,headYaw:clamp(yawDelta(chestYaw,entry.gazeHeading??sideTarget(actions,chestYaw)??chestYaw),-65,65)};
-   const kickYaw=kick?.heading??yaw;
+   const placed=g&&!airborneBefore&&!part?{feet:structuredClone(before.feet),pelvis:[...before.pelvis],lead:before.lead}:stanceFeet(before,entry,yaw,tradition);
+   // Half facing: the hips and chest turn from the way the stance faces as the stance and its technique ask (bodyTurn); the
+   // technique and the eyes keep to it.
+   const shaped=entry.stance&&entry.stance!=='crane'?stanceShape(tradition,shapeOf(entry)):null,bodyFor=list=>shaped&&!kick?bodyTurn(shaped,entry.lead??(shaped.half?placed.lead:null),list,tradition,yaw):{chest:0,hips:0},body=bodyFor(entry.combo?actions.slice(1):actions);
+   if(shaped&&!kick&&entry.body!==undefined)body.chest=body.hips=entry.body;   // a cross stance turned part way from its strike
+   if(entry.hipHeading!==undefined)body.hips=yawDelta(yaw,entry.hipHeading);
+   const kickYaw=kick?.heading??yaw,chestYaw=kick&&!kick.keepHands?kickYaw-sign(moving)*kickShape(kick).chest:entry.chestHeading??yaw+body.chest,arms={tradition,stance:entry.stance,lead:entry.lead,chestYaw,turn:kick?kickYaw-chestYaw:entry.chestHeading===undefined?yaw-chestYaw:0};
+   if(shaped&&!kick)placed.pelvis=stancePelvis({left:flattened(placed.feet.left),right:flattened(placed.feet.right)},shaped,placed.lead,yaw,yaw+body.hips);
+   const after={yaw:yaw+body.hips,facing:yaw,chestYaw,...placed,...holdArms(entry.combo?actions.slice(1):actions,arms,before),lean:0,stance:entry.stance,headYaw:clamp(yawDelta(chestYaw,entry.gazeHeading??sideTarget(actions,yaw)??(entry.chestHeading===undefined?yaw:chestYaw)),-65,65)};
    if(kick){
-    const s=sign(moving),advance=/advance/.test(entry.footAction||'')?.28:/close.*kick/.test(entry.footAction||'')?-.20:0;
-    const supportPos=[...before.feet[support].pos];if(supportPos[1]>.15){supportPos.splice(0,3,...add(before.pelvis,rotY([sign(support)*.10,-before.pelvis[1]+.07,.27],kickYaw)));}
-    if(advance){const gathered=add(before.feet[moving].pos,rotY([sign(support)*.20,0,0],kickYaw));supportPos[0]=gathered[0];supportPos[2]=gathered[2];supportPos[1]=.07;}
-    after.pelvis=add(supportPos,rotY([s*.07,.93,0],kickYaw));
-    const side=kick.type.includes('side'),round=kick.type.includes('roundhouse'),knee=kick.type==='knee-strike';
-    after.feet=structuredClone(before.feet);after.feet[support].yaw=kickYaw+(side?-s*145:round?-s*75:0);after.feet[support].pos=supportPos;
-    const height=(kick.height||kick.level)==='low'?-.40:knee?-.12:.10;
-    after.feet[moving]={pos:add(after.pelvis,rotY([s*.095,height,knee?.30:.80],kickYaw)),yaw:kickYaw+(side?s*90:round?s*65:0),pitch:side?-85:round?-10:-50};
-    after.yaw=kick.heading!==undefined?yaw:yaw+(side?-s*70:round?-s*40:0);after.lean=side?-5:-2;
-    if(kick.type==='crescent-kick'){const target=other(moving);after.hands[target]=[-s*.02,.31,.48];after.open[target]=1;after.shape[target]='palm';}
-    // In a kick the eyes are on the target: the head turns toward the kick (as far as the neck turns), whatever the
+    const s=sign(moving),advance=/advance/.test(entry.footAction||'')?.28:/close.*kick/.test(entry.footAction||'')?-.20:0,lands=before.feet[support].pos[1]>RAISED;
+    const supportPos=[...flatOf(before.feet[support])];if(lands){supportPos.splice(0,3,...add(before.pelvis,rotY([sign(support)*.10,-before.pelvis[1]+.07,.27],kickYaw)));}
+    if(advance){const gathered=add(before.feet[moving].pos,rotY([sign(support)*.26,0,0],kickYaw));supportPos[0]=gathered[0];supportPos[2]=gathered[2];supportPos[1]=.07;}
+    const knee=kick.type==='knee-strike',K=kickShape(kick);
+    // The standing foot turns its heel toward the target on its ball, while the leg chambers and kicks (it used to turn
+    // about its ankle, which drew the turn as a step before the kick). A foot that comes down from the kick before lands
+    // pointing along this one and turns from there. The hips are over the standing foot.
+    const standYaw=kickYaw-s*K.stand,landYaw=lands?kickYaw:before.feet[support].yaw,standBall=add(supportPos,rotY([0,0,BODY.ballOffset],landYaw));
+    after.feet={...structuredClone(before.feet),[support]:flattened(before.feet[support])};after.feet[support].yaw=standYaw;after.feet[support].pos=advance?supportPos:sub(standBall,rotY([0,0,BODY.ballOffset],standYaw));
+    if(lands&&!advance)after.touch={side:support,pos:supportPos,yaw:landYaw};
+    after.pelvis=add(after.feet[support].pos,rotY([s*K.over[0],.945,K.over[1]],kickYaw));
+    after.yaw=kickYaw-s*K.hips;after.chestYaw=kickYaw-s*K.chest;after.lean=K.lean;after.tilt=s*K.tilt;after.chestTilt=s*K.trunk;
+    // The leg reaches out from its own hip along the kick, the knee almost straight (it was held bent 45-68 degrees).
+    const height=(kick.height||kick.level)==='low'?-.40:K.height,hip=add(after.pelvis,rotY(rotZ([s*BODY.hipOffset[0],BODY.hipOffset[1],0],after.tilt),after.yaw));
+    const base=add(after.pelvis,rotY([s*K.across,height,0],kickYaw)),along=rotY([0,0,1],kickYaw),w=sub(base,hip),wl=dot(w,along),ahead=knee?.30:-wl+Math.sqrt(Math.max(0,legReach(K.knee)**2-dot(w,w)+wl*wl));
+    const pos=add(base,scale(along,ahead)),t=norm(sub(pos,hip)),front=rotY(kneeAhead(rotY(t,-after.yaw)),after.yaw);
+    after.feet[moving]={pos,...footAtKick(kindOf(kick),t,front,kickYaw,s)};
+        // In a kick the eyes are on the target: the head turns toward the kick (as far as the neck turns), whatever the
     // movement's own gaze, which is for where the movement ends (after a turn, say), not for the kick on the way.
-    after.headYaw=clamp(yawDelta(chestYaw,kickYaw),-65,65);
+    after.headYaw=clamp(yawDelta(after.chestYaw,kickYaw),-65,65);
    }
-   if(kick?.keepHands){after.hands=structuredClone(before.hands);after.open={...before.open};after.roll={...before.roll};after.shape={...before.shape};after.elbow={...(before.elbow||{})};}
+   if(kick?.keepHands)for(const k of ['hands','open','roll','shape','elbow','bend'])after[k]=structuredClone(before[k]);
    const bend=actions.find(a=>a.type==='bending-ready');
-   if(bend){const raised=bend.side,support=other(raised);after.pelvis=add(before.feet[support].pos,rotY([sign(raised)*.04,.94,0],yaw));after.feet=structuredClone(before.feet);after.feet[raised]={pos:add(after.pelvis,rotY([sign(raised)*.11,-.37,.02],yaw)),yaw,pitch:0};
-    // A bending-ready stance entered with a big turn pivots its supporting foot with the body (it used to keep pointing behind).
-    if(Math.abs(yawDelta(after.feet[support].yaw,yaw))>90)after.feet[support].yaw=yaw;}
-   const rawTurn=g&&!part?yawDelta(before.yaw,after.yaw):(entry.turn??yawDelta(before.yaw,after.yaw));
-   const dyaw=Math.abs(yawDelta(before.yaw+rawTurn,after.yaw))<1?rawTurn:rawTurn+yawDelta(before.yaw+rawTurn,after.yaw);
+   if(bend){   // half facing to nearly side-on, the standing foot 75 degrees off the target, the raised heel beside the standing knee
+    const raised=bend.side,support=other(raised),s=sign(raised),body=yaw-s*60;after.yaw=body;after.chestYaw=body;after.headYaw=clamp(yawDelta(body,yaw),-65,65);
+    if(/^close-and-chamber/.test(entry.footAction||''))after.closed={...structuredClone(before.feet),[support]:{pos:add(flatOf(before.feet[raised]),rotY([sign(support)*.11,0,0],yaw)),yaw,pitch:0}};   // the standing foot comes to the other one first
+    Object.assign(after,onOneLeg(after.closed??before.feet,support,body,{foot:yaw-s*75,knee:37,ball:true,ankle:[.115,.045,-.01],pitch:-6,toes:25}),holdArms(actions,{tradition,chestYaw:body,turn:yaw-body},before));
+   }
+   // Two techniques in one movement (`combo`): the first lands with the step, the second follows on the same stance.
+   let first=null;
+   if(entry.combo){const own=bodyFor(actions.slice(0,1)),ctx={...arms,chestYaw:yaw+own.chest,turn:-own.chest};first={actions:actions.slice(0,1),arms:ctx,hips:own.hips-body.hips,chest:own.chest-body.chest,held:holdArms(actions.slice(0,1),ctx,before)};Object.assign(after,holdArms(actions.slice(1),arms,first.held));}
+   const touch=after.touch;delete after.touch;
+   // How far the movement turns (dyaw: the way it faces; hipTurn: the hips, which also open or close to a half-facing stance).
+   const told=g&&!part?groups[g][0].turn:entry.turn,rawTurn=told??yawDelta(before.facing,yaw);
+   let dyaw=Math.abs(yawDelta(before.facing+rawTurn,yaw))<1?rawTurn:rawTurn+yawDelta(before.facing+rawTurn,yaw);
+   const hipsFor=turn=>turn+yawDelta(before.yaw+turn,after.yaw);
+   // A half turn whose way round the data leaves open goes the way the hips have less far to go.
+   if(told===undefined&&Math.abs(Math.abs(dyaw)-180)<1&&Math.abs(hipsFor(-dyaw))<Math.abs(hipsFor(dyaw))-1)dyaw=-dyaw;
+   const hipTurn=hipsFor(dyaw);
    // A foot that ends this move on the floor stands flat: kick, bend and stance plans clone the previous feet, and must not inherit a kick's pitch.
-   for(const side of sides)if(after.feet[side].pos[1]<=GROUNDED)after.feet[side].pitch=0;
-   if(entry.footAction==='jump-back'){const current=scale(add(after.feet.left.pos,after.feet.right.pos),.5),target=add(before.pelvis,rotY([0,0,.40],180)),shift=sub(target,current);shift[1]=0;for(const side of sides)after.feet[side].pos=add(after.feet[side].pos,shift);after.pelvis=add(after.pelvis,shift);}
-   const footStages=!kick?orderedFootStages(before,after,entry,entryStart,plans.at(-1)):null;
-   const duration=entry.duration||entry.tempo==='slow'||entry.slow?Math.max(entry.duration||5,Math.abs(dyaw)/60):Math.max(kick?3.2:footStages?Math.max(3,(footStages.length-1)*2.3):3,Math.abs(dyaw)/60);
-   const start=time+(plans.length===1?1.3:.55),at=start+duration,index=plans.length;
-   plans.push({index,start,at,duration,before,after,actions,moving,support,kick,kickYaw,dyaw,footStages,returning:false,step:(g===0||airborneBefore)&&moving!==null&&entry.footAction!=='stay',entry});
+   for(const side of sides)if(after.feet[side].pos[1]<=GROUNDED){after.feet[side].pitch=0;delete after.feet[side].roll;delete after.feet[side].toes;}
+   if(entry.footAction==='jump-back'){const current=scale(add(after.feet.left.pos,after.feet.right.pos),.5),target=add(before.pelvis,rotY([0,0,.75],180)),shift=sub(target,current);shift[1]=0;for(const side of sides){const f=after.feet[side];f.pos=add(f.pos,shift);if(f.flat)f.flat=add(f.flat,shift);}after.pelvis=add(after.pelvis,shift);}
+   const closed=after.closed;delete after.closed;
+   const footStages=closed?[structuredClone(before.feet),structuredClone(closed),structuredClone(after.feet)]:!kick?orderedFootStages(before,after,entry,entryStart,plans.at(-1),tradition):null;
+   // Time for the movement: 3 s, more for a kick and for each stage of longer footwork, and for a turn (55 degrees a second, 60 in a full turn, 85 in
+   // a movement its sources call fast).
+   const turning=Math.abs(dyaw)/(entry.tempo==='fast'?85:Math.abs(dyaw)>300?60:55),stages=footStages?(footStages.length-1)*(/^close-then-step/.test(entry.footAction||'')?1.7:footStages.some(f=>f.front)?2.8:2.35):0;
+   const duration=entry.seconds?Math.max(entry.seconds,turning):entry.duration||entry.tempo==='slow'||entry.slow?Math.max(entry.duration||5,turning):Math.max(kick?(touch&&!/jump/.test(entry.travel||'')?3.6:travels(before.feet[support],after.feet[support])&&!touch?(/jump/.test(kick.type)?3.3:3.8):3.2):Math.max(entry.stance==='cross'&&shapeOf(entry)==='cross-front'?3.3:3,stages),turning);
+   const start=time+(plans.length===1?form.firstWait??1.3:form.wait??.55),at=start+duration,index=plans.length;
+   const stamp=!!entry.stamp&&!kick&&moving!==null&&g===0&&!airborneBefore,swap=!kick&&entry.stance==='crane'&&before.feet[support0(entry)].pos[1]>RAISED?support0(entry):null;
+   const airborne=sides.some(s=>before.feet[s].pos[1]>RAISED),lands=airborne&&!kick&&sides.every(s=>after.feet[s].pos[1]<RAISED);   // a raised foot comes down in it
+   plans.push({index,start,at,duration,before,after,actions,...(lands?{lands}:airborne?{onOneLeg:true}:{}),...(first?{first,kind:'combo'}:{}),stamp,swap,moving,support,kick,kickYaw,dyaw,hipTurn,arms,coil:kick?0:first?coilOf(first.actions,first.arms):coilOf(actions,arms),touch,footStages,returning:false,step:(g===0||airborneBefore)&&moving!==null&&entry.footAction!=='stay',entry});
    // A rising elbow strike (palgup olligi) is named as one, apart from the turning elbow strike into the palm.
-   const names=actions.map(a=>a.label||sentence(`${a.side&&a.side!=='both'?a.side+' ':''}${a.type==='elbow-strike'&&a.mode==='rising'?'rising elbow strike':techniqueWords(a.type)}`));
-   POSES.push({name:entry.label&&groups.length===1?entry.label:names.join(' + '),korean:entry.korean||'',desc:entry.notes||`${sentence(techniqueWords(entry.stance||'front'))} stance. ${names.join(' and ')}.`,official:[entry.n],subpose:groups.length>1?String(g+1):null,dir:['↑','←','↓','→'][((Math.round(yaw/90)%4)+4)%4],kihap:actions.some(a=>a.kihap)||!!entry.kihap&&g===groups.length-1});
-   before=after;time=at+(entry.holdSeconds||0);
+   const names=actions.map(a=>a.label||sentence(`${a.side&&a.side!=='both'?a.side+' ':''}${a.type==='elbow-strike'&&a.mode==='rising'?'rising elbow strike':a.type==='assisted-block'&&(a.height==='low'||a.level==='low')?'low assisted block':techniqueWords(a.type)}`)),note=noteOf(entry,g);
+   POSES.push({name:entry.label&&groups.length===1?entry.label:names.join(' + '),korean:entry.korean||'',desc:(note||`${kick?/jump/.test(kick.type)?'Both feet off the floor':`Standing on the ${support} leg`:`${sentence(techniqueWords(entry.stance||'front'))} stance${stepsBack(plans.at(-1))?', stepping back':''}`}. ${names.join(' and ')}.`)+paceNote(entry,duration),official:[entry.n],subpose:groups.length>1?String(g+1):null,dir:['↑','↖','←','↙','↓','↘','→','↗'][((Math.round(yaw/45)%8)+8)%8],kihap:actions.some(a=>a.kihap)||!!entry.kihap&&g===groups.length-1});
+   before=after;time=at;
   }
  }
- const start=time+.65,closingTime=4.5,at=start+closingTime,after=initial(form.ready),returnFoot=form.returnFoot||form.return?.step||'left',anchor=other(returnFoot);
- const offset=sub(before.feet[anchor].pos,after.feet[anchor].pos);offset[1]=0;
+ // The closing turn: the returning foot steps back to the ready stance while the other pivots on its ball. An open half turn
+ // goes toward the side of the foot that moves.
+ const start=time+(form.closingWait??.65),closingTime=form.closingTime??4.5,at=start+closingTime,after=initial(form.ready,tradition),returnFoot=form.returnFoot||form.return?.step||'left',anchor=other(returnFoot);
+ const ballOf=f=>add(flatOf(f),rotY([0,0,BODY.ballOffset],f.yaw)),offset=sub(ballOf(before.feet[anchor]),ballOf(after.feet[anchor]));offset[1]=0;
  after.pelvis=add(after.pelvis,offset);for(const s of sides)after.feet[s].pos=add(after.feet[s].pos,offset);
- plans.push({index:plans.length,start,at,duration:closingTime,before,after,actions:[{type:'ready'}],returning:true,moving:'left',support:'right',dyaw:yawDelta(before.yaw,0)});
+ const home=yawDelta(before.facing,0),told=form.return?.turn,closing=Math.abs(Math.abs(home)-180)<1?180*(told?Math.sign(told):sign(returnFoot)):home;
+ plans.push({index:plans.length,start,at,duration:closingTime,before,after,actions:[{type:'ready'}],returning:true,step:true,moving:returnFoot,support:anchor,dyaw:closing,hipTurn:closing+yawDelta(before.yaw+closing,0)});
  POSES.push({name:'Return to ready',korean:'',desc:'Return to the ready position. This closing transition is illustrative.',official:null,dir:'↑',kihap:false});
  const CHAPTERS=plans.map(({index,start,at,duration=0})=>({index,start,at,duration})),DURATION=at+.8;
  function indexAtTime(t){for(let i=1;i<plans.length;i++){if(t<plans[i].start)return i-1;if(t<=plans[i].at)return i;}return plans.length-1;}
- // A movement's chamber (where the hands draw back to on the way) is fixed for the movement: built once, not every frame.
- const chambers=new WeakMap(),chamberOf=p=>{let c=chambers.get(p);if(!c)chambers.set(p,c=chamber(p.actions,p.after.yaw));return c;};
- function stateAtTime(raw,durationScale=1,legacy=false){
-  const t=clamp(raw,0,DURATION),index=indexAtTime(t),p=plans[index];if(index===0)return p.after;
-  const u=clamp((t-p.start)/p.duration,0,1),deliberate=isDeliberate(p),impact=deliberate?1:IMPACT,drive=driveStart(p.duration,durationScale,!!p.kick,impact),q=phase(u,0,impact),a=p.before,b=p.after;
-  const state={yaw:a.yaw+p.dyaw*q,chestYaw:(a.chestYaw??a.yaw)+(p.dyaw+yawDelta((a.chestYaw??a.yaw)+p.dyaw,b.chestYaw??b.yaw))*q,pelvis:mix3(a.pelvis,b.pelvis,q),feet:{},lean:mix(a.lean||0,b.lean||0,q),headYaw:mix(a.headYaw||0,b.headYaw||0,q)};
-  if(legacy){
-   // The published foot paths (Batch 38), used only to carry the knee bend planes along the timeline, so every
-   // held pose keeps exactly its published joints while the shown frames use the planted and lifted paths below.
+ // Where a movement's hands draw back to on the way is fixed for the movement: built once, not every frame.
+ const chambers=new WeakMap(),chamberOf=p=>{let c=chambers.get(p);if(!c)chambers.set(p,c=p.entry?.spin?p.before:p.first?windArms(p.first.actions,{...p.first.arms,steps:p.step},p.before,p.first.held):windArms(p.actions,{...p.arms,steps:p.step},p.before,p.after));return c;};
+ // The punch after the block of a two-technique movement: its own wind-up, on the spot.
+ const second=p=>p.first.wind??=windArms(p.actions.slice(1),{...p.arms,steps:false},p.first.held,p.after);
+ /* The legs as the hands meet them, in the chest's frame, at even moments of a movement's wind-up (part 0 to 1) and strike (1 to 2). After a
+    kick the page sets the foot down a little ahead of the hands (narrated-motion.js), so the legs are looked at with and without that. */
+ function legsIn(p,from,to){
+  const deliberate=isDeliberate(p),impact=deliberate?1:IMPACT,top=deliberate?.4:driveStart(p.duration,1,!!p.kick,impact),out=[];
+  for(let k=0;k<=STEPS;k++){
+   const part=from+(to-from)*k/STEPS,u=part<1?top*part:mix(top,impact,part-1),legs=[];
+   for(const ahead of p.lands&&!deliberate?[0,.17]:[0]){
+    const s=stateAtTime(p.start+Math.min(1,u+ahead)*p.duration,1,false,undefined,true),pelvis=withinReach(s.pelvis,s.feet,s.yaw),chest=v=>rotY(sub(v,pelvis),-(s.chestYaw??s.yaw));
     for(const side of sides){
-     const f=a.feet[side],end=b.feet[side],footTurn=Math.abs(p.dyaw)>=270?p.dyaw+yawDelta(f.yaw+p.dyaw,end.yaw):yawDelta(f.yaw,end.yaw),fyaw=f.yaw+footTurn*q;
-     let pos;
-     if(p.footStages){const n=p.footStages.length-1,x=clamp(u/impact,0,1)*n,j=Math.min(n-1,Math.floor(x)),local=x-j,v=phase(local),from=p.footStages[j][side],to=p.footStages[j+1][side];
-      if(from.pos[1]>.15&&to.pos[1]<.15){const chamber=add(state.pelvis,rotY([sign(side)*.10,-.24,.15],state.yaw));pos=local<.38?mix3(from.pos,chamber,phase(local,0,.38)):mix3(chamber,to.pos,phase(local,.38,1));}
-      else pos=mix3(from.pos,to.pos,v);
-      if(Math.hypot(...sub(from.pos,to.pos))>.01)pos[1]+=.065*arc(v);
-     }
-     else if(p.returning){const v=phase(u,side==='right'?0:.45,side==='right'?.55:1);pos=mix3(f.pos,end.pos,v);pos[1]+=.065*arc(v);}
-     else if(p.kick&&side===p.moving){
-      const chamber=add(state.pelvis,rotY([sign(side)*.095,-.24,.14],p.kickYaw));
-      pos=u<drive?mix3(f.pos,chamber,phase(u,0,drive)):mix3(chamber,end.pos,phase(u,drive,impact));
-      if(p.kick.type.includes('roundhouse'))pos=add(pos,rotY([sign(side)*.10*arc(q),0,0],p.kickYaw));
-      if(p.kick.type==='crescent-kick')pos=add(pos,rotY([sign(side)*.23*Math.sin(Math.PI*phase(u,drive,impact)),.12*arc(q),0],p.kickYaw));
-     }else if(f.pos[1]>.15&&end.pos[1]<.15){
-      const chamber=add(state.pelvis,rotY([sign(side)*.10,-.24,.15],state.yaw));pos=u<.38?mix3(f.pos,chamber,phase(u,0,.38)):mix3(chamber,end.pos,phase(u,.38,impact));
-     }else if(/close-then-step/.test(p.entry?.footAction||'')&&side===p.moving){
-      const gathered=add(a.feet[other(side)].pos,rotY([sign(side)*.06,0,0],a.yaw));pos=u<.4?mix3(f.pos,gathered,phase(u,0,.4)):mix3(gathered,end.pos,phase(u,.4,impact));pos[1]+=.065*arc(q);
-     }else{pos=mix3(f.pos,end.pos,q);if(side===p.moving&&p.step)pos[1]+=.065*arc(q);}
-     // A foot coming down from a kick finishes flattening as it reaches the floor, not after it has landed.
-     const landing=f.pos[1]>.15&&end.pos[1]<=GROUNDED,pitchDone=landing?Math.max(q,clamp((f.pos[1]-pos[1])/Math.max(1e-6,f.pos[1]-end.pos[1]),0,1)):q;
-     state.feet[side]={pos,yaw:fyaw,pitch:mix(f.pitch||0,end.pitch||0,pitchDone)};
+     const hip=hipAt({...s,pelvis},side),f=s.feet[side],v=norm(rotY(sub(f.pos,hip),-s.yaw)),bend=f.pos[1]>RAISED?rotY(kneeAhead(v),s.yaw):rotY([0,0,1],f.yaw),leg=solveTwoBone(hip,f.pos,BODY.thigh,BODY.shin,add(hip,scale(bend,.6)));
+     legs.push({a:chest(hip),b:chest(leg.joint),r0:.115,r1:.09},{a:chest(leg.joint),b:chest(leg.end),r0:.065,r1:.05});
     }
-  }else{
-    const slide=/^slide-/.test(p.entry?.footAction||''),supportStep=!!p.kick&&p.support&&travels(a.feet[p.support],b.feet[p.support])&&a.feet[p.support].pos[1]<=GROUNDED&&b.feet[p.support].pos[1]<=GROUNDED;
+   }
+   out.push(legs);
+  }
+  return out;
+ }
+ const ways=new WeakMap(),waysOf=p=>{let w=ways.get(p);if(!w){const m=p.returning?null:chamberOf(p);ways.set(p,w=p.returning?{whole:wayBetween(p.before,p.after)}:p.first?{in:wayBetween(p.before,m),out:wayBetween(m,p.first.held,STRIKE),in2:wayBetween(p.first.held,second(p)),out2:wayBetween(second(p),p.after,STRIKE)}:{in:wayBetween(p.before,m,undefined,legsIn(p,0,1)),out:wayBetween(m,p.after,STRIKE,legsIn(p,1,2))});}return w;};
+ const STRIKE=form.strike??.8;
+ // A strike or block takes .8 s from its wind-up (STRIKE); one whose hands have further to go, or that rides on a double step, a little longer, so that they are not flung.
+ const strikeOf=p=>{const w=waysOf(p);return w.strike??=STRIKE*clamp(strain(jointsOf(chamberOf(p)),jointsOf(p.first?.held??p.after),w.out,STRIKE)+(/^close-then-step/.test(p.entry?.footAction||'')?.22:0),1,1.35);};
+ // How far the hips sink on the way through each movement (stances.js), worked out once per movement and pace.
+ const sinks=new Map();
+ function sinkOf(p,durationScale,impact){
+  const key=p.index+':'+durationScale;let sink=sinks.get(key);
+  if(sink===undefined){sinks.set(key,0);sink=hipSink(x=>stateAtTime(p.start+x*impact*p.duration,durationScale,false));if(sinks.size>4096)sinks.clear();sinks.set(key,sink);}
+  return sink;
+ }
+ // The hips from one placing of the feet to the next: over the foot that stays while the other steps; and over the standing
+ // foot until a kicking foot is coming down.
+ function hipsIn(p,feet0,feet1,from,to,x,yaw){
+  const stepping=sides.filter(s=>feet0[s].pos[1]<RAISED&&feet1[s].pos[1]<RAISED&&travels(feet0[s],feet1[s]));
+  if(sides.some(s=>feet0[s].pos[1]>RAISED&&feet1[s].pos[1]<RAISED))return mix3(from,to,phase(x,.22,1));
+  if(stepping.length!==1||/^slide-|jump/.test(p.entry?.footAction||'')||p.entry?.travel==='hop')return mix3(from,to,phase(x));
+  const s=stepping[0],o=other(s),over=hipsOver({pos:between(feet0[o],feet1[o]),yaw:feet0[o].yaw+yawDelta(feet0[o].yaw,feet1[o].yaw)/2},o,yaw),left=flatOf(feet0[s]);
+  return hipsThrough(from,to,over,clamp((reachOf(feet0[s],feet1[s])-.15)/.35,0,1),Math.hypot(over[0]-left[0],over[2]-left[2]),x);
+ }
+ // One step on the ground in a movement: where the stepping foot is, x (0 to 1) of the way through.
+ function groundStep(p,side,x,wait){
+  const a=p.before,b=p.after,o=other(side),f=a.feet[side],end=b.feet[side],turn=footTurnOf(p,f,end),go=(at,bodyYaw)=>takeStep(f,end,turn,at,side,between(a.feet[o],b.feet[o]),bodyYaw,{stamp:p.stamp,wait,stood:flatOf(a.feet[o]),mid:standMid(a.feet[o],b.feet[o],footTurnOf(p,a.feet[o],b.feet[o])),front:p.entry?.stance==='cross'&&shapeOf(p.entry)==='cross-front'?b.facing:undefined});
+  return go(x,wait?v=>a.yaw+p.hipTurn*phase(momentAcross(v,m=>go(m,()=>a.yaw).across),wait,1):v=>a.yaw+p.hipTurn*v);
+ }
+ /* In a turning step the hips wait (a share of the step) until the stepping foot has been drawn in, and then come round with it. Turned evenly
+    from the start, out of a long stance, they left the foot behind: the leg swung across the front of the body and in again behind the
+    standing one. The wait is the shortest with which the foot stays on its own side. */
+ function hipsWait(p){
+  if(p.wait!==undefined)return p.wait;
+  const side=p.moving,a=p.before,b=p.after;
+  if(!side||p.kick||p.footStages||p.swap||p.touch||Math.abs(p.hipTurn)<45||p.entry?.stance==='cross'||/^slide-|jump|close-then/.test(p.entry?.footAction||'')||p.entry?.travel==='hop'||!travels(a.feet[side],b.feet[side])||sides.some(s=>a.feet[s].pos[1]>RAISED||b.feet[s].pos[1]>RAISED))return p.wait=0;
+  const o=other(side),turn=footTurnOf(p,a.feet[o],b.feet[o]),own=(x,wait)=>{const h=phase(x,wait,1),stand=anchoredFoot(a.feet[o],b.feet[o],h,a.feet[o].yaw+turn*h);return sign(side)*rotY(sub(groundStep(p,side,x,wait).pos,stand),-(a.yaw+p.hipTurn*h))[0];};
+  const need=Math.min(own(0,0),own(1,0),0)-.06;let best=0,most=-Infinity;
+  for(let k=0;k<=8;k++){
+   const wait=k*.05;let least=Infinity;for(let j=1;j<24;j++)least=Math.min(least,own(j/24,wait));
+   if(least>=need)return p.wait=wait;if(least>most+.005){most=least;best=wait;}
+  }
+  return p.wait=best;
+ }
+ // `arms`: false where only the hips and feet are wanted. `legs`: where the hips and feet are in a movement that begins on one leg, if
+ // they are ahead of the hands (narrated-motion.js: the foot is set down before the rest of a long sentence).
+ // Without the arms a strike takes its plain time: the search for the arms' ways (legsIn, strikeOf) is left until a movement is drawn.
+ // `rough`: without the small sink of the hips either.
+ function stateAtTime(raw,durationScale=1,arms=true,legs=raw,rough=false){
+  const t=clamp(raw,0,DURATION),index=indexAtTime(t),p=plans[index];if(index===0)return p.after;
+  const part=clamp((t-p.start)/p.duration,0,1),feetFirst=p.entry?.feetFirst,hand=feetFirst?clamp((part-FEET_FIRST*.85)/(1-FEET_FIRST*.85),0,1):part,u=p.lands?clamp((clamp(legs,0,DURATION)-p.start)/p.duration,hand,1):feetFirst?clamp(part/FEET_FIRST,0,1):p.entry?.feetBy?clamp(part/p.entry.feetBy,0,1):hand,deliberate=isDeliberate(p),impact=p.first?COMBO_AT:deliberate?1:IMPACT,drive=p.kick||p.returning?driveStart(p.duration,durationScale,!!p.kick,impact,p.kick?((p.kick.height||p.kick.level)==='high'?1.12:.95):.80):driveStart(p.duration,durationScale,false,impact,arms?strikeOf(p):STRIKE),q=phase(u,0,impact),a=p.before,b=p.after;
+  // (a front, crescent or knee kick's hips are square to it by the chamber, so the knee comes up on the line it kicks along)
+  const wait=hipsWait(p),tq=wait?phase(u,wait*impact,impact):q,hq=p.kick&&/front|crescent|knee/.test(p.kick.type)?phase(u,0,drive):tq,state={yaw:a.yaw+p.hipTurn*hq,chestYaw:(a.chestYaw??a.yaw)+(p.hipTurn+yawDelta((a.chestYaw??a.yaw)+p.hipTurn,b.chestYaw??b.yaw))*hq,pelvis:mix3(a.pelvis,b.pelvis,q),feet:{},...(p.kick?{kicking:p.moving}:{}),lean:mix(a.lean||0,b.lean||0,q),tilt:mix(a.tilt||0,b.tilt||0,q),chestTilt:mix(a.chestTilt||0,b.chestTilt||0,q),headYaw:mix(a.headYaw||0,b.headYaw||0,q)};
+  {
+    const slide=/^slide-/.test(p.entry?.footAction||''),supportStep=!!p.kick&&p.support&&travels(a.feet[p.support],b.feet[p.support])&&a.feet[p.support].pos[1]<RAISED&&b.feet[p.support].pos[1]<RAISED;
+    // A kick straight after another: the first foot comes down before the other leaves the floor (both used to hang in the
+    // air for two seconds). In a jump the two overlap, so the performer is clear of the floor in between.
+    const jump=p.touch&&/jump/.test(`${p.entry?.travel||''} ${p.kick?.type||''}`),touchDown=p.touch?drive*(jump?.72:.55):0,lift0=p.touch?drive*(jump?.34:.50):supportStep?drive*SUPPORT_STEP:p.kick&&a.feet[p.moving].pos[1]<RAISED?drive*.18:0;
     const staged=p.footStages?stagePlan(p):null;
     if(staged?.turnFrom){   // land first, then turn: the body's turn starts once the landing stage is done
      const x=clamp(u/impact,0,1)*staged.n,yq=x<=staged.turnFrom?0:phase((x-staged.turnFrom)/(staged.n-staged.turnFrom));
-     state.yaw=a.yaw+p.dyaw*yq;state.chestYaw=(a.chestYaw??a.yaw)+(p.dyaw+yawDelta((a.chestYaw??a.yaw)+p.dyaw,b.chestYaw??b.yaw))*yq;
+     state.yaw=a.yaw+p.hipTurn*yq;state.chestYaw=(a.chestYaw??a.yaw)+(p.hipTurn+yawDelta((a.chestYaw??a.yaw)+p.hipTurn,b.chestYaw??b.yaw))*yq;state.headYaw=mix(a.headYaw||0,b.headYaw||0,yq);
     }
+    const fullTurn=p.entry?.spin&&p.entry.travelHeading!==undefined;   // a full turn along the line
+    const bodyAt=x=>{   // the way the hips face, x stages in
+     if(fullTurn){const j=Math.min(staged.n-1,Math.floor(x));return a.yaw+p.hipTurn*mix(phase(x/staged.n),(j+phase(x-j))/staged.n,.7);}   // (mostly with each step: turning steadily, it left the standing leg behind)
+     const k=p.footStages.findIndex(f=>f.hips!==undefined);if(k<0)return a.yaw+p.hipTurn*(staged.turnFrom&&x<=staged.turnFrom?0:phase((x-staged.turnFrom)/(staged.n-staged.turnFrom)));
+     const way=a.yaw+yawDelta(a.yaw,p.footStages[k].hips),end=a.yaw+p.hipTurn;return x<k?mix(a.yaw,way,phase(x/k)):mix(way,end,phase((x-k)/(staged.n-k)));
+    };
+    if(staged&&p.footStages.some(f=>f.hips!==undefined))state.yaw=bodyAt(clamp(u/impact,0,1)*staged.n);
+    if(fullTurn){const y=bodyAt(clamp(u/impact,0,1)*staged.n);state.chestYaw+=y-state.yaw;state.yaw=y;}
+    // In staged footwork the hips go from each stage's feet to the next's, over both feet when both are down.
+    if(p.footStages){const S=p.footStages,n=S.length-1,P=p._hips??=S.map((feet,j)=>j===0?a.pelvis:j===n?b.pelvis:passingPelvis(feet,a.yaw+p.hipTurn*j/n)),x=clamp(u/impact,0,1)*n,j=Math.min(n-1,Math.floor(x));state.pelvis=hipsIn(p,S[j],S[j+1],P[j],P[j+1],x-j,a.yaw+p.hipTurn*(j+.5)/n);if(fullTurn)state.pelvis[1]=mix(a.pelvis[1],b.pelvis[1],q);}   // (which keeps the stance's height)
+    else if(p.kick){const far=clamp((Math.hypot(b.pelvis[0]-flatOf(a.feet[p.moving])[0],b.pelvis[2]-flatOf(a.feet[p.moving])[2])-.45)/.35,0,1);const steps=travels(a.feet[p.support],b.feet[p.support]);state.pelvis=mix3(a.pelvis,b.pelvis,phase(u,p.touch?.2*drive:steps?.12*drive:0,p.touch?drive:drive*mix(.65,1.05,far)));}   // over the standing foot before the kick goes out
+    else if(p.entry?.footAction==='jump-back')state.pelvis=mix3(a.pelvis,b.pelvis,phase(q,.06,.94));   // (off the ground first)
+    else state.pelvis=hipsIn(p,a.feet,b.feet,a.pelvis,b.pelvis,clamp(u/impact,0,1),a.yaw+p.hipTurn*.5);
     for(const side of sides){
-     let kickPhase=null;
-     const f=a.feet[side],end=b.feet[side],footTurn=Math.abs(p.dyaw)>=270?p.dyaw+yawDelta(f.yaw+p.dyaw,end.yaw):yawDelta(f.yaw,end.yaw);let fyaw=f.yaw+footTurn*q;
-     let pos;
-     if(p.footStages){const n=staged.n,x=clamp(u/impact,0,1)*n,j=Math.min(n-1,Math.floor(x)),local=x-j,v=phase(local),from=p.footStages[j][side],to=p.footStages[j+1][side];
-      const {kinds,turns}=staged.feet[side],done=turns.slice(0,j).reduce((s,t)=>s+t,0),y0=f.yaw+done,turn=turns[j];
-      if(kinds[j]==='land'){pos=landFoot(from.pos,to.pos,side,state,a.pelvis[1],local,1);fyaw=y0+turn*v;}
-      else if(kinds[j]==='step'){const step=stepPath(from.pos,to.pos,local);pos=step.pos;fyaw=y0+turn*step.across;}   // turns in the air
-      else{fyaw=y0+turn*v;pos=anchoredFoot({pos:from.pos,yaw:y0},{pos:to.pos,yaw:y0+turn},v,fyaw);}   // stays put: pivots on its ball or heel
+     let kickPhase=null,stagePitch=null,peel=0;
+     let f=a.feet[side],footTurn=footTurnOf(p,f,b.feet[side]);const end=b.feet[side];
+     // The standing foot of one kick that throws the next turns the way the hips turn, half of it on its ball while it still stands (it
+     // turned the short way, against them, and pointed backward under the folded leg).
+     if(p.touch&&side===p.moving&&Math.abs(p.hipTurn)>90&&footTurn*p.hipTurn<0){
+      footTurn+=360*Math.sign(p.hipTurn);const yaw=f.yaw+footTurn*.5*phase(u,touchDown*.35,lift0+.25*(drive-lift0));f={...f,pos:onBallTo(f,yaw),yaw};footTurn*=.5;
      }
-     else if(p.returning){
-      // Each foot returns in its own window; it turns in the air with its step (or, if it only turns, on its ball).
-      const a0=side==='right'?0:.45,a1=side==='right'?.55:1,local=clamp((u-a0)/(a1-a0),0,1);
-      if(travels(f,end)){const step=stepPath(f.pos,end.pos,local);pos=step.pos;fyaw=f.yaw+footTurn*step.across;}
-      else{fyaw=f.yaw+footTurn*phase(local);pos=anchoredFoot(f,end,phase(local),fyaw);}
+     let fyaw=f.yaw+footTurn*tq;
+     let pos;
+     if(p.footStages){const n=staged.n,x=clamp(u/impact,0,1)*n,j=Math.min(n-1,Math.floor(x)),local=x-j,v=phase(local),from=p.footStages[j][side],to=p.footStages[j+1][side],o=other(side);
+      const {kinds,turns}=staged.feet[side],done=turns.slice(0,j).reduce((s,t)=>s+t,0),y0=f.yaw+done,turn=turns[j];
+      if(kinds[j]==='land'){pos=landFoot(from.pos,to.pos,side,state,a,local,1);fyaw=y0+turn*phase(local,0,.8);stagePitch=mix(from.pitch||0,to.pitch||0,Math.max(v,clamp((from.pos[1]-pos[1])/Math.max(1e-6,from.pos[1]-to.pos[1]),0,1)));}   // turned before it touches down
+      else if(kinds[j]==='step'){const step=takeStep({...from,yaw:y0},to,turn,local,side,between(p.footStages[j][o],p.footStages[j+1][o]),v=>bodyAt(j+v),{front:p.footStages[j+1].front?.[side],stood:j&&Math.abs(p.dyaw)<90?flatOf(p.footStages[j][o]):undefined,round:Math.abs(yawDelta(p.footStages[j][o].yaw,p.footStages[j+1][o].yaw))});pos=step.pos;fyaw=y0+turn*step.across;stagePitch=step.pitch;}   // turns in the air
+      else{fyaw=y0+turn*v;pos=anchoredFoot({...from,yaw:y0},{...to,yaw:y0+turn},v,fyaw);stagePitch=mix(from.pitch||0,to.pitch||0,v);}   // stays put: pivots on its ball or heel
      }
      else if(p.kick&&side===p.moving){
-      const chamber=add(state.pelvis,rotY([sign(side)*.095,-.24,.14],p.kickYaw)),lift=supportStep?drive*.5:0;
+      // Chambered, the foot is under the raised knee, in front of its hip; for a side kick, thrown with the hips turned side-on, in front of the
+      // body, so that the knee comes up there and the foot goes straight out along its edge (it hung under the hip and scooped up from below).
+      const chamber=add(state.pelvis,rotY(kindOf(p.kick)==='side'?[-sign(side)*.21,-.28,.18]:[sign(side)*.095,-.24,.14],p.kickYaw)),lift=lift0;
       // The kicking foot rises before it travels to the chamber, and on the way back reaches its spot before it is set
       // down (vertical and horizontal phases offset by 15%), so it never skims the floor.
       const along=(from,to,v,h)=>{const r=mix3(from,to,h);r[1]=mix(from[1],to[1],v);return r;};
-      pos=u<drive?(u<lift?[...f.pos]:along(f.pos,chamber,phase(u,lift,drive),phase(u,lift+.15*(drive-lift),drive))):along(chamber,end.pos,phase(u,drive,impact),phase(u,drive,impact-.15*(impact-drive)));
+      peel=f.pos[1]<RAISED&&u<drive?PEEL*phase(u,lift*.2,lift+.12*(drive-lift))*(1-phase(u,lift+.05*(drive-lift),lift+.6*(drive-lift))):0;
+      const start=peeled(f,peel);
+      if(u<drive){
+       const up=(f.pos[1]<RAISED?FOOT_UP:FROM_KNEE)[kindOf(p.kick)]||STRAIGHT_UP,part=(from,to=1)=>phase(u,lift+from*(drive-lift),lift+to*(drive-lift)),way=rotY(sub(chamber,start),-p.kickYaw);
+       pos=u<lift?[...start]:add(start,rotY([way[0]*part(up.across),way[1]*(up.low*part(0,.55)+(1-up.low)*part(up.rise)),way[2]*part(.15,up.ahead)],p.kickYaw));
+       // On the way up it goes round the standing leg on its own side: a little from behind it, more from a crossed stance.
+       const beside=sign(side)*rotY(sub(flatOf(f),flatOf(a.feet[other(side)])),-a.yaw)[0],bow=f.pos[1]<RAISED?mix(up.bow,.15,clamp((.16-beside)/.2,0,1)):0;if(bow)pos=add(pos,rotY([sign(side)*bow*arc((u-lift)/(drive-lift)),0,0],state.yaw));
+      }
+      else{   // out from the hip: the leg swings to the target as the knee straightens (a crescent kick's round from the outside)
+       const hip=hipAt(state,side),from=rotY(sub(chamber,hip),-state.yaw),to=rotY(sub(end.pos,hipAt(b,side)),-b.yaw),v=phase(u,drive,impact);let leg=legBetween(from,to,v);
+       if(p.kick.type==='crescent-kick')leg=rotY(leg,sign(side)*26*4*v*(1-v));
+       pos=add(hip,rotY(leg,state.yaw));
+      }
       // ...and turns only once it is clear of the floor (smoothly over the first 4 cm), not pivoting on its ankle.
       // Its turn and the roundhouse/crescent sweeps start only as it clears the floor.
-      const clear=f.pos[1]<=GROUNDED&&u<drive?phase((pos[1]-f.pos[1])/.06):1;
-      kickPhase=phase(u,lift,impact);fyaw=f.yaw+footTurn*kickPhase*clear;   // on the kick's own clock (from when it starts)
-      if(p.kick.type.includes('roundhouse'))pos=add(pos,rotY([sign(side)*.10*arc(kickPhase),0,0],p.kickYaw));
-      if(p.kick.type==='crescent-kick')pos=add(pos,rotY([sign(side)*.23*Math.sin(Math.PI*phase(u,drive,impact)),.12*arc(kickPhase),0],p.kickYaw));
+      const clear=f.pos[1]<RAISED&&u<drive?phase((pos[1]-f.pos[1])/.06):1;
+      kickPhase=phase(u,lift,impact);fyaw=f.yaw+footTurn*(/front|crescent|knee/.test(p.kick.type)?phase(u,lift,drive):kickPhase)*clear;   // on the kick's own clock (from when it starts); square to a kick to the front by the chamber, as the hips are
+     }else if(p.touch&&side===p.touch.side){
+      // Down along the new kick first, then round on its ball as the other leg kicks.
+      const at={pos:p.touch.pos,yaw:p.touch.yaw};
+      if(u<touchDown){const v=phase(touchDown,0,impact),then={yaw:a.yaw+p.hipTurn*v,tilt:mix(a.tilt||0,b.tilt||0,v),pelvis:mix3(a.pelvis,b.pelvis,phase(touchDown,.2*drive,drive))};pos=setDown(f.pos,at.pos,side,state,a,u,touchDown,kneeBend(Math.hypot(...sub(at.pos,hipAt(then,side)))));fyaw=f.yaw+yawDelta(f.yaw,at.yaw)*phase(u,0,touchDown*.8);}
+      else{const v=phase(u,touchDown,impact);fyaw=at.yaw+yawDelta(at.yaw,end.yaw)*v;pos=anchoredFoot(at,end,v,fyaw);}
+     }else if(p.swap){
+      // A leg swap: the raised foot comes down where the other stood as that one leaves it, with a small hop between.
+      const x=clamp(u/impact,0,1);
+      if(side===p.swap){pos=setDown(f.pos,end.pos,side,state,a,x,.56,kneeBend(Math.hypot(...sub(end.pos,hipAt(b,side)))));fyaw=f.yaw+footTurn*phase(x,0,.46);}
+      else{   // the heel peels up, then the foot leaves the floor, then it travels
+       peel=PEEL*phase(x,.14,.42)*(1-phase(x,.38,.75));const start=peeled(f,peel);pos=add(mix3(start,end.pos,phase(x,.45,1)),rotY([sign(side)*.15*arc((x-.44)/.52),0,0],state.yaw));pos[1]=mix(start[1],end.pos[1],phase(x,.34,.95));fyaw=f.yaw+footTurn*phase(x,.45,1);stagePitch=mix(f.pitch||0,end.pitch||0,phase(x,.38,.95));}
+     }else if(f.pos[1]<RAISED&&end.pos[1]>RAISED&&!p.kick){
+      // Up to the standing knee: the foot leaves the floor before it travels.
+      const x=clamp(u/impact,0,1);peel=PEEL*phase(x,.03,.30)*(1-phase(x,.22,.6));const start=peeled(f,peel);
+      pos=add(mix3(start,end.pos,phase(x,.27,1)),rotY([sign(side)*.13*arc((x-.25)/.75),0,0],state.yaw));pos[1]=mix(start[1],end.pos[1],phase(x,.18,.94));fyaw=f.yaw+footTurn*phase(x,.27,1);   // a little out to its side, round the standing leg
      }else if(f.pos[1]>.15&&end.pos[1]<.15){
-      pos=landFoot(f.pos,end.pos,side,state,a.pelvis[1],u,impact);
+      pos=landFoot(f.pos,end.pos,side,state,a,u,impact);
      }else if(/close-then-step/.test(p.entry?.footAction||'')&&side===p.moving){
       // One continuous lifted step through the gathered point: it rises before it travels, stays up past the gather,
     // and turns in the air.
@@ -686,53 +749,65 @@ export function createFormMotion(form){
     pos[1]+=STEP_LIFT*Math.min(phase(L,0,.12),1-phase(L,.88,1));fyaw=f.yaw+footTurn*phase(u,.04,impact*.94);
      }else if(p.kick&&supportStep&&side!==p.moving){
       // A support foot that moves in a kick plan (an advance or a closing step) steps first, before the kick chamber.
-      const step=stepPath(f.pos,end.pos,clamp(u/(drive*.5),0,1));pos=step.pos;fyaw=f.yaw+footTurn*step.across;
+      const step=takeStep(f,end,footTurn,clamp(u/(drive*SUPPORT_STEP),0,1),side,flatOf(a.feet[p.moving]),()=>a.yaw);pos=step.pos;fyaw=f.yaw+footTurn*step.across;stagePitch=step.pitch;
+     }else if(p.entry?.footAction==='jump-back'){
+      // A jump: each foot travels and turns only while it is clear of the floor, instead of sliding as it takes off and lands. The rear foot
+      // swings past and ahead, the one that pushes off follows and tucks in behind it, and both come down together.
+      const h=side===p.moving?phase(q,.10,.66):phase(q,.32,.835);pos=mix3(f.pos,end.pos,h);fyaw=f.yaw+footTurn*h;stagePitch=mix(f.pitch||0,end.pitch||0,h);
      }else if(side===p.moving&&slide){
       pos=mix3(f.pos,end.pos,q);   // the source's deliberate slide (shift or extend the front foot) stays on the floor
-     }else if(side===p.moving&&(p.step||travels(f,end))&&Math.hypot(...sub(f.pos,end.pos))>.01){
-      const step=stepPath(f.pos,end.pos,clamp(u/impact,0,1));pos=step.pos;fyaw=f.yaw+footTurn*step.across;   // the foot turns in the air, not on the floor
-     }else if(p.entry?.footAction==='jump-back'){
-      // A jump: this foot leaves the floor with the jump and travels and turns only while it is clear (20–80% of the
-      // jump, from about 5 cm up), instead of sliding as it takes off and lands.
-      const h=phase(q,.2,.8);pos=mix3(f.pos,end.pos,h);fyaw=f.yaw+footTurn*h;
-     }else if(f.pos[1]<=GROUNDED&&end.pos[1]<=GROUNDED)pos=anchoredFoot(f,end,q,fyaw);
+     }else if(side===p.moving&&(p.stamp||travels(f,end))){
+       const step=groundStep(p,side,clamp(u/impact,0,1),wait);pos=step.pos;fyaw=f.yaw+footTurn*step.turned;stagePitch=step.pitch;   // the foot turns in the air, not on the floor
+     }else if(f.pos[1]<RAISED&&end.pos[1]<RAISED)pos=anchoredFoot(f,end,tq,fyaw);
      else pos=mix3(f.pos,end.pos,q);
      // A foot coming down from a kick finishes flattening as it reaches the floor, not after it has landed.
-     const landing=f.pos[1]>.15&&end.pos[1]<=GROUNDED;let pitchDone=landing?Math.max(q,clamp((f.pos[1]-pos[1])/Math.max(1e-6,f.pos[1]-end.pos[1]),0,1)):q;
+     const landing=f.pos[1]>RAISED&&end.pos[1]<RAISED;let pitchDone=landing?Math.max(q,clamp((f.pos[1]-pos[1])/Math.max(1e-6,f.pos[1]-end.pos[1]),0,1)):q;
      // A kicking foot keeps its floor pitch until it is clear of the floor (3 cm), so it doesn't rock and creep on its heel.
-     if(kickPhase!==null)pitchDone=kickPhase*(f.pos[1]<=GROUNDED&&u<drive?phase((pos[1]-f.pos[1])/.06):1);
-     state.feet[side]={pos,yaw:fyaw,pitch:mix(f.pitch||0,end.pitch||0,pitchDone)};
+     if(kickPhase!==null)pitchDone=kickPhase*(f.pos[1]<RAISED&&u<drive?phase((pos[1]-f.pos[1])/.06):1);
+     state.feet[side]={pos,yaw:fyaw,pitch:(stagePitch??mix(f.pitch||0,end.pitch||0,pitchDone))+peel,...(f.roll||end.roll?{roll:mix(f.roll||0,end.roll||0,pitchDone)}:{}),...(f.toes||end.toes?{toes:mix(f.toes||0,end.toes||0,pitchDone)}:{})};
     }
-    // A front kick turns its knee forward along the kick early in the lift, while the leg is still almost straight, and
-    // lets it go as the foot lands.
-    const frontKick=k=>!!k&&/^((jump-)?front-kick|knee-strike)$/.test(k.type),prev=plans[index-1];state.kneeUp={};
+    // A raised leg takes its knee to the front of its hip early in the lift, while it is still almost straight, and lets
+    // it go over the foot again as it lands.
+    state.kneeFront={};
     for(const side of sides){
-     const lift0=supportStep?drive*.5:0,lifting=frontKick(p.kick)&&side===p.moving?phase(u,lift0,lift0+.6*(drive-lift0)):0,landing=frontKick(prev?.kick)&&side===prev.moving&&!p.returning?1-phase(u,.38,impact):0;
-     if(lifting>0||landing>0)state.kneeUp[side]=lifting>=landing?{w:lifting,yaw:p.kickYaw??p.after.yaw}:{w:landing,yaw:prev.kickYaw??prev.after.yaw};
+     const from=a.feet[side].pos[1]>RAISED,to=b.feet[side].pos[1]>RAISED,up=to?p.kick&&side===p.moving?drive:impact:0;
+     const w=from&&to?1:to?phase(u,lift0,lift0+.6*(up-lift0)):from?1-phase(u,.38*(p.touch===undefined?1:touchDown/impact),p.touch===undefined?impact:touchDown):0;
+     if(w>0)state.kneeFront[side]=w;
     }
   }
-  if(p.footStages){const mid=scale(add(state.feet.left.pos,state.feet.right.pos),.5),startOffset=sub(a.pelvis,scale(add(a.feet.left.pos,a.feet.right.pos),.5)),endOffset=sub(b.pelvis,scale(add(b.feet.left.pos,b.feet.right.pos),.5));for(const c of [0,2])state.pelvis[c]=mid[c]+mix(startOffset[c],endOffset[c],q);}
-  if(p.returning){state.pelvis[0]=mix(a.pelvis[0],(state.feet.left.pos[0]+state.feet.right.pos[0])/2,q);state.pelvis[2]=mix(a.pelvis[2],(state.feet.left.pos[2]+state.feet.right.pos[2])/2,q);}
-  if(p.kick?.type.startsWith('jump-')||p.kick?.airborne||p.entry?.footAction==='jump-back'||p.entry?.travel==='hop'&&!p.kick){const lift=.15*arc(q);state.pelvis[1]+=lift;for(const s of sides)state.feet[s].pos[1]+=lift;}
-  const mid=chamberOf(p),prepare=deliberate?.4:drive,arms=p.kick?.keepHands?{hands:structuredClone(a.hands),open:{...a.open},roll:{...a.roll},shape:{...a.shape},elbow:{...(a.elbow||{})}}:p.returning?mixArms(a,b,q):u<prepare?mixArms(a,mid,phase(u,0,prepare)):mixArms(mid,b,phase(u,prepare,impact));
-  // The elbow aim blends once over the whole movement (start to target, not via the chamber), so the elbow turns once.
-  if(!p.kick?.keepHands&&!p.returning)arms.elbow=Object.fromEntries(sides.map(v=>[v,mixAim(a.elbow?.[v]??{d:defaultAim(a.hands[v],sign(v)),w:1},b.elbow?.[v]??{d:defaultAim(b.hands[v],sign(v)),w:1},phase(u,0,impact))]));
+  if(p.kick?.type.startsWith('jump-')||p.kick?.airborne||p.entry?.footAction==='jump-back'){const off=drive-.10,lift=.17*(p.kick?arc((u-off)/Math.min(1.4*(impact-off),.97-off)):arc(q));   // (a jumping kick is out while the body is still up, and comes down after it)
+   state.pelvis[1]+=lift;for(const s of sides)state.feet[s].pos[1]+=lift;}
+  {const x=u/impact;if(x>0&&x<1)state.pelvis[1]-=rough?0:sinkOf(p,durationScale,impact)*sinkShape(x);}
+  // (in a two-technique movement it is turned for the block first, and then for the punch)
+  if(p.first){const left=q*(1-phase(hand,driveStart(p.duration,durationScale,false,IMPACT,STRIKE),IMPACT));state.yaw+=p.first.hips*left;state.chestYaw+=p.first.chest*left;state.headYaw=headTurned(state.headYaw,-p.first.chest*left);}
+  // The trunk turns into the technique: it winds up with the hands and comes round with them (none of it at either end).
+  if(p.coil){const top=deliberate?.4:drive,landed=p.footStages&&stagePlan(p).turnFrom?Math.min(top-.1,impact*stagePlan(p).turnFrom/stagePlan(p).n):0,w=hand<top?phase(hand,landed,top):1-phase(hand,top,impact);   // (after a kick's landing, where one comes first)
+   state.chestYaw+=p.coil*w;state.yaw+=p.coil*.45*w;state.headYaw=headTurned(state.headYaw,-p.coil*w);}
   // In a turn the eyes lead: the head turns toward the new direction early (it is there by 55% of the way to the
   // strike, the body by the strike), as far as the neck turns, and the body catches up. It is 0 at both ends, so every
   // held pose is unchanged. A land-then-turn plan (its turn starts late, after the landing) keeps the head with the body.
-  if(!legacy&&!p.returning&&Math.abs(p.dyaw)>=45&&!(p.footStages&&stagePlan(p).turnFrom)){
-   const lead=phase(u,0,impact*.55)-q;
-   state.headYaw=clamp((state.headYaw||0)+p.dyaw*lead,-65,65);
+  if(!p.returning&&Math.abs(p.dyaw)>=45&&!(p.footStages&&stagePlan(p).turnFrom)){
+   const lead=phase(u,0,impact*.55)-hq;
+   state.headYaw=headTurned(state.headYaw,p.dyaw*lead);
   }
-  Object.assign(state,arms);return state;
+  if(arms){
+   const prepare=deliberate?.4:drive,way=waysOf(p);
+   if(p.first&&hand>COMBO_AT){
+    const go=driveStart(p.duration,durationScale,false,IMPACT,STRIKE);
+    Object.assign(state,hand<go?mixArms(p.first.held,second(p),phase(hand,COMBO_AT,go),way.in2):mixArms(second(p),b,phase(hand,go,IMPACT),way.out2));
+   }else Object.assign(state,p.kick?.keepHands?mixArms(a,b,q):p.returning?mixArms(a,b,q,way.whole):hand<prepare?mixArms(a,chamberOf(p),phase(hand,0,prepare),way.in):mixArms(chamberOf(p),p.first?.held??b,phase(hand,prepare,impact),way.out));
+  }
+  return state;
  }
- // Rotation-minimizing joint planes are prepared on the same deterministic
- // timeline. They follow the previous anatomical plane through side kicks
- // and overhead/cross-body paths, rather than switching poles at a threshold.
+ // Rotation-minimizing knee planes are prepared on the same deterministic timeline. They follow the previous anatomical
+ // plane through side kicks and turns, rather than switching poles at a threshold.
  const frameRate=90;
- function buildPlanes(scales=[]){const table=[],aims=[];let previous=null;
-  for(let n=0;n<=Math.ceil(DURATION*frameRate);n++){const t=Math.min(DURATION,n/frameRate),scale=scales[indexAtTime(t)]||1,p=solve(stateAtTime(t,scale,true),t,previous,true);table.push(p._planes);aims.push(p._aims);previous=p._planes;}
-  swivelToAims(table,aims,scales);
+ function buildPlanes(scales=[]){const table=[];let previous=null,held=-1;
+  for(let n=0;n<=Math.ceil(DURATION*frameRate);n++){
+   const t=Math.min(DURATION,n/frameRate),i=indexAtTime(t);
+   if(i!==held){previous=solve(stateAtTime(t,scales[i]||1,false),t,previous,true);if(i===0||t>=plans[i].at)held=i;}   // nothing moves while a pose is held
+   table.push({...previous});
+  }
   swivelKnees(table,scales);
   return table;
  }
@@ -740,16 +815,17 @@ export function createFormMotion(form){
     of every movement a planted leg's knee bends over its own toes (the way its foot points). Without this the carried
     plane drifted round the leg over a lesson's many turns, and stances were held with knees pointing across their feet.
     Like the elbows' swivel it eases (minimum jerk) over the whole movement and stays put through every hold, the short
-    way. A leg in the air at the held moment (a kick, a crane or bending-ready stance) eases back to the carried plane
-    itself, which is how those kicks were drawn and approved (the front kick's own aim, kneeUp, is applied on top). */
+    way. A leg in the air at the held moment (a kick, a crane or bending-ready stance) points its knee where its hip turns it
+    (kneeAhead). */
  function swivelKnees(table,scales=[]){
   const N=table.length,frameAt=t=>Math.min(N-1,Math.max(0,Math.round(t*frameRate)));
   const unwrap=(v,from)=>{while(v-from>Math.PI)v-=2*Math.PI;while(from-v>Math.PI)v+=2*Math.PI;return v;};
-  const heldStates=plans.map((p,i)=>stateAtTime(i===0?0:p.at,scales[i]||1,true));
+  const heldStates=plans.map((p,i)=>stateAtTime(i===0?0:p.at,scales[i]||1,false));
   for(const side of sides){
    const key=side+'-leg',target=i=>{
-    const s=heldStates[i],f=s.feet[side];if(f.pos[1]>GROUNDED+.02)return 0;   // in the air (a kick, a raised foot): the carried plane
-    const {direction,bend}=table[frameAt(i===0?0:plans[i].at)][key],toes=rotY([0,0,1],(f.yaw??s.yaw)-s.yaw);
+    const s=heldStates[i],f=s.feet[side];const {direction,bend}=table[frameAt(i===0?0:plans[i].at)][key];
+    if(f.pos[1]>RAISED)return signedAngle(bend,kneeAhead(direction),direction);   // in the air (a kick, a raised foot): the front of its hip
+    const toes=rotY([0,0,1],(f.yaw??s.yaw)-s.yaw+(plans[i].after.feet[side].knee||0));   // (a cat stance's front knee a little inside them)
     const d=sub(toes,scale(direction,dot(toes,direction))),l=Math.hypot(...d);return l<.3?null:signedAngle(bend,scale(d,1/l),direction);
    };
    let phi=target(0)??0;const held=[phi];
@@ -762,41 +838,8 @@ export function createFormMotion(form){
    }
   }
  }
- /* Each arm's elbow swivels about the shoulder-to-wrist line, relative to the transported bend, to the place its technique
-    sets (its elbow aim) by the held moment of every movement: the swivel eases (minimum jerk) over the whole movement and
-    stays put through every hold, so a held pose never drifts and the turn is spread over the time the arm moves. It is
-    unwrapped from the previous movement's, so the elbow always swivels the short way. An aim nearly along the arm sets
-    no swivel (the elbow keeps its place). A fist drawn back to the hip on its way to the technique (a punch's chamber)
-    is a key too: there the elbow is behind the body, so the fist lies along the hip instead of pointing into it. */
- function swivelToAims(table,aims,scales=[]){
-  const N=table.length,frameAt=t=>Math.min(N-1,Math.max(0,Math.round(t*frameRate)));
-  const chambers=plans.map((p,i)=>{
-   if(i===0||p.kick?.keepHands||p.returning)return null;
-   const deliberate=isDeliberate(p),impact=deliberate?1:IMPACT,prepare=deliberate?.4:driveStart(p.duration,scales[i]||1,!!p.kick,impact),t=p.start+prepare*p.duration;
-   return t>p.start&&t<p.at?{t,hands:chamberOf(p).hands}:null;
-  });
-  const unwrap=(v,from)=>{while(v-from>Math.PI)v-=2*Math.PI;while(from-v>Math.PI)v+=2*Math.PI;return v;};
-  for(const side of sides){
-   const key=side+'-arm',angle=(n,aim)=>{const {direction,bend}=table[n][key];let d=sub(aim,scale(direction,dot(aim,direction)));const l=Math.hypot(...d);return l<.3?null:signedAngle(bend,scale(d,1/l),direction);};
-   const target=n=>aims[n][side]?angle(n,aims[n][side].d):null;
-   let phi=target(0)??0;const held=[phi],via=[null];
-   for(let i=1;i<plans.length;i++){
-    const c=chambers[i],h=c?.hands[side];let m=h&&h[1]<.16&&h[2]<.15?angle(frameAt(c.t),defaultAim(h,sign(side))):null;
-    if(m!==null)m=unwrap(m,phi);
-    let v=target(frameAt(plans[i].at));if(v===null)v=m??phi;v=unwrap(v,m??phi);
-    via.push(m===null?null:{t:c.t,phi:m});held.push(v);phi=v;
-   }
-   for(let n=0;n<N;n++){
-    const t=Math.min(DURATION,n/frameRate),i=indexAtTime(t),p=plans[i],k=via[i];
-    const f=i===0||t>=p.at?held[i]:!k?held[i-1]+(held[i]-held[i-1])*minimumJerk(clamp((t-p.start)/(p.at-p.start),0,1))
-     :t<k.t?held[i-1]+(k.phi-held[i-1])*minimumJerk(clamp((t-p.start)/(k.t-p.start),0,1)):k.phi+(held[i]-k.phi)*minimumJerk(clamp((t-k.t)/(p.at-k.t),0,1));
-    const {direction,bend}=table[n][key],c=Math.cos(f),sn=Math.sin(f);
-    table[n][key]={direction,bend:norm(add(add(scale(bend,c),scale(cross(direction,bend),sn)),scale(direction,dot(direction,bend)*(1-c))))};
-   }
-  }
- }
- const frames=buildPlanes();
- function planeAt(t,table=frames){
+ let frames=null;   // built on first use: a narrated lesson has its own (narrationSampler)
+ function planeAt(t,table=frames??=buildPlanes()){
   const x=clamp(t,0,DURATION)*frameRate,i=Math.floor(x),u=x-i,result={};
   for(const key of Object.keys(table[0])){
    const a=table[Math.max(0,i-1)][key].bend,b=table[Math.min(i,table.length-1)][key].bend,c=table[Math.min(i+1,table.length-1)][key].bend,d=table[Math.min(i+2,table.length-1)][key].bend;
@@ -805,7 +848,7 @@ export function createFormMotion(form){
   return result;
  }
  function poseAtTime(t,{durationScale=1}={}){return solve(stateAtTime(t,durationScale),t,planeAt(t));}
- function narrationSampler(scales){const calibrated=buildPlanes(scales);return(t,{durationScale=1}={})=>solve(stateAtTime(t,durationScale),t,planeAt(t,calibrated));}
+ function narrationSampler(scales){const calibrated=buildPlanes(scales);return(t,{durationScale=1,legs=t}={})=>solve(stateAtTime(t,durationScale,true,legs),t,planeAt(legs,calibrated));}
  const LESSON={id:form.id,officialMovements:form.movementCount??form.sequence.length,poseCount:POSES.length,mappingStatus:'draft',review:{status:'pending',reviewer:null,reviewedOn:null,openQuestions:[`Reference: ${form.referenceLabel||'the sources linked below'}.`,...(form.unresolved||[]),...(form.corrections||[]).map(c=>`Reference interpretation at count ${c.n}: ${c.chosen}`),...form.sequence.filter(e=>e.footworkVariant).map(e=>`Count ${e.n}: ${e.footworkVariant}`),'The modeled stance depths, hand shapes, paths, timing and closing transition need instructor review.','Belt mappings and teaching conventions vary by school.']}};
  return {POSES,LESSON,CHAPTERS,DURATION,indexAtTime,poseAtTime,referencePlans:plans,narrationSampler,poseAtIndex:i=>poseAtTime(CHAPTERS[clamp(Math.trunc(i),0,CHAPTERS.length-1)].at)};
 }

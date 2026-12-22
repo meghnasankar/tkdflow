@@ -15,9 +15,9 @@ export function createLessonView(canvas,{onReady=()=>{},onError=()=>{},requestFr
  let renderer=null,currentTime=0;
  try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.VSMShadowMap;}catch{onError();return{draw(){},resize(){},setView(){},camera:null,get ready(){return false;},destroy(){}};}
  const actor=createAvatar({onReady(){onReady();requestFrame();},onError});
- const contacts=createContactShadows();scene.add(createStage({size:motion.referencePlans?8:3.2}),contacts.root,actor.root);createLights(scene);
+ const contacts=createContactShadows();scene.add(createStage({size:motion.referencePlans?10:3.2}),contacts.root,actor.root);const lights=createLights(scene);
  function draw(time=currentTime){
-  currentTime=time;const p=sample(time);actor.applyPose(p);contacts.update(p);
+  currentTime=time;const p=sample(time);actor.applyPose(p);contacts.update(p);lights.follow(p.pelvis);
   // The camera follows the performer's position, never their turns. Footwork also widens for kicks; easing keeps every change smooth.
   if(rig.update(performance.now(),time))requestFrame();
   const {eye,target,distance}=rig.place(p.pelvis),s=rig.state;camera.position.set(...eye);camera.lookAt(...target);

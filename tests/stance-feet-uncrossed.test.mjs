@@ -18,7 +18,7 @@ test('no held stance has its feet crossed (the left foot on the body’s right)'
     m.referencePlans.forEach((plan, i) => {
       const a = plan.after;
       if (!a?.feet || ['cross', 'closed', 'crane'].includes(a.stance)) return;
-      const side = rotY(sub(a.feet.left.pos, a.feet.right.pos), -a.yaw)[0];
+      const side = rotY(sub(a.feet.left.pos, a.feet.right.pos), -(a.facing ?? a.yaw))[0];   // across the way the stance faces (the hips may be half turned from it)
       assert.ok(side > -.02, `${f.id} pose ${i + 1} (${a.stance} stance): the left foot is ${(-side * 100).toFixed(0)} cm to the right of the right foot`);
       stances++;
     });

@@ -49,10 +49,11 @@
         }
       ],
       "travel": "in-place",
-      "holdSeconds": 5,
       "notes": "",
       "footAction": "stay",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "slow",
+      "duration": 5
     },
     {
       "n": 2,
@@ -100,7 +101,20 @@
       "travel": "extend-front-foot",
       "notes": "",
       "footAction": "slide-left",
-      "simultaneous": false
+      "simultaneous": false,
+      "footwork": [
+        {
+          "phase": 0,
+          "stance": "back",
+          "lead": "left",
+          "movingFoot": null
+        },
+        {
+          "phase": 1,
+          "stance": "front",
+          "lead": "left"
+        }
+      ]
     },
     {
       "n": 4,
@@ -225,7 +239,20 @@
       "travel": "extend-front-foot",
       "notes": "",
       "footAction": "slide-right",
-      "simultaneous": false
+      "simultaneous": false,
+      "footwork": [
+        {
+          "phase": 0,
+          "stance": "back",
+          "lead": "right",
+          "movingFoot": null
+        },
+        {
+          "phase": 1,
+          "stance": "front",
+          "lead": "right"
+        }
+      ]
     },
     {
       "n": 9,
@@ -348,7 +375,20 @@
       "travel": "extend-front-foot",
       "notes": "",
       "footAction": "slide-right",
-      "simultaneous": false
+      "simultaneous": false,
+      "footwork": [
+        {
+          "phase": 0,
+          "stance": "back",
+          "lead": "right",
+          "movingFoot": null
+        },
+        {
+          "phase": 1,
+          "stance": "front",
+          "lead": "right"
+        }
+      ]
     },
     {
       "n": 14,
@@ -376,10 +416,11 @@
           "side": "both"
         }
       ],
-      "holdSeconds": 5,
       "notes": "",
       "footAction": "step-right",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "slow",
+      "duration": 5
     },
     {
       "n": 16,
@@ -410,10 +451,11 @@
         }
       ],
       "travel": "in-place",
-      "holdSeconds": 5,
       "notes": "",
       "footAction": "stay",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "slow",
+      "duration": 5
     },
     {
       "n": 18,
@@ -427,10 +469,11 @@
         }
       ],
       "travel": "straighten-knees",
-      "holdSeconds": 5,
       "notes": "",
       "footAction": "stay",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "slow",
+      "duration": 5
     },
     {
       "n": 19,
@@ -460,10 +503,11 @@
         }
       ],
       "travel": "in-place",
-      "holdSeconds": 5,
       "notes": "",
       "footAction": "stay",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "slow",
+      "duration": 5
     },
     {
       "n": 21,
@@ -475,12 +519,14 @@
           "type": "small-hinge",
           "side": "both",
           "phase": 0,
-          "hipSide": "left"
+          "hipSide": "left",
+          "detail": "starting"
         },
         {
           "type": "front-kick",
           "side": "right",
-          "phase": 1
+          "phase": 1,
+          "hands": "hinge"
         },
         {
           "type": "fork-punch",
@@ -491,7 +537,20 @@
       ],
       "notes": "",
       "footAction": "step-right",
-      "simultaneous": false
+      "simultaneous": false,
+      "footwork": [
+        {
+          "phase": 0,
+          "stance": "front",
+          "lead": "left",
+          "movingFoot": null
+        },
+        {
+          "phase": 2,
+          "stance": "front",
+          "lead": "right"
+        }
+      ]
     },
     {
       "n": 22,
@@ -503,12 +562,14 @@
           "type": "small-hinge",
           "side": "both",
           "phase": 0,
-          "hipSide": "right"
+          "hipSide": "right",
+          "detail": "starting"
         },
         {
           "type": "front-kick",
           "side": "left",
-          "phase": 1
+          "phase": 1,
+          "hands": "hinge"
         },
         {
           "type": "fork-punch",
@@ -519,7 +580,20 @@
       ],
       "notes": "",
       "footAction": "step-left",
-      "simultaneous": false
+      "simultaneous": false,
+      "footwork": [
+        {
+          "phase": 0,
+          "stance": "front",
+          "lead": "right",
+          "movingFoot": null
+        },
+        {
+          "phase": 2,
+          "stance": "front",
+          "lead": "left"
+        }
+      ]
     },
     {
       "n": 23,
@@ -531,12 +605,14 @@
           "type": "small-hinge",
           "side": "both",
           "phase": 0,
-          "hipSide": "left"
+          "hipSide": "left",
+          "detail": "starting"
         },
         {
           "type": "front-kick",
           "side": "right",
-          "phase": 1
+          "phase": 1,
+          "hands": "hinge"
         },
         {
           "type": "assisted-backfist",
@@ -548,7 +624,22 @@
       "kihap": true,
       "notes": "",
       "footAction": "step-right",
-      "simultaneous": false
+      "simultaneous": false,
+      "footwork": [
+        {
+          "phase": 0,
+          "stance": "front",
+          "lead": "left",
+          "movingFoot": null
+        },
+        {
+          "phase": 2,
+          "stance": "cross",
+          "lead": "right",
+          "shape": "cross-stamp"
+        }
+      ],
+      "body": 45
     },
     {
       "n": 24,
@@ -562,10 +653,11 @@
         }
       ],
       "turn": 180,
-      "holdSeconds": 5,
       "notes": "",
       "footAction": "step-left",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "slow",
+      "duration": 5
     },
     {
       "n": 25,

@@ -173,19 +173,20 @@ export function createProceduralAvatar({onReady,onError}={}){
  const WRIST_OFFSET=68;
  function applyPose(pose){if(!rig)return;
   rig.face.userData.setKihap(pose.kihap||0);
-  const {pelvis,chest,arms,legs,neck}=rig;pelvis.position.set(...pose.pelvis);rootQ.setFromAxisAngle(axisY,pose.yaw*RAD);pelvis.quaternion.copy(rootQ);
-  chestQ.setFromEuler(new THREE.Euler(pose.lean*RAD,pose.chestYaw*RAD,0,'YXZ'));chest.quaternion.copy(rootQ).invert().multiply(chestQ);neck.quaternion.setFromAxisAngle(axisY,pose.headYaw*RAD);
+  const {pelvis,chest,arms,legs,neck}=rig;pelvis.position.set(...pose.pelvis);rootQ.setFromEuler(new THREE.Euler(0,pose.yaw*RAD,(pose.tilt||0)*RAD,'YXZ'));pelvis.quaternion.copy(rootQ);
+  chestQ.setFromEuler(new THREE.Euler(pose.lean*RAD,pose.chestYaw*RAD,(pose.chestTilt||0)*RAD,'YXZ'));chest.quaternion.copy(rootQ).invert().multiply(chestQ);neck.quaternion.setFromAxisAngle(axisY,pose.headYaw*RAD);
   for(const side of ['left','right']){
    const a=arms[side],p=pose.arms[side],upper=direction(p.shoulder,p.elbow),lower=direction(p.elbow,p.wrist),normal=new THREE.Vector3().crossVectors(upper,lower).normalize();
    // The elbow plane supplies a common roll frame for sleeve, forearm and fist.
    // Shortest-arc rotations alone left the hands twisting independently.
    armFrame(upper,normal,a.sign,upperQ);armFrame(lower,normal,a.sign,lowerQ);
    a.upper.quaternion.copy(chestQ).invert().multiply(upperQ);a.lower.quaternion.copy(upperQ).invert().multiply(lowerQ);a.wrist.quaternion.setFromAxisAngle(new THREE.Vector3(a.sign,0,0),((p.roll||0)-a.sign*WRIST_OFFSET)*RAD);
+   if(p.bend)a.wrist.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),a.sign*p.bend*RAD));   // the wrist bent back, palm heel first
    for(let i=0;i<a.fingers.length;i++){const finger=a.fingers[i],open=THREE.MathUtils.clamp(p.open||0,0,1);finger.scale.x=1+open*(1.9-Math.abs(i-1.5)*.2);finger.position.x=a.sign*(.078+.016*open);}
    const l=legs[side],leg=pose.legs[side],lateral=leg.lateral?new THREE.Vector3(...leg.lateral):new THREE.Vector3(1,0,0).applyAxisAngle(axisY,leg.yaw*RAD);
    legFrame(direction(leg.hip,leg.knee),lateral,upperQ);legFrame(direction(leg.knee,leg.ankle),lateral,lowerQ);
    l.upper.quaternion.copy(rootQ).invert().multiply(upperQ);l.lower.quaternion.copy(upperQ).invert().multiply(lowerQ);
-   const footQ=new THREE.Quaternion().setFromEuler(new THREE.Euler(leg.pitch*RAD,leg.yaw*RAD,0,'YXZ'));l.ankle.quaternion.copy(lowerQ).invert().multiply(footQ);
+   const footQ=new THREE.Quaternion().setFromEuler(new THREE.Euler(leg.pitch*RAD,leg.yaw*RAD,(leg.roll||0)*RAD,'YXZ'));l.ankle.quaternion.copy(lowerQ).invert().multiply(footQ);
   }
   root.updateMatrixWorld(true);rig.skeleton.update();
  }

@@ -38,7 +38,8 @@
       "actions": [
         {
           "type": "outside-block",
-          "side": "left"
+          "side": "left",
+          "edge": "inner"
         }
       ],
       "notes": "",
@@ -75,7 +76,8 @@
       "actions": [
         {
           "type": "outside-block",
-          "side": "right"
+          "side": "right",
+          "edge": "inner"
         }
       ],
       "turn": -180,
@@ -170,10 +172,11 @@
         }
       ],
       "travel": "in-place",
-      "holdSeconds": 5,
       "notes": "",
       "footAction": "stay",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "slow",
+      "duration": 5
     },
     {
       "n": 9,
@@ -208,10 +211,11 @@
         }
       ],
       "travel": "extend-front-foot",
-      "holdSeconds": 5,
       "notes": "",
       "footAction": "slide-left",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "slow",
+      "duration": 5
     },
     {
       "n": 11,
@@ -220,10 +224,11 @@
       "lead": "right",
       "actions": [
         {
-          "type": "small-hinge",
+          "type": "diamond-ready",
           "side": "both",
           "phase": 0,
-          "hipSide": "right"
+          "highSide": "left",
+          "punchSide": "right"
         },
         {
           "type": "diamond-front-punch",
@@ -233,9 +238,25 @@
           "punchSide": "right"
         }
       ],
-      "notes": "",
+      "notes": [
+        "The left fist comes in front of the solar plexus, palm up, and the right fist to the hip. The feet stay.",
+        "The right foot steps forward into a front stance. The left forearm rises above the forehead as the right fist punches to the middle."
+      ],
       "footAction": "step-right",
-      "simultaneous": false
+      "simultaneous": false,
+      "footwork": [
+        {
+          "phase": 0,
+          "stance": "front",
+          "lead": "left",
+          "movingFoot": null
+        },
+        {
+          "phase": 1,
+          "stance": "front",
+          "lead": "right"
+        }
+      ]
     },
     {
       "n": 12,
@@ -300,7 +321,11 @@
         }
       ],
       "travel": "kick-then-retreat",
-      "notes": "",
+      "notes": [
+        "Standing on the left leg. Right front kick.",
+        "The right foot goes back behind, into a front stance with the left foot in front. Right middle punch.",
+        "Left middle punch in the same stance."
+      ],
       "footAction": "step-right-back",
       "simultaneous": false
     },
@@ -318,7 +343,7 @@
       "gazeHeading": 90,
       "turn": 90,
       "step": "left",
-      "notes": "Turn left into a sideways horse stance.",
+      "notes": "Turn left into a horse stance, side-on, and bring both forearms up above the head: the bull block.",
       "sourceNote": "Diagram-grounded interpretation: turn left into sideways horse, rather than contradictory prose chestGa.",
       "footAction": "step-left",
       "simultaneous": false
@@ -357,7 +382,8 @@
       "travel": "in-place",
       "notes": "",
       "footAction": "stay",
-      "simultaneous": false
+      "simultaneous": false,
+      "chestHeading": 45
     },
     {
       "n": 18,
@@ -377,7 +403,8 @@
       "travel": "in-place",
       "notes": "",
       "footAction": "stay",
-      "simultaneous": false
+      "simultaneous": false,
+      "hipHeading": 40
     },
     {
       "n": 19,
@@ -471,7 +498,8 @@
           "type": "side-kick",
           "side": "left",
           "phase": 0,
-          "heading": 180
+          "heading": 180,
+          "hands": "hinge"
         },
         {
           "type": "middle-punch",

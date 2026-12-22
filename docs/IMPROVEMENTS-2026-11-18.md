@@ -3629,8 +3629,8 @@ In poomsae you look before you turn. The lessons turned the head with the body, 
 - **Looked at:** every Joong-Gun pose from the front, the side and above, before and after; Taegeuk Yuk Jang 27 and Yul-Gok 26 before and after; the 11 thumbnails and the social card.
 
 ### Not yet
-- **Koryo poses 36 and 37:** the upper body turns 90° on the hips toward the side block, which looks twisted.
-- **The bending-ready stance's turn** has no test of its own.
+- **Koryo poses 36 and 37:** the upper body turns 90° on the hips toward the side block, which looks twisted. *(Settled on 22 December: square over the hips in the first, 60° at most in the second.)*
+- **The bending-ready stance's turn** has no test of its own. *(Settled on 22 December: `tests/sourced-details.test.mjs`.)*
 
 ## 9 December — a turned hand shares the turn with its forearm
 
@@ -3690,6 +3690,7 @@ On this rig a roll of +sign(side) · r turns the palm down, so every turned hand
 - **Looked at:** all 18 turned-hand poses before and after, close up and whole body, and the elbows and wrists at shares of 0, .4, .5 and .6.
 
 ### Not yet
+*(All settled on 22 December, below, but the baked fist.)*
 - **PR #103's supporting fists:** they are turned 110°, which leaves the palm 33–50° short of straight up. Once both changes are on main they can turn fully palm up (about 150°). Whichever of the two merges second must also give `tests/turned-hands.test.mjs` an expected facing for those fists (and its count of turned hands), or its coverage check fails; it must re-record the Taegeuk Pal Jang, Sipjin and Joong-Gun records too.
 - **The free hand:** in Taegeuk Pal Jang 11 and 13 and Koryo 32 and 40 it goes to the hip, where the sources pull it to the opposite shoulder. In Sipjin 4, 13 and 22 it waits at the hip, where the DTaF book slides it over the turned hand.
 - **Spear-hands:** the motion ignores the lesson data's `orientation` marks, and every spear-hand is drawn about 50° from vertical.
@@ -3768,6 +3769,7 @@ On this rig a roll of +sign(side) · r turns the palm down, so every turned hand
 - **Looked at:** all 16 assisted poses, before and after: close up from two sides, and the whole body from the front and side.
 
 ### Not yet
+*(All settled on 22 December, below.)*
 - **Sipjin's palm-supported block:** the DTaF book puts the palm against the outer side of the blocking wrist; EMA's curriculum puts it at the elbow. It still lies across the inside of the elbow, a third of it in the sleeve.
 - **Taegeuk Chil Jang poses 8 to 13:** the lesson data marks these as assisted, but they are drawn without a supporting hand.
   - Its palm blocks and backfists (poses 10 to 13) are supported by a fist under the elbow in its sources.
@@ -3776,3 +3778,108 @@ On this rig a roll of +sign(side) · r turns the palm down, so every turned hand
   - Sharing the turn with the forearm would let these fists turn fully palm up.
   - The uppercuts and low upturned spear-hands also turn the palm the wrong way: down instead of up.
 - **Wind-up:** the supporting fist's brief pass through the other sleeve could go under the blocking forearm instead.
+
+
+## 22 December 2026 — all 23 forms and referee training: movement rebuilt from its sources
+
+### Why
+- An audit on 15 December watched every move of the 23 lessons and the referee exchanges from several angles and measured the drawn body, not only its joints. It confirmed 346 faults; two independent reviews on 22 December found the rest of what is listed here. The common ones:
+  - hands and sleeves passing through the chest, the head, the other arm or a raised thigh, and shoulders torn or hunched;
+  - stances of the wrong length and width, with knees falling inward and feet crossed after turns;
+  - a stepping foot that slid, floated, or swung round behind the standing leg in half turns, and a second kick that started before the first foot was down;
+  - side kicks drawn with the toes up, like a push kick, and front kicks from a chamber across the body;
+  - hands that halted and snapped, and strikes that landed after their sentence or out of step with their sound;
+  - words that named another side, turn or technique than the one drawn.
+- Many had one cause: each lesson bent a few shared poses by hand. The stances, hand places and footwork now come from tables written after the sources below, and one engine moves between them.
+- This entry includes the two open pull requests on the same files, #103 (supporting fists) and #104 (turned hands), and the back-stance fix. Where their "Not yet" lists above are settled here, it says so.
+
+### Stances (`js/animation/stances.js`)
+Sources speak in steps, foot lengths, fists and shoulder widths. The meters and degrees are this avatar's (foot 26 cm, shoulders 50 cm).
+- **WT and Kukkiwon forms:** [Kukkiwon's stance text](https://web.archive.org/web/20101125103015/http://www.kukkiwon.or.kr:80/viewfront/eng/data/technique_basic2.jsp), the [WT scoring guidelines](https://d17nlwiklbtu7t.cloudfront.net/983/document/Poomsae_scoring_guidelines.pdf), the [German federation's poomsae cards](https://www.dtu.de/fileadmin/user_upload/Poomsae_Cards_2025.pdf) and the [Korean association's 2026 judging book](https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf).
+  - Walking stance: three foot lengths, both legs straight, the inner edges of both feet on one line, the rear foot turned out. It is drawn at 22° where the guidelines give up to 30°, so that Taegeuk Il Jang ends exactly where it began. Front stance: about four and a half foot lengths, the front knee over the toes, the rear leg straight. Back stance: three foot lengths, the feet at a right angle, about two thirds of the weight on the rear leg. Horse stance: two foot lengths between the feet.
+  - Cat stance: the front foot on its ball with the heel as high as it goes, the knees close. Cross stances: the shin against the other calf, the second foot on its ball.
+  - The lower stances share one hip height, so the body no longer bobs from stance to stance.
+  - Feet that close stand side by side and touch.
+  - Taegeuk Oh Jang's hammer fists stand in a left and a right stance (one foot to the strike, the other and the body to the front), and Pal Jang's single mountain blocks in an angled front stance. The body and the eyes face different ways there, as the sources say.
+- **ITF patterns:** ITF Germany's pattern booklets ([Chon-Ji](https://itf-d.de/files/itf-d/downloads/taekwondo/english/Tul/01%20Chon-Ji%20Tul%20booklet.pdf), [Do-San](https://itf-d.de/files/itf-d/downloads/taekwondo/english/Tul/03%20Do-San%20Tul%20booklet.pdf)), a [New Zealand technique handbook](https://tigertkd.co.nz/wp-content/uploads/2020/06/Technqiues-Handbook-2017.pdf) and an [essay on the stances](https://members.itkd.co.nz/reference/essays/13-stances.pdf), all after the Encyclopedia: walking stance one and a half shoulder widths long and one wide; L-stance, fixed and rear-foot stance half facing, with their feet turned in 15 to 25°; the rear-foot stance's front heel only a little off the floor.
+- **ATA forms:** the ATA's own sheets ([Songahm 1](https://media.atamartialarts.com/media/11789/9th-grade-white-belt-form-songahm-1final.pdf), [2](https://media.atamartialarts.com/media/11050/8th-grade-orange-belt-form-songahm-2final.pdf), [3](https://media.atamartialarts.com/media/11049/7th-grade-yellow-belt-form-songahm-3final.pdf)) give no measurements, so the lengths are measured from the ATA's form videos.
+
+### Hands (`js/animation/techniques.js`, `arm-motion.js`, `torso.js`)
+- **Every technique has a sourced place**, by tradition: where the wrist is held, which way the palm faces, where the elbow is, the hand's shape, and where it draws back to first. The main sources are the federation books above, the [Danish poomsae book](https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_poomse_bog.pdf) and [Taegeuk notes](https://www.taekwondo.dk/om-taekwondo/pensum/), [Sun Bae's handbook](https://www.sunbae.net/static/uploads/files/handbook-student-2025-02-wfkrbpnpljwb-wfecxcgavcrr.pdf), [NBTKDA](https://www.nbtkda.com/poomsae) and, for the ITF, [Southbury's pattern notes](https://southburytkd.com/Media/Patterns/Joong-Gun.pdf) and [M. Breen's thesis](https://members.itkd.co.nz/reference/essays/2018/Masters/M%20Breen%20Thesis.pdf).
+- **Common techniques** end where the guidelines have them: the low block about two fists above the front thigh, the high block one fist from the forehead, punches with the arm nearly straight, the middle ones at the solar plexus. Their hands start where the guidelines say, too: a low block at the opposite shoulder, a punch from the hip while the other hand reaches out at its height.
+- **Supporting hands:** the supporting fists are now fully palm up (#103 left them half turned), and Taegeuk Chil Jang's assisted palm blocks, back fists and knife-hand low blocks have theirs. Sipjin's opening block has the palm against the outer side of the blocking wrist ([Danish book](https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_poomse_bog.pdf), p. 85).
+- **Free hands:** in Koryo's upturned spear-hands and Pal Jang's pulling uppercuts the other hand is pulled to the opposite shoulder; in Sipjin's wrist turns it slides over the turned hand (all three were "Not yet" above). Spear-hands stand upright, or lie palm down in Sipjin, with the other hand under the elbow.
+- **Low side arms** (diamond and mountain blocks, the low side block) rest with the palm to the thigh and the thumb edge forward. **Palm-heel** blocks and strikes bend the wrist back.
+- **On the way:** each hand's path goes round the chest, the head, the other arm and the legs as drawn, and slows into its place. No arm goes through the other at any moment. A movement whose hands have far to go takes a little longer rather than being flung.
+- **The trunk** winds up before a hand technique and comes round with it.
+- **`tests/helpers/hand-facing.mjs`** writes down, apart from the engine, which way each of the 1,496 held hands should face; all are within 32°.
+
+### Feet, kicks and turns (`js/animation/form-motion.js`)
+- **Steps:** a foot lifts, travels and lands without sliding, on its own side of the standing one. In 22 half and quarter turns the hips used to turn evenly from the start, which swept the stepping leg up to 55 cm across the body and round behind the other. They now wait until the foot has been drawn in, and come round with it. The standing foot turns on its ball, and a lifted foot hangs from the ankle (it was held flat, folded up to 31° from the shin).
+- **After a kick** the foot is set down before the next movement starts, and nobody waits on one leg. The other foot takes a second step only where a source has one. Jumps leave from one foot and land one foot after the other.
+- **Balance:** in every pose on one leg the body's weight is over the standing foot; the hips stood 4 cm toward the raised leg. Kicks go out and come back past the standing thigh, not through it.
+- **Side kick:** the hips turned over, the standing foot turned with them, the blade of the foot level. **Front kick:** the ball of the foot leads and the toes are pulled back ([Taekwondo Preschool](https://taekwondopreschool.com/frontkick_ball.html)). **Knee strike:** the foot hangs. No source describes that foot, so this is a choice.
+- **Footwork the sources spell out:** in Do-San 3 and 11 and Joong-Gun 13 one foot is moved across first and the turn finishes on the balls of both ([Do-San](https://dotaekwondo.net/itf/patterns/5/do-san.html), [Joong-Gun](https://dotaekwondo.net/itf/patterns/8/joong-gun.html)); Taegeuk Pal Jang 5 to 9, Taegeuk Yuk Jang 14, Taegeuk Chil Jang 24 and 25, Keumgang 22, Yul-Gok 15, Koryo 26 (feet together first, then one large circle down to the target), Taebaek 21, Pyongwon 6 and 14, and Sipjin 3, 8, 13 and 21 to 23 have their directions, moving feet or stages corrected in the lesson data.
+- **Where forms end:** 13 of the 23 now finish within 25 cm of the start, six of them exactly on it; each step takes up at most 3.5 cm of the difference. Sipjin ends 2.0 m and Jitae 1.3 m away, the other eight 45 to 80 cm: their written steps do not close.
+
+### The drawn character (`js/animation/avatar-core.js`)
+- **Toes:** each foot now bends at the ball, so on tiptoe the toes stay flat on the floor instead of the whole foot tipping. The asset file is unchanged: the joint is added when it loads.
+- **Shoulders and chest:** the jacket's cloth is attached to the chest and arms in better proportion, so raised arms no longer tear it open or show its inside.
+- **Belt:** the ends swing with the hips, lie on the drawn trouser leg, and slip off a leg that is lifted, to hang beside it.
+- **Neck, knees and ankles** stay within a person's range: the head turns at most 65° on the chest, a foot at most 60° about its shin.
+- **The backup figure**, shown when the detailed one can't load, now turns its feet and leans its hips and chest as the detailed one does.
+- **Light and shadow:** the shadow follows the performer, so it is no longer cut off at the edge of a long form.
+
+### Timing and voice
+- **Order:** the performer stands still while the sentence is spoken, then moves at no less than 1/1.4 of natural pace; the strike lands with the end of the sentence. A kicking foot comes down at once, and the hands follow half a second later. Taegeuk Il Jang's movements take 4.1 seconds, two-technique ones 5.7.
+- **Slow speeds:** Chrome's player can stand still for seconds at a slow speed while it reports that it is playing, and the figure waited with it: 24 of 72 starts at 0.25× on the published version, for 2.3 seconds at worst, with the effects up to 0.6 seconds off. Whenever a slow sound is started, moved or stands still, it now goes 0.04 seconds at its own speed first. In 216 starts nothing stood still for more than 0.12 seconds (`js/lib/lesson-audio.js`).
+- **Voice off:** the page passes over the time a sentence would have taken, so nobody stands waiting for words that are not heard.
+- **Slow, fast, continuous and connecting** movements are paced as their sources say (about five seconds for the WT forms' slow movements), and the pose's note says so.
+- **125 re-worded lines (172 places)**, among them the opening of Songahm 1 to 3 ("Stand ready, with your hands held to the sides.", after the [ATA's sheet](https://media.atamartialarts.com/media/11789/9th-grade-white-belt-form-songahm-1final.pdf)) and ten in Jitae. Every turn that is drawn is now said, and the voice, the label over the view and the drawing name the same one. The lines were joined offline from the narration already on the site; no new speech was generated (`docs/narration/PROVENANCE.md`, `scripts/rejoin-narration.py`). Each cut was placed by the sound level, so that no word loses its first or last sound.
+- **Sound effects** sit where the drawn hand or foot arrives. A headset key or a phone call that stops the sound stops the lesson with it. Their tracks have a constant bit rate, so a seek lands on the right moment.
+
+### Lesson pages
+- **Notes:** 53 pose notes that spoke of the drawing's construction are rewritten for learners, and every kick's note names the standing leg. A note names the stance that is drawn. Slow movements say so, and for about how long, also in the line over the view.
+- **Direction arrows** point diagonally where the performer faces a diagonal.
+- **Study view:** the picture uses the whole height of a desktop window; a phone held sideways shows the performer beside the controls.
+- **Time slider:** Space, K and R work from it, the arrows move a second and Page Up and Page Down five.
+- **Speeds** go up to 2×. **Footwork** and **Armwork** follow the feet and the hands more closely, in all 23 lessons.
+- **Pictures:** all 23 library cards and the link preview are rendered from the new poses; four have a new camera angle, so that the kick is seen from the side.
+
+### Referee training (`js/referee/`)
+- **Kicks:** the standing foot turns on its ball, the knee is chambered before the foot goes out, and a spinning kick leads with the head and goes straight on to its target, without the hips swinging past it and back. A back kick's heel drives straight in. A kick that misses goes past its target instead of stopping short of it.
+- **Contact:** the foot or fist lands on the drawn protector at the scored moment without sinking in. The arms clear the protector and the jacket.
+- **The fall and the push** are one continuous movement each. Nobody falls faster than gravity pulls, and the pushed fighter leans back only once she is touched. The push's fists stand thumbs up.
+- **Gear:** the head protector's crown is closed and the shadows reach the boundary line. The marker at a contact rides on the spot that was struck.
+- **Focus mode on a phone held sideways:** the arena and all four answers fit on the screen together, in all 16 exchanges.
+
+### Checks
+- **New tests**, each with a control that must fail (the old shape, a stiff toe, hips that don't wait):
+  - against the sources: `sourced-measures` (stances, heights, starting places), `sourced-footwork`, `sourced-details`, `stances`, `assisted-support`, `turned-hands`, `back-stance-rear-foot`;
+  - on the drawn figure: `drawn-details` (belt, head, jacket), `feet-and-toes`, `hands-and-legs`, `balance`;
+  - between the poses: `limbs-in-motion` (arms, legs, neck, knees, ankles, the trunk's wind-up);
+  - sound: `lesson-audio-clock` (a player that stands still at slow speeds, as Chrome's does);
+  - time: `lesson-pace` (waiting, landings, every sound against its movement), and page tests for sound, slow movements and missing voice data in `lesson-play-start`;
+  - `referee`: the push, the fall, the hips in a kick, recoil, head gear, slow motion and the contact marker.
+- **Deliberate breaks:** more than 50 of these fixes were undone one at a time in a copy; each is noticed by at least one test.
+- **Limits and cases that changed in older tests:**
+  - `lesson-camera`: Armwork must come within .8 of the whole-body distance (it was .75). A straight punch now reaches 70 to 84 cm, so nothing closer holds the hands. The check now covers all 23 lessons instead of 4, asks that the furthest hand is near the frame's edge, and has a control.
+  - `legs-and-gaze`: at the strike a front kick's knee is measured from its own leg's plane (within 1 cm) instead of the hip's line (2 cm), because the foot comes in to the middle of the target. Straight legs are now checked too. In a turn the head must have done more of its turn than the body, which can be asked of 100 turns instead of 40.
+  - `technique-accuracy`: the opening block's wrists may be .30 to .45 m above the hips (it was "over .35"), and Songahm 3's middle spear-hand .25 to .40 (it was exactly .30).
+  - `strike-into-hand`: measured on the drawn elbow, knuckles and palm instead of the wrists, by the kind of elbow strike. The WT forms' target palm may be .22 to .36 m above the hips (it was "over .40" for all), as the guidelines put it at the solar plexus.
+  - `assisted-block-support` is rewritten: it measures where the drawn hand touches the drawn sleeve, instead of a distance of 8 to 14 cm between joints.
+  - `replay-move`: lessons no longer contain a silent hold long enough to be cut, so the cut is checked on a made-up form.
+  - `foot-contact`: Won-Hyo's turn after its side kick is 270°, not 200°: that is what the pattern says.
+  - `detailed-avatar`, `foot-pitch`: a foot's skin may follow its toes as well as the foot; a side kick's sole faces the target with the toes level, where the old value (-85°) had them pointing up.
+  - `form-lessons`: a jump is checked as the kicking leg straightens, with the other foot 10 cm off the floor, instead of halfway through the time.
+  - `lesson-nav`, `lesson-play-start`, `start-here`: the slider's new keys and the two faster speeds.
+  - `narration`: a slow sound takes the lesson's speed after its first 0.04 seconds, not at once.
+- **Records:** the motion and held-pose records, the 23 cards, the link preview, the printed pages and the cue file are regenerated.
+- **Whole suite:** 1,005 tests, all passing.
+
+### Not verified, and known limits
+- **Nobody has listened to the audio.** It was checked with the Mac's on-device speech recognition, by level and by waveform.
+- **Not reviewed by an instructor.** Open questions: Taebaek 11, 13 and 15 (which way the palm grabs, and how fast), Taebaek 23 (its turn), Yul-Gok 36 (the direction of the cross stance), the palm of the ATA's inner forearm block and side back fist (its sheets don't say), and where the raised foot belongs in a knee strike.
+- **Against the guidelines:** the standing knee is bent 19 to 28° in kicks, where the WT guidelines ask for a straight supporting leg in roundhouse and side kicks. A straight arm stops about 25° short of a locked elbow, and up to 48° in a few knife-hand and arc-hand strikes.
+- **Drawing:** the trousers' waist lies over the belt at the hips; a small white gap shows at the hip under a raised knee; while moving, more than a quarter of a belt end is hidden in a trouser leg for 11 seconds in all; in 15 of some 720 moves the legs' cloth meets for a moment, by 5 cm at most; the trunk protector stands off the body, and gloves and shin guards are not drawn; seen palm up, a fist looks hollow.
+- **Movements a source joins** are still held apart for teaching; the note says that they are one.

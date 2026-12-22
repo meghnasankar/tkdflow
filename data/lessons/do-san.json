@@ -1,5 +1,6 @@
 {
   "id": "do-san",
+  "tradition": "itf",
   "sources": [
     {
       "url": "https://itf-d.de/files/itf-d/downloads/taekwondo/english/Tul/03%20Do-San%20Tul%20booklet.pdf",
@@ -66,7 +67,18 @@
       ],
       "footAction": "turn-right",
       "notes": "",
-      "simultaneous": false
+      "simultaneous": false,
+      "movingFoot": "left",
+      "footwork": [
+        {
+          "foot": "left",
+          "action": "step-across"
+        },
+        {
+          "foot": "right",
+          "action": "turn-on-balls"
+        }
+      ]
     },
     {
       "n": 4,
@@ -136,7 +148,7 @@
         }
       ],
       "footAction": "spin-left",
-      "notes": "Release right hand; turn fully left before left backfist.",
+      "notes": "Twist the right hand free, turn all the way round to the left into a walking stance, and strike with a left backfist.",
       "simultaneous": false
     },
     {
@@ -205,7 +217,18 @@
       ],
       "footAction": "turn-right",
       "notes": "",
-      "simultaneous": false
+      "simultaneous": false,
+      "movingFoot": "left",
+      "footwork": [
+        {
+          "foot": "left",
+          "action": "step-across"
+        },
+        {
+          "foot": "right",
+          "action": "turn-on-balls"
+        }
+      ]
     },
     {
       "n": 12,
@@ -275,7 +298,8 @@
       ],
       "footAction": "land-right",
       "notes": "",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "fast"
     },
     {
       "n": 16,
@@ -292,7 +316,8 @@
       ],
       "footAction": "stay",
       "notes": "",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "fast"
     },
     {
       "n": 17,
@@ -345,7 +370,8 @@
       ],
       "footAction": "land-left",
       "notes": "",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "fast"
     },
     {
       "n": 20,
@@ -362,7 +388,8 @@
       ],
       "footAction": "stay",
       "notes": "",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "fast"
     },
     {
       "n": 21,
@@ -414,7 +441,7 @@
         }
       ],
       "footAction": "turn-left",
-      "notes": "Body faces ready direction; strike sideways left.",
+      "notes": "Horse stance facing the starting direction. Left knife-hand strike out to the left side.",
       "simultaneous": false
     },
     {
@@ -433,7 +460,7 @@
         }
       ],
       "footAction": "close-then-step-right",
-      "notes": "Body keeps same facing; strike sideways right.",
+      "notes": "The body keeps facing the same way. Right knife-hand strike out to the right side.",
       "simultaneous": false
     }
   ],

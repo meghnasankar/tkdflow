@@ -4,6 +4,8 @@
    Pause keeps that stop, while any seek, pose change or frame step clears it. */
 import {CHAPTERS,DURATION,indexAtTime} from './taegeuk-1-motion.js';
 import {clamp} from './motion-math.js';
+/* The speeds offered. Above 1× because the spoken instructions draw a lesson out to about one and a half times the movements' own pace. */
+export const SPEEDS=[.25,.5,1,1.5,2];
 export class LessonTimeline{
  constructor(motion={CHAPTERS,DURATION,indexAtTime}){this.chapters=motion.CHAPTERS;this.duration=motion.DURATION;this.indexAtTime=motion.indexAtTime;this.count=this.chapters.length;this.time=0;this.index=0;this.rate=1;this.playing=false;this.stopAt=null;this.listeners=new Set();}
  get atEnd(){return this.time>=this.duration;}
@@ -21,7 +23,7 @@ export class LessonTimeline{
   if(this.stopAt!==null&&this.time>=this.stopAt){this.stopAt=null;this.playing=false;this.emit(from,'move-ended');return;}
   if(this.atEnd)this.playing=false;this.emit(from,this.atEnd?'ended':this.index===from?'tick':'advance');}
  step(direction){const frame=direction>0?Math.floor(this.time*30+1e-7)+1:Math.ceil(this.time*30-1e-7)-1;this.seek(frame/30,'frame');}
- setRate(rate){if(![.25,.5,1].includes(Number(rate)))return;this.rate=Number(rate);this.emit(this.index,'rate');}
+ setRate(rate){if(!SPEEDS.includes(Number(rate)))return;this.rate=Number(rate);this.emit(this.index,'rate');}
  destroy(){this.playing=false;this.stopAt=null;this.listeners.clear();}
 }
 /** Where a replay of move `index` starts and stops: from the move's start through

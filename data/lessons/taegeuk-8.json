@@ -72,7 +72,9 @@
         {
           "type": "front-kick",
           "side": "left",
-          "airborne": true
+          "airborne": true,
+          "kihap": true,
+          "level": "high"
         },
         {
           "type": "inside-block",
@@ -88,8 +90,14 @@
         }
       ],
       "travel": "jump",
-      "notes": "Right front kick and left switching front kick with both feet airborne during switch. Kihap on left kick. Land left front stance: left inside block, right punch, left punch.",
-      "kihap": true,
+      "notes": [
+        "Right front kick, to take off from.",
+        "Jumping left front kick, with a kihap.",
+        "Land in a front stance. Left inside block.",
+        "On the same stance: right middle punch.",
+        "On the same stance: left middle punch."
+      ],
+      "kihap": false,
       "heading": 0.0,
       "footAction": "land-left",
       "simultaneous": false
@@ -114,8 +122,8 @@
     },
     {
       "n": 5,
-      "turn": 270.0,
-      "facing": 270.0,
+      "turn": 90.0,
+      "facing": 90.0,
       "stance": "front",
       "lead": "right",
       "actions": [
@@ -126,16 +134,20 @@
         }
       ],
       "travel": "step",
-      "notes": "Single mountain block: the right arm high and outward, the left arm low; look left. The feet and body are angled.",
+      "notes": "Single mountain block: the right foot stays and the left foot goes round behind to the right. The bent right leg is away from the gaze, the chest faces back, the right arm is high and the left arm low; look left along it.",
       "sourceNote": "Single mountain block: right high/outward arm and left low arm, gaze left relative trunk. Feet/body angled; use Sun Bae diagram for pose.",
-      "heading": 270.0,
-      "footAction": "step-right",
-      "simultaneous": false
+      "heading": 90.0,
+      "footAction": "step-left",
+      "simultaneous": false,
+      "shape": "front-angled",
+      "chestHeading": 180,
+      "hipHeading": 135,
+      "gazeHeading": 270
     },
     {
       "n": 6,
-      "turn": -180.0,
-      "facing": 90.0,
+      "turn": 180.0,
+      "facing": 270.0,
       "stance": "front",
       "lead": "left",
       "actions": [
@@ -144,25 +156,19 @@
           "side": "right"
         }
       ],
-      "travel": "in-place",
-      "notes": "Pivot weight to left lead while both feet stay planted; right pulling uppercut, left hand pulls toward opposite shoulder.",
+      "travel": "shift",
+      "notes": "Turn left to the other side: the left foot shifts a little outward into a front stance as the weight goes to it. Right pulling uppercut to the chin, the left fist pulled in front of the right shoulder.",
       "duration": 8,
-      "movingFoot": null,
+      "movingFoot": "left",
       "footworkEvidence": "MSU pulling uppercut: both feet remain in position; weight/stance pivots to left lead.",
-      "footwork": [
-        {
-          "foot": "both",
-          "action": "planted-pivot"
-        }
-      ],
-      "heading": 90.0,
-      "footAction": "stay",
+      "heading": 270.0,
+      "footAction": "slide-left",
       "simultaneous": false
     },
     {
       "n": 7,
       "turn": 0.0,
-      "facing": 90.0,
+      "facing": 270.0,
       "stance": "front",
       "lead": "left",
       "actions": [
@@ -173,7 +179,7 @@
         }
       ],
       "travel": "cross-step",
-      "notes": "Left front cross step before right foot opens out; mirrored mountain block with left high/outward, right low.",
+      "notes": "The left foot crosses in front of the right, then the right foot opens out; mirrored single mountain block, the left arm high and the right arm low. Look right along it.",
       "movingFoot": "left",
       "footworkEvidence": "Sun Bae diagram7-1 crosses left foot in front, then right foot opens out before left-lead mountain block.",
       "footwork": [
@@ -186,14 +192,18 @@
           "action": "step-open"
         }
       ],
-      "heading": 90.0,
+      "heading": 270.0,
       "footAction": "step-left",
-      "simultaneous": false
+      "simultaneous": false,
+      "shape": "front-angled",
+      "chestHeading": 180,
+      "hipHeading": 225,
+      "gazeHeading": 90
     },
     {
       "n": 8,
-      "turn": 180.0,
-      "facing": 270.0,
+      "turn": -180.0,
+      "facing": 90.0,
       "stance": "front",
       "lead": "right",
       "actions": [
@@ -202,24 +212,18 @@
           "side": "left"
         }
       ],
-      "travel": "in-place",
-      "notes": "Pivot weight to right lead with planted feet; left pulling uppercut and right pulling hand.",
+      "travel": "shift",
+      "notes": "Turn right to the other side: the right foot shifts a little outward into a front stance as the weight goes to it. Left pulling uppercut to the chin, the right fist pulled in front of the left shoulder.",
       "duration": 8,
-      "movingFoot": null,
+      "movingFoot": "right",
       "footworkEvidence": "Mirrored pulling uppercut with planted feet, weight shifts to right lead.",
-      "footwork": [
-        {
-          "foot": "both",
-          "action": "planted-pivot"
-        }
-      ],
-      "heading": 270.0,
-      "footAction": "stay",
+      "heading": 90.0,
+      "footAction": "slide-right",
       "simultaneous": false
     },
     {
       "n": 9,
-      "turn": 90.0,
+      "turn": -90.0,
       "facing": 0.0,
       "stance": "back",
       "lead": "left",
@@ -233,8 +237,9 @@
       "travel": "step",
       "notes": "",
       "heading": 0.0,
-      "footAction": "step-left",
-      "simultaneous": false
+      "footAction": "step-right",
+      "simultaneous": false,
+      "seconds": 3.6
     },
     {
       "n": 10,
@@ -274,7 +279,10 @@
         }
       ],
       "travel": "double-retreat",
-      "notes": "Right front kick returns behind, step left foot behind, draw right foot into right cat stance/palm block; distinct retreat phases.",
+      "notes": [
+        "Standing on the left leg. Right front kick; the foot goes back behind.",
+        "The left foot steps back too, and the right foot draws in to a cat stance. Right palm block."
+      ],
       "movingFoot": "right",
       "footworkEvidence": "Sun Bae printed page33: step back right, step back left, finally draw right into cat stance; block timed with right draw.",
       "footwork": [
@@ -451,7 +459,9 @@
         {
           "type": "front-kick",
           "side": "right",
-          "airborne": true
+          "airborne": true,
+          "kihap": true,
+          "level": "high"
         },
         {
           "type": "inside-block",
@@ -467,8 +477,14 @@
         }
       ],
       "travel": "jump",
-      "notes": "Left front kick then right jumping front kick without dropping left knee. Kihap on right kick. Land right front: right inside block, left punch, right punch.",
-      "kihap": true,
+      "notes": [
+        "Left front kick, to take off from.",
+        "Jumping right front kick, with a kihap.",
+        "Land in a front stance. Right inside block.",
+        "On the same stance: left middle punch.",
+        "On the same stance: right middle punch."
+      ],
+      "kihap": false,
       "heading": 180.0,
       "footAction": "land-right",
       "simultaneous": false
@@ -486,7 +502,7 @@
         }
       ],
       "travel": "step",
-      "notes": "Turn 270 degrees to the left onto the first upper branch, not a 90-degree shortcut.",
+      "notes": "Turn left three quarters of the way round into a back stance. Left knife-hand block.",
       "heading": 90.0,
       "footAction": "step-left",
       "simultaneous": false

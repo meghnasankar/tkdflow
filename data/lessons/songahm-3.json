@@ -1,5 +1,6 @@
 {
   "id": "songahm-3",
+  "tradition": "ata",
   "sources": [
     {
       "url": "https://media.atamartialarts.com/media/11049/7th-grade-yellow-belt-form-songahm-3final.pdf",
@@ -59,7 +60,7 @@
         }
       ],
       "footAction": "close-left-kick-right",
-      "notes": "Retreating #4 kick followed by right front stance.",
+      "notes": "",
       "simultaneous": false
     },
     {
@@ -449,7 +450,7 @@
         }
       ],
       "footAction": "close-right-kick-left",
-      "notes": "Retreating #4 kick followed by left front stance.",
+      "notes": "",
       "simultaneous": false
     },
     {

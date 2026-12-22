@@ -50,7 +50,7 @@ test('normal Play is unchanged: without a replay the clock runs through every mo
 });
 
 test('in all 23 lessons the window stops on the replayed pose without cutting its sound, capping silent holds at 1 s',()=>{
- let capped=0;
+ let longest=0;
  for(const {id,motion,narration} of lessons){
   const C=motion.CHAPTERS,n=C.length;
   for(let i=0;i<n;i++){
@@ -67,11 +67,18 @@ test('in all 23 lessons the window stops on the replayed pose without cutting it
     const loud=Math.max(C[i].at,...sounds);
     assert.ok(w.stop<=Math.max(C[i].at+1,loud)+1e-9,`${id} ${i} silent hold capped at 1 s`);
     assert.ok(w.stop>=Math.min(C[i+1].start-1e-3,C[i].at+1)-1e-9,`${id} ${i} keeps up to 1 s of its hold`);
-    if(C[i+1].start-1e-3>Math.max(C[i].at+1,loud))capped++;
+    longest=Math.max(longest,C[i+1].start-Math.max(C[i].at,loud));
    }
   }
  }
- assert.ok(capped>0,'some long silent holds are actually capped');
+ // The lessons' own pauses are short (each move starts with its instruction), so the cap is checked on a form that waits 4 s after a move.
+ assert.ok(longest<2,`the longest silent hold in a lesson is ${longest.toFixed(2)} s`);
+ const CHAPTERS=[{start:0,at:0},{start:3,at:5},{start:9,at:11},{start:12,at:14}],slow={CHAPTERS,DURATION:15};
+ assert.equal(replayWindow(slow,1).stop,6,'a 4 s silent hold is cut to 1 s');
+ assert.equal(replayWindow(slow,1,{cues:[null,{end:7.5}]}).stop,7.5,'but not while the instruction is still being spoken');
+ assert.equal(replayWindow(slow,1,{effects:[{pose:1,end:6.4}]}).stop,6.4,'nor its sound effect');
+ assert.equal(replayWindow(slow,0).stop,3-1e-3,'the ready pose keeps its whole hold');
+ assert.equal(replayWindow(slow,2).stop,12-1e-3,'a short hold is kept whole');
 });
 
 test('R replays inside the player only, once per press, never with modifiers or in a field',()=>{

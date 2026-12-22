@@ -174,7 +174,7 @@
 .lesson-study header, .lesson-study footer, .lesson-study .page-hero,
 .lesson-study .before-begin, .lesson-study .move-panel, .lesson-study .info-section,
 .lesson-study .lesson-references, .lesson-study .skip-link { display: none; }
-.lesson-study .player-card { position: fixed; inset: 12px; width: calc(100% - 24px); height: min(640px, calc(100svh - 24px)); max-height: calc(100dvh - 24px); max-width: 920px; margin: auto; z-index: 1000; overflow: hidden auto; }
+.lesson-study .player-card { position: fixed; inset: 12px; width: calc(100% - 24px); height: calc(100svh - 24px); max-height: calc(100dvh - 24px); max-width: 920px; margin: auto; z-index: 1000; overflow: hidden auto; }
 /* The canvas keeps a usable minimum; if very large text needs more room than
    the screen has, the card scrolls instead of clipping the controls. At
    normal text sizes everything fits and nothing scrolls. */
@@ -194,10 +194,16 @@
 .lesson-study .progress-wrap { padding: 2px 12px; }
 @media(max-width:760px){ .lesson-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "player" "list" "info"; } }
 @media(max-width:400px){
- .lesson-study .player-card { inset: 8px; width: calc(100% - 16px); height: min(620px, calc(100svh - 16px)); max-height: calc(100dvh - 16px); }
+ .lesson-study .player-card { inset: 8px; width: calc(100% - 16px); height: calc(100svh - 16px); max-height: calc(100dvh - 16px); }
  /* The shared bar: Previous | Play/Pause | Next, then the secondary controls on (at most) two more rows, all 44 px. */
  .lesson-study .lesson-play { height: 48px; }
  .lesson-study .speed-label { font-size: .75rem; gap: 4px; }
+}
+/* An upright phone gives the performer the whole height, and the caption always has its three lines, so the picture and the
+   buttons don't jump as it wraps. */
+@media(max-width:560px) and (orientation:portrait){
+ .lesson-study .player-card { height: calc(100svh - 16px); }
+ .lesson-study .voice-caption:not(:empty) { min-height: 3.9em; }
 }
 @media(min-width:560px) and (max-height:560px){
  .lesson-study .lesson-view-toolbar { grid-template-columns: minmax(200px,.8fr) minmax(0,1fr); align-items: center; gap: 10px; }
@@ -232,6 +238,27 @@
 @media(min-width:560px) and (max-height:560px){
  .lesson-study .lesson-view-toolbar { grid-template-columns: minmax(250px,1fr) minmax(0,1fr); }
  .lesson-study .lesson-effects-toggle { min-height: 36px; padding: 5px 6px; }
+}
+
+/* A phone held sideways: the performer on the left with the caption below (beside them where there is room), every control on
+   the right. The caption keeps its room, so the picture doesn't jump as it wraps. */
+@media(orientation:landscape) and (min-width:560px) and (max-height:500px){
+ .lesson-study .player-card { inset: 6px; width: calc(100% - 12px); height: calc(100svh - 12px); max-height: calc(100dvh - 12px); max-width: none; }
+ .lesson-study .player-region { grid-template-columns: minmax(0,1.15fr) minmax(262px,1fr); grid-template-rows: auto auto minmax(0,1fr) minmax(94px,auto); }
+ .lesson-study .canvas-wrap { grid-area: 1 / 1 / 4 / 2; }
+ .lesson-study .lesson-view-toolbar { grid-area: 1 / 2; grid-template-columns: minmax(0,1fr); gap: 4px; padding: 5px 10px 2px; }
+ .lesson-study .progress-wrap { grid-area: 2 / 2; }
+ .lesson-study .lesson-controls { grid-area: 3 / 2 / 5 / 3; align-content: start; row-gap: 2px; }
+ .lesson-study .move-info { grid-area: 4 / 1; }
+ .lesson-study .lesson-controls::after { display: block; }   /* Previous, Play and Next on a row of their own */
+ .lesson-study .lesson-controls > #btn-first { margin-left: 0; }
+ .lesson-study .lesson-camera-pad [data-camera="reset"] { white-space: nowrap; }
+}
+@media(orientation:landscape) and (min-width:800px) and (min-height:386px) and (max-height:500px){
+ .lesson-study .player-region { grid-template-rows: auto auto auto minmax(0,1fr); }
+ .lesson-study .canvas-wrap { grid-area: 1 / 1 / 5 / 2; }
+ .lesson-study .lesson-controls { grid-area: 3 / 2; }
+ .lesson-study .move-info { grid-area: 4 / 2; }
 }
 
 /* Link from a lesson's pose list to the cross-lesson technique finder. */

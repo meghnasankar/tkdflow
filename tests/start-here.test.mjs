@@ -62,7 +62,7 @@ test('the pose-vs-count example matches the catalogue and the lesson data',()=>{
 test('lesson tools described are the controls the lesson player actually has',()=>{
  const lesson=read('taegeuk-1.html'),tools=plain(section('sh-tools'));
  const speeds=[...lesson.matchAll(/<option value="[\d.]+"[^>]*>([\d.]+×)<\/option>/g)].map(m=>m[1]);
- assert.deepEqual(speeds,['0.25×','0.5×','1×']);
+ assert.deepEqual(speeds,['0.25×','0.5×','1×','1.5×','2×']);
  assert.match(tools,new RegExp(speeds.map(s=>s.replace('.','\\.')).join(', ').replace(/, (?=[^,]*$)/,',? or ')));
  const focus=[...lesson.matchAll(/data-lesson-focus="[a-z]+"[^>]*>([^<]+)</g)].map(m=>m[1]);
  assert.deepEqual(focus,['Whole body','Armwork','Footwork']);

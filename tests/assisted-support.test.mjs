@@ -3,17 +3,16 @@
    docs/IMPROVEMENTS-2026-11-18.md, 9 December):
    - it is not buried in the blocking (or striking) arm's sleeve;
    - it stands upright with the thumb side on top (the ATA double block, in the Songahm forms), faces palm down (Pyongwon's
-     assisted high side block) or is turned toward palm up (the rest: about halfway, as far as the drawn wrist allows), and
-     its wrist is not turned so far that the drawn wrist pinches;
+     assisted high side block) or faces palm up (the rest), and the turn, shared with the forearm, leaves the drawn wrist its
+     width;
    - its forearm lies about level (in the ATA block it angles up from an elbow kept down), a fist's width in front of the
      body, and the fist sits where each source puts it;
-   - it crosses the wind-up unturned and turns over on its way out.
+   - a fist that ends palm up crosses the wind-up palm down (or waits palm up at the hip) and turns over on its way out.
    The sleeve is the blocking arm's cloth (triangles whose corners all belong to its upper arm, elbow or forearm), closed with
    a fan over each opening; a hand skin vertex is inside when the sleeve winds round it (generalized winding number). Heights
    are above the pose's pelvis point (about 7 cm above the hip joints): there the shoulders are 46 cm up, the solar plexus
-   about 28 cm and mid-sternum about 35. Not covered yet: Sipjin's palm-supported block (its open palm lies across the
-   inside of the blocking elbow; the DTaF book puts it against the blocking wrist) and Taegeuk Chil Jang's assisted
-   moves, which have no supporting hand yet. */
+   about 28 cm and mid-sternum about 35. Sipjin's palm-supported block has its own test
+   (tests/assisted-block-support.test.mjs). */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {THREE, av, apply, meshes, meta, boneIndex, motions, forms} from './helpers/detailed-avatar.mjs';
@@ -129,20 +128,18 @@ test('the supporting fist is not buried in the blocking arm\'s sleeve (drawn mes
   for (const [c, r] of measured) assert.ok(r.share <= .01 && r.deepest <= .015, `${label(c)}: ${r.inside} of the fist's skin vertices (${(r.share * 100).toFixed(1)}%) are inside the sleeve, up to ${cm(r.deepest)} deep`);
 });
 
-test('the supporting fist faces as described: upright in the ATA block, palm down in Pyongwon, turned toward palm up elsewhere', () => {
+test('the supporting fist faces as described: upright in the ATA block, palm down in Pyongwon, palm up elsewhere', () => {
   for (const [c, r] of measured) {
     const f = r.palm.map(x => x.toFixed(2)), t = r.thumb.map(x => x.toFixed(2));
     if (ata(c)) assert.ok(r.thumb[1] >= .9 && Math.abs(r.palm[1]) <= .3, `${label(c)}: should stand upright, thumb side on top; palm ${f}, thumb side ${t}`);
     else if (c.a.type === 'assisted-high-side-block') assert.ok(r.palm[1] <= -.97, `${label(c)}: should face palm down; palm ${f}`);
-    // Turned toward palm up: the palm at least 37° above level. (Fully palm up needs about 150° of roll on this arm,
-    // which the drawn wrist can't show without pinching: see the next test.)
-    else assert.ok(r.palm[1] >= .6, `${label(c)}: should be turned toward palm up; palm ${f}`);
+    else assert.ok(r.palm[1] >= .95, `${label(c)}: should face palm up; palm ${f}`);
   }
 });
 
-test('the supporting wrist is not turned so far that the drawn wrist pinches', () => {
-  // The roll turns only the hand bone (there is no forearm twist), so the wrist's blended skin narrows as the hand turns.
-  for (const [c, r] of measured) assert.ok(r.wristWidth >= .55, `${label(c)}: the wrist keeps ${(r.wristWidth * 100).toFixed(0)}% of its width`);
+test('the supporting wrist keeps its width', () => {
+  // The forearm takes half of the turn (avatar-core.js FOREARM_TWIST); with the hand turned alone this wrist kept a third.
+  for (const [c, r] of measured) assert.ok(r.wristWidth >= .75, `${label(c)}: the wrist keeps ${(r.wristWidth * 100).toFixed(0)}% of its width`);
 });
 
 test('the supporting fist sits where its sources put it', () => {
@@ -169,19 +166,30 @@ test('the supporting fist sits where its sources put it', () => {
   }
 });
 
-test('the supporting fist crosses the wind-up unturned and turns over on its way out', () => {
+test('a supporting fist that ends palm up crosses the wind-up palm down, or comes palm up from the hip, and turns over on its way out', () => {
+  const halfway = c => { const {start, at} = c.m.CHAPTERS[c.i]; return c.m.poseAtTime(start + (at - start) / 2); };
+  let turned = 0;
   for (const c of cases) {
-    const t = c.m.CHAPTERS[c.i - 1].at + (c.m.CHAPTERS[c.i].at - c.m.CHAPTERS[c.i - 1].at) / 2, o = c.a.side === 'left' ? 'right' : 'left';
-    assert.ok(Math.abs(c.m.poseAtTime(t).arms[o].roll || 0) <= 5, `${label(c)}: halfway into the move the supporting fist is turned ${(c.m.poseAtTime(t).arms[o].roll || 0).toFixed(0)}°`);
+    if (ata(c) || c.a.type === 'assisted-high-side-block') continue;   // these end upright, or palm down
+    const p = halfway(c), up = support(p, c.a.side).palm[1], o = c.a.side === 'left' ? 'right' : 'left';
+    if (c.a.type === 'assisted-inside-block') { assert.ok(up >= .2, `${label(c)}: the fist comes from the hip palm up and stays so (${up.toFixed(2)})`); continue; }
+    assert.ok(up <= -.5, `${label(c)}: halfway into the move the supporting palm should face down (${up.toFixed(2)})`);
+    // Negative control: the turn the fist ends with, already there halfway, does not face down.
+    const early = support({...p, arms: {...p.arms, [o]: {...p.arms[o], roll: c.p.arms[o].roll}}}, c.a.side).palm[1];
+    assert.ok(!(early <= -.5), `${label(c)}: the check sees a fist turned over too early (${early.toFixed(2)})`);
+    turned++;
   }
+  assert.equal(turned, 7);
 });
 
 test('the sleeve check sees a fist buried at the blocking elbow (negative control)', () => {
-  // Taegeuk Pal Jang pose 2 with its supporting fist where the open palm used to be: the wrist 14.5 cm toward the blocking
-  // arm, unturned. Most of the fist is then inside the left sleeve.
-  const c = cases.find(x => x.id === 'taegeuk-8' && x.n === 2), p = c.p, yaw = p.chestYaw ?? p.yaw;
-  const toWorld = q => add(p.pelvis, rotY(rotX(q, p.lean || 0), yaw)), a = p.arms.right;
-  const ik = solveTwoBone(a.shoulder, toWorld([.145, .23, .20]), BODY.upperArm, BODY.forearm, toWorld([-.30, .10, -.45]));
-  const r = support({...p, arms: {...p.arms, right: {...a, elbow: ik.joint, wrist: ik.end, roll: 0, open: 0}}}, 'left');
-  assert.ok(r.share > .3, `the old placement should be seen as buried: ${(r.share * 100).toFixed(0)}% inside`);
+  // Taegeuk Pal Jang pose 2 with its supporting fist pushed on to the blocking elbow itself: most of it is then inside the left sleeve.
+  const c = cases.find(x => x.id === 'taegeuk-8' && x.n === 2), p = c.p, yaw = p.chestYaw ?? p.yaw, a = p.arms.right, elbow = p.arms.left.elbow;
+  let ik = {joint: a.elbow, end: a.wrist};
+  for (let k = 0; k < 6; k++) {   // the fist's middle, 8.5 cm on from the wrist along the forearm, at the elbow
+    const way = ik.end.map((x, j) => x - ik.joint[j]), far = Math.hypot(...way);
+    ik = solveTwoBone(a.shoulder, elbow.map((x, j) => x - way[j] / far * .085), BODY.upperArm, BODY.forearm, add(p.pelvis, rotY(rotX([-.30, .10, -.45], p.lean || 0), yaw)));
+  }
+  const r = support({...p, arms: {...p.arms, right: {...a, elbow: ik.joint, wrist: ik.end}}}, 'left');
+  assert.ok(r.share > .3, `a fist at the elbow should be seen as buried: ${(r.share * 100).toFixed(0)}% inside`);
 });

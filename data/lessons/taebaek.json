@@ -242,13 +242,16 @@
       "actions": [
         {
           "type": "side-punch",
-          "side": "left"
+          "side": "left",
+          "heading": -90
         }
       ],
       "travel": "in-place",
       "notes": "",
       "footAction": "stay",
-      "simultaneous": false
+      "simultaneous": false,
+      "chestHeading": 180,
+      "gazeHeading": -90
     },
     {
       "n": 12,
@@ -276,12 +279,14 @@
         {
           "type": "side-kick",
           "side": "left",
-          "phase": 0
+          "phase": 0,
+          "hands": "fist"
         },
         {
-          "type": "side-punch",
+          "type": "hammerfist",
           "side": "left",
-          "phase": 0
+          "phase": 0,
+          "mode": "outward"
         },
         {
           "type": "elbow-strike",
@@ -355,13 +360,16 @@
       "actions": [
         {
           "type": "side-punch",
-          "side": "right"
+          "side": "right",
+          "heading": 90
         }
       ],
       "travel": "in-place",
       "notes": "",
       "footAction": "stay",
-      "simultaneous": false
+      "simultaneous": false,
+      "chestHeading": 180,
+      "gazeHeading": 90
     },
     {
       "n": 17,
@@ -389,12 +397,14 @@
         {
           "type": "side-kick",
           "side": "right",
-          "phase": 0
+          "phase": 0,
+          "hands": "fist"
         },
         {
-          "type": "side-punch",
+          "type": "hammerfist",
           "side": "right",
-          "phase": 0
+          "phase": 0,
+          "mode": "outward"
         },
         {
           "type": "elbow-strike",
@@ -454,7 +464,8 @@
           "side": "left",
           "phase": 0,
           "level": "downward",
-          "height": "downward"
+          "height": "downward",
+          "under": "elbow"
         },
         {
           "type": "spearhand",
@@ -476,21 +487,43 @@
         {
           "type": "wrist-release",
           "side": "right",
-          "phase": 0
+          "phase": 0,
+          "turn": 90
         },
         {
           "type": "backfist",
           "side": "left",
           "phase": 1,
-          "mode": "outside"
+          "mode": "outside",
+          "turn": 270
         }
       ],
-      "spin": 360,
       "step": "left",
-      "notes": "Free the right wrist, then spin a full turn into a back stance and strike with a left backfist.",
+      "notes": [
+        "Free the right wrist by pulling it down to the hip as the left foot draws in behind.",
+        "Go on round to the left into a back stance and strike with a left backfist."
+      ],
       "sourceNote": "Source school gives forward360spin; DTaF decomposes release into crossed stance plus270body turn.",
       "footAction": "step-left",
-      "simultaneous": false
+      "simultaneous": false,
+      "turn": 90,
+      "footwork": [
+        {
+          "phase": 0,
+          "stance": "cross",
+          "lead": "right",
+          "heading": -90,
+          "gazeHeading": 180,
+          "shape": "cross-rear"
+        },
+        {
+          "phase": 1,
+          "stance": "back",
+          "lead": "left",
+          "heading": 180,
+          "tempo": "fast"
+        }
+      ]
     },
     {
       "n": 22,

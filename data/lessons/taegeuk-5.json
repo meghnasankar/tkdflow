@@ -39,27 +39,29 @@
     },
     {
       "n": 2,
-      "turn": 0.0,
-      "facing": 90.0,
-      "stance": "parallel",
-      "lead": null,
+      "turn": -90.0,
+      "facing": 0.0,
+      "stance": "left",
+      "lead": "left",
       "actions": [
         {
           "type": "hammerfist",
-          "side": "left"
+          "side": "left",
+          "heading": 90
         }
       ],
       "travel": "draw-front",
-      "notes": "Side/ease stance rather than fully closed attention stance; draw the front foot back. Hammerfist is downward, not a punch.",
+      "notes": "Draw the front foot back into a left stance: the left foot points to the strike, the right foot and the body to the front. The hammer fist circles overhead and finishes out to the left at shoulder height.",
       "movingFoot": "left",
       "footworkEvidence": "MSU Taegeuk5 step2 explicitly retracts the left foot; North Bay labels left side stance.",
-      "heading": 90.0,
+      "heading": 0.0,
       "footAction": "pull-left",
-      "simultaneous": false
+      "simultaneous": false,
+      "gazeHeading": 90
     },
     {
       "n": 3,
-      "turn": -180.0,
+      "turn": -90.0,
       "facing": 270.0,
       "stance": "front",
       "lead": "right",
@@ -77,27 +79,29 @@
     },
     {
       "n": 4,
-      "turn": 0.0,
-      "facing": 270.0,
-      "stance": "parallel",
-      "lead": null,
+      "turn": 90.0,
+      "facing": 0.0,
+      "stance": "right",
+      "lead": "right",
       "actions": [
         {
           "type": "hammerfist",
-          "side": "right"
+          "side": "right",
+          "heading": 270
         }
       ],
       "travel": "draw-front",
-      "notes": "Side/ease stance rather than fully closed attention stance; draw the front foot back. Hammerfist is downward, not a punch.",
+      "notes": "Draw the front foot back into a right stance: the right foot points to the strike, the left foot and the body to the front. The hammer fist circles overhead and finishes out to the right at shoulder height.",
       "movingFoot": "right",
       "footworkEvidence": "MSU Taegeuk5 step4 explicitly retracts the right foot; North Bay labels right side stance.",
-      "heading": 270.0,
-      "footAction": "pull-left",
-      "simultaneous": false
+      "heading": 0.0,
+      "footAction": "pull-right",
+      "simultaneous": false,
+      "gazeHeading": 270
     },
     {
       "n": 5,
-      "turn": 90.0,
+      "turn": 0.0,
       "facing": 0.0,
       "stance": "front",
       "lead": "left",
@@ -336,7 +340,8 @@
       "actions": [
         {
           "type": "side-kick",
-          "side": "right"
+          "side": "right",
+          "hands": "fist"
         },
         {
           "type": "elbow-strike",
@@ -345,7 +350,10 @@
         }
       ],
       "travel": "step",
-      "notes": "Extend same-side fist with the side kick; landing brings opposite elbow to the extended target palm.",
+      "notes": [
+        "Side kick with the right foot, the right fist reaching out over the leg.",
+        "Land in a front stance and drive the left elbow into the right palm."
+      ],
       "heading": 270.0,
       "footAction": "step-right",
       "simultaneous": false
@@ -377,7 +385,8 @@
       "actions": [
         {
           "type": "side-kick",
-          "side": "left"
+          "side": "left",
+          "hands": "fist"
         },
         {
           "type": "elbow-strike",
@@ -386,7 +395,10 @@
         }
       ],
       "travel": "step",
-      "notes": "Extend same-side fist with the side kick; landing brings opposite elbow to the extended target palm.",
+      "notes": [
+        "Side kick with the left foot, the left fist reaching out over the leg.",
+        "Land in a front stance and drive the right elbow into the left palm."
+      ],
       "heading": 90.0,
       "footAction": "step-left",
       "simultaneous": false
@@ -429,12 +441,17 @@
           "side": "right"
         }
       ],
-      "travel": "hop",
-      "notes": "Front kick followed by forward hop/stomp into rear cross stance with right lead; backfist and landing coincide.",
+      "travel": "step",
+      "notes": [
+        "Standing on the left leg. Right front kick.",
+        "Stamp the kicking foot down well ahead with the toes turned in, the left foot following behind it into a cross stance. The backfist lands with the stamp."
+      ],
       "kihap": true,
       "heading": 180.0,
       "footAction": "land-right",
-      "simultaneous": false
+      "simultaneous": false,
+      "body": 45,
+      "shape": "cross-stamp"
     }
   ],
   "unresolved": [],

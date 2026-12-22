@@ -1,5 +1,6 @@
 {
   "id": "dan-gun",
+  "tradition": "itf",
   "sources": [
     {
       "url": "https://itf-d.de/files/itf-d/downloads/taekwondo/english/Tul/02%20Dan-Gun%20Tul%20booklet.pdf",
@@ -234,7 +235,8 @@
       ],
       "footAction": "turn-left",
       "notes": "",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "continuous"
     },
     {
       "n": 14,
@@ -250,8 +252,9 @@
         }
       ],
       "footAction": "stay",
-      "notes": "Connected with preceding low block.",
-      "simultaneous": false
+      "notes": "Straight after the low block, on the same stance: left high block.",
+      "simultaneous": false,
+      "tempo": "continuous"
     },
     {
       "n": 15,
@@ -301,7 +304,7 @@
         }
       ],
       "footAction": "step-right",
-      "notes": "Right forearm block; movements 14–17 alternate sides.",
+      "notes": "Right high block. Movements 14 to 17 alternate left and right.",
       "sourceNote": "Right forearm per alternating 14–17 and school crosscheck. Federation English PDF erroneously repeats left at 17.",
       "simultaneous": false
     },

@@ -2,7 +2,7 @@
   "version": 1,
   "lessonId": "songahm-3",
   "audioSrc": "/assets/narration/songahm-3.mp3",
-  "duration": 152.917786,
+  "duration": 153.930978,
   "chapters": [
     {
       "index": 0,
@@ -12,257 +12,257 @@
     },
     {
       "index": 1,
-      "start": 2.459002,
-      "at": 7.376938,
-      "duration": 4.917935
+      "start": 2.656327,
+      "at": 7.35698,
+      "duration": 4.700653
     },
     {
       "index": 2,
-      "start": 7.926938,
-      "at": 12.318634,
-      "duration": 4.391696
+      "start": 7.90698,
+      "at": 12.298703,
+      "duration": 4.391723
     },
     {
       "index": 3,
-      "start": 12.868634,
-      "at": 16.805574,
-      "duration": 3.93694
+      "start": 12.848703,
+      "at": 16.78567,
+      "duration": 3.936967
     },
     {
       "index": 4,
-      "start": 17.355574,
-      "at": 21.583033,
-      "duration": 4.227459
+      "start": 17.33567,
+      "at": 21.563156,
+      "duration": 4.227486
     },
     {
       "index": 5,
-      "start": 22.133033,
-      "at": 27.452167,
-      "duration": 5.319134
+      "start": 22.113156,
+      "at": 27.432317,
+      "duration": 5.319161
     },
     {
       "index": 6,
-      "start": 28.002167,
-      "at": 31.677202,
-      "duration": 3.675035
+      "start": 27.982317,
+      "at": 31.657379,
+      "duration": 3.675062
     },
     {
       "index": 7,
-      "start": 32.227202,
-      "at": 39.232061,
-      "duration": 7.004859
+      "start": 32.207379,
+      "at": 39.212265,
+      "duration": 7.004886
     },
     {
       "index": 8,
-      "start": 39.782061,
-      "at": 45.003527,
-      "duration": 5.221466
+      "start": 39.762265,
+      "at": 44.983758,
+      "duration": 5.221493
     },
     {
       "index": 9,
-      "start": 45.553527,
-      "at": 52.407161,
-      "duration": 6.853634
+      "start": 45.533758,
+      "at": 52.387419,
+      "duration": 6.853661
     },
     {
       "index": 10,
-      "start": 52.957161,
-      "at": 57.253673,
-      "duration": 4.296512
+      "start": 52.937419,
+      "at": 57.233958,
+      "duration": 4.296539
     },
     {
       "index": 11,
-      "start": 57.803673,
-      "at": 63.1085,
-      "duration": 5.304827
+      "start": 57.783958,
+      "at": 63.088812,
+      "duration": 5.304854
     },
     {
       "index": 12,
-      "start": 63.6585,
-      "at": 66.765724,
-      "duration": 3.107224
+      "start": 63.638812,
+      "at": 66.746063,
+      "duration": 3.107251
     },
     {
       "index": 13,
-      "start": 67.315724,
-      "at": 70.671733,
-      "duration": 3.356009
+      "start": 67.296063,
+      "at": 70.652099,
+      "duration": 3.356036
     },
     {
       "index": 14,
-      "start": 71.221733,
-      "at": 76.167041,
-      "duration": 4.945308
+      "start": 71.202099,
+      "at": 76.147434,
+      "duration": 4.945335
     },
     {
       "index": 15,
-      "start": 76.717041,
-      "at": 81.593296,
-      "duration": 4.876255
+      "start": 76.697434,
+      "at": 81.573716,
+      "duration": 4.876282
     },
     {
       "index": 16,
-      "start": 82.143296,
-      "at": 85.143296,
+      "start": 82.123716,
+      "at": 85.123716,
       "duration": 3
     },
     {
       "index": 17,
-      "start": 85.693296,
-      "at": 91.344522,
-      "duration": 5.651226
+      "start": 85.673716,
+      "at": 91.324969,
+      "duration": 5.651253
     },
     {
       "index": 18,
-      "start": 91.894522,
-      "at": 97.171976,
-      "duration": 5.277454
+      "start": 91.874969,
+      "at": 97.15245,
+      "duration": 5.277481
     },
     {
       "index": 19,
-      "start": 97.721976,
-      "at": 102.860082,
-      "duration": 5.138106
+      "start": 97.70245,
+      "at": 103.203287,
+      "duration": 5.500837
     },
     {
       "index": 20,
-      "start": 103.410082,
-      "at": 106.517306,
-      "duration": 3.107224
+      "start": 103.753287,
+      "at": 107.064026,
+      "duration": 3.310739
     },
     {
       "index": 21,
-      "start": 107.067306,
-      "at": 112.953117,
-      "duration": 5.885811
+      "start": 107.614026,
+      "at": 114.333171,
+      "duration": 6.719145
     },
     {
       "index": 22,
-      "start": 113.503117,
-      "at": 116.63766,
-      "duration": 3.134543
+      "start": 114.883171,
+      "at": 118.14432,
+      "duration": 3.261149
     },
     {
       "index": 23,
-      "start": 117.18766,
-      "at": 122.588859,
-      "duration": 5.401199
+      "start": 118.69432,
+      "at": 123.601916,
+      "duration": 4.907596
     },
     {
       "index": 24,
-      "start": 123.138859,
-      "at": 127.530555,
-      "duration": 4.391696
+      "start": 124.151916,
+      "at": 128.543639,
+      "duration": 4.391723
     },
     {
       "index": 25,
-      "start": 128.080555,
-      "at": 132.057987,
-      "duration": 3.977432
+      "start": 129.093639,
+      "at": 133.071098,
+      "duration": 3.977459
     },
     {
       "index": 26,
-      "start": 132.607987,
-      "at": 136.66878,
-      "duration": 4.060793
+      "start": 133.621098,
+      "at": 137.681918,
+      "duration": 4.06082
     },
     {
       "index": 27,
-      "start": 137.21878,
-      "at": 142.578406,
-      "duration": 5.359626
+      "start": 138.231918,
+      "at": 143.591571,
+      "duration": 5.359653
     },
     {
       "index": 28,
-      "start": 143.128406,
-      "at": 146.967786,
-      "duration": 3.83938
+      "start": 144.141571,
+      "at": 147.980978,
+      "duration": 3.839407
     },
     {
       "index": 29,
-      "start": 147.617786,
-      "at": 152.117786,
+      "start": 148.630978,
+      "at": 153.130978,
       "duration": 4.5
     }
   ],
   "cues": [
     {
       "index": 0,
-      "text": "Stand ready, with your hands held in front.",
+      "text": "Stand ready, with your hands held to the sides.",
       "start": 0.12,
-      "end": 2.159002267573696,
+      "end": 2.356327,
       "turn": null,
       "kihap": false
     },
     {
       "index": 1,
-      "text": "Set a back stance. Strike across with the edge of your left hand.",
-      "start": 2.539002,
-      "end": 6.270068,
+      "text": "Set a back stance. Strike across with your left knifehand.",
+      "start": 2.736327,
+      "end": 6.284876,
       "turn": null,
       "kihap": false
     },
     {
       "index": 2,
       "text": "Extend the front knifehand while the other hand guards your body.",
-      "start": 8.006938,
-      "end": 11.295963,
+      "start": 7.98698,
+      "end": 11.276028,
       "turn": null,
       "kihap": false
     },
     {
       "index": 3,
       "text": "Chamber your right knee, then extend a front kick.",
-      "start": 12.948634,
-      "end": 15.855663,
+      "start": 12.928703,
+      "end": 15.835755,
       "turn": null,
       "kihap": false
     },
     {
       "index": 4,
       "text": "Chamber your left knee, then extend a roundhouse kick.",
-      "start": 17.435574,
-      "end": 20.58664,
+      "start": 17.41567,
+      "end": 20.566758,
       "turn": null,
       "kihap": false
     },
     {
       "index": 5,
       "text": "Land in a front stance. Sweep your left knifehand down to block.",
-      "start": 22.213033,
-      "end": 26.281106,
+      "start": 22.193156,
+      "end": 26.261251,
       "turn": null,
       "kihap": false
     },
     {
       "index": 6,
       "text": "Raise your left knifehand above your head to block.",
-      "start": 28.082167,
-      "end": 30.769196,
+      "start": 28.062317,
+      "end": 30.749369,
       "turn": null,
       "kihap": false
     },
     {
       "index": 7,
       "text": "Set a horse stance. Punch to the middle with your right fist. Finish with a strong shout.",
-      "start": 32.307202,
-      "end": 37.791284,
+      "start": 32.287379,
+      "end": 37.771483,
       "turn": null,
       "kihap": true
     },
     {
       "index": 8,
       "text": "Punch to the middle with your left fist. Finish with a strong shout.",
-      "start": 39.862061,
-      "end": 43.848093,
+      "start": 39.842265,
+      "end": 43.828319,
       "turn": null,
       "kihap": true
     },
     {
       "index": 9,
       "text": "Turn left into a horse stance. Thrust your right fingertips forward with the other hand supporting.",
-      "start": 45.633527,
-      "end": 50.990579,
+      "start": 45.613758,
+      "end": 50.970833,
       "turn": {
         "side": "left",
         "degrees": 180
@@ -272,96 +272,96 @@
     {
       "index": 10,
       "text": "Thrust your left fingertips forward with the other hand supporting.",
-      "start": 53.037161,
-      "end": 56.246231,
+      "start": 53.017419,
+      "end": 56.226512,
       "turn": null,
       "kihap": false
     },
     {
       "index": 11,
       "text": "Set a front stance. Sweep your right arm down for a low block.",
-      "start": 57.883673,
-      "end": 61.939727,
+      "start": 57.863958,
+      "end": 61.920035,
       "turn": null,
       "kihap": false
     },
     {
       "index": 12,
       "text": "Punch to the middle with your left fist.",
-      "start": 63.7385,
-      "end": 65.948568,
+      "start": 63.718812,
+      "end": 65.928903,
       "turn": null,
       "kihap": false
     },
     {
       "index": 13,
       "text": "Lift off and extend a right front kick.",
-      "start": 67.395724,
-      "end": 69.814772,
+      "start": 67.376063,
+      "end": 69.795133,
       "turn": null,
       "kihap": false
     },
     {
       "index": 14,
       "text": "Land in a front stance. Punch to the middle with your left fist.",
-      "start": 71.301733,
-      "end": 75.055792,
+      "start": 71.282099,
+      "end": 75.036181,
       "turn": null,
       "kihap": false
     },
     {
       "index": 15,
       "text": "Set a front stance. Sweep your left arm down for a low block.",
-      "start": 76.797041,
-      "end": 80.493095,
+      "start": 76.777434,
+      "end": 80.473511,
       "turn": null,
       "kihap": false
     },
     {
       "index": 16,
       "text": "Punch to the middle with your right fist.",
-      "start": 82.223296,
-      "end": 84.120348,
+      "start": 82.203716,
+      "end": 84.100791,
       "turn": null,
       "kihap": false
     },
     {
       "index": 17,
       "text": "Lift off and extend a left front kick. Finish with a strong shout.",
-      "start": 85.773296,
-      "end": 90.120325,
+      "start": 85.753716,
+      "end": 90.100768,
       "turn": null,
       "kihap": true
     },
     {
       "index": 18,
       "text": "Land in a front stance. Punch to the middle with your right fist.",
-      "start": 91.974522,
-      "end": 96.007583,
+      "start": 91.954969,
+      "end": 95.988053,
       "turn": null,
       "kihap": false
     },
     {
       "index": 19,
-      "text": "Set a horse stance. Strike across with the edge of your right hand.",
-      "start": 97.801976,
-      "end": 101.717985,
+      "text": "Set a horse stance. Extend your right knifehand out to the side.",
+      "start": 97.78245,
+      "end": 102.003153,
       "turn": null,
       "kihap": false
     },
     {
       "index": 20,
-      "text": "Strike to the middle with your left backfist.",
-      "start": 103.490082,
-      "end": 105.70015,
+      "text": "Strike across with your left backfist.",
+      "start": 103.833287,
+      "end": 106.214307,
       "turn": null,
       "kihap": false
     },
     {
       "index": 21,
-      "text": "Turn left into a horse stance. Strike across with the edge of your left hand.",
-      "start": 107.147306,
-      "end": 111.691388,
+      "text": "Turn left into a horse stance. Extend your left knifehand out to the side.",
+      "start": 107.694026,
+      "end": 112.938108,
       "turn": {
         "side": "left",
         "degrees": 180
@@ -370,65 +370,65 @@
     },
     {
       "index": 22,
-      "text": "Strike to the middle with your right backfist.",
-      "start": 113.583117,
-      "end": 115.816133,
+      "text": "Strike across with your right backfist.",
+      "start": 114.963171,
+      "end": 117.302536,
       "turn": null,
       "kihap": false
     },
     {
       "index": 23,
-      "text": "Set a back stance. Strike across with the edge of your right hand.",
-      "start": 117.26766,
-      "end": 121.404667,
+      "text": "Set a back stance. Strike across with your right knifehand.",
+      "start": 118.77432,
+      "end": 122.496701,
       "turn": null,
       "kihap": false
     },
     {
       "index": 24,
       "text": "Extend the front knifehand while the other hand guards your body.",
-      "start": 123.218859,
-      "end": 126.507884,
+      "start": 124.231916,
+      "end": 127.520964,
       "turn": null,
       "kihap": false
     },
     {
       "index": 25,
       "text": "Chamber your left knee, then extend a front kick.",
-      "start": 128.160555,
-      "end": 131.101598,
+      "start": 129.173639,
+      "end": 132.114705,
       "turn": null,
       "kihap": false
     },
     {
       "index": 26,
       "text": "Chamber your right knee, then extend a roundhouse kick.",
-      "start": 132.687987,
-      "end": 135.699053,
+      "start": 133.701098,
+      "end": 136.712186,
       "turn": null,
       "kihap": false
     },
     {
       "index": 27,
       "text": "Land in a front stance. Sweep your right knifehand down to block.",
-      "start": 137.29878,
-      "end": 141.400866,
+      "start": 138.311918,
+      "end": 142.414027,
       "turn": null,
       "kihap": false
     },
     {
       "index": 28,
       "text": "Raise your right knifehand above your head to block.",
-      "start": 143.208406,
-      "end": 146.033485,
+      "start": 144.221571,
+      "end": 147.046673,
       "turn": null,
       "kihap": false
     },
     {
       "index": 29,
       "text": "Return to the ready position.",
-      "start": 147.697786,
-      "end": 149.361868,
+      "start": 148.710978,
+      "end": 150.375082,
       "turn": null,
       "kihap": false
     }
@@ -438,219 +438,219 @@
     {
       "type": "hand-swish",
       "pose": 1,
-      "start": 6.446904,
-      "end": 6.615067,
-      "impact": 6.590067
+      "start": 6.331712,
+      "end": 6.499876,
+      "impact": 6.474876
     },
     {
       "type": "hand-swish",
       "pose": 2,
-      "start": 11.472799,
-      "end": 11.640963,
-      "impact": 11.615963
+      "start": 11.322864,
+      "end": 11.491027,
+      "impact": 11.466027
     },
     {
       "type": "kick-swish",
       "pose": 3,
-      "start": 15.808645,
-      "end": 16.200664,
-      "impact": 16.175664
+      "start": 15.786787,
+      "end": 16.180755,
+      "impact": 16.155755
     },
     {
       "type": "kick-swish",
       "pose": 4,
-      "start": 20.539621,
-      "end": 20.93164,
-      "impact": 20.90664
+      "start": 20.51779,
+      "end": 20.911758,
+      "impact": 20.886758
     },
     {
       "type": "hand-swish",
       "pose": 5,
-      "start": 26.457942,
-      "end": 26.626106,
-      "impact": 26.601106
+      "start": 24.985993,
+      "end": 25.154156,
+      "impact": 25.129156
     },
     {
       "type": "hand-swish",
       "pose": 6,
-      "start": 30.946033,
-      "end": 31.114196,
-      "impact": 31.089196
+      "start": 30.796206,
+      "end": 30.964369,
+      "impact": 30.939369
     },
     {
       "type": "hand-swish",
       "pose": 7,
-      "start": 37.96812,
-      "end": 38.136284,
-      "impact": 38.111284
+      "start": 37.81832,
+      "end": 37.986483,
+      "impact": 37.961483
     },
     {
       "type": "kihap",
       "pose": 7,
-      "start": 38.111284,
-      "end": 38.811284,
-      "impact": 38.111284
+      "start": 37.961483,
+      "end": 38.661483,
+      "impact": 37.961483
     },
     {
       "type": "hand-swish",
       "pose": 8,
-      "start": 44.024929,
-      "end": 44.193092,
-      "impact": 44.168092
+      "start": 43.875156,
+      "end": 44.043319,
+      "impact": 44.018319
     },
     {
       "type": "kihap",
       "pose": 8,
-      "start": 44.168092,
-      "end": 44.868092,
-      "impact": 44.168092
+      "start": 44.018319,
+      "end": 44.718319,
+      "impact": 44.018319
     },
     {
       "type": "hand-swish",
       "pose": 9,
-      "start": 51.167416,
-      "end": 51.33558,
-      "impact": 51.31058
+      "start": 51.01767,
+      "end": 51.185833,
+      "impact": 51.160833
     },
     {
       "type": "hand-swish",
       "pose": 10,
-      "start": 56.423068,
-      "end": 56.591231,
-      "impact": 56.566231
+      "start": 56.273348,
+      "end": 56.441512,
+      "impact": 56.416512
     },
     {
       "type": "hand-swish",
       "pose": 11,
-      "start": 62.116564,
-      "end": 62.284728,
-      "impact": 62.259728
+      "start": 61.966872,
+      "end": 62.135035,
+      "impact": 62.110035
     },
     {
       "type": "hand-swish",
       "pose": 12,
-      "start": 66.125405,
-      "end": 66.293568,
-      "impact": 66.268568
+      "start": 65.97574,
+      "end": 66.143903,
+      "impact": 66.118903
     },
     {
       "type": "kick-swish",
       "pose": 13,
-      "start": 69.767753,
-      "end": 70.159772,
-      "impact": 70.134772
+      "start": 69.746165,
+      "end": 70.140133,
+      "impact": 70.115133
     },
     {
       "type": "hand-swish",
       "pose": 14,
-      "start": 75.232628,
-      "end": 75.400792,
-      "impact": 75.375792
+      "start": 74.074936,
+      "end": 74.243099,
+      "impact": 74.218099
     },
     {
       "type": "hand-swish",
       "pose": 15,
-      "start": 80.669932,
-      "end": 80.838095,
-      "impact": 80.813095
+      "start": 80.520348,
+      "end": 80.688511,
+      "impact": 80.663511
     },
     {
       "type": "hand-swish",
       "pose": 16,
-      "start": 84.520133,
-      "end": 84.688296,
-      "impact": 84.663296
+      "start": 84.370553,
+      "end": 84.538716,
+      "impact": 84.513716
     },
     {
       "type": "kick-swish",
       "pose": 17,
-      "start": 90.073308,
-      "end": 90.465326,
-      "impact": 90.440326
+      "start": 90.0518,
+      "end": 90.445769,
+      "impact": 90.420769
     },
     {
       "type": "kihap",
       "pose": 17,
-      "start": 90.440326,
-      "end": 91.140326,
-      "impact": 90.440326
+      "start": 90.420769,
+      "end": 91.120769,
+      "impact": 90.420769
     },
     {
       "type": "hand-swish",
       "pose": 18,
-      "start": 96.18442,
-      "end": 96.352583,
-      "impact": 96.327583
+      "start": 94.747806,
+      "end": 94.915969,
+      "impact": 94.890969
     },
     {
       "type": "hand-swish",
       "pose": 19,
-      "start": 101.894822,
-      "end": 102.062985,
-      "impact": 102.037985
+      "start": 102.04999,
+      "end": 102.218153,
+      "impact": 102.193153
     },
     {
       "type": "hand-swish",
       "pose": 20,
-      "start": 105.876987,
-      "end": 106.04515,
-      "impact": 106.02015
+      "start": 106.261144,
+      "end": 106.429308,
+      "impact": 106.404308
     },
     {
       "type": "hand-swish",
       "pose": 21,
-      "start": 111.868224,
-      "end": 112.036387,
-      "impact": 112.011387
+      "start": 112.984945,
+      "end": 113.153108,
+      "impact": 113.128108
     },
     {
       "type": "hand-swish",
       "pose": 22,
-      "start": 115.99297,
-      "end": 116.161133,
-      "impact": 116.136133
+      "start": 117.349373,
+      "end": 117.517536,
+      "impact": 117.492536
     },
     {
       "type": "hand-swish",
       "pose": 23,
-      "start": 121.581504,
-      "end": 121.749667,
-      "impact": 121.724667
+      "start": 122.543537,
+      "end": 122.711701,
+      "impact": 122.686701
     },
     {
       "type": "hand-swish",
       "pose": 24,
-      "start": 126.68472,
-      "end": 126.852884,
-      "impact": 126.827884
+      "start": 127.5678,
+      "end": 127.735963,
+      "impact": 127.710963
     },
     {
       "type": "kick-swish",
       "pose": 25,
-      "start": 131.05458,
-      "end": 131.446598,
-      "impact": 131.421598
+      "start": 132.065736,
+      "end": 132.459705,
+      "impact": 132.434705
     },
     {
       "type": "kick-swish",
       "pose": 26,
-      "start": 135.652035,
-      "end": 136.044053,
-      "impact": 136.019053
+      "start": 136.663219,
+      "end": 137.057187,
+      "impact": 137.032187
     },
     {
       "type": "hand-swish",
       "pose": 27,
-      "start": 141.577703,
-      "end": 141.745866,
-      "impact": 141.720866
+      "start": 141.104755,
+      "end": 141.272918,
+      "impact": 141.247918
     },
     {
       "type": "hand-swish",
       "pose": 28,
-      "start": 146.210322,
-      "end": 146.378485,
-      "impact": 146.353485
+      "start": 147.09351,
+      "end": 147.261673,
+      "impact": 147.236673
     }
   ]
 }

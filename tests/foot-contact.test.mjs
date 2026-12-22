@@ -61,7 +61,8 @@ test('planted feet stay planted, and stepping feet lift before they travel, in a
 test('staged moves land, then turn; a jump travels only in the air; staged footwork keeps a foot on the floor', () => {
   const grounded = leg => Object.keys(contacts(leg)).length > 0;
   // Won-Hyo 27 (land, then turn left): the body doesn't turn while the kicking foot comes down, the standing left foot
-  // stays planted through the landing, and the whole 200° turn happens after it. Both feet are never off the floor.
+  // stays planted through the landing, and the whole 270° turn happens after it (the hips, already turned over in the side kick,
+  // do the rest of it). Both feet are never off the floor.
   const wh = motions['won-hyo'], p = wh.referencePlans[27];
   assert.equal(p.entry.footAction, 'land-then-turn-left');
   let landed = null, prev = wh.poseAtTime(p.start), leftSlip = 0;
@@ -74,7 +75,7 @@ test('staged moves land, then turn; a jump travels only in the air; staged footw
   }
   assert.ok(landed !== null && landed < p.start + .6 * p.duration, 'the kicking foot lands in the first stage');
   assert.ok(leftSlip < 1e-3, `won-hyo 27: the standing foot slides ${(leftSlip * 100).toFixed(2)} cm while the other lands`);
-  assert.equal(wh.poseAtTime(p.at).yaw - p.before.yaw, p.dyaw, 'the full turn, after the landing');
+  assert.equal(p.dyaw, 270); assert.ok(Math.abs(wh.poseAtTime(p.at).yaw - p.before.yaw - p.hipTurn) < 1e-9 && p.hipTurn > 120, 'the full turn, after the landing');
   // Yul-Gok 36 (jump back): the foot that isn't stepping doesn't travel or turn while its sole is within 4 cm of the floor.
   const yg = motions['yul-gok'], q = yg.referencePlans[36], R0 = q.before.feet.right, R1 = q.after.feet.right;
   assert.equal(q.entry.footAction, 'jump-back');

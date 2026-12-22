@@ -62,7 +62,7 @@ test('real skin weights: the crotch seam never ties the two legs together, and h
   const skin = restPositions('skin');
   for (const S of ['L', 'R']) {
     const ankle = meta.bones[boneIndex['foot.' + S]].head[1];
-    for (let i = 0; i < skin.length; i++) if (skin[i].y < ankle - .01 && Math.sign(skin[i].x) === (S === 'L' ? 1 : -1)) assert.equal(weightsOf('skin', i)['foot.' + S], 1, `foot vertex ${i} below the ankle`);
+    for (let i = 0; i < skin.length; i++) if (skin[i].y < ankle - .01 && Math.sign(skin[i].x) === (S === 'L' ? 1 : -1)) { const w = weightsOf('skin', i); assert.ok(Math.abs((w['foot.' + S] || 0) + (w['toes.' + S] || 0) - 1) < 1e-6, `foot vertex ${i} below the ankle follows only that foot and its toes`); }
     // No vertex on the thumb is pulled by the thumb tip and the palm at once (that tore the thumb's base when it tucked).
     for (let i = 0; i < skin.length; i++) { const w = weightsOf('skin', i); if (w['thumb2.' + S] && w['hand.' + S]) assert.fail(`skin ${i} mixes the thumb tip and the palm`); }
   }
@@ -106,12 +106,12 @@ test('the ready stance stays grounded and flat when the performer faces each of 
   }
 });
 
-test('side kicks present the sole to the target in every lesson', () => {
+test('side kicks present the sole to the target, the toes about level, in every lesson', () => {
   let kicks = 0;
   for (const [id, i] of held) {
     const m = motions[id], p = m.poseAtTime(poseTime(m, i));
     for (const [side, S] of [['left', 'L'], ['right', 'R']]) {
-      const l = p.legs[side]; if (!(l.ankle[1] > .3 && l.pitch <= -80)) continue;
+      const l = p.legs[side], kick = m.referencePlans?.[i]?.kick; if (!(kick?.side === side && /side-kick/.test(kick.type))) continue;
       apply(p); kicks++;
       // The sole slab (the foot skin that rests on the floor in the rest pose), fitted after posing: its outward
       // normal must point along the shin toward the target.
@@ -127,9 +127,12 @@ test('side kicks present the sole to the target in every lesson', () => {
       if (n.dot(c0.clone().sub(centre)) < 0) n.negate();
       const toTarget = V(l.ankle).sub(V(l.knee)).normalize();
       assert.ok(deg(n.angleTo(toTarget)) <= 35, `${id} pose ${i + 1} ${side}: sole ${deg(n.angleTo(toTarget)).toFixed(0)}° from the kick`);
+      // The blade of the foot lies level: from heel to toes the drawn foot rises or drops by no more than 25° (it pointed 44–82° up).
+      const byZ = [...footVerts[S]].sort((a, b) => R[a].z - R[b].z), mean = ks => ks.reduce((a, k) => a.add(meshes.skin.getVertexPosition(k, new THREE.Vector3())), new THREE.Vector3()).multiplyScalar(1 / ks.length), end = Math.ceil(byZ.length * .12), toe = mean(byZ.slice(-end)).sub(mean(byZ.slice(0, end))).normalize();
+      assert.ok(Math.abs(deg(Math.asin(toe.y))) <= 25, `${id} pose ${i + 1} ${side}: toes ${deg(Math.asin(toe.y)).toFixed(0)}° above level`);
     }
   }
-  assert.ok(kicks >= 10, `side kicks measured: ${kicks}`);
+  assert.ok(kicks >= 20, `side kicks measured: ${kicks}`);
 });
 
 test('retargeting: joints land on the lesson\'s joints within 1 mm and no bone flips between frames, in all 23 lessons', () => {
@@ -307,10 +310,12 @@ test('finger and thumb joints turn smoothly in all 23 lessons, and seeking gives
   }
   assert.ok(worst > 1, 'fingers do move');
   // Repeatable: the shape-changing stretch of Sipjin sampled in order and then in a shuffled order gives identical fingers.
-  const m = motions.sipjin, times = Array.from({length: 120}, (_, i) => 104 + i / 30), at = new Map();
+  const m = motions.sipjin, mixing = t => ['left', 'right'].some(s => { const x = m.poseAtTime(t).arms[s].shapeMix; return x > .2 && x < .8; });
+  let middle = 0; while (middle < m.DURATION && !mixing(middle)) middle += 1 / 60;   // where a hand goes from one open shape to another
+  const times = Array.from({length: 120}, (_, i) => Math.max(0, middle - 2) + i / 30), at = new Map();
   for (const t of times) { apply(m.poseAtTime(t)); at.set(t, fingers.map(b => b.quaternion.toArray().join())); }
   for (const t of [...times].sort((a, b) => Math.sin(a * 999) - Math.sin(b * 999))) { apply(m.poseAtTime(t)); assert.deepEqual(fingers.map(b => b.quaternion.toArray().join()), at.get(t), `t=${t}`); }
   // The blend shows in the pose only while it is under way; held poses keep a single shape.
-  const p = m.poseAtTime(106.6); assert.ok(['left', 'right'].some(s => p.arms[s].shapeMix > 0 && p.arms[s].shapeMix < 1), 'a shape blend is under way at 106.6 s');
+  assert.ok(middle < m.DURATION && mixing(middle), 'a shape blend is under way in Sipjin');
   for (let i = 0; i < m.CHAPTERS.length; i++) { const q = m.poseAtTime(poseTime(m, i)); for (const s of ['left', 'right']) assert.equal(q.arms[s].shapeMix, undefined, `pose ${i + 1} ${s}`); }
 });
