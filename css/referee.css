@@ -119,4 +119,24 @@
 .rf-focus .rf-stage { top: 0; }
 .rf-focus .rf-viewer { max-width: calc((100vh - 220px) * 16 / 9); max-width: calc((100dvh - 220px) * 16 / 9); min-width: min(100%, 280px); margin-inline: auto; }
 .rf-focus .rf-canvas { touch-action: none; }
+/* A phone held sideways: the arena and the answers side by side, both on the screen at once. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .rf-focus .rf-practice { padding: 8px 12px; }
+  .rf-focus .rf-play { grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr); align-items: start; gap: 12px; }
+  .rf-focus .rf-viewer { max-width: calc((100vh - 136px) * 16 / 9); max-width: calc((100dvh - 136px) * 16 / 9); }
+  .rf-focus .rf-head { min-width: 0; line-height: 1.25; }
+  .rf-focus .rf-head h2 { font-size: .95rem; }
+  .rf-focus .rf-profile { font-size: .75rem; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rf-focus .rf-bar-tools { flex-wrap: nowrap; flex-shrink: 0; }
+  .rf-focus .rf-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rf-focus .rf-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; margin-bottom: 6px; }
+  /* The facts and all four answers fit beside the arena without scrolling. */
+  .rf-focus .rf-panel { gap: 6px; }
+  .rf-focus .rf-evidence { padding: 6px 8px; }
+  .rf-focus .rf-evidence h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rf-focus .rf-evidence dl { gap: 3px; }
+  .rf-focus .rf-evidence dl > div { grid-template-columns: 5.4em minmax(0, 1fr); }
+  .rf-focus .rf-evidence :is(dt, dd) { font-size: .76rem; line-height: 1.3; }
+  .rf-focus .rf-question legend { font-size: .88rem; margin-bottom: 4px; }
+}
 @media print { .rf-bar-tools, .rf-camera, .rf-controls, .rf-saved { display: none; } }

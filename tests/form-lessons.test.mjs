@@ -56,7 +56,12 @@ test('long turns, same-leg double kicks and airborne switching remain distinct',
  const d=motions.get('do-san').referencePlans.find(p=>p.entry?.n===7);assert.equal(d.dyaw,360);
  const k=motions.get('koryo').referencePlans.filter(p=>p.entry?.n===2&&p.kick);assert.equal(k.length,2);assert.ok(k.every(p=>p.kick.side==='right'));assert.ok(k[0].after.feet.right.pos[1]<k[1].after.feet.right.pos[1]);
  const jumps=motions.get('taegeuk-8').referencePlans.filter(p=>p.kick?.airborne);assert.ok(jumps.length>=3);
- for(const p of jumps){const pose=motions.get('taegeuk-8').poseAtTime(p.start+p.duration*.5);assert.ok(pose.legs.left.ankle[1]>.10&&pose.legs.right.ankle[1]>.10);}
+ // As the kicking leg straightens, the other foot is still more than 10 cm off the floor (its ankle 7 cm above its sole).
+ for(const [id,plans]of [['taegeuk-8',jumps],['songahm-3',motions.get('songahm-3').referencePlans.filter(p=>/jump/.test(p.kick?.type||''))]])for(const p of plans){
+  const m=motions.get(id),side=p.kick.side,o=side==='left'?'right':'left',reach=l=>Math.hypot(...l.hip.map((v,k)=>v-l.ankle[k]));let t=p.start;
+  const full=reach(m.poseAtTime(p.at).legs[side]);while(t<p.at&&!(m.poseAtTime(t).legs[side].ankle[1]>.6&&reach(m.poseAtTime(t).legs[side])>full-.01))t+=1/120;
+  const pose=m.poseAtTime(t);assert.ok(t<p.at-.05&&pose.legs[o].ankle[1]>.17&&pose.legs[side].ankle[1]>.17,`${id} pose ${p.index+1}: the standing foot is ${(pose.legs[o].ankle[1]*100-7).toFixed(0)} cm off the floor as the leg straightens`);
+ }
  const bends=motions.get('won-hyo').referencePlans.filter(p=>p.actions.some(a=>a.type==='bending-ready'));assert.ok(bends.length>=2);
  for(const p of bends){const side=p.actions.find(a=>a.type==='bending-ready').side;assert.ok(p.after.feet[side].pos[1]>.4);assert.ok(near(p.after.feet[side==='left'?'right':'left'].pos[1],.07));}
 });

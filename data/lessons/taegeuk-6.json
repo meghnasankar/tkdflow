@@ -147,7 +147,8 @@
           "type": "roundhouse-kick",
           "side": "right",
           "facing": 0,
-          "turn": 0
+          "turn": 0,
+          "level": "high"
         },
         {
           "type": "outside-high-block",
@@ -163,7 +164,11 @@
         }
       ],
       "travel": "step",
-      "notes": "Roundhouse first faces original front; then turn left into the left forearm high outward block and right punch. Do not turn before the kick.",
+      "notes": [
+        "Right roundhouse kick toward the original front, before any turn.",
+        "Set the foot down, turn left into a front stance, and block high and outward with the left forearm.",
+        "On the same stance: right middle punch."
+      ],
       "heading": 90.0,
       "footAction": "step-left",
       "simultaneous": false
@@ -248,7 +253,7 @@
         }
       ],
       "travel": "draw-front",
-      "notes": "Slow low spreading block, five seconds; right and left hands move together.",
+      "notes": "Both arms move together and finish low, in front of the thighs.",
       "duration": 5,
       "movingFoot": "left",
       "footworkEvidence": "North Bay low opening block: left steps into parallel stance; MSU low wedge block: left foot moves toward original front before parallel stance.",
@@ -287,17 +292,21 @@
           "side": "left",
           "facing": 0,
           "turn": 0,
-          "kihap": true
+          "kihap": true,
+          "level": "high"
         },
         {
           "type": "low-block",
           "side": "right",
           "facing": 90,
-          "turn": 90
+          "turn": -270
         }
       ],
       "travel": "step",
-      "notes": "Left roundhouse kick toward the original front, with a kihap; then land facing left in a right low block.",
+      "notes": [
+        "Left roundhouse kick toward the original front, with a kihap.",
+        "Set the left foot down ahead, turn right three quarters of the way round on it, and block low with the right arm in a front stance."
+      ],
       "sourceNote": "Left roundhouse faces original front with kihap, then land right low block on leftward branch; counts grouped by19-count convention.",
       "kihap": false,
       "heading": 90.0,
@@ -337,7 +346,7 @@
     },
     {
       "n": 14,
-      "turn": -180.0,
+      "turn": 180.0,
       "facing": 270.0,
       "stance": "front",
       "lead": "left",

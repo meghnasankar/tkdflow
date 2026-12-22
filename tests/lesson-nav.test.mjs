@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { LessonPlayer } from '../js/lib/lesson-player.js';
 import { POSES } from '../js/lessons/taegeuk-1-data.js';
 import {
-  parsePoseParam, poseLinkProblemText, poseUrl, createPoseHistory, playerKeyAction, handlePlayerKey,
+  parsePoseParam, poseLinkProblemText, poseUrl, createPoseHistory, playerKeyAction, timelineKeyStep, handlePlayerKey,
   createLifecyclePause, copyText, copyStatusText, poseDescription,
 } from '../js/lib/lesson-nav.js';
 
@@ -219,14 +219,30 @@ describe('scoped keyboard controls', () => {
     assert.equal(key('k', button), 'toggle');
   });
 
-  test('range, select, text fields and editable content keep every key', () => {
+  test('select, text fields and editable content keep every key', () => {
     const targets = [
-      { tagName: 'INPUT', type: 'range' }, { tagName: 'SELECT' }, { tagName: 'INPUT', type: 'text' },
+      { tagName: 'SELECT' }, { tagName: 'INPUT', type: 'text' },
       { tagName: 'TEXTAREA' }, { tagName: 'DIV', isContentEditable: true },
     ];
     for (const t of targets) for (const k of ['ArrowLeft', 'ArrowRight', 'Home', 'End', ' ', 'k']) {
       assert.equal(key(k, t), null, `${t.tagName}${t.type ? `[${t.type}]` : ''} keeps ${JSON.stringify(k)}`);
     }
+  });
+
+  test('on the time slider Space, K and R play, pause and replay, and the arrows and Page keys move by whole seconds', () => {
+    const slider = { tagName: 'INPUT', type: 'range' }, along = (k, mods = {}) => timelineKeyStep({ key: k, target: slider, ...mods });
+    for (const k of [' ', 'k']) assert.equal(key(k, slider), 'toggle', JSON.stringify(k));
+    for (const k of ['r', 'R']) assert.equal(key(k, slider), 'replay', k);
+    // The rest are the slider's own (no pose steps from it): Home and End go to its ends as in any slider.
+    for (const k of ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', 'Tab', 'j']) assert.equal(key(k, slider), null, k);
+    assert.deepEqual(['ArrowLeft', 'ArrowDown', 'ArrowRight', 'ArrowUp', 'PageDown', 'PageUp'].map((k) => along(k)), [-1, -1, 1, 1, -5, 5]);
+    for (const k of ['Home', 'End', ' ', 'k', 'Tab', '1']) assert.equal(along(k), null, k);
+    for (const mods of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }, { shiftKey: true }, { isComposing: true }, { defaultPrevented: true }]) assert.equal(along('ArrowRight', mods), null, Object.keys(mods)[0]);
+    // Shift with an arrow is the pose step the hint under the player promises, on the timeline too.
+    assert.deepEqual(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', ' ', 'k', 'R'].map((k) => key(k, slider, { shiftKey: true })), ['prev', 'next', null, null, null, null, null, null, null]);
+    for (const mods of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }]) assert.equal(key('ArrowRight', slider, { shiftKey: true, ...mods }), null, Object.keys(mods)[0]);
+    for (const t of [{ tagName: 'SELECT' }, { tagName: 'INPUT', type: 'text' }]) assert.equal(key('ArrowRight', t, { shiftKey: true }), null, 'other controls keep Shift with an arrow');
+    for (const t of [region, { tagName: 'SELECT' }, { tagName: 'INPUT', type: 'text' }, { tagName: 'BUTTON' }, undefined]) assert.equal(timelineKeyStep({ key: 'ArrowRight', target: t }), null, `${t?.tagName ?? 'nothing'} is not the slider`);
   });
 
   test('modified keys, composition, handled events and menu keys are left alone', () => {

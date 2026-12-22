@@ -2,14 +2,15 @@
    what the decision rests on (contact lands on the scoring area at the stated time, a miss misses, a foot crosses the
    boundary, a fighter falls); every scenario is deterministic and answerable from its text alone. */
 import test from 'node:test';
+import {Worker} from 'node:worker_threads';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {PROFILES, CITES, decide, countAfter} from '../js/referee/rules.js';
-import {SCENARIOS, ARENA, KICKS, KICK_PLANS, planKick} from '../js/referee/scenarios.js';
-import {solveFighter, stateAt, strikePoint, distanceToTarget, forward, leftOf, pastBoundary, trunkShellPoint, trunkRadius, trunkTop, toBody, TRUNK, bodyGap, selfGap, footPoint} from '../js/referee/fighter.js';
-import {trunkProtector, placeProtector, protectorBottoms} from '../js/referee/arena.js';
+import {SCENARIOS, ARENA, KICKS, KICK_PLANS} from '../js/referee/scenarios.js';
+import {carried, moving, paceAt, solveFighter, stateAt, strikePoint, distanceToTarget, forward, leftOf, pastBoundary, trunkShellPoint, trunkRadius, trunkTop, toBody, TRUNK, HEAD, FOOT, bodyGap, selfGap, footPoint, headCentre} from '../js/referee/fighter.js';
+import {addHeadGear, contactMarker, trunkProtector, placeProtector, protectorBottoms} from '../js/referee/arena.js';
 import {framing, cameraFor, project, legacyCamera, PRESETS, HOME, ZOOM} from '../js/referee/framing.js';
-import {BODY, len, sub} from '../js/animation/motion-math.js';
+import {BODY, add, len, norm, scale, sub, rotY} from '../js/animation/motion-math.js';
 
 /* Written from WT Art. 12–14 (Nov 2026) and AAU Art. 9, 11, 22, 23 (eff. 11-01-2026), independently of rules.js. */
 const EXPECTED = {
@@ -382,6 +383,9 @@ test('push: both of the pusher\'s drawn hands rest on the protector for the whol
    (tc .. tc + 0.8 s) the kicker's planted feet slide at most 2 cm in all (the support foot pivots, it doesn't glide back),
    a kicker who falls included (the standing foot scraped 20 cm as the fall began), and the kicker lands clear of the
    defender: no kicker foot within 0.4 m of a defender foot, now or at the clip's end. */
+/* Where a planted foot holds the mat: the ball of the foot, which stays put while the foot turns on it (the ankle swings round it).
+   Its height is the ankle's, which says whether the foot is down. */
+const onMat = leg => { const b = rotY([0, 0, BODY.ballOffset], leg.yaw); return [leg.ankle[0] + b[0], leg.ankle[1], leg.ankle[2] + b[2]]; };
 test('kicks: no planted foot glides along the floor after contact, and the kicker lands clear of the defender\'s feet', () => {
   const kicks = SCENARIOS.filter(s => /^(instep|ball|heel)/.test((s.contact || s.miss)?.limb || ''));
   assert.ok(kicks.length >= 9, 'every kick scenario is checked');
@@ -390,7 +394,7 @@ test('kicks: no planted foot glides along the floor after contact, and the kicke
     const by = (s.contact || s.miss).by, other = by === 'blue' ? 'red' : 'blue';
     let slide = 0;
     for (const side of ['left', 'right']) { let prev = null;
-      for (let t = s.tc; t <= s.tc + .8 + 1e-9; t += 1 / 240) { const a = pose(s, by, t).legs[side].ankle; if (prev && prev[1] <= planted && a[1] <= planted) slide += h(a, prev); prev = a; } }
+      for (let t = s.tc; t <= s.tc + .8 + 1e-9; t += 1 / 240) { const a = onMat(pose(s, by, t).legs[side]); if (prev && prev[1] <= planted && a[1] <= planted) slide += h(a, prev); prev = a; } }
     assert.ok(slide <= .02, `${s.id}: the kicker's planted feet slide ${(slide * 100).toFixed(1)} cm after contact (at most 2 cm)`);
     for (const t of [s.tc + .8, s.duration]) {
       if (s.fall && t >= s.fall.by) continue;
@@ -464,10 +468,12 @@ test('kicks: the drawn foot lands on the target, not buried in it, and comes str
    dobok and gear) stay apart, the striking foot and shin on the target at contact excepted (the drawn trouser cuff there
    is checked on the mesh above), and the kicking leg stays clear of
    the kicker's own standing leg, arms, head and protector (a raised knee may press the protector by up to 5 cm). */
-test('kicks: the stored plans are the planner\'s, and the legs clear the defender and the kicker\'s own body', () => {
+test('kicks: the stored plans are the planner\'s, and the legs clear the defender and the kicker\'s own body', async () => {
   const names = new Set(KICKS.map(k => k.name));
   assert.deepEqual([...names].sort(), Object.keys(KICK_PLANS).sort(), 'every kick has a stored plan, and every plan is used');
-  for (const name of names) assert.deepEqual(planKick(KICKS.find(k => k.name === name).args), KICK_PLANS[name], `${name}: the stored plan is the planner's`);
+  const plan = name => new Promise((done, fail) => { const w = new Worker(new URL('./helpers/plan-kick.mjs', import.meta.url), {workerData: name}); w.once('message', done); w.once('error', fail); w.once('exit', code => code && fail(new Error(`planning ${name} stopped with ${code}`))); });
+  const planned = await Promise.all([...names].map(plan));   // each in its own thread: together they take as long as the slowest
+  for (const [i, name] of [...names].entries()) assert.deepEqual(planned[i], KICK_PLANS[name], `${name}: the stored plan is the planner's`);
   const parts = {head: ['head', 'neck'], trunk: ['trunk', 'chest'], 'below-waist': ['thigh.L', 'thigh.R']};
   for (const s of SCENARIOS.filter(s => /^(instep|heel)/.test((s.contact || s.miss)?.limb || ''))) {
     const c = s.contact || s.miss, side = c.limb.split(':')[1], k = side === 'left' ? 'L' : 'R';
@@ -502,6 +508,190 @@ test('kicks: every foot swings onto its target the way its technique does', () =
   }
 });
 
+/* A back kick is a thrust. Over the last 50 ms the heel drives at the target in a straight line (within 1.5 cm of it), rising at most
+   30 degrees and never falling, gaining on it all the way, never slower than 4 m/s. Swung from the hip in one go instead, it rises in
+   front of the defender, all but stops, and drops onto the protector. Nor is it flicked up first: before the drive the heel moves
+   no faster than 1.4 times the drive itself. (Until 22 December the drive had to be level within 3 cm. That made the heel rise the
+   whole way first, twice as fast as it then struck, like a mule's kick; the second control lifts it level again.) */
+test('back kicks: the heel drives straight in at the target', () => {
+  const drive = (keys, s) => { const c = s.contact, side = c.limb.split(':')[1], heel = t => strikePoint(solveFighter(stateAt(keys, t)), c.limb), to = heel(s.tc), from = heel(s.tc - .05), way = sub(to, from), dt = 1 / 240;
+    let slowest = 99, off = 0, fastest = 0, lift = 0, falls = 0; assert.ok(side);
+    for (let t = s.tc - .05; t < s.tc - 1e-6; t += dt) { const p = heel(t), q = heel(Math.min(s.tc, t + dt)), u = (len(sub(p, from)) / len(way)); slowest = Math.min(slowest, (len(sub(to, p)) - len(sub(to, q))) / dt); fastest = Math.max(fastest, len(sub(q, p)) / dt);
+      off = Math.max(off, len(sub(sub(p, from), way.map(x => x * u)))); falls = Math.max(falls, p[1] - q[1]); }
+    for (let t = s.tc - .35; t < s.tc - .06; t += dt) lift = Math.max(lift, len(sub(heel(t + dt), heel(t))) / dt);
+    return {slowest, off, falls, rise: Math.asin(way[1] / len(way)) * 180 / Math.PI, lift: lift / fastest}; };
+  const kicks = SCENARIOS.filter(s => /back kick/i.test(s.title)); assert.equal(kicks.length, 2);
+  for (const s of kicks) {
+    const keys = s.keys[s.contact.by], d = drive(keys, s);
+    assert.ok(d.slowest > 4, `${s.id}: the heel closes on the target at ${d.slowest.toFixed(1)} m/s at its slowest`);
+    assert.ok(d.off < .015, `${s.id}: ${(d.off * 100).toFixed(1)} cm off its straight line on the way in`);
+    assert.ok(d.rise >= 0 && d.rise < 30 && d.falls < .002, `${s.id}: it rises ${d.rise.toFixed(0)} degrees on the way in`);
+    assert.ok(d.lift < 1.4, `${s.id}: before the drive the heel is flicked up at ${d.lift.toFixed(2)} times its speed`);
+    const i = keys.findIndex(k => k.t === s.tc), side = s.contact.limb.split(':')[1], {swing, onShin} = keys[i - 1], swung = drive([...keys.slice(0, i - 1), {...keys[i], ease: undefined, strike: side, swing, onShin}, ...keys.slice(i + 1)], s);
+    assert.ok(swung.slowest < 2 && swung.falls > .002, 'swung from the hip it does neither');
+    const cocked = structuredClone(keys[i - 1]), foot = cocked.state.feet[side], hit = keys[i].state.feet[side]; foot.pos[0] = hit.pos[0] + (foot.pos[0] - hit.pos[0]) * .9; foot.pos[2] = hit.pos[2] + (foot.pos[2] - hit.pos[2]) * .9; foot.pos[1] = hit.pos[1];
+    assert.ok(drive([...keys.slice(0, i - 1), cocked, ...keys.slice(i)], s).lift > 1.7, 'control: lifted level with the target first, the lift is the fastest part');
+  }
+});
+
+/* Coming back is not the violent part: the striking foot or fist leaves no faster than 1.2 times its fastest approach, and once it
+   has come down from the target it does not rise again by more than 8 cm before the step down (a hand goes back up to its guard,
+   which is not a rebound). The back kick's heel left at 15.2 m/s after arriving at 6, dropped almost to the mat and rose 12 cm.
+   Control: folded in as fast as it was. */
+test('strikes: the limb comes back no more violently than it went', () => {
+  const back = (keys, s) => { const c = s.contact || s.miss, at = t => strikePoint(solveFighter(stateAt(keys, t)), c.limb), v = t => len(sub(at(t + 1 / 480), at(t - 1 / 480))) * 240; let come = 0, go = 0, low = 9, rise = 0;
+    for (let t = s.tc - .35; t < s.tc - .004; t += 1 / 240) come = Math.max(come, v(t));
+    for (let t = s.tc + .004; t < s.tc + .4; t += 1 / 240) { go = Math.max(go, v(t)); const y = at(t)[1]; low = Math.min(low, y); rise = Math.max(rise, y - low); }
+    return {ratio: go / come, rise, foot: !/^fist/.test(c.limb)}; };
+  const strikes = SCENARIOS.filter(s => s.contact || s.miss); assert.ok(strikes.length >= 13);
+  for (const s of strikes) { const r = back(s.keys[(s.contact || s.miss).by], s);
+    assert.ok(r.ratio < 1.2, `${s.id}: it leaves at ${r.ratio.toFixed(2)} times its approach`); if (r.foot) assert.ok(r.rise < .08, `${s.id}: the foot drops and rises again by ${(r.rise * 100).toFixed(0)} cm`); }
+  const s = SCENARIOS.find(s => s.id === 'wt-turning-trunk'), keys = s.keys.blue, i = keys.findIndex(k => k.t === s.tc) + 2, fast = [...keys.slice(0, i), {...keys[i], t: s.tc + (keys[i].t - s.tc) * .6}, ...keys.slice(i + 1)];
+  assert.ok(back(fast, s).ratio > 1.2, 'control: folded in 0.6 of the time it whips');
+});
+
+/* Whoever throws a turning kick or a punch looks at the opponent as it lands and after (within 20 degrees); a back or spinning kick
+   looks over the shoulder as far as a neck turns (75). And a punch lands with the arm extended: its elbow bent under 58 degrees. */
+test('strikers keep their eyes on the opponent, and punches land with the arm extended', () => {
+  const wrap = a => ((a + 540) % 360 + 360) % 360 - 180, off = (p, q) => { const d = sub(headCentre(q), headCentre(p)); return Math.abs(wrap(Math.atan2(d[0], d[2]) * 180 / Math.PI - ((p.chestYaw ?? p.yaw) + (p.headYaw || 0)))); };
+  let punches = 0; for (const s of SCENARIOS.filter(s => s.contact || s.miss)) { const c = s.contact || s.miss, turned = /heel/.test(c.limb);
+    for (let t = s.tc; t <= s.tc + .6; t += 1 / 60) { const g = off(pose(s, c.by, t), pose(s, c.on, t)); assert.ok(g < (turned ? 76 : 20), `${s.id} at ${t.toFixed(2)} s: ${c.by} looks ${g.toFixed(0)} degrees past ${c.on}`); }
+    if (!/^fist/.test(c.limb)) continue; punches++;
+    const a = pose(s, c.by, s.tc).arms[c.limb.split(':')[1]], u = sub(a.elbow, a.shoulder), f = sub(a.wrist, a.elbow), bend = Math.acos((u[0] * f[0] + u[1] * f[1] + u[2] * f[2]) / len(u) / len(f)) * 180 / Math.PI;
+    assert.ok(bend < 58, `${s.id}: the elbow is bent ${bend.toFixed(0)} degrees as the fist lands`); }
+  assert.equal(punches, 3); const s = SCENARIOS.find(s => s.id === 'wt-trunk-kick'), p = pose(s, 'blue', s.tc); assert.ok(off({...p, headYaw: (p.headYaw || 0) + 40}, pose(s, 'red', s.tc)) > 20, 'control: a head turned away');
+});
+
+/* The pushed fighter reacts to the push, not before it: her guard stays at its height (within 6 cm) until the hands arrive and through
+   the push, and she is leaning back once it has begun. She used to throw both fists up a tenth of a second before she was touched. */
+test('push: the pushed fighter keeps her guard up and leans back', () => {
+  const s = SCENARIOS.find(s => s.push), {from, to, on} = s.push, hands = t => { const p = pose(s, on, t); return ['left', 'right'].map(k => p.arms[k].wrist[1] - p.pelvis[1]); }, start = hands(0);
+  const least = t => Math.max(...hands(t).map((y, i) => Math.abs(y - start[i])));
+  for (let t = 0; t <= to; t += 1 / 60) assert.ok(least(t) < .06, `${t.toFixed(2)} s: her hands are ${(least(t) * 100).toFixed(0)} cm from their height in the guard`);
+  for (let t = from + .3; t <= to; t += 1 / 30) assert.ok(pose(s, on, t).lean <= -5, `${t.toFixed(2)} s: she does not lean back`);
+  for (let t = 0; t <= from; t += 1 / 30) assert.ok(pose(s, on, t).lean > -1, `${t.toFixed(2)} s: she leans before the hands are on her`);
+});
+
+/* The gold marker rides on the fighter who was struck: for its 0.6 s it stays on the struck surface, wherever the head, trunk or thigh
+   goes. It stayed where the contact was in the air, up to 12.6 cm off the head as that rocked away (the control). */
+test('the contact marker stays on the spot that was struck', () => {
+  let left = 0; const hits = SCENARIOS.filter(s => s.contact);
+  for (const s of hits) { const c = s.contact, was = pose(s, c.on, s.tc), p = strikePoint(pose(s, c.by, s.tc), c.limb), d0 = distanceToTarget(was, c.region, p); let far = 0;
+    for (let t = s.tc; t <= s.tc + .6; t += 1 / 60) { const now = pose(s, c.on, t), d = Math.abs(distanceToTarget(now, c.region, carried(c.region, was, now, p)) - d0); assert.ok(d < .02, `${s.id} at ${t.toFixed(2)} s: the marker is ${(d * 100).toFixed(1)} cm off the ${c.region}`); far = Math.max(far, Math.abs(distanceToTarget(now, c.region, p) - d0)); }
+    if (far > .04) left++; }
+  assert.ok(left >= 6, `control: left in the air it would be more than 4 cm off in ${left} of ${hits.length} exchanges`);
+  // On a head that turns it goes round with the face, not only along with the skull (which is a ball: the distance to it does not tell).
+  const was = pose(hits[0], hits[0].contact.on, hits[0].tc), turned = {...was, headYaw: (was.headYaw || 0) + 40}, spot = add(headCentre(was), rotY([0, 0, HEAD.radius], (was.chestYaw ?? was.yaw) + (was.headYaw || 0) + 30)), at = sub(carried('head', was, turned, spot), headCentre(turned));
+  const round = Math.atan2(at[0], at[2]) * 180 / Math.PI - (turned.chestYaw ?? turned.yaw) - turned.headYaw; assert.ok(Math.abs(((round - 30) % 360 + 540) % 360 - 180) < .5, `struck 30° left of the nose, the marker is ${(((round % 360) + 540) % 360 - 180).toFixed(0)}° from it once the head has turned`);
+  assert.match(readFileSync(new URL('../js/referee/arena.js', import.meta.url), 'utf8'), /flash\.show\(c \? time - scenario\.tc : -1, \(\) => \{ const hit = poses\(scenario\.tc\); return carried\(c\.region, hit\[c\.on\], p\[c\.on\], strikePoint\(hit\[c\.by\], c\.limb\)\); \}\);/);
+});
+
+/* A fall is a fall: from the loss of balance to the floor the hips speed up no faster than anything that drops (9.8 m/s²). They were pulled down
+   at 12.7. The same fall played a fifth faster is over it (the control). */
+test('a fighter who falls comes down no faster than gravity', () => {
+  let falls = 0;
+  for (const s of SCENARIOS.filter(s => s.fall)) {
+    const h = 1 / 120, y = (t, rate) => pose(s, s.fall.fighter, t * rate).pelvis[1], pull = rate => { let most = 0; for (let t = s.tc / rate; t < s.fall.by / rate - h; t += h) most = Math.max(most, -(y(t + h, rate) - 2 * y(t, rate) + y(t - h, rate)) / h / h); return most; };
+    falls++; assert.ok(y(s.tc, 1) - y(s.fall.by, 1) > .5, `${s.id}: she goes down to the floor`); assert.ok(pull(1) < 9.8, `${s.id}: the hips are pulled down at ${pull(1).toFixed(1)} m/s²`); assert.ok(pull(1.2) > 9.8, `a fifth faster it is ${pull(1.2).toFixed(1)}`);
+  }
+  assert.ok(falls >= 1);
+});
+
+/* On the way from the chamber to the target the kicker's hips keep going: they don't swing past where they are at contact and back. In the
+   spinning kick they went 10 cm beyond it (the control). */
+test('kicks: the hips go to where they are at contact, not past it and back', () => {
+  const past = path => { const end = path.at(-1), way = norm(sub(end, path[0])); return Math.max(...path.map(p => sub(p, end).reduce((n, v, i) => n + v * way[i], 0))); };
+  let kicks = 0;
+  for (const s of SCENARIOS.filter(s => s.contact && /^(instep|heel)/.test(s.contact.limb))) {
+    const path = Array.from({length: 18}, (_, k) => pose(s, s.contact.by, s.tc - (17 - k) / 100).pelvis); kicks++;
+    assert.ok(past(path) < .01, `${s.id}: the hips go ${(past(path) * 100).toFixed(1)} cm past where they are at contact`);
+    const swung = path.map((p, k) => k === 10 ? add(path.at(-1), scale(norm(sub(path.at(-1), path[0])), .1)) : p); assert.ok(past(swung) > .09);
+  }
+  assert.ok(kicks >= 9, `${kicks} kicks`);
+});
+
+test('the flash at a contact lasts .6 s and shows through the fighter it landed on', () => {
+  const {marker, ghost, show} = contactMarker(), spot = [.1, 1.2, .3], both = [marker, ghost];
+  for (const age of [-.01, .61, -1]) { show(age, () => assert.fail('nothing to place')); assert.ok(both.every(m => !m.visible), `${age} s`); }
+  let last = 1;
+  for (const age of [0, .2, .4, .59]) { show(age, () => spot);
+    for (const m of both) { assert.ok(m.visible); assert.deepEqual(m.position.toArray(), spot); assert.ok(Math.abs(m.scale.x - 1 - 1.5 * age) < 1e-9); }
+    assert.ok(ghost.material.opacity > 0 && ghost.material.opacity < .5 * marker.material.opacity && marker.material.opacity < last, `${age} s: the copy is fainter and both fade`); last = marker.material.opacity; }
+  // The body in front hides the marker but not the copy, which is drawn after everything else.
+  assert.ok(marker.material.depthTest && !ghost.material.depthTest && ghost.renderOrder > marker.renderOrder);
+  assert.match(readFileSync(new URL('../js/referee/arena.js', import.meta.url), 'utf8'), /scene\.add\(flash\.marker, flash\.ghost\)/);
+});
+
+/* Slow motion slows the exchange, not the standing about before and after it: at a quarter speed nothing happened for four seconds after
+   Play. While time runs at full speed nobody moves, in any exchange. */
+test('slow motion is for the exchange: full speed only while nobody moves', () => {
+  let full = 0, before = 0;
+  for (const s of SCENARIOS) {
+    const span = moving(s), at = t => ['blue', 'red'].flatMap(on => { const p = pose(s, on, t); return [p.pelvis, ...['left', 'right'].flatMap(k => [p.arms[k].wrist, p.legs[k].ankle])]; }), STEP = 1 / 30; let wait = 0;
+    assert.ok(span.from < span.to && span.to <= s.duration, s.id);
+    for (let t = 0; t < s.duration - STEP; t += STEP) {
+      const pace = paceAt(t, .25, span); assert.equal(paceAt(t, 1, span), 1); assert.equal(paceAt(t, 2, span) >= 1, true); if (t < span.from) wait += STEP / pace;
+      if (pace === 1) { full++; const a = at(t), b = at(t + STEP), most = Math.max(...a.map((q, k) => len(sub(q, b[k])))); assert.ok(most < .002, `${s.id} at ${t.toFixed(2)} s: a joint moves ${(most * 1000).toFixed(1)} mm in a frame at full speed`); }
+      else assert.equal(pace, .25);
+    }
+    if (s.tc) assert.equal(paceAt(s.tc, .25, span), .25, `${s.id}: the contact itself is slow`);
+    assert.ok(wait < 1.8, `${s.id}: at a quarter speed the first movement comes ${wait.toFixed(1)} s after Play`); before = Math.max(before, 4 * span.from);
+  }
+  assert.ok(full > 300, `${full} frames at full speed`); assert.ok(before > 3, `slowed from the start, one would begin ${before.toFixed(1)} s after Play (control)`);
+  assert.match(readFileSync(new URL('../js/referee/arena.js', import.meta.url), 'utf8'), /time \+ dt \* paceAt\(time, rate, span\)/);
+});
+
+/* The head protector is closed over the crown and the forehead and open over the face; the hair it covers is under it, not through it. */
+test('the head protector covers the hair of the crown and leaves the face free', async () => {
+  const {THREE, core, meta, binary} = await import('./helpers/detailed-avatar.mjs'), fighter = () => core.buildAvatar(meta, binary.slice(0)).root;
+  const centre = root => { root.updateMatrixWorld(true); const c = root.getObjectByName('chest').getWorldPosition(new THREE.Vector3()); return c.add(new THREE.Vector3(...HEAD.centre)); };
+  const points = (root, name) => { const P = root.children.find(o => o.isSkinnedMesh && o.name === name).geometry.attributes.position; return Array.from({length: P.count}, (_, i) => new THREE.Vector3().fromBufferAttribute(P, i)); };
+  const worn = fighter(), gear = addHeadGear(worn, 0xc8102e), c = centre(worn), ray = new THREE.Raycaster();
+  const shell = way => { ray.set(c, way); return ray.intersectObjects([gear, ...gear.children], false)[0]?.distance ?? 0; };   // how far out the protector is that way; 0: open
+  const seen = root => points(root, 'hair').filter(p => { const out = p.clone().sub(c), r = out.length(); return Math.acos(out.y / r) < .95 && r > shell(out.normalize()); }).length;
+  assert.equal(seen(worn), 0, 'hair of the crown shows through the protector or beside it');
+  assert.ok(seen(fighter()) > 20, 'the hair as it is without a protector would (negative control)');
+  const face = points(worn, 'skin').map(p => p.clone().sub(c)).filter(v => v.length() > .08 && v.length() < .16 && Math.abs(Math.atan2(v.x, v.z)) < .45 && Math.acos(v.y / v.length()) > 1.15 && Math.acos(v.y / v.length()) < 2);
+  assert.ok(face.length > 100 && face.every(v => !shell(v.normalize())), `the face is open (${face.length} points)`);
+});
+
+/* The kick that misses has to look like one from the view the exchange opens in (Side: the picture's width is the line between the
+   fighters). Nowhere does any of the foot, while it is as high as the head, come within 6 cm of the head protector across that
+   picture, and it swings on through instead of stopping dead as a kick on a target does. It stopped 10 cm to the side of the
+   head, in line with the camera: a learner saw the same picture as the kick that touches. */
+test('the kick that misses is seen to miss, in the view the exchange opens in', () => {
+  const s = SCENARIOS.find(s => s.miss), side = s.miss.limb.split(':')[1], gap = keys => { let least = 9;
+    for (let t = s.tc - .2; t <= s.tc + .3; t += 1 / 240) { const leg = solveFighter(stateAt(keys, t)).legs[side], head = headCentre(pose(s, s.miss.on, t));
+      for (const q of FOOT.hull) { const p = footPoint(leg, side, q); if (Math.abs(p[1] - head[1]) < HEAD.radius) least = Math.min(least, head[2] - HEAD.radius - p[2]); } }
+    return least; };
+  assert.equal(HOME.azimuth, 90, 'the Side view looks across the line between the fighters');
+  assert.ok(gap(s.keys.blue) > .06, `${(gap(s.keys.blue) * 100).toFixed(1)} cm between the foot and the head in the picture`);
+  const touch = SCENARIOS.find(x => x.id === 'aau-grassroot-head-touch'); assert.ok(gap(touch.keys.blue) < 0, 'the kick that touches shows no gap');
+  const at = t => pose(s, 'blue', t).legs[side].ankle, speed = t => len(sub(at(t + 1 / 240), at(t))) * 240;
+  for (let t = s.tc - .06; t < s.tc + .15; t += 1 / 240) assert.ok(speed(t) > 3, `the foot slows to ${speed(t).toFixed(1)} m/s at ${t.toFixed(2)} s`);
+});
+
+/* A trunk kick lands on the protector's middle, not its bottom binding, where it looked like a kick to the belt. */
+test('trunk kicks land on the middle of the protector', () => {
+  const at = Object.values(KICK_PLANS).filter(p => p.target.at === 'trunk').map(p => p.target.y); assert.ok(at.length >= 2);
+  for (const y of at) assert.ok(y > TRUNK.bottom + .09 && y < trunkTop(0) - .05, `${((y - TRUNK.bottom) * 100).toFixed(0)} cm above its lower edge`);
+});
+
+/* Both fighters keep a whole shadow in every exchange. The light follows the point between them; the area one performer needs
+   cut off the rear foot of a fighter who had turned away. */
+test('no fighter stands outside the area the shadow covers', async () => {
+  const THREE = await import('../vendor/three/three.module.js'), {createLights} = await import('../js/animation/stage.js');
+  assert.match(readFileSync(new URL('../js/referee/arena.js', import.meta.url), 'utf8'), /createLights\(scene, \{wide: true\}\)/);
+  const outside = options => { const scene = new THREE.Scene(), lights = createLights(scene, options), cam = lights.key.shadow.camera, out = new Set();
+    for (const s of SCENARIOS) for (let t = 0; t <= s.duration + 1e-9; t += 1 / 20) {
+      const p = [pose(s, 'blue', t), pose(s, 'red', t)]; lights.follow(p[0].pelvis.map((v, i) => (v + p[1].pelvis[i]) / 2)); scene.updateMatrixWorld(true);
+      cam.position.setFromMatrixPosition(lights.key.matrixWorld); cam.lookAt(new THREE.Vector3().setFromMatrixPosition(lights.key.target.matrixWorld)); cam.updateMatrixWorld(true);
+      const view = cam.matrixWorld.clone().invert();
+      for (const f of p) for (const side of ['left', 'right']) for (const q of [...FOOT.hull.map(h => footPoint(f.legs[side], side, h)), headCentre(f)]) { const v = new THREE.Vector3(...q).applyMatrix4(view); if (v.x < cam.left || v.x > cam.right || v.y < cam.bottom || v.y > cam.top) out.add(s.id); } }
+    return [...out]; };
+  assert.deepEqual(outside({wide: true}), []); assert.ok(outside({}).includes('wt-turning-then-fall'), 'the area for one performer is too small');
+});
+
 /* Walking: no fighter skates. A foot is planted while its ankle is within 1.5 cm of standing height; over a whole
    exchange it moves at most 10 cm along the floor while planted (fighters step: a moving foot lifts). The published
    boundary and push exchanges slid the feet 0.7–3.4 m. A fall too: the standing foot pivots where it is (it scraped
@@ -511,9 +701,12 @@ test('fighters step instead of gliding: planted feet hardly move along the floor
   for (const s of SCENARIOS) for (const who of ['blue', 'red']) {
     let slide = 0;
     for (const side of ['left', 'right']) { let prev = null;
-      for (let t = 0; t <= s.duration + 1e-9; t += dt) { const a = pose(s, who, t).legs[side].ankle; if (prev && prev[1] <= planted && a[1] <= planted) slide += Math.hypot(a[0] - prev[0], a[2] - prev[2]); prev = a; } }
+      for (let t = 0; t <= s.duration + 1e-9; t += dt) { const a = onMat(pose(s, who, t).legs[side]); if (prev && prev[1] <= planted && a[1] <= planted) slide += Math.hypot(a[0] - prev[0], a[2] - prev[2]); prev = a; } }
     assert.ok(slide <= .10, `${s.id}: ${who}'s planted feet slide ${(slide * 100).toFixed(1)} cm along the floor (at most 10 cm)`);
   }
+  // The measure sees a foot that turns about its ankle, as the standing foot of every kick did: its ball sweeps over the mat.
+  let swept = 0, prev = null; for (let d = 0; d <= 90; d++) { const b = onMat({ankle: [0, BODY.ankleHeight, 0], yaw: d}); if (prev) swept += Math.hypot(b[0] - prev[0], b[2] - prev[2]); prev = b; }
+  assert.ok(swept > .15, `a foot turned a quarter about its ankle sweeps its ball ${(swept * 100).toFixed(1)} cm`);
 });
 
 /* The two fighters' legs never pass through each other: in every exchange their thighs, shins and feet (fighter.js
@@ -589,6 +782,25 @@ test('punches: the punching arm passes the defender\'s guard without going throu
       const A = posed(pose(s, c.by, t), [S]), D = posed(pose(s, c.on, t), ['L', 'R']), n = crossings(A, D) + crossings(D, A);
       assert.equal(n, 0, `${s.id} at ${t.toFixed(3)} s: the punching arm crosses the defender's arms (${n} edge crossings)`);
     }
+  }
+});
+
+/* Nor does it go through the puncher's own other arm: that fist guards the face right in front of the punching one, which
+   leaves and comes home round the outside of it. The same drawn triangles, from the elbows down, 60 times a second
+   through the whole exchange. Straight out and back the fists passed through each other (up to 515 edge crossings). */
+test('punches: the punching hand leaves and comes home round the guarding hand, not through it (drawn meshes)', async () => {
+  const THREE = await import('../vendor/three/three.module.js'), {createAvatarCore} = await import('../js/animation/avatar-core.js');
+  const meta = JSON.parse(readFileSync(new URL('../assets/animation/avatar-v2.json', import.meta.url))), bin = readFileSync(new URL('../assets/animation/avatar-v2.bin', import.meta.url));
+  const core = createAvatarCore(THREE), av = core.buildAvatar(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength)), poser = core.createPoser(av), names = meta.bones.map(b => b.name);
+  const ARM = /^(elbow|fore|hand|index\d|middle\d|ring\d|pinky\d|thumb\d)\.([LR])$/, parts = {L: [], R: []}, v = new THREE.Vector3();
+  av.root.traverse(m => { if (!m.isSkinnedMesh || (m.name !== 'skin' && m.name !== 'cloth')) return;
+    const a = m.geometry.attributes, idx = m.geometry.index.array, side = i => { let w = -1, bi = 0; for (let k = 0; k < 4; k++) { const x = a.skinWeight.getComponent(i, k); if (x > w) { w = x; bi = a.skinIndex.getComponent(i, k); } } return ARM.exec(names[bi])?.[2]; };
+    for (let t = 0; t < idx.length; t += 3) { const S = side(idx[t]); if (S && side(idx[t + 1]) === S && side(idx[t + 2]) === S) parts[S].push([m, idx[t]], [m, idx[t + 1]], [m, idx[t + 2]]); } });
+  const through = state => { poser(solveFighter(state)); av.root.updateMatrixWorld(true); const [A, B] = ['L', 'R'].map(S => parts[S].map(([m, i]) => { m.getVertexPosition(i, v); v.applyMatrix4(m.matrixWorld); return [v.x, v.y, v.z]; })); return crossings(A, B) + crossings(B, A); };
+  const worst = keys => { let n = 0; for (let t = .7; t <= 1.8; t += 1 / 60) n = Math.max(n, through(stateAt(keys, t))); return n; };
+  for (const s of SCENARIOS.filter(s => /^fist/.test(s.contact?.limb || ''))) {
+    const keys = s.keys[s.contact.by]; assert.equal(worst(keys), 0, `${s.id}: the puncher's hands or sleeves go through each other`);
+    if (s.id === 'wt-hand-head') assert.ok(worst(keys.map(({handVia, ...k}) => k)) > 50, 'straight out and back, they do');
   }
 });
 

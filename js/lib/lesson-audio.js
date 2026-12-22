@@ -1,23 +1,34 @@
 /* Recorded audio follows the lesson clock. Nothing is generated in a browser. */
-export function createLessonAudio(audio,{onFail=()=>{},now=()=>performance.now(),timeoutMs=10000}={}){
- let enabled=true,failed=!audio,pending=false,version=0,waitingSince=null,lastSeek=null;
- function stop(){version++;pending=false;waitingSince=null;if(audio&&!audio.paused)audio.pause();}
+export function createLessonAudio(audio,{onFail=()=>{},onInterrupt=()=>{},onOutsidePlay=()=>{},now=()=>performance.now(),timeoutMs=10000}={}){
+ let enabled=true,failed=!audio,pending=false,version=0,waitingSince=null,lastSeek=null,running=false,from=null,seen=null,seenAt=0;
+ function stop(){version++;pending=false;waitingSince=null;running=false;if(audio&&!audio.paused)audio.pause();}
  function fail(){if(failed)return;failed=true;enabled=false;stop();onFail();}
- if(audio){audio.preload='auto';for(const name of ['preservesPitch','webkitPreservesPitch','mozPreservesPitch'])if(name in audio)audio[name]=true;audio.addEventListener('error',fail);}
+ if(audio){audio.preload='auto';for(const name of ['preservesPitch','webkitPreservesPitch','mozPreservesPitch'])if(name in audio)audio[name]=true;audio.addEventListener('error',fail);
+  // Paused by something else (a headset or media key, a phone call): the lesson pauses with it.
+  audio.addEventListener('pause',()=>{if(running&&!audio.ended){running=false;onInterrupt();}});
+  // Started by something else (the same keys, on a paused lesson): the lesson starts with it, or a sound that is off stays off.
+  audio.addEventListener('play',()=>{if(pending||running)return;if(!enabled||failed){audio.pause();return;}running=true;onOutsidePlay();});}
  function update({time,playing,rate}){
   if(!audio||failed||!enabled)return true;
   if(!playing){stop();return true;}
   // A decoder can reach the padded end a frame before the visual clock.
   // Calling play() on an ended element would restart it at zero.
   if(audio.ended&&Number.isFinite(audio.duration)&&time>=audio.duration-.20){stop();return true;}
-  if(audio.playbackRate!==rate)audio.playbackRate=rate;
   if(audio.readyState>=1&&Math.abs(audio.currentTime-time)>.16&&(!audio.seeking||lastSeek===null||Math.abs(lastSeek-time)>.05)){
-   try{audio.currentTime=time;lastSeek=time;}catch{fail();return true;}
+   try{audio.currentTime=time;lastSeek=time;from=time;}catch{fail();return true;}
   }
   if(audio.paused&&!pending){
-   pending=true;const requestVersion=version;
-   try{const result=audio.play();Promise.resolve(result).then(()=>{if(requestVersion===version)pending=false;},error=>{if(requestVersion===version){pending=false;if(error?.name!=='AbortError')fail();}});}catch{fail();return true;}
+   pending=true;from=audio.currentTime;const requestVersion=version;
+   try{const result=audio.play();Promise.resolve(result).then(()=>{if(requestVersion===version){pending=false;running=true;}},error=>{if(requestVersion===version){pending=false;if(error?.name!=='AbortError')fail();}});}catch{fail();return true;}
   }
+  // At a slow speed Chrome's player can stand still for seconds while it says that it is playing (one start in ten at a quarter of
+  // the speed, mostly in silence), and the figure waits with the voice. At its own speed it never does: a sound that is started or
+  // moved, or has stood still for .15 s, goes its first .04 s at its own speed.
+  const at=audio.currentTime;
+  if(at!==seen){seen=at;seenAt=now();}else if(from===null&&now()-seenAt>150)from=at;
+  if(from!==null&&Math.abs(at-from)>.04)from=null;
+  const pace=from===null?rate:Math.max(1,rate);
+  if(audio.playbackRate!==pace)audio.playbackRate=pace;
   const ready=audio.readyState>=3&&!audio.paused&&!audio.seeking;
   audio.muted=!ready;
   if(ready)waitingSince=null;

@@ -1,5 +1,6 @@
 {
   "id": "joong-gun",
+  "tradition": "itf",
   "sources": [
     {
       "url": "https://itkdc.com/wp-content/uploads/patterns/joong-gun-pattern.pdf",
@@ -46,7 +47,7 @@
         }
       ],
       "footAction": "kick-left",
-      "notes": "Low side-front snap kick; retain hands.",
+      "notes": "Low front snap kick with the left foot. The hands stay where the block left them.",
       "simultaneous": false
     },
     {
@@ -100,7 +101,7 @@
         }
       ],
       "footAction": "kick-right",
-      "notes": "Low side-front snap kick; retain hands.",
+      "notes": "Low front snap kick with the right foot. The hands stay where the block left them.",
       "simultaneous": false
     },
     {
@@ -244,7 +245,18 @@
       ],
       "footAction": "turn-left",
       "notes": "",
-      "simultaneous": false
+      "simultaneous": false,
+      "movingFoot": "right",
+      "footwork": [
+        {
+          "foot": "right",
+          "action": "step-across"
+        },
+        {
+          "foot": "left",
+          "action": "turn-on-balls"
+        }
+      ]
     },
     {
       "n": 14,

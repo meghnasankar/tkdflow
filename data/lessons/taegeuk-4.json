@@ -109,7 +109,7 @@
         }
       ],
       "travel": "step",
-      "notes": "Left open-hand high block and right inward knifehand neck strike are simultaneous.",
+      "notes": "Left open-hand high block and right knife-hand strike to the neck, both at once.",
       "heading": 0.0,
       "footAction": "step-left",
       "simultaneous": false
@@ -123,7 +123,8 @@
       "actions": [
         {
           "type": "front-kick",
-          "side": "right"
+          "side": "right",
+          "keepHands": true
         },
         {
           "type": "middle-punch",
@@ -149,7 +150,7 @@
         }
       ],
       "travel": "step",
-      "notes": "Side kick travels in the original forward direction while trunk turns sideways. Land ready for right side kick; do not change floor-path heading.",
+      "notes": "Side kick with the left foot, the body turned side-on. The foot comes down ahead, ready for the next kick.",
       "heading": 0.0,
       "footAction": "step-left",
       "simultaneous": false
@@ -172,7 +173,10 @@
         }
       ],
       "travel": "step",
-      "notes": "Right side kick in same floor-path direction, followed by right-lead knifehand guard.",
+      "notes": [
+        "Set the left foot down ahead, then side kick with the right foot in the same direction.",
+        "Land in a back stance, the right knife-hand in front and the left guarding the body."
+      ],
       "heading": 0.0,
       "footAction": "step-right",
       "simultaneous": false
@@ -289,7 +293,7 @@
         }
       ],
       "travel": "step",
-      "notes": "Left open-hand high block and right inward knifehand neck strike are simultaneous.",
+      "notes": "Left open-hand high block and right knife-hand strike to the neck, both at once.",
       "heading": 180.0,
       "footAction": "step-left",
       "simultaneous": false
@@ -303,7 +307,8 @@
       "actions": [
         {
           "type": "front-kick",
-          "side": "right"
+          "side": "right",
+          "keepHands": true
         },
         {
           "type": "backfist",

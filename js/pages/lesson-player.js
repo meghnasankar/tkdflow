@@ -2,7 +2,7 @@ import {mountLessonLearning} from '../lib/learning-ui.js';
 import {mountLessonHelp} from '../lib/lesson-help-ui.js';
 import {LessonTimeline,replayWindow} from '../animation/lesson-timeline.js';
 import {createLessonView} from '../animation/lesson-view.js';
-import {officialLabel,poseDescription,poseUrl,poseLinkProblemText,handlePlayerKey,createPoseHistory,createLifecyclePause,copyText,copyStatusText} from '../lib/lesson-nav.js';
+import {officialLabel,poseDescription,poseUrl,poseLinkProblemText,handlePlayerKey,timelineKeyStep,createPoseHistory,createLifecyclePause,copyText,copyStatusText} from '../lib/lesson-nav.js';
 import {h,replaceChildren} from '../lib/dom.js';
 import {loadJSON} from '../lib/data.js';
 import {narratedMotion,narrationProblem} from '../animation/narrated-motion.js';
@@ -19,16 +19,19 @@ const voiceButton=$('voice-toggle'),audio=$('lesson-audio'),effectsButton=$('eff
 let voiceOn=true;
 if(narration){audio.src=narration.audioSrc;audio.load();}
 if(narration?.effectsSrc){effectsAudio.src=narration.effectsSrc;effectsAudio.volume=.65;effectsAudio.load();}
-const effects=createLessonAudio(narration?.effectsSrc?effectsAudio:null,{onFail(){effectsButton.textContent='No effects';effectsButton.disabled=true;effectsButton.setAttribute('aria-pressed','false');requestFrame();}});
+const effects=createLessonAudio(narration?.effectsSrc?effectsAudio:null,{onInterrupt(){player.pause();},onOutsidePlay(){if(!player.playing)togglePlayback();},onFail(){effectsButton.textContent='No effects';effectsButton.disabled=true;effectsButton.setAttribute('aria-pressed','false');requestFrame();}});
 effectsButton.disabled=!narration?.effectsSrc;effectsButton.textContent=narration?.effectsSrc?'Effects on':'No effects';effectsButton.setAttribute('aria-pressed',String(!!narration?.effectsSrc));
-const voice=createLessonAudio(narration?audio:null,{onFail(){voiceButton.textContent='No voice';voiceButton.disabled=true;voiceButton.setAttribute('aria-pressed','false');$('voice-status').textContent='Voice could not load. The animation and captions remain available.';requestFrame();}});
+const voice=createLessonAudio(narration?audio:null,{onInterrupt(){player.pause();},onOutsidePlay(){if(!player.playing)togglePlayback();},onFail(){voiceButton.textContent='No voice';voiceButton.disabled=true;voiceButton.setAttribute('aria-pressed','false');$('voice-status').textContent='Voice could not load. The animation and captions remain available.';requestFrame();}});
 voice.setEnabled(voiceOn);
 voiceButton.disabled=!narration;
 voiceButton.textContent=narration?(voiceOn?'Voice on':'Voice off'):'No voice';
 voiceButton.setAttribute('aria-pressed',String(!!narration&&voiceOn));
 let replaySelection=false;
 function requestFrame(){if(raf===null)raf=requestAnimationFrame(tick);}
-function tick(now){raf=null;lastNow=tickClock({now,lastNow,player,voice,effects});view?.draw(player.time);if(player.playing)requestFrame();else lastNow=0;}
+function tick(now){
+ raf=null;lastNow=tickClock({now,lastNow,player,voice,effects});
+ if(player.playing&&!voice.enabled&&MOTION.skipWait){const on=MOTION.skipWait(player.time);if(on>player.time)player.advance((on-player.time)/player.rate);}   // no voice, no waiting for it
+ view?.draw(player.time);if(player.playing)requestFrame();else lastNow=0;}
 function settleCanvas(){view?.draw(player.time);}
 /* ── first play: a large "Play lesson" button over the viewer, offered only once the character is ready.
    It runs the same toggle as the bar's Play. It goes away for good once playback first starts (by any
@@ -45,7 +48,10 @@ function dismissStart(){
  const hadFocus=startOverlay.contains(document.activeElement);startOverlay.hidden=true;
  if(hadFocus)$('btn-play').focus({preventScroll:true});   // keyboard users land on the bar's Play/Pause, right below the view
 }
-view=createLessonView(canvas,{motion:MOTION,requestFrame,onCamera:cameraChanged,onReady(){$('character-loading').hidden=true;viewReady=true;offerStart();},onError(){$('character-loading').hidden=true;canvas.hidden=true;$('lesson-fallback').hidden=false;cameraControls().forEach(control=>{control.disabled=true;});if(startButton)startButton.disabled=true;if(startOverlay)startOverlay.hidden=true;}});   // (clean-main port of the Play change to animation-unavailable.js: never offer "Play lesson" for an animation that can't play)
+// The bar's Play and Replay wait for the performer (on a slow connection the voice ran on over an empty view); if the 3D view can't
+// load, the voice and the captions still play.
+function playable(yes){for(const id of ['btn-play','btn-replay-move'])$(id).disabled=!yes;}
+view=createLessonView(canvas,{motion:MOTION,requestFrame,onCamera:cameraChanged,onReady(){$('character-loading').hidden=true;viewReady=true;playable(true);offerStart();},onError(){$('character-loading').hidden=true;playable(true);canvas.hidden=true;$('lesson-fallback').hidden=false;cameraControls().forEach(control=>{control.disabled=true;});if(startButton)startButton.disabled=true;if(startOverlay)startOverlay.hidden=true;}});   // (clean-main port of the Play change to animation-unavailable.js: never offer "Play lesson" for an animation that can't play)
 /* ── camera: focus buttons, camera buttons and keys; announced once it settles ── */
 function cameraControls(){return document.querySelectorAll('[data-lesson-focus],[data-camera]');}
 let cameraNote=null;
@@ -75,7 +81,7 @@ function render({index,playing,cause,time}) {
   else if(['play','seek','frame','move-replay','move-ended'].includes(cause))replaySelection=false;
   replayStatus(cause,index);
   voice.update({time,playing,rate:player.rate});effects.update({time,playing,rate:player.rate});
-  const pose=POSES[index],label=officialLabel(pose),turn=narration?.cues[index]?.turn||turnFact(MOTION.referencePlans?.[index]),changed=index!==previousIndex;
+  const pose=POSES[index],label=officialLabel(pose),turn=narration?.cues[index]?.turn||turnFact(MOTION.referencePlans?.[index],MOTION.referencePlans?.[index-1]),changed=index!==previousIndex;
   canvas.setAttribute('aria-label',poseDescription(pose,index,POSES.length));
   canvas.dataset.playing=String(playing);
   $('lesson-progress').value=String(time);
@@ -85,7 +91,7 @@ function render({index,playing,cause,time}) {
     const link=$('pose-link');link.href=poseUrl(window.location.origin,index,lessonPath);link.textContent=`Link to pose ${index+1}`;
     if(status.kind==='problem'&&MANUAL_CAUSES.has(cause))setStatus('');
     if((status.kind==='copy'||status.kind==='copy-failed')&&status.pose!==index)setStatus('');
-    $('move-counter').textContent=`Pose ${index+1} of ${POSES.length}${label?` · ${label}`:''}${turn?` · ${turn.side==='left'?'↶':'↷'} Turn ${turn.side} ${turn.degrees}°`:''}`;
+    $('move-counter').textContent=`Pose ${index+1} of ${POSES.length}${label?` · ${label}`:''}${turn?` · ${turn.side==='left'?'↶':'↷'} Turn ${turn.side} ${turn.degrees}°`:''}${slowNote(pose.desc)}`;
     $('move-name').textContent=pose.name+(pose.kihap?' — kihap':'');
     $('move-korean').textContent=pose.korean;$('move-desc').textContent=pose.desc;
     $('voice-instruction').textContent=narration?.cues[index]?.text||'';
@@ -130,18 +136,22 @@ const poseHistory = createPoseHistory({
 const lifecycle = createLifecyclePause({ doc: document, win: window, player, onHide: settleCanvas });
 /* Replay move: the current move once, on the same clock as voice and effects, then pause on its pose. */
 function replayMove(){player.playMove(player.index,replayWindow(MOTION,player.index,{cues:narration?.cues||[],effects:narration?.effects||[]}));}
+/* A slow movement's pace, in the line that every view shows (the description below it may be off the screen). */
+function slowNote(desc){const s=/Slow: (about \d+ seconds)/.exec(desc||'');return s?` · Slow, ${s[1]}`:'';}
 function replayStatus(cause,index){
   const el=$('replay-status');if(!el)return;
   if(cause==='move-replay')el.textContent=`Replaying pose ${index+1}: ${POSES[index].name}.`;
   else if(cause==='move-ended')el.textContent=`Paused on pose ${index+1}: ${POSES[index].name}.`;
   else if(MANUAL_CAUSES.has(cause))el.textContent='';
 }
-function togglePlayback(){if(!player.playing&&replaySelection&&indexForReplay())player.seek(MOTION.CHAPTERS[player.index].start,'replay-move');player.toggle();}
+function togglePlayback(){if(!player.playing&&$('btn-play').disabled)return;if(!player.playing&&replaySelection&&indexForReplay())player.seek(MOTION.CHAPTERS[player.index].start,'replay-move');player.toggle();}
 const keyboardPlayer={prev:()=>player.prev(),next:()=>player.next(),first:()=>player.first(),last:()=>player.last(),toggle:togglePlayback,replay:replayMove};
 
 function onRegionKey(e) {
   const camera=cameraKeyAction(e);
   if(camera&&cameraAction(camera)){e.preventDefault();return;}
+  const along=timelineKeyStep(e);
+  if(along!==null){e.preventDefault();player.seek(Math.max(0,Math.min(DURATION,player.time+along)));return;}
   const native=['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName)||e.target?.isContentEditable;
   if(!native&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.isComposing&&['ArrowLeft','ArrowRight'].includes(e.key)){
     e.preventDefault();if(e.shiftKey)player[e.key==='ArrowLeft'?'prev':'next']();else player.step(e.key==='ArrowLeft'?-1:1);return;
@@ -210,12 +220,12 @@ function init() {
   mountLessonLearning({id:LESSON.id,title:LESSON.title||document.querySelector('h1').textContent,count:POSES.length,player});
   mountLessonHelp({id:LESSON.id,title:lessonTitle(),count:POSES.length,player,poseName:i=>POSES[i]?.name||''});
   lifecycle.start();
-  viewReady||=!!view?.ready;offerStart();   // (also covers a character that was ready before the page finished wiring up)
+  viewReady||=!!view?.ready;playable(viewReady||canvas.hidden);offerStart();   // (also covers a character that was ready before the page finished wiring up)
   window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',e=>{if(e.matches)player.pause();});
 }
 
 init();
 
 function lessonTitle(){return LESSON.title||document.querySelector('h1')?.firstChild?.textContent?.trim()||'this lesson';}
-function indexForReplay(){return !!narration&&(voice.enabled||effects.enabled)&&player.index>0&&!player.atEnd;}
+function indexForReplay(){return !!narration&&player.index>0&&!player.atEnd;}   // (with the sound off as well: the move was skipped)
 }

@@ -249,8 +249,9 @@
         }
       ],
       "travel": "draw-front",
-      "notes": "Left hand covers right fist at chin in closed stance; slow five-second preparation.",
+      "notes": "The feet close first. Then the left hand covers the right fist, and both rise to in front of the mouth.",
       "duration": 5,
+      "feetFirst": true,
       "movingFoot": "left",
       "footworkEvidence": "Sun Bae printed page31 table explicitly says move LEFT foot; MSU step11 brings left beside right.",
       "heading": 0.0,
@@ -276,7 +277,10 @@
         }
       ],
       "travel": "step",
-      "notes": "First scissors: left arm outward/right arm low. Second reverses them.",
+      "notes": [
+        "Left arm outward, right arm low.",
+        "Then the other way round on the same stance: right arm outward, left arm low."
+      ],
       "heading": 0.0,
       "footAction": "step-left",
       "simultaneous": false
@@ -300,7 +304,10 @@
         }
       ],
       "travel": "step",
-      "notes": "First scissors: right arm outward/left arm low. Second reverses them.",
+      "notes": [
+        "Right arm outward, left arm low.",
+        "Then the other way round on the same stance: left arm outward, right arm low."
+      ],
       "heading": 0.0,
       "footAction": "step-right",
       "simultaneous": false
@@ -341,8 +348,11 @@
           "simultaneous": true
         }
       ],
-      "travel": "hop",
-      "notes": "Pull both hands down with raised knee; hop into cross stance and perform both upturned punches together.",
+      "travel": "step",
+      "notes": [
+        "Reach out with both hands and pull them down past the raised right knee.",
+        "Step forward into a cross stance, the other foot following behind, and punch upward with both fists."
+      ],
       "heading": 270.0,
       "footAction": "land-right",
       "simultaneous": false
@@ -404,8 +414,11 @@
           "simultaneous": true
         }
       ],
-      "travel": "hop",
-      "notes": "Pull both hands down with raised knee; hop into cross stance and perform both upturned punches together.",
+      "travel": "step",
+      "notes": [
+        "Reach out with both hands and pull them down past the raised left knee.",
+        "Step forward into a cross stance, the other foot following behind, and punch upward with both fists."
+      ],
       "heading": 90.0,
       "footAction": "land-left",
       "simultaneous": false
@@ -459,16 +472,22 @@
       "actions": [
         {
           "type": "crescent-kick",
-          "side": "right"
+          "side": "right",
+          "facing": 180,
+          "level": "high"
         },
         {
           "type": "elbow-strike",
           "side": "right",
-          "detail": "target"
+          "detail": "target",
+          "facing": 270
         }
       ],
       "travel": "step",
-      "notes": "Inward crescent kick contacts opposite target palm, lands in side-facing horse stance, then same-side elbow meets that palm. Distinct from front kick.",
+      "notes": [
+        "Swing the right leg inward in a crescent kick into the open left palm.",
+        "Land in a horse stance, side-on, and drive the right elbow into the same palm."
+      ],
       "heading": 180.0,
       "footAction": "step-right",
       "simultaneous": false
@@ -514,16 +533,22 @@
       "actions": [
         {
           "type": "crescent-kick",
-          "side": "left"
+          "side": "left",
+          "facing": 180,
+          "level": "high"
         },
         {
           "type": "elbow-strike",
           "side": "left",
-          "detail": "target"
+          "detail": "target",
+          "facing": 90
         }
       ],
       "travel": "step",
-      "notes": "Inward crescent kick contacts opposite target palm, lands in side-facing horse stance, then same-side elbow meets that palm. Distinct from front kick.",
+      "notes": [
+        "Swing the left leg inward in a crescent kick into the open right palm.",
+        "Land in a horse stance, side-on, and drive the left elbow into the same palm."
+      ],
       "heading": 180.0,
       "footAction": "step-left",
       "simultaneous": false
@@ -531,41 +556,42 @@
     {
       "n": 24,
       "turn": 0.0,
-      "facing": 180.0,
+      "facing": 90,
       "stance": "horse",
       "lead": "left",
       "actions": [
         {
-          "type": "knifehand-block",
+          "type": "knifehand-side-block",
           "side": "left",
-          "detail": "side"
+          "heading": 180
         }
       ],
       "travel": "in-place",
-      "notes": "Keep the horse stance; left knifehand side block.",
+      "notes": "Keep the horse stance. Left knife-hand block to the side.",
       "sourceNote": "Keep horse stance; left knifehand side block. Lehigh overview incorrectly duplicates elbow in this row; Sun Bae diagram/table and NBTKDA show knifehand.",
       "movingFoot": null,
       "footworkEvidence": "Same stance as previous action; hand technique with feet retained. Sun Bae/Lehigh sequence.",
-      "heading": 180.0,
+      "heading": 90,
       "footAction": "stay",
       "simultaneous": false
     },
     {
       "n": 25,
-      "turn": 0.0,
-      "facing": 180.0,
+      "turn": 180,
+      "facing": 270,
       "stance": "horse",
       "lead": "right",
       "actions": [
         {
           "type": "side-punch",
-          "side": "right"
+          "side": "right",
+          "heading": 180
         }
       ],
       "travel": "step",
-      "notes": "Right side punch in a horse stance; the torso faces 90 degrees from the punch direction, and the eyes follow the fist. It isn’t a forward-facing straight punch.",
+      "notes": "Step forward into a horse stance, side-on, and punch out to the side with the right fist. The eyes follow the fist.",
       "kihap": true,
-      "heading": 180.0,
+      "heading": 270,
       "footAction": "step-right",
       "simultaneous": false
     }

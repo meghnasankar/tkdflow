@@ -2,7 +2,7 @@
   "version": 1,
   "lessonId": "dan-gun",
   "audioSrc": "/assets/narration/dan-gun.mp3",
-  "duration": 139.260099,
+  "duration": 138.920961,
   "chapters": [
     {
       "index": 0,
@@ -13,133 +13,133 @@
     {
       "index": 1,
       "start": 2.459002,
-      "at": 8.164974,
-      "duration": 5.705971
+      "at": 8.165,
+      "duration": 5.705998
     },
     {
       "index": 2,
-      "start": 8.714974,
-      "at": 13.57811,
-      "duration": 4.863136
+      "start": 8.715,
+      "at": 13.578163,
+      "duration": 4.863163
     },
     {
       "index": 3,
-      "start": 14.12811,
-      "at": 19.487682,
-      "duration": 5.359572
+      "start": 14.128163,
+      "at": 19.487762,
+      "duration": 5.359599
     },
     {
       "index": 4,
-      "start": 20.037682,
-      "at": 25.066351,
-      "duration": 5.028669
+      "start": 20.037762,
+      "at": 25.066458,
+      "duration": 5.028696
     },
     {
       "index": 5,
-      "start": 25.616351,
-      "at": 31.902119,
-      "duration": 6.285768
+      "start": 25.616458,
+      "at": 31.902253,
+      "duration": 6.285795
     },
     {
       "index": 6,
-      "start": 32.452119,
-      "at": 37.315255,
-      "duration": 4.863136
+      "start": 32.452253,
+      "at": 37.315416,
+      "duration": 4.863163
     },
     {
       "index": 7,
-      "start": 37.865255,
-      "at": 42.893924,
-      "duration": 5.028669
+      "start": 37.865416,
+      "at": 42.894112,
+      "duration": 5.028696
     },
     {
       "index": 8,
-      "start": 43.443924,
-      "at": 48.30706,
-      "duration": 4.863136
+      "start": 43.444112,
+      "at": 48.307275,
+      "duration": 4.863163
     },
     {
       "index": 9,
-      "start": 48.85706,
-      "at": 58.378548,
-      "duration": 9.521488
+      "start": 48.857275,
+      "at": 58.37879,
+      "duration": 9.521515
     },
     {
       "index": 10,
-      "start": 58.928548,
-      "at": 63.791684,
-      "duration": 4.863136
+      "start": 58.92879,
+      "at": 63.791953,
+      "duration": 4.863163
     },
     {
       "index": 11,
-      "start": 64.341684,
-      "at": 71.941727,
-      "duration": 7.600043
+      "start": 64.341953,
+      "at": 71.942023,
+      "duration": 7.60007
     },
     {
       "index": 12,
-      "start": 72.491727,
-      "at": 77.520396,
-      "duration": 5.028669
+      "start": 72.492023,
+      "at": 77.520719,
+      "duration": 5.028696
     },
     {
       "index": 13,
-      "start": 78.070396,
-      "at": 84.356164,
-      "duration": 6.285768
+      "start": 78.070719,
+      "at": 84.356514,
+      "duration": 6.285795
     },
     {
       "index": 14,
-      "start": 84.906164,
-      "at": 88.565758,
-      "duration": 3.659594
+      "start": 84.906514,
+      "at": 88.566135,
+      "duration": 3.659621
     },
     {
       "index": 15,
-      "start": 89.115758,
-      "at": 95.070568,
-      "duration": 5.95481
+      "start": 89.116135,
+      "at": 95.070972,
+      "duration": 5.954837
     },
     {
       "index": 16,
-      "start": 95.620568,
-      "at": 100.869407,
-      "duration": 5.248839
+      "start": 95.620972,
+      "at": 100.869838,
+      "duration": 5.248866
     },
     {
       "index": 17,
-      "start": 101.419407,
-      "at": 107.374217,
-      "duration": 5.95481
+      "start": 101.419838,
+      "at": 107.374675,
+      "duration": 5.954837
     },
     {
       "index": 18,
-      "start": 107.924217,
-      "at": 115.99327,
-      "duration": 8.069053
+      "start": 107.924675,
+      "at": 115.4037,
+      "duration": 7.479025
     },
     {
       "index": 19,
-      "start": 116.54327,
-      "at": 121.406406,
-      "duration": 4.863136
+      "start": 115.9537,
+      "at": 120.816863,
+      "duration": 4.863163
     },
     {
       "index": 20,
-      "start": 121.956406,
-      "at": 127.73143,
-      "duration": 5.775024
+      "start": 121.366863,
+      "at": 127.392265,
+      "duration": 6.025402
     },
     {
       "index": 21,
-      "start": 128.28143,
-      "at": 133.310099,
-      "duration": 5.028669
+      "start": 127.942265,
+      "at": 132.970961,
+      "duration": 5.028696
     },
     {
       "index": 22,
-      "start": 133.960099,
-      "at": 138.460099,
+      "start": 133.620961,
+      "at": 138.120961,
       "duration": 4.5
     }
   ],
@@ -148,7 +148,7 @@
       "index": 0,
       "text": "Stand ready, with your hands held in front.",
       "start": 0.12,
-      "end": 2.159002267573696,
+      "end": 2.159002,
       "turn": null,
       "kihap": false
     },
@@ -156,7 +156,7 @@
       "index": 1,
       "text": "Turn left into a back stance. Extend your left knifehand to block.",
       "start": 2.539002,
-      "end": 6.932018,
+      "end": 6.932041,
       "turn": {
         "side": "left",
         "degrees": 90
@@ -166,16 +166,16 @@
     {
       "index": 2,
       "text": "Set a walking stance. Punch high with your right fist.",
-      "start": 8.794974,
-      "end": 12.480008,
+      "start": 8.795,
+      "end": 12.480057,
       "turn": null,
       "kihap": false
     },
     {
       "index": 3,
       "text": "Turn right into a back stance. Extend your right knifehand to block.",
-      "start": 14.20811,
-      "end": 18.310151,
+      "start": 14.208163,
+      "end": 18.310226,
       "turn": {
         "side": "right",
         "degrees": 180
@@ -185,16 +185,16 @@
     {
       "index": 4,
       "text": "Set a walking stance. Punch high with your left fist.",
-      "start": 20.117682,
-      "end": 23.941764,
+      "start": 20.117762,
+      "end": 23.941866,
       "turn": null,
       "kihap": false
     },
     {
       "index": 5,
       "text": "Turn left into a walking stance. Sweep your left arm down for a low block.",
-      "start": 25.696351,
-      "end": 30.576396,
+      "start": 25.696458,
+      "end": 30.576526,
       "turn": {
         "side": "left",
         "degrees": 90
@@ -204,32 +204,32 @@
     {
       "index": 6,
       "text": "Set a walking stance. Punch high with your right fist.",
-      "start": 32.532119,
-      "end": 36.217153,
+      "start": 32.532253,
+      "end": 36.21731,
       "turn": null,
       "kihap": false
     },
     {
       "index": 7,
       "text": "Set a walking stance. Punch high with your left fist.",
-      "start": 37.945255,
-      "end": 41.769337,
+      "start": 37.945416,
+      "end": 41.76952,
       "turn": null,
       "kihap": false
     },
     {
       "index": 8,
       "text": "Set a walking stance. Punch high with your right fist.",
-      "start": 43.523924,
-      "end": 47.208958,
+      "start": 43.524112,
+      "end": 47.209169,
       "turn": null,
       "kihap": false
     },
     {
       "index": 9,
       "text": "Make a three-quarter turn to your left, then set a back stance. Raise one forearm high while the other forearm blocks forward.",
-      "start": 48.93706,
-      "end": 56.53511,
+      "start": 48.937275,
+      "end": 56.535348,
       "turn": {
         "side": "left",
         "degrees": 270
@@ -239,16 +239,16 @@
     {
       "index": 10,
       "text": "Set a walking stance. Punch high with your right fist.",
-      "start": 59.008548,
-      "end": 62.693582,
+      "start": 59.00879,
+      "end": 62.693847,
       "turn": null,
       "kihap": false
     },
     {
       "index": 11,
       "text": "Turn right into a back stance. Raise one forearm high while the other forearm blocks forward.",
-      "start": 64.421684,
-      "end": 70.40572,
+      "start": 64.421953,
+      "end": 70.406012,
       "turn": {
         "side": "right",
         "degrees": 180
@@ -258,16 +258,16 @@
     {
       "index": 12,
       "text": "Set a walking stance. Punch high with your left fist.",
-      "start": 72.571727,
-      "end": 76.395809,
+      "start": 72.572023,
+      "end": 76.396127,
       "turn": null,
       "kihap": false
     },
     {
       "index": 13,
       "text": "Turn left into a walking stance. Sweep your left arm down for a low block.",
-      "start": 78.150396,
-      "end": 83.030441,
+      "start": 78.150719,
+      "end": 83.030787,
       "turn": {
         "side": "left",
         "degrees": 90
@@ -277,40 +277,40 @@
     {
       "index": 14,
       "text": "Raise your left forearm above your head to block.",
-      "start": 84.986164,
-      "end": 87.660223,
+      "start": 84.986514,
+      "end": 87.660596,
       "turn": null,
       "kihap": false
     },
     {
       "index": 15,
       "text": "Set a walking stance. Raise your right forearm above your head to block.",
-      "start": 89.195758,
-      "end": 93.797799,
+      "start": 89.196135,
+      "end": 93.798198,
       "turn": null,
       "kihap": false
     },
     {
       "index": 16,
       "text": "Set a walking stance. Raise your left forearm above your head to block.",
-      "start": 95.700568,
-      "end": 99.709593,
+      "start": 95.700972,
+      "end": 99.71002,
       "turn": null,
       "kihap": false
     },
     {
       "index": 17,
       "text": "Set a walking stance. Raise your right forearm above your head to block.",
-      "start": 101.499407,
-      "end": 106.101448,
+      "start": 101.499838,
+      "end": 106.101901,
       "turn": null,
       "kihap": false
     },
     {
       "index": 18,
-      "text": "Make a three-quarter turn to your left, then set a back stance. Strike across with the edge of your left hand.",
-      "start": 108.004217,
-      "end": 114.382222,
+      "text": "Make a three-quarter turn to your left, then set a back stance. Strike across with your left knifehand.",
+      "start": 108.004675,
+      "end": 113.887056,
       "turn": {
         "side": "left",
         "degrees": 270
@@ -320,16 +320,16 @@
     {
       "index": 19,
       "text": "Set a walking stance. Punch high with your right fist.",
-      "start": 116.62327,
-      "end": 120.308304,
+      "start": 116.0337,
+      "end": 119.718757,
       "turn": null,
       "kihap": false
     },
     {
       "index": 20,
-      "text": "Turn right into a back stance. Strike across with the edge of your right hand.",
-      "start": 122.036406,
-      "end": 126.487426,
+      "text": "Turn right into a back stance. Strike across with your right knifehand.",
+      "start": 121.446863,
+      "end": 126.108201,
       "turn": {
         "side": "right",
         "degrees": 180
@@ -339,17 +339,20 @@
     {
       "index": 21,
       "text": "Set a walking stance. Punch high with your left fist.",
-      "start": 128.36143,
-      "end": 132.185512,
+      "start": 128.022265,
+      "end": 131.846369,
       "turn": null,
       "kihap": false
     },
     {
       "index": 22,
-      "text": "Return to the ready position.",
-      "start": 134.040099,
-      "end": 135.704181,
-      "turn": null,
+      "text": "Turn left. Return to the ready position.",
+      "start": 133.700961,
+      "end": 136.499668,
+      "turn": {
+        "side": "left",
+        "degrees": 90
+      },
       "kihap": false
     }
   ],
@@ -358,149 +361,149 @@
     {
       "type": "hand-swish",
       "pose": 1,
-      "start": 7.108854,
-      "end": 7.277018,
-      "impact": 7.252018
+      "start": 6.978877,
+      "end": 7.14704,
+      "impact": 7.12204
     },
     {
       "type": "hand-swish",
       "pose": 2,
-      "start": 12.656845,
-      "end": 12.825008,
-      "impact": 12.800008
+      "start": 12.526894,
+      "end": 12.695057,
+      "impact": 12.670057
     },
     {
       "type": "hand-swish",
       "pose": 3,
-      "start": 18.486987,
-      "end": 18.65515,
-      "impact": 18.63015
+      "start": 18.357063,
+      "end": 18.525226,
+      "impact": 18.500226
     },
     {
       "type": "hand-swish",
       "pose": 4,
-      "start": 24.118601,
-      "end": 24.286764,
-      "impact": 24.261764
+      "start": 23.988703,
+      "end": 24.156867,
+      "impact": 24.131867
     },
     {
       "type": "hand-swish",
       "pose": 5,
-      "start": 30.753233,
-      "end": 30.921396,
-      "impact": 30.896396
+      "start": 30.623363,
+      "end": 30.791526,
+      "impact": 30.766526
     },
     {
       "type": "hand-swish",
       "pose": 6,
-      "start": 36.39399,
-      "end": 36.562153,
-      "impact": 36.537153
+      "start": 36.264147,
+      "end": 36.43231,
+      "impact": 36.40731
     },
     {
       "type": "hand-swish",
       "pose": 7,
-      "start": 41.946174,
-      "end": 42.114337,
-      "impact": 42.089337
+      "start": 41.816357,
+      "end": 41.984521,
+      "impact": 41.959521
     },
     {
       "type": "hand-swish",
       "pose": 8,
-      "start": 47.385795,
-      "end": 47.553958,
-      "impact": 47.528958
+      "start": 47.256006,
+      "end": 47.424169,
+      "impact": 47.399169
     },
     {
       "type": "hand-swish",
       "pose": 9,
-      "start": 56.711947,
-      "end": 56.88011,
-      "impact": 56.85511
+      "start": 56.582184,
+      "end": 56.750348,
+      "impact": 56.725348
     },
     {
       "type": "hand-swish",
       "pose": 10,
-      "start": 62.870419,
-      "end": 63.038582,
-      "impact": 63.013582
+      "start": 62.740684,
+      "end": 62.908847,
+      "impact": 62.883847
     },
     {
       "type": "hand-swish",
       "pose": 11,
-      "start": 70.582557,
-      "end": 70.75072,
-      "impact": 70.72572
+      "start": 70.452849,
+      "end": 70.621012,
+      "impact": 70.596012
     },
     {
       "type": "hand-swish",
       "pose": 12,
-      "start": 76.572646,
-      "end": 76.740809,
-      "impact": 76.715809
+      "start": 76.442964,
+      "end": 76.611128,
+      "impact": 76.586128
     },
     {
       "type": "hand-swish",
       "pose": 13,
-      "start": 83.207278,
-      "end": 83.375441,
-      "impact": 83.350441
+      "start": 83.077624,
+      "end": 83.245787,
+      "impact": 83.220787
     },
     {
       "type": "hand-swish",
       "pose": 14,
-      "start": 87.83706,
-      "end": 88.005223,
-      "impact": 87.980223
+      "start": 87.707432,
+      "end": 87.875596,
+      "impact": 87.850596
     },
     {
       "type": "hand-swish",
       "pose": 15,
-      "start": 93.974635,
-      "end": 94.142798,
-      "impact": 94.117798
+      "start": 93.845035,
+      "end": 94.013198,
+      "impact": 93.988198
     },
     {
       "type": "hand-swish",
       "pose": 16,
-      "start": 99.886429,
-      "end": 100.054593,
-      "impact": 100.029593
+      "start": 99.756856,
+      "end": 99.925019,
+      "impact": 99.900019
     },
     {
       "type": "hand-swish",
       "pose": 17,
-      "start": 106.278284,
-      "end": 106.446447,
-      "impact": 106.421447
+      "start": 106.148738,
+      "end": 106.316901,
+      "impact": 106.291901
     },
     {
       "type": "hand-swish",
       "pose": 18,
-      "start": 114.559058,
-      "end": 114.727222,
-      "impact": 114.702222
+      "start": 113.933893,
+      "end": 114.102056,
+      "impact": 114.077056
     },
     {
       "type": "hand-swish",
       "pose": 19,
-      "start": 120.485141,
-      "end": 120.653304,
-      "impact": 120.628304
+      "start": 119.765594,
+      "end": 119.933757,
+      "impact": 119.908757
     },
     {
       "type": "hand-swish",
       "pose": 20,
-      "start": 126.664263,
-      "end": 126.832426,
-      "impact": 126.807426
+      "start": 126.155037,
+      "end": 126.323201,
+      "impact": 126.298201
     },
     {
       "type": "hand-swish",
       "pose": 21,
-      "start": 132.362349,
-      "end": 132.530512,
-      "impact": 132.505512
+      "start": 131.893206,
+      "end": 132.06137,
+      "impact": 132.03637
     }
   ]
 }

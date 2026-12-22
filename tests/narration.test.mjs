@@ -42,10 +42,13 @@ test('invalid, partial, overlapping or external narration data is refused',()=>{
 function mockAudio(){return {readyState:3,currentTime:0,playbackRate:1,paused:true,seeking:false,muted:false,preservesPitch:false,plays:0,pauses:0,listeners:{},addEventListener(name,fn){this.listeners[name]=fn;},play(){this.plays++;this.paused=false;return Promise.resolve();},pause(){this.pauses++;this.paused=true;}};}
 test('audio follows seeking, quarter speed, pause, mute and resume on the lesson clock',async()=>{
  const a=mockAudio(),voice=createLessonAudio(a);assert.equal(a.plays,0);assert.equal(a.preservesPitch,true);
- assert.equal(voice.update({time:4,playing:true,rate:.25}),true);assert.equal(a.currentTime,4);assert.equal(a.playbackRate,.25);assert.equal(a.plays,1);await Promise.resolve();
+ // (A slow sound goes its first .04 s at its own speed: tests/lesson-audio-clock.test.mjs.)
+ assert.equal(voice.update({time:4,playing:true,rate:.25}),true);assert.equal(a.currentTime,4);assert.equal(a.playbackRate,1);assert.equal(a.plays,1);await Promise.resolve();
+ a.currentTime=4.045;voice.update({time:4.045,playing:true,rate:.25});assert.equal(a.playbackRate,.25);assert.equal(a.plays,1);
  voice.update({time:4.05,playing:false,rate:.25});assert.equal(a.paused,true);
  voice.setEnabled(false);voice.update({time:20,playing:true,rate:1});assert.equal(a.paused,true);assert.equal(a.plays,1);
- voice.setEnabled(true);voice.update({time:20,playing:true,rate:.5});assert.equal(a.currentTime,20);assert.equal(a.playbackRate,.5);assert.equal(a.plays,2);
+ voice.setEnabled(true);voice.update({time:20,playing:true,rate:.5});assert.equal(a.currentTime,20);assert.equal(a.plays,2);
+ a.currentTime=20.045;voice.update({time:20.045,playing:true,rate:.5});assert.equal(a.playbackRate,.5);assert.equal(a.plays,2);
 });
 test('buffering holds the motion clock and a failed voice releases it safely',async()=>{
  const a=mockAudio();a.readyState=0;let now=0,failures=0;const voice=createLessonAudio(a,{now:()=>now,timeoutMs:100,onFail:()=>failures++});

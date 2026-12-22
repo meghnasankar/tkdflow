@@ -14,7 +14,7 @@
       "referenceCounts": [
         1
       ],
-      "sourcePoseSha256": "5bcf23e8783ee577db75a084ed8e9b2f784ffa7b10a58605d65fc29e397dfa29",
+      "sourcePoseSha256": "8241ed1b7e59325174995727c676b57099d11521d494d8a9a619022d8256bc6b",
       "theme": "sky",
       "cameraAngle": 30,
       "series": "TAEGEUK",
@@ -23,19 +23,19 @@
       "meaning": "Heaven & Light",
       "name": "Taegeuk Il Jang",
       "alt": "Taegeuk Il Jang: the lesson character performing left low block.",
-      "bytes": 14174,
-      "assetSha256": "158adc3daa94cf83254b5e46f1edc5a342d36e4288e6e60db8eec9b642cdb525",
+      "bytes": 14398,
+      "assetSha256": "90d267e9ceeefcac16934a82e1113c9cc0671e7f85180a7db79f834448bd43f1",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 923,
-          "count": 108857,
-          "left": 435,
-          "right": 672,
+          "bottom": 928,
+          "count": 110164,
+          "left": 409,
+          "right": 678,
           "top": 98
         },
         "cameraAngle": 30,
         "id": "taegeuk-1",
-        "poseHash": "5bcf23e8783ee577db75a084ed8e9b2f784ffa7b10a58605d65fc29e397dfa29"
+        "poseHash": "8241ed1b7e59325174995727c676b57099d11521d494d8a9a619022d8256bc6b"
       }
     },
     {
@@ -49,7 +49,7 @@
       "referenceCounts": [
         11
       ],
-      "sourcePoseSha256": "f4fa90524c332be9459f3a890df02c721d8ab233ede0f286fc7ca876ba50d2c3",
+      "sourcePoseSha256": "aa3b8c31880b9f31a0441dfcef0b06d6b75a709bebb57fc65ee6f9b9efa700dc",
       "theme": "lake",
       "cameraAngle": 28,
       "series": "TAEGEUK",
@@ -58,19 +58,19 @@
       "meaning": "Lake & Joy",
       "name": "Taegeuk Yi Jang",
       "alt": "Taegeuk Yi Jang: the lesson character performing left high block.",
-      "bytes": 16606,
-      "assetSha256": "baeb65ed8ed5689597c9a797241d0f86196e91c74c7a411479d2fbc416680eb0",
+      "bytes": 17280,
+      "assetSha256": "aaf4b691a969518e3e906743d95b264b597b94dc64e3be5ba6d454f5d9eb2c24",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 934,
-          "count": 108811,
-          "left": 434,
-          "right": 659,
-          "top": 79
+          "bottom": 946,
+          "count": 127416,
+          "left": 387,
+          "right": 704,
+          "top": 76
         },
         "cameraAngle": 28,
         "id": "taegeuk-2",
-        "poseHash": "f4fa90524c332be9459f3a890df02c721d8ab233ede0f286fc7ca876ba50d2c3"
+        "poseHash": "aa3b8c31880b9f31a0441dfcef0b06d6b75a709bebb57fc65ee6f9b9efa700dc"
       }
     },
     {
@@ -84,28 +84,28 @@
       "referenceCounts": [
         5
       ],
-      "sourcePoseSha256": "cf05b6cb439dd2b00b8fd1fc1e41be9873b44333c9995a61ac69500da515c3e3",
+      "sourcePoseSha256": "6d371a90908df9ffc327b6b896f4c05e405788b5074b43d4a0426a0ca4daaa0b",
       "theme": "fire",
-      "cameraAngle": 24,
+      "cameraAngle": -45,
       "series": "TAEGEUK",
       "number": 3,
       "trigram": "101",
       "meaning": "Fire & Sun",
       "name": "Taegeuk Sam Jang",
       "alt": "Taegeuk Sam Jang: the lesson character performing right knifehand strike.",
-      "bytes": 15390,
-      "assetSha256": "76f1a46873e38603111ef3d3faf62915eb8306d6fc55df6174e897810067cf7c",
+      "bytes": 15124,
+      "assetSha256": "4d030b8528684c75216a229e67ef959fbc389201cfbad5276d7f5be23a62bd50",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 906,
-          "count": 113622,
-          "left": 427,
-          "right": 703,
-          "top": 107
+          "bottom": 897,
+          "count": 105168,
+          "left": 400,
+          "right": 685,
+          "top": 117
         },
-        "cameraAngle": 24,
+        "cameraAngle": -45,
         "id": "taegeuk-3",
-        "poseHash": "cf05b6cb439dd2b00b8fd1fc1e41be9873b44333c9995a61ac69500da515c3e3"
+        "poseHash": "6d371a90908df9ffc327b6b896f4c05e405788b5074b43d4a0426a0ca4daaa0b"
       }
     },
     {
@@ -119,28 +119,28 @@
       "referenceCounts": [
         7
       ],
-      "sourcePoseSha256": "65c698bacfe83868268e02703238fd16e1dfad11eb4f5ad80419f39a186a5df8",
+      "sourcePoseSha256": "3a3004b01bef4ace478f36638e1ee8bb735547c5e103c30bd8759dc25dac5993",
       "theme": "thunder",
-      "cameraAngle": 65,
+      "cameraAngle": -10,
       "series": "TAEGEUK",
       "number": 4,
       "trigram": "001",
       "meaning": "Thunder & Dignity",
       "name": "Taegeuk Sa Jang",
       "alt": "Taegeuk Sa Jang: the lesson character performing left side kick.",
-      "bytes": 13804,
-      "assetSha256": "54a9ea3de58d93be3abc0ab943f8775c334a3dc7d6d40b7e56ce65e068036379",
+      "bytes": 15680,
+      "assetSha256": "2400dfed6bd91b6c097f0669322e49da0d28b0917cbe3be0b3b834c484021f5f",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 848,
-          "count": 102365,
-          "left": 330,
-          "right": 748,
-          "top": 118
+          "bottom": 871,
+          "count": 132426,
+          "left": 235,
+          "right": 855,
+          "top": 98
         },
-        "cameraAngle": 65,
+        "cameraAngle": -10,
         "id": "taegeuk-4",
-        "poseHash": "65c698bacfe83868268e02703238fd16e1dfad11eb4f5ad80419f39a186a5df8"
+        "poseHash": "3a3004b01bef4ace478f36638e1ee8bb735547c5e103c30bd8759dc25dac5993"
       }
     },
     {
@@ -154,7 +154,7 @@
       "referenceCounts": [
         10
       ],
-      "sourcePoseSha256": "611ab8ea8f00520c61e16377f312b4272ae24cb71eeaeb604f27547d736e8bd9",
+      "sourcePoseSha256": "1469c4b470f1f14721e60455cfba3ece04a0d05904dc0b383dd1df0cde938289",
       "theme": "wind",
       "cameraAngle": -35,
       "series": "TAEGEUK",
@@ -163,19 +163,19 @@
       "meaning": "Wind & Gentleness",
       "name": "Taegeuk Oh Jang",
       "alt": "Taegeuk Oh Jang: the lesson character performing right elbow strike.",
-      "bytes": 17076,
-      "assetSha256": "400be1ed80652199bb22b418ad5d0657aa84a6f7893026865de7d8cf611faafa",
+      "bytes": 17812,
+      "assetSha256": "a2d312cbb093fd81bd6ad291957eab27f168ad9ce1af19309a49f751e1e7f4f1",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 938,
-          "count": 108760,
-          "left": 415,
-          "right": 656,
-          "top": 101
+          "bottom": 945,
+          "count": 118701,
+          "left": 410,
+          "right": 679,
+          "top": 115
         },
         "cameraAngle": -35,
         "id": "taegeuk-5",
-        "poseHash": "611ab8ea8f00520c61e16377f312b4272ae24cb71eeaeb604f27547d736e8bd9"
+        "poseHash": "1469c4b470f1f14721e60455cfba3ece04a0d05904dc0b383dd1df0cde938289"
       }
     },
     {
@@ -189,28 +189,28 @@
       "referenceCounts": [
         12
       ],
-      "sourcePoseSha256": "62154f8f9b48a08e76dcdb4a39dc157330b5bd8ac0a408ee28c01b6998264142",
+      "sourcePoseSha256": "271b58099c1c934bcf42d75b06dce8d339b530150c75bb5bf4cdb3e0b50e94ff",
       "theme": "water",
-      "cameraAngle": 60,
+      "cameraAngle": -10,
       "series": "TAEGEUK",
       "number": 6,
       "trigram": "010",
       "meaning": "Water & Softness",
       "name": "Taegeuk Yuk Jang",
       "alt": "Taegeuk Yuk Jang: the lesson character performing left roundhouse kick.",
-      "bytes": 17590,
-      "assetSha256": "b9c76d5b0d7bc82b9e5e4a2011eddad54e9e629c3bf19076e42cb31cd9da7970",
+      "bytes": 18424,
+      "assetSha256": "2acff68a67975fea1d42928c7b723390c9187eb2b0d93439245598dc472f4be2",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 839,
-          "count": 94748,
-          "left": 369,
-          "right": 757,
-          "top": 121
+          "bottom": 831,
+          "count": 104570,
+          "left": 316,
+          "right": 765,
+          "top": 134
         },
-        "cameraAngle": 60,
+        "cameraAngle": -10,
         "id": "taegeuk-6",
-        "poseHash": "62154f8f9b48a08e76dcdb4a39dc157330b5bd8ac0a408ee28c01b6998264142"
+        "poseHash": "271b58099c1c934bcf42d75b06dce8d339b530150c75bb5bf4cdb3e0b50e94ff"
       }
     },
     {
@@ -224,7 +224,7 @@
       "referenceCounts": [
         12
       ],
-      "sourcePoseSha256": "7c610e8ecb4fd064db01dfece7600bcb75ec30e17a28f137dffdabdfa0b0948d",
+      "sourcePoseSha256": "2aa65feb087fb4707a55c3f77038ee3773732fedd863eb3de5b0fb513359ffd2",
       "theme": "mountain",
       "cameraAngle": 30,
       "series": "TAEGEUK",
@@ -233,19 +233,19 @@
       "meaning": "Mountain & Stillness",
       "name": "Taegeuk Chil Jang",
       "alt": "Taegeuk Chil Jang: the lesson character performing left scissor block.",
-      "bytes": 15256,
-      "assetSha256": "15103e74e28994fb86b79540e022de7f7e5896f8d5a4a44aac06bcaa227c4b24",
+      "bytes": 15344,
+      "assetSha256": "ecd23096f5ffbc013d677758e4df425c62a15e522277f70f6b1318e1060891f8",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 928,
-          "count": 113842,
-          "left": 388,
-          "right": 667,
-          "top": 108
+          "bottom": 934,
+          "count": 111836,
+          "left": 378,
+          "right": 644,
+          "top": 120
         },
         "cameraAngle": 30,
         "id": "taegeuk-7",
-        "poseHash": "7c610e8ecb4fd064db01dfece7600bcb75ec30e17a28f137dffdabdfa0b0948d"
+        "poseHash": "2aa65feb087fb4707a55c3f77038ee3773732fedd863eb3de5b0fb513359ffd2"
       }
     },
     {
@@ -259,7 +259,7 @@
       "referenceCounts": [
         5
       ],
-      "sourcePoseSha256": "dc0108b64ed2f1892ee3d520b1a307e64012b900e39e4323d84a237b796c7158",
+      "sourcePoseSha256": "69de7796a7ccd68d0e3f2ae8e5821ab7eefbceb3204a8264bf7bae1d50af050a",
       "theme": "earth",
       "cameraAngle": 35,
       "series": "TAEGEUK",
@@ -268,19 +268,19 @@
       "meaning": "Earth & Infinity",
       "name": "Taegeuk Pal Jang",
       "alt": "Taegeuk Pal Jang: the lesson character performing right mountain block.",
-      "bytes": 16360,
-      "assetSha256": "d333b18db276c2fad817871e9c11d46573ff4de9a187cd794df2e4d3c271a1b3",
+      "bytes": 17096,
+      "assetSha256": "269e91dbb29552d21b56518587ce590357b1e0c189a4f02441989861929e855f",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 899,
-          "count": 126748,
-          "left": 369,
-          "right": 726,
-          "top": 118
+          "bottom": 927,
+          "count": 149369,
+          "left": 324,
+          "right": 757,
+          "top": 104
         },
         "cameraAngle": 35,
         "id": "taegeuk-8",
-        "poseHash": "dc0108b64ed2f1892ee3d520b1a307e64012b900e39e4323d84a237b796c7158"
+        "poseHash": "69de7796a7ccd68d0e3f2ae8e5821ab7eefbceb3204a8264bf7bae1d50af050a"
       }
     },
     {
@@ -294,7 +294,7 @@
       "referenceCounts": [
         2
       ],
-      "sourcePoseSha256": "969f3a82774ea1b1263902c24b77322e433ed9f66af02eef44128ca02aba5666",
+      "sourcePoseSha256": "16a088c57619afa9992dd144e5cd1aacb4c06adda69309f6ae2a78c7fc4cc91a",
       "theme": "scholar",
       "cameraAngle": 60,
       "series": "BLACK BELT FORM",
@@ -303,19 +303,19 @@
       "meaning": "The Goryeo Kingdom",
       "name": "Koryo",
       "alt": "Koryo: the lesson character performing right side kick.",
-      "bytes": 16336,
-      "assetSha256": "71c6c7bc9b45318e81440e57774f52ed8ed21f0e4b30355c1be47c24d2ccdce7",
+      "bytes": 16466,
+      "assetSha256": "a08f31e448538d9a2e8c896929e9491731fd62875702c38be836b289dc73bb66",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 856,
-          "count": 107643,
-          "left": 298,
-          "right": 766,
-          "top": 122
+          "bottom": 897,
+          "count": 117465,
+          "left": 301,
+          "right": 798,
+          "top": 107
         },
         "cameraAngle": 60,
         "id": "koryo",
-        "poseHash": "969f3a82774ea1b1263902c24b77322e433ed9f66af02eef44128ca02aba5666"
+        "poseHash": "16a088c57619afa9992dd144e5cd1aacb4c06adda69309f6ae2a78c7fc4cc91a"
       }
     },
     {
@@ -329,7 +329,7 @@
       "referenceCounts": [
         8
       ],
-      "sourcePoseSha256": "a0cb4caa7f69bdadcb672c18757c6616e88686636a0192bc5a4a95fde1f07cec",
+      "sourcePoseSha256": "3a39b336544f6b0c82d299b7f564c4f21514a1ed40a23d2077f6a00125ba2dff",
       "theme": "diamond",
       "cameraAngle": 25,
       "series": "BLACK BELT FORM",
@@ -338,19 +338,19 @@
       "meaning": "Diamond Mountain",
       "name": "Keumgang",
       "alt": "Keumgang: the lesson character performing left diamond block.",
-      "bytes": 16432,
-      "assetSha256": "40a64fdedf918e817dbc1d9b2ff0dbe67ef9a5268c6062d88a7c3735bc240c4b",
+      "bytes": 16546,
+      "assetSha256": "532b4a393011d16c6e48b9df896e7252cec1437eaf18991cb1cbf90adbf9d80d",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 889,
-          "count": 107982,
-          "left": 396,
-          "right": 682,
-          "top": 81
+          "bottom": 873,
+          "count": 112498,
+          "left": 391,
+          "right": 719,
+          "top": 92
         },
         "cameraAngle": 25,
         "id": "keumgang",
-        "poseHash": "a0cb4caa7f69bdadcb672c18757c6616e88686636a0192bc5a4a95fde1f07cec"
+        "poseHash": "3a39b336544f6b0c82d299b7f564c4f21514a1ed40a23d2077f6a00125ba2dff"
       }
     },
     {
@@ -364,7 +364,7 @@
       "referenceCounts": [
         5
       ],
-      "sourcePoseSha256": "3782eca718ed5d4df907603eb9a35f2d286268eb641995c694cdea8741dabb34",
+      "sourcePoseSha256": "6ff0b9d90cb2e8ce836c8e43f01b438d290400006605e637058d6a832b8f07c3",
       "theme": "dawn",
       "cameraAngle": 30,
       "series": "BLACK BELT FORM",
@@ -373,19 +373,19 @@
       "meaning": "Baekdu Mountain",
       "name": "Taebaek",
       "alt": "Taebaek: the lesson character performing left knifehand high block + right knifehand strike.",
-      "bytes": 16008,
-      "assetSha256": "679221aa9cd737b76b9d916e5b2e462c198517a27535b1e3f00996eb0a477d3f",
+      "bytes": 16832,
+      "assetSha256": "2cba84e76389af7b61de4b95eb62b7906265990241ae5e5e17d89c70e0633d8a",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 920,
-          "count": 98308,
-          "left": 418,
-          "right": 649,
-          "top": 98
+          "bottom": 947,
+          "count": 123329,
+          "left": 414,
+          "right": 676,
+          "top": 102
         },
         "cameraAngle": 30,
         "id": "taebaek",
-        "poseHash": "3782eca718ed5d4df907603eb9a35f2d286268eb641995c694cdea8741dabb34"
+        "poseHash": "6ff0b9d90cb2e8ce836c8e43f01b438d290400006605e637058d6a832b8f07c3"
       }
     },
     {
@@ -399,28 +399,28 @@
       "referenceCounts": [
         6
       ],
-      "sourcePoseSha256": "4576673ec7fc6034ce43cee6dc42621845996b43d12b6e69b768ec00453a10ad",
+      "sourcePoseSha256": "b7a30f7581fcaca489f0da5f9e33c40398a999445854b0a517dc15a5bd13539c",
       "theme": "plain",
-      "cameraAngle": 60,
+      "cameraAngle": -10,
       "series": "BLACK BELT FORM",
       "number": null,
       "trigram": null,
       "meaning": "A Vast Plain",
       "name": "Pyongwon",
       "alt": "Pyongwon: the lesson character performing left turning side kick.",
-      "bytes": 17752,
-      "assetSha256": "241e67c3706c7b2ad5bc2bcbdfbe99b881ca230dcb2a8b5c2c2e5db6c9bc8fdd",
+      "bytes": 19560,
+      "assetSha256": "35e7760b322cf23032ac6bf5b36b94e7a9803fb6239462bc92586c69481fdb2a",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 841,
-          "count": 95915,
-          "left": 346,
-          "right": 759,
-          "top": 122
+          "bottom": 871,
+          "count": 132426,
+          "left": 235,
+          "right": 855,
+          "top": 98
         },
-        "cameraAngle": 60,
+        "cameraAngle": -10,
         "id": "pyongwon",
-        "poseHash": "4576673ec7fc6034ce43cee6dc42621845996b43d12b6e69b768ec00453a10ad"
+        "poseHash": "b7a30f7581fcaca489f0da5f9e33c40398a999445854b0a517dc15a5bd13539c"
       }
     },
     {
@@ -434,7 +434,7 @@
       "referenceCounts": [
         15
       ],
-      "sourcePoseSha256": "86dd12ce0efad0009b3bb5c15bbae19fd09846c4b1d1eefdce642351dcf97dcb",
+      "sourcePoseSha256": "7d1c6dbfda2a0536096b680905fbd4b328f523c9c143a9287b4609c50a35dda0",
       "theme": "stone",
       "cameraAngle": 25,
       "series": "BLACK BELT FORM",
@@ -443,19 +443,19 @@
       "meaning": "Ten Symbols of Longevity",
       "name": "Sipjin",
       "alt": "Sipjin: the lesson character performing rock pushing.",
-      "bytes": 16464,
-      "assetSha256": "5928654da55959533e596ac93cc0a05cd12129efbce628d585dc4e9f253571ab",
+      "bytes": 16938,
+      "assetSha256": "0656c594f54f2b70731147e6d03808907ace70c14536e090cab0159c92f1d3dc",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 913,
-          "count": 128698,
-          "left": 380,
-          "right": 662,
+          "bottom": 914,
+          "count": 127387,
+          "left": 346,
+          "right": 659,
           "top": 107
         },
         "cameraAngle": 25,
         "id": "sipjin",
-        "poseHash": "86dd12ce0efad0009b3bb5c15bbae19fd09846c4b1d1eefdce642351dcf97dcb"
+        "poseHash": "7d1c6dbfda2a0536096b680905fbd4b328f523c9c143a9287b4609c50a35dda0"
       }
     },
     {
@@ -469,7 +469,7 @@
       "referenceCounts": [
         11
       ],
-      "sourcePoseSha256": "755434b2038047df82bf222e140d3502872b401960c993e1bf99e859161786cd",
+      "sourcePoseSha256": "59bacdc207973fb4ecd84598821ced935022a1d875d0fe37b0c1f40bfa8f02d7",
       "theme": "soil",
       "cameraAngle": 30,
       "series": "BLACK BELT FORM",
@@ -478,19 +478,19 @@
       "meaning": "Life on Earth",
       "name": "Jitae",
       "alt": "Jitae: the lesson character performing diamond front punch.",
-      "bytes": 14324,
-      "assetSha256": "298ea75d9c8d6c60d8040ee739ba2720c0a7bb3cc71b7f1104ee22403f0e9139",
+      "bytes": 15360,
+      "assetSha256": "a08893fd47e8d17146e3630895bfaea67f42be2063fbe57605e62db67bfd5262",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 891,
-          "count": 111337,
-          "left": 374,
-          "right": 671,
-          "top": 106
+          "bottom": 881,
+          "count": 135052,
+          "left": 262,
+          "right": 791,
+          "top": 111
         },
         "cameraAngle": 30,
         "id": "jitae",
-        "poseHash": "755434b2038047df82bf222e140d3502872b401960c993e1bf99e859161786cd"
+        "poseHash": "59bacdc207973fb4ecd84598821ced935022a1d875d0fe37b0c1f40bfa8f02d7"
       }
     },
     {
@@ -504,7 +504,7 @@
       "referenceCounts": [
         1
       ],
-      "sourcePoseSha256": "2864ff7782a7e4b2292e752e708a699d6fd72568161e00c33a86285054aa6c2a",
+      "sourcePoseSha256": "0a734a32997fd4f5aa6ff59d2a91f9e7a7e13155a43d4cd3f1806d46a33d5490",
       "theme": "horizon",
       "cameraAngle": 25,
       "series": "ITF PATTERN",
@@ -513,19 +513,19 @@
       "meaning": "Heaven & Earth",
       "name": "Chon-Ji",
       "alt": "Chon-Ji: the lesson character performing left low block.",
-      "bytes": 14218,
-      "assetSha256": "fc8ac12b3d491b035971b6dc38f9287a9ed490e0c2eb1ff295a36f3cc89c8a9c",
+      "bytes": 14384,
+      "assetSha256": "8d0db23ae1546cb1e694120d855da316507820fd2eeda2e55378713552040732",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 925,
-          "count": 115500,
-          "left": 430,
-          "right": 678,
-          "top": 98
+          "bottom": 932,
+          "count": 120441,
+          "left": 408,
+          "right": 679,
+          "top": 110
         },
         "cameraAngle": 25,
         "id": "chon-ji",
-        "poseHash": "2864ff7782a7e4b2292e752e708a699d6fd72568161e00c33a86285054aa6c2a"
+        "poseHash": "0a734a32997fd4f5aa6ff59d2a91f9e7a7e13155a43d4cd3f1806d46a33d5490"
       }
     },
     {
@@ -539,7 +539,7 @@
       "referenceCounts": [
         9
       ],
-      "sourcePoseSha256": "27bf3159de047e040b5cc0ab343e59bfb67cc3f0e41d6eba6ad1fd4ad4257fc3",
+      "sourcePoseSha256": "842bcf590bad0435212f2fe2e4de1b75bb2ea80c8753c7b8cfc72a74bcbf108d",
       "theme": "forest",
       "cameraAngle": 30,
       "series": "ITF PATTERN",
@@ -548,19 +548,19 @@
       "meaning": "Legendary founder",
       "name": "Dan-Gun",
       "alt": "Dan-Gun: the lesson character performing left twin forearm block.",
-      "bytes": 14698,
-      "assetSha256": "e3723a6fd689e5ac408f2bc25d1058089d1b498395b66ccfabbf25b845e3ddd9",
+      "bytes": 14536,
+      "assetSha256": "690fc2103c848be500e854ec9f84cb2844782e7c501bcf41daeb6522dcbd71cd",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 933,
-          "count": 112624,
-          "left": 394,
-          "right": 692,
-          "top": 109
+          "bottom": 902,
+          "count": 109921,
+          "left": 412,
+          "right": 686,
+          "top": 103
         },
         "cameraAngle": 30,
         "id": "dan-gun",
-        "poseHash": "27bf3159de047e040b5cc0ab343e59bfb67cc3f0e41d6eba6ad1fd4ad4257fc3"
+        "poseHash": "842bcf590bad0435212f2fe2e4de1b75bb2ea80c8753c7b8cfc72a74bcbf108d"
       }
     },
     {
@@ -574,7 +574,7 @@
       "referenceCounts": [
         13
       ],
-      "sourcePoseSha256": "b274302fbb6a09edac7296e99291e4add25d0ec78329c19581cc7b240456a8e9",
+      "sourcePoseSha256": "ad6acb0434f0931c44736a5209f7b9640cdb54ecc10b742c1c731b3eb5a86e3d",
       "theme": "paper",
       "cameraAngle": 25,
       "series": "ITF PATTERN",
@@ -583,19 +583,19 @@
       "meaning": "Ahn Chang-Ho",
       "name": "Do-San",
       "alt": "Do-San: the lesson character performing wedging block.",
-      "bytes": 15220,
-      "assetSha256": "3a549f54f4f586466116455bc7e1b3d3620bc5196f0eacd78e830f8762deeb5b",
+      "bytes": 14792,
+      "assetSha256": "6f63e670e0e95b41baff270d4692ee7c938a3b82837fb97e1aee15d120b728fa",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 916,
-          "count": 120794,
-          "left": 384,
-          "right": 687,
-          "top": 101
+          "bottom": 932,
+          "count": 106271,
+          "left": 420,
+          "right": 682,
+          "top": 120
         },
         "cameraAngle": 25,
         "id": "do-san",
-        "poseHash": "b274302fbb6a09edac7296e99291e4add25d0ec78329c19581cc7b240456a8e9"
+        "poseHash": "ad6acb0434f0931c44736a5209f7b9640cdb54ecc10b742c1c731b3eb5a86e3d"
       }
     },
     {
@@ -609,7 +609,7 @@
       "referenceCounts": [
         7
       ],
-      "sourcePoseSha256": "54578070724a6758d85ed5ec83029c33d9c71033d0d2ae0c556b9d18c08d6999",
+      "sourcePoseSha256": "040790520e6be4a42f8d72ef7efe1dee025062c84aba58584046c38e6b21dbf6",
       "theme": "lotus",
       "cameraAngle": 30,
       "series": "ITF PATTERN",
@@ -618,19 +618,19 @@
       "meaning": "Buddhist Monk",
       "name": "Won-Hyo",
       "alt": "Won-Hyo: the lesson character performing right bending ready stance.",
-      "bytes": 16098,
-      "assetSha256": "fee2c3663813020577079572690e0c89315a123c108b32c7156901d511fbb137",
+      "bytes": 16070,
+      "assetSha256": "db2803e14ddfcbe8ba4d9a11f3ad0c34e7536b3b5f8e2845bcc5bb5c1d555b4a",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 866,
-          "count": 105040,
-          "left": 416,
-          "right": 706,
-          "top": 100
+          "bottom": 842,
+          "count": 90345,
+          "left": 396,
+          "right": 725,
+          "top": 123
         },
         "cameraAngle": 30,
         "id": "won-hyo",
-        "poseHash": "54578070724a6758d85ed5ec83029c33d9c71033d0d2ae0c556b9d18c08d6999"
+        "poseHash": "040790520e6be4a42f8d72ef7efe1dee025062c84aba58584046c38e6b21dbf6"
       }
     },
     {
@@ -644,7 +644,7 @@
       "referenceCounts": [
         24
       ],
-      "sourcePoseSha256": "08fd5d21045acef7188ac9dd9dd9f852d3787cfd1fc8b7995aa395e4e69c15d8",
+      "sourcePoseSha256": "96ee97c928c6c7eb37b6291f15e50d6d5b0f7184e282d9fff8e94f753666fe4c",
       "theme": "ink",
       "cameraAngle": -35,
       "series": "ITF PATTERN",
@@ -653,19 +653,19 @@
       "meaning": "Yi I, Confucian Scholar",
       "name": "Yul-Gok",
       "alt": "Yul-Gok: the lesson character performing right elbow strike.",
-      "bytes": 16094,
-      "assetSha256": "48fdc67a6818663a3107da2acdc98e9dfe4c1f4d754658d8254c070d73b11d32",
+      "bytes": 15880,
+      "assetSha256": "c8f03793b32659f2ed85306b6379f87a5105e1541b4f02ee7bf119c4eda467d2",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 908,
-          "count": 124946,
-          "left": 397,
-          "right": 649,
-          "top": 95
+          "bottom": 905,
+          "count": 115873,
+          "left": 370,
+          "right": 748,
+          "top": 115
         },
         "cameraAngle": -35,
         "id": "yul-gok",
-        "poseHash": "08fd5d21045acef7188ac9dd9dd9f852d3787cfd1fc8b7995aa395e4e69c15d8"
+        "poseHash": "96ee97c928c6c7eb37b6291f15e50d6d5b0f7184e282d9fff8e94f753666fe4c"
       }
     },
     {
@@ -679,7 +679,7 @@
       "referenceCounts": [
         31
       ],
-      "sourcePoseSha256": "c51d3323ede4fc3107cdf5f26ff8581615fe44b74b61365b8e61076afd2dcb22",
+      "sourcePoseSha256": "2537bcad2274a04200e32e512e5fac9254451292b78527d86a42eab1b98a94c5",
       "theme": "resolve",
       "cameraAngle": 25,
       "series": "ITF PATTERN",
@@ -688,19 +688,19 @@
       "meaning": "Ahn Joong-Gun",
       "name": "Joong-Gun",
       "alt": "Joong-Gun: the lesson character performing right u shape block.",
-      "bytes": 16782,
-      "assetSha256": "5ee7b5a4396fd7d1a877ba719a683d2dc86e77793c4772a65b73dab2d153e90d",
+      "bytes": 16484,
+      "assetSha256": "2e7da600c6ba4aceb563e1f586b973f2524a53ca46b53dbfafa0acbe4b568546",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 922,
-          "count": 134227,
-          "left": 388,
-          "right": 671,
-          "top": 97
+          "bottom": 894,
+          "count": 140255,
+          "left": 298,
+          "right": 783,
+          "top": 93
         },
         "cameraAngle": 25,
         "id": "joong-gun",
-        "poseHash": "c51d3323ede4fc3107cdf5f26ff8581615fe44b74b61365b8e61076afd2dcb22"
+        "poseHash": "2537bcad2274a04200e32e512e5fac9254451292b78527d86a42eab1b98a94c5"
       }
     },
     {
@@ -714,7 +714,7 @@
       "referenceCounts": [
         7
       ],
-      "sourcePoseSha256": "eed57d5561752ccf811d1f3012a943037bd4d8d1075ba10caf2aded65d4868dd",
+      "sourcePoseSha256": "82dbef094c981531c9f8bb3cc6f6848fe1ba7d1a9df3057e82ff20faed63f3a0",
       "theme": "pine",
       "cameraAngle": -25,
       "series": "SONGAHM",
@@ -723,19 +723,19 @@
       "meaning": "Pine Tree & Rock",
       "name": "Songahm 1",
       "alt": "Songahm 1: the lesson character performing right side kick.",
-      "bytes": 14572,
-      "assetSha256": "899488c5f2a503b2ab7dc923f7aa4d8b739d7f5b76cc05fe90a129b19783a241",
+      "bytes": 13476,
+      "assetSha256": "ed90f81b87f53419745e47b704e9cf89c8afa0128f715c95cf8983e49c2458e1",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 879,
-          "count": 130594,
-          "left": 254,
-          "right": 781,
-          "top": 102
+          "bottom": 822,
+          "count": 95665,
+          "left": 294,
+          "right": 750,
+          "top": 139
         },
         "cameraAngle": -25,
         "id": "songahm-1",
-        "poseHash": "eed57d5561752ccf811d1f3012a943037bd4d8d1075ba10caf2aded65d4868dd"
+        "poseHash": "82dbef094c981531c9f8bb3cc6f6848fe1ba7d1a9df3057e82ff20faed63f3a0"
       }
     },
     {
@@ -749,7 +749,7 @@
       "referenceCounts": [
         4
       ],
-      "sourcePoseSha256": "b4d7b9560a81d349a7a92e33441c8bc759b7ad57863397d0db262b6401db6d94",
+      "sourcePoseSha256": "9b5b7974ee3892671b13880a9f4ac7d7691be3c829eb4b80ac1a1d5c1e9f0d17",
       "theme": "pine-sun",
       "cameraAngle": 60,
       "series": "SONGAHM",
@@ -758,19 +758,19 @@
       "meaning": "Pine Tree & Rock",
       "name": "Songahm 2",
       "alt": "Songahm 2: the lesson character performing right roundhouse kick.",
-      "bytes": 14534,
-      "assetSha256": "b34c13eac99e4e380602bbd1bcb5c355191d5a60724e0e79d73ee1cc09911b31",
+      "bytes": 15926,
+      "assetSha256": "e41f10ed2574630c7a74a0f712b9e078ab38c4a03451df20e4df32a569f39928",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 872,
-          "count": 104276,
-          "left": 285,
-          "right": 755,
-          "top": 120
+          "bottom": 912,
+          "count": 139680,
+          "left": 230,
+          "right": 867,
+          "top": 81
         },
         "cameraAngle": 60,
         "id": "songahm-2",
-        "poseHash": "b4d7b9560a81d349a7a92e33441c8bc759b7ad57863397d0db262b6401db6d94"
+        "poseHash": "9b5b7974ee3892671b13880a9f4ac7d7691be3c829eb4b80ac1a1d5c1e9f0d17"
       }
     },
     {
@@ -784,7 +784,7 @@
       "referenceCounts": [
         9
       ],
-      "sourcePoseSha256": "a31e26add0d2d6273c188f11b6d00d9f5b1f7a87245bdfaa67e08e54d1eddbd4",
+      "sourcePoseSha256": "2f119dde87803dbe57763b79b82c949041518ceabdabe7afa17d943b26f51154",
       "theme": "pine-stone",
       "cameraAngle": 30,
       "series": "SONGAHM",
@@ -793,19 +793,19 @@
       "meaning": "Pine Tree & Rock",
       "name": "Songahm 3",
       "alt": "Songahm 3: the lesson character performing right spearhand.",
-      "bytes": 15216,
-      "assetSha256": "2ad9bc117ca10e0df862ec68d5b863dc44e10066d3e90f1023ba415c1c178cfa",
+      "bytes": 14718,
+      "assetSha256": "dc87c7575132456ee13ef42ad113eca6ce4923b99b21b475b2194fb62b8d9ebf",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 876,
-          "count": 113490,
-          "left": 412,
-          "right": 720,
-          "top": 121
+          "bottom": 865,
+          "count": 109065,
+          "left": 385,
+          "right": 797,
+          "top": 140
         },
         "cameraAngle": 30,
         "id": "songahm-3",
-        "poseHash": "a31e26add0d2d6273c188f11b6d00d9f5b1f7a87245bdfaa67e08e54d1eddbd4"
+        "poseHash": "2f119dde87803dbe57763b79b82c949041518ceabdabe7afa17d943b26f51154"
       }
     }
   ]

@@ -1,5 +1,6 @@
 {
   "id": "yul-gok",
+  "tradition": "itf",
   "sources": [
     {
       "url": "https://itkdc.com/wp-content/uploads/patterns/yul-gok-pattern.pdf",
@@ -275,8 +276,7 @@
           "height": "middle"
         }
       ],
-      "footAction": "pivot",
-      "tempo": "slow",
+      "footAction": "step-right",
       "notes": "",
       "simultaneous": false
     },
@@ -295,9 +295,9 @@
         }
       ],
       "footAction": "stay",
-      "tempo": "slow",
       "notes": "",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "connecting"
     },
     {
       "n": 17,
@@ -314,7 +314,8 @@
       ],
       "footAction": "stay",
       "notes": "",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "connecting"
     },
     {
       "n": 18,
@@ -331,7 +332,6 @@
         }
       ],
       "footAction": "step-left",
-      "tempo": "slow",
       "notes": "",
       "simultaneous": false
     },
@@ -350,9 +350,9 @@
         }
       ],
       "footAction": "stay",
-      "tempo": "slow",
       "notes": "",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "connecting"
     },
     {
       "n": 20,
@@ -369,7 +369,8 @@
       ],
       "footAction": "stay",
       "notes": "",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "connecting"
     },
     {
       "n": 21,
@@ -436,13 +437,13 @@
         }
       ],
       "footAction": "land-left",
-      "notes": "Right front elbow meets left palm.",
+      "notes": "Right front elbow strike into the left palm.",
       "simultaneous": false
     },
     {
       "n": 25,
       "heading": 180.0,
-      "turn": 180,
+      "turn": -180.0,
       "stance": "crane",
       "lead": "left",
       "actions": [
@@ -487,7 +488,7 @@
         }
       ],
       "footAction": "land-right",
-      "notes": "Left front elbow meets right palm.",
+      "notes": "Left front elbow strike into the right palm.",
       "simultaneous": false
     },
     {
@@ -643,8 +644,9 @@
         }
       ],
       "footAction": "jump-back",
-      "notes": "Jump toward C; body faces B, left backfist strikes C.",
-      "simultaneous": false
+      "notes": "Jump into a cross stance, the body side-on, and strike out to the side with a left backfist.",
+      "simultaneous": false,
+      "chestHeading": 135
     },
     {
       "n": 37,

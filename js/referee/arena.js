@@ -6,7 +6,7 @@ import {createAvatar} from '../animation/avatar.js';
 import {createLights} from '../animation/stage.js';
 import {attachCameraInput} from '../animation/camera-input.js';
 import {ARENA} from './scenarios.js';
-import {solveFighter, stateAt, strikePoint, trunkShellPoint, trunkRadius, toBody, TRUNK, HEAD, pastBoundary} from './fighter.js';
+import {carried, moving, paceAt, solveFighter, stateAt, strikePoint, trunkShellPoint, trunkRadius, toBody, TRUNK, HEAD, pastBoundary} from './fighter.js';
 import {HOME, PRESETS, ZOOM, FOV, framing, cameraFor} from './framing.js';
 
 export const COLOURS = Object.freeze({blue: 0x1d4fd8, red: 0xc8102e});
@@ -94,16 +94,39 @@ function rideUp(group, bottoms) {
 }
 
 /* The head protector, attached to the head bone (placed from the rest pose). */
-function addHeadGear(root, colour) {
+const CROWN = .98;   // how far down from the top it is closed all the way round, in radians
+export function addHeadGear(root, colour) {
   root.updateMatrixWorld(true);
   const chest = root.getObjectByName('chest'), head = root.getObjectByName('head') || root.getObjectByName('neck');
   if (!chest || !head) return null;
   const chestPos = chest.getWorldPosition(new THREE.Vector3());          // the pelvis point the scoring areas hang from
   const hg = new THREE.Mesh(new THREE.SphereGeometry(HEAD.radius, 36, 20, Math.PI / 2 + .62, Math.PI * 2 - 1.24, 0, Math.PI * .62), new THREE.MeshStandardMaterial({color: colour, roughness: .5, side: THREE.DoubleSide}));
   hg.name = 'head-protector'; hg.castShadow = true;
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(HEAD.radius, 36, 10, 0, Math.PI * 2, 0, CROWN), hg.material); crown.castShadow = true; hg.add(crown);   // over the crown and the forehead; the face stays open
   const local = new THREE.Vector3(chestPos.x + HEAD.centre[0], chestPos.y + HEAD.centre[1], chestPos.z + HEAD.centre[2]).applyMatrix4(new THREE.Matrix4().copy(head.matrixWorld).invert());
   hg.position.copy(local); hg.quaternion.copy(head.getWorldQuaternion(new THREE.Quaternion()).invert()); head.add(hg);
+  // The protector's shell is snug: the hair it covers is pressed in to just under it (it stood up to 15 mm out through the
+  // back of the shell); the ponytail still comes out behind. Only these fighters' own copy of the hair changes.
+  const c = new THREE.Vector3(chestPos.x + HEAD.centre[0], chestPos.y + HEAD.centre[1], chestPos.z + HEAD.centre[2]), v = new THREE.Vector3(), under = HEAD.radius - .004;
+  root.traverse(o => { if (!o.isSkinnedMesh || o.name !== 'hair') return; const P = o.geometry.attributes.position;
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).sub(c); const r = v.length();
+      if (r > under && r < HEAD.radius + .02 && (Math.abs(Math.atan2(v.x, v.z)) > .5 && Math.acos(v.y / r) < Math.PI * .64 || Math.acos(v.y / r) < CROWN + .06)) { v.multiplyScalar(under / r).add(c); P.setXYZ(i, v.x, v.y, v.z); } }
+    P.needsUpdate = true; });
   return hg;
+}
+
+/* The gold flash where a blow landed, for .6 s from the contact, growing as it fades. Seen from the far side a hit is behind the fighter
+   it landed on: a fainter copy shows through, so its place is never hidden. */
+export function contactMarker() {
+  const gold = 0xffc83d, marker = new THREE.Mesh(new THREE.SphereGeometry(.045, 20, 12), new THREE.MeshBasicMaterial({color: gold, transparent: true}));
+  const ghost = new THREE.Mesh(marker.geometry, new THREE.MeshBasicMaterial({color: gold, transparent: true, depthTest: false, depthWrite: false})); ghost.renderOrder = 5; marker.visible = ghost.visible = false;
+  /* `age`: seconds since the contact; `place()`: where the struck spot is now. */
+  function show(age, place) {
+    marker.visible = ghost.visible = age >= 0 && age <= .6; if (!marker.visible) return;
+    for (const m of [marker, ghost]) { m.position.set(...place()); m.scale.setScalar(1 + 1.5 * age); }
+    marker.material.opacity = .9 * (1 - age / .6); ghost.material.opacity = .4 * marker.material.opacity;
+  }
+  return {marker, ghost, show};
 }
 
 export function createArena(canvas, {onReady = () => {}, onError = () => {}, onFrame = () => {}} = {}) {
@@ -111,10 +134,9 @@ export function createArena(canvas, {onReady = () => {}, onError = () => {}, onF
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xe8edf1); scene.fog = new THREE.Fog(0xe8edf1, 10, 22);
-  const camera = new THREE.PerspectiveCamera(FOV, 1, .05, 60), floor = arenaFloor(); scene.add(floor); createLights(scene);
-  const marker = new THREE.Mesh(new THREE.SphereGeometry(.045, 20, 12), new THREE.MeshBasicMaterial({color: 0xffc83d, transparent: true, opacity: .9}));
-  marker.visible = false; scene.add(marker);
-  const fighters = {}, hogu = {}; let loaded = 0, scenario = null, time = 0, playing = false, rate = 1, last = 0, frame = 0;
+  const camera = new THREE.PerspectiveCamera(FOV, 1, .05, 60), floor = arenaFloor(); scene.add(floor); const lights = createLights(scene, {wide: true});
+  const flash = contactMarker(); scene.add(flash.marker, flash.ghost);
+  const fighters = {}, hogu = {}; let loaded = 0, scenario = null, time = 0, playing = false, rate = 1, last = 0, frame = 0, span = {from: 0, to: 0};
   for (const side of ['blue', 'red']) {
     const actor = createAvatar({onReady() { addHeadGear(actor.root, COLOURS[side]); hogu[side].visible = true; if (++loaded === 2) { onReady(); request(); } }, onError});
     actor.root.name = side + '-fighter'; scene.add(actor.root); fighters[side] = actor;
@@ -132,12 +154,12 @@ export function createArena(canvas, {onReady = () => {}, onError = () => {}, onF
     frame = 0; if (!scenario) return;
     const p = poses(time);
     for (const side of ['blue', 'red']) { fighters[side].applyPose(p[side]); placeProtector(hogu[side], p[side]); }
+    lights.follow(p.blue.pelvis.map((v, i) => (v + p.red.pelvis[i]) / 2));   // both fighters' shadows, also at the edge of the area
     const cam = cameraFor(frameFit, view, camera.aspect);
     camera.position.set(...cam.position); camera.lookAt(...cam.target);
-    // Contact marker: shown from the contact for 0.6 s; the boundary line turns red once a foot is over it.
+    // The flash stays on the spot that was struck as that fighter moves; the boundary line turns red once a foot is over it.
     const c = scenario.contact;
-    if (c && time >= scenario.tc && time <= scenario.tc + .6) { marker.position.set(...strikePoint(poses(scenario.tc)[c.by], c.limb)); marker.visible = true; marker.scale.setScalar(1 + 1.5 * (time - scenario.tc)); marker.material.opacity = .9 * (1 - (time - scenario.tc) / .6); }
-    else marker.visible = false;
+    flash.show(c ? time - scenario.tc : -1, () => { const hit = poses(scenario.tc); return carried(c.region, hit[c.on], p[c.on], strikePoint(hit[c.by], c.limb)); });
     const over = scenario.boundary && pastBoundary(p[scenario.boundary.fighter].legs[scenario.boundary.side], scenario.boundary.line) > 0;
     floor.userData.lineMaterial.color.set(over ? 0xff3b3b : 0xffffff);
     renderer.render(scene, camera);
@@ -146,13 +168,13 @@ export function createArena(canvas, {onReady = () => {}, onError = () => {}, onF
   function request() { if (!frame) frame = requestAnimationFrame(tick); }
   function tick(now) {
     frame = 0;
-    if (playing) { const dt = last ? Math.min(.05, (now - last) / 1000) : 0; time = Math.min(scenario.duration, time + dt * rate); if (time >= scenario.duration) playing = false; }
+    if (playing) { const dt = last ? Math.min(.05, (now - last) / 1000) : 0; time = Math.min(scenario.duration, time + dt * paceAt(time, rate, span)); if (time >= scenario.duration) playing = false; }
     last = playing ? now : 0; draw(); if (playing) request();
   }
   function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); request(); }
   const sizer = new ResizeObserver(resize); sizer.observe(canvas); resize();
   return {
-    load(s) { scenario = s; frameFit = framing(s); time = 0; playing = false; request(); },
+    load(s) { scenario = s; frameFit = framing(s); span = moving(s); time = 0; playing = false; request(); },
     play() { if (!scenario) return; if (time >= scenario.duration) time = 0; playing = true; last = 0; request(); },
     pause() { playing = false; request(); },
     replay() { time = 0; this.play(); },

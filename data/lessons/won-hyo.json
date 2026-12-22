@@ -1,5 +1,6 @@
 {
   "id": "won-hyo",
+  "tradition": "itf",
   "sources": [
     {
       "url": "https://itkdc.com/wp-content/uploads/patterns/won-hyo-pattern.pdf",
@@ -41,7 +42,7 @@
         }
       ],
       "footAction": "stay",
-      "notes": "Left fist remains before right shoulder.",
+      "notes": "Right knife-hand inward strike. The left fist stays in front of the right shoulder.",
       "simultaneous": false
     },
     {
@@ -93,7 +94,7 @@
         }
       ],
       "footAction": "stay",
-      "notes": "Right fist remains before left shoulder.",
+      "notes": "Left knife-hand inward strike. The right fist stays in front of the left shoulder.",
       "simultaneous": false
     },
     {
@@ -254,7 +255,7 @@
         }
       ],
       "footAction": "stay",
-      "notes": "Left fist before right shoulder.",
+      "notes": "Right knife-hand inward strike. The left fist is in front of the right shoulder.",
       "simultaneous": false
     },
     {
@@ -306,7 +307,7 @@
         }
       ],
       "footAction": "stay",
-      "notes": "Right fist before left shoulder.",
+      "notes": "Left knife-hand inward strike. The right fist is in front of the left shoulder.",
       "simultaneous": false
     },
     {
@@ -340,7 +341,7 @@
         }
       ],
       "footAction": "close-then-step-left",
-      "notes": "Prepare left arm diagonally, circle with right inner forearm.",
+      "notes": "The right inner forearm sweeps round in a circular block.",
       "simultaneous": false
     },
     {

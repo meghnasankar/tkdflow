@@ -1,6 +1,16 @@
-/* Retimes complete body phases to leave room for their recorded instructions.
-   Every pose endpoint is unchanged; the same clock drives voice and motion. */
+/* Fits each movement to its recorded instruction: the performer hears it out standing, then moves at close to the movement's own
+   pace, and the technique lands just after the sentence ends. (Drawn out over a whole sentence, a step hung in the air for
+   three to six seconds.) Every pose endpoint is unchanged; the same clock drives voice and motion. */
 import {clamp,minimumJerk} from './motion-math.js';
+import {IMPACT,isDeliberate} from './technique-timing.js';
+/* A movement is drawn at most this much slower than its own pace; a longer sentence starts before it. */
+export const MAX_STRETCH=1.4;
+/* After a kick the foot comes down at once, at 1/LANDING of its own pace, and the hand technique lands AFTER seconds behind it, rather than
+   with the end of the sentence (she stood in a guard for up to four seconds between the two). With a shout it still lands with the end of
+   the sentence, which asks for the shout, and the foot takes some of that time to come down, up to MAX_STRETCH of its own pace. (The tracks'
+   effects follow the same two numbers: scripts/prepare-narration.mjs.) */
+export const LANDING=1.05,AFTER=.5;
+export const handsAfterLanding=(chapter,own,end)=>Math.min(end*chapter.duration,LANDING*end*own+AFTER);
 export function narrationProblem(data,base,id){
  if(data?.version!==1||data.lessonId!==id)return 'Wrong lesson narration';
  if(!/^\/assets\/narration\/[a-z0-9-]+\.mp3$/.test(data.audioSrc))return 'Unsafe narration source';
@@ -24,12 +34,33 @@ export function narrationProblem(data,base,id){
 }
 export function narratedMotion(base,data,id){
  const problem=narrationProblem(data,base,id);if(problem)throw new Error(problem);
- const CHAPTERS=data.chapters,DURATION=data.duration,scales=CHAPTERS.map((c,i)=>i?c.duration/base.CHAPTERS[i].duration:1),sample=base.narrationSampler?base.narrationSampler(scales):base.poseAtTime;
+ const CHAPTERS=data.chapters,DURATION=data.duration;
+ // For each chapter: where in its own movement the technique lands (`end`), when that is in the chapter (`lands`, seconds), how much slower
+ // than its own pace the movement goes (`scale`) and a raised foot comes down (`legs`), and how long the performer stands listening first (`wait`). A movement with two techniques keeps its whole sentence (each lands with its
+ // words), and so does one that goes on from standing on one leg: nobody waits on one leg.
+ const pace=CHAPTERS.map((c,i)=>{if(!i)return {end:1,lands:0,scale:1,legs:1,wait:0};const b=base.CHAPTERS[i],p=base.referencePlans?.[i],end=p&&isDeliberate(p)?1:IMPACT,soon=p?.lands&&end<1&&p.kind!=='combo'&&!data.effects?.some(e=>e.type==='kihap'&&e.pose===i);
+  // (after a landing the hands move at their own pace and start a little behind the foot, so that the raised thigh is out of their way)
+  const lands=soon?handsAfterLanding(c,b.duration,end):end*c.duration,scale=Math.min(lands/(end*b.duration),p?.kind==='combo'||p?.onOneLeg?Infinity:soon?1:MAX_STRETCH);return {end,lands,scale,legs:p?.kind==='combo'?LANDING:clamp((lands-AFTER)/(end*b.duration),LANDING,MAX_STRETCH),wait:lands-end*b.duration*scale};});
+ const scales=pace.map(p=>p.scale),sample=base.narrationSampler?base.narrationSampler(scales):base.poseAtTime;
  function indexAtTime(t){for(let i=1;i<CHAPTERS.length;i++){if(t<CHAPTERS[i].start)return i-1;if(t<=CHAPTERS[i].at)return i;}return CHAPTERS.length-1;}
  function originalTime(raw){
   const t=clamp(raw,0,DURATION),i=indexAtTime(t);if(i===0)return 0;
-  const c=CHAPTERS[i],b=base.CHAPTERS[i],u=clamp((t-c.start)/c.duration,0,1);
-  return b.start+u*b.duration;
+  const c=CHAPTERS[i],b=base.CHAPTERS[i],{end,lands,scale,wait}=pace[i],x=t-c.start;if(t>=c.at)return b.start+b.duration;
+  return x>=lands?b.start+b.duration*(end+(1-end)*(x-lands)/(c.duration-lands)):b.start+Math.max(0,x-wait)/scale;
  }
- return {...base,CHAPTERS,DURATION,indexAtTime,poseAtTime:t=>{const i=indexAtTime(t),scale=i?CHAPTERS[i].duration/base.CHAPTERS[i].duration:1;const pose=sample(originalTime(t),{durationScale:scale}),shout=data.effects?.find(e=>e.type==='kihap'&&t>=e.start&&t<=e.end);pose.kihap=shout?Math.sin(Math.PI*minimumJerk((t-shout.start)/(shout.end-shout.start)))**2:0;return pose;},poseAtIndex:i=>base.poseAtTime(base.CHAPTERS[clamp(Math.trunc(i),0,CHAPTERS.length-1)].at),originalTime,narration:data};
+ // A movement that begins on one leg (after a kick, say) sets that foot down first, at its own pace, before the hands finish with the
+ // words: the performer stood on one leg for most of the sentence.
+ const footFirst=i=>!!base.referencePlans?.[i]?.lands&&pace[i].end<1;
+ function legsTime(raw){
+  const t=clamp(raw,0,DURATION),i=indexAtTime(t);if(!footFirst(i))return originalTime(t);
+  return Math.max(originalTime(t),base.CHAPTERS[i].start+Math.min((t-CHAPTERS[i].start)/pace[i].legs,base.CHAPTERS[i].duration));
+ }
+ /* With the voice off nobody is listening: where the clock goes on to from time t when nothing moves for the sentence's sake (before a
+    movement starts, or once it has landed and its sounds are over). A foot that comes down first has to be down before then. */
+ function skipWait(t){
+  const i=indexAtTime(t),c=CHAPTERS[i];if(!i||t<c.start||t>=c.at)return t;
+  const down=c.start+(footFirst(i)?pace[i].legs*base.CHAPTERS[i].duration:0),go=c.start+pace[i].wait-.05,over=Math.max(c.start+pace[i].lands+.5,...(data.effects||[]).filter(e=>e.pose===i).map(e=>e.end+.1));
+  return t>=down&&t<go?go:t>=over?c.at:t;
+ }
+ return {...base,CHAPTERS,DURATION,indexAtTime,skipWait,poseAtTime:t=>{const scale=pace[indexAtTime(t)].scale;const pose=sample(originalTime(t),{durationScale:scale,legs:legsTime(t)}),shout=data.effects?.find(e=>e.type==='kihap'&&t>=e.start&&t<=e.end);pose.kihap=shout?Math.sin(Math.PI*minimumJerk((t-shout.start)/(shout.end-shout.start)))**2:0;return pose;},poseAtIndex:i=>base.poseAtTime(base.CHAPTERS[clamp(Math.trunc(i),0,CHAPTERS.length-1)].at),originalTime,narration:data};
 }

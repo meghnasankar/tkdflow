@@ -103,18 +103,26 @@ export function createPoseHistory({ win, player, count, path = LESSON_PATH, onPr
 }
 
 const NATIVE_KEY_TAGS = new Set(['INPUT', 'SELECT', 'TEXTAREA']);
+const isSlider = (t) => t?.tagName === 'INPUT' && t.type === 'range';
 
 /**
  * Map a keydown inside the player region to a player action, or null to
  * leave the key to the browser. Native controls keep their own keys:
  * range/select/text fields keep arrows/Home/End/typing, buttons and links
- * keep Space/Enter. Modified keys and IME composition are never taken.
+ * keep Space/Enter. A slider has no use for Space, K or R, so on the timeline
+ * they play, pause and replay as elsewhere (Space scrolled the page away from
+ * the performer), and Shift with an arrow goes to the next or previous pose, as
+ * the hint under the player says. Other modified keys and IME composition are
+ * never taken.
  */
 export function playerKeyAction(e, region) {
   if (!e || e.defaultPrevented || e.isComposing) return null;
-  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return null;
+  if (e.ctrlKey || e.metaKey || e.altKey) return null;
   const t = e.target;
-  if (t && (NATIVE_KEY_TAGS.has(t.tagName) || t.isContentEditable)) return null;
+  const slider = isSlider(t);
+  if (e.shiftKey) return slider ? { ArrowLeft: 'prev', ArrowRight: 'next' }[e.key] ?? null : null;
+  if (slider && ![' ', 'Spacebar', 'k', 'r', 'R'].includes(e.key)) return null;
+  if (t && !slider && (NATIVE_KEY_TAGS.has(t.tagName) || t.isContentEditable)) return null;
   switch (e.key) {
     case 'ArrowLeft': return 'prev';
     case 'ArrowRight': return 'next';
@@ -125,9 +133,18 @@ export function playerKeyAction(e, region) {
     case 'R': return 'replay';
     case ' ':
     case 'Spacebar':
-      return t === region ? 'toggle' : null; // Space on a button/link activates it natively
+      return t === region || slider ? 'toggle' : null; // Space on a button/link activates it natively
     default: return null;
   }
+}
+
+/**
+ * How far a key moves the timeline, in seconds, or null to leave the key alone: a second for an arrow, five for Page Up and
+ * Page Down. (The slider's own step is a hundredth of a second, for dragging.)
+ */
+export function timelineKeyStep(e) {
+  if (!e || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || !isSlider(e.target)) return null;
+  return { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -5, PageUp: 5 }[e.key] ?? null;
 }
 
 /** Handle a scoped player key, consuming repeats without toggling repeatedly. */

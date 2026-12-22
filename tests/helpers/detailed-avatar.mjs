@@ -27,12 +27,12 @@ export const posedAll = name => { const n = meshes[name].geometry.attributes.pos
 /* Per-vertex skin weights by bone name (from the shipped u8 weights). */
 export function weightsOf(name, i) {
   const g = meshes[name].geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, out = {};
-  for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > 0) { const b = meta.bones[si.getComponent(i, k)].name; out[b] = (out[b] || 0) + w; } }
+  for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > 0) { const b = av.skeleton.bones[si.getComponent(i, k)].name; out[b] = (out[b] || 0) + w; } }
   return out;
 }
-/* Skin vertices that belong to each foot (more than 60% foot weight). */
+/* Skin vertices that belong to each foot, its toes included (more than 60% of their weight). */
 export const footVerts = Object.fromEntries(['L', 'R'].map(S => {
-  const out = []; for (let i = 0; i < meshes.skin.geometry.attributes.position.count; i++) if ((weightsOf('skin', i)['foot.' + S] || 0) > .6) out.push(i);
+  const out = []; for (let i = 0; i < meshes.skin.geometry.attributes.position.count; i++) { const w = weightsOf('skin', i); if ((w['foot.' + S] || 0) + (w['toes.' + S] || 0) > .6) out.push(i); }
   return [S, out];
 }));
 /* The same lesson pose turned to another heading about the vertical axis. */

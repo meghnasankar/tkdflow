@@ -59,12 +59,20 @@ test('in all 23 lessons, every joint, hand and foot of the whole form stays in f
  }
 });
 
-test('Armwork frames head and arms from every angle and is a real close-up',()=>{
- for(const [id,m] of motions.filter(([id])=>['taegeuk-1','koryo','chon-ji','songahm-3'].includes(id))){
+/* How close Armwork can come is set by how far the arms reach: a straight punch or an outward strike ends 70 to 84 cm from the middle of the
+   body. So it is checked against that reach (at its widest the furthest hand is near the edge of the frame: no closer view would hold it), and
+   it is always well inside the whole-body view. */
+test('Armwork frames head and arms from every angle and is a real close-up, as close as the reach of the arms allows, in all 23 lessons',()=>{
+ for(const [id,m] of motions){
   const pts=bodyPoints(m),rig=createCameraRig({framing:framingPoints(m.poseAtTime,m.DURATION),aspect:1});
   const whole=rig.state.distance;rig.setFocus('arms');for(let t=16;rig.update(t);t+=16);
-  assert.ok(rig.state.distance<whole*.75,`${id} arms ${rig.state.distance.toFixed(2)} vs ${whole.toFixed(2)}`);
-  for(let el=0;el<=70;el+=35)for(let az=7;az<360;az+=40){rig.drag(wrap(az-rig.state.azimuth),el-rig.state.elevation);assert.ok(worstOnScreen(rig,pts.arms)<=1,`${id} arms off screen at ${az}/${el}`);}
+  assert.ok(rig.state.distance<whole*.8,`${id} arms ${rig.state.distance.toFixed(2)} vs ${whole.toFixed(2)}`);
+  let widest=0;
+  for(let el=0;el<=70;el+=35)for(let az=7;az<360;az+=40){rig.drag(wrap(az-rig.state.azimuth),el-rig.state.elevation);const w=worstOnScreen(rig,pts.arms);widest=Math.max(widest,w);assert.ok(w<=1,`${id} arms off screen at ${az}/${el}`);}
+  assert.ok(widest>=.8,`${id}: there is room to come closer (the furthest hand only reaches ${(widest*100).toFixed(0)}% of the way to the edge)`);
+  // Negative control: the whole-body view, passed off as Armwork, leaves that room.
+  rig.setFocus('whole');for(let t=1e6;rig.update(t);t+=16);let loose=0;for(let el=0;el<=70;el+=35)for(let az=7;az<360;az+=40){rig.drag(wrap(az-rig.state.azimuth),el-rig.state.elevation);loose=Math.max(loose,worstOnScreen(rig,pts.arms));}
+  assert.ok(loose<.8,`${id}: the check sees a loose frame (${loose.toFixed(2)})`);
  }
 });
 

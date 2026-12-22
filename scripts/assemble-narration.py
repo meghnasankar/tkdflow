@@ -4,6 +4,7 @@ Offline only: this tool makes no network calls and reads no credentials.
 Usage: python3 scripts/assemble-narration.py /path/to/generated-banks
 """
 import array,hashlib,json,math,pathlib,subprocess,sys
+from narration_timeline import timeline
 folder=pathlib.Path(sys.argv[1]);root=pathlib.Path(__file__).resolve().parent.parent
 plan=json.loads((folder/'plan.json').read_text());rate=22050;segments={};generation=json.loads((folder/'generation-record.json').read_text())
 def normalized_map(text):
@@ -49,27 +50,7 @@ for name,maximum,gain in [('hand-swish',.38,.18),('kick-swish',.52,.20),('kihap'
  effectRecords.append({'name':name,'provider':'ElevenLabs','model':'eleven_text_to_sound_v2','bytes':target.stat().st_size,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'duration':len(samples)/rate})
 records=[]
 for lesson in plan['lessons']:
- base=lesson['baseChapters'];cues=[];chapters=[{'index':0,'start':0,'at':0,'duration':0}]
- first=segments[lesson['cues'][0]['key']];cues.append({'index':0,'text':first['text'],'start':.12,'end':.12+first['duration']})
- for i in range(1,len(base)):
-  speech=segments[lesson['cues'][i]['key']]
-  gap=base[i]['start']-base[i-1]['at'];start=chapters[-1]['at']+gap
-  if i==1:start=max(start,cues[0]['end']+.30)
-  fact=lesson['facts'][i];finish=1 if fact['slow'] or not fact['impacts'] else fact['impacts'][-1]['phase'];duration=max(base[i]['duration'],(speech['duration']+.40)/finish);at=start+duration
-  chapters.append({'index':i,'start':round(start,6),'at':round(at,6),'duration':round(duration,6)})
-  cues.append({'index':i,'text':speech['text'],'start':round(start+.08,6),'end':round(start+.08+speech['duration'],6)})
- duration=round(chapters[-1]['at']+lesson['baseDuration']-base[-1]['at'],6)
- events=[]
- for fact,cue,c in zip(lesson['facts'],cues,chapters):
-  cue['turn']=fact['turn'];cue['kihap']=fact['kihap']
-  for hit in fact['impacts']:
-   impact=c['start']+c['duration']*hit['phase'];name='kick-swish' if hit['type']=='kick' else 'hand-swish';samples=fx[name];start=max(c['start'],impact-len(samples)/rate+.025)
-   events.append({'type':name,'pose':fact['index'],'start':round(start,6),'end':round(start+len(samples)/rate,6),'impact':round(impact,6)})
-  if fact['kihap']:
-   impact=c['start']+c['duration']*(fact['impacts'][-1]['phase'] if fact['impacts'] else 1)
-   events.append({'type':'kihap','pose':fact['index'],'start':round(impact,6),'end':round(impact+len(fx['kihap'])/rate,6),'impact':round(impact,6)})
- # Keep a little room for a final vocal tail rather than cutting off a shout.
- duration=max(duration,max((e['end']+.15 for e in events),default=0))
+ chapters,cues,events,duration=timeline(lesson,[segments[cue['key']]['duration'] for cue in lesson['cues']],{name:len(samples)/rate for name,samples in fx.items()})
  track=array.array('h',[0])*math.ceil((duration+.04)*rate)
  for cue,spec in zip(cues,lesson['cues']):
   samples=segments[spec['key']]['pcm'];at=round(cue['start']*rate);assert at+len(samples)<=len(track);track[at:at+len(samples)]=samples
@@ -78,9 +59,9 @@ for lesson in plan['lessons']:
  effectsTrack=array.array('h',[0])*math.ceil((duration+.04)*rate)
  for event in events:
   at=round(event['start']*rate)
-  for j,v in enumerate(fx[event['type']]):effectsTrack[at+j]=max(-32767,min(32767,effectsTrack[at+j]+v))
+  for j,v in enumerate(fx[event['type']][:len(effectsTrack)-at]):effectsTrack[at+j]=max(-32767,min(32767,effectsTrack[at+j]+v))
  effectsTarget=media/(lesson['id']+'-effects.mp3')
- subprocess.run(['ffmpeg','-v','error','-y','-f','s16le','-ar',str(rate),'-ac','1','-i','pipe:0','-c:a','libmp3lame','-q:a','8',str(effectsTarget)],input=effectsTrack.tobytes(),check=True)
+ subprocess.run(['ffmpeg','-v','error','-y','-f','s16le','-ar',str(rate),'-ac','1','-i','pipe:0','-c:a','libmp3lame','-b:a','24k','-reservoir','0',str(effectsTarget)],input=effectsTrack.tobytes(),check=True)
  manifest={'version':1,'lessonId':lesson['id'],'audioSrc':'/assets/narration/'+target.name,'duration':duration,'chapters':chapters,'cues':cues,'effectsSrc':'/assets/narration/'+effectsTarget.name,'effects':events}
  (data/(lesson['id']+'.json')).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
  actual=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(target)],text=True));assert abs(actual-duration)<.15

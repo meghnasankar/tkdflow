@@ -76,7 +76,11 @@
         }
       ],
       "step": "right",
-      "notes": "",
+      "notes": [
+        "Standing on the left leg. Low right side kick.",
+        "The same leg draws back to its chamber without coming down. Middle right side kick.",
+        ""
+      ],
       "footAction": "step-right",
       "simultaneous": false
     },
@@ -156,7 +160,11 @@
         }
       ],
       "step": "left",
-      "notes": "",
+      "notes": [
+        "Standing on the right leg. Low left side kick.",
+        "The same leg draws back to its chamber without coming down. Middle left side kick.",
+        ""
+      ],
       "footAction": "step-left",
       "simultaneous": false
     },
@@ -302,7 +310,7 @@
       ],
       "turn": -180,
       "step": "left",
-      "notes": "The left foot passes beyond the right before the 180-degree turn; the right foot stays in the lead after the turn.",
+      "notes": "Set the left foot down past the right, turn half way round, and open both forearms outward in a front stance.",
       "footAction": "step-left",
       "simultaneous": false
     },
@@ -396,7 +404,8 @@
           "type": "side-kick",
           "side": "left",
           "phase": 1,
-          "heading": 90
+          "heading": 90,
+          "hands": "hinge"
         },
         {
           "type": "low-upturned-spearhand",
@@ -411,7 +420,9 @@
           "phase": 0,
           "stance": "cross",
           "step": "right",
-          "heading": 90
+          "heading": 90,
+          "gazeHeading": 90,
+          "chestHeading": 50
         },
         {
           "phase": 1,
@@ -426,7 +437,7 @@
           "heading": -90
         }
       ],
-      "notes": "Cross right in front toward left; kick left; land left foot and reverse facing to right.",
+      "notes": "",
       "footAction": "step-right",
       "simultaneous": false
     },
@@ -539,7 +550,8 @@
           "type": "side-kick",
           "side": "right",
           "phase": 1,
-          "heading": -90
+          "heading": -90,
+          "hands": "hinge"
         },
         {
           "type": "low-upturned-spearhand",
@@ -554,7 +566,9 @@
           "phase": 0,
           "stance": "cross",
           "step": "left",
-          "heading": -90
+          "heading": -90,
+          "gazeHeading": -90,
+          "chestHeading": -50
         },
         {
           "phase": 1,
@@ -647,9 +661,10 @@
       "travel": "close",
       "step": "right",
       "slow": true,
-      "notes": "",
+      "notes": "The right foot closes to the left while both open hands rise above the head. They come down in one large circle; the left hand closes from shoulder height and its hammer fist strikes the right palm.",
       "footAction": "step-right",
-      "simultaneous": false
+      "simultaneous": false,
+      "feetBy": 0.46
     },
     {
       "n": 27,
@@ -660,7 +675,8 @@
         {
           "type": "knifehand-strike",
           "side": "left",
-          "phase": 0
+          "phase": 0,
+          "mode": "neck"
         },
         {
           "type": "knifehand-low-block",
@@ -682,7 +698,8 @@
         {
           "type": "knifehand-strike",
           "side": "right",
-          "phase": 0
+          "phase": 0,
+          "mode": "neck"
         },
         {
           "type": "knifehand-low-block",
@@ -703,7 +720,8 @@
         {
           "type": "knifehand-strike",
           "side": "left",
-          "phase": 0
+          "phase": 0,
+          "mode": "neck"
         },
         {
           "type": "knifehand-low-block",

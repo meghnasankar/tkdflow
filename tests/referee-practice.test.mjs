@@ -111,6 +111,13 @@ test('the full-body framing is never cropped by layout: the arena is 16:9 in eve
   for (const [, sel, body] of css.matchAll(/([^{}]*\.rf-viewer[^{}]*)\{([^}]*)\}/g)) assert.doesNotMatch(body, /(^|;)\s*(max-)?height/, `${sel.trim()} must not clip the arena`);
   // Focus mode sizes the arena by width from the window height, so the shape (and the framing) stays 16:9.
   assert.match(css, /\.rf-focus \.rf-viewer \{ max-width: calc\(\(100vh - 220px\) \* 16 \/ 9\); max-width: calc\(\(100dvh - 220px\) \* 16 \/ 9\);/);
+  // On a phone held sideways the answers stand beside the arena, so both fit on the screen (at 844 × 390 the arena was 302 px wide and the answers below the screen).
+  const sideways = /@media \(orientation: landscape\) and \(max-height: 500px\) \{([\s\S]*?)\n\}/.exec(css)?.[1] ?? '';
+  assert.match(sideways, /\.rf-focus \.rf-play \{ grid-template-columns: minmax\(0, 1\.35fr\) minmax\(260px, 1fr\);/);
+  assert.match(sideways, /\.rf-focus \.rf-viewer \{ max-width: calc\(\(100vh - 136px\) \* 16 \/ 9\); max-width: calc\(\(100dvh - 136px\) \* 16 \/ 9\); \}/);
+  assert.doesNotMatch(sideways, /display: none/, 'nothing is taken away there: the rule profile stays on the screen');
+  // The facts take little room there, so that all four answers stand on the screen with them (on a 667 × 375 screen the last one or two were cut off).
+  for (const rule of [/\.rf-focus \.rf-evidence h3 \{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset\(50%\); \}/, /\.rf-focus \.rf-evidence dl > div \{ grid-template-columns: 5\.4em minmax\(0, 1fr\); \}/, /\.rf-focus \.rf-evidence :is\(dt, dd\) \{ font-size: \.76rem; line-height: 1\.3; \}/, /\.rf-focus \.rf-panel \{ gap: 6px; \}/]) assert.match(sideways, rule);
 });
 
 test('focus mode and the reset confirmation are keyboard- and screen-reader-friendly', () => {

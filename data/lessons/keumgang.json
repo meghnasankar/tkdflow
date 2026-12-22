@@ -35,7 +35,8 @@
       "actions": [
         {
           "type": "opening-block",
-          "side": "both"
+          "side": "both",
+          "edge": "inner"
         }
       ],
       "notes": "",
@@ -170,7 +171,8 @@
       "actions": [
         {
           "type": "large-hinge",
-          "side": "both"
+          "side": "both",
+          "hipSide": "left"
         }
       ],
       "gazeHeading": 90,
@@ -188,7 +190,8 @@
       "actions": [
         {
           "type": "large-hinge",
-          "side": "both"
+          "side": "both",
+          "hipSide": "left"
         }
       ],
       "gazeHeading": 0,
@@ -226,7 +229,8 @@
       "actions": [
         {
           "type": "opening-block",
-          "side": "both"
+          "side": "both",
+          "edge": "inner"
         }
       ],
       "gazeHeading": -90,
@@ -249,10 +253,11 @@
       "gazeHeading": -90,
       "step": "left",
       "travel": "close",
-      "holdSeconds": 5,
       "notes": "",
       "footAction": "step-left",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "slow",
+      "duration": 5
     },
     {
       "n": 14,
@@ -265,7 +270,7 @@
           "side": "both"
         }
       ],
-      "gazeHeading": 90,
+      "gazeHeading": 180,
       "turn": -180,
       "step": "left",
       "stamp": true,
@@ -302,7 +307,8 @@
       "actions": [
         {
           "type": "large-hinge",
-          "side": "both"
+          "side": "both",
+          "hipSide": "right"
         }
       ],
       "gazeHeading": -90,
@@ -320,7 +326,8 @@
       "actions": [
         {
           "type": "large-hinge",
-          "side": "both"
+          "side": "both",
+          "hipSide": "right"
         }
       ],
       "gazeHeading": -90,
@@ -359,7 +366,8 @@
       "actions": [
         {
           "type": "large-hinge",
-          "side": "both"
+          "side": "both",
+          "hipSide": "right"
         }
       ],
       "gazeHeading": -90,
@@ -377,7 +385,8 @@
       "actions": [
         {
           "type": "large-hinge",
-          "side": "both"
+          "side": "both",
+          "hipSide": "right"
         }
       ],
       "gazeHeading": 0,
@@ -415,13 +424,14 @@
       "actions": [
         {
           "type": "opening-block",
-          "side": "both"
+          "side": "both",
+          "edge": "inner"
         }
       ],
       "gazeHeading": 90,
       "turn": 180,
       "notes": "",
-      "footAction": "step-left",
+      "footAction": "step-right",
       "simultaneous": false
     },
     {
@@ -438,10 +448,11 @@
       "gazeHeading": 90,
       "step": "right",
       "travel": "close",
-      "holdSeconds": 5,
       "notes": "",
       "footAction": "step-right",
-      "simultaneous": false
+      "simultaneous": false,
+      "tempo": "slow",
+      "duration": 5
     },
     {
       "n": 24,
@@ -454,7 +465,7 @@
           "side": "both"
         }
       ],
-      "gazeHeading": -90,
+      "gazeHeading": 180,
       "turn": 180,
       "step": "right",
       "stamp": true,
@@ -491,7 +502,8 @@
       "actions": [
         {
           "type": "large-hinge",
-          "side": "both"
+          "side": "both",
+          "hipSide": "left"
         }
       ],
       "gazeHeading": 90,
@@ -509,7 +521,8 @@
       "actions": [
         {
           "type": "large-hinge",
-          "side": "both"
+          "side": "both",
+          "hipSide": "left"
         }
       ],
       "gazeHeading": 0,

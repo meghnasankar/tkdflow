@@ -32,12 +32,20 @@ register('data:text/javascript,'+encodeURIComponent(`export async function resol
 const general=(()=>{const id='koryo',m=createFormMotion(JSON.parse(read(`data/lessons/${id}.json`)))   /* (clean-main port: main's lessons are unbaked; there is no clearance bake / helpers/baked.mjs on main) */;return {id,POSES:m.POSES,LESSON:m.LESSON,MOTION:m};})();
 const PATHS={'taegeuk-1':{POSES,LESSON,MOTION:T1},koryo:general};
 
-/** Mount a real lesson page. `ready` is the character's state when the page wires up (normally still loading). */
-async function page(id='taegeuk-1',{search='',ready=false}={}){
+/** Mount a real lesson page. `ready` is the character's state when the page wires up (normally still loading). With `sound` the page
+    finds its narration data and two sound elements that play at once, in real time. */
+async function page(id='taegeuk-1',{search='',ready=false,sound=false}={}){
  const env=installDom({url:`https://tkdflow.com/${id}.html${search}`}),html=read(`${id}.html`);
  parseInto(env.doc,env.doc.body,html.slice(html.indexOf('<main'),html.indexOf('</main>')+7));
  Object.assign(globalThis,{requestAnimationFrame:fn=>setTimeout(()=>fn(performance.now()),0),cancelAnimationFrame:clearTimeout,HTMLButtonElement:globalThis.HTMLElement,scrollY:0,scrollTo(){}});
  env.win.scrollTo=()=>{};
+ const web=globalThis.fetch;
+ if(sound){
+  globalThis.fetch=async url=>({ok:true,status:200,text:async()=>read(String(url).replace(/^\//,''))});
+  for(const name of ['lesson-audio','lesson-effects']){const el=env.doc.getElementById(name);let from=0,since=0;const now=()=>from+(el.paused?0:(performance.now()-since)/1000);
+   Object.defineProperty(el,'currentTime',{configurable:true,get:now,set(v){from=v;since=performance.now();}});
+   Object.assign(el,{readyState:4,playbackRate:1,paused:true,ended:false,seeking:false,muted:false,duration:NaN,load(){},play(){since=performance.now();el.paused=false;el.dispatchEvent(env.event('play'));return Promise.resolve();},pause(){if(el.paused)return;from=now();el.paused=true;el.dispatchEvent(env.event('pause'));}});}
+ }
  const t=globalThis.__playTest={framing:tiny,ready,views:0,destroyed:0,draws:[]};
  const {mountLesson}=await import(`../js/pages/lesson-player.js?run=${Math.random()}`);
  await mountLesson(PATHS[id]);
@@ -50,7 +58,7 @@ async function page(id='taegeuk-1',{search='',ready=false}={}){
  const time=()=>Number($('lesson-progress').value);
  const pose=()=>Number($('move-counter').textContent.match(/^Pose (\d+)/)?.[1]);
  const camera=()=>({...t.view.camera.rig.state});
- const stop=async()=>{if(playing())click($('btn-play'));await new Promise(r=>setTimeout(r,400));await settle(2);env.restore();};   // (lets the camera announcement settle)
+ const stop=async()=>{if(playing())click($('btn-play'));await new Promise(r=>setTimeout(r,400));await settle(2);globalThis.fetch=web;env.restore();};   // (lets the camera announcement settle)
  return {env,t,$,region,press,click,load,playing,offered,time,pose,camera,stop};
 }
 const until=async(ok,ms=3000)=>{const end=Date.now()+ms;while(!ok()){if(Date.now()>end)return false;await new Promise(r=>setTimeout(r,5));}return true;};
@@ -173,7 +181,7 @@ test('keyboard: a key that picks a pose while the start button has focus moves f
  }
 });
 
-test('Space and Enter on the start button are left to the browser (one activation, no double toggle); fields and the slider keep their keys',async()=>{
+test('Space and Enter on the start button are left to the browser (one activation, no double toggle); fields keep their keys; on the time slider Space plays and the arrows move a second',async()=>{
  const p=await page('taegeuk-1');
  try{
   p.load();const start=p.$('btn-start');start.focus();
@@ -181,10 +189,16 @@ test('Space and Enter on the start button are left to the browser (one activatio
   assert.equal(p.playing(),false,'the key itself did not toggle playback');
   p.click(start);assert.equal(p.playing(),true,'the native activation plays once');
   p.click(p.$('btn-play'));
-  for(const target of [p.$('lesson-progress'),p.$('pose-url'),p.$('speed')]){
+  for(const target of [p.$('pose-url'),p.$('speed')]){
    for(const key of [' ','k']){const e=p.press(key,{target});assert.equal(e.defaultPrevented,false,`${target.id} keeps ${JSON.stringify(key)}`);}
   }
   assert.equal(p.playing(),false,'typing never toggles playback');
+  const slider=p.$('lesson-progress'),at=()=>Number(slider.value),from=at();
+  for(const [key,by] of [['ArrowRight',1],['ArrowUp',1],['PageUp',5],['ArrowLeft',-1],['PageDown',-5],['ArrowDown',-1]]){const was=at(),e=p.press(key,{target:slider});assert.equal(e.defaultPrevented,true);assert.ok(Math.abs(at()-was-by)<.011,`${key} moves the slider ${(at()-was).toFixed(2)} s`);}
+  assert.ok(Math.abs(at()-from)<.011,'and back again');
+  for(const key of ['Home','End','Tab'])assert.equal(p.press(key,{target:slider}).defaultPrevented,false,`${key} is the slider's own`);
+  assert.equal(p.press(' ',{target:slider}).defaultPrevented,true);assert.equal(p.playing(),true,'Space on the slider plays');
+  p.press(' ',{target:slider});assert.equal(p.playing(),false,'and pauses');
  }finally{await p.stop();}
 });
 
@@ -200,6 +214,61 @@ test('if the character or the 3D view fails, "Play lesson" is never offered, eve
  }
  const q=await page('koryo',{ready:true});
  try{assert.equal(q.offered(),true,'a character already ready when the page wires up is offered at once');}finally{await q.stop();}
+});
+
+test('Play and Replay move wait for the performer: nothing starts over an empty view, by button or key; with no 3D view the voice and captions still play',async()=>{
+ for(const id of Object.keys(PATHS)){
+  const p=await page(id);
+  try{
+   for(const b of ['btn-play','btn-replay-move'])assert.equal(p.$(b).disabled,true,`${id}: ${b} while the performer loads`);
+   for(const go of [()=>p.press('k'),()=>p.press(' '),()=>p.click(p.$('btn-play'))]){go();assert.equal(p.playing(),false,id);}
+   p.load();for(const b of ['btn-play','btn-replay-move'])assert.equal(p.$(b).disabled,false,`${id}: ${b} once she is there`);
+   p.press('k');assert.equal(p.playing(),true);
+  }finally{await p.stop();}
+ }
+ const q=await page('koryo');
+ try{q.t.opts.onError();assert.equal(q.$('btn-play').disabled,false);q.click(q.$('btn-play'));assert.equal(q.playing(),true,'without the 3D view');}finally{await q.stop();}
+});
+
+test('a slow movement says so, and for how long, in the line every view shows; the others do not',async()=>{
+ const p=await page('koryo');let slow=0;
+ try{
+  p.load();
+  general.POSES.forEach((pose,i)=>{
+   p.click(p.env.doc.querySelectorAll('.move-row')[i]);const line=p.$('move-counter').textContent,said=/Slow: (about \d+ seconds)/.exec(pose.desc)?.[1];if(said)slow++;
+   assert.equal(/ · Slow, (about \d+ seconds)$/.exec(line)?.[1],said,`pose ${i+1}: ${line}`);
+  });
+  assert.equal(slow,1,'the large circle down to the low target');
+ }finally{await p.stop();}
+});
+
+test('with no voice data the line over the view still names every turn, as the voice data has them',async()=>{
+ const p=await page('koryo'),cues=JSON.parse(read('data/narration/koryo.json')).cues;let turns=0;
+ try{
+  p.load();
+  general.POSES.forEach((pose,i)=>{
+   p.click(p.env.doc.querySelectorAll('.move-row')[i]);const line=p.$('move-counter').textContent,{turn}=cues[i];if(turn)turns++;
+   assert.equal(/ · ([↶↷] Turn (?:left|right) \d+°)/.exec(line)?.[1],turn?`${turn.side==='left'?'↶':'↷'} Turn ${turn.side} ${turn.degrees}°`:undefined,`pose ${i+1}: ${line}`);
+  });
+  assert.equal(p.$('voice-instruction').textContent,'','the voice data did not load');assert.ok(turns>10,`${turns} turns`);
+ }finally{await p.stop();}
+});
+
+test('sound on the page: the voice is the clock, a stop from outside stops the lesson, and with the voice off the page passes over the waiting',async()=>{
+ const p=await page('koryo',{sound:true});
+ try{
+  p.load();const voice=p.$('lesson-audio'),slider=p.$('lesson-progress'),data=JSON.parse(read('data/narration/koryo.json')),i=34,c=data.chapters[i],seek=v=>{slider.value=String(v);slider.dispatchEvent(p.env.event('input',{bubbles:true}));};
+  assert.equal(p.$('voice-toggle').textContent,'Voice on');assert.match(voice.src,/koryo\.mp3$/);
+  seek(c.start+.1);p.click(p.$('btn-play'));assert.ok(await until(()=>p.time()>c.start+.2));assert.equal(voice.paused,false);
+  assert.ok(Math.abs(voice.currentTime-p.time())<.1,'the voice and the picture together');assert.equal(p.$('voice-instruction').textContent,data.cues[i].text);
+  voice.pause();assert.equal(p.playing(),false,'a headset key stops both');voice.play();assert.equal(p.playing(),true,'and starts both');
+  p.click(p.$('btn-play'));assert.equal(voice.paused,true,'Pause stops the voice');
+  // Voice off: from the start of the sentence the page is at the movement at once, well before that much time has gone by.
+  p.click(p.$('voice-toggle'));assert.equal(p.$('voice-toggle').textContent,'Voice off');
+  const wait=c.duration-general.MOTION.CHAPTERS[i].duration*1.4;assert.ok(wait>1.5,`pose ${i+1}: a sentence ${wait.toFixed(2)} s longer than its movement`);
+  seek(c.start+.01);const began=performance.now();p.click(p.$('btn-play'));assert.ok(await until(()=>p.time()>c.start+wait*.6));
+  assert.ok((performance.now()-began)/1000<wait*.5,`${((performance.now()-began)/1000).toFixed(2)} s for a wait of ${wait.toFixed(2)} s`);assert.equal(p.pose(),i+1);assert.equal(voice.paused,true);
+ }finally{await p.stop();}
 });
 
 /* ── markup and stylesheet ── */

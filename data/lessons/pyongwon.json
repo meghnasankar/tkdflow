@@ -83,7 +83,8 @@
       "actions": [
         {
           "type": "knifehand-side-block",
-          "side": "left"
+          "side": "left",
+          "heading": 90
         }
       ],
       "turn": 180,
@@ -111,7 +112,7 @@
     },
     {
       "n": 6,
-      "heading": 0,
+      "heading": -90,
       "stance": "back",
       "lead": "right",
       "actions": [
@@ -154,23 +155,28 @@
           "step": "left",
           "stance": "back",
           "lead": "right",
-          "heading": 0
+          "heading": -90
         }
       ],
-      "notes": "Turning side kick and final defending direction differ; do not turn it into a second ordinary front kick.",
+      "notes": [
+        "Standing on the left leg. Right front kick.",
+        "Set the right foot down, turn the body side-on, and side kick with the left foot.",
+        "Land in a back stance, one knife-hand in front and the other guarding the body."
+      ],
       "footAction": "step-right",
       "simultaneous": false
     },
     {
       "n": 7,
-      "heading": 0,
+      "heading": -90,
       "stance": "back",
       "lead": "right",
       "actions": [
         {
           "type": "double-knifehand-low-block",
           "side": "both",
-          "heading": -90
+          "heading": -90,
+          "path": "overhead"
         }
       ],
       "gazeHeading": -90,
@@ -207,7 +213,8 @@
           "type": "pulling-backfist",
           "side": "right",
           "phase": 0,
-          "heading": 0
+          "heading": 0,
+          "kihap": true
         },
         {
           "type": "pulling-backfist",
@@ -219,7 +226,7 @@
       "gazeHeading": 0,
       "step": "right",
       "stamp": true,
-      "kihap": true,
+      "kihap": false,
       "notes": "",
       "footAction": "step-right",
       "simultaneous": false
@@ -310,7 +317,7 @@
     },
     {
       "n": 14,
-      "heading": 0,
+      "heading": 90,
       "stance": "back",
       "lead": "left",
       "actions": [
@@ -353,23 +360,28 @@
           "step": "right",
           "stance": "back",
           "lead": "left",
-          "heading": 0
+          "heading": 90
         }
       ],
-      "notes": "",
+      "notes": [
+        "Standing on the right leg. Left front kick.",
+        "Set the left foot down, turn the body side-on, and side kick with the right foot.",
+        "Land in a back stance, one knife-hand in front and the other guarding the body."
+      ],
       "footAction": "step-left",
       "simultaneous": false
     },
     {
       "n": 15,
-      "heading": 0,
+      "heading": 90,
       "stance": "back",
       "lead": "left",
       "actions": [
         {
           "type": "double-knifehand-low-block",
           "side": "both",
-          "heading": 90
+          "heading": 90,
+          "path": "overhead"
         }
       ],
       "gazeHeading": 90,
@@ -406,7 +418,8 @@
           "type": "pulling-backfist",
           "side": "left",
           "phase": 0,
-          "heading": 0
+          "heading": 0,
+          "kihap": true
         },
         {
           "type": "pulling-backfist",
@@ -418,7 +431,7 @@
       "gazeHeading": 0,
       "step": "left",
       "stamp": true,
-      "kihap": true,
+      "kihap": false,
       "notes": "",
       "footAction": "step-left",
       "simultaneous": false
@@ -494,7 +507,8 @@
           "type": "side-kick",
           "side": "left",
           "phase": 0,
-          "heading": 90
+          "heading": 90,
+          "hands": "fist"
         },
         {
           "type": "elbow-strike",

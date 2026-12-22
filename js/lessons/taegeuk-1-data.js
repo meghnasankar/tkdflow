@@ -76,8 +76,8 @@ const RAW = [
         le:[CX-38,152], re:[CX+5,132], lh:[CX-44,165], rh:[CX+12,96],
         lhi:[CX-2,205], rhi:[CX+18,207], lk:[CX-28,268], rk:[CX+24,282],
         lf:[CX-44,344], rf:[CX+30,350] } },
-  // 9: Step forward, walking stance, right foot forward, left middle punch — KIHAP
-  { name:'Left middle punch — KIHAP!', korean:'왼 몸통지르기 기합! (9)', icon:'⚡', kihap:false, dir:'←',
+  // 9: Step forward, walking stance, right foot forward, left middle punch
+  { name:'Left middle punch', korean:'왼 몸통지르기 (9)', icon:'👊', kihap:false, dir:'←',
     desc:'Step forward with right foot. Walking stance. Left fist punches to middle section.',
     p:{ head:[CX+5,72], neck:[CX+4,97], ls:[CX-22,108], rs:[CX+38,111],
         le:[CX-55,144], re:[CX+32,154], lh:[CX-65,150], rh:[CX+38,168],
@@ -140,7 +140,7 @@ const RAW = [
         lhi:[CX-18,205], rhi:[CX+18,205], lk:[CX-8,258], rk:[CX+32,290],
         lf:[CX-12,338], rf:[CX+50,360] } },
   // 16: Step forward, front stance, right foot forward, right middle punch — KIHAP
-  { name:'Right punch — KIHAP!', korean:'오른 몸통지르기 기합! (16)', icon:'⚡', kihap:true, dir:'↓',
+  { name:'Right middle punch', korean:'오른 몸통지르기 (16)', icon:'⚡', kihap:true, dir:'↓',
     desc:'Step forward into front stance, right foot forward. Right middle punch. Final KIHAP!',
     p:{ head:[CX,72], neck:[CX,97], ls:[CX-30,108], rs:[CX+30,108],
         le:[CX-50,155], re:[CX+5,144], lh:[CX-54,168], rh:[CX+66,148],
@@ -166,7 +166,7 @@ const META = [
   { official: [7], korean: '왼 몸통 안막기' },
   { official: [8], korean: '오른 몸통 바로지르기' },
   { official: [9], korean: '오른 몸통 안막기' },
-  { official: [10], korean: '왼 몸통 바로지르기', name: 'Left Middle Punch' },
+  { official: [10], korean: '왼 몸통 바로지르기' },
   { official: [11, 12], korean: '오른 아래막기 · 왼 몸통 바로지르기' },
   { official: [13], korean: '왼 얼굴막기' },
   { official: [14], korean: '오른 앞차기', subpose: 'kick' },
@@ -175,8 +175,8 @@ const META = [
   { official: [16], korean: '왼 앞차기', subpose: 'kick' },
   { official: [16], korean: '왼 몸통 반대지르기', subpose: 'punch' },
   { official: [17], korean: '왼 아래막기' },
-  { official: [18], korean: '오른 몸통 반대지르기', name: 'Right Middle Punch' },
-  { official: null, name: 'Baro — Return to ready', korean: '바로 · 경례', desc: 'Return to the starting position and bow (경례, kyeongnye).' },
+  { official: [18], korean: '오른 몸통 반대지르기' },
+  { official: null, name: 'Baro — Return to ready', korean: '바로', desc: 'Turn left on the ball of your right foot, bring the left foot in, and return to the ready position. The bow (경례, kyeongnye) that follows in class is not shown.' },
 ];
 
 export const POSES = RAW.map((pose, i) => ({ ...pose, ...META[i] }));

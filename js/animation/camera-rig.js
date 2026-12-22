@@ -55,15 +55,18 @@ export function legPoints(p){
 }
 
 /* A distance that fits these points from any azimuth and any allowed tilt,
-   treating each point as anywhere on its circle around the performer. Cheap
-   enough to run every frame for the few leg points Footwork follows. */
+   treating each point as anywhere on its circle around the performer: the
+   exact need over the circle, sideways (its furthest is between the edge and
+   the near side) and up and down (its near or its far side). Cheap enough to
+   run every frame for the few leg points Footwork follows. */
 export function followNeed(points,targetY,aspect){
- let distance=1;
+ const across=1/(TAN*aspect);let distance=1;
  for(let el=LIMITS.minElevation;el<=LIMITS.maxElevation;el+=10){
-  const c=Math.cos(el*RAD),s=Math.sin(el*RAD);
+  const c=Math.cos(el*RAD),s=Math.sin(el*RAD),wide=Math.hypot(across,c);
   for(const p of points){
    const rho=Math.hypot(p[0],p[2]),h=p[1]-targetY;
-   distance=Math.max(distance,Math.max((Math.abs(h)*c+rho*s+PAD)/TAN,(rho+PAD)/(TAN*aspect))+rho*c+h*s+PAD);
+   const near=(Math.abs(h*c-rho*s)+PAD)/TAN+rho*c,far=(Math.abs(h*c+rho*s)+PAD)/TAN-rho*c;
+   distance=Math.max(distance,Math.max(near,far,rho*wide+PAD*across)+h*s+PAD);
   }
  }
  return distance*MARGIN;
