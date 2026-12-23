@@ -21,7 +21,6 @@ export const LEFT_OUT = Object.freeze({
   'taegeuk-8:12': 'one arm high, one low: Kukkiwon calls it a single mountain block, the lesson only “Mountain block”',
   'taegeuk-8:26': 'a low assisted block, which is a low block as well',
   'koryo:34': 'the palm presses down here, and a low block goes down too', 'koryo:42': 'the palm presses down here, and a low block goes down too',
-  'taebaek:11': 'an open hand that pushes an attack away, not the palm block of the other lessons', 'taebaek:13': 'as pose 11', 'taebaek:15': 'as pose 11',
   'sipjin:5': 'the arm of a middle punch, only with an open hand', 'sipjin:14': 'as pose 5', 'sipjin:23': 'as pose 5',
   'koryo:44': 'both hands end low in front of the body, where the strike can hardly be seen',
 });

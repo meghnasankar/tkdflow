@@ -1,5 +1,5 @@
 {
- "note": "sha256 of every lesson's held poses (each chapter's endpoint: all joints, angles, open, roll and hand shape), plus its chapters and duration. Recorded for the 22 December 2026 release, which rebuilt the movement of all 23 lessons from sourced stance shapes, hand places and footwork: docs/IMPROVEMENTS-2026-11-18.md, \"22 December 2026\", says what changed and why. The tests that hold each change are stances, feet-and-toes, sourced-footwork, stance-feet-uncrossed, foot-contact, foot-pitch, turned-hands, assisted-support, assisted-block-support, strike-into-hand, hands-clear-of-body, hands-and-legs, legs-and-gaze and drawn-details. Fixes to frames in transit only must not change these. On 24 December 2026 Koryo (13 and 15, the opening blocks; 28 and 29, the inward neck strikes) and Joong-Gun (2 and 5, the side front snap kicks) were updated: docs/IMPROVEMENTS-2026-11-18.md, \"24 December 2026\", and tests/technique-accuracy.test.mjs.",
+ "note": "sha256 of every lesson's held poses (each chapter's endpoint: all joints, angles, open, roll and hand shape), plus its chapters and duration. Recorded for the 22 December 2026 release, which rebuilt the movement of all 23 lessons from sourced stance shapes, hand places and footwork: docs/IMPROVEMENTS-2026-11-18.md, \"22 December 2026\", says what changed and why. The tests that hold each change are stances, feet-and-toes, sourced-footwork, stance-feet-uncrossed, foot-contact, foot-pitch, turned-hands, assisted-support, assisted-block-support, strike-into-hand, hands-clear-of-body, hands-and-legs, legs-and-gaze and drawn-details. Fixes to frames in transit only must not change these. On 24 December 2026 Koryo (13 and 15, the opening blocks; 28 and 29, the inward neck strikes) and Joong-Gun (2 and 5, the side front snap kicks) were updated: docs/IMPROVEMENTS-2026-11-18.md, \"24 December 2026\", and tests/technique-accuracy.test.mjs. Later that day Taebaek (11, 13 and 15, the hand that turns over and takes hold) was updated: tests/ways-in.test.mjs.",
  "taegeuk-1": "3c36d10097495b408dee8052b046f1754d1263d1239492b8fe22f9cd83883d5b",
  "taegeuk-2": "1888791460177cbdcd57107ad08bc326c2edd837ccb295a67f2926c27934be02",
  "taegeuk-3": "a808b0d67386a483106ff63d956c68ae7e6940a7dd739346d21e242a3dec2952",
@@ -10,7 +10,7 @@
  "taegeuk-8": "bf4619dea71786f309c50d62f976ed7473a43d2dca456eeb1e4a279bedd4c09b",
  "koryo": "ae530e551ac5a55a0417a6d005ddc5d981625d7a9a3f1dca2c9f95c21ac3c090",
  "keumgang": "9f1acfe2fd74ee761353becaa204b299b3231186f8b4d51c1a419a4643a8892b",
- "taebaek": "e62497c686672e759089368bc249765f50e2fb1a2173fd4d9e813138649a7b77",
+ "taebaek": "1d3a6182991e877210ef433bdb605355c6fb490589312fe35dda2ccbc6d43499",
  "pyongwon": "cbd9897b3eba8e176b34758a51331613878d53600ff18fc4d978d82643aa85c0",
  "sipjin": "ac58caeb011a2c7e9e4746cab928d0d69b56dd313adff7a4ec65f635b1385b41",
  "jitae": "992517bcfd9ad4cac32730c3a1c3f17bf74bb0eff8e2c59beb03ad6b55689299",

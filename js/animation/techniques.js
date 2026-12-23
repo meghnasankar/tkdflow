@@ -63,9 +63,18 @@ const W={
  both:{both:HIP},
  // Crossed at the wrists, one arm a sleeve's thickness in front of the other.
  crossed:{me:{at:[-.01,.396,.214],palm:BACK,aim:[.5,-.8,0]},other:{at:[-.033,.416,.373],palm:BACK,aim:[-.5,-.85,.1]}},
+ // The same crossing for an opening block, named from the outer arm: that is the one on the side of the moving foot (openedBy).
+ opening:{me:{at:[.033,.416,.373],palm:BACK,aim:[.5,-.85,.1]},other:{at:[.01,.396,.214],palm:BACK,aim:[-.5,-.8,0]}},
+ // Before both elbows strike to the sides the forearms lie level across the chest, the one on the side the performer goes to underneath.
+ level:{me:{body:true,at:[-.07,.245,.30],palm:DOWN,aim:[1,-.1,.3]},other:{body:true,at:[-.07,.375,.27],palm:DOWN,aim:[-1,.1,.3]}},
+ // The small hinge: both fists at the hip of the rear foot, the front hand's across the body.
+ hinge:{me:{body:true,at:[-.11,.17,.22],palm:[-.1,0,-1],aim:[.8,-.35,.6]},other:HIP},
+ // The same hip, both hands open and already crossed, the front foot's arm underneath as it stays: Sipjin's low cross block starts there (Korean rules of 2026, p. 63).
+ hipCross:{me:{body:true,at:[-.16,.05,.28],palm:[-.5,-.7,-.5],aim:'low',open:'knife'},other:{body:true,at:[-.10,.15,.305],palm:[.5,-.7,-.5],aim:'hip',open:'knife'}},
  // Both hands before the trunk on the other side, the palm already under the blocking wrist: they go out together.
  together:{me:{body:true,at:[-.08,.25,.33],palm:BACK,aim:'wound'},other:{body:true,at:[-.12,.15,.23],palm:UP,aim:'guard',open:'palm'}},
  belly:{me:{at:[.06,.17,.24],palm:BACK,aim:[.7,-.6,-.2]},other:{at:[-.08,.075,.365],palm:BACK,aim:[-.6,-.7,0]}},
+ bellyOpening:{me:{at:[.08,.075,.365],palm:BACK,aim:[.6,-.7,0]},other:{at:[-.06,.17,.24],palm:BACK,aim:[-.7,-.6,-.2]}},
 };
 
 /* ── the techniques ── name: (action, context) → {me, other, both, wind, coil, at which chest turn}. Anything left out falls back:
@@ -88,7 +97,7 @@ const T={
  'twin-knifehand-block':()=>({me:{at:[.14,.37,.47],palm:[-.1,-.45,.88],aim:'down',open:'knife'},other:{at:[-.04,.81,.27],palm:FACE_PALM,aim:'high',open:'knife',level:.3},wind:twin}),
  'double-knifehand-low-block':a=>({me:{at:[.14,.03,.44],palm:[-.35,-.8,-.4],aim:'low',open:'knife'},other:GUARD_KNIFE,wind:a.path==='overhead'?W.overhead:W.back}),
  'knifehand-low-block':a=>({me:{at:[.14,.03,.44],palm:[-.35,-.8,-.4],aim:'low',open:'knife'},other:a.assisted?GUARD_KNIFE:HIP,wind:a.assisted?W.back:W.low}),
- 'knifehand-high-block':a=>a.detail==='twisting'?{me:{at:[.18,.50,.43],palm:[-.1,-.2,1],aim:'down',open:'knife'},drive:45,wind:W.inwardOpen,inward:true}
+ 'knifehand-high-block':a=>a.detail==='twisting'?{me:{at:[.18,.50,.43],palm:[-.1,-.2,1],aim:'down',open:'knife'},drive:45,wind:W.elbow,inward:true}   // (the arms cross first; the trunk still winds up the other way and twists into it)
    :{me:{at:FACE,palm:FACE_PALM,aim:'high',open:'knife',level:.35},wind:W.high},
  'inside-knifehand-block':()=>({me:{at:[.01,.38,.385],palm:[0,.5,-.86],aim:'inside',open:'knife'},wind:W.inwardOpen,inward:true}),
  'reverse-knifehand-block':()=>({me:{at:[.14,.35,.46],palm:[.1,.6,-.8],aim:'down',open:'ridge'},wind:W.under}),
@@ -99,8 +108,9 @@ const T={
    wind:{me:{at:[.18,.44,.34],palm:IN,aim:'guard',open:'palm'},other:{at:[-.12,.06,.36],palm:IN,aim:'low',open:'palm'}}}),
  'palm-block':a=>is(a,'downward')?a.under==='elbow'?{me:{at:[-.04,.225,.28],palm:DOWN,aim:'out',open:'palm'},wind:{me:{at:[.06,.20,.36],palm:DOWN,aim:'guard',open:'palm'},other:HIP}}   // (pressed down on the way in: the thrust passes over it)
    :{me:{at:[.05,.27,.36],palm:DOWN,aim:'out',open:'palm'},wind:W.inwardOpen}
-   :a.mode==='pushing'?{me:{at:[.09,.42,.47],palm:[0,-1,.2],bend:55,aim:'straight',open:'palm'},wind:{me:{at:[-.02,.52,.28],palm:[-.4,-.2,.9],aim:'down',open:'palm'},other:HIP}}
    :{me:{at:[.06,.22,.42],palm:[.33,-.93,.18],bend:58,aim:'down',open:'palm'},other:a.assisted?under([-.04,-.07,.02],{palm:DOWN}):HIP,wind:W.inwardOpen,inward:true},
+ // The wrist turns the attack aside: from the front the hand comes round before the chest, the elbow out, then goes out again, turning over, and takes hold.
+ 'knifehand-turnover-grab':()=>({me:{at:[.16,.40,.45],palm:[.35,-.8,.45],aim:'down',open:'palm',grip:.6},wind:{me:{body:true,at:[-.05,.27,.24],palm:[0,-.85,-.5],aim:[.8,-.25,.5],open:'knife'},other:HIP}}),
  'palm-strike':()=>({me:{at:[.04,.55,.53],palm:[-.62,-.68,.27],bend:62,aim:[-.1,-1,0],open:'palm'},wind:W.punch}),
  'low-side-block':()=>({me:{at:[.45,.02,.03],palm:[-1,-.1,.1],aim:[.2,.3,-1],chest:true},wind:W.low}),
  'knifehand-side-block':(a,c)=>c.side?{me:{at:[.565,.345,.16],palm:[.45,-.4,.8],aim:[.1,-1,.1],open:'knife',chest:true},wind:W.elbow}:{me:{at:[.21,.34,.44],palm:[-.1,-.45,.88],aim:'down',open:'knife'},wind:W.elbow},
@@ -152,7 +162,7 @@ const T={
    :a.detail==='target'||a.targetHand||itf(c)?{...(itf(c)?{me:{at:[-.068,.489,.133],palm:DOWN,aim:[.078,-.059,1]},other:{under:[-.084,-.003,.024],palm:[-.318,-.373,-1.008],aim:[-.45,-.503,1.171],open:'palm',bend:-10}}:{me:{body:true,at:[-.098,.329,.14],palm:DOWN,aim:[.033,-.446,1]},other:{body:true,under:[-.095,-.033,-.007],palm:[.361,-.259,-.79],aim:[-.329,.075,-.022],open:'palm',bend:7}}),drive:itf(c)?8:25,wind:{me:HIP,other:{at:[-.05,.33,.40],palm:BACK,aim:'guard',open:'palm'}},punch:true}
    :{me:{at:[-.20,.50,.19],palm:DOWN,aim:[0,.12,1]},drive:25,wind:W.punch,punch:true},
  'upward-elbow':()=>({me:{at:[.16,.69,-.075],palm:[-.45,-.89,0],aim:[-.15,.55,.82]},square:true,wind:{me:{...HIP,palm:DOWN},other:{at:[-.04,.26,.40],palm:DOWN,aim:'guard'}},punch:true}),
- 'double-side-elbow':()=>({both:{body:true,at:[.235,.345,.19],palm:DOWN,aim:[1,.02,-.05]},wind:W.crossed,square:true}),
+ 'double-side-elbow':()=>({both:{body:true,at:[.235,.345,.19],palm:DOWN,aim:[1,.02,-.05]},wind:W.level,square:true}),
 
  'assisted-block':(a,c)=>a.otherHand==='chest-center'?{me:{at:[.21,.53,.38],palm:[-.1,-.4,.9],aim:'down'},other:{body:true,at:[-.09,.29,.24],palm:[.2,0,-1],aim:[-.7,-.7,.1]},wind:W.crossed}
    :is(a,'low')?{me:{at:[.12,.04,.43],palm:LOW_PALM,aim:'low'},other:support([.095,.255,.25]),wind:W.back}
@@ -166,18 +176,18 @@ const T={
  'scissor-block':()=>({me:{at:[.20,.385,.40],palm:[.1,.45,-.88],aim:'down'},other:{at:[-.14,.02,.43],palm:[.75,-.15,-.65],aim:'low'},square:true,wind:{me:{at:[-.09,.12,.34],palm:BACK,aim:'wound'},other:{at:[.10,.46,.20],palm:BACK,aim:'wound'}}}),
  'diamond-middle-block':()=>({me:{at:[.21,.385,.395],palm:[.1,.45,-.88],aim:'down'},other:{at:[.05,.80,.27],palm:FACE_PALM,aim:'high',level:.3},wind:{me:{at:[-.08,.32,.34],palm:DOWN,aim:'wound'},other:{at:[.08,.12,.24],palm:BACK,aim:'wound'}}}),
  'u-shape-block':()=>({me:{at:[.02,.13,.36],palm:[0,.15,.98],bend:0,aim:[.6,-.4,-.7],open:'palm'},other:{at:[.0,.77,.33],palm:[0,-.35,.94],aim:'high',open:'palm',level:.5},wind:{me:{body:true,at:[.10,.10,.20],palm:UP,aim:'guard',open:'palm'},other:{body:true,at:[-.28,.12,.02],palm:UP,aim:'hip',open:'palm'}}}),
- 'cross-low-block':()=>({crossLow:true,square:true}),'knifehand-cross-low-block':()=>({crossLow:true,open:'knife',square:true}),
+ 'cross-low-block':()=>({crossLow:true,square:true}),'knifehand-cross-low-block':()=>({crossLow:true,open:'knife',wind:W.hipCross,square:true}),
  'x-rising-block':()=>({crossHigh:true,square:true}),
- 'opening-block':(a,c)=>({both:{at:[.21,.385,.395],palm:a.edge==='inner'?[.1,.4,-.9]:[-.1,-.45,.88],aim:'down'},wind:W.crossed,square:true}),
- 'ridgehand-opening-block':()=>({both:{at:[.23,.36,.42],palm:[.1,.35,-.93],aim:'down',open:'ridge'},wind:W.crossed,square:true}),
+ 'opening-block':(a,c)=>({both:{at:[.21,.385,.395],palm:a.edge==='inner'?[.1,.4,-.9]:[-.1,-.45,.88],aim:'down'},wind:W.opening,square:true}),
+ 'ridgehand-opening-block':()=>({both:{at:[.23,.36,.42],palm:[.1,.35,-.93],aim:'down',open:'ridge'},wind:W.opening,square:true}),
  'wedging-block':()=>({both:{at:[.15,.58,.40],palm:[-.7,-.3,.6],aim:'down'},wind:W.crossed,square:true}),
- 'low-opening-block':()=>({both:{at:[.30,-.05,.21],palm:[-.6,0,-.8],aim:'low'},wind:W.crossed,square:true}),
- 'knifehand-low-opening-block':()=>({both:{at:[.29,-.04,.20],palm:[-.35,-.7,-.6],aim:'low',open:'knife'},wind:W.crossed,square:true}),
+ 'low-opening-block':()=>({both:{at:[.30,-.05,.21],palm:[-.6,0,-.8],aim:'low'},wind:W.opening,square:true}),
+ 'knifehand-low-opening-block':()=>({both:{at:[.29,-.04,.20],palm:[-.35,-.7,-.6],aim:'low',open:'knife'},wind:W.opening,square:true}),
  'double-low-block':()=>({both:{at:[.24,.0,.30],palm:[-.6,0,-.8],aim:'low'},wind:W.crossed,square:true}),
  'twin-low-block':()=>({both:{at:[.46,.02,.10],palm:[-1,-.1,.1],aim:[.2,.3,-1]},wind:W.crossed,square:true}),
- 'mountain-block':a=>a.side==='both'?{both:{body:true,at:[.38,.68,.05],palm:[-1,0,.1],aim:[.95,-.15,.2]},wind:W.belly,square:true}
+ 'mountain-block':a=>a.side==='both'?{both:{body:true,at:[.38,.68,.05],palm:[-1,0,.1],aim:[.95,-.15,.2]},wind:a.mode==='opening'?W.bellyOpening:W.belly,square:true}
    :{me:{body:true,at:[.36,.64,.10],palm:[-1,0,-.1],aim:[.95,-.2,.15]},other:{body:true,at:[-.46,.03,.06],palm:[1,-.1,.1],aim:[-.2,.3,-1]},wind:W.belly},
- 'opening-mountain-block':()=>({both:{body:true,at:[.38,.68,.05],palm:[-1,0,.1],aim:[.95,-.15,.2]},wind:W.belly,square:true}),
+ 'opening-mountain-block':()=>({both:{body:true,at:[.38,.68,.05],palm:[-1,0,.1],aim:[.95,-.15,.2]},wind:W.bellyOpening,square:true}),
  'diamond-block':()=>({me:{body:true,at:[-.04,.80,.25],palm:FACE_PALM,aim:'high'},other:{body:true,at:[-.43,.02,.05],palm:[1,-.1,.1],aim:[-.2,.3,-1]},wind:{me:{at:[-.08,.10,.24],palm:BACK,aim:'wound'},other:{at:[.08,.46,.30],palm:BACK,aim:'wound'}},square:true}),
  'large-hinge':()=>({me:HIP,other:{body:true,at:[.13,.33,.30],palm:DOWN,aim:[-.6,.15,1]},wind:{me:{at:[-.06,.34,.34],palm:DOWN,aim:'guard'},other:{body:true,at:[-.24,.16,.06],palm:UP,aim:'hip'}},square:true}),
  'diamond-ready':()=>({me:{body:true,at:[.10,.30,.30],palm:UP,aim:'guard'},other:HIP,wind:{me:'stay',other:{at:[-.04,.30,.36],palm:DOWN,aim:'guard'}},square:true}),
@@ -203,6 +213,14 @@ export const TECHNIQUES=Object.freeze([...Object.keys(T).filter(k=>k!=='low-hamm
 export const isKick=a=>a.type.includes('kick')||a.type==='knee-strike';
 const hasNoHands=a=>isKick(a)||a.type==='ready'||a.type==='bending-ready';
 const sideOf=a=>(a.side==='both'?a.punchSide&&a.type==='diamond-front-punch'?a.punchSide:a.hipSide??a.frontSide??(a.type==='diamond-block'||a.type==='mountain-block'||a.type==='diamond-ready'?a.highSide:undefined)??(a.type==='knee-break'&&a.leadSide?other(a.leadSide):undefined)??a.leadSide:a.type==='diamond-block'&&a.highSide?a.highSide:a.type==='scissor-block'&&a.middleSide?a.middleSide:a.side)==='right'?'right':'left';
+/* Which arm is outside when the arms cross before an opening block: the one on the side of the moving foot (the Korean rules of 2026, p. 57, and the
+   German cards of 2025, p. 4, give this for every opening block). Where both feet move it is the one that ends in front, as the cards say for
+   Koryo's first; on the spot, for Sipjin's low block, the cards name the left. */
+const OPENS=a=>/(^|-)opening-(mountain-)?block$/.test(a.type)||a.mode==='opening';
+const openedBy=a=>(a.leadSide||a.stepSide)==='right'?'right':'left';
+/* The hand a wind-up is told from. (Both elbows to the sides: the arm on the side the performer goes to, where the eyes are. It is the lower one, say the
+   German cards, pp. 21 and 23.) */
+const windSide=(a,c)=>OPENS(a)?openedBy(a):a.type==='double-side-elbow'&&c.gaze!==undefined?wrap(c.gaze-c.chestYaw)>0?'left':'right':sideOf(a);
 
 /* ── which way the chest faces ── Degrees from the way the stance faces, + to the left. A lead-hand technique keeps the
    stance's own half facing, turned away from the lead side; a rear-hand one turns that shoulder forward (square, or past
@@ -258,7 +276,7 @@ function place(h,side,s,c,me){
  if(typeof h.aim==='string'){aim=[own*aimed[0],aimed[1],aimed[2]];if(!(h.body||h.chest||h.under))aim=rotY(aim,c.turn);}
  else {aim=[s*aimed[0],aimed[1],aimed[2]];if(!(h.body||h.chest))aim=rotY(aim,c.turn);}
  if(!h.raw){pos=clearOfBody(pos,aim,side);aim=clearElbow(side,pos,norm(aim));}
- return {pos,aim:norm(aim),roll:rollFor(side,pos,aim,palm),open:h.open?1:0,shape:h.open||null,bend:h.bend||0};
+ return {pos,aim:norm(aim),roll:rollFor(side,pos,aim,palm),open:h.open?h.grip??1:0,shape:h.open||null,bend:h.bend||0};
 }
 const solved=(side,hand)=>{const sh=shoulderOf(side),t=softArmTarget(sh,hand.pos,BODY.upperArm,BODY.forearm,ARM_SLACK);return {wrist:t,elbow:solveTwoBone(sh,t,BODY.upperArm,BODY.forearm,add(sh,scale(hand.aim,.6))).joint};};
 function put(state,side,hand){state.hands[side]=hand.pos;state.roll[side]=hand.roll;state.open[side]=hand.open;state.shape[side]=hand.shape;state.elbow[side]={d:hand.aim,w:1};state.bend[side]=hand.bend;state.set[side]=true;}
@@ -326,15 +344,15 @@ export function windArms(actions,c,before,held){
  const state=blank();let any=false;
  for(const a of actions){
   if(hasNoHands(a))continue;any=true;
-  const mine=sideOf(a),s=sign(mine),o=other(mine),turn=a.heading!==undefined?wrap(a.heading-c.chestYaw):c.turn||0,side=Math.abs(turn)>=60,cc={...c,turn,side,dir:Math.sign(turn),rear:!!c.lead&&mine!==c.lead,mine},spec=specOf(a,cc);
+  const mine=windSide(a,c),s=sign(mine),o=other(mine),turn=a.heading!==undefined?wrap(a.heading-c.chestYaw):c.turn||0,side=Math.abs(turn)>=60,cc={...c,turn,side,dir:Math.sign(turn),rear:!!c.lead&&mine!==c.lead,mine},spec=specOf(a,cc);
   if(spec.rock){rockPush(state,cc,true);continue;}
   const w=spec.wind===undefined?spec.crossLow?{me:{body:true,at:[.10,.07,.24],palm:BACK,aim:'guard',open:spec.open},other:{body:true,at:[-.10,.20,.32],palm:BACK,aim:'guard',open:spec.open}}:spec.crossHigh?{both:null,left:{body:true,at:[.04,.255,.367],palm:BACK,aim:[.5,-.85,.1]},right:{body:true,at:[.083,.25,.25],palm:BACK,aim:[.6,-.75,0]}}
-   :spec.covered?{both:{body:true,at:[.09,.04,.27],palm:BACK,aim:'guard'}}:spec.fork?W.both:spec.target==='punch'?{me:HIP,other:'stay'}:spec.target==='low'?{round:CIRCLE,me:{body:true,at:[.14,.84,.26],palm:FRONT,aim:'high',open:'palm'},other:{body:true,at:[-.14,.84,.26],palm:FRONT,aim:'high',open:'palm'}}:spec.target?{me:{at:[.34,.52,.12],palm:FRONT,aim:'out'},other:{at:[-.12,.48,.34],palm:IN,aim:'down',open:'palm'}}:null:spec.wind;
+   :spec.covered?{both:{body:true,at:[.09,.04,.27],palm:BACK,aim:'guard'}}:spec.fork?W.hinge:spec.target==='punch'?{me:HIP,other:'stay'}:spec.target==='low'?{round:CIRCLE,me:{body:true,at:[.14,.84,.26],palm:FRONT,aim:'high',open:'palm'},other:{body:true,at:[-.14,.84,.26],palm:FRONT,aim:'high',open:'palm'}}:spec.target?{me:{at:[.34,.52,.12],palm:FRONT,aim:'out'},other:{at:[-.12,.48,.34],palm:IN,aim:'down',open:'palm'}}:null:spec.wind;
   if(!w){for(const sd of sides)keep(state,sd,before);continue;}
   if(w.round)state.round=w.round;
   const wound=side?{...cc,turn:0}:cc;   // a technique to the side winds up in front of the body, not along its own line
   // In the Kukkiwon forms a hand that ends open is open on the way too (it used to pop open in the last moment).
-  const opens=sd=>{const held=c.tradition!=='wt'?null:sd===mine?spec.me:spec.other;return held&&held!==HIP&&typeof held==='object'?held.open:null;},shaped=(h,sd)=>h&&typeof h==='object'&&!h.open&&opens(sd)?{...h,open:opens(sd)}:h;
+  const opens=sd=>{const held=c.tradition!=='wt'?null:spec.both??(sd===mine?spec.me:spec.other);return held&&held!==HIP&&typeof held==='object'?held.open:null;},shaped=(h,sd)=>h&&typeof h==='object'&&!h.open&&opens(sd)?{...h,open:opens(sd)}:h;
   const set=(sd,h,sg)=>{if(h==='stay'||h==='hold'||(h.reach&&!c.steps)){keep(state,sd,before);return;}put(state,sd,place(shaped(h,sd),sd,sg,wound,null));};
   if(w.left){for(const sd of sides)set(sd,w[sd],sign(sd));continue;}
   if(w.both){for(const sd of sides)set(sd,w.both,sign(sd));continue;}

@@ -256,7 +256,8 @@
       "actions": [
         {
           "type": "mountain-block",
-          "side": "both"
+          "side": "both",
+          "mode": "opening"
         }
       ],
       "gazeHeading": -90,
@@ -461,7 +462,8 @@
       "actions": [
         {
           "type": "mountain-block",
-          "side": "both"
+          "side": "both",
+          "mode": "opening"
         }
       ],
       "gazeHeading": 90,

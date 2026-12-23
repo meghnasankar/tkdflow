@@ -509,7 +509,7 @@ function buildMotion(form){
    if(part?.heading!==undefined&&(part.stance==='horse'||part.stance==='cross'&&part.step)){const across=part.stance==='cross'?before.facing:rawEntry.heading;if(across!==undefined&&Math.abs(Math.abs(yawDelta(part.heading,across))-90)<1)entry.heading=across;}
    if(groups[g][0].turn!==undefined)entry.turn=groups[g][0].turn;
    if(part?.step)entry.footAction='step-'+part.step;
-   const actions=groups[g].map(a=>({...a,leadSide:entry.lead}));for(const a of actions)if(!TECHNIQUES.includes(a.type))throw new Error(`${form.id} movement ${entry.n}: unknown ${a.type}`);
+   const actions=groups[g].map(a=>({...a,leadSide:entry.lead,stepSide:movingFoot(entry)}));for(const a of actions)if(!TECHNIQUES.includes(a.type))throw new Error(`${form.id} movement ${entry.n}: unknown ${a.type}`);
    const yaw=actions[0].facing??entry.heading??entry.facing??before.facing+(g?0:entry.turn||0);   // the way the stance faces
    const kick=actions.find(a=>a.type.includes('kick')||a.type==='knee-strike');
    const moving=kick?.side||movingFoot(entry),support=other(moving);
@@ -520,7 +520,7 @@ function buildMotion(form){
    const shaped=entry.stance&&entry.stance!=='crane'?stanceShape(tradition,shapeOf(entry)):null,bodyFor=list=>shaped&&!kick?bodyTurn(shaped,entry.lead??(shaped.half?placed.lead:null),list,tradition,yaw):{chest:0,hips:0},body=bodyFor(entry.combo?actions.slice(1):actions);
    if(shaped&&!kick&&entry.body!==undefined)body.chest=body.hips=entry.body;   // a cross stance turned part way from its strike
    if(entry.hipHeading!==undefined)body.hips=yawDelta(yaw,entry.hipHeading);
-   const kickYaw=kick?.heading??yaw,chestYaw=kick&&!kick.keepHands?kickYaw-sign(moving)*kickShape(kick).chest:entry.chestHeading??yaw+body.chest,arms={tradition,stance:entry.stance,lead:entry.lead,chestYaw,turn:kick?kickYaw-chestYaw:entry.chestHeading===undefined?yaw-chestYaw:0};
+   const kickYaw=kick?.heading??yaw,chestYaw=kick&&!kick.keepHands?kickYaw-sign(moving)*kickShape(kick).chest:entry.chestHeading??yaw+body.chest,arms={tradition,stance:entry.stance,lead:entry.lead,gaze:entry.gazeHeading,chestYaw,turn:kick?kickYaw-chestYaw:entry.chestHeading===undefined?yaw-chestYaw:0};
    if(shaped&&!kick)placed.pelvis=stancePelvis({left:flattened(placed.feet.left),right:flattened(placed.feet.right)},shaped,placed.lead,yaw,yaw+body.hips);
    const after={yaw:yaw+body.hips,facing:yaw,chestYaw,...placed,...holdArms(entry.combo?actions.slice(1):actions,arms,before),lean:0,stance:entry.stance,headYaw:clamp(yawDelta(chestYaw,entry.gazeHeading??sideTarget(actions,yaw)??(entry.chestHeading===undefined?yaw:chestYaw)),-65,65)};
    if(kick){

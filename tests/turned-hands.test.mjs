@@ -63,7 +63,7 @@ test('each held hand of the 23 lessons faces the way its sources describe', () =
     const f = facing(c.p, c.side), off = turnFrom(f, c.way.want); if (!(off <= NEAR)) wrong.push(`${label(c)}: ${off.toFixed(0)}° from ${c.way.words}`);
     if (c.way.fingers) { const to = angle(f.along, c.way.point); heels++; if (!(to <= POINT)) wrong.push(`${label(c)}: the fingers are ${to.toFixed(0)}° from ${c.way.fingers}`); }
   }
-  assert.deepEqual(wrong, []); assert.ok(cases.length > 1450, `${cases.length} hands`); assert.ok(kinds.size > 150, `${kinds.size} kinds of hand`); assert.equal(heels, 15, 'palm-heel blocks and strikes');
+  assert.deepEqual(wrong, []); assert.ok(cases.length > 1450, `${cases.length} hands`); assert.ok(kinds.size > 150, `${kinds.size} kinds of hand`); assert.equal(heels, 12, 'palm-heel blocks and strikes');   // (15 until Taebaek 11, 13 and 15 became what the Korean rules describe, a hand that turns over and takes hold)
 });
 
 test('the facing check sees a hand turned 75° either way, or the opposite way (negative controls)', () => {

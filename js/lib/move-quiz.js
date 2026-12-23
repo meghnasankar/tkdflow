@@ -28,6 +28,7 @@ export const NOT_ASKED = Object.freeze({
   'covered ready': 'a ready position', 'diamond ready': 'a ready position', 'bending ready': 'a ready position',
   tongmilgi: 'a slow push with a Korean name', 'rock pushing': 'a slow push that is neither a block nor a strike',
   'wrist turn': 'a small turn of the hand that the figure hardly shows', 'wrist release': 'a small turn of the hand that the figure hardly shows',
+  'knifehand turnover grab': 'a turn of the wrist that ends in a grip; the figure alone does not show what it holds',
   'target grab': 'a hand held out for the next strike', 'measuring punch': 'looks exactly like a middle punch; only its slow pace differs',
   'lifting block': 'ends with the forearm in front of the body, where several names fit',
   'left stance': 'a parallel stance with one foot turned out, in one form only', 'right stance': 'a parallel stance with one foot turned out, in one form only',

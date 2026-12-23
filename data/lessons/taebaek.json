@@ -141,10 +141,9 @@
       "lead": "right",
       "actions": [
         {
-          "type": "palm-block",
+          "type": "knifehand-turnover-grab",
           "side": "right",
-          "phase": 0,
-          "mode": "pushing"
+          "phase": 0
         },
         {
           "type": "middle-punch",
@@ -152,7 +151,10 @@
           "phase": 1
         }
       ],
-      "notes": "",
+      "notes": [
+        "Front stance. Turn the attack aside with your right wrist: the forearm comes round in front of your chest and goes out again. On the way out the hand turns over. Its palm presses the attack away, and the hand takes hold of the attacker’s wrist.",
+        "Same stance. Pull the attacker’s wrist to your right hip and punch to the middle with your left fist."
+      ],
       "footAction": "step-right",
       "simultaneous": false
     },
@@ -163,10 +165,9 @@
       "lead": "left",
       "actions": [
         {
-          "type": "palm-block",
+          "type": "knifehand-turnover-grab",
           "side": "left",
-          "phase": 0,
-          "mode": "pushing"
+          "phase": 0
         },
         {
           "type": "middle-punch",
@@ -174,7 +175,10 @@
           "phase": 1
         }
       ],
-      "notes": "",
+      "notes": [
+        "Front stance. Turn the attack aside with your left wrist: the forearm comes round in front of your chest and goes out again. On the way out the hand turns over. Its palm presses the attack away, and the hand takes hold of the attacker’s wrist.",
+        "Same stance. Pull the attacker’s wrist to your left hip and punch to the middle with your right fist."
+      ],
       "footAction": "step-left",
       "simultaneous": false
     },
@@ -185,10 +189,9 @@
       "lead": "right",
       "actions": [
         {
-          "type": "palm-block",
+          "type": "knifehand-turnover-grab",
           "side": "right",
-          "phase": 0,
-          "mode": "pushing"
+          "phase": 0
         },
         {
           "type": "middle-punch",
@@ -197,7 +200,10 @@
         }
       ],
       "kihap": true,
-      "notes": "",
+      "notes": [
+        "Front stance. Turn the attack aside with your right wrist: the forearm comes round in front of your chest and goes out again. On the way out the hand turns over. Its palm presses the attack away, and the hand takes hold of the attacker’s wrist.",
+        "Same stance. Pull the attacker’s wrist to your right hip and punch to the middle with your left fist."
+      ],
       "footAction": "step-right",
       "simultaneous": false
     },

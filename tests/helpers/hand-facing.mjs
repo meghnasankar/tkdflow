@@ -41,7 +41,8 @@ export const HANDS = {
   'knifehand-high-block': ['away', HIP], 'knifehand-side-block': (a, c) => [c.side ? 'front down' : 'away', HIP], 'inside-knifehand-block': ['self up', HIP],
   'reverse-knifehand-block': ['self up', HIP], 'ridgehand-opening-block': both('self'), 'ridgehand-guard': ['self up', 'down'],
   'hooking-block': ['down', HIP], 'upward-palm-block': ['up', HIP], 'pressing-block': ['down', 'up'], 'u-shape-block': ['up', 'down away'],
-  'palm-block': a => [a.height === 'downward' ? 'down' : a.mode === 'pushing' ? 'away' : 'in away', a.assisted ? 'down' : HIP],
+  'palm-block': a => [a.height === 'downward' ? 'down' : 'in away', a.assisted ? 'down' : HIP],
+  'knifehand-turnover-grab': ['down away', HIP],   // (the hand has turned over onto the attacker's wrist)
   'palm-strike': ['away', HIP], 'arc-hand-strike': ['away', HIP], 'rock-pushing': both('away'), 'tongmilgi': both('in'), 'covered-ready': both('self'),
   'target-grab': ['front', HIP], 'wrist-turn': both('down'), 'knee-break': ['up', 'down'],
   // Punches and thrusts.
@@ -62,7 +63,7 @@ export const HANDS = {
    Palm-heel blocks: fingers raised and tipped inward, neither straight up nor straight ahead (Kukkiwon's Taegeuk 6 and 7 videos);
    the chin strike's are twisted outward (KTA 2026: 45 degrees). */
 export const FINGERS = {
-  'palm-block': a => a.height === 'downward' ? null : a.mode === 'pushing' ? 'up' : 'up up in', 'palm-strike': () => 'up up out',
+  'palm-block': a => a.height === 'downward' ? null : 'up up in', 'palm-strike': () => 'up up out',
 };
 /* Which of the two hands a technique's first place is for. */
 const other = s => s === 'left' ? 'right' : 'left';
