@@ -72,10 +72,12 @@ const SAID_SO = [
   [/\bright\s+(?=(?:forms?|poomsae|patterns?|for)\b)/gi, ''],                     // the one that is meant, and no side: “right for a beginner”
   [/(\p{L})['’]s(?![\p{L}\p{N}])/gu, '$1'],                                            // “Koryo’s meaning”
   [/\b(?:kup|geup|keup|gub|kub)\b/gi, 'gup'],
-  [/\b[a-z]+(?=\s+(?:gup|dan|degree)\b)/gi, (word) => {                           // “eighth kup” is “8th gup”
-    const i = ORDINALS.indexOf(word.toLowerCase());
+  // “Eighth kup” is “8th gup”, also while the second word is still being typed, or before it is.
+  [/\b[a-z]+(?=\s+(?:gup|dan|degree)\b|\s+(?:[gk]e?u?|da?|de(?:gr?|gre)?)$)|^\s*[a-z]+\s*$/gi, (word) => {
+    const i = ORDINALS.indexOf(word.trim().toLowerCase());
     return i < 0 ? word : nth(i + 1);
   }],
+  [/(\d(?:st|nd|rd|th)?\s+)(?:ke?u?|geu?)$/i, '$1gu'],                              // “8th ku”, on the way to “8th kup”
 ];
 export const plain = (q) => SAID_SO.reduce((said, [what, so]) => said.replace(what, so), String(q ?? '').normalize('NFC'));
 const figure = (word) => String(CARDINALS.indexOf(word) + 1);
@@ -130,7 +132,7 @@ export function matchesQuery(form, q) {
   // and “9th dan” is not Dan-Gun, a pattern for the 9th gup.
   // A style's short name is that style: “ata” is also in “Korea. Taebaek”.
   // “Poomsaes” and “poomsay” are in no text, and neither is “hyung”, the older word for a form: that one would make “yu” find them all.
-  const says = (text) => hay.includes(text) || (text.includes('deg') && asDegree.includes(text));
+  const says = (text) => hay.includes(text) || ((text === 'de' || text.includes('deg')) && asDegree.includes(text));
   const has = (t, i, terms) => (Object.hasOwn(STYLE_WORDS, t) ? form.category === STYLE_WORDS[t]
     : /^\d{1,2}(?:st|nd|rd|th)?$/.test(t) && ['gup', 'dan', 'degree'].includes(terms[i + 1]) && terms[i + 2] !== 'gun' ? says(nth(parseInt(t, 10)) + terms[i + 1])
     : says(CARDINALS.includes(t) && saysForm(terms[i - 1]) ? figure(t) : t) || STYLE_FORM_WORDS[t] === form.category || (t.length > 2 && 'hyungs'.startsWith(t)));

@@ -182,5 +182,5 @@ test('filter choices are kept in the address: shareable, restored on reload and 
 test('About says referee practice results stay in this browser', () => {
   const about = read('about.html');
   assert.match(about, /<h3>Services and browser storage<\/h3>[\s\S]*?Referee practice keeps only your scenario answer results in this browser; you can reset them on the practice page, and they are not uploaded to an account\./);
-  assert.match(about, /<p>Last updated: 23 December 2026\.<\/p>/);
+  assert.match(about, /<p>Last updated: December 24, 2026\.<\/p>/);
 });

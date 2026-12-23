@@ -802,3 +802,9 @@ test('the study buttons are 44 px high, and the footer does not jump when the fo
  assert.match(css,/\.learning-main \.btn-sm, \.learning-card \.btn-sm, \.lesson-learning \.btn-sm \{ min-height:44px; \}/);
  for(const rule of [/\.reset-learning \{[^}]*min-height:44px/,/\.learning-order select \{ min-height:44px/,/\.learning-order select \{ font-size:min\(1rem, 8\.5vw\)/,/\.learning-main \{[^}]*min-height:calc\(100vh - 300px\)/])assert.match(css,rule);
 });
+
+test('the line about the study position keeps its room when Play makes it shorter, so the player does not move', () => {
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/@media \(max-width:700px\) \{ \.lesson-learning > \.learning-card-actions \+ p \{ min-height:3\.2em; \} \}/,'two rows on a phone');
+ assert.match(css,/@media \(max-width:340px\) \{ \.lesson-learning > \.learning-card-actions \+ p \{ min-height:4\.8em; \} \}/,'three on the narrowest');
+});

@@ -101,6 +101,19 @@ test('half of the word “green” finds the green belt forms, not the “degree
   for (const q of ['1st degree', '1stdegree', 'first degree', 'black belt 1st degree']) assert.deepEqual(found(q), found('1st dan'), q);
 });
 
+test('a grade typed letter by letter never empties the list on the way', () => {
+  const found = (q) => forms.filter((f) => matchesQuery(f, q)).map((f) => f.id);
+  for (const q of ['2nd degree', 'red degree', 'black degree', 'second degree', 'eighth kup', '8th kup', 'eighth geup', 'sixth keup form', '1st dan', '3rd dan poomsae']) {
+    const end = found(q);
+    assert.ok(end.length, q);
+    for (let n = 1; n <= q.length; n++) {
+      const typed = q.slice(0, n), now = found(typed);
+      assert.ok(now.length, `“${typed}”, on the way to “${q}”, shows something`);
+      if (typed.includes(' ')) for (const id of end) assert.ok(now.includes(id), `“${typed}” still shows ${id}, which “${q}” finds`);
+    }
+  }
+});
+
 test('official and common spellings find the one intended form, and punctuation is ignored', () => {
   const only = (q) => applyState(forms, S({ q })).map((f) => f.id);
   // Kukkiwon's own spelling, ATA's sheet title, Revised Romanization and a common Taegeuk spelling.

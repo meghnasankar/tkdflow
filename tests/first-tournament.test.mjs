@@ -301,7 +301,7 @@ test('the guide is discoverable from Events, Community resources and the footer'
  const events=read('competitions.html');
  assert.match(events,/<p class="events-guide-link">First tournament\? <a href="\/first-tournament\.html">Use our checklists<\/a><\/p>/);
  assert.ok(events.indexOf('class="events-guide-link"')<events.indexOf('id="event-filters"'),'before the search box, where someone new to tournaments sees it');
- assert.match(events,/<p>Checklists for USA Taekwondo, AAU and ATU events are in the <a href="\/first-tournament\.html">first-tournament guide<\/a>\./,'and again below the list');
+ assert.match(events,/<p>Checklists for USA Taekwondo, AAU, ATU and ATA events are in the <a href="\/first-tournament\.html">first-tournament guide<\/a>\./,'and again below the list');
  assert.match(read('competitions.html'),/<p id="events-overview">/,'the events summary element is unchanged');
  const community=JSON.parse(read('data/community.json'));
  assert.equal(validateCommunity(community),null);

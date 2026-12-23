@@ -424,3 +424,11 @@ test('buttons on the board are at least 48 px high, and Blue and Red lie apart',
   assert.match(css, /grid-template-columns: 52px minmax\(0, 1fr\) 10px minmax\(0, 1fr\) 52px/, 'a gap between the sides');
   for (const side of ['Blue', 'Red']) assert.equal(html.split(`<span class="sr-only">${side} </span>`).length - 1, 6, 'every point button names its side');
 });
+
+test('the pages about sparring lead to the scoreboard, and About says what it keeps', () => {
+  const link = '<a href="/scoreboard.html">round timer and scoreboard</a>';
+  for (const page of ['referee.html', 'referee-guide.html', 'first-tournament.html']) assert.equal(read(page).split(link).length - 1, 1, page);
+  const practice = read('referee.html');
+  assert.ok(practice.indexOf(link) > practice.indexOf('id="rf-scenarios"'), 'below the practice, which keeps its place on the screen');
+  assert.match(read('about.html'), /“Test yourself” on a form’s text version keeps your place and the poses you were not sure about, and the scoreboard keeps the match and any names you type, in this browser tab until you close it\./);
+});
