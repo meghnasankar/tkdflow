@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {register} from 'node:module';
 import {installDom,settle} from './helpers/mini-dom.mjs';
+import {normalize,sortForms} from '../js/lib/catalog.js';
 
 const REAL=new URL('../js/lib/learning-service.js',import.meta.url).href+'?real';
 const FAKE=`import {learningMessage as m} from ${JSON.stringify(REAL)};
@@ -66,7 +67,7 @@ async function library(opts={}){
  const env=installDom({url:'https://tkdflow.com/forms.html'+(opts.search||''),fetch:fetchJson});const {doc,el}=env;
  doc.body.append(el('main',{id:'main'},el('details',{class:'fold-narrow hero-more'},el('p',{id:'hero-summary'})),el('form',{id:'search-form'},el('input',{type:'search',id:'search'})),
   el('div',{id:'org-tabs'}),el('button',{type:'button',id:'filters-toggle',class:'filters-toggle','aria-expanded':'false','aria-controls':'filter-and-sort'}),
-  el('div',{id:'filter-and-sort'},el('select',{id:'sort'}),el('details',{id:'filters'},el('span',{id:'filter-count'}),el('div',{id:'belt-options'}),el('div',{id:'level-options'}),el('input',{type:'checkbox',id:'lesson-only'})),
+  el('div',{id:'filter-and-sort'},el('select',{id:'sort'}),el('details',{id:'filters'},el('span',{id:'filter-count'}),el('div',{id:'belt-options'}),el('div',{id:'level-options'}),el('fieldset',{id:'content-group'},el('legend',{},'Content'),el('label',{},el('input',{type:'checkbox',id:'lesson-only'})))),
    el('button',{type:'button',id:'clear-filters'})),el('div',{id:'forms-active-filters'}),el('p',{id:'results-summary'}),el('p',{id:'technique-hint',hidden:''}),
   el('p',{id:'forms-learning-status'}),el('button',{type:'button',id:'forms-learning-retry'}),el('div',{class:'forms-layout'},el('div',{id:'forms-grid'}))));
  const svc=await service(opts);
@@ -531,6 +532,40 @@ test('Library: the count names the order that was chosen; in a narrow window the
  }
  for(const [search,words] of [['?q=Koryo&sort=name','Showing 1 of 23 forms matching “Koryo”.'],['?q=gun&sort=moves-desc','Showing 2 of 23 forms matching “gun”, sorted by movements (most first).']]){
   const p=await library({search});try{assert.equal(p.doc.getElementById('results-summary').textContent,words);}finally{await done(p);}
+ }
+});
+
+test('Library: “Content” is not shown as a heading with nothing under it, not even before the script is there',async()=>{
+ const p=await library();
+ try{assert.ok(forms.every(f=>f.lessonUrl),'every form has a lesson, so its filter would change nothing');assert.equal(p.doc.getElementById('content-group').hidden,true,'the whole group');}finally{await done(p);}
+ assert.match(readFileSync(new URL('../forms.html',import.meta.url),'utf8'),/<fieldset class="filter-group" hidden>\s*<legend>Content<\/legend>/);
+});
+
+test('Library: each style says which forms are here and which are not, in every order and for a belt that has none; the words fit the catalog',async()=>{
+ const named={wt:['Chonkwon','Hansu','Ilyeo'],itf:['Toi-Gye','Hwa-Rang','Choong-Moo'],ata:['Songahm 4','In Wha','Choong Jung']},known=f=>[f.name,...(f.aliases||[])].map(normalize);
+ for(const org of ['wt','itf','ata']){
+  const have=sortForms(forms.filter(f=>f.category===org),'curriculum'),[first,last]=[have[0].name,have.at(-1).name];
+  const here=org==='wt'?`Here: Taegeuk 1 to 8 and Koryo to ${last}.`:org==='itf'?`Here: ${first} to ${last}.`:`Here: ${first} to ${last.replace('Songahm ','')}.`;
+  for(const [search,where] of [[`?org=${org}`,'.style-header'],['','.style-header'],[`?org=${org}&sort=name`,'#forms-grid'],[`?org=${org}&belt=${org==='wt'?'white':'red'}`,'.status-empty']]){
+   const p=await library({search});
+   try{
+    const said=p.doc.querySelectorAll(where).map(e=>e.textContent).filter(t=>t.includes('Not here:')&&t.includes(here));
+    assert.equal(said.length,1,`${search||'all styles'}: ${here}`);for(const name of named[org])assert.ok(said[0].includes(name),`${search}: ${name}`);
+    assert.doesNotMatch(said[0],/soon|coming|will/i,'no promise');
+   }finally{await done(p);}
+  }
+  for(const name of named[org]){assert.ok(!have.some(f=>known(f).some(n=>n===normalize(name)||n===normalize(name)+'1')),`${name} is in the library now: change RANGE in js/pages/forms.js and start-here.html`);}
+ }
+});
+
+test('Library: a filter chosen far down the list brings the count back into view on a wide window; in a narrow one the page stays with the filters',async()=>{
+ for(const media of [[],['(max-width: 860px)']])for(const [box,name] of [['belt-options','belt:green'],['level-options','level:5'],['content-group',null]]){
+  const p=await library({media}),$=id=>p.doc.getElementById(id),what=`${box}, ${media[0]||'wide'}`;
+  try{
+   const input=name?p.doc.querySelector(`[data-fk="${name}"]`):$('lesson-only');input.checked=true;input.focus();input.dispatchEvent(p.event('change',{bubbles:true}));
+   assert.deepEqual(p.doc.scrolls.map(s=>[s.element.id,s.options.block]),media.length?[]:[['results-summary','nearest']],what);
+   if(name)assert.equal(p.doc.activeElement.dataset.fk,name,`${what}: the filter keeps the focus`);
+  }finally{await done(p);}
  }
 });
 

@@ -31,6 +31,15 @@ test('style cards state the real lesson counts, ranges and filters for each styl
  assert.equal(total,forms.filter(f=>f.lessonUrl).length,'the three styles cover every lesson');
 });
 
+test('the style cards name the forms that are not here, as the library does, with sources; nothing sends readers to answers that do not exist',()=>{
+ const card=id=>{const start=main.indexOf(`id="${id}"`);return plain(main.slice(start,main.indexOf('</article>',start)));};
+ for(const [id,names] of [['sh-style-wt',['Chonkwon','Hansu','Ilyeo']],['sh-style-itf',['Toi-Gye','Hwa-Rang','Choong-Moo','black belt']],['sh-style-ata',['Songahm 4 and 5','In Wha','Choong Jung','black belt']]]){
+  const not=card(id).match(/Not here: ([^.]*)\./);assert.ok(not,id);for(const name of names){assert.ok(not[1].includes(name),`${id}: ${name}`);assert.ok(!forms.some(f=>f.name.startsWith(name)),`${name} is in the library now`);}
+ }
+ const sources=plain(section('sh-sources'));for(const word of ['Chonkwon','rules document linked there','Toi-Gye','Songahm #4','Songahm #5','Choong Jung #1','Choong Jung #2','In Wha 2','23 December 2026'])assert.ok(sources.includes(word),word);
+ assert.doesNotMatch(plain(section('sh-paths')),/lesson answers/i,'the answers page may be empty');
+});
+
 test('each style’s first form link opens that style’s first lesson in curriculum order',()=>{
  const firsts=[...section('sh-choose').matchAll(/<li><a href="\/([a-z0-9-]+\.html)">([^<]+)<\/a> <span>([^<]+)<\/span><\/li>/g)];
  assert.equal(firsts.length,3);

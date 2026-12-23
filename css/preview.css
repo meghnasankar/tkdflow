@@ -82,7 +82,7 @@
 }
 @media (max-width: 480px) {
   .event-meta { grid-template-columns: minmax(0, 1fr); }
-  .events-section .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .events-section .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(6.5em, 34%), 1fr)); }   /* two in a row; one with very large letters, so that no word breaks */
   .events-section .tab-btn { padding: 10px 4px; }
 }
 

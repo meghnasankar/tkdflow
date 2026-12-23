@@ -11,7 +11,8 @@ import {icon} from '../lib/icons.js';
 import {createCtaRenderer} from '../lib/home-cta.js';
 import { h, replaceChildren } from '../lib/dom.js';
 
-const FEATURED = ['taegeuk-1', 'taegeuk-4', 'koryo', 'keumgang', 'chon-ji', 'do-san', 'songahm-1', 'taebaek'];
+// The first form of each style leads: a phone shows only the first card or two of the row.
+const FEATURED = ['taegeuk-1', 'chon-ji', 'songahm-1', 'taegeuk-4', 'do-san', 'koryo', 'keumgang', 'taebaek'];
 const $ = (id) => document.getElementById(id);
 
 async function forms() {

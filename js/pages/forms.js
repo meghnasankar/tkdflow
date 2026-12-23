@@ -16,6 +16,12 @@ import { setHidden, focusTarget } from '../lib/focus-keep.js';
 import { fillBox, filtersButton, followTyping, sayCount, showCount } from '../lib/search-view.js';
 
 const $ = (id) => document.getElementById(id);
+// What the library has of each style, and what comes after it (sources: start-here.html#sh-sources). A form that is added must leave this list.
+const RANGE = {
+  wt: 'Here: Taegeuk 1 to 8 and Koryo to Jitae. Not here: Chonkwon, Hansu and Ilyeo, the last three black belt forms.',
+  itf: 'Here: Chon-Ji to Joong-Gun. Not here: Toi-Gye, Hwa-Rang, Choong-Moo and the black belt patterns.',
+  ata: 'Here: Songahm 1 to 3. Not here: Songahm 4 and 5, the In Wha and Choong Jung forms, and the black belt forms.',
+};
 let forms = [];
 let loaded = false;
 let state = stateFromParams(location.search);
@@ -32,6 +38,13 @@ function setState(patch, { replaceUrl = false } = {}) {
   fillBox($('search'), state.q);
   $('sort').value = state.sort;
   render();
+}
+
+/** A choice in the filter column. On a wide window the column stays in view far down the list, and a shorter list can end above the window: go back
+ *  to the count then. In a narrow window the filters stand above the count, and nothing moves. */
+function setFilter(patch) {
+  setState(patch);
+  if (!window.matchMedia('(max-width: 860px)').matches) $('results-summary').scrollIntoView({ block: 'nearest', behavior: 'instant' });
 }
 
 function difficultyDots(level, label) {
@@ -95,12 +108,12 @@ function radioGroup(container, name, options, current, counts, onChange) {
 function renderFilters() {
   radioGroup($('belt-options'), 'belt',
     [{ id: 'all', label: 'Any belt' }, ...BELT_FAMILIES.map((b) => ({ id: b.id, label: b.label, color: b.color }))],
-    state.belt, facetCounts(forms, state, 'belt'), (belt) => setState({ belt }));
-  radioGroup($('level-options'), 'level', LEVELS, state.level, facetCounts(forms, state, 'level'), (level) => setState({ level }));
+    state.belt, facetCounts(forms, state, 'belt'), (belt) => setFilter({ belt }));
+  radioGroup($('level-options'), 'level', LEVELS, state.level, facetCounts(forms, state, 'level'), (level) => setFilter({ level }));
   // While every form in the library has a lesson, the "has a lesson" filter would change nothing: it isn't shown.
   const lessonFilter = !forms.every((f) => f.lessonUrl);
-  const lessonLabel = $('lesson-only').closest('label');
-  if (lessonLabel) lessonLabel.hidden = !lessonFilter;
+  const lessonGroup = $('lesson-only').closest('fieldset');   // with its heading, which would stand alone
+  if (lessonGroup) lessonGroup.hidden = !lessonFilter;
   $('lesson-only').checked = state.lesson;
   const active = ['org', 'belt', 'level'].filter((k) => state[k] !== 'all').length + (state.lesson && lessonFilter ? 1 : 0) + (state.q.trim() ? 1 : 0);
   $('filter-count').textContent = active ? `(${active} active)` : '';
@@ -154,7 +167,7 @@ function renderResults() {
     hint.hidden = !hint.textContent;
   }
   if (!results.length) {
-    showEmpty(grid, 'No forms match these filters.',
+    showEmpty(grid, `No forms match these filters.${!q && RANGE[state.org] ? ` ${RANGE[state.org]}` : ''}`,
       h('button', { type: 'button', class: 'btn btn-secondary btn-sm', on: { click: clearAll } }, 'Clear search and filters'),
       technique ? h('a', { class: 'btn btn-secondary btn-sm', href: technique.href }, `See every lesson pose for “${technique.words}”${technique.place}`) : null);
     return;
@@ -162,7 +175,8 @@ function renderResults() {
   // Series groups only for the plain curriculum view: a ranked search or a chosen
   // sort is shown flat, in exactly the order applyState returns.
   if (state.sort !== 'curriculum' || ranksBySearch(state)) {
-    replaceChildren(grid, h('div', { class: 'forms-grid' }, ...results.map((f) => card(f))));
+    replaceChildren(grid, !q && RANGE[state.org] ? h('p', { class: 'style-range' }, RANGE[state.org]) : null,
+      h('div', { class: 'forms-grid' }, ...results.map((f) => card(f))));
     return;
   }
   const groups = new Map();
@@ -177,7 +191,8 @@ function renderResults() {
     if (first.seriesHeader !== lastHeader) {
       nodes.push(h('div', { class: 'style-header', style: { background: safeGradient(first.seriesBg, '') || null } },
         icon('belt'),
-        h('div', {}, h('h3', {}, first.seriesHeader), h('p', {}, first.seriesDesc))));
+        h('div', {}, h('h3', {}, first.seriesHeader), h('p', {}, first.seriesDesc),
+          RANGE[first.category] ? h('p', { class: 'style-range' }, RANGE[first.category]) : null)));
       lastHeader = first.seriesHeader;
     }
     nodes.push(h('h4', { class: 'series-title' }, series), h('div', { class: 'forms-grid' }, ...list.map((f) => card(f, 'h5'))));   // under the series heading
@@ -231,7 +246,7 @@ function setupControls() {
     searchTimer = setTimeout(() => { setState({ q: e.target.value },{replaceUrl:true}); followTyping($('results-summary'), $('search-form')); }, 150);
   });
   $('search-form').addEventListener('submit', (e) => { e.preventDefault(); setState({ q: $('search').value }); showCount($('results-summary'), $('search-form')); });
-  $('lesson-only').addEventListener('change', (e) => setState({ lesson: e.target.checked }));
+  $('lesson-only').addEventListener('change', (e) => setFilter({ lesson: e.target.checked }));
   $('clear-filters').addEventListener('click', clearAll);
   window.addEventListener('popstate',()=>{
     clearTimeout(searchTimer); state=stateFromParams(location.search);

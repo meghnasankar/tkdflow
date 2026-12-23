@@ -102,20 +102,35 @@ test('signup switched off or accounts disabled change the visible links',()=>{
  document.body.dataset.page='home';renderAccountNav();
 });
 
-test('narrow desktop (861–1160px) keeps nav and account labels on one line without touching other layouts',async()=>{
+test('narrow desktop (861–1160px, in em of the header’s letters) keeps nav and account labels on one line without touching other layouts',async()=>{
  const {readFileSync}=await import('node:fs');
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
- const start=css.indexOf('@media (min-width: 861px) and (max-width: 1160px) {');
+ const start=css.indexOf('\n@container header (min-width: 53.76em) and (max-width: 72.5em) {');
  assert.ok(start>0,'a narrow-desktop header rule exists');
  const block=css.slice(start,css.indexOf('\n}\n',start));
  assert.match(block,/\.navbar-logo \.kr \{ display: none; \}/,'the decorative Korean logotype gives way first');
  assert.match(block,/\.nav-links a:not\(\.btn\) \{[^}]*white-space: nowrap/);
  assert.match(block,/\.nav-account \.btn \{[^}]*white-space: nowrap/);
  assert.doesNotMatch(block,/grid|\.container|nav-toggle|\.nav-links \{|display: flex/,'only header spacing changes; grids and the mobile menu are untouched');
- const mobile=css.slice(css.indexOf('@media (max-width: 860px) {'));
+ const mobile=css.slice(css.indexOf('\n@container header (max-width: 53.75em) {'));
  assert.match(mobile,/\.nav-toggle \{ display: inline-flex;/,'the menu takes over at 860px and below');
  // The script closes an open menu when the window widens past the same edge.
- assert.match(readFileSync(new URL('../js/site.js',import.meta.url),'utf8'),/matchMedia\('\(min-width: 861px\)'\)/);
+ assert.match(readFileSync(new URL('../js/site.js',import.meta.url),'utf8'),/matchMedia\('\(min-width: 53\.76em\)'\)/);
+});
+
+test('with larger letters the header menu folds in a wider window: its widths are in em, and older browsers get the same rules',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.equal(53.75*16,860);assert.match(css,/\n\.navbar \{ container: header \/ inline-size; \}/,'em of a container query are the header’s own letters, however they were enlarged');
+ assert.match(css,/\nhtml \{[^}]*font-size: 100%;/,'the letter size chosen in the browser counts');
+ assert.match(css,/\n\.navbar \.container \{[^}]* max-width: max\(1180px, 73\.75rem\);/,'the row may grow with its letters');
+ assert.doesNotMatch(css,/@media[^{]*(?:860|861|1160)px[^{]*\{[^@]*\.nav-/,'no width in pixels folds the menu');
+ const rules=(text,from,to)=>{const at=text.indexOf(from);assert.ok(at>=0,from);return text.slice(at+from.length,text.indexOf(to,at)).replace(/\/\*[^]*?\*\//g,'').replace(/\s+/g,' ').trim();};
+ const old=css.slice(css.indexOf('@supports not (container-type: inline-size) {'));
+ for(const width of ['(max-width: 53.75em) {','(min-width: 53.76em) and (max-width: 72.5em) {']){
+  const now=rules(css,`\n@container header ${width}`,'\n}\n');
+  assert.ok(now.length>200,width);assert.equal(rules(old,`\n  @media ${width}`,'\n  }\n'),now,`${width} is the same for browsers without container queries`);
+ }
 });
 
 test('account links resolve to the site root from nested pages such as /companions/…, in every mode',()=>{
