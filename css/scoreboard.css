@@ -1,0 +1,181 @@
+/* Round timer and scoreboard. First the page with the setup and the rules, then the board, which takes the whole window. */
+.page-hero.sb-hero { padding: 28px 0 24px; }
+.sb-hero h1 { font-size: min(clamp(1.6rem, 3.2vw, 2.2rem), 13vw); }   /* 13vw: "scoreboard" stays in one piece with very large letters */
+.sb-page { padding-top: 24px; }
+.sb-purpose { margin: 0 0 20px; padding: 12px 16px; border-left: 3px solid var(--gold); background: var(--gold-light); color: #713F12; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.sb-page p a, .sb-check a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.sb-page kbd { display: inline-block; min-width: 1.9em; padding: 2px 6px; border: 1px solid var(--gray-300); border-radius: 6px; background: var(--gray-50); color: var(--navy); font: 700 .85rem var(--font); text-align: center; }
+
+/* Room for the setup, which the script shows, so that the text below does not jump down. Without scripts nothing comes. */
+.sb-room { min-height: 690px; margin-bottom: 48px; }
+.sb-nojs { padding: 14px 16px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); }
+.sb-resume { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 20px; padding: 14px 16px; border: 2px solid var(--navy); border-radius: var(--radius); }
+.sb-resume p { flex: 1 1 240px; color: var(--navy); font-weight: 600; }
+.sb-setup { display: grid; gap: 20px; padding: 20px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50); }
+.sb-setup fieldset { border: 0; min-width: 0; }
+.sb-setup legend, .sb-field label { display: block; margin-bottom: 6px; color: var(--navy); font-weight: 700; }
+.sb-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sb-pair legend { grid-column: 1 / -1; }
+.sb-choice, .sb-check { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+.sb-choice { padding: 0 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); }
+.sb-choice:focus-within { border-color: var(--focus); }
+.sb-choice input, .sb-check input { flex: none; width: 22px; height: 22px; accent-color: var(--navy); }
+.sb-choice label, .sb-check label { flex: 1; padding: 8px 0; color: var(--navy); line-height: 1.35; cursor: pointer; }
+.sb-choice label span { display: block; color: var(--gray-600); font-size: .88rem; }
+.sb-field select, .sb-field input, .sb-table select { width: 100%; min-height: 48px; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font-size: 1rem; }
+.sb-help { margin-top: 6px; font-size: .92rem; }
+.sb-own, .sb-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.sb-own { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sb-points-only { display: grid; gap: 20px; }
+.sb-submit .btn { width: 100%; max-width: 360px; }
+.sb-confirm { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; border: 1px solid var(--red-dark); border-radius: var(--radius-sm); background: var(--white); }
+.sb-confirm p { flex-basis: 100%; color: var(--navy); font-weight: 600; }
+.sb-confirm .btn { min-height: 48px; }
+
+/* With very large letters a table can be wider than a phone: then it scrolls in its own box, and the page stays put. */
+.sb-scroll { overflow-x: auto; margin: 14px 0 16px; }
+.sb-table { width: 100%; margin: 14px 0 16px; border-collapse: collapse; }
+.sb-scroll .sb-table { margin: 0; }
+.sb-table caption { padding-bottom: 8px; color: var(--gray-600); font-size: .92rem; text-align: left; }
+.sb-table th, .sb-table td { padding: 8px 6px; border-bottom: 1px solid var(--gray-200); color: var(--gray-800); line-height: 1.4; text-align: left; vertical-align: middle; }
+.sb-table thead th { color: var(--navy); font-size: .85rem; vertical-align: bottom; }
+.sb-table tbody th { font-weight: 600; }
+.sb-table td { font-variant-numeric: tabular-nums; }
+.sb-list { display: grid; gap: 12px; margin: 16px 0; padding-left: 20px; color: var(--gray-600); line-height: 1.65; list-style: disc; }
+.sb-list strong { color: var(--navy); }
+.sb-ref, .sb-sources { font-size: .86rem; }
+.content-section > .sb-sources { font-size: .92rem; }
+@media (max-width: 560px) {
+  .sb-setup { padding: 16px 12px; }
+  .sb-pair { grid-template-columns: minmax(0, 1fr); }
+  .sb-room { min-height: 960px; }
+}
+@media (max-width: 370px) { .sb-room { min-height: 1035px; } }
+@media (scripting: none) { .sb-room { min-height: 0; } }
+
+/* ── The board ──
+   One grid. Upright: clock, message, the two sides next to each other, the big button. Sideways and on wide screens: Blue on the left,
+   Red on the right, everything else between them. Nothing changes its place while a match goes on, so a thumb finds what it expects.
+   Blue and Red are always named in words, too. */
+.sb-open, .sb-open body { background: var(--navy); overscroll-behavior: contain; }
+.sb-open :is(.skip-link, .navbar, .footer, .sb-hero, .sb-page) { display: none; }
+.sb-board {
+  --h: 100vh; --time: max(48px, min(30vw, (var(--h) - 452px) / 2)); --score: var(--time); --row: 52px;
+  display: grid; gap: 6px; padding: 6px; min-height: var(--h); color: var(--white); background: var(--navy);
+  grid-template-columns: 52px minmax(0, 1fr) 10px minmax(0, 1fr) 52px;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "top top top top top" "minus clock clock clock plus" "strip strip strip strip strip" "blue blue . red red" "undo main main main injury";
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+}
+@supports (height: 100dvh) { .sb-board { --h: 100dvh; } }
+.sb-board p { color: inherit; line-height: 1.25; }
+.sb-top { grid-area: top; display: flex; flex-wrap: wrap; gap: 6px; }
+.sb-clock { grid-area: clock; display: flex; flex-direction: column; justify-content: center; border-radius: var(--radius-sm); text-align: center; }
+.sb-state { padding: 2px 4px 0; font-size: max(.88rem, 2vh); font-weight: 700; }
+.sb-time { font-size: var(--time); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.sb-board .sb-time, .sb-board .sb-score { line-height: 1; }
+/* The end is seen as well as heard: gold for the last ten seconds, white when the round is over. The words say it, too. */
+.sb-board[data-state="last"] .sb-clock { background: var(--gold); color: var(--navy); }
+.sb-board:is([data-state="rest"], [data-state="over"]) .sb-clock { background: var(--white); color: var(--navy); }
+.sb-board[data-state="injury"] .sb-clock { background: var(--gold-light); color: var(--gold-dark); }
+
+.sb-tool, .sb-small, .sb-main, .sb-decide, .sb-point { border-radius: var(--radius-sm); font-weight: 700; line-height: 1.15; touch-action: manipulation; }
+.sb-tool { flex: 1 1 0; min-width: min-content; min-height: 48px; padding: 4px; overflow-wrap: normal; background: var(--navy-mid); color: var(--white); font-size: .82rem; }
+.sb-small { min-width: 48px; min-height: 48px; padding: 2px; background: var(--navy-mid); color: var(--white); font-size: .82rem; }
+.sb-minus { grid-area: minus; } .sb-plus { grid-area: plus; } .sb-undo { grid-area: undo; } .sb-injury { grid-area: injury; }
+.sb-main { grid-area: main; min-height: 60px; padding: 6px; background: var(--white); color: var(--navy); font-size: 1.15rem; }
+.sb-board[data-main="stop"] .sb-main { background: var(--gold); }
+/* The usual blue frame can't be seen on the blue side: a white one stands out from navy, blue and red. */
+.sb-board button:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; box-shadow: none; }
+.sb-board .sb-decide:focus-visible { outline-offset: -6px; }
+.sb-board button:disabled { opacity: .45; cursor: default; }
+
+/* The message under the clock keeps its height, whatever it says; a longer note stands in full behind "Decide". */
+.sb-strip { grid-area: strip; display: flex; align-items: center; gap: 8px; height: 3.6rem; padding: 0 4px 0 8px; border-radius: var(--radius-sm); }
+.sb-strip p { flex: 1; min-width: 0; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: .8rem; }
+.sb-strip.is-note { background: var(--gold-light); color: #713F12; font-weight: 600; }
+.sb-decide { flex: none; min-width: 64px; min-height: 48px; padding: 4px 8px; background: var(--navy); color: var(--white); font-size: .88rem; }
+
+.sb-side { display: flex; flex-direction: column; min-width: 0; padding: 6px; border-radius: var(--radius-sm); }
+.sb-blue { grid-area: blue; background: #1A56A0; }
+.sb-red { grid-area: red; background: var(--red); }
+.sb-name { overflow: hidden; font-size: max(.9rem, 2.2vh); text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.sb-name strong { font-weight: 800; text-transform: uppercase; }
+.sb-score { flex: 1; display: flex; align-items: center; justify-content: center; font-size: var(--score); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.sb-score .is-long { font-size: .66em; }
+.sb-meta { min-height: 1.25em; margin-bottom: 4px; font-size: max(.75rem, 1.8vh); font-weight: 600; text-align: center; }
+.sb-side.is-winner { outline: 4px solid var(--gold); }
+.sb-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.sb-point { position: relative; min-height: var(--row); padding: 2px; background: var(--white); color: var(--navy); font-size: .75rem; }
+.sb-point b { display: block; font-size: 1.2rem; font-weight: 800; }
+.sb-gamjeom { background: transparent; border: 2px solid var(--white); color: var(--white); }
+.sb-point.sb-gamjeom b { font-size: .7rem; letter-spacing: -.03em; }
+.sb-point:active, .sb-main:active, .sb-small:active:enabled { filter: brightness(.82); }
+.sb-point kbd { display: none; position: absolute; top: 4px; right: 5px; opacity: .75; font: 700 .72rem var(--font); }
+@media (hover: hover) and (pointer: fine) { .sb-point kbd { display: block; } .sb-keys-off kbd { display: none; } }
+@media (min-width: 361px) { .sb-point { font-size: .8rem; } .sb-strip p { font-size: .88rem; } .sb-tool, .sb-small { font-size: .88rem; } .sb-point.sb-gamjeom b { font-size: .86rem; } }
+@media (min-width: 700px) and (min-height: 700px) {
+  .sb-board { --time: min(30vw, var(--h) * .19); --score: min(30vw, var(--h) * .22); --row: 72px; gap: 10px; padding: 10px; }
+  .sb-state { font-size: min(2.4vw, 4vh); } .sb-name { font-size: min(2.4vw, 3.4vh); } .sb-meta { font-size: max(1rem, 2.2vh); }
+  .sb-point { font-size: 1rem; } .sb-point b { font-size: 1.7rem; } .sb-point.sb-gamjeom b { font-size: min(1.15rem, 1.45vw); }
+  .sb-main { min-height: 76px; font-size: 1.6rem; } .sb-small, .sb-tool { font-size: 1rem; }
+  .sb-strip { height: 4.6rem; } .sb-strip p { font-size: 1.05rem; } .sb-decide { padding: 4px 18px; font-size: 1.05rem; }
+}
+
+/* Low screens: a small phone, or a phone held sideways with the browser's bars. Everything stays in view. */
+@media (max-height: 620px) {
+  .sb-board { --time: max(48px, min(30vw, (var(--h) - 416px) / 2)); --row: 48px; }
+  .sb-strip { height: 48px; height: max(48px, 3rem); } .sb-strip p { font-size: .8rem; line-height: 1.2; }
+  .sb-main { min-height: 50px; }
+  .sb-point { padding: 0 2px; line-height: 1.05; } .sb-point b { font-size: 1.1rem; }
+}
+@media (orientation: landscape) and (min-width: 560px) {
+  .sb-board {
+    --time: max(48px, min(19vw, var(--h) - 256px)); --score: max(48px, min(20.2vw, var(--h) - 186px));
+    column-gap: 14px;
+    grid-template-columns: minmax(0, 2.8fr) repeat(4, minmax(0, 1fr)) minmax(0, 2.8fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "blue top top top top red" "blue clock clock clock clock red" "blue strip strip strip strip red" "blue main main main main red" "blue minus plus undo injury red";
+  }
+  .sb-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (orientation: landscape) and (min-width: 560px) and (max-width: 900px) { .sb-point.sb-gamjeom b { font-size: .74rem; } }
+/* A small phone held sideways: three buttons next to each other would be narrower than a thumb and break their words, so there are two. */
+@media (orientation: landscape) and (min-width: 560px) and (max-width: 760px) {
+  .sb-board { --score: max(48px, min(20.2vw, var(--h) - 240px)); }
+  .sb-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* The smallest of them: a rule's text needs four short lines. */
+@media (orientation: landscape) and (min-width: 560px) and (max-width: 640px) and (min-height: 310px) {
+  .sb-board { --time: 48px; --score: 72px; gap: 5px 14px; padding: 5px 6px; }
+  .sb-strip { height: max(63px, 3.95rem); } .sb-strip p { -webkit-line-clamp: 4; }
+}
+
+/* Clock only: the time has the screen to itself. */
+.sb-only { --time: max(48px, min(38vw, var(--h) - 264px)); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto auto auto; grid-template-areas: "top top top" "clock clock clock" "strip strip strip" "main main main" "minus plus injury"; }
+.sb-only :is(.sb-side, .sb-undo) { display: none; }
+.sb-only .sb-strip { height: auto; min-height: 1.6rem; justify-content: center; text-align: center; }
+.sb-only .sb-state { font-size: max(1rem, 3.4vh); }
+
+.sb-dialog { width: min(94vw, 620px); max-height: 94vh; margin: auto; padding: 18px 16px; overflow: auto; overscroll-behavior: contain; border: 0; border-radius: var(--radius); color: var(--gray-800); background: var(--white); }
+.sb-dialog::backdrop { background: rgba(13, 27, 42, .6); }
+.sb-dialog h2 { font-size: 1.25rem; }
+.sb-dialog h2:focus, .sb-ask:focus { outline: none; box-shadow: none; }
+.sb-dialog h3 { margin: 16px 0 8px; font-size: 1.05rem; }
+.sb-dialog p { margin: 10px 0; }
+.sb-dialog .sb-note-text, .sb-dialog .sb-ask { color: var(--navy); font-size: 1.05rem; font-weight: 700; line-height: 1.45; }
+.sb-dialog ol { padding-left: 24px; color: var(--gray-600); line-height: 1.45; }
+.sb-dialog-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.sb-dialog-head h2 { flex: 1; }
+.sb-more-time { color: var(--navy); font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sb-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.sb-actions .btn, .sb-dialog-head .btn { min-height: 48px; padding: 8px 14px; }
+/* No red here: a red frame would look like a choice for Red. */
+.sb-dialog .btn-secondary { border-color: var(--gray-400); color: var(--navy); }
+.sb-dialog .btn-secondary:hover { background: var(--gray-100); border-color: var(--navy); color: var(--navy); }
+.sb-actions p { flex-basis: 100%; margin: 0; }
+.sb-dialog .sb-log { padding-left: 36px; }
+.sb-log li { padding: 6px 0; border-bottom: 1px solid var(--gray-100); }
+.sb-log .btn { min-height: 48px; margin: 6px 0; padding: 8px 14px; }
+.sb-log li strong { display: block; color: var(--navy); }
+.sb-table .sb-sum :is(th, td) { font-weight: 800; }

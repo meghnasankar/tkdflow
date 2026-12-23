@@ -326,6 +326,14 @@
       "description": "Who decides what, how a bout runs, what scores, Gam-jeom penalties and exceptions, commands, stoppages and video review under World Taekwondo’s November 2026 rules, plus AAU youth and Grassroot head-contact rules, with article and page references."
     },
     {
+      "file": "scoreboard.html",
+      "key": "scoreboard",
+      "path": "/scoreboard.html",
+      "sitemap": true,
+      "title": "Round timer and scoreboard for taekwondo sparring — TKDflow",
+      "description": "A round clock and scoreboard for sparring practice on a phone, tablet or laptop beside the mat: official round times, points for Blue and Red, undo, injury time and notes on what the rules say."
+    },
+    {
       "file": "about.html",
       "key": "about",
       "path": "/about.html",
