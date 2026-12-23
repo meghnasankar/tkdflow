@@ -1,6 +1,6 @@
 /* Private account state stays in memory; only visitor state uses browser storage. */
 import {bounded,currentSession} from './account-ops.js';
-import {getAccountService,initAccountService,hasStoredSession} from './account-service.js';
+import {getAccountService,initAccountService,hasStoredSession,nobodySignedIn,onSignInElsewhere} from './account-service.js';
 import {createEligibilityStore,INELIGIBLE} from './age-gate.js';
 import {FORM_IDS,GUEST_KEY,learningRecord,validPatch,mergePatch,applyLearningPatch,createBrowserLearningStore} from './learning-model.js';
 /** The server refused because the signed-in account has not confirmed its email or completed its profile. */
@@ -85,6 +85,7 @@ export function getLearningService(){
  let attempts=0,subscription=null;
  async function start(){
   if(createEligibilityStore().read()===INELIGIBLE){learning.allowAccount=false;await learning.connect(null,null);return;}
+  if(!learning.client&&nobodySignedIn()){await learning.connect(null,null);return;}
   subscription?.unsubscribe();
   const service=learning.client?{status:'ready',client:learning.client}:await (++attempts===1?getAccountService():initAccountService());
   if(service.status!=='ready'){if(hasStoredSession())learning.unavailable();else await learning.connect(null,null);return;}
@@ -100,6 +101,7 @@ export function getLearningService(){
   await learning.connect(client,result.session?.user?.id||null);
  }
  learning.start=start;start();watchDay(learning);
+ onSignInElsewhere(()=>{if(!learning.client)start();});
  window.addEventListener('storage',event=>{if(event.key===GUEST_KEY&&learning.mode==='browser')learning.connect(learning.client,null);});
  return learning;
 }

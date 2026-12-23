@@ -3,8 +3,9 @@
      { status: 'disabled',    reason }          accounts switched off in config
      { status: 'unavailable', reason }          SDK blocked or service unreachable
      { status: 'ready',       client }          Supabase client ready to use
-   The SDK is only downloaded on account pages, only when accounts are
-   enabled, and always from the exact pinned URL in config.js. */
+   The SDK is only downloaded on account pages and where somebody is signed
+   in, only when accounts are enabled, and always from the exact pinned URL
+   in config.js. */
 import { ACCOUNTS } from '../config.js';
 import { publicKeyProblem } from './key-check.js';
 
@@ -37,6 +38,18 @@ export function storedSessionState(cfg = ACCOUNTS, storage) {
   } catch {
     return 'unknown';
   }
+}
+
+/** True only when it is certain that nobody is signed in in this browser. A page that just wants to know who is there needs no
+ *  account library then: 51 KB to download, 215 KB to read, and a question to the account service on every lesson. */
+export function nobodySignedIn(cfg = ACCOUNTS, storage) {
+  return storedSessionState(cfg, storage) === 'absent';
+}
+
+/** Calls back when somebody signs in in another tab of this browser. With the library loaded its own signal does that. */
+export function onSignInElsewhere(callback, cfg = ACCOUNTS, win = globalThis.window) {
+  const key = sessionStorageKey(cfg);
+  if (key) win?.addEventListener?.('storage', (event) => { if (event.key === key && event.newValue) callback(); });
 }
 
 /** The same honest wording wherever a Log out is checked (header, profile). */
