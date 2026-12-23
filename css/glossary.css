@@ -15,6 +15,8 @@
 @keyframes gl-show { to { visibility: visible; } }
 .gl-entry { padding: 14px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); overflow-wrap: anywhere; scroll-margin-top: 90px; }   /* clear of the header */
 .gl-entry h2 { font-size: 1.15rem; margin: 0; }
+/* Korean in the device's own letters: the words of this list would need ten more font files, which was half of the page's download. */
+.gl-list [lang="ko"] { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
 .gl-ko { font-weight: 600; color: var(--gray-600); margin-left: 4px; word-break: keep-all; }   /* a Korean word is not split at the end of a line */
 .gl-en { margin: 2px 0 0; font-weight: 600; color: var(--navy); }
 .gl-also { margin: 2px 0 0; color: var(--gray-600); }

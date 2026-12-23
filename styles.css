@@ -196,9 +196,12 @@ p  { color: var(--gray-600); }
   display: block;
   padding: 8px 14px; border-radius: var(--radius-sm);
   font-size: 0.9rem; font-weight: 500; color: var(--gray-600);
-  transition: var(--transition);
 }
-.nav-links a:not(.btn):hover { background: var(--gray-100); color: var(--navy); }
+/* The header asks for its own width (see "The header menu" below). While a page loads, Chrome draws what is inside such an element once
+   without its rules and then with them. So nothing in the header may fade by itself, or the menu slides into place on every page:
+   only what is pointed at or pressed does. */
+.nav-links a:not(.btn):hover { background: var(--gray-100); color: var(--navy); transition: var(--transition); }
+.navbar .btn:not(:hover):not(:active) { transition: none; }
 .nav-links a.active { font-weight: 700; color: var(--red-dark); background: var(--red-light); }
 .nav-account { display: flex; gap: 8px; margin-left: 8px; }
 .nav-account { position: relative; }
@@ -213,8 +216,11 @@ p  { color: var(--gray-600); }
 .nav-toggle:hover { background: var(--gray-100); }
 .nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after {
   display: block; width: 22px; height: 2px; background: var(--navy); border-radius: 2px;
-  position: relative; transition: var(--transition);
+  position: relative;
 }
+.nav-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) .nav-toggle-bars,
+.nav-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) .nav-toggle-bars::before,
+.nav-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) .nav-toggle-bars::after { transition: var(--transition); }
 .nav-toggle-bars::before, .nav-toggle-bars::after { content: ''; position: absolute; left: 0; }
 .nav-toggle-bars::before { top: -7px; }
 .nav-toggle-bars::after  { top: 7px; }

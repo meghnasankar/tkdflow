@@ -133,6 +133,14 @@ test('with larger letters the header menu folds in a wider window: its widths ar
  }
 });
 
+test('nothing in the header fades by itself: inside an element that asks for its own width Chrome would slide the menu into place on every page',async()=>{
+ const {readFileSync}=await import('node:fs'),css=readFileSync(new URL('../styles.css',import.meta.url),'utf8').replace(/\/\*[^]*?\*\//g,'');
+ const fading=[...css.matchAll(/([^{}]+)\{[^{}]*\btransition: (?!none)[^{}]*\}/g)].flatMap(m=>m[1].split(/,(?![^(]*\))/).map(s=>s.trim())).filter(s=>/nav/.test(s));
+ assert.ok(fading.length>=4);
+ for(const selector of fading)assert.match(selector,/:hover|:focus-visible|\[aria-expanded="true"\]/,selector);
+ assert.match(css,/\n\.navbar \.btn:not\(:hover\):not\(:active\) \{ transition: none; \}/,'the general rule for buttons does not count here');
+});
+
 test('account links resolve to the site root from nested pages such as /companions/…, in every mode',()=>{
  const nested='https://tkdflow.com/companions/taegeuk-1.html';
  const resolved=()=>anchors().map(a=>{const u=new URL(a.getAttribute('href'),nested);return u.pathname+u.search;});
