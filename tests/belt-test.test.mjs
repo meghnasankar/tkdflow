@@ -34,8 +34,8 @@ async function open(query='',{storage=memory(),confirm=()=>true,clipboard}={}){
 test('the list has every form of the library, by style, and every link of every plan exists',()=>{
  const options=[...main.matchAll(/<option value="([^"]+)" data-org="([^"]+)">([^<]+)<\/option>/g)].map(m=>[m[1],m[2],m[3]]);
  assert.deepEqual(options,forms.map(f=>[f.id,f.category,f.name]),'as in data/forms.json');
- for(const f of forms)for(const kind of ['lesson','text','meaning','test']){
-  const {href,text:words}=planLink(kind,f),[file,place]=href.slice(1).split('#');
+ for(const f of forms)for(const kind of ['lesson','text','meaning','test','theory']){
+  const {href,text:words}=planLink(kind,f),[file,place]=href.slice(1).split(/\?[^#]*|#/);
   if(place)assert.ok(existsSync(new URL('../'+file,import.meta.url))&&read(file).includes(`id="${place}"`),href);
   assert.ok(existsSync(new URL('../'+file,import.meta.url)),href);assert.ok(words.includes(f.name),words);
   if(kind==='lesson')assert.match(read(file),/id="player"/);
@@ -69,7 +69,7 @@ test('a chosen form: its name, its links, and only the steps for its style',asyn
  try{
   assert.equal(p.$('bt-choose').hidden,false);assert.equal(p.$('bt-form').value,'yul-gok');
   assert.equal(p.$('bt-for').textContent,'This plan is for Yul-Gok (ITF).');
-  assert.deepEqual(p.links(),{lesson:['/yul-gok.html#player','Yul-Gok lesson'],text:['/companions/yul-gok.html','Yul-Gok as text'],meaning:['/yul-gok.html#about-form','What Yul-Gok means'],test:['/companions/yul-gok.html#test','Test yourself on Yul-Gok']});
+  assert.deepEqual(p.links(),{lesson:['/yul-gok.html#player','Yul-Gok lesson'],text:['/companions/yul-gok.html','Yul-Gok as text'],meaning:['/yul-gok.html#about-form','What Yul-Gok means'],test:['/companions/yul-gok.html#test','Test yourself on Yul-Gok'],theory:['/theory.html?form=yul-gok','Theory questions for Yul-Gok']});
   assert.ok(p.shown().includes('meaning')&&p.shown().includes('words-itf')&&!p.shown().includes('words')&&!p.shown().includes('words-list'));
   p.choose('koryo');
   assert.equal(p.location.search,'?form=koryo');assert.ok(!p.shown().includes('meaning')&&p.shown().includes('words')&&!p.shown().includes('words-itf'));

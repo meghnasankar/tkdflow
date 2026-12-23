@@ -22,6 +22,7 @@ export function planLink(kind,{id,name}){
   meaning:{href:`/${id}.html#about-form`,text:`What ${name} means`},
   // #test opens the text version with the test already on.
   test:{href:`/companions/${id}.html#test`,text:`Test yourself on ${name}`},
+  theory:{href:`/theory.html?form=${id}`,text:`Theory questions for ${name}`},
  }[kind]||null;
 }
 

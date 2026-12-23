@@ -1,5 +1,5 @@
 {
- "about": "What the six ITF lessons and their text versions say about name and number, after the description in forms.json, and where the belts of the ITF patterns come from. Used by scripts/form-notes.mjs. It is not in forms.json because the library's search reads that file: “30” or “map” would find a pattern by accident.",
+ "about": "What the six ITF lessons and their text versions say about name and number, after the description in forms.json, and where the belts of the ITF patterns come from. Used by scripts/form-notes.mjs. “asked” has the same in a few words, as an answer on the page with the theory questions (scripts/build-theory.mjs). It is not in forms.json because the library's search reads that file: “30” or “map” would find a pattern by accident.",
  "checked": "2026-12-24",
  "belts": {
   "note": "The grade beside a pattern is the one a student holds while learning it for the next test. All of these agree.",
@@ -28,6 +28,7 @@
  },
  "forms": {
   "chon-ji": {
+   "asked": {"stands": "Heaven and Earth"},
    "text": "ITF teaches that the name stands for the beginning of the world, and that one part of the pattern stands for Heaven and the other for Earth. The ITF texts used for this page give no meaning for the number 19.",
    "sources": [
     {
@@ -45,6 +46,7 @@
    ]
   },
   "dan-gun": {
+   "asked": {"stands": "The legendary founder of Korea"},
    "text": "Gojoseon was the first Korean kingdom. Most ITF texts used for this page say that Dan-Gun founded Korea in 2333 BC; one says 3000 BC. Such dates come from legend, not from records of that time. None of these texts gives a meaning for the number of movements, 21.",
    "sources": [
     {
@@ -70,6 +72,7 @@
    ]
   },
   "do-san": {
+   "asked": {"who": "Ahn Chang-Ho", "stands": "A patriot who worked for education in Korea", "number": "His whole life", "numberOf": "a patriot’s whole life"},
    "text": "Do-San was his pen name. ITF teaches that the 24 movements stand for his whole life, in which he also worked for Korea’s independence.",
    "sources": [
     {
@@ -91,6 +94,7 @@
    ]
   },
   "won-hyo": {
+   "asked": {"stands": "A Buddhist monk of the Silla kingdom"},
    "text": "ITF teaches that he brought Buddhism to Silla in 686. Historians say that Buddhism came to Silla earlier, that he spread it among ordinary people, and that 686 is the year he died. The ITF texts used for this page give no meaning for the number of movements, 28.",
    "sources": [
     {
@@ -116,6 +120,7 @@
    ]
   },
   "yul-gok": {
+   "asked": {"who": "Yi I", "stands": "A great philosopher and scholar", "number": "His birthplace at 38 degrees latitude", "numberOf": "the latitude of a scholar’s birthplace"},
    "text": "ITF teaches that the 38 movements stand for his birthplace at 38 degrees latitude, a line on the map that crosses Korea. The town, Gangneung, lies a little south of that line. ITF also teaches that the diagram, the path you follow on the floor, stands for “scholar.”",
    "sources": [
     {
@@ -141,6 +146,7 @@
    ]
   },
   "joong-gun": {
+   "asked": {"who": "Ahn Joong-Gun", "stands": "A patriot who assassinated Ito Hirobumi in 1909", "number": "His age when he was executed in 1910", "numberOf": "a patriot’s age when he was executed"},
    "text": "Ito was the first Japanese resident-general, the top Japanese official in Korea; ITF texts call him the first governor-general. ITF teaches that the 32 movements stand for Ahn’s age when he was executed in 1910. He was 32 in the traditional Korean count (1 at birth, one more every New Year’s Day) and 30 by birthdays.",
    "sources": [
     {

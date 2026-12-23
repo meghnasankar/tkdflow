@@ -86,6 +86,7 @@ const ALSO_ASKED = {
   'belts.html#bo-time': ['how long does it take to get a black belt', 'how long to black belt', 'how many years to black belt'],
   'belts.html#bo-change': ['change schools', 'keep my belt', 'switch from itf to wt', 'new school belt'],
   'belt-test.html': ['belt test', 'belt exam', 'grading', 'promotion test', 'test for the next belt', 'what to know for a belt test', 'how to prepare for a belt test'],
+  'theory.html': ['theory test', 'theory questions', 'itf theory', 'belt test questions', 'grading questions', 'belt test theory', 'grading theory', 'quiz', 'printable questions', 'question sheet', 'questions with answers'],
   'belt-test.html#bt-styles': ['black belt test', 'poom test', 'dan test'],
   'belt-test.html#bt-itf-theory': ['itf theory', 'theory test', 'tenets', 'student oath', 'oath', 'taekwondo oath'],
   'belt-test.html#bt-itf-colors': ['what belt colors mean', 'meaning of belt colors', 'belt color meaning', ...['white', 'yellow', 'green', 'blue', 'red', 'black'].map((color) => `${color} belt meaning`)],

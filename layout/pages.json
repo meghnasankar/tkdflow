@@ -806,6 +806,16 @@
       "description": "What a taekwondo belt test usually has, a step-by-step plan with a checklist for your form, what to do on the test day, and answers for parents."
     },
     {
+      "file": "theory.html",
+      "card": "theory",
+      "key": "forms",
+      "path": "/theory.html",
+      "sitemap": true,
+      "name": "Theory questions for your belt test",
+      "title": "Taekwondo theory questions for a belt test — TKDflow",
+      "description": "Practice theory questions for your taekwondo belt test, WT or ITF: what your form means, Korean words, tenets and belt colors. Print them with answers."
+    },
+    {
       "file": "first-tournament.html",
       "card": "first-tournament",
       "key": "events",

@@ -175,6 +175,17 @@
     "bottom": 553
    }
   },
+  "theory": {
+   "alt": "TKDflow: Theory questions. Practice for your belt test. The figure of the lessons in ready stance, beside a stack of cards with a question mark and the name Do-San.",
+   "inputsSha256": "99aed616ce7f5f68310d0834a586085f5ed8f9687d2fb4d61fca6c98da49e84d",
+   "imageSha256": "feabc8e1644aca8938b12a73de2b56cf90de3220e0db89c3c7e6f40fc9acaa1f",
+   "edges": {
+    "left": 718,
+    "top": 80,
+    "right": 883,
+    "bottom": 553
+   }
+  },
   "first-class": {
    "alt": "TKDflow: Your first class. What to wear, ask and expect. The figure of the lessons in ready stance, beside a card with the word 경례, Bow.",
    "inputsSha256": "ead76a72d948fb6ae6b053eb7306f96d73673c725e2dc693bb81f29f8fddde14",

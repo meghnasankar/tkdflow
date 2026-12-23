@@ -88,6 +88,8 @@ const pageCards = () => [
   { id: 'belts', lines: ['Taekwondo', 'belts in order'], note: 'WT, ITF and ATA, white to black',
     figure: figure('taegeuk-1', 0, -25, 590), prop: `<div class="sheet list"><svg viewBox="0 0 96 165" style="display:block;width:100%;height:auto;stroke-linejoin:miter">${BELT_FILLS.map((fill, i) => `<rect x="1.5" y="${1.5 + i * 28}" width="93" height="21" fill="${fill}" stroke="#000" stroke-width="1.5"/>`).join('')}</svg></div>`,
     alt: 'Taekwondo belts in order. WT, ITF and ATA, white to black. The figure of the lessons in ready stance beside six belts: white, yellow, green, blue, red and black.' },
+  { id: 'theory', lines: ['Theory', 'questions'], note: 'Practice for your belt test',
+    figure: figure('do-san', 0, -25, 590), prop: wordCard({ hangul: '?', term: 'Do-San' }, 'stack'), alt: 'Theory questions. Practice for your belt test. The figure of the lessons in ready stance, beside a stack of cards with a question mark and the name Do-San.' },
   { id: 'first-class', lines: ['Your first', 'class'], note: 'What to wear, ask and expect',
     figure: figure('taegeuk-1', 0, -25, 590), prop: wordCard({ hangul: word('kyeong-rye').hangul, term: word('kyeong-rye').english }),
     alt: `Your first class. What to wear, ask and expect. The figure of the lessons in ready stance, beside a card with the word ${word('kyeong-rye').hangul}, Bow.` },
