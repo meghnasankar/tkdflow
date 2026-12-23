@@ -471,7 +471,7 @@ p  { color: var(--gray-600); }
 .navbar { container: header / inline-size; }
 @container header (max-width: 58.75em) {
   .nav-toggle { display: inline-flex; margin-left: auto; }
-  .site-nav { position: static; width: 0; }
+  .site-nav { position: static; width: 0; margin-left: -12px; }   /* no room for the gap before an empty box */
   .nav-links {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 2px;
@@ -484,6 +484,20 @@ p  { color: var(--gray-600); }
   .nav-account { margin: 8px 0 0; flex-wrap: wrap; }
   .nav-account .btn { flex: 1; min-height: 44px; }   /* comfortable touch targets in the mobile menu */
   .nav-logout-status { position: static; flex-basis: 100%; max-width: none; }
+}
+/* A finger needs 44px in the full header too (a tablet held sideways). */
+@media (pointer: coarse) {
+  .navbar-logo { min-height: 44px; }
+  .nav-links a:not(.btn) { display: flex; align-items: center; min-height: 44px; }
+  .nav-account .btn { min-height: 44px; }
+}
+/* Without scripts nothing can open the menu, so the links stand there, and the header does not stay on the screen with them. */
+@media (scripting: none) {
+  .navbar { position: static; }
+  .navbar .container { flex-wrap: wrap; }
+  .nav-toggle { display: none !important; }
+  .navbar .site-nav { width: auto; margin-left: 0; }
+  .navbar .nav-links { display: flex; flex-flow: row wrap; position: static; max-height: none; padding: 0 0 10px; border: 0; box-shadow: none; }
 }
 /* Narrow desktop (941–1160px, or wider with larger letters): the full header is shown but space is tight.
    Hide the decorative Korean logotype and trim padding so nav labels and
@@ -504,7 +518,7 @@ p  { color: var(--gray-600); }
 @supports not (container-type: inline-size) {
   @media (max-width: 58.75em) {
     .nav-toggle { display: inline-flex; margin-left: auto; }
-    .site-nav { position: static; width: 0; }
+    .site-nav { position: static; width: 0; margin-left: -12px; }   /* no room for the gap before an empty box */
     .nav-links {
       display: none; position: absolute; top: 100%; left: 0; right: 0;
       flex-direction: column; align-items: stretch; gap: 2px;

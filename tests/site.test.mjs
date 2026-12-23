@@ -120,6 +120,19 @@ test('the mobile menu control is present on every page and styled to open', () =
   assert.match(mobile, /\.nav-toggle\s*\{\s*display:\s*inline-flex/);
 });
 
+test('the header without scripts, under a finger and at the edge of the content', () => {
+  const styles = read('styles.css');
+  const none = /\n@media \(scripting: none\) \{\n([^]*?)\n\}/.exec(styles)[1];
+  assert.match(none, /\.nav-toggle \{ display: none !important; \}/, 'a button that can do nothing is not shown');
+  assert.match(none, /\.navbar \.nav-links \{ display: flex; flex-flow: row wrap; position: static;/, 'the links stand there instead');
+  assert.match(none, /\.navbar \{ position: static; \}/, 'and do not stay over the page');
+  const finger = /\n@media \(pointer: coarse\) \{\n  \.navbar-logo([^]*?)\n\}/.exec(styles)[1];
+  assert.equal(finger.match(/min-height: 44px/g).length, 3, 'name, links and account buttons');
+  assert.ok(styles.indexOf(finger) > styles.indexOf('.nav-links { display: flex;'), 'after the rules it changes');
+  const gap = /\.navbar \.container \{[^}]*gap: (\d+)px/.exec(styles)[1];
+  assert.equal(styles.split(`.site-nav { position: static; width: 0; margin-left: -${gap}px; }`).length, 3, 'the closed menu is empty: no gap before it');
+});
+
 test('ids are unique and every form field has a programmatic label', () => {
   for (const p of pages) {
     const ids = [...p.html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);

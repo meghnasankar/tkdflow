@@ -73,6 +73,30 @@
       ]
     },
     {
+      "id": "words",
+      "category": "Forms & curriculum",
+      "kind": "Practice",
+      "title": "Practice the words",
+      "body": "Korean taekwondo words one at a time, by group: counting, commands, stances, blocks and kicks. No time limit and no score.",
+      "url": "words.html",
+      "tags": [
+        "Beginners",
+        "Terms"
+      ]
+    },
+    {
+      "id": "move-quiz",
+      "category": "Forms & curriculum",
+      "kind": "Practice",
+      "title": "Which move is this?",
+      "body": "The 3D figure shows one move from a form, again and again, and you pick its name from four. Choose the form you are learning.",
+      "url": "move-quiz.html",
+      "tags": [
+        "All lessons",
+        "Quiz"
+      ]
+    },
+    {
       "id": "belt-test",
       "category": "Forms & curriculum",
       "kind": "Study guide",
@@ -142,6 +166,18 @@
       "tags": [
         "Sparring",
         "Referees"
+      ]
+    },
+    {
+      "id": "scoreboard",
+      "category": "Competitions",
+      "kind": "Practice",
+      "title": "Round timer and scoreboard",
+      "body": "Time rounds and breaks in large digits, with or without the score, on a phone, a tablet or a laptop beside the mat.",
+      "url": "scoreboard.html",
+      "tags": [
+        "Sparring",
+        "Instructors"
       ]
     },
     {

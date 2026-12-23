@@ -27,7 +27,8 @@
 .tf-results h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); margin-bottom: 6px; }
 .tf-summary { color: var(--gray-600); margin-bottom: 14px; }
 .tf-empty { margin-bottom: 16px; }
-.tf-empty p + p { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+.tf-empty p + p { margin-top: 10px; }
+.tf-empty p:last-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
 .tf-groups { display: grid; gap: 10px; }
 .tf-group { border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); overflow-wrap: anywhere; }

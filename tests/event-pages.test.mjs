@@ -178,6 +178,21 @@ test('what is over on the visitor’s day goes to the past events, the newest fi
  }
 });
 
+test('a last day to register that is behind the visitor is told as past, also when the event is still to come',async()=>{
+ let seen=0;
+ for(const path of places.map(file)){
+  const html=main(path),dated=[...html.matchAll(/<li class="ep-event" data-last-day="([\d-]+)">[\s\S]*?data-register-by="([\d-]+)">Last day to register: ([^<]+)<\/p>/g)].filter(([part,end,by])=>part.split('<li ').length===2&&by<end)[0];
+  if(!dated)continue;
+  const [,,by,words]=dated,next=new Date(`${by}T12:00:00Z`);next.setUTCDate(next.getUTCDate()+1);
+  const lines=async day=>{const p=await visit(html,`${day}T12:00:00`);try{return p.$('ep-months').querySelectorAll('[data-register-by]').filter(l=>l.dataset.registerBy===by).map(l=>l.textContent);}finally{p.env.restore();}};
+  assert.ok((await lines(by)).includes(`Last day to register: ${words}`),`${path}: still open on the day itself`);
+  const after=await lines(next.toISOString().slice(0,10));
+  assert.ok(after.length&&after.every(l=>l===`The last day to register was ${words}.`),`${path}: ${after}`);
+  if(++seen===6)break;
+ }
+ assert.equal(seen,6);
+});
+
 test('an event is not over on its last day',async()=>{
  const place=named('Texas'),html=`<main>${renderPlace(place,places,{...doc,events:make(3,inState('TX'))})}</main>`,day=`${NEXT}-12-02`;
  for(const [time,there] of [[`${day}T23:30:00`,true],[`${dayAfter(day)}T00:30:00`,false]]){const p=await visit(html,time);try{assert.equal(p.coming.includes(day),there,time);}finally{p.env.restore();}}

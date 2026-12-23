@@ -31,6 +31,16 @@ test('everything the site keeps in the browser is told in the privacy text on Ab
  for(const [name,words] of Object.entries(TOLD)){assert.ok(found.has(name),`${name} is still used`);assert.match(privacy,words,name);}
 });
 
+test('what somebody collects here over weeks comes with a word about Safari, which forgets it after a week without a visit',()=>{
+ for(const page of ['belt-test.html','first-tournament.html','school-forms.html','js/pages/events.js'])assert.match(read(page),/only in this browser|in this browser only/,page);
+ for(const page of ['belt-test.html','first-tournament.html','school-forms.html','js/pages/events.js'])assert.match(read(page),/Safari may delete (?:them|it) if you do not visit TKDflow for a week/,page);
+});
+
+test('the privacy text tells that a lesson asks the account service, also for somebody without an account',()=>{
+ assert.match(read('js/lib/learning-service.js')+read('js/pages/form-lesson.js')+readdirSync(new URL('../js/',import.meta.url),{recursive:true}).filter(f=>String(f).endsWith('.js')).map(f=>read(`js/${f}`)).join(''),/public_lesson_faq/);
+ assert.match(privacy.slice(privacy.indexOf('Learning without an account'),privacy.indexOf('Age and account rules')),/lessons, lesson answers and the community pages also ask Supabase, the account service, for what is published there, so it receives the same connection information and which lesson was opened/);
+});
+
 test('the privacy text says truthfully who can see what is searched for',()=>{
  // The words stand in the address, and with this policy the browser names that address to the site itself with each file and page.
  const policy=JSON.parse(read('vercel.json')).headers.flatMap(h=>h.headers).find(h=>h.key==='Referrer-Policy').value;

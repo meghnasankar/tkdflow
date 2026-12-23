@@ -71,7 +71,7 @@ function renderLevel(level, i, all) {
     const name = lesson
       ? h('span', { class: 'sp-form-name', id: nameId }, h('a', { href: lesson.href }, lesson.name), h('span', { class: 'sp-print-url' }, ` · tkdflow.com${lesson.href}`))
       : h('span', { class: 'sp-form-name', id: nameId }, formName(f));
-    const meta = h('span', { class: 'sp-form-meta' }, lesson ? `${lesson.styleLabel} lesson` : f.kind === 'lesson' ? 'Lesson unavailable' : 'Your entry · no TKDflow lesson');
+    const meta = h('span', { class: 'sp-form-meta' }, lesson ? `${lesson.styleLabel} lesson` : f.kind === 'lesson' ? 'Lesson unavailable' : 'School’s own form · no TKDflow lesson');
     return h('li', { class: 'sp-form', 'data-form': f.id }, name, meta, h('span', { class: 'sp-buttons' },
       button('fu', `fu:${f.id}`, 'Move up', { level: level.id, form: f.id, labelledby: nameId, describedby: head, disabled: j === 0 }),
       button('fd', `fd:${f.id}`, 'Move down', { level: level.id, form: f.id, labelledby: nameId, describedby: head, disabled: j === level.forms.length - 1 }),
@@ -446,7 +446,7 @@ const PROBLEMS = {
 };
 function showHead(read) {
   const [title, text, name] = !read ? HEAD
-    : read.list ? ['A list sent to you', 'Someone made this list of forms and sent it to you as a link. TKDflow did not write it and has not checked it.', 'A list of forms sent to you — TKDflow']
+    : read.list ? ['A list of forms for you', 'Someone sent you this list as a link. The names in it are the sender’s own words: TKDflow did not write or check them. Only the lessons are from TKDflow.', 'A list of forms sent to you — TKDflow']
       : ['This list can’t be opened', 'The link you opened should hold a school’s list of forms, but the page can’t read it.', 'This list can’t be opened — TKDflow'];
   $('sp-head').textContent = title; $('sp-head-text').textContent = text; document.title = name;
 }

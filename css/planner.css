@@ -63,6 +63,7 @@
 /* A list that came with a link. Its words are a stranger's: marks piled on a letter must not be drawn over anything but their own row (contain). */
 .sp-got > * + * { margin-top: 16px; }
 .sp-got h2 { font-size: clamp(1.2rem, 3vw, 1.45rem); }
+.sp-got-close { font-size: .92rem; }
 .sp-got-how { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .sp-got-levels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 0; list-style: none; counter-reset: sp-got; overflow-wrap: anywhere; }
 .sp-got-levels > li { counter-increment: sp-got; min-width: 0; }
@@ -84,7 +85,7 @@
 .sp-got-forms a:focus-visible { outline-offset: -2px; }
 .sp-got-none { padding: 0 16px 14px; font-size: .9rem; }
 
-.sp-print-note, .sp-print-url, .sp-print-title, .sp-print-code { display: none; }
+.sp-print-note, .sp-print-url, .sp-print-title, .sp-print-code, .sp-got-who { display: none; }   /* whose words they are stands in the head of the page on the screen */
 
 @media (max-width: 480px) {
   .sp-add-level, .sp-level { padding: 12px; }
@@ -94,7 +95,7 @@
 @media print {
   header, footer, .skip-link, .page-hero, .sp-intro, .sp-storage, .sp-conflict, .sp-add-level, .sp-status-row,
   .sp-empty, .sp-tools, .sp-rename, .sp-add-form, .sp-buttons, .sp-forms-empty, .sp-error, .sp-nojs,
-  .sp-got-how, .sp-got-actions, .sp-keep-confirm, .sp-got-text, .sp-got-close { display: none !important; }
+  .sp-screen-title, .sp-got-how, .sp-got-actions, .sp-keep-confirm, .sp-got-text, .sp-got-close { display: none !important; }
   body { background: #fff; color: #000; }
   .sp-main { padding: 0; max-width: none; }
   .sp-list h2 { margin-top: 0; }
@@ -104,10 +105,10 @@
   .sp-form-name a { color: #000; text-decoration: none; }
   .sp-print-url { display: inline; font-size: .8rem; }
   .sp-print-note { display: block; margin-top: 16px; font-size: .8rem; }
+  .sp-got-who { display: block; border: 1px solid #999; padding: 8px 12px; }
   .sp-print-code:not(:empty) { display: block; margin-top: 16px; break-inside: avoid; font-size: .85rem; }
   .sp-print-code svg { width: 60mm; min-width: 0; max-width: none; }
-  .sp-got .notice { border: 1px solid #999; padding: 8px 12px; }
-  .sp-got .notice, .sp-print-code p, .sp-got-levels h3, .sp-got-levels h3::before, .sp-got-forms a, .sp-got-name { color: #000; text-decoration: none; }
+  .sp-got-who, .sp-print-code p, .sp-got-levels h3, .sp-got-levels h3::before, .sp-got-forms a, .sp-got-name { color: #000; text-decoration: none; }
   .sp-got-levels summary::before { display: none; }
   .sp-got-levels details, .sp-got-forms > li { break-inside: avoid; }
   .sp-got-forms > li { min-height: 0; }

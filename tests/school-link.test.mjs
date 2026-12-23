@@ -109,8 +109,10 @@ async function page({hash='',stored=null,refused=false,share,clipboard={writeTex
 test('page: a link shows the list to read, says whose words they are, and leaves the visitor’s own list alone',async()=>{
  const own=saved(['Mine','koryo']),p=await page({hash:listHash(SCHOOL),stored:own});
  try{
-  assert.equal(p.view(),'sp-got');assert.equal(p.text('sp-head'),'A list sent to you');assert.match(p.text('sp-head-text'),/TKDflow did not write it and has not checked it/);
-  assert.match(p.text('sp-got'),/The names in this list are the sender’s own words\. TKDflow did not write them and has not checked them/);
+  assert.equal(p.view(),'sp-got');assert.equal(p.text('sp-head'),'A list of forms for you');assert.match(p.text('sp-head-text'),/^Someone sent you this list as a link\. The names in it are the sender’s own words: TKDflow did not write or check them\./);
+  const said=p.text('sp-got'),at=words=>said.indexOf(words);
+  assert.ok(at('If you don’t know who sent you this link, close the page.')>at('White belt')&&at('White belt')>0,'the list comes first: a parent took the warning above it for the page itself');
+  assert.match(said,/The names in this list are the sender’s own words: TKDflow did not write or check them\./,'on paper, where the head of the page is missing');
   assert.equal(p.doc.title,'A list of forms sent to you — TKDflow','no title made from the list');
   const levels=p.$('sp-got-levels').children;
   assert.deepEqual(levels.map(l=>l.querySelector('h3').textContent),SCHOOL.levels.map(l=>l.label));

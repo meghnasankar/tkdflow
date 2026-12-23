@@ -162,7 +162,7 @@ function eventItem(ev, over) {
 <div><${tag}>${page ? outside(page, name, goes ? ' data-goes' : '') : name}</${tag}>${status ? ` <p><span class="badge badge-red">${status}</span></p>` : ''}
 <p>${esc(ev.location)}</p>
 <p>${esc([organizationName(ev.organization), level, learning ? ev.kind : ''].filter(Boolean).join(' · '))}</p>
-${about ? `<p>${esc(about)}</p>\n` : ''}${ev.registrationDeadline && !status ? `<p>Last day to register: ${dateWords(ev.registrationDeadline)}</p>\n` : ''}${entry ? `<p class="ep-entry">${esc(entry)}</p>\n` : ''}${goes ? `<p class="ep-source"${over ? '' : ' hidden'}>${outside(ev.source, 'Calendar source')}</p>\n` : ''}</div></li>`;
+${about ? `<p>${esc(about)}</p>\n` : ''}${ev.registrationDeadline && !status ? `<p${over ? '' : ` data-register-by="${ev.registrationDeadline}"`}>Last day to register: ${dateWords(ev.registrationDeadline)}</p>\n` : ''}${entry ? `<p class="ep-entry">${esc(entry)}</p>\n` : ''}${goes ? `<p class="ep-source"${over ? '' : ' hidden'}>${outside(ev.source, 'Calendar source')}</p>\n` : ''}</div></li>`;
 }
 const listOf = (events, over = false) => `<ul class="ep-events" role="list">\n${events.map((ev) => eventItem(ev, over)).join('\n')}\n</ul>`;
 

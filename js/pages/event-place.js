@@ -5,6 +5,9 @@ const $ = (id) => document.getElementById(id);
 const now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 const months = $('ep-months'), past = $('ep-past'), list = past.querySelector('.ep-events');
 
+// A last day to register that is behind us is told as such, also for an event that is still to come.
+for (const line of months.querySelectorAll('[data-register-by]')) if (line.dataset.registerBy < today) line.textContent = line.textContent.replace('Last day to register:', 'The last day to register was') + '.';
+
 const over = [...months.querySelectorAll('.ep-event')].filter((item) => item.dataset.lastDay && item.dataset.lastDay < today);   // a postponed one has no last day
 for (const item of over) {
   // The page of an ATA tournament is taken down soon after it, and who may enter matters only before.

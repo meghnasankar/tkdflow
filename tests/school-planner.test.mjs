@@ -243,7 +243,7 @@ test('page: keyboard adding keeps focus where you type; lessons link to the less
   const own=p.level(0).li.querySelectorAll('.sp-form')[1];
   assert.equal(own.querySelector('a'),null,'no link for your own entry');assert.equal(own.querySelector('img'),null,'no markup');
   assert.equal(own.querySelector('.sp-form-name').textContent,'<img src=x onerror=alert(1)> Kibon','shown as literal text');
-  assert.equal(own.querySelector('.sp-form-meta').textContent,'Your entry · no TKDflow lesson');
+  assert.equal(own.querySelector('.sp-form-meta').textContent,'School’s own form · no TKDflow lesson');
   assert.deepEqual(p.saved().levels[0].forms.map(f=>f.lesson||f.name),['koryo','<img src=x onerror=alert(1)> Kibon']);
   const remove=p.key(`fr:${p.saved().levels[0].forms[0].id}`);
   assert.equal(remove.getAttribute('aria-labelledby'),`${remove.id} sp-n-${p.saved().levels[0].forms[0].id}`,'named “Remove Koryo”');

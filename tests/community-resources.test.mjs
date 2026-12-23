@@ -39,6 +39,12 @@ async function page(search='?view=resources',{gate=null}={}){
  return {...env,$,calls,titles,button,type,done:()=>env.restore()};
 }
 
+test('the search page calls this list “all the guides and tools”: none is missing',()=>{
+ assert.match(read('search.html'),/All the guides and tools on TKDflow/);
+ const listed=new Set(posts.map(p=>p.url.split('?')[0]));
+ for(const page of ['start-here','forms','techniques','companions','compare','glossary','words','move-quiz','belt-test','school-forms','competitions','first-tournament','referee-guide','referee','scoreboard'])assert.ok(listed.has(`${page}.html`),page);
+});
+
 test('page: all resources by default, with category counts and no clear button',async()=>{
  const p=await page();
  try{
