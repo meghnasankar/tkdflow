@@ -12,7 +12,8 @@
      <!-- layout:footer -->…<!-- /layout:footer -->
    and declares its navigation key with <body data-page="…">.
    The 23 lesson pages also share the line with the typical belt, their player, the top of “All poses”, the help section and the links to the forms before and
-   after them (layout/lesson-*.html, in regions of the same names; the order is that of data/forms.json). */
+   after them (layout/lesson-*.html, in regions of the same names; the order is that of data/forms.json).
+   The forms library gets the plain list that is shown without JavaScript (“forms-plain”). */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -141,6 +142,21 @@ export function renderNameSources(form) {
   return `        <h3>Name, number and belt</h3>\n        <ul class="lesson-sources">\n${nameSources(form).map(link).join('\n')}\n        </ul>`;
 }
 
+/** The forms library without JavaScript: a plain list, inside <noscript>. It leads to the text versions, because a lesson needs scripts itself. */
+export function renderPlainForms() {
+  const groups = [['wt', 'WT / Kukkiwon poomsae'], ['itf', 'ITF patterns'], ['ata', 'ATA Songahm forms']].map(([style, title]) => {
+    const items = forms.filter((f) => f.category === style).map((f) => `              <li><a href="/companions/${f.id}.html">${esc(f.name)}</a> Typical belt: ${esc(typicalBelt(f))}</li>`);
+    return `            <h3>${title}</h3>\n            <ul>\n${items.join('\n')}\n            </ul>`;
+  });
+  return `        <noscript>
+          <link rel="stylesheet" href="/css/noscript.css">
+          <div class="plain-forms">
+            <p class="plain-note">Searching the library and the moving figures need JavaScript, which is off in this browser. These text versions work without it. They list every pose in order, with the words the voice says. Schools differ in which belt learns a form.</p>
+${groups.join('\n')}
+          </div>
+        </noscript>`;
+}
+
 /** For search engines: the typical belt too, where the whole is short enough to be shown. */
 export function lessonDescription(form, page) {
   const longer = `${page.description} Typical belt: ${typicalBelt(form)}.`;
@@ -166,6 +182,7 @@ export function renderPage(page, html) {
   out = replaceRegion(out, 'head', renderHead(form ? { ...page, description: lessonDescription(form, page) } : page, out), page.file);
   out = replaceRegion(out, 'header', renderHeader(page), page.file);
   out = replaceRegion(out, 'footer', renderFooter(), page.file);
+  if (page.file === 'forms.html') out = replaceRegion(out, 'forms-plain', renderPlainForms(), page.file);
   if (form) out = replaceRegion(out, 'lesson-belt', renderLessonBelt(form), page.file);
   if (form && aboutName(form)) {
     out = replaceRegion(out, 'lesson-name', renderLessonName(form), page.file);

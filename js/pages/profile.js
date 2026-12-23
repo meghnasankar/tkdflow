@@ -80,7 +80,7 @@ function renderProfile(p) {
         p.school_name ? h('span', { class: 'hero-badge' }, p.school_name) : null),
     ));
   $('s-joined').textContent = joinedAt
-    ? new Date(joinedAt).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : '—';
+    ? new Date(joinedAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '—';
   replaceChildren($('s-belt'), h('span', { class: 'belt-dot', style: { background: color }, 'aria-hidden': 'true' }), p.belt_level || '—');
   $('s-school').textContent = p.school_name || '—';
   $('s-age').textContent = p.age ? `${p.age} years` : '—';

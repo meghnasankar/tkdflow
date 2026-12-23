@@ -181,6 +181,9 @@ export function prefersReducedMotion() {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 }
 
+window.addEventListener('load', () => document.documentElement.classList.add('page-loaded'));   // see styles.css
+// Only a link to a heading needs this file (see there).
+if (window.location?.hash) import('./lib/linked-place.js').then((m) => m.holdLinkedPlace()).catch(() => {});
 initNav();
 renderAccountNav();
 watchAccountNav();

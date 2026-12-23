@@ -36,7 +36,7 @@ test('every place the index leads to exists, and is not hidden',()=>{
 });
 
 test('an answer opens at the heading it names: no two headings share an address',()=>{
- for(const page of index.pages.filter(p=>!['/community.html','/start-here.html','/founder.html'].includes(p.url))){   // there the heading is on the first screen; see the notes on “Community guidelines”
+ for(const page of index.pages){
   const at=page.parts.map(p=>p.at);assert.deepEqual(at.filter((a,i)=>at.indexOf(a)!==i),[],page.url);
  }
 });
@@ -190,6 +190,12 @@ test('events: only coming ones, by whole words, and “near me” is no place',(
  for(const ev of look('ATA').items)assert.ok(!ev.end||ev.end>='2026-12-24',ev.name);
  assert.equal(look('ring')?.total||0,0,'“ring” is not “sparring”');assert.equal(look('the'),null);
  const near=look('tournaments near me');assert.ok(near.nearby);
+});
+
+test('events by day: the same ones as on the events page, also those with the day’s number inside another one (“Open 2027” on February 27)',()=>{
+ const all=json('data/competitions.json').events,look=q=>searchEvents(events,all,find(q).asked,NOW),ids=list=>list.map(e=>e.id);
+ for(const q of ['February 27','Feb 27 - Mar 1','next week','Saturday, March 20']){const same=events.filterEvents(all,{q},NOW);assert.ok(same.length>1,q);assert.deepEqual(ids(look(q).items),ids(same),q);}
+ assert.ok(look('ATA February 27').items.every(e=>/ATA/.test(e.organization)));
 });
 
 test('a tab with a known under-13 result is not led to the pages for accounts',()=>{

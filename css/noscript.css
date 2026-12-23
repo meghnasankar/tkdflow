@@ -1,0 +1,10 @@
+/* Loaded from inside <noscript> only (forms library, home page, lesson answers): what only a script fills or answers steps aside, and the
+   plain text beside it says where to read. The lessons have their own (lesson-noscript.css). */
+.org-tabs, .forms-layout > :is(.toolbar, .filters-toggle, .filter-and-sort), #hero-stats, #featured-forms, #faq-status { display: none; }
+.forms-layout { display: block; }
+.plain-note { margin-bottom: 16px; color: var(--navy); }
+.plain-note a, .plain-forms a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.plain-forms h3 { margin: 28px 0 8px; }
+.plain-forms ul { padding: 0; list-style: none; }
+.plain-forms li { padding: 2px 0; border-bottom: 1px solid var(--gray-200); color: var(--gray-600); }
+.plain-forms li a { display: inline-block; padding: 9px 8px 9px 0; }

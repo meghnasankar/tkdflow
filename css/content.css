@@ -80,3 +80,10 @@
   .founder-facts { grid-template-columns: minmax(0, 1fr); }
   .founder-portrait { max-width: 280px; }
 }
+
+/* The frame of a table that is wider than a phone when the letters are very large. */
+.table-frame { overflow-x: auto; }
+@media (max-width: 480px) {
+  .content-section > .section-label { font-size: min(1.02rem, 8.4vw); }   /* "Organizations" stays in one piece with very large letters */
+  .table-frame caption { max-width: calc(100vw - 32px); }   /* the title is read without moving the table */
+}

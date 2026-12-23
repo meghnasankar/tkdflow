@@ -35,15 +35,15 @@ test('stored data that is not ours is left out piece by piece',()=>{
  for(const raw of ['[]','{','null','{"version":2,"events":[]}']){target.setItem(SAVED_KEY,raw);assert.equal(createSavedStore(()=>target).read().size,0,raw);}
 });
 test('a change of days or place is told, also from and to a date that is not announced; anything else is not',()=>{
- const record=savedRecord(ev),say=over=>changeSince(record,{...ev,...over},'en-US'),plain=text=>text?.replace(/\s/g,' ').replace(/ – /g,'–');
+ const record=savedRecord(ev),say=over=>changeSince(record,{...ev,...over}),plain=text=>text?.replace(/\s/g,' ').replace(/ – /g,'–');
  assert.equal(say({}),null);assert.equal(say({notes:'new',name:'Big Cup'}),null);
  assert.equal(plain(say({start:'2027-03-12',end:'2027-03-14'}).text),'The date changed since you saved it: March 12–14, 2027 instead of March 5–7, 2027.');
  assert.equal(plain(say({start:null,end:null,location:'Dallas'}).text),'The date changed since you saved it: 2027, dates to be announced instead of March 5–7, 2027. The place changed too: Dallas instead of Tulsa.');
- assert.ok(changeSince(savedRecord({...ev,start:null,end:null}),ev,'en-US').dates);
- assert.equal(datesInWords({start:'2027-03-05',end:'2027-03-05'},'en-US'),'March 5, 2027');
+ assert.ok(changeSince(savedRecord({...ev,start:null,end:null}),ev).dates);
+ assert.equal(datesInWords({start:'2027-03-05',end:'2027-03-05'}),'March 5, 2027');
 });
 test('canceled, postponed and planned again are changes; a word that is not one of them is not kept',()=>{
- const off={...ev,status:'cancelled'},late={...ev,status:'postponed'},say=(before,now)=>changeSince(savedRecord(before),now,'en-US')?.text;
+ const off={...ev,status:'cancelled'},late={...ev,status:'postponed'},say=(before,now)=>changeSince(savedRecord(before),now)?.text;
  assert.equal(say(ev,off),'This event was canceled.');assert.equal(say(ev,late),'This event was postponed.');assert.equal(say(late,off),'This event was canceled.');
  assert.equal(say(off,off),undefined,'saved when it was canceled already');assert.equal(say({...ev,status:'scheduled'},ev),undefined);
  assert.match(say(late,{...ev,status:'scheduled',start:'2027-06-05',end:'2027-06-05'}),/^This event is no longer postponed\. The date changed since you saved it: June 5, 2027 instead of March 5/);

@@ -358,9 +358,9 @@ export function singleWords(site, asked, options) {
 
 /** The calendar's own search also looks inside words, which is right there. Here “ring” would bring every event with sparring, and “old” every world
  *  championship. */
-function onlyInside(ev, asked) {
+function onlyInside(ev, words) {
   const said = wordsOf([ev.name, ev.location, ev.country, ev.organization, ev.organiserClass, ev.region, ev.kind, ...(ev.eventTypes || [])].join(' '));
-  return asked.words.some(({ word, one }) => said.some((w) => w.includes(one)) && !said.some((w) => w.startsWith(one) || word.startsWith(w)));
+  return words.some(({ word, one }) => said.some((w) => w.includes(one)) && !said.some((w) => w.startsWith(one) || word.startsWith(w)));
 }
 /** The coming events for a search, next one first. `lib` is events.js, which is loaded only when it is needed. */
 export function searchEvents(lib, events, asked, now = new Date()) {
@@ -368,7 +368,9 @@ export function searchEvents(lib, events, asked, now = new Date()) {
   const statuses = lib.eventStatuses(events, now), nearby = lib.asksNearby(asked.text);
   // A question (“when is the next tournament in Texas”) is asked again without its small words.
   for (const q of new Set([asked.text, asked.telling.join(' ')])) {
-    const found = lib.filterEvents(events, { q }, now, statuses).filter((ev) => !onlyInside(ev, asked));
+    const beside = lib.besideDays(q, now), others = beside === null ? null : wordsOf(beside);   // the 27 of "February 27" is no part of the name "Open 2027"
+    const words = others ? asked.words.filter(({ word }) => others.includes(word)) : asked.words;
+    const found = lib.filterEvents(events, { q }, now, statuses).filter((ev) => !onlyInside(ev, words));
     if (found.length || nearby) return { id: 'events', title: 'Coming events', total: found.length, nearby, items: found, all: { href: link('/competitions.html', q), text: 'in the events calendar' } };
   }
   return null;

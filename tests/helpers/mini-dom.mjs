@@ -36,6 +36,7 @@ class Target{
 export class MiniNode extends Target{
  constructor(){super();this.parentNode=null;this.childNodes=[];}
  get ownerDocument(){return documentRef;}
+ get nextElementSibling(){const all=this.parentNode?.children||[];return all[all.indexOf(this)+1]||null;}
  get isConnected(){let n=this;while(n.parentNode)n=n.parentNode;return n===documentRef;}
  get firstChild(){return this.childNodes[0]||null;}
  get lastChild(){return this.childNodes.at(-1)||null;}

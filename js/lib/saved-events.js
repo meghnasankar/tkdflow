@@ -45,20 +45,20 @@ export function createSavedStore(source=()=>globalThis.localStorage){
  };
 }
 
-/** "March 5 – 7, 2027" in the visitor's language. */
-export function datesInWords({start,end,year},locale){
+/** "March 5 – 7, 2027" as everywhere on the site. */
+export function datesInWords({start,end,year}){
  if(!start)return `${year?`${year}, `:''}dates to be announced`;
  const day=iso=>new Date(`${iso}T00:00:00Z`);
- return new Intl.DateTimeFormat(locale,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).formatRange(day(start),day(end));
+ return new Intl.DateTimeFormat('en-US',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).formatRange(day(start),day(end));
 }
 
 /** What is different now: {status, dates, place, text}, or null. An event without dates has only its year to compare. */
-export function changeSince(record,ev,locale){
+export function changeSince(record,ev){
  const now=savedRecord(ev);if(!record||!now)return null;
  const dates=record.start!==now.start||record.end!==now.end||(!now.start&&record.year!==now.year),place=record.location!==now.location,status=record.status!==now.status;
  if(!dates&&!place&&!status)return null;
  const words=[status?now.status?`This event was ${OFF[now.status]}.`:`This event is no longer ${OFF[record.status]}.`:'',
-  dates?`The date changed since you saved it: ${datesInWords(now,locale)} instead of ${datesInWords(record,locale)}.`:'',
+  dates?`The date changed since you saved it: ${datesInWords(now)} instead of ${datesInWords(record)}.`:'',
   place?`The place changed${dates?' too':' since you saved it'}: ${now.location} instead of ${record.location||'no place'}.`:''];
  return {status,dates,place,text:words.filter(Boolean).join(' ')};
 }

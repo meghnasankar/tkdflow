@@ -400,7 +400,7 @@ test('choice lists: an arrow of our own, because Safari’s own list ignores hei
   assert.match(rule, /-webkit-appearance: none;/);
   assert.match(rule, /background-image: url\("data:image\/svg\+xml,/);
   assert.match(rule, /text-overflow: ellipsis;/, 'a long choice ends in … instead of half a letter');
-  assert.match(styles, /@media \(forced-colors: active\) \{ select:not\(\[multiple\]\):not\(\[size\]\) \{ -webkit-appearance: auto; appearance: auto;/, 'in high contrast the browser draws the list');
+  assert.match(/@media \(forced-colors: active\) \{\n([^]*?)\n\}/.exec(styles)[1], /select:not\(\[multiple\]\):not\(\[size\]\) \{ -webkit-appearance: auto; appearance: auto; background-image: none; \}/, 'in high contrast the browser draws the list');
   // The rules of the pages must leave room for the arrow and must not take it away again.
   for (const file of readdirSync(join(ROOT, 'css')).filter(f => f.endsWith('.css'))) {
     for (const [, selector, body] of read(`css/${file}`).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {

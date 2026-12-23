@@ -293,8 +293,8 @@ test('every way a connection ends clears loading; a restore from the back/forwar
  assert.equal(h.last().loading,true,'restoring sets loading before the public read');
  h.gates.publicTopics.resolve();await restored;
  assert.equal(h.last().loading,false);
- assert.match(read('js/pages/forum.js'),/\$\('refresh-discussions'\)\.disabled=next\.loading;/,'the page button mirrors the connection');
- assert.equal((read('js/pages/forum.js').match(/refresh-discussions'\)\.disabled/g)||[]).length,1,'and nothing else toggles it');
+ assert.match(read('js/pages/forum.js'),/setBusy\(\$\('refresh-discussions'\),Boolean\(next\.loading\)\);/,'the page button mirrors the connection');
+ assert.equal((read('js/pages/forum.js').match(/refresh-discussions'\)(?:\.disabled|,)/g)||[]).filter(m=>m!=="refresh-discussions').addEventListener").length,1,'and nothing else toggles it');
 });
 
 /* ── UUID case and eligibility changes during account waits ── */

@@ -44,7 +44,9 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 /* 100% is 16px, or the letter size a visitor has chosen in the browser. An iPhone held sideways would enlarge single
    paragraphs by itself; text-size-adjust stops only that, not the visitor's own setting. */
-html { scroll-behavior: smooth; font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Only once the page has loaded (js/site.js): a link from another page would glide past everything, and stop in the wrong place when the letters arrive on the way. */
+:where(html.page-loaded) { scroll-behavior: smooth; }
 body {
   font-family: var(--font);
   color: var(--gray-800);
@@ -65,7 +67,6 @@ select:not([multiple]):not([size]) {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231A2B45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.75 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right clamp(8px, .75em, 13px) center; background-size: clamp(10px, .75em, 13px) auto;
 }
-@media (forced-colors: active) { select:not([multiple]):not([size]) { -webkit-appearance: auto; appearance: auto; background-image: none; } }
 [hidden] { display: none !important; }
 
 /* --- Accessibility helpers --- */
@@ -530,7 +531,9 @@ p  { color: var(--gray-600); }
 @media (max-width: 480px) {
   .container { padding: 0 16px; }
   .grid-4 { grid-template-columns: minmax(0, 1fr); }
-  h1 { font-size: 1.9rem; }
+  /* With very large letters, the longest words ("tournament", "Organizations") still fit on a line. */
+  h1 { font-size: min(1.9rem, 13vw); }
+  .page-hero .section-label { font-size: min(1.05rem, 8.5vw); }
   .navbar-logo { font-size: 1.2rem; }
   .navbar-logo .kr { display: none; }
 }
@@ -637,6 +640,7 @@ p  { color: var(--gray-600); }
 /* High-contrast colors (Windows contrast themes): the visitor's own colors replace ours, and backgrounds and shadows go. What was
    said only by them gets another sign here: what is chosen, the bars of the menu button, the focus of a search box. */
 @media (forced-colors: active) {
+  select:not([multiple]):not([size]) { -webkit-appearance: auto; appearance: auto; background-image: none; }   /* the browser draws the list */
   button[aria-pressed="true"], button[aria-current="step"], button[aria-current="true"], nav a[aria-current="page"], .nav-links a[aria-current="page"] {
     forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; border-color: Highlight !important;
   }

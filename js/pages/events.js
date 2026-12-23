@@ -3,7 +3,7 @@
    Back/Forward) reuse unchanged cards and option nodes, so keyboard focus and
    an open select survive. Focus moves only after an explicit Show more or
    Search, or when what had it is gone. */
-import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,isOver,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes,eventPage,regionName,STATE_WORDS,asksNearby,LABELS,disciplineName} from '../lib/events.js';
+import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,isOver,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes,eventPage,regionName,STATE_WORDS,asksNearby,daysInWords,LABELS,disciplineName} from '../lib/events.js';
 import {validateEvents} from '../lib/validators.js';
 import {loadInto,showEmpty} from '../lib/data.js';
 import {h,replaceChildren,safeHref} from '../lib/dom.js';
@@ -26,7 +26,7 @@ const store=createSavedStore();
  *  press, and the list does not jump. */
 const letGo=new Set();
 const ticker=createTicker(()=>render(),{intervalMs:60000});
-const fmt=iso=>new Intl.DateTimeFormat(undefined,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(`${iso}T00:00:00Z`));
+const fmt=iso=>new Intl.DateTimeFormat('en-US',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(`${iso}T00:00:00Z`));
 function flag(code){return /^[A-Z]{2}$/.test(code||'')?[...code].map(c=>String.fromCodePoint(c.charCodeAt(0)+127397)).join(''):'';}
 /** Update a select in place: option nodes are only created when the set of
  *  values changes; otherwise only changed labels/disabled flags are written,
@@ -198,8 +198,9 @@ function render() {
  const advanced=['region','kind','style','level','type','month'].filter(key=>filters[key]!==DEFAULT_FILTERS[key]).length;
  $('event-filter-count').textContent=advanced?`(${advanced} active)`:'';
  // A discipline finds only the events whose official pages state it. Say how many others there are, and offer them.
- const open=unstatedCount(pool,filters,now,statuses),one=open===1,offer=$('ev-unstated'),nearby=asksNearby(filters.q);
+ const open=unstatedCount(pool,filters,now,statuses),one=open===1,offer=$('ev-unstated'),nearby=asksNearby(filters.q),when=daysInWords(filters.q,now,list.length>0);
  if(!inSaved)sayCount($('events-summary'),`Showing ${Math.min(limit,list.length)} of ${list.length} matching event${list.length===1?'':'s'} · ${doc.events.length} listed in total.`,
+  when?[' ',h('span',{class:'more-said'},when)]:null,
   open?[' ',h('span',{class:'more-said'},`${open} ${filters.unstated?'of these':`more event${one?'':'s'}`} ${one?'doesn’t say whether it has':'don’t say whether they have'} this discipline.`)]:null,
   nearby&&list.length?[' ',h('span',{class:'more-said'},'They are not sorted by distance: this page doesn’t know where you are.')]:null);
  offer.textContent=filters.unstated?`Leave ${one?'it':'them'} out`:`Include ${one?'it':'them'}`;

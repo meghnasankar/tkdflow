@@ -399,9 +399,13 @@ test('stylesheet: one shared two-tier bar; the rows fit a 320 px phone with 44 p
  assert.deepEqual(phone.map(r=>r.selector),['.lesson-study .lesson-play'],'phone Study only makes Play a little shorter');
  assert.equal(prop(phone[0],'height'),'48px');
  // The name of the move stays on a small screen: in Study view the names of Speed and Practice take no line of their own (each box begins where its name does) …
- const inPhone=s=>RULES.find(r=>r.media===PHONE&&r.selector===s),name=inPhone('.lesson-study .speed-label'),box=inPhone('.lesson-study .speed-select');
+ const inPhone=s=>RULES.find(r=>r.media==='@media(max-width:480px)'&&r.selector===s),name=inPhone('.lesson-study .speed-label'),box=inPhone('.lesson-study .speed-select');   // (an iPhone 17 is 402 px wide)
  assert.equal(prop(name,'line-height'),'1');assert.ok(Math.abs(parseFloat(prop(name,'padding-top'))+parseFloat(prop(name,'font-size'))+parseFloat(prop(box,'margin-top')))<1e-9,'the box reaches up to the top of its name');
  assert.equal(prop(box,'background'),'none','and does not cover it');assert.ok(parseFloat(prop(box,'padding'))>=parseFloat(prop(name,'padding-top'))+parseFloat(prop(name,'font-size')),'the value stands below the name');
+ // A phone held sideways, with the bars of Safari around the page: the same names inside the boxes and lower rows, so that all controls fit in about 280 px.
+ const LOW='@media(orientation:landscape) and (min-width:560px) and (max-height:330px)',low=s=>RULES.find(r=>r.media===LOW&&r.selector===s).body;
+ assert.match(low('.lesson-study .speed-label'),/flex-direction: column;[^}]*line-height: 1;/);assert.match(low('.lesson-study .lesson-controls .speed-select'),/margin-top: -\.98rem;[^}]*background-color: transparent;/);
+ assert.match(low('.lesson-study #lesson-progress'),/min-height: 26px;/);assert.ok(RULES.findIndex(r=>r.media===LOW)>RULES.findLastIndex(r=>/max-width:799px/.test(r.media)),'after the rules for the narrower phones, which it changes');
  // … and at 320 px Replay move, on two lines and 70 px wide as drawn, stands beside the step buttons.
  assert.match(RULES.find(r=>r.media==='@media(max-width:359px)'&&r.selector==='.lesson-study .replay-label').body,/width: min-content;/);assert.ok(4*ctrl+4*near+70<=studyWidth);
 });

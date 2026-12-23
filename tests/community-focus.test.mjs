@@ -29,8 +29,8 @@ const reply=(id,topicId)=>({id,topic_id:topicId,body:'Synthetic reply body text.
 const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r;});return {promise,resolve};};
 let run=0;
 
-async function community({search='',mode='public',reducedMotion=false,serviceGate=null,firstService='ready',topics=[topic(T1,'First synthetic topic title'),topic(T2,'Second synthetic topic title')]}={}){
- const state={topics,replies:[reply(R1,T1)],replyGate:null,pageGate:null,pending:[],user:'adult-1',authListeners:[]};
+async function community({search='',mode='public',reducedMotion=false,serviceGate=null,firstService='ready',moderator=false,topics=[topic(T1,'First synthetic topic title'),topic(T2,'Second synthetic topic title')]}={}){
+ const state={topics,replies:[reply(R1,T1)],replyGate:null,pageGate:null,pending:[],user:'adult-1',authListeners:[],queue:{topics:[],replies:[],reports:[]}};
  // Answers the client's real query: equality filters, the keyset or=(…), order and limit.
  const cmp=(a,b)=>a<b?-1:a>b?1:0;
  const rest=async url=>{
@@ -56,12 +56,19 @@ async function community({search='',mode='public',reducedMotion=false,serviceGat
   const query=table=>{const filters=[];const run=async()=>{
    if(filters.some(f=>f[0]==='neq'))return {data:table==='discussion_replies'?state.pending:(state.pendingTopics||[]),error:null};
    if(table==='discussion_replies'&&state.replyGate)await state.replyGate.promise;
+   if(table==='discussion_topics'&&state.topicsGate)await state.topicsGate.promise;
    const list=table==='discussion_topics'?state.topics:state.replies;
    const rows=list.filter(r=>filters.every(([,k,v])=>String(r[k])===String(v)));
    return {data:rows,error:null};};
    const q={select:()=>q,order:()=>q,limit:()=>q,or:()=>q,eq:(k,v)=>{filters.push(['eq',k,v]);return q;},neq:(k,v)=>{filters.push(['neq',k,v]);return q;},maybeSingle:()=>run().then(r=>({data:r.data[0]||null,error:null})),then:(a,b)=>run().then(a,b)};return q;};
   const client={auth:{getSession:async()=>({data:{session:state.user?{user:{id:state.user}}:null},error:null}),onAuthStateChange:fn=>{state.authListeners.push(fn);return {data:{subscription:{unsubscribe(){}}}};},stopAutoRefresh:async()=>{}},
-   from:query,rpc:async name=>{if(name==='discussion_access')return {data:{adult:true,moderator:false},error:null};
+   from:query,rpc:async (name,args)=>{if(name==='discussion_access')return {data:{adult:true,moderator},error:null};
+    // Reports and the moderation queue: state.fail makes the next answers fail; state.actGate holds one until the test lets it go.
+    if(['report_discussion','moderate_discussion','resolve_discussion_report'].includes(name)){if(state.actGate)await state.actGate.promise;if(state.fail)return {data:null,error:{message:'test'}};
+     if(name==='report_discussion')return {data:'report-id',error:null};
+     const list=name==='moderate_discussion'?state.queue[args.content_kind==='topic'?'topics':'replies']:state.queue.reports,id=args.target_id||args.report_id;list.splice(list.findIndex(x=>x.id===id),1);
+     return {data:{resolution:args.report_decision==='hide'?'hidden':'dismissed'},error:null};}
+    if(name==='discussion_queue')return {data:{...structuredClone(state.queue),report_review_version:1},error:null};
     // state.submitGate holds a reply or topic submission in flight until the test resolves it.
     if(name==='reply_discussion'||name==='submit_discussion')state.submits=(state.submits||0)+1;
     // state.submitGates (one per call, in order) or state.submitGate (shared) hold submissions in flight.
@@ -470,6 +477,8 @@ test('signing out and back in as the same account also clears drafts',async()=>{
 });
 
 /* ── typing while a submission is sending ───────────────────────── */
+/* The answer to a submission stands in the form it came from, beside the button. */
+const answerIn=form=>form.querySelector('.form-status').textContent;
 const typeInto=(env,field,text)=>{field.value=text;field.dispatchEvent(env.event('input',{bubbles:true}));};
 test('text typed while a reply is sending survives its success, keeps caret and focus, and is restored after switching topics',async()=>{
  const env=await community({mode:'account'});
@@ -487,7 +496,7 @@ test('text typed while a reply is sending survives its success, keeps caret and 
   is(env.doc.activeElement,area(),'focus stays in the reply');
   assert.equal(area().selectionStart,4,'the caret is not moved');
   assert.equal(consent().checked,false,'consent is asked again');
-  assert.match(env.$('discussion-message').textContent,/earlier version was submitted for moderation\. What you typed while it was sending is still here and has not been sent/);
+  assert.match(answerIn(area().closest('form')),/earlier version was submitted for moderation\. What you typed while it was sending is still here and has not been sent/);
   open(T2);await settle(10);open(T1);await settle(10);
   assert.equal(area().value,'The synthetic reply that is being sent, plus newer words','the unsent newer text is still a draft');
   assert.match(env.$('topic-detail').textContent,/Your unsent reply is kept while this page stays open/);
@@ -496,7 +505,7 @@ test('text typed while a reply is sending survives its success, keeps caret and 
   env.state.submitGate.resolve();await settle(20);
   assert.equal(area().value,'');assert.equal(consent().checked,false);
   assert.equal(env.$('topic-detail').querySelector('.draft-note'),null);
-  assert.match(env.$('discussion-message').textContent,/^Submitted for moderation\./);
+  assert.match(answerIn(area().closest('form')),/^Submitted for moderation\./);
   open(T2);await settle(10);open(T1);await settle(10);
   assert.equal(area().value,'','nothing sent comes back as a draft');
  }finally{await done(env);}
@@ -536,12 +545,12 @@ test('a new topic: only the fields still as sent are cleared; newer text and its
   assert.equal(body().value,'A synthetic question body that is long enough, now edited','the newer body stays');
   assert.equal(select().value,other,'the category stays with the unsent text');
   assert.equal(consent().checked,false);is(env.doc.activeElement,body());
-  assert.match(env.$('discussion-message').textContent,/earlier version was submitted/);
+  assert.match(answerIn(env.$('topic-composer')),/earlier version was submitted/);
   // Unchanged while sending: everything returns to its default.
   env.state.submitGate=deferred();typeInto(env,title(),'A second synthetic topic title');consent().checked=true;send();await settle(10);
   env.state.submitGate.resolve();await settle(20);
   assert.deepEqual([title().value,body().value,select().value,consent().checked],['','',forumData.categories[0].id,false]);
-  assert.match(env.$('discussion-message').textContent,/^Submitted for moderation\./);
+  assert.match(answerIn(env.$('topic-composer')),/^Submitted for moderation\./);
  }finally{await done(env);}
 });
 
@@ -555,7 +564,7 @@ test('a submission that finishes after an account change touches nothing',async(
   env.$('reply-body').closest('form').dispatchEvent(env.event('submit',{bubbles:true,cancelable:true}));await settle(10);
   for(const fn of env.state.authListeners)fn('SIGNED_IN',{user:{id:'adult-2'}});env.state.user='adult-2';await settle(40);
   env.state.submitGate.resolve();await settle(20);
-  assert.doesNotMatch(env.$('discussion-message').textContent,/Submitted|earlier version/,'no success message for the earlier account');
+  assert.doesNotMatch(env.doc.body.textContent,/Submitted for moderation|earlier version/,'no success message for the earlier account');
   open(T1);await settle(10);
   assert.equal(env.$('reply-body')?.value??'','','the new account sees no draft');
  }finally{await done(env);}
@@ -631,11 +640,11 @@ test('a late answer for one account never unlocks another account’s pending re
   a.resolve();await settle(20);
   assert.equal(button().disabled,true,'account one’s late answer leaves account two’s send busy');
   assert.match(form().textContent,/still sending/,'the form says a submission is in flight');
-  assert.doesNotMatch(env.$('discussion-message').textContent,/Submitted|earlier version/,'no message from account one');
+  assert.doesNotMatch(env.doc.body.textContent,/Submitted for moderation|earlier version/,'no message from account one');
   assert.equal(area().value,'Synthetic reply from account two','account two’s text is untouched');
   b.resolve();await settle(20);
   assert.equal(button().disabled,false,'released when account two’s own reply settles');
-  assert.match(env.$('discussion-message').textContent,/^Submitted for moderation\./);
+  assert.match(answerIn(form()),/^Submitted for moderation\./);
   assert.equal(env.state.submits,2,'no duplicate request');
  }finally{await done(env);}
 });
@@ -657,7 +666,7 @@ test('signed out and back in as the same account while a reply is sending: the f
   gate.resolve();await settle(20);
   assert.equal(button().disabled,false,'released when it settles');
   assert.equal(area().value,'','the old text never comes back');
-  assert.doesNotMatch(env.$('discussion-message').textContent,/Submitted|earlier version/,'no message for the earlier session');
+  assert.doesNotMatch(env.doc.body.textContent,/Submitted for moderation|earlier version/,'no message for the earlier session');
   assert.equal(env.state.submits,1);
  }finally{await done(env);}
 });
@@ -684,4 +693,103 @@ test('a restore by the same account keeps the reply draft; after a sign-out made
   open(T2);await settle(10);open(T1);await settle(10);
   assert.equal(env.$('reply-body').value,'','the draft did not survive the sign-out');
  }finally{await done(env);}
+});
+
+/* ── answers stand where the visitor is looking ─────────────────── */
+const box=env=>env.$('topic-detail').querySelector('.report-box');
+const sendReport=(env,id,reason)=>{const area=env.$(`report-${id}`);typeInto(env,area,reason);const button=area.closest('form').querySelector('button');button.focus();button.click();};
+test('a report opens under its own button, and the answer takes the form’s place, has the focus and is no second announcement',async()=>{
+ for(const [key,id] of [['detail:report',T1],[`reply:${R1}:report`,R1]]){
+  const env=await community({mode:'account'});
+  try{
+   env.key(env.$('forum-content'),`topic:${T1}:link`).click();await settle(20);
+   const opener=env.key(env.$('topic-detail'),key);opener.click();
+   is(opener.nextElementSibling,box(env),'the form is right under the button');is(env.doc.activeElement,env.$(`report-${id}`));
+   assert.equal(box(env).getAttribute('aria-live'),'off','the live region around the replies does not read the form out');
+   env.state.fail=true;sendReport(env,id,'Synthetic reason');await settle(10);
+   const status=box(env).querySelector('.form-status');
+   assert.equal(status.textContent,'The report could not be sent. Try again.');assert.equal(status.getAttribute('role'),'status');
+   assert.equal(env.$(`report-${id}`).value,'Synthetic reason','the text is kept');is(env.doc.activeElement,box(env).querySelector('button'),'the button is ready for another try');
+   env.state.fail=false;env.doc.activeElement.click();await settle(10);
+   const answer=env.doc.activeElement;assert.equal(answer.textContent,'Report received for moderator review.');is(answer.parentNode,box(env));
+   assert.equal(answer.getAttribute('role'),null,'focus reads it; a live region would read it again');
+   is(env.doc.scrolls.at(-1).element,answer,'it is brought into view: the form began above the button, perhaps above the screen');assert.equal(env.doc.scrolls.at(-1).options.block,'nearest');
+   assert.equal(env.$('discussion-message').textContent,'','nothing is said far away');
+   opener.click();is(env.doc.activeElement,env.$(`report-${id}`),'another report can be written');assert.equal(opener.nextElementSibling.textContent.includes('received'),false);
+  }finally{await done(env);}
+ }
+});
+test('a report answered after the visitor has gone on is announced in place and leaves the focus alone; one with too little text says so',async()=>{
+ const env=await community({mode:'account'});
+ try{
+  env.key(env.$('forum-content'),`topic:${T1}:link`).click();await settle(20);
+  env.key(env.$('topic-detail'),'detail:report').click();sendReport(env,T1,'    x ');await settle(10);
+  assert.equal(box(env).querySelector('.form-status').textContent,'Write 5 to 500 characters.');
+  env.state.actGate=deferred();sendReport(env,T1,'Synthetic reason');await settle(5);
+  const live=box(env).querySelector('.form-status');env.$('forum-q').focus();env.state.actGate.resolve();await settle(10);
+  is(env.doc.activeElement,env.$('forum-q'));is(box(env).querySelector('.form-status'),live,'the same live region');assert.equal(box(env).textContent,'Report received for moderator review.');
+ }finally{await done(env);}
+});
+test('a report being written under a reply stays when more replies are loaded',async()=>{
+ const env=await community({mode:'account'});
+ try{
+  // The stand-in returns every reply; 51 rows mean that there is a next page.
+  env.state.replies=Array.from({length:51},(_,i)=>reply(`aaaaaaaa-1111-4111-8111-${String(i).padStart(12,'0')}`,T1));
+  env.key(env.$('forum-content'),`topic:${T1}:link`).click();await settle(20);
+  const id=env.state.replies[2].id;env.key(env.$('topic-detail'),`reply:${id}:report`).click();typeInto(env,env.$(`report-${id}`),'Half a reason');
+  const more=env.key(env.$('topic-detail'),'more:replies');assert.ok(more);more.click();await settle(20);
+  assert.equal(env.$('topic-detail').querySelectorAll('.discussion-reply').length,50);assert.equal(env.$(`report-${id}`)?.value,'Half a reason');
+ }finally{await done(env);}
+});
+test('the answer to a submitted reply or topic stands in its form, and the button has the focus again',async()=>{
+ const env=await community({mode:'account'});
+ try{
+  env.state.replyOk=true;env.key(env.$('forum-content'),`topic:${T1}:link`).click();await settle(20);
+  const form=env.$('reply-body').closest('form'),button=form.querySelector('button[type="submit"]');
+  typeInto(env,env.$('reply-body'),'A synthetic reply for the answer');button.focus();button.click();await settle(20);
+  assert.match(answerIn(form),/^Submitted for moderation\./);is(env.doc.activeElement,button);assert.equal(env.$('discussion-message').textContent,'');
+  const composer=env.$('topic-composer');composer.querySelector('button').click();await settle(10);
+  assert.match(answerIn(composer),/8–160 characters/,'what is missing is said beside the button');
+ }finally{await done(env);}
+});
+test('a decision in the moderation queue is answered where the item stood, and the keyboard goes on from there',async()=>{
+ const env=await community({mode:'account',moderator:true}),mod=()=>env.$('moderation-queue'),cards=()=>mod().querySelectorAll('.discussion-card'),press=(card,label)=>{const b=card.querySelectorAll('button').find(x=>x.textContent===label);b.focus();b.click();return b;};
+ try{
+  const item=n=>({...topic(`eeeeeeee-0000-4000-8000-00000000000${n}`,`Synthetic pending topic ${n}`),status:'pending'}),flag=n=>({id:`report-${n}`,kind:'topic',reason:`Synthetic reason ${n}`,content:{available:true,status:'published',parent_status:'published',author_handle:'tester',title:`Reported ${n}`,body:'Synthetic body.',topic_id:T1}});
+  env.state.queue={topics:[item(1),item(2),item(3)],replies:[],reports:[flag(1),flag(2)]};
+  env.$('load-moderation').focus();env.$('load-moderation').click();await settle(20);
+  is(env.doc.activeElement,env.$('load-moderation'),'the button that loaded the queue keeps the focus');assert.equal(cards().length,5);
+  env.state.fail=true;const tried=press(cards()[1],'Publish');await settle(20);
+  assert.equal(cards()[1].querySelector('.form-status').textContent,'Moderation change failed. Try again.');is(env.doc.activeElement,tried);
+  env.state.fail=false;tried.click();await settle(40);
+  const between=env.doc.activeElement;assert.equal(between.textContent,'Submission published.');assert.equal(between.nextElementSibling.querySelector('h3').textContent,'Synthetic pending topic 3');
+  is(env.doc.scrolls.at(-1).element,between,'the answer is brought into view: a card is taller than a phone held sideways');
+  press(cards()[3],'Hide content');await settle(40);
+  assert.equal(env.doc.activeElement.textContent,'Content hidden and its open reports closed.');assert.ok(mod().contains(env.doc.activeElement));assert.equal(cards().length,3);
+  assert.equal(env.$('discussion-message').textContent,'');
+ }finally{await done(env);}
+});
+test('the discussions above change after a decision: the answer is brought into view again, except for someone who has scrolled on',async()=>{
+ for(const scrolled of [false,true]){
+  const env=await community({mode:'account',moderator:true});
+  try{
+   env.state.queue={topics:[{...topic('eeeeeeee-0000-4000-8000-000000000001','Synthetic pending topic'),status:'pending'}],replies:[],reports:[]};
+   env.$('load-moderation').click();await settle(20);window.scrollY=500;
+   env.state.topicsGate=deferred();env.$('moderation-queue').querySelectorAll('button').find(b=>b.textContent==='Publish').click();await settle(20);
+   const answer=env.doc.activeElement,shown=()=>env.doc.scrolls.filter(x=>x.element===answer).length;assert.equal(answer.textContent,'Submission published.');assert.equal(shown(),1);
+   if(scrolled)window.scrollY=900;env.state.topicsGate.resolve();await settle(40);
+   assert.equal(shown(),scrolled?1:2);
+  }finally{await done(env);}
+ }
+});
+test('Refresh discussions keeps the keyboard’s place while it loads',async()=>{
+ const env=await community({mode:'account'});
+ try{const button=env.$('refresh-discussions');button.focus();button.click();assert.equal(button.disabled,true);await settle(40);is(env.doc.activeElement,button);}finally{await done(env);}
+});
+
+test('“Report” is as tall as a finger needs',()=>{
+ assert.match(readFileSync(new URL('../css/preview.css',import.meta.url),'utf8'),/\.report-button\s*\{[^}]*min-height:\s*44px/);
+});
+test('the answer to a report leaves room below it for its focus frame, which else lies on the next heading',()=>{
+ assert.match(readFileSync(new URL('../css/preview.css',import.meta.url),'utf8'),/\.report-box\s*\{[^}]*margin-bottom:\s*1[0-9]px/);
 });

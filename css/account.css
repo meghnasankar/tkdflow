@@ -68,10 +68,10 @@ body { background: var(--off-white); }
 .new-school { margin-top: 10px; }
 
 .input-wrap { position: relative; }
-.input-wrap input { padding-right: 72px; }
+.input-wrap input { padding-right: calc(24px + 3rem); }   /* the button and a little more, also with large letters */
 .toggle-pw {
-  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
-  min-height: 34px; padding: 4px 10px; border-radius: 6px;
+  position: absolute; right: 3px; top: 50%; transform: translateY(-50%);
+  min-height: 44px; min-width: 44px; padding: 4px 12px; border-radius: 6px;
   color: var(--gray-600); font-size: 0.8rem; font-weight: 700;
 }
 .toggle-pw:hover { background: var(--gray-100); }

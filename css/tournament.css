@@ -76,6 +76,8 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 @media (max-width: 480px) {
   .ft-table th, .ft-table td { padding: 10px 8px; }
   .ft-traditional { table-layout: fixed; }
+  .ft-traditional { min-width: 17em; }   /* with very large letters the two are wider than the page and move sideways in their frame */
+  .ft-ages { min-width: 10.5em; }
   .ft-traditional thead th:first-child { width: 26%; }
   .ft-traditional th, .ft-traditional td { overflow-wrap: anywhere; }
   .ft-ages td { overflow-wrap: anywhere; }   /* long form names with letters at 200% */

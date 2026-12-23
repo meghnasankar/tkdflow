@@ -282,7 +282,7 @@ test('moderator page: a pending review write locks that card across re-renders',
 });
 
 test('moderator tools are reachable from Community moderation and the profile',()=>{
- assert.match(read('community.html'),/<section id="moderation" hidden><h2>Moderation<\/h2><p><a class="text-link" href="\/lesson-help\.html#review-panel">/);
+ assert.match(read('community.html'),/<section id="moderation" aria-labelledby="moderation-title" hidden><h2 id="moderation-title">Moderation<\/h2><p><a class="text-link" href="\/lesson-help\.html#review-panel">/);
  assert.match(read('profile.html'),/href="\/lesson-help\.html">Open lesson questions/);
  assert.match(read('learning.html'),/href="\/lesson-help\.html">My lesson questions/);
 });

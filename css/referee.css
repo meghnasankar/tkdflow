@@ -25,6 +25,7 @@ ol.rg-list { list-style: decimal; }
 /* Three columns of text on a phone: set widths and smaller cells, so the last column is not cut off. */
 @media (max-width: 480px) {
   .rg-table { table-layout: fixed; font-size: .9rem; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 3; overflow-wrap: anywhere; }   /* no “cas-es” */
+  .rg-table { min-width: 19.5em; }   /* with very large letters it is wider than the page and moves sideways in its frame: no word is broken */
   .rg-table caption { font-size: 1rem; }
   .rg-table th, .rg-table td { padding: 8px 6px; }
   .rg-table thead th:first-child { width: 32%; }
@@ -72,9 +73,9 @@ ol.rg-list { list-style: decimal; }
 .rf-evidence { background: var(--gray-50, #f6f8fa); border: 1px solid var(--gray-200, #dde3ea); border-radius: var(--radius-sm); padding: 10px 12px; }
 .rf-evidence h3 { font-size: .95rem; margin: 0 0 6px; }
 .rf-evidence dl { display: grid; gap: 6px; margin: 0; }
-.rf-evidence dl > div { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 8px; }
-.rf-evidence dt { font-weight: 600; color: var(--navy); font-size: .86rem; }
-.rf-evidence dd { margin: 0; color: var(--gray-600); font-size: .9rem; line-height: 1.45; }
+.rf-evidence dl > div { display: flex; flex-wrap: wrap; gap: 0 8px; }   /* with large letters the answer goes below its name */
+.rf-evidence dt { flex: 0 0 7.2rem; font-weight: 600; color: var(--navy); font-size: .86rem; }
+.rf-evidence dd { flex: 1 1 7.5rem; min-width: 0; margin: 0; color: var(--gray-600); font-size: .9rem; line-height: 1.45; }
 .rf-question { border: 0; padding: 0; min-width: 0; }
 .rf-question legend { font-weight: 700; color: var(--navy); margin-bottom: 8px; font-size: 1.02rem; }
 .rf-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -140,7 +141,7 @@ ol.rg-list { list-style: decimal; }
   .rf-clock { font-size: .9rem; padding: 3px 8px; }
   .rf-panel { gap: 10px; }
   .rf-evidence { padding: 8px 10px; }
-  .rf-evidence dl > div { grid-template-columns: 6.4em minmax(0, 1fr); }
+  .rf-evidence dt { flex-basis: 6.4rem; }
 }
 
 /* Focus mode: only the practice area, filling the window (Escape or the toggle returns). The arena keeps 16:9
@@ -157,18 +158,18 @@ ol.rg-list { list-style: decimal; }
   .rf-focus .rf-practice { padding: 8px 12px; }
   .rf-focus .rf-play { grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr); align-items: start; gap: 12px; }
   .rf-focus .rf-viewer { max-width: calc((100vh - 136px) * 16 / 9); max-width: calc((100dvh - 136px) * 16 / 9); }
-  .rf-focus .rf-head { min-width: 0; line-height: 1.25; }
+  .rf-focus .rf-head { flex: 1 1 10rem; line-height: 1.25; }
   .rf-focus .rf-head h2 { font-size: .95rem; }
-  .rf-focus .rf-profile { font-size: .75rem; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rf-focus .rf-profile { font-size: .75rem; margin: 0; }   /* the longest name takes two lines */
   .rf-focus .rf-bar-tools { flex-wrap: nowrap; flex-shrink: 0; }
   .rf-focus .rf-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .rf-focus .rf-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .rf-focus .rf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 6px; }   /* with large letters the buttons go below the names */
   /* The facts and all four answers fit beside the arena without scrolling. */
   .rf-focus .rf-panel { gap: 6px; }
   .rf-focus .rf-evidence { padding: 6px 8px; }
   .rf-focus .rf-evidence h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .rf-focus .rf-evidence dl { gap: 3px; }
-  .rf-focus .rf-evidence dl > div { grid-template-columns: 5.4em minmax(0, 1fr); }
+  .rf-focus .rf-evidence dt { flex-basis: 5.4rem; }
   .rf-focus .rf-evidence :is(dt, dd) { font-size: .76rem; line-height: 1.3; }
   .rf-focus .rf-question legend { font-size: .88rem; margin-bottom: 4px; }
 }
