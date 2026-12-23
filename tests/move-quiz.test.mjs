@@ -162,3 +162,10 @@ test('only the last few lessons stay in memory, and one that did not arrive is a
   await assert.rejects(lessonMotion('lost', from)); await new Promise((done) => setImmediate(done));
   assert.equal((await lessonMotion('lost', from)).id, 'lost');
 });
+
+test('on a projector or a TV the answers are written for the back of the room', () => {
+  const css = read('css/move-quiz.css'), big = css.match(/@media \(min-width: 1500px\) and \(min-height: 840px\) and \(orientation: landscape\) \{([^]*?)\n\}/)?.[1] || '';
+  const size = (rule) => Number(big.split(`${rule} {`)[1]?.split('}')[0].match(/font-size: ([\d.]+)rem/)?.[1]);
+  assert.ok(size('.mq-name') >= 1.9, 'the answers'); assert.ok(size('.mq-line > *') >= 2, 'the question');
+  assert.ok(css.indexOf(big) > css.indexOf('@media (min-width: 1000px)'), 'it comes after the rule for laptops, which would win otherwise');
+});
