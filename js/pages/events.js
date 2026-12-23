@@ -1,21 +1,26 @@
 /* Sourced worldwide events, with independent URL-backed filters.
    Re-renders (filters, the one-minute status ticker, returning to the tab,
    Back/Forward) reuse unchanged cards and option nodes, so keyboard focus and
-   an open select survive; focus moves only after an explicit Show more. */
-import {DEFAULT_FILTERS,filterEvents,eventStatus,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes} from '../lib/events.js';
+   an open select survive. Focus moves only after an explicit Show more or
+   Search, or when what had it is gone. */
+import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes} from '../lib/events.js';
 import {validateEvents} from '../lib/validators.js';
 import {loadInto,showEmpty} from '../lib/data.js';
 import {h,replaceChildren,safeHref} from '../lib/dom.js';
 import {icon} from '../lib/icons.js';
 import {renderFilterChips} from '../lib/filter-chips.js';
 import {canExportEvent,downloadEventCalendar} from '../lib/event-calendar.js';
-import {keepFocus,findKey,focusTarget} from '../lib/focus-keep.js';
+import {keepFocus,findKey,focusTarget,setHidden} from '../lib/focus-keep.js';
+import {fillBox,filtersButton,followTyping,sayCount,showCount} from '../lib/search-view.js';
 const $=id=>document.getElementById(id);
-const LABELS={style:{wt:'WT / Kukkiwon',itf:'ITF',ata:'ATA',open:'Open / all styles'},level:{local:'Local / regional',national:'National',international:'International',unspecified:'Level not specified'},type:{poomsae:'Poomsae',patterns:'Patterns / tul',sparring:'Sparring',para:'Para taekwondo',breaking:'Breaking','special-techniques':'Special techniques','power-test':'Power test'}};
+const LABELS={style:{wt:'WT / Kukkiwon',itf:'ITF',ata:'ATA',open:'Open / all styles'},level:{local:'Local / regional',national:'National',international:'International',unspecified:'Level not specified'},type:{poomsae:'Poomsae',patterns:'Patterns / traditional forms',sparring:'Sparring',para:'Para taekwondo',breaking:'Breaking','special-techniques':'Special techniques','power-test':'Power test'}};
+/** What each style calls the forms that are not Kukkiwon poomsae. */
+const PATTERNS={itf:'Patterns / tul',ata:'Songahm forms',wt:'Traditional forms'};
+const disciplineName=(ev,type)=>(type==='patterns'&&PATTERNS[ev.style])||LABELS.type[type]||type;
 const STATUS={past:'Past',ongoing:'Happening now',upcoming:'Upcoming',announced:'Dates to be announced',cancelled:'Canceled',postponed:'Postponed'};
 const SELECT_KEYS=['year','organization','country','region','kind','style','level','type'];
 const ALL_LABELS={year:'All years',organization:'All organizations',country:'All countries',region:'All regions',kind:'All event formats',style:'All styles',level:'All levels',type:'All disciplines'};
-const FIELD_LABELS={year:'Year',organization:'Organization',country:'Country',region:'Region',kind:'Format',style:'Style',level:'Level',type:'Discipline',month:'Month',q:'Search',status:'Dates',major:'Major championships only'};
+const FIELD_LABELS={year:'Year',organization:'Organization',country:'Country',region:'Region',kind:'Format',style:'Style',level:'Level',type:'Discipline',month:'Month',q:'Search',status:'Dates',major:'Major championships only',unstated:'Including disciplines not stated'};
 let filters={...DEFAULT_FILTERS},limit=24,doc=null,searchTimer;
 const ticker=createTicker(()=>render(),{intervalMs:60000});
 const fmt=iso=>new Intl.DateTimeFormat(undefined,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(`${iso}T00:00:00Z`));
@@ -49,7 +54,7 @@ function card(ev,now){
     h('span',{class:'badge badge-muted'},ev.organiserClass||LABELS.level[ev.level]||ev.level)),
    h('h3',{'data-fk':href?null:`event:${ev.id}:title`},href?h('a',{href,target:'_blank',rel:'noopener noreferrer','data-fk':`event:${ev.id}:title`},ev.name):ev.name),
    h('p',{class:'event-location'},h('span',{'aria-hidden':'true'},`${flag(ev.countryCode)} `),ev.location),
-   h('dl',{class:'event-meta'},h('div',{},h('dt',{},'Dates'),h('dd',{},dates)),h('div',{},h('dt',{},'Events'),h('dd',{},(ev.eventTypes||[]).map(x=>LABELS.type[x]||x).join(' · ')||'See organizer'))),
+   h('dl',{class:'event-meta'},h('div',{},h('dt',{},'Dates'),h('dd',{},dates)),h('div',{},h('dt',{},'Events'),h('dd',{},(ev.eventTypes||[]).map(x=>disciplineName(ev,x)).join(' · ')+(ev.eventTypesPartial?' · others not stated yet':'')||'See organizer'))),
    entry?h('p',{class:'event-notes event-entry'},entry):null,
    notes?h('p',{class:'event-notes'},notes):null,
    h('div',{class:'event-footer'},h('span',{},`Checked ${fmt(ev.lastChecked)}`),
@@ -88,7 +93,7 @@ function showMore(){
  if(first)focusTarget(titleOf(first));
 }
 function syncInputs() {
- $('ev-month').value=filters.month; $('ev-q').value=filters.q; $('ev-major').checked=filters.major;
+ $('ev-month').value=filters.month; fillBox($('ev-q'),filters.q); $('ev-major').checked=filters.major;
 }
 function render() {
  if(!doc)return;
@@ -101,13 +106,18 @@ function render() {
   const key=button.dataset.status,label={upcoming:'Upcoming',past:'Past events',announced:'Dates TBA',all:'All dates'}[key];
   button.textContent=`${label} (${statusCounts[key]||0})`;
  });
- const selections=Object.entries(filters).filter(([key,value])=>value!==DEFAULT_FILTERS[key]&&value!=='').map(([key,value])=>({
-  key,label:key==='major'?FIELD_LABELS[key]:`${FIELD_LABELS[key]}: ${key==='status'?{all:'All dates',past:'Past events',announced:'Dates TBA'}[value]:LABELS[key]?.[value]||value}`,
+ const selections=Object.entries(filters).filter(([key,value])=>value!==DEFAULT_FILTERS[key]&&String(value).trim()).map(([key,value])=>({
+  key,label:value===true?FIELD_LABELS[key]:`${FIELD_LABELS[key]}: ${key==='status'?{all:'All dates',past:'Past events',announced:'Dates TBA'}[value]:LABELS[key]?.[value]||value}`,
  }));
- renderFilterChips($('events-active-filters'),selections,key=>set({[key]:DEFAULT_FILTERS[key]}),()=>set({...DEFAULT_FILTERS}));
+ renderFilterChips($('events-active-filters'),selections,key=>set({[key]:DEFAULT_FILTERS[key]}),()=>set({...DEFAULT_FILTERS}),$('events-summary'));
  const advanced=['region','kind','style','level','type','month'].filter(key=>filters[key]!==DEFAULT_FILTERS[key]).length;
  $('event-filter-count').textContent=advanced?`(${advanced} active)`:'';
- $('events-summary').textContent=`Showing ${Math.min(limit,list.length)} of ${list.length} matching event${list.length===1?'':'s'} · ${doc.events.length} listed in total.`;
+ // A discipline finds only the events whose official pages state it. Say how many others there are, and offer them.
+ const open=unstatedCount(doc.events,filters,now,statuses),one=open===1,offer=$('ev-unstated');
+ sayCount($('events-summary'),`Showing ${Math.min(limit,list.length)} of ${list.length} matching event${list.length===1?'':'s'} · ${doc.events.length} listed in total.`,
+  open?[' ',h('span',{class:'more-said'},`${open} ${filters.unstated?'of these':`more event${one?'':'s'}`} ${one?'doesn’t say whether it has':'don’t say whether they have'} this discipline.`)]:null);
+ offer.textContent=filters.unstated?`Leave ${one?'it':'them'} out`:`Include ${one?'it':'them'}`;
+ setHidden(offer,!open,$('events-summary'));
  const container=$('events-list'),previous=[...container.children].filter(n=>n.dataset?.event);
  // Both branches run inside keepFocus: if the focused card leaves the list (a
  // status change under a filter, even down to no results), focus moves to the
@@ -128,18 +138,20 @@ function render() {
 }
 function set(patch,{replaceUrl=false}={}) {
  clearTimeout(searchTimer); limit=24; filters={...filters,q:$('ev-q').value,...patch};
- const params=eventFiltersToParams(filters),url=params.size?`?${params}`:location.pathname;
- if(location.search!==(params.size?`?${params}`:''))history[replaceUrl?'replaceState':'pushState'](null,'',url);
+ if(filters.type==='all')filters.unstated=false;
+ const params=String(eventFiltersToParams(filters)),url=params?`?${params}`:location.pathname;   // “size” is missing in Safari before 17
+ if(location.search!==(params?`?${params}`:''))history[replaceUrl?'replaceState':'pushState'](null,'',url);
  syncInputs();render();
 }
 function setup() {
  filters=eventFiltersFromParams(location.search,doc.events);
+ const early=filters.q?'':$('ev-q').value.slice(0,120);   // typed while the list was on its way
  for(const key of SELECT_KEYS)$(`ev-${key}`).addEventListener('change',e=>set({[key]:e.target.value}));
  $('ev-month').addEventListener('change',e=>set({month:e.target.value}));
  $('ev-major').addEventListener('change',e=>set({major:e.target.checked}));
- $('ev-q').addEventListener('input',e=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>set({q:e.target.value},{replaceUrl:true}),150);});
- $('ev-this-month').addEventListener('click',()=>set({month:currentMonth(),year:'all',status:'all'}));
- $('event-filters').addEventListener('submit',e=>{e.preventDefault();set({q:$('ev-q').value});});
+ $('ev-q').addEventListener('input',e=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{set({q:e.target.value},{replaceUrl:true});followTyping($('events-summary'),$('event-filters'));},150);});
+ $('ev-this-month').addEventListener('click',()=>set({month:currentMonth(),year:'all',status:'upcoming'}));
+ $('ev-unstated').addEventListener('click',()=>set({unstated:!filters.unstated}));
  $('event-filters').addEventListener('reset',e=>{e.preventDefault();set({...DEFAULT_FILTERS});});
  document.querySelectorAll('[data-status]').forEach(b=>b.addEventListener('click',()=>set({status:b.dataset.status})));
  window.addEventListener('popstate',()=>{clearTimeout(searchTimer);limit=24;filters=eventFiltersFromParams(location.search,doc.events);syncInputs();render();});
@@ -147,7 +159,11 @@ function setup() {
  $('events-coverage').textContent=doc.note;
  $('events-overview').textContent=`${doc.events.length} official-source listings · ${new Set(doc.events.filter(e=>e.countryCode).map(e=>e.countryCode)).size} countries · ${doc.years.join('–')}`;
  if(['region','kind','style','level','type','month'].some(k=>filters[k]!==DEFAULT_FILTERS[k]))document.querySelector('.event-advanced').open=true;
- syncInputs();render();
+ if(early.trim()){set({q:early},{replaceUrl:true});followTyping($('events-summary'),$('event-filters'));}   // also in the address, for a reload and for Back
+ else{syncInputs();render();}
 }
+filtersButton($('ev-filters-toggle'));
+// Also before the list has arrived: the words are kept, and used when it is here.
+$('event-filters').addEventListener('submit',e=>{e.preventDefault();if(doc)set({q:$('ev-q').value});showCount($('events-summary'),$('event-filters'));});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ticker.stop();else render();});
 loadInto($('events-list'),'/data/competitions.json',{title:'Event listings could not be loaded.',validate:validateEvents,onData:d=>{doc=d;setup();}});

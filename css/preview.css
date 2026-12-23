@@ -4,6 +4,9 @@
 .events-hero { background: linear-gradient(135deg, #3d1a00 0%, #1a0d00 40%, #1a1200 100%); }
 
 .preview-notice { margin-top: 24px; }
+.events-notice { flex-direction: column; gap: 8px; margin: 0 0 64px; }   /* side by side, its open details squeeze the other parts */
+.events-notice p a, .events-guide-link a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.events-guide-link a { color: white; }
 .text-link { color: inherit; font-weight: 700; text-decoration: underline; }
 
 .preview-layout {
@@ -42,6 +45,7 @@
 
 /* events */
 .event-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; align-items: end; }
+.event-fields { display: contents; }   /* the fields are cells of the same grid as the search box */
 .filter-field { min-width: 0; }
 .filter-field select, .filter-field input { width: 100%; min-height: 44px; }
 .event-card { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius); overflow: hidden; margin-bottom: 16px; }
@@ -61,8 +65,25 @@
   .category-btn { width: auto; }
   .event-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 860px) {
+  /* Phones: title, shortcuts, date tabs, search box and count, then the events. */
+  .events-hero .section-label, .events-lead { display: none; }
+  .events-hero h1 { font-size: clamp(1.4rem, 7.2vw, 1.9rem); }
+  .events-hero .events-guide-link { margin-top: 2px; font-size: .95rem; }
+  .events-guide-link a { display: inline-block; padding: 4px 0; }
+  .events-section .tabs { margin-bottom: 12px; }
+  .event-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .event-filters > .filter-field { flex: 1 1 10rem; }   /* with enlarged text the button goes under the box */
+  .event-filters .search-bar { padding-block: 0; }   /* as tall as the button */
+  .event-fields { display: grid; flex: 0 0 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }
+  .event-fields > :nth-child(3), .event-fields > :nth-child(5) { grid-column: 1 / -1; }   /* Country; Major championships only */
+  .filters-toggle[aria-expanded="false"] + .event-fields { display: none; }
+  .events-notice { margin-bottom: 40px; }
+}
 @media (max-width: 480px) {
-  .event-filters, .event-meta { grid-template-columns: minmax(0, 1fr); }
+  .event-meta { grid-template-columns: minmax(0, 1fr); }
+  .events-section .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .events-section .tab-btn { padding: 10px 4px; }
 }
 
 .event-card.major-event { border-color: #ad7a23; }
@@ -119,7 +140,20 @@
 .major-shortcuts { display:flex;flex-wrap:wrap;gap:10px;margin:18px 0; }
 .major-shortcuts a { color:var(--navy);font-weight:700;font-size:.84rem;border:1px solid #d4b77b;border-radius:20px;padding:8px 14px;background:#fff8e7; }
 .calendar-coverage p { font-size:.84rem; }
-@media(max-width:600px){.advanced-grid{grid-template-columns:1fr;}.events-hero{padding-top:30px;padding-bottom:30px;}}
+#ev-unstated { margin: -4px 0 16px; }
+.more-said { display: block; margin-top: 4px; }
+@media(max-width:860px){.events-hero{padding:16px 0 12px;}.major-shortcuts{gap:8px;margin:12px 0 4px;}}
+@media(max-width:860px){.advanced-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,18.5rem),1fr));}}   /* wide enough for “Patterns / traditional forms (112)” */
+.major-shortcuts .lead { display:none; }
+@media(max-width:560px){
+  /* "Majors: USATKD, AAU, ATU" fits on one row in any font, so the page does not jump when the site's own font arrives; the full names are still read out. */
+  .major-shortcuts { align-items:center; }
+  .major-shortcuts a { padding:8px 12px; }
+  .major-shortcuts .icon { display:none; }
+  .major-shortcuts .lead { display:inline;font-size:.84rem;font-weight:700; }
+  .event-fields > :nth-child(-n+5) { grid-column: 1 / -1; }   /* "All organizations (273)" needs the whole width; the two buttons stay side by side */
+  .major-shortcuts .rest { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+}
 
 .empty-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
 .major-shortcuts a { display:inline-flex; align-items:center; gap:6px; }

@@ -8,7 +8,7 @@
      If focus was anywhere else, or the user's focus survived, nothing moves:
      background updates never steal focus.
    - focusTarget() is for explicit actions only (Show more, open a topic, back
-     to all topics). It never scrolls unless asked, and then honours
+     to all topics, a submitted search). It never scrolls unless asked, and then honours
      prefers-reduced-motion. */
 
 const reducedMotion=()=>Boolean(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);

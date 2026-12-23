@@ -49,7 +49,7 @@ test('the newer learning pages are linked from the hub pages, not only the foote
   const tour = sh.slice(sh.indexOf('id="sh-tournament"'), sh.indexOf('</section>', sh.indexOf('id="sh-tournament"')));
   assert.match(tour, /read the <a href="\/referee-guide\.html">referee guide<\/a> and try the <a href="\/referee\.html">3D referee practice<\/a>/);
   assert.match(read('forms.html'), /<ul class="hero-tools" aria-label="More forms tools">[\s\S]*?<li><a href="\/videos\.html">Video gallery<\/a><\/li>\s*<li><a href="\/history\.html">History of taekwondo<\/a><\/li>\s*<\/ul>/);
-  assert.match(read('competitions.html'), /<p class="events-guide-link">[^]*?Read the <a href="\/referee-guide\.html">referee guide<\/a> or try the <a href="\/referee\.html">3D referee practice<\/a>\.<\/p>/);
+  assert.match(read('competitions.html'), /<div class="notice notice-info events-notice" id="events-notice">\s*<p id="events-overview">[^<]*<\/p>\s*<p>[^\n]*? Read the <a href="\/referee-guide\.html">referee guide<\/a> or try the <a href="\/referee\.html">3D referee practice<\/a>\.<\/p>/);
   assert.match(mainOf('index.html'), /<a class="feature-link" href="\/videos\.html">Watch the video gallery →<\/a>/);
   assert.match(mainOf('index.html'), /<a class="feature-link" href="\/referee\.html">Referee practice →<\/a>/);
 });

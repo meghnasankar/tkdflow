@@ -402,7 +402,10 @@
     "name": "Keumgang",
     "koreanName": "금강",
     "aliases": [
-      "Geumgang"
+      "Geumgang",
+      "Kumgang",
+      "Keumkang",
+      "Kumkang"
     ],
     "meaning": "Diamond Mountain",
     "organization": "WT",
@@ -444,6 +447,9 @@
     "id": "taebaek",
     "name": "Taebaek",
     "koreanName": "태백",
+    "aliases": [
+      "Taebek"
+    ],
     "meaning": "Baekdu Mountain",
     "organization": "WT",
     "category": "wt",
@@ -485,7 +491,9 @@
     "name": "Pyongwon",
     "koreanName": "평원",
     "aliases": [
-      "Pyeongwon"
+      "Pyeongwon",
+      "Pyungwon",
+      "Pyoungwon"
     ],
     "meaning": "A Vast Plain",
     "organization": "WT",
@@ -528,7 +536,9 @@
     "name": "Sipjin",
     "koreanName": "십진",
     "aliases": [
-      "Shipjin"
+      "Shipjin",
+      "Sibjin",
+      "Shibjin"
     ],
     "meaning": "Ten Symbols of Longevity",
     "organization": "WT",
@@ -570,6 +580,9 @@
     "id": "jitae",
     "name": "Jitae",
     "koreanName": "지태",
+    "aliases": [
+      "Chitae"
+    ],
     "meaning": "Life on Earth",
     "organization": "WT",
     "category": "wt",
@@ -611,7 +624,8 @@
     "name": "Chon-Ji",
     "koreanName": "천지",
     "aliases": [
-      "Cheon-Ji"
+      "Cheon-Ji",
+      "Chun-Ji"
     ],
     "meaning": "Heaven & Earth",
     "organization": "ITF",
@@ -653,6 +667,10 @@
     "id": "dan-gun",
     "name": "Dan-Gun",
     "koreanName": "단군",
+    "aliases": [
+      "Tan-Gun",
+      "Dan-Goon"
+    ],
     "meaning": "Legendary founder",
     "organization": "ITF",
     "category": "itf",
@@ -693,6 +711,9 @@
     "id": "do-san",
     "name": "Do-San",
     "koreanName": "도산",
+    "aliases": [
+      "To-San"
+    ],
     "meaning": "Ahn Chang-Ho",
     "organization": "ITF",
     "category": "itf",
@@ -773,6 +794,9 @@
     "id": "yul-gok",
     "name": "Yul-Gok",
     "koreanName": "율곡",
+    "aliases": [
+      "Yul-Kok"
+    ],
     "meaning": "Yi I, Confucian Scholar",
     "organization": "ITF",
     "category": "itf",
@@ -814,7 +838,11 @@
     "name": "Joong-Gun",
     "koreanName": "중근",
     "aliases": [
-      "Jung-Geun"
+      "Jung-Geun",
+      "Jung-Gun",
+      "Chung-Gun",
+      "Choong-Gun",
+      "안중근"
     ],
     "meaning": "Ahn Joong-Gun",
     "organization": "ITF",
@@ -856,6 +884,9 @@
     "id": "songahm-1",
     "name": "Songahm 1",
     "koreanName": "송암 1",
+    "aliases": [
+      "Songham 1"
+    ],
     "meaning": "Pine Tree & Rock",
     "organization": "ATA",
     "category": "ata",
@@ -896,6 +927,9 @@
     "id": "songahm-2",
     "name": "Songahm 2",
     "koreanName": "송암 2",
+    "aliases": [
+      "Songham 2"
+    ],
     "meaning": "Pine Tree & Rock",
     "organization": "ATA",
     "category": "ata",
@@ -936,6 +970,9 @@
     "id": "songahm-3",
     "name": "Songahm 3",
     "koreanName": "송암 3",
+    "aliases": [
+      "Songham 3"
+    ],
     "meaning": "Pine Tree & Rock",
     "organization": "ATA",
     "category": "ata",

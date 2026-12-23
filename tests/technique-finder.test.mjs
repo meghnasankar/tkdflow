@@ -173,7 +173,7 @@ test('the finder is linked from the hub, library, resources, footer and every le
  assert.equal(page.sitemap,true);assert.match(read('sitemap.xml'),/https:\/\/tkdflow\.com\/techniques\.html/);
  assert.match(read('layout/footer.html'),/<li><a href="\/techniques\.html">Find a technique<\/a><\/li>/);
  assert.match(read('forms.html'),/<a class="btn btn-secondary btn-sm" href="\/techniques\.html">Find a technique<\/a>/);
- assert.match(read('js/pages/forms.js'),/href: `\/techniques\.html\?q=\$\{encodeURIComponent\(state\.q\.trim\(\)\)\}`/,'an empty library search offers the same words as a technique search');
+ assert.match(read('js/pages/forms.js'),/technique = answer \? null : techniqueFor\(forms, q\);/,'a library search that names a technique, and no form, offers it to the finder (tests/did-you-mean.test.mjs: it always finds something there)');
  const hub=read('start-here.html');assert.equal((hub.slice(hub.indexOf('<main'),hub.indexOf('</main>')).match(/href="\/techniques\.html"/g)||[]).length,2,'hub: finding a form and lesson tools');
  assert.equal(JSON.parse(read('data/community.json')).posts.find(p=>p.id==='techniques').url,'techniques.html');
  for(const f of lessons)assert.match(read(f.lessonUrl),/<p class="move-panel-link"><a href="\/techniques\.html">Find a technique across all form lessons<\/a><\/p>/,f.lessonUrl);

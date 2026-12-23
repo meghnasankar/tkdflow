@@ -281,7 +281,7 @@ p  { color: var(--gray-600); }
 }
 .search-bar:focus-within { border-color: var(--focus); box-shadow: 0 0 0 4px rgba(26,86,160,.12); }
 .search-bar input {
-  flex: 1; min-width: 0; border: none; outline: none; padding: 8px 0;
+  flex: 1; min-width: 0; border: none; outline: none; box-shadow: none; padding: 8px 0;   /* (the bar shows the focus) */
   font-size: 0.95rem; color: var(--gray-800); background: transparent;
 }
 .search-bar input::placeholder { color: var(--gray-400); }
@@ -480,6 +480,29 @@ p  { color: var(--gray-600); }
   .navbar-logo .kr { display: none; }
 }
 
+/* A <details class="fold-narrow"> folds on phones only: from 861px its content is simply part of the page. No script does it, so nothing
+   jumps. (An older browser, which does not know ::details-content, keeps the fold-out at every width; js/pages/forms.js opens it there.) */
+.fold-narrow > summary { cursor: pointer; }
+@supports selector(::details-content) {
+  @media (min-width: 861px) {
+    .fold-narrow::details-content { content-visibility: visible; }
+    .fold-narrow > summary { display: none; }
+  }
+}
+
+/* Search on a phone (forms, events): the Filters button beside the box opens the fields under it, and the count comes right after, where
+   the keyboard does not cover it. Wide screens show the fields and no button. */
+.filters-toggle { display: none; }
+#search-form, #event-filters { scroll-margin-top: 80px; }
+#forms-grid:empty, #forms-grid[aria-busy="true"], #events-list:empty, #events-list[aria-busy="true"] { min-height: 100vh; }   /* room for a list on its way, so what follows it does not show first and then jump */
+@media (scripting: none) { #forms-grid:empty, #events-list:empty { min-height: 0; } }   /* no list comes without scripts */
+@media (max-width: 860px) {
+  .filters-toggle { display: inline-flex; flex: none; min-height: 48px; padding: 8px 12px; }
+  .search-bar input, .select-input { font-size: 1rem; }   /* an iPhone zooms the page in on a smaller field */
+  .search-bar input { text-overflow: ellipsis; }
+}
+@media (hover: none) { p#results-summary:focus-visible, p#events-summary:focus-visible { outline: none; box-shadow: none; } }   /* the Search key of a phone moves focus to the count: no frame round it */
+
 /* The line under a loading message that offers a reload: after 20 seconds, or at once when js/load-check.js sees that a file did not
    arrive. */
 .load-late { display: block; max-width: 0; max-height: 0; overflow: hidden; visibility: hidden; animation: load-late 1ms 20s forwards; }
@@ -499,6 +522,7 @@ p  { color: var(--gray-600); }
 }
 .icon { display: inline-block; width: 1.25em; height: 1.25em; flex: 0 0 auto; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .active-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.active-filters button { scroll-margin-top: 110px; }   /* reached with Tab: clear of the header */
 .filter-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; max-width: 100%; padding: 7px 12px; border: 1px solid var(--gray-200); border-radius: 24px; background: var(--gray-100); color: var(--navy); font-size: .85rem; overflow-wrap: anywhere; text-align: left; }
 .filter-chip:hover { border-color: var(--red); background: var(--white); }
 .filter-chip .icon { width: 16px; height: 16px; }

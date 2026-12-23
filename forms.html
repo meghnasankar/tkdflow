@@ -62,6 +62,7 @@
     <div class="container">
       <p class="section-label on-dark">Forms library</p>
       <h1>Taekwondo forms library</h1>
+      <details class="fold-narrow hero-more"><summary>Saved forms and more tools</summary>
       <p class="hero-jump"><a class="btn btn-secondary btn-sm" href="/learning.html">My saved forms &amp; progress</a> <a class="btn btn-secondary btn-sm" href="/start-here.html">New here? Start here</a> <a class="btn btn-secondary btn-sm" href="/techniques.html">Find a technique</a></p>
       <ul class="hero-tools" aria-label="More forms tools">
         <li><a href="/companions.html">Text and print companions</a></li>
@@ -71,50 +72,52 @@
         <li><a href="/history.html">History of taekwondo</a></li>
       </ul>
       <p id="hero-summary">A catalog of WT/Kukkiwon poomsae, ITF patterns and ATA Songahm forms.</p>
+      </details>
       <div class="org-tabs" role="group" aria-label="Style" id="org-tabs"></div>
     </div>
   </div>
 
   <div class="container">
     <div class="forms-layout">
-      <aside class="filters-panel" aria-label="Filters">
-        <details class="filters" id="filters" open>
-          <summary><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#filter"></use></svg> Filters <span class="filter-count" id="filter-count"></span></summary>
-          <fieldset class="filter-group" aria-describedby="belt-note">
-            <legend>Belt color</legend>
-            <div class="radio-list" id="belt-options"></div>
-            <p class="filter-note" id="belt-note">A typical color for each style, not a rule: every school sets its own belt order. Taegeuk Il Jang, the first WT form, is under Yellow. <a href="/school-forms.html">Keep your school’s list</a></p>
-          </fieldset>
-          <fieldset class="filter-group">
-            <legend>Difficulty</legend>
-            <div class="radio-list" id="level-options"></div>
-          </fieldset>
-          <fieldset class="filter-group">
-            <legend>Content</legend>
-            <label class="check" for="lesson-only"><input type="checkbox" id="lesson-only"> Has a step-by-step lesson</label>
-          </fieldset>
-          <button type="button" class="btn btn-secondary btn-sm" id="clear-filters">Clear all filters</button>
-        </details>
-      </aside>
+      <form class="toolbar" id="search-form" role="search">
+        <label for="search">Search forms</label>
+        <div class="search-bar">
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg>
+          <input type="search" id="search" name="q" enterkeyhint="search" placeholder="Name, belt, technique or meaning" autocomplete="off" autocorrect="off" spellcheck="false">
+        </div>
+      </form>
+      <button type="button" class="btn btn-secondary btn-sm filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filter-and-sort">Filter &amp; sort</button>
+      <div class="filter-and-sort" id="filter-and-sort">
+        <div class="sort-field">
+          <label for="sort">Sort by</label>
+          <select id="sort" class="select-input"></select>
+        </div>
+        <aside class="filters-panel" aria-label="Filters">
+          <details class="filters" id="filters" open>
+            <summary><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#filter"></use></svg> Filters <span class="filter-count" id="filter-count"></span></summary>
+            <fieldset class="filter-group" aria-describedby="belt-note">
+              <legend>Belt color</legend>
+              <div class="radio-list" id="belt-options"></div>
+              <p class="filter-note" id="belt-note">A typical color for each style, not a rule: every school sets its own belt order. Taegeuk Il Jang, the first WT form, is under Yellow. <a href="/school-forms.html">Keep your school’s list</a></p>
+            </fieldset>
+            <fieldset class="filter-group">
+              <legend>Difficulty</legend>
+              <div class="radio-list" id="level-options"></div>
+            </fieldset>
+            <fieldset class="filter-group">
+              <legend>Content</legend>
+              <label class="check" for="lesson-only"><input type="checkbox" id="lesson-only"> Has a step-by-step lesson</label>
+            </fieldset>
+            <button type="button" class="btn btn-secondary btn-sm" id="clear-filters">Clear all filters</button>
+          </details>
+        </aside>
+      </div>
 
       <section aria-labelledby="results-title">
         <h2 class="sr-only" id="results-title">Forms</h2>
-        <form class="toolbar" id="search-form" role="search">
-          <div class="search-field">
-            <label for="search">Search forms</label>
-            <div class="search-bar">
-              <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg>
-              <input type="search" id="search" placeholder="Name, belt, technique or meaning" autocomplete="off">
-            </div>
-          </div>
-          <div class="sort-field">
-            <label for="sort">Sort by</label>
-            <select id="sort" class="select-input"></select>
-          </div>
-        </form>
-        <div class="active-filters" id="forms-active-filters" role="group" aria-label="Active filters" hidden></div>
         <p class="results-summary" id="results-summary" aria-live="polite"></p>
         <p class="technique-hint" id="technique-hint" hidden></p>
+        <div class="active-filters" id="forms-active-filters" role="group" aria-label="Active filters" hidden></div>
         <p id="forms-learning-status" class="learning-storage-note" role="status"></p><button type="button" id="forms-learning-retry" class="btn btn-secondary btn-sm" hidden>Retry saved forms</button>
         <div id="forms-grid"></div>
       </section>
