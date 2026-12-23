@@ -109,11 +109,24 @@ function render({index,playing,cause,time}) {
   previousIndex=index;previousPlaying=playing;requestFrame();
 }
 
+/* On a phone the list is far below the view, so choosing a pose there seemed to do nothing. If most of the view is out of sight,
+   the page goes back to it; the pose's name and instruction follow just below. While half of it can be seen, nothing moves.
+   It waits a moment first: the second tap of a quick double tap would land on whatever had just come under the finger. */
+let returning = 0;
+function showView() {
+  clearTimeout(returning);
+  returning = setTimeout(() => {
+    const wrap = canvas.closest('.canvas-wrap'), box = wrap.getBoundingClientRect();
+    const top = document.querySelector('.navbar')?.getBoundingClientRect().bottom || 0;
+    if (Math.min(box.bottom, window.innerHeight) - Math.max(box.top, top) < box.height / 2) wrap.scrollIntoView({ block: 'start' });
+  }, 350);
+}
+
 function buildList() {
   replaceChildren($('move-list'), ...POSES.map((pose, i) => {
     const label = officialLabel(pose);
     return h('li', {},
-      h('button', { type: 'button', class: 'move-row', on: { click: () => player.select(i) } },
+      h('button', { type: 'button', class: 'move-row', on: { click: () => { player.select(i); showView(); } } },
         h('span', { class: 'move-num', 'aria-hidden': 'true' }, pose.official ? pose.official.join('–') : (i === 0 ? 'R' : 'E')),
         h('span', { class: 'move-row-body' },
           h('span', { class: 'move-row-name' }, pose.name, pose.kihap ? h('span', { class: 'kihap-badge' }, '기합 kihap') : null,
@@ -135,7 +148,7 @@ const poseHistory = createPoseHistory({
 });
 const lifecycle = createLifecyclePause({ doc: document, win: window, player, onHide: settleCanvas });
 /* Replay move: the current move once, on the same clock as voice and effects, then pause on its pose. */
-function replayMove(){player.playMove(player.index,replayWindow(MOTION,player.index,{cues:narration?.cues||[],effects:narration?.effects||[]}));}
+function replayMove(){if($('btn-replay-move')?.disabled)return;player.playMove(player.index,replayWindow(MOTION,player.index,{cues:narration?.cues||[],effects:narration?.effects||[]}));}
 /* A slow movement's pace, in the line that every view shows (the description below it may be off the screen). */
 function slowNote(desc){const s=/Slow: (about \d+ seconds)/.exec(desc||'');return s?` · Slow, ${s[1]}`:'';}
 function replayStatus(cause,index){

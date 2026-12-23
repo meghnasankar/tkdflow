@@ -5,7 +5,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {installDom,settle} from './helpers/mini-dom.mjs';
-import {eventStatus,filterEvents,DEFAULT_FILTERS,eventStatuses} from '../js/lib/events.js';
+import {eventStatus,filterEvents,DEFAULT_FILTERS,eventStatuses,otherNotes} from '../js/lib/events.js';
 
 const data=JSON.parse(readFileSync(new URL('../data/competitions.json',import.meta.url),'utf8'));
 const RealDate=Date;
@@ -51,6 +51,26 @@ test('Show more moves focus to the first newly shown event, without scrolling',a
   assert.equal(env.doc.scrolls.length,0,'no scroll jump');
   is(env.key('events:more'),more,'the same Show more button stays for the next batch');
  }finally{await cleanup(env);}
+});
+
+test('a Class C card says who can enter, before its other notes, while someone can still plan; past and Class B cards do not',async()=>{
+ let own=0;assert.match(readFileSync(new URL('../css/preview.css',import.meta.url),'utf8'),/\n\.event-entry \{ color: var\(--navy\); font-weight: 600; \}/);
+ for(const [letter,status] of [['C','upcoming'],['C','past'],['B','all']]){
+  if(letter==='C')clock=Date.parse(status==='past'?'2027-06-01T12:00:00Z':'2026-12-23T12:00:00Z');   // after the season's last Class C event; ten are left
+  const env=await page({search:`?q=ata+class+${letter}&status=${status}`});
+  try{
+   const cards=env.cards();assert.ok(cards.length>0,`${letter} ${status}`);
+   for(const card of cards){
+    const e=data.events.find(e=>e.id===card.dataset.event),notes=card.querySelectorAll('.event-notes').map(n=>n.textContent);
+    assert.equal(e.organiserClass,`Class ${letter}`,e.id);
+    if(letter==='C'&&status==='upcoming'){
+     assert.match(notes[0],/^Class C is an in-school tournament: students can compete only if their school’s owner is hosting or co-hosting it\. Ask your school before planning\.$/);
+     assert.equal(card.querySelector('.event-entry').textContent,notes[0],`${e.id}: it stands out`);assert.deepEqual(notes.slice(1),otherNotes(e)?[otherNotes(e)]:[],`${e.id}: its other notes follow, and nothing is said twice`);own+=notes.length-1;
+    }else{assert.ok(!notes.some(n=>/students can compete/.test(n)),e.id);if(e.notes)assert.equal(notes[0],e.notes,e.id);}
+   }
+  }finally{await cleanup(env);}
+ }
+ assert.ok(own>0,'a card with a note of its own was among them');
 });
 
 test('the one-minute refresh keeps the focused control and the unchanged card nodes',async()=>{

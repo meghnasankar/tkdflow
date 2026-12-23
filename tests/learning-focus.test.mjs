@@ -64,7 +64,7 @@ async function library(opts={}){
  const env=installDom({url:'https://tkdflow.com/forms.html'+(opts.search||''),fetch:fetchJson});const {doc,el}=env;
  doc.body.append(el('main',{id:'main'},el('p',{id:'hero-summary'}),el('form',{id:'search-form'},el('input',{type:'search',id:'search'})),
   el('div',{id:'org-tabs'}),el('details',{id:'filters'},el('span',{id:'filter-count'}),el('div',{id:'belt-options'}),el('div',{id:'level-options'}),el('input',{type:'checkbox',id:'lesson-only'})),
-  el('select',{id:'sort'}),el('button',{type:'button',id:'clear-filters'}),el('div',{id:'forms-active-filters'}),el('p',{id:'results-summary'}),
+  el('select',{id:'sort'}),el('button',{type:'button',id:'clear-filters'}),el('div',{id:'forms-active-filters'}),el('p',{id:'results-summary'}),el('p',{id:'technique-hint',hidden:''}),
   el('p',{id:'forms-learning-status'}),el('button',{type:'button',id:'forms-learning-retry'}),el('div',{id:'forms-grid'})));
  const svc=await service(opts);
  await import(`../js/pages/forms.js?run=${++run}`);await settle(10);
@@ -420,6 +420,21 @@ test('Library search: cards render in the ranked order, across series, with no s
   assert.ok(shown.indexOf('do-san')<shown.indexOf('taegeuk-1'),'Do-San (name word "San") precedes Taegeuk forms that match only in their text');
   assert.equal(p.doc.querySelector('.style-header'),null,'no series headers while ranking');
  }finally{await done(p);}
+});
+
+test('Library: White, or a search for “white belt”, says where the first WT form is; a technique search keeps its own hint',async()=>{
+ const START='WT / Kukkiwon schools usually start with Taegeuk Il Jang. It is under Yellow Belt here.';
+ assert.match(readFileSync(new URL('../forms.html',import.meta.url),'utf8'),/<p class="technique-hint" id="technique-hint" hidden><\/p>/,'the line is on the page');
+ const TECHNIQUE='Looking for a technique? See every lesson pose for “block”.',WT='taegeuk-1.html',FINDER='/techniques.html?q=block';
+ for(const [search,text,links] of [['?belt=white',START,[WT]],['?belt=white&org=wt',START,[WT]],['?q=white+belt',START,[WT]],['?q=white+belt+forms',START,[WT]],['?belt=white&org=itf','',[]],['?q=white+belt&org=itf','',[]],['','',[]],['?q=koryo+forms','',[]],['?q=black+belt+form','',[]],
+  ['?q=block',TECHNIQUE,[FINDER]],['?belt=white&q=block',START+' '+TECHNIQUE,[WT,FINDER]]]){
+  const p=await library({search});
+  try{
+   const hint=p.doc.getElementById('technique-hint');
+   assert.equal(hint.textContent,text,search);assert.equal(hint.hidden,!text,search);assert.deepEqual(hint.querySelectorAll('a').map(a=>a.getAttribute('href')),links,search);
+   assert.ok(!p.doc.querySelectorAll('a').some(a=>/Search lesson poses/.test(a.textContent)),`${search}: a white belt is not a technique`);
+  }finally{await done(p);}
+ }
 });
 
 test('Library search: the closest name leads across series, and the sort control says how results are ordered',async()=>{

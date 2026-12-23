@@ -2,7 +2,7 @@
    Re-renders (filters, the one-minute status ticker, returning to the tab,
    Back/Forward) reuse unchanged cards and option nodes, so keyboard focus and
    an open select survive; focus moves only after an explicit Show more. */
-import {DEFAULT_FILTERS,filterEvents,eventStatus,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams} from '../lib/events.js';
+import {DEFAULT_FILTERS,filterEvents,eventStatus,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes} from '../lib/events.js';
 import {validateEvents} from '../lib/validators.js';
 import {loadInto,showEmpty} from '../lib/data.js';
 import {h,replaceChildren,safeHref} from '../lib/dom.js';
@@ -39,6 +39,7 @@ function options(key,values,counts) {
 }
 function card(ev,now){
  const status=eventStatus(ev,now),href=safeHref(ev.eventUrl||ev.source),source=safeHref(ev.source);
+ const entry=status==='past'?'':entryNote(ev),notes=entry?otherNotes(ev):ev.notes;   // who may enter matters while someone can still plan
  const dates=ev.start?(ev.start===ev.end?fmt(ev.start):`${fmt(ev.start)} – ${fmt(ev.end)}`):`${ev.year} · dates to be announced`;
  return h('article',{class:`event-card ${status}${ev.major?' major-event':''}`,'data-event':ev.id},
   h('div',{class:'strip','aria-hidden':'true'}),h('div',{class:'event-body'},
@@ -49,7 +50,8 @@ function card(ev,now){
    h('h3',{'data-fk':href?null:`event:${ev.id}:title`},href?h('a',{href,target:'_blank',rel:'noopener noreferrer','data-fk':`event:${ev.id}:title`},ev.name):ev.name),
    h('p',{class:'event-location'},h('span',{'aria-hidden':'true'},`${flag(ev.countryCode)} `),ev.location),
    h('dl',{class:'event-meta'},h('div',{},h('dt',{},'Dates'),h('dd',{},dates)),h('div',{},h('dt',{},'Events'),h('dd',{},(ev.eventTypes||[]).map(x=>LABELS.type[x]||x).join(' · ')||'See organizer'))),
-   ev.notes?h('p',{class:'event-notes'},ev.notes):null,
+   entry?h('p',{class:'event-notes event-entry'},entry):null,
+   notes?h('p',{class:'event-notes'},notes):null,
    h('div',{class:'event-footer'},h('span',{},`Checked ${fmt(ev.lastChecked)}`),
     h('div',{class:'event-links'},source&&source!==href?h('a',{href:source,target:'_blank',rel:'noopener noreferrer',class:'text-link','data-fk':`event:${ev.id}:source`},'Calendar source'):null,
      canExportEvent(ev)?h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':`event:${ev.id}:calendar`,'aria-label':`Add ${ev.name} to calendar`,title:'Download an all-day calendar entry. Saved copies do not update automatically.',on:{click:()=>downloadEventCalendar(ev)}},'Add to calendar'):null,

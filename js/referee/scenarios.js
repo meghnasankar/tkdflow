@@ -473,7 +473,7 @@ const S = [];
 { const p = punch({A0: RED_NEAR, D: BLUE0, side: 'right', region: 'head', tc: 1.3}); S.push(scenario({
   id: 'wt-hand-head', profile: 'wt-2026', title: 'A punch to the head', clock: 36, tc: 1.3, duration: 2.6,
   keys: {red: p.keys, blue: rock(BLUE0, 1.3, .04)}, contact: {by: 'red', limb: p.limb, region: 'head', on: 'blue'},
-  evidence: {pss: 'No PSS score (hand techniques to the head are not permitted).', judges: '—'},
+  evidence: {pss: 'No PSS score.', judges: '—'},
   facts: {attacker: 'red', technique: 'hand-to-head', target: 'head', contact: true, pss: false, judges: false, clock: 36},
   steps: ['Hong (red) steps in with a right punch.', 'The fist hits Chung’s head protector at 1.30 s.'],
   options: [{label: 'Red +1', outcome: {blue: 0, red: 1}}, {label: 'Blue +1', outcome: {blue: 1, red: 0}}, {label: 'Red +3', outcome: {blue: 0, red: 3}}, {label: 'No decision', outcome: {blue: 0, red: 0}}]
@@ -481,7 +481,7 @@ const S = [];
 { const p = punch({A0: RED_NEAR, D: BLUE0, side: 'right', region: 'head', tc: 1.3}); S.push(scenario({
   id: 'wt-hand-head-last10', profile: 'wt-2026', title: 'A punch to the head with 6 seconds left', clock: 6, tc: 1.3, duration: 2.6,
   keys: {red: p.keys, blue: rock(BLUE0, 1.3, .04)}, contact: {by: 'red', limb: p.limb, region: 'head', on: 'blue'},
-  evidence: {pss: 'No PSS score (hand techniques to the head are not permitted).', judges: '—'},
+  evidence: {pss: 'No PSS score.', judges: '—'},
   facts: {attacker: 'red', technique: 'hand-to-head', target: 'head', contact: true, pss: false, judges: false, clock: 6},
   steps: ['With 6 seconds left in the round, Hong (red) steps in with a right punch.', 'The fist hits Chung’s head protector at 1.30 s.'],
   options: [{label: 'Blue +1', outcome: {blue: 1, red: 0}}, {label: 'Blue +2 (last ten seconds)', outcome: {blue: 2, red: 0}}, {label: 'Red +1', outcome: {blue: 0, red: 1}}]

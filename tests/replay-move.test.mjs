@@ -94,7 +94,7 @@ test('R replays inside the player only, once per press, never with modifiers or 
 test('all 23 lesson pages offer Replay move in the playback controls, the R hint and a separate status',()=>{
  for(const {url} of lessons){
   const html=read(url),controls=html.slice(html.indexOf('<div class="lesson-controls"'),html.indexOf('</div>',html.indexOf('<div class="lesson-controls"')));
-  assert.match(controls,/<button type="button" class="lesson-ctrl lesson-replay" id="btn-replay-move"><span aria-hidden="true">↺<\/span><span class="replay-label">Replay move<\/span><\/button>/,url);
+  assert.match(controls,/<button type="button" class="lesson-ctrl lesson-replay" id="btn-replay-move" disabled><span aria-hidden="true">↺<\/span><span class="replay-label">Replay move<\/span><\/button>/,url);
   assert.match(html,/<kbd>R<\/kbd> replay the current move once/,url);
   assert.match(html,/<span class="sr-only" id="replay-status" role="status"><\/span>/,url);
   assert.notEqual(html.indexOf('id="replay-status"'),html.indexOf('id="voice-status"'));

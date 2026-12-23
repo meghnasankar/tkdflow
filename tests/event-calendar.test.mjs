@@ -19,6 +19,12 @@ test('calendar text escapes injected properties and folds by UTF-8 bytes without
  for(const line of ics.split('\r\n'))assert.ok(Buffer.byteLength(line,'utf8')<=75);
  const unfolded=ics.replace(/\r\n /g,'');assert.ok(unfolded.includes('🥋 é한'.repeat(100)));assert.ok(unfolded.includes('does not update automatically.'));
 });
+test('the calendar file of an ATA Class C event says who can enter',()=>{
+ const text=over=>eventCalendar({...event,...over},now).replace(/\r\n /g,'').match(/DESCRIPTION:(.*)/)[1];
+ const own=text({organization:'ATA',organiserClass:'Class C',notes:'ATA Class C. Hosted by a school.'});
+ assert.match(own,/^ATA\\n\\nClass C is an in-school tournament: students can compete only if their school’s owner is hosting or co-hosting it\. [^\\]*\\n\\nHosted by a school\./);
+ assert.doesNotMatch(text({organization:'ATA',organiserClass:'Class B',notes:'ATA Class B.'}),/students can compete/);
+});
 test('every eligible catalogue record exports its own exact dates and official URL',()=>{
  const data=JSON.parse(readFileSync(new URL('../data/competitions.json',import.meta.url)));
  let count=0;for(const ev of data.events){if(!canExportEvent(ev))continue;count++;const ics=eventCalendar(ev,now).replace(/\r\n /g,'');assert.ok(ics.includes('DTSTART;VALUE=DATE:'+ev.start.replaceAll('-','')));assert.ok(ics.includes('URL:'+new URL(ev.eventUrl||ev.source).href));}

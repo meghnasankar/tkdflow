@@ -121,7 +121,10 @@ test('auth page: neutral age screen comes before any account details', () => {
   const guidance = html.match(/<section class="auth-panel" id="panel-age-guidance"[\s\S]*?<\/section>/)[0];
   assert.doesNotMatch(guidance, /<form|<input|<select|<textarea|data-action="google"/);
   assert.match(guidance, /href="\/forms\.html"/);
-  assert.match(guidance, /href="\/taegeuk-1\.html"/);
+  for (const page of ['start-here', 'learning']) assert.match(guidance, new RegExp(`href="/${page}\\.html"`));
+  assert.match(guidance, /Every lesson, the forms library and referee practice are free/, 'not one lesson only');
+  assert.match(guidance, /My learning keeps the forms you save, and your last pose, in this browser\./);
+  assert.doesNotMatch(read('js/pages/profile.js'), /before member accounts reopen/, 'accounts are open');
   assert.match(guidance, /not available yet/);
   // order: the age panel is in the page before the registration form, and the controller gates register/Google/complete
   assert.ok(html.indexOf('id="panel-age"') < html.indexOf('id="form-register"'));
@@ -241,6 +244,10 @@ test('pages apply the known-under-13 rule before forms or the account client', (
   const pguard = pmain.indexOf('eligibility.read() === INELIGIBLE');
   assert.ok(pguard > 0 && pguard < pmain.indexOf('getAccountService()') && pguard < pmain.indexOf('accountsConfigured()'));
   assert.match(profile, /outcome\.kind === 'held'\) \{\s*showHeld\(\);/);
+  const links = [...profile.match(/const publicLinks = \(\) => \[[^]*?\n\];/)[0].matchAll(/href: '\/([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(links, ['forms.html', 'start-here.html', 'learning.html'], 'the same three ways on as on the sign-in page');
+  for (const file of links) assert.ok(read(file).length > 0, file);
+  assert.match(profile, /The forms library and lessons work without signing in\./);
   assert.doesNotMatch(profile, /\.delete\(|deleteUser|admin\./, 'holding never deletes');
 });
 

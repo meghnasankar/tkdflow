@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   zonedToUtc, eventStatus, registrationState, filterEvents, overlapsMonth, currentMonth, countdownParts, createTicker, eventRecordProblem,
   needsTicking, isCalendarDate, eventFacetCounts, eventStatuses, eventFiltersFromParams, eventFiltersToParams,
+  matchesEventQuery, regionName, entryNote, otherNotes,
 } from '../js/lib/events.js';
 import { validateEvents } from '../js/lib/validators.js';
 
@@ -148,6 +149,12 @@ test('an ATA regional shows one class: title, class badge, notes and event link 
   assert.equal(e.major,false,e.id);assert.equal(e.kind,'Tournament',e.id);
  }
 });
+test('every ATA Class C listing says who can enter, as its event page does; no other listing does',()=>{
+ const classC=data.events.filter(e=>e.organization==='ATA'&&e.organiserClass==='Class C');assert.ok(classC.length>=30);
+ for(const e of classC){assert.match(entryNote(e),/students can compete only if their school’s owner is hosting or co-hosting it/,e.id);assert.doesNotMatch(otherNotes(e),/^ATA Class C/,`${e.id}: not said twice`);assert.ok(e.notes.endsWith(otherNotes(e)),`${e.id}: the rest of its notes is kept`);}
+ for(const e of data.events)if(!classC.includes(e)){assert.equal(entryNote(e),'',e.id);assert.equal(otherNotes(e),e.notes||'',e.id);}
+ assert.equal(entryNote({...classC[0],organization:'AAU'}),'','another organization’s Class C is not ATA’s');
+});
 test('ATA class tiers are kept separate from a national or international level',()=>{
  for(const e of data.events.filter(e=>e.organization==='ATA'&&e.organiserClass&&!/national|world|state|district/i.test(e.name)))assert.equal(e.level,'unspecified',e.id);
 });
@@ -162,6 +169,48 @@ test('event search matches separate words, accents, country aliases and visible 
  assert.equal(filterEvents([ev({country:'Australia',countryCode:'AU',location:'Sydney'})],{q:'US'},REVIEW_DATE).length,0);
  assert.equal(filterEvents([ev({country:'United Kingdom',countryCode:'GB'})],{q:'UK'},REVIEW_DATE).length,1);
 });
+test('a US state or Canadian province is found by its name, and its neighbors are not',()=>{
+ const named=data.events.filter(regionName);assert.ok(named.length>150);
+ for(const e of named)assert.ok(matchesEventQuery(e,regionName(e)),`${e.id}: ${regionName(e)}`);
+ const at=(place,countryCode='US',country='United States')=>q=>matchesEventQuery(ev({location:`${place}, ${country}`,countryCode,country,region:'North America'}),q);
+ for(const [place,yes,no] of [
+  ['Allen, TX',['Texas','texas','Allen Texas','TX','tex'],['California','Tennessee']],
+  ['Arena, San Diego, CA',['California','calif','San Diego, California'],['Texas']],
+  ['Raleigh, NC',['North Carolina','carolina','raleigh north carolina','north c'],['South Carolina','North Dakota']],
+  ['Columbia, SC',['South Carolina','Carolina','south car'],['North Carolina','British Columbia','District of Columbia','South America','south africa']],
+  ['Morgantown, WV',['West Virginia'],['Virginia','Virginia Beach']],
+  ['Richmond, VA',['Virginia'],['West Virginia']],
+  ['Little Rock, AR',['Arkansas'],['Kansas','kansas']],
+  ['West Point, VA',['Virginia','West Point'],['West Virginia']],
+  ['Columbus, IN',['Indiana','Indian'],['India']],
+  ['Santa Fe, NM',['New Mexico','new mex'],['Mexico']],
+  ['Washington, DC',['District of Columbia','Washington DC','Washington'],['Columbia Missouri']],
+ ]){for(const q of yes)assert.ok(at(place)(q),`${place} ← ${q}`);for(const q of no)assert.ok(!at(place)(q),`${place} is not ${q}`);}
+ const langley=at('Langley, BC','CA','Canada');assert.ok(at('Montréal, QC','CA','Canada')('Québec'));
+ for(const q of ['British Columbia','british col','Columbia'])assert.ok(langley(q),q);for(const q of ['British','British Taekwondo'])assert.ok(!langley(q),`${q}: Great Britain`);
+ const titled=(name,place)=>q=>matchesEventQuery(ev({name,location:`${place}, United States`,countryCode:'US',country:'United States',region:'North America'}),q);   // the longer name in a title is not the shorter one
+ assert.ok(!titled('Indiana State Championship','Columbus, IN')('India'));assert.ok(!titled('Arkansas State Championship','Little Rock, AR')('Kansas'));
+ assert.ok(!titled('West Virginia State Championship','Charleston, WV')('Virginia'));assert.ok(titled('Kansas City Open','Kansas City, MO')('Kansas'),'a place that has the name');
+ assert.ok(!at('Darlington, WA','AU','Australia')('Washington'),'Western Australia');assert.equal(regionName({location:'Darlington, WA, Australia',countryCode:'AU'}),'');
+ assert.equal(regionName({location:'Las Vegas, United States',countryCode:'US'}),'');assert.equal(regionName({countryCode:'US'}),'');
+});
+
+test('every state, DC, Puerto Rico, province and territory is found by its own name and by no other, wherever its code ends the place',()=>{
+ const US='AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming|DC District of Columbia|PR Puerto Rico';
+ const CA='AB Alberta|BC British Columbia|MB Manitoba|NB New Brunswick|NL Newfoundland and Labrador|NS Nova Scotia|NT Northwest Territories|NU Nunavut|ON Ontario|PE Prince Edward Island|QC Quebec|SK Saskatchewan|YT Yukon';
+ const places=[['US','United States',US],['CA','Canada',CA]].flatMap(([countryCode,country,list])=>list.split('|').map(s=>({code:s.slice(0,2),name:s.slice(3),countryCode,country})));assert.equal(places.length,65);
+ for(const p of places)for(const location of [`Town, ${p.code}`,`Town, ${p.code}, ${p.country}`]){
+  const e=ev({location,countryCode:p.countryCode,country:p.country,region:'North America'});
+  assert.equal(regionName(e),p.name,location);assert.deepEqual(places.filter(o=>matchesEventQuery(e,o.name)).map(o=>o.name),[p.name],location);
+ }
+});
+test('a search finds words that are still being typed, but not the middle of a state’s name',()=>{
+ const e=ev({name:'World Poomsae Championships',location:'Philadelphia, PA, United States',countryCode:'US',country:'United States'});
+ for(const q of ['champ','poom','philadel','penn'])assert.ok(matchesEventQuery(e,q),q);
+ assert.ok(!matchesEventQuery(ev({location:'Little Rock, AR, United States',countryCode:'US',country:'United States'}),'kans'),'“kans” is not Arkansas');
+ assert.match(readFileSync(new URL('../competitions.html',import.meta.url),'utf8'),/<input[^>]* id="ev-q"[^>]* placeholder="Event, city, state or country"|<input[^>]* placeholder="Event, city, state or country"[^>]* id="ev-q"/,'the box says that a state works');
+});
+
 test('event facet counts keep every other filter and match the resulting event list',()=>{
  const state={status:'all',country:'United States',year:'2026'},statuses=eventStatuses(data.events,REVIEW_DATE);
  for(const facet of ['country','organization','year','type','style','region','level','kind','status']) {

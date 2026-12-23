@@ -141,6 +141,8 @@ test('every scenario can be answered from its text alone, with the clock and evi
     assert.ok(s.steps.length >= 2 && s.steps.every(x => x.length > 20), s.id);
     assert.ok(Number.isFinite(s.clock) && s.clock > 0 && s.clock < 120, s.id);
     assert.ok(s.evidence.pss && s.evidence.judges, s.id);
+    assert.doesNotMatch([PROFILES[s.profile].name, s.title, ...s.steps, s.evidence.pss, s.evidence.judges].join(' '), /permitted|allowed|prohibited|legal|foul|penalt|gam-jeom|point|\+\d|no head contact/i, `${s.id}: nothing above the question gives the rule away`);
+    if (s.id.startsWith('wt-hand-head')) assert.equal(s.evidence.pss, 'No PSS score.', `${s.id}: the reason belongs to the answer`);
     if (s.clock <= 10) assert.match(s.steps.join(' ') + s.title, /\b(6|8) seconds\b/, `${s.id} says it is in the last ten seconds`);
     if (s.facts.pss === false && s.facts.contact && s.facts.technique === 'kick') assert.match(s.evidence.pss, /no valid hit/i, `${s.id} states the sensor result`);
   }
@@ -150,6 +152,11 @@ test('the page: text alternative, controls, rule sources, real course links and 
   const html = readFileSync(new URL('../referee.html', import.meta.url), 'utf8'), main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
   for (const id of ['rf-canvas', 'rf-steps', 'rf-evidence-title', 'rf-options', 'rf-feedback', 'rf-play', 'rf-replay', 'rf-speed', 'rf-scrub']) assert.match(main, new RegExp(`id="${id}"`));
   assert.match(main, /<option value="0.25" selected>0.25×<\/option>/, 'slow motion by default');
+  for (const id of ['rf-play', 'rf-replay']) assert.match(main, new RegExp(`id="${id}" disabled>`), 'nothing to play until the fighters are there');
+  const js = readFileSync(new URL('../js/pages/referee.js', import.meta.url), 'utf8');
+  assert.match(js, /onReady\(\) \{ \$\('rf-status'\)\.textContent = ''; \$\('rf-play'\)\.disabled = \$\('rf-replay'\)\.disabled = false; \}/);
+  assert.match(js, /\n  \$\('rf-play'\)\.disabled = \$\('rf-replay'\)\.disabled = true;[^\n]*\n  try \{\n    arena = createArena\(/, 'off before the arena starts, whatever the browser kept from the last visit');
+  assert.match(main, /<h2 id="rf-title" tabindex="-1" data-load-failed="[^"]+">/, 'the heading of the question is in sight');
   assert.match(main, /aria-live="polite"/);
   assert.match(main, /Practice only\.<\/strong> This is not referee certification or an official interpretation/);
   assert.match(main, /not affiliated with World Taekwondo or AAU Taekwondo/);
@@ -286,7 +293,7 @@ test('the arena can be inspected without pinching, and Next scenario takes focus
   for (const [z, label] of [['in', 'Zoom in'], ['out', 'Zoom out'], ['reset', 'Reset view']]) assert.match(html, new RegExp(`<button type="button" class="btn btn-ghost btn-sm" data-zoom="${z}">${label}</button>`));
   assert.match(html, /role="group" aria-label="Zoom"/);
   assert.match(arena, /zoom\(factor\) \{ setZoom\(view\.zoom \* factor\); \}/); assert.match(arena, /resetView\(\) \{ Object\.assign\(view, HOME\)/);
-  assert.match(html, /<div class="rf-head" id="rf-head">[\s\S]*?<h2 id="rf-title" tabindex="-1">/, 'the heading can take focus');
+  assert.match(html, /<div class="rf-head" id="rf-head">[\s\S]*?<h2 id="rf-title" tabindex="-1"[^>]*>/, 'the heading can take focus');
   assert.match(js, /h\.focus\(\{preventScroll: true\}\); \$\('rf-head'\)\.scrollIntoView\(\{block: 'start'/);
   assert.match(js, /prefers-reduced-motion: reduce/);
   assert.match(css, /\.rf-head \{[^}]*scroll-margin-top: 84px/, 'clears the sticky header');

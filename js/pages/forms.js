@@ -1,7 +1,7 @@
 /* forms.html controller — one state object drives search, style tabs,
    belt/difficulty/lesson filters, sorting, counts and the URL. */
 import {
-  ORGS, LEVELS, SORTS, applyState, facetCounts, stateFromParams, stateToParams, isDefaultState, DEFAULT_STATE, ranksBySearch, matchRank
+  ORGS, LEVELS, SORTS, applyState, facetCounts, stateFromParams, stateToParams, isDefaultState, DEFAULT_STATE, ranksBySearch, matchRank, firstWtForm, asksForWhiteBelt
 } from '../lib/catalog.js';
 import {getLearningService,learningMessage} from '../lib/learning-service.js';
 import {saveFormButton} from '../lib/learning-ui.js';
@@ -125,16 +125,19 @@ function renderResults() {
     (state.q.trim() ? ` matching “${state.q.trim()}”` : '') + (ranksBySearch(state) && results.length > 1 ? ', closest name matches first' : '') + '.';
   // A search that matches no form's name is most likely a technique: the library can only find forms whose own text
   // mentions it, so it points to the technique finder, which lists every lesson pose with that technique.
-  const q = state.q.trim(), hint = $('technique-hint');
+  // White-belt forms leave out the first WT form, which is filed under yellow: say where it is.
+  const q = state.q.trim(), hint = $('technique-hint'), first = firstWtForm(forms, state);
   if (hint) {
-    const technique = Boolean(q) && results.length > 0 && !results.some((f) => matchRank(f, q) < 3);
-    replaceChildren(hint, ...(technique ? ['Looking for a technique? ', h('a', { href: `/techniques.html?q=${encodeURIComponent(q)}` }, `See every lesson pose for “${q}”`), '.'] : []));
-    hint.hidden = !technique;
+    const technique = Boolean(q) && !asksForWhiteBelt(q) && !/\bforms?\b/i.test(q) && results.length > 0 && !results.some((f) => matchRank(f, q) < 3);
+    replaceChildren(hint,
+      ...(first ? ['WT / Kukkiwon schools usually start with ', h('a', { href: first.lessonUrl }, first.name), `. It is under ${first.beltLabel} here.`] : []),
+      ...(technique ? [`${first ? ' ' : ''}Looking for a technique? `, h('a', { href: `/techniques.html?q=${encodeURIComponent(q)}` }, `See every lesson pose for “${q}”`), '.'] : []));
+    hint.hidden = !first && !technique;
   }
   if (!results.length) {
     showEmpty(grid, 'No forms match these filters.',
       h('button', { type: 'button', class: 'btn btn-secondary btn-sm', on: { click: clearAll } }, 'Clear search and filters'),
-      state.q.trim() ? h('a', { class: 'btn btn-secondary btn-sm', href: `/techniques.html?q=${encodeURIComponent(state.q.trim())}` }, 'Search lesson poses for this technique') : null);
+      q && !asksForWhiteBelt(q) ? h('a', { class: 'btn btn-secondary btn-sm', href: `/techniques.html?q=${encodeURIComponent(state.q.trim())}` }, 'Search lesson poses for this technique') : null);
     return;
   }
   // Series groups only for the plain curriculum view: a ranked search or a chosen

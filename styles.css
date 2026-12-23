@@ -480,6 +480,14 @@ p  { color: var(--gray-600); }
   .navbar-logo .kr { display: none; }
 }
 
+/* The line under a loading message that offers a reload: after 20 seconds, or at once when js/load-check.js sees that a file did not
+   arrive. */
+.load-late { display: block; max-width: 0; max-height: 0; overflow: hidden; visibility: hidden; animation: load-late 1ms 20s forwards; }
+.load-late a { display: inline-block; padding: 10px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.load-failed .load-late { max-width: none; max-height: none; overflow: visible; visibility: visible; animation: none; }
+@keyframes load-late { to { max-width: none; max-height: none; overflow: visible; visibility: visible; } }
+@media (scripting: none) { .load-late { display: none; } }
+
 /* Reduced motion: keep everything usable, remove non-essential movement. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

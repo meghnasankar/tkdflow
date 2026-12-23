@@ -29,6 +29,7 @@
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/content.css">
 <link rel="stylesheet" href="/css/referee.css">
+<script defer src="/js/load-check.js"></script>
 <script type="module" src="/js/pages/referee.js"></script>
 </head><body data-page="referee">
 <!-- layout:header -->
@@ -65,7 +66,7 @@
    <div class="rf-bar">
     <div class="rf-head" id="rf-head">
      <p class="rf-profile" id="rf-profile"></p>
-     <h2 id="rf-title" tabindex="-1">Loading the arena…</h2>
+     <h2 id="rf-title" tabindex="-1" data-load-failed="Referee practice could not load">Loading the arena…</h2>
     </div>
     <div class="rf-bar-tools">
      <div class="rf-stepper" role="group" aria-label="Scenarios">
@@ -85,11 +86,11 @@
        <span class="rf-clock" id="rf-clock"></span>
        <span class="rf-time" id="rf-time"></span>
       </div>
-      <p class="rf-status" id="rf-status" role="status"></p>
+      <p class="rf-status" id="rf-status" role="status"><span data-load-failed="Part of this page did not download.">Loading the fighters…</span><span class="load-late"><span data-load-failed="">This can take a minute on a slow connection. Still nothing after that? </span><a href="">Reload the page</a></span></p>
      </div>
      <div class="rf-controls" role="group" aria-label="Playback">
-      <button type="button" class="btn btn-primary btn-sm" id="rf-play">Play</button>
-      <button type="button" class="btn btn-secondary btn-sm" id="rf-replay">Replay</button>
+      <button type="button" class="btn btn-primary btn-sm" id="rf-play" disabled>Play</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="rf-replay" disabled>Replay</button>
       <span class="rf-speed"><label for="rf-speed">Speed</label>
        <select id="rf-speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25" selected>0.25×</option></select>
       </span>

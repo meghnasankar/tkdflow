@@ -69,6 +69,7 @@
 .event-card.major-event .strip { background: var(--gold); }
 .event-location { color: var(--gray-600); }
 .event-notes { font-size: .84rem; margin: 12px 0; color: var(--gray-600); }
+.event-entry { color: var(--navy); font-weight: 600; }
 .event-links { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
 .event-body h3 a { color:inherit; text-decoration:none; }
 .event-body h3 a:hover { text-decoration:underline; }
