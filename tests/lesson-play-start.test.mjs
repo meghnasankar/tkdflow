@@ -37,7 +37,7 @@ const PATHS={'taegeuk-1':{POSES,LESSON,MOTION:T1},koryo:general};
 async function page(id='taegeuk-1',{search='',ready=false,sound=false}={}){
  const env=installDom({url:`https://tkdflow.com/${id}.html${search}`}),html=read(`${id}.html`);
  parseInto(env.doc,env.doc.body,html.slice(html.indexOf('<main'),html.indexOf('</main>')+7));
- Object.assign(globalThis,{requestAnimationFrame:fn=>setTimeout(()=>fn(performance.now()),0),cancelAnimationFrame:clearTimeout,HTMLButtonElement:globalThis.HTMLElement,scrollY:0,scrollTo(){}});
+ Object.assign(globalThis,{requestAnimationFrame:fn=>setTimeout(()=>{fn(performance.now());globalThis.__playTest?.afterFrame?.();},0),cancelAnimationFrame:clearTimeout,HTMLButtonElement:globalThis.HTMLElement,scrollY:0,scrollTo(){}});
  env.win.scrollTo=()=>{};
  const web=globalThis.fetch;
  if(sound){
@@ -259,8 +259,10 @@ test('sound on the page: the voice is the clock, a stop from outside stops the l
  try{
   p.load();const voice=p.$('lesson-audio'),slider=p.$('lesson-progress'),data=JSON.parse(read('data/narration/koryo.json')),i=34,c=data.chapters[i],seek=v=>{slider.value=String(v);slider.dispatchEvent(p.env.event('input',{bubbles:true}));};
   assert.equal(p.$('voice-toggle').textContent,'Voice on');assert.match(voice.src,/koryo\.mp3$/);
+  // Compared right after each frame: between two frames a busy computer may let the voice run on for a while.
+  const apart=[];p.t.afterFrame=()=>{if(!voice.paused)apart.push(Math.abs(voice.currentTime-p.time()));};
   seek(c.start+.1);p.click(p.$('btn-play'));assert.ok(await until(()=>p.time()>c.start+.2));assert.equal(voice.paused,false);
-  assert.ok(Math.abs(voice.currentTime-p.time())<.1,'the voice and the picture together');assert.equal(p.$('voice-instruction').textContent,data.cues[i].text);
+  p.t.afterFrame=null;apart.sort((x,y)=>x-y);assert.ok(apart[apart.length>>1]<.03,`the voice and the picture together (${apart[apart.length>>1]} s apart, ${apart.length} frames)`);assert.equal(p.$('voice-instruction').textContent,data.cues[i].text);
   voice.pause();assert.equal(p.playing(),false,'a headset key stops both');voice.play();assert.equal(p.playing(),true,'and starts both');
   p.click(p.$('btn-play'));assert.equal(voice.paused,true,'Pause stops the voice');
   // Voice off: from the start of the sentence the page is at the movement at once, well before that much time has gone by.
