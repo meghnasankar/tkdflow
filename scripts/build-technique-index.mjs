@@ -99,6 +99,7 @@ function renderRow(form, row) {
     + '</li>';
 }
 
+const either = (names) => (names.length > 2 ? `${names.slice(0, -1).join(', ')} or ${names.at(-1)}` : names.join(' or '));
 /** The line that links a technique group to the glossary entries that explain it (data/glossary.json), or nothing. The glossary has Kukkiwon's
  *  words; where a lesson of another style is in the group, the line says so. A part of the hand goes with the technique; two techniques are a
  *  choice (the lessons call both of Kukkiwon's mountain blocks “Mountain block”). */
@@ -106,7 +107,7 @@ export function renderMeaning(group, terms, styleOf) {
   const found = terms.filter((t) => t.techniques?.includes(group.key)), link = (t) => `<a href="/glossary.html#${t.id}">${esc(t.term)} (${esc(t.english)})</a>`;
   if (!found.length) return '';
   const label = found.every((t) => t.hand) ? 'Kukkiwon’s word for the hand' : group.forms.every((f) => styleOf(f.id) === 'wt') ? 'What it means' : 'Kukkiwon’s name';
-  return `<p class="tf-word">${label}: ${[found.filter((t) => !t.hand), found.filter((t) => t.hand)].filter((part) => part.length).map((part) => part.map(link).join(' or ')).join(' with ')}</p>\n`;
+  return `<p class="tf-word">${label}: ${[found.filter((t) => !t.hand), found.filter((t) => t.hand)].filter((part) => part.length).map((part) => either(part.map(link))).join(' with ')}</p>\n`;
 }
 
 export function renderGroups(index) {

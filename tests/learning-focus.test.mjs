@@ -458,7 +458,7 @@ test('Library search: the closest name leads across series, and the sort control
  try{
   assert.equal(first(p.doc),'won-hyo','Won-Hyo (ITF) before the Kukkiwon forms that match only through the word Kukkiwon');
   assert.match(p.doc.getElementById('results-summary').textContent,/closest name matches first/);
-  assert.equal(label(p.doc),'Closest name match, then curriculum');
+  assert.equal(label(p.doc),'Closest name match');
  }finally{await done(p);}
  p=await library({search:'?q=Won&sort=name'});
  try{

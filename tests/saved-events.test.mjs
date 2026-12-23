@@ -19,9 +19,19 @@ test('a full or refused storage keeps the events in this page’s memory and say
  target.fail.set=false;assert.equal(store.save({...ev,id:'b'}),true);assert.deepEqual([...createSavedStore(()=>target).read().keys()],['a','b']);
  const refused=createSavedStore(()=>{throw new Error('refused');});assert.equal(refused.read().size,0);assert.equal(refused.save(ev),false);assert.equal(refused.read().size,1);
 });
+test('after a write that failed, the next good one keeps what another tab saved meanwhile, and not what was removed here',()=>{
+ const shared=storage(),one=createSavedStore(()=>shared),two=createSavedStore(()=>shared);
+ one.save(ev);two.save({...ev,id:'b'});shared.fail.set=true;assert.equal(one.save({...ev,id:'c'}),false);one.remove(['b']);
+ shared.fail.set=false;two.save({...ev,id:'d'});assert.deepEqual([...one.read().keys()].sort(),['a','c','d'],'this page shows both');
+ assert.equal(one.save({...ev,id:'e'}),true);assert.deepEqual([...two.read().keys()].sort(),['a','c','d','e']);
+ two.save({...ev,id:'b'});assert.ok(one.read().has('b'),'saved again later');
+});
 test('stored data that is not ours is left out piece by piece',()=>{
  const target=storage();target.setItem(SAVED_KEY,JSON.stringify({version:1,events:[ev,null,7,{id:'x'},{...ev,id:'c',start:'soon',url:'http://example.org'}]}));
  const read=createSavedStore(()=>target).read();assert.deepEqual([...read.keys()],['a','c']);assert.equal(read.get('c').start,null);
+ // A day or a year that no calendar has would stop the whole list.
+ for(const [start,end] of [['9999-12-31','9999-12-31'],['2027-02-31','2027-03-02'],['1027-03-05','1027-03-06']])assert.equal(savedRecord({...ev,start,end}).start,null,start);
+ for(const year of [1e300,99999,-1,'2027'])assert.equal(savedRecord({...ev,year}).year,null,String(year));assert.equal(savedRecord({...ev,start:'2028-02-29',end:'2028-03-01'}).start,'2028-02-29');
  for(const raw of ['[]','{','null','{"version":2,"events":[]}']){target.setItem(SAVED_KEY,raw);assert.equal(createSavedStore(()=>target).read().size,0,raw);}
 });
 test('a change of days or place is told, also from and to a date that is not announced; anything else is not',()=>{

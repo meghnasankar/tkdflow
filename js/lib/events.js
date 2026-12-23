@@ -1,13 +1,19 @@
 /* Event listings: timezone-aware status, independent filters, one ticker. */
 
+/** One formatter for each time zone: making one takes longer than everything else here, and the list asks for more than a thousand. */
+const clocks = new Map();
+function clockOf(timeZone) {
+  if (!clocks.has(timeZone)) clocks.set(timeZone, new Intl.DateTimeFormat('en-US', {
+    timeZone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
+  }));
+  return clocks.get(timeZone);
+}
 /** UTC instant for a wall-clock time in an IANA time zone. */
 export function zonedToUtc(dateStr, timeStr, timeZone) {
   const [y, mo, d] = dateStr.split('-').map(Number);
   const [hh, mm, ss = 0] = (timeStr || '00:00').split(':').map(Number);
   let guess = Date.UTC(y, mo - 1, d, hh, mm, ss);
-  const fmt = new Intl.DateTimeFormat('en-US', {
-    timeZone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
-  });
+  const fmt = clockOf(timeZone);
   // Two passes converge for every real-world offset, including DST edges.
   for (let i = 0; i < 2; i++) {
     const parts = Object.fromEntries(fmt.formatToParts(new Date(guess)).map((p) => [p.type, p.value]));
@@ -106,8 +112,8 @@ const REGIONS = Object.values(REGION_NAMES).flatMap(names => Object.values(names
 /** Words that say something of their own when they are not followed by the rest of a state's name: "India" is not Indiana, and "South
  *  America" not South Dakota. */
 const NOT_A_STATE = ['india', 'mexico', 'south', 'british'], partOfState = term => term.length > 2 && !NOT_A_STATE.includes(term);
-/** Words around a place or a discipline ("events in Texas") that fit every listing here, so that they say nothing about one. */
-const FILLERS = ['taekwondo','tkd','tournament','tournaments','event','events','competition','competitions','in','near','around','at','the'];
+/** Words around a place or a discipline ("next events in Texas") that fit every listing here, so that they say nothing about one. */
+const FILLERS = ['taekwondo','tkd','tournament','tournaments','event','events','competition','competitions','in','near','around','at','the','next','upcoming','coming'];
 /** The full names of the organizations, which the cards give by their initials. WTF was World Taekwondo's name until 2017. The words of a
  *  name are no words of the event: "American" is not every ATA event, nor "world" every one of WT's. So a name counts as a whole, or from
  *  its third word on while it is being typed. */
@@ -117,9 +123,9 @@ const ORGANIZATION_NAMES = [
   ['ITF', 'international taekwondo federation'], ['NCTA', 'national collegiate taekwondo association'], ['USCDKA', 'united states chung do kwan association'],
 ];
 /** Asked for in the plural, where a listing has the singular. */
-const PLURALS = { camps:'camp', championships:'championship', courses:'course', festivals:'festival', olympics:'olympic', seminars:'seminar', womens:'women' };
+const PLURALS = { __proto__: null, camps:'camp', championships:'championship', courses:'course', festivals:'festival', olympics:'olympic', seminars:'seminar', womens:'women' };
 /** What people call the big championships. Only the event's name counts: "national" as a level is half the list, and a World Cup is no Worlds. */
-const SHORT_NAMES = { nationals:/\bnational (?:\S+ ){0,3}championships?\b/, worlds:/\bworld (?!cup )(?:(?!world |cup )\S+ ){0,4}championships?\b/ };
+const SHORT_NAMES = { __proto__: null, nationals:/\bnational (?:\S+ ){0,3}championships?\b/, worlds:/\bworld (?!cup )(?:(?!world |cup )\S+ ){0,4}championships?\b/ };
 const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
 /** True if the event has a day in the month ("march", "mar") or the year ("2027") that the word names. */
 function fallsIn(ev, term) {

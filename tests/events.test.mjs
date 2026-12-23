@@ -242,6 +242,8 @@ test('plain words around a place find what the place alone finds; alone they fin
   assert.ok(ids(place).length>0,place);
   for(const q of [`${place} tournaments`,`events in ${place}`,`tournaments near ${place}`,`taekwondo competition in ${place}`,`the taekwon-do tournament in ${place}`,`${place} event`])same(q,place);
  }
+ same('next tournament in Texas','Texas');same('upcoming AAU events','AAU');same('coming events in Florida','Florida');assert.equal(ids('upcoming events').length,data.events.length);
+ for(const odd of ['constructor','toString','hasOwnProperty','__proto__'])assert.equal(ids(odd).length,0,`“${odd}” is an ordinary word`);
  same('sparring tournaments in Texas','sparring Texas');same('Class C tournaments in Texas','Class C Texas');
  for(const typed of ['Texas t','Texas tou','Texas eve','Texas co'])same(typed,'Texas');   // on the way to “tournaments”, “events”, “competition”
  assert.equal(ids('events').length,data.events.length);assert.equal(ids('taekwondo events in').length,data.events.length,'a place is about to follow');

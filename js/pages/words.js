@@ -20,8 +20,8 @@ const korean = (t) => [t.term, t.hangul && [' ', h('span', { class: 'wp-ko', lan
 /** The source's name and, where the lessons use another one, that too: someone who knows only “High block” must see that “Upward block” is it. */
 const english = (t) => [t.english, t.lesson && [' ', h('span', { class: 'wp-lesson' }, `(in the lessons: ${t.lesson})`)]];
 const side = (t, isKorean) => (isKorean ? korean(t) : english(t));
-/** “Ap-chagi means “Front kick”.” and, where there is one, the sentence that explains it. */
-const meaning = (t) => `${t.term} means “${t.english}”.${t.lesson ? ` In the lessons: “${t.lesson}”.` : ''}${t.plain ? ` ${t.plain}` : ''}`;
+/** “Ap-chagi means “Front kick.”” and, where there is one, the sentence that explains it. */
+const meaning = (t) => `${t.term} means “${t.english}.”${t.lesson ? ` In the lessons: “${t.lesson}.”` : ''}${t.plain ? ` ${t.plain}` : ''}`;
 
 /** Show one of the three parts and put the focus on its new text, with the part's top in view. */
 function show(part, target) {
@@ -32,8 +32,14 @@ function show(part, target) {
   $(part).style.scrollMarginTop = `${header + 12}px`;   // room for the frame of the focus too; the header grows with large letters
   if (box.top < header + 12 || box.bottom > window.innerHeight) $(part).scrollIntoView({ block: 'start' });
 }
-/** New text below the question: focus it, and bring what follows it (the next button) into view too. */
-function reveal(target) { changed = performance.now(); target.focus({ preventScroll: true }); $('wp-result').scrollIntoView({ block: 'nearest' }); }
+/** New text below the question: focus it, and bring what follows it (the next button) into view too. Where both do not fit, with very large letters,
+    the text comes first: whether the answer was right must not stand behind the header. */
+function reveal(target) {
+  changed = performance.now(); target.focus({ preventScroll: true });
+  const result = $('wp-result'), header = document.querySelector('.navbar')?.offsetHeight || 0;
+  result.style.scrollMarginTop = `${header + 12}px`;
+  result.scrollIntoView({ block: result.offsetHeight + header + 28 > window.innerHeight ? 'start' : 'nearest' });
+}
 
 const button = (text, kind, click) => h('button', { type: 'button', class: `btn btn-${kind}`, on: { click: press(click) } }, text);
 

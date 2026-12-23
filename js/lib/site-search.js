@@ -6,7 +6,7 @@
      0 its name is exactly the words   1 its name begins with them   2 one name has them all   3 its names have them together (with its page's)
      4 its text has the words side by side   5 one paragraph has them all   6 its text has them all   7 as the beginning of longer words
    A group stands where its best answer stands. The events come later and always below. */
-import { normalize, plain, applyState, exactNameMatches, matchRank, firstWtForm, readQuery, saysStyle, SMALL_WORDS, STYLE_TERMS, DEFAULT_STATE, BELTS } from './catalog.js';
+import { normalize, plain, applyState, exactNameMatches, matchRank, firstWtForm, firstItfForm, nth, readQuery, saysStyle, SMALL_WORDS, STYLE_TERMS, DEFAULT_STATE, BELTS } from './catalog.js';
 import { answerFor, wording, techniqueFor, letterDistance, soundKey } from './did-you-mean.js';
 
 export const MAX_QUERY = 80;
@@ -48,7 +48,7 @@ export function readAsked(q, names = new Set()) {
   let telling = all.filter((word, i) => named.has(i) || !SMALL_WORDS.has(word));
   const tells = telling.length > 0;   // “the” and “how to” say nothing yet
   if (!tells) telling = all;
-  if (telling.some((word) => word !== 'taekwondo')) telling = telling.filter((word) => word !== 'taekwondo');
+  if (telling.some((word) => word !== 'taekwondo' && word !== 'para')) telling = telling.filter((word) => word !== 'taekwondo');   // “para taekwondo” is no parallel stance
   const typing = /[\p{L}\p{N}]$/u.test(text);   // the last word may not be finished
   return {
     text: text.trim(), telling, tells,
@@ -177,24 +177,40 @@ function besideName(form, said) {
   for (const len of [4, 3, 2, 1]) for (let i = 0; i + len <= said.length; i++) if (names.includes(said.slice(i, i + len).join(''))) return [...said.slice(0, i), ...said.slice(i + len)];
   return null;
 }
+/** On paper: every lesson has a version to read and print. */
+const ON_PAPER = /\b(?:pdfs?|print(?:able|outs?|ed|ing|s)?|worksheets?|handouts?)\b/gi;
+/** The forms that “taegeuk 1 pdf” or “printable koryo” asks for, or null. */
+function onPaper(site, text) {
+  const bare = text.replace(ON_PAPER, ' ').replace(/\s+/g, ' ').trim(), ids = bare && bare !== text ? exactNameMatches(site.forms, bare) : null;
+  const forms = ids ? site.forms.filter((form) => ids.has(form.id) && form.lessonUrl) : [];
+  return forms.length && forms.length < 9 ? forms : null;   // “printable forms” and “poomsae pdf” ask for the page that has them all
+}
 function lessons(site, asked) {
-  const { forms } = site, q = asked.text, exact = exactNameMatches(forms, q), item = (form, rank) => ({ kind: 'lesson', form, rank, title: form.name, ko: form.koreanName, href: `/${form.lessonUrl || `forms.html?q=${encodeURIComponent(form.name)}`}`,
+  const { forms } = site, printed = onPaper(site, asked.text);
+  if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${form.name}: to read and print`, ko: form.koreanName, href: `/companions/${form.id}.html`,
+    note: 'Every movement in words, on a few pages', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
+  const q = asked.text, exact = exactNameMatches(forms, q), item = (form, rank) => ({ kind: 'lesson', form, rank, title: form.name, ko: form.koreanName, href: `/${form.lessonUrl || `forms.html?q=${encodeURIComponent(form.name)}`}`,
     note: [form.organization, form.beltLabel, `${form.moves} movements`].join(' · '), more: form.lessonUrl ? { href: `/companions/${form.id}.html`, text: 'Read or print' } : null });
   const said = wordsOf(plain(q));
+  // A grade as the cards write it: “ninth kup” and “gup 9” are “9th gup”.
+  const read = said.includes('gup') ? readAsked(plain(q).replace(/\b(\d{1,2})(?= gup\b)/g, (n) => nth(Number(n))), site.formNames) : asked;
   const found = applyState(forms, { ...DEFAULT_STATE, q }).flatMap((form) => {
     const own = formWords(form), beside = besideName(form, said)?.filter((word) => !SMALL_WORDS.has(word));
     // Its whole name, and what a school calls it or what it says about itself: this form is meant. The last word may not be finished (“do san tu”).
     if (!exact && beside?.every((word) => saysStyle(word) || own.some((w) => w.startsWith(word)))) return [item(form, 1)];
     const rank = exact ? 0 : matchRank(form, q);
-    if (rank < 2 || (rank === 2 && asked.words.every(({ word }) => word.length > 2))) return [item(form, rank === 2 ? 3 : rank)];
+    if (rank < 2 || (rank === 2 && read.words.every(({ word }) => word.length > 2))) return [item(form, rank === 2 ? 3 : rank)];
     // Its text: by whole words here, or “ring” would find every form with “during”.
-    if (!asked.words.every((word) => own.some((said) => isWord(said, word, true)))) return [];
-    const whole = asked.words.every((word) => own.some((said) => isWord(said, word)));   // “yell” is not “yellow”
+    if (!read.words.every((word) => own.some((said) => isWord(said, word, true)))) return [];
+    const whole = read.words.every((word) => own.some((said) => isWord(said, word)));   // “yell” is not “yellow”
     return [item(form, !whole ? 7 : asked.words.length > 1 && asked.telling.includes('belt') ? 1 : 5)];
   });
   // White-belt forms leave out the first WT form, which is filed under yellow: the library says so, and so does this.
   const first = firstWtForm(forms, { ...DEFAULT_STATE, q });
   if (first && !found.some((i) => i.form === first)) found.push({ ...item(first, 1), note: `WT / Kukkiwon schools usually start with this form · ${first.beltLabel} here` });
+  // ITF has no pattern for the 10th gup, and the word is mostly theirs: the first one belongs here too.
+  const tul = firstItfForm(forms, { ...DEFAULT_STATE, q });
+  if (tul && !found.some((i) => i.form === tul)) found.push({ ...item(tul, 1), note: 'ITF white belts (10th gup) learn single exercises first. This is the first pattern, for the 9th gup.' });
   return group('lessons', 'Form lessons', found, { href: link('/forms.html', q), text: 'in the forms library' });
 }
 
@@ -275,7 +291,7 @@ export function searchSite(site, q, { accounts = true } = {}) {
     lessons(site, asked), techniques(site, asked), words(site, asked), group('pages', 'Pages and guides', places(pages, asked)),
     group('community', 'Discussion guides', places(site.guides, asked), { href: link('/community.html', asked.telling.join(' ')), text: 'in the discussions' }),
   ].filter(Boolean);
-  const said = answerFor(site.forms, asked.text), told = (said?.range || (said?.series && groups.length && readQuery(asked.text).series)) && !asksForForms(asked.text) ? null : said;
+  const said = onPaper(site, asked.text) ? null : answerFor(site.forms, asked.text), told = (said?.range || (said?.series && groups.length && readQuery(asked.text).series)) && !asksForForms(asked.text) ? null : said;
   const answer = told?.sure || !groups.some((g) => g.best < 2 && g.id !== 'lessons') ? told : null;
   // Beside a good answer, words that only happen to stand in the same text say nothing: “stances … back out” for “back stance”. And the name of a
   // form that is not here is no beginning of another word: “In Wha” is not “What scores”.

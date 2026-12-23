@@ -107,7 +107,7 @@ test('page: a whole round with four answers; the focus is on the new text and th
   assert.equal(p.$('wp-word').querySelector('.wp-ko').getAttribute('lang'),'ko');
   p.wrong(first).click();
   assert.equal(p.active().className,'wp-verdict');
-  assert.ok(p.active().textContent.startsWith(`Not this one. ${first.term} means “${first.english}”.`),p.active().textContent);
+  assert.ok(p.active().textContent.startsWith(`Not this one. ${first.term} means “${first.english}.”`),p.active().textContent);
   assert.ok(p.$('wp-answers').querySelectorAll('.wp-choice').every(b=>b.disabled),'one answer only');
   assert.match(p.choice(first.id).className,/is-correct/);assert.match(p.choice(first.id).textContent,/\(correct answer\)$/);
   assert.equal(p.$('wp-answers').querySelectorAll('.is-wrong').length,1);assert.match(p.$('wp-answers').querySelector('.is-wrong').textContent,/\(your answer\)$/);
@@ -154,7 +154,7 @@ test('page: where the lessons use another name, the question, the answers and th
   for(let i=0;i<blocks.length;i++){
    const t=p.current();
    for(const b of p.$('wp-answers').querySelectorAll('.wp-choice'))assert.equal(b.textContent,shown(byId.get(b.dataset.word)));
-   p.choice(t.id).click();assert.equal(p.active().textContent.includes(`In the lessons: “${t.lesson}”.`),Boolean(t.lesson),t.id);
+   p.choice(t.id).click();assert.equal(p.active().textContent.includes(`In the lessons: “${t.lesson}.”`),Boolean(t.lesson),t.id);
    p.press(i<blocks.length-1?'Next word':'Finish');
   }
   p.press('Choose other words');p.start('blocks',{way:'en',how:'card'});
@@ -182,6 +182,9 @@ test('page: a part that is scrolled to keeps clear of the header, however tall i
  try{
   const bar=p.doc.createElement('header');bar.className='navbar';bar.offsetHeight=109;p.doc.body.append(bar);
   p.start('kicks');assert.equal(p.$('wp-round').style.scrollMarginTop,'121px');assert.equal(p.doc.scrolls.at(-1).element,p.$('wp-round'));
+  p.wrong(p.current()).click();const seen=p.doc.scrolls.at(-1);assert.equal(seen.element,p.$('wp-result'));assert.equal(seen.options.block,'nearest');assert.equal(p.$('wp-result').style.scrollMarginTop,'121px');
+  p.press('Next word');globalThis.window.innerHeight=600;p.$('wp-result').offsetHeight=540;p.wrong(p.current()).click();
+  assert.equal(p.doc.scrolls.at(-1).options.block,'start','with very large letters “Not this one” comes first, not the button after it');
   p.press('End practice');assert.equal(p.$('wp-done').style.scrollMarginTop,'121px');
  }finally{p.restore();}
 });

@@ -1,7 +1,9 @@
 /* Events a visitor saved, kept only in this browser (localStorage), never sent anywhere. Each keeps the dates and the place as they were
    when it was saved, so that the page can say when the organizer has changed them. */
 export const SAVED_KEY='tkdflow.savedEvents.v1';
-const isDay=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value));
+/** A day of the calendar in this century: the page works out times from it, and an impossible one would stop the whole list. */
+const isDay=value=>typeof value==='string'&&/^20\d{2}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value).toISOString().startsWith(value);
+const isYear=value=>Number.isInteger(value)&&value>=2000&&value<2100;
 const isText=(value,most)=>typeof value==='string'&&value.length>0&&value.length<=most;
 const web=value=>{try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:null;}catch{return null;}};
 
@@ -12,32 +14,33 @@ const OFF={cancelled:'canceled',postponed:'postponed'};
 export function savedRecord(ev){
  if(!isText(ev?.id,200)||!isText(ev.name,500))return null;
  const dated=isDay(ev.start)&&isDay(ev.end)&&ev.end>=ev.start;
- return {id:ev.id,name:ev.name,year:Number.isInteger(ev.year)?ev.year:null,start:dated?ev.start:null,end:dated?ev.end:null,location:isText(ev.location,500)?ev.location:'',url:web(ev.eventUrl||ev.source||ev.url),...(Object.hasOwn(OFF,ev.status||'')?{status:ev.status}:{})};
+ return {id:ev.id,name:ev.name,year:isYear(ev.year)?ev.year:null,start:dated?ev.start:null,end:dated?ev.end:null,location:isText(ev.location,500)?ev.location:'',url:web(ev.eventUrl||ev.source||ev.url),...(Object.hasOwn(OFF,ev.status||'')?{status:ev.status}:{})};
 }
 
 /** Reads the browser's storage each time, so that two open tabs do not undo each other's saves. Where the browser refuses, the events stay
- *  in this page's memory, and `persistent` is false. */
+ *  in this page's memory, and `persistent` is false. If it keeps them again later, what another tab saved meanwhile is kept too. */
 export function createSavedStore(source=()=>globalThis.localStorage){
- let memory=new Map(),persistent=true;
+ let memory=new Map(),persistent=true;const removed=new Set();   // here, since the browser refused
  const storage=()=>{const target=source();if(!target)throw new Error('No storage');return target;};
  const read=()=>{
-  if(persistent)try{
+  try{
    const raw=storage().getItem(SAVED_KEY);let rows=[];
    try{const data=JSON.parse(raw);if(data?.version===1&&Array.isArray(data.events))rows=data.events;}catch{/* unreadable: nothing is saved, and the next save replaces it */}
-   memory=new Map(rows.map(savedRecord).filter(Boolean).map(row=>[row.id,row]));
+   const kept=rows.map(savedRecord).filter(Boolean).map(row=>[row.id,row]);
+   memory=new Map(persistent?kept:[...kept.filter(([id])=>!removed.has(id)),...memory]);
   }catch{persistent=false;}
   return new Map(memory);
  };
  const write=next=>{
   memory=next;
-  try{storage().setItem(SAVED_KEY,JSON.stringify({version:1,events:[...next.values()]}));persistent=true;}catch{persistent=false;}
+  try{storage().setItem(SAVED_KEY,JSON.stringify({version:1,events:[...next.values()]}));persistent=true;removed.clear();}catch{persistent=false;}
   return persistent;
  };
  return {
   read,
   /** Also takes the event's dates and place of today for one that is saved already. True if the browser keeps it. */
-  save(ev){const next=read(),record=savedRecord(ev);if(record)next.set(record.id,record);return write(next);},
-  remove(ids){const next=read();for(const id of ids)next.delete(id);return write(next);},
+  save(ev){const next=read(),record=savedRecord(ev);if(record){next.set(record.id,record);removed.delete(record.id);}return write(next);},
+  remove(ids){const next=read();for(const id of ids){next.delete(id);removed.add(id);}return write(next);},
   get persistent(){return persistent;},
  };
 }

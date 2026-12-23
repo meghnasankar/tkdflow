@@ -80,6 +80,30 @@ test('a form is found first by its name with the words its style uses, also whil
  assert.ok(!group('koryo side kick','lessons'),'the technique is asked for, not the form');
 });
 
+test('a grade in any spelling finds the pattern that the library finds; the 10th gup finds the first form of both styles',()=>{
+ const own=q=>applyState(index.forms,stateFromParams(new URLSearchParams({q}))).map(f=>f.id),shown=q=>(group(q,'lessons')?.items||[]).map(i=>i.form.id);
+ for(const n of [9,8,7,6,5,4])for(const q of [`${n}th gup`,`${n}th kup`,`gup ${n}`,`${n}. kup`,`${n}gup`,`${['fourth','fifth','sixth','seventh','eighth','ninth'][n-4]} gup`,`itf ${n}th kup`]){
+  const want=own(q);assert.equal(want.length>0,true,q);assert.deepEqual(want.filter(id=>!shown(q).includes(id)),[],q);
+ }
+ for(const q of ['10th gup','10. kup','gup 10']){
+  assert.deepEqual(shown(q).sort(),['chon-ji','taegeuk-1'],q);
+  assert.match(group(q,'lessons').items.find(i=>i.form.id==='chon-ji').note,/ITF white belts \(10th gup\) learn single exercises first\. This is the first pattern, for the 9th gup\./);
+ }
+});
+
+test('a form on paper: “taegeuk 1 pdf” leads to its version to read and print, “printable forms” to the page that has them all',()=>{
+ for(const q of ['taegeuk 1 pdf','printable taegeuk 1','Taegeuk Il Jang handout']){assert.equal(first(q),'lessons /companions/taegeuk-1.html',q);assert.equal(find(q).note,null,q);}
+ assert.equal(group('itf forms pdf','lessons').items.length,6);assert.equal(first('do-san worksheet'),'lessons /companions/do-san.html');
+ for(const q of ['printable forms','poomsae pdf','handout for students','pdf'])assert.equal(first(q),'pages /companions.html',q);
+ assert.equal(first('koryo'),'lessons /koryo.html');
+});
+
+test('questions as people type them: small words more, a silent k, and para taekwondo is no parallel stance',()=>{
+ assert.equal(first('wt vs itf'),'pages /start-here.html#sh-styles');assert.ok(group('can’t log in','pages').items.some(i=>i.href.startsWith('/auth.html')));
+ assert.equal(betterSpelling(site,find('nife hand block').asked),'knife hand block');
+ assert.ok(!group('para taekwondo','techniques')&&!group('para taekwondo','words'));assert.match(first('parallel stance'),/techniques/);
+});
+
 test('a short word is no run of small words: “ATU” is not “At USA”, and “ATA” is not “At AAU” or “at a time”; longer names may be written in one',()=>{
  const titles=q=>find(q).groups.flatMap(g=>g.items.map(i=>i.title));
  for(const q of ['ATU','ATA','the ATA'])for(const title of titles(q))assert.doesNotMatch(title,/At USA|At AAU|at a time/,q);
