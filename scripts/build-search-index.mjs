@@ -51,7 +51,7 @@ const ALSO_ASKED = {
   'move-quiz.html': ['name the move', 'which move is this', 'move quiz', 'technique quiz', 'quiz', 'test yourself', 'practice names', 'learn the names of moves', 'game'],
   'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'vocabulary quiz', 'vocabulary test'],
   'companions.html': ['print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'test yourself', 'quiz'],
-  'school-forms.html': ['my school', 'curriculum', 'belt order', 'for teachers', 'for instructors', 'for coaches'],
+  'school-forms.html': ['my school', 'curriculum', 'belt order', 'for teachers', 'for instructors', 'for coaches', 'send a list to students', 'qr code'],
   'videos.html': ['videos', 'youtube', 'movies', 'video gallery'],
   'history.html': ['who invented taekwondo', 'where taekwondo comes from'],
   'competitions.html': ['tournaments', 'competitions', 'calendar', 'event calendar', 'tournament near me', 'championships', 'saved events', 'google calendar', 'calendar subscription', 'events by year, country and discipline', 'events by state', 'events by country', 'tournaments by state'],

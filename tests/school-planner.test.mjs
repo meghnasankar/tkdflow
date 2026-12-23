@@ -35,6 +35,13 @@ test('text is cleaned and bounded; nothing is prefilled',()=>{
  assert.equal(cleanText('Café',60),'Café','NFC');
  assert.equal(cleanText('😀'.repeat(70),60),'😀'.repeat(60),'counted by character, never splitting one');
  assert.equal(addLevel(emptyList(),'   ').error,'Type a belt or level name first.');
+ // Letters that draw nothing (zero-width, Hangul filler, empty Braille pattern) are no name; beside others they stay, since emoji are joined with one.
+ const blank='\u200b\u3164\u2800',white=build(['White']);
+ assert.equal(addLevel(emptyList(),blank).error,'Type a belt or level name first.');assert.equal(renameLevel(white,white.levels[0].id,blank).error,'A level needs a name.');
+ assert.equal(addForm(white,white.levels[0].id,{kind:'custom',name:blank}).error,'Type a form name first.');
+ assert.match(validateLevels([{label:blank,forms:[]}]).error,/no name/);assert.match(validateLevels([{label:'A',forms:[{name:blank}]}]).error,/no name/);
+ assert.equal(validateLevels([{label:blank,forms:[{name:blank}]}],{keepIds:true}).error,undefined,'a list that is saved already stays readable');
+ assert.equal(cleanText('👨‍👩‍👧 띠',60),'👨‍👩‍👧 띠');
  let l=emptyList();for(let i=0;i<LIMITS.levels;i++)l=addLevel(l,`L${i}`).list;
  assert.match(addLevel(l,'one more').error,/up to 30 levels/);
  let one=build(['White']);const id=one.levels[0].id;
@@ -347,6 +354,7 @@ test('page: import shows a literal preview first; Cancel keeps the list, Replace
   assert.deepEqual(p.saved().levels.map(l=>l.label),['Mine']);
   await choose(file(good).f);p.$('sp-preview-replace').click();
   assert.deepEqual(p.saved().levels.map(l=>l.label),['<b>Black</b>','Red']);is(p.doc.activeElement,p.$('sp-list-title'));
+  is(p.doc.scrolls.at(-1)?.element,p.$('sp-status'),'and the page moves up to what was done');
   assert.equal(p.status(),'Imported 2 levels, 2 forms.');assert.equal(p.level(0).head.textContent,'<b>Black</b>');
   // The largest valid list, measured as a real file is (UTF-8 bytes), still imports.
   const biggest=exportText(worst('😀'));

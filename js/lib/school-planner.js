@@ -37,6 +37,10 @@ export function cleanText(value, max) {
   const chars = Array.from(text);
   return chars.length > max ? chars.slice(0, max).join('').trimEnd() : text;
 }
+// Letters that draw nothing: zero-width signs, Hangul fillers, the empty Braille pattern. Only looked for, never taken out: emoji are joined with one.
+const UNSEEN = /[\p{Default_Ignorable_Code_Point}\u2800\s]/gu;
+/** Is there nothing to see in this name? */
+const unseen = (name) => !name.replace(UNSEEN, '');
 const tooLong = (value, max) => Array.from(String(value ?? '').replace(HALVES, '$1').normalize('NFC').replace(/\s+/g, ' ').replace(UNSAFE, '').trim()).length > max;
 
 let counter = 0;
@@ -59,7 +63,7 @@ const findLevel = (list, levelId) => list.levels.findIndex((l) => l.id === level
 
 export function addLevel(list, label, id) {
   const clean = cleanText(label, LIMITS.label);
-  if (!clean) return { error: 'Type a belt or level name first.' };
+  if (unseen(clean)) return { error: 'Type a belt or level name first.' };
   if (list.levels.length >= LIMITS.levels) return { error: `A list can have up to ${LIMITS.levels} levels.` };
   const next = copy(list);
   const level = { id: id || makeId(idsIn(list)), label: clean, forms: [] };
@@ -70,7 +74,7 @@ export function addLevel(list, label, id) {
 export function renameLevel(list, levelId, label) {
   const i = findLevel(list, levelId), clean = cleanText(label, LIMITS.label);
   if (i < 0) return { error: 'That level is no longer in the list.' };
-  if (!clean) return { error: 'A level needs a name.' };
+  if (unseen(clean)) return { error: 'A level needs a name.' };
   if (clean === list.levels[i].label) return { list, unchanged: true };
   const next = copy(list);
   next.levels[i].label = clean;
@@ -110,7 +114,7 @@ export function addForm(list, levelId, entry, id) {
     form = { kind: 'lesson', lesson: entry.lesson };
   } else if (entry?.kind === 'custom') {
     const name = cleanText(entry.name, LIMITS.name);
-    if (!name) return { error: 'Type a form name first.' };
+    if (unseen(name)) return { error: 'Type a form name first.' };
     form = { kind: 'custom', name };
   } else return { error: 'Unknown form.' };
   const next = copy(list);
@@ -170,6 +174,7 @@ export function validateLevels(levels, { keepIds = false } = {}) {
   if (!Array.isArray(levels)) return { error: 'The file has no list of levels.' };
   if (levels.length > LIMITS.levels) return { error: `The file has ${levels.length} levels; the limit is ${LIMITS.levels}.` };
   const taken = new Set(), out = [];
+  const nameless = keepIds ? (name) => !name : unseen;   // a list saved before this was checked stays readable
   const idFor = (raw) => {
     const id = keepIds && typeof raw === 'string' && ID.test(raw) && !taken.has(raw) ? raw : makeId(taken);
     taken.add(id);
@@ -181,7 +186,7 @@ export function validateLevels(levels, { keepIds = false } = {}) {
     if (typeof level.label !== 'string') return { error: `Level ${n} has no name.` };
     if (tooLong(level.label, LIMITS.label)) return { error: `Level ${n}’s name is longer than ${LIMITS.label} characters.` };
     const label = cleanText(level.label, LIMITS.label);
-    if (!label) return { error: `Level ${n} has no name.` };
+    if (nameless(label)) return { error: `Level ${n} has no name.` };
     if (!Array.isArray(level.forms)) return { error: `Level ${n} has no list of forms.` };
     if (level.forms.length > LIMITS.forms) return { error: `Level ${n} has ${level.forms.length} forms; the limit is ${LIMITS.forms}.` };
     const forms = [];
@@ -197,7 +202,7 @@ export function validateLevels(levels, { keepIds = false } = {}) {
         if (typeof form.name !== 'string') return { error: `${where} has no name.` };
         if (tooLong(form.name, LIMITS.name)) return { error: `${where} has a name longer than ${LIMITS.name} characters.` };
         const name = cleanText(form.name, LIMITS.name);
-        if (!name) return { error: `${where} has no name.` };
+        if (nameless(name)) return { error: `${where} has no name.` };
         forms.push({ id: idFor(form.id), kind: 'custom', name });
       }
     }

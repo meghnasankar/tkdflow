@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My school’s taekwondo forms by belt: make a list — TKDflow</title>
-<meta name="description" content="Write down your school’s belts or levels in your own order, add the forms for each one and print the list. It stays in your browser, no account needed.">
+<meta name="description" content="Write down your school’s belts or levels in your own order, add the forms for each, and print the list or share it as a link or QR code. No account.">
 <link rel="canonical" href="https://tkdflow.com/school-forms.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TKDflow">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="My school’s taekwondo forms by belt: make a list — TKDflow">
-<meta property="og:description" content="Write down your school’s belts or levels in your own order, add the forms for each one and print the list. It stays in your browser, no account needed.">
+<meta property="og:description" content="Write down your school’s belts or levels in your own order, add the forms for each, and print the list or share it as a link or QR code. No account.">
 <meta property="og:url" content="https://tkdflow.com/school-forms.html">
 <meta property="og:image" content="https://tkdflow.com/assets/og-animation-v2.png">
 <meta property="og:image:type" content="image/png">
@@ -28,6 +28,7 @@
 <script type="module" src="/js/site.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Forms Library","item":"https://tkdflow.com/forms.html"},{"@type":"ListItem","position":2,"name":"My school’s forms","item":"https://tkdflow.com/school-forms.html"}]}</script>
 <!-- /layout:head -->
+<meta name="format-detection" content="telephone=no">
 <link rel="stylesheet" href="/css/content.css">
 <link rel="stylesheet" href="/css/planner.css">
 <script type="module" src="/js/pages/school-planner.js"></script>
@@ -58,20 +59,40 @@
 </header>
 <!-- /layout:header -->
 <main id="main" tabindex="-1">
- <div class="page-hero"><div class="container"><p class="section-label on-dark">Forms library</p><h1>My school’s forms</h1><p>Write down your school’s belt or level names in your own order, add the forms for each, and print the list.</p></div></div>
+ <div class="page-hero"><div class="container"><p class="section-label on-dark">Forms library</p><h1 id="sp-head">My school’s forms</h1><p id="sp-head-text">Write down your school’s belt or level names in your own order, add the forms for each, and print the list.</p></div></div>
 
  <div class="container content-narrow sp-main">
-  <p class="sp-nojs" id="sp-nojs">This organizer needs JavaScript. You can still browse every form in the <a href="/forms.html">forms library</a>.</p>
+  <p class="sp-nojs" id="sp-nojs">This page needs JavaScript, also to show a list that someone sent you. You can still browse every form in the <a href="/forms.html">forms library</a>.</p>
   <p class="sp-loading" id="sp-loading" role="status" hidden>Loading the lesson list…</p>
   <div class="status-panel status-error" id="sp-load-error" role="alert" hidden>
-   <p>The list of TKDflow lessons couldn’t load, so the organizer can’t open yet.</p>
+   <p>The list of TKDflow lessons couldn’t load, so this page can’t open yet.</p>
    <p><button type="button" class="btn btn-secondary btn-sm" id="sp-load-retry">Try again</button></p>
+  </div>
+
+  <section class="sp-got" id="sp-got" aria-labelledby="sp-got-title" hidden>
+   <p class="sp-print-title">A list of forms that someone sent as a link</p>
+   <div class="notice notice-info">
+    <p><strong>The names in this list are the sender’s own words.</strong> TKDflow did not write them and has not checked them. Only the lessons that the list links to are from TKDflow. <span class="sp-got-close">If you don’t know who sent you this link, close the page.</span></p>
+   </div>
+   <h2 id="sp-got-title" tabindex="-1">The sender’s list</h2>
+   <p class="sp-got-how" id="sp-got-how">Press your belt or level to see its forms. <button type="button" class="btn btn-secondary btn-sm" id="sp-got-all">Open all levels</button></p>
+   <ol class="sp-got-levels" id="sp-got-levels"></ol>
+   <p class="sp-actions sp-got-actions"><button type="button" class="btn btn-primary btn-sm" id="sp-keep">Keep this list in my browser</button> <a class="btn btn-secondary btn-sm" id="sp-got-own" href="/school-forms.html">Make my own list</a> <button type="button" class="btn btn-secondary btn-sm" id="sp-got-print">Print this list</button></p>
+   <div class="notice notice-warn sp-keep-confirm" id="sp-keep-confirm" hidden>
+    <p id="sp-keep-text" tabindex="-1"></p>
+    <p class="sp-actions"><button type="button" class="btn btn-secondary btn-sm" id="sp-keep-yes">Replace my list</button> <button type="button" class="btn btn-secondary btn-sm" id="sp-keep-no">Cancel</button></p>
+   </div>
+  </section>
+
+  <div class="status-panel status-error" id="sp-broken" hidden>
+   <p id="sp-broken-text"></p>
+   <p><a class="btn btn-secondary btn-sm" href="/school-forms.html">Go to My school’s forms</a></p>
   </div>
 
   <div class="sp-app" id="sp-app" hidden>
    <div class="sp-intro">
     <p>Schools teach forms in different orders and under different belt names. Add your school’s own names in your order, then the forms for each. Use belt or level names only: please don’t add people’s names or other personal details.</p>
-    <p>This list is saved only in this browser on this device. It isn’t part of your account and it is separate from <a href="/learning.html">saved forms and progress</a>. Use Export to keep a copy or move it to another device.</p>
+    <p>This list is saved only in this browser on this device. It isn’t part of your account and it is separate from <a href="/learning.html">saved forms and progress</a>. Use Export to keep a copy or move it to another device, or Share to send it to others as a link.</p>
    </div>
    <p class="sp-storage" id="sp-storage"></p>
 
@@ -92,11 +113,26 @@
     <h2 id="sp-list-title" tabindex="-1">Your list</h2>
     <p class="sp-empty" id="sp-empty">No levels yet. Add your first belt or level above.</p>
     <ol class="sp-levels" id="sp-levels"></ol>
+    <div class="sp-print-code" id="sp-print-code"></div>
    </section>
 
    <section class="sp-tools" aria-labelledby="sp-tools-title">
-    <h2 id="sp-tools-title">Print, export or import</h2>
-    <p class="sp-actions"><button type="button" class="btn btn-secondary btn-sm" id="sp-print">Print this list</button> <button type="button" class="btn btn-secondary btn-sm" id="sp-export">Export a copy (.json)</button> <button type="button" class="btn btn-secondary btn-sm" id="sp-clear">Clear the list</button></p>
+    <h2 id="sp-tools-title">Share, print, export or import</h2>
+    <p class="sp-actions"><button type="button" class="btn btn-primary btn-sm" id="sp-share-open" aria-expanded="false" aria-controls="sp-share">Share this list</button> <button type="button" class="btn btn-secondary btn-sm" id="sp-print">Print this list</button> <button type="button" class="btn btn-secondary btn-sm" id="sp-export">Export a copy (.json)</button> <button type="button" class="btn btn-secondary btn-sm" id="sp-clear">Clear the list</button></p>
+    <p class="sp-status sp-share-status" id="sp-share-none" role="status"></p>
+    <section class="sp-share" id="sp-share" aria-labelledby="sp-share-title" hidden>
+     <h3 id="sp-share-title" tabindex="-1">Send the list as a link</h3>
+     <p>Everyone who has the link can read the list and pass it on, so check that no one’s name is in it. The link holds the list as it is now: if you change the list later, send a new link.</p>
+     <div id="sp-share-ready">
+      <label for="sp-share-link">Link to this list</label>
+      <div class="sp-row"><input type="text" id="sp-share-link" readonly spellcheck="false"><button type="button" class="btn btn-primary btn-sm" id="sp-share-copy">Copy link</button> <button type="button" class="btn btn-secondary btn-sm" id="sp-share-send" hidden>Send link</button></div>
+      <p class="sp-status sp-share-status" id="sp-share-status" role="status"></p>
+      <p class="sp-share-see"><a id="sp-share-see" href="/school-forms.html">See the list as others will see it</a></p>
+      <figure class="sp-code" id="sp-code"><div id="sp-code-picture"></div><figcaption>Point a camera at this QR code to open the list.</figcaption></figure>
+      <p class="sp-check" id="sp-share-print-row"><label for="sp-share-print"><input type="checkbox" id="sp-share-print" autocomplete="off"> Print this code below the list</label></p>
+     </div>
+     <p class="sp-share-why" id="sp-share-why" hidden></p>
+    </section>
     <div class="notice notice-warn sp-clear-confirm" id="sp-clear-confirm" hidden>
      <p id="sp-clear-text" tabindex="-1"></p>
      <p class="sp-actions"><button type="button" class="btn btn-secondary btn-sm" id="sp-clear-yes">Clear the list</button> <button type="button" class="btn btn-secondary btn-sm" id="sp-clear-no">Keep it</button></p>

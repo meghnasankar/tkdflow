@@ -1,11 +1,12 @@
-/* My school's forms: private, browser-only organizer. */
+/* My school's forms: private, browser-only organizer; and a list that came with a link. */
 .sp-main { padding-top: 28px; }
 @media screen { .sp-main { min-height: calc(100vh - 240px); } }   /* the script fills this part: until then the footer stays below the window */
 .sp-intro { display: grid; gap: 8px; margin-bottom: 12px; color: var(--gray-600); line-height: 1.6; }
 .sp-intro a, .sp-nojs a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 .sp-storage { font-size: .88rem; color: var(--gray-600); margin-bottom: 16px; }
 .sp-storage.is-warn { padding: 10px 14px; border-left: 3px solid var(--gold); background: var(--gold-light); color: #713F12; border-radius: var(--radius-sm); }
-.sp-conflict, .sp-clear-confirm, .sp-preview { margin: 0 0 16px; }
+.sp-conflict, .sp-clear-confirm, .sp-preview, .sp-keep-confirm { display: block; margin: 12px 0 16px; }   /* not side by side, as other notices: on a phone that squeezes the text */
+.sp-conflict { scroll-margin-top: 84px; }   /* clear of the header when the page moves to it */
 .sp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .sp-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
 .sp-row input, .sp-row select { flex: 1 1 12em; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); font: inherit; color: var(--navy); }
@@ -14,11 +15,11 @@
 .sp-add-level label, .sp-level label, .sp-import label { display: block; font-weight: 700; font-size: .88rem; color: var(--navy); margin-bottom: 4px; }
 .sp-status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 44px; margin-bottom: 8px; }
 .sp-status { color: var(--navy); font-weight: 600; }
-.sp-status:focus, .sp-list h2:focus, .sp-level h3:focus, .sp-preview h3:focus, .sp-conflict p:focus, .sp-clear-confirm p:focus { outline: 3px solid var(--red); outline-offset: 2px; }
+.sp-status:focus, .sp-storage:focus, .sp-list h2:focus, .sp-level h3:focus, .sp-preview h3:focus, .sp-conflict p:focus, .sp-clear-confirm p:focus, .sp-share h3:focus, .sp-keep-confirm p:focus, .sp-got h2:focus { outline: 3px solid var(--red); outline-offset: 2px; }
 
 .sp-list h2, .sp-tools h2 { font-size: clamp(1.2rem, 3vw, 1.45rem); margin: 8px 0 8px; }
 .sp-empty { color: var(--gray-600); }
-.sp-levels { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: sp-level; }
+.sp-levels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: sp-level; }
 .sp-level { padding: 14px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); overflow-wrap: anywhere; counter-increment: sp-level; }
 .sp-level-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .sp-level h3 { flex: 1 1 10em; min-width: 0; margin: 0; font-size: 1.1rem; color: var(--navy); }
@@ -33,7 +34,7 @@
 .sp-form-name a { color: var(--red-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .sp-form-meta { font-size: .82rem; color: var(--gray-600); }
 .sp-forms-empty { color: var(--gray-600); font-size: .9rem; margin: 8px 0; }
-.sp-add-form { display: grid; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--gray-100); }
+.sp-add-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--gray-100); }
 .sp-error { color: var(--red-dark); font-size: .88rem; font-weight: 600; }
 
 .sp-tools { margin-top: 28px; }
@@ -42,7 +43,48 @@
 .sp-hint { font-size: .85rem; color: var(--gray-600); margin-top: 4px; }
 .sp-preview-list { margin: 8px 0 0; padding-left: 1.4em; display: grid; gap: 4px; overflow-wrap: anywhere; }
 .sp-preview-list ul { margin: 2px 0 0; padding-left: 1.2em; }
-.sp-print-note, .sp-print-url, .sp-print-title { display: none; }
+
+/* The link to the list and its QR code. The code grows with the window, so that a class can read it from a screen, but always fits in it. */
+.sp-tools .btn, .sp-got .btn, .sp-main .status-panel .btn { min-height: 44px; }
+.sp-share { margin: 12px 0; padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50); }
+.sp-share h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.sp-share label { font-weight: 700; font-size: .88rem; color: var(--navy); }
+.sp-share-see { margin: 4px 0 0; }
+.sp-share-see a { display: inline-block; padding: 10px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+#sp-share-ready > label { display: block; margin: 12px 0 4px; }
+.sp-code { margin: 8px 0 0; }
+.sp-code-svg { display: block; width: 100%; max-width: 34rem; max-width: min(34rem, calc(100vh - 150px)); min-width: 220px; height: auto; }
+.sp-code figcaption { margin-top: 6px; font-size: .88rem; color: var(--gray-600); }
+.sp-check label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.sp-check input { flex: none; width: 20px; height: 20px; accent-color: var(--red); }
+.sp-share-why { margin-top: 10px; font-weight: 600; color: var(--navy); }
+.sp-share-status:not(:empty) { margin: 10px 0; }   /* empty it takes no room, but stays there: a screen reader only hears a change in what is already on the page */
+
+/* A list that came with a link. Its words are a stranger's: marks piled on a letter must not be drawn over anything but their own row (contain). */
+.sp-got > * + * { margin-top: 16px; }
+.sp-got h2 { font-size: clamp(1.2rem, 3vw, 1.45rem); }
+.sp-got-how { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.sp-got-levels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 0; list-style: none; counter-reset: sp-got; overflow-wrap: anywhere; }
+.sp-got-levels > li { counter-increment: sp-got; min-width: 0; }
+.sp-got-levels details { border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); }
+.sp-got-levels summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 52px; padding: 10px 16px; cursor: pointer; list-style: none; }
+.sp-got-levels summary, .sp-got-forms > li { contain: paint; }
+.sp-got-levels summary::-webkit-details-marker { display: none; }
+.sp-got-levels summary::before { content: ""; flex: none; width: .55em; height: .55em; margin-right: .2em; border: solid var(--red-dark); border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg); }
+.sp-got-levels details[open] > summary::before { transform: rotate(45deg) translate(-.12em, -.12em); }
+.sp-got-levels summary:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+.sp-got-levels summary:focus-visible { outline-offset: -3px; box-shadow: none; border-radius: var(--radius); }
+.sp-got-levels h3 { flex: 1 1 8em; min-width: 0; font-size: 1.1rem; }
+.sp-got-levels h3::before { content: counter(sp-got) ". "; color: var(--gray-600); }
+.sp-got-forms { margin: 0; padding: 0 16px 6px; list-style: none; }
+.sp-got-forms > li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; min-height: 48px; padding: 2px 0; border-top: 1px solid var(--gray-100); }
+.sp-got-name { flex: 1 1 10em; min-width: 0; color: var(--navy); }
+.sp-got-forms a { padding: 11px 0; color: var(--red-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.sp-got-forms a.sp-got-text { font-weight: 600; font-size: .9rem; }
+.sp-got-forms a:focus-visible { outline-offset: -2px; }
+.sp-got-none { padding: 0 16px 14px; font-size: .9rem; }
+
+.sp-print-note, .sp-print-url, .sp-print-title, .sp-print-code { display: none; }
 
 @media (max-width: 480px) {
   .sp-add-level, .sp-level { padding: 12px; }
@@ -51,7 +93,8 @@
 
 @media print {
   header, footer, .skip-link, .page-hero, .sp-intro, .sp-storage, .sp-conflict, .sp-add-level, .sp-status-row,
-  .sp-empty, .sp-tools, .sp-rename, .sp-add-form, .sp-buttons, .sp-forms-empty, .sp-error, .sp-nojs { display: none !important; }
+  .sp-empty, .sp-tools, .sp-rename, .sp-add-form, .sp-buttons, .sp-forms-empty, .sp-error, .sp-nojs,
+  .sp-got-how, .sp-got-actions, .sp-keep-confirm, .sp-got-text, .sp-got-close { display: none !important; }
   body { background: #fff; color: #000; }
   .sp-main { padding: 0; max-width: none; }
   .sp-list h2 { margin-top: 0; }
@@ -61,5 +104,14 @@
   .sp-form-name a { color: #000; text-decoration: none; }
   .sp-print-url { display: inline; font-size: .8rem; }
   .sp-print-note { display: block; margin-top: 16px; font-size: .8rem; }
+  .sp-print-code:not(:empty) { display: block; margin-top: 16px; break-inside: avoid; font-size: .85rem; }
+  .sp-print-code svg { width: 60mm; min-width: 0; max-width: none; }
+  .sp-got .notice { border: 1px solid #999; padding: 8px 12px; }
+  .sp-got .notice, .sp-print-code p, .sp-got-levels h3, .sp-got-levels h3::before, .sp-got-forms a, .sp-got-name { color: #000; text-decoration: none; }
+  .sp-got-levels summary::before { display: none; }
+  .sp-got-levels details, .sp-got-forms > li { break-inside: avoid; }
+  .sp-got-forms > li { min-height: 0; }
+  .sp-got-forms a { padding: 3px 0; }
+  .sp-got-name { flex: 0 1 auto; }
   .sp-print-title { display: block; font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; }
 }

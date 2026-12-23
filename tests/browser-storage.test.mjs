@@ -13,7 +13,7 @@ const TOLD={
  'tkdflow.savedEvents.v1':/Events that you save on the events page stay in this browser/,
  'tkdflow.beltTestPlan.v1':/Checkmarks in the belt test plan and in the first tournament checklists stay in this browser/,
  'tkdflow.tournamentChecklist.v1':/Checkmarks in the belt test plan and in the first tournament checklists stay in this browser/,
- 'tkdflow.schoolForms.v1':/My school’s forms keeps the belts or levels and the forms you write down/,
+ 'tkdflow.schoolForms.v1':/My school’s forms keeps your list in this browser/,
  'tkdflow.player.v1':/The lesson player keeps your speed, whether the voice and the effects are on, and the side you look from in this browser/,
  'tkdflow.scoreboard.v1':/the scoreboard keeps the match and any names you type, in this browser tab until you close it/,
  'tkdflow.test-yourself.':/“Test yourself” on a form’s text version keeps your place and the poses you were not sure about/,
