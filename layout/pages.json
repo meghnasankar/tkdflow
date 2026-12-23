@@ -385,6 +385,15 @@
       "description": "Manage your TKDflow profile."
     },
     {
+      "file": "search.html",
+      "key": "search",
+      "path": "/search.html",
+      "sitemap": false,
+      "noindex": true,
+      "title": "Search — TKDflow",
+      "description": "Search all of TKDflow at once: form lessons, techniques, Korean taekwondo words, guides and coming events."
+    },
+    {
       "file": "404.html",
       "key": "404",
       "path": "/404.html",

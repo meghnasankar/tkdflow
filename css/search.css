@@ -1,0 +1,62 @@
+/* Search: one box for the whole site. */
+.page-hero.ss-hero { padding: 28px 0 24px; }
+.ss-hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
+.ss-hero p { margin-top: 6px; font-size: .98rem; }
+.ss-main { padding-top: 20px; padding-bottom: 56px; }
+.ss-form { scroll-margin-top: 80px; }
+.ss-form label { display: block; margin-bottom: 6px; font-weight: 700; color: var(--navy); }
+.ss-form .search-bar { min-height: 52px; padding-top: 2px; padding-bottom: 2px; transition-property: border-color, box-shadow; }   /* not visibility: the box would still be hidden when the script gives it the focus */
+.ss-form .search-bar input { min-height: 44px; padding: 0; }
+.script-on .ss-form[hidden] { display: block !important; visibility: hidden; }   /* the script is on its way: its place stays free, so nothing jumps */
+.ss-summary { margin: 10px 0 4px; font-weight: 600; color: var(--navy); overflow-wrap: anywhere; }
+.script-on .ss-summary:empty::before { content: "\00a0"; }   /* the same for the line with the count */
+.ss-note { margin: 4px 0 8px; color: var(--gray-600); }
+.ss-note a { color: var(--red-dark); font-weight: 700; text-decoration: underline; display: inline-block; padding: 4px 2px; }
+
+/* While something is searched for, the answers have a window's height: the footer does not show first and then jump, and the events, which come
+   last, find their place free. */
+.searching .ss-main { min-height: 100vh; }
+.ss-group { margin-top: 20px; }
+.ss-group h2 { font-size: 1.15rem; margin-bottom: 8px; }
+.ss-group h2 span { font-weight: 500; color: var(--gray-600); }
+.ss-list { display: grid; gap: 8px; }
+.ss-item { position: relative; padding: 10px 16px 12px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); overflow-wrap: anywhere; }
+.ss-item:hover { border-color: var(--gray-400); }
+.ss-title { display: inline-block; padding: 2px 0; font-weight: 700; color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; }
+.ss-title::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-sm); }   /* the whole card is the link */
+.ss-ko { margin-left: 6px; font-weight: 600; color: var(--gray-600); word-break: keep-all; }
+.ss-item p { font-size: .92rem; line-height: 1.5; color: var(--gray-600); }
+.ss-item .ss-in { font-weight: 600; color: var(--gray-800); }
+.ss-item mark { background: var(--gold-light); color: var(--navy); font-weight: 700; padding: 0 1px; border-radius: 3px; }
+.ss-more { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; margin: 2px 0 -8px; padding-right: 12px; font-size: .92rem; font-weight: 600; color: var(--red-dark); text-decoration: underline; }
+.ss-all { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; padding: 6px 2px; font: inherit; font-weight: 600; color: var(--red-dark); text-align: left; text-decoration: underline; overflow-wrap: anywhere; }
+.ss-wait { margin-top: 20px; color: var(--gray-600); }
+
+.ss-places { margin-top: 24px; }
+.ss-places h2 { font-size: 1.15rem; margin-bottom: 8px; }
+.ss-places ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 8px; }
+.ss-places li { position: relative; padding: 10px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); }
+.ss-places li:hover { border-color: var(--gray-400); }
+.ss-places a { display: block; padding: 2px 0; font-weight: 700; color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; }
+.ss-places a::after { content: ""; position: absolute; inset: 0; }
+.ss-places span { font-size: .92rem; color: var(--gray-600); }
+/* With words in the address the answers are on their way, and this list would show first and then go. It waits, but not for longer than four
+   seconds: if the script does not arrive, the links are there. */
+.searching .ss-places { visibility: hidden; animation: ss-show 0s 4s forwards; }
+.searching.searched .ss-places { visibility: visible; animation: none; }
+@keyframes ss-show { to { visibility: visible; } }
+
+@media (max-width: 860px) {
+  /* Phones: title, then the box; while something is searched for, the count and the first answers follow at once. */
+  .page-hero.ss-hero { padding: 16px 0; }
+  .ss-hero h1 { font-size: clamp(1.4rem, 7.2vw, 1.9rem); margin-bottom: 4px; }
+  .ss-main { padding-top: 12px; }
+  .searching .ss-hero p { display: none; }
+}
+@media (max-width: 860px) and (max-height: 430px) {
+  .searching .page-hero.ss-hero { padding: 4px 0; }
+  .searching .ss-main { padding-top: 6px; }
+}
+@media (hover: none) { .ss-summary:focus-visible { outline: none; box-shadow: none; } }   /* the Search key of a phone moves focus to the count: no frame round it */
+@media (max-width: 480px) { .ss-item, .ss-places li { padding-left: 12px; padding-right: 12px; } }
+@media (forced-colors: active) { .ss-item mark { background: Highlight; color: HighlightText; } }

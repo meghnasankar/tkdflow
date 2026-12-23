@@ -70,7 +70,7 @@ colour contrast, catalogue/event/lesson logic, auth/profile flows (with
 hanging and failing fake clients), preview-server path safety, and the
 database policies in an embedded Postgres (PGlite).
 
-After editing anything in `layout/`, lesson data or narration cues, run `npm run sync`.
+After editing anything in `layout/`, the text of a page, lesson data or narration cues, run `npm run sync`. (The text of the pages is in `data/search-index.json`, which the site search reads.)
 
 After a deployment, from the deployed commit:
 

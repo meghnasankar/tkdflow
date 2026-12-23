@@ -83,7 +83,7 @@ ${groups.map((g) => `<li><a href="#g-${esc(g.id)}">${esc(g.short || g.title)}</a
 </ul></nav>
 ${sections}
 <section class="gl-source">
-<h2>Sources</h2>
+<h2 id="g-sources">Sources</h2>
 <ul>
 <li>${esc(src.publisher)}, <cite>${esc(src.title)}</cite> (${esc(src.edition)}): “Kukkiwon”.</li>
 ${sources}
