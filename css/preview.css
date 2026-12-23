@@ -80,6 +80,7 @@
   .events-hero .events-guide-link { margin-top: 2px; font-size: .95rem; }
   .events-guide-link a { display: inline-block; padding: 4px 0; }
   .events-section .tabs { margin-bottom: 12px; }
+  .events-section .tab-btn { padding-inline: 10px; }   /* five in one row from 640 px on */
   .event-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .event-filters > .filter-field { flex: 1 1 10rem; }   /* with enlarged text the button goes under the box */
   .event-filters .search-bar { padding-block: 0; }   /* as tall as the button */
@@ -92,8 +93,9 @@
 }
 @media (max-width: 480px) {
   .event-meta { grid-template-columns: minmax(0, 1fr); }
-  .events-section .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(6.5em, 34%), 1fr)); }   /* two in a row; one with very large letters, so that no word breaks */
-  .events-section .tab-btn { padding: 10px 4px; }
+  /* Three in a row and two below, also before the numbers have arrived. With very large letters each goes to the next row as a whole. */
+  .events-section .tab-btn { flex: 1 1 28%; padding: 10px 2px; white-space: nowrap; }
+  .tab-rest { display: none; }
 }
 
 .event-card.major-event { border-color: #ad7a23; }
@@ -102,6 +104,28 @@
 .event-notes { font-size: .84rem; margin: 12px 0; color: var(--gray-600); }
 .event-entry { color: var(--navy); font-weight: 600; }
 .event-links { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.event-links .btn, .event-change .btn, .saved-panel .btn, .whole-calendars .btn, .events-section .empty-actions .btn { min-height:44px; }
+.save-event { min-width:92px; padding-inline:10px; gap:6px; }   /* as wide for "Save" as for "Saved": nothing moves under the finger */
+.save-event[aria-pressed="true"] { background:var(--red-light); }
+.save-event[aria-pressed="true"] .icon { fill:currentColor; }
+.save-note { margin-bottom:0; }
+.event-notes .text-link { display:inline-block; padding-block:4px; }
+/* What the organizer changed since the event was saved. */
+.event-change { margin:12px 0; padding:12px; background:var(--gold-light); border-left:3px solid var(--gold); border-radius:var(--radius-sm); font-size:.9rem; }
+.event-change p { color:var(--navy); margin-bottom:8px; }
+.event-change p:first-child { font-weight:600; }
+.tab-changed { display:inline-block; width:7px; height:7px; margin:0 -11px 0 4px; border-radius:50%; background:currentColor; vertical-align:middle; }   /* takes no room: the tabs stay in their rows */
+.saved-panel { margin-bottom:16px; font-size:.9rem; }
+.saved-panel .event-notes { margin:10px 0 0; }
+.saved-actions { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0; }
+.whole-calendars { margin:0 0 24px; padding:4px 20px; border:1px solid var(--gray-200); border-radius:var(--radius); background:var(--white); scroll-margin-top:90px; }
+.whole-calendars summary { cursor:pointer; padding:10px 0; font-weight:700; color:var(--navy); }
+.whole-calendars h3 { margin:20px 0 4px; font-size:1rem; }
+.whole-calendars p { margin-bottom:12px; font-size:.9rem; }
+.whole-calendars p > a:not(.btn) { font-weight:600; text-decoration:underline; }
+.feed-copy { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; }
+.feed-copy .filter-field { flex:1 1 15rem; }
+.feed-status { min-height:1.6em; margin-top:8px; }
 .event-body h3 a { color:inherit; text-decoration:none; }
 .event-body h3 a:hover { text-decoration:underline; }
 .filter-field .major-filter { display:flex; gap:8px; align-items:center; min-height:44px; }

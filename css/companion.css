@@ -8,6 +8,7 @@
 .cp-main { max-width: 760px; padding-top: 24px; padding-bottom: 56px; }
 .cp-note { color: var(--gray-600); line-height: 1.6; margin-bottom: 20px; }
 .cp-print-url { display: none; }
+.cp-about { line-height: 1.6; margin-bottom: 20px; }
 .cp-main h2 { font-size: clamp(1.25rem, 3vw, 1.5rem); margin: 8px 0 10px; }
 
 .cp-poses { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -81,7 +82,7 @@
   .cp-head a, .cp-sources a { color: #000; text-decoration: none; }
   .cp-poses-head { display: block; min-height: 0; margin: 8px 0 10px; break-after: avoid; page-break-after: avoid; }
   /* While the test is on: a sheet to fill in, also for the poses already shown. */
-  .is-test .cp-note, .is-test .cp-sources, .is-test .cp-head, .is-test .cp-row-actions, .is-test.hides-all .cp-meta, .is-test.hides-all .cp-say, .cp-pose-btn::after { display: none !important; }
+  .is-test .cp-note, .is-test .cp-about, .is-test .cp-sources, .is-test .cp-head, .is-test .cp-row-actions, .is-test.hides-all .cp-meta, .is-test.hides-all .cp-say, .cp-pose-btn::after { display: none !important; }
   .is-test .cp-sheet { display: block; margin-bottom: 6pt; }
   .is-test .cp-poses .is-next { box-shadow: none; }
   .is-test .cp-poses li { display: flex; flex-wrap: wrap; align-items: flex-end; border: 0; }

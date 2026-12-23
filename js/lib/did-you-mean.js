@@ -50,7 +50,7 @@ export function letterDistance(a, b) {
 
 /** One spelling for what sounds alike: Korean names are written in many ways (Taeguk, Tae Kook), and people type what they hear (dough san, gee tay). */
 export function soundKey(name) {
-  return name.replace(/ough|oe|oa|eo/g, 'o').replace(/oo|ou|eu/g, 'u').replace(/ae|ay|ai|ei/g, 'e').replace(/ee|ea|ie/g, 'i')
+  return name.replace(/^kn/, 'n').replace(/ough|oe|oa|eo/g, 'o').replace(/oo|ou|eu/g, 'u').replace(/ae|ay|ai|ei/g, 'e').replace(/ee|ea|ie/g, 'i')
     .replace(/ck|c(?!h)|q/g, 'k').replace(/g(?=[ie])/g, 'j').replace(/ch/g, 'j').replace(/sh/g, 's').replace(/([aeiou])h(?![aeiouy])/g, '$1')
     .replace(/k/g, 'g').replace(/t/g, 'd').replace(/p/g, 'b').replace(/(.)\1+/g, '$1');
 }

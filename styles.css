@@ -87,6 +87,8 @@ main:focus { outline: none; }
 /* Moving back with Shift+Tab: a control above the window stops below the header, not behind it. :where() counts for
    nothing, so every rule for a single control still wins. */
 :where(main) :where(a, button, summary, input, select, textarea, [tabindex]) { scroll-margin-top: 84px; }
+/* The same for a link that leads to a heading: the site search has many. */
+:where(main) :where(h2[id], h3[id], h4[id]) { scroll-margin-top: 84px; }
 
 /* --- Typography --- */
 h1,h2,h3,h4,h5 { line-height: 1.2; font-weight: 800; color: var(--navy); }
@@ -276,6 +278,7 @@ p  { color: var(--gray-600); }
 }
 .page-hero h1 { color: white; }
 .page-hero p { color: rgba(255,255,255,.78); max-width: 620px; margin: 10px 0 0; font-size: 1.05rem; }
+.page-hero .hero-jump + p { margin-top: 18px; }
 .page-hero a.back-link { color: rgba(255,255,255,.78); font-size: 0.88rem; display: inline-flex; gap: 4px; margin-bottom: 14px; }
 .page-hero a.back-link:hover { color: white; text-decoration: underline; }
 
@@ -451,11 +454,11 @@ p  { color: var(--gray-600); }
   .section { padding: 56px 0; }
   .footer-grid { grid-template-columns: 1fr; }
 }
-/* The header menu: at 860px (53.75em) and below the links fold into the menu button (js/site.js closes it above that width).
-   Five section links and two account buttons need about 800px on one line, so the fold sits above that. The widths are in em of
+/* The header menu: at 940px (58.75em) and below the links fold into the menu button (js/site.js closes it above that width).
+   Six links and two account buttons need up to 900px on one line, so the fold sits above that. The widths are in em of
    the header's own letters: larger letters need more room, and the menu then folds in a wider window. */
 .navbar { container: header / inline-size; }
-@container header (max-width: 53.75em) {
+@container header (max-width: 58.75em) {
   .nav-toggle { display: inline-flex; margin-left: auto; }
   .site-nav { position: static; width: 0; }
   .nav-links {
@@ -471,12 +474,12 @@ p  { color: var(--gray-600); }
   .nav-account .btn { flex: 1; min-height: 44px; }   /* comfortable touch targets in the mobile menu */
   .nav-logout-status { position: static; flex-basis: 100%; max-width: none; }
 }
-/* Narrow desktop (861–1160px, or wider with larger letters): the full header is shown but space is tight.
+/* Narrow desktop (941–1160px, or wider with larger letters): the full header is shown but space is tight.
    Hide the decorative Korean logotype and trim padding so nav labels and
-   account buttons stay on one line. The menu (≤860px) is unaffected. */
-@container header (min-width: 53.76em) and (max-width: 72.5em) {
-  /* Signed-in members have seven items (five links, My profile, Log out): about
-     800px with these sizes, measured, so the row fits from 861px with room for
+   account buttons stay on one line. The menu (≤940px) is unaffected. */
+@container header (min-width: 58.76em) and (max-width: 72.5em) {
+  /* Signed-in members have eight items (six links, My profile, Log out): about
+     900px with these sizes, measured, so the row fits from 941px with room for
      fallback fonts before the web fonts load. Labels stay visible. */
   .navbar-logo { font-size: 1.25rem; gap: 8px; }
   .navbar-logo .logo-icon { width: 34px; height: 34px; }
@@ -487,7 +490,7 @@ p  { color: var(--gray-600); }
 }
 /* The same two sets of rules for browsers without container queries (Safari 15, Chrome 104, Firefox 109). */
 @supports not (container-type: inline-size) {
-  @media (max-width: 53.75em) {
+  @media (max-width: 58.75em) {
     .nav-toggle { display: inline-flex; margin-left: auto; }
     .site-nav { position: static; width: 0; }
     .nav-links {
@@ -503,7 +506,7 @@ p  { color: var(--gray-600); }
     .nav-account .btn { flex: 1; min-height: 44px; }
     .nav-logout-status { position: static; flex-basis: 100%; max-width: none; }
   }
-  @media (min-width: 53.76em) and (max-width: 72.5em) {
+  @media (min-width: 58.76em) and (max-width: 72.5em) {
     .navbar-logo { font-size: 1.25rem; gap: 8px; }
     .navbar-logo .logo-icon { width: 34px; height: 34px; }
     .navbar-logo .kr { display: none; }

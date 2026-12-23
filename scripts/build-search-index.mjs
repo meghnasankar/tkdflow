@@ -1,0 +1,199 @@
+/* What the search page (search.html) looks through: data/search-index.json, made from what the site already has. Nothing is written for it
+   except the few words in ALSO_ASKED below.
+     node scripts/build-search-index.mjs           write the file
+     node scripts/build-search-index.mjs --check   fail if it is stale
+   It reads the finished pages, so it runs after the other generators (npm run sync).
+
+   The file has
+     forms       data/forms.json, without what only a card shows
+     techniques  the groups of the technique finder: [name, number of poses, ids of the lessons]
+     stances     the stances that the spoken instructions name: [name, ids of the lessons]
+     words       the glossary: { id, term, hangul, english, names }; names are other spellings and the lessons' own names
+     pages       { url, title, parts }; a part is a heading with the text under it: { at, above, title, also, text }. `at` is the id its
+                 link leads to, `above` the heading above one that has no id, `also` what else people type for it, and `text` has one line for
+                 each paragraph, so that the search page can show the sentence that was found
+     guides      the discussion guides, and the resources of the Community page that are no page of their own: { url, title, text }
+   The events are not in it: they change every week, and the search page reads data/competitions.json itself when it needs them. */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { buildTechniqueIndex } from './build-technique-index.mjs';
+import { STANCES } from '../js/lib/technique-names.js';
+
+const ROOT = new URL('..', import.meta.url);
+const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
+const json = (f) => JSON.parse(read(f));
+export const FILE = 'data/search-index.json';
+
+/** Pages that are no answer: the start page only leads to the others, and the lessons and their text versions are found as forms. */
+const LEFT_OUT = ['index.html', '404.html', 'forum.html', 'search.html'];
+
+/** Lists of the lessons: every form's name stands there, and the answer is the lesson itself. Only what comes before the list counts. */
+const LISTS = ['companions.html'];
+
+/** Parts whose words are only the frame of what a script shows there: no text to find. */
+const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title'];
+
+/** What people type for a page or a part of one that does not say it in these words. The key is the address without the first slash; an address that is
+ *  gone stops the build. */
+const ALSO_ASKED = {
+  'start-here.html': ['beginner', 'new student', 'parents', 'for kids', 'help'],
+  'start-here.html#sh-styles': ['difference between WT and ITF', 'kinds of taekwondo'],
+  'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'belt', 'belt colors'],
+  'techniques.html': ['techniques', 'kicks', 'blocks', 'strikes', 'punches', 'moves'],
+  'start-here.html#sh-tools': ['slow motion', 'turn the camera', 'lesson controls'],
+  'glossary.html': ['glossary', 'dictionary', 'korean words', 'korean terms', 'terminology', 'vocabulary'],
+  'glossary.html#g-counting': ['korean numbers', 'numbers in korean', 'count to ten', 'count to 10'],
+  'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'vocabulary quiz', 'vocabulary test'],
+  'companions.html': ['print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'test yourself', 'quiz'],
+  'school-forms.html': ['my school', 'curriculum', 'belt order', 'for teachers', 'for instructors', 'for coaches'],
+  'videos.html': ['videos', 'youtube', 'movies'],
+  'history.html': ['who invented taekwondo', 'where taekwondo comes from'],
+  'competitions.html': ['tournaments', 'competitions', 'calendar', 'event calendar', 'tournament near me', 'championships', 'saved events', 'google calendar', 'calendar subscription'],
+  'first-tournament.html': ['tournament guide', 'competition guide', 'how to compete'],
+  'first-tournament.html#ft-judged': ['poomsae scoring', 'forms scoring', 'poomsae rules', 'poomsae judging'],
+  'first-tournament.html#ft-s2': ['cost', 'fees', 'membership', 'how much does it cost'],
+  'first-tournament.html#ft-s4': ['what to bring', 'packing list', 'gear', 'equipment', 'uniform'],
+  'referee-guide.html': ['referee', 'rules', 'sparring rules', 'judge'],
+  'referee-guide.html#rg-scoring': ['score', 'points', 'how to score points in sparring'],
+  'referee-guide.html#rg-winning-best': ['tie', 'tied round', 'tie decided', 'tie broken', 'break a tie', 'win a tie', 'what happens in a tie'],
+  'referee-guide.html#rg-winning-total': ['tie', 'tied match', 'golden round', 'tie decided', 'tie broken', 'break a tie', 'win a tie', 'what happens in a tie'],
+  'referee-guide.html#rg-commands': ['korean commands'],
+  'referee.html': ['referee training', 'referee game', 'referee quiz'],
+  'scoreboard.html': ['timer', 'round timer', 'interval timer', 'how long is a round', 'round length', 'round times', 'stopwatch', 'clock', 'score', 'scoreboard', 'score keeper'],
+  'learning.html': ['saved forms', 'bookmarks', 'favorites', 'my progress'],
+  'lesson-faq.html': ['faq', 'questions', 'answers'],
+  'lesson-help.html': ['ask a question'],
+  'community.html': ['forum', 'discussions', 'chat'],
+  'auth.html': ['account', 'log in', 'login', 'sign up', 'register', 'join', 'create an account', 'password', 'forgot password', 'reset password'],
+  'profile.html': ['account', 'change password', 'change my name', 'log out', 'logout', 'settings'],
+  'about.html': ['about', 'about us', 'about TKDflow'],
+  'about.html#age-policy': ['ages', 'age limit', 'how old', 'children'],
+  'about.html#delete-account': ['delete my account', 'close my account', 'remove my account', 'delete account', 'delete my data'],
+  'about.html#privacy': ['privacy', 'privacy policy', 'cookies', 'my data'],
+  'about.html#contact': ['contact', 'email', 'support', 'report a problem'],
+  'founder.html': ['who made TKDflow', 'founder'],
+};
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (all, e) => {
+  if (e[0] === '#') return String.fromCodePoint(/^#x/i.test(e) ? parseInt(e.slice(2), 16) : Number(e.slice(1)));
+  if (!(e in ENTITIES)) throw new Error(`unknown entity ${all}`);
+  return ENTITIES[e];
+});
+// An address in the file would be one more place for collectors of addresses; the page itself has it.
+const tidy = (s) => decode(s).replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, 'the support address').replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim();
+
+const VOID = new Set(['br', 'hr', 'img', 'input', 'link', 'meta', 'source', 'wbr', 'col']);
+const INLINE = new Set(['a', 'abbr', 'b', 'cite', 'code', 'em', 'i', 'kbd', 'span', 'strong', 'small', 'sub', 'sup', 'time', 'q', 'dd', 'td', 'th']);
+/** Controls and what is hidden until a script shows it are no text of the page. The lists of words and techniques are searched as such (below). */
+const SKIPPED = new Set(['script', 'style', 'svg', 'form', 'button', 'select', 'noscript', 'template', 'nav', 'figure', 'canvas', 'dialog']);
+
+/** The parts of a page: its own first (the text before the first heading below the title), then one for each heading that has text. */
+export function partsOf(html, file) {
+  const main = /<main\b[^>]*>([\s\S]*)<\/main>/.exec(html.replace(/<!--[\s\S]*?-->/g, ''));
+  if (!main) throw new Error(`${file}: no <main>`);
+  const newPart = (level, at, above = '') => ({ level, at, above, title: '', lines: [''] });
+  const parts = [newPart(1, '')], stack = [];
+  let part = parts[0], heading = false, skip = 0, near = '', opens = false, bare = false, own = '';
+  const line = () => { if (!heading && part.lines.at(-1).trim()) part.lines.push(''); };
+  const add = (text) => {
+    // The first paragraph under a heading without an id may have one. An empty paragraph is only the place for a message.
+    if (own && !heading && text.trim()) { part.at = near = own; part.above = own = ''; }
+    if (heading) part.title += text; else part.lines[part.lines.length - 1] += text;
+  };
+  for (const [, close, open, attrs, text] of main[1].matchAll(/<\/([a-z][\w-]*)\s*>|<([a-z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>|([^<]+)/gi)) {
+    if (open) {
+      const tag = open.toLowerCase(), id = / id="([^"]+)"/.exec(attrs)?.[1] || '';
+      const out = SKIPPED.has(tag) || / hidden(?=[\s=]|$)/.test(attrs) || / aria-hidden="true"/.test(attrs) || / id="tf-groups"| class="gl-list\b/.test(attrs) || / class="[^"]*\bsr-only\b/.test(attrs);
+      if (!VOID.has(tag) && !attrs.endsWith('/')) { stack.push({ tag, out }); if (out) skip += 1; }
+      if (skip) continue;
+      if (/^h[2-4]$/.test(tag)) {
+        // It leads to the section it opens, which is made to land below the header; else to its own id. Without one it leads to the last id before
+        // it, as near as it gets, and is named together with the heading above it: that is what the visitor sees first. So is one whose id says that
+        // it belongs to that heading (“rg-winning-best” in “rg-winning”): “Best of three” alone says too little.
+        const level = Number(tag[1]);
+        bare = !id && !opens;
+        if (id && !opens) near = id;
+        const above = parts.slice(1).reverse().find((p) => p.level < level && (bare || (!opens && id.startsWith(`${p.at}-`))));
+        part = newPart(level, near, above?.title || ''); parts.push(part);
+        heading = true; opens = false;
+        continue;
+      }
+      if (id && tag === 'section') { near = id; opens = true; }
+      else if (tag === 'p') own = bare && !part.lines.join('').trim() ? id : '';
+      if (tag === 'br') add(' ');
+      else if (!INLINE.has(tag)) line();
+    } else if (close) {
+      const tag = close.toLowerCase(), i = stack.map((e) => e.tag).lastIndexOf(tag);
+      if (i < 0) throw new Error(`${file}: unexpected </${tag}>`);
+      for (const e of stack.splice(i)) if (e.out) skip -= 1;
+      if (skip) continue;
+      if (/^h[2-4]$/.test(tag)) heading = false;
+      else if (tag === 'dt') add(': ');             // a word and what it means are one line
+      else if (tag === 'td' || tag === 'th') add(' ');   // and so is a row of a table
+      else if (!INLINE.has(tag)) line();
+    } else if (!skip && !stack.some((e) => e.tag === 'h1')) add(text);
+  }
+  const waiting = /^Loading\b.*…/;   // what a page says until its script has the real words
+  return parts.map(({ at, above, title, lines }) => ({ at, above: tidy(above) || undefined, title: tidy(title),
+    text: lines.map(tidy).filter((l) => /[\p{L}\p{N}]/u.test(l) && !waiting.test(l)).join('\n') }))
+    .filter((p, i) => !i || (p.text && !waiting.test(p.title)));
+}
+
+/** Every name of a glossary word beside its three main ones, whatever the field is called: a text, a list, or { term, hangul }. The names of
+ *  the techniques it explains count too, but not for a part of the hand: “low block” should not find the hand. */
+export function namesOf(term) {
+  const flat = (v) => (Array.isArray(v) ? v.flatMap(flat) : v && typeof v === 'object' ? [v.term, v.hangul] : [v]);
+  const fields = ['also', 'alias', 'aliases', 'spellings', 'find', 'lesson', ...(term.hand ? [] : ['techniques', 'groups'])];
+  const main = [term.term, term.hangul, term.english];
+  return [...new Set(fields.flatMap((f) => flat(term[f])).filter((n) => typeof n === 'string' && n && !main.includes(n)))];
+}
+
+export function buildSearchIndex() {
+  const forms = json('data/forms.json'), posts = json('data/community.json').posts, { pages } = json('layout/pages.json');
+  const lessons = new Set(forms.map((f) => f.lessonUrl)), used = new Set();
+  const also = (address) => { used.add(address); return ALSO_ASKED[address]; };
+  const shown = pages.filter((p) => !LEFT_OUT.includes(p.file) && !lessons.has(p.file) && !p.file.startsWith('companions/'));
+  const index = {
+    version: 1,
+    forms: forms.map(({ id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, moves, difficulty, difficultyLabel, tags, description, lessonUrl }) => (
+      { id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, moves, difficulty, difficultyLabel, tags, description, lessonUrl })),
+    techniques: buildTechniqueIndex(forms).groups.map((g) => [g.key, g.forms.reduce((n, f) => n + f.rows.length, 0), g.forms.map((f) => f.id).join(' ')]),
+    stances: Object.entries(STANCES),
+    words: json('data/glossary.json').terms.map((t) => ({ id: t.id, term: t.term, hangul: t.hangul || undefined, english: t.english, names: namesOf(t) })),
+    pages: shown.map((page) => {
+      const post = posts.find((p) => p.url === page.file);
+      // What a page behind the sign-in shows depends on who looks: only its description counts.
+      const [first, ...parts] = page.noindex ? [{ at: '', text: '' }] : partsOf(read(page.file), page.file).slice(0, LISTS.includes(page.file) ? 1 : undefined).filter((p) => !NO_TEXT.includes(`${page.file}#${p.at}`));
+      const text = [...new Set([page.description, post?.body, ...first.text.split('\n')])].filter(Boolean).join('\n');
+      const seen = new Set();
+      return {
+        url: page.path,
+        title: page.title.replace(/ [—|] TKDflow$/, ''),
+        account: ['auth', 'profile'].includes(page.key) || undefined,
+        parts: [{ at: '', title: '', also: [...(post ? [post.title] : []), ...(also(page.file) || [])], text },
+          // Two headings may share an address (one of them has no id of its own): the words of this list belong to the first.
+          ...parts.map((p) => ({ ...p, also: seen.has(p.at) ? undefined : (seen.add(p.at), also(`${page.file}#${p.at}`)) }))],
+      };
+    }),
+    guides: [...json('data/forum.json').topics.filter((t) => t.editorial).map((t) => ({ url: `/community.html?topic=${t.id}`, title: t.title, text: t.body.replace(/\n+/g, '\n') })),
+      ...posts.filter((p) => !pages.some((page) => page.file === p.url)).map((p) => ({ url: `/${p.url}`, title: p.title, text: p.body }))],
+  };
+  const lost = Object.keys(ALSO_ASKED).filter((address) => !used.has(address) || !ALSO_ASKED[address].length);
+  const unused = lost.concat(Object.keys(ALSO_ASKED).filter((address) => address.includes('#') && !index.pages.some((p) => p.parts.some((part) => `${p.url.slice(1)}#${part.at}` === address))));
+  if (unused.length) throw new Error(`scripts/build-search-index.mjs, ALSO_ASKED: no such place: ${[...new Set(unused)].join(', ')}`);
+  return index;
+}
+
+export const expected = () => `${JSON.stringify(buildSearchIndex())}\n`;
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  let now = '';
+  try { now = read(FILE); } catch { /* not made yet */ }
+  const next = expected();
+  if (process.argv.includes('--check')) {
+    if (now !== next) { console.error(`${FILE} is out of date (run: npm run sync)`); process.exit(1); }
+    console.log('Search index is in sync.');
+  } else if (now !== next) { writeFileSync(new URL(FILE, ROOT), next); console.log(`Updated: ${FILE}`); }
+  else console.log('Nothing to update.');
+}

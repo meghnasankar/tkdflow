@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-US"><head>
+<!-- layout:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice the words — TKDflow</title>
+<meta name="description" content="Practice Korean taekwondo words by group: counting, commands, stances, blocks, punches and kicks. Pick from four answers or turn over a card. Free, no account.">
+<link rel="canonical" href="https://tkdflow.com/words.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TKDflow">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Practice the words — TKDflow">
+<meta property="og:description" content="Practice Korean taekwondo words by group: counting, commands, stances, blocks, punches and kicks. Pick from four answers or turn over a card. Free, no account.">
+<meta property="og:url" content="https://tkdflow.com/words.html">
+<meta property="og:image" content="https://tkdflow.com/assets/social/words.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TKDflow: Practice the words. Korean taekwondo words, one by one. The figure of the lessons punches, beside a card with the word 지르기 and a question mark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tkdflow.com/assets/social/words.jpg">
+<meta name="twitter:image:alt" content="TKDflow: Practice the words. Korean taekwondo words, one by one. The figure of the lessons punches, beside a card with the word 지르기 and a question mark.">
+<meta name="theme-color" content="#0D1B2A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/js/site.js"></script>
+<!-- /layout:head -->
+<link rel="stylesheet" href="/css/content.css">
+<link rel="stylesheet" href="/css/words.css">
+<script type="module" src="/js/pages/words.js"></script>
+</head><body data-page="forms">
+<!-- layout:header -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="navbar">
+  <div class="container">
+    <a href="/" class="navbar-logo" data-nav="home">
+      <span class="logo-icon" aria-hidden="true">道</span>
+      <span>TKDflow</span><span class="kr" lang="ko">태권도 플로우</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Open menu</span><span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" aria-label="Main">
+      <ul class="nav-links" id="site-nav">
+        <li><a href="/" data-nav="home">Home</a></li>
+        <li><a href="/forms.html" data-nav="forms" class="active" aria-current="page">Forms Library</a></li>
+        <li><a href="/community.html" data-nav="community">Community</a></li>
+        <li><a href="/competitions.html" data-nav="events">Events</a></li>
+        <li><a href="/referee-guide.html" data-nav="referee">Referee training</a></li>
+        <li><a href="/search.html" data-nav="search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg> Search</a></li>
+        <li class="nav-account" id="nav-account"><a href="/auth.html" class="btn btn-secondary btn-sm nav-account-link">Account</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /layout:header -->
+<main id="main" tabindex="-1">
+ <div class="page-hero wp-hero"><div class="container"><p class="section-label on-dark">Forms library</p><h1>Practice the words</h1><p>Korean taekwondo words, one at a time. No time limit and no score.</p></div></div>
+
+ <div class="container content-narrow wp-main">
+  <p class="wp-back"><a href="/glossary.html">Read all the words, with their sources</a></p>
+  <p class="wp-nojs" id="wp-nojs">Practicing the words needs JavaScript. You can still read every word in the list.</p>
+  <div class="status-panel status-error" id="wp-load-error" role="alert" hidden><p>The words couldn’t load. Refresh the page to try again.</p></div>
+
+  <div id="wp-app" hidden>
+   <form class="wp-setup" id="wp-setup">
+    <div class="wp-saved" id="wp-saved" hidden>
+     <h2>Words you didn’t know</h2>
+     <p id="wp-saved-words"></p>
+     <p class="wp-actions"><button type="button" class="btn btn-primary" id="wp-saved-only">Practice only these</button><button type="button" class="btn btn-secondary" id="wp-saved-clear">Clear this list</button></p>
+    </div>
+    <p class="wp-cleared" id="wp-cleared" tabindex="-1" hidden>The list is empty.</p>
+    <h2>Choose your words</h2>
+    <p class="wp-field"><label class="wp-label" for="wp-group">Words</label><select id="wp-group"></select></p>
+    <fieldset class="wp-field"><legend>Direction</legend>
+     <label class="wp-radio" for="wp-way-ko"><input type="radio" name="wp-way" id="wp-way-ko" value="ko" checked> Korean to English</label>
+     <label class="wp-radio" for="wp-way-en"><input type="radio" name="wp-way" id="wp-way-en" value="en"> English to Korean</label>
+    </fieldset>
+    <fieldset class="wp-field"><legend>How to answer</legend>
+     <label class="wp-radio" for="wp-how-pick"><input type="radio" name="wp-how" id="wp-how-pick" value="pick" checked> Pick from four answers</label>
+     <label class="wp-radio" for="wp-how-card"><input type="radio" name="wp-how" id="wp-how-card" value="card"> Turn over a card</label>
+    </fieldset>
+    <p class="wp-actions"><button type="submit" class="btn btn-primary" id="wp-start">Start</button></p>
+    <p class="wp-note">The spellings are those of the word list. Your school may use others.</p>
+   </form>
+
+   <section class="wp-round" id="wp-round" hidden>
+    <h2 id="wp-word" tabindex="-1"></h2>
+    <p class="wp-ask" id="wp-ask"></p>
+    <div id="wp-answers"></div>
+    <div class="wp-result" id="wp-result"></div>
+    <p class="wp-end"><button type="button" class="btn btn-secondary" id="wp-end">End practice</button></p>
+   </section>
+
+   <section class="wp-done" id="wp-done" hidden></section>
+  </div>
+ </div>
+</main>
+<!-- layout:footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="logo">TKDflow<span>.</span></p>
+        <p>A free taekwondo learning resource created by Meghna Sankar from her training and research.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="/start-here.html">Start here</a></li>
+          <li><a href="/history.html">History of taekwondo</a></li>
+          <li><a href="/videos.html">Video gallery</a></li>
+          <li><a href="/forms.html">Forms library</a></li>
+          <li><a href="/techniques.html">Find a technique</a></li>
+          <li><a href="/companions.html">Read and print companions</a></li>
+          <li><a href="/school-forms.html">My school’s forms</a></li>
+          <li><a href="/learning.html">Saved forms &amp; progress</a></li>
+          <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>
+          <li><a href="/taegeuk-1.html">Taegeuk Il Jang lesson</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Community</h2>
+        <ul>
+          <li><a href="/community.html">Discussions</a></li>
+          <li><a href="/community.html?view=resources">Learning resources</a></li>
+          <li><a href="/competitions.html">Events</a></li>
+          <li><a href="/first-tournament.html">First tournament guide</a></li>
+          <li><a href="/referee-guide.html">Referee guide</a></li>
+          <li><a href="/referee.html">Referee practice</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>About</h2>
+        <ul>
+          <li><a href="/about.html">About &amp; project status</a></li>
+          <li><a href="/founder.html">Meet Meghna</a></li>
+          <li><a href="/about.html#privacy">Privacy</a></li>
+          <li><a href="/about.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-current-year>2026</span> TKDflow</span>
+      <span>Free to use · No ads</span>
+    </div>
+  </div>
+</footer>
+<!-- /layout:footer -->
+</body>
+</html>

@@ -1,0 +1,171 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TKDflow//Event calendar//EN
+CALSCALE:GREGORIAN
+NAME:Taekwondo events: ETU (TKDflow)
+X-WR-CALNAME:Taekwondo events: ETU (TKDflow)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:etu-2026-4759@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260124
+DTEND;VALUE=DATE:20260125
+SUMMARY:Zapresic Noble Tournament 2026 E3
+LOCATION:Zagreb\, Croatia
+URL:https://europetaekwondo.org/event/zapresic-noble-tournament-2026-e3/
+DESCRIPTION:ETU\n\nCheck the official event page for entry rules and schedu
+ le changes.\n\nOfficial event page: https://europetaekwondo.org/event/zapr
+ esic-noble-tournament-2026-e3/\n\nSource checked: 2026-12-06\n\nFrom the e
+ vent list on tkdflow.com. Check the official event page before you registe
+ r or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:etu-2026-4763@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260213
+DTEND;VALUE=DATE:20260215
+SUMMARY:ETU Grand Prix Open Top Tirana Trophy E6
+LOCATION:Tirana\, Albania
+URL:https://europetaekwondo.org/event/etu-grand-prix-open-top-tirana-trophy
+ -e6/
+DESCRIPTION:ETU\n\nCheck the official event page for entry rules and schedu
+ le changes.\n\nOfficial event page: https://europetaekwondo.org/event/etu-
+ grand-prix-open-top-tirana-trophy-e6/\n\nSource checked: 2026-12-06\n\nFro
+ m the event list on tkdflow.com. Check the official event page before you 
+ register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:etu-2026-4791@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260425
+DTEND;VALUE=DATE:20260426
+SUMMARY:19th Hereya Open E3
+LOCATION:Slivnitsa\, Bulgaria
+URL:https://europetaekwondo.org/event/19th-hereya-open-e3/
+DESCRIPTION:ETU\n\nCheck the official event page for entry rules and schedu
+ le changes.\n\nOfficial event page: https://europetaekwondo.org/event/19th
+ -hereya-open-e3/\n\nSource checked: 2026-12-06\n\nFrom the event list on t
+ kdflow.com. Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:etu-2026-4804@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260516
+DTEND;VALUE=DATE:20260517
+SUMMARY:10th Asteriks Cup E3
+LOCATION:Niš\, Serbia
+URL:https://europetaekwondo.org/event/10th-asteriks-cup-e3/
+DESCRIPTION:ETU\n\nCheck the official event page for entry rules and schedu
+ le changes.\n\nOfficial event page: https://europetaekwondo.org/event/10th
+ -asteriks-cup-e3/\n\nSource checked: 2026-12-06\n\nFrom the event list on 
+ tkdflow.com. Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:etu-2026-4810@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260530
+DTEND;VALUE=DATE:20260601
+SUMMARY:ETU Grand Prix Open Ramus E6
+LOCATION:Sofia\, Bulgaria
+URL:https://europetaekwondo.org/event/etu-grand-prix-open-ramus-e6/
+DESCRIPTION:ETU\n\nCheck the official event page for entry rules and schedu
+ le changes.\n\nOfficial event page: https://europetaekwondo.org/event/etu-
+ grand-prix-open-ramus-e6/\n\nSource checked: 2026-12-06\n\nFrom the event 
+ list on tkdflow.com. Check the official event page before you register or 
+ travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:etu-2026-5053@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260830
+DTEND;VALUE=DATE:20260831
+SUMMARY:Austrian Youth Open
+LOCATION:Vienna\, Austria
+URL:https://europetaekwondo.org/event/austrian-youth-open/
+DESCRIPTION:ETU\n\nCheck the official event page for entry rules and schedu
+ le changes.\n\nOfficial event page: https://europetaekwondo.org/event/aust
+ rian-youth-open/\n\nSource checked: 2026-12-06\n\nFrom the event list on t
+ kdflow.com. Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:etu-2026-4837@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260927
+DTEND;VALUE=DATE:20260928
+SUMMARY:Dubnitsa Open
+LOCATION:Dubnitsa\, Bulgaria
+URL:https://europetaekwondo.org/event/dubnitsa-open/
+DESCRIPTION:ETU\n\nCheck the official event page for entry rules and schedu
+ le changes.\n\nOfficial event page: https://europetaekwondo.org/event/dubn
+ itsa-open/\n\nSource checked: 2026-12-06\n\nFrom the event list on tkdflow
+ .com. Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:etu-2026-4852@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261019
+SUMMARY:ETU Grand Prix Open Vrsac E6
+LOCATION:Vršac\, Serbia
+URL:https://europetaekwondo.org/event/etu-grand-prix-open-vrsac-e6/
+DESCRIPTION:ETU\n\nCheck the official event page for entry rules and schedu
+ le changes.\n\nOfficial event page: https://europetaekwondo.org/event/etu-
+ grand-prix-open-vrsac-e6/\n\nSource checked: 2026-12-06\n\nFrom the event 
+ list on tkdflow.com. Check the official event page before you register or 
+ travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:etu-2026-4814@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261122
+SUMMARY:Malta Island International Open
+LOCATION:Cottonera\, Malta
+URL:https://europetaekwondo.org/event/malta-island-international-open/
+DESCRIPTION:ETU\n\nCheck the official event page for entry rules and schedu
+ le changes.\n\nOfficial event page: https://europetaekwondo.org/event/malt
+ a-island-international-open/\n\nSource checked: 2026-12-06\n\nFrom the eve
+ nt list on tkdflow.com. Check the official event page before you register 
+ or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:etu-2026-5253@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:European Kids Championships 2026
+LOCATION:Bucharest\, Romania
+URL:https://europetaekwondo.org/event/european-kids-championships-2026/
+DESCRIPTION:ETU\n\nCheck the official event page for entry rules and schedu
+ le changes.\n\nOfficial event page: https://europetaekwondo.org/event/euro
+ pean-kids-championships-2026/\n\nSource checked: 2026-12-06\n\nFrom the ev
+ ent list on tkdflow.com. Check the official event page before you register
+  or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:etu-2026-4868@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261208
+SUMMARY:ETU Grand Prix Open Final
+LOCATION:Sarajevo\, Bosnia and Herzegovina
+URL:https://europetaekwondo.org/event/etu-grand-prix-open-final/
+DESCRIPTION:ETU\n\nCheck the official event page for entry rules and schedu
+ le changes.\n\nOfficial event page: https://europetaekwondo.org/event/etu-
+ grand-prix-open-final/\n\nSource checked: 2026-12-06\n\nFrom the event lis
+ t on tkdflow.com. Check the official event page before you register or tra
+ vel.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,2476 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TKDflow//Event calendar//EN
+CALSCALE:GREGORIAN
+NAME:Taekwondo events: ITF (Vienna) (TKDflow)
+X-WR-CALNAME:Taekwondo events: ITF (Vienna) (TKDflow)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:itfv-10961@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260117
+DTEND;VALUE=DATE:20260118
+SUMMARY:Sillamäe open cup foк umpier
+LOCATION:Sillamäe\, Estonia
+URL:https://data.taekwondo-itf.com/event/31886/10961/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31886/10961/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10120@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260123
+DTEND;VALUE=DATE:20260126
+SUMMARY:All-Russian competitions
+LOCATION:Yaroslavl\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/10120/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/10120/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10360@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260123
+DTEND;VALUE=DATE:20260126
+SUMMARY:Russian Championship
+LOCATION:Yaroslavl\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/10360/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/10360/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10740@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260124
+DTEND;VALUE=DATE:20260126
+SUMMARY:Festival
+LOCATION:Yaroslavl\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/10740/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/10740/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11180@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260203
+DTEND;VALUE=DATE:20260205
+SUMMARY:7th National Umpire & Technical Seminar-2026
+LOCATION:Narayanganj\, Bangladesh
+URL:https://data.taekwondo-itf.com/event/43938/11180/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/43938/11180/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-9762@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260206
+DTEND;VALUE=DATE:20260209
+SUMMARY:International Umpire Course (IUC) (Conducted by GM Gary Miller)
+LOCATION:Dublin\, Ireland
+URL:https://data.taekwondo-itf.com/event/32219/9762/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32219/9762/\n\nSource checked: 2026-11-16\
+ n\nFrom the event list on tkdflow.com. Check the official event page befor
+ e you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10760@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260207
+DTEND;VALUE=DATE:20260209
+SUMMARY:Far Eastern Federal District
+LOCATION:Ulan-Ude\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/10760/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/10760/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10820@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260207
+DTEND;VALUE=DATE:20260209
+SUMMARY:Bulgarian national championships Sparring and Power breaking 2026
+LOCATION:Blagoevgrad\, Bulgaria
+URL:https://data.taekwondo-itf.com/event/31724/10820/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31724/10820/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10882@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260207
+DTEND;VALUE=DATE:20260208
+SUMMARY:ESTONIAN TAEKWONDO CHAMPIONSHIP 26
+LOCATION:Sillamae\, Estonia
+URL:https://data.taekwondo-itf.com/event/31732/10882/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31732/10882/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10180@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260212
+DTEND;VALUE=DATE:20260215
+SUMMARY:Russian Championship
+LOCATION:Sirius\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/10180/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/10180/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11060@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260214
+DTEND;VALUE=DATE:20260215
+SUMMARY:Landslagsträning 1
+LOCATION:Sävedalen\, Sweden
+URL:https://data.taekwondo-itf.com/event/31978/11060/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31978/11060/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10461@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260215
+DTEND;VALUE=DATE:20260216
+SUMMARY:Russian Championship among boys and girls aged 11-13
+LOCATION:Sirius\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/10461/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/10461/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11160@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260216
+DTEND;VALUE=DATE:20260218
+SUMMARY:Открытое Первенство г. Бишкек 2026
+LOCATION:BISHKEK\, Kyrgyzstan
+URL:https://data.taekwondo-itf.com/event/44657/11160/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/44657/11160/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11020@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260219
+DTEND;VALUE=DATE:20260220
+SUMMARY:All-Russian seminar
+LOCATION:Sirius\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/11020/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/11020/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11280@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260222
+DTEND;VALUE=DATE:20260223
+SUMMARY:National umpire seminar
+LOCATION:Ulaanbaatar\, Mongolia
+URL:https://data.taekwondo-itf.com/event/38044/11280/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/38044/11280/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11201@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260301
+DTEND;VALUE=DATE:20260302
+SUMMARY:North-West Cup
+LOCATION:Moscow\, Russia
+URL:https://data.taekwondo-itf.com/event/31994/11201/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31994/11201/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11300@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260301
+DTEND;VALUE=DATE:20260302
+SUMMARY:St. Petersburg Taekwondo Cup
+LOCATION:Sankt-Peterburg\, Russia
+URL:https://data.taekwondo-itf.com/event/40417/11300/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/40417/11300/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10880@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260306
+DTEND;VALUE=DATE:20260309
+SUMMARY:International Umpire Course (IUC) (Conducted by GM Gary Miller)
+LOCATION:Sofia\, Bulgaria
+URL:https://data.taekwondo-itf.com/event/31724/10880/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31724/10880/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10980@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260307
+DTEND;VALUE=DATE:20260308
+SUMMARY:Taekwon-Don SM-kilpailut ja Charyot Cup 2026
+LOCATION:Helsinki\, Finland
+URL:https://data.taekwondo-itf.com/event/31971/10980/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31971/10980/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11181@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260314
+DTEND;VALUE=DATE:20260315
+SUMMARY:ITF Shchelkovo Taekwondo Championship
+LOCATION:Shchelkovo\, Russia
+URL:https://data.taekwondo-itf.com/event/39924/11181/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/39924/11181/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11260@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260314
+DTEND;VALUE=DATE:20260316
+SUMMARY:City Taekwon-Do Championships "Sofia Cup"
+LOCATION:Sofia\, Bulgaria
+URL:https://data.taekwondo-itf.com/event/31724/11260/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31724/11260/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10721@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260319
+DTEND;VALUE=DATE:20260323
+SUMMARY:Golden Star 2026
+LOCATION:Shymkent\, Kazakhstan
+URL:https://data.taekwondo-itf.com/event/31725/10721/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31725/10721/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11184@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260320
+DTEND;VALUE=DATE:20260323
+SUMMARY:UKTA National Black Belt Seminar & Grading
+LOCATION:Elgin\, United Kingdom
+URL:https://data.taekwondo-itf.com/event/31926/11184/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31926/11184/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10561@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260321
+DTEND;VALUE=DATE:20260323
+SUMMARY:All-Russian competitions
+LOCATION:Kazan\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/10561/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/10561/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10821@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260321
+DTEND;VALUE=DATE:20260323
+SUMMARY:2026 Bulgaria National Champioships - Pattern\, Self Defense and Sp
+ ecial technique
+LOCATION:Sofia\, Bulgaria
+URL:https://data.taekwondo-itf.com/event/31724/10821/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31724/10821/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-9541@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260321
+DTEND;VALUE=DATE:20260322
+SUMMARY:Göteborg Taekwon-Do Championships 2026
+LOCATION:Göteborg\, Sweden
+URL:https://data.taekwondo-itf.com/event/33787/9541/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/33787/9541/\n\nSource checked: 2026-11-16\
+ n\nFrom the event list on tkdflow.com. Check the official event page befor
+ e you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10940@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260327
+DTEND;VALUE=DATE:20260329
+SUMMARY:MOLDOVA ITF CHALLENGE 2026 International Open Cup
+LOCATION:Chisinau\, Moldova
+URL:https://data.taekwondo-itf.com/event/31735/10940/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31735/10940/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10562@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260404
+DTEND;VALUE=DATE:20260406
+SUMMARY:Interregional competitions
+LOCATION:Tver\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/10562/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/10562/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11420@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260404
+DTEND;VALUE=DATE:20260405
+SUMMARY:Parnu Cup 2026
+LOCATION:Parnu\, Estonia
+URL:https://data.taekwondo-itf.com/event/31732/11420/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31732/11420/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11540@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260404
+DTEND;VALUE=DATE:20260406
+SUMMARY:Чемпионат и Первенство Кыргызской Р
+ еспублики
+LOCATION:BISHKEK\, Kyrgyzstan
+URL:https://data.taekwondo-itf.com/event/44657/11540/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/44657/11540/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10320@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260421
+DTEND;VALUE=DATE:20260426
+SUMMARY:2026 ITF TAEKWON-DO EUROPEAN CHAMPIONSHIPS
+LOCATION:Heraklion\, Greece
+URL:https://data.taekwondo-itf.com/event/31721/10320/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31721/10320/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11840@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260422
+DTEND;VALUE=DATE:20260424
+SUMMARY:PRIDE OPEN 5
+LOCATION:Tashkent\, Uzbekistan
+URL:https://data.taekwondo-itf.com/event/31685/11840/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31685/11840/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11845@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260424
+DTEND;VALUE=DATE:20260426
+SUMMARY:«Kant Open» 2026
+LOCATION:KANT\, Kyrgyzstan
+URL:https://data.taekwondo-itf.com/event/44657/11845/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/44657/11845/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11600@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260426
+DTEND;VALUE=DATE:20260427
+SUMMARY:Golden Eagle Cup
+LOCATION:Moscow\, Russia
+URL:https://data.taekwondo-itf.com/event/31994/11600/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31994/11600/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11580@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260428
+DTEND;VALUE=DATE:20260504
+SUMMARY:31th Children\, Junior\, Youth and Adult ITF Taekwon-Do National ch
+ ampionships
+LOCATION:Ulaanbaatar\, Mongolia
+URL:https://data.taekwondo-itf.com/event/38044/11580/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/38044/11580/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11620@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Peter the Great Cup
+LOCATION:Saint-Petersburg\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/11620/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/11620/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11641@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260502
+DTEND;VALUE=DATE:20260504
+SUMMARY:Cup of Baikal
+LOCATION:Ulan-Ude\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/11641/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/11641/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11860@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260503
+DTEND;VALUE=DATE:20260504
+SUMMARY:Umpire course 2026
+LOCATION:Tallinn\, Estonia
+URL:https://data.taekwondo-itf.com/event/31732/11860/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31732/11860/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11842@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260509
+DTEND;VALUE=DATE:20260510
+SUMMARY:Taekwondo ITF Hvarang Club Open Team Cup
+LOCATION:Tallinn\, Estonia
+URL:https://data.taekwondo-itf.com/event/31732/11842/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31732/11842/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12023@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260509
+DTEND;VALUE=DATE:20260511
+SUMMARY:Cup of Victory
+LOCATION:Karaganda\, Kazakhstan
+URL:https://data.taekwondo-itf.com/event/31725/12023/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31725/12023/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12100@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260516
+DTEND;VALUE=DATE:20260518
+SUMMARY:Krasnodar Region Cup
+LOCATION:G. Armavir\, Russia
+URL:https://data.taekwondo-itf.com/event/32265/12100/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32265/12100/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12121@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260516
+DTEND;VALUE=DATE:20260517
+SUMMARY:Spring camp 2026
+LOCATION:Lohja\, Finland
+URL:https://data.taekwondo-itf.com/event/37228/12121/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/37228/12121/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10161@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260522
+DTEND;VALUE=DATE:20260525
+SUMMARY:Barletta Challenge 2026
+LOCATION:Barletta\, Italy
+URL:https://data.taekwondo-itf.com/event/31773/10161/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31773/10161/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11920@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260523
+DTEND;VALUE=DATE:20260524
+SUMMARY:Power Open Cup 2026
+LOCATION:Helsinki\, Finland
+URL:https://data.taekwondo-itf.com/event/38384/11920/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/38384/11920/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12162@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260523
+DTEND;VALUE=DATE:20260525
+SUMMARY:Southern Federal District Championship and Junior Championship
+LOCATION:Sochi\, Russia
+URL:https://data.taekwondo-itf.com/event/32190/12162/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32190/12162/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12220@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260523
+DTEND;VALUE=DATE:20260525
+SUMMARY:Чемпионат и Первенство Чуйской обла
+ сти посвященный памяти Д. Шопокова
+LOCATION:Shopokov\, Kyrgyzstan
+URL:https://data.taekwondo-itf.com/event/44657/12220/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/44657/12220/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12140@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260524
+DTEND;VALUE=DATE:20260525
+SUMMARY:Step forward
+LOCATION:Balashiha\, Russia
+URL:https://data.taekwondo-itf.com/event/39924/12140/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/39924/12140/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11881@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260528
+DTEND;VALUE=DATE:20260530
+SUMMARY:International Instructor Course with GM Hwang Ho Yong
+LOCATION:Prague\, Czechia
+URL:https://data.taekwondo-itf.com/event/31780/11881/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31780/11881/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11882@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260529
+DTEND;VALUE=DATE:20260601
+SUMMARY:International Technical Seminar with GM Hwang Ho Yong
+LOCATION:Prague\, Czechia
+URL:https://data.taekwondo-itf.com/event/31780/11882/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31780/11882/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11120@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260530
+DTEND;VALUE=DATE:20260531
+SUMMARY:7th ITF GRAND PRIX
+LOCATION:Zvornik\, Bosnia and Herzegovina
+URL:https://data.taekwondo-itf.com/event/31771/11120/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31771/11120/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11421@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260530
+DTEND;VALUE=DATE:20260601
+SUMMARY:Summer Camp 2026
+LOCATION:Göteborg\, Sweden
+URL:https://data.taekwondo-itf.com/event/33787/11421/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/33787/11421/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12060@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260530
+DTEND;VALUE=DATE:20260531
+SUMMARY:CUPA OPEN SAVAOT TAEKWONDO\, TRUȘENI 30 MAI\, 2026
+LOCATION:Chișinau\, Moldova
+URL:https://data.taekwondo-itf.com/event/35125/12060/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/35125/12060/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12166@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260530
+DTEND;VALUE=DATE:20260601
+SUMMARY:International Umpire Course
+LOCATION:Darlington\, WA\, Australia
+URL:https://data.taekwondo-itf.com/event/31927/12166/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31927/12166/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12363@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260603
+DTEND;VALUE=DATE:20260605
+SUMMARY:Regional Tournament Dedicated to Children's Day
+LOCATION:Semey\, Kazakhstan
+URL:https://data.taekwondo-itf.com/event/31725/12363/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31725/12363/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11400@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260617
+SUMMARY:NZ ITF & NZ INCLUSIVE TAEKWON-DO NATIONAL CHAMPIONSHIPS 2026
+LOCATION:Hastings\, New Zealand
+URL:https://data.taekwondo-itf.com/event/44017/11400/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/44017/11400/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10860@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260620
+DTEND;VALUE=DATE:20260621
+SUMMARY:OHRID OPEN 2026
+LOCATION:Ohrid\, North Macedonia
+URL:https://data.taekwondo-itf.com/event/31774/10860/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31774/10860/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11760@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260725
+DTEND;VALUE=DATE:20260727
+SUMMARY:KITA CUP 2026
+LOCATION:Johor\, Malaysia
+URL:https://data.taekwondo-itf.com/event/42654/11760/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/42654/11760/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11100@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260803
+DTEND;VALUE=DATE:20260810
+SUMMARY:11th Asian ITF Taekwon-Do Championship
+LOCATION:Ulaanbaatar\, Mongolia
+URL:https://data.taekwondo-itf.com/event/31722/11100/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31722/11100/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11440@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260809
+DTEND;VALUE=DATE:20260810
+SUMMARY:ITS
+LOCATION:Treharris\, United Kingdom
+URL:https://data.taekwondo-itf.com/event/32259/11440/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32259/11440/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12760@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260829
+DTEND;VALUE=DATE:20260830
+SUMMARY:Instructors National Course
+LOCATION:Los Barrios\, Spain
+URL:https://data.taekwondo-itf.com/event/31738/12760/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31738/12760/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12000@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260914
+SUMMARY:UKTA National Black Belt Seminar & Grading
+LOCATION:Aldershot\, United Kingdom
+URL:https://data.taekwondo-itf.com/event/31926/12000/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31926/12000/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12900@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260914
+SUMMARY:Youth Martial Arts Games
+LOCATION:Anapa\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/12900/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/12900/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12701@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260914
+SUMMARY:National Technical Seminar (conducted by Master Jean Feller)
+LOCATION:Lohja\, Finland
+URL:https://data.taekwondo-itf.com/event/31971/12701/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31971/12701/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12981@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260918
+DTEND;VALUE=DATE:20260921
+SUMMARY:Curso de Instrutor Internacional
+LOCATION:Maputo\, Mozambique
+URL:https://data.taekwondo-itf.com/event/32206/12981/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32206/12981/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12840@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20260920
+SUMMARY:The Samara Region ITF Taekwondo Championship
+LOCATION:Samara\, Russia
+URL:https://data.taekwondo-itf.com/event/32362/12840/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32362/12840/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12980@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20260920
+SUMMARY:Seminário Técnico Internacional de Taekwon-Do ITF
+LOCATION:Maputo\, Mozambique
+URL:https://data.taekwondo-itf.com/event/32206/12980/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32206/12980/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12982@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20260921
+SUMMARY:The junior championship of the Samara Region in taekwondo ITF
+LOCATION:Samara\, Russia
+URL:https://data.taekwondo-itf.com/event/32362/12982/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32362/12982/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12720@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260926
+DTEND;VALUE=DATE:20260927
+SUMMARY:National Team and Blackbelt training camp
+LOCATION:Rajamäki\, Finland
+URL:https://data.taekwondo-itf.com/event/31971/12720/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31971/12720/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13002@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260926
+DTEND;VALUE=DATE:20260928
+SUMMARY:International Instructor Course by GM Dr. Linda Low
+LOCATION:Perth\, Australia via Zoom\, Australia
+URL:https://data.taekwondo-itf.com/event/31927/13002/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31927/13002/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13100@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260926
+DTEND;VALUE=DATE:20260928
+SUMMARY:Краевой турнир по тхэквондо ИТФ "Куб
+ ок Черного моря"
+LOCATION:Novorossiysk\, Russia
+URL:https://data.taekwondo-itf.com/event/32680/13100/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32680/13100/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12940@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260927
+DTEND;VALUE=DATE:20260928
+SUMMARY:autumn start
+LOCATION:Moscow\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/12940/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/12940/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13182@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260927
+DTEND;VALUE=DATE:20260928
+SUMMARY:Adaptive Taekwondo ITF Festival as part of the "Autumn Start" sport
+ s competition
+LOCATION:Moscow\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/13182/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/13182/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11846@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260928
+DTEND;VALUE=DATE:20261003
+SUMMARY:2026 ITF Taekwon-Do World Cup
+LOCATION:Turkistan\, Kazakhstan
+URL:https://data.taekwondo-itf.com/event/21662/11846/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/21662/11846/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13144@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261006
+SUMMARY:Чемпионат и первенство Сибирского Ф
+ едерального округа по тхэквондо ИТФ
+LOCATION:Novosibirsk\, Russia
+URL:https://data.taekwondo-itf.com/event/32348/13144/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32348/13144/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12380@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261005
+SUMMARY:International Instructor Course (Conducted by GM Francis Barrett)
+LOCATION:Dublin\, Ireland
+URL:https://data.taekwondo-itf.com/event/32219/12380/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32219/12380/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12381@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261005
+SUMMARY:International Technical Seminar (Conducted by GM Francis Barrett)
+LOCATION:Dublin\, Ireland
+URL:https://data.taekwondo-itf.com/event/32219/12381/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32219/12381/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12601@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261004
+SUMMARY:X IMG ITF Taekwon-Do Open
+LOCATION:BISHKEK\, Kyrgyzstan
+URL:https://data.taekwondo-itf.com/event/44657/12601/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/44657/12601/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12740@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261004
+SUMMARY:I-Score course
+LOCATION:Helsinki\, Finland
+URL:https://data.taekwondo-itf.com/event/31971/12740/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31971/12740/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13181@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261004
+DTEND;VALUE=DATE:20261005
+SUMMARY:Umpire Course
+LOCATION:Rajamäki\, Finland
+URL:https://data.taekwondo-itf.com/event/31971/13181/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31971/13181/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13400@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261004
+DTEND;VALUE=DATE:20261006
+SUMMARY:Tyumen Region Championship
+LOCATION:Tyumen\, Russia
+URL:https://data.taekwondo-itf.com/event/32356/13400/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32356/13400/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13120@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261009
+DTEND;VALUE=DATE:20261012
+SUMMARY:International Instructor course with Master Jaren Phillips
+LOCATION:Johannesburg\, South Africa
+URL:https://data.taekwondo-itf.com/event/32209/13120/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32209/13120/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13121@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261009
+DTEND;VALUE=DATE:20261012
+SUMMARY:International Technical Seminar with Master Jaren Phillips
+LOCATION:Johannesburg\, South Africa
+URL:https://data.taekwondo-itf.com/event/32209/13121/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32209/13121/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13140@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261010
+DTEND;VALUE=DATE:20261011
+SUMMARY:Pleven Cup
+LOCATION:Blagoevgrad\, Bulgaria
+URL:https://data.taekwondo-itf.com/event/31724/13140/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31724/13140/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13281@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261010
+DTEND;VALUE=DATE:20261011
+SUMMARY:Open cup
+LOCATION:Aprelevka\, Russia
+URL:https://data.taekwondo-itf.com/event/39924/13281/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/39924/13281/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13441@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261010
+DTEND;VALUE=DATE:20261011
+SUMMARY:Syysleiri
+LOCATION:Lohja\, Finland
+URL:https://data.taekwondo-itf.com/event/37228/13441/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/37228/13441/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11496@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261018
+SUMMARY:INTERNATIONAL UMPIRE COURSE by GM Dr. Rajendran Balan
+LOCATION:New Delhi\, India
+URL:https://data.taekwondo-itf.com/event/31941/11496/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31941/11496/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13220@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261016
+DTEND;VALUE=DATE:20261019
+SUMMARY:Moscow TKD School Cup
+LOCATION:Moscow\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/13220/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/13220/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13262@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261018
+SUMMARY:Campionatul Republicii Moldova 2026
+LOCATION:Chisinau\, Moldova
+URL:https://data.taekwondo-itf.com/event/31735/13262/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31735/13262/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13421@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261018
+DTEND;VALUE=DATE:20261019
+SUMMARY:Adaptive Taekwondo ITF Festival "MSHT Cup"
+LOCATION:Moscow\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/13421/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/13421/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13500@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261018
+DTEND;VALUE=DATE:20261019
+SUMMARY:The championship of the Republic of Crimea
+LOCATION:Simferopol\, Russia
+URL:https://data.taekwondo-itf.com/event/32403/13500/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32403/13500/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13320@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261021
+DTEND;VALUE=DATE:20261023
+SUMMARY:Tallinn Cup
+LOCATION:Tallinn\, Estonia
+URL:https://data.taekwondo-itf.com/event/31732/13320/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31732/13320/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13221@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261022
+DTEND;VALUE=DATE:20261027
+SUMMARY:"Black Sea Coast Cup" Color Belts Festival
+LOCATION:Sochi\, Russia
+URL:https://data.taekwondo-itf.com/event/32261/13221/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32261/13221/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13040@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261024
+DTEND;VALUE=DATE:20261025
+SUMMARY:19th Serbia Open ITF Taekwon-Do Championships
+LOCATION:Novi Sad\, Serbia
+URL:https://data.taekwondo-itf.com/event/31777/13040/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31777/13040/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13300@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261024
+DTEND;VALUE=DATE:20261026
+SUMMARY:All-russian competition "The Black Sea Shore Cup"
+LOCATION:Sochi\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/13300/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/13300/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13340@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261024
+DTEND;VALUE=DATE:20261026
+SUMMARY:All-russian students competition
+LOCATION:Sirius\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/13340/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/13340/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13360@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261102
+SUMMARY:International Instructor Course
+LOCATION:Kiїv\, Ukraine
+URL:https://data.taekwondo-itf.com/event/21/13360/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/21/13360/\n\nSource checked: 2026-11-16\n\
+ nFrom the event list on tkdflow.com. Check the official event page before 
+ you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12920@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:🏆 ESTONIAN OPEN CUP 2026
+LOCATION:Pärnu\, Estonia
+URL:https://data.taekwondo-itf.com/event/31732/12920/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31732/12920/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13521@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261102
+SUMMARY:Regional TKD Tournament "Leningrad Land Cup"
+LOCATION:Tosno Leningradskaya oblast\, Russia
+URL:https://data.taekwondo-itf.com/event/32406/13521/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32406/13521/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13540@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261104
+DTEND;VALUE=DATE:20261105
+SUMMARY:TKD Competition "Strong in Spirit!"
+LOCATION:Suzdal\, Russia
+URL:https://data.taekwondo-itf.com/event/32307/13540/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32307/13540/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12440@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261109
+SUMMARY:60th Anniversary ITF Summit
+LOCATION:Vienna\, Austria
+URL:https://data.taekwondo-itf.com/event/42703/12440/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/42703/12440/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12641@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261108
+SUMMARY:International Technical Seminar
+LOCATION:Vienna\, Austria
+URL:https://data.taekwondo-itf.com/event/42703/12641/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/42703/12641/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12642@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261108
+SUMMARY:International Instructor Course
+LOCATION:Vienna\, Austria
+URL:https://data.taekwondo-itf.com/event/42703/12642/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/42703/12642/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12643@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261108
+SUMMARY:International Umpire Course
+LOCATION:Vienna\, Austria
+URL:https://data.taekwondo-itf.com/event/42703/12643/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/42703/12643/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13560@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20261116
+SUMMARY:TKD Cup of Russia and All-russian competition "Demidovs' Cup"
+LOCATION:Ekaterinburg\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/13560/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/13560/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13642@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261116
+SUMMARY:Чемпионат и Первенство Таласской об
+ ласти 2026 года приуроченный ко "Дню памят
+ и воинов-Баткенцев"
+LOCATION:Talas\, Kyrgyzstan
+URL:https://data.taekwondo-itf.com/event/44657/13642/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/44657/13642/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13520@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+SUMMARY:3TUL-seminaari (vetäjänä Mestari Jean Feller)
+LOCATION:Lohja\, Finland
+URL:https://data.taekwondo-itf.com/event/37230/13520/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/37230/13520/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13820@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261119
+DTEND;VALUE=DATE:20261120
+SUMMARY:Sambo-\, Ibo-\, Ilbo matsogi ja Itsepuolustusleiri 6-10y
+LOCATION:Helsinki\, Finland
+URL:https://data.taekwondo-itf.com/event/38384/13820/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/38384/13820/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12680@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261123
+SUMMARY:VIII ITF Taekwon-Do South Asian Championship 2026
+LOCATION:Kathmandu\, Nepal
+URL:https://data.taekwondo-itf.com/event/31722/12680/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31722/12680/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13601@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261124
+SUMMARY:Kazakhstan National Taekwon-Do ITF Championship 2026
+LOCATION:Semey\, Kazakhstan
+URL:https://data.taekwondo-itf.com/event/31725/13601/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31725/13601/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13743@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261124
+SUMMARY:International Festival "Semey Cup"
+LOCATION:Semey\, Kazakhstan
+URL:https://data.taekwondo-itf.com/event/31725/13743/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31725/13743/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13821@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+SUMMARY:Sambo-\, Ibo-\, Ilbo Matsogi ja Itsepuolustusleiri 10+y
+LOCATION:Helsinki\, Finland
+URL:https://data.taekwondo-itf.com/event/38384/13821/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/38384/13821/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10520@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261122
+SUMMARY:Spanish National Tournament 2026
+LOCATION:Los Barrios (Cádiz)\, Spain
+URL:https://data.taekwondo-itf.com/event/31738/10520/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31738/10520/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13480@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261122
+SUMMARY:BLACK BELT CAMP AND NATIONAL TEAM CAMP
+LOCATION:Rajamäki\, Finland
+URL:https://data.taekwondo-itf.com/event/31971/13480/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31971/13480/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13602@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261123
+SUMMARY:National technical seminar
+LOCATION:Nitra\, Slovakia
+URL:https://data.taekwondo-itf.com/event/32220/13602/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32220/13602/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11240@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261122
+DTEND;VALUE=DATE:20261123
+SUMMARY:ITF England 2027 Selection Championships
+LOCATION:Wantage\, United Kingdom
+URL:https://data.taekwondo-itf.com/event/31904/11240/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31904/11240/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13141@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261122
+DTEND;VALUE=DATE:20261123
+SUMMARY:XXIII Campionato Italiano di Taekwon-Do ITF 2026
+LOCATION:Barletta\, Italy
+URL:https://data.taekwondo-itf.com/event/31773/13141/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31773/13141/\n\nSource checked: 2026-11-16
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11145@events.tkdflow.com
+DTSTAMP:20261122T000000Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261130
+SUMMARY:European Challenge Taekwon-do Tournament "Amber Cup 2026"
+LOCATION:Riga\, Latvia
+URL:https://data.taekwondo-itf.com/event/31723/11145/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31723/11145/\n\nSource checked: 2026-11-22
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13420@events.tkdflow.com
+DTSTAMP:20261122T000000Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261130
+SUMMARY:Vinterläger 2026
+LOCATION:Göteborg\, Sweden
+URL:https://data.taekwondo-itf.com/event/33787/13420/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/33787/13420/\n\nSource checked: 2026-11-22
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13620@events.tkdflow.com
+DTSTAMP:20261122T000000Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+SUMMARY:Mikulášsky Turnaj 2026
+LOCATION:Moldava nad Bodvou\, Slovakia
+URL:https://data.taekwondo-itf.com/event/43278/13620/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/43278/13620/\n\nSource checked: 2026-11-22
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13680@events.tkdflow.com
+DTSTAMP:20261122T000000Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261130
+SUMMARY:The championships of St. Petersburg
+LOCATION:Sankt-Peterburg\, Russia
+URL:https://data.taekwondo-itf.com/event/40417/13680/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/40417/13680/\n\nSource checked: 2026-11-22
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-10685@events.tkdflow.com
+DTSTAMP:20261122T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:TORNEO INTERNO DE TUL Y COMBATE ANTID 2026
+LOCATION:SANTIAGO DE LOS CABALLEROS\, Dominican Republic
+URL:https://data.taekwondo-itf.com/event/37647/10685/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/37647/10685/\n\nSource checked: 2026-11-22
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13641@events.tkdflow.com
+DTSTAMP:20261122T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:Pernik Open
+LOCATION:Pernik\, Bulgaria
+URL:https://data.taekwondo-itf.com/event/31724/13641/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31724/13641/\n\nSource checked: 2026-11-22
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13741@events.tkdflow.com
+DTSTAMP:20261122T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:Ratmir Cup
+LOCATION:Moscow\, Russia
+URL:https://data.taekwondo-itf.com/event/31994/13741/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31994/13741/\n\nSource checked: 2026-11-22
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13823@events.tkdflow.com
+DTSTAMP:20261122T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:TORNEO NAVIDEÑO ANTID 2026
+LOCATION:SANTIAGO DE LOS CABALLEROS\, Dominican Republic
+URL:https://data.taekwondo-itf.com/event/37647/13823/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/37647/13823/\n\nSource checked: 2026-11-22
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13781@events.tkdflow.com
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261207
+SUMMARY:Чемпионат и Первенство Республики Б
+ урятия по тхэквондо ИТФ
+LOCATION:Ulan-Ude\, Russia
+URL:https://data.taekwondo-itf.com/event/32193/13781/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32193/13781/\n\nSource checked: 2026-11-29
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13481@events.tkdflow.com
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:BLACK BELT CAMP AND NATIONAL TEAM CAMP
+LOCATION:Tammisaari\, Finland
+URL:https://data.taekwondo-itf.com/event/31971/13481/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31971/13481/\n\nSource checked: 2026-11-29
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13900@events.tkdflow.com
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Umpire course 2026
+LOCATION:Tallinn\, Estonia
+URL:https://data.taekwondo-itf.com/event/31732/13900/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31732/13900/\n\nSource checked: 2026-11-29
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13962@events.tkdflow.com
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Campeonato Navideño 2026
+LOCATION:Honduras
+URL:https://data.taekwondo-itf.com/event/31957/13962/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31957/13962/\n\nSource checked: 2026-11-29
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13202@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261214
+SUMMARY:12th King of Taekwon-Do. ITF World Cup
+LOCATION:Thessaloniki\, Greece
+URL:https://data.taekwondo-itf.com/event/31721/13202/
+DESCRIPTION:ITF (Vienna)\n\nThe invitation on the event page has patterns a
+ nd sparring\, for individuals and teams.\n\nOfficial event page: https://d
+ ata.taekwondo-itf.com/event/31721/13202/\n\nSource checked: 2026-12-23\n\n
+ From the event list on tkdflow.com. Check the official event page before y
+ ou register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13700@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Campeonato Nacional FECHITAT
+LOCATION:Santiago\, Chile
+URL:https://data.taekwondo-itf.com/event/37683/13700/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/37683/13700/\n\nSource checked: 2026-12-06
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13902@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Чемпионат и Первенство Ленинградско
+ й области по тхэквондо ИТФ
+LOCATION:Slancy Leningradskaya oblast\, Russia
+URL:https://data.taekwondo-itf.com/event/32406/13902/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32406/13902/\n\nSource checked: 2026-12-06
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13947@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Moscow Region Championship 18-34\, 16-17\, 14-15
+LOCATION:Shchelkovo\, Russia
+URL:https://data.taekwondo-itf.com/event/39924/13947/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/39924/13947/\n\nSource checked: 2026-12-06
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13948@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Moscow Region Championship 11-13
+LOCATION:Shchelkovo\, Russia
+URL:https://data.taekwondo-itf.com/event/39924/13948/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/39924/13948/\n\nSource checked: 2026-12-06
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13949@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Festival
+LOCATION:Shchelkovo\, Russia
+URL:https://data.taekwondo-itf.com/event/39924/13949/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/39924/13949/\n\nSource checked: 2026-12-06
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13952@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Moscow Region Children's and Youth League
+LOCATION:Shchelkovo\, Russia
+URL:https://data.taekwondo-itf.com/event/39924/13952/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/39924/13952/\n\nSource checked: 2026-12-06
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13080@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261217
+SUMMARY:17th National ITF Taekwon-Do Championship-2026
+LOCATION:DHAKA\, Bangladesh
+URL:https://data.taekwondo-itf.com/event/31940/13080/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31940/13080/\n\nSource checked: 2026-12-06
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13959@events.tkdflow.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Открытый городской турнир "Шумкар"
+LOCATION:Bishkek\, Kyrgyzstan
+URL:https://data.taekwondo-itf.com/event/44657/13959/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/44657/13959/\n\nSource checked: 2026-12-14
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13958@events.tkdflow.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261221
+SUMMARY:Krasnodar Krai Taekwondo ITF Championships
+LOCATION:Sochi\, Russia
+URL:https://data.taekwondo-itf.com/event/32190/13958/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32190/13958/\n\nSource checked: 2026-12-14
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13582@events.tkdflow.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:International Technical Seminar (ITS)
+LOCATION:Hong Kong
+URL:https://data.taekwondo-itf.com/event/42037/13582/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/42037/13582/\n\nSource checked: 2026-12-14
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13661@events.tkdflow.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:International Instructor Course (IIC)
+LOCATION:Hong Kong
+URL:https://data.taekwondo-itf.com/event/42037/13661/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/42037/13661/\n\nSource checked: 2026-12-14
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13928@events.tkdflow.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:Saint-Petersburg League Taekwondo ITF
+LOCATION:Sankt-Peterburg\, Russia
+URL:https://data.taekwondo-itf.com/event/40417/13928/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/40417/13928/\n\nSource checked: 2026-12-14
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13953@events.tkdflow.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:Ural Federal District Championships
+LOCATION:Tyumen\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/13953/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31682/13953/\n\nSource checked: 2026-12-14
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13954@events.tkdflow.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:St. Petersburg ITF Open Taekwondo Veteran Championship
+LOCATION:Saint Petersburg\, Russia
+URL:https://data.taekwondo-itf.com/event/40417/13954/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/40417/13954/\n\nSource checked: 2026-12-14
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-11741@events.tkdflow.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:CYPRUS NATIONAL TAEKWON-DO ITF CHAMPIONSHIP 2026
+LOCATION:ΓΑΛΑΤΑ\, Cyprus
+URL:https://data.taekwondo-itf.com/event/38545/11741/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer. The current ITF calendar also
+  lists the same Galata championship under https://data.taekwondo-itf.com/e
+ vent/38524/13980/\; retained as one edition.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/38545/11741/\n\nSource checked: 2026-12-14
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13987@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Championship — Moscow
+LOCATION:Moscow\, Russia
+URL:https://data.taekwondo-itf.com/event/31994/13987/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org) as Regional Champio
+ nship/Cup. Entry eligibility and disciplines are set by the organizer.\n\n
+ Official event page: https://data.taekwondo-itf.com/event/31994/13987/\n\n
+ Source checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check th
+ e official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-14012@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270111
+SUMMARY:International Technical Seminar
+LOCATION:Moscow\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/14012/
+DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
+ .com/event/31682/14012/\n\nSource checked: 2026-12-20\n\nFrom the event li
+ st on tkdflow.com. Check the official event page before you register or tr
+ avel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-14013@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:International Instructor Course
+LOCATION:Moscow\, Russia
+URL:https://data.taekwondo-itf.com/event/31682/14013/
+DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
+ .com/event/31682/14013/\n\nSource checked: 2026-12-20\n\nFrom the event li
+ st on tkdflow.com. Check the official event page before you register or tr
+ avel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13000@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270118
+SUMMARY:Intl Technical Seminar ONLINE by GM Hwang Ho Yong
+LOCATION:online\, Czechia
+URL:https://data.taekwondo-itf.com/event/31780/13000/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31780/13000/\n\nSource checked: 2026-12-20
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13880@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:BLACK BELT TRAINING CAMP AND NATIONAL TEAM CAMP
+LOCATION:Rajamäki\, Finland
+URL:https://data.taekwondo-itf.com/event/31971/13880/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31971/13880/\n\nSource checked: 2026-12-23
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-14000@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270118
+SUMMARY:Torneo de Verano
+LOCATION:Coquimbo\, Chile
+URL:https://data.taekwondo-itf.com/event/37683/14000/
+DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
+ .com/event/37683/14000/\n\nSource checked: 2026-12-20\n\nFrom the event li
+ st on tkdflow.com. Check the official event page before you register or tr
+ avel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13964@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270125
+SUMMARY:Rostov Region Championship and Junior Championship in Taekwondo
+LOCATION:Rostov-on-Don\, Russia
+URL:https://data.taekwondo-itf.com/event/32223/13964/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/32223/13964/\n\nSource checked: 2026-12-20
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13961@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:ROMA OPEN 2027
+LOCATION:Anagni\, Italy
+URL:https://data.taekwondo-itf.com/event/31773/13961/
+DESCRIPTION:ITF (Vienna)\n\nRegistration closes January 31\, 2027.\n\nThe i
+ nvitation on the event page has individual patterns and sparring\; special
+  techniques are still to be confirmed\, and other disciplines are not stat
+ ed yet. Registration closes January 31\, 2027.\n\nOfficial event page: htt
+ ps://data.taekwondo-itf.com/event/31773/13961/\n\nSource checked: 2026-12-
+ 23\n\nFrom the event list on tkdflow.com. Check the official event page be
+ fore you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13961-registration@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Registration closes: ROMA OPEN 2027
+URL:https://data.taekwondo-itf.com/event/31773/13961/
+DESCRIPTION:Last day to register\, as the organizer gives it. The event: Fe
+ bruary 7\, 2027\, Anagni\, Italy. Check the official page for the time of 
+ day and the fee.\n\nOfficial event page: https://data.taekwondo-itf.com/ev
+ ent/31773/13961/\n\nSource checked: 2026-12-23\n\nFrom the event list on t
+ kdflow.com. Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13640@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Kansallinen tekniikka-seminaari
+LOCATION:Lohja\, Finland
+URL:https://data.taekwondo-itf.com/event/31971/13640/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31971/13640/\n\nSource checked: 2026-12-20
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13001@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270222
+SUMMARY:Intl Instructor Course ONLINE by GM Hwang Ho Yong
+LOCATION:online\, Czechia
+URL:https://data.taekwondo-itf.com/event/31780/13001/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31780/13001/\n\nSource checked: 2026-12-20
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13965@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Motion Lab: Taekwon-Do Fest | IWD2027 Edition
+LOCATION:Johor\, Malaysia
+URL:https://data.taekwondo-itf.com/event/42654/13965/
+DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
+ .com/event/42654/13965/\n\nSource checked: 2026-12-20\n\nFrom the event li
+ st on tkdflow.com. Check the official event page before you register or tr
+ avel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-12741@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:National Championship and Charyot cup
+LOCATION:Nurmijärvi\, Finland
+URL:https://data.taekwondo-itf.com/event/31971/12741/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31971/12741/\n\nSource checked: 2026-12-20
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13956@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:United Kingdom International Instructors Course
+LOCATION:Kinghorn\, United Kingdom
+URL:https://data.taekwondo-itf.com/event/32304/13956/
+DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
+ .com/event/32304/13956/\n\nSource checked: 2026-12-20\n\nFrom the event li
+ st on tkdflow.com. Check the official event page before you register or tr
+ avel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13957@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270315
+SUMMARY:United Kingdom International Technical Seminar
+LOCATION:Kinghorn\, United Kingdom
+URL:https://data.taekwondo-itf.com/event/32304/13957/
+DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
+ .com/event/32304/13957/\n\nSource checked: 2026-12-20\n\nFrom the event li
+ st on tkdflow.com. Check the official event page before you register or tr
+ avel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13143@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:XXVIII Trofeo Action
+LOCATION:Barletta\, Italy
+URL:https://data.taekwondo-itf.com/event/31773/13143/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31773/13143/\n\nSource checked: 2026-12-20
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13981@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:XIV Benalmadena Cup 2027
+LOCATION:Benalmádena (Málaga)\, Spain
+URL:https://data.taekwondo-itf.com/event/31738/13981/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org) as National Cup. En
+ try eligibility and disciplines are set by the organizer.\n\nOfficial even
+ t page: https://data.taekwondo-itf.com/event/31738/13981/\n\nSource checke
+ d: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official ev
+ ent page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13990@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270426
+SUMMARY:2027 ITF Taekwon-Do European Championships
+LOCATION:Belgrade\, Serbia
+URL:https://data.taekwondo-itf.com/event/21663/13990/
+DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
+ .com/event/21663/13990/\n\nSource checked: 2026-12-20\n\nFrom the event li
+ st on tkdflow.com. Check the official event page before you register or tr
+ avel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13142@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270516
+SUMMARY:Barletta Challenge 2027 International Cup
+LOCATION:Barletta\, Italy
+URL:https://data.taekwondo-itf.com/event/31773/13142/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31773/13142/\n\nSource checked: 2026-12-23
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-13643@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270517
+SUMMARY:International Technical Seminar by Master Jean Feller VIII
+LOCATION:Helsinki\, Finland
+URL:https://data.taekwondo-itf.com/event/31971/13643/
+DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
+ bility and details are set by the organizer.\n\nOfficial event page: https
+ ://data.taekwondo-itf.com/event/31971/13643/\n\nSource checked: 2026-12-20
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,7 +1,7 @@
 /* forms.html controller — one state object drives search, style tabs,
    belt/difficulty/lesson filters, sorting, counts and the URL. */
 import {
-  ORGS, LEVELS, SORTS, applyState, facetCounts, stateFromParams, stateToParams, isDefaultState, DEFAULT_STATE, ranksBySearch, matchRank, firstWtForm
+  ORGS, LEVELS, SORTS, applyState, facetCounts, stateFromParams, stateToParams, isDefaultState, DEFAULT_STATE, ranksBySearch, matchRank, firstWtForm, firstItfForm
 } from '../lib/catalog.js';
 import { answerFor, wording, techniqueFor } from '../lib/did-you-mean.js';
 import {getLearningService,learningMessage} from '../lib/learning-service.js';
@@ -142,7 +142,7 @@ function renderResults() {
   const grid = $('forms-grid');
   // The default order ranks by name match while searching; say so in the sort control too.
   const defaultSort = [...$('sort').children].find((o) => o.value === DEFAULT_STATE.sort);
-  if (defaultSort) defaultSort.textContent = ranksBySearch(state) ? 'Closest name match, then curriculum' : SORTS.find((s) => s.id === DEFAULT_STATE.sort).label;
+  if (defaultSort) defaultSort.textContent = ranksBySearch(state) ? 'Closest name match' : SORTS.find((s) => s.id === DEFAULT_STATE.sort).label;
   if (!forms.length) {
     $('results-summary').textContent = 'Showing 0 of 0 forms.';
     showEmpty(grid, 'The forms catalog is empty right now. Please check back later.');
@@ -150,20 +150,25 @@ function renderResults() {
   }
   // The answer to a misspelled name stands beside the count, right under the search box, where a phone's keyboard does not cover it.
   const q = state.q.trim(), answer = answerFor(forms, q);
+  // White-belt forms leave out the first WT form, which is filed under yellow: say where it is. ITF has no pattern for the 10th gup: say which comes first.
+  const first = firstWtForm(forms, state), tul = firstItfForm(forms, state);
+  const why = [...(first ? ['WT / Kukkiwon schools usually start with ', h('a', { href: first.lessonUrl }, first.name), `. It is under ${first.beltLabel} here.`] : []),
+    ...(tul ? [`${first ? ' ' : ''}ITF white belts (10th gup) learn single exercises first. The first pattern, `, h('a', { href: tul.lessonUrl }, tul.name), ', comes at the 9th gup.'] : [])];
   grid.closest('.forms-layout')?.classList.toggle('searching', Boolean(q));
   sayCount($('results-summary'), `Showing ${results.length} of ${forms.length} forms` +
     (q ? ` matching “${q}”` : '') + (results.length < 2 ? '' : ranksBySearch(state) ? ', closest name matches first'
       : state.sort === DEFAULT_STATE.sort ? '' : `, sorted by ${SORTS.find((s) => s.id === state.sort).label.replace(/^./, (c) => c.toLowerCase())}`) + '.',
-    answer && [' ', h('strong', { class: 'did-you-mean' }, ...wording(answer).map((part) => (part.text ? suggested(part) : part)))]);
+    answer && [' ', h('strong', { class: 'did-you-mean' }, ...wording(answer).map((part) => (part.text ? suggested(part) : part)))],
+    // Where nothing is found, this is the answer, and a screen reader hears it with the count. Beside results it is a note.
+    !results.length && why.length ? [' ', h('span', { class: 'why-none' }, ...why)] : null);
   // The library can only find forms whose own text mentions a technique, so a search for one also points to the technique
   // finder, which lists every lesson pose with it.
-  // White-belt forms leave out the first WT form, which is filed under yellow: say where it is.
-  const hint = $('technique-hint'), first = firstWtForm(forms, state), technique = answer ? null : techniqueFor(forms, q);
+  const hint = $('technique-hint'), technique = answer ? null : techniqueFor(forms, q);
   if (hint) {
     const named = !results.length || results.some((f) => matchRank(f, q) < 3);
     replaceChildren(hint,
-      ...(first ? ['WT / Kukkiwon schools usually start with ', h('a', { href: first.lessonUrl }, first.name), `. It is under ${first.beltLabel} here.`] : []),
-      ...(technique && !named ? [`${first ? ' ' : ''}Looking for a technique? `, h('a', { href: technique.href }, `See every lesson pose for “${technique.words}”${technique.place}`), '.'] : []));
+      ...(results.length ? why : []),
+      ...(technique && !named ? [`${why.length ? ' ' : ''}Looking for a technique? `, h('a', { href: technique.href }, `See every lesson pose for “${technique.words}”${technique.place}`), '.'] : []));
     hint.hidden = !hint.textContent;
   }
   if (!results.length) {

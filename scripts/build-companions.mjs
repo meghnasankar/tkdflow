@@ -22,6 +22,7 @@ import { createFormMotion } from '../js/animation/form-motion.js';
 import { POSES as TAEGEUK_1 } from '../js/lessons/taegeuk-1-data.js';
 import { officialLabel } from '../js/lib/lesson-nav.js';
 import { ORGS } from '../js/lib/catalog.js';
+import { typicalBelt, aboutName, nameSources } from './form-notes.mjs';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (p) => readFileSync(new URL(p, ROOT), 'utf8');
@@ -88,6 +89,7 @@ export function companion(form) {
   return {
     id: form.id, name: form.name, korean: form.koreanName, style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
     count: lessonCount(form), references: lessonReferences(form),
+    belt: typicalBelt(form), about: aboutName(form), nameSources: nameSources(form),
     rows: poses.map((pose, i) => ({
       n: i + 1, name: pose.name, korean: pose.korean || '',
       label: officialLabel(pose) || (i === 0 ? 'Ready position' : i === poses.length - 1 ? 'Return' : ''),
@@ -110,17 +112,24 @@ export function renderCompanion(c) {
 <p class="section-label on-dark">Read and print companion</p>
 <h1>${esc(c.name)} <span class="kr-title" lang="ko">${esc(c.korean)}</span></h1>
 <p class="cp-meta-line">${esc(c.style)} · ${c.rows.length} study poses · ${countPhrase(c.count)}</p>
+<p class="cp-meta-line">Typical belt: ${esc(c.belt)}. Schools differ.</p>
 <p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All companions</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this companion</button></p>
 </div></div>
 <div class="container cp-main">
 <p class="cp-note">${esc(NOTE)} <span id="cp-note-link">${esc(NOTE_LINK)}</span></p>
 <p class="cp-print-url">Lesson: https://tkdflow.com${c.lessonUrl}</p>
-${testHead(c.id)}
+${c.about ? `<p class="cp-about">${esc(c.about)}</p>\n` : ''}${testHead(c.id)}
 <ol class="cp-poses" role="list" aria-labelledby="cp-poses-title">
 ${rows}
 </ol>
 ${TEST_END}
-<section class="cp-sources" aria-labelledby="cp-sources-title">
+${c.nameSources.length ? `<section class="cp-sources" aria-labelledby="cp-name-title">
+<h2 id="cp-name-title">Name, number and belt</h2>
+<ul>
+${c.nameSources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('\n')}
+</ul>
+</section>
+` : ''}<section class="cp-sources" aria-labelledby="cp-sources-title">
 <h2 id="cp-sources-title">Sources</h2>
 <p>${esc(c.references.label)}:</p>
 <ul>

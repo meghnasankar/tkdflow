@@ -1,0 +1,3556 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TKDflow//Event calendar//EN
+CALSCALE:GREGORIAN
+NAME:Taekwondo events: WT (TKDflow)
+X-WR-CALNAME:Taekwondo events: WT (TKDflow)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wt-2026-26359@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260121
+DTEND;VALUE=DATE:20260122
+SUMMARY:World Para Taekwondo International Classifier Refresher Course
+LOCATION:To be announced
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26359&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26359&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26360@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260122
+DTEND;VALUE=DATE:20260123
+SUMMARY:World Para Taekwondo International Classifier Refresher Course
+LOCATION:To be announced
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26360&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26360&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26032@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260201
+DTEND;VALUE=DATE:20260205
+SUMMARY:13th Fujairah International Taekwondo Open Championships
+LOCATION:Fujairah\, United Arab Emirates
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26032&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26032&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26033@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260207
+DTEND;VALUE=DATE:20260209
+SUMMARY:Austria Open
+LOCATION:Innsbruck\, Austria
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26033&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26033&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26295@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260207
+DTEND;VALUE=DATE:20260210
+SUMMARY:Fujairah 6th Arab Cup 2026
+LOCATION:Fujairah\, United Arab Emirates
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26295&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26295&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26276@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260210
+DTEND;VALUE=DATE:20260212
+SUMMARY:8th Arab Women Sports Clubs Games 2026
+LOCATION:Sharjah\, United Arab Emirates
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26276&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26276&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26344@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260216
+DTEND;VALUE=DATE:20260217
+SUMMARY:2nd Mt. Everest GCS International Open Taekwondo Poomsae Championsh
+ ips
+LOCATION:Kathmandu\, Nepal
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26344&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26344&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26034@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260217
+DTEND;VALUE=DATE:20260221
+SUMMARY:4th Mt. Everest International Open Taekwondo Championships
+LOCATION:Kathmandu\, Nepal
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26034&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26034&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26035@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260221
+DTEND;VALUE=DATE:20260222
+SUMMARY:German Open 2026
+LOCATION:Wiesbaden\, Germany
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26035&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26035&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26037@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260227
+DTEND;VALUE=DATE:20260301
+SUMMARY:Bulgaria Open 2026
+LOCATION:Sofia\, Bulgaria
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26037&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26037&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26439@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260301
+DTEND;VALUE=DATE:20260302
+SUMMARY:Bulgaria Open 2026
+LOCATION:Sofia\, Bulgaria
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26439&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26439&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26301@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260305
+DTEND;VALUE=DATE:20260307
+SUMMARY:US Open Para Taekwondo
+LOCATION:Las Vegas\, NV\, United States
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26301&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26301&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26039@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260307
+DTEND;VALUE=DATE:20260309
+SUMMARY:Slovenia Open 2026
+LOCATION:Ljubljana\, Slovenia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26039&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26039&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26040@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260314
+DTEND;VALUE=DATE:20260316
+SUMMARY:Dutch Open 2026
+LOCATION:Eindhoven\, Netherlands
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26040&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26040&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26041@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260321
+DTEND;VALUE=DATE:20260323
+SUMMARY:Belgian Open
+LOCATION:Lommel\, Belgium
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26041&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26041&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26043@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260324
+DTEND;VALUE=DATE:20260401
+SUMMARY:13th Turkiye Open
+LOCATION:Antalya\, Türkiye
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26043&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26043&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26308@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260325
+DTEND;VALUE=DATE:20260326
+SUMMARY:Turkish Open Para Taekwondo
+LOCATION:Antalya\, Türkiye
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26308&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26308&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26380@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260328
+DTEND;VALUE=DATE:20260330
+SUMMARY:2026 Oceania Championships
+LOCATION:Sydney\, Australia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26380&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26380&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26044@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260404
+DTEND;VALUE=DATE:20260406
+SUMMARY:Skopje Open Ramus 2026
+LOCATION:Skopje\, North Macedonia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26044&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26044&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26448@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260404
+DTEND;VALUE=DATE:20260406
+SUMMARY:Skopje Open Ramus 2026
+LOCATION:Skopje\, North Macedonia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26448&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26448&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-25980@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260412
+DTEND;VALUE=DATE:20260418
+SUMMARY:Tashkent 2026 World Taekwondo Junior Championships
+LOCATION:Tashkent\, Uzbekistan
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 25980&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=25980&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26045@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260417
+DTEND;VALUE=DATE:20260420
+SUMMARY:Spanish Open
+LOCATION:Alicante\, Spain
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26045&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26045&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26042@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260425
+DTEND;VALUE=DATE:20260427
+SUMMARY:British Taekwondo International Open Manchester 2026
+LOCATION:Manchester\, United Kingdom
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26042&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26042&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26357@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260425
+DTEND;VALUE=DATE:20260426
+SUMMARY:British International Para Open 2026
+LOCATION:Manchester\, United Kingdom
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26357&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26357&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26048@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260502
+DTEND;VALUE=DATE:20260503
+SUMMARY:London Open Poomsae 2026
+LOCATION:London\, United Kingdom
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26048&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26048&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26304@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260502
+DTEND;VALUE=DATE:20260503
+SUMMARY:London Open Para Taekwondo Poomsae 2026
+LOCATION:London\, United Kingdom
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26304&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26304&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26336@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260503
+DTEND;VALUE=DATE:20260504
+SUMMARY:WT President's Cup - Europe (Poomsae)
+LOCATION:London\, United Kingdom
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26336&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26336&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26409@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260503
+DTEND;VALUE=DATE:20260504
+SUMMARY:WT President's Cup Para Taekwondo Poomsae
+LOCATION:London\, United Kingdom
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26409&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26409&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26330@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260511
+DTEND;VALUE=DATE:20260515
+SUMMARY:European Senior Championships 2026
+LOCATION:Munich\, Germany
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26330&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26330&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26410@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260511
+DTEND;VALUE=DATE:20260515
+SUMMARY:European Para Taekwondo Championships 2026
+LOCATION:Munich\, Germany
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26410&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26410&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26050@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260519
+DTEND;VALUE=DATE:20260521
+SUMMARY:9th Asian Taekwondo Poomsae Championships
+LOCATION:Ulaanbaatar\, Mongolia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26050&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26050&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26049@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260521
+DTEND;VALUE=DATE:20260525
+SUMMARY:27th Asian Taekwondo Championships
+LOCATION:Ulaanbaatar\, Mongolia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26049&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26049&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26051@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260523
+DTEND;VALUE=DATE:20260525
+SUMMARY:Lux Open 2026
+LOCATION:Luxembourg City\, Luxembourg
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26051&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26051&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26309@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260525
+DTEND;VALUE=DATE:20260526
+SUMMARY:11th Asian Para Taekwondo Championships
+LOCATION:Ulaanbaatar\, Mongolia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26309&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26309&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26310@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260526
+DTEND;VALUE=DATE:20260527
+SUMMARY:Aichi Nagoya 2026 Asian Para Games Qualification Tournament
+LOCATION:Ulaanbaatar\, Mongolia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26310&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26310&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26393@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260530
+DTEND;VALUE=DATE:20260601
+SUMMARY:2026 African Championships
+LOCATION:Bamako\, Mali
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26393&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26393&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26408@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260601
+DTEND;VALUE=DATE:20260602
+SUMMARY:2026 African Para Taekwondo Championships
+LOCATION:Bamako\, Mali
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26408&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26408&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26407@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260602
+DTEND;VALUE=DATE:20260603
+SUMMARY:2026 African Para Taekwondo Poomsae Championships
+LOCATION:Bamako\, Mali
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26407&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26407&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26467@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260602
+DTEND;VALUE=DATE:20260603
+SUMMARY:2026 African Championships
+LOCATION:Bamako\, Mali
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26467&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26467&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26311@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260604
+DTEND;VALUE=DATE:20260605
+SUMMARY:Roma 2026 World Para Taekwondo Grand Prix Series
+LOCATION:Rome\, Italy
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26311&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26311&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26345@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260604
+DTEND;VALUE=DATE:20260608
+SUMMARY:WT President's Cup - Europe
+LOCATION:Nuremberg\, Germany
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26345&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26345&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26482@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260604
+DTEND;VALUE=DATE:20260605
+SUMMARY:Virtual Taekwondo Roma Open 2026
+LOCATION:Roma\, Italy
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26482&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26482&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26018@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260605
+DTEND;VALUE=DATE:20260608
+SUMMARY:Roma 2026 World Taekwondo Grand Prix Series
+LOCATION:Rome\, Italy
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26018&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26018&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26411@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260607
+DTEND;VALUE=DATE:20260608
+SUMMARY:WT President's Cup Para Taekwondo Europe 2026
+LOCATION:Nuremberg\, Germany
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26411&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26411&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26382@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260618
+DTEND;VALUE=DATE:20260620
+SUMMARY:WT President's Cup - Oceania
+LOCATION:Gold Coast\, Australia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26382&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26382&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26400@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260618
+DTEND;VALUE=DATE:20260621
+SUMMARY:European Clubs Championship
+LOCATION:Sajarevo\, Bosnia and Herzegovina
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26400&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26400&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26479@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260618
+DTEND;VALUE=DATE:20260619
+SUMMARY:G3 Oceania President's Cup
+LOCATION:Gold Coast\, Australia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26479&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26479&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26478@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260619
+DTEND;VALUE=DATE:20260620
+SUMMARY:G3 Oceania President's Cup
+LOCATION:Gold Coast\, Australia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26478&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26478&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26053@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260620
+DTEND;VALUE=DATE:20260622
+SUMMARY:Austrian Open Poomsae
+LOCATION:Vienna\, Austria
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26053&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26053&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26381@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260620
+DTEND;VALUE=DATE:20260622
+SUMMARY:Australian Open
+LOCATION:Gold Coast\, Australia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26381&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26381&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26476@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260620
+DTEND;VALUE=DATE:20260621
+SUMMARY:G2 Australian Open
+LOCATION:Gold Coast\, Australia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26476&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26476&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26477@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260620
+DTEND;VALUE=DATE:20260621
+SUMMARY:G2 Australian Open
+LOCATION:Gold Coast\, Australia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26477&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26477&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26401@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260621
+DTEND;VALUE=DATE:20260623
+SUMMARY:Bosnia Open
+LOCATION:Sajarevo\, Bosnia and Herzegovina
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26401&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26401&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26642@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260621
+DTEND;VALUE=DATE:20260622
+SUMMARY:2026 Oceania Championships
+LOCATION:Gold Coast\, Australia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26642&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26642&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26686@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260621
+DTEND;VALUE=DATE:20260622
+SUMMARY:2026 Oceania Championships Para Poomsae
+LOCATION:Gold Coast\, Australia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26686&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26686&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26687@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260621
+DTEND;VALUE=DATE:20260622
+SUMMARY:2026 Oceania Championships Para Kyorugi
+LOCATION:Gold Coast\, Australia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26687&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26687&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26352@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260622
+DTEND;VALUE=DATE:20260624
+SUMMARY:Altaic Taekwondo Championships
+LOCATION:Astana\, Kazakhstan
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26352&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26352&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26056@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260625
+DTEND;VALUE=DATE:20260628
+SUMMARY:Kazakhstan Open
+LOCATION:Astana\, Kazakhstan
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26056&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26056&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26592@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260627
+DTEND;VALUE=DATE:20260629
+SUMMARY:Balkan Cup 2026
+LOCATION:Zrenjanin\, Serbia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26592&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26592&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26349@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260630
+DTEND;VALUE=DATE:20260708
+SUMMARY:2026 WT Para Taekwondo Traning Camp
+LOCATION:Muju\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26349&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26349&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26337@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260704
+DTEND;VALUE=DATE:20260706
+SUMMARY:Solidarity Center Open
+LOCATION:Montargis\, France
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26337&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26337&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26019@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260706
+DTEND;VALUE=DATE:20260708
+SUMMARY:Daegu 2026 World University Taekwondo Festival
+LOCATION:Daegu\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26019&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26019&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26361@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260708
+DTEND;VALUE=DATE:20260710
+SUMMARY:Gangwon Chuncheon 2026 World Para Taekwondo Open Challenge
+LOCATION:Chuncheon\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26361&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26361&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26031@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260713
+DTEND;VALUE=DATE:20260714
+SUMMARY:Gangwon-Chuncheon 2026 World Taekwondo Demonstration & Breaking Cha
+ mpionships
+LOCATION:Chuncheon\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26031&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26031&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26030@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260714
+DTEND;VALUE=DATE:20260717
+SUMMARY:Chuncheon 2026 World Taekwondo World Cup Team Championships Series
+LOCATION:Chuncheon\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26030&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26030&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26728@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260718
+DTEND;VALUE=DATE:20260720
+SUMMARY:Virtual Taekwondo 2026 Chuncheon Korea Open
+LOCATION:Chuncheon\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26728&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26728&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26054@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260720
+DTEND;VALUE=DATE:20260723
+SUMMARY:2026 Chuncheon Korea Open
+LOCATION:Chuncheon\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26054&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26054&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26402@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260725
+DTEND;VALUE=DATE:20260727
+SUMMARY:Portugal Open
+LOCATION:Porto\, Portugal
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26402&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26402&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26692@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260725
+DTEND;VALUE=DATE:20260729
+SUMMARY:7th Kimunyong Cup International Open Taekwondo Championships
+LOCATION:Seoul\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26692&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26692&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26639@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260728
+DTEND;VALUE=DATE:20260730
+SUMMARY:The 2nd CJ Vietnam Open 2026
+LOCATION:Ho Chi Minh City\, Vietnam
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26639&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26639&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26771@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260801
+DTEND;VALUE=DATE:20260806
+SUMMARY:8th Asian Taekwondo Indonesia Open Championships 2026
+LOCATION:Jakarta\, Indonesia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26771&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26771&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26870@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260807
+DTEND;VALUE=DATE:20260810
+SUMMARY:2026 El Hassan Cup International Open
+LOCATION:Amman\, Jordan
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26870&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26870&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26866@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260815
+DTEND;VALUE=DATE:20260816
+SUMMARY:Belgian Open
+LOCATION:Brussel\, Belgium
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26866&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26866&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26070@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260817
+DTEND;VALUE=DATE:20260821
+SUMMARY:WT President's Cup - Asia
+LOCATION:Lahore\, Pakistan
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26070&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26070&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26327@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260821
+DTEND;VALUE=DATE:20260822
+SUMMARY:WT President's Cup Para Taekwondo Asia Region
+LOCATION:Lahore\, Pakistan
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26327&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26327&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26332@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260822
+DTEND;VALUE=DATE:20260824
+SUMMARY:Mediterranean Games Taranto 2026
+LOCATION:Taranto\, Italy
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26332&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26332&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26395@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260822
+DTEND;VALUE=DATE:20260825
+SUMMARY:2026 China Open International Taekwondo Championships
+LOCATION:Changsha\, China
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26395&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26395&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26023@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260831
+SUMMARY:Taiyuan 2026 World Taekwondo Women's Open Championships
+LOCATION:Taiyuan\, China
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26023&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26023&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26065@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260829
+DTEND;VALUE=DATE:20260831
+SUMMARY:Riga Open
+LOCATION:Riga\, Latvia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26065&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26065&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26317@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260905
+SUMMARY:Muju Taekwondowon 2026 World Para Taekwondo Grand Prix Series
+LOCATION:Muju\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26317&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26317&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26022@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260908
+SUMMARY:Muju Taekwondowon 2026 World Taekwondo Grand Prix Series
+LOCATION:Muju\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26022&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26022&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26059@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260907
+SUMMARY:Swiss Open
+LOCATION:St. Gallen\, Switzerland
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26059&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26059&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26318@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260906
+DTEND;VALUE=DATE:20260907
+SUMMARY:Swiss Open Para Taekwondo
+LOCATION:St. Gallen\, Switzerland
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26318&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26318&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26867@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260909
+DTEND;VALUE=DATE:20260912
+SUMMARY:European Universities Combat Sports Championships
+LOCATION:Tirana\, Albania
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26867&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26867&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26335@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260914
+SUMMARY:Multi European Games 2026
+LOCATION:Niš\, Serbia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26335&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26335&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26024@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260916
+DTEND;VALUE=DATE:20260921
+SUMMARY:Chuncheon 2026 World Taekwondo Poomsae Championships
+LOCATION:Chuncheon\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26024&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26024&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26060@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20260921
+SUMMARY:German Open 2026
+LOCATION:Hamburg\, Germany
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26060&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26060&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26333@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260923
+DTEND;VALUE=DATE:20260926
+SUMMARY:2026 South American Games
+LOCATION:Santa Fe Province\, Argentina
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26333&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26333&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26047@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260924
+DTEND;VALUE=DATE:20260927
+SUMMARY:Damascus Open Championship
+LOCATION:Damascus\, Syria
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26047&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26047&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26319@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260924
+DTEND;VALUE=DATE:20260925
+SUMMARY:Brazil Open Para Taekwondo Poomsae
+LOCATION:Rio de Janeiro\, Brazil
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26319&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26319&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26320@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260925
+DTEND;VALUE=DATE:20260926
+SUMMARY:Brazil Open Para Taekwondo Kyorugi
+LOCATION:Rio de Janeiro\, Brazil
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26320&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26320&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26062@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20260926
+DTEND;VALUE=DATE:20260928
+SUMMARY:Polish Open Warsaw Cup 2026
+LOCATION:Warsaw\, Poland
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26062&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26062&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26334@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261004
+SUMMARY:20th Asian Games Aichi-Nagoya 2026
+LOCATION:Aichi\, Japan
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26334&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26334&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26063@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261002
+DTEND;VALUE=DATE:20261005
+SUMMARY:Albania Open
+LOCATION:Tirana\, Albania
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26063&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26063&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26322@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261008
+DTEND;VALUE=DATE:20261009
+SUMMARY:Paris 2026 World Para Taekwondo Grand Prix Series
+LOCATION:Paris\, France
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26322&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26322&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26025@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261009
+DTEND;VALUE=DATE:20261012
+SUMMARY:Paris 2026 World Taekwondo Grand Prix Series
+LOCATION:Paris\, France
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26025&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26025&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26338@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261010
+DTEND;VALUE=DATE:20261012
+SUMMARY:Montenegro Podgorica Open
+LOCATION:Podgorica\, Montenegro
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26338&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26338&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26064@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261018
+SUMMARY:12th Croatia Poomsae Open
+LOCATION:Zagreb\, Croatia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26064&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26064&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26067@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261019
+DTEND;VALUE=DATE:20261022
+SUMMARY:6th Qatar Open Championship 2026
+LOCATION:Doha\, Qatar
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26067&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26067&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26323@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261019
+DTEND;VALUE=DATE:20261022
+SUMMARY:Aichi-Nagoya 2026 Asian Para Games
+LOCATION:Nagoya\, Japan
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26323&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26323&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26068@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261026
+SUMMARY:Dracula Open 2026
+LOCATION:Bucharest\, Romania
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26068&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26068&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-27034@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261027
+DTEND;VALUE=DATE:20261029
+SUMMARY:Uzbekistan Open
+LOCATION:Namangan\, Uzbekistan
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27034&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27034&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26066@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261102
+SUMMARY:23rd Galeb Belgrade Trophy-Serbia Open 2026
+LOCATION:Belgrade\, Serbia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26066&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26066&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26071@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261109
+SUMMARY:Greece Open 2026
+LOCATION:Thesaloniki\, Greece
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26071&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26071&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26146@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261108
+DTEND;VALUE=DATE:20261113
+SUMMARY:Dakar 2026 Youth Olympic Games
+LOCATION:Dakar\, Senegal
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26146&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26146&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-27267@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261113
+SUMMARY:14th Asian Club Taekwondo Championships
+LOCATION:Jakarta\, Indonesia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27267&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27267&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26072@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261116
+SUMMARY:30th Zagreb Croatia Open
+LOCATION:Zagreb\, Croatia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26072&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26072&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26350@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261123
+SUMMARY:Muju Taekwondowon 2026 11th World Para Taekwondo Championships
+LOCATION:Muju\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26350&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26350&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-27035@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261125
+SUMMARY:India International Open Championship
+LOCATION:Pune\, India
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27035&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27035&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-27410@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261129
+SUMMARY:European Cadet Championships 2026
+LOCATION:Bucharest\, Romania
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27410&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27410&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26326@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+SUMMARY:Astana 2026 World Para Taekwondo Grand Prix Final
+LOCATION:Astana\, Kazakhstan
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26326&typeCd=PT&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26326&typeCd=PT&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26026@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261130
+SUMMARY:Astana 2026 World Taekwondo Grand Prix Final
+LOCATION:Astana\, Kazakhstan
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26026&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26026&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26865@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261205
+SUMMARY:WT President's Cup - Africa
+LOCATION:Brazzaville\, Republic of the Congo
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26865&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26865&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26638@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261207
+SUMMARY:Africa Solidarity Center Open
+LOCATION:Brazzaville\, Republic of the Congo
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26638&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26638&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-27497@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261207
+SUMMARY:ISF U18 Gymnasiade 2026
+LOCATION:Rio de Janiero\, Brazil
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27497&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27497&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26027@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261212
+SUMMARY:Wuxi 2026 World Taekwondo Grand Slam Challenge
+LOCATION:Wuxi\, China
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26027&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26027&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26028@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Wuxi 2026 World Taekwondo Grand Slam Champions Series
+LOCATION:Wuxi\, China
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26028&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26028&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-26029@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Wuxi 2026 World Taekwondo World Cup Team Championships Final
+LOCATION:Wuxi\, China
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26029&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26029&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2026-27268@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261219
+SUMMARY:European Under 21 Taekwondo Championships
+LOCATION:Split\, Croatia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27268&typeCd=TW&year=2026
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27268&typeCd=TW&year=2026\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27413@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:World Para Taekwondo International Classifier Refresher Course
+LOCATION:To be announced
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27413&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nWT confirms January 16\, 2027\, 16:00–20:00 CET\; locat
+ ion remains to be confirmed. The January 23 session is separately listed.\
+ n\nOfficial event page: https://www.worldtaekwondo.org/calendar/event-cale
+ ndar/view?detailsKey=27413&typeCd=PT&year=2027\n\nSource checked: 2026-12-
+ 20\n\nFrom the event list on tkdflow.com. Check the official event page be
+ fore you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27735@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:World Para Taekwondo International Classifier Refresher Course
+LOCATION:To be announced
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27735&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel. WT lists 08:00–12:00 CET\; location remains to be confirmed.\n
+ \nOfficial event page: https://www.worldtaekwondo.org/calendar/event-calen
+ dar/view?detailsKey=27735&typeCd=PT&year=2027\n\nSource checked: 2026-12-2
+ 0\n\nFrom the event list on tkdflow.com. Check the official event page bef
+ ore you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27526@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270128
+SUMMARY:14th Fujairah Open 2027
+LOCATION:Fujairah\, United Arab Emirates
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27526&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27526&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27527@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270202
+SUMMARY:7th Arab Cup Taekwondo Championships 2027
+LOCATION:Fujairah\, United Arab Emirates
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27527&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27527&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27528@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270205
+SUMMARY:34th Fajr Open
+LOCATION:Tehran\, Iran
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27528&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27528&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27529@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Balkan International Open
+LOCATION:Bucharest\, Romania
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27529&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27529&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-26897@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270215
+SUMMARY:Pune 2027 World Taekwondo Grand Prix Challenge
+LOCATION:Pune\, India
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26897&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26897&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27530@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270222
+SUMMARY:2027 Italy Open
+LOCATION:Busto Arsizio\, Italy
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27530&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27530&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27531@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Austrian Open
+LOCATION:Vienna\, Austria
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27531&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27531&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27533@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270301
+SUMMARY:Galeb Belgrade Trophy-Serbia Open 2027
+LOCATION:Belgrade\, Serbia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27533&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27533&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27540@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:Bulgaria Open 2027
+LOCATION:Sofia\, Bulgaria
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27540&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27540&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27541@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270315
+SUMMARY:Dutch Open 2027
+LOCATION:Eindhoven\, Netherlands
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27541&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27541&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27543@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270322
+SUMMARY:Belgian Open
+LOCATION:Lommel\, Belgium
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27543&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27543&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27544@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270329
+SUMMARY:14th Turkiye Open
+LOCATION:Antalya\, Türkiye
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27544&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27544&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27736@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+SUMMARY:14th Turkish Open Para Taekwondo
+LOCATION:Antalya\, Türkiye
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27736&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27736&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27545@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270401
+SUMMARY:2027 African Cadet & Junior Championships
+LOCATION:Nairobi\, Kenya
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27545&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27545&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27547@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270405
+SUMMARY:International Spanish Open
+LOCATION:La Nucia\, Spain
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27547&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27547&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27548@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270405
+SUMMARY:African Club Championships
+LOCATION:Nairobi\, Kenya
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27548&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27548&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27549@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270412
+SUMMARY:Chile Open
+LOCATION:Santiago\, Chile
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27549&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27549&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27550@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270412
+SUMMARY:Skopje Open Ramus 2027
+LOCATION:Skopje\, North Macedonia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27550&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27550&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27551@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270419
+SUMMARY:Slovenia Open
+LOCATION:Ljubljana\, Slovenia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27551&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27551&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-26889@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270426
+SUMMARY:Heraklion 2027 World Taekwondo Cadet Championships
+LOCATION:Heraklion\, Greece
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26889&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26889&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27552@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270426
+SUMMARY:British International Open 2027
+LOCATION:Manchester\, United Kingdom
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27552&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27552&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27737@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:British International Open 2027
+LOCATION:Manchester\, Great Britain
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27737&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27737&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27553@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:London Open
+LOCATION:London\, United Kingdom
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27553&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27553&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27738@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:London Open Para Poomsae
+LOCATION:London\, Great Britain
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27738&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27738&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27554@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:WT President's Cup - Europe
+LOCATION:London\, United Kingdom
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27554&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27554&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27739@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:WT President's Cup - Europe Para Poomsae 2027
+LOCATION:London\, Great Britain
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27739&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27739&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27555@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270516
+SUMMARY:WT President's Cup - Europe
+LOCATION:TBD\, Bulgaria
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27555&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27555&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27556@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Nepal Open 2027
+LOCATION:Kathmandu\, Nepal
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27556&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27556&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27558@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270517
+SUMMARY:Austrian Open
+LOCATION:Innsbruck\, Austria
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27558&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27558&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27557@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270520
+SUMMARY:Nepal Open 2027 (Mt. Everest)
+LOCATION:Kathmandu\, Nepal
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27557&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27557&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27740@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:WT President's Cup - Europe Para Taekwondo
+LOCATION:City to be announced\, Bulgaria
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27740&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27740&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27559@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270521
+SUMMARY:Pan American Cadet & Junior Taekwondo Championships
+LOCATION:Rio de Janeiro\, Brazil
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27559&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27559&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-26896@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270524
+SUMMARY:Samarkand 2027 World Taekwondo Grand Prix Challenge
+LOCATION:Samarkand\, Uzbekistan
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26896&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26896&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27560@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270524
+SUMMARY:Rio Open
+LOCATION:Rio\, Brazil
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27560&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27560&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27741@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:2027 Rio Open Para Poomsae
+LOCATION:Rio\, Brazil
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27741&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27741&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27742@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:2027 Rio Open Para Taekwondo
+LOCATION:Rio\, Brazil
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27742&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27742&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-26898@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270607
+SUMMARY:Roma 2027 World Taekwondo Grand Prix
+LOCATION:Rome\, Italy
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26898&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26898&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27415@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270604
+SUMMARY:Roma 2027 World Para Taekwondo Grand Prix
+LOCATION:Rome\, Italy
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27415&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27415&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27563@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270607
+SUMMARY:Lux Open 2027
+LOCATION:Luxembourg\, Luxembourg
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27563&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27563&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27564@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270614
+SUMMARY:European Club Championships
+LOCATION:TBD\, Croatia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27564&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27564&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27724@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270614
+SUMMARY:Muju Taekwondowon 2027 World Taekwondo Virtual Championships
+LOCATION:Muju\, Republic of Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27724&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27724&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27754@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270619
+SUMMARY:2027 Australian Open
+LOCATION:Gold Coast\, Australia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27754&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27754&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27565@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270624
+SUMMARY:Ulaanbaatar Open 2027
+LOCATION:Ulaanbaatar\, Mongolia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27565&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27565&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27755@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270621
+SUMMARY:WT President's Cup - Oceania
+LOCATION:Gold Coast\, Australia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27755&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27755&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27743@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270625
+SUMMARY:Ulanbaator Open 2027
+LOCATION:Ulanbaator\, Mongolia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27743&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27743&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-26890@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270707
+DTEND;VALUE=DATE:20270714
+SUMMARY:Astana 2027 World Taekwondo Championships
+LOCATION:Astana\, Kazakhstan
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26890&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26890&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27567@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270719
+SUMMARY:Solidarity Center Open
+LOCATION:Montargis\, France
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27567&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27567&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27572@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270721
+DTEND;VALUE=DATE:20270727
+SUMMARY:Asian Junior & Cadet Championships
+LOCATION:Chuncheon\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27572&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel. The calendar lists Poomsae (cadet and junior) on July 21–22\, 
+ cadet Kyorugi on July 23–24 and junior Kyorugi on July 25–26.\n\nOffic
+ ial event page: https://www.worldtaekwondo.org/calendar/event-calendar/vie
+ w?detailsKey=27572&typeCd=TW&year=2027\n\nSource checked: 2026-12-20\n\nFr
+ om the event list on tkdflow.com. Check the official event page before you
+  register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27569@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270724
+DTEND;VALUE=DATE:20270728
+SUMMARY:Lima 2027 Pan American Games
+LOCATION:Lima\, Peru
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27569&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27569&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27568@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270725
+DTEND;VALUE=DATE:20270727
+SUMMARY:Portugal Open
+LOCATION:Vila Nova de Gaia\, Portugal
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27568&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27568&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27570@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270801
+SUMMARY:Tahiti 2027 Pacific Games
+LOCATION:Tahiti\, French Polynesia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27570&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27570&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27571@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270806
+SUMMARY:Chuncheon Korea Open
+LOCATION:Chuncheon\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27571&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27571&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27416@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270804
+SUMMARY:Chungcheon 2027 World University Games
+LOCATION:Chungcheong\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27416&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27416&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27573@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270803
+DTEND;VALUE=DATE:20270811
+SUMMARY:Chungcheong 2027 FISU World University Games
+LOCATION:Chungju\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27573&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel. WT also lists Chungcheon 2027 World University Games (detailsKey
+  27416\, August 2-3)\; both are kept as separately listed.\n\nOfficial eve
+ nt page: https://www.worldtaekwondo.org/calendar/event-calendar/view?detai
+ lsKey=27573&typeCd=TW&year=2027\n\nSource checked: 2026-12-20\n\nFrom the 
+ event list on tkdflow.com. Check the official event page before you regist
+ er or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27574@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270808
+DTEND;VALUE=DATE:20270811
+SUMMARY:Chuncheon 2027 World Taekwondo World Cup Team Championships Series
+LOCATION:Chuncheon\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27574&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27574&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27575@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270811
+DTEND;VALUE=DATE:20270826
+SUMMARY:2027 African School Games
+LOCATION:Abuja\, Nigeria
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27575&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27575&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27417@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270813
+DTEND;VALUE=DATE:20270816
+SUMMARY:European Para Championships (Games) 2027
+LOCATION:Geneva\, Switzerland
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27417&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27417&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-26892@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270817
+SUMMARY:Muju Taekwondowon 2027 World Taekwondo Grand Prix Challenge
+LOCATION:Muju\, South Korea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26892&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26892&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27576@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270904
+SUMMARY:Cairo 2027 African Games
+LOCATION:Kairo\, Egypt
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27576&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27576&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27577@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270822
+SUMMARY:The 3rd CJ Vietnam Open
+LOCATION:Ho Chi Minh\, Vietnam
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27577&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27577&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-26894@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270830
+SUMMARY:Paris 2027 World Taekwondo Grand Prix
+LOCATION:Paris\, France
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26894&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26894&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27418@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270827
+SUMMARY:Paris 2027 World Para Taekwondo Grand Prix
+LOCATION:Paris\, France
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27418&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27418&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27419@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270829
+SUMMARY:Lima 2027 Parapan American Games
+LOCATION:Lima\, Peru
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27419&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27419&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27578@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270830
+SUMMARY:Riga Open
+LOCATION:Riga\, Latvia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27578&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27578&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27579@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270905
+SUMMARY:Andorra Cup
+LOCATION:Andorra la Vella\, Andorra
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27579&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27579&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27580@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270906
+SUMMARY:Swiss Open
+LOCATION:St. Gallen\, Switzerland
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27580&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27580&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27744@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270905
+DTEND;VALUE=DATE:20270906
+SUMMARY:Swiss Open
+LOCATION:St.Gallen\, Switzerland
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27744&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27744&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27581@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270913
+SUMMARY:2027 Philippine Open Taekwondo Championships
+LOCATION:Manila\, Philippines
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27581&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27581&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27582@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270913
+SUMMARY:Multi European Games 2027
+LOCATION:Niš\, Serbia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27582&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27582&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27583@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20270920
+SUMMARY:Polish Open Warsaw Cup 2027
+LOCATION:Warsaw\, Poland
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27583&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27583&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27584@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270924
+SUMMARY:Mali Open
+LOCATION:Bamako\, Mali
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27584&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27584&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27745@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270925
+SUMMARY:WT President's Cup - Africa Para Taekwondo
+LOCATION:Bamako\, Mali
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27745&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27745&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27532@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:German Open
+LOCATION:Wiesbaden\, Germany
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27532&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel. Moved by World Taekwondo from February 27 to September 25\, 2027
+  (calendar checked 2026-12-06).\n\nOfficial event page: https://www.worldt
+ aekwondo.org/calendar/event-calendar/view?detailsKey=27532&typeCd=TW&year=
+ 2027\n\nSource checked: 2026-12-20\n\nFrom the event list on tkdflow.com. 
+ Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27585@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270927
+SUMMARY:WT President's Cup - Africa
+LOCATION:Bamako\, Mali
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27585&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27585&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27586@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270928
+SUMMARY:Russian Open
+LOCATION:Kazan\, Russia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27586&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel. The calendar lists Kyorugi on September 25 and a separate virtua
+ l event on September 27 under the same listing\; the in-person sparring is
+  on September 25 only.\n\nOfficial event page: https://www.worldtaekwondo.
+ org/calendar/event-calendar/view?detailsKey=27586&typeCd=TW&year=2027\n\nS
+ ource checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the
+  official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27587@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270927
+SUMMARY:31st Zagreb Croatia Open
+LOCATION:Zagreb\, Croatia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27587&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27587&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27746@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270926
+DTEND;VALUE=DATE:20270927
+SUMMARY:Russian Open 2027
+LOCATION:Kazan\, RUSSIAN FEDERATION
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27746&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27746&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27589@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271004
+SUMMARY:Albanian Open
+LOCATION:Tirana\, Albania
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27589&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27589&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27590@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271011
+SUMMARY:Montenegro Podgorica Open 2027
+LOCATION:Podrogica\, Montenegro
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27590&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27590&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27591@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271013
+DTEND;VALUE=DATE:20271016
+SUMMARY:European Junior Championships
+LOCATION:To be announced
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27591&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27591&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27594@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271018
+SUMMARY:Pan American Taekwondo Club Championships
+LOCATION:Tegucigalpa\, Honduras
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27594&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27594&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27592@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271018
+SUMMARY:European Olympic Weight Categories
+LOCATION:To be announced
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27592&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27592&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27593@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271017
+SUMMARY:Croatia Open
+LOCATION:Zagreb\, Croatia
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27593&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27593&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-26893@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271021
+DTEND;VALUE=DATE:20271025
+SUMMARY:Manchester 2027 World Taekwondo Grand Prix
+LOCATION:Manchester\, United Kingdom
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26893&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26893&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27420@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271021
+DTEND;VALUE=DATE:20271022
+SUMMARY:Manchester 2027 World Para Taekwondo Grand Prix
+LOCATION:Manchester\, United Kingdom
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27420&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27420&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27595@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271027
+DTEND;VALUE=DATE:20271030
+SUMMARY:Uzbekistan Open
+LOCATION:Namangan\, Uzbekistan
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27595&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27595&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27596@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271101
+SUMMARY:Faso Open
+LOCATION:Ouagadougou\, Burkina Faso
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27596&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27596&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27597@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271101
+SUMMARY:Dracula Open
+LOCATION:Bucharest\, Romania
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27597&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27597&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-26891@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271105
+DTEND;VALUE=DATE:20271109
+SUMMARY:Samokov 2027 World Taekwondo Under 21 Championships
+LOCATION:Samokov\, Bulgaria
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26891&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26891&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27601@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271114
+SUMMARY:European Cadet Championships
+LOCATION:Samokov\, Bulgaria
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27601&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27601&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27602@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271124
+SUMMARY:Greece Open
+LOCATION:Athens\, Greece
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27602&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27602&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27603@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271127
+DTEND;VALUE=DATE:20271129
+SUMMARY:Finnish Open 2027
+LOCATION:Tampere\, Finland
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27603&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27603&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27604@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271127
+DTEND;VALUE=DATE:20271129
+SUMMARY:2027 African Open Series
+LOCATION:To be announced
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27604&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27604&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27605@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271127
+DTEND;VALUE=DATE:20271129
+SUMMARY:Bosnia and Herzegovina Open
+LOCATION:Sarajevo\, Bosnia and Herzegovina
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27605&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27605&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-26895@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271206
+SUMMARY:Tai'an 2027 World Taekwondo Grand Prix Final
+LOCATION:Tai'an\, China
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26895&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26895&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27422@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271204
+SUMMARY:Tai'an 2027 World Para Taekwondo Grand Prix Final
+LOCATION:Tai'an\, China
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27422&typeCd=PT&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27422&typeCd=PT&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-27607@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271205
+DTEND;VALUE=DATE:20271216
+SUMMARY:2027 African Beach Games
+LOCATION:Riaba\, Equatorial Guinea
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 27607&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=27607&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-26899@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271211
+SUMMARY:Wuxi 2027 World Taekwondo Grand Slam Challenge
+LOCATION:Wuxi\, China
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26899&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26899&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-26900@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271212
+DTEND;VALUE=DATE:20271214
+SUMMARY:Wuxi 2027 World Taekwondo Grand Slam Champions Series
+LOCATION:Wuxi\, China
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26900&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26900&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wt-2027-26901@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:Wuxi 2027 World Taekwondo World Cup Team Championships Final
+LOCATION:Wuxi\, China
+URL:https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=
+ 26901&typeCd=TW&year=2027
+DESCRIPTION:WT\n\nOfficial calendar may change\; check the event page befor
+ e travel.\n\nOfficial event page: https://www.worldtaekwondo.org/calendar/
+ event-calendar/view?detailsKey=26901&typeCd=TW&year=2027\n\nSource checked
+ : 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official eve
+ nt page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

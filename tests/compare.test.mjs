@@ -40,7 +40,7 @@ test('the generated counts match what each published companion states',()=>{
 test('each card shows only catalogue facts and the counts, and neutral shared lines',()=>{
  const koryo=byId.get('koryo');
  assert.deepEqual(factRows(koryo,facts.forms).map(r=>r[0]),['Style','Series','Typical belt / level','Reference counts','Study poses'],'no difficulty or review rows');
- assert.deepEqual(factRows(koryo,facts.forms).slice(2),[['Typical belt / level',`${koryo.beltLabel} (typical)`],['Reference counts','30'],['Study poses','52']]);
+ assert.deepEqual(factRows(koryo,facts.forms).slice(2),[['Typical belt / level',koryo.beltLabel],['Reference counts','30'],['Study poses','52']]);
  assert.deepEqual(factRows(koryo,null).map(r=>r[0]),['Style','Series','Typical belt / level'],'without the counts file only catalogue facts');
  assert.deepEqual(sharedLines(byId.get('taegeuk-1'),byId.get('taegeuk-2')),['Both are in the Taegeuk Series (Color Belt).']);
  assert.deepEqual(sharedLines(byId.get('chon-ji'),byId.get('taegeuk-1')),[],'nothing is said about forms from different styles');
@@ -69,7 +69,7 @@ test('page: a shared address shows the pair with correct facts, links and the sc
   assert.equal(p.$('cf-nojs').hidden,true);assert.equal(p.$('cf-app').hidden,false);
   const [a,b]=p.cards();
   assert.equal(a.querySelector('h2').textContent,'Koryo');assert.equal(b.querySelector('h2').textContent,'Taegeuk Il Jang');
-  assert.deepEqual(p.facts(a),[['Style','WT / Kukkiwon'],['Series',byId.get('koryo').series],['Typical belt / level',`${byId.get('koryo').beltLabel} (typical)`],['Reference counts','30'],['Study poses','52']]);
+  assert.deepEqual(p.facts(a),[['Style','WT / Kukkiwon'],['Series',byId.get('koryo').series],['Typical belt / level',byId.get('koryo').beltLabel],['Reference counts','30'],['Study poses','52']]);
   const img=a.querySelector('img');assert.equal(img.getAttribute('src'),byId.get('koryo').thumbnail.src);assert.equal(img.getAttribute('alt'),byId.get('koryo').thumbnail.alt);
   for(const link of a.querySelectorAll('a')){const href=link.getAttribute('href'),file=href.split('?')[0].replace(/^\//,'');assert.ok(existsSync(new URL('../'+file,import.meta.url)),href);}
   assert.deepEqual(a.querySelectorAll('a').map(l=>l.getAttribute('href')),['/koryo.html','/companions/koryo.html','/forms.html?q=Koryo']);

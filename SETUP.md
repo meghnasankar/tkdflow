@@ -16,7 +16,7 @@ options, SMTP, applied SQL) are owner records, kept in the dated sections at the
 
 | Path | What it is |
 |---|---|
-| `*.html` | Pages. Shared head/header/footer are stamped in from `layout/`, and the 23 lesson pages also get their player, pose list, help section and links to other forms from `layout/lesson-*.html` |
+| `*.html` | Pages. Shared head/header/footer are stamped in from `layout/`, and the 23 lesson pages also get their player, pose list, help section and links to other forms from `layout/lesson-*.html`, and the line with the typical belt from `data/forms.json`. What the names and numbers of the ITF patterns stand for, with the sources, is in `data/form-notes.json` |
 | `layout/pages.json` | Page titles, descriptions, canonical URLs, sitemap/noindex flags |
 | `styles.css`, `css/*.css` | Global and page styles (no inline styles — CSP forbids them) |
 | `js/site.js` | Navigation + account link, loaded on every page (works without Supabase) |
@@ -70,7 +70,7 @@ colour contrast, catalogue/event/lesson logic, auth/profile flows (with
 hanging and failing fake clients), preview-server path safety, and the
 database policies in an embedded Postgres (PGlite).
 
-After editing anything in `layout/`, lesson data or narration cues, run `npm run sync`.
+After editing anything in `layout/`, the text of a page, lesson data or narration cues, run `npm run sync`. (The text of the pages is in `data/search-index.json`, which the site search reads.)
 
 After a deployment, from the deployed commit:
 

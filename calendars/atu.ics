@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TKDflow//Event calendar//EN
+CALSCALE:GREGORIAN
+NAME:Taekwondo events: ATU (TKDflow)
+X-WR-CALNAME:Taekwondo events: ATU (TKDflow)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:atu-atu-national-championships-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260522
+DTEND;VALUE=DATE:20260524
+SUMMARY:ATU National Championships
+LOCATION:Duluth\, GA\, United States
+URL:https://joinatu.online/
+DESCRIPTION:ATU\n\nGas South Convention Center\; May 22 demonstration compe
+ tition and May 23 individual competition. The 2027 edition is listed separ
+ ately.\n\nOfficial event page: https://joinatu.online/\n\nSource checked: 
+ 2026-11-16\n\nFrom the event list on tkdflow.com. Check the official event
+  page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:atu-atu-national-championships-2027@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270530
+SUMMARY:ATU National Championships
+LOCATION:Gas South Convention Center\, Duluth\, GA\, United States
+URL:https://www.joinatu.com/
+DESCRIPTION:ATU\n\nATU confirms May 28–29\, 2027. The linked daily schedu
+ le still shows 2026. Check the 2027 packet for division times and entry in
+ structions.\n\nOfficial event page: https://www.joinatu.com/\n\nSource che
+ cked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official
+  event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

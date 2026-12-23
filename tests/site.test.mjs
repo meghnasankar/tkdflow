@@ -114,7 +114,7 @@ test('the mobile menu control is present on every page and styled to open', () =
     assert.match(p.html, /<script type="module" src="\/js\/site\.js"><\/script>/, p.file);
   }
   const css = read('styles.css');
-  const mobile = css.slice(css.indexOf('@container header (max-width: 53.75em)'));
+  const mobile = css.slice(css.indexOf('@container header (max-width: 58.75em)'));
   assert.match(mobile, /\.nav-links\.open\s*\{\s*display:\s*flex/);
   assert.match(mobile, /\.nav-toggle\s*\{\s*display:\s*inline-flex/);
 });
@@ -285,7 +285,7 @@ function pngSize(buf) {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 }
 
-test('social preview image exists, is 1200×630 and is declared on every page', () => {
+test('the general social preview image exists, is 1200×630, and every page declares a picture', () => {
   const png = readFileSync(join(ROOT, 'assets/og-animation-v2.png'));
   assert.deepEqual(pngSize(png), { width: 1200, height: 630 });
   assert.ok(png.length < 1_000_000, 'keep the social card under 1 MB');
@@ -302,12 +302,14 @@ test('social preview image exists, is 1200×630 and is declared on every page', 
   assert.equal(sha(png), render.pngSha256, 'og-animation-v2.png is not the recorded export');
   assert.equal(sha(readFileSync(join(ROOT, render.thumbnail))), render.thumbnailSha256);
   for (const p of pages) {
-    assert.match(p.html, /<meta property="og:image" content="https:\/\/tkdflow\.com\/assets\/og-animation-v2\.png">/, p.file);
+    // Which page has a picture of its own: tests/social-cards.test.mjs.
+    const image = p.html.match(/<meta property="og:image" content="https:\/\/tkdflow\.com\/(assets\/(?:og-animation-v2\.png|social\/[a-z0-9-]+\.jpg))">/)?.[1];
+    assert.ok(image && existsSync(join(ROOT, image)), p.file);
     assert.match(p.html, /<meta property="og:image:width" content="1200">/, p.file);
     assert.match(p.html, /<meta property="og:image:height" content="630">/, p.file);
     assert.match(p.html, /<meta property="og:image:alt" content="[^"]{10,}">/, p.file);
     assert.match(p.html, /<meta name="twitter:card" content="summary_large_image">/, p.file);
-    assert.match(p.html, /<meta name="twitter:image" content="https:\/\/tkdflow\.com\/assets\/og-animation-v2\.png">/, p.file);
+    assert.ok(p.html.includes(`<meta name="twitter:image" content="https://tkdflow.com/${image}">`), p.file);
   }
 });
 

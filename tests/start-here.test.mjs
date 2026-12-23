@@ -128,7 +128,7 @@ test('organization facts are sourced, dated and official; guidance makes no endo
  assert.ok(external.length>=5);
  for(const url of external){
   assert.match(url,/^https:\/\//);
-  assert.match(new URL(url.replace(/&amp;/g,'&')).hostname,/(^|\.)(kukkiwon\.or\.kr|worldtaekwondo\.org|itf-d\.de|atamartialarts\.com)$/,url);
+  assert.match(new URL(url.replace(/&amp;/g,'&')).hostname,/(^|\.)(kukkiwon\.or\.kr|worldtaekwondo\.org|itf-d\.de|itf-tkd\.org|itftkd\.sport|tkddigitallibrary\.co\.nz|atamartialarts\.com)$/,url);
   assert.ok(sources.includes(url),`${url} is listed under Sources`);
  }
  assert.doesNotMatch(text,/approved by|endorsed|certified|reviewed by|has not been reviewed|official TKDflow curriculum/i);

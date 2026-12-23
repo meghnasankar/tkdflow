@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TKDflow//Event calendar//EN
+CALSCALE:GREGORIAN
+NAME:Taekwondo events: NCTA (TKDflow)
+X-WR-CALNAME:Taekwondo events: NCTA (TKDflow)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:ncta-ncta-collegiate-team-trials-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260403
+DTEND;VALUE=DATE:20260404
+SUMMARY:NCTA Collegiate Team Trials
+LOCATION:Fresno\, CA\, United States
+URL:https://ncta-usa.com/wordpress/2026-ncta-team-trials/
+DESCRIPTION:NCTA\n\nOfficial event page: https://ncta-usa.com/wordpress/202
+ 6-ncta-team-trials/\n\nSource checked: 2026-11-16\n\nFrom the event list o
+ n tkdflow.com. Check the official event page before you register or travel
+ .
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

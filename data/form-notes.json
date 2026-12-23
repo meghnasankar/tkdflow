@@ -1,0 +1,173 @@
+{
+ "about": "What the six ITF lessons and their text versions say about name and number, after the description in forms.json, and where the belts of the ITF patterns come from. Used by scripts/form-notes.mjs. It is not in forms.json because the library's search reads that file: “30” or “map” would find a pattern by accident.",
+ "checked": "2026-12-24",
+ "belts": {
+  "note": "The grade beside a pattern is the one a student holds while learning it for the next test. All of these agree.",
+  "sources": [
+   {
+    "title": "ITF (itf-tkd.org), Encyclopedia of Taekwon-Do: chapter on patterns",
+    "url": "https://itf-tkd.org/wp-content/uploads/2024/06/120023-patterns.pdf",
+    "where": "p. 7, table of patterns, grades and belts"
+   },
+   {
+    "title": "ITF (itftkd.sport), By-Laws No. 1, version 1/25",
+    "url": "https://itftkd.sport/wp-content/uploads/2025/09/By-Laws-Version-1-2025-clean-ENG.pdf",
+    "where": "§ 8.2 b, belt colors and grades"
+   },
+   {
+    "title": "ITFNZ, New Zealand member of ITF: colored belt syllabus sheets",
+    "url": "https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Syllabus-Check-Sheets.pdf",
+    "where": "pp. 3–8, one page for each grade with its pattern"
+   },
+   {
+    "title": "ITF Deutschland: examination rules of 2014 (in German)",
+    "url": "https://www.itf-d.de/files/itf-d/downloads/regelwerke/po.pdf",
+    "where": "§ 7, table of tests"
+   }
+  ]
+ },
+ "forms": {
+  "chon-ji": {
+   "text": "ITF teaches that the name stands for the beginning of the world, and that one part of the pattern stands for Heaven and the other for Earth. The ITF texts used for this page give no meaning for the number 19.",
+   "sources": [
+    {
+     "title": "ITF, Encyclopedia of Taekwon-Do: chapter on patterns, with their meanings and belts (PDF, itf-tkd.org)",
+     "url": "https://itf-tkd.org/wp-content/uploads/2024/06/120023-patterns.pdf"
+    },
+    {
+     "title": "ITF: Chon-Ji (itf-administration.com)",
+     "url": "https://www.itf-administration.com/articles.asp?arturn=834"
+    },
+    {
+     "title": "ITFNZ, New Zealand member of ITF: Chon-Ji, history and summary (PDF)",
+     "url": "https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Chon-Ji-Summary.pdf"
+    }
+   ]
+  },
+  "dan-gun": {
+   "text": "Gojoseon was the first Korean kingdom. Most ITF texts used for this page say that Dan-Gun founded Korea in 2333 BC; one says 3000 BC. Such dates come from legend, not from records of that time. None of these texts gives a meaning for the number of movements, 21.",
+   "sources": [
+    {
+     "title": "ITF, Encyclopedia of Taekwon-Do: chapter on patterns, with their meanings and belts (PDF, itf-tkd.org)",
+     "url": "https://itf-tkd.org/wp-content/uploads/2024/06/120023-patterns.pdf"
+    },
+    {
+     "title": "ITF: Dan-Gun (itf-administration.com)",
+     "url": "https://www.itf-administration.com/articles.asp?arturn=835"
+    },
+    {
+     "title": "ITFNZ, New Zealand member of ITF: Dan-Gun, history and summary (PDF)",
+     "url": "https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Dan-Gun-Summary.pdf"
+    },
+    {
+     "title": "Academy of Korean Studies, Encyclopedia of Korean Culture: Dangun (in Korean)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0013538"
+    },
+    {
+     "title": "National Museum of Korea: the Dangun founding myth of Gojoseon (video)",
+     "url": "https://modu.museum.go.kr/explore/video/20575"
+    }
+   ]
+  },
+  "do-san": {
+   "text": "Do-San was his pen name. ITF teaches that the 24 movements stand for his whole life, in which he also worked for Korea’s independence.",
+   "sources": [
+    {
+     "title": "ITF, Encyclopedia of Taekwon-Do: chapter on patterns, with their meanings and belts (PDF, itf-tkd.org)",
+     "url": "https://itf-tkd.org/wp-content/uploads/2024/06/120023-patterns.pdf"
+    },
+    {
+     "title": "ITF: Do-San (itf-administration.com)",
+     "url": "https://www.itf-administration.com/articles.asp?arturn=836"
+    },
+    {
+     "title": "ITFNZ, New Zealand member of ITF: Do-San, history and summary (PDF)",
+     "url": "https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Do-San-Summary.pdf"
+    },
+    {
+     "title": "Academy of Korean Studies, Encyclopedia of Korean Culture: An Chang-ho (in Korean)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0035050"
+    }
+   ]
+  },
+  "won-hyo": {
+   "text": "ITF teaches that he brought Buddhism to Silla in 686. Historians say that Buddhism came to Silla earlier, that he spread it among ordinary people, and that 686 is the year he died. The ITF texts used for this page give no meaning for the number of movements, 28.",
+   "sources": [
+    {
+     "title": "ITF, Encyclopedia of Taekwon-Do: chapter on patterns, with their meanings and belts (PDF, itf-tkd.org)",
+     "url": "https://itf-tkd.org/wp-content/uploads/2024/06/120023-patterns.pdf"
+    },
+    {
+     "title": "ITF: Won-Hyo (itf-administration.com)",
+     "url": "https://www.itf-administration.com/articles.asp?arturn=837"
+    },
+    {
+     "title": "ITFNZ, New Zealand member of ITF: Won-Hyo, history and summary (PDF)",
+     "url": "https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Won-hyo-Summary.pdf"
+    },
+    {
+     "title": "Academy of Korean Studies, Encyclopedia of Korean Culture: Wonhyo (617–686)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0040908"
+    },
+    {
+     "title": "Academy of Korean Studies, Encyclopedia of Korean Culture: King Beopheung, who accepted Buddhism in Silla in 527 (in Korean)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0022785"
+    }
+   ]
+  },
+  "yul-gok": {
+   "text": "ITF teaches that the 38 movements stand for his birthplace at 38 degrees latitude, a line on the map that crosses Korea. The town, Gangneung, lies a little south of that line. ITF also teaches that the diagram, the path you follow on the floor, stands for “scholar.”",
+   "sources": [
+    {
+     "title": "ITF, Encyclopedia of Taekwon-Do: chapter on patterns, with their meanings and belts (PDF, itf-tkd.org)",
+     "url": "https://itf-tkd.org/wp-content/uploads/2024/06/120023-patterns.pdf"
+    },
+    {
+     "title": "ITF: Yul-Gok (itf-administration.com)",
+     "url": "https://www.itf-administration.com/articles.asp?arturn=838"
+    },
+    {
+     "title": "ITFNZ, New Zealand member of ITF: Yul-Gok, history and summary (PDF)",
+     "url": "https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Yul-Gok-Summary.pdf"
+    },
+    {
+     "title": "Academy of Korean Studies, Encyclopedia of Korean Culture: Yi I (in Korean)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0045546"
+    },
+    {
+     "title": "Academy of Korean Studies, Encyclopedia of Korean Culture: Gangneung and where it lies (in Korean)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0001105"
+    }
+   ]
+  },
+  "joong-gun": {
+   "text": "Ito was the first Japanese resident-general, the top Japanese official in Korea; ITF texts call him the first governor-general. ITF teaches that the 32 movements stand for Ahn’s age when he was executed in 1910. He was 32 in the traditional Korean count (1 at birth, one more every New Year’s Day) and 30 by birthdays.",
+   "sources": [
+    {
+     "title": "ITF, Encyclopedia of Taekwon-Do: chapter on patterns, with their meanings and belts (PDF, itf-tkd.org)",
+     "url": "https://itf-tkd.org/wp-content/uploads/2024/06/120023-patterns.pdf"
+    },
+    {
+     "title": "ITF: Joong-Gun (itf-administration.com)",
+     "url": "https://www.itf-administration.com/articles.asp?arturn=839"
+    },
+    {
+     "title": "ITFNZ, New Zealand member of ITF: Joong-Gun, history and summary (PDF)",
+     "url": "https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Joong-Gun-Summary.pdf"
+    },
+    {
+     "title": "National Institute of Korean History: An Jung-geun, with his birthday and his age (in Korean)",
+     "url": "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_n402100&code=kc_age_40"
+    },
+    {
+     "title": "National Diet Library, Japan: Ito Hirobumi",
+     "url": "https://www.ndl.go.jp/portrait/e/datas/12"
+    },
+    {
+     "title": "The Korea Times: how the traditional Korean count of age works",
+     "url": "https://www.koreatimes.co.kr/www/nation/2023/06/113_353840.html"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,290 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TKDflow//Event calendar//EN
+CALSCALE:GREGORIAN
+NAME:Taekwondo events: Australian Taekwondo (TKDflow)
+X-WR-CALNAME:Taekwondo events: Australian Taekwondo (TKDflow)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:austkd-2026-5442@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260207
+DTEND;VALUE=DATE:20260209
+SUMMARY:2026 Junior World Championships Selection Event
+LOCATION:Liverpool\, Australia
+URL:https://austkd.com.au/event-information-centre/2026-junior-world-champi
+ onships-selection-event/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/2026-junior-world-championships-selection-event/
+ \n\nSource checked: 2026-12-06\n\nFrom the event list on tkdflow.com. Chec
+ k the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5445@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260207
+DTEND;VALUE=DATE:20260209
+SUMMARY:Oceania Championships Selection Event
+LOCATION:Liverpool\, Australia
+URL:https://austkd.com.au/event-information-centre/oceania-championships-se
+ lection-event/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/oceania-championships-selection-event/\n\nSource
+  checked: 2026-12-06\n\nFrom the event list on tkdflow.com. Check the offi
+ cial event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5532@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260315
+DTEND;VALUE=DATE:20260316
+SUMMARY:Moomba Festival
+LOCATION:Parkville\, Australia
+URL:https://austkd.com.au/event-information-centre/moomba-festival/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/moomba-festival/\n\nSource checked: 2026-12-06\n
+ \nFrom the event list on tkdflow.com. Check the official event page before
+  you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5510@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260329
+DTEND;VALUE=DATE:20260330
+SUMMARY:ATQ State Open (R1)
+LOCATION:Brendale\, Australia
+URL:https://austkd.com.au/event-information-centre/atq-state-open-3/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/atq-state-open-3/\n\nSource checked: 2026-12-06\
+ n\nFrom the event list on tkdflow.com. Check the official event page befor
+ e you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5506@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260412
+DTEND;VALUE=DATE:20260413
+SUMMARY:Poomsae Referee Course (QLD)
+LOCATION:Brendale\, Australia
+URL:https://austkd.com.au/event-information-centre/poomsae-referee-course-q
+ ld/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/poomsae-referee-course-qld/\n\nSource checked: 2
+ 026-12-06\n\nFrom the event list on tkdflow.com. Check the official event 
+ page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5542@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260412
+DTEND;VALUE=DATE:20260413
+SUMMARY:NSW Open (R1)
+LOCATION:Bass Hill\, Australia
+URL:https://austkd.com.au/event-information-centre/nsw-open-r1/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/nsw-open-r1/\n\nSource checked: 2026-12-06\n\nFr
+ om the event list on tkdflow.com. Check the official event page before you
+  register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5480@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Poomsae World Championships Selection Event
+LOCATION:Carrara\, Australia
+URL:https://austkd.com.au/event-information-centre/poomsae-selection-event/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/poomsae-selection-event/\n\nSource checked: 2026
+ -12-06\n\nFrom the event list on tkdflow.com. Check the official event pag
+ e before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5508@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260517
+DTEND;VALUE=DATE:20260518
+SUMMARY:Kyorugi Referee Course (QLD)
+LOCATION:To be announced\, Australia
+URL:https://austkd.com.au/event-information-centre/kyorugi-referee-course-q
+ ld/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/kyorugi-referee-course-qld/\n\nSource checked: 2
+ 026-12-06\n\nFrom the event list on tkdflow.com. Check the official event 
+ page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5538@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260607
+DTEND;VALUE=DATE:20260608
+SUMMARY:VIC Kyorugi Black Belt Selections
+LOCATION:Parkville\, Australia
+URL:https://austkd.com.au/event-information-centre/vic-kyorugi-black-belt-s
+ elections/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/vic-kyorugi-black-belt-selections/\n\nSource che
+ cked: 2026-12-06\n\nFrom the event list on tkdflow.com. Check the official
+  event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5523@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260705
+DTEND;VALUE=DATE:20260706
+SUMMARY:Kyorugi Referee Course (QLD)
+LOCATION:To be announced\, Australia
+URL:https://austkd.com.au/event-information-centre/kyorugi-referee-course-q
+ ld-2/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/kyorugi-referee-course-qld-2/\n\nSource checked:
+  2026-12-06\n\nFrom the event list on tkdflow.com. Check the official even
+ t page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5503@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260712
+DTEND;VALUE=DATE:20260713
+SUMMARY:ATQ State Selections
+LOCATION:Brendale\, Australia
+URL:https://austkd.com.au/event-information-centre/atq-state-selections-2/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/atq-state-selections-2/\n\nSource checked: 2026-
+ 12-06\n\nFrom the event list on tkdflow.com. Check the official event page
+  before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5493@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260718
+DTEND;VALUE=DATE:20260720
+SUMMARY:WA State Championships
+LOCATION:Jolimont\, Australia
+URL:https://austkd.com.au/event-information-centre/wa-state-championships-3
+ /
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/wa-state-championships-3/\n\nSource checked: 202
+ 6-12-06\n\nFrom the event list on tkdflow.com. Check the official event pa
+ ge before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5545@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260808
+DTEND;VALUE=DATE:20260810
+SUMMARY:NSW State Selections
+LOCATION:Liverpool\, Australia
+URL:https://austkd.com.au/event-information-centre/nsw-state-selections-aug
+ ust-tbd/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/nsw-state-selections-august-tbd/\n\nSource check
+ ed: 2026-12-06\n\nFrom the event list on tkdflow.com. Check the official e
+ vent page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5527@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260816
+DTEND;VALUE=DATE:20260817
+SUMMARY:VIC Kyorugi Colour Belt Selections
+LOCATION:Parkville\, Australia
+URL:https://austkd.com.au/event-information-centre/vic-kyorugi-colour-belt-
+ selections/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/vic-kyorugi-colour-belt-selections/\n\nSource ch
+ ecked: 2026-12-06\n\nFrom the event list on tkdflow.com. Check the officia
+ l event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5534@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260823
+DTEND;VALUE=DATE:20260824
+SUMMARY:VIC Poomsae Selections
+LOCATION:Parkville\, Australia
+URL:https://austkd.com.au/event-information-centre/vic-poomsae-selections/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/vic-poomsae-selections/\n\nSource checked: 2026-
+ 12-06\n\nFrom the event list on tkdflow.com. Check the official event page
+  before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5453@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261005
+SUMMARY:2026 Australian Taekwondo National Championships (R4)
+LOCATION:Canberra\, Australia
+URL:https://austkd.com.au/event-information-centre/2026-australian-taekwond
+ o-national-championships/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/2026-australian-taekwondo-national-championships
+ /\n\nSource checked: 2026-12-06\n\nFrom the event list on tkdflow.com. Che
+ ck the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5536@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+SUMMARY:Victoria Festival
+LOCATION:Parkville\, Australia
+URL:https://austkd.com.au/event-information-centre/victoria-festival/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/victoria-festival/\n\nSource checked: 2026-12-06
+ \n\nFrom the event list on tkdflow.com. Check the official event page befo
+ re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austkd-2026-5525@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261122
+DTEND;VALUE=DATE:20261123
+SUMMARY:Poomsae Referee Course (QLD)
+LOCATION:To be announced\, Australia
+URL:https://austkd.com.au/event-information-centre/poomsae-referee-course-q
+ ld-2/
+DESCRIPTION:Australian Taekwondo\n\nCheck the official event page for entry
+  rules and schedule changes.\n\nOfficial event page: https://austkd.com.au
+ /event-information-centre/poomsae-referee-course-qld-2/\n\nSource checked:
+  2026-12-06\n\nFrom the event list on tkdflow.com. Check the official even
+ t page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

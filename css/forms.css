@@ -51,7 +51,8 @@
 .did-you-mean { display: block; margin-top: 4px; font-size: 1rem; color: var(--navy); }
 .did-you-mean a { display: inline-block; scroll-margin-top: 110px; padding: 4px 0; color: var(--red-dark); text-decoration: underline; }
 .technique-hint { font-size: .9rem; color: var(--gray-600); margin: -8px 0 16px; }
-.technique-hint a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.why-none { display: block; margin-top: 4px; }
+.why-none a, .technique-hint a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 
 .style-range { margin-bottom: 16px; font-size: .9rem; color: var(--gray-600); }
 

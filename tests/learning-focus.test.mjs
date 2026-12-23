@@ -434,13 +434,18 @@ test('Library: White, or a search for “white belt”, says where the first WT 
  const START='WT / Kukkiwon schools usually start with Taegeuk Il Jang. It is under Yellow Belt here.';
  assert.match(readFileSync(new URL('../forms.html',import.meta.url),'utf8'),/<p class="technique-hint" id="technique-hint" hidden><\/p>/,'the line is on the page');
  const TECHNIQUE='Looking for a technique? See every lesson pose for “block”.',WT='taegeuk-1.html',FINDER='/techniques.html?q=block';
+ const ITF='ITF white belts (10th gup) learn single exercises first. The first pattern, Chon-Ji, comes at the 9th gup.';
  for(const [search,text,links] of [['?belt=white',START,[WT]],['?belt=white&org=wt',START,[WT]],['?q=white+belt',START,[WT]],['?q=white+belt+forms',START,[WT]],['?q=show+me+the+white+belt+form',START,[WT]],['?q=show+me+the+white+belt+poomsae',START,[WT]],['?belt=white&org=itf','',[]],['?q=white+belt&org=itf','',[]],['','',[]],['?q=koryo+forms','',[]],['?q=black+belt+form','',[]],['?q=pal','',[]],
+  ['?q=10th+gup',START+' '+ITF,[WT,'chon-ji.html']],['?q=10th+gup&org=itf',ITF,['chon-ji.html']],['?q=gup+10',START+' '+ITF,[WT,'chon-ji.html']],['?q=wt+10th+gup',START,[WT]],['?q=9th+gup','',[]],
   ['?q=block',TECHNIQUE,[FINDER]],['?belt=white&q=block',START+' '+TECHNIQUE,[WT,FINDER]],
   ['?q=which+taegeuk+has+a+side+kick','Looking for a technique? See every lesson pose for “side kick” in the Taegeuk forms.',['/techniques.html?q=Taegeuk+side+kick']],['?q=koryo+side+kick','Looking for a technique? See every lesson pose for “side kick” in Koryo.',['/techniques.html?q=side+kick&form=koryo']]]){
   const p=await library({search});
   try{
-   const hint=p.doc.getElementById('technique-hint');
-   assert.equal(hint.textContent,text,search);assert.equal(hint.hidden,!text,search);assert.deepEqual(hint.querySelectorAll('a').map(a=>a.getAttribute('href')),links,search);
+   // Where nothing is found, the words are a part of the count, which is announced; beside results they are a note under it. Never both.
+   const hint=p.doc.getElementById('technique-hint'),why=p.doc.getElementById('results-summary').querySelector('.why-none'),none=!cardOrder(p.doc).length&&Boolean(text);
+   const said=none?why:hint;assert.ok(said,search);
+   assert.equal(said.textContent,text,search);assert.equal(hint.hidden,none||!text,search);assert.equal(Boolean(why),none,search);assert.deepEqual(said.querySelectorAll('a').map(a=>a.getAttribute('href')),links,search);
+   if(none)assert.ok(p.doc.getElementById('results-summary').textContent.endsWith(' '+text),`${search}: after the count, with a space`);
    assert.ok(!p.doc.querySelectorAll('a').some(a=>/Search lesson poses/.test(a.textContent)),`${search}: a white belt is not a technique`);
   }finally{await done(p);}
  }
@@ -453,7 +458,7 @@ test('Library search: the closest name leads across series, and the sort control
  try{
   assert.equal(first(p.doc),'won-hyo','Won-Hyo (ITF) before the Kukkiwon forms that match only through the word Kukkiwon');
   assert.match(p.doc.getElementById('results-summary').textContent,/closest name matches first/);
-  assert.equal(label(p.doc),'Closest name match, then curriculum');
+  assert.equal(label(p.doc),'Closest name match');
  }finally{await done(p);}
  p=await library({search:'?q=Won&sort=name'});
  try{

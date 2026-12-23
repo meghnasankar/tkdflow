@@ -4395,3 +4395,179 @@ Four reviewers looked at this release before it went out. Two faults would have 
 - The scoreboard's tones were not listened to, and nothing here was tried on a real phone.
 - The privacy text describes what the site does today. The owner should read it once as a whole.
 - Older notes in this folder name accounts, tools and local folders. They hold no password or key, and they were public before. The owner decides whether to reword them.
+
+## 24 December 2026 — glossary and word practice, ITF grades, share pictures, saved events and one search
+
+The numbers are those of the site review of 22 December. Each part was built, then tried and reviewed again before it was put together.
+
+### One glossary out of two
+
+Two changes to the glossary were made at the same time: 33 names of techniques that stand in the lesson titles (with links from and to the technique finder), and 82 words for belt tests in ten groups with a page to practice them. They are now one list.
+
+#### The words (glossary.html)
+- **109 words, each once.** 18 words were in both lists. Their facts were brought together: the Hangul for Poomsae and Gyeorugi, all page numbers, the other Korean names (Arae-makgi, Momtong-makgi, Eolgul-makgi) with their meaning, the spellings the search knows, and the link to a pose. Where both had an explanation, the more exact one stayed. For eight words the link now leads to one exact pose instead of a list of poses. Two of them are the knife hand inward strike and the knife hand outward block: the list for “knifehand strike” also has outward and sideways strikes.
+- **No doubles under different ids.** Compared by Hangul, by spelling and by the technique of the lessons they explain. Only one name of the lessons, "Mountain block", stands for more than one Korean technique, and that is true: Santeul-makgi in Keumgang, Oesanteul-makgi in Taegeuk 8 and Hecheo-santeul-makgi in Pyongwon.
+- **13 groups instead of ten.** New: "More blocks in the forms" (10 words), "More punches and strikes in the forms" (8), "Other moves in the forms" (7). Reverse knife hand and spear hand joined "Punches, strikes and the hand" (now 9). The longest group has 12 words.
+- **The lessons' name has its own line everywhere:** "In the lessons: High block". Before, two words said it in a sentence and the others in a line. Added by comparing with the lessons: front stance (Apgubi), horse stance (Juchum-seogi), ready stance (Junbi-jase), knifehand block (Sonnal-bakkat-makgi), knifehand strike (Sonnal-an-chigi) and spearhand (Jjireugi).
+- **Shorter explanations.** Eight explanations were cut to 18 words, the stricter limit of the two. No fact was added.
+- **Sources.** The Korea Taekwondo Association's competition rules for 2026 (page 55, the pulling hands in Koryo) are now in the list of sources at the end, like the others.
+- **The introduction** says that the page also has the names of techniques in the lessons, and that both names are shown where the lessons use another one.
+
+#### The search
+- A name comes before an explanation. "low block" finds three words: the low block and the two entries that the lessons call "low opening block" and "cross low block". "temples" finds the one explanation that has the word.
+- English and romanized words match from their beginning, Korean ones anywhere. Hidden spellings are found (joonbi, poomse, kup). A match never runs from the end of one spelling into the start of the next.
+- The general words are found by their plain English word too: “strike” finds Chigi (Striking), and “spear hand thrust” finds Jjireugi (Thrusting).
+- Groups without a match go, with their links. The address keeps the search.
+- The search box now comes before the introduction. While something is searched for, the introduction and the line under each group's heading step aside; on narrow screens (up to 860 px) the sentence under the title does too. At 390 x 664 the first word found moved from 619 px to 417 px.
+- If the count is out of sight while someone types, it is brought into view, as in the technique finder.
+- The count is written only when its words change. Before, a press on a link to a group wrote the same words again, and a screen reader could have read them again.
+- A link to a word goes there at once. Before, the page raced down a very long list for about a second and a half.
+
+#### The technique finder (techniques.html)
+- Five more groups link to the word that explains them: crescent kick (An-chagi), front kick (Ap-chagi), side kick (Yeop-chagi), roundhouse kick (Dollyeo-chagi) and side punch (Yeop-jireugi). Two taekwondo sites that name the kick in Taegeuk Chil Jang both call it an inward kick to a target: [NBTKDA](https://www.nbtkda.com/taegeuk-7) and [Taekwondo Preschool](https://taekwondopreschool.com/target_kick.html). The second was read only as a search result.
+- “Knifehand strike” and “Knifehand block” do not name one technique, on purpose. The first group has inward, outward and sideways strikes; the second also has the guarding blocks of ITF patterns. The block still links to the word for the hand (Sonnal).
+
+#### The practice (words.html)
+- It works with all 13 groups. The source's name and the lessons' name both count as right, so two words that share either of them are never offered together. Also kept apart: the two uppercuts, and the ready posture and the covered fist posture.
+- Questions, answers and explanations show both names: "Upward block (in the lessons: High block)". Someone who knows only one of them can answer.
+
+#### For whoever edits data/glossary.json
+- Each field has one meaning, and all are described at the top of scripts/build-glossary.mjs. Renamed: `also` is now `lesson` (the lessons' name) or `spellings` (other spellings that are shown); `groups` of a word is now `techniques` (the groups of the technique finder). `groups` at the top level are the groups of the page. A note names its source by its id and page.
+
+#### What was checked
+- Tests: glossary, words, technique finder (two files), search, site, American spelling, contrast. 27 single changes were undone or broken for a moment; each made a test fail.
+- In Chrome at 320, 360, 390, 768, 844 x 390, 1024 and 1280 px, and with letters at 200 % at 390 and 1280: nothing is cut off, nothing scrolls sideways, buttons are at least 44 px high. The practice at 320, 390, 844 x 390 and 1280, and at 390 with 200 %.
+- Layout shift while loading: at most 0.04. With a link to a word at 390 px: 0.09, when the text font arrives.
+- After the last repairs, at the same seven sizes: the three words with a new lessons’ name, linked directly, land 15 px or more below the header, and nothing scrolls sideways. A press on a link to a group changes nothing in the count.
+- A press on the link in the technique finder leads to the word, 15 px below the header. The list without JavaScript is complete.
+
+#### Tests changed on purpose
+- Both limits for the length of an entry now hold together.
+- "knifehand block" and "knife hand" list the knife hand outward block first, because the blocks stand before the hand on the page. "spear hand" finds the thrust and the hand.
+- The rule about "The lessons call it ..." now checks the line "In the lessons: ..." of every word that has one.
+- The styles that hold back the list during a search wait for a mark of their own (`gl-ready`), because the page now stays in its search view.
+
+#### Open
+- The finder’s groups Backfist, Palm block, Palm strike and Elbow strike have no link to the glossary yet (Deungjumeok, Batangson, Palgup). These words name a part of the body, and the line “Kukkiwon’s word for the hand” does not fit an elbow.
+- The facts and page numbers were taken over from the two changes and not read again in the sources.
+- The Kukkiwon's server refused automatic requests for its book. Someone should open one page link by hand.
+- A round of practice was played in Safari's engine on a Mac. Not checked: Firefox, a real iPhone and a real screen reader.
+- On a phone held sideways (844 x 390) the first word found starts at 388 px, just below the screen; the count is visible.
+- No source found for "Diamond ready", "Wrist turn" and "Target grab". ITF words are not explained yet.
+
+### Which belt a form is for, and what the ITF numbers mean (points 31 and 44)
+
+Checked on December 24, 2026.
+
+#### What changed
+
+- **ITF grades corrected.** The library gave each of the six ITF patterns a gup number that was one too high. Now: Chon-Ji 9th gup, Dan-Gun 8th, Do-San 7th, Won-Hyo 6th, Yul-Gok 5th, Joong-Gun 4th. The belt colors behind the filter were right and stay, so old links with a belt filter show the same patterns as before.
+  - Sources, all read: the table in the ITF chapter on patterns (https://itf-tkd.org/wp-content/uploads/2024/06/120023-patterns.pdf, p. 7), the By-Laws of another ITF body (https://itftkd.sport/wp-content/uploads/2025/09/By-Laws-Version-1-2025-clean-ENG.pdf, § 8.2, colors and grades), the syllabus sheets of its New Zealand member (https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Syllabus-Check-Sheets.pdf, pp. 3–8) and the German examination rules of 2014 (https://www.itf-d.de/files/itf-d/downloads/regelwerke/po.pdf, § 7). They agree. They are kept in `data/form-notes.json`; the first three are also linked on Start here.
+- **Words beside the number.** ITF cards say “White Belt, Yellow Stripe (9th Gup)” instead of only “10th Gup”. The comparison page shows the same words; its second “(typical)” is gone, because the row is already called “Typical belt / level”. The note under the belt filter says that belts with a stripe are under their main color.
+- **Search.** “9th gup” to “4th gup” find the right pattern. “Yellow stripe” finds Chon-Ji only, “yellow belt” does not bring it, and “yellow belt stripe” finds Do-San, a yellow belt with a stripe. A grade is understood in more spellings: “gup 8”, “8. kup” and “8gup” find what “8th gup” finds. Before, “gup 8” also brought forms that only had an 8 somewhere in their text.
+- **10th gup.** This search finds no form any more, because ITF white belts learn single exercises first. The page says so and links to Chon-Ji, also for “gup 10”, “10. kup”, “10th” and “10th and 9th gup”. It does not say so when the search names another style or one of its forms (“taegeuk 10th gup”).
+- **Said together with the count.** When a search or filter finds nothing, the sentence about the first ITF pattern, and the older one about the first WT form, now belong to the line with the count. A screen reader hears them there, once. Next to results, the WT sentence stays a note below the count.
+- **Typical belt on all 23 lessons and their text versions.** One line under the title, for example “Typical belt: white with a yellow stripe (9th gup). Schools differ.” It is made from `data/forms.json` when the shared page parts are written, so it needs no JavaScript and nothing moves. WT and ATA belts were not changed.
+- **Name and number.** The six ITF lessons and their text versions explain the name and the number of movements together. ITF gives a meaning for 24 (Do-San), 38 (Yul-Gok) and 32 (Joong-Gun). For 19, 21 and 28 the pages say that the ITF texts used give none. Where history differs from ITF’s teaching, the page says who says what:
+  - Dan-Gun: 2333 BC in most ITF texts, 3000 BC in one; a date from legend.
+  - Won-Hyo: ITF says he brought Buddhism to Silla in 686. Silla accepted it in 527, and 686 is the year he died.
+  - Yul-Gok: ITF places his birthplace at 38 degrees. Gangneung lies between 37°27′ and 37°54′ north.
+  - Joong-Gun: 32 is Ahn’s age in the traditional Korean count; by birthdays he was 30. ITF calls Ito the first governor-general; he was the first resident-general.
+- **Two errors corrected.** Yul-Gok was a pen name, not a nickname. The name is Ito Hirobumi; a search for “Hiro-Bumi Ito” still works.
+- **Sources on the page.** Each of the six lessons and text versions lists them under “Name, number and belt”. This takes the place of “Name history” in Dan-Gun and Won-Hyo, whose links are still there.
+- The sentences are in a file of their own, not in `data/forms.json`, because the library searches that one: “30” or “map” would find a pattern by accident.
+- On all 23 lessons “Jump to the player” now stands right after the belt line, before the longer text. The whole button is on the first screen at 320 x 568, 390 x 664 and 844 x 390 (letters at normal size). With the belt line above the text, it had moved off the small screens on many WT and ATA lessons.
+- The description for search engines names the belt where the whole stays within 155 characters. For belts with a stripe and for black belt forms it does not fit. The meaning fits nowhere.
+
+#### Checked
+
+- New tests in `tests/form-belts.test.mjs`, one more case in `tests/learning-focus.test.mjs`. They fail with the old data, the old page, without the stripe rule, without the hint for the 10th gup, and with the meanings in the searched text. The spellings of a grade, the place of the button, the note under the belt filter and the ITF sources on Start here have tests too, which fail without the change.
+- Tests adapted on purpose: `did-you-mean` (new gup numbers), `compare` (no second “typical”), `start-here` (three more official hosts allowed), and the library's test for the WT sentence (in the line with the count when nothing is found, else below it).
+- Looked at in the browser at 320, 360, 390, 768, 1024 and 1280 px and 844 x 390: no sideways scrolling. Letters at 200 % on a 390 px phone and the page without JavaScript were looked at too.
+
+#### Still open
+
+- Member profiles use other names for the grades (“Yellow Belt (9th Gup)”, “Blue Belt (5th Gup)”). An ITF student with a yellow belt (8th gup) finds no fitting choice there, and the list now differs from the corrected ITF grades on the forms. The names are fixed in the account database, which was not touched. For the owner to decide: show the choices without the gup number, or add a line that grades differ by style; the stored values could stay.
+- No official list of an ITF body in the United States was found. The page says that schools differ.
+- Whether any ITF text explains 19, 21 or 28: the printed encyclopedia was not available.
+- A US association was said to use the old numbers. Its page now lists the same numbers as ITF, so nothing about it is on the site.
+- The wording of the six texts has not been approved by the owner yet.
+
+### Shared links show a picture of their own (point 45)
+
+- **Lessons.** A link to one of the 23 lessons now shows a picture with the form's name, its Hangul, its style (WT, ITF or ATA), the count exactly as the lesson states it ("18 movements" for Taegeuk Il Jang, "30 reference counts" for Koryo) and the figure in the pose of the forms library. The eight Taegeuk forms also say "Form 1" to "Form 8", for readers who know neither Hangul nor the Korean numbers. In the site's font the capital I and the small l are the same bar, so "Il Jang" looked like "II Jang"; on the picture that I now has a bar above and below. The text version of a lesson shows the same picture.
+- **Pages.** Referee practice, the referee guide, the events calendar, the first tournament guide, the forms library, the glossary, the round timer and scoreboard, and Start here have one each. "Practice the words" has one too. All other pages keep the general picture, and both old addresses still work.
+- **Look.** One layout for all: words on the left in the site's navy, red and fonts, the figure on the right. Referee practice, the guide and the scoreboard show two fighters from the site's own 3D arena. On the scoreboard picture the fighter in blue stands below the blue score and the one in red below the red score. The four points, two points and 1:24 on the scoreboard picture are an example. There is no event count, date or emblem of an organization on any picture.
+- **Size.** 1200 x 630 JPEG, 50 to 90 KB each. Every picture was looked at large (960 px wide) when first made; after the last changes all were looked at again at 440 px or more, and at 300 px, about the size of a chat bubble: name, Hangul, style, count and TKDflow can be read there. The line under a page title is about 10 px high there; only the words Blue and Red on the scoreboard are smaller (8 px).
+- **Distance from the border.** Some apps crop a picture, so words and figures, down to the toes and raised hands, stay 60 px or more away from the border. The check measures the figures. The one exception is the forms library picture: its four small pictures fill the right side to the edge.
+- **In the page.** Each page names its picture, the file type, width, height and a description of what the picture shows, for Open Graph and for Twitter cards.
+- **Made by a script.** `node scripts/build-social-cards.mjs` takes names and Hangul from the forms list, counts from the lesson pages and words from the glossary. It makes only what is out of date. `--check` compares hashes without a browser, and a test runs the same check, so a changed count or pose cannot leave an old picture behind unnoticed. A changed font file, light or drawing code is not noticed; `--all` makes everything again. If the script is stopped halfway, it also closes the browser it uses and removes its temporary folder.
+- **Tests.** Ten new tests plus one for the old addresses. With the old page heads put back, or a count changed in a lesson, they fail. The older test that asked for the general picture on every page now accepts a page's own picture as well.
+
+Still open:
+
+- Chat apps keep a preview they have already fetched, so links sent earlier can show the old picture for some time. How each app crops was not tried with real apps.
+- The heading of the first lesson and the forms library use the same font, so "Il Jang" can still be read as "II Jang" there. That was so before.
+- The pictures of Taegeuk Sa Jang and Pyongwon show nearly the same side kick, because the forms library does. Name and color tell them apart.
+
+### Events: saved events and calendars
+
+- **Save an event.** Every event card has a "Save" button beside "Add to calendar" (a bookmark and the word; saved: the word "Saved" and a filled bookmark, 44 px high, as wide in both states so that nothing moves). It stands in the row of buttons that was there, so the cards did not get an extra row on phones of 320 to 390 px. The first event stands exactly where it stood at 320, 390, 430, 768, 844 and 1280 px. The browser keeps the event's id, name, dates, year, place, the address of its page and, if so, that it was canceled or postponed; nothing about the person. The name and the address are kept for the day the event leaves the list. The first save says once, under the card: "Saved in this browser only." Where the browser refuses storage, saving works until the page is closed, and the card says so. A press takes about 5 ms with 652 events: only the button, the tab and the cards on show are redrawn.
+- **Your saved events.** The tab "Saved (3)" stands beside "Upcoming" and is in the address (`?status=saved`), so Back works. It shows all saved events whatever was searched for before; search and filters then work inside it. Coming events are first, by date; past ones are below and can be removed with one button. If the dates or the place are different from when the event was saved, the card says it wherever it is shown ("The date changed since you saved it: ... instead of ..."), reminds that a calendar entry made earlier does not change by itself, and has a button to accept the new one. The tab has a dot (and words for screen readers) while there is such a change. A saved event that was canceled or postponed is told in the same way ("This event was canceled."), with the reminder that an entry made earlier stays in the calendar; "OK, keep it saved" takes the sign away. A canceled event counts as past once its days have gone by; a postponed one stays among the coming ones until its new date is there. An event that left the list stays with its name and old dates, a sentence to check the organizer's page, a link to it and "Remove". Among the saved events, one that is let go of stays in its place until another view is chosen, so that a slip can be undone; the line above says "1 removed: press “Save” to keep it." "This month" and all other filters stay among the saved events, and the button that leads to the whole list says so ("Look among all events").
+- **What the page says about Safari.** Safari deletes what a site stored after seven days of use without a visit to that site ([WebKit](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)). A list for a whole season would be lost without a word, so the Saved view says it, and recommends the calendar if there is a date to put there.
+- **All of them into the calendar.** One button makes one file with every saved event that is still to come and has firm dates; the page counts those that are not in it and says why (without a firm date, postponed, canceled, no longer listed), also when none can go in. The last day to register is an all-day entry of its own ("Registration closes: ...") and in the description, while it is still ahead. This is also so in the file of a single event. The cards show "Registration closes" beside the dates, for every event that has it and is not canceled, postponed or past. The list has 16 such days (14 still ahead on 24 December 2026); nothing was added or guessed.
+- **Calendars to subscribe to.** `calendars/` has 16 files: all events in the United States, and one per organization. `scripts/build-calendars.mjs` makes them from the list, `npm run check` compares them, and the result does not depend on the day, the time zone or the language of the machine. An organization keeps its file while it has any event in the list, also when none is coming, because a file that goes away is an error in every calendar that uses it; the page offers only those with coming events (13). Past events stay in the files, so that they do not vanish from a family's calendar. Events without firm dates, canceled and postponed ones are not in them. "Add a whole calendar" is folded, below the events, with a link for Apple's calendar and the address to copy for Google Calendar. Google's app cannot add an address; it needs a computer ([Google's help page](https://support.google.com/calendar/answer/37100)).
+- **Privacy.** The notice says that saved events stay in the browser and what is kept, dated 24 December 2026.
+- **Order of the tabs.** On phones, "Past events" is "Past", so that five tabs fit in the two rows that four had. With letters at 200 % a tab goes to the next row as a whole.
+
+Checked: tests for the storage, the page and the files (the files are read by a strict reader written for the tests: line ends, folding, escaping, one UID per entry, all-day dates, end after the last day); in Safari's engine on a Mac (save, leave the page, Back, the Saved tab); in a browser at 320, 360, 390, 430, 667 x 375, 768, 844 x 390, 1024 and 1280 px, with letters at 200 %, with the keyboard, and with storage refused. No event in the list is canceled or postponed now, so those cards were looked at in a copy of the list with such events, at 320, 390 and 1024 px.
+
+Open:
+- After the release, check that `https://tkdflow.com/calendars/united-states.ics` answers with the type `text/calendar`. The host should give it by the ending of the file, and no header rule stands against it, but that could not be seen before the release. If not, the host's settings need a header rule for `/calendars/`.
+- Subscribing was not tried on a real iPhone, Mac or Google Calendar: the files have to be public first. How soon a change arrives is up to the calendar app; the files ask for once a day.
+- The 2027 USA Taekwondo Team Trials have two last days (coaches December 24, athletes January 2). The list has room for one and leaves it empty, so there is no deadline entry; the note on the card and in the calendar file names both days. Whether the athletes' day should count is a decision for the owner.
+- An event that is canceled disappears from a subscribed calendar without a word; only those who saved it on the page are told. None is canceled in the list now.
+
+### One search for the whole site
+
+#### What changed and why
+
+- **A search page.** TKDflow had separate searches for forms, techniques, words, events and the community. A visitor had to know which one to use. The new page `/search.html` looks through all of them. The answers stand in groups: form lessons (with a second link to the text version), techniques, taekwondo words, pages and guides, discussion guides, and coming events. A group shows its four best answers. Below them is a link to the page that has the rest, with the words already in its search. Pages and guides have no search of their own, so a button shows the rest there.
+- **Links lead to the section.** An answer from a guide names the section, shows the sentence that was found, and leads to that section. Section headings now stop below the header. Before, 21 of them landed behind it. One rule in the shared styles fixes this for every link to a heading. Nineteen headings got an address of their own (seven in the video gallery, six on the About page, four in the tournament guide, two in the referee guide), so an answer opens at the heading that it names.
+- **What comes first.** The exact name, then names that begin with the words, then the rest. The search uses the rules that the site already has: spellings without accents, spaces and hyphens, "Did you mean", and the names of forms that are not in the library.
+- **A form with the word its style uses.** "Sipjin poomsae", "Won-Hyo tul" and "Chon-Ji form" find the lesson first, also while they are typed. So does a form's name with its belt ("koryo black belt").
+- **Short names of organizations.** "ATU" and "ATA" are compared with whole words. They no longer match "At USA Taekwondo", "At AAU" or "at a time".
+- **Nothing found.** The page says so. It offers another spelling, or the single words that do find something, or the list of separate searches. It says plainly when TKDflow has no page for a question ("how to tie a belt", "classes near me"). A question about a tie in a match is not one of these: it leads to the two rules for a tie in the referee guide. "Korean numbers" leads to the numbers in the glossary.
+- **Another spelling** is offered only from names: techniques, stances, glossary words, pages and longer words of headings. A word from the running text is no suggestion any more ("hook kick" was answered with "took kick"). A missing letter in a short word is found ("side kik"), and "yelling" offers "yell".
+- **What the library has** ("The library has the first 6 ITF patterns") is said only for a search about forms, not for "ITF tournament" or "poomsae scoring".
+- **The index.** `data/search-index.json` is made from the finished pages, the forms, the glossary and the discussion guides (137 KB, 42 KB compressed). `npm run sync` makes it and `npm run check` fails when it is out of date. A short list in the script holds words that people type and that a page does not use itself, such as "uniform" or "how old".
+- **Events come last.** The events file is large. It is fetched only after something is searched for. The events stand below the other answers, so nothing moves when they arrive.
+- **The address.** It keeps the words, so a link can be shared and Back works. Typing does not fill the history.
+- **The header.** "Search" with a sign is the last entry before the account buttons. With it the row needs up to 900 px, so the menu now folds at 940 px (58.75em) and below. Before, it folded at 860 px.
+- **"Page not found"** has a search box. "Forms library" there is now a plain button, so that the page has one main button.
+- **Delete my account.** The paragraph about deleting an account has an address of its own, so the search can lead to it.
+
+#### What was checked
+
+- Page: 320, 360, 390, 768, 1024 and 1280 px wide and 844 by 390, with an empty box, "kick", "texas" and words that find nothing. No sideways scrolling, no error, layout shift 0.004 or less. With letters at 200 %: nothing cut off at 320, 390 and 1280 px.
+- Header: 861 to 1,500 px at 100 %, and 861 to 1,960 px at 125, 150 and 200 %, as a visitor and with the links of a member, with the web fonts and without them. No overlap and no second line. The same check with the old fold point finds faults, so it does notice them. The member's links were put into the page by hand; no account was used.
+- All 107 parts of pages that the index names were opened at 390 by 664 and at 844 by 390. The heading that the answer names is on the first screen, below the header. Only "Community guidelines" leads to the top of its page (see below).
+- All 23 forms with every word of their style, before and after the name: the lesson is the first and only form.
+- After the repairs, in the browser: ten of the searches below at 320, 390, 768 and 1280 px wide and 844 by 390, without sideways scrolling; a tap on a video answer; "do san tul" typed letter by letter.
+- With the larger glossary "count to 10 in korean" leads to "Counting to ten", and "uniform" to the word Dobok as well as to the packing list.
+- Requests while typing "roundhouse kick": two scripts, the events file, one font and the site icon. None asks for the words. The address of the page has them, though, and the browser tells the host that address with each request (seen in the log of a test server).
+- Keyboard, Back, a shared link, the index or the events not loading with "Try again", the page without JavaScript.
+- All 271 coming events are found by the link that the search gives them.
+- Tests: `tests/site-search.test.mjs` and `tests/search-page.test.mjs`. Twenty-two behaviors were undone one at a time, and each time a test failed. The same was done with the 25 repairs and additions that came after the first review. One test that sent "count to 10 in korean" to the referee commands was changed on purpose: that section does not have the numbers. One test of the video page now allows an address in a heading of the About page.
+
+#### Still open
+
+- Checked in Chrome, and in Safari's engine on a Mac at phone size: typing, following an answer, Back, and the box on "Page not found". Firefox, a real iPhone and a real screen reader were not tried.
+- The answer "Community guidelines" leads to the top of the Community page. The heading stands below a list that loads later and pushes it down, so a link to it would land in the wrong place.
+- The words that are typed become part of the page's address. The site's host can receive that address with the next file or page, a reload, a shared link or the box on "Page not found". The privacy text on About says so.
+- Some searches find nothing, because the site has nothing about them: "karate", "stretching", "hook kick", "dojang rules". They show what visitors may miss.
+- A tie "in black belt sparring" finds nothing as one search and offers the single words.
+- Words for things that a page offers but does not say ("practice sheet", "for teachers", "how long is a round", "breaking boards") were added after 50 searches in visitors' words. Four independent reviewers tried 200 more. After that: a grade is found in every spelling ("8th kup", "gup 8"), "10th gup" also names Chon-Ji, "taegeuk 1 pdf" leads to the version to print, "next tournament in Texas" finds the events, and a place with events is offered when a longer search finds nothing. An event whose name brings others before it opens the calendar in its month.
+- The status of all events is worked out about six times faster, so typing stays quick on a slow phone.
+- Known and left: the belt names in a member's profile ("Green Belt (7th Gup)") and "10" or "tenth" alone find no form, because the numbers of the grades differ between schools.
+- The index has to be made again (`npm run sync`) after every change to the text of a page or to the glossary.

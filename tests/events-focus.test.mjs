@@ -6,22 +6,27 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {installDom,settle} from './helpers/mini-dom.mjs';
 import {eventStatus,filterEvents,DEFAULT_FILTERS,eventStatuses,otherNotes} from '../js/lib/events.js';
+import {SAVED_KEY,savedRecord} from '../js/lib/saved-events.js';
+import {parseCalendar} from './helpers/ics.mjs';
 
 const data=JSON.parse(readFileSync(new URL('../data/competitions.json',import.meta.url),'utf8'));
 const RealDate=Date;
 let clock=Date.parse('2026-11-18T12:00:00Z'),run=0;
 class FakeDate extends RealDate{constructor(...a){super(...(a.length?a:[clock]));}static now(){return clock;}}
 
-async function page({search='',typed='',early,focus=false}={}){
+async function page({search='',typed='',early,focus=false,stored,refuse=false,data:served=data}={}){
  let send;const sent=new Promise(r=>{send=r;});   // the list arrives only after `early`
- const env=installDom({url:`https://tkdflow.com/competitions.html${search}`,fetch:async url=>(await sent,{ok:true,status:200,text:async()=>JSON.stringify(data),json:async()=>data,url})});
+ const env=installDom({url:`https://tkdflow.com/competitions.html${search}`,fetch:async url=>(await sent,{ok:true,status:200,text:async()=>JSON.stringify(served),json:async()=>served,url})});
  const {doc,el}=env;
+ if(stored)localStorage.setItem(SAVED_KEY,typeof stored==='string'?stored:JSON.stringify({version:1,events:stored}));
+ if(refuse)Object.defineProperty(globalThis,'localStorage',{get(){throw new Error('refused');},configurable:true});
  const selects=['year','organization','country','region','kind','style','level','type'].map(k=>el('select',{id:`ev-${k}`}));
  const form=el('form',{id:'event-filters'},el('input',{type:'search',id:'ev-q'}),...selects,el('div',{id:'ev-state-field',hidden:''},el('label',{id:'ev-state-label',for:'ev-state'},'State'),el('select',{id:'ev-state'})),el('input',{type:'month',id:'ev-month'}),el('input',{type:'checkbox',id:'ev-major'}),
   el('button',{type:'button',id:'ev-filters-toggle',class:'filters-toggle','aria-expanded':'false'},'Filters'),el('button',{type:'button',id:'ev-this-month'},'This month'),el('details',{class:'event-advanced'},el('span',{id:'event-filter-count'})));
  doc.body.append(el('main',{},el('p',{id:'events-overview'}),el('p',{id:'events-coverage'}),form,
-  ...['upcoming','past','announced','all'].map(s=>el('button',{type:'button','data-status':s},s)),
-  el('p',{id:'events-summary','aria-live':'polite'}),el('button',{type:'button',id:'ev-unstated',hidden:''}),el('div',{id:'events-active-filters'}),el('div',{id:'events-list'}),el('p',{id:'events-reviewed'})));
+  ...['upcoming','saved','past','announced','all'].map(s=>el('button',{type:'button','data-status':s},s)),
+  el('p',{id:'events-summary','aria-live':'polite'}),el('button',{type:'button',id:'ev-unstated',hidden:''}),el('div',{id:'events-active-filters'}),el('div',{id:'events-saved',hidden:''}),el('div',{id:'events-list'}),el('p',{id:'events-reviewed'}),
+  el('details',{id:'whole-calendars',hidden:''},el('summary',{},'Add a whole calendar'),el('select',{id:'feed-choice'}),el('a',{id:'feed-subscribe'}),el('input',{id:'feed-address'}),el('button',{type:'button',id:'feed-copy'}),el('p',{id:'feed-status'}))));
  const box=doc.getElementById('ev-q');let selected=null;box.setSelectionRange=(...range)=>{selected=range;};
  if(typed)box.value=typed;
  if(focus)box.focus();
@@ -409,4 +414,166 @@ test('the State menu stands beside the United States and Canada: only states wit
 test('“Calendar source”, the only link on the card of a finished ATA event, is a finger high',()=>{
  const css=readFileSync(new URL('../css/preview.css',import.meta.url),'utf8');
  assert.match(css,/^\.event-footer \.text-link \{ padding-block: 11px; margin-block: -11px; \}/m);
+});
+
+/* ---- Saved events ---- */
+const kept=()=>JSON.parse(localStorage.getItem(SAVED_KEY)||'{"events":[]}').events;
+const saveOf=(env,id)=>env.key(`event:${id}:save`),tabOf=env=>env.doc.querySelector('[data-status="saved"]'),said=env=>env.doc.getElementById('events-summary').textContent;
+const COMING=['usatkd-florida-state-championship-2027','aau-georgia-state-championship-2027'],PAST='itfv-10961',event=id=>data.events.find(e=>e.id===id);
+const GONE={id:'left-the-list',name:'Old Spring Open',year:2027,start:'2027-03-12',end:'2027-03-14',location:'Tulsa, OK',url:'https://example.org/open'};
+
+test('Save keeps the event as it is, on the same button and with the focus; the tab counts it, and the first time a line says where it is kept',async()=>{
+ const env=await page();
+ try{
+  const [a,b]=env.cards().map(c=>c.dataset.event),button=saveOf(env,a);
+  assert.equal(button.textContent,'Save');assert.equal(button.getAttribute('aria-pressed'),'false');assert.equal(tabOf(env).textContent,'Saved (0)');
+  button.focus();button.click();
+  is(saveOf(env,a),button,'the same button');is(env.doc.activeElement,button);
+  assert.equal(button.textContent,'Saved','the word changes, not only a color');assert.equal(button.getAttribute('aria-pressed'),'true');assert.equal(button.getAttribute('aria-label'),`Saved: ${event(a).name}`);
+  assert.equal(tabOf(env).textContent,'Saved (1)');assert.deepEqual(kept(),[savedRecord(event(a))]);assert.deepEqual(Object.keys(kept()[0]).sort(),['end','id','location','name','start','url','year']);
+  await new Promise(r=>setTimeout(r,130));const note=env.doc.querySelector('.save-note');
+  assert.match(note.textContent,/^Saved in this browser only\./);assert.equal(note.getAttribute('role'),'status');assert.equal(note.closest('[data-event]').dataset.event,a);
+  saveOf(env,b).click();is(env.doc.querySelector('.save-note'),null,'said once');assert.equal(tabOf(env).textContent,'Saved (2)');
+  button.click();assert.equal(button.textContent,'Save');assert.deepEqual(kept().map(e=>e.id),[b]);
+ }finally{await cleanup(env);}
+});
+
+test('where the browser keeps nothing, Save works on this page and says that it will be gone',async()=>{
+ const env=await page({refuse:true});
+ try{
+  const [a]=env.cards().map(c=>c.dataset.event);saveOf(env,a).click();assert.equal(saveOf(env,a).textContent,'Saved');
+  await new Promise(r=>setTimeout(r,130));assert.match(env.doc.querySelector('.save-note').textContent,/does not let TKDflow keep saved events/);
+  tabOf(env).click();assert.deepEqual(env.cards().map(c=>c.dataset.event),[a]);assert.match(env.doc.getElementById('events-saved').textContent,/does not let TKDflow keep saved events/);
+ }finally{await cleanup(env);}
+});
+
+test('the Saved view: only those, whatever was searched for, soonest first and what is over last; it is in the address, and Back leaves it',async()=>{
+ clock=Date.parse('2026-12-24T12:00:00Z');
+ const env=await page({search:'?organization=ATU',stored:[PAST,...COMING].map(id=>savedRecord(event(id)))}),ids=()=>env.cards().map(c=>c.dataset.event);
+ try{
+  assert.equal(tabOf(env).textContent,'Saved (3)','the filter does not change the number');tabOf(env).click();
+  assert.equal(env.location.search,'?status=saved');assert.equal(tabOf(env).getAttribute('aria-pressed'),'true');
+  assert.deepEqual(ids(),[COMING[1],COMING[0],PAST]);assert.equal(said(env),'Showing 3 of 3 saved events.');
+  const clear=env.doc.getElementById('events-saved').querySelectorAll('button').find(b=>/Remove 1 past event/.test(b.textContent));clear.focus();clear.click();
+  assert.deepEqual(ids(),[COMING[1],COMING[0]]);assert.deepEqual(kept().map(e=>e.id),COMING);is(env.doc.activeElement,env.doc.getElementById('events-summary'),'the button is gone, the count has the focus');
+  const org=env.doc.getElementById('ev-organization');org.value='AAU';org.dispatchEvent(env.event('change',{bubbles:true}));assert.deepEqual(ids(),[COMING[1]]);assert.equal(env.location.search,'?status=saved&organization=AAU');
+  env.doc.querySelector('.filter-clear').click();assert.equal(env.location.search,'?status=saved','clearing the filters stays among the saved events');
+  env.history.pushState(null,'','/competitions.html?organization=ATU');env.win.dispatchEvent(env.event('popstate'));assert.equal(tabOf(env).getAttribute('aria-pressed'),'false');assert.equal(env.doc.getElementById('events-saved').hidden,true);
+ }finally{await cleanup(env);}
+});
+
+test('among the saved events, one that is let go of stays in its place until another view is chosen, so that a slip can be undone',async()=>{
+ clock=Date.parse('2026-12-24T12:00:00Z');const env=await page({search:'?status=saved',stored:COMING.map(id=>savedRecord(event(id)))}),ids=()=>env.cards().map(c=>c.dataset.event);
+ try{
+  const before=ids();saveOf(env,COMING[1]).click();assert.deepEqual(ids(),before);assert.equal(saveOf(env,COMING[1]).textContent,'Save');assert.equal(said(env),'Showing 1 of 1 saved event. 1 removed: press “Save” to keep it.','two cards, one saved event');env.tick();assert.deepEqual(ids(),before);
+  saveOf(env,COMING[1]).click();assert.equal(tabOf(env).textContent,'Saved (2)');assert.equal(said(env),'Showing 2 of 2 saved events.');saveOf(env,COMING[1]).click();
+  env.doc.querySelector('[data-status="upcoming"]').click();tabOf(env).click();assert.deepEqual(ids(),[COMING[0]]);
+  saveOf(env,COMING[0]).click();env.doc.querySelector('[data-status="upcoming"]').click();tabOf(env).click();
+  assert.equal(env.cards().length,0);assert.equal(said(env),'You have no saved events.');assert.match(env.list.textContent,/Press “Save” on an event/);
+ }finally{await cleanup(env);}
+});
+
+test('a date or place that changed is said on the card, wherever it is shown, and the tab has a sign, until the new one is saved',async()=>{
+ clock=Date.parse('2026-12-24T12:00:00Z');const id=COMING[0],now=event(id);
+ const env=await page({search:'?q=Florida+USATKD',stored:[{...savedRecord(now),start:'2027-03-05',end:'2027-03-07'},{...savedRecord(event(COMING[1])),location:'Atlanta, GA, United States'}]});
+ const change=()=>env.cards().find(c=>c.dataset.event===id).querySelector('.event-change');
+ try{
+  assert.match(change().textContent,/^The date changed since you saved it: February 14, 2027 instead of March 5\s?–\s?7, 2027\./);
+  assert.equal(tabOf(env).textContent,'Saved (2), 2 changed');
+  const accept=env.key(`event:${id}:accept`);assert.equal(accept.textContent,'Save the new date');accept.focus();accept.click();
+  is(change(),null);assert.equal(fk(env.doc.activeElement),`event:${id}:title`,'the card keeps the focus');assert.equal(kept().find(e=>e.id===id).start,now.start);assert.equal(tabOf(env).textContent,'Saved (2), 1 changed');
+  tabOf(env).click();assert.match(said(env),/ 1 has changed since you saved it\.$/);
+  const place=env.cards().find(c=>c.dataset.event===COMING[1]).querySelector('.event-change');assert.match(place.textContent,/^The place changed since you saved it: Austell, GA, United States instead of Atlanta, GA, United States\./);assert.match(place.textContent,/Save the new place/);
+ }finally{await cleanup(env);}
+});
+
+test('a saved event that has left the list keeps its name and old dates, and can be removed; one that is over by now asks for nothing',async()=>{
+ clock=Date.parse('2026-12-24T12:00:00Z');const env=await page({search:'?status=saved',stored:[{...GONE,id:'long-over',start:'2026-02-01',end:'2026-02-01'},GONE,savedRecord(event(COMING[0])),{id:'bad',name:'Bad link',start:'2027-05-01',end:'2027-05-01',url:'javascript:alert(1)'}]});
+ try{
+  assert.deepEqual(env.cards().map(c=>c.dataset.event),[COMING[0],GONE.id,'bad','long-over']);const card=env.cards()[1];
+  assert.match(card.textContent,/Old Spring Open.*Mar 12, 2027 – Mar 14, 2027.*TKDflow no longer lists this event\. It may have been moved or canceled\. Check the organizer’s page\./);
+  assert.equal(env.key(`event:${GONE.id}:official`).href,GONE.url);assert.equal(env.key('event:bad:official'),undefined,'only web addresses');assert.doesNotMatch(env.cards()[3].textContent,/Check the organizer/);
+  const remove=env.key(`event:${GONE.id}:save`);remove.focus();remove.click();assert.ok(!kept().some(e=>e.id===GONE.id));assert.equal(env.cards().length,3);isnt(env.doc.activeElement,env.doc.body,'the focus is still in the list');
+ }finally{await cleanup(env);}
+});
+
+test('one button makes one file with the saved events that are still to come and their deadlines',async()=>{
+ clock=Date.parse('2026-12-24T12:00:00Z');const tba=data.events.find(e=>e.dateStatus==='tba'&&e.year===2027),env=await page({search:'?status=saved',stored:[...[PAST,...COMING].map(event),tba].map(savedRecord)});
+ const real=[URL.createObjectURL,URL.revokeObjectURL];let blob;URL.createObjectURL=b=>{blob=b;return 'blob:x';};URL.revokeObjectURL=()=>{};
+ try{
+  const button=env.doc.getElementById('events-saved').querySelector('.btn-primary');assert.equal(button.textContent,'Add 2 events to calendar');assert.match(env.doc.getElementById('events-saved').textContent,/Saved events that are not in it: 1\swithout a firm date\./);
+  const later=globalThis.setTimeout;globalThis.setTimeout=()=>0;button.click();globalThis.setTimeout=later;   // the file is let go of after 30 seconds, which nobody has to wait for here
+  const entries=parseCalendar(await blob.text()).events;
+  assert.deepEqual(entries.map(e=>[e.SUMMARY,e.start]).sort(),COMING.map(event).flatMap(e=>[[e.name,e.start],[`Registration closes: ${e.name}`,e.registrationDeadline]]).sort());
+  for(const id of COMING)assert.match(env.cards().find(c=>c.dataset.event===id).textContent,/Registration closesJan 31, 2027|Registration closesFeb 5, 2027/);
+ }finally{[URL.createObjectURL,URL.revokeObjectURL]=real;await cleanup(env);}
+});
+
+/** The list with some events changed: {id: {status: 'cancelled'}}. */
+const changedList=changes=>({...data,events:data.events.map(e=>changes[e.id]?{...e,...changes[e.id]}:e)});
+const panelOf=env=>env.doc.getElementById('events-saved').textContent.replace(/\u00a0/g,' '),inPanel=(env,k)=>env.doc.getElementById('events-saved').querySelectorAll('[data-fk]').find(n=>n.dataset.fk===k),cardOf=(env,id)=>env.cards().find(c=>c.dataset.event===id);
+
+test('a saved event that is canceled or postponed is told like a moved date, is never “without a firm date”, and can be kept without the sign',async()=>{
+ clock=Date.parse('2026-12-24T12:00:00Z');const [off,late]=COMING;
+ const env=await page({data:changedList({[off]:{status:'cancelled'},[late]:{status:'postponed'}}),stored:COMING.map(id=>savedRecord(event(id)))});
+ try{
+  assert.equal(tabOf(env).textContent,'Saved (2), 2 changed');tabOf(env).click();assert.match(said(env),/ 2 have changed since you saved them\.$/);
+  assert.match(cardOf(env,off).querySelector('.event-change').textContent,/^This event was canceled\.An entry that you added to your calendar earlier stays there until you delete it\./);
+  assert.match(cardOf(env,late).querySelector('.event-change').textContent,/^This event was postponed\.An entry that you added to your calendar earlier does not change by itself\./);
+  assert.match(panelOf(env),/No saved event can go into your calendar now: 1 postponed, 1 canceled\./);assert.doesNotMatch(panelOf(env),/firm date/);
+  for(const id of COMING)assert.doesNotMatch(cardOf(env,id).textContent,/Registration closes/,'nobody can enter');
+  const accept=env.key(`event:${off}:accept`);accept.focus();accept.click();
+  is(cardOf(env,off).querySelector('.event-change'),null);assert.equal(tabOf(env).textContent,'Saved (2), 1 changed');assert.equal(kept().find(e=>e.id===off).status,'cancelled');isnt(env.doc.activeElement,env.doc.body);
+ }finally{await cleanup(env);}
+});
+
+test('a canceled event is over once its days have gone by; a postponed one stays, first, until its new date is there',async()=>{
+ const [off,late]=COMING,next='usatkd-u-s-open-championships-2027';clock=Date.parse('2027-03-10T12:00:00Z');
+ const env=await page({search:'?status=saved',data:changedList({[off]:{status:'cancelled'},[late]:{status:'postponed'}}),stored:[...COMING,next].map(id=>savedRecord(event(id)))});
+ try{
+  assert.deepEqual(env.cards().map(c=>c.dataset.event),[late,next,off]);assert.equal(tabOf(env).textContent,'Saved (3), 1 changed');is(cardOf(env,off).querySelector('.event-change'),null);
+  inPanel(env,'saved:clear').click();assert.deepEqual(kept().map(e=>e.id),[late,next]);
+ }finally{await cleanup(env);}
+});
+
+test('the Saved view says why an event is not in the calendar file, also when none is, and then does not send anyone to the calendar',async()=>{
+ clock=Date.parse('2026-12-24T12:00:00Z');const tba=data.events.filter(e=>e.dateStatus==='tba'&&e.year===2027).slice(0,2).map(savedRecord);
+ let env=await page({search:'?status=saved',stored:tba});
+ try{is(inPanel(env,'saved:calendar'),undefined);assert.match(panelOf(env),/No saved event can go into your calendar now: 2 without a firm date\./);assert.doesNotMatch(panelOf(env),/put the dates in your calendar/);}finally{await cleanup(env);}
+ clock=Date.parse('2026-12-24T12:00:00Z');env=await page({search:'?status=saved',stored:[GONE,savedRecord(event(COMING[0]))]});
+ try{assert.match(panelOf(env),/put the dates in your calendar too\..*Add 1 event to calendar.*Saved events that are not in it: 1 no longer listed\./);}finally{await cleanup(env);}
+ clock=Date.parse('2026-12-24T12:00:00Z');env=await page({search:'?status=saved',stored:[savedRecord(event(PAST))]});
+ try{assert.doesNotMatch(panelOf(env),/No saved event can/,'what is over is not missing');}finally{await cleanup(env);}
+});
+
+test('“This month” stays among the saved events; if none is in it, the way to the whole list says where it goes',async()=>{
+ clock=Date.parse('2027-02-10T12:00:00Z');let env=await page({search:'?status=saved',stored:[...COMING,'usatkd-u-s-open-championships-2027'].map(id=>savedRecord(event(id)))});
+ try{
+  env.doc.getElementById('ev-this-month').click();assert.equal(env.location.search,'?status=saved&month=2027-02');
+  assert.deepEqual(env.cards().map(c=>c.dataset.event).sort(),COMING.filter(id=>event(id).start.startsWith('2027-02')).sort());assert.equal(tabOf(env).getAttribute('aria-pressed'),'true');
+ }finally{await cleanup(env);}
+ clock=Date.parse('2026-12-24T12:00:00Z');env=await page({search:'?status=saved',stored:[savedRecord(event(COMING[0]))]});
+ try{env.doc.getElementById('ev-this-month').click();assert.equal(env.cards().length,0);assert.equal(env.key('events:all-dates').textContent,'Look among all events');assert.match(env.list.textContent,/None of your saved events match/);}finally{await cleanup(env);}
+});
+
+test('the link among the saved events opens the part about whole calendars and goes to it',async()=>{
+ const env=await page({search:'?status=saved',stored:COMING.map(id=>savedRecord(event(id)))}),part=env.doc.getElementById('whole-calendars');
+ try{env.doc.getElementById('events-saved').querySelector('.text-link').click();assert.equal(part.open,true);is(env.doc.activeElement,part.querySelector('summary'));is(env.doc.scrolls.at(-1).element,part);assert.equal(env.location.search,'?status=saved');}finally{await cleanup(env);}
+});
+
+test('what another tab saves appears here; unreadable data is no error',async()=>{
+ const env=await page({stored:'{broken'});
+ try{
+  assert.equal(tabOf(env).textContent,'Saved (0)');const id=env.cards()[0].dataset.event;localStorage.setItem(SAVED_KEY,JSON.stringify({version:1,events:[savedRecord(event(id)),null,{id:5}]}));
+  env.win.dispatchEvent(Object.assign(env.event('storage'),{key:SAVED_KEY}));assert.equal(tabOf(env).textContent,'Saved (1)');assert.equal(saveOf(env,id).textContent,'Saved');
+ }finally{await cleanup(env);}
+});
+
+test('“Add a whole calendar” offers only calendars with coming events, and its link and address follow the choice to a file that is there',async()=>{
+ clock=Date.parse('2026-12-24T12:00:00Z');const env=await page(),$=id=>env.doc.getElementById(id);
+ try{
+  assert.equal($('whole-calendars').hidden,false);const choice=$('feed-choice'),names=choice.options.map(o=>o.textContent);
+  assert.match(names[0],/^United States \(\d+ coming\)$/);assert.ok(names.some(n=>n.startsWith('AAU (')));assert.ok(!names.some(n=>n.startsWith('Australian')),'nothing is coming there');
+  for(const [i,option] of choice.options.entries()){choice.selectedIndex=i;choice.dispatchEvent(env.event('change'));assert.equal($('feed-subscribe').href,`webcal://tkdflow.com/${option.value}`);assert.equal($('feed-address').value,`https://tkdflow.com/${option.value}`);assert.ok(readFileSync(new URL(`../${option.value}`,import.meta.url)).length);}
+ }finally{await cleanup(env);}
 });

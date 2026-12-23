@@ -12,6 +12,7 @@
     },
     {
       "file": "start-here.html",
+      "card": "start-here",
       "key": "start",
       "path": "/start-here.html",
       "sitemap": true,
@@ -20,6 +21,7 @@
     },
     {
       "file": "forms.html",
+      "card": "forms",
       "key": "forms",
       "path": "/forms.html",
       "sitemap": true,
@@ -60,11 +62,21 @@
     },
     {
       "file": "glossary.html",
+      "card": "glossary",
       "key": "forms",
       "path": "/glossary.html",
       "sitemap": true,
       "title": "Taekwondo words explained — TKDflow",
-      "description": "Short, plain-English meanings for Korean taekwondo terms from Kukkiwon’s terminology reference, such as Chagi, Makgi and Junbi-jase, with source pages and lesson examples where the forms have them."
+      "description": "What Korean taekwondo words mean in plain English: counting, commands, stances, blocks, punches and kicks, with their sources and examples in the lessons."
+    },
+    {
+      "file": "words.html",
+      "card": "words",
+      "key": "forms",
+      "path": "/words.html",
+      "sitemap": true,
+      "title": "Practice the words — TKDflow",
+      "description": "Practice Korean taekwondo words by group: counting, commands, stances, blocks, punches and kicks. Pick from four answers or turn over a card. Free, no account."
     },
     {
       "file": "history.html",
@@ -295,6 +307,7 @@
     },
     {
       "file": "competitions.html",
+      "card": "events",
       "key": "events",
       "path": "/competitions.html",
       "sitemap": true,
@@ -303,6 +316,7 @@
     },
     {
       "file": "first-tournament.html",
+      "card": "first-tournament",
       "key": "events",
       "path": "/first-tournament.html",
       "sitemap": true,
@@ -311,6 +325,7 @@
     },
     {
       "file": "referee.html",
+      "card": "referee",
       "key": "referee",
       "path": "/referee.html",
       "sitemap": true,
@@ -319,6 +334,7 @@
     },
     {
       "file": "referee-guide.html",
+      "card": "referee-guide",
       "key": "referee",
       "path": "/referee-guide.html",
       "sitemap": true,
@@ -327,6 +343,7 @@
     },
     {
       "file": "scoreboard.html",
+      "card": "scoreboard",
       "key": "scoreboard",
       "path": "/scoreboard.html",
       "sitemap": true,
@@ -366,6 +383,15 @@
       "noindex": true,
       "title": "My profile — TKDflow",
       "description": "Manage your TKDflow profile."
+    },
+    {
+      "file": "search.html",
+      "key": "search",
+      "path": "/search.html",
+      "sitemap": false,
+      "noindex": true,
+      "title": "Search — TKDflow",
+      "description": "Search all of TKDflow at once: form lessons, techniques, Korean taekwondo words, guides and coming events."
     },
     {
       "file": "404.html",

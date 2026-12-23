@@ -13,14 +13,14 @@
 <meta property="og:title" content="Taekwondo events 2026–2027 — TKDflow">
 <meta property="og:description" content="Search official worldwide taekwondo events for 2026 and 2027 by year, country, organization, discipline and major championship.">
 <meta property="og:url" content="https://tkdflow.com/competitions.html">
-<meta property="og:image" content="https://tkdflow.com/assets/og-animation-v2.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://tkdflow.com/assets/social/events.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TKDflow: Learn the forms. Step by step. The full-body animated black-belt character performs a side kick.">
+<meta property="og:image:alt" content="TKDflow: Taekwondo events. Find events by date and place. The figure of the lessons beside a calendar page with one day marked.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://tkdflow.com/assets/og-animation-v2.png">
-<meta name="twitter:image:alt" content="TKDflow: Learn the forms. Step by step. The full-body animated black-belt character performs a side kick.">
+<meta name="twitter:image" content="https://tkdflow.com/assets/social/events.jpg">
+<meta name="twitter:image:alt" content="TKDflow: Taekwondo events. Find events by date and place. The figure of the lessons beside a calendar page with one day marked.">
 <meta name="theme-color" content="#0D1B2A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -50,6 +50,7 @@
         <li><a href="/community.html" data-nav="community">Community</a></li>
         <li><a href="/competitions.html" data-nav="events" class="active" aria-current="page">Events</a></li>
         <li><a href="/referee-guide.html" data-nav="referee">Referee training</a></li>
+        <li><a href="/search.html" data-nav="search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg> Search</a></li>
         <li class="nav-account" id="nav-account"><a href="/auth.html" class="btn btn-secondary btn-sm nav-account-link">Account</a></li>
       </ul>
     </nav>
@@ -73,7 +74,8 @@
       <h2 class="sr-only" id="events-title">Event listings</h2>
       <div class="tabs" role="group" aria-label="Show">
         <button type="button" class="tab-btn" data-status="upcoming" aria-pressed="true">Upcoming</button>
-        <button type="button" class="tab-btn" data-status="past" aria-pressed="false">Past events</button>
+        <button type="button" class="tab-btn" data-status="saved" aria-pressed="false">Saved</button>
+        <button type="button" class="tab-btn" data-status="past" aria-pressed="false">Past<span class="tab-rest"> events</span></button>
         <button type="button" class="tab-btn" data-status="announced" aria-pressed="false">Dates TBA</button>
         <button type="button" class="tab-btn" data-status="all" aria-pressed="false">All</button>
       </div>
@@ -101,8 +103,23 @@
       <p class="results-summary" id="events-summary" aria-live="polite"></p>
       <button type="button" class="btn btn-secondary btn-sm" id="ev-unstated" hidden></button>
       <div class="active-filters" id="events-active-filters" role="group" aria-label="Active event filters" hidden></div>
+      <div class="saved-panel" id="events-saved" hidden></div>
       <div id="events-list"></div>
       <p class="results-summary" id="events-reviewed"></p>
+      <details class="whole-calendars" id="whole-calendars" hidden>
+        <summary>Add a whole calendar</summary>
+        <p>Subscribe to all events of one organization, or to all in the United States. Your calendar then takes over new and changed dates from this list by itself. Events without firm dates are not in it yet.</p>
+        <div class="filter-field"><label for="feed-choice">Calendar</label><select id="feed-choice" class="select-input"></select></div>
+        <h3>iPhone, iPad and Mac</h3>
+        <p>Open this link and confirm that you want to subscribe. To stop on an iPhone or iPad, press “Calendars” in the Calendar app, then the info sign beside this calendar, then “Unsubscribe”. On a Mac, delete the calendar.</p>
+        <p><a class="btn btn-secondary btn-sm" id="feed-subscribe" href="/calendars/united-states.ics">Subscribe in Apple Calendar</a></p>
+        <h3>Google Calendar, also for Android</h3>
+        <p>Copy the address and open Google Calendar on a computer: the app cannot add it. Beside “Other calendars”, press the plus sign, choose “From URL” and paste the address (<a href="https://support.google.com/calendar/answer/37100" target="_blank" rel="noopener noreferrer">Google’s help page</a>).</p>
+        <h3>Outlook on the web</h3>
+        <p>Copy the address. In Outlook’s calendar, press “Add calendar”, choose “Subscribe from web” and paste the address (<a href="https://support.microsoft.com/office/import-or-subscribe-to-a-calendar-in-outlook-com-cff1429c-5af6-41ec-a5b4-74f2c278e98c" target="_blank" rel="noopener noreferrer">Microsoft’s help page</a>). New dates can take a day to arrive.</p>
+        <div class="feed-copy"><div class="filter-field"><label for="feed-address">Address of the calendar</label><input type="text" id="feed-address" class="select-input" readonly></div><button type="button" class="btn btn-secondary btn-sm" id="feed-copy">Copy address</button></div>
+        <p class="feed-status" id="feed-status" role="status"></p>
+      </details>
     </section>
 
     <div class="notice notice-info events-notice" id="events-notice">

@@ -48,6 +48,7 @@
         <li><a href="/community.html" data-nav="community">Community</a></li>
         <li><a href="/competitions.html" data-nav="events">Events</a></li>
         <li><a href="/referee-guide.html" data-nav="referee">Referee training</a></li>
+        <li><a href="/search.html" data-nav="search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg> Search</a></li>
         <li class="nav-account" id="nav-account"><a href="/auth.html" class="btn btn-secondary btn-sm nav-account-link">Account</a></li>
       </ul>
     </nav>
@@ -59,9 +60,17 @@
   <div class="not-found">
     <p class="section-label">Error 404</p>
     <h1>That page could not be found</h1>
-    <p>The link may be out of date, or the page may have moved. These are good places to continue:</p>
+    <p>The link may be out of date, or the page may have moved. Search for what you wanted:</p>
+    <form class="not-found-search" action="/search.html" method="get" role="search" aria-label="All of TKDflow">
+      <label for="nf-q">What are you looking for?</label>
+      <div class="not-found-row">
+        <div class="search-bar"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><input type="search" id="nf-q" name="q" maxlength="80" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+        <button type="submit" class="btn btn-primary">Search</button>
+      </div>
+    </form>
+    <p>Or continue here:</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/forms.html">Forms library</a>
+      <a class="btn btn-secondary" href="/forms.html">Forms library</a>
       <a class="btn btn-secondary" href="/start-here.html">Start here</a>
       <a class="btn btn-secondary" href="/taegeuk-1.html">Taegeuk Il Jang lesson</a>
       <a class="btn btn-secondary" href="/">Home</a>

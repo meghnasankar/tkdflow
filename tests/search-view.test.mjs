@@ -169,8 +169,8 @@ test('forms library on a computer: the filters scroll by themselves, with a sign
  assert.match(css.forms,/^\.form-tag-row \{ display: flex; flex-wrap: wrap; gap: 6px; \}/m);
 });
 
-test('events page: with very large letters the date tabs stand one under the other, so “Upcoming” does not break',()=>{
- assert.match(css.events,/\.events-section \.tabs \{ display: grid; grid-template-columns: repeat\(auto-fit, minmax\(max\(6\.5em, 34%\), 1fr\)\); \}/);
+test('events page: with very large letters a date tab goes to the next row as a whole, so “Upcoming” does not break; three stand in the first row at the normal size',()=>{
+ assert.match(css.events,/\.events-section \.tab-btn \{ flex: 1 1 28%; padding: 10px 2px; white-space: nowrap; \}/);
 });
 
 test('phones: each filter has the width its longest choice needs',()=>{

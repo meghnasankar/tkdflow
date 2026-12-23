@@ -48,7 +48,7 @@ export function factRows(form, facts) {
   const rows = [
     ['Style', styleLabel(form)],
     ['Series', form.series],
-    ['Typical belt / level', `${form.beltLabel} (typical)`],
+    ['Typical belt / level', form.beltLabel],
   ];
   const f = facts?.[form.id];
   if (f) rows.push(['Reference counts', String(f.referenceCounts)], ['Study poses', String(f.studyPoses)]);

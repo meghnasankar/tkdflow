@@ -7,16 +7,1196 @@
     "url": "https://research.kukkiwon.or.kr/homepage/boardMedia/11621",
     "pdfPages": 96
   },
+  "sources": {
+    "wt": {
+      "title": "Competition Rules & Interpretation",
+      "publisher": "World Taekwondo",
+      "edition": "in force from November 1, 2026",
+      "name": "World Taekwondo match rules",
+      "url": "https://www.taekwondobond.nl/wp-content/uploads/WT-Competition-Rules-and-Interpretation-November-1-2026.pdf"
+    },
+    "wt-poomsae": {
+      "title": "Poomsae Competition Rules & Interpretation",
+      "publisher": "World Taekwondo",
+      "edition": "in force from September 30, 2024",
+      "name": "World Taekwondo poomsae rules",
+      "url": "https://www.worldtaekwondo.org/att_file/documents/Poomsae%20Competition%20Rules%20and%20Interpretation%20(In%20force%20as%20of%20September%2030%202024).pdf"
+    },
+    "usatkd": {
+      "title": "Traditional Poomsae Competition Rules & Interpretation",
+      "publisher": "USA Taekwondo",
+      "edition": "in force from January 1, 2027",
+      "name": "USA Taekwondo rules",
+      "url": "https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltef58111bc05dfda6/6b229b5f81cc6bf75032c59a/USATKD_Traditional_Poomsae_Rules.pdf"
+    },
+    "krdict": {
+      "title": "Korean-English Learners’ Dictionary",
+      "publisher": "National Institute of Korean Language",
+      "edition": null,
+      "name": "dictionary",
+      "url": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo="
+    },
+    "stdict": {
+      "title": "Standard Korean Language Dictionary",
+      "publisher": "National Institute of Korean Language",
+      "edition": "in Korean",
+      "name": "Korean dictionary",
+      "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?searchKeyword="
+    },
+    "kukkiwon-tests": {
+      "title": "Taekwondo Promotion Test Regulations",
+      "publisher": "Kukkiwon",
+      "edition": "in Korean, article 3, revised May 8, 2026",
+      "name": "Kukkiwon test rules",
+      "url": "https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=27&boardNo=966"
+    },
+    "kta": {
+      "title": "Competition Rules, 2026",
+      "publisher": "Korea Taekwondo Association",
+      "edition": "in Korean",
+      "name": "Korea Taekwondo Association rules",
+      "url": "https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf"
+    }
+  },
+  "groups": [
+    {
+      "id": "counting",
+      "short": "Counting",
+      "title": "Counting to ten",
+      "note": "Korean has two sets of numbers. You count with this one.",
+      "words": [
+        "hana",
+        "dul",
+        "set",
+        "net",
+        "daseot",
+        "yeoseot",
+        "ilgop",
+        "yeodeol",
+        "ahop",
+        "yeol"
+      ]
+    },
+    {
+      "id": "form-numbers",
+      "short": "Form numbers",
+      "title": "Numbers in form names",
+      "note": "This is the other set. The Taegeuk forms are numbered with it: Taegeuk Il Jang is number one.",
+      "words": [
+        "il",
+        "i",
+        "sam",
+        "sa",
+        "o",
+        "yuk",
+        "chil",
+        "pal",
+        "gu",
+        "sip"
+      ]
+    },
+    {
+      "id": "commands",
+      "short": "Commands",
+      "title": "Commands in class and in a match",
+      "note": "What an instructor or a referee calls out.",
+      "words": [
+        "charyeot",
+        "kyeong-rye",
+        "joon-bi",
+        "shi-jak",
+        "ba-ro",
+        "she-uh",
+        "kal-yeo",
+        "kye-sok",
+        "keu-man",
+        "chung",
+        "hong",
+        "gam-jeom"
+      ]
+    },
+    {
+      "id": "dojang-words",
+      "short": "People and things",
+      "title": "People and things in the dojang",
+      "note": null,
+      "words": [
+        "dojang",
+        "dobok",
+        "tti",
+        "sabeom",
+        "kihap",
+        "geup",
+        "dan",
+        "poom"
+      ]
+    },
+    {
+      "id": "training",
+      "short": "What you train",
+      "title": "What you train",
+      "note": "The big words. Many other names end with one of them: Ap-chagi is a kick.",
+      "words": [
+        "poomsae",
+        "gyeorugi",
+        "gyeokpa",
+        "seogi",
+        "makgi",
+        "jireugi",
+        "chigi",
+        "jjireugi",
+        "chagi"
+      ]
+    },
+    {
+      "id": "stances",
+      "short": "Stances",
+      "title": "Stances",
+      "note": "Seogi means stance.",
+      "words": [
+        "junbi-jase",
+        "moa-seogi",
+        "narani-seogi",
+        "ap-seogi",
+        "apgubi",
+        "dwitgubi",
+        "juchum-seogi",
+        "beom-seogi"
+      ]
+    },
+    {
+      "id": "blocks",
+      "short": "Blocks",
+      "title": "Blocks",
+      "note": "Makgi means blocking.",
+      "words": [
+        "naeryeo-makgi",
+        "an-makgi",
+        "bakkat-makgi",
+        "ollyeo-makgi",
+        "sonnal-bakkat-makgi",
+        "hecheo-makgi"
+      ]
+    },
+    {
+      "id": "form-blocks",
+      "short": "More blocks",
+      "title": "More blocks in the forms",
+      "note": "They have names of their own. Most of them use both arms.",
+      "words": [
+        "geodeureo-makgi",
+        "eotgeoreo-makgi",
+        "gawi-makgi",
+        "santeul-makgi",
+        "hecheo-santeul-makgi",
+        "oesanteul-makgi",
+        "geumgang-makgi",
+        "geumgang-bakkat-makgi",
+        "hwangso-makgi",
+        "kkeureo-olligi"
+      ]
+    },
+    {
+      "id": "hands",
+      "short": "Punches and hands",
+      "title": "Punches, strikes and the hand",
+      "note": "Jireugi means punching, and chigi means striking.",
+      "words": [
+        "jumeok",
+        "deungjumeok",
+        "sonnal",
+        "sonnaldeung",
+        "batangson",
+        "pyeonsonkkeut",
+        "palgup",
+        "yeop-jireugi",
+        "sonnal-an-chigi"
+      ]
+    },
+    {
+      "id": "form-strikes",
+      "short": "More punches",
+      "title": "More punches and strikes in the forms",
+      "note": "Look at the end of the name: jireugi is a punch, chigi is a strike.",
+      "words": [
+        "pyojeok-jireugi",
+        "danggyeo-jireugi",
+        "jeocheo-jireugi",
+        "chetdari-jireugi",
+        "geumgang-ap-jireugi",
+        "jebipum-chigi",
+        "meonge-chigi",
+        "ageumson-ap-chigi"
+      ]
+    },
+    {
+      "id": "kicks",
+      "short": "Kicks",
+      "title": "Kicks",
+      "note": "Chagi means kicking.",
+      "words": [
+        "ap-chagi",
+        "dollyeo-chagi",
+        "yeop-chagi",
+        "dwi-chagi",
+        "naeryeo-chagi",
+        "an-chagi",
+        "bakkat-chagi"
+      ]
+    },
+    {
+      "id": "form-moves",
+      "short": "Other moves",
+      "title": "Other moves in the forms",
+      "note": "These are not blocks, punches, strikes or kicks.",
+      "words": [
+        "bojumeok-junbi",
+        "jageun-doljjeogwi",
+        "keun-doljjeogwi",
+        "bawi-milgi",
+        "tong-milgi",
+        "mureup-nulleo-kkeokgi",
+        "ppaegi"
+      ]
+    },
+    {
+      "id": "levels",
+      "short": "Levels and sides",
+      "title": "Levels and sides",
+      "note": "How high a technique goes, and on which side.",
+      "words": [
+        "eolgul",
+        "momtong",
+        "arae",
+        "oreun",
+        "wen"
+      ]
+    }
+  ],
   "terms": [
+    {
+      "id": "hana",
+      "term": "Hana",
+      "hangul": "하나",
+      "english": "One",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 20279
+        }
+      ],
+      "find": [
+        "hanna"
+      ],
+      "example": null
+    },
+    {
+      "id": "dul",
+      "term": "Dul",
+      "hangul": "둘",
+      "english": "Two",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 34869
+        }
+      ],
+      "find": [
+        "dool",
+        "tul"
+      ],
+      "example": null
+    },
+    {
+      "id": "set",
+      "term": "Set",
+      "hangul": "셋",
+      "english": "Three",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 29602
+        }
+      ],
+      "find": [
+        "seht",
+        "saet"
+      ],
+      "example": null
+    },
+    {
+      "id": "net",
+      "term": "Net",
+      "hangul": "넷",
+      "english": "Four",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 34873
+        }
+      ],
+      "find": [
+        "neht",
+        "naet"
+      ],
+      "example": null
+    },
+    {
+      "id": "daseot",
+      "term": "Daseot",
+      "hangul": "다섯",
+      "english": "Five",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 58111
+        }
+      ],
+      "find": [
+        "dasot",
+        "dasut",
+        "tasut"
+      ],
+      "example": null
+    },
+    {
+      "id": "yeoseot",
+      "term": "Yeoseot",
+      "hangul": "여섯",
+      "english": "Six",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 29614
+        }
+      ],
+      "find": [
+        "yosot",
+        "yosut",
+        "yasut"
+      ],
+      "example": null
+    },
+    {
+      "id": "ilgop",
+      "term": "Ilgop",
+      "hangul": "일곱",
+      "english": "Seven",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 70778
+        }
+      ],
+      "find": [
+        "ilgob",
+        "ilgup",
+        "ilkop"
+      ],
+      "example": null
+    },
+    {
+      "id": "yeodeol",
+      "term": "Yeodeol",
+      "hangul": "여덟",
+      "english": "Eight",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 17284
+        }
+      ],
+      "find": [
+        "yodol",
+        "yodul",
+        "yuhdul"
+      ],
+      "example": null
+    },
+    {
+      "id": "ahop",
+      "term": "Ahop",
+      "hangul": "아홉",
+      "english": "Nine",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 29609
+        }
+      ],
+      "find": [
+        "ahob",
+        "ahope"
+      ],
+      "example": null
+    },
+    {
+      "id": "yeol",
+      "term": "Yeol",
+      "hangul": "열",
+      "english": "Ten",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 67805
+        }
+      ],
+      "find": [
+        "yol",
+        "yuhl",
+        "yul"
+      ],
+      "example": null
+    },
+    {
+      "id": "il",
+      "term": "Il",
+      "hangul": "일",
+      "english": "One",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 31523
+        }
+      ],
+      "example": {
+        "href": "/taegeuk-1.html",
+        "label": "Taegeuk Il Jang"
+      }
+    },
+    {
+      "id": "i",
+      "term": "I",
+      "hangul": "이",
+      "english": "Two",
+      "plain": "Said like “ee”.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 71125
+        }
+      ],
+      "spellings": [
+        "Yi",
+        "Ee"
+      ],
+      "example": {
+        "href": "/taegeuk-2.html",
+        "label": "Taegeuk Yi Jang"
+      }
+    },
+    {
+      "id": "sam",
+      "term": "Sam",
+      "hangul": "삼",
+      "english": "Three",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 61854
+        }
+      ],
+      "example": {
+        "href": "/taegeuk-3.html",
+        "label": "Taegeuk Sam Jang"
+      }
+    },
+    {
+      "id": "sa",
+      "term": "Sa",
+      "hangul": "사",
+      "english": "Four",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 58114
+        }
+      ],
+      "example": {
+        "href": "/taegeuk-4.html",
+        "label": "Taegeuk Sa Jang"
+      }
+    },
+    {
+      "id": "o",
+      "term": "O",
+      "hangul": "오",
+      "english": "Five",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 31635
+        }
+      ],
+      "spellings": [
+        "Oh"
+      ],
+      "example": {
+        "href": "/taegeuk-5.html",
+        "label": "Taegeuk Oh Jang"
+      }
+    },
+    {
+      "id": "yuk",
+      "term": "Yuk",
+      "hangul": "육",
+      "english": "Six",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 70820
+        }
+      ],
+      "find": [
+        "yook"
+      ],
+      "example": {
+        "href": "/taegeuk-6.html",
+        "label": "Taegeuk Yuk Jang"
+      }
+    },
+    {
+      "id": "chil",
+      "term": "Chil",
+      "hangul": "칠",
+      "english": "Seven",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 71470
+        }
+      ],
+      "find": [
+        "chill"
+      ],
+      "example": {
+        "href": "/taegeuk-7.html",
+        "label": "Taegeuk Chil Jang"
+      }
+    },
+    {
+      "id": "pal",
+      "term": "Pal",
+      "hangul": "팔",
+      "english": "Eight",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 31598
+        }
+      ],
+      "find": [
+        "pahl"
+      ],
+      "example": {
+        "href": "/taegeuk-8.html",
+        "label": "Taegeuk Pal Jang"
+      }
+    },
+    {
+      "id": "gu",
+      "term": "Gu",
+      "hangul": "구",
+      "english": "Nine",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 34882
+        }
+      ],
+      "find": [
+        "ku",
+        "goo"
+      ],
+      "example": null
+    },
+    {
+      "id": "sip",
+      "term": "Sip",
+      "hangul": "십",
+      "english": "Ten",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 28847
+        }
+      ],
+      "find": [
+        "ship",
+        "shib"
+      ],
+      "example": null
+    },
+    {
+      "id": "charyeot",
+      "term": "Cha-ryeot",
+      "hangul": "차렷",
+      "english": "Attention",
+      "plain": "Stand straight and still.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        },
+        {
+          "source": "krdict",
+          "entry": 82460
+        }
+      ],
+      "find": [
+        "charyuht",
+        "charyot",
+        "charyut"
+      ],
+      "example": null
+    },
+    {
+      "id": "kyeong-rye",
+      "term": "Kyeong-rye",
+      "hangul": "경례",
+      "english": "Bow",
+      "plain": "Bend forward from the waist.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        },
+        {
+          "source": "krdict",
+          "entry": 32383
+        }
+      ],
+      "spellings": [
+        "Kyung-rye"
+      ],
+      "find": [
+        "gyeongnye",
+        "kyungnye",
+        "kyongye",
+        "kyungye",
+        "kyungnae",
+        "kyong rye"
+      ],
+      "example": null
+    },
+    {
+      "id": "joon-bi",
+      "term": "Joon-bi",
+      "hangul": "준비",
+      "english": "Ready",
+      "plain": "Get ready to start.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        }
+      ],
+      "spellings": [
+        "Junbi"
+      ],
+      "find": [
+        "choonbi",
+        "chunbi",
+        "joonbee"
+      ],
+      "example": null
+    },
+    {
+      "id": "shi-jak",
+      "term": "Shi-jak",
+      "hangul": "시작",
+      "english": "Start",
+      "plain": "The form or the round begins.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        },
+        {
+          "source": "wt-poomsae",
+          "page": 23
+        }
+      ],
+      "spellings": [
+        "Sijak"
+      ],
+      "find": [
+        "shijack",
+        "seejak"
+      ],
+      "example": null
+    },
+    {
+      "id": "ba-ro",
+      "term": "Ba-ro",
+      "hangul": "바로",
+      "english": "Return",
+      "plain": "Said after a form: go back to the ready position.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt-poomsae",
+          "page": 23
+        },
+        {
+          "source": "stdict",
+          "word": "바로"
+        }
+      ],
+      "spellings": [
+        "Bah-roh"
+      ],
+      "find": [
+        "paro"
+      ],
+      "example": null
+    },
+    {
+      "id": "she-uh",
+      "term": "She-uh",
+      "hangul": "쉬어",
+      "english": "At ease",
+      "plain": "Said after the bow: you can relax.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt-poomsae",
+          "page": 23
+        }
+      ],
+      "spellings": [
+        "Swieo"
+      ],
+      "find": [
+        "shiuh",
+        "shio",
+        "shuh"
+      ],
+      "near": [
+        "kal-yeo"
+      ],
+      "example": null
+    },
+    {
+      "id": "kal-yeo",
+      "term": "Kal-yeo",
+      "hangul": "갈려",
+      "english": "Break",
+      "plain": "The referee stops the match and the clock for a moment.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        }
+      ],
+      "find": [
+        "galyeo",
+        "kallyeo",
+        "kalyo"
+      ],
+      "near": [
+        "keu-man"
+      ],
+      "example": null
+    },
+    {
+      "id": "kye-sok",
+      "term": "Kye-sok",
+      "hangul": "계속",
+      "english": "Continue",
+      "plain": "The match goes on after a break.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        }
+      ],
+      "find": [
+        "gyesok",
+        "kaesok",
+        "kyesuk"
+      ],
+      "near": [
+        "shi-jak"
+      ],
+      "example": null
+    },
+    {
+      "id": "keu-man",
+      "term": "Keu-man",
+      "hangul": "그만",
+      "english": "Stop",
+      "plain": "The round is over.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        }
+      ],
+      "find": [
+        "geuman",
+        "guman",
+        "kuman"
+      ],
+      "example": null
+    },
+    {
+      "id": "chung",
+      "term": "Chung",
+      "hangul": "청",
+      "english": "Blue",
+      "plain": "The competitor in blue.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        }
+      ],
+      "find": [
+        "cheong",
+        "chong"
+      ],
+      "example": null
+    },
+    {
+      "id": "hong",
+      "term": "Hong",
+      "hangul": "홍",
+      "english": "Red",
+      "plain": "The competitor in red.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        }
+      ],
+      "example": null
+    },
+    {
+      "id": "gam-jeom",
+      "term": "Gam-jeom",
+      "hangul": "감점",
+      "english": "Penalty",
+      "plain": "It gives points to the other competitor.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 36
+        },
+        {
+          "source": "wt",
+          "page": 37
+        },
+        {
+          "source": "wt",
+          "page": 40
+        }
+      ],
+      "find": [
+        "kamjeom",
+        "kamjum",
+        "gamjum"
+      ],
+      "example": null
+    },
+    {
+      "id": "dojang",
+      "term": "Dojang",
+      "hangul": "도장",
+      "english": "Training hall",
+      "plain": "The place where you learn and practice taekwondo.",
+      "pages": [
+        2
+      ],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 48132
+        }
+      ],
+      "find": [
+        "dochang",
+        "dojahng"
+      ],
+      "example": null
+    },
+    {
+      "id": "dobok",
+      "term": "Dobok",
+      "hangul": "도복",
+      "english": "Uniform",
+      "plain": "The clothes you wear for taekwondo.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 47549
+        },
+        {
+          "source": "wt",
+          "page": 14
+        }
+      ],
+      "find": [
+        "tobok",
+        "dobuk"
+      ],
+      "example": null
+    },
+    {
+      "id": "tti",
+      "term": "Tti",
+      "hangul": "띠",
+      "english": "Belt",
+      "plain": "You tie it around your waist, over the dobok.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 52757
+        }
+      ],
+      "find": [
+        "ddi",
+        "dhee",
+        "tee",
+        "dee"
+      ],
+      "example": null
+    },
+    {
+      "id": "sabeom",
+      "term": "Sabeom",
+      "hangul": "사범",
+      "english": "Instructor",
+      "plain": "A person who teaches taekwondo.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 61335
+        }
+      ],
+      "spellings": [
+        "Sabum"
+      ],
+      "find": [
+        "sahbum",
+        "sabom"
+      ],
+      "example": null
+    },
+    {
+      "id": "kihap",
+      "term": "Kihap",
+      "hangul": "기합",
+      "english": "Yell",
+      "plain": "A loud yell to focus your strength and your mind.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 26198
+        },
+        {
+          "source": "wt-poomsae",
+          "page": 28
+        }
+      ],
+      "find": [
+        "gihap",
+        "kiap",
+        "kiyap"
+      ],
+      "example": null
+    },
+    {
+      "id": "geup",
+      "term": "Geup",
+      "hangul": "급",
+      "english": "Color belt grade",
+      "plain": "A grade before black belt. The numbers go down: 1st geup comes right before black belt.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "usatkd",
+          "page": 8
+        },
+        {
+          "source": "krdict",
+          "entry": 62836
+        }
+      ],
+      "spellings": [
+        "Gup"
+      ],
+      "find": [
+        "kup",
+        "keup"
+      ],
+      "example": null
+    },
+    {
+      "id": "dan",
+      "term": "Dan",
+      "hangul": "단",
+      "english": "Black belt grade",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "usatkd",
+          "page": 8
+        },
+        {
+          "source": "wt",
+          "page": 14
+        },
+        {
+          "source": "wt",
+          "page": 15
+        }
+      ],
+      "near": [
+        "poom"
+      ],
+      "example": null
+    },
+    {
+      "id": "poom",
+      "term": "Poom",
+      "hangul": "품",
+      "english": "Junior black belt grade",
+      "plain": "The Kukkiwon gives it instead of a dan to students under 15, or under 18 for 4th poom.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "kukkiwon-tests"
+        },
+        {
+          "source": "usatkd",
+          "page": 8
+        },
+        {
+          "source": "wt",
+          "page": 14
+        },
+        {
+          "source": "wt",
+          "page": 15
+        }
+      ],
+      "find": [
+        "pum",
+        "pumjang"
+      ],
+      "example": null
+    },
     {
       "id": "poomsae",
       "term": "Poomsae",
-      "hangul": null,
+      "hangul": "품새",
       "english": "Forms",
       "plain": "Set sequences of techniques.",
       "pages": [
         4,
         5
+      ],
+      "refs": [
+        {
+          "source": "wt-poomsae",
+          "page": 1
+        }
+      ],
+      "find": [
+        "pumsae",
+        "poomse",
+        "pumse"
       ],
       "example": {
         "href": "/forms.html",
@@ -26,12 +1206,20 @@
     {
       "id": "gyeorugi",
       "term": "Gyeorugi",
-      "hangul": null,
+      "hangul": "겨루기",
       "english": "Sparring",
       "plain": null,
       "pages": [
         4,
-        5
+        5,
+        41
+      ],
+      "spellings": [
+        "Kyorugi"
+      ],
+      "find": [
+        "kyeorugi",
+        "gyorugi"
       ],
       "example": null
     },
@@ -44,22 +1232,16 @@
       "pages": [
         76
       ],
-      "example": null
-    },
-    {
-      "id": "junbi-jase",
-      "term": "Junbi-jase",
-      "hangul": "준비자세",
-      "english": "Ready posture",
-      "plain": "How you stand and focus before a technique.",
-      "pages": [
-        11,
-        40
+      "find": [
+        "kyukpa",
+        "kyokpa",
+        "gyukpa",
+        "board breaking",
+        "breaking boards",
+        "break boards",
+        "break a board"
       ],
-      "example": {
-        "href": "/taegeuk-1.html?pose=1",
-        "label": "Taegeuk Il Jang, pose 1: Junbi — Ready stance"
-      }
+      "example": null
     },
     {
       "id": "seogi",
@@ -70,6 +1252,10 @@
       "pages": [
         11,
         61
+      ],
+      "find": [
+        "sogi",
+        "suhgi"
       ],
       "example": null
     },
@@ -82,6 +1268,10 @@
       "pages": [
         11,
         44
+      ],
+      "find": [
+        "makki",
+        "maki"
       ],
       "example": {
         "href": "/techniques.html?q=block",
@@ -98,6 +1288,11 @@
         11,
         33
       ],
+      "find": [
+        "jirugi",
+        "chirugi",
+        "jireuki"
+      ],
       "example": {
         "href": "/techniques.html?q=punch",
         "label": "Punches in the lessons"
@@ -113,9 +1308,42 @@
         11,
         23
       ],
+      "find": [
+        "chiki",
+        "strike"
+      ],
+      "near": [
+        "jireugi",
+        "jjireugi"
+      ],
       "example": {
         "href": "/taegeuk-3.html?pose=10",
         "label": "Taegeuk Sam Jang, pose 10: Right knifehand strike"
+      }
+    },
+    {
+      "id": "jjireugi",
+      "term": "Jjireugi",
+      "hangul": "찌르기",
+      "english": "Thrusting",
+      "lesson": "Spearhand",
+      "plain": "Like a punch, but with the fingertips.",
+      "pages": [
+        11,
+        37
+      ],
+      "find": [
+        "chireugi",
+        "chirugi",
+        "jirugi",
+        "spearhand thrust"
+      ],
+      "near": [
+        "jireugi"
+      ],
+      "example": {
+        "href": "/techniques.html?q=spearhand",
+        "label": "Spearhand thrusts in the lessons"
       }
     },
     {
@@ -128,68 +1356,176 @@
         11,
         12
       ],
+      "find": [
+        "chaki"
+      ],
       "example": {
         "href": "/techniques.html?q=kick",
         "label": "Kicks in the lessons"
       }
     },
     {
-      "id": "ap-chagi",
-      "term": "Ap-chagi",
-      "hangul": "앞차기",
-      "english": "Front kick",
-      "plain": null,
+      "id": "junbi-jase",
+      "term": "Junbi-jase",
+      "hangul": "준비자세",
+      "english": "Ready posture",
+      "lesson": "Ready stance",
+      "plain": "How you stand and focus before a technique.",
       "pages": [
-        12
+        11,
+        40
+      ],
+      "find": [
+        "joonbi",
+        "choonbi",
+        "chunbi"
       ],
       "example": {
-        "href": "/techniques.html?q=front%20kick",
-        "label": "Front kicks in the lessons"
+        "href": "/taegeuk-1.html?pose=1",
+        "label": "Taegeuk Il Jang, pose 1: Junbi — Ready stance"
       }
     },
     {
-      "id": "dollyeo-chagi",
-      "term": "Dollyeo-chagi",
-      "hangul": "돌려차기",
-      "english": "Roundhouse kick",
-      "plain": null,
+      "id": "moa-seogi",
+      "term": "Moa-seogi",
+      "hangul": "모아서기",
+      "english": "Closed stance",
+      "plain": "Feet together, knees straight.",
       "pages": [
-        15
+        64
       ],
-      "example": {
-        "href": "/techniques.html?q=roundhouse%20kick",
-        "label": "Roundhouse kicks in the lessons"
-      }
+      "find": [
+        "moa sogi",
+        "moah"
+      ],
+      "example": null
     },
     {
-      "id": "yeop-chagi",
-      "term": "Yeop-chagi",
-      "hangul": "옆차기",
-      "english": "Side kick",
-      "plain": null,
+      "id": "narani-seogi",
+      "term": "Narani-seogi",
+      "hangul": "나란히서기",
+      "english": "Parallel stance",
+      "plain": "Feet apart and side by side, knees straight.",
       "pages": [
-        22
+        64,
+        65
       ],
-      "example": {
-        "href": "/taegeuk-4.html?pose=9",
-        "label": "Taegeuk Sa Jang, pose 9: Left side kick"
-      }
+      "find": [
+        "naranhi seogi",
+        "narani sogi",
+        "naranhi sogi"
+      ],
+      "example": null
+    },
+    {
+      "id": "ap-seogi",
+      "term": "Ap-seogi",
+      "hangul": "앞서기",
+      "english": "Walking stance",
+      "plain": "One normal step forward, with your weight in the middle.",
+      "pages": [
+        61
+      ],
+      "find": [
+        "ap sogi",
+        "ahp"
+      ],
+      "near": [
+        "apgubi"
+      ],
+      "example": null
+    },
+    {
+      "id": "apgubi",
+      "term": "Apgubi",
+      "hangul": "앞굽이",
+      "english": "Forward stance",
+      "lesson": "Front stance",
+      "plain": "Most of your weight is on the front leg.",
+      "pages": [
+        61
+      ],
+      "find": [
+        "ap kubi",
+        "ap koobi",
+        "ahp"
+      ],
+      "example": null
+    },
+    {
+      "id": "dwitgubi",
+      "term": "Dwitgubi",
+      "hangul": "뒷굽이",
+      "english": "Back stance",
+      "plain": "Most of your weight is on the back leg.",
+      "pages": [
+        62
+      ],
+      "find": [
+        "dwi kubi",
+        "dwit kubi",
+        "dwi gubi",
+        "dwikoobi"
+      ],
+      "example": null
+    },
+    {
+      "id": "juchum-seogi",
+      "term": "Juchum-seogi",
+      "hangul": "주춤서기",
+      "english": "Horseback riding stance",
+      "lesson": "Horse stance",
+      "plain": "Feet parallel and wide, knees bent, back straight.",
+      "pages": [
+        63
+      ],
+      "find": [
+        "juchum sogi",
+        "joochum",
+        "choochoom"
+      ],
+      "example": null
+    },
+    {
+      "id": "beom-seogi",
+      "term": "Beom-seogi",
+      "hangul": "범서기",
+      "english": "Tiger stance",
+      "lesson": "Cat stance",
+      "plain": "Knees close together, almost all of your weight on the back foot.",
+      "pages": [
+        61,
+        62
+      ],
+      "find": [
+        "bum seogi",
+        "bom sogi",
+        "beom sogi"
+      ],
+      "example": null
     },
     {
       "id": "naeryeo-makgi",
       "term": "Naeryeo-makgi",
       "hangul": "내려막기",
       "english": "Downward block",
+      "lesson": "Low block",
       "plain": "One arm blocks downward, to protect the belly and below.",
       "pages": [
         50
       ],
-      "also": "Low block",
       "alias": {
         "term": "Arae-makgi",
-        "hangul": "아래막기"
+        "hangul": "아래막기",
+        "english": "low block"
       },
-      "groups": [
+      "find": [
+        "naeryo",
+        "neryo",
+        "arae makki",
+        "are makki"
+      ],
+      "techniques": [
         "low block"
       ],
       "example": {
@@ -198,43 +1534,26 @@
       }
     },
     {
-      "id": "ollyeo-makgi",
-      "term": "Ollyeo-makgi",
-      "hangul": "올려막기",
-      "english": "Upward block",
-      "plain": "One arm blocks upward, to protect the face.",
-      "pages": [
-        51,
-        52
-      ],
-      "also": "High block",
-      "alias": {
-        "term": "Eolgul-makgi",
-        "hangul": "얼굴막기"
-      },
-      "groups": [
-        "high block"
-      ],
-      "example": {
-        "href": "/taegeuk-1.html?pose=12",
-        "label": "Taegeuk Il Jang, pose 12: Left high block"
-      }
-    },
-    {
       "id": "an-makgi",
       "term": "An-makgi",
       "hangul": "안막기",
       "english": "Inward block",
+      "lesson": "Inside block",
       "plain": "The arm blocks from the outside of the body to the inside.",
       "pages": [
         44
       ],
-      "also": "Inside block",
       "alias": {
         "term": "Momtong-makgi",
-        "hangul": "몸통막기"
+        "hangul": "몸통막기",
+        "english": "trunk block"
       },
-      "groups": [
+      "find": [
+        "an makki",
+        "momtong makki",
+        "middle block"
+      ],
+      "techniques": [
         "inside block"
       ],
       "example": {
@@ -247,13 +1566,17 @@
       "term": "Bakkat-makgi",
       "hangul": "바깥막기",
       "english": "Outward block",
+      "lesson": "Outside block",
       "plain": "The arm blocks from the inside of the body to the outside.",
       "pages": [
         45,
         46
       ],
-      "also": "Outside block",
-      "groups": [
+      "find": [
+        "bakat",
+        "bakkat makki"
+      ],
+      "techniques": [
         "outside block"
       ],
       "example": {
@@ -262,21 +1585,47 @@
       }
     },
     {
-      "id": "sonnal",
-      "term": "Sonnal",
-      "hangul": "손날",
-      "english": "Knife hand",
-      "plain": "The outer edge of the open hand, from the little finger to the wrist.",
+      "id": "ollyeo-makgi",
+      "term": "Ollyeo-makgi",
+      "hangul": "올려막기",
+      "english": "Upward block",
+      "lesson": "High block",
+      "plain": "One arm blocks upward, to protect the face.",
       "pages": [
-        74,
-        75
+        51,
+        52
       ],
-      "hand": true,
-      "groups": [
-        "knifehand block",
-        "double knifehand block",
-        "knifehand cross low block",
-        "knifehand low opening block"
+      "alias": {
+        "term": "Eolgul-makgi",
+        "hangul": "얼굴막기",
+        "english": "face block"
+      },
+      "find": [
+        "olyo",
+        "ollyo",
+        "olgul makki",
+        "rising block"
+      ],
+      "techniques": [
+        "high block"
+      ],
+      "example": {
+        "href": "/taegeuk-1.html?pose=12",
+        "label": "Taegeuk Il Jang, pose 12: Left high block"
+      }
+    },
+    {
+      "id": "sonnal-bakkat-makgi",
+      "term": "Sonnal-bakkat-makgi",
+      "hangul": "손날 바깥막기",
+      "english": "Knife hand outward block",
+      "lesson": "Knifehand block",
+      "plain": "An outward block with the edge of the open hand.",
+      "pages": [
+        46
+      ],
+      "find": [
+        "sonnal makki"
       ],
       "example": {
         "href": "/taegeuk-3.html?pose=12",
@@ -284,115 +1633,88 @@
       }
     },
     {
-      "id": "jageun-doljjeogwi",
-      "term": "Jageun-doljjeogwi",
-      "hangul": "작은 돌쩌귀",
-      "english": "Small hinge",
-      "plain": "Both fists are drawn to one hip, ready for the next move. The back of the upper fist faces forward.",
+      "id": "hecheo-makgi",
+      "term": "Hecheo-makgi",
+      "hangul": "헤쳐막기",
+      "english": "Scattered block",
+      "lesson": "Opening block",
+      "plain": "The wrists cross and then pull apart, one to each side.",
       "pages": [
-        66
-      ],
-      "groups": [
-        "small hinge",
-        "grasp chamber"
-      ],
-      "note": {
-        "text": "Before Koryo’s side kicks, the pulling hands take this shape. The lesson calls that pose “Grasp chamber.”",
-        "label": "Korea Taekwondo Association, 2026 competition rules, p. 55 (in Korean)",
-        "href": "https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf#page=55"
-      },
-      "example": {
-        "href": "/taebaek.html?pose=20",
-        "label": "Taebaek, pose 20: Small hinge"
-      }
-    },
-    {
-      "id": "keun-doljjeogwi",
-      "term": "Keun-doljjeogwi",
-      "hangul": "큰 돌쩌귀",
-      "english": "Big hinge",
-      "plain": "One fist is at the hip and the other forearm lies across the body, ready for the next move. The back of the upper fist faces up.",
-      "pages": [
-        66
-      ],
-      "also": "Large hinge",
-      "groups": [
-        "large hinge"
-      ],
-      "example": {
-        "href": "/keumgang.html?pose=10",
-        "label": "Keumgang, pose 10: Large hinge"
-      }
-    },
-    {
-      "id": "bojumeok-junbi",
-      "term": "Bojumeok-junbi",
-      "hangul": "보주먹준비",
-      "english": "Covered fist posture",
-      "plain": "The left hand wraps around the right fist, and both rise in front of the body. The feet are together.",
-      "pages": [
-        40
-      ],
-      "also": "Covered ready",
-      "groups": [
-        "covered ready"
-      ],
-      "example": {
-        "href": "/taegeuk-7.html?pose=14",
-        "label": "Taegeuk Chil Jang, pose 14: Covered ready"
-      }
-    },
-    {
-      "id": "bawi-milgi",
-      "term": "Bawi-milgi",
-      "hangul": "바위밀기",
-      "english": "Rock pushing",
-      "plain": "You push an imaginary rock, from the waist up to the height of the face. It trains focus and breathing.",
-      "pages": [
-        53,
-        54
-      ],
-      "groups": [
-        "rock pushing"
-      ],
-      "example": {
-        "href": "/sipjin.html?pose=27",
-        "label": "Sipjin, pose 27: Rock pushing"
-      }
-    },
-    {
-      "id": "tong-milgi",
-      "term": "Tong-milgi",
-      "hangul": "통밀기",
-      "english": "Log pushing",
-      "plain": "Both palms rise from the lower belly, then push slowly forward as if against a log.",
-      "pages": [
-        55
-      ],
-      "also": "Tongmilgi",
-      "groups": [
-        "tongmilgi"
-      ],
-      "example": {
-        "href": "/pyongwon.html?pose=3",
-        "label": "Pyongwon, pose 3: Tongmilgi"
-      }
-    },
-    {
-      "id": "hwangso-makgi",
-      "term": "Hwangso-makgi",
-      "hangul": "황소막기",
-      "english": "Bull block",
-      "plain": "Both forearms rise above the head. They slope like the horns of a bull.",
-      "pages": [
+        49,
         50
       ],
-      "groups": [
-        "bull block"
+      "find": [
+        "hecho",
+        "haecho",
+        "wedge block"
+      ],
+      "techniques": [
+        "opening block",
+        "low opening block",
+        "knifehand low opening block",
+        "ridgehand opening block"
       ],
       "example": {
-        "href": "/sipjin.html?pose=2",
-        "label": "Sipjin, pose 2: Bull block"
+        "href": "/taegeuk-7.html?pose=19",
+        "label": "Taegeuk Chil Jang, pose 19: Opening block"
+      }
+    },
+    {
+      "id": "geodeureo-makgi",
+      "term": "Geodeureo-makgi",
+      "hangul": "거들어막기",
+      "english": "Supporting block",
+      "lesson": "Assisted block",
+      "plain": "One arm blocks while the other supports it, so that the block is stronger.",
+      "pages": [
+        48
+      ],
+      "techniques": [
+        "assisted block",
+        "assisted high side block",
+        "assisted inside block"
+      ],
+      "example": {
+        "href": "/taegeuk-8.html?pose=2",
+        "label": "Taegeuk Pal Jang, pose 2: Left assisted block"
+      }
+    },
+    {
+      "id": "eotgeoreo-makgi",
+      "term": "Eotgeoreo-makgi",
+      "hangul": "엇걸어막기",
+      "english": "Cross block",
+      "lesson": "Cross low block",
+      "plain": "The two arms cross in front of the body to block.",
+      "pages": [
+        49
+      ],
+      "techniques": [
+        "cross low block",
+        "knifehand cross low block"
+      ],
+      "example": {
+        "href": "/taegeuk-7.html?pose=22",
+        "label": "Taegeuk Chil Jang, pose 22: Cross low block"
+      }
+    },
+    {
+      "id": "gawi-makgi",
+      "term": "Gawi-makgi",
+      "hangul": "가위막기",
+      "english": "Scissors block",
+      "lesson": "Scissor block",
+      "plain": "The arms cross in front of the chest like scissors. One blocks outward and the other blocks low.",
+      "pages": [
+        47,
+        48
+      ],
+      "techniques": [
+        "scissor block"
+      ],
+      "example": {
+        "href": "/taegeuk-7.html?pose=15",
+        "label": "Taegeuk Chil Jang, pose 15: Left scissor block"
       }
     },
     {
@@ -400,11 +1722,11 @@
       "term": "Santeul-makgi",
       "hangul": "산틀막기",
       "english": "Mountain block",
-      "plain": "Both arms block at the height of the face at the same time. Together they look like a mountain.",
+      "plain": "Both arms block at the height of the face at once. Together they look like a mountain.",
       "pages": [
         52
       ],
-      "groups": [
+      "techniques": [
         "mountain block"
       ],
       "example": {
@@ -417,13 +1739,14 @@
       "term": "Hecheo-santeul-makgi",
       "hangul": "헤쳐 산틀막기",
       "english": "Scattered mountain block",
+      "lesson": "Opening mountain block",
       "plain": "Both arms open outward, one to each side, into a mountain block.",
       "pages": [
         52
       ],
-      "also": "Opening mountain block",
-      "groups": [
-        "opening mountain block"
+      "techniques": [
+        "opening mountain block",
+        "mountain block"
       ],
       "example": {
         "href": "/sipjin.html?pose=8",
@@ -435,12 +1758,12 @@
       "term": "Oesanteul-makgi",
       "hangul": "외산틀막기",
       "english": "Single mountain block",
+      "lesson": "Mountain block",
       "plain": "One arm blocks at the height of the face while the other blocks low to the side.",
       "pages": [
         51
       ],
-      "also": "Mountain block",
-      "groups": [
+      "techniques": [
         "mountain block"
       ],
       "example": {
@@ -453,12 +1776,12 @@
       "term": "Geumgang-makgi",
       "hangul": "금강막기",
       "english": "Geumgang block",
-      "plain": "One arm blocks upward while the other blocks low to the side. It is named after the Diamond Warrior, a statue that guards temples.",
+      "lesson": "Diamond block",
+      "plain": "One arm blocks up, the other low to the side. Named after the Diamond Warrior, who guards temples.",
       "pages": [
         49
       ],
-      "also": "Diamond block",
-      "groups": [
+      "techniques": [
         "diamond block"
       ],
       "example": {
@@ -471,12 +1794,12 @@
       "term": "Geumgang-bakkat-makgi",
       "hangul": "금강 바깥막기",
       "english": "Geumgang outward block",
+      "lesson": "Diamond middle block",
       "plain": "One arm blocks upward while the other blocks outward at the middle of the body.",
       "pages": [
         49
       ],
-      "also": "Diamond middle block",
-      "groups": [
+      "techniques": [
         "diamond middle block"
       ],
       "example": {
@@ -485,101 +1808,20 @@
       }
     },
     {
-      "id": "geumgang-ap-jireugi",
-      "term": "Geumgang-ap-jireugi",
-      "hangul": "금강 앞지르기",
-      "english": "Geumgang forward punch",
-      "plain": "One arm blocks upward while the other fist punches to the front.",
+      "id": "hwangso-makgi",
+      "term": "Hwangso-makgi",
+      "hangul": "황소막기",
+      "english": "Bull block",
+      "plain": "Both forearms rise above the head. They slope like the horns of a bull.",
       "pages": [
-        35
-      ],
-      "also": "Diamond front punch",
-      "groups": [
-        "diamond front punch"
-      ],
-      "example": {
-        "href": "/jitae.html?pose=17",
-        "label": "Jitae, pose 17: Diamond front punch"
-      }
-    },
-    {
-      "id": "gawi-makgi",
-      "term": "Gawi-makgi",
-      "hangul": "가위막기",
-      "english": "Scissors block",
-      "plain": "The arms cross in front of the chest like scissors. One blocks outward and the other blocks low.",
-      "pages": [
-        47,
-        48
-      ],
-      "also": "Scissor block",
-      "groups": [
-        "scissor block"
-      ],
-      "example": {
-        "href": "/taegeuk-7.html?pose=15",
-        "label": "Taegeuk Chil Jang, pose 15: Left scissor block"
-      }
-    },
-    {
-      "id": "hecheo-makgi",
-      "term": "Hecheo-makgi",
-      "hangul": "헤쳐막기",
-      "english": "Scattered block",
-      "plain": "The wrists cross and then pull apart, one to each side.",
-      "pages": [
-        49,
         50
       ],
-      "also": "Opening block",
-      "groups": [
-        "opening block",
-        "low opening block",
-        "knifehand low opening block",
-        "ridgehand opening block"
+      "techniques": [
+        "bull block"
       ],
       "example": {
-        "href": "/taegeuk-7.html?pose=19",
-        "label": "Taegeuk Chil Jang, pose 19: Opening block"
-      }
-    },
-    {
-      "id": "eotgeoreo-makgi",
-      "term": "Eotgeoreo-makgi",
-      "hangul": "엇걸어막기",
-      "english": "Cross block",
-      "plain": "The two arms cross in front of the body to block.",
-      "pages": [
-        49
-      ],
-      "also": "Cross low block",
-      "groups": [
-        "cross low block",
-        "knifehand cross low block"
-      ],
-      "example": {
-        "href": "/taegeuk-7.html?pose=22",
-        "label": "Taegeuk Chil Jang, pose 22: Cross low block"
-      }
-    },
-    {
-      "id": "geodeureo-makgi",
-      "term": "Geodeureo-makgi",
-      "hangul": "거들어막기",
-      "english": "Supporting block",
-      "plain": "One arm blocks while the other supports it, so that the block is stronger.",
-      "pages": [
-        48
-      ],
-      "also": "Assisted block",
-      "groups": [
-        "assisted block",
-        "assisted high side block",
-        "assisted inside block"
-      ],
-      "example": {
-        "href": "/taegeuk-8.html?pose=2",
-        "label": "Taegeuk Pal Jang, pose 2: Left assisted block"
+        "href": "/sipjin.html?pose=2",
+        "label": "Sipjin, pose 2: Bull block"
       }
     },
     {
@@ -587,17 +1829,198 @@
       "term": "Kkeureo-olligi",
       "hangul": "끌어올리기",
       "english": "Inside wrist upward block",
+      "lesson": "Lifting block",
       "plain": "One forearm lifts upward and blocks with the inside of the wrist.",
       "pages": [
         52
       ],
-      "also": "Lifting block",
-      "groups": [
+      "techniques": [
         "lifting block"
       ],
       "example": {
         "href": "/sipjin.html?pose=31",
         "label": "Sipjin, pose 31: Left lifting block"
+      }
+    },
+    {
+      "id": "jumeok",
+      "term": "Jumeok",
+      "hangul": "주먹",
+      "english": "Fist",
+      "plain": null,
+      "pages": [
+        72
+      ],
+      "find": [
+        "jumuk",
+        "joomuk",
+        "chumok"
+      ],
+      "example": null
+    },
+    {
+      "id": "deungjumeok",
+      "term": "Deungjumeok",
+      "hangul": "등주먹",
+      "english": "Back fist",
+      "plain": "The back of the first two knuckles.",
+      "pages": [
+        70,
+        71
+      ],
+      "find": [
+        "deung joomuk",
+        "dung joomuk",
+        "backfist"
+      ],
+      "example": {
+        "href": "/techniques.html?q=backfist",
+        "label": "Backfists in the lessons"
+      }
+    },
+    {
+      "id": "sonnal",
+      "term": "Sonnal",
+      "hangul": "손날",
+      "english": "Knife hand",
+      "plain": "The outer edge of the open hand, from the little finger to the wrist.",
+      "pages": [
+        74,
+        75
+      ],
+      "find": [
+        "sohnal",
+        "sonal"
+      ],
+      "hand": true,
+      "techniques": [
+        "knifehand block",
+        "double knifehand block",
+        "knifehand cross low block",
+        "knifehand low opening block"
+      ],
+      "example": {
+        "href": "/taegeuk-3.html?pose=12",
+        "label": "Taegeuk Sam Jang, pose 12: Left knifehand block"
+      }
+    },
+    {
+      "id": "sonnaldeung",
+      "term": "Sonnaldeung",
+      "hangul": "손날등",
+      "english": "Reverse knife hand",
+      "lesson": "Ridgehand",
+      "plain": "The thumb side of the open hand, with the thumb tucked in.",
+      "pages": [
+        75
+      ],
+      "hand": true,
+      "techniques": [
+        "ridgehand guard",
+        "ridgehand opening block"
+      ],
+      "example": {
+        "href": "/sipjin.html?pose=28",
+        "label": "Sipjin, pose 28: Ridgehand opening block"
+      }
+    },
+    {
+      "id": "batangson",
+      "term": "Batangson",
+      "hangul": "바탕손",
+      "english": "Palm heel",
+      "plain": "The lower part of the palm.",
+      "pages": [
+        70
+      ],
+      "find": [
+        "batangsohn",
+        "palm strike",
+        "palm block"
+      ],
+      "example": {
+        "href": "/techniques.html?q=palm",
+        "label": "Palm techniques in the lessons"
+      }
+    },
+    {
+      "id": "pyeonsonkkeut",
+      "term": "Pyeonsonkkeut",
+      "hangul": "편손끝",
+      "english": "Spear hand",
+      "plain": "The tips of the straight, closed fingers. The middle finger bends a little, so three tips line up.",
+      "pages": [
+        74
+      ],
+      "near": [
+        "jjireugi"
+      ],
+      "hand": true,
+      "techniques": [
+        "spearhand",
+        "low upturned spearhand"
+      ],
+      "example": {
+        "href": "/taegeuk-4.html?pose=3",
+        "label": "Taegeuk Sa Jang, pose 3: Right spearhand"
+      }
+    },
+    {
+      "id": "palgup",
+      "term": "Palgup",
+      "hangul": "팔굽",
+      "english": "Elbow",
+      "plain": null,
+      "pages": [
+        73
+      ],
+      "find": [
+        "palkup",
+        "palgoop",
+        "elbow strike"
+      ],
+      "example": {
+        "href": "/techniques.html?q=elbow",
+        "label": "Elbow strikes in the lessons"
+      }
+    },
+    {
+      "id": "yeop-jireugi",
+      "term": "Yeop-jireugi",
+      "hangul": "옆지르기",
+      "english": "Side punch",
+      "plain": "You turn your body to the side and punch.",
+      "pages": [
+        36
+      ],
+      "find": [
+        "yop jirugi",
+        "yup jireugi"
+      ],
+      "techniques": [
+        "side punch"
+      ],
+      "example": {
+        "href": "/techniques.html?q=side%20punch",
+        "label": "Side punches in the lessons"
+      }
+    },
+    {
+      "id": "sonnal-an-chigi",
+      "term": "Sonnal-an-chigi",
+      "hangul": "손날 안치기",
+      "english": "Knife hand inward strike",
+      "lesson": "Knifehand strike",
+      "plain": "The edge of the open hand strikes from the outside to the inside.",
+      "pages": [
+        23
+      ],
+      "find": [
+        "sonnal chigi"
+      ],
+      "example": {
+        "href": "/taegeuk-3.html?pose=10",
+        "label": "Taegeuk Sam Jang, pose 10: Right knifehand strike"
       }
     },
     {
@@ -610,7 +2033,7 @@
         35,
         36
       ],
-      "groups": [
+      "techniques": [
         "target punch"
       ],
       "example": {
@@ -623,13 +2046,16 @@
       "term": "Danggyeo-jireugi",
       "hangul": "당겨지르기",
       "english": "Pulling and punching",
+      "lesson": "Pulling uppercut",
       "plain": "One hand pulls the opponent in while the other fist, turned over, strikes the chin or the body.",
       "pages": [
         33,
         34
       ],
-      "also": "Pulling uppercut",
-      "groups": [
+      "near": [
+        "jeocheo-jireugi"
+      ],
+      "techniques": [
         "pulling uppercut"
       ],
       "example": {
@@ -642,12 +2068,12 @@
       "term": "Jeocheo-jireugi",
       "hangul": "젖혀지르기",
       "english": "Turn-over punch",
+      "lesson": "Double uppercut",
       "plain": "A close punch that comes from below, with the fist turned over.",
       "pages": [
         35
       ],
-      "also": "Double uppercut",
-      "groups": [
+      "techniques": [
         "double uppercut"
       ],
       "example": {
@@ -664,12 +2090,30 @@
       "pages": [
         33
       ],
-      "groups": [
+      "techniques": [
         "fork punch"
       ],
       "example": {
         "href": "/sipjin.html?pose=35",
         "label": "Sipjin, pose 35: Fork punch"
+      }
+    },
+    {
+      "id": "geumgang-ap-jireugi",
+      "term": "Geumgang-ap-jireugi",
+      "hangul": "금강 앞지르기",
+      "english": "Geumgang forward punch",
+      "lesson": "Diamond front punch",
+      "plain": "One arm blocks upward while the other fist punches to the front.",
+      "pages": [
+        35
+      ],
+      "techniques": [
+        "diamond front punch"
+      ],
+      "example": {
+        "href": "/jitae.html?pose=17",
+        "label": "Jitae, pose 17: Diamond front punch"
       }
     },
     {
@@ -681,7 +2125,7 @@
       "pages": [
         26
       ],
-      "groups": [
+      "techniques": [
         "swallow strike"
       ],
       "example": {
@@ -694,12 +2138,12 @@
       "term": "Meonge-chigi",
       "hangul": "멍에치기",
       "english": "Yoke strike",
+      "lesson": "Double side elbow",
       "plain": "Both elbows strike at the same time, one to each side.",
       "pages": [
         28
       ],
-      "also": "Double side elbow",
-      "groups": [
+      "techniques": [
         "double side elbow"
       ],
       "example": {
@@ -712,13 +2156,13 @@
       "term": "Ageumson-ap-chigi",
       "hangul": "아금손 앞치기",
       "english": "Arc hand forward strike",
-      "plain": "A strike to the front with the curve between the thumb and the first finger, which are spread wide.",
+      "lesson": "Arc hand strike",
+      "plain": "A strike to the front with the curve between the spread thumb and first finger.",
       "pages": [
         24,
         69
       ],
-      "also": "Arc hand strike",
-      "groups": [
+      "techniques": [
         "arc hand strike"
       ],
       "example": {
@@ -727,16 +2171,244 @@
       }
     },
     {
+      "id": "ap-chagi",
+      "term": "Ap-chagi",
+      "hangul": "앞차기",
+      "english": "Front kick",
+      "plain": null,
+      "pages": [
+        12
+      ],
+      "find": [
+        "ahp"
+      ],
+      "techniques": [
+        "front kick"
+      ],
+      "example": {
+        "href": "/techniques.html?q=front%20kick",
+        "label": "Front kicks in the lessons"
+      }
+    },
+    {
+      "id": "dollyeo-chagi",
+      "term": "Dollyeo-chagi",
+      "hangul": "돌려차기",
+      "english": "Roundhouse kick",
+      "plain": null,
+      "pages": [
+        15
+      ],
+      "find": [
+        "dolyo",
+        "dollyo",
+        "dolryo"
+      ],
+      "techniques": [
+        "roundhouse kick"
+      ],
+      "example": {
+        "href": "/techniques.html?q=roundhouse%20kick",
+        "label": "Roundhouse kicks in the lessons"
+      }
+    },
+    {
+      "id": "yeop-chagi",
+      "term": "Yeop-chagi",
+      "hangul": "옆차기",
+      "english": "Side kick",
+      "plain": null,
+      "pages": [
+        22
+      ],
+      "find": [
+        "yop",
+        "yup"
+      ],
+      "techniques": [
+        "side kick"
+      ],
+      "example": {
+        "href": "/taegeuk-4.html?pose=9",
+        "label": "Taegeuk Sa Jang, pose 9: Left side kick"
+      }
+    },
+    {
+      "id": "dwi-chagi",
+      "term": "Dwi-chagi",
+      "hangul": "뒤차기",
+      "english": "Back kick",
+      "plain": "You kick backward with the heel.",
+      "pages": [
+        16
+      ],
+      "find": [
+        "dwit chagi",
+        "twi chagi",
+        "dui chagi"
+      ],
+      "example": null
+    },
+    {
+      "id": "naeryeo-chagi",
+      "term": "Naeryeo-chagi",
+      "hangul": "내려차기",
+      "english": "Axe kick",
+      "plain": "The leg goes up, then strikes downward.",
+      "pages": [
+        20
+      ],
+      "find": [
+        "naeryo",
+        "neryo",
+        "ax kick"
+      ],
+      "example": null
+    },
+    {
+      "id": "an-chagi",
+      "term": "An-chagi",
+      "hangul": "안차기",
+      "english": "Inward kick",
+      "lesson": "Crescent kick",
+      "plain": "The leg swings from the outside to the inside.",
+      "pages": [
+        12
+      ],
+      "find": [
+        "ahn chagi"
+      ],
+      "techniques": [
+        "crescent kick"
+      ],
+      "example": {
+        "href": "/techniques.html?q=crescent%20kick",
+        "label": "Crescent kicks in the lessons"
+      }
+    },
+    {
+      "id": "bakkat-chagi",
+      "term": "Bakkat-chagi",
+      "hangul": "바깥차기",
+      "english": "Outward kick",
+      "plain": "The leg swings from the inside to the outside.",
+      "pages": [
+        13
+      ],
+      "find": [
+        "bakat",
+        "outside crescent kick"
+      ],
+      "example": null
+    },
+    {
+      "id": "bojumeok-junbi",
+      "term": "Bojumeok-junbi",
+      "hangul": "보주먹준비",
+      "english": "Covered fist posture",
+      "lesson": "Covered ready",
+      "plain": "The left hand wraps around the right fist. Both rise in front of you, feet together.",
+      "pages": [
+        40
+      ],
+      "near": [
+        "junbi-jase"
+      ],
+      "techniques": [
+        "covered ready"
+      ],
+      "example": {
+        "href": "/taegeuk-7.html?pose=14",
+        "label": "Taegeuk Chil Jang, pose 14: Covered ready"
+      }
+    },
+    {
+      "id": "jageun-doljjeogwi",
+      "term": "Jageun-doljjeogwi",
+      "hangul": "작은 돌쩌귀",
+      "english": "Small hinge",
+      "plain": "Both fists are drawn to one hip, ready to move. The back of the upper fist faces forward.",
+      "pages": [
+        66
+      ],
+      "note": {
+        "text": "Before Koryo’s side kicks, the pulling hands take this shape. The lesson calls that pose “Grasp chamber.”",
+        "source": "kta",
+        "page": 55
+      },
+      "techniques": [
+        "small hinge",
+        "grasp chamber"
+      ],
+      "example": {
+        "href": "/taebaek.html?pose=20",
+        "label": "Taebaek, pose 20: Small hinge"
+      }
+    },
+    {
+      "id": "keun-doljjeogwi",
+      "term": "Keun-doljjeogwi",
+      "hangul": "큰 돌쩌귀",
+      "english": "Big hinge",
+      "lesson": "Large hinge",
+      "plain": "One fist at the hip, one forearm across the body. The back of the upper fist faces up.",
+      "pages": [
+        66
+      ],
+      "techniques": [
+        "large hinge"
+      ],
+      "example": {
+        "href": "/keumgang.html?pose=10",
+        "label": "Keumgang, pose 10: Large hinge"
+      }
+    },
+    {
+      "id": "bawi-milgi",
+      "term": "Bawi-milgi",
+      "hangul": "바위밀기",
+      "english": "Rock pushing",
+      "plain": "You push an imaginary rock from the waist up to the face, to train focus and breathing.",
+      "pages": [
+        53,
+        54
+      ],
+      "techniques": [
+        "rock pushing"
+      ],
+      "example": {
+        "href": "/sipjin.html?pose=27",
+        "label": "Sipjin, pose 27: Rock pushing"
+      }
+    },
+    {
+      "id": "tong-milgi",
+      "term": "Tong-milgi",
+      "hangul": "통밀기",
+      "english": "Log pushing",
+      "plain": "Both palms rise from the lower belly, then push slowly forward as if against a log.",
+      "pages": [
+        55
+      ],
+      "techniques": [
+        "tongmilgi"
+      ],
+      "example": {
+        "href": "/pyongwon.html?pose=3",
+        "label": "Pyongwon, pose 3: Tongmilgi"
+      }
+    },
+    {
       "id": "mureup-nulleo-kkeokgi",
       "term": "Mureup-nulleo-kkeokgi",
       "hangul": "무릎 눌러꺾기",
       "english": "Knee pressing and lock",
+      "lesson": "Knee break",
       "plain": "One hand holds the opponent’s leg while the other presses on the knee.",
       "pages": [
         43
       ],
-      "also": "Knee break",
-      "groups": [
+      "techniques": [
         "knee break"
       ],
       "example": {
@@ -749,12 +2421,12 @@
       "term": "Ppaegi",
       "hangul": "빼기",
       "english": "Pulling out",
+      "lesson": "Wrist release",
       "plain": "Twisting and pulling a wrist or ankle free when someone holds it.",
       "pages": [
         59
       ],
-      "also": "Wrist release",
-      "groups": [
+      "techniques": [
         "wrist release"
       ],
       "example": {
@@ -763,43 +2435,88 @@
       }
     },
     {
-      "id": "sonnaldeung",
-      "term": "Sonnaldeung",
-      "hangul": "손날등",
-      "english": "Reverse knife hand",
-      "plain": "The thumb side of the open hand, with the thumb tucked in.",
+      "id": "eolgul",
+      "term": "Eolgul",
+      "hangul": "얼굴",
+      "english": "High (face)",
+      "plain": null,
       "pages": [
-        75
+        10,
+        52
       ],
-      "also": "Ridgehand",
-      "hand": true,
-      "groups": [
-        "ridgehand guard",
-        "ridgehand opening block"
+      "find": [
+        "olgul",
+        "ulgul",
+        "olgool",
+        "high section"
       ],
-      "example": {
-        "href": "/sipjin.html?pose=28",
-        "label": "Sipjin, pose 28: Ridgehand opening block"
-      }
+      "example": null
     },
     {
-      "id": "pyeonsonkkeut",
-      "term": "Pyeonsonkkeut",
-      "hangul": "편손끝",
-      "english": "Spear hand",
-      "plain": "The tips of the straight, closed fingers. The middle finger bends a little, so that three tips are in line.",
+      "id": "momtong",
+      "term": "Momtong",
+      "hangul": "몸통",
+      "english": "Middle (trunk)",
+      "plain": null,
       "pages": [
-        74
+        10,
+        44
       ],
-      "hand": true,
-      "groups": [
-        "spearhand",
-        "low upturned spearhand"
+      "find": [
+        "montong",
+        "momdong",
+        "middle section"
       ],
-      "example": {
-        "href": "/taegeuk-4.html?pose=3",
-        "label": "Taegeuk Sa Jang, pose 3: Right spearhand"
-      }
+      "example": null
+    },
+    {
+      "id": "arae",
+      "term": "Arae",
+      "hangul": "아래",
+      "english": "Low (lower body)",
+      "plain": null,
+      "pages": [
+        10,
+        50
+      ],
+      "find": [
+        "arai",
+        "ahrae",
+        "low section"
+      ],
+      "example": null
+    },
+    {
+      "id": "oreun",
+      "term": "Oreun",
+      "hangul": "오른",
+      "english": "Right",
+      "plain": null,
+      "pages": [
+        9,
+        29
+      ],
+      "find": [
+        "orun",
+        "oren"
+      ],
+      "example": null
+    },
+    {
+      "id": "wen",
+      "term": "Wen",
+      "hangul": "왼",
+      "english": "Left",
+      "plain": null,
+      "pages": [
+        9,
+        29
+      ],
+      "find": [
+        "oen",
+        "wehn"
+      ],
+      "example": null
     }
   ]
 }
