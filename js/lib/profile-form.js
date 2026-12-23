@@ -73,7 +73,7 @@ export function readProfileForm(prefix) {
   };
 }
 
-const FIELD_IDS = { full_name: 'name', username: 'username', age: 'age', belt_level: 'belt', school_name: 'school', school_country: 'school-new-country', school_region: 'school-new-region', school_city: 'school-new-city', school_website: 'school-new-website' };
+const FIELD_IDS = { full_name: 'name', username: 'username', email: 'email', password: 'password', age: 'age', belt_level: 'belt', school_name: 'school', school_country: 'school-new-country', school_region: 'school-new-region', school_city: 'school-new-city', school_website: 'school-new-website' };
 
 /** Show per-field errors; returns the first invalid input (for focus). */
 export function showFieldErrors(prefix, errors) {
@@ -97,14 +97,25 @@ export function showFieldErrors(prefix, errors) {
   return first;
 }
 
-/** A status line that is visible AND announced. One mechanism: `hidden`. */
+/** To the field that has to be corrected. The browser alone may leave it behind the fixed
+ *  header, because that counts as visible; css/account.css keeps the room for it. */
+export function focusField(input) {
+  input?.focus({ preventScroll: true });
+  input?.scrollIntoView?.({ block: 'nearest' });
+}
+
+/** A status line that is visible AND announced. One mechanism: `hidden`. On a phone the
+ *  pressed button is often a screen away from it, so the page moves until it can be seen.
+ *  Not with `scroll: false`, for a message whose field gets the focus: the page can only go
+ *  to one of the two, and the field has its own line with the reason. */
 export function createStatus(el) {
   return {
-    show(text, type = 'info') {
+    show(text, type = 'info', { scroll = true } = {}) {
       el.className = `form-status ${type}`;
       el.setAttribute('role', type === 'error' ? 'alert' : 'status');
       el.textContent = text;
       el.hidden = false;
+      if (scroll) el.scrollIntoView?.({ block: 'nearest' });
     },
     clear() {
       el.hidden = true;

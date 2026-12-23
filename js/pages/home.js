@@ -10,8 +10,10 @@ import {learningCard} from '../lib/learning-ui.js';
 import {icon} from '../lib/icons.js';
 import {createCtaRenderer} from '../lib/home-cta.js';
 import { h, replaceChildren } from '../lib/dom.js';
+import { keepFocus } from '../lib/focus-keep.js';
 
-const FEATURED = ['taegeuk-1', 'taegeuk-4', 'koryo', 'keumgang', 'chon-ji', 'do-san', 'songahm-1', 'taebaek'];
+// The first form of each style leads: a phone shows only the first card or two of the row.
+const FEATURED = ['taegeuk-1', 'chon-ji', 'songahm-1', 'taegeuk-4', 'do-san', 'koryo', 'keumgang', 'taebaek'];
 const $ = (id) => document.getElementById(id);
 
 async function forms() {
@@ -24,7 +26,7 @@ async function forms() {
     set('lessons', data.filter((f) => f.lessonUrl).length);
     const picks = FEATURED.map((id) => data.find((f) => f.id === id)).filter(Boolean);
     const learning=getLearningService();
-    learning.subscribe(state=>{const records=new Map(state.records.map(r=>[r.form_id,r]));const recent=data.filter(f=>records.get(f.id)?.last_pose!=null&&!records.get(f.id).practised).sort((a,b)=>(records.get(b.id).studied_at||'').localeCompare(records.get(a.id).studied_at||'')).slice(0,3);$('home-learning').hidden=!recent.length;$('home-learning-status').textContent=learningMessage(state);$('home-learning-cards').replaceChildren(...recent.map(f=>learningCard(f,records.get(f.id),state,learning)));});
+    learning.subscribe(state=>{const records=new Map(state.records.map(r=>[r.form_id,r]));const recent=data.filter(f=>records.get(f.id)?.last_pose!=null&&!records.get(f.id).practised).sort((a,b)=>(records.get(b.id).studied_at||'').localeCompare(records.get(a.id).studied_at||'')).slice(0,3);$('home-learning').hidden=!recent.length;$('home-learning-status').textContent=learningMessage(state);keepFocus($('home-learning-cards'),()=>$('home-learning-cards').replaceChildren(...recent.map(f=>learningCard(f,records.get(f.id),state,learning))));});
     replaceChildren(list, ...picks.map((f) => h('li', {},
       h('a', { class: 'form-mini-card', href: destinationFor(f) },
         h('div', { class: 'form-mini-visual', 'aria-hidden': 'true' }, f.thumbnail ? h('img',{src:f.thumbnail.src,width:f.thumbnail.width,height:f.thumbnail.height,alt:'',loading:'lazy',decoding:'async'}) : icon('forms')),

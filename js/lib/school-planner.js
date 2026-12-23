@@ -23,7 +23,8 @@ export const MAX_IMPORT_BYTES = 192 * 1024;
 export const EXPORT_NAME = 'tkdflow-school-forms.json';
 const LESSONS = new Set(FORM_IDS);
 const ID = /^[a-z0-9]{1,16}$/;
-const LONE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
+// A whole pair (kept, as $1) or a half that stands alone. Written without look-behind: Safari before 16.4 cannot read a script that has one.
+const HALVES = /([\uD800-\uDBFF][\uDC00-\uDFFF])|[\uD800-\uDFFF]/g;
 // C0/C1 controls, and invisible direction or isolate marks that could disguise text.
 // Unpaired surrogate halves are removed too (they are not text, and JSON would
 // write each as a six-byte escape).
@@ -32,11 +33,11 @@ const UNSAFE = /[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066
 /** Clean visitor text: NFC, no control or direction marks, single spaces, at
  *  most `max` characters (counted as code points, never splitting one). */
 export function cleanText(value, max) {
-  const text = String(value ?? '').replace(LONE, '').normalize('NFC').replace(/\s+/g, ' ').replace(UNSAFE, '').trim();
+  const text = String(value ?? '').replace(HALVES, '$1').normalize('NFC').replace(/\s+/g, ' ').replace(UNSAFE, '').trim();
   const chars = Array.from(text);
   return chars.length > max ? chars.slice(0, max).join('').trimEnd() : text;
 }
-const tooLong = (value, max) => Array.from(String(value ?? '').replace(LONE, '').normalize('NFC').replace(/\s+/g, ' ').replace(UNSAFE, '').trim()).length > max;
+const tooLong = (value, max) => Array.from(String(value ?? '').replace(HALVES, '$1').normalize('NFC').replace(/\s+/g, ' ').replace(UNSAFE, '').trim()).length > max;
 
 let counter = 0;
 /** Local ids for focus continuity; never imported, never shown. */

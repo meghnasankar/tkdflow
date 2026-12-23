@@ -7,20 +7,39 @@ import {readPublicFaq} from '../lib/public-faq.js';
 import {faqRecord,isLesson} from '../lib/lesson-help-model.js';
 import {faqItem} from '../lib/lesson-faq-ui.js';
 import {FORM_IDS} from '../lib/learning-model.js';
+import {setHidden} from '../lib/focus-keep.js';
+import {fillBox} from '../lib/search-view.js';
 
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
-let lesson=isLesson(params.get('lesson'))?params.get('lesson'):'',query=(params.get('q')||'').slice(0,100),names={},request=0,timer=null,opened=false;
+let lesson=isLesson(params.get('lesson'))?params.get('lesson'):'',query=(params.get('q')||'').slice(0,100),names={},request=0,timer=null,opened=false,any=false;   // any: an answer has been seen, so there is something to search
 
 function writeUrl(){const p=new URLSearchParams();if(lesson)p.set('lesson',lesson);if(query.trim())p.set('q',query.trim());const asked=String(p);history.replaceState(null,'',`${location.pathname}${asked?'?'+asked:''}${location.hash}`);}   // not their size: Safari has that only from version 17
 function status(text){$('faq-status').textContent=text;}
+const answers=result=>!result.error&&result.data?.version===1&&Array.isArray(result.data.entries)?result.data.entries.map(faqRecord):null;
+/** The search appears with the first answer that is seen. Until then the page says that there are none, or that they could not load. */
+function showSearch(){any=true;$('faq-search').hidden=$('faq-note').hidden=false;$('faq-none').hidden=true;}
+/** Nothing is published at all: where to read instead, starting with the lesson that was asked for. */
+function showNone(){
+ const link=$('faq-none-lesson');
+ if(lesson){link.href=`/companions/${lesson}.html`;link.textContent=`The ${names[lesson]||lesson} lesson in words`;}
+ status('No lesson answers have been published yet.');$('faq-none').hidden=false;
+}
 async function load(){
- const current=++request;$('faq-retry').hidden=true;status('Loading answers…');
+ const current=++request;setHidden($('faq-retry'),true,$('faq-status'));status('Loading answers…');
  const result=await readPublicFaq({lesson:lesson||null,search:query.trim()||null});
  if(current!==request)return;
- const entries=result.data?.version===1&&Array.isArray(result.data.entries)?result.data.entries.map(faqRecord):null;
- if(result.error||!entries||entries.some(e=>!e)){
+ const entries=answers(result);
+ if(!entries||entries.some(e=>!e)){
   status(navigator.onLine===false?'You appear to be offline. Answers will load when you reconnect.':'Answers could not load right now.');
   $('faq-retry').hidden=false;replaceChildren($('faq-results'));return;
+ }
+ if(entries.length)showSearch();
+ else if(!any){
+  // Nothing for this lesson or these words. Is there anything at all? If that cannot be told, the search stays to be used.
+  const all=lesson||query.trim()?answers(await readPublicFaq()):entries;
+  if(current!==request)return;
+  if(all&&!all.length){replaceChildren($('faq-results'));showNone();return;}
+  showSearch();
  }
  const filtered=query.trim()?` matching “${query.trim()}”`:'';
  if(!entries.length){
@@ -39,8 +58,8 @@ async function load(){
 }
 function schedule(){clearTimeout(timer);timer=setTimeout(()=>{writeUrl();load();},300);}
 
-$('faq-q').value=query;
-$('faq-q').addEventListener('input',e=>{query=e.target.value.slice(0,100);schedule();});
+fillBox($('faq-q'),query);
+$('faq-q').addEventListener('input',e=>{query=e.target.value.slice(0,100);fillBox(e.target,query);schedule();});
 $('faq-lesson').addEventListener('change',e=>{lesson=isLesson(e.target.value)?e.target.value:'';writeUrl();load();});
 $('faq-search').addEventListener('submit',e=>{e.preventDefault();clearTimeout(timer);writeUrl();load();});
 $('faq-retry').addEventListener('click',load);

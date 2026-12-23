@@ -1,21 +1,22 @@
 # First tournament guide (`/first-tournament.html`)
 
-Prepared 2026-11-17 on `feat/first-tournament-guide-2026-11-17`. This is local work. Nothing is committed, published or deployed.
+Written 2026-11-17. Updated 2026-12-23: ATA, how forms are judged, and the AAU handbook in effect since November 1, 2026.
 
 ## What it is
 
-A public, static guide for a first USA Taekwondo (USAT/USATKD), AAU Taekwondo or American Taekwondo United (ATU) tournament.
+A public, static guide for a first USA Taekwondo (USAT/USATKD), AAU Taekwondo, American Taekwondo United (ATU) or ATA Martial Arts (ATA) tournament.
 
 - **Content:**
   - how local/open, qualifying and national events differ;
-  - one card per organization, keeping ATU separate from ATA and from the Asian Taekwondo Union;
+  - one card per organization, keeping ATU, ATA and the Asian Taekwondo Union apart;
   - forms (traditional forms vs sport poomsae) and sparring formats;
+  - how forms are judged: score parts, deductions, time limit and a new start, one part per organization, the forms for each belt with links to the lessons, and what that means for practice;
   - five staged checklists: choose an event, before you pay, after you register, pack, and competition day;
   - questions for the coach and the organizer;
   - a glossary and a dated source list.
 - **Without JavaScript:** everything is shown and readable. The organization and discipline selector and the checklist tools appear only when the script runs; a `<noscript>` note explains this.
 - **With JavaScript:**
-  - native `<select>` controls filter by organization (`org=all|usatkd|aau|atu`) and discipline (`discipline=both|forms|sparring`);
+  - native `<select>` controls filter by organization (`org=all|usatkd|aau|atu|ata`) and discipline (`discipline=both|forms|sparring`);
   - the URL updates without reloading, so links are shareable, and back/forward works;
   - Copy link shares the view, never the ticks;
   - Print prints only the chosen context, with a context line and the full source addresses.
@@ -24,37 +25,43 @@ A public, static guide for a first USA Taekwondo (USAT/USATKD), AAU Taekwondo or
   - **Corrupt data:** ignored, with an explanation, and replaced only when a tick changes.
   - **Other tabs:** stay in sync.
 - **The count** reads "N of M items checked …". It never says or implies the visitor is eligible, registered or ready.
-- **No account client, network request, cloud service or package is used.** Organization-specific items carry an **Organizer rule** badge only when an official USA Taekwondo page states the rule. Event-specific examples are labelled as such, and everything else is editorial advice.
+- **No account client, network request, cloud service or package is used.** Organization-specific items carry an **Organizer rule** badge only when that organization's own rules or official page state the rule. Event-specific examples are labelled as such, and everything else is editorial advice.
 - **Discoverability:**
   - a link in the Events page notice;
   - a "Competition guide" entry in Community learning resources;
   - a footer link under Community;
   - an entry in the sitemap and page manifest (navigation key `events`).
 
-## Sources (checked 2026-11-17)
+## Sources (checked 2026-12-23, except AAU's website: 2026-11-17)
 
 | Source | Edition / scope | Used for |
 |---|---|---|
 | [USAT athlete: how to register](https://www.usatkd.org/athlete-how-to-register-for-an-event) | Current page | Sport:80 member-profile registration, belt details, SafeSport for athletes aged 18+, events team if not listed, extra documents for some nationals (not general) |
 | [USAT coach: how to register](https://www.usatkd.org/coach-how-to-register-for-an-event) | Current page | Separate coach registration; discipline course through USA Taekwondo University |
-| [USAT competition rules](https://www.usatkd.org/usatkd-competition-rules) | Landing page | Rules link only; no edition reviewed |
-| [AAU Taekwondo](https://aausports.org/taekwondo/), [future dates](https://aausports.org/taekwondo/future-dates/) | Current pages | Program link; 2027 nationals dates and locations still to be announced |
-| [AAU handbook 2025–26 (PDF)](https://image.aausports.org/dnn/tw/2026/25-26-AAUTKDHandbook-2.27.26.pdf) | Updated 27 Feb 2026, 121 pages; **not** a 2027 rulebook | Traditional forms vs sport poomsae; point, continuous-point and Olympic-style sparring; district/regional route exists |
-| [Arizona AAU tournament information](https://www.aautkdaz.com/tournament-information/) | One 2027 qualifier | Labelled example: AAU membership required, may not be included in entry, not always instant; current online coach certification plus an event coaching pass |
-| [AAU online certification](https://application.aausports.org/stw/defaultce.asp) | Current page | 2027 online certification available |
-| [ATU original site](https://americantaekwondounited.com/), [current site](https://www.joinatu.com/), [event info and registration](https://www.joinatu.com/eventinfo) | Current pages | Where to start; old site points to joinatu.com |
-| [2026 ATU Nationals packet (PDF)](https://storage.googleapis.com/mailerlite-uploads-prod/1358458/9skn6kz5FfhhjjpiErxu64zlAjKpUhAhIxRqoNcr.pdf) | 2026 event, linked from joinatu.com | Labelled historical example: Grassroots vs World Class divisions, separate coach/membership fees, division weigh-in times, own sparring safety equipment |
+| [USAT poomsae rules (PDF)](https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt6408541822f2137a/6b05a22f32e090392a98e689/USATKD_Poomsae_Rules.pdf) | In effect from January 1, 2027 | Score parts, deductions, time limit, ties, and the forms for each belt and age |
+| [USAT traditional poomsae rules (PDF)](https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltef58111bc05dfda6/6b229b5f81cc6bf75032c59a/USATKD_Traditional_Poomsae_Rules.pdf) | In effect from January 1, 2027 | Side-by-side judging by a raised hand, the divisions, the forms for each belt, and the limit for black belts at bigger events |
+| [AAU Taekwondo handbook](https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing) | In effect since November 1, 2026 | Events, qualifiers, age and rank, coach certification, how combined forms and sport poomsae are judged, a new start, how forms are drawn, and which forms each rank may do |
+| [AAU Taekwondo](https://aausports.org/taekwondo/), [future dates](https://aausports.org/taekwondo/future-dates/), [certification](https://application.aausports.org/stw/defaultce.asp) | **Read on 2026-11-17**; the site could not be opened on 2026-12-23 | Program link; 2027 dates still to be announced; 2027 online certification available |
+| [Arizona AAU tournament information](https://www.aautkdaz.com/tournament-information/) | One 2027 qualifier | Labeled example: AAU membership required, may not be included in entry, not always instant; current online coach certification plus an event coaching pass |
+| [ATU original site](https://americantaekwondounited.com/), [current site](https://www.joinatu.com/), [event info and registration](https://www.joinatu.com/eventinfo) | Current pages | Where to start; 2027 Nationals on May 28–29 in Duluth, Georgia |
+| [2026 ATU Nationals packet (PDF)](https://storage.googleapis.com/mailerlite-uploads-prod/1358458/9skn6kz5FfhhjjpiErxu64zlAjKpUhAhIxRqoNcr.pdf) | 2026 event; the 2027 packet was not out yet | Labeled past example: divisions, fees, weigh-in, safety equipment, forms for each belt |
 | [ATU spectator tickets](https://joinatu.online/) | 2026 ticket site | Spectator tickets are separate from athlete entry and coach passes |
+| [ATA tournament rules](https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/), [first-time competitors](https://atamartialarts.com/events/first-time-competitor/), [questions and answers](https://atamartialarts.com/events/tournament-faqs/), [ATAezsignup](https://www.ataezsignup.com/) | Season 2026–2027 | Classes of tournaments, who may enter, registration and its closing date, equipment, coaching from the side, and how traditional forms are judged |
 
-No official 2027 ATU nationals announcement was found on 16 November 2026. No 2027 fees, deadlines, equipment lists or qualification routes are stated anywhere on the page.
+Not known, and said so on the page: how ATU scores forms, what ITF judges look at, and the schedule and fee of an ATA event (the school or host decides). The closing date for a regional ATA tournament is known: 8:00 a.m. Central Time on the Wednesday before (last chapter of the ATA rules, “Major Changes”).
+
+USA Taekwondo and AAU each have two lists of forms, and the page keeps them apart, because a form from the wrong list can mean disqualification: USA Taekwondo poomsae (drawn) and traditional poomsae (chosen); AAU sport poomsae (drawn) and combined forms (chosen).
+
+USA Taekwondo's traditional list for 2027 prints Taegeuk 1 and 2 for green belts, where the 2026 list had 3 and 4. The page tells green belts to ask the organizer. Look at this again when a new edition appears.
 
 ## Maintaining it
 
 - Re-check the sources before each season.
+- For every number in "How forms are judged", compare the rule book, article and page given under it. A new edition can move or change them.
 - Update the dates in the page's Sources section and in this table.
 - Keep paraphrases brief.
 - Never present an example from one event or edition as a rule for others. Keep "Organizer rule" badges for statements an official organizer page makes.
-- Add checklist items as `<li data-item="id" [data-org="usatkd|aau|atu"] [data-discipline="forms|sparring"]>`. IDs must stay stable, because saved ticks refer to them.
+- Add checklist items as `<li data-item="id" [data-org="usatkd|aau|atu|ata"] [data-discipline="forms|sparring"]>`. IDs must stay stable, because saved ticks refer to them. Other parts of the page use the same attributes; `data-org="usatkd aau"` shows a part for both.
 - `tests/first-tournament.test.mjs` checks:
   - IDs, scopes and that every stage is non-empty in each view;
   - that sources are official and listed;
@@ -69,5 +76,6 @@ No official 2027 ATU nationals announcement was found on 16 November 2026. No 20
 - The guide does not choose divisions, check eligibility, or recommend equipment brands, methods for counting age, contact rules or qualification routes.
 - **Owner/reviewer questions:**
   - Should a qualified instructor or official review the checklist wording?
+  - Can an ATA instructor or school owner read the ATA card and the ATA judging part?
   - Should future seasons add more organizations?
   - Should the Events page show the guide link per organization?

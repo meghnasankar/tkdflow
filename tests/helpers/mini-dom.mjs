@@ -12,11 +12,18 @@ class MiniEvent{
 
 class Target{
  constructor(){this._listeners=new Map();}
- addEventListener(type,fn){if(!this._listeners.has(type))this._listeners.set(type,[]);this._listeners.get(type).push(fn);}
- removeEventListener(type,fn){const l=this._listeners.get(type);if(l){const i=l.indexOf(fn);if(i>=0)l.splice(i,1);}}
+ // Listeners that ask for the capture phase are kept under “type capture”: they run first, from the outside in.
+ addEventListener(type,fn,options){const key=options===true||options?.capture?`${type} capture`:type;if(!this._listeners.has(key))this._listeners.set(key,[]);this._listeners.get(key).push(fn);}
+ removeEventListener(type,fn,options){const l=this._listeners.get(options===true||options?.capture?`${type} capture`:type);if(l){const i=l.indexOf(fn);if(i>=0)l.splice(i,1);}}
  dispatchEvent(event){
   if(!(event instanceof MiniEvent))event=Object.assign(new MiniEvent(event.type,{bubbles:event.bubbles}),event);
   event.target||=this;
+  const path=[];for(let node=this;node;node=node.parentNode)path.unshift(node);
+  for(const node of path){
+   event.currentTarget=node;
+   for(const fn of [...(node._listeners?.get(`${event.type} capture`)||[])])fn.call(node,event);
+   if(event.stopped)return !event.defaultPrevented;
+  }
   for(let node=this;node;node=event.bubbles?node.parentNode:null){
    event.currentTarget=node;
    for(const fn of [...(node._listeners?.get(event.type)||[])])fn.call(node,event);

@@ -1,6 +1,6 @@
 # Lesson character: source and licence
 
-`avatar-v2.json` and `avatar-v2.bin` are the 3D lesson character used by every lesson and by the forms-library thumbnails.
+`avatar-v2.json` and `avatar-v2.bin` are the 3D lesson character used by every lesson and by the forms-library thumbnails. Visitors download the same figure as `avatar-v3.json` and `avatar-v3.bin`: `scripts/pack-avatar.mjs` puts the numbers of `avatar-v2.bin` in an order that compresses to about 325 KB instead of 519, and `js/animation/avatar-pack.js` puts them back in the browser. Positions are rounded by at most 0.015 mm; everything else is the same byte for byte (`tests/avatar-pack.test.mjs`).
 
 - **Base model:** Blender Studio, *Human Base Meshes* v1.4.1, the realistic female base mesh and its eye meshes.
   - Licence: CC0 1.0 (public domain dedication), https://creativecommons.org/publicdomain/zero/1.0/

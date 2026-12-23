@@ -4,7 +4,7 @@
     2026,
     2027
   ],
-  "note": "653 listings from official federation and organizer calendars for 2026–2027. Coverage includes published international, national and regional events, courses and camps; it is not a complete inventory of every local or unannounced event worldwide. Dates TBA means an organizer has announced the edition without final dates. For ATA tournaments that start by April 24, 2027, the disciplines come from ATA’s 2026–27 rule book, which has traditional forms, sparring and weapons events at every sanctioned tournament. Confirm details on the official event page before travel or entry.",
+  "note": "652 listings from official federation and organizer calendars for 2026–2027. Coverage includes published international, national and regional events, courses and camps; it is not a complete inventory of every local or unannounced event worldwide. Dates TBA means an organizer has announced the edition without final dates. For ATA tournaments that start by April 24, 2027, the disciplines come from ATA’s 2026–27 rule book, which has traditional forms, sparring and weapons events at every sanctioned tournament. Confirm details on the official event page before travel or entry.",
   "events": [
     {
       "id": "itfv-10961",
@@ -23,10 +23,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31886/10961/",
@@ -122,10 +119,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/10120/",
@@ -153,10 +147,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/10360/",
@@ -184,10 +175,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/10740/",
@@ -485,10 +473,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31732/10882/",
@@ -516,10 +501,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/10760/",
@@ -640,10 +622,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/10180/",
@@ -728,10 +707,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/10461/",
@@ -791,10 +767,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/44657/11160/",
@@ -1038,10 +1011,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31994/11201/",
@@ -1069,10 +1039,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/40417/11300/",
@@ -1191,10 +1158,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31971/10980/",
@@ -1222,10 +1186,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31724/11260/",
@@ -1286,10 +1247,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/39924/11181/",
@@ -1347,10 +1305,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31725/10721/",
@@ -1468,10 +1423,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/10561/",
@@ -1532,10 +1484,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/33787/9541/",
@@ -1663,10 +1612,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31735/10940/",
@@ -1817,10 +1763,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/10562/",
@@ -1848,10 +1791,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31732/11420/",
@@ -1974,10 +1914,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/44657/11540/",
@@ -2250,10 +2187,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31721/10320/",
@@ -2311,10 +2245,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31685/11840/",
@@ -2342,10 +2273,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/44657/11845/",
@@ -2498,10 +2426,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31994/11600/",
@@ -2529,10 +2454,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/38044/11580/",
@@ -2560,10 +2482,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/11620/",
@@ -2620,10 +2539,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/11641/",
@@ -2869,10 +2785,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31725/12023/",
@@ -2929,10 +2842,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31732/11842/",
@@ -3114,10 +3024,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32265/12100/",
@@ -3326,10 +3233,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31773/10161/",
@@ -3390,10 +3294,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/38384/11920/",
@@ -3421,10 +3322,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32190/12162/",
@@ -3452,10 +3350,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/44657/12220/",
@@ -3483,10 +3378,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/39924/12140/",
@@ -3698,10 +3590,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31771/11120/",
@@ -3729,10 +3618,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/35125/12060/",
@@ -3943,10 +3829,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31725/12363/",
@@ -4195,10 +4078,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/44017/11400/",
@@ -4492,10 +4372,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31774/10860/",
@@ -5287,10 +5164,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/42654/11760/",
@@ -5417,10 +5291,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31722/11100/",
@@ -6323,10 +6194,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/12900/",
@@ -6503,10 +6371,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32362/12840/",
@@ -6534,10 +6399,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32362/12982/",
@@ -6719,10 +6581,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32680/13100/",
@@ -6750,10 +6609,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/13182/",
@@ -6810,10 +6666,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/12940/",
@@ -6841,10 +6694,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/21662/11846/",
@@ -6967,10 +6817,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32348/13144/",
@@ -7116,10 +6963,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/44657/12601/",
@@ -7147,10 +6991,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32356/13400/",
@@ -7420,10 +7261,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/39924/13281/",
@@ -7451,10 +7289,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31724/13140/",
@@ -7538,10 +7373,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/13220/",
@@ -7601,10 +7433,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31735/13262/",
@@ -7691,10 +7520,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/13421/",
@@ -7722,10 +7548,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32403/13500/",
@@ -7820,10 +7643,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31732/13320/",
@@ -7851,10 +7671,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32261/13221/",
@@ -7944,12 +7761,9 @@
       "region": "Europe",
       "organization": "ITF (Vienna)",
       "style": "itf",
-      "level": "national",
+      "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31777/13040/",
@@ -7977,10 +7791,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/13300/",
@@ -8008,10 +7819,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/13340/",
@@ -8133,10 +7941,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32406/13521/",
@@ -8164,10 +7969,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31732/12920/",
@@ -8195,10 +7997,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32307/13540/",
@@ -8224,7 +8023,7 @@
       "region": "Europe",
       "organization": "ITF (Vienna)",
       "style": "itf",
-      "level": "local",
+      "level": "international",
       "kind": "Camp",
       "eventTypes": [],
       "major": false,
@@ -8437,10 +8236,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/13560/",
@@ -8531,10 +8327,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/44657/13642/",
@@ -8778,10 +8571,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31725/13743/",
@@ -8809,10 +8599,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31725/13601/",
@@ -8901,10 +8688,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31722/12680/",
@@ -9234,10 +9018,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31738/10520/",
@@ -9265,10 +9046,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31904/11240/",
@@ -9325,10 +9103,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31773/13141/",
@@ -9453,10 +9228,7 @@
       "style": "itf",
       "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31723/11145/",
@@ -9484,10 +9256,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/43278/13620/",
@@ -9515,10 +9284,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/40417/13680/",
@@ -9603,10 +9369,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31724/13641/",
@@ -9634,10 +9397,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31994/13741/",
@@ -9757,10 +9517,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32193/13781/",
@@ -9967,7 +9724,7 @@
       "region": "Europe",
       "organization": "ITF (Vienna)",
       "style": "itf",
-      "level": "national",
+      "level": "international",
       "kind": "Tournament",
       "eventTypes": [
         "patterns",
@@ -9978,9 +9735,9 @@
       "source": "https://data.taekwondo-itf.com/event/31721/13202/",
       "eventUrl": "https://data.taekwondo-itf.com/event/31721/13202/",
       "sourceTitle": "ITF Vienna official event calendar",
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
-      "notes": "Listed by ITF (itf-tkd.org); event entry eligibility and details are set by the organizer.",
+      "notes": "The invitation on the event page has patterns and sparring, for individuals and teams.",
       "circuit": "ITF Vienna"
     },
     {
@@ -10187,10 +9944,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31940/13080/",
@@ -10369,10 +10123,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/38545/11741/",
@@ -10574,7 +10325,7 @@
       "end": "2027-01-16",
       "timezone": "Europe/Helsinki",
       "timezoneEstimated": false,
-      "location": "HELSINKI, Finland",
+      "location": "Rajamäki, Finland",
       "country": "Finland",
       "countryCode": "FI",
       "region": "Europe",
@@ -10588,7 +10339,7 @@
       "source": "https://data.taekwondo-itf.com/event/31971/13880/",
       "eventUrl": "https://data.taekwondo-itf.com/event/31971/13880/",
       "sourceTitle": "ITF Vienna official event calendar",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
       "notes": "Listed by ITF (itf-tkd.org); event entry eligibility and details are set by the organizer.",
       "circuit": "ITF Vienna"
@@ -11114,7 +10865,7 @@
     },
     {
       "id": "wt-2027-27414",
-      "name": "Virtus Asia-Oceania Regional Games",
+      "name": "2027 Virtus Asia-Oceania Games",
       "year": 2027,
       "dateStatus": "confirmed",
       "start": "2027-02-24",
@@ -11125,25 +10876,22 @@
       "country": "Thailand",
       "countryCode": "TH",
       "region": "Asia",
-      "organization": "WT",
+      "organization": "Virtus",
       "style": "wt",
       "level": "international",
       "kind": "Multi-sport",
       "eventTypes": [
-        "poomsae",
         "para"
       ],
+      "eventTypesPartial": true,
       "major": false,
       "status": "scheduled",
-      "source": "https://www.worldtaekwondo.org/calendar/event-calendar/list?year=2027&typeCd=PT",
-      "eventUrl": "https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=27734&typeCd=PT&year=2027",
-      "sourceTitle": "World Taekwondo official 2027 event calendar — para taekwondo",
-      "lastChecked": "2026-12-20",
+      "source": "https://virtus.sport/eventsvs/2027-virtus-asia-oceania-games/",
+      "eventUrl": "https://virtus.sport/eventsvs/2027-virtus-asia-oceania-games/",
+      "sourceTitle": "Virtus event page — 2027 Virtus Asia-Oceania Games",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
-      "notes": "WT now lists this same Bangkok edition under detailsKey 27734 (previously 27414); dates and venue city are unchanged. Check the event page before travel.",
-      "sourceDateText": [
-        "February 24 - March 3"
-      ]
+      "notes": "Games for athletes with intellectual impairments. Virtus names taekwondo among the sports; other disciplines are not stated yet. World Taekwondo no longer lists the event in its own calendar."
     },
     {
       "id": "ata-allen-tx-2027-02-26",
@@ -11354,12 +11102,12 @@
       ],
       "major": true,
       "status": "scheduled",
-      "source": "https://taekwondo-canada.com/events/canada-open/",
+      "source": "https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=27539&typeCd=TW&year=2027",
       "eventUrl": "https://taekwondo-canada.com/event/2027-canada-open/",
-      "sourceTitle": "Canada Open",
-      "lastChecked": "2026-12-14",
-      "registrationDeadline": null,
-      "notes": "Canada Place. Official event information package is still being finalized."
+      "sourceTitle": "World Taekwondo 2027 calendar — 2027 Canada Open",
+      "lastChecked": "2026-12-23",
+      "registrationDeadline": "2027-02-14",
+      "notes": "Canada Place. World Taekwondo G2 event: poomsae on March 5, sparring on March 6–7. Late registration, at a higher fee, runs from February 8 to 14; there is no registration on site."
     },
     {
       "id": "itfs-iic-new-zealand-2027",
@@ -11437,10 +11185,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31971/12741/",
@@ -11499,10 +11244,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31773/13143/",
@@ -11687,14 +11429,16 @@
       "kind": "Championship",
       "eventTypes": [
         "patterns",
-        "sparring"
+        "sparring",
+        "breaking",
+        "special-techniques"
       ],
       "major": true,
       "status": "scheduled",
       "source": "https://www.itfunion.com/world-championships-lanzarote-2027/",
       "eventUrl": "https://www.itfunion.com/world-championships-lanzarote-2027/",
       "sourceTitle": "World Taekwon-Do ITFU Open Championships 2027",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": "2027-02-28",
       "notes": "ITF Union event. Black belt world championships and the World Open ITFU Cup have separate age and belt categories. Competition registration closes February 28, 2027 per the official page; the December 15 date applies to hotel rates, not entry."
     },
@@ -12243,18 +11987,15 @@
       "region": "Europe",
       "organization": "ITF (Vienna)",
       "style": "itf",
-      "level": "national",
+      "level": "international",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": true,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31773/13142/",
       "eventUrl": "https://data.taekwondo-itf.com/event/31773/13142/",
       "sourceTitle": "ITF Vienna official event calendar",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
       "notes": "Listed by ITF (itf-tkd.org); event entry eligibility and details are set by the organizer.",
       "circuit": "ITF Vienna"
@@ -13699,7 +13440,7 @@
       "kind": "Open",
       "lastChecked": "2026-12-20",
       "level": "international",
-      "location": "Las Vegas, United States",
+      "location": "Las Vegas, NV, United States",
       "major": false,
       "name": "US Open Para Taekwondo",
       "notes": "Official calendar may change; check the event page before travel.",
@@ -13715,8 +13456,8 @@
       "start": "2026-03-05",
       "status": "scheduled",
       "style": "wt",
-      "timezone": "America/New_York",
-      "timezoneEstimated": true,
+      "timezone": "America/Los_Angeles",
+      "timezoneEstimated": false,
       "year": 2026
     },
     {
@@ -14270,41 +14011,6 @@
       "style": "wt",
       "timezone": "Europe/Minsk",
       "timezoneEstimated": false,
-      "year": 2027
-    },
-    {
-      "country": "Canada",
-      "countryCode": "CA",
-      "dateStatus": "confirmed",
-      "end": "2027-03-07",
-      "eventTypes": [
-        "poomsae",
-        "sparring"
-      ],
-      "eventUrl": "https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=27539&typeCd=TW&year=2027",
-      "id": "wt-2027-27539",
-      "kind": "Open",
-      "lastChecked": "2026-12-20",
-      "level": "international",
-      "location": "Vancouver, Canada",
-      "major": false,
-      "name": "2027 Canada Open",
-      "notes": "Official calendar may change; check the event page before travel.",
-      "organization": "WT",
-      "region": "North America",
-      "registrationDeadline": null,
-      "source": "https://www.worldtaekwondo.org/calendar/event-calendar/list?year=2027&typeCd=TW",
-      "sourceDateText": [
-        "March 5",
-        "March 6",
-        "March 7"
-      ],
-      "sourceTitle": "World Taekwondo official 2027 event calendar",
-      "start": "2027-03-05",
-      "status": "scheduled",
-      "style": "wt",
-      "timezone": "America/Toronto",
-      "timezoneEstimated": true,
       "year": 2027
     },
     {
@@ -15557,7 +15263,7 @@
       "kind": "Tournament",
       "lastChecked": "2026-12-20",
       "level": "international",
-      "location": "Florida, United States",
+      "location": "City to be announced, FL, United States",
       "major": false,
       "name": "WT President's Cup - Pan Am",
       "notes": "Exact taekwondo dates are to be confirmed. Calendar window: September; September.",
@@ -16524,10 +16230,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/37647/13823/",
@@ -16586,10 +16289,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/37683/13700/",
@@ -16617,10 +16317,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32406/13902/",
@@ -16648,10 +16345,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/39924/13952/",
@@ -16679,10 +16373,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/39924/13949/",
@@ -16710,10 +16401,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/39924/13948/",
@@ -16741,10 +16429,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/39924/13947/",
@@ -16772,10 +16457,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31682/13953/",
@@ -16803,10 +16485,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/40417/13928/",
@@ -16949,10 +16628,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Championship",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://itftkd.sport/event/aiita-nationals-2026/",
@@ -17168,7 +16844,7 @@
       "end": "2027-07-16",
       "timezone": "America/Jamaica",
       "timezoneEstimated": false,
-      "location": "To be announced, Jamaica",
+      "location": "Kingston, Jamaica",
       "country": "Jamaica",
       "countryCode": "JM",
       "region": "North America",
@@ -17182,9 +16858,9 @@
       "source": "https://itftkd.sport/event/iic-kingston-jamaica-july-2027/",
       "eventUrl": "https://itftkd.sport/event/iic-kingston-jamaica-july-2027/",
       "sourceTitle": "IIC Jamaica 2027",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
-      "notes": "City not stated; Kingston in URL only, do not infer venue. Check the official event page for entry rules and schedule changes.",
+      "notes": "The city is on the poster on the event page; no venue is named yet. Check the official event page for entry rules and schedule changes.",
       "circuit": "ITF sport"
     },
     {
@@ -17194,28 +16870,25 @@
       "dateStatus": "confirmed",
       "start": "2027-07-17",
       "end": "2027-07-18",
-      "timezone": "UTC",
-      "timezoneEstimated": true,
-      "location": "To be announced",
-      "country": "To be announced",
-      "countryCode": null,
-      "region": "Worldwide",
+      "timezone": "America/Jamaica",
+      "timezoneEstimated": false,
+      "location": "Kingston, Jamaica",
+      "country": "Jamaica",
+      "countryCode": "JM",
+      "region": "North America",
       "organization": "ITF (itftkd.sport)",
       "style": "itf",
       "level": "international",
       "kind": "Championship",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://itftkd.sport/event/central-american-caribbean-ultimate-taekwon-do-championship-2027/",
       "eventUrl": "https://itftkd.sport/event/central-american-caribbean-ultimate-taekwon-do-championship-2027/",
       "sourceTitle": "Central American & Caribbean Ultimate Taekwon-Do Championship 2027",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
-      "notes": "Location unannounced; do not assume same as preceding Jamaica IIC. Check the official event page for entry rules and schedule changes.",
+      "notes": "The place is on the poster on the event page; no venue is named yet. The instructor course in Kingston on July 14–16 is listed separately.",
       "circuit": "ITF sport"
     },
     {
@@ -17319,10 +16992,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/31957/13962/",
@@ -17350,10 +17020,7 @@
       "style": "itf",
       "level": "national",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/44657/13959/",
@@ -17381,10 +17048,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32190/13958/",
@@ -17412,10 +17076,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/40417/13954/",
@@ -17452,10 +17113,11 @@
       "source": "https://data.taekwondo-itf.com/event/31773/13961/",
       "eventUrl": "https://data.taekwondo-itf.com/event/31773/13961/",
       "sourceTitle": "ITF Vienna official event calendar",
-      "lastChecked": "2026-12-20",
-      "registrationDeadline": null,
-      "notes": "Listed by ITF (itf-tkd.org); event entry eligibility and details are set by the organizer.",
-      "circuit": "ITF Vienna"
+      "lastChecked": "2026-12-23",
+      "registrationDeadline": "2027-01-31",
+      "notes": "The invitation on the event page has individual patterns and sparring; special techniques are still to be confirmed, and other disciplines are not stated yet. Registration closes January 31, 2027.",
+      "circuit": "ITF Vienna",
+      "eventTypesPartial": true
     },
     {
       "id": "aau-new-jersey-state-hanmadang-sport-poomsae-qualifier-2027",
@@ -17735,10 +17397,7 @@
       "style": "itf",
       "level": "local",
       "kind": "Tournament",
-      "eventTypes": [
-        "patterns",
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://data.taekwondo-itf.com/event/32223/13964/",

@@ -1,8 +1,9 @@
 /* First tournament guide. Builds on content.css; prints only the chosen checklist context. */
 .ft-main { padding-top: 32px; }
 .ft-notice { margin-bottom: 24px; }
+.page-hero .section-label, .ft-main .section-label { overflow-wrap: anywhere; }   /* "Organizations" with letters at 200% on a small phone */
 .ft-toc ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; padding: 0; list-style: none; }
-.ft-toc a { display: inline-block; padding: 7px 14px; border-radius: 20px; border: 1px solid var(--gray-300); color: var(--navy); font-weight: 600; font-size: .88rem; }
+.ft-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 7px 14px; border-radius: 20px; border: 1px solid var(--gray-300); color: var(--navy); font-weight: 600; font-size: .88rem; }
 .ft-toc a:hover { border-color: var(--red); color: var(--red-dark); }
 
 .ft-levels, .ft-glossary { display: grid; gap: 12px; margin-top: 12px; }
@@ -27,6 +28,29 @@
 .ft-org a, .ft-sources a, .ft-source, .ft-checklist-section a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 .ft-org-links { font-size: .9rem; }
 
+/* How forms are judged: one part per organization, small tables that fit a 320 px phone. */
+.ft-judge { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--gray-200); }
+.ft-judge h3, #ft-judged-practice { font-size: 1.2rem; margin-bottom: 8px; scroll-margin-top: 90px; }
+.ft-judge h4 { font-size: 1.05rem; margin: 22px 0 6px; scroll-margin-top: 90px; }
+.ft-judge p { color: var(--gray-600); line-height: 1.7; }
+.ft-judge p + p:not(.ft-ref) { margin-top: 12px; }
+.ft-judge .ft-list, .ft-tips { margin: 8px 0; gap: 8px; line-height: 1.65; }
+#ft-judged > .ft-judge + p, #ft-judged-practice { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--gray-200); }
+#ft-judged-practice { margin-top: 22px; }
+.ft-judge .ft-ref { color: var(--gray-500); font-size: .85rem; line-height: 1.5; }
+.ft-judge p.ft-ref { margin-top: 4px; }
+.ft-table { width: 100%; margin: 16px 0 6px; border-collapse: collapse; background: var(--white); }
+.ft-table caption { padding-bottom: 6px; text-align: left; font-weight: 800; color: var(--navy); }
+.ft-table th, .ft-table td { padding: 10px 12px; border: 1px solid var(--gray-200); text-align: left; vertical-align: top; line-height: 1.5; color: var(--gray-800); }
+.ft-table thead th { background: var(--gray-100); color: var(--navy); }
+.ft-ages th { white-space: nowrap; }
+.ft-geup { display: block; font-size: .85rem; font-weight: 400; color: var(--gray-600); }
+/* Jump links, and the lessons for each belt: every one a comfortable tap. */
+.ft-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.content-section > .ft-chips { margin-top: 14px; }
+.ft-chips a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 4px 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); }
+.ft-chips a:hover { border-color: var(--red); }
+
 .ft-tools { margin: 12px 0 18px; padding: 14px 16px; border-left: 3px solid var(--navy); background: var(--gray-50); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; display: grid; gap: 6px; }
 .ft-progress { font-weight: 700; color: var(--navy); }
 .ft-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -47,6 +71,13 @@
 .ft-list { list-style: disc; padding-left: 20px; color: var(--gray-600); display: grid; gap: 4px; }
 .ft-sources { list-style: disc; padding-left: 22px; display: grid; gap: 8px; color: var(--gray-600); overflow-wrap: anywhere; }
 
+@media (max-width: 480px) {
+  .ft-table th, .ft-table td { padding: 10px 8px; }
+  .ft-traditional { table-layout: fixed; }
+  .ft-traditional thead th:first-child { width: 26%; }
+  .ft-traditional th, .ft-traditional td { overflow-wrap: anywhere; }
+  .ft-ages td { overflow-wrap: anywhere; }   /* long form names with letters at 200% */
+}
 @media (max-width: 640px) {
   .ft-context-fields, .ft-glossary { grid-template-columns: minmax(0, 1fr); }
   .ft-actions .btn { flex: 1 1 100%; }
@@ -55,7 +86,7 @@
 /* Print: the chosen context's checklist with its context line and source links. */
 @media print {
   header, footer, .skip-link, .page-hero, .ft-toc, .ft-context, .ft-actions, #ft-storage, #ft-copy-status,
-  #ft-levels, #ft-disciplines, #ft-questions, #ft-glossary, .ft-notice + .ft-toc { display: none !important; }
+  #ft-levels, #ft-disciplines, #ft-judged, #ft-questions, #ft-glossary, .ft-notice + .ft-toc { display: none !important; }
   body { background: #fff; color: #000; }
   .ft-main { padding: 0; max-width: none; }
   .ft-notice { border: 1px solid #000; background: none; color: #000; }

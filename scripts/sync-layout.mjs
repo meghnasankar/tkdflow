@@ -10,7 +10,9 @@
      <!-- layout:head -->…<!-- /layout:head -->
      <!-- layout:header -->…<!-- /layout:header -->
      <!-- layout:footer -->…<!-- /layout:footer -->
-   and declares its navigation key with <body data-page="…">. */
+   and declares its navigation key with <body data-page="…">.
+   The 23 lesson pages also share their player, the top of “All poses”, the help section and the links to the forms before and
+   after them (layout/lesson-*.html, in regions of the same names; the order is that of data/forms.json). */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,6 +49,40 @@ export function renderFooter() {
   return read('layout/footer.html').trimEnd();
 }
 
+/* ── lesson pages ── */
+const forms = JSON.parse(read('data/forms.json'));
+
+/** The forms before and after one, in the library's order and within its own style. */
+export function neighbors(form) {
+  const style = forms.filter((f) => f.category === form.category && f.lessonUrl), i = style.findIndex((f) => f.id === form.id);
+  return { previous: style[i - 1] || null, next: style[i + 1] || null };
+}
+
+/** What the shared lesson parts say about one form. */
+function lessonValues(form, page) {
+  const { previous, next } = neighbors(form), library = `/forms.html?org=${form.category}`, org = form.organization;
+  const link = (rel, f) => f && `<li><a rel="${rel}" href="/${f.lessonUrl}"><span>${rel === 'prev' ? 'Previous' : 'Next'} form:</span> ${esc(f.name)}</a></li>`;
+  return {
+    id: form.id,
+    name: esc(form.name),
+    org: esc(org),
+    posesNote: esc(page.posesNote || 'Reference count and study pose are shown separately'),
+    moreForms: [link('prev', previous), link('next', next), `<li><a href="${library}">Choose another form</a></li>`].filter(Boolean).join('\n'),
+    // Offered over the view when the lesson has played to its end.
+    offerHref: next ? `/${next.lessonUrl}#player` : library,
+    offerNote: next ? 'Next form' : `Last ${esc(org)} form here`,
+    offerName: next ? esc(next.name) : `All ${esc(org)} forms`,
+  };
+}
+
+export function renderLessonPart(part, form, page) {
+  const values = lessonValues(form, page);
+  return read(`layout/lesson-${part}.html`).trimEnd().replace(/( *)\{\{(\w+)\}\}/g, (m, space, key) => {
+    if (!(key in values)) throw new Error(`layout/lesson-${part}.html: unknown value ${key}`);
+    return space + values[key].replaceAll('\n', `\n${space}`);
+  });
+}
+
 /** Every page declares the site language (layout/pages.json "lang") on its <html> element. */
 export function renderLang(html, file) {
   const re = /<html lang="[^"]*">/;
@@ -65,6 +101,8 @@ export function renderPage(page, html) {
   out = replaceRegion(out, 'head', renderHead(page), page.file);
   out = replaceRegion(out, 'header', renderHeader(page), page.file);
   out = replaceRegion(out, 'footer', renderFooter(), page.file);
+  const form = forms.find((f) => f.lessonUrl === page.file);
+  if (form) for (const part of ['player', 'poses', 'more', 'help']) out = replaceRegion(out, `lesson-${part}`, renderLessonPart(part, form, page), page.file);
   return out;
 }
 

@@ -3,8 +3,9 @@
      { status: 'disabled',    reason }          accounts switched off in config
      { status: 'unavailable', reason }          SDK blocked or service unreachable
      { status: 'ready',       client }          Supabase client ready to use
-   The SDK is only downloaded on account pages, only when accounts are
-   enabled, and always from the exact pinned URL in config.js. */
+   The SDK is only downloaded on account pages and where somebody is signed
+   in, only when accounts are enabled, and always from the exact pinned URL
+   in config.js. */
 import { ACCOUNTS } from '../config.js';
 import { publicKeyProblem } from './key-check.js';
 
@@ -37,6 +38,24 @@ export function storedSessionState(cfg = ACCOUNTS, storage) {
   } catch {
     return 'unknown';
   }
+}
+
+/** True only when it is certain that nobody is signed in in this browser. A page that just wants to know who is there needs no
+ *  account library then: 51 KB to download, 215 KB to read, and a question to the account service on every lesson. A link from an email of the
+ *  account service can end on any page, with the sign-in after the "#": the library has to read that. */
+export function nobodySignedIn(cfg = ACCOUNTS, storage) {
+  return storedSessionState(cfg, storage) === 'absent' && !/[#&]access_token=/.test(globalThis.location?.hash || '');
+}
+/** Sent to the page when the library signs somebody in or out here, also when it could not renew an old sign-in: no other tab tells the header then. */
+export const SESSION_EVENT = 'tkdflow:session';
+
+/** Calls back when somebody signs in in another tab of this browser, or did so before this page was shown again by Back.
+ *  With the library loaded its own signal does that. */
+export function onSignInElsewhere(callback, cfg = ACCOUNTS, win = globalThis.window) {
+  const key = sessionStorageKey(cfg);
+  if (!key) return;
+  win?.addEventListener?.('storage', (event) => { if (event.key === key && event.newValue) callback(); });
+  win?.addEventListener?.('pageshow', (event) => { if (event.persisted && hasStoredSession(cfg)) callback(); });
 }
 
 /** The same honest wording wherever a Log out is checked (header, profile). */
@@ -147,6 +166,9 @@ export async function initAccountService(cfg = ACCOUNTS, deps = {}) {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
     });
     if (!client?.auth) return unavailable('createClient returned no client');
+    client.auth.onAuthStateChange?.((event) => {
+      if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') setTimeout(() => globalThis.window?.dispatchEvent?.(new Event(SESSION_EVENT)), 0);
+    });
     return { status: 'ready', client };
   } catch (err) {
     return unavailable(err?.message || 'createClient');

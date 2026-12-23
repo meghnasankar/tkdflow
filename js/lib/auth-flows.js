@@ -7,7 +7,8 @@ import {
   bounded, fetchOwnProfile, usernameAvailable, upsertProfile, updateProfile, currentSession,
 } from './account-ops.js';
 import { validateProfileInput, validatePasswordPair, diffProfile, routeForProfileLookup, pendingProfileFrom } from './profile-model.js';
-import { mayCreateAccount, isUnderMinimumAge, isKnownUnderMinimumProfile } from './age-gate.js';
+import { AGE_POLICY, mayCreateAccount, isUnderMinimumAge, isKnownUnderMinimumProfile } from './age-gate.js';
+import { discussionAccess } from './discussions.js';
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const TAKEN = 'That username is already taken. Try another.';
@@ -52,8 +53,26 @@ export class SessionGuard {
 export async function signIn(client, { email, password }, opts = {}) {
   if (!EMAIL_RE.test(email || '') || !password) return { kind: 'invalid', message: 'Enter a valid email address and your password.' };
   const { data, error } = await bounded(() => client.auth.signInWithPassword({ email, password }), { ...opts, label: 'Sign-in' });
-  if (error || !data?.session) return { kind: 'error', message: friendlyError(error, 'Sign-in failed. Please try again.') };
+  if (error || !data?.session) {
+    // The service says this only after the right password, so it tells nobody else that the address is known.
+    const unconfirmed = error?.code === 'email_not_confirmed' || /email not confirmed/i.test(error?.message || '');
+    return { kind: 'error', unconfirmed, message: friendlyError(error, 'Sign-in failed. Please try again.') };
+  }
   return { kind: 'signed-in', session: data.session };
+}
+
+/** Ask for the confirmation email once more. This cannot create an account: the service
+ *  looks for one that exists and is waiting, and it sends nothing otherwise. It says "ok"
+ *  for an unknown address and reports trouble (a minute not yet over, a mail that could
+ *  not be sent, a slow answer) only for a waiting one, so all of these get the same words
+ *  here. Two problems are named, because they come before any address is looked at. */
+export async function resendConfirmation(client, email, redirectTo, opts = {}) {
+  if (!EMAIL_RE.test(email || '')) return { kind: 'invalid', message: 'Enter a valid email address.' };
+  const { error } = await bounded(() => client.auth.resend({ type: 'signup', email, options: { emailRedirectTo: redirectTo } }), { ...opts, label: 'Confirmation email' });
+  const offline = error && !error.status && (error.name === 'AuthRetryableFetchError' || /failed to fetch|network|load failed/i.test(error.message || ''));
+  if (offline) return { kind: 'offline', message: friendlyError(error) };
+  if (error?.code === 'over_request_rate_limit') return { kind: 'error', message: friendlyError({ message: 'too many' }) };
+  return { kind: 'asked', message: 'We asked for a new link. If this address still has to be confirmed, the email should arrive within a few minutes.' };
 }
 
 async function provision(client, userId, values, opts) {
@@ -167,6 +186,17 @@ export async function loadOwnProfile(client, guard, opts = {}) {
   return { kind: 'ok', profile: data };
 }
 
+/** Does this change of age turn an adult account into a teen one? The database does that
+ *  at once and for good, and takes down what the member has posted (downgrade_teen_eligibility
+ *  in supabase/community.sql). Only the service knows which kind of account it is; if it
+ *  does not say, the member is asked. */
+async function makesTeenAccount(client, age) {
+  if (typeof age !== 'number' || age >= AGE_POLICY.adultMin) return false;
+  const { data } = await discussionAccess(client);
+  return data?.adult !== false;
+}
+
+/** Outcome 'confirm-teen': nothing was saved; ask, then call again with that age as opts.teenConfirmed. */
 export async function saveProfile(client, guard, original, raw, opts = {}) {
   if (isKnownUnderMinimumProfile(original) || isUnderMinimumAge(raw?.age)) return HELD;
   const t = guard.token();
@@ -186,6 +216,10 @@ export async function saveProfile(client, guard, original, raw, opts = {}) {
     if (!guard.isCurrent(t)) return { kind: 'stale' };
     if (avail.available === false) return { kind: 'invalid', fieldErrors: { username: TAKEN }, message: TAKEN };
   }
+  if (opts.teenConfirmed !== changes.age && await makesTeenAccount(client, changes.age)) {
+    return guard.isCurrent(t) ? { kind: 'confirm-teen', age: changes.age } : { kind: 'stale' };
+  }
+  if (!guard.isCurrent(t)) return { kind: 'stale' };
   const result = await updateProfile(client, t.userId, changes, opts.ms);
   if (!guard.isCurrent(t)) return { kind: 'stale' };
   if (result.error || !result.data?.length) {

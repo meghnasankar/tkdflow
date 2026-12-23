@@ -64,7 +64,7 @@
       "path": "/glossary.html",
       "sitemap": true,
       "title": "Taekwondo words explained — TKDflow",
-      "description": "Short, plain-English meanings for 12 Korean taekwondo terms from Kukkiwon’s terminology reference, such as Chagi, Makgi and Junbi-jase, with source pages and lesson examples where the forms have them."
+      "description": "Short, plain-English meanings for Korean taekwondo terms from Kukkiwon’s terminology reference, such as Chagi, Makgi and Junbi-jase, with source pages and lesson examples where the forms have them."
     },
     {
       "file": "history.html",
@@ -272,7 +272,8 @@
       "path": "/taegeuk-1.html",
       "sitemap": true,
       "title": "Taegeuk Il Jang — 3D study lesson | TKDflow",
-      "description": "Study Taegeuk Il Jang with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+      "description": "Study Taegeuk Il Jang with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side.",
+      "posesNote": "Reference counts and Korean terms"
     },
     {
       "file": "community.html",
@@ -306,7 +307,7 @@
       "path": "/first-tournament.html",
       "sitemap": true,
       "title": "Your first taekwondo tournament — TKDflow",
-      "description": "Step-by-step checklists and plain explanations for a first USA Taekwondo, AAU Taekwondo or American Taekwondo United tournament, for forms and sparring."
+      "description": "Checklists and plain explanations for a first USA Taekwondo, AAU, ATU or ATA tournament: how to enter, what to bring, and how forms are judged."
     },
     {
       "file": "referee.html",
@@ -323,6 +324,14 @@
       "sitemap": true,
       "title": "A practical guide to refereeing taekwondo sparring — TKDflow",
       "description": "Who decides what, how a bout runs, what scores, Gam-jeom penalties and exceptions, commands, stoppages and video review under World Taekwondo’s November 2026 rules, plus AAU youth and Grassroot head-contact rules, with article and page references."
+    },
+    {
+      "file": "scoreboard.html",
+      "key": "scoreboard",
+      "path": "/scoreboard.html",
+      "sitemap": true,
+      "title": "Round timer and scoreboard for taekwondo sparring — TKDflow",
+      "description": "A round clock and scoreboard for sparring practice on a phone, tablet or laptop beside the mat: official round times, points for Blue and Red, undo, injury time and notes on what the rules say."
     },
     {
       "file": "about.html",

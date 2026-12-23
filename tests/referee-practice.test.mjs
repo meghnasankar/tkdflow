@@ -97,7 +97,7 @@ test('desktop: the arena and the call panel sit side by side; phone: one compact
   assert.match(css, /@media \(min-width: 960px\) \{\s*\.rf-play \{ grid-template-columns: minmax\(0, 1fr\) minmax\(320px, 360px\); align-items: start; \}\s*\.rf-stage \{ position: sticky; top: 84px; \}/);
   assert.match(css, /\.rf-options \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
   const phone = css.slice(css.indexOf('@media (max-width: 600px)'), css.indexOf('/* Focus mode'));
-  for (const rule of [/\.rf-hint \{ display: none; \}/, /\.rf-word \{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect\(0 0 0 0\)/, /\.rf-camera \{ flex-wrap: nowrap;/, /\.rf-bar-tools \{ width: 100%; flex-wrap: nowrap;/]) assert.match(phone, rule);
+  for (const rule of [/\.rf-hint \{ display: none; \}/, /\.rf-word \{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect\(0 0 0 0\)/, /\.rf-camera \{ justify-content: space-between; gap: 6px;/, /\.rf-bar-tools \{ width: 100%; justify-content: space-between;/]) assert.match(phone, rule);
   // Arrow-only buttons on phones keep their full accessible names.
   assert.match(practice, /id="rf-prev"><span aria-hidden="true">←<\/span><span class="rf-word"> Previous<\/span><span class="sr-only"> scenario<\/span>/);
   assert.match(practice, /id="rf-next-top"><span class="rf-word">Next<\/span><span class="sr-only"> scenario<\/span> <span aria-hidden="true">→<\/span>/);
@@ -139,6 +139,14 @@ test('focus mode and the reset confirmation are keyboard- and screen-reader-frie
   assert.match(js, /\$\('rf-saved-note'\)\.textContent = savedNote\(progress\.status\);/, 'the label follows what storage actually did');
   assert.doesNotMatch(js, /window\.confirm|alert\(/);
   // If the 3D view can't load (an error from the arena, or no WebGL at all), the step-by-step text opens by itself.
-  assert.match(js, /onError\(\) \{ \$\('rf-status'\)\.textContent = 'The 3D fighters could not load\. The description below has everything needed to answer\.'; \$\('rf-steps-box'\)\.open = true; \}/);
+  // (What it says, and when it offers a reload, is run in lesson-page.test.mjs.)
+  assert.match(js, /onError\(reason\) \{[^]*?\$\('rf-steps-box'\)\.open = true;\s*\},/);
   assert.match(js, /\} catch \{\s*\$\('rf-status'\)\.textContent = 'This browser can’t show the 3D arena\. The description below has everything needed to answer\.';\s*\$\('rf-steps-box'\)\.open = true;/);
+});
+
+test('with large letters on a phone the rows of the practice go on to a second line instead of leaving the page', () => {
+  const css = read('css/referee.css'), phone = css.slice(css.indexOf('@media (max-width: 600px)'), css.indexOf('/* Focus mode:'));
+  for (const row of ['rf-bar-tools', 'rf-camera']) assert.doesNotMatch(phone.match(new RegExp(`\\.${row} \\{[^}]*\\}`))[0], /nowrap/, row);
+  assert.match(phone, /\.rf-focus-toggle, \.rf-views \{ flex: 1 1 0; min-width: min-content; max-width: max-content; \}/, 'at normal size each row stays one row: words break first');
+  assert.match(phone, /\.rf-count \{ white-space: normal; \}/);
 });

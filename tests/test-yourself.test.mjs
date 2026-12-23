@@ -233,6 +233,23 @@ test('back from the lesson the test goes on; opened anew the page is readable an
   p.env.restore();
 });
 
+test('where the browser stores nothing, the list of marked poses does not promise that the marks stay', async () => {
+  for (const refused of [false, true]) {
+    const p = await open('koryo', { refused }), said = () => p.$('#cp-result-text').textContent;
+    p.toggle.click(); p.button(1).click(); p.mark(1).click();
+    assert.match(said(), refused ? /does not let the site store the marks: they are gone when you leave this page\.$/ : /The marks stay in this browser and are gone when you close this tab\.$/);
+    p.env.restore();
+  }
+});
+
+test('starting the test brings its heading to the top, so that the explanation is on the screen of a phone', async () => {
+  const p = await open(), before = p.env.doc.scrolls.length;
+  p.toggle.click();
+  const moved = p.env.doc.scrolls.slice(before);
+  assert.equal(moved.length, 1); same(moved[0].element, p.toggle.parentNode, 'the row with the heading'); assert.equal(moved[0].options.block, 'start');
+  p.env.restore();
+});
+
 test('saved data that is broken or from another lesson is dropped', () => {
   for (const text of [null, '', '{', '[]', '7', 'null']) assert.deepEqual(parseSaved(text, 20), { on: false, hide: 'all', shown: new Set(), unsure: new Set(), last: 0 }, String(text));
   assert.deepEqual(parseSaved('{"on":true,"shown":[1,99,"2",0],"unsure":"3","last":21}', 20), { on: true, hide: 'all', shown: new Set([1]), unsure: new Set(), last: 0 });

@@ -12,6 +12,8 @@ Updated 2026-11-17. These are owner-approved product rules, not a claim of legal
 - Forum moderation is a separately assigned staff permission. A teen moderator can review submissions without gaining public posting permission or access to other members' private profiles.
 - Under-13 individual accounts are unavailable. Parent-managed child profiles are a future feature; no child login, child schema or consent flow is advertised as available.
 - Optional profile age must be 13–99. It is separate from the enrollment answer and cannot grant adult rights.
+- Saving a profile age of 13–17 turns an adult account into a teen account at once: the database takes down its discussions and replies, and a higher age later does not undo it (`downgrade_teen_eligibility` in `supabase/community.sql`). Since 2026-12-23 the profile page asks before it saves such an age, unless the account service says that the account is a teen account already. Members who turned 18 or saved a wrong age are told to write to the support address; see docs/account-data-requests.md, step 3.
+- The age rule is stated behind the age screen only (the register form, About, Start here). The sign-in form and the age question do not name the threshold, so that the screen stays neutral; the sign-in form links to the rules.
 
 ## Production activation
 

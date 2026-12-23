@@ -14,11 +14,12 @@ import { initials } from '../lib/profile-model.js';
 import { currentSession } from '../lib/account-ops.js';
 import { SessionGuard, loadOwnProfile, saveProfile, requestReset, logout } from '../lib/auth-flows.js';
 import {
-  populateBelts, schoolPicker, readProfileForm, showFieldErrors, createStatus, withBusy,
+  populateBelts, schoolPicker, readProfileForm, showFieldErrors, focusField, createStatus, withBusy,
 } from '../lib/profile-form.js';
 import { beltColor } from '../lib/belts.js';
 import { sharedEligibilityStore, INELIGIBLE } from '../lib/age-gate.js';
 import { h, replaceChildren } from '../lib/dom.js';
+import { rememberReturn, forgetReturn } from '../lib/return-to.js';
 
 const $ = (id) => document.getElementById(id);
 const msg = createStatus($('pmsg'));
@@ -117,6 +118,7 @@ async function load() {
     await logout(client, { stillSignedIn: () => storedSessionState() !== 'absent' });   // local sign-out attempt only; the record is untouched
     return;
   }
+  forgetReturn();                                             // the profile is what was asked for; "missing" above still needs the way back
   const p = outcome.profile;
   joinedAt = p.created_at || null;
   original = { full_name: p.full_name, username: p.username, age: p.age ?? null, belt_level: p.belt_level ?? null, school_name: p.school_name ?? null, ...Object.fromEntries(['school_directory_id','school_country','school_region','school_city','school_website'].map(key=>[key,p[key]??null])) };
@@ -150,13 +152,46 @@ async function updateGoogleConnection() {
   status.textContent = connected ? 'Google is connected. You can sign in with Google.' : '';
 }
 
-async function onSave(e) {
-  e.preventDefault();
+/* An age of 13 to 17 on an adult account is asked about first, in the page (as the reset on
+   the referee page), not in a browser window. The focus goes to the safe choice. */
+let askedAge = null;
+function askTeen(age) {
+  askedAge = age;
+  $('teen-title').textContent = `Save ${age} as your age?`;
+  const box = $('teen-confirm');
+  box.hidden = false;
+  $('teen-no').focus({ preventScroll: true });       // the safe choice; the page shows the question, not only its buttons
+  box.scrollIntoView({ block: box.offsetHeight > document.documentElement.clientHeight - 100 ? 'start' : 'nearest' });
+}
+function closeTeen() { $('teen-confirm').hidden = true; }
+/** After one of its two buttons: the page below moves up into the place of the question, and
+ *  the second tap of a quick double tap would land on what stands there now ("Log out", at
+ *  worst). For a moment the profile takes no taps; the keyboard is not affected. */
+function answerTeen() {
+  closeTeen();
+  const page = $('profile-wrap');
+  page.style.pointerEvents = 'none';
+  setTimeout(() => { page.style.pointerEvents = ''; }, 500);
+}
+function cancelTeen() {
+  answerTeen();
+  focusField(showFieldErrors('p', { age: 'Nothing was saved. Check your age, then save again.' }));
+}
+async function confirmTeen() {
+  answerTeen();
+  await onSave(null, askedAge);
+  if (document.activeElement === document.body) $('btn-save')?.focus({ preventScroll: true });   // the pressed button is gone
+}
+
+async function onSave(e, teenConfirmed = null) {
+  e?.preventDefault();
   msg.clear();
+  closeTeen();
   showFieldErrors('p', {});
   await withBusy($('btn-save'), 'Saving…', async () => {
-    const outcome = await saveProfile(client, guard, original, readProfileForm('p'));
+    const outcome = await saveProfile(client, guard, original, readProfileForm('p'), { teenConfirmed });
     if (outcome.kind === 'stale') return;
+    if (outcome.kind === 'confirm-teen') { askTeen(outcome.age); return; }
     if (outcome.kind === 'held') {
       showHeld();
       await logout(client, { stillSignedIn: () => storedSessionState() !== 'absent' });
@@ -172,8 +207,8 @@ async function onSave(e) {
       return;
     }
     const first = showFieldErrors('p', outcome.fieldErrors || {});
-    msg.show(outcome.message, outcome.kind === 'unchanged' ? 'info' : 'error');
-    first?.focus();
+    msg.show(outcome.message, outcome.kind === 'unchanged' ? 'info' : 'error', { scroll: !first });
+    focusField(first);
   });
 }
 
@@ -243,7 +278,7 @@ async function main() {
   });
   const { session, error } = await currentSession(client);
   if (error) { showState('We couldn’t check your sign-in', 'Please try again.', [retryButton('Try again', () => location.reload())]); return; }
-  if (!session) { location.assign('/auth.html'); return; }
+  if (!session) { rememberReturn('/profile.html'); location.assign('/auth.html'); return; }
   guard.switchTo(session.user.id);
   email = session.user.email || '';
   updateGoogleConnection();
@@ -267,7 +302,11 @@ async function main() {
   });
 
   schoolPicker('p');
-  $('edit-form').addEventListener('submit', onSave);
+  $('edit-form').addEventListener('submit', (e) => onSave(e));
+  $('edit-form').addEventListener('input', closeTeen);   // what is changed now was not part of the question
+  $('teen-no').addEventListener('click', cancelTeen);
+  $('teen-yes').addEventListener('click', confirmTeen);
+  $('teen-confirm').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); cancelTeen(); } });
   $('btn-reset').addEventListener('click', onReset);
   $('btn-logout').addEventListener('click', onLogout);
   await load();

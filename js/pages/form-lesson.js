@@ -1,5 +1,6 @@
 /* Only the selected form's factual sequence is loaded. */
-import {loadJSON} from '../lib/data.js';
+import {loadJSON,DataError} from '../lib/data.js';
+import {sayLost} from '../lib/lost-files.js';
 import {createFormMotion} from '../animation/form-motion.js';
 import {mountLesson} from './lesson-player.js';
 import {mountLessonHelp} from '../lib/lesson-help-ui.js';
@@ -10,10 +11,11 @@ async function start(){
   const form=await loadJSON(`/data/lessons/${id}.json`,{validate:f=>f?.id===id&&Array.isArray(f.sequence)&&f.sequence.length&&Array.isArray(f.sources)&&f.sources.length?null:'Missing movement reference'});
   const MOTION=createFormMotion(form);
   await mountLesson({POSES:MOTION.POSES,LESSON:MOTION.LESSON,MOTION});
- }catch{
-  document.getElementById('character-loading').hidden=true;
+ }catch(error){
+  const loading=document.getElementById('character-loading');
   document.getElementById('lesson-canvas').hidden=true;
-  const message=document.getElementById('lesson-fallback');message.hidden=false;message.textContent='This animation could not load. Reload the page to try again, or use the movement references below.';
+  if(error instanceof DataError)sayLost(loading,'Part of this lesson did not download.');
+  else{loading.hidden=true;const message=document.getElementById('lesson-fallback');message.hidden=false;message.textContent='This animation could not load. Reload the page to try again, or use the movement references below.';}
   document.querySelectorAll('.lesson-controls button,.lesson-controls select,#lesson-progress,#btn-copy-link,#study-view,[data-lesson-focus],[data-camera]').forEach(control=>{control.disabled=true;});
   document.getElementById('lesson-clock').textContent='Lesson unavailable';
   // Questions and published answers still work without the animation.

@@ -3,15 +3,25 @@
 .gl-hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
 .gl-hero p { margin-top: 6px; font-size: .98rem; }
 .gl-main { padding-top: 20px; padding-bottom: 48px; }
-.gl-intro { color: var(--gray-600); margin-bottom: 12px; }
+.gl-intro { color: var(--gray-600); margin-top: 12px; }
 .gl-search .search-bar, #gl-q { min-height: 44px; }
+.script-on .gl-search[hidden] { display: block !important; visibility: hidden; }   /* the script is on its way: its place stays free, so nothing jumps */
 .gl-summary { margin: 10px 0; font-weight: 600; color: var(--navy); }
+.script-on .gl-summary:empty::before { content: "\00a0"; }   /* the same for the line with the count */
 .gl-list { display: grid; gap: 12px; }
-.gl-entry { padding: 14px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); overflow-wrap: anywhere; }
+/* With a search in the address, the whole list would be drawn first and then replaced by the words found. It waits for the script, but not for
+   longer than four seconds: if the script does not arrive, the words are there to read. */
+.searching .gl-list { visibility: hidden; animation: gl-show 0s 4s forwards; }
+@keyframes gl-show { to { visibility: visible; } }
+.gl-entry { padding: 14px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); overflow-wrap: anywhere; scroll-margin-top: 90px; }   /* clear of the header */
 .gl-entry h2 { font-size: 1.15rem; margin: 0; }
-.gl-ko { font-weight: 600; color: var(--gray-600); margin-left: 4px; }
+/* Korean in the device's own letters: the words of this list would need ten more font files, which was half of the page's download. */
+.gl-list [lang="ko"] { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+.gl-ko { font-weight: 600; color: var(--gray-600); margin-left: 4px; word-break: keep-all; }   /* a Korean word is not split at the end of a line */
 .gl-en { margin: 2px 0 0; font-weight: 600; color: var(--navy); }
+.gl-also { margin: 2px 0 0; color: var(--gray-600); }
 .gl-plain { margin: 4px 0 0; }
 .gl-meta { margin: 8px 0 0; font-size: .88rem; color: var(--gray-600); }
-.gl-meta a, .gl-source a { color: var(--red-dark); text-decoration: underline; }
+.gl-note-source { font-size: .88rem; color: var(--gray-600); }
+.gl-meta a, .gl-note-source a, .gl-source a { color: var(--red-dark); text-decoration: underline; }
 .gl-source { margin-top: 20px; font-size: .88rem; color: var(--gray-600); }

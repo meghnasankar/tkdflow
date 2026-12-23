@@ -2,7 +2,7 @@
    storage failures, print, sources, no-JS usefulness and no account use. */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {ORGS,DISCIPLINES,DEFAULT_CONTEXT,STORAGE_KEY,parseContext,contextQuery,contextKey,contextLabel,parseScope,applies,eventsHref,progressText,createChecklistStore,storageMessage} from '../js/lib/tournament-guide.js';
 import {validateCommunity} from '../js/lib/validators.js';
 import {installDom,settle} from './helpers/mini-dom.mjs';
@@ -14,7 +14,7 @@ const main=html.slice(html.indexOf('<main'),html.indexOf('</main>'));
 const items=[...main.matchAll(/<li data-item="([^"]+)"([^>]*)>([\s\S]*?)<\/li>/g)].map(([,id,attrs,body])=>({
  id,orgs:parseScope(attrs.match(/data-org="([^"]*)"/)?.[1]),disciplines:parseScope(attrs.match(/data-discipline="([^"]*)"/)?.[1]),body}));
 const CONTEXTS=Object.keys(ORGS).flatMap(org=>Object.keys(DISCIPLINES).map(discipline=>({org,discipline})));
-const OFFICIAL=/^https:\/\/(www\.usatkd\.org|aausports\.org|application\.aausports\.org|image\.aausports\.org|www\.aautkdaz\.com|americantaekwondounited\.com|www\.joinatu\.com|joinatu\.online|storage\.googleapis\.com\/mailerlite-uploads-prod\/1358458\/)/;
+const OFFICIAL=/^https:\/\/(www\.usatkd\.org|aausports\.org|application\.aausports\.org|drive\.google\.com\/file\/d\/1POLryUPZUwdIX03Texak8eYgY9vKfxx2\/|assets\.contentstack\.io\/v3\/assets\/blteb7d012fc7ebef7f\/|atamartialarts\.com\/events\/|www\.ataezsignup\.com\/|www\.aautkdaz\.com|americantaekwondounited\.com|www\.joinatu\.com|joinatu\.online|storage\.googleapis\.com\/mailerlite-uploads-prod\/1358458\/)/;
 
 function memoryStorage(initial=null){
  const data=new Map(initial===null?[]:[[STORAGE_KEY,initial]]);
@@ -33,6 +33,18 @@ test('context comes from shareable query parameters, with safe defaults',()=>{
  assert.equal(contextLabel({org:'atu',discipline:'both'}),'American Taekwondo United · Forms and sparring');
  assert.equal(eventsHref('usatkd'),'/competitions.html?organization=USATKD&status=all');
  assert.equal(eventsHref('all'),'/competitions.html');
+ assert.deepEqual(parseContext('?org=ata&discipline=forms'),{org:'ata',discipline:'forms'});
+ assert.equal(eventsHref('ata'),'/competitions.html?organization=ATA&status=all');
+});
+
+test('a shared link keeps its choices in older Safari, where URLSearchParams has no size',()=>{
+ const size=Object.getOwnPropertyDescriptor(URLSearchParams.prototype,'size');
+ delete URLSearchParams.prototype.size;
+ try{
+  assert.equal(new URLSearchParams('a=1').size,undefined,'the older browser');
+  assert.equal(contextQuery({org:'aau',discipline:'sparring'}),'?org=aau&discipline=sparring');
+  assert.equal(contextQuery(DEFAULT_CONTEXT),'');
+ }finally{if(size)Object.defineProperty(URLSearchParams.prototype,'size',size);}
 });
 
 test('scope matching shows general items everywhere and specific items only in their context',()=>{
@@ -85,7 +97,7 @@ test('blocked, failing and corrupt storage are reported honestly and never crash
 
 test('progress is a concise count, and the reminder note appears once beside it',()=>{
  assert.equal(progressText(3,24,{org:'aau',discipline:'sparring'}),'3 of 24 items checked · AAU Taekwondo · Sparring');
- assert.equal(progressText(1,1,DEFAULT_CONTEXT),'1 of 1 item checked · All three organizations · Forms and sparring');
+ assert.equal(progressText(1,1,DEFAULT_CONTEXT),'1 of 1 item checked · All four organizations · Forms and sparring');
  for(const n of [0,5,24])assert.doesNotMatch(progressText(n,24,DEFAULT_CONTEXT),/ready|eligib|complete|all set|qualified|confirm/i);
  const tools=main.slice(main.indexOf('id="ft-tools"'),main.indexOf('<section class="ft-stage"'));
  assert.match(tools,/id="ft-progress"/);
@@ -116,19 +128,21 @@ test('checklist items are unique, correctly scoped and non-empty in every view',
   const ids=[...stage.matchAll(/data-item="([^"]+)"/g)].map(m=>m[1]);
   assert.ok(items.filter(i=>ids.includes(i.id)).some(i=>applies(i,ctx)),`stage ${n+1} has items for ${contextKey(ctx)}`);
  }
- for(const org of ['usatkd','aau','atu'])assert.ok(items.some(i=>i.orgs.includes(org)),`${org} has specific items`);
+ for(const org of ['usatkd','aau','atu','ata'])assert.ok(items.some(i=>i.orgs.includes(org)),`${org} has specific items`);
  for(const d of ['forms','sparring'])assert.ok(items.some(i=>i.disciplines.includes(d)),`${d} has specific items`);
 });
 
 test('organizer-rule badges and external links point to dated official sources',()=>{
- for(const i of items.filter(i=>/Organizer rule/.test(i.body)))assert.match(i.body,/<a class="ft-source" href="https:\/\/www\.usatkd\.org\//,`${i.id} cites its source`);
+ const RULES={usatkd:/<a class="ft-source" href="https:\/\/www\.usatkd\.org\//,aau:/<a class="ft-source" href="https:\/\/drive\.google\.com\/file\/d\/1POLryUPZUwdIX03Texak8eYgY9vKfxx2\//,ata:/<a class="ft-source" href="https:\/\/atamartialarts\.com\/events\/tournament-rules\//};
+ for(const i of items.filter(i=>/Organizer rule/.test(i.body))){assert.equal(i.orgs.length,1,i.id);assert.match(i.body,RULES[i.orgs[0]],`${i.id} cites its own organization's rules`);}
  for(const i of items.filter(i=>/ft-source/.test(i.body))){const href=i.body.match(/href="([^"]+)"/)[1];assert.match(href,OFFICIAL,`${i.id}: ${href}`);}
  const external=[...main.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1]);
  for(const href of external){assert.match(href,/^https:/,href);assert.match(href,OFFICIAL,`only official organizer sources: ${href}`);}
  const sources=main.slice(main.indexOf('id="ft-sources"'));
  for(const href of new Set(external))assert.ok(sources.includes(`href="${href}"`),`listed in Sources: ${href}`);
- assert.match(sources,/last checked on 17 November 2026/);
- assert.match(sources,/updated 27 February 2026/);assert.match(sources,/not a 2027 rulebook/);
+ assert.match(sources,/last checked on December 23, 2026\. AAU’s own website could not be opened that day, so the three AAU web pages below were last read on November 17, 2026/);
+ assert.equal((sources.match(/href="https:\/\/(application\.)?aausports\.org\//g)||[]).length,3,'the three pages the note means');
+ assert.match(main,/Sources were checked on December 23, 2026, except AAU’s own website, which was last read on November 17, 2026/);
  assert.match(sources,/historical 2026 example/);
 });
 
@@ -146,15 +160,115 @@ test('content keeps organizations distinct and avoids unsupported or universal c
  assert.doesNotMatch(text,/weight[- ]cut|dehydrat|diagnos|concussion|treatment/i,'no medical or weight-cutting advice');
  assert.doesNotMatch(text,/you (are|will be) (eligible|qualified|ready)/i);
  assert.equal((text.match(/current packet|event’s official packet/g)||[]).length<=3,true,'one clear packet note, not repeated cautions');
- assert.match(text,/Exact 2027 dates and locations were still to be announced/);
+ assert.match(text,/Exact 2027 dates were still to be announced on November 17, 2026/);
  assert.match(text,/ATU announced May 28–29, 2027, for Nationals at the Gas South Convention Center in Duluth, Georgia/);
+});
+
+const part=(from,to)=>{const start=main.indexOf(from);assert.ok(start>=0,from);return main.slice(start,main.indexOf(to,start));};
+const plain=x=>x.replace(/<[^>]+>/g,'').replace(/\s+/g,' ');
+
+test('AAU statements come from the handbook in force since November 1, 2026, the one the referee pages use',()=>{
+ const url='https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing',card=part('id="ft-org-aau"','</article>');
+ assert.ok(card.includes(`<a href="${url}">AAU Taekwondo handbook</a>`));assert.ok(read('referee-guide.html').includes(url));
+ assert.doesNotMatch(html,/25-26-AAUTKDHandbook|2025–26 handbook/,'the edition it replaced');
+ for(const fact of [/in effect since November 1, 2026/,/combined forms \(forms of different styles in one division\), sport poomsae, point and continuous-point sparring, and Olympic-style sparring/,/first has to compete at a district or regional qualifier/,/age on December 31/,/Every coach at an AAU event must have a current certification/])assert.match(plain(card),fact);
+});
+
+test('ATA has a card, a choice and checklist points of its own, and is kept apart from ATU',()=>{
+ assert.match(main,/<option value="atu">American Taekwondo United \(ATU\)<\/option>\s*<option value="ata">ATA Martial Arts<\/option>/);
+ const card=part('id="ft-org-ata"','</article>'),text=plain(card);
+ assert.match(text,/It is not ATU \(American Taekwondo United\)/);assert.match(plain(part('id="ft-org-atu"','</article>')),/It is not the ATA \(American Taekwondo Association/);
+ for(const fact of [/current ATA membership, you train regularly at an ATA-licensed school or club, and your instructor agrees/,/Class C is an in-school tournament, only for students of the school owner or owners who hold it\. Classes A and B are regional/,/needs an account at ATAezsignup/,/sign up by 8:00 a\.m\. Central Time on the Wednesday before\. After that you can still sign up at the event, at a higher price/,/traditional forms, traditional weapons, combat weapons sparring, point sparring or one-steps/,/white belts do not need the patch/,/do not give the schedule or the fee of each event\. The school or host decides/])assert.match(text,fact);
+ for(const href of ['https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/','https://atamartialarts.com/events/tournament-faqs/','https://www.ataezsignup.com/','/competitions.html?organization=ATA&amp;status=all'])assert.ok(card.includes(`href="${href}"`),href);
+ assert.deepEqual(items.filter(i=>i.orgs.includes('ata')).map(i=>i.id),['ata-class','ata-registration','ata-sparring-gear']);
+ assert.equal(items.filter(i=>i.orgs.includes('ata')&&i.orgs.includes('atu')).length,0);
+ // The rules name a closing date for regional tournaments, so nothing on the page may deny it.
+ assert.doesNotMatch(text,/no closing date/);assert.match(plain(items.find(i=>i.id==='ata-registration').body),/regional tournament, do it by 8:00 a\.m\. Central Time on the Wednesday before/);
+});
+
+test('ATA: who may do one-steps and creative events, and what coaching from the side can cost',()=>{
+ const text=plain(part('id="ft-org-ata"','</article>'));
+ assert.match(text,/One-steps are for white, orange and yellow belts, who may do point sparring too/);
+ assert.match(text,/For a creative or Xtreme event you must also enter the traditional event that goes with it/);
+ assert.match(text,/must leave the ring area\. If that person stays, the competitor is disqualified/);
+});
+
+test('the sparring card names whose rules its link explains, because ATA families see it too',()=>{
+ assert.match(part('<div class="pair-card" data-discipline="sparring">','</div>'),/#rg-winning">[^<]*\(World Taekwondo and AAU\)<\/a>/);
+});
+
+test('how forms are judged: points, deductions, time limit and restart, each with its rule book, article and page',()=>{
+ const usat=part('aria-labelledby="ft-judged-usatkd"','</section>'),text=plain(usat);
+ assert.match(text,/in effect from January 1, 2027\. Each judge gives up to 10 points/);assert.match(text,/Accuracy, 4 points/);assert.match(text,/Presentation, 6 points: speed and power \(2\), rhythm and tempo \(2\), and expression of energy \(2\)/);
+ const costs=[...usat.slice(0,usat.indexOf('</table>')).matchAll(/<tr><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)].map(m=>[m[1].split(/[:,]/)[0],m[2]]);
+ assert.deepEqual(costs,[['A small mistake','0.1 each time'],['A big mistake','0.3 each time'],['Starting the form again','0.6'],['Finishing after the time limit','0.3'],['Crossing the boundary line with both feet','0.3']]);
+ assert.match(text,/time limit, which is 90 seconds/);
+ for(const cite of ['Art. 15, p. 27','Art. 16.1.2, p. 29','Art. 16.1.4, p. 31','Art. 10, p. 20','Art. 18, p. 35','Traditional Poomsae rules, Art. 4.1.3, p. 5; Art. 5, p. 9; Art. 7, p. 11; Art. 8, p. 12; Art. 16, p. 21'])assert.ok(text.includes(cite),cite);
+ // The other organizations judge differently, and only what was read is stated.
+ const aau=plain(part('aria-labelledby="ft-judged-aau"','</section>')),atu=plain(part('aria-labelledby="ft-judged-atu"','</section>')),ata=plain(part('aria-labelledby="ft-judged-ata"','</section>'));
+ assert.match(aau,/technique \(up to 5\), power \(4\), focus \(3\), rhythm \(2\) and grace \(1\), then raises a flag/);assert.match(aau,/Ch\. 7, Art\. II, pp\. 115–116/);assert.match(aau,/Sport poomsae:[\s\S]*You may start again once, which costs 0\.6\.[\s\S]*Art\. 7\.5, p\. 99/);
+ assert.match(aau,/a form from the list for their rank or a lower rank[\s\S]*With a form that is not allowed for your rank, you can be disqualified\. Ch\. 7, Art\. IV, pp\. 117–118; Art\. V\.B\.5, p\. 119/);
+ assert.match(plain(part('id="ft-judged-practice"','</ul>')),/In USA Taekwondo poomsae and AAU sport poomsae, a small slip costs 0\.1 and a new start costs 0\.6/);
+ assert.match(atu,/found no page where ATU explains how forms are scored, so ask the organizer/);assert.match(atu,/packet, p\. 6/);
+ assert.match(ata,/Each judge gives 1 to 9 points by comparing you with the others in your ring/);assert.match(ata,/You get one try/);assert.match(ata,/four or more moves in a row/);
+ assert.match(plain(part('id="ft-judged"','id="ft-checklist"')),/ITF events have rules of their own for patterns\. We have not read them/);
+});
+
+test('the forms for each belt are USA Taekwondo’s list, and every number opens that lesson',()=>{
+ const belts=part('aria-labelledby="ft-belt-forms"','</section>');
+ const rows=[...belts.matchAll(/class="belt belt-(\w+)">[\s\S]*?<\/span>(\w+)<\/span> <span class="ft-geup">([^<]+)<\/span><\/th><td>([\s\S]*?)<\/td>/g)].map(([,color,name,geup,cell])=>[color,name,geup,[...cell.matchAll(/<a href="\/taegeuk-(\d)\.html"><span class="sr-only">Taegeuk <\/span>(\d)<\/a>/g)].map(m=>{assert.equal(m[1],m[2]);return Number(m[1]);})]);
+ assert.deepEqual(rows,[['yellow','Yellow','8th and 7th geup',[1,2]],['green','Green','6th and 5th geup',[1,2,3,4]],['blue','Blue','4th and 3rd geup',[3,4,5,6]],['red','Red','2nd and 1st geup',[4,5,6,7,8]]]);
+ const ages=[...belts.slice(belts.indexOf('ft-ages')).matchAll(/<th scope="row">([^<]+)<\/th><td>([\s\S]*?)<\/td>/g)].map(m=>[m[1],plain(m[2])]);
+ assert.deepEqual(ages.slice(0,3),[['6–11','Taegeuk 4 to 8, Koryo, Keumgang'],['12–14','Taegeuk 4 to 8, Koryo, Keumgang, Taebaek'],['15–17','Taegeuk 5 to 8, Koryo, Keumgang, Taebaek, Pyongwon']]);
+ for(const [,file] of part('id="ft-judged"','id="ft-checklist"').matchAll(/href="\/([a-z0-9-]+\.html)"/g))assert.ok(existsSync(new URL('../'+file,import.meta.url)),file);
+ assert.match(plain(belts),/Art\. 7, pp\. 12–15; Art\. 8, pp\. 16–17\. AAU handbook, Ch\. 6, Art\. 3\.3, p\. 95; Art\. 4, p\. 96/);
+ assert.match(plain(belts),/The list has no line for white belts/);
+ const css=read('css/tournament.css');assert.match(css,/\.ft-chips a \{[^}]*min-width: 44px; min-height: 44px/,'a finger hits one number');
+ // With letters at 200% on a 320 px phone, long words break instead of being cut off.
+ assert.match(css,/@media \(max-width: 480px\) \{[^@]*\.ft-ages td \{ overflow-wrap: anywhere; \}/);assert.match(css,/@media \(max-width: 480px\) \{[^@]*\.ft-traditional \{ table-layout: fixed; \}[^@]*\.ft-traditional th, \.ft-traditional td \{ overflow-wrap: anywhere; \}/);
+ assert.match(css,/\.page-hero \.section-label, \.ft-main \.section-label \{ overflow-wrap: anywhere; \}/);
+});
+
+test('traditional poomsae has its own list, and the belt table says that it is not that list',()=>{
+ const start=main.indexOf('id="ft-traditional"'),trad=main.slice(start,main.indexOf('</section>',start)),text=plain(trad);
+ const rows=[...trad.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([\s\S]*?)<\/td><td>([\s\S]*?)<\/td><\/tr>/g)].map(m=>[m[1],plain(m[2]).replace(/&nbsp;/g,' '),plain(m[3])]);
+ assert.deepEqual(rows,[
+  ['Yellow','Taegeuk 1, 2; Palgwe 1, 2','Chon-Ji, Dan-Gun'],['Green','Taegeuk 1, 2; Palgwe 3, 4','Do-San, Won-Hyo'],['Blue','Taegeuk 5, 6; Palgwe 5, 6','Yul-Gok, Joong-Gun'],
+  ['Red','Taegeuk 7, 8; Palgwe 7, 8','Toi-Gye, Hwa-Rang, Choong-Moo'],['Black, 1st dan','Koryo','Kwang-Gae, Po-Eun, Ge-Baek']]);
+ assert.match(text,/With any other form you are disqualified/);assert.match(text,/There are three divisions/);
+ assert.match(text,/30\.0 or higher\), black belts may enter traditional poomsae or the poomsae with points described above, but not both/);assert.match(text,/Art\. 4\.1\.3, p\. 5/);
+ const belts=part('aria-labelledby="ft-belt-forms"','</section>'),before=belts.slice(0,belts.indexOf('<table'));
+ assert.match(before,/<strong>This list is only for those two events\.<\/strong>/);
+ assert.match(before,/<span data-org="usatkd">Traditional poomsae[^<]*<a href="#ft-traditional">/);assert.match(before,/<span data-org="aau">AAU combined forms has a list of its own/);
+});
+
+test('page: choosing an organization or a discipline shows only its judging, with the belt list for both that use it',async()=>{
+ const mainHtml=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7);
+ const shown=async query=>{
+  const env=installDom({url:`https://tkdflow.com/first-tournament.html${query}`});
+  try{
+   parseInto(env.doc,env.doc.body,mainHtml);
+   // The test DOM has no :not(), which the page uses to leave the checklist rows out.
+   const find=env.doc.querySelectorAll.bind(env.doc);
+   env.doc.querySelectorAll=query=>query.split(',').flatMap(one=>{const [want,not]=one.split(':not(');return find(want).filter(el=>!not||!el.matches(not.slice(0,-1)));});
+   await import(`../js/pages/first-tournament.js?run=judged-${encodeURIComponent(query)}`);await settle(4);
+   const visible=el=>{for(let e=el;e;e=e.parentNode)if(e.hidden)return false;return true;};
+   const shownText=el=>el.hidden?'':el.childNodes.map(n=>n.childNodes?.length?shownText(n):n.textContent).join('');
+   const drawn=/You do not choose the form in these two events\. One or two forms are drawn/;
+   const ids=['ft-org-ata','ft-org-atu','ft-judged-usatkd','ft-judged-aau','ft-judged-atu','ft-judged-ata','ft-belt-forms','ft-judged-practice'].filter(id=>visible(env.doc.getElementById(id)));
+   return {ids,ages:visible(env.doc.querySelector('.ft-ages')),drawn:drawn.test(shownText(env.doc.getElementById('ft-belt-forms').parentNode)),toc:visible(env.doc.querySelector('.ft-toc a[href="#ft-judged"]')),label:env.doc.getElementById('ft-print-context').textContent};
+  }finally{env.restore();}
+ };
+ assert.deepEqual(await shown('?org=ata'),{ids:['ft-org-ata','ft-judged-ata','ft-judged-practice'],ages:false,drawn:false,toc:true,label:'Showing guidance for ATA Martial Arts · Forms and sparring.'});
+ assert.deepEqual(await shown('?org=aau&discipline=forms'),{ids:['ft-judged-aau','ft-belt-forms','ft-judged-practice'],ages:false,drawn:true,toc:true,label:'Showing guidance for AAU Taekwondo · Forms.'});
+ const sparring=await shown('?org=usatkd&discipline=sparring');assert.deepEqual([sparring.ids,sparring.toc],[[],false]);
 });
 
 test('the page is useful without JavaScript and filters/print are enhancements',()=>{
  assert.match(html,/<form class="ft-context" id="ft-context" action="\/first-tournament\.html" method="get" hidden>/,'selector appears only when JavaScript can apply it');
  assert.match(html,/<div class="ft-tools" id="ft-tools" hidden>/);
  assert.match(html,/<noscript><p class="field-help">All organizations and both disciplines are shown\./);
- for(const id of ['ft-levels','ft-organizations','ft-disciplines','ft-checklist','ft-questions','ft-glossary','ft-sources'])assert.match(main,new RegExp(`id="${id}"`));
+ for(const id of ['ft-levels','ft-organizations','ft-disciplines','ft-judged','ft-checklist','ft-questions','ft-glossary','ft-sources'])assert.match(main,new RegExp(`id="${id}"`));
  assert.equal((main.match(/<dt>/g)||[]).length>=13+3,true,'glossary and event levels are static content');
  assert.deepEqual([...main.matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]),[...Object.keys(ORGS),...Object.keys(DISCIPLINES)]);
  assert.match(main,/<label for="ft-org">Organization<\/label>/);assert.match(main,/<label for="ft-discipline">Discipline<\/label>/);
@@ -162,7 +276,7 @@ test('the page is useful without JavaScript and filters/print are enhancements',
  for(const hiddenPart of ['header','footer','.page-hero','.ft-context','.ft-actions','#ft-glossary'])assert.ok(print.includes(hiddenPart),`print hides ${hiddenPart}`);
  assert.match(print,/\[hidden\] \{ display: none !important; \}/,'print shows only the chosen context');
  assert.match(print,/#ft-sources a\[href\^="http"\]::after \{ content: " \(" attr\(href\) "\)"/,'printed source links show their address');
- assert.match(main,/id="ft-print-context">Showing guidance for all three organizations, forms and sparring\./);
+ assert.match(main,/id="ft-print-context">Showing guidance for all four organizations, forms and sparring\./);
 });
 
 test('the guide uses no account, personal data, network or cloud service',()=>{
@@ -187,7 +301,7 @@ test('the guide is discoverable from Events, Community resources and the footer'
  const events=read('competitions.html');
  assert.match(events,/<p class="events-guide-link">First tournament\? <a href="\/first-tournament\.html">Use our checklists<\/a><\/p>/);
  assert.ok(events.indexOf('class="events-guide-link"')<events.indexOf('id="event-filters"'),'before the search box, where someone new to tournaments sees it');
- assert.match(events,/<p>Checklists for USA Taekwondo, AAU and ATU events are in the <a href="\/first-tournament\.html">first-tournament guide<\/a>\./,'and again below the list');
+ assert.match(events,/<p>Checklists for USA Taekwondo, AAU, ATU and ATA events are in the <a href="\/first-tournament\.html">first-tournament guide<\/a>\./,'and again below the list');
  assert.match(read('competitions.html'),/<p id="events-overview">/,'the events summary element is unchanged');
  const community=JSON.parse(read('data/community.json'));
  assert.equal(validateCommunity(community),null);

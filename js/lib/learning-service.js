@@ -1,6 +1,6 @@
 /* Private account state stays in memory; only visitor state uses browser storage. */
 import {bounded,currentSession} from './account-ops.js';
-import {getAccountService,initAccountService,hasStoredSession} from './account-service.js';
+import {getAccountService,initAccountService,hasStoredSession,nobodySignedIn,onSignInElsewhere} from './account-service.js';
 import {createEligibilityStore,INELIGIBLE} from './age-gate.js';
 import {FORM_IDS,GUEST_KEY,learningRecord,validPatch,mergePatch,applyLearningPatch,createBrowserLearningStore} from './learning-model.js';
 /** The server refused because the signed-in account has not confirmed its email or completed its profile. */
@@ -97,6 +97,7 @@ export function getLearningService(){
  let attempts=0,subscription=null;
  async function start(){
   if(createEligibilityStore().read()===INELIGIBLE){learning.allowAccount=false;await learning.connect(null,null);return;}
+  if(!learning.client&&nobodySignedIn()){await learning.connect(null,null);return;}
   subscription?.unsubscribe();
   const service=learning.client?{status:'ready',client:learning.client}:await (++attempts===1?getAccountService():initAccountService());
   if(service.status!=='ready'){if(hasStoredSession())learning.unavailable();else await learning.connect(null,null);return;}
@@ -104,7 +105,8 @@ export function getLearningService(){
   subscription=client.auth.onAuthStateChange((event,session)=>{
    if(!['SIGNED_IN','SIGNED_OUT','USER_UPDATED','TOKEN_REFRESHED'].includes(event))return;
    authObserved=true;
-   setTimeout(()=>{const id=session?.user?.id||null;if(id!==learning.owner||(event==='USER_UPDATED'&&learning.mode==='unavailable'))learning.connect(client,id);},0);
+   // (The first answer counts also when it is “nobody”: an old sign-in that could not be renewed.)
+   setTimeout(()=>{const id=session?.user?.id||null;if(id!==learning.owner||!learning.generation||(event==='USER_UPDATED'&&learning.mode==='unavailable'))learning.connect(client,id);},0);
   }).data?.subscription;
   const result=await currentSession(client);
   if(authObserved)return;
@@ -112,6 +114,7 @@ export function getLearningService(){
   await learning.connect(client,result.session?.user?.id||null);
  }
  learning.start=start;start();watchDay(learning);
+ onSignInElsewhere(()=>{if(!learning.client)start();});
  window.addEventListener('storage',event=>{if(event.key===GUEST_KEY&&learning.mode==='browser')learning.reread();});
  // Safari keeps a page for Back and does not tell it what the pages in between saved, or who signed in or out there.
  window.addEventListener('pageshow',async event=>{

@@ -4,6 +4,30 @@
 .rf-main { max-width: 1240px; }
 /* The guide's first action, under its title: straight to the 3D practice arena. */
 .rg-hero-action { margin: 18px 0 0; }
+.page-hero .section-label { overflow-wrap: anywhere; }   /* "Competitions" with letters at 200% on a small phone */
+/* The guide's contents, lists, tables, commands and article references. */
+.rg-toc ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; padding: 0; list-style: none; }
+.rg-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 7px 14px; border: 1px solid var(--gray-300); border-radius: 20px; color: var(--navy); font-weight: 600; font-size: .88rem; }
+.rg-toc a:hover { border-color: var(--red); color: var(--red-dark); }
+.rg-commands dt { font-weight: 700; color: var(--navy); }
+.rg-commands dd { margin: 0 0 10px; color: var(--gray-600); line-height: 1.6; }
+.rg-main h3 { font-size: 1.1rem; margin: 22px 0 8px; }
+.rg-list { display: grid; gap: 10px; margin: 10px 0; padding-left: 22px; color: var(--gray-600); line-height: 1.65; }
+ul.rg-list { list-style: disc; }
+ol.rg-list { list-style: decimal; }
+.rg-list ol { display: grid; gap: 4px; margin: 6px 0 0; padding-left: 22px; list-style: decimal; }
+.rg-ref, .content-section > .rg-ref-line { font-size: .85rem; color: var(--gray-500); }
+.rg-table { width: 100%; margin: 16px 0; border-collapse: collapse; background: var(--white); }
+.rg-table caption { padding-bottom: 6px; text-align: left; font-weight: 800; color: var(--navy); }
+.rg-table th, .rg-table td { padding: 10px 12px; border: 1px solid var(--gray-200); text-align: left; vertical-align: top; line-height: 1.5; }
+.rg-table thead th { background: var(--gray-100); color: var(--navy); }
+/* Three columns of text on a phone: set widths and smaller cells, so the last column is not cut off. */
+@media (max-width: 480px) {
+  .rg-table { table-layout: fixed; font-size: .9rem; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 3; overflow-wrap: anywhere; }   /* no “cas-es” */
+  .rg-table caption { font-size: 1rem; }
+  .rg-table th, .rg-table td { padding: 8px 6px; }
+  .rg-table thead th:first-child { width: 32%; }
+}
 .rf-disclaimer { margin: 0 0 20px; padding: 12px 16px; border-left: 3px solid var(--gold); background: var(--gold-light); color: #713F12; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; line-height: 1.6; }
 .rf-disclaimer a, .rf-profile-list a, .rf-course-list a, .rf-source a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 
@@ -15,7 +39,7 @@
 .rf-head h2 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin: 0; }
 .rf-head h2:focus { outline: none; }
 .rf-bar-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.rf-stepper { display: inline-flex; align-items: center; gap: 2px; }
+.rf-stepper { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; }
 .rf-count { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--gray-600); font-size: .9rem; padding: 0 6px; white-space: nowrap; }
 
 /* Arena beside the call panel */
@@ -80,6 +104,8 @@
 
 /* All scenarios */
 .rf-list { margin-bottom: 48px; }
+.rf-aside { margin: -28px 0 48px; color: var(--gray-600); line-height: 1.6; }
+.rf-aside a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 .rf-list-title { font-size: 1.1rem; margin-bottom: 10px; }
 .rf-scenarios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; }
 .rf-item { width: 100%; height: 100%; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 9px 12px; border: 1px solid var(--gray-200, #dde3ea); border-radius: var(--radius-sm); background: white; cursor: pointer; font: inherit; }
@@ -96,12 +122,16 @@
   .rf-bar { gap: 6px; margin-bottom: 8px; }
   .rf-profile { font-size: .78rem; }
   .rf-head h2 { font-size: 1.15rem; }
-  .rf-bar-tools { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 4px; }
+  /* One row each; only with large letters, when the longest words no longer fit beside each other, a part goes on to the next row. */
+  .rf-bar-tools { width: 100%; justify-content: space-between; gap: 4px; }
+  .rf-stepper { flex: 0 0 auto; }
+  .rf-count { white-space: normal; }
+  .rf-focus-toggle, .rf-views { flex: 1 1 0; min-width: min-content; max-width: max-content; }
   .rf-bar-tools .btn { padding: 6px 10px; min-height: 40px; }
   .rf-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* arrows only; the name stays */
   .rf-controls { gap: 6px 8px; margin-top: 8px; }
   .rf-scrub { flex-basis: 100%; order: 3; }
-  .rf-camera { flex-wrap: nowrap; justify-content: space-between; gap: 6px; margin-top: 2px; }
+  .rf-camera { justify-content: space-between; gap: 6px; margin-top: 2px; }
   .rf-views { flex-wrap: nowrap; gap: 0; }
   .rf-camera .btn { padding: 4px 5px; font-size: .78rem; min-height: 36px; }
   .rf-hint { display: none; }

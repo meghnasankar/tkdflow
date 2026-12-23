@@ -69,8 +69,9 @@ export function setUpTest(toggle) {
   const byLink = !returned && document.referrer.split(/[?#]/)[0] === lesson;
   if (!returned && !byLink) state.on = false;
 
+  let kept = true;
   const save = () => {
-    try { sessionStorage.setItem(key, JSON.stringify({ ...state, shown: [...state.shown], unsure: [...state.unsure] })); } catch { /* see above */ }
+    try { sessionStorage.setItem(key, JSON.stringify({ ...state, shown: [...state.shown], unsure: [...state.unsure] })); kept = true; } catch { kept = false; }
   };
   const row = (n) => rows[n - 1];
   const part = (n, name) => row(n).querySelector(`.cp-${name}`);
@@ -102,6 +103,7 @@ export function setUpTest(toggle) {
   }
 
   function paint() {
+    save();
     const { on, unsure } = state, n = nextHidden(count, state.shown, state.last), marked = [...unsure].sort((a, b) => a - b);
     if (on && !part(1, 'pose-btn')) rows.forEach((_, i) => addControls(i + 1));
     main.classList.toggle('is-test', on);
@@ -118,14 +120,13 @@ export function setUpTest(toggle) {
 
     result.hidden = !on && !unsure.size;
     $('cp-result-text').textContent = (on && !n ? 'You have seen every pose. ' : '') + (unsure.size
-      ? 'Each link opens the lesson, paused on that pose. The marks stay in this browser and are gone when you close this tab.'
+      ? `Each link opens the lesson, paused on that pose. ${kept ? 'The marks stay in this browser and are gone when you close this tab.' : 'This browser does not let the site store the marks: they are gone when you leave this page.'}`
       : 'You have not marked a pose. When you see a pose and did not know it, press “Not sure” under it.');
     $('cp-unsure').replaceChildren(...marked.map((m) => h('li', {},
       h('a', { href: row(m).querySelector('.cp-head a').getAttribute('href'), text: `Pose ${m}` }), ` ${counts[m - 1]}`,
       !on || state.shown.has(m) ? ` · ${words(m, 'name')}` : null)));
     $('cp-again').hidden = $('cp-clear').hidden = !unsure.size;
     $('cp-restart').hidden = $('cp-stop').hidden = !on;
-    save();
   }
 
   function goTo(el, scrollTo = el) {
@@ -186,7 +187,7 @@ export function setUpTest(toggle) {
     goTo(toggle, toggle.parentNode);
   }
 
-  toggle.addEventListener('click', () => (state.on ? stop() : begin(() => true)));
+  toggle.addEventListener('click', () => { if (state.on) return stop(); begin(() => true); toggle.parentNode.scrollIntoView({ block: 'start' }); });
   choices.forEach((c) => c.addEventListener('change', () => { state.hide = c.value; paint(); }));
   list.addEventListener('click', (e) => {
     const li = e.target.closest('li');

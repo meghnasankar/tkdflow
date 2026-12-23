@@ -1,5 +1,6 @@
 /* My school's forms: private, browser-only organizer. */
 .sp-main { padding-top: 28px; }
+@media screen { .sp-main { min-height: calc(100vh - 240px); } }   /* the script fills this part: until then the footer stays below the window */
 .sp-intro { display: grid; gap: 8px; margin-bottom: 12px; color: var(--gray-600); line-height: 1.6; }
 .sp-intro a, .sp-nojs a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 .sp-storage { font-size: .88rem; color: var(--gray-600); margin-bottom: 16px; }

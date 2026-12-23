@@ -48,7 +48,7 @@ async function page(id='taegeuk-1',{search='',ready=false,sound=false}={}){
  }
  const t=globalThis.__playTest={framing:tiny,ready,views:0,destroyed:0,draws:[]};
  const {mountLesson}=await import(`../js/pages/lesson-player.js?run=${Math.random()}`);
- await mountLesson(PATHS[id]);
+ await mountLesson(PATHS[id]);assert.ok(await until(()=>t.views===1),'the view is made a moment after the page (what the page does until then: tests/lesson-early.test.mjs)');
  const $=i=>env.doc.getElementById(i),region=$('player-region');
  const press=(k,o={})=>{const target=o.target||region,e=env.event('keydown',{key:k,bubbles:true,...o});e.target=target;target.dispatchEvent(e);return e;};
  const click=el=>el.dispatchEvent(env.event('click',{bubbles:true}));
@@ -302,18 +302,18 @@ test('all 23 lesson pages: start button over the view; timeline and bar follow t
   const at=s=>{const i=region.indexOf(s);assert.ok(i>0,`${url}: ${s}`);return i;};
   const order=['<canvas id="lesson-canvas"','id="lesson-start"','<div class="progress-wrap">','<div class="lesson-controls"','<div class="move-info"','<p class="player-keys"'].map(at);
   assert.deepEqual([...order].sort((a,b)=>a-b),order,`${url}: view, Play lesson, timeline, playback bar, current move, key help`);
-  assert.equal((html.match(/id="btn-start"/g)||[]).length,1);assert.equal((html.match(/lesson-play/g)||[]).length,1,`${url}: one Play/Pause in the bar`);
+  assert.equal((html.match(/id="btn-start"/g)||[]).length,1);assert.equal((html.match(/lesson-play"/g)||[]).length,1,`${url}: one Play/Pause in the bar`);
   assert.doesNotMatch(html,/\bautoplay\b/,`${url}: nothing autoplays`);
   const ids=[...controlsOf(html).matchAll(/<(?:button|select) [^>]*id="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(ids,[...PRIMARY,...SECONDARY],`${url}: primary row first, then the secondary controls`);
-  assert.match(controlsOf(html),/id="btn-play" aria-label="Play" disabled><span aria-hidden="true">▶<\/span><span id="play-label">Play<\/span>/,`${url}: Play keeps its visible label, and is off until the performer is there`);
+  assert.match(controlsOf(html),/id="btn-play" aria-label="Play" disabled><svg class="ctrl-sign sign-play"[^>]*aria-hidden="true"[^]*?<\/svg><svg class="ctrl-sign sign-pause"[^>]*aria-hidden="true"[^]*?<\/svg><span id="play-label">Play<\/span>/,`${url}: Play keeps its visible label, and is off until the performer is there`);
  }
  // Keyboard order on a real page: Tab reaches the start button, the time slider, then the bar in the order it is seen.
  const env=installDom({url:'https://tkdflow.com/koryo.html'}),html=read('koryo.html');
  try{
   parseInto(env.doc,env.doc.body,html.slice(html.indexOf('<main'),html.indexOf('</main>')+7));
   const region=env.doc.getElementById('player-region');
-  const tab=region.querySelectorAll('button,select,input,a').filter(e=>!e.closest('.lesson-view-toolbar, #character-loading')).map(e=>e.id);   // (a reload link shows only while loading)
+  const tab=region.querySelectorAll('button,select,input,a').filter(e=>!e.closest('.lesson-view-toolbar, #character-loading, #voice-waiting, #lesson-offer')).map(e=>e.id);   // (a reload link shows only while loading, and the other two only while the voice loads and at the end)
   assert.deepEqual(tab.slice(0,2+PRIMARY.length+SECONDARY.length),['btn-start','lesson-progress',...PRIMARY,...SECONDARY]);
  }finally{env.restore();}
 });
@@ -333,7 +333,9 @@ const prop=(r,name)=>r.body.match(new RegExp(`(?:^|;)\\s*${name}:\\s*([^;]+)`))?
 
 test('stylesheet: Play/Pause stays labeled and large in every layout, Study view included; nothing in the bar is visually hidden',()=>{
  const HIDES=/clip-path|clip:|width: 1px|display: none|visibility: hidden|font-size: 0|opacity: 0\b/;
- for(const r of RULES.filter(r=>/play-label|lesson-play|replay-label|speed-label|#btn-|#frame-/.test(r.selector)))
+ // (of Play's two signs only the one that fits is drawn)
+ const signs='.lesson-play:not([aria-pressed="true"]) .sign-pause, .lesson-play[aria-pressed="true"] .sign-play';assert.equal(prop(RULES.find(r=>r.selector===signs),'display'),'none');
+ for(const r of RULES.filter(r=>r.selector!==signs&&/play-label|lesson-play|replay-label|speed-label|#btn-|#frame-/.test(r.selector)))
   assert.doesNotMatch(r.body,HIDES,`${r.media||'all'} ${r.selector}: never visually hidden`);
  const playHeights=RULES.filter(r=>/(^|[ ,])\.lesson-play( |,|$)/.test(r.selector)&&prop(r,'height')).map(r=>[r.media||'all',parseFloat(prop(r,'height'))]);
  assert.ok(playHeights.some(([m])=>m===SHORT),'short landscape Study sets its own Play height');

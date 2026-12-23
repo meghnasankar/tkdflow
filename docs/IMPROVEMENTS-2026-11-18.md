@@ -4024,3 +4024,374 @@ Measured with a simulated slow phone: 1.6 Mbit/s, 150 ms to the server, a proces
 - **Who hears of it:** GitHub writes to the person who last changed the schedule in that file, if that person has emails for failed workflows switched on. Who that should be is for the owners to say. An outage between two runs is still noticed by nobody; that needs an uptime tool.
 - **Links in older Safari:** links to discussions, lesson answers and the tournament guide lost their topic, lesson or organization in Safari before 17, which does not know `URLSearchParams.size`. The events page had the same fault until the release before this one. A test now looks for it in all scripts.
 - **Search:** “gre” and “gree”, on the way to “green”, found every black belt form as well, through the word “degree”.
+
+## 24 December 2026 — faster lessons, events, accounts and a scoreboard
+
+The numbers are those of the site review of 22 December. Each part was built, then tried and reviewed again before it was put together.
+
+### Every page, home, forms library and Start here (23 December 2026)
+
+- **Styles on the home page (point 11).** WT, ITF and ATA under the title are now links. Each opens the forms library with that style chosen. They look like buttons, with a border and an arrow, and are 44 px high; a test checks this. The featured row starts with the first form of each style: Taegeuk Il Jang, Chon-Ji, Songahm 1.
+- **Skip link (point 26).** The hidden “Skip to main content” link used to sit a fixed 60 px above the page, so large letters pushed a strip of it into view. It now hides by its own height. With the keyboard it still appears first. Checked at 100 % and 200 % letters on 12 page types in 7 window sizes.
+- **What is here and what is not (point 35).** The forms library says it under the heading of each style, above a list in another order, and when a filter finds nothing. WT: Taegeuk 1 to 8 and Koryo to Jitae are here; Chonkwon, Hansu and Ilyeo are not. ITF: Chon-Ji to Joong-Gun are here; Toi-Gye, Hwa-Rang, Choong-Moo and the black belt patterns are not. ATA: Songahm 1 to 3 are here; Songahm 4 and 5, the In Wha and Choong Jung forms and the black belt forms are not. Start here says the same and lists the sources. A test fails if one of these forms is added and the sentence stays.
+  - WT order and spelling: Kukkiwon, poomsae pages: https://www.kukkiwon.or.kr/eng/board/list?boardManagementNo=55&page=1&menuLevel=3&menuNo=72
+  - ITF order: ITF Deutschland, Yul-Gok booklet (PDF, in German), first table: https://www.itf-d.de/files/itf-d/downloads/taekwondo/deutsch/Tul%20Hefte/05%20Yul-Gok%20Tul%20Heft.pdf
+  - ATA sheets: Songahm #4 https://media.atamartialarts.com/media/11792/6th-grade-camo-belt-form-songahm-4final.pdf, Songahm #5 https://media.atamartialarts.com/media/11779/5th-grade-green-belt-form-songahm-5final.pdf, Choong Jung #1 https://media.atamartialarts.com/media/11791/2nd-grade-brown-belt-form-choong-jung-1-final.pdf, Choong Jung #2 https://media.atamartialarts.com/media/11074/1st-grade-red-belt-form-choong-jung-2-005-final-1.pdf
+  - ATA order and In Wha 2: ATA Tournament Rules 2026–2027 https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/. The names are in the rules document that this page links to, not on the page itself; Start here says so. No official ATA page for In Wha 1 was found, so the text says “the In Wha forms”.
+- **Lesson answers on Start here (point 47, this line only).** The step that sent returning students to lesson answers is gone, because that page can be empty. The list about accounts now says that an answer is on that page when a moderator has answered a question for everyone.
+- **iPhone held sideways (point 53).** Safari enlarged single paragraphs by itself: “Showing 23 of 23 forms” and the pose list were much larger than the text around them. One rule for all pages stops that. Compared before and after in Safari on a simulated iPhone 17 (iOS 26.5), held sideways: forms library and Koryo, then six more page types with the change. The letter-size buttons in Safari’s page menu still work. The size of the page’s letters now also follows the size chosen in the browser’s settings; before, it was fixed at 16 px.
+- **Filter group without content (point 63).** “Content” had nothing under it, because every form has a lesson. The whole group is now hidden, and it comes back if a form without a lesson is added.
+- **Larger letters (point 65).** The header menu now folds into the menu button as soon as its words do not fit: at 860 px and below with normal letters, at about 1,280 px with 150 % and 1,720 px with 200 %. Checked from 844 to 2,200 px with 100, 125, 150 and 200 %, as a visitor and with a member’s longer menu put in by hand: nothing wraps or runs out of the window. On the events page the date tabs stand two in a row, or one with very large letters, so “Upcoming” stays in one piece at 320 px and 200 %. No sideways scrolling on 12 page types in 7 window sizes at 200 %.
+- **Labels on form cards (point 66).** There are 6 px between the style and the rank.
+- **High-contrast colors (point 67).** In Windows contrast themes backgrounds disappear, and with them the sign for what is chosen. The chosen button, menu item, pose and view are now filled with the theme’s own highlight color, the three bars of the menu button can be seen, and a search box shows its focus. Looked at 20 page types in a dark theme and 14 in a light one, simulated in Chrome.
+- **Filter column (point 70).** On a computer the column is never taller than the window. It scrolls by itself, and a shadow at the lower edge shows that more follows. The shadow goes at the end.
+- **A filter chosen far down the list.** The column stays in view beside the forms. A choice there could make the list so short that only the footer was left in the window. On a wide window the page now goes back to the count (“Showing 4 of 23 forms”), and the chosen filter keeps its place and the focus. On a phone nothing moves. Tried at 1280 x 720 and 1280 x 1000 with the mouse and the arrow keys, and at 390 px by script.
+- **Moving back with Shift+Tab (point 72).** One rule keeps a focused link, button or field below the header. Walked back through up to 130 stops on 12 pages at 390, 768 and 1,280 px: none is behind the header. Without the rule there were 2 to 33 on each page. The rule gives way to any rule for a single control, so lesson pages keep their own distances.
+
+**Tests changed because the behavior changed on purpose:** the header’s widths are now in letters, not pixels (two tests in site-nav and one in site). The test page of the library has the “Content” group around its checkbox, like the real page. The test that expected no “Not here” line for WT now expects one. New: shared-styles, and tests in site-nav, search-view, learning-focus and start-here. For each point, the change was undone for a moment and its test failed.
+
+**Still open**
+- Not checked: a real iPhone, a real Windows contrast theme, Shift+Tab in Safari, and any page while signed in.
+
+### Tournament guide and referee guide
+
+
+#### What changed
+
+**15. The current AAU handbook.** The guide linked the 2025–26 handbook. It now links the one in effect since November 1, 2026, the same one the referee guide uses. The AAU card was rewritten from it: which events there are (Art. I, p. 7), that nationals and Junior Olympics need a qualifier first (p. 7), which age and rank count (Art. II.I, p. 9), and that every coach needs a current certification (p. 14).
+
+AAU's own website could not be opened on December 23: it refused the page or did not answer. The three AAU web pages were last read on November 17, 2026, and the guide says so.
+
+**32. How forms are judged.** A new section with one part per organization:
+
+- USA Taekwondo: accuracy 4 points and presentation 6 points, a table of what costs points, 90 seconds, 0.6 for a new start, the average of the judges, and ties. Traditional poomsae is a separate event with its own table of forms (divisions A and B, up to 1st dan). At events ranked 30.0 or higher, black belts may not enter both.
+- AAU: combined forms (points and flags, which forms each rank may do, and that a form above the rank can be disqualified) and sport poomsae (one new start, which costs 0.6).
+- ATU: no page was found that explains the scoring, and the guide says so. The forms for each belt come from the 2026 Nationals packet.
+- ATA: three judges, 1 to 9 points, one try, no time limit.
+- ITF: one sentence that the rules were not read.
+
+There is a table of forms for each belt, with a link to every Taegeuk lesson, and one for black belts by age. The text above it says that it is only for USA Taekwondo poomsae and AAU sport poomsae, and that in both the forms are drawn, not chosen. Five practice tips are marked as our own.
+
+**33. How a round and a match are won.** A new section in the referee guide: best of three, points added together, the 15 and 20 point gaps and where they do not apply, 5 and 10 Gam-jeom, tied rounds, the golden round, and what AAU does differently (shorter rounds, shorter rests, and the order for a tied round). Every statement has its article and page.
+
+The tables, lists and contents of the referee guide had no styles at all. They now have borders and spacing, and the contents are easy to tap. Without set column widths the three-column table is cut off on a 320 px phone, so it has them.
+
+**34. ATA.** ATA has a card, a choice in the menu and three checklist points: ask for the class of the event, make the ATAezsignup account, and have the sparring gear. ATA and ATU each say they are not the other. For a regional tournament the rules set a closing date: 8:00 a.m. Central Time on the Wednesday before; later costs more. It is in the card and in the checklist. The rules do not give the schedule or fee, so the guide says the school or host decides. The card also says who may do one-steps, that a creative or Xtreme event needs the matching traditional event, and that a person who coaches from the side and does not leave can get the competitor disqualified.
+
+**76. Shared links in older Safari.** Safari before version 17 lost the chosen organization and discipline in the link. Fixed.
+
+#### Sources read
+
+- USA Taekwondo poomsae rules and traditional poomsae rules, both in effect from January 1, 2027
+- AAU Taekwondo handbook, in effect since November 1, 2026
+- World Taekwondo competition rules, in force since November 1, 2026
+- ATA tournament rules 2026–2027, the page for first-time competitors, the questions page and ATAezsignup
+- ATU pages and the 2026 Nationals packet
+
+The numbers in the new referee section were compared with the rule texts a second time. That found one mistake, which was corrected: AAU also has 60-second rounds for the youngest and oldest World Class black belts.
+
+#### What was checked
+
+- Both pages at 320, 360, 390, 768, 1024 and 1280 px wide and at 844 x 390: no sideways scroll and nothing cut off.
+- Letters at 200 %: the content fits at every size. On a computer screen the shared menu at the top gets too wide. The About page does the same, so this is not new.
+- The menu choices, a shared link, jump links (they stop below the header), keyboard focus on the referee guide's contents, the print view, and the tournament guide without scripts.
+- Tests: first-tournament (29) and referee (46) pass. So do consistency, contrast, us-english, site, site-nav, videos and live-check. The full test run was not done here.
+- For each point, the old version was put back for a moment and the new tests failed.
+
+#### Corrected after a review
+
+A second reading against the rule texts found gaps in the first version. All were confirmed in the rules and repaired, each with a test that failed before:
+
+- The ATA card said there was no closing date. There is one for regional tournaments (ATA rules, last chapter, “Major Changes”).
+- The belt table could be taken for the traditional list, where another form means disqualification (USA Taekwondo Traditional Poomsae rules, Art. 8, p. 12; Art. 16.2, p. 21).
+- The page did not say that AAU sport poomsae forms are drawn too (AAU handbook, Ch. 6, Art. 4, p. 96) or that a new start costs 0.6 there (Art. 7.5, p. 99). A test had claimed the opposite about the 0.6; it now requires it.
+- The forms allowed for each rank in AAU combined forms were missing (Ch. 7, Art. IV, pp. 117–118; Art. V.B.5, p. 119), and so was the limit for black belts at bigger USA Taekwondo events (Art. 4.1.3, p. 5).
+- The ATA card left out who may do one-steps, the matching traditional event, and what follows when a coach stays.
+- The referee guide did not name the shorter rests at AAU (Art. 6, p. 40).
+- The link from the sparring card to the win rules now names World Taekwondo and AAU, because ATA families see it too.
+
+#### Tests changed on purpose
+
+Four organizations instead of three, the new dates and handbook, more official addresses, and "Organizer rule" marks that must link to that organization's own rules.
+
+#### During the work
+
+
+#### Open
+
+- An ATA instructor or school owner should read the ATA card and the ATA judging part. Nobody from ATA has.
+- Read the three AAU web pages again when the site opens.
+- USA Taekwondo's traditional list for 2027 prints Taegeuk 1 and 2 for green belts; the 2026 list had 3 and 4. It may be a printing mistake. The guide tells green belts to ask the organizer.
+
+### Lesson pages
+
+**One player for 23 pages.** The player, the top of "All poses", the help section and the links to other forms were the same text in 23 files. They now live once in `layout/lesson-player.html`, `lesson-poses.html`, `lesson-help.html` and `lesson-more.html`, and `scripts/sync-layout.mjs` writes them into the pages between markers, like the header. `--check` names a page that is out of date. Before anything else was changed, the pages were compared line by line: 22 were identical. Taegeuk Il Jang lost its own starting texts, which its script replaces as it starts; its layout shifts while loading measure the same as before. Its different line under "All poses" is kept as `posesNote` in `layout/pages.json`.
+
+- **14, focus behind the header.** Links, buttons and fields in the page and footer now stop 84 px from the top. Every stop with Tab and with Shift+Tab was measured on Taegeuk Il Jang (390 x 664, 844 x 390, 1280 x 800) and Koryo (390, 320, 1280 px). Before, 6 to 32 stops per pass on Taegeuk Il Jang were partly or fully behind the header; now none are, in any of these passes. Checked in Chrome only.
+- **29, the next form.** Each lesson links to the previous and next form of its own style, in the order of `data/forms.json`, in the references box and again at the end of the page. The links are in the HTML, so they work without JavaScript. "Choose another form" opens the library with that style. The links in the references box are underlined and red. When a lesson has played to its end, a link to the next form appears in the top right corner of the view; after the last form of a style it leads to all forms of that style. Jumping to the last pose does not show it, and playing, seeking or choosing a pose removes it. A screen reader hears "End of the form. Next form: Keumgang." Nothing on the page moves. All 23 last poses were looked at 320 px wide and on a phone held sideways: the performer is free in each. In the Footwork camera at 320 px the link covers the edge of one thigh; the feet are free. With letters at 200 % the link's letters stop growing at a limit, so that every form's name stays in whole words and nothing is cut off, in Study view too: measured for all 23 lessons at eight screen sizes, with letters at 100, 150 and 200 %. The links at the end of the page grow in full. When the performer did not download or the browser has no 3D, the link is not shown, because it would cover the message that says so, and a screen reader hears only "End of the form."
+- **30, the screen stays on.** The lesson asks the browser to keep the screen on when it starts to play and gives this back on pause, at the end and when the page is hidden. A refusal or a browser without it changes nothing and logs nothing. The site's permissions policy does not mention `screen-wake-lock`, so it is allowed for our own pages and did not have to change.
+- **52, tablet held upright.** One full-width column up to 960 px. Looked at 820 and 960 px; measured at 761 and 768 px as well. From 961 px there are two columns, as before.
+- **54, blue pictures on an iPhone.** Previous, Play, Pause, Next, First and Last are now drawn icons. Pause, Play and Previous could have turned into emoji as well. The direction arrows in "All poses" are marked as text for the same reason. A test finds any character on a lesson page that could become an emoji.
+- **58, without JavaScript.** In place of the empty player there is a short note and a button to the lesson's text version. Nothing says that it is loading, and controls that would do nothing are hidden. This uses a small stylesheet inside `<noscript>`, because the newer CSS way does not work in browsers of 2022.
+- **59, lost files.** When the performer's files do not arrive, the lesson says "The performer did not download. You can still read every pose below." with "Reload the page". When the lesson's own data is lost it says "Part of this lesson did not download." Referee practice does the same for its fighters. The message depends on what failed: a picture that did not arrive is marked as lost, and everything else, such as a browser without 3D, keeps the old words. Tried by blocking the files, then allowing them and pressing the link: the lesson came back at the same pose. Also tried with 3D switched off.
+- **60, the voice is late.** After one second of waiting, "Loading the voice…" appears at the foot of the view with "Go on without it", which switches the voice off; it can be switched on again. With the sound file held back it appeared after 1.02 to 1.03 seconds and was announced once. On a normal start and after a jump it did not appear. The button grows with the visitor's letter size, like the words beside it.
+- **64, links above the poses.** Same indent as the rows below, room above, and about 30 px tall. Each of the three links has a line of its own; the dot between two of them is gone, because it was left hanging at the end of a line.
+- Also: the heading "Movement references" was larger than the heading of its own box and touched the lines above it. It is smaller now and has room.
+
+**Still open**
+- Nothing here was tried on a real iPhone or Android phone. Play Koryo once on each with a short auto-lock time (30), look at the buttons on the iPhone (54), and press Tab through a lesson in Safari and Firefox (14).
+- "Copy pose link" does not grow with enlarged letters. It was the same before.
+- In about 1 of 40 loads a lesson opened at the player stops about 200 px too far up the page. It was as rare before this change. The page already scrolls to the player again when the box above it grows, so the cause is still unknown.
+- If the voice has not arrived after 10 seconds, the lesson still goes on without it and the voice cannot be switched on again until the page is reloaded, as before.
+
+### Technique finder, glossary, searches, lesson answers, school planner
+
+#### 75 The technique finder on a phone
+- The search box comes first. Style, form, "Clear" and the choice about spoken instructions stand behind one button, "Filters". The button says how many of them are in use, for example "Filters (1 on)".
+- While something is searched for, the sentence under the title, the introduction and "About this index" step aside on narrow screens (up to 860 px). The count and the first result follow the box directly. They come back when the search is cleared.
+- Measured at 390 x 664 with "low block" in the address: the box moved from 594 px to 176 px, the count from 1,098 to 240, the first result from 1,280 to 480. At 320 x 568 the first result is at 499, at 844 x 390 at 356 (there is less empty space while something is searched for on a phone held sideways). These numbers include the line with the glossary link.
+- Typing brings the count onto the screen if it is out of sight; the box keeps the focus. The Search key moves to the count on a phone, and changes nothing beside a mouse.
+- The message that spoken instructions could not load, with "Try again", stands outside of the folded fields, so it is seen.
+- Nothing jumps while the page loads: a very small script runs before the page is drawn, keeps the place of the search box free and starts a page that has a search in its address in its search view. Measured on a slow connection, the layout shift is at most 0.04 (0.47 at 320 px and 0.32 at 390 px without it). The glossary uses the same script. If a word is searched for in its address, its list waits for the search script, but at most four seconds. What remains there: up to 0.23 at 820 px, because the end of the page moves up when only one or two words are left.
+- On wide screens the fields are all shown as before. The introduction now stands below the search instead of above it.
+
+#### 74 Search boxes after Back in Safari
+- The words of a search are now also what the box holds by default, in the technique finder, the glossary, both searches of the community page and the lesson answers. Safari resets a box to that value.
+- Tested on the property. Not seen in a real Safari.
+
+#### 76 Older Safari
+- Links to discussions and to lesson answers, and the address of the answers page, no longer use a property that Safari has only since version 17. Without it they lost their parts.
+- The school planner had a pattern that Safari before 16.4 cannot read; the page would not have started there. It is rewritten, with the same result. A test looks for such patterns in all scripts of the site.
+
+#### 47 The lesson answers page
+- While nothing is published, there is no search box and no filter. The page says "No lesson answers have been published yet." and links to the lessons in words (from a lesson: to that lesson), the glossary, the discussion guides and how to ask a question with an account.
+- The search appears with the first published answer. If answers exist, but none for a lesson or some words, the page says only that.
+- When the service cannot be reached, the message and "Try again" are as before. The search box is not shown then, because it could not find anything.
+- Seen in the browser with made-up replies of the service.
+
+#### 77 Competition forms that are not in the library
+- Bigak, Himchari, Saebyeol and Nareusya are now answered with "... is not in the library yet.", in Korean and in the usual spellings too.
+- Sources read: the record of a paper in Kukkiwon's own journal, 10(2), 2019, which names Bigak 1, 2 and 3 as "Beegak" (https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002481799); the record of a study of 2019 on the Asian Taekwondo Union's new poomsae, which names all four in Korean (https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002453627); a news report that names the same four (https://www.newsis.com/view/NISX20200906_0001156110).
+- Only Bigak has a Kukkiwon source. For the other three no official page could be read. A press release of World Taekwondo Europe (October 2019) turned up in a search with these names, but its site did not answer.
+- Left out: Yamang, Eoullim, Saeara, Hansol, Narae and Onnuri. They were found on fan pages only (Narae also in a news report of 2016). A search for Hansol still gets the question "Did you mean Hansu?".
+
+#### 23 Words in the lesson titles
+- 33 new entries in the glossary (45 in all): the four basic blocks (low, high, inside and outside block) with the other names the source gives (Arae-makgi, Eolgul-makgi, Momtong-makgi), knife hand, small and big hinge, covered fist, rock pushing, log pushing, bull block, mountain block, single and scattered (opening) mountain block, the three diamond (Geumgang) techniques, scissors block, scattered (opening) block, cross block, supporting (assisted) block, lifting block, target punch, pulling punch (pulling uppercut), turn-over punch (double uppercut), fork punch, swallow strike, yoke strike (double side elbow), arc hand strike, knee press (knee break), wrist release, ridgehand, spear hand.
+- Each has the Korean name, Kukkiwon's English name, one to three plain sentences, the page of the source and a link to a pose. Where the lesson uses another name, the entry says "In the lessons: ...". A search for the lesson's name finds the entry.
+- The search in the glossary compares names first and looks into the explanations only if no name fits. English words are compared from their start. Before, "low block" found six other techniques (even "swallow"), but not the low block.
+- The description of the page for search engines no longer names a number of words. It still said 12.
+- Main source: Kukkiwon, Taekwondo Technical Terminology, English edition, 2011 (https://research.kukkiwon.or.kr/homepage/boardMedia/11621). Many of the Korean names, not all, were also found in the Korea Taekwondo Association’s competition rules for 2026 (https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf), in Korean. The body positions for the two hinges come from the lessons themselves; the source describes only the direction of the upper fist.
+- "Grasp chamber" (Koryo) has no name of its own in the source. The association's rules, p. 55, say that the pulling hands take the shape of the small hinge there. The entry for the small hinge says this and names that source.
+- The technique finder has a line with a link to the entry, for 41 technique groups. It says "What it means" only where all lessons in the group are Kukkiwon forms. Where ITF or ATA lessons are in the group too, it says "Kukkiwon's name", because those styles may use another one. Where the entry is about a part of the hand, it says "Kukkiwon's word for the hand". A block and the part of the hand it is done with are joined by "with", two possible blocks by "or".
+- The scattered mountain block has only a name in Kukkiwon's terminology (p. 52). Its sentence follows the lesson; the Korea Taekwondo Association's poomsae rules use the same Korean name for this form's block.
+- The paragraph about the source moved below the list, so that the count and the first word follow the search box.
+- The rule in the tests that the whole page has at most 200 words had to go. Now each entry has at most 35 words, in short sentences.
+
+#### Open
+- No source found for: "Diamond ready" (Jitae), "Wrist turn" and "Target grab" (Sipjin).
+- ITF words are not explained yet: angle punch, bending ready, circular block, hooking block, U-shape block, wedging block and others. No official ITF text with the Korean names was read.
+- Kukkiwon's address for the terminology refused an automatic request today (403), so the text was read in a stored copy of the same document. Someone should open one page link by hand.
+
+### Lessons start in a third of the time on a slow phone
+
+- **What was wrong.** On a slow phone (1.6 Mbit/s, a processor four times slower than this computer's) Koryo could be played 14 seconds after the page was asked for. The browser asked for one file after the other, downloaded the voice before the figure, and worked out the camera for a second and a half while nothing else could happen.
+- **What happens now.** About 5 seconds on the same simulated phone, measured on the finished pages (5.1 against 14.2, the middle of three tries, one after the other on the same evening). The first words of the page are there after about 1 second, as before.
+- **The large files are asked for at once.** `js/load-check.js`, the first script of a lesson, asks for the files named on its tag (`data-early`): the lesson's data, the figure and the 3D library. A test compares the names with what the lesson really loads.
+- **The figure is 324 KB instead of 519.** `scripts/pack-avatar.mjs` writes the same numbers in an order that compresses better (`assets/animation/avatar-v3.*`). The page puts them back in 9 ms. All numbers are the same except the positions of points on the skin, which can differ by up to 0.014 mm. `avatar-v2.*` stays the source.
+- **The camera is prepared in small pieces** while the 3D library is on its way, so the page answers to a tap in between. The result is the same, to the last digit.
+- **The voice and the effects load when the figure is there** (or has failed), not before.
+- **If the 3D library does not arrive,** the page still says so and offers to reload; the text, the poses and the voice work without it.
+- **Visitors who are not signed in** no longer download the account library on the home page, the library, My learning and the lessons (about 60 KB), and their browser asks the account service for nothing but published answers. It loads as soon as somebody signs in, also in another tab.
+- **Letters at 200 %.** "Study view", "Voice" and the camera buttons ran out of the player's card or broke in the middle of a word on phones. They keep whole words now and take another row when they need one. At normal size the row is as before.
+
+**What was checked.** The tests of the lessons, with new ones for the packed figure, the early files, the order of loading and a library that does not arrive; the pictures of five poses are the same with both figures. Not checked: a real slow phone. The times are from a simulation.
+
+### Events: links, search words, states, corrected data (December 23, 2026)
+
+- **16, dead links.** ATA takes the page of a tournament down soon after it: 31 of the finished ones answered "not found". The card of a finished ATA event now has its name as text and no "Official event page" button; "Calendar source" stays and is now 44 px high (it was 22). The calendar file of such an event links to the calendar too. The new script `scripts/check-event-links.mjs` asks every address of the coming events once, a few sites at a time and with a pause, and prints what fails. It is a step of the weekly update and not part of the release checks. The first run found one address gone: the Virtus games in Bangkok, whose World Taekwondo page fails and which its calendar no longer lists. The listing now has Virtus as its organization, and the name and the page of Virtus (https://virtus.sport/eventsvs/2027-virtus-asia-oceania-games/), which gives the dates, the city and taekwondo. A second run after all corrections: 278 addresses, 277 answered, none failed, and AAU’s page of future dates does not answer scripts (it has to be opened by hand). ITF Vienna’s site answers every address alike, so there the check proves nothing; the guide says to compare with its calendar.
+- **56, plain words around a place.** "Texas tournaments", "events in Texas", "tournaments near Dallas" and "taekwondo competition in Florida" now find what the place alone finds. "events" alone finds everything, "tournaments" alone the tournaments. There is no event in Dallas itself today, so "near Dallas" finds nothing: "near" does not measure a distance. "Tae Kwon Do", written as three words or with hyphens, counts as "taekwondo", so "tae kwon do tournaments in Texas" works too.
+- **56, "near me".** "Tournaments near me" found one tournament in Montenegro, whose country code is ME. Now the page says that it doesn't know where the visitor is and asks for a state, city or country. Beside other words ("ATA tournaments near me") "near me" is left out, and a line under the count says that the events are not sorted by distance.
+- **56, months and years.** "March", "tournaments in March 2027" and "Florida in March" find the events that have a day in that month. The first three letters are enough. A single day ("March 18") finds nothing yet.
+- **57, states.** Two listings in the United States had no state (one in Las Vegas, one "Florida, city to be announced"). Both have it now, and a test names every such listing with a known city.
+- **62, one event twice.** The Canada Open 2027 stood in the list twice, from Taekwondo Canada and from World Taekwondo. One listing is left, with the facts and links of both (https://taekwondo-canada.com/events/canada-open/ and its poomsae and sparring packages of December 11 and 12): poomsae March 5, sparring March 6–7, registration until February 14. A test reports two events that are not over with the same city, days in common and alike names; the para events beside opens are left apart.
+- **68, disciplines.** "Patterns, sparring" had been entered for 103 ITF Vienna tournaments without a source. The calendar (https://itf-tkd.org/events/) names none. It was removed from 100; it stays for the three whose name or invitation says it. AIITA Nationals 2026 and the Central American & Caribbean championship were emptied too, and power breaking and special techniques were added to the ITF Union's Worlds in Lanzarote, whose page names them. The card says "Not stated yet", or "Not stated" when the event is over, instead of "See organizer". The Discipline filter still works: under it a line says how many more events do not state theirs, with the button "Include them".
+- **68, levels.** The 12th King of Taekwon-Do (a World Cup) and the Barletta Challenge (an International Cup) are international, not national. ITF's calendar has both as "A Class", and two more that were wrong here: the 19th Serbia Open and the 60th Anniversary Summit.
+- **69, Jamaica.** The championship of July 17–18, 2027 and the instructor course before it are in Kingston, Jamaica. The city is on the posters of the two official pages (itftkd.sport).
+- **71, organizations and "womens".** The full names of ATA, WT, USATKD, AAU, ATU, PATU, ETU, ITF, NCTA and USCDKA find all events of the organization, as "WTF" does for World Taekwondo. The words of a name are not treated as words of the event: "american" does not bring every ATA event. "womens" finds "Women's". "Tournaments" or "events" behind a full name changes nothing: "USA Taekwondo tournaments" finds what "USATKD tournaments" finds. "AAU Nationals", "USATKD Nationals", "ATA Worlds" and "AAU Junior Olympics" find those championships by their names.
+- **73, words typed too early.** The words of a shared address stand in the box at once. What is typed or deleted there before the list arrives is kept, used, and put in the address. Tried with a list that took 2.5 seconds. Someone who taps the box before the words of the address appear finds them selected, so typing replaces them; before, both ran together ("texasFlorida"). One case is left as it was: words typed before the page's script has arrived are replaced by those of the address if the box is left again before that, because they cannot be told from words that a browser put back.
+- **New, State menu.** With United States chosen, a State menu stands beside Country, with Canada a Province menu. It has only the states with events in the current selection, with counts. The choice is in the address (`?country=United+States&state=Texas`), has a label that can be removed, and goes when the country changes. Tried with mouse, keyboard, Back and Forward. On phones it is inside the folded Filters, so it does not move the first event; the label of the chosen state can take a second row there (25 px at a width of 390). From 1200 pixels on it stands beside Country; between 861 and 1199 it stands under Country, and no other field moves (the first event comes 81 px lower there). Pictures: state-…
+
+**Looked at** in widths 320, 360, 390, 768, 844×390, 861, 900, 1024, 1199, 1200 and 1280, and with letters at 200 %: nothing runs over the side on phones, and nothing overlaps. With letters at 200 % the closed Country menu cuts off its count at 320. At 1280 with letters at 200 % the header of the whole site is wider than the page; that was so before and is not part of this area.
+
+**Tests.** 27 new ones; each part was taken out for a moment to see its test fail. One existing test (calendar files) now expects the calendar address for finished ATA events.
+
+**Open.**
+- The site of the European Taekwondo Union did not answer that evening. All its listings are over. If it still does not answer next week, their pages need the same treatment as ATA's.
+- Two ITF pages did not load (Benalmadena Cup, European Championships 2027). Both have no disciplines here; an invitation may name some.
+- The European championship of ITF sport (AETF) 2027 keeps patterns and sparring: its invitation details sparring and otherwise refers to the rules of ITF.
+- New in ITF Vienna's calendar and left for the weekly update: a tournament in Lohja and four camps in Johor.
+
+### Accounts: back to where you were, a question before a teen account, the email once more
+
+Points 17, 18, 19, 20 and the address part of 46. Nothing changed in the database, in the account service or in its settings.
+
+#### 17. Signing in leads back
+
+- **What was wrong:** after signing in, every visitor landed on the profile. Someone who pressed "Sign in" in the help box of a lesson lost the lesson, the pose and the question in mind.
+- **What happens now:** signing in, or finishing the profile, leads back to the page the visitor came from: a lesson with the pose that was showing, an open discussion, the forms library with its search and filters. Someone who came from the help box of a lesson comes back to that box, and it stays in view while the lesson above it is still loading. The question belongs to the pose that was showing, also at pose 1. A lesson that was only opened, not used, comes back without a pose, so a member's saved position still counts. The Back button does not lead to the sign-in page again.
+- **How the address is kept:** a press on a link to the sign-in page (or to the profile) writes the address of the page into the storage of this tab. It is used once, only within 30 minutes, and then deleted. It is also deleted when the visitor goes back to that page without signing in, and when any page finds that it is too old. A look at another page, such as the age rules, keeps it. It never travels in a link, so nobody can send a visitor a sign-in link that ends somewhere else, and it is not sent to the account service.
+- **Which addresses count:** only pages of this site: one slash, lower-case folders and one page name. Refused are other hosts, a double slash, a backslash, a script, escapes, spaces and the sign-in page itself. Of the part after "#" only a plain anchor is kept, because the account service puts sign-in tokens there.
+- **While a lesson is still loading,** the pose comes from the address of the page, so the pose of a shared link is not lost.
+- **Google:** the visitor returns to the same tab, so the address is still there.
+- **The link in the confirmation email** usually opens a new tab. That tab asks the tab that still says "Check your email", which answers inside the browser. If that tab is closed, or the email is opened on another device, sign-in ends on the profile, as before.
+- **Without storage** (refused by the browser) sign-in ends on the profile, as before.
+- **What an account is for:** above both forms: "With an account, the forms you save while signed in are on all your devices, and you can ask the moderators a private question about a pose. Lessons need no account." Forms saved in a browser before are not copied by themselves, so the line does not promise that.
+- **Where "13 and over" stands:** only on the form for a new account, which comes after the age question. The site's own age policy wants that question neutral, and the sign-in form leads straight to it. The sign-in form therefore has a link "Ages and accounts" to the rules instead of the number.
+- **Privacy text:** About now says what the tab keeps.
+
+#### 18. A question before an adult account becomes a teen account
+
+- **What was wrong:** saving an age of 13 to 17 in the profile of an adult account turned it into a teen account at once and for good, and took down everything the member had posted. The page said nothing about it.
+- **What happens now:** the page asks first: "Save 15 as your age?" It says what the database does: the account becomes a teen account, all discussions and replies are taken down, also those still waiting for review, no new ones are possible, and a higher age later does not undo it. Saved forms, progress and lesson questions stay. Source: the rule `downgrade_teen_eligibility` in the database file for the community.
+- **Cancel, Escape or a change in the form** closes the question and saves nothing; the age field then says so. The focus starts on Cancel. A "yes" counts only for the age that was asked about.
+- **A quick double tap** on either button does nothing more: the page below moves up when the question closes, and for half a second the profile takes no taps. Before, the second tap could land on "Log out".
+- **Who is asked:** the page asks the service whether the account is an adult one, with a request the site already uses. A teen account is not asked. If the service does not answer, the member is asked.
+- **Under the age field:** "Turned 18, or saved a wrong age? A new age here does not turn a teen account into an adult one. Write to support@tkdflow.com."
+- **Also repaired:** the message after saving stood at the top of the long form, out of sight on a phone. It now stands above the button, and the page moves until a message can be seen. When a field has to be corrected, the page goes to that field instead, clear of the header.
+
+#### 19. The confirmation email once more
+
+- **What happens now:** "Check your email" has a button "Send the link again", a hint to look in the spam folder and the support address. The same block stands under the message that an address is not confirmed yet, and the message for an expired link says where to find it.
+- **A pause of one minute** is shown in seconds. It starts with the first email. A screen reader is not told every second; with the button it hears "The link can be sent once a minute."
+- **The words never say whether an address has an account:** "We asked for a new link. If this address still has to be confirmed, the email should arrive within a few minutes." The service answers "ok" for an unknown address and reports trouble only for one that is waiting, so every such trouble gets the same words. Only two problems are named, a missing connection and too many requests, because they come before any address is looked at.
+- **The protection of the sign-up is untouched:** the request cannot create an account, so it needs neither the age question nor the one-time ticket. Sources: the published code of the account service (its handler for sending an email again) and the site's own sign-up rules.
+
+- **Also repaired:** "The passwords do not match" and a wrong email address on the form for a new account now stand under the field itself. The field has the focus and stays in view.
+
+#### 20. A name, not a full name
+
+- "Full name" is now "Name (a first name or nickname is fine)" on both forms of the sign-in page and in the profile, and "name" in the privacy text. The browser offers the first name instead of the full name. The name has the full width of the form, and the username stands beside the belt.
+
+#### 46. Whom to write to
+
+- **Under the list of lesson questions:** how to have a question removed, and "If a reply worries you, tell an adult you trust and write there too."
+- **Under "Your submissions":** how to have a discussion or reply removed, published or not, and where to write when someone's reply is a worry.
+- Both lines stand in the pages themselves, so they are there when a list cannot load.
+
+#### What was checked
+
+- **Tests:** two new files, one for the return address and one that runs the real sign-in and profile pages with a stand-in for the account service (also a whole sign-up, the new tab from the email and the header of every page), and eight new tests for the requests. Before the review 22 of the changes were taken out one at a time, and 27 more after it; each time a test failed.
+- **Tests that changed on purpose:** the two tests that allowed the support address only on About now allow this one address on four more pages; the test for saving the age 13 answers the new question; one test has the new date of the privacy text.
+- **In the browser**, with a small stand-in for the service and no real account: from pose 10 of Koryo and back into the help box; an open discussion; the library with search and belt; the way back from Google and from the email link, both imitated (the email link in the same tab, in a new tab and in a browser without the waiting tab); six harmful addresses; refused storage; the age question with Cancel, Escape and yes.
+- **After the review, in the browser:** the help box and the header at pose 1, with and without using the player; back without signing in; an old address; a slow connection; the errors of the form for a new account at five sizes; double taps on both buttons of the age question at five sizes.
+- **Sizes:** 320, 360, 390, 768, 1024 and 1280 wide, a phone held sideways, and letters twice as large. Nothing of the new parts runs out of the page.
+
+#### Still open
+
+- **The owner:** press "Send the link again" once on the test site with a real address. The stand-in cannot show that the email arrives.
+- **The owner:** decide how a request to turn a teen account into an adult one is checked, before the first one is answered.
+- **The owner:** decide who reads a complaint about a moderator; the address leads to the support inbox.
+- **Two more belt choices** (point 20) need a change in the database.
+- **Seen, not changed:** the link in the email opens a new tab, which asks the age question again, although the waiting tab finishes the profile by itself.
+- **Seen, not changed:** someone who saved forms in this browser and then signs in from a lesson is not told there that those saves can be added to the account. Only My learning offers it.
+- **Seen, not changed:** the ticket of a sign-up works once. After a failed attempt the next one from the same page gets only a general error.
+- **Not checked:** Safari and Firefox. The browser parts used should be in the oldest versions the site supports, but this was not tried there.
+
+### Round timer and scoreboard (new page, /scoreboard.html)
+
+#### What a visitor gets
+
+- **A page for sparring in class.** It says first that it is for practice and that the official system counts at a tournament, and it links to the referee guide and the referee practice. Below is a short form, then the points, the keys, the rules with article and page, and a few notes.
+- **The board.** "Open the board" fills the window with the time, the two scores and the buttons. The menu, the form and the footer are out of the way. The Back button closes the board and does not leave the page.
+- **The clock.** Four official choices or your own rounds: 1 to 9 rounds, 0:15 to 9:00, rest 0:00 to 5:00. Start, stop, one second more or less, start the round over, end the round, go back into a closed round, also after its rest, as long as nothing has happened in the next one. The rest starts by itself, and the next round waits for a press.
+- **Injury.** A separate minute. The round's time stands and is there again afterward. The page says that this clock can't tell whether someone is fit to go on.
+- **The points.** Six buttons for each side. Undo takes back one entry after the other, and the line under the clock says which. If the entry belongs to a round that is already over, the board asks first and then gives that round's new score. The list shows each entry in words with round and time left. Points can still be entered after a round has ended, and they are marked as such.
+- **Who wins.** Best of three rounds, or all rounds added up. When a rule applies, a line under the clock says so, and "Decide" shows the rule, its article and page, and the choices. Nothing ends by itself, and every note can be passed with "Go on". A round's winner can be changed later in the list. If a round was won by a rule (point gap, five Gam-jeom, or a choice after a tie) and the entries behind it are taken back, the points decide again.
+- **Clock only.** The same clock without points, with larger numbers.
+- **Seen and heard.** The last ten seconds turn the clock field gold and the end turns it white; the words change too. Two short tones come ten seconds before the end, one long tone at the end. There is a switch for the sound.
+- **Keys.** Space presses the big button, Backspace takes back the last entry, and twelve letters enter points. The letters are printed on the buttons (with a mouse) and in a table, and can be turned off in two places.
+
+#### What the rules say, and where I read it
+
+Sources: World Taekwondo, Competition Rules and Interpretation, in force as of November 1, 2026 ("WT"); USA Taekwondo, Kyorugi Competition Rules and Interpretation, effective January 1, 2027 ("USA"). Page numbers are the printed ones.
+
+- **Rounds.** WT Art. 7, p. 25: 3 x 2:00, rest 1:00. USA Art. 7, p. 20: World Class seniors and juniors 3 x 2:00 with 1:00; World Class cadets 3 x 1:30 with 0:30; all Aspiring divisions 3 x 1:00 with 0:30. Both allow other times.
+- **Points.** Art. 12.3 in both (WT p. 33, USA p. 27): 1, 2, 3, 4, 6, and 1 for the other side for a Gam-jeom.
+- **Last ten seconds.** Art. 12.3.5.1 (WT p. 33, USA p. 28): a Gam-jeom for crossing the line, falling, or avoiding the fight gives 2 points and is still one Gam-jeom. The board asks each time, because it can't know the reason. The question stays until it is answered, also when more points come in and during the rest, and the list can change the entry later. Without it the score would be wrong.
+- **Gam-jeom.** Art. 14.7 and 14.7.1 (WT p. 37, USA p. 32): ten lose the match, five in one round lose that round in best of three.
+- **Ties.** Art. 15 (WT p. 43, USA p. 36). Added up: a golden round of one minute, first to 2 points. Best of three: first the points from turning kicks, then four more steps.
+- **Point gap.** Art. 16 (WT p. 47, USA p. 40): 15 in a round in best of three; 20 from the end of round 2 when added up. Not used in semifinals and finals of seniors.
+- **Where USA Taekwondo differs.** The round times, and a match of two rounds: only its rules name a point gap there, from the end of round 1. For other numbers of rounds neither book has a number, so the board says nothing.
+- **Other numbers of rounds, each with its own winner.** Both books describe this only for best of three. For your own 5 rounds, for example, the board follows the same idea, says so, and does not give a page for "3 of 5".
+- **Injury.** Art. 19.1.2 (WT p. 55, USA p. 46): one minute for first aid. The doctor may ask for more (WT 19.1.2.1); the board does not count that.
+
+#### How it was made to be reliable
+
+- **Time.** Always worked out from the browser's clock, never counted. A 15-second round took 15.007 seconds with the processor slowed down six times. If a phone was asleep, the missing time is added when the page comes back.
+- **A late press.** If the time runs out just as someone presses "Stop", the press is ignored for one second. Otherwise it would skip the rest.
+- **The open list keeps up.** When a round or a rest runs out while the list is open, its buttons change with it. A press in the first second after that counts for nothing. An open question stays and means the same round.
+- **Screen readers.** While a window with the list or a question is open, the end of a round is said inside it, because everything behind it is out of reach.
+- **Reload.** The match is kept in this tab only and comes back with the right time. The page also works where the browser refuses to store anything.
+- **Leaving.** The page never asks "Leave this page?". Such a question breaks going back, and it isn't needed, because the match is still there when you return in the same tab.
+- **New match.** The page asks before it clears a match that has begun.
+
+#### What was checked
+
+- **Tests.** 35 for the rules and the clock, 32 for the page. After a review, ten points were repaired; 24 parts of these repairs were undone one at a time, and each time a test failed. The page-wide tests that fit this page pass (239 together with the new ones), and so do the four checks of the generated files. The whole suite was not run, as asked.
+- **Repaired after the review.** The late Gam-jeom question got lost; the open list went stale; Undo changed an earlier round without a word; the line after a round did not match the total; a point gap stayed decided without its points; tables ran off the side with large letters; buttons were too narrow on small phones held sideways; the end of a round was not said while the list was open; a page was cited for five rounds. Also found on the way: a match ended while the next round was only waiting said "1 round to 0" instead of "2 rounds to 0", and a late answer could end the next round.
+- **In the browser.** Whole matches with point gap, tie, injury, result, reload, Back and a new match, at 390 x 664, 844 x 390 and 1280 x 800, without an error message. The board fits without scrolling at 320 x 568, 375 x 553, 360 x 640, 390 x 664, 844 x 390, 844 x 340, 768 x 1024, 1024 x 768, 1280 x 800 and 1920 x 1080, and on small phones held sideways at 568 x 320, 667 x 331 and 724 x 331. There each side has two buttons in a row, at least 62 px wide. No sideways scrolling, also on the page itself.
+- **Letters at 200 %.** Nothing runs off the side; the two tables scroll in boxes of their own, which the keyboard can reach. On phones the board then scrolls up and down, and long names end with three dots.
+- **Contrast** of all text on the page and the board is at least 4.5 to 1. The keyboard frame on the board is white, because the usual blue one could not be seen on the blue side.
+- **Without JavaScript** the page says so and shows the points and the round times.
+
+#### Still open
+
+- **Very low windows.** At 568 x 270 and 600 x 300 the board scrolls up and down a little (36 and 6 px).
+- **Not tried on a real phone or tablet, nor in Safari or Firefox.** The full-screen button, the silent switch and the screen staying on should be tried once on an iPhone and an Android phone.
+- **Nobody has listened to the tones.** Their times and pitch were checked, not their loudness in a gym.
+- **Not tried with a real screen reader.** Only what it is given was checked.
+- **One odd result.** In an early run at 320 x 568 the clock was stopped although the script had pressed only "Start". It did not happen again in 35 repeats with a record of every press, nor in the later runs. The cause was not found.
+- **The menu.** The page is linked from the referee practice, the referee guide and the first-tournament guide. It is not in the menu yet.
+
+### Small repairs from the reviews of release 2
+
+- **A grade typed letter by letter.** In the forms library "2nd de", "second deg", "8th ku" and "eighth" showed "No forms match these filters" on the way to a search that finds a form. Now the list does not become empty on the way to a grade, nor to searches such as "first kukkiwon form": tried letter by letter for 360 of them, from "first form" to "10th grade". Of 455 whole searches from the tests, 450 give the same answers as before; "second", "third", "sixth", "seventh" and "tenth" find the forms for that grade as well as the form with that number.
+- **The player stays where it is when Play is pressed.** The line above it ("Your study position is saved …", "Last studied on November 24 …") takes two rows on a phone and one after Play. Browsers that do not hold the page in place by themselves (Safari before version 27) moved the player up by 25 px under the finger. The line now keeps its room. Measured with that browser feature switched off, at six sizes from 320 to 1,280 px, on a first visit and for a form last studied today, 3 days ago and 30 days ago: 0 px.
+- **Referee practice with large letters.** With letters at 200 % on a phone "Focus mode" and the camera buttons left the page on the right. The rows now go on to a second line. At normal letter size every button is where it was (six window sizes compared).
+- **Ways to the scoreboard.** The referee practice, the referee guide and the first-tournament guide link to the round timer and scoreboard.
+- **First-tournament checklists.** Events and Community now say that there is one for ATA too.
+- **A lesson left open until the next day.** Using the player on the same pose now counts as studying today. Before, the date changed only at the next pose.
+- **Test yourself.** Starting it brings the heading to the top, so that the explanation and "What to hide" are on the screen of a phone. Links and buttons of the result list are no longer hidden behind the header when someone goes back with Shift+Tab. Where the browser lets the site store nothing, the list says that the marks are gone when the page is left.
+- **Signing in and Back.** A page shown again by Back in Safari notices that somebody signed in on the page in between (saved forms and lesson questions).
+- **The header stays calm while a page loads.** Since the menu folds by the width of the header, Chrome let its links slide and change color for a quarter of a second on every page (seen in a review, before this release went out). Links and buttons in the header now fade only when they are pointed at or pressed.
+- **Home page.** It no longer promises "public answers to lesson questions" while none are published. The cards of started forms keep the keyboard focus when the list is drawn again.
+- **Privacy text on About.** It now also names the day a form was last studied, what "Test yourself" keeps in the tab, and what the scoreboard keeps in the tab.
+
+### Small repairs from the reviews of release 3
+
+Four reviewers looked at this release before it went out. Two faults would have stopped it: the header that slid on every page (above) and the scoreboard's main button. Both are repaired.
+
+- **Scoreboard, "Start round 2".** For a second after the rest the button did nothing. It is now asleep only right after a round has ended by itself, so that a press meant for the clock does not start the rest.
+- **Scoreboard, two people pressing.** Browsers send no "click" while two fingers touch the screen, so two points given at the same moment were lost, and so was every press while a finger rested on the board. The buttons now answer each finger by itself. Quick presses count one by one, a finger that slides off counts nothing, and a scroll that starts on a button counts nothing. Tried in Chrome with two touches 0, 30 and 60 milliseconds apart.
+- **Scoreboard, opening it.** A double tap on "Open the board" gave a warning or started the clock, because the second tap landed on the button that appeared under it. For half a second the new board takes no presses.
+- **Scoreboard, large letters.** Words on the buttons broke in the middle from 125 % on. They stay whole now, up to 200 %, on six screen sizes.
+- **Glossary.** The first visit on a phone loads 1 font file instead of 18 (124 KB instead of 435): the Korean words use the device's own Korean letters.
+- **School planner.** The footer no longer jumps down when the plan appears.
+- **Lesson answers.** A question opened by its address is no longer behind the header.
+- **Lesson files in Safari.** Safari downloaded the figure and the data of a lesson twice, because it does not use a "preload" link for a later request. The first script of the page now asks for them itself and keeps the answers for the player.
+- **Back to a lesson that was left while its sound was loading.** The sound was never taken up again, and after ten seconds the lesson said "No voice". It is asked for again now.
+- **A speed chosen before the lesson had loaded** was shown in the menu but not used. Now it is.
+- **A phone that takes the 3D picture away** (short of memory) and gives it back got an empty stage until Play was pressed. It is drawn again at once.
+- **An old sign-in that the service no longer renews.** My learning said "Loading your learning…" for good, and the header still offered "Log out". Both now show a visitor's page.
+- **A link from an account email that opens another page than the sign-in page** signs in again there, as before this release.
+- **"Log in" on "Page not found"** no longer leads back to "Page not found" after signing in.
+- **After the last form of a style** the player says that it was the last one and points to the library.
+- **Start here** writes its two dates in the same order as the other pages for visitors in the United States. **First tournament** says that ATA allows medical bracelets and required religious medals (ATA tournament rules 2026–2027).
+
+**Still open**
+- Community: after reporting a reply the answer appears far below, out of sight.
+- Referee practice: in Focus mode on a phone held sideways, letters at 200 % cut off the name of the rule set.
+- The forms library shows nothing without JavaScript. The time slider of a lesson is very short at 320 pixels with letters at 200 %.
+- The scoreboard's tones were not listened to, and nothing here was tried on a real phone.
+- The privacy text describes what the site does today. The owner should read it once as a whole.
+- Older notes in this folder name accounts, tools and local folders. They hold no password or key, and they were public before. The owner decides whether to reword them.

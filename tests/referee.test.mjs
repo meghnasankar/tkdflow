@@ -169,7 +169,7 @@ test('the page: text alternative, controls, rule sources, real course links and 
 
 test('the referee guide covers the officiating basics with article and page references, and links into practice', () => {
   const html = readFileSync(new URL('../referee-guide.html', import.meta.url), 'utf8'), main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-  for (const id of ['rg-officials', 'rg-sequence', 'rg-scoring', 'rg-penalties', 'rg-commands', 'rg-stoppages', 'rg-aau', 'rg-training']) {
+  for (const id of ['rg-officials', 'rg-sequence', 'rg-scoring', 'rg-penalties', 'rg-winning', 'rg-commands', 'rg-stoppages', 'rg-aau', 'rg-training']) {
     const sec = main.slice(main.indexOf(`id="${id}"`), main.indexOf('</section>', main.indexOf(`id="${id}"`)));
     assert.ok(sec.length > 200, id); assert.match(sec, /(WT|AAU) Arts?\. [\d.–]+.*?p\. \d+/, `${id} cites article and page`);
   }
@@ -186,6 +186,37 @@ test('the referee guide covers the officiating basics with article and page refe
   assert.match(main, /This guide gives no medical or return-to-play advice/);
   assert.match(main, /isn’t referee certification/);
   for (const url of [PROFILES['wt-2026'].source.url, PROFILES['aau-youth'].source.url, 'https://www.usatkd.org/usatkd-university-kyorugi-referee-courses']) assert.ok(main.includes(url), url);
+});
+
+test('the referee guide says how a round and a match are won, and what AAU does differently', () => {
+  const html = readFileSync(new URL('../referee-guide.html', import.meta.url), 'utf8'), start = html.indexOf('id="rg-winning"');
+  assert.ok(start > html.indexOf('id="rg-penalties"') && start < html.indexOf('id="rg-commands"'), 'after the penalties it counts');
+  assert.match(html, /<li><a href="#rg-winning">How a round and a match are won<\/a><\/li>/);
+  const text = html.slice(start, html.indexOf('</section>', start)).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+  const [, best, added, aau] = text.split(/ (?=Best of three Winner)| (?=Points of all rounds added together Winner)| (?=What AAU does differently)/);
+  // World Taekwondo, best of three: rounds won, 15 points, five Gam-jeom, and the order for a tied round.
+  assert.match(best, /wins more rounds\. WT Art\. 12\.4\.1, p\. 33/);
+  assert.match(best, /15 points ahead in a round[^.]*\. This does not apply in the semi-finals and finals of the senior division\. WT Art\. 16 Explanation #3, p\. 47/);
+  assert.match(best, /five Gam-jeom in one round give that round to the opponent\. WT Art\. 14\.7\.1, p\. 37/);
+  assert.match(best, /there is no extra round[\s\S]*Art\. 15\.5, p\. 43 more points from turning kicks; the first to score through the sensors, not counting points from a Gam-jeom; if nobody scored through the sensors, more hits that the sensors registered; the first registered hit; the referee and judges decide/);
+  // Points added together: 20 points, ten Gam-jeom and the golden round.
+  assert.match(added, /20 points ahead at the end of the second round, or at any time in the third, ends the match/);
+  assert.match(added, /ten Gam-jeom in the match lose it\. WT Art\. 14\.7–14\.8, p\. 37/);
+  assert.match(added, /golden round of one minute\. Earlier points no longer count\. The first to score two points wins, and so does a contestant whose opponent gets two Gam-jeom\.[\s\S]*WT Art\. 7\.1\.1, p\. 25; Art\. 15\.1–15\.4, p\. 43/);
+  assert.match(aau, /only the best of three[\s\S]*AAU Art\. 6, p\. 40; Art\. 11\.8, p\. 44; Art\. 13\.4, p\. 49/);
+  assert.doesNotMatch(aau, /Two things differ/);
+  assert.match(aau, /60 seconds for all color belts and most black belts\. In World Class black belt divisions, 90 seconds at ages 12 to 17, and 120 or 90 seconds at ages 18 to 32\./);
+  assert.match(aau, /The rest between rounds is 30 seconds; only World Class black belts aged 18 to 32 can have 60\./);
+  assert.match(aau, /head first, then trunk, punch and Gam-jeom\.[\s\S]*AAU Art\. 13\.2, p\. 49/);
+});
+
+test('the referee guide’s tables, contents and references are styled, and its three columns fit a phone', () => {
+  const css = readFileSync(new URL('../css/referee.css', import.meta.url), 'utf8');
+  assert.match(css, /\.rg-table th, \.rg-table td \{ padding: 10px 12px; border: 1px solid/);
+  assert.match(css, /@media \(max-width: 480px\) \{\s*\.rg-table \{ table-layout: fixed;/);
+  assert.match(css, /\.rg-toc a \{[^}]*min-height: 44px/);
+  assert.match(css, /\.rg-ref, [^{]*\{ font-size: \.85rem/);
+  assert.match(css, /\.page-hero \.section-label \{ overflow-wrap: anywhere; \}/, 'letters at 200% on a small phone');
 });
 
 test('the guide and the practice arena are easy to find: footer, tournament guide, resources and each other', () => {

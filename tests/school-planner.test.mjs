@@ -4,7 +4,7 @@
    the REAL school-forms.html markup in the test DOM. */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import {
  STORAGE_KEY,APP,LIMITS,MAX_IMPORT_BYTES,EXPORT_NAME,cleanText,emptyList,addLevel,renameLevel,moveLevel,removeLevel,addForm,moveForm,removeForm,
  restoreRemoved,validateLevels,exportText,parseImport,createPlannerStore,storageMessage,
@@ -99,6 +99,12 @@ test('every valid list re-imports: the largest export fits the byte cap, whateve
  }
  assert.equal(Buffer.byteLength(exportText(worst('😀')),'utf8'),105396,'root’s measured worst case');
  assert.equal(cleanText('a\uD800b\uDC00c😀',60),'abc😀','unpaired surrogate halves removed; real pairs kept');
+ assert.equal(cleanText('\uD800😀\uDE00😀\uD83D',60),'😀😀','also right beside a real pair');
+});
+
+test('no script of the site uses look-behind: Safari before 16.4 could not read that file, and its page would not start',()=>{
+ const scripts=readdirSync(new URL('../js/',import.meta.url),{recursive:true}).filter(f=>f.endsWith('.js'));assert.ok(scripts.length>50);
+ for(const f of scripts)assert.doesNotMatch(read('js/'+f),/\(\?<[=!]/,f);
 });
 
 test('import is strict, bounded and literal: hostile or malformed files are refused with a plain reason',()=>{

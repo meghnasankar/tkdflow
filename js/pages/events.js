@@ -3,7 +3,7 @@
    Back/Forward) reuse unchanged cards and option nodes, so keyboard focus and
    an open select survive. Focus moves only after an explicit Show more or
    Search, or when what had it is gone. */
-import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes} from '../lib/events.js';
+import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes,eventPage,regionName,STATE_WORDS,asksNearby} from '../lib/events.js';
 import {validateEvents} from '../lib/validators.js';
 import {loadInto,showEmpty} from '../lib/data.js';
 import {h,replaceChildren,safeHref} from '../lib/dom.js';
@@ -28,9 +28,9 @@ function flag(code){return /^[A-Z]{2}$/.test(code||'')?[...code].map(c=>String.f
 /** Update a select in place: option nodes are only created when the set of
  *  values changes; otherwise only changed labels/disabled flags are written,
  *  so an open list or keyboard position is not disturbed. */
-function options(key,values,counts) {
+function options(key,values,counts,all=ALL_LABELS[key]) {
  const select=$(`ev-${key}`);
- const wanted=[{value:'all',label:`${ALL_LABELS[key]} (${counts.all})`,disabled:false},...values.map(value=>({
+ const wanted=[{value:'all',label:`${all} (${counts.all})`,disabled:false},...values.map(value=>({
   value:String(value),label:`${LABELS[key]?.[value]||value} (${counts[value]||0})`,disabled:!counts[value]&&String(filters[key])!==String(value),
  }))];
  const current=[...select.options];
@@ -43,8 +43,9 @@ function options(key,values,counts) {
  if(select.value!==String(filters[key]))select.value=String(filters[key]);
 }
 function card(ev,now){
- const status=eventStatus(ev,now),href=safeHref(ev.eventUrl||ev.source),source=safeHref(ev.source);
+ const status=eventStatus(ev,now),href=safeHref(eventPage(ev,now)),source=safeHref(ev.source);
  const entry=status==='past'?'':entryNote(ev),notes=entry?otherNotes(ev):ev.notes;   // who may enter matters while someone can still plan
+ const unstated=status==='past'?'not stated':'not stated yet';
  const dates=ev.start?(ev.start===ev.end?fmt(ev.start):`${fmt(ev.start)} – ${fmt(ev.end)}`):`${ev.year} · dates to be announced`;
  return h('article',{class:`event-card ${status}${ev.major?' major-event':''}`,'data-event':ev.id},
   h('div',{class:'strip','aria-hidden':'true'}),h('div',{class:'event-body'},
@@ -54,7 +55,7 @@ function card(ev,now){
     h('span',{class:'badge badge-muted'},ev.organiserClass||LABELS.level[ev.level]||ev.level)),
    h('h3',{'data-fk':href?null:`event:${ev.id}:title`},href?h('a',{href,target:'_blank',rel:'noopener noreferrer','data-fk':`event:${ev.id}:title`},ev.name):ev.name),
    h('p',{class:'event-location'},h('span',{'aria-hidden':'true'},`${flag(ev.countryCode)} `),ev.location),
-   h('dl',{class:'event-meta'},h('div',{},h('dt',{},'Dates'),h('dd',{},dates)),h('div',{},h('dt',{},'Events'),h('dd',{},(ev.eventTypes||[]).map(x=>disciplineName(ev,x)).join(' · ')+(ev.eventTypesPartial?' · others not stated yet':'')||'See organizer'))),
+   h('dl',{class:'event-meta'},h('div',{},h('dt',{},'Dates'),h('dd',{},dates)),h('div',{},h('dt',{},'Events'),h('dd',{},(ev.eventTypes||[]).map(x=>disciplineName(ev,x)).join(' · ')+(ev.eventTypesPartial?` · others ${unstated}`:'')||unstated[0].toUpperCase()+unstated.slice(1)))),
    entry?h('p',{class:'event-notes event-entry'},entry):null,
    notes?h('p',{class:'event-notes'},notes):null,
    h('div',{class:'event-footer'},h('span',{},`Checked ${fmt(ev.lastChecked)}`),
@@ -92,6 +93,16 @@ function showMore(){
  const first=[...container.children].filter(n=>n.dataset?.event)[before];
  if(first)focusTarget(titleOf(first));
 }
+/** Beside the United States and Canada: a menu of the states that have events in the current selection. */
+function stateMenu(now,statuses){
+ const words=STATE_WORDS[filters.country];
+ $('event-filters').classList.toggle('with-state',Boolean(words));
+ setHidden($('ev-state-field'),!words,$('ev-country'));
+ if(!words)return;
+ const counts=eventFacetCounts(doc.events,filters,'state',now,statuses);
+ $('ev-state-label').textContent=words[0];
+ options('state',[...new Set([...Object.keys(counts),filters.state])].filter(name=>name!=='all').sort(),counts,words[1]);
+}
 function syncInputs() {
  $('ev-month').value=filters.month; fillBox($('ev-q'),filters.q); $('ev-major').checked=filters.major;
 }
@@ -100,6 +111,7 @@ function render() {
  const now=new Date(),statuses=eventStatuses(doc.events,now),list=filterEvents(doc.events,filters,now,statuses);
  const values=key=>[...new Set(key==='type'?doc.events.flatMap(e=>e.eventTypes||[]):doc.events.map(e=>e[key]).filter(Boolean))].sort();
  for(const key of SELECT_KEYS) options(key,values(key),eventFacetCounts(doc.events,filters,key,now,statuses));
+ stateMenu(now,statuses);
  const statusCounts=eventFacetCounts(doc.events,filters,'status',now,statuses);
  document.querySelectorAll('[data-status]').forEach(button=>{
   button.setAttribute('aria-pressed',String(button.dataset.status===filters.status));
@@ -107,15 +119,16 @@ function render() {
   button.textContent=`${label} (${statusCounts[key]||0})`;
  });
  const selections=Object.entries(filters).filter(([key,value])=>value!==DEFAULT_FILTERS[key]&&String(value).trim()).map(([key,value])=>({
-  key,label:value===true?FIELD_LABELS[key]:`${FIELD_LABELS[key]}: ${key==='status'?{all:'All dates',past:'Past events',announced:'Dates TBA'}[value]:LABELS[key]?.[value]||value}`,
+  key,label:value===true?FIELD_LABELS[key]:`${key==='state'?STATE_WORDS[filters.country][0]:FIELD_LABELS[key]}: ${key==='status'?{all:'All dates',past:'Past events',announced:'Dates TBA'}[value]:LABELS[key]?.[value]||value}`,
  }));
  renderFilterChips($('events-active-filters'),selections,key=>set({[key]:DEFAULT_FILTERS[key]}),()=>set({...DEFAULT_FILTERS}),$('events-summary'));
  const advanced=['region','kind','style','level','type','month'].filter(key=>filters[key]!==DEFAULT_FILTERS[key]).length;
  $('event-filter-count').textContent=advanced?`(${advanced} active)`:'';
  // A discipline finds only the events whose official pages state it. Say how many others there are, and offer them.
- const open=unstatedCount(doc.events,filters,now,statuses),one=open===1,offer=$('ev-unstated');
+ const open=unstatedCount(doc.events,filters,now,statuses),one=open===1,offer=$('ev-unstated'),nearby=asksNearby(filters.q);
  sayCount($('events-summary'),`Showing ${Math.min(limit,list.length)} of ${list.length} matching event${list.length===1?'':'s'} · ${doc.events.length} listed in total.`,
-  open?[' ',h('span',{class:'more-said'},`${open} ${filters.unstated?'of these':`more event${one?'':'s'}`} ${one?'doesn’t say whether it has':'don’t say whether they have'} this discipline.`)]:null);
+  open?[' ',h('span',{class:'more-said'},`${open} ${filters.unstated?'of these':`more event${one?'':'s'}`} ${one?'doesn’t say whether it has':'don’t say whether they have'} this discipline.`)]:null,
+  nearby&&list.length?[' ',h('span',{class:'more-said'},'They are not sorted by distance: this page doesn’t know where you are.')]:null);
  offer.textContent=filters.unstated?`Leave ${one?'it':'them'} out`:`Include ${one?'it':'them'}`;
  setHidden(offer,!open,$('events-summary'));
  const container=$('events-list'),previous=[...container.children].filter(n=>n.dataset?.event);
@@ -125,8 +138,8 @@ function render() {
  // (search, filters) is never moved.
  keepFocus(container,()=>{
   if(list.length)reconcile(container,[...list.slice(0,limit).map(e=>cachedCard(e,now)),...(list.length>limit?[moreButton(list.length-limit)]:[])]);
-  else showEmpty(container,'No events match this combination. Remove a selection above or try all dates.',
-   h('div',{class:'empty-actions'},filters.status!=='all'?h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':'events:all-dates',on:{click:()=>set({status:'all'})}},'Include all dates'):null,
+  else showEmpty(container,nearby?'This page doesn’t know where you are. Type a state, a city or a country instead of “near me”.':'No events match this combination. Remove a selection above or try all dates.',
+   h('div',{class:'empty-actions'},filters.status!=='all'&&!nearby?h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':'events:all-dates',on:{click:()=>set({status:'all'})}},'Include all dates'):null,
     h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':'events:clear',on:{click:()=>set({...DEFAULT_FILTERS})}},'Clear search and filters')));
  },{fallback:saved=>{
   const id=saved.key.split(':')[1],at=Math.max(0,previous.findIndex(n=>n.dataset.event===id));
@@ -137,7 +150,7 @@ function render() {
  if(needsTicking(doc.events,now))ticker.start();else ticker.stop();
 }
 function set(patch,{replaceUrl=false}={}) {
- clearTimeout(searchTimer); limit=24; filters={...filters,q:$('ev-q').value,...patch};
+ clearTimeout(searchTimer); limit=24; filters={...filters,q:$('ev-q').value,...(patch.country&&patch.country!==filters.country?{state:'all'}:{}),...patch};
  if(filters.type==='all')filters.unstated=false;
  const params=String(eventFiltersToParams(filters)),url=params?`?${params}`:location.pathname;   // “size” is missing in Safari before 17
  if(location.search!==(params?`?${params}`:''))history[replaceUrl?'replaceState':'pushState'](null,'',url);
@@ -145,8 +158,8 @@ function set(patch,{replaceUrl=false}={}) {
 }
 function setup() {
  filters=eventFiltersFromParams(location.search,doc.events);
- const early=filters.q?'':$('ev-q').value.slice(0,120);   // typed while the list was on its way
- for(const key of SELECT_KEYS)$(`ev-${key}`).addEventListener('change',e=>set({[key]:e.target.value}));
+ const typed=$('ev-q').value.slice(0,120),early=typed!==filters.q;   // the box was changed while the list was on its way
+ for(const key of [...SELECT_KEYS,'state'])$(`ev-${key}`).addEventListener('change',e=>set({[key]:e.target.value}));
  $('ev-month').addEventListener('change',e=>set({month:e.target.value}));
  $('ev-major').addEventListener('change',e=>set({major:e.target.checked}));
  $('ev-q').addEventListener('input',e=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{set({q:e.target.value},{replaceUrl:true});followTyping($('events-summary'),$('event-filters'));},150);});
@@ -159,10 +172,15 @@ function setup() {
  $('events-coverage').textContent=doc.note;
  $('events-overview').textContent=`${doc.events.length} official-source listings · ${new Set(doc.events.filter(e=>e.countryCode).map(e=>e.countryCode)).size} countries · ${doc.years.join('–')}`;
  if(['region','kind','style','level','type','month'].some(k=>filters[k]!==DEFAULT_FILTERS[k]))document.querySelector('.event-advanced').open=true;
- if(early.trim()){set({q:early},{replaceUrl:true});followTyping($('events-summary'),$('event-filters'));}   // also in the address, for a reload and for Back
+ if(early&&(typed.trim()||filters.q)){set({q:typed},{replaceUrl:true});followTyping($('events-summary'),$('event-filters'));}   // also in the address, for a reload and for Back
  else{syncInputs();render();}
 }
 filtersButton($('ev-filters-toggle'));
+// The words of the address stand in the box at once, so that what is typed there before the list arrives is not lost to them. Who has tapped
+// the box while it was still empty is about to type something else: the words are selected, and the first letter replaces them. If the box
+// has the focus and words already, they were typed before this script arrived. Words without focus count as put back by the browser, and
+// the address wins; so words typed that early are lost if the box is left before the script is here (nothing tells the two apart).
+{const box=$('ev-q'),{q}=eventFiltersFromParams(location.search,[]),inBox=document.activeElement===box;if(q&&!(box.value.trim()&&inBox)){fillBox(box,q);if(inBox)box.setSelectionRange(0,q.length);}}
 // Also before the list has arrived: the words are kept, and used when it is here.
 $('event-filters').addEventListener('submit',e=>{e.preventDefault();if(doc)set({q:$('ev-q').value});showCount($('events-summary'),$('event-filters'));});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ticker.stop();else render();});

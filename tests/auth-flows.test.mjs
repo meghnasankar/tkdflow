@@ -4,7 +4,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   SessionGuard, signIn, register, completeProfile, requestReset, updatePassword, logout, routeSignedIn,
-  loadOwnProfile, saveProfile, startGoogle,
+  loadOwnProfile, saveProfile, startGoogle, resendConfirmation,
 } from '../js/lib/auth-flows.js';
 import { bounded } from '../js/lib/account-ops.js';
 import { withBusy, schoolOptions } from '../js/lib/profile-form.js';
@@ -44,6 +44,7 @@ function fakeClient(h = {}) {
       getSession: rec('getSession', (...a) => handler('getSession', async () => ok({ session: session() }))(...a)),
       signOut: rec('signOut', (...a) => handler('signOut', async () => ({ error: null }))(...a)),
       signInWithOAuth: rec('oauth', (...a) => handler('oauth', async () => ok({}))(...a)),
+      resend: rec('resend', (...a) => handler('resend', async () => ok({}))(...a)),
     },
   };
 }
@@ -378,8 +379,91 @@ describe('age policy gates (no account-creating call before an eligible age scre
     const legacy = await saveProfile(legacyClient, new SessionGuard(A), { ...original, age: 9 }, raw('15'));
     assert.deepEqual(legacy, { kind: 'held' }, 'a held legacy profile cannot be edited, even to a 13+ age');
     assert.deepEqual(legacyClient.calls, []);
-    const okSave = await saveProfile(fakeClient(), new SessionGuard(A), original, raw('13'));
+    const okSave = await saveProfile(fakeClient(), new SessionGuard(A), original, raw('13'), { teenConfirmed: 13 });   // an adult account is asked first, see below
     assert.deepEqual(okSave.changes, { age: 13 });
+  });
+});
+
+describe('an age of 13 to 17 on an adult account is asked about before anything is saved', () => {
+  const original = { full_name: 'Min Ji', username: 'min_ji', age: null, belt_level: 'Blue Belt (5th Gup)', school_name: null };
+  const raw = (age, more = {}) => ({ full_name: 'Min Ji', username: 'min_ji', age, belt_level: 'Blue Belt (5th Gup)', school_choice: '', ...more });
+  const access = (data, error = null) => ({ rpc: () => ({ data, error }) });
+  const writes = (c) => c.calls.filter(([name]) => name === 'profiles.update');
+  const save = (c, age, opts, more) => saveProfile(c, new SessionGuard(A), original, raw(age, more), { ms: MS, ...opts });
+
+  test('13 and 17 ask, 18 does not; nothing is written with the question', async () => {
+    for (const age of ['13', '17']) {
+      const c = fakeClient(access({ adult: true, moderator: false }));
+      assert.deepEqual(await save(c, age), { kind: 'confirm-teen', age: Number(age) });
+      assert.deepEqual(writes(c), []);
+    }
+    const c = fakeClient(access({ adult: true, moderator: false }));
+    assert.equal((await save(c, '18')).kind, 'saved');
+    assert.ok(!c.calls.some(([name, fn]) => name === 'rpc' && fn === 'discussion_access'), 'the service is not asked for more than needed');
+  });
+
+  test('the answer counts for the age that was asked about, and only for that one', async () => {
+    const yes = fakeClient(access({ adult: true }));
+    assert.equal((await save(yes, '15', { teenConfirmed: 15 })).kind, 'saved');
+    assert.deepEqual(writes(yes).map(([, row]) => row), [{ age: 15 }]);
+    const other = fakeClient(access({ adult: true }));
+    assert.deepEqual(await save(other, '16', { teenConfirmed: 15 }), { kind: 'confirm-teen', age: 16 });
+    assert.deepEqual(writes(other), []);
+  });
+
+  test('a teen account is not asked; without an answer from the service the member is', async () => {
+    assert.equal((await save(fakeClient(access({ adult: false })), '15')).kind, 'saved');
+    for (const h of [access(null, { message: 'down' }), access(null)]) {
+      const c = fakeClient(h);
+      assert.equal((await save(c, '15')).kind, 'confirm-teen');
+      assert.deepEqual(writes(c), []);
+    }
+  });
+
+  test('a change that leaves the age alone is not asked about', async () => {
+    const c = fakeClient(access({ adult: true }));
+    const r = await saveProfile(c, new SessionGuard(A), { ...original, age: 15 }, raw('15', { full_name: 'Min' }), { ms: MS });
+    assert.deepEqual(r.changes, { full_name: 'Min' });
+  });
+});
+
+describe('the confirmation email once more', () => {
+  const TO = 'https://tkdflow.com/auth.html?mode=complete';
+  const ask = (h, email = 'kim@example.test') => { const c = fakeClient(h ? { resend: h } : {}); return resendConfirmation(c, email, TO, { ms: MS }).then((r) => [r, c]); };
+
+  test('it uses the resend call for a sign-up, with the same way back, and never the sign-up call', async () => {
+    const [r, c] = await ask();
+    assert.equal(r.kind, 'asked');
+    assert.deepEqual(c.calls, [['resend', { type: 'signup', email: 'kim@example.test', options: { emailRedirectTo: TO } }]]);
+  });
+
+  test('the words are the same for an unknown, a confirmed and a waiting address, whatever went wrong', async () => {
+    const [{ message, kind }] = await ask();
+    const troubles = [
+      async () => ok({ user: null, session: null }),
+      async () => ({ data: null, error: { status: 429, code: 'over_email_send_rate_limit', message: 'For security purposes, you can only request this after 42 seconds.' } }),
+      async () => ({ data: null, error: { status: 500, code: 'unexpected_failure', message: 'Error sending confirmation email' } }),
+      async () => ({ data: null, error: { status: 400, code: 'email_address_invalid', message: 'x' } }),
+      never,
+    ];
+    for (const h of troubles) assert.deepEqual((await ask(h))[0], { kind, message });
+    assert.match(message, /^We asked for a new link\. If this address still has to be confirmed,/);
+  });
+
+  test('no connection and too many requests are named: they say nothing about an address', async () => {
+    const [off] = await ask(async () => ({ data: null, error: { name: 'AuthRetryableFetchError', status: 0, message: 'Failed to fetch' } }));
+    assert.equal(off.kind, 'offline');
+    const [many] = await ask(async () => ({ data: null, error: { status: 429, code: 'over_request_rate_limit', message: 'Request rate limit reached' } }));
+    assert.deepEqual(many, { kind: 'error', message: 'Too many attempts. Please wait a few minutes and try again.' });
+    const [bad, c] = await ask(null, 'not an address');
+    assert.equal(bad.kind, 'invalid');
+    assert.deepEqual(c.calls, []);
+  });
+
+  test('sign-in marks only the not-confirmed answer', async () => {
+    const attempt = (error) => signIn(fakeClient({ signIn: async () => ({ data: null, error }) }), { email: 'kim@example.test', password: 'x' }, { ms: MS });
+    assert.equal((await attempt({ status: 400, code: 'email_not_confirmed', message: 'Email not confirmed' })).unconfirmed, true);
+    assert.equal((await attempt({ status: 400, code: 'invalid_credentials', message: 'Invalid login credentials' })).unconfirmed, false);
   });
 });
 

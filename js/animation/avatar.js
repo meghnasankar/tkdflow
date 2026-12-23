@@ -1,5 +1,5 @@
 /* The lesson character. createAvatar() loads the detailed skinned avatar
-   (assets/animation/avatar-v2.*, posed by avatar-core.js); if that asset is
+   (assets/animation/avatar-v3.*, unpacked by avatar-pack.js, posed by avatar-core.js); if that asset is
    missing, truncated or fails to decode, it shows the procedural avatar below
    instead, so a lesson never plays without its character. No photograph is
    placed on either face and no head images are swapped during playback. */
@@ -8,12 +8,14 @@ import { BODY } from './motion-math.js';
 import { MEDIA } from './media.js';
 import { buildGarmentGeometry } from './avatar-geometry.js';
 import { createAvatarCore } from './avatar-core.js';
+import {unpackAvatar} from './avatar-pack.js';
+import {earlyFetch} from '../lib/data.js';
 const RAD=Math.PI/180;
 const material=(colour,roughness=.8)=>new THREE.MeshStandardMaterial({color:colour,roughness});
 function mesh(geo,mat){const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;return m;}
 function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
 function texture(c){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
-function asset(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src;});}
+function asset(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Object.assign(new Error(`picture did not arrive: ${src}`),{lost:true}));im.src=src;});}
 function uniformTexture(image){const c=canvas(128,128),ctx=c.getContext('2d');ctx.drawImage(image,220,1160,65,95,0,0,128,128);const t=texture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;}
 function beltTexture(label,emblem){const c=canvas(256,1024),ctx=c.getContext('2d');ctx.fillStyle='#13161b';ctx.fillRect(0,0,256,1024);if(label){ctx.save();ctx.translate(130,130);ctx.rotate(Math.PI/2);ctx.font='bold 180px Georgia,serif';ctx.fillStyle='#eac979';ctx.fillText(label,0,0);ctx.restore();}else{ctx.drawImage(emblem,30,280,196,148);ctx.fillStyle='#eac979';ctx.fillRect(30,855,196,18);ctx.fillRect(30,900,196,18);}return texture(c);}
 export function faceDepth(x,y){
@@ -195,14 +197,15 @@ export function createProceduralAvatar({onReady,onError}={}){
 
 const CORE=createAvatarCore(THREE);
 /* Load and validate the detailed avatar (same-origin assets only). Rejects on any fetch, length, checksum or decode problem. */
-export async function loadDetailedAvatar({load=src=>globalThis.fetch(src),image=asset}={}){
+export async function loadDetailedAvatar({load=earlyFetch,image=asset}={}){
  const get=async(src,kind)=>{const r=await load(src);if(!r.ok)throw new Error(`avatar asset ${src}: ${r.status}`);return r[kind]();};
  const [meta,buffer,emblem]=await Promise.all([get(MEDIA.avatar.json,'json'),get(MEDIA.avatar.bin,'arrayBuffer'),image(MEDIA.emblem.src).catch(()=>null)]);
- const av=CORE.buildAvatar(meta,buffer,{beltName:MEDIA.character.beltName,emblem});
+ const av=CORE.buildAvatar(meta,unpackAvatar(meta,buffer),{beltName:MEDIA.character.beltName,emblem});
  return {av,apply:CORE.createPoser(av)};
 }
 /* The lesson character: the detailed avatar, or the procedural one if the detailed asset can't be used.
-   Same contract as before: {root, applyPose, ready}; onReady once either is showing, onError only if neither can be. */
+   Same contract as before: {root, applyPose, ready}; onReady once either is showing, onError only if neither can be
+   (its reason has `lost: true` when a file did not arrive, so that the page can offer a reload). */
 export function createAvatar({onReady,onError,load,image}={}){
  const root=new THREE.Group();root.name='meghna-avatar';let current=null;
  const ready=(model,applyPose,userData)=>{current={applyPose};Object.assign(root.userData,userData,{model});onReady?.();};

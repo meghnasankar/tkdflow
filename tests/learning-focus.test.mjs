@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {register} from 'node:module';
 import {installDom,settle} from './helpers/mini-dom.mjs';
+import {normalize,sortForms} from '../js/lib/catalog.js';
 
 const REAL=new URL('../js/lib/learning-service.js',import.meta.url).href+'?real';
 const FAKE=`import {learningMessage as m} from ${JSON.stringify(REAL)};
@@ -66,7 +67,7 @@ async function library(opts={}){
  const env=installDom({url:'https://tkdflow.com/forms.html'+(opts.search||''),fetch:fetchJson});const {doc,el}=env;
  doc.body.append(el('main',{id:'main'},el('details',{class:'fold-narrow hero-more'},el('p',{id:'hero-summary'})),el('form',{id:'search-form'},el('input',{type:'search',id:'search'})),
   el('div',{id:'org-tabs'}),el('button',{type:'button',id:'filters-toggle',class:'filters-toggle','aria-expanded':'false','aria-controls':'filter-and-sort'}),
-  el('div',{id:'filter-and-sort'},el('select',{id:'sort'}),el('details',{id:'filters'},el('span',{id:'filter-count'}),el('div',{id:'belt-options'}),el('div',{id:'level-options'}),el('input',{type:'checkbox',id:'lesson-only'})),
+  el('div',{id:'filter-and-sort'},el('select',{id:'sort'}),el('details',{id:'filters'},el('span',{id:'filter-count'}),el('div',{id:'belt-options'}),el('div',{id:'level-options'}),el('fieldset',{id:'content-group'},el('legend',{},'Content'),el('label',{},el('input',{type:'checkbox',id:'lesson-only'})))),
    el('button',{type:'button',id:'clear-filters'})),el('div',{id:'forms-active-filters'}),el('p',{id:'results-summary'}),el('p',{id:'technique-hint',hidden:''}),
   el('p',{id:'forms-learning-status'}),el('button',{type:'button',id:'forms-learning-retry'}),el('div',{class:'forms-layout'},el('div',{id:'forms-grid'}))));
  const svc=await service(opts);
@@ -534,6 +535,40 @@ test('Library: the count names the order that was chosen; in a narrow window the
  }
 });
 
+test('Library: “Content” is not shown as a heading with nothing under it, not even before the script is there',async()=>{
+ const p=await library();
+ try{assert.ok(forms.every(f=>f.lessonUrl),'every form has a lesson, so its filter would change nothing');assert.equal(p.doc.getElementById('content-group').hidden,true,'the whole group');}finally{await done(p);}
+ assert.match(readFileSync(new URL('../forms.html',import.meta.url),'utf8'),/<fieldset class="filter-group" hidden>\s*<legend>Content<\/legend>/);
+});
+
+test('Library: each style says which forms are here and which are not, in every order and for a belt that has none; the words fit the catalog',async()=>{
+ const named={wt:['Chonkwon','Hansu','Ilyeo'],itf:['Toi-Gye','Hwa-Rang','Choong-Moo'],ata:['Songahm 4','In Wha','Choong Jung']},known=f=>[f.name,...(f.aliases||[])].map(normalize);
+ for(const org of ['wt','itf','ata']){
+  const have=sortForms(forms.filter(f=>f.category===org),'curriculum'),[first,last]=[have[0].name,have.at(-1).name];
+  const here=org==='wt'?`Here: Taegeuk 1 to 8 and Koryo to ${last}.`:org==='itf'?`Here: ${first} to ${last}.`:`Here: ${first} to ${last.replace('Songahm ','')}.`;
+  for(const [search,where] of [[`?org=${org}`,'.style-header'],['','.style-header'],[`?org=${org}&sort=name`,'#forms-grid'],[`?org=${org}&belt=${org==='wt'?'white':'red'}`,'.status-empty']]){
+   const p=await library({search});
+   try{
+    const said=p.doc.querySelectorAll(where).map(e=>e.textContent).filter(t=>t.includes('Not here:')&&t.includes(here));
+    assert.equal(said.length,1,`${search||'all styles'}: ${here}`);for(const name of named[org])assert.ok(said[0].includes(name),`${search}: ${name}`);
+    assert.doesNotMatch(said[0],/soon|coming|will/i,'no promise');
+   }finally{await done(p);}
+  }
+  for(const name of named[org]){assert.ok(!have.some(f=>known(f).some(n=>n===normalize(name)||n===normalize(name)+'1')),`${name} is in the library now: change RANGE in js/pages/forms.js and start-here.html`);}
+ }
+});
+
+test('Library: a filter chosen far down the list brings the count back into view on a wide window; in a narrow one the page stays with the filters',async()=>{
+ for(const media of [[],['(max-width: 860px)']])for(const [box,name] of [['belt-options','belt:green'],['level-options','level:5'],['content-group',null]]){
+  const p=await library({media}),$=id=>p.doc.getElementById(id),what=`${box}, ${media[0]||'wide'}`;
+  try{
+   const input=name?p.doc.querySelector(`[data-fk="${name}"]`):$('lesson-only');input.checked=true;input.focus();input.dispatchEvent(p.event('change',{bubbles:true}));
+   assert.deepEqual(p.doc.scrolls.map(s=>[s.element.id,s.options.block]),media.length?[]:[['results-summary','nearest']],what);
+   if(name)assert.equal(p.doc.activeElement.dataset.fk,name,`${what}: the filter keeps the focus`);
+  }finally{await done(p);}
+ }
+});
+
 test('Library: one press of the filter button shows the filters even if they were closed while the window was wide',async()=>{
  for(const before of ['false','true']){
   const p=await library(),$=id=>p.doc.getElementById(id),button=$('filters-toggle'),press=()=>button.dispatchEvent(p.event('click',{bubbles:true}));
@@ -729,6 +764,17 @@ test('lesson box: a tab looked at again the next day no longer says that today�
  }finally{await done(env);}
 }));
 
+test('lesson box: a lesson left open until the next day is dated again by the player on the same pose, and only once',()=>withClock(async setDays=>{
+ const listeners=[],env=await lessonWidget({mode:'browser',rows:[studied('koryo',3)]},'koryo',{subscribe:fn=>listeners.push(fn),select(){},index:4});
+ let writes=0;const update=env.s.update;env.s.update=function(...a){writes++;return update.apply(this,a);};
+ const replay=()=>{for(const fn of listeners)fn({index:4,cause:'play'});};
+ try{
+  replay();replay();assert.equal(writes,1);assert.equal(boxLines(env)[0],'Last studied today: pose 5 of 52.');
+  setDays(1);env.s.emit();assert.equal(boxLines(env)[0],'Last studied yesterday: pose 5 of 52.');
+  replay();replay();assert.equal(writes,2);assert.equal(boxLines(env)[0],'Last studied today: pose 5 of 52.');
+ }finally{await done(env);}
+}));
+
 test('the service that every page uses draws again when the visitor comes back on another day',()=>withClock(async setDays=>{
  const env=installDom({url:'https://tkdflow.com/learning.html',session:{[ELIGIBILITY_KEY]:INELIGIBLE}});   // browser saves only: the account service is not asked
  try{
@@ -789,4 +835,10 @@ test('the study buttons are 44 px high, and the footer does not jump when the fo
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  assert.match(css,/\.learning-main \.btn-sm, \.learning-card \.btn-sm, \.lesson-learning \.btn-sm \{ min-height:44px; \}/);
  for(const rule of [/\.reset-learning \{[^}]*min-height:44px/,/\.learning-order select \{ min-height:44px/,/\.learning-order select \{ font-size:min\(1rem, 8\.5vw\)/,/\.learning-main \{[^}]*min-height:calc\(100vh - 300px\)/])assert.match(css,rule);
+});
+
+test('the line about the study position keeps its room when Play makes it shorter, so the player does not move', () => {
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/@media \(max-width:700px\) \{ \.lesson-learning > \.learning-card-actions \+ p \{ min-height:3\.2em; \} \}/,'two rows on a phone');
+ assert.match(css,/@media \(max-width:340px\) \{ \.lesson-learning > \.learning-card-actions \+ p \{ min-height:4\.8em; \} \}/,'three on the narrowest');
 });

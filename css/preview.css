@@ -46,6 +46,7 @@
 /* events */
 .event-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; align-items: end; }
 .event-fields { display: contents; }   /* the fields are cells of the same grid as the search box */
+.place-fields { display: contents; }
 .filter-field { min-width: 0; }
 .filter-field select, .filter-field input { width: 100%; min-height: 44px; }
 .event-card { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius); overflow: hidden; margin-bottom: 16px; }
@@ -57,6 +58,7 @@
 .event-meta dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--gray-600); font-weight: 700; }
 .event-meta dd { font-size: .9rem; color: var(--navy); font-weight: 600; }
 .event-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; font-size: .85rem; color: var(--gray-600); }
+.event-footer .text-link { padding-block: 11px; margin-block: -11px; }   /* a finger's height, in the room of the buttons beside it */
 .countdown { display: inline-flex; gap: 10px; font-weight: 800; color: var(--navy); }
 
 @media (max-width: 900px) {
@@ -64,6 +66,12 @@
   .category-nav { flex-direction: row; flex-wrap: wrap; }
   .category-btn { width: auto; }
   .event-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {   /* State beside Country, in the same row */
+  .event-filters.with-state { grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 861px) and (max-width: 1199px) {   /* too narrow for five: no field moves, and State stands under Country, in the last column */
+  #ev-state-field { grid-column: -2 / -1; }
 }
 @media (max-width: 860px) {
   /* Phones: title, shortcuts, date tabs, search box and count, then the events. */
@@ -77,12 +85,14 @@
   .event-filters .search-bar { padding-block: 0; }   /* as tall as the button */
   .event-fields { display: grid; flex: 0 0 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }
   .event-fields > :nth-child(3), .event-fields > :nth-child(5) { grid-column: 1 / -1; }   /* Country; Major championships only */
+  .place-fields { display: flex; flex-wrap: wrap; gap: 12px; }   /* State beside Country, or under it where the two are too narrow */
+  .place-fields > .filter-field { flex: 1 1 11.75rem; }
   .filters-toggle[aria-expanded="false"] + .event-fields { display: none; }
   .events-notice { margin-bottom: 40px; }
 }
 @media (max-width: 480px) {
   .event-meta { grid-template-columns: minmax(0, 1fr); }
-  .events-section .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .events-section .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(6.5em, 34%), 1fr)); }   /* two in a row; one with very large letters, so that no word breaks */
   .events-section .tab-btn { padding: 10px 4px; }
 }
 
@@ -166,3 +176,5 @@
 .resources-clear { margin-top: 8px; }
 #resources-q { min-height: 44px; }
 .submissions-limit { margin: 0 0 10px; font-size: .9rem; color: var(--gray-600); }
+.submissions-contact { margin-top: 14px; font-size: .92rem; color: var(--gray-600); }
+.submissions-contact a { display: inline-block; padding: 2px 0; overflow-wrap: anywhere; color: var(--red-dark); font-weight: 600; text-decoration: underline; }

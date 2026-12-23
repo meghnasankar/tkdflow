@@ -3,7 +3,7 @@
    player's current pose but never moves the player, changes the address or
    writes saved learning. Private text is held in memory only. */
 import {h,replaceChildren} from './dom.js';
-import {getAccountService} from './account-service.js';
+import {accountsConfigured,getAccountService,nobodySignedIn,onSignInElsewhere} from './account-service.js';
 import {currentSession} from './account-ops.js';
 import {createEligibilityStore,INELIGIBLE} from './age-gate.js';
 import {helpAccess,submitQuestion} from './lesson-help-service.js';
@@ -92,9 +92,11 @@ export function mountLessonHelp({id,title,count=null,player=null,poseName=()=>''
   composer.ensurePose(poseChoice.checked,currentIndex(),state.count);
   return form;
  }
+ function askToSignIn(){notice(accessMessage('sign-in'),h('a',{href:'/auth.html',class:'btn btn-secondary btn-sm'},'Sign in'));}
  async function refreshAccess(){
   const request=++state.request;
   if(createEligibilityStore().read()===INELIGIBLE){state.account=null;notice(accessMessage('ineligible'));return;}
+  if(!state.client&&accountsConfigured()&&nobodySignedIn()){askToSignIn();return;}
   const service=await getAccountService();if(request!==state.request)return;
   if(service.status!=='ready'){state.account=null;notice(accessMessage('unavailable'));return;}
   state.client=service.client;
@@ -112,7 +114,7 @@ export function mountLessonHelp({id,title,count=null,player=null,poseName=()=>''
   const account=session.session?.user?.id||null;
   if(account!==state.account){state.account=account;state.form=null;}
   composer.setAccount(account);
-  if(!account){notice(accessMessage('sign-in'),h('a',{href:'/auth.html',class:'btn btn-secondary btn-sm'},'Sign in'));return;}
+  if(!account){askToSignIn();return;}
   const result=await helpAccess(state.client);if(request!==state.request)return;
   if(result.error||result.data?.version!==1){notice(accessMessage('unavailable'),h('button',{type:'button',class:'btn btn-secondary btn-sm',on:{click:refreshAccess}},'Try again'));return;}
   if(!result.data.member){
@@ -129,7 +131,11 @@ export function mountLessonHelp({id,title,count=null,player=null,poseName=()=>''
  /* Repaint only when the pose changes; the player also reports every frame. */
  function follow(target){let last=null;target.subscribe(({index})=>{if(index!==last){last=index;state.form?.paint();}});}
  if(state.player)follow(state.player);
+ // Back from sign-in (#lesson-help): what loads above and in this box would push it away. Keep it where the link put it until the
+ // visitor touches the page, as learning-ui.js does for #player.
+ if(location.hash==='#lesson-help'&&typeof ResizeObserver==='function'){const keep=new ResizeObserver(()=>section.scrollIntoView({block:'start',behavior:'instant'})),free=()=>keep.disconnect();keep.observe(document.getElementById('main'));for(const e of ['wheel','touchstart','pointerdown','keydown'])addEventListener(e,free,{once:true,passive:true});setTimeout(free,6000);}
  window.addEventListener('online',()=>{loadAnswers();});
+ onSignInElsewhere(()=>{if(!state.client)refreshAccess();});
  loadAnswers();refreshAccess();
  return mounted;
 }

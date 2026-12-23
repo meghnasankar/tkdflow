@@ -371,10 +371,13 @@ test('a search in the URL is applied with the same rules, and categories still f
  const env=await community({search:'?q=playback%20slow',topics:guides()});
  try{
   assert.equal(env.$('forum-q').value,'playback slow');assert.deepEqual(titles(env),[TRANSITION]);
+  assert.equal(env.$('forum-q').defaultValue,'playback slow','what Safari puts back into the box after Back');
   env.key(env.$('category-nav'),'cat:competitions').click();
   assert.deepEqual(titles(env),[],'the transition guide is not in Competitions');
   env.key(env.$('category-nav'),'cat:forms-discussion').click();
   assert.deepEqual(titles(env),[TRANSITION]);
+  search(env,'slow');assert.equal(env.$('forum-q').defaultValue,'slow');
+  env.history.replaceState(null,'','/community.html?q=belt');env.win.dispatchEvent(env.event('popstate',{}));assert.deepEqual([env.$('forum-q').value,env.$('forum-q').defaultValue],['belt','belt']);
  }finally{await done(env);}
 });
 

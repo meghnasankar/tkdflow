@@ -57,6 +57,7 @@ const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seven
 /** A grade as the cards write it: 1st, 2nd, 8th. */
 const nth = (n) => `${n}${['st', 'nd', 'rd'][n - 1] || 'th'}`;
 const ORGANIZATIONS = { world: 'WT', international: 'ITF', american: 'ATA' };
+const asGrade = (word) => { const i = ORDINALS.indexOf(word.trim().toLowerCase()); return i < 0 ? word : nth(i + 1); };
 /** What people type, and how the library's cards say it. The sport's name is left out: it tells no form from another. */
 const SAID_SO = [
   [/\b(world|international|american)\s+(?:tae[\s-]*kwon[\s-]*do|tkd)(?:\s+(?:federation|association))?\b/gi, (_, whose) => ORGANIZATIONS[whose.toLowerCase()]],
@@ -72,12 +73,17 @@ const SAID_SO = [
   [/\bright\s+(?=(?:forms?|poomsae|patterns?|for)\b)/gi, ''],                     // the one that is meant, and no side: “right for a beginner”
   [/(\p{L})['’]s(?![\p{L}\p{N}])/gu, '$1'],                                            // “Koryo’s meaning”
   [/\b(?:kup|geup|keup|gub|kub)\b/gi, 'gup'],
-  [/\b[a-z]+(?=\s+(?:gup|dan|degree)\b)/gi, (word) => {                           // “eighth kup” is “8th gup”
-    const i = ORDINALS.indexOf(word.toLowerCase());
-    return i < 0 ? word : nth(i + 1);
-  }],
+  [/\b[a-z]+(?=\s+(?:gup|dan|degree)\b)/gi, asGrade],                           // “eighth kup” is “8th gup”
 ];
-export const plain = (q) => SAID_SO.reduce((said, [what, so]) => said.replace(what, so), String(q ?? '').normalize('NFC'));
+const reworded = (text, rules) => rules.reduce((said, [what, so]) => said.replace(what, so), text);
+export const plain = (q) => reworded(String(q ?? '').normalize('NFC'), SAID_SO);
+/** On the way to a grade: “eigh”, “eighth”, “eighth ku” and “8th ku” come before “8th kup”. This is a second way to read a search, beside the plain
+ *  one: “first k” is also on the way to “first kukkiwon form”. */
+const ON_THE_WAY = [
+  [/^\s*[a-z]{3,}\s*$/i, (word) => (CARDINALS.includes(word.trim().toLowerCase()) ? word : ORDINALS.find((whole) => whole.startsWith(word.trim().toLowerCase())) || word)],
+  [/\b[a-z]+(?=\s+(?:[gk]e?u?|da?|de(?:gr?|gre)?)$)|^\s*[a-z]+\s*$/gi, asGrade],
+  [/(\d(?:st|nd|rd|th)?\s+)(?:ke?u?|geu?)$/i, '$1gu'],
+];
 const figure = (word) => String(CARDINALS.indexOf(word) + 1);
 /** Words of a question that do not say which form: “what is the name of the yellow belt form”, “show me all black belt forms”. */
 export const SMALL_WORDS = new Set(('the a an this that these those any some each every all i im id me my we us our you your he she his her him it its they them their ones r ' +
@@ -125,12 +131,16 @@ function ownWords(form, telling) {
  *  all: the small words are left out only if every other word is a style, a belt, a grade, a level or a number, or belongs to the form itself. Any
  *  other word would decide by chance: “what is the highest black belt form” would be Taebaek, whose text tells of the highest mountain in Korea. */
 export function matchesQuery(form, q) {
+  const said = plain(q), grade = reworded(said, ON_THE_WAY);
+  return finds(form, said) || (grade !== said && finds(form, grade));
+}
+function finds(form, q) {
   const { all, telling } = termsOf(q), hay = haystack(form), asDegree = degree(form);
   // A number word after “form” or “belt” is a number (“black belt form one”), and one before a grade is that grade: “4 gup” is not any text with a 4,
   // and “9th dan” is not Dan-Gun, a pattern for the 9th gup.
   // A style's short name is that style: “ata” is also in “Korea. Taebaek”.
   // “Poomsaes” and “poomsay” are in no text, and neither is “hyung”, the older word for a form: that one would make “yu” find them all.
-  const says = (text) => hay.includes(text) || (text.includes('deg') && asDegree.includes(text));
+  const says = (text) => hay.includes(text) || ((text === 'de' || text.includes('deg')) && asDegree.includes(text));
   const has = (t, i, terms) => (Object.hasOwn(STYLE_WORDS, t) ? form.category === STYLE_WORDS[t]
     : /^\d{1,2}(?:st|nd|rd|th)?$/.test(t) && ['gup', 'dan', 'degree'].includes(terms[i + 1]) && terms[i + 2] !== 'gun' ? says(nth(parseInt(t, 10)) + terms[i + 1])
     : says(CARDINALS.includes(t) && saysForm(terms[i - 1]) ? figure(t) : t) || STYLE_FORM_WORDS[t] === form.category || (t.length > 2 && 'hyungs'.startsWith(t)));

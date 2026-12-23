@@ -160,6 +160,19 @@ test('a list that is on its way keeps a screen of room, so the footer does not s
  for(const [page,id] of [[formsPage,'forms-grid'],[eventsPage,'events-list']])assert.match(page,new RegExp(`<div id="${id}"></div>`),`${id} is empty until the script fills it`);
 });
 
+test('forms library on a computer: the filters scroll by themselves, with a sign that more follows; two labels on a card do not touch',()=>{
+ const wide=css.forms.match(/@media \(min-width: 861px\) \{\n  \.filters \{([^}]*)\}/);assert.ok(wide,'only where they stand beside the forms');
+ const top=+css.forms.match(/\.filters-panel \{[^}]*position: sticky; top: (\d+)px/)[1],spare=+wide[1].match(/max-height: calc\(100vh - (\d+)px\)/)[1];
+ assert.ok(spare>=top+8,'the lower edge is in the window');assert.match(wide[1],/overflow-y: auto/);
+ const layers=wide[1].match(/background:([^;]*);/)[1];assert.ok(layers.indexOf(' local')>0&&layers.indexOf(' local')<layers.indexOf(' scroll'),'a cover that moves with the content lies over the shadow, so the shadow goes at the end');
+ assert.match(css.forms,/@media \(forced-colors: active\) \{ \.filters \{ background: Canvas; \} \}/,'no white cover on a black theme');
+ assert.match(css.forms,/^\.form-tag-row \{ display: flex; flex-wrap: wrap; gap: 6px; \}/m);
+});
+
+test('events page: with very large letters the date tabs stand one under the other, so “Upcoming” does not break',()=>{
+ assert.match(css.events,/\.events-section \.tabs \{ display: grid; grid-template-columns: repeat\(auto-fit, minmax\(max\(6\.5em, 34%\), 1fr\)\); \}/);
+});
+
 test('phones: each filter has the width its longest choice needs',()=>{
  // Two in a row left "All organizations (273)" and "All years" cut off at 320 to 430 pixels. The two buttons, the last two fields, still fit side by side.
  const fields=eventsPage.slice(eventsPage.indexOf('id="ev-fields"'),eventsPage.indexOf('</form>')).split(/\n {10}(?=<)/).slice(1);

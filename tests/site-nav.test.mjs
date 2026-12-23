@@ -34,7 +34,7 @@ globalThis.document={
 globalThis.window=new EventTarget();
 
 const {ACCOUNTS}=await import('../js/config.js');
-const {sessionStorageKey}=await import('../js/lib/account-service.js');
+const {sessionStorageKey,SESSION_EVENT}=await import('../js/lib/account-service.js');
 const {renderAccountNav}=await import('../js/site.js');   // renders once and starts watching, as on every page
 const KEY=sessionStorageKey(ACCOUNTS);
 // Links only; the member-mode Log out button and its status are checked separately.
@@ -80,6 +80,12 @@ test('unrelated storage changes are ignored; a whole-storage change re-reads the
  assert.deepEqual(links(),['Log in→/auth.html','Join free→/auth.html?mode=register']);
 });
 
+test('an old sign-in that could not be renewed on this page: the header goes back to “Log in” without a word from another tab',()=>{
+ store.set(KEY,'{"access_token":"old"}');restored(true);assert.deepEqual(links(),['My profile→/profile.html']);
+ store.delete(KEY);window.dispatchEvent(new Event(SESSION_EVENT));
+ assert.deepEqual(links(),['Log in→/auth.html','Join free→/auth.html?mode=register']);
+});
+
 test('a page restored by Back/Forward after a sign-in or sign-out shows the current state',()=>{
  store.set(KEY,'{"access_token":"z"}');
  restored(false);
@@ -102,20 +108,43 @@ test('signup switched off or accounts disabled change the visible links',()=>{
  document.body.dataset.page='home';renderAccountNav();
 });
 
-test('narrow desktop (861–1160px) keeps nav and account labels on one line without touching other layouts',async()=>{
+test('narrow desktop (861–1160px, in em of the header’s letters) keeps nav and account labels on one line without touching other layouts',async()=>{
  const {readFileSync}=await import('node:fs');
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
- const start=css.indexOf('@media (min-width: 861px) and (max-width: 1160px) {');
+ const start=css.indexOf('\n@container header (min-width: 53.76em) and (max-width: 72.5em) {');
  assert.ok(start>0,'a narrow-desktop header rule exists');
  const block=css.slice(start,css.indexOf('\n}\n',start));
  assert.match(block,/\.navbar-logo \.kr \{ display: none; \}/,'the decorative Korean logotype gives way first');
  assert.match(block,/\.nav-links a:not\(\.btn\) \{[^}]*white-space: nowrap/);
  assert.match(block,/\.nav-account \.btn \{[^}]*white-space: nowrap/);
  assert.doesNotMatch(block,/grid|\.container|nav-toggle|\.nav-links \{|display: flex/,'only header spacing changes; grids and the mobile menu are untouched');
- const mobile=css.slice(css.indexOf('@media (max-width: 860px) {'));
+ const mobile=css.slice(css.indexOf('\n@container header (max-width: 53.75em) {'));
  assert.match(mobile,/\.nav-toggle \{ display: inline-flex;/,'the menu takes over at 860px and below');
  // The script closes an open menu when the window widens past the same edge.
- assert.match(readFileSync(new URL('../js/site.js',import.meta.url),'utf8'),/matchMedia\('\(min-width: 861px\)'\)/);
+ assert.match(readFileSync(new URL('../js/site.js',import.meta.url),'utf8'),/matchMedia\('\(min-width: 53\.76em\)'\)/);
+});
+
+test('with larger letters the header menu folds in a wider window: its widths are in em, and older browsers get the same rules',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.equal(53.75*16,860);assert.match(css,/\n\.navbar \{ container: header \/ inline-size; \}/,'em of a container query are the header’s own letters, however they were enlarged');
+ assert.match(css,/\nhtml \{[^}]*font-size: 100%;/,'the letter size chosen in the browser counts');
+ assert.match(css,/\n\.navbar \.container \{[^}]* max-width: max\(1180px, 73\.75rem\);/,'the row may grow with its letters');
+ assert.doesNotMatch(css,/@media[^{]*(?:860|861|1160)px[^{]*\{[^@]*\.nav-/,'no width in pixels folds the menu');
+ const rules=(text,from,to)=>{const at=text.indexOf(from);assert.ok(at>=0,from);return text.slice(at+from.length,text.indexOf(to,at)).replace(/\/\*[^]*?\*\//g,'').replace(/\s+/g,' ').trim();};
+ const old=css.slice(css.indexOf('@supports not (container-type: inline-size) {'));
+ for(const width of ['(max-width: 53.75em) {','(min-width: 53.76em) and (max-width: 72.5em) {']){
+  const now=rules(css,`\n@container header ${width}`,'\n}\n');
+  assert.ok(now.length>200,width);assert.equal(rules(old,`\n  @media ${width}`,'\n  }\n'),now,`${width} is the same for browsers without container queries`);
+ }
+});
+
+test('nothing in the header fades by itself: inside an element that asks for its own width Chrome would slide the menu into place on every page',async()=>{
+ const {readFileSync}=await import('node:fs'),css=readFileSync(new URL('../styles.css',import.meta.url),'utf8').replace(/\/\*[^]*?\*\//g,'');
+ const fading=[...css.matchAll(/([^{}]+)\{[^{}]*\btransition: (?!none)[^{}]*\}/g)].flatMap(m=>m[1].split(/,(?![^(]*\))/).map(s=>s.trim())).filter(s=>/nav/.test(s));
+ assert.ok(fading.length>=4);
+ for(const selector of fading)assert.match(selector,/:hover|:focus-visible|\[aria-expanded="true"\]/,selector);
+ assert.match(css,/\n\.navbar \.btn:not\(:hover\):not\(:active\) \{ transition: none; \}/,'the general rule for buttons does not count here');
 });
 
 test('account links resolve to the site root from nested pages such as /companions/…, in every mode',()=>{

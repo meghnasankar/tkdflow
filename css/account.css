@@ -60,7 +60,10 @@ body { background: var(--off-white); }
 .form-group input[aria-invalid="true"], .form-group select[aria-invalid="true"], .school-picker input[aria-invalid="true"], .school-picker select[aria-invalid="true"] { border-color: #DC2626; }
 .form-group input[readonly] { background: var(--gray-100); color: var(--gray-600); }
 .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.form-group-wide { grid-column: 1 / -1; }
+.form-group input, .form-group select, .school-picker input, .school-picker select { scroll-margin: 110px 0 84px; }   /* clear of the header with its label, and the line with the error below it */
 .field-help { font-size: 0.8rem; color: var(--gray-400); margin-top: 4px; }
+.auth-body p:not(.panel-actions) > a, .form-group .field-help a { display: inline-block; padding: 2px 0; overflow-wrap: anywhere; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 .field-error { font-size: 0.82rem; color: #B91C1C; font-weight: 600; margin-top: 4px; }
 .new-school { margin-top: 10px; }
 
@@ -84,10 +87,16 @@ body { background: var(--off-white); }
 .link-btn { color: var(--red-dark); font-weight: 600; text-decoration: underline; padding: 4px 2px; font-size: inherit; }
 .auth-switch { text-align: center; margin-top: 18px; font-size: 0.9rem; color: var(--gray-600); }
 .forgot-link { text-align: right; margin: -6px 0 10px; font-size: 0.85rem; }
+.resend { margin: 16px 0; font-size: 0.92rem; }
+#check-title { scroll-margin-top: 110px; }
+.resend .btn { margin-top: 12px; min-width: 190px; }
+.resend-wait { min-height: 1.6em; }   /* the line keeps its room when the wait is over */
+.resend .form-status { margin: 8px 0 0; }
 
 .form-status {
   padding: 11px 15px; border-radius: var(--radius-sm);
   font-size: 0.9rem; font-weight: 500; margin-bottom: 16px;
+  scroll-margin: 90px 0 24px;   /* clear of the header when the page moves to it */
 }
 .form-status.error   { background:#FFF0F0; border:1px solid #FCA5A5; color:#991B1B; }
 .form-status.success { background:#F0FFF4; border:1px solid #86EFAC; color:#166534; }
@@ -124,6 +133,9 @@ body { background: var(--off-white); }
 .stat-row dd { font-weight: 700; color: var(--gray-800); text-align: right; min-width: 0; }
 .belt-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: middle; }
 .btn-block { width: 100%; margin-top: 12px; }
+/* The question before an adult account becomes a teen account. */
+.teen-confirm { margin: 0 0 16px; padding: 16px; border: 2px solid var(--red); border-radius: var(--radius-sm); scroll-margin: 80px 0 8px; }
+.teen-confirm ul { list-style: disc; margin: 8px 0; padding-left: 20px; font-size: 0.88rem; }
 
 @media (max-width: 820px) {
   .profile-grid { grid-template-columns: minmax(0, 1fr); }

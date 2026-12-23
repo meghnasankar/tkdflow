@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en-US"><head>
+<!-- layout:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round timer and scoreboard for taekwondo sparring — TKDflow</title>
+<meta name="description" content="A round clock and scoreboard for sparring practice on a phone, tablet or laptop beside the mat: official round times, points for Blue and Red, undo, injury time and notes on what the rules say.">
+<link rel="canonical" href="https://tkdflow.com/scoreboard.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TKDflow">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Round timer and scoreboard for taekwondo sparring — TKDflow">
+<meta property="og:description" content="A round clock and scoreboard for sparring practice on a phone, tablet or laptop beside the mat: official round times, points for Blue and Red, undo, injury time and notes on what the rules say.">
+<meta property="og:url" content="https://tkdflow.com/scoreboard.html">
+<meta property="og:image" content="https://tkdflow.com/assets/og-animation-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TKDflow: Learn the forms. Step by step. The full-body animated black-belt character performs a side kick.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tkdflow.com/assets/og-animation-v2.png">
+<meta name="twitter:image:alt" content="TKDflow: Learn the forms. Step by step. The full-body animated black-belt character performs a side kick.">
+<meta name="theme-color" content="#0D1B2A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/js/site.js"></script>
+<!-- /layout:head -->
+<link rel="stylesheet" href="/css/content.css">
+<link rel="stylesheet" href="/css/scoreboard.css">
+<script type="module" src="/js/pages/scoreboard.js"></script>
+</head><body data-page="scoreboard">
+<!-- layout:header -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="navbar">
+  <div class="container">
+    <a href="/" class="navbar-logo" data-nav="home">
+      <span class="logo-icon" aria-hidden="true">道</span>
+      <span>TKDflow</span><span class="kr" lang="ko">태권도 플로우</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Open menu</span><span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" aria-label="Main">
+      <ul class="nav-links" id="site-nav">
+        <li><a href="/" data-nav="home">Home</a></li>
+        <li><a href="/forms.html" data-nav="forms">Forms Library</a></li>
+        <li><a href="/community.html" data-nav="community">Community</a></li>
+        <li><a href="/competitions.html" data-nav="events">Events</a></li>
+        <li><a href="/referee-guide.html" data-nav="referee">Referee training</a></li>
+        <li class="nav-account" id="nav-account"><a href="/auth.html" class="btn btn-secondary btn-sm nav-account-link">Account</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /layout:header -->
+<main id="main" tabindex="-1">
+ <div class="page-hero sb-hero"><div class="container"><p class="section-label on-dark">Sparring practice</p><h1>Round timer and scoreboard</h1><p>Time the rounds and keep the score at your school or at home, on a phone, a tablet or a laptop beside the mat.</p></div></div>
+
+ <div class="container content-narrow sb-page">
+  <p class="sb-purpose"><strong>This is for practice in class.</strong> At a tournament the official system counts. The <a href="/referee-guide.html">referee guide</a> explains the rules, and in the <a href="/referee.html">referee practice</a> you can try making the calls.</p>
+
+  <div class="sb-room">
+   <noscript><p class="sb-nojs">The clock and the scoreboard need JavaScript, which is turned off in this browser. The points and the rules below can be read without it.</p></noscript>
+   <div class="sb-resume" id="sb-resume" hidden>
+    <p id="sb-resume-text"></p>
+    <button type="button" class="btn btn-primary" id="sb-back">Back to the board</button>
+   </div>
+   <form class="sb-setup" id="sb-setup" hidden>
+    <fieldset class="sb-pair">
+     <legend>What do you need?</legend>
+     <div class="sb-choice"><input type="radio" name="use" id="sb-use-points" value="points" checked><label for="sb-use-points"><strong>Clock and points</strong> <span>For sparring, with Blue and Red</span></label></div>
+     <div class="sb-choice"><input type="radio" name="use" id="sb-use-clock" value="clock"><label for="sb-use-clock"><strong>Clock only</strong> <span>For kicking drills and rounds in class</span></label></div>
+    </fieldset>
+    <div class="sb-field">
+     <label for="sb-preset">Rounds and times</label>
+     <select id="sb-preset" aria-describedby="sb-times">
+      <optgroup label="USA Taekwondo">
+       <option value="usa-aspiring">USA Aspiring: 3 × 1:00, rest 0:30</option>
+       <option value="usa-cadet">USA cadets: 3 × 1:30, rest 0:30</option>
+       <option value="usa-senior">USA juniors, seniors: 3 × 2:00, rest 1:00</option>
+      </optgroup>
+      <optgroup label="World Taekwondo">
+       <option value="wt">World Taekwondo: 3 × 2:00, rest 1:00</option>
+      </optgroup>
+      <option value="own">Your own</option>
+     </select>
+     <p class="sb-help" id="sb-times"></p>
+    </div>
+    <div class="sb-own" id="sb-own" hidden>
+     <div class="sb-field"><label for="sb-rounds">Rounds</label><select id="sb-rounds"></select></div>
+     <div class="sb-field"><label for="sb-round">Round time</label><select id="sb-round"></select></div>
+     <div class="sb-field"><label for="sb-rest">Rest</label><select id="sb-rest"></select></div>
+    </div>
+    <div class="sb-points-only" id="sb-points-only">
+     <fieldset class="sb-pair">
+      <legend>Who wins?</legend>
+      <div class="sb-choice"><input type="radio" name="system" id="sb-system-rounds" value="rounds" checked><label for="sb-system-rounds"><strong id="sb-system-rounds-name">Best of three rounds</strong> <span>Every round starts at 0 to 0</span></label></div>
+      <div class="sb-choice"><input type="radio" name="system" id="sb-system-sum" value="sum"><label for="sb-system-sum"><strong>All rounds added up</strong> <span>The points go on from round to round</span></label></div>
+     </fieldset>
+     <div class="sb-names">
+      <div class="sb-field"><label for="sb-name-blue">Name for Blue (if you like)</label><input type="text" id="sb-name-blue" maxlength="20" autocomplete="off" spellcheck="false"></div>
+      <div class="sb-field"><label for="sb-name-red">Name for Red (if you like)</label><input type="text" id="sb-name-red" maxlength="20" autocomplete="off" spellcheck="false"></div>
+     </div>
+    </div>
+    <div class="sb-switches">
+     <div class="sb-check"><input type="checkbox" id="sb-sound-on" checked><label for="sb-sound-on">Tone 10 seconds before the end and at the end of a round</label></div>
+     <div class="sb-check" id="sb-keys-row"><input type="checkbox" id="sb-keys-on" checked><label for="sb-keys-on">Letter keys for the points, on a computer (<a href="#sb-points">see the table</a>)</label></div>
+    </div>
+    <p class="sb-submit"><button type="submit" class="btn btn-primary btn-lg" id="sb-open">Open the board</button></p>
+    <div class="sb-confirm" id="sb-confirm" role="group" aria-labelledby="sb-confirm-text" hidden>
+     <p id="sb-confirm-text">A new match clears the one on the board, with its list.</p>
+     <button type="button" class="btn btn-secondary btn-sm" id="sb-confirm-no">Keep it</button>
+     <button type="button" class="btn btn-primary btn-sm" id="sb-confirm-yes">Clear it and start new</button>
+    </div>
+   </form>
+  </div>
+
+  <section class="content-section" id="sb-points" aria-labelledby="sb-points-title">
+   <h2 id="sb-points-title">Points and keys</h2>
+   <div class="sb-scroll" role="region" aria-labelledby="sb-points-caption" tabindex="0"><table class="sb-table">
+    <caption id="sb-points-caption">The points are the same in World Taekwondo’s and USA Taekwondo’s rules (Article 12.3 in both).</caption>
+    <thead><tr><th scope="col">Technique</th><th scope="col">Points</th><th scope="col">Key for Blue</th><th scope="col">Key for Red</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Punch to the trunk</th><td>1</td><td><kbd>Q</kbd></td><td><kbd>Y</kbd></td></tr>
+     <tr><th scope="row">Kick to the trunk</th><td>2</td><td><kbd>W</kbd></td><td><kbd>U</kbd></td></tr>
+     <tr><th scope="row">Kick to the head</th><td>3</td><td><kbd>E</kbd></td><td><kbd>I</kbd></td></tr>
+     <tr><th scope="row">Turning kick to the trunk</th><td>4</td><td><kbd>R</kbd></td><td><kbd>O</kbd></td></tr>
+     <tr><th scope="row">Turning kick to the head</th><td>6</td><td><kbd>T</kbd></td><td><kbd>P</kbd></td></tr>
+     <tr><th scope="row">Gam-jeom (a penalty)</th><td>1 for the other side</td><td><kbd>A</kbd></td><td><kbd>L</kbd></td></tr>
+    </tbody>
+   </table></div>
+   <p>The space bar presses the big button, which starts and stops the clock. Backspace takes back the last entry. The letter keys can be turned off above.</p>
+  </section>
+
+  <section class="content-section" id="sb-rules" aria-labelledby="sb-rules-title">
+   <h2 id="sb-rules-title">What the rules say</h2>
+   <p>The board tells you when a rule applies, and you decide. Your school may do it differently, so you can always go on.</p>
+   <div class="sb-scroll" role="region" aria-labelledby="sb-rounds-caption" tabindex="0"><table class="sb-table">
+    <caption id="sb-rounds-caption">Official rounds. Organizers may choose other times (Article 7 in both).</caption>
+    <thead><tr><th scope="col">Who</th><th scope="col">Rounds</th><th scope="col">Rest</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">USA Taekwondo, Aspiring divisions</th><td>3&nbsp;×&nbsp;1:00</td><td>0:30</td></tr>
+     <tr><th scope="row">USA Taekwondo, World Class cadets (12–14)</th><td>3&nbsp;×&nbsp;1:30</td><td>0:30</td></tr>
+     <tr><th scope="row">USA Taekwondo, World Class juniors (15–17) and seniors (17 and older)</th><td>3&nbsp;×&nbsp;2:00</td><td>1:00</td></tr>
+     <tr><th scope="row">World Taekwondo</th><td>3&nbsp;×&nbsp;2:00</td><td>1:00</td></tr>
+    </tbody>
+   </table></div>
+   <ul class="sb-list">
+    <li><strong>Best of three:</strong> every round has its own winner, and who wins two rounds wins the match. The other way is to add up the points of all rounds. <span class="sb-ref">WT Art. 12.4, p. 33; USA Art. 12.4, p. 28</span></li>
+    <li><strong>Point gap:</strong> in best of three, a lead of 15 points ends the round. When all rounds are added up, a lead of 20 points ends the match from the end of round 2 on. Semifinals and finals of seniors are left out. <span class="sb-ref">WT Art. 16, p. 47; USA Art. 16, p. 40</span></li>
+    <li><strong>Gam-jeom:</strong> in best of three, the fifth in one round loses the round. When all rounds are added up, the tenth loses the match. In the last 10 seconds of a round, crossing the line, falling, or avoiding the fight gives the other side 2 points instead of 1. <span class="sb-ref">WT Art. 14.7, p. 37, and 12.3.5, p. 33; USA Art. 14.7, p. 32, and 12.3.5, p. 28</span></li>
+    <li><strong>A tied round</strong> in best of three goes to the side with more points from turning kicks. If that is equal too, more steps follow. <span class="sb-ref">WT Art. 15.5, p. 43; USA Art. 15.5, p. 36</span></li>
+    <li><strong>A tied match</strong> with all rounds added up goes to a golden round of one minute: it starts at 0 to 0, and the first to have 2 points wins. <span class="sb-ref">WT Art. 15.1–15.3, p. 43; USA Art. 15.1–15.3, p. 36</span></li>
+    <li><strong>Injury:</strong> the round’s clock stands, and there is one minute for first aid. The clock here only counts that minute. It can’t tell whether someone is fit to go on: when in doubt, stop. <span class="sb-ref">WT Art. 19.1, p. 55; USA Art. 19.1, p. 46</span></li>
+   </ul>
+   <p>The two books differ in the times of the rounds. USA Taekwondo’s also covers a match of two rounds: there the 20 points count from the end of round 1. Other organizations, such as AAU Taekwondo and ATA, have their own rules and times. Choose “Your own” for them.</p>
+   <p class="sb-sources">Sources: <a href="https://www.taekwondobond.nl/wp-content/uploads/WT-Competition-Rules-and-Interpretation-November-1-2026.pdf" rel="noopener">World Taekwondo, Competition Rules and Interpretation, in force as of November 1, 2026</a> (“WT”, printed page numbers) and <a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltd8cd03055749b57d/6b05a22eafd7866f9ab3c23a/USATKD_Kyorugi_Rules.pdf" rel="noopener">USA Taekwondo, Kyorugi Competition Rules and Interpretation, effective January 1, 2027</a> (“USA”). Kyorugi is the Korean word for sparring. TKDflow isn’t affiliated with either.</p>
+  </section>
+
+  <section class="content-section" aria-labelledby="sb-know-title">
+   <h2 id="sb-know-title">Good to know</h2>
+   <ul class="sb-list">
+    <li><strong>Nothing is sent.</strong> The match, the list and the names stay in this browser tab. They are still there after a reload and gone when you close the tab.</li>
+    <li><strong>The clock stays right</strong> when you look at another page for a moment or when the phone is slow.</li>
+    <li><strong>The screen stays on</strong> while the clock runs, if your browser can do that.</li>
+    <li><strong>No tone?</strong> Check the volume and, on an iPhone, the silent switch. A phone may also stay silent while another app is in front.</li>
+    <li><strong>Whole screen:</strong> the board has a button for it where the browser allows it. On an iPhone, turn the phone sideways for larger numbers.</li>
+   </ul>
+  </section>
+ </div>
+
+ <section class="sb-board" id="sb-board" aria-labelledby="sb-board-title" hidden>
+  <h2 class="sr-only" id="sb-board-title">Scoreboard</h2>
+  <div class="sb-top">
+   <button type="button" class="sb-tool" id="sb-close">Setup</button>
+   <button type="button" class="sb-tool" id="sb-sound">Sound on</button>
+   <button type="button" class="sb-tool" id="sb-full" hidden>Full screen</button>
+   <button type="button" class="sb-tool" id="sb-list">List and more</button>
+  </div>
+  <div class="sb-clock">
+   <p class="sb-state" id="sb-state"></p>
+   <p class="sb-time" id="sb-time" role="timer" aria-labelledby="sb-state"></p>
+  </div>
+  <button type="button" class="sb-small sb-minus" id="sb-minus">−1 s<span class="sr-only">: take one second off the clock</span></button>
+  <button type="button" class="sb-small sb-plus" id="sb-plus">+1 s<span class="sr-only">: put one second back on the clock</span></button>
+  <div class="sb-strip" id="sb-strip"><p id="sb-line"></p><button type="button" class="sb-decide" id="sb-decide" hidden>Decide</button></div>
+  <div class="sb-side sb-blue" role="group" aria-labelledby="sb-blue-name">
+   <p class="sb-name" id="sb-blue-name"><strong>Blue</strong> <span class="sb-kr">Chung</span> <span class="sb-who" id="sb-blue-who"></span></p>
+   <p class="sb-score"><span class="sr-only">Points: </span><span id="sb-blue-score">0</span></p>
+   <p class="sb-meta" id="sb-blue-meta"></p>
+   <div class="sb-points" id="sb-blue-points">
+    <button type="button" class="sb-point" data-side="blue" data-kind="punch"><span class="sr-only">Blue </span><b>+1</b> <span>Punch</span><kbd aria-hidden="true">Q</kbd></button>
+    <button type="button" class="sb-point" data-side="blue" data-kind="trunk"><span class="sr-only">Blue </span><b>+2</b> <span>Kick, trunk</span><kbd aria-hidden="true">W</kbd></button>
+    <button type="button" class="sb-point" data-side="blue" data-kind="head"><span class="sr-only">Blue </span><b>+3</b> <span>Kick, head</span><kbd aria-hidden="true">E</kbd></button>
+    <button type="button" class="sb-point" data-side="blue" data-kind="turn-trunk"><span class="sr-only">Blue </span><b>+4</b> <span>Turning, trunk</span><kbd aria-hidden="true">R</kbd></button>
+    <button type="button" class="sb-point" data-side="blue" data-kind="turn-head"><span class="sr-only">Blue </span><b>+6</b> <span>Turning, head</span><kbd aria-hidden="true">T</kbd></button>
+    <button type="button" class="sb-point sb-gamjeom" data-side="blue" data-kind="gamjeom"><span class="sr-only">Blue </span><b>Gam-jeom</b> <span>+1 Red</span><kbd aria-hidden="true">A</kbd></button>
+   </div>
+  </div>
+  <div class="sb-side sb-red" role="group" aria-labelledby="sb-red-name">
+   <p class="sb-name" id="sb-red-name"><strong>Red</strong> <span class="sb-kr">Hong</span> <span class="sb-who" id="sb-red-who"></span></p>
+   <p class="sb-score"><span class="sr-only">Points: </span><span id="sb-red-score">0</span></p>
+   <p class="sb-meta" id="sb-red-meta"></p>
+   <div class="sb-points" id="sb-red-points">
+    <button type="button" class="sb-point" data-side="red" data-kind="punch"><span class="sr-only">Red </span><b>+1</b> <span>Punch</span><kbd aria-hidden="true">Y</kbd></button>
+    <button type="button" class="sb-point" data-side="red" data-kind="trunk"><span class="sr-only">Red </span><b>+2</b> <span>Kick, trunk</span><kbd aria-hidden="true">U</kbd></button>
+    <button type="button" class="sb-point" data-side="red" data-kind="head"><span class="sr-only">Red </span><b>+3</b> <span>Kick, head</span><kbd aria-hidden="true">I</kbd></button>
+    <button type="button" class="sb-point" data-side="red" data-kind="turn-trunk"><span class="sr-only">Red </span><b>+4</b> <span>Turning, trunk</span><kbd aria-hidden="true">O</kbd></button>
+    <button type="button" class="sb-point" data-side="red" data-kind="turn-head"><span class="sr-only">Red </span><b>+6</b> <span>Turning, head</span><kbd aria-hidden="true">P</kbd></button>
+    <button type="button" class="sb-point sb-gamjeom" data-side="red" data-kind="gamjeom"><span class="sr-only">Red </span><b>Gam-jeom</b> <span>+1 Blue</span><kbd aria-hidden="true">L</kbd></button>
+   </div>
+  </div>
+  <button type="button" class="sb-small sb-undo" id="sb-undo">Undo</button>
+  <button type="button" class="sb-main" id="sb-main"></button>
+  <button type="button" class="sb-small sb-injury" id="sb-injury">Injury</button>
+ </section>
+ <p class="sr-only" id="sb-say" role="status"></p>
+
+ <dialog class="sb-dialog" id="sb-note" aria-labelledby="sb-note-title">
+  <h2 id="sb-note-title" tabindex="-1">What the rules say</h2>
+  <p class="sr-only" id="sb-note-say" role="status"></p>
+  <div id="sb-note-body"></div>
+ </dialog>
+ <dialog class="sb-dialog" id="sb-more" aria-labelledby="sb-more-title">
+  <div class="sb-dialog-head"><h2 id="sb-more-title" tabindex="-1">List and more</h2><span class="sb-more-time" id="sb-more-time"></span><button type="button" class="btn btn-secondary btn-sm" id="sb-more-close">Close</button></div>
+  <p class="sr-only" id="sb-more-say" role="status"></p>
+  <p class="sb-note-text" id="sb-more-result" hidden></p>
+  <div class="sb-actions" id="sb-more-tools"></div>
+  <div id="sb-more-body"></div>
+ </dialog>
+</main>
+<!-- layout:footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="logo">TKDflow<span>.</span></p>
+        <p>A free taekwondo learning resource created by Meghna Sankar from her training and research.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="/start-here.html">Start here</a></li>
+          <li><a href="/history.html">History of taekwondo</a></li>
+          <li><a href="/videos.html">Video gallery</a></li>
+          <li><a href="/forms.html">Forms library</a></li>
+          <li><a href="/techniques.html">Find a technique</a></li>
+          <li><a href="/companions.html">Read and print companions</a></li>
+          <li><a href="/school-forms.html">My school’s forms</a></li>
+          <li><a href="/learning.html">Saved forms &amp; progress</a></li>
+          <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>
+          <li><a href="/taegeuk-1.html">Taegeuk Il Jang lesson</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Community</h2>
+        <ul>
+          <li><a href="/community.html">Discussions</a></li>
+          <li><a href="/community.html?view=resources">Learning resources</a></li>
+          <li><a href="/competitions.html">Events</a></li>
+          <li><a href="/first-tournament.html">First tournament guide</a></li>
+          <li><a href="/referee-guide.html">Referee guide</a></li>
+          <li><a href="/referee.html">Referee practice</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>About</h2>
+        <ul>
+          <li><a href="/about.html">About &amp; project status</a></li>
+          <li><a href="/founder.html">Meet Meghna</a></li>
+          <li><a href="/about.html#privacy">Privacy</a></li>
+          <li><a href="/about.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-current-year>2026</span> TKDflow</span>
+      <span>Free to use · No ads</span>
+    </div>
+  </div>
+</footer>
+<!-- /layout:footer -->
+</body></html>
