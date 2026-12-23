@@ -11,7 +11,7 @@ const TOLD={
  'tkdflow.refereePractice.v1':/Referee practice keeps only your scenario answer results/,
  'tkdflow.wordPractice.v1':/Word practice keeps only the list of words you did not know/,
  'tkdflow.savedEvents.v1':/Events that you save on the events page stay in this browser/,
- 'tkdflow.tournamentChecklist.v1':/The checklists for a first tournament keep your ticks/,
+ 'tkdflow.tournamentChecklist.v1':/The checklists for a first tournament keep your check marks/,
  'tkdflow.schoolForms.v1':/My school’s forms keeps the belts or levels and the forms you write down/,
  'tkdflow.scoreboard.v1':/the scoreboard keeps the match and any names you type, in this browser tab until you close it/,
  'tkdflow.test-yourself.':/“Test yourself” on a form’s text version keeps your place and the poses you were not sure about/,
