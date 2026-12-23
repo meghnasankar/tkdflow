@@ -11,7 +11,7 @@ import {createLessonAudio,tickClock} from '../lib/lesson-audio.js';
 import {createScreenLock} from '../lib/screen-lock.js';
 import {movesOf,moveAt,moveName,moveWindow,moveDone,practicePart} from '../lib/practice.js';
 import {createPlayerSettings} from '../lib/player-settings.js';
-import {sayLost} from '../lib/lost-files.js';
+import {sayLost,sayNoFloor} from '../lib/lost-files.js';
 import {cameraKeyAction,applyCameraAction,BUTTON_ACTIONS} from '../animation/camera-input.js';
 export async function mountLesson({POSES,LESSON,MOTION}){
 let narration=null;
@@ -119,7 +119,10 @@ function cameraChanged(state,reason){
 }
 function cameraAction(action){const cam=view?.camera;if(!cam||!applyCameraAction(cam.rig,action))return false;cam.changed('action');return true;}
 let studyScroll=0;
-function setStudy(on){if(on)studyScroll=scrollY;document.body.classList.toggle('lesson-study',on);$('study-view').setAttribute('aria-pressed',String(on));$('study-view').textContent=on?'Exit study view':'Study view';if(!on)window.scrollTo({top:studyScroll,behavior:'instant'});requestFrame();}
+/* In Study view the map has a column of its own where the window is wide enough (css/lesson.css), and stands open there. */
+const roomForFloor=window.matchMedia('(min-width: 1200px) and (min-height: 560px)');
+let floorWasOpen=false;
+function setStudy(on){if(on){floorWasOpen=floorBox.open;if(roomForFloor.matches)floorBox.open=true;}else floorBox.open=floorWasOpen;if(on)studyScroll=scrollY;document.body.classList.toggle('lesson-study',on);$('study-view').setAttribute('aria-pressed',String(on));$('study-view').textContent=on?'Exit study view':'Study view';if(!on)window.scrollTo({top:studyScroll,behavior:'instant'});requestFrame();}
 /* ── status line: deep-link problems and copy results ── */
 let status = { kind: null, pose: null };
 function setStatus(text, kind = null, pose = null) {
@@ -135,6 +138,16 @@ function offerNext(on){
  const link=$('lesson-offer');if(link.hidden===!on)return;
  if(!on)handFocus(link);
  link.hidden=!on;
+}
+/* The map of the floor (js/lib/floor-view.js) is loaded and drawn when it is first opened, so it costs the start of the lesson nothing. */
+const floorBox=$('lesson-floor');
+let floor=null,floorAsked=false;
+function openFloor(){
+ if(!floorBox.open||floorAsked)return;floorAsked=true;
+ import('../lib/floor-view.js').then(({createFloorView})=>{
+  floor=createFloorView({poses:POSES,plans:MOTION.referencePlans,id:LESSON.id,name:lessonTitle(),onPick:index=>player.select(index)});
+  replaceChildren($('lesson-floor-map'),...floor.nodes);floor.mark(player.index);
+ }).catch(()=>{floorAsked=false;sayNoFloor();});
 }
 const screenLock=createScreenLock();   // the phone's screen stays on while a lesson plays
 /* The words of a pose are a live region while the lesson stands still: writing the same words again would have them read out again. */
@@ -184,6 +197,7 @@ function render({index,playing,cause,time}) {
   if(cause!=='rate')offerNext(cause==='ended'&&!canvas.hidden);
   screenLock.hold(playing);
   loadEffects();voice.update({time,playing:sounding(),rate:player.rate});effects.update({time,playing:sounding(),rate:player.rate});
+  if(index!==previousIndex)floor?.mark(index);
   const pose=POSES[index],label=officialLabel(pose),turn=narration?.cues[index]?.turn||turnFact(MOTION.referencePlans?.[index],MOTION.referencePlans?.[index-1]),changed=index!==previousIndex;
   canvas.setAttribute('aria-label',poseDescription(pose,index,POSES.length));
   canvas.dataset.playing=String(playing);
@@ -342,6 +356,7 @@ function init() {
   $('frame-next').addEventListener('click',()=>player.step(1));
   document.querySelectorAll('[data-lesson-focus]').forEach(button=>button.addEventListener('click',()=>cameraAction({type:'focus',focus:button.dataset.lessonFocus})));
   document.querySelectorAll('[data-camera]').forEach(button=>button.addEventListener('click',()=>cameraAction(BUTTON_ACTIONS[button.dataset.camera])));
+  floorBox.addEventListener('toggle',openFloor);openFloor();   // (it may have been opened before this script had arrived)
   $('study-view').addEventListener('click',()=>setStudy(!document.body.classList.contains('lesson-study')));
   effectsButton.addEventListener('click',()=>{setEffects(!effects.enabled);settings.keep('effects',effects.enabled);loadEffects();effects.update({time:player.time,playing:sounding(),rate:player.rate});requestFrame();});
   voiceButton.addEventListener('click',()=>{setVoice(!voice.enabled);settings.keep('voice',voice.enabled);});

@@ -613,6 +613,19 @@ p  { color: var(--gray-600); }
 @media(max-width:900px){.learning-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:560px){.learning-grid{grid-template-columns:minmax(0,1fr);}.learning-card-body{padding:16px;}}
 
+/* The floor pattern of a form (js/lib/floor-map.js), in the lessons and in their text versions. Lengths in it are units of the drawing,
+   which is 320 wide. What is marked as the present movement (lessons only) is filled, not only colored. */
+.floor-map { display: block; width: 100%; max-width: 26rem; margin: 0 auto; font: 700 13px var(--font); }
+.floor-map path { fill: none; stroke: var(--navy); stroke-linecap: round; }
+.floor-map text { fill: var(--navy); text-anchor: middle; }
+.floor-map .floor-line { stroke: var(--gray-400); stroke-width: 5; stroke-linejoin: round; }
+.floor-map .floor-step { stroke-width: 1.6; stroke-dasharray: 4 4; }
+.floor-map .floor-lead { stroke-width: 1.1; }
+.floor-map .floor-spot { stroke-width: 7.5; }
+.floor-map .floor-point, .floor-map .floor-ends { fill: var(--navy); stroke: none; }
+.floor-map .floor-box { fill: var(--white); stroke-width: 1.4; }
+.floor-map .floor-word { fill: var(--white); font-size: 11.5px; }
+
 /* High-contrast colors (Windows contrast themes): the visitor's own colors replace ours, and backgrounds and shadows go. What was
    said only by them gets another sign here: what is chosen, the bars of the menu button, the focus of a search box. */
 @media (forced-colors: active) {
@@ -627,4 +640,9 @@ p  { color: var(--gray-600); }
   .badge, .difficulty .dot { border: 1px solid; }
   .difficulty .dot.filled { background: CanvasText; }
   .belt-stripe, .belt-dot, .swatch { forced-color-adjust: none; }   /* the color itself is what they say */
+  .floor-map path, .floor-map .floor-line { stroke: CanvasText; }
+  .floor-map .floor-point, .floor-map .floor-ends { fill: CanvasText; }
+  .floor-map .floor-box { fill: Canvas; }
+  .floor-map text { forced-color-adjust: none; fill: CanvasText; }
+  .floor-map .floor-word { fill: Canvas; }
 }

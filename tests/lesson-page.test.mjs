@@ -27,8 +27,8 @@ register('data:text/javascript,'+encodeURIComponent(`export async function resol
 
 const koryo=createFormMotion(JSON.parse(read('data/lessons/koryo.json')));
 /** A mounted lesson. The voice is a sound element that has nothing to play until `arrive()`. */
-async function lesson({id='koryo'}={}){
- const env=installDom({url:`https://tkdflow.com/${id}.html`});parseInto(env.doc,env.doc.body,main(read(`${id}.html`)));
+async function lesson({id='koryo',wide=false}={}){
+ const env=installDom({url:`https://tkdflow.com/${id}.html`});if(wide)env.win.matchMedia=q=>({matches:/min-width: 1200px/.test(q),addEventListener(){}});parseInto(env.doc,env.doc.body,main(read(`${id}.html`)));
  const web=globalThis.fetch;globalThis.fetch=async url=>({ok:true,status:200,text:async()=>read(String(url).slice(1))});
  Object.assign(globalThis,{requestAnimationFrame:fn=>setTimeout(()=>fn(performance.now()),4),cancelAnimationFrame:clearTimeout,HTMLButtonElement:globalThis.HTMLElement,scrollY:0,scrollTo(){}});env.win.scrollTo=()=>{};
  for(const name of ['lesson-audio','lesson-effects']){const el=env.doc.getElementById(name);let from=0,since=0;
@@ -58,6 +58,27 @@ test('the player, the pose list’s top, the help section and the links to other
   assert.doesNotMatch(html,/\{\{/);assert.ok(html.includes(`href="/${f.lessonUrl}?pose=1#player"`));
  }
  assert.throws(()=>renderPage(manifest.pages.find(p=>p.file==='koryo.html'),read('koryo.html').replace('<!-- layout:lesson-player -->','')),/lesson-player/);
+});
+
+/* ── the floor pattern ── */
+test('the floor pattern is drawn when it is opened, follows the lesson, and a press on a number goes to its pose',async()=>{
+ const l=await lesson(),box=l.$('lesson-floor'),map=()=>l.$('lesson-floor-map').querySelector('.floor-map'),now=()=>[...map().querySelectorAll('[aria-current="step"]')].map(g=>g.getAttribute('aria-label'));
+ assert.equal(box.tagName,'DETAILS');assert.ok(!box.hasAttribute('open'),'closed at first');
+ l.click(l.$('btn-next'));await settle(4);assert.equal(map(),null,'nothing is drawn for a visitor who does not open it');
+ box.open=true;box.dispatchEvent(l.env.event('toggle'));assert.ok(await until(()=>map()));assert.deepEqual(now(),['Movement 1'],'at the pose the lesson is on');
+ l.click(l.$('btn-last'));assert.deepEqual(now(),[]);
+ l.click([...map().querySelectorAll('[role="button"]')].find(g=>g.getAttribute('aria-label')==='Movement 15'));assert.match(l.$('move-counter').textContent,/Movement 15$/);assert.deepEqual(now(),['Movement 15']);
+ for(const part of [.3,.55,.8]){l.seek(Number(l.$('lesson-progress').max)*part);assert.ok(now().length);assert.match(l.$('move-counter').textContent,new RegExp(`· ${now()[0]}\\b`),'also when the time moves');}
+ await l.stop();
+});
+
+test('Study view opens the floor pattern where the window is wide, and leaves it as it was afterwards',async()=>{
+ for(const wide of [false,true]){
+  const l=await lesson({wide}),box=l.$('lesson-floor'),study=()=>l.click(l.$('study-view'));box.open=false;
+  study();assert.equal(box.open,wide,`wide: ${wide}`);study();assert.equal(box.open,false);
+  box.open=true;study();assert.equal(box.open,true);study();assert.equal(box.open,true,'it was open before');
+  await l.stop();
+ }
 });
 
 /* ── the next form ── */
@@ -171,9 +192,11 @@ test('a lesson whose performer was lost says so and offers a reload; a browser w
 test('a lesson whose own data was lost offers a reload as well',async()=>{
  const env=installDom({url:'https://tkdflow.com/koryo.html'}),web=globalThis.fetch;parseInto(env.doc,env.doc.body,main(read('koryo.html')));env.doc.body.dataset.formId='koryo';
  try{
+  const floor=()=>env.doc.getElementById('lesson-floor-map').textContent;assert.match(floor(),/^Loading the floor pattern…/);
   globalThis.fetch=async()=>{throw new TypeError('Failed to fetch');};await import(`../js/pages/form-lesson.js?page=${Math.random()}`);await settle(5);
   const line=env.doc.getElementById('character-loading');assert.equal(line.textContent,'Part of this lesson did not download.Reload the page');assert.ok(line.classList.contains('load-failed'));
   assert.equal(env.doc.getElementById('lesson-fallback').hidden,true);assert.equal(env.doc.getElementById('btn-play').disabled,true);
+  assert.equal(floor(),'The floor pattern did not load. See it in the text version');assert.equal(env.doc.querySelector('#lesson-floor-map a').getAttribute('href'),'/companions/koryo.html#cp-floor-title');
  }finally{globalThis.fetch=web;env.restore();}
 });
 

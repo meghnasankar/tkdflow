@@ -418,3 +418,37 @@ main :is(a, button, input, select, textarea, summary, [tabindex]), footer a { sc
 /* Link from a lesson's pose list to the cross-lesson technique finder. */
 .move-panel-link { margin: 6px 16px; font-size: .88rem; }
 .move-panel-link a { display: inline-block; padding: 4px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+
+/* The floor pattern (js/lib/floor-view.js): closed at first, below the player's own buttons, so that they stay where the thumb knows them. */
+.lesson-floor { border-top: 1px solid var(--gray-100); }
+.lesson-floor summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px; font-weight: 700; color: var(--navy); cursor: pointer; }
+.lesson-floor summary::-webkit-details-marker { display: none; }
+.lesson-floor summary::before { content: ''; flex: none; width: 9px; height: 9px; border: solid var(--navy); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.lesson-floor[open] summary::before { transform: translateY(-2px) rotate(45deg); }
+.lesson-floor summary:focus-visible { outline-offset: -3px; }
+.lesson-floor-map { padding: 4px 18px 16px; font-size: .88rem; line-height: 1.5; color: var(--gray-600); }
+.lesson-floor-map p + p { margin-top: 8px; }
+.lesson-floor-map a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.lesson-floor-map .floor-now { margin: 8px 0; font-weight: 700; color: var(--navy); text-align: center; }
+.lesson-floor .floor-map { touch-action: manipulation; }
+.floor-map [role="button"] { cursor: pointer; }
+.floor-map .floor-cell { fill: transparent; }
+@media (hover: hover) { .floor-map [role="button"]:not([aria-current]):hover .floor-cell { fill: var(--gray-200); } }
+.floor-map .floor-way { stroke: var(--red); stroke-width: 9; stroke-linejoin: round; }
+.floor-map [aria-current] .floor-cell { fill: var(--red-dark); }
+.floor-map [aria-current] text { fill: var(--white); }
+.floor-map .floor-word.is-now { text-decoration: underline; }
+.floor-map [role="button"]:focus { outline: none; }   /* a browser frames a pressed part of a drawing; the frame for the keyboard is the next rule */
+.floor-map [role="button"]:focus-visible .floor-cell { stroke: var(--focus); stroke-width: 3; }
+.lesson-study .lesson-floor { display: none; }
+@media (min-width: 1200px) and (min-height: 560px) {
+  .lesson-study .player-card { max-width: 1320px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: minmax(0, 1fr); }
+  .lesson-study .lesson-floor { display: block; min-height: 0; overflow: hidden auto; border-top: 0; border-left: 1px solid var(--gray-200); }
+  .lesson-study .floor-map { max-height: calc(100vh - 210px); }
+}
+@media (forced-colors: active) {
+  .floor-map .floor-way { stroke: Highlight; }
+  .floor-map [aria-current] .floor-cell { fill: Highlight; }
+  .floor-map [aria-current] text { fill: HighlightText; }
+  .floor-map [role="button"]:focus-visible .floor-cell { stroke: CanvasText; }
+}

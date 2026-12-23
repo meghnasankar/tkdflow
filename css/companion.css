@@ -10,6 +10,19 @@
 .cp-print-url { display: none; }
 .cp-about { line-height: 1.6; margin-bottom: 20px; }
 .cp-main h2 { font-size: clamp(1.25rem, 3vw, 1.5rem); margin: 8px 0 10px; }
+/* The map, and from tablets on its words beside it. While the test is on it is away: it shows the turns. */
+.cp-floor { margin-bottom: 28px; }
+.cp-floor-words { margin-top: 12px; line-height: 1.6; }
+.cp-floor-words p + p { margin-top: 10px; color: var(--gray-600); }
+.cp-floor-words a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.cp-to-poses a { display: inline-block; padding: 10px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; }   /* on a phone the map fills a screen and a half */
+.is-test .cp-floor, .is-test .cp-to-poses { display: none; }
+@media (min-width: 700px) {
+  .cp-to-poses { display: none; }
+  .cp-floor { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 28px; align-items: center; }
+  .cp-floor h2 { grid-column: 1 / -1; }
+  .cp-floor-words { margin-top: 0; }
+}
 
 .cp-poses { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .cp-poses li { padding: 12px 14px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); overflow-wrap: anywhere; scroll-margin-top: 90px; }
@@ -81,7 +94,11 @@
   .cp-poses { gap: 4pt; }
   .cp-poses li { border: 0; border-bottom: 1px solid #999; border-radius: 0; padding: 4pt 0; break-inside: avoid; page-break-inside: avoid; }
   .cp-main h2 { break-after: avoid; page-break-after: avoid; }
-  .cp-head a, .cp-sources a { color: #000; text-decoration: none; }
+  .cp-to-poses { display: none; }
+  .cp-floor { display: grid; grid-template-columns: 85mm minmax(0, 1fr); column-gap: 8mm; break-inside: avoid; page-break-inside: avoid; margin-bottom: 10pt; }   /* the map stays on the first sheet */
+  .cp-floor h2 { grid-column: 1 / -1; }
+  .cp-floor-words { margin-top: 0; font-size: 10pt; }
+  .cp-head a, .cp-sources a, .cp-floor-words a { color: #000; text-decoration: none; }
   .cp-poses-head { display: block; min-height: 0; margin: 8px 0 10px; break-after: avoid; page-break-after: avoid; }
   /* While the test is on: a sheet to fill in, also for the poses already shown. */
   .is-test .cp-note, .is-test .cp-about, .is-test .cp-sources, .is-test .cp-head, .is-test .cp-row-actions, .is-test.hides-all .cp-meta, .is-test.hides-all .cp-say, .cp-pose-btn::after { display: none !important; }
@@ -92,6 +109,6 @@
   .cp-pose-btn { width: auto; min-height: 0; padding: 0 10pt 0 0; font-size: 11pt; }
   .is-test .cp-meta, .is-test .cp-say { order: 2; flex: 0 0 100%; padding: 2pt 0; }
   .cp-main, .cp-main h2, .cp-main p, .cp-head, .cp-name, .cp-say, .cp-meta, .cp-count, .cp-turn, .cp-ko, .cp-kihap,
-  .cp-sources, .cp-sources li, .cp-note, .cp-index li, .cp-index-meta { color: #000; }
+  .cp-sources, .cp-sources li, .cp-note, .cp-index li, .cp-index-meta, .cp-floor-words p + p { color: #000; }
   .cp-pose-btn, .cp-pose-n { color: #000; }
 }
