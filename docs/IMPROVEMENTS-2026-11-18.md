@@ -4571,3 +4571,423 @@ Open:
 - The status of all events is worked out about six times faster, so typing stays quick on a slow phone.
 - Known and left: the belt names in a member's profile ("Green Belt (7th Gup)") and "10" or "tenth" alone find no form, because the numbers of the grades differ between schools.
 - The index has to be made again (`npm run sync`) after every change to the text of a page or to the glossary.
+
+## 24 December 2026 — practice in the player, floor patterns, a quiz of the moves, a belt test plan and events by place
+
+The numbers are those of the site review of 22 December. Each part was built, then tried and reviewed again before it was put together.
+
+### Practicing with the lesson player
+
+#### What changed and why
+
+- **Practice choice.** Beside Speed there is a new list, Practice, with three values. *Play on* is the player as before. *Stop after each move* shows a movement and says its words to the end, then waits in the finished pose; Play (which then reads "Next move"), Space or K goes on with the next movement. *Repeat this move* plays the movement again and again, with a rest of 2 seconds (1 second at 2×): half of it on the finished pose, half back in the starting position. The line below the list says what happens. The poses of a combination carry the same movement number in the lesson data and stay together; the ready position and the return to it have no number and stand for themselves.
+  - While a movement repeats, Previous, Next, First, Last, a tap on a pose and the time slider choose the movement that is repeated from then on. Previous and Next then go by whole movements.
+  - Replay move plays the current pose in *Play on*, as before. In *Stop after each move* it plays the whole movement.
+  - With the voice on, the ready position is a stop of its own, because its instruction is spoken there. With the voice off, Play begins with movement 1.
+  - The last movement plays to the end of the form, so the link to the next form still appears. On a last pose that somebody chose, Play first plays that pose, and its name for a screen reader says so; only after the end it reads "Replay from the start".
+  - A screen reader hears "Stopped after movement 2: …" once at each stop, and "Repeating movement 2." once, not at each round.
+  - The choice belongs to the visit. Each lesson opens with *Play on*: a player that repeats without being asked would look broken.
+- **The player remembers.** Speed, voice on or off, effects on or off, and the side of the camera are kept in the browser and used in the next lesson. Nothing else is kept. Wrong values are ignored one by one, a browser that refuses storage works as before, and a second open lesson does not undo the first one's settings. If the voice is off from the last visit, a line over the view says so and offers to turn it on; it is not shown over a pose that somebody chose or opened by a link. Where the view is too low for the line and the "Play lesson" button, the button moves up, so neither covers the other. The line goes away when the voice cannot be loaded, because there is then nothing to turn on. "Go on without it", which appears when the voice loads slowly, is not remembered.
+- **From behind.** A new button beside Reset (key B) shows the performer from behind, facing the way the student does. Reset goes back to the front.
+- **Study view for a class.** From 1,200 px of width (and more than 560 px of height) the performer has the full height on the left, and the controls, the name of the move and the instruction stand on the right. The whole width is used.
+
+  | Screen at 100 % | Name of the move | Instruction |
+  | --- | --- | --- |
+  | 1366 × 768 | 33 px | 22.5 px |
+  | 1920 × 1080 | 46 px | 32 px |
+  | 3840 × 2160 | 93 px | 63 px |
+
+  Buttons and lists grow in the same way. With enlarged letters the right side can scroll while the performer stays in sight.
+  In a low window (561 to 679 px high) the words get more of the width, and the camera buttons and the playback buttons stand in one row each. The longest name and instruction of all 23 lessons fit there, so Play stays in its place from pose to pose.
+- **Less to read on a phone.** The long line about the keys stands on the page only where a mouse or trackpad is the main pointer, which is where a keyboard is likely. On phones and tablets it stays available to a screen reader, and somebody who reaches the player with a connected keyboard sees it as a card over the top of the player. Nothing moves when it appears.
+- **Test yourself.** Under "Read or print this lesson as text", each lesson now links to "Test yourself: which move comes next?". The link opens the text version with the test already on. A test that is not finished goes on at the next hidden pose, a finished one starts again, and the "Not sure" marks stay. Without JavaScript the link leads to the list of poses. The page takes "#test" out of its address once it has read it: the browser would otherwise jump back to the heading.
+- **Room for the new controls.** On a phone page the eight camera buttons stand in two rows of four, 63 to 90 px wide (32 to 46 px before). The label "3D study lesson" is left out there, and the note about dragging the view moved below the description of the move, so the figure starts higher at 320 to 430 px than before. In Study view on phones up to 400 px wide, the words Speed and Practice stand inside their boxes, and at 320 px "Replay move" has two lines, so the figure and the name of the move keep the size and place they had before the Practice list was added.
+- **Texts.** About says what the player keeps in the browser and has the date 24 December 2026. Start here explains the practice choice, From behind, the remembered settings, the large Study view and the test link.
+
+#### What was checked
+
+- The movements of all 23 lessons: every pose belongs to exactly one movement, no spoken instruction or sound is cut off, and each stop comes before the next movement starts.
+- New tests: `practice`, `player-settings`, `study-view`, two more in `test-yourself` and one more in `lesson-play-start`. 33 parts of the change were undone one at a time, and a test failed each time. One of them checks that nothing is heard when the voice and the effects were kept off.
+- In desktop Chrome, partly with phone sizes emulated: 320, 360, 390, 430, 768, 1024, 1280, 1366, 1920 and 3840 px of width, and phones held sideways (844 × 390, 844 × 331, 740 × 360, 667 × 331, 568 × 320), on the page and in Study view, with normal letters and at 200 %. No sideways scrolling, and no control outside the card, with one exception named below.
+- Study view in low windows (1200 × 561, 1280 × 585, 1280 × 600, 1366 × 625, 1366 × 650, 1200 × 679, 1920 × 650) with the words of every pose of all 23 lessons: Play did not move and nothing had to be scrolled.
+- The name of the move in Study view at 320 × 568, 360 × 560 and 375 × 553: on the first screen, at the same height as before the change.
+- With the recorded voice: a combination of three poses repeated (Koryo, movement 2) and one of five poses played as one move (Taegeuk 8, movement 3). In the repeated one the voice and the figure stayed within 0.02 seconds.
+- Drawing in Study view stayed at 60 frames a second up to 3840 × 2160 on a fast computer.
+
+#### Tests changed on purpose
+
+- `lesson-play-start`: the bar has one more control; Speed, Practice and their line stand in a box of their own; sizes that grow with the screen are read as their smallest value. The check that Speed and its line share a row on phones was replaced by one that Speed and Practice share a row at 320 px, and the check that Study view keeps its own sizes from 360 to 389 px was dropped, because Replay move now uses the tighter spacing there too.
+- `lesson-play-start` also reads the layer that lets drags through to the figure from the new box around "Play lesson" and the line about the voice. `test-yourself` now goes to the fragment after the page script, as a browser does.
+- `lesson-camera`, `replay-move`, `lesson-page`, `start-here`: one more camera button, one more key, one more playback control, one more link above the poses, and the new sentences.
+- `videos`: the date of the About page.
+
+#### Still open
+
+- Not tried on a real phone, TV or projector, or in Safari and Firefox.
+- In Study view on phones held upright the camera arrows are narrower than before, because there is one more button in the row: about 26 px at 320, 31 px at 360 and 34 px at 390 (34, 40 and 44 before). Dragging and pinching work as before.
+- In Study view at 568 × 320 the Practice row is below the first screen; it can be scrolled to.
+- At 568 × 320 with letters at 200 %, "Exit study view" reaches past the edge of the card, as it did before.
+- ITF forms number each part of a continuous or connecting motion, so *Stop after each move* stops at each number.
+
+### Floor patterns (point 41)
+
+- **What is new.** All 23 text versions have a "Floor pattern" section: a map of the floor from above with the lines walked, the start, the end, and every movement's number beside the spot where it ends. The point on a label shows the way the performer's body faces there; the page adds that the eyes may look another way (in Taegeuk Pal Jang 5 and 7 they look to the opposite side). The map is part of the page, needs no JavaScript and prints in black on white on the first sheet. While "Test yourself" is on, the map is hidden on the screen and on the test sheet, because it shows the turns. On a phone, where the map and its words fill more than a screen, a link "Go to the poses" stands before it.
+- **Finding the spot of a number.** Each label is joined to its spot by a thin line. The drawing now looks for places where no thin line is hidden on a walked line, no thin lines cross, and no label stands on a walked line unless its own spot is right beside it. In the first version number 9 of Keumgang stood on the wrong side of the start; numbers in Koryo, Taebaek, Sipjin, Chon-Ji, Do-San and Taegeuk Sam Jang had thin lines that lay on a walked line. All 23 maps are free of this now. Three lines of Taegeuk Sam Jang that were drawn slightly crooked are straight.
+- **In the lesson.** "Floor pattern" is a closed line below the player's buttons. When it is opened, the same map marks the present movement (the number is filled, and the piece of line walked is thicker) and follows while the lesson plays. A press on a number goes to that pose; a press a little beside a number takes the nearest one. With the keyboard the map is one stop: arrow keys, Home and End go from number to number, and Enter goes to the pose. In Study view it is a small sign in the corner of the picture from a window width of 1200 px and a height of 561 px, and opens as a strip on the left; in smaller windows Study view leaves it out. The map's files are loaded only when it is opened. If they do not arrive, or the lesson itself does not load, the box says so and leads to the text version.
+- **Where the map comes from.** It is worked out from the motion data that moves the 3D figure, not drawn by hand. Movements in the same direction that follow one another belong to one line. Lines of the same direction are one line when they lie within 0.65 m of each other; the closest two that the diagrams show as separate are about 0.75 m apart on our map (Taegeuk Sam Jang). Each movement moves onto its line. The largest shift from the figure's own spot is 1.2 m (the end of Sipjin), and it changes by less than 0.9 m from one movement to the next.
+- **Which way up.** The top of the map is the way faced at the start, for all three styles. The Danish federation's poomsae books, the ITF Germany booklets and the ATA sheets show it like this. The German federation's poomsae cards show it the other way up, and the WT pages say that some books do. The ITF pages explain the letters A, B, C and D, and the ATA pages the compass points.
+- **The words.** One to four short sentences for each form say how it goes over the floor. A test compares the order of the lines, the shape and the place of the end with the motion data. Where the figure walks a side line on one side of the middle only and the diagrams draw it to both, the words say so (Taegeuk 2, 3, 4, 6, 8 and Jitae).
+
+#### Compared with published diagrams
+
+The kind and number of lines agree for all 23 forms with the diagrams seen:
+
+- Taegeuk 1 to 8: [Danish Taekwondo Federation, Taegeuk book](https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf). Three lines from side to side and one through the middle. The [German Taekwondo Union cards](https://www.dtu.de/fileadmin/user_upload/Poomsae_Cards_2025.pdf) were also seen for Taegeuk 4 to 8.
+- Koryo to Jitae: [Danish Taekwondo Federation, poomsae book](https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_poomse_bog.pdf).
+- ITF: ITF Germany booklets, for example [Chon-Ji](https://itf-d.de/files/itf-d/downloads/taekwondo/english/Tul/01%20Chon-Ji%20Tul%20booklet.pdf) and [Yul-Gok](https://www.itf-d.de/files/itf-d/downloads/taekwondo/deutsch/Tul%20Hefte/05%20Yul-Gok%20Tul%20Heft.pdf).
+- ATA: sheets for [Songahm 1](https://media.atamartialarts.com/media/11789/9th-grade-white-belt-form-songahm-1final.pdf), [Songahm 2](https://media.atamartialarts.com/media/11050/8th-grade-orange-belt-form-songahm-2final.pdf) and [Songahm 3](https://media.atamartialarts.com/media/11049/7th-grade-yellow-belt-form-songahm-3final.pdf).
+
+The comparison was of the lines, by eye. The position of each single movement was not compared with a diagram.
+
+#### Where the figure walks something else than the diagram
+
+The maps were not bent to hide these.
+
+- **A line on one side only.** The diagrams draw these lines to both sides of the middle; the figure stays on one side of it: Taegeuk Yi Jang 13–14 (right), Taegeuk Sam Jang 7–10 (left), Taegeuk Sa Jang 9–12 and 15–18 (right), Taegeuk Yuk Jang 12–15 (left), Taegeuk Pal Jang 20–27 (left) and Jitae 25–28 (left; both sides in the German card, the Danish diagram does not have this line). The Danish tables place Taegeuk Yi Jang 14, Taegeuk Sa Jang 11–12 and 17–18 on the left, and Taegeuk Sam Jang 9–10, Taegeuk Yuk Jang 14–15 and Taegeuk Pal Jang 24–27 on the right. In Taegeuk Il Jang the far line (13–16) goes only 6 cm past the middle on the right. The words beside the maps name the first six; the motion was not changed. In Do-San the published diagram has the first line only on the left and the far line only on the right, as on our map.
+- **Jitae 25–28 and the end.** The figure walks a second line 1.0 m behind the start and ends 1.3 m behind it. The German card shows this too; the Danish diagram has only one line there.
+- **Sipjin, the end.** The figure ends 1.8 m behind the start and 0.9 m to its left. The map shows the end on the middle line, 1.0 m behind the start. The German cards say that the end does not have to be the start.
+- **Ends drawn at the start although the figure stops beside it:** Do-San 0.79 m, Yul-Gok 0.76 m, Taegeuk Oh Jang 0.70 m, Joong-Gun 0.61 m, Songahm 3 0.60 m, Taegeuk Pal Jang 0.56 m, Won-Hyo 0.54 m, Chon-Ji 0.45 m. The ATA diagram of Songahm 3 closes at the start.
+
+#### Checked
+
+- Tests: every movement once and in order, start and end against the motion data, number of lines for each form, limit of the shift, no label on another or on another's thin line, no thin line hidden on a walked line, no label on a walked line away from its spot, straight lines, lines on one side against the words, the message when a lesson does not load, words against the plan, text versions against the generator, the right number at every pose of all 23 forms, presses, keyboard, loading only when opened, Study view. Rules were switched off one after another for a moment, and the tests failed each time.
+- In Chrome: Koryo and Yul-Gok lessons and text versions at 320, 390, 768 and 1280 px and with letters at 200 %; Study view at 1200, 1280, 1440 and 1920 px, and at 844 x 390 (no map there); high-contrast colors; keyboard; 40 looks at Yul-Gok while it played at double speed, the marked number always the same as in the player's own line. Paper: Koryo, Yul-Gok and Jitae, Letter or A4.
+- After the changes to the labels: Keumgang with 9 marked at 390 px, in high-contrast colors and on paper; Koryo and Yul-Gok again at all widths and with letters at 200 %; the opened box with the lesson data, the player and the map's own file blocked; the link to the poses.
+- All 23 maps were looked at on contact sheets, again after the changes to the labels.
+- Time to draw a map when it is opened, on a processor slowed down six times: under 0.1 s for most forms, about 0.4 s for Keumgang and 0.5 s for Pyongwon, the two most crowded ones.
+
+#### Open
+
+- Whether the figure should walk the seven lines named above to both sides, as in the diagrams. That would be a change to the motion of these lessons.
+- An instructor of each style should compare the maps with the form as taught.
+- Not tried on a real phone, in Safari or Firefox, or with a screen reader.
+- On a phone the numbers do not grow with the visitor's letter size, because the map already has the full width; their letter size is about 10 px at 320 px in the lesson. They are also smaller than a fingertip: the list of all poses has the large buttons.
+- On a phone the 3D figure and the opened map do not fit on the screen together.
+
+### "Which move is this?" — a page to practice the names of the moves
+
+New page `/move-quiz.html`. The lessons show how each move looks. This page asks the other way round: here is a move, what is it called?
+
+#### What a visitor gets
+
+- **A question.** The figure from the lessons does one move again and again: the way there at about its own pace, the technique itself at half speed, then a stop of about a second and a half in the finished pose. Below are four large buttons with names. The figure can be turned by dragging, and with the buttons Front, Side and Behind. Pause stops it.
+- **After the answer.** "Right, it's a low block" or "No, it's a low block", a mark in words on the buttons, the lesson's own sentence about the move, and a link that opens the lesson paused on that pose. A wrong answer also gets a link to a pose that shows the name that was chosen (for a ready stance, the first pose of the same lesson). The next question is made ready while the visitor reads.
+- **A round** has ten questions. At the end: how many were right, the missed ones with links, "Practice the missed ones", "New round" and "Change what to practice". Nothing is saved except the running round, in this tab only, so that Back from a lesson finds it again. If the browser refuses even that, the round still works.
+- **What to practice** is chosen before the start or by the address: `?style=wt`, `itf` or `ata`, `?form=koryo`, `?ask=blocks`, `strikes`, `kicks` or `stances`. Without a choice, Start asks a bit of everything from Taegeuk 1 to 3. If a form has too few different kicks (or blocks, or stances) to fill ten questions, the page says so and mixes in other moves. If a form has none at all (Chon-Ji, Dan-Gun and Keumgang have no kick), it says that.
+- **Without the figure.** "Read it instead" shows the lesson's instruction in words in place of the figure. The same words are the question for a screen reader, and for a browser without 3D or a file that did not arrive; the page then says why. While the figure is still loading, the words are already there. A question whose words would name the answer is swapped for another move, and the page says why. Only the question on the screen is swapped, when its turn comes. "Show the figure" brings the first one back, and the rest of the round stays what the visitor chose. One lesson file that does not arrive also changes only its own question. With reduced motion the finished pose stands still, and Play shows the move once. Without JavaScript the page says what it is and leads to "Find a technique".
+
+Links to it: from "Find a technique", and one line above the poses of every lesson that opens the quiz for that form.
+
+#### Which questions are asked
+
+The names, sentences and movements come from the lessons. A script collects them into `data/move-quiz.json`; `npm run sync` and `npm run check` now include it. There are 1,234 questions: 641 about techniques and 593 about stances, with 88 different names. 509 can also be asked in words.
+
+- **Only names somebody has looked at.** The list of names that may be asked is written down in `js/lib/move-quiz.js`. A technique that a new lesson brings in is not asked before it is on that list, and a test says so.
+- **Not asked at all, each with its reason in the same file:** hinges and grasp chamber (they get ready for the next move), ready positions, the slow pushes tongmilgi and rock pushing, wrist turn and wrist release (hardly visible), target grab, measuring punch (looks like a middle punch), lifting block, ridgehand guard, and the left, right and wide parallel stances. A movement with two separate techniques is asked only for its stance.
+- **Twelve single moves are left out** although their name is on the list (reasons in `scripts/build-move-quiz.mjs`): Taegeuk 8 poses 10, 12 and 26, Koryo 34, 42 and 44, Taebaek 11, 13 and 15, Sipjin 5, 14 and 23.
+- **Wrong answers** come from the same style and the same kind, first from the same form and its neighbors, so they are names a student meets at the same time.
+
+#### Names that never stand side by side
+
+A name never stands beside a longer one that has all its words: "Low block" and "Knifehand low block", "Side kick" and "Turning side kick". Besides that, these groups are kept apart, because a careful student could defend both answers (the full list with a reason for each line is `CLASHES` in `js/lib/move-quiz.js`):
+
+- blocks where the forearm moves outward and only the other arm, the height or the side of the arm differs;
+- high block and an outward forearm block whose fist ends at the height of the face: the outside block, in ITF and ATA also the assisted block, and in ATA the inner forearm outward block (the lessons mark these as high);
+- an outside block and any outward block with the open hand. In WT that includes the knifehand high block, which goes outward beside the face in Taegeuk 6. ATA raises it above the head, so there the two may stand together;
+- pulling backfist and pulling uppercut: one hand pulls and the other fist stands in front of the face;
+- pairs where the arms are the same and only the hands are open or closed (assisted and double knifehand block, twin forearm and twin knifehand block, outside high and knifehand high block);
+- inside block, palm block and inside knifehand block;
+- a diamond block and the high, low or low side block that is one half of it;
+- strikes that differ only in the part of the hand (backfist, hammerfist, knifehand, palm and arc hand strikes);
+- back, fixed and rear-foot stance; fixed and horse stance; walking and low stance.
+
+#### From which side
+
+Seen from exactly in front, a punch or kick that comes toward you hides itself. So most questions start 45 degrees to the side, and moves that go out to the side or open both arms start from the front. Stances start from the side that shows how far apart the feet are; a back stance starts nearer to the front, because from the side it looks like a horse stance. The Front button always goes to the front. All rules and exceptions are in `scripts/build-move-quiz.mjs`. Every question was looked at in its finished pose from its starting side (`contact-sheets/`).
+
+#### In words
+
+Many of the lesson's sentences say the name. Where a plain rewording is possible, the quiz uses it ("Sweep your left arm down to block" instead of "for a low block"; "the edge of your open left hand" instead of "your left knifehand"). Where nothing would be left to go by, the move is not asked in words: most kicks, all stances and nine other techniques (the hooking block among them: "redirect an attack with your open hand" fits other blocks too).
+
+#### Names added from outside the lessons
+
+Three names appear only as wrong answers, because the ITF and ATA lessons here have fewer than four kicks:
+
+- ITF "Turning kick" and "Crescent kick": https://kidokwan.org/?p=557 and https://homepages.physik.uni-muenchen.de/~k2/budo_english/armless/hyong.html
+- ATA "Inner crescent kick": ATA's own sheet for In Wha 1, https://media.atamartialarts.com/media/11046/4th-grade-purple-belt-form-in-wha-1-final.pdf (read only as a search extract, because the file could not be opened as text), and https://sites.google.com/site/lemarstaekwondo/purple-belt-form
+
+If one of them is chosen, the page says that the lessons here don't have it. The ATA stance questions use "Ready stance" as a fourth name; it is the first pose of every ATA lesson, and the page links to it there.
+
+The sources don't agree which side of the arm is the "inner" and the "outer" forearm, so "Inner forearm outward block" is asked with the figure only.
+
+#### Speed
+
+Measured at phone size, with a processor slowed four times and 1.6 Mbit/s with 150 ms delay, files compressed as on a real host: the choice can be used after 1.3 seconds, the first question can be answered in words at once, and the figure is there after 5.3 seconds. Somebody who takes longer over the choice sees the first figure 0.06 seconds after pressing Start. The page reads one lesson at a time and works out one movement, not the whole form; that needed a small addition to the shared motion code (`movementSampler`), and a test proves that the movement is exactly the lesson's. In 60 questions in a row the memory in use stayed between 7.5 and 8.4 MB.
+
+#### Checked
+
+- Sizes 320 x 568, 360 x 640, 390 x 664, 430 x 752, 844 x 390, 768 x 1024, 1024 x 640, 1024 x 768, 1280 x 800 and 1600 x 900: figure, question and all four answers are on the screen together, and nothing moves when the answer appears (40 to 90 questions in a row at each phone size). No sideways scrolling.
+- Letters at 200 %: everything can be reached by scrolling, nothing is cut off, and no word of the choices breaks in two (they go to one column).
+- Keyboard: 1 to 4 answer, Enter goes on, Tab reaches everything.
+- No 3D, blocked files (3D library, figure, one lesson, the list of questions, the page's script), reduced motion, no JavaScript, storage refused.
+- Tests: `tests/move-quiz.test.mjs` goes through every question of every style; `tests/move-quiz-page.test.mjs` plays the page. 18 deliberate faults were put in one after another, and each one made a test fail; the repairs after the review were checked the same way.
+
+#### Open
+
+- No instructor has checked the questions. The pairs that are kept apart, and the 45 degree view, are the places where one would help most.
+- Not tried on a real phone, in Safari or in Firefox, or with a real screen reader.
+- The quiz uses the lessons' English names only. A school that says "Down block" for "Low block" has to know the other name. The page says that names can differ.
+- The ATA outside block (two questions) always has the same three wrong answers, because the ATA lessons here have no other block that could not be right as well.
+- With 200 % letters on a 320 pixel phone the figure is small, because the buttons beside it grow.
+
+#### Pictures
+
+`choice-*`, `question-*`, `right-*`, `wrong-*` and `end-*` at 390, 1280 and 844 x 390; `large-letters-*`; `in-words-390` (a stance question swapped for a move in words); `wrong-ready-stance-320`; `contact-sheets/technique-01` to `12` and `stance-01` to `11` with every question in its finished pose from its starting side.
+
+### A page for belt tests
+
+- **New page, "Get ready for a belt test".** It says what a test usually has (form, basic techniques, sparring or set sparring, breaking, words and questions, conduct), each with a link to the place on the site that trains it. It does not say how many tests have which part, because no source counts that. A yellow box at the top says that the school decides.
+- **A plan for one form.** Visitors choose one of the 23 lessons, or open it from an address such as `/belt-test.html?form=yul-gok`. The plan has five stages: ask your instructor, learn the form, check yourself, the day before, the test day. The links lead to the lesson, the text version and "Test yourself" of that form. The step about the meaning of the pattern appears only for ITF forms, and the steps about words differ by style: for WT there is a link for counting, for the commands and for the words of the dojang. Checkmarks stay in the browser, one list for each form, with the storage code of the tournament checklists.
+- **Without JavaScript** the plan is complete in general words. **On paper** only the plan is printed, on one page (Letter and A4), with its web address, so that someone who has only the paper finds the lesson.
+- **Test day.** Points that come from a test rule or a club's own rules have a link. The rest is called our advice.
+- **WT, ITF and ATA.** Short examples from published rules. For a first Kukkiwon black belt: basic movements, forms and sparring, with two Taegeuk forms that are normally drawn on the test day, and no breaking or written test. For ITF: the lists of New Zealand and Germany, the theory part and the meaning of the belt colors. For ATA: what a rank test has for people who already have a black belt. Where no public list was found (Kukkiwon color belts, ATA color belts and first black belt), the page says so.
+- **For parents.** What they will see, marked as different in every school, with one published rule about visitors and pictures as an example; how to help without knowing the moves, questions for the school (with all costs, but no prices), and what it means if it does not work out the first time.
+- **Ways to the page.** Start here (student and parent paths), the first tournament guide, "Test yourself" in all 23 text versions, the footer, a card in the Community resources, the sitemap and the site search ("belt test", "grading", "promotion test", "black belt test" and others). It has its own picture for shared links.
+- **Quieter for screen readers.** A tick in this plan or in the tournament checklists now changes only the line with the count. The unchanged line about storage was written again each time, and a screen reader could read it again.
+- **Privacy notes.** The list on About now names the checkmarks of this plan and of the tournament checklists, which was missing.
+
+Sources, read on December 24, 2026:
+
+- Kukkiwon: Promotion Test Regulations (May 8, 2026) and Promotion Test Rules (June 1, 2026), both in Korean.
+- British Taekwondo: Gradings; National Dan Grading Entry Pack, November 2026.
+- International Taekwon-Do New Zealand: syllabus check sheets (10th to 2nd gup); sample pages of the Techniques Handbook.
+- ITF: What it means to be a Black Belt (2006). ITF Deutschland: examination rules (2014), in German.
+- ATA: Midterm & Testing Requirements (December 3, 2025).
+- Rules of the university clubs in Oxford and Chicago, for bowing when entering.
+
+Checked: 320, 360, 390, 768, 1024 and 1280 px and 844 × 390, each also with letters at 200%: nothing wider than the screen. Without JavaScript, with storage refused, with an unknown form, with the keyboard (72 stops, none behind the header), jump links from other pages, printing with and without a chosen form. The page was also tried together with the study tools: "Test yourself" opened with the test on, and the button after a stop reads "Next move". The belt test page has 18 tests; two of them wait for the study tools. One more test covers the tournament checklists.
+
+Open:
+
+- Two steps need the study tools in the lessons, so the page must not go live before them: "set Practice to 'Stop after each move'", and the link "Test yourself on …", which should open the text version with the test already on. Without the study tools the choice is missing, and the link opens the text version with the test off. The two waiting tests run by themselves once the study tools are there; none may be skipped before publishing.
+- USA Taekwondo: no public list of the parts of a first black belt test was found. Its Kukkiwon page only explains how to apply for certificates and high dan tests. The page does not mention USA Taekwondo.
+- The floor pattern is not in the plan, because it was not in the lessons yet. When it is, the step about the turns can say "The text version shows the floor pattern and names every turn."
+- The Kukkiwon rules were read in Korean. Someone who reads Korean well should compare the part about the first black belt with Table 3 and Articles 16, 17 and 23.
+- With letters at 200% on a 320 px phone, the closed list cuts long names such as "Taegeuk Sam Jang". The line below the list shows the full name.
+
+### A school's list of forms as a link and a QR code
+
+- **Share this list.** The box under the list on "My school's forms" has a new first button. It opens a link that holds the whole list, with "Copy link", "Send link" (the device's own share sheet, only where the browser has one) and "See the list as others will see it". The text says that everyone who has the link can read the list and pass it on, asks to check that no one's name is in it, and says that a later change needs a new link. While the box is open, link and code follow every change of the list.
+- **How the link is written.** The list stands after the "#", which browsers do not send to a server. A list of nine levels makes a link of about 270 characters. The link starts with a version number, so later versions of the page can still read old links; each lesson has a fixed number that must never change. A check at the end finds links that were cut or changed. Described in docs/school-links.md.
+- **Longest link: 1,900 characters.** One message on Discord holds up to 2,000 characters (https://docs.discord.com/developers/resources/message.md). An older Microsoft article names 2,083 as the limit in many parts of Windows and Internet Explorer (https://learn.microsoft.com/en-us/archive/blogs/ieinternals/url-length-limits); it also says that one Windows text field makes only about the first 512 characters of an address a link. A longer list gets a sentence that suggests shorter names, fewer levels or sending the exported file. The sentence names no app and no number, because neither source says which chat or mail programs cut links.
+- **QR code.** Drawn by the page itself, without a library or a service, from ISO/IEC 18004:2006 (https://law.resource.org/pub/us/cfr/ibr/inc/iec/iec.18004.2006.pdf): byte mode, error correction M, versions 1 to 20. It is up to 544 pixels wide and always fits in the window. "Print this code below the list" puts it on paper, 6 cm wide, also after the box is closed again. If a list needs more than 666 characters, a sentence says that there is no code and that the link works.
+- **Opening a link.** The page is called "A list sent to you" and shows the levels in the sender's order. Pressing a level opens its forms, each with its lesson and text version. Lists of up to three levels are open from the start; "Open all levels" and printing open the others. Nothing can be edited and nothing is remembered. "Keep this list in my browser" asks first if there is an own list and goes through the same saving as an import, including the choice when another tab saved meanwhile. Afterward the page moves to what must be read: the choice between two versions, the notice that the browser did not save the list, or the line that says it is kept. If the list could not be saved, pressing the button again tries again. "Make my own list" (or "Go to my own list") and "Print this list" stand beside it.
+- **Links from strangers.** Only known lessons, at most 30 levels with 12 forms, names cut at 60 characters, no control or direction characters, no names made only of signs that show nothing, everything shown as plain text and never as a link. Marks piled on a letter end at the edge of their row. The title and the link preview never contain words from a list. Above the list the page says that the names are the sender's own words, that TKDflow did not write or check them, and to close the page if the sender is unknown. A form name without a lesson says "The sender's words". The words themselves cannot be filtered, because the site never receives them.
+- **Damaged and newer links** get their own page with what to do and a button to the visitor's own page.
+- **Privacy text.** One new entry on the About page: where the list is kept and what a shared link contains. The entry for this list was missing before.
+- **Repaired on the way.** At letters of 200 % the organizer was wider than a phone; the questions "Clear the list" and "Import" squeezed their text beside the buttons on a phone. After an import the page stayed at the bottom, thousands of pixels below the message; it now moves up as it does after keeping a list. A level or form name that shows nothing (only zero-width signs or fillers) is refused when typed or imported; a list that is saved already stays readable.
+
+#### Checked
+
+- Codes: the error correction and format bits match the worked example in the standard. Whole codes of all 20 versions are the same as those of two other encoders (one of them is kept in the tests). A separate reader in the tests reads every version back. The barcode reader of the operating system read the page's code in 16 of 16 screenshots (four lists, four window sizes) and on the printed page. In a blurred and tilted picture, version 20 was read down to 2 picture points for each square, the same as version 5.
+- Links: over 200 lists there and back (Korean, emoji, right-to-left names), cut at every place, every sign changed, 3,000 random ones.
+- In the browser: 320, 390, 768, 1024, 1280 and 844 x 390 pixels, letters at 200 %, keyboard, Back and Forward, a link opened in an open page, printing. No sideways scrolling, all new controls at least 44 pixels high. Loading on a slow connection: no movement at 390 and 1280 pixels, 0.03 at 320.
+- After "Keep this list", at 320, 390, 1280 and 844 x 390 pixels: the message, the notice or the choice stands just below the header in all four cases (kept, not saved, changed in another tab, kept before). The same after an import at 390 and 1280.
+- The code on paper was read by the operating system's barcode reader with the box closed.
+- 16 single changes to the code were each caught by a test, and 13 more after the review.
+
+#### Open
+
+- Not tried on a real phone: reading the code from a screen across a classroom, the share sheet, and links inside WhatsApp, Messages, KakaoTalk and mail programs.
+- Logging in from a sent list leads back to the visitor's own page, not to the list; the Back button still finds it. The sign-in keeps only simple addresses on purpose, so this was left as it is.
+- No test covers which of the eight QR patterns is chosen (every one is readable) or the early stop for addresses longer than 3,800 characters (they are refused later anyway).
+- Limits of other chat apps were not confirmed from an official source; 1,900 characters is based on the two sources above.
+- Safari and Firefox were not tried; only functions that Safari 15.4 and Firefox 100 have are used.
+- For the owner: is the sentence above a sent list enough, as anybody can put any words into a link to this page?
+
+### Movements put right after the official texts
+
+Every movement of the WT forms and the ITF patterns was compared with federation texts. Six movements in two lessons showed something else than the texts, and a student would have learned them wrong. They are changed. No other pose of the lessons changed.
+
+- **Koryo, movements 28 and 29 (poses 47 and 49): the neck strikes go inward.** The first of the three single knife-hand strikes goes outward with the palm down (pose 45, as before). The next two now come from beside the head in to the middle line at neck height and end palm up. They were drawn as outward strikes. The low block after each one still starts by crossing over to the other shoulder. The name and the voice are the same for all three strikes, so the written note of each now says which way the hand goes, where it starts and how the palm ends. The voice ("Strike across with the edge of your right hand") stays and is still true.
+  - Sources: the [Danish federation's official poomsae book](https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_poomse_bog.pdf) (PDF page 15: only movement 27 is called outward, and the text gives no direction for 28 and 29; photographs on pages 29 and 31: 27 palm down, 28 and 29 palm up) and the [Korea Taekwondo Association's poomsae rules for 2026](https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf) (page 56: the strike goes inward, the hand on the middle line at neck height, and both hands cross before the low block).
+- **Koryo, movements 13 and 15 (poses 24 and 27): the opening block uses the inside of the wrist.** Both palms now face the body, as in Keumgang. The fists stay where they were. All other opening blocks were looked at: Keumgang already had the inside, and the ones in Taegeuk Chil Jang (poses 19 and 23) keep the outside, because their sources use the plain name of the block.
+  - Sources: the Danish book (pages 22 and 23, name and photographs), the Korean rules (page 55; page 43 explains the two kinds of opening block), and World Taekwondo's scoring guidelines, whose word list (page 37) has the two kinds apart.
+- **Joong-Gun, movements 2 and 5 (poses 3 and 6): a low side front snap kick.** The hands stay as the block before left them, so the open hand now stays over the kicking leg. Before, the chest turned square to the kick and carried the hand 45 degrees out to the side. The body stays half turned, the standing foot hardly moves, and the knee comes up and folds back on the line of the kick. The hips stand a little further out, over the turned standing foot, so the body is in balance (the weight is within 1 cm of the sole, as in the other front kicks). Foot, height, direction and timing are as before. The written note uses the ITF's name for the kick. The title "Left front kick" and the voice stay; both are still true.
+  - Sources: the [Joong-Gun booklet of ITF Deutschland](https://www.itf-d.de/files/itf-d/downloads/taekwondo/deutsch/Tul%20Hefte/06%20Joong-Gun%20Tul%20Heft.pdf) (movement 2: name, "hands as in 1", and a photograph with the body half turned and the hand over the leg) and the 2016 pattern guide of [ITF New Zealand](https://members.itkd.co.nz/) (page 6: the same name, "hands as 1"). A school's [Joong-Gun notes](https://southburytkd.com/Media/Patterns/Joong-Gun.pdf), which the lesson already names, call the body half facing in this kick.
+
+**Looked at and right as they are**
+
+- **The arm that goes out with the side kick.** Taegeuk Oh Jang (poses 25 and 28), Taebaek (21 and 28) and Pyongwon (31) already show the same arm, out over the leg with the palm down, as the Korean rules (pages 48, 59 and 61) and the Danish photographs have it. The side kick in Pyongwon pose 18 keeps the hands at the body, and so does the photograph (PDF page 79). A test now holds this.
+- **Yul-Gok, movement 36 (pose 37).** The chest faces halfway and the back fist goes to the side, as in the photograph of ITF Deutschland's booklet. The texts do not agree about the feet: that booklet turns 45 degrees and points the stance halfway, the New Zealand text points the stance fully to the side, as the lesson does. Nothing was changed.
+
+**How it was checked.** Series of ten or twelve pictures from the front, the side and above, before and after, for each changed pose and for the way into it and out of it; the lesson pages at computer and phone size. The held poses and the movement of 22 lessons were compared with the version before: only these six poses and the movements into and out of them differ. (Taegeuk Il Jang has its own movement file; its recorded values still match.) Four new tests in `tests/technique-accuracy.test.mjs` hold the directions of the hands, the palms, the half-turned body, the line of the knee and the notes of the three neck strikes. Three of them fail with the old movements; the fourth, about the arm in the side kicks, holds something that was already right. `tests/balance.test.mjs`, which was there before, holds the balance of the Joong-Gun kicks; it failed with the first version of this change. The records of the published movement are updated for Koryo and Joong-Gun only. The library pictures show other poses and did not change.
+
+**Open, for an instructor**
+
+- Yul-Gok 36: 45 or 90 degrees, and where the feet point in the cross stance.
+- Joong-Gun 2 and 5: whether the title of the pose should say "side front kick" too. The voice says "low front kick".
+- How far the body stays turned in that kick. The lesson keeps the 45 degrees of the block before; the texts give no number.
+- The high punch with some ITF side kicks: only the text of ITF Deutschland's booklets has it.
+- The stance of Taebaek pose 33: the Danish book has a rear cross stance, as the lesson does; the German federation's cards have a front stance.
+- The text versions of the lessons show the spoken line of each pose, not the written note. In Koryo's text version the three neck strikes therefore still read alike. Showing the notes there would change all 23 text versions.
+
+### Events by state, country and organization
+
+**What changed for visitors**
+
+- There are 38 new pages, each with the events of one place or organization: 15 US states, British Columbia, 15 other countries and 7 organizations (AAU, ATA, ITF Vienna, ITF at itftkd.sport, Taekwondo Canada, USA Taekwondo, World Taekwondo). Someone who looks for "taekwondo tournaments in Texas" now finds a page with that name instead of a list with filters.
+- A page starts with the facts: how many events the list has there, from which organizations, how many were still to come, and when the list was last checked. Below are the events by month, with date and year, city, organization, what one can compete in, the last day to register where it is known, and a link to the official page. The note about ATA Class C tournaments is there too. Canceled and postponed events say so. Organizations that few people know are named in full, such as the European Taekwondo Union, the Pan American Taekwondo Union and the National Collegiate Taekwondo Association.
+- "Open in the event list" opens the same choice in the event list, where events can be filtered and saved.
+- What is over on the visitor's own day moves to a closed part "Past events". "Past events" is a heading of its own, so somebody who goes from heading to heading with a screen reader does not take them for events of the last month. When nothing is left, the page says so and leads to the places nearby, if there are any, and to the whole list. When the list has no event of the place at all any more, the button opens the whole list and says so. ATA takes the page of a tournament down soon after it, so a past ATA event has no link to that page, only to ATA's calendar.
+- Every state page leads to the neighboring states and provinces that have events, every country page to its part of the world, every organization page to the other organizations. All lead to the first tournament guide. US pages offer the calendar file of the United States, organizations their own.
+- The events page has a new section at its end, "Events by state and country", with a link to every page and its number of coming events. The site search answers "events in Texas" or "ATA tournaments" with the page; "tournaments" alone still leads to the events page. "What is ITF" or "WT" without a word for events first gives the parts that explain the style or the organization, then its tournaments.
+
+**Why it is made this way**
+
+- The pages are made from the event list. A place gets a page when three dated events are still to come on the day the list was last checked. The page then stays for good, because other sites have links to it.
+- The files do not depend on the day they are made. Without scripts, every event still shows its date and year, sorted by the day of the last check.
+- The words say "TKDflow lists", never "all tournaments", and each page says that the list does not have every local event.
+
+**What was checked**
+
+- Twelve pages were compared with the event list in a browser (Texas, Florida, California, Indiana, Nevada, British Columbia, United Kingdom, Italy, ATA, World Taekwondo, USA Taekwondo, Mali): the numbers of coming events are the same. A test compares the events of all 38 pages with the list, and checks that an event is on one place page only.
+- Florida, California, British Columbia, United Kingdom, ATA and Mali were measured at widths of 320, 360, 390, 768, 1024 and 1280 pixels and on a phone held sideways; all but the United Kingdom also with letters at 200 %. Texas was looked at on a phone, on a computer and with large letters. Nothing is wider than the screen and no link is too small to tap.
+- With the clock at June 2027 and February 2028 the past events move, empty months go away, and Texas and ATA say that nothing is left in 2028. Mali was looked at without scripts. Nothing on the Florida and ATA pages jumps while they load, also on a slow connection. The keyboard focus was followed through the start of the Florida page and is visible.
+- The whole update was tried on a copy as if the list had last been checked in June 2027 and in February 2028: all 38 pages stay.
+
+- The tests of the pages also run on a list with postponed and canceled events and on a list where Mali, Texas and Taekwondo Canada have no event left, because a weekly update may bring both. An update with a postponed AAU or ATA event was tried on a copy, and the tests of the events, the calendars, the search page and the site pass.
+- The past events were looked at open on a phone, on a computer and with letters at 200 % on a small phone. The heading levels of five pages were read in the browser at five sizes: none is left out.
+
+**Changed on purpose**
+
+- The search test that used "texas" as a word without a page now uses "allen", because Texas has a page. The test of the share pictures knows that these pages use the picture of the events calendar.
+
+**Open**
+
+- Germany and ATU (American Taekwondo United) have no page: the list has only one dated coming event for each. They get one by themselves with three. Canada has no page as a whole, only by province.
+- The list has 2027 events with no state or city yet. They are on the page of their organization only.
+- A page goes by the date where the visitor is, the event list by the time zone of the event. For a few hours after the last day of an event far away, the page can have it under "Past events" while the list still has it as running.
+
+**Sources**: the event list of the site, with the official sources recorded there. The full names of three organizations are on their own sites: [European Taekwondo Union](https://europetaekwondo.org/), [National Collegiate Taekwondo Association](https://ncta-usa.com/) and [Pan American Taekwondo Union](https://patutkd.org/en). The sentences about the organizations say what the first tournament guide and the history page already say.
+
+### Titles and descriptions in the words people type
+
+- **Titles and descriptions.** Every page that is to be found has a title of 30 to 60 characters and a description of 120 to 155, all different. A lesson is now called, for example, “Taegeuk 1 (Il Jang) poomsae steps for yellow belts”, “Won-Hyo ITF pattern (tul) moves for green belts” or “Songahm 1 ATA form moves for white belts”: number, Korean name, the style's own word and the belt from the library. The description says what the lesson has, and “Typical belt: …” (only Taegeuk 8 has no room for it; its title names the red belt). It gives no number of poses: the picture of the link already shows the count of the form, for example “30 reference counts” for Koryo, whose lesson has 52 poses, and two different numbers side by side would only confuse. Text versions say “text to read and print”. Shared links show the same words; they fit the pictures. The site's own search still shows the short names it had, except for the video page, which it now calls “Taekwondo videos” like the page itself.
+- **The site's own search.** It also reads the descriptions, and some words had stood only there. With the new descriptions “search for a form”, “events by year” and “finding my form” no longer led to the forms library, the events calendar and Start here. These words are now in the list of what people type for a page, so they no longer depend on the description. All words that the descriptions of the 23 pages in the search lost were compared before and after; what is still not found are combinations hardly anybody types, such as “worldwide discipline”. A search for “sources” now shows About first, then the glossary.
+- **On the page.** The eight Taegeuk lessons have a badge “Taegeuk 1” to “Taegeuk 8” above the title. The title itself, the lists, the technique finder and the voice are unchanged. On a 390 px phone the badges now take two rows, and “Jump to the player” stands 33 px lower; it stays on the first screen. At 320 px, sideways, on a tablet and on a laptop nothing moves.
+- **Data for search engines.** The start page says the site's name and publisher (WebSite, Organization). 58 pages say the way to them (BreadcrumbList), for example Forms Library, Read and print companions, Koryo. Every name and link of the trail is on the page. Nothing about ratings, authors, events, courses or videos. The policy against inline scripts does not concern such a block: by the HTML standard a browser stops at the unknown type before it asks the policy. Checked in Chrome with the real headers: 66 pages, 59 blocks, no violation, while a real inline script added as a counter-test was stopped.
+- **What is not listed.** Sign-in and profile carried “noindex” but were also blocked in robots.txt, so a search engine could never read it. The block is gone. Search, sign-in, profile, my learning, my questions, the old forum address and “Page not found” say “noindex”, are not in the sitemap and are not blocked. Addresses with filters already had the page itself as canonical address; a test now holds that.
+- **Sitemap.** Exactly the 66 pages that are to be found; a test compares it with the files, including the text versions. No dates: the shared header and footer change every file, so a truthful date would need extra work in every release, and Google uses the date only if it is always right.
+- **Headings.** One h1 on every page and no jump in the levels, in the files and in the opened pages. The video page's h1 “Watch and learn” did not say what the page is; it is now “Taekwondo videos”.
+
+**Sources** (read on December 24, 2026): Google Search Central on [supported data types](https://developers.google.com/search/docs/appearance/structured-data/search-gallery), [breadcrumbs](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb), [site names](https://developers.google.com/search/docs/appearance/site-names), [organization](https://developers.google.com/search/docs/appearance/structured-data/organization), [events](https://developers.google.com/search/docs/appearance/structured-data/event), [profile pages](https://developers.google.com/search/docs/appearance/structured-data/profile-page), [general rules](https://developers.google.com/search/docs/appearance/structured-data/sd-policies), [titles](https://developers.google.com/search/docs/appearance/title-link), [descriptions](https://developers.google.com/search/docs/appearance/snippet), [noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing), [canonical addresses](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) and [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap); the [HTML standard on script elements](https://html.spec.whatwg.org/multipage/scripting.html). Bing's own help pages could not be read, so nothing here rests on them.
+
+**Still open**
+- The start page's h1 is “Learn the forms. Step by step.” It does not say “taekwondo”. It is also the line on the general share picture, so it was left for the owner. Suggestion: “Learn taekwondo forms. Step by step.”
+- Google also reads a profile block for a page about one person. It was left out for the founder's page: whether a person's data is offered to search engines in that form is the owner's decision.
+- Google's own test pages for the data blocks need a public address or a pasted text; they were not used. Whether and when results show the new titles is up to the search engines.
+- The text versions show “Taegeuk 1” in the title only, not on the page.
+
+#### Old and new title of every page
+
+| Page | Old | New |
+| --- | --- | --- |
+| / | TKDflow — Taekwondo forms library and lessons | Taekwondo forms step by step, free 3D lessons — TKDflow |
+| /start-here.html | Start here: a beginner’s guide to taekwondo forms — TKDflow | Taekwondo forms for beginners: start here — TKDflow |
+| /forms.html | Forms Library — TKDflow | Taekwondo forms library by belt and style — TKDflow |
+| /techniques.html | Find a technique in the form lessons — TKDflow | Taekwondo kicks, blocks and strikes in each form — TKDflow |
+| /companions.html | Read and print companions for every lesson — TKDflow | Printable taekwondo forms: every lesson as text — TKDflow |
+| /school-forms.html | My school’s forms — TKDflow | My school’s taekwondo forms by belt: make a list — TKDflow |
+| /compare.html | Compare two forms — TKDflow | Compare two taekwondo forms side by side — TKDflow |
+| /glossary.html | Taekwondo words explained — TKDflow | Korean taekwondo words and terms explained — TKDflow |
+| /words.html | Practice the words — TKDflow | Practice Korean taekwondo words: quiz and cards — TKDflow |
+| /history.html | A short history of taekwondo — TKDflow | (unchanged) |
+| /videos.html | Watch and learn: a taekwondo video gallery — TKDflow | Taekwondo videos: forms and Olympic sparring — TKDflow |
+| /companions/taegeuk-1.html | Taegeuk Il Jang — read and print companion — TKDflow | Taegeuk 1 (Il Jang): text to read and print — TKDflow |
+| /companions/taegeuk-2.html | Taegeuk Yi Jang — read and print companion — TKDflow | Taegeuk 2 (Yi Jang): text to read and print — TKDflow |
+| /companions/taegeuk-3.html | Taegeuk Sam Jang — read and print companion — TKDflow | Taegeuk 3 (Sam Jang): text to read and print — TKDflow |
+| /companions/taegeuk-4.html | Taegeuk Sa Jang — read and print companion — TKDflow | Taegeuk 4 (Sa Jang): text to read and print — TKDflow |
+| /companions/taegeuk-5.html | Taegeuk Oh Jang — read and print companion — TKDflow | Taegeuk 5 (Oh Jang): text to read and print — TKDflow |
+| /companions/taegeuk-6.html | Taegeuk Yuk Jang — read and print companion — TKDflow | Taegeuk 6 (Yuk Jang): text to read and print — TKDflow |
+| /companions/taegeuk-7.html | Taegeuk Chil Jang — read and print companion — TKDflow | Taegeuk 7 (Chil Jang): text to read and print — TKDflow |
+| /companions/taegeuk-8.html | Taegeuk Pal Jang — read and print companion — TKDflow | Taegeuk 8 (Pal Jang): text to read and print — TKDflow |
+| /companions/koryo.html | Koryo — read and print companion — TKDflow | Koryo poomsae: text to read and print — TKDflow |
+| /companions/keumgang.html | Keumgang — read and print companion — TKDflow | Keumgang poomsae: text to read and print — TKDflow |
+| /companions/taebaek.html | Taebaek — read and print companion — TKDflow | Taebaek poomsae: text to read and print — TKDflow |
+| /companions/pyongwon.html | Pyongwon — read and print companion — TKDflow | Pyongwon poomsae: text to read and print — TKDflow |
+| /companions/sipjin.html | Sipjin — read and print companion — TKDflow | Sipjin poomsae: text to read and print — TKDflow |
+| /companions/jitae.html | Jitae — read and print companion — TKDflow | Jitae poomsae: text to read and print — TKDflow |
+| /companions/chon-ji.html | Chon-Ji — read and print companion — TKDflow | Chon-Ji ITF pattern: text to read and print — TKDflow |
+| /companions/dan-gun.html | Dan-Gun — read and print companion — TKDflow | Dan-Gun ITF pattern: text to read and print — TKDflow |
+| /companions/do-san.html | Do-San — read and print companion — TKDflow | Do-San ITF pattern: text to read and print — TKDflow |
+| /companions/won-hyo.html | Won-Hyo — read and print companion — TKDflow | Won-Hyo ITF pattern: text to read and print — TKDflow |
+| /companions/yul-gok.html | Yul-Gok — read and print companion — TKDflow | Yul-Gok ITF pattern: text to read and print — TKDflow |
+| /companions/joong-gun.html | Joong-Gun — read and print companion — TKDflow | Joong-Gun ITF pattern: text to read and print — TKDflow |
+| /companions/songahm-1.html | Songahm 1 — read and print companion — TKDflow | Songahm 1 ATA form: text to read and print — TKDflow |
+| /companions/songahm-2.html | Songahm 2 — read and print companion — TKDflow | Songahm 2 ATA form: text to read and print — TKDflow |
+| /companions/songahm-3.html | Songahm 3 — read and print companion — TKDflow | Songahm 3 ATA form: text to read and print — TKDflow |
+| /taegeuk-1.html | Taegeuk Il Jang — 3D study lesson \| TKDflow | Taegeuk 1 (Il Jang) poomsae steps for yellow belts — TKDflow |
+| /community.html | Community — TKDflow | Taekwondo community: questions and discussions — TKDflow |
+| /forum.html | Community — TKDflow | (unchanged) |
+| /competitions.html | Taekwondo events 2026–2027 — TKDflow | Taekwondo tournaments and events 2026–2027 — TKDflow |
+| /first-tournament.html | Your first taekwondo tournament — TKDflow | Your first taekwondo tournament: a checklist — TKDflow |
+| /referee.html | Referee practice: score sparring exchanges in 3D — TKDflow | Taekwondo referee practice: score sparring in 3D — TKDflow |
+| /referee-guide.html | A practical guide to refereeing taekwondo sparring — TKDflow | Taekwondo sparring rules: points and penalties — TKDflow |
+| /scoreboard.html | Round timer and scoreboard for taekwondo sparring — TKDflow | Taekwondo scoreboard and round timer for sparring — TKDflow |
+| /about.html | About & project status — TKDflow | About TKDflow: founder, sources, privacy and contact |
+| /founder.html | Meghna Sankar — Founder of TKDflow | (unchanged) |
+| /auth.html | Sign in — TKDflow | (unchanged) |
+| /profile.html | My profile — TKDflow | (unchanged) |
+| /search.html | Search — TKDflow | (unchanged) |
+| /404.html | Page not found — TKDflow | (unchanged) |
+| /taegeuk-2.html | Taegeuk Yi Jang — 3D study lesson \| TKDflow | Taegeuk 2 (Yi Jang) poomsae steps for yellow belts — TKDflow |
+| /taegeuk-3.html | Taegeuk Sam Jang — 3D study lesson \| TKDflow | Taegeuk 3 (Sam Jang) poomsae steps for green belts — TKDflow |
+| /taegeuk-4.html | Taegeuk Sa Jang — 3D study lesson \| TKDflow | Taegeuk 4 (Sa Jang) poomsae steps for green belts — TKDflow |
+| /taegeuk-5.html | Taegeuk Oh Jang — 3D study lesson \| TKDflow | Taegeuk 5 (Oh Jang) poomsae steps for blue belts — TKDflow |
+| /taegeuk-6.html | Taegeuk Yuk Jang — 3D study lesson \| TKDflow | Taegeuk 6 (Yuk Jang) poomsae steps for blue belts — TKDflow |
+| /taegeuk-7.html | Taegeuk Chil Jang — 3D study lesson \| TKDflow | Taegeuk 7 (Chil Jang) poomsae steps for red belts — TKDflow |
+| /taegeuk-8.html | Taegeuk Pal Jang — 3D study lesson \| TKDflow | Taegeuk 8 (Pal Jang) poomsae steps for red belts — TKDflow |
+| /chon-ji.html | Chon-Ji — 3D study lesson \| TKDflow | Chon-Ji ITF pattern (tul) moves for white belts — TKDflow |
+| /dan-gun.html | Dan-Gun — 3D study lesson \| TKDflow | Dan-Gun ITF pattern (tul) moves for yellow belts — TKDflow |
+| /do-san.html | Do-San — 3D study lesson \| TKDflow | Do-San ITF pattern (tul) moves for yellow belts — TKDflow |
+| /won-hyo.html | Won-Hyo — 3D study lesson \| TKDflow | Won-Hyo ITF pattern (tul) moves for green belts — TKDflow |
+| /yul-gok.html | Yul-Gok — 3D study lesson \| TKDflow | Yul-Gok ITF pattern (tul) moves for green belts — TKDflow |
+| /joong-gun.html | Joong-Gun — 3D study lesson \| TKDflow | Joong-Gun ITF pattern (tul) moves for blue belts — TKDflow |
+| /songahm-1.html | Songahm 1 — 3D study lesson \| TKDflow | Songahm 1 ATA form moves for white belts — TKDflow |
+| /songahm-2.html | Songahm 2 — 3D study lesson \| TKDflow | Songahm 2 ATA form moves for orange belts — TKDflow |
+| /songahm-3.html | Songahm 3 — 3D study lesson \| TKDflow | Songahm 3 ATA form moves for yellow belts — TKDflow |
+| /keumgang.html | Keumgang — 3D study lesson \| TKDflow | Keumgang poomsae steps for 2nd dan black belts — TKDflow |
+| /koryo.html | Koryo — 3D study lesson \| TKDflow | Koryo poomsae steps for 1st dan black belts — TKDflow |
+| /taebaek.html | Taebaek — 3D study lesson \| TKDflow | Taebaek poomsae steps for 3rd dan black belts — TKDflow |
+| /pyongwon.html | Pyongwon — 3D study lesson \| TKDflow | Pyongwon poomsae steps for 4th dan black belts — TKDflow |
+| /sipjin.html | Sipjin — 3D study lesson \| TKDflow | Sipjin poomsae steps for 5th dan black belts — TKDflow |
+| /jitae.html | Jitae — 3D study lesson \| TKDflow | Jitae poomsae steps for 6th dan black belts — TKDflow |
+| /learning.html | My learning — TKDflow | (unchanged) |
+| /lesson-faq.html | Lesson questions & answers — TKDflow | Taekwondo form questions and answers — TKDflow |
+| /lesson-help.html | My lesson questions — TKDflow | (unchanged) |
+
+### Lighter first visits, and pages that stand still while they load
+
+- **Korean letters from the device.** Every iPhone, iPad, Mac and Windows computer has Korean letters. The site now uses those first, as the glossary did already, and loads its own font files only where they are missing. Files of a first visit on a phone (text compressed as on the web): home page 265 KB instead of 382, forms library 209 instead of 342, video page 108 instead of 225, a text version 110 instead of 140. On a computer every page saved about 85 KB, because the Korean words beside the logo needed five files. Looked at before and after on a Mac: the letters are a little finer, nothing moves.
+- **The header's links stay where they are.** The words "Log in" and "Join free" come from the script, because members and children under 13 must not see them. Until then "Account" stood there alone, and the whole menu jumped 80 px to the left on every page. Now the room for both is kept from the start.
+- **Video page.** The choices above the videos work only with the script and appeared late; the videos then jumped down by 140 px. Their room is kept now where scripts run.
+- **Lessons: the player comes first.** The box with "Save form" and "Mark as practiced" appeared about a second after the page, above the player, and pushed it down. It now stands below the player. On computers the words about the form stand beside its name, so the player begins at 385 px instead of 748 (Koryo, 1280 px wide), and the figure is seen without scrolling. On phones it begins at 579 px instead of 871 (390 px wide).
+- **The list of poses keeps its room** while the script that fills it is still on its way; the two links below it jumped down before.
+- Layout shift while loading (Chrome, 1280 px wide): Koryo 0.054 before, 0.000 now; the belt test page and the other pages without a search 0.009 before, 0.000 now; forms library 0.018 before, 0.008 now. On a phone 0.000 before and now.
+- **The effects come when they are heard.** The file with the sounds of the movements (870 KB for Koryo) was fetched at the start of every lesson, also by visitors who never press Play. It is fetched now when the form begins to play, and only if the effects are on. The voice waits for nothing and starts as before; both were in step when played (0.95 and 0.96 seconds after Play). First visit of Koryo on a phone: 1,078 KB instead of 1,948.
+- **The time line** keeps its length while a lesson plays (it got shorter at 10 and at 100 seconds). With letters at 200 % on a small phone only 54 px were left of it; the time now goes below the line there.
+- **The menu on a phone** closes when the keyboard's focus leaves it, instead of staying open over the page. The words of the header's links no longer break into two lines on a tablet.
+- **Tournament guide and referee guide:** a link to a part of the page goes there at once. The pages used to glide over up to ten screens, and in Safari the end of the way could be wrong. The picture in the referee guide shows the moment that its text describes.
+- **Study view on a big screen:** the floor pattern is a small sign in the corner of the picture. Opened it stands in a strip on the left, and the performer and the buttons share the rest at a size that fits.
+- Tests: `tests/site-menu.test.mjs` (menu), `tests/lesson-early.test.mjs` (effects), `tests/lesson-page.test.mjs` and `tests/study-view.test.mjs` (floor pattern in Study view), and the tests of the pages named above.
