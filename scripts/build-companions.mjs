@@ -8,7 +8,8 @@
    the others), officialLabel() count labels, kihap marks, the narration cue's
    turn and its text verbatim. Reference editions and links are copied from
    the lesson data (Taegeuk Il Jang: from its own page). Nothing is invented,
-   and no source document's content is reproduced.
+   and no source document's content is reproduced. The picture of each pose is
+   drawn by scripts/build-pose-pictures.mjs from the same pose.
 
    Only the regions between <!-- companion --> markers (and the index's
    <!-- companion-index --> markers) are generated; a missing page is created
@@ -26,6 +27,7 @@ import { floorPlan } from '../js/lib/floor-plan.js';
 import { floorMap, drawing } from '../js/lib/floor-map.js';
 import { FLOOR_WORDS, readMap, BOOKS } from '../js/lib/floor-words.js';
 import { ORGS } from '../js/lib/catalog.js';
+import { LOOK, pictureFile } from './pose-picture-look.mjs';
 import { typicalBelt, aboutName, nameSources } from './form-notes.mjs';
 
 const ROOT = new URL('..', import.meta.url);
@@ -34,9 +36,22 @@ export const INDEX = 'companions.html';
 export const pageFile = (id) => `companions/${id}.html`;
 const STYLE = Object.fromEntries(ORGS.filter((o) => o.id !== 'all').map((o) => [o.id, o.label]));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-export const NOTE = 'Pose numbers count the lesson’s study poses; the count shows the movement or reference count the lesson labels. Left and right are the performer’s own.';
+export const NOTE = 'Pose numbers count the lesson’s study poses; the count shows the movement or reference count the lesson labels.';
+const NOTE_SIDES = 'Left and right are the performer’s own.';
 const NOTE_LINK = 'Each pose links to the lesson, paused on that pose.';   // hidden while "Test yourself" is on, because then it is not so
 export const VOICE = 'Instructions are the text of the lesson’s spoken guidance.';
+
+/* Above the poses and, on paper, above the chart. */
+export const PICTURE_NOTE = 'Each picture shows the end of a move, seen from a side that shows it well. The arrow is the way your stance faces: ↑ is the way you face at the start, and ← is to your left.';
+/* In most side kicks the hips are turned away from the arrow, by 85°: the numbers of the poses where that is so. */
+const sideways = (plans) => plans.flatMap(({ after }, i) => (Math.cos((after.yaw - after.facing) * Math.PI / 180) < 0.25 ? [i + 1] : []));
+/** The note above the poses; it names the poses in which the arrow is not the way the body faces. */
+export const pictureNote = (kicks) => PICTURE_NOTE + (kicks.length
+  ? ` In the side kick${kicks.length > 1 ? 's' : ''} (pose${kicks.length > 1 ? 's' : ''} ${kicks.join(', ').replace(/, (\d+)$/, ' and $1')}) the body is turned away: there the arrow is the way the kick goes.` : '');
+/* Only on paper, when the browser's own print command came before the pictures (js/lib/print-chart.js). */
+const LACKS = 'Not all pictures were loaded, so here are only the words. For the picture chart, press the button “Print this companion” on the page. It gets the pictures first.';
+/** The way the stance faces after a pose, as on the floor pattern: the top is the way faced at the start. */
+export const wayArrow = (facing) => ['↑', '↖', '←', '↙', '↓', '↘', '→', '↗'][((Math.round(facing / 45) % 8) + 8) % 8];
 
 /** The turn wording the lesson's pose counter uses. */
 export const turnText = (turn) => (turn ? `${turn.side === 'left' ? '↶' : '↷'} Turn ${turn.side} ${turn.degrees}°` : '');
@@ -90,16 +105,16 @@ ${numbers.map(svg).join('')}
    and the lesson's link to #test leads to the first pose. */
 const testHead = (id) => `<div class="cp-poses-head" id="test"><h2 id="cp-poses-title">Poses</h2> <button type="button" class="btn btn-secondary" data-test-yourself="${id}" hidden>Test yourself</button></div>
 <div class="cp-test" id="cp-test" hidden>
-<p>Say or do the next move. Then tap the pose to see it.</p>
+<p>Say or do the next move. Then tap the pose to see it. Need a hint? “Picture” shows the next pose without its words.</p>
 <fieldset><legend>What to hide</legend>
-<label for="cp-hide-all"><input type="radio" id="cp-hide-all" name="cp-hide" value="all" checked> Everything: name, instruction, turn and kihap</label>
+<label for="cp-hide-all"><input type="radio" id="cp-hide-all" name="cp-hide" value="all" checked> Everything: picture, name, instruction, turn and kihap</label>
 <label for="cp-hide-names"><input type="radio" id="cp-hide-names" name="cp-hide" value="names"> Only the names</label></fieldset>
 <p class="cp-test-print"><button type="button" class="btn btn-secondary" data-print hidden>Print the test sheet</button> <span>While the test is on, the page prints as a sheet to fill in: the name of the form, and an empty line for each pose. An instructor can hand it out to a class.</span></p>
 <p class="cp-test-plan">Is a belt test coming up? <a href="/belt-test.html?form=${id}#bt-plan">Open the plan for this form</a></p>
 </div>
 <p class="cp-sheet">Write down each move. Then check it with the lesson.</p>
 <p class="sr-only" id="cp-status" role="status"></p>`;
-const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" class="btn btn-primary" id="cp-next">Show pose 1</button> <button type="button" class="btn btn-secondary" id="cp-to-list">Not sure: 0</button></div>
+const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" class="btn btn-primary" id="cp-next">Show pose 1</button> <button type="button" class="btn btn-secondary" id="cp-hint" aria-pressed="false">Picture</button> <button type="button" class="btn btn-secondary" id="cp-to-list">Not sure: 0</button></div>
 <section class="cp-result" id="cp-result" aria-labelledby="cp-result-title" hidden>
 <h2 id="cp-result-title" tabindex="-1">Poses you marked “Not sure”</h2>
 <p id="cp-result-text"></p>
@@ -115,23 +130,28 @@ export function companion(form) {
   return {
     id: form.id, name: form.name, korean: form.koreanName, category: form.category, floor: floorMap(floorPlan({ poses, plans })), style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
     count: lessonCount(form), references: lessonReferences(form),
-    belt: typicalBelt(form), about: aboutName(form), nameSources: nameSources(form),
+    belt: typicalBelt(form), about: aboutName(form), nameSources: nameSources(form), sideways: sideways(plans),
     rows: poses.map((pose, i) => ({
       n: i + 1, name: pose.name, korean: pose.korean || '',
       label: officialLabel(pose) || (i === 0 ? 'Ready position' : i === poses.length - 1 ? 'Return' : ''),
       turn: turnText(cues[i].turn), kihap: !!pose.kihap, say: cues[i].text,
+      picture: `/${pictureFile(form.id, i + 1)}`, way: wayArrow(plans[i].after.facing),
     })),
   };
 }
 
 export const lessons = () => JSON.parse(read('data/forms.json')).filter((f) => f.lessonUrl);
 
+/* The words beside the picture say all that it shows, so a screen reader passes over it. \uFE0E: an iPhone draws some of these arrows as blue pictures. */
+const figure = ({ picture, way }) => `<p class="cp-fig" aria-hidden="true"><img src="${picture}" width="${LOOK.width}" height="${LOOK.height}" loading="lazy" alt=""><span>${way}\uFE0E</span></p>`;
+/* On paper six poses stand in a row, and the first of them says which form it is: not every browser can print a head on each sheet. */
+const PAPER_ROW = 6;
 const pages = (s) => (s.pdfPages ? ` (PDF pages ${s.pdfPages[0]}–${s.pdfPages.at(-1)})` : '');
 
 export function renderCompanion(c) {
-  const rows = c.rows.map((r) => `<li id="pose-${r.n}"><p class="cp-head"><a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>`
+  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${figure(r)}<p class="cp-head"><a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>`
     + (r.korean ? ` <span class="cp-ko" lang="ko">${esc(r.korean)}</span>` : '') + '</p>'
-    + `<p class="cp-meta"><span class="cp-count">${esc(r.label)}</span>${r.turn ? ` <span class="cp-turn">${esc(r.turn)}</span>` : ''}${r.kihap ? ' <span class="cp-kihap">Kihap</span>' : ''}</p>`
+    + `<p class="cp-meta"${r.n % PAPER_ROW === 1 ? ` data-form="${esc(c.name)}"` : ''}><span class="cp-count">${esc(r.label)}</span>${r.turn ? ` <span class="cp-turn">${esc(r.turn)}</span>` : ''}${r.kihap ? ' <span class="cp-kihap">Kihap</span>' : ''}</p>`
     + `<p class="cp-say">${esc(r.say)}</p></li>`).join('\n');
   const sources = c.references.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>${pages(s)}</li>`).join('\n');
   return `<div class="page-hero cp-hero"><div class="container">
@@ -140,13 +160,18 @@ export function renderCompanion(c) {
 <p class="cp-meta-line">${esc(c.style)} · ${c.rows.length} study poses · ${countPhrase(c.count)}</p>
 <p class="cp-meta-line">Typical belt: ${esc(c.belt)}. Schools differ.</p>
 <p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All companions</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this companion</button></p>
+<fieldset class="cp-paper" id="cp-paper" hidden><legend>On paper</legend>
+<label for="cp-paper-pictures"><input type="radio" id="cp-paper-pictures" name="cp-paper" value="pictures" checked> With pictures</label>
+<label for="cp-paper-words"><input type="radio" id="cp-paper-words" name="cp-paper" value="words"> Words only</label></fieldset>
 </div></div>
-<div class="container cp-main">
-<p class="cp-note">${esc(NOTE)} <span id="cp-note-link">${esc(NOTE_LINK)}</span></p>
+<div class="container cp-main prints-chart">
+<p class="cp-note"><span class="cp-note-counts">${esc(NOTE)}</span> ${esc(NOTE_SIDES)} <span id="cp-note-link">${esc(NOTE_LINK)}</span></p>
 <p class="cp-print-url">Lesson: https://tkdflow.com${c.lessonUrl}</p>
+<p class="cp-lacks">${esc(LACKS)}</p>
 ${c.about ? `<p class="cp-about">${esc(c.about)}</p>\n` : ''}<p class="cp-to-poses"><a href="#cp-poses-title">Go to the poses</a></p>
 ${renderFloor(c)}
 ${testHead(c.id)}
+<p class="cp-note cp-fig-note">${esc(pictureNote(c.sideways))}</p>
 <ol class="cp-poses" role="list" aria-labelledby="cp-poses-title">
 ${rows}
 </ol>

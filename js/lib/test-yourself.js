@@ -54,6 +54,7 @@ const $ = (id) => document.getElementById(id);
 export function setUpTest(toggle) {
   const main = toggle.closest('.cp-main'), list = main.querySelector('.cp-poses');
   const panel = $('cp-test'), bar = $('cp-bar'), next = $('cp-next'), toList = $('cp-to-list'), result = $('cp-result'), status = $('cp-status');
+  const hint = $('cp-hint'), paper = $('cp-paper');
   const heroPrint = document.querySelector('.cp-actions [data-print]'), printLabel = heroPrint.textContent;
   const key = `tkdflow.test-yourself.${toggle.dataset.testYourself}`;
   const rows = [...list.querySelectorAll('li')];
@@ -73,6 +74,7 @@ export function setUpTest(toggle) {
   if (!returned && !byLink && !asked) state.on = false;
   if (fresh) Object.assign(state, { on: true, last: 0, shown: new Set() });
 
+  let hinted = 0;   // the hidden pose whose picture is shown as a hint
   let kept = true;
   const save = () => {
     try { sessionStorage.setItem(key, JSON.stringify({ ...state, shown: [...state.shown], unsure: [...state.unsure] })); kept = true; } catch { kept = false; }
@@ -97,6 +99,7 @@ export function setUpTest(toggle) {
     row(n).querySelector('.cp-head a').hidden = on;
     part(n, 'count').hidden = on;
     part(n, 'head').hidden = !shown;
+    part(n, 'fig').hidden = !rest && n !== hinted;
     part(n, 'say').hidden = !rest;
     part(n, 'meta').hidden = !rest || (on && !part(n, 'turn') && !part(n, 'kihap'));
     if (!button) return;
@@ -109,6 +112,7 @@ export function setUpTest(toggle) {
   function paint() {
     save();
     const { on, unsure } = state, n = nextHidden(count, state.shown, state.last), marked = [...unsure].sort((a, b) => a - b);
+    if (hinted !== n) hinted = 0;
     if (on && !part(1, 'pose-btn')) rows.forEach((_, i) => addControls(i + 1));
     main.classList.toggle('is-test', on);
     main.classList.toggle('hides-all', on && state.hide === 'all');
@@ -116,10 +120,15 @@ export function setUpTest(toggle) {
     toggle.textContent = on ? 'Stop the test' : 'Test yourself';
     heroPrint.textContent = on ? 'Print the test sheet' : printLabel;
     panel.hidden = bar.hidden = !on;
+    paper.hidden = on;   // the test sheet has no pictures
     $('cp-note-link').hidden = on;   // no pose has its link during the test
     choices.forEach((c) => { c.checked = c.value === state.hide; });
     // A pose that does not follow the last one is out of sight: the button first goes there, so that the student sees the question before the answer.
     next.textContent = n ? `${n === state.last + 1 ? 'Show' : 'Go to'} pose ${n}` : unsure.size ? 'See your list' : 'Finish';
+    // With only the names hidden every picture is there already.
+    hint.hidden = !n || state.hide === 'names';
+    hint.setAttribute('aria-pressed', String(!!n && n === hinted));
+    if (on && n) part(n, 'fig').querySelector('img').loading = 'eager';   // the next answer is there when it is asked for
     toList.textContent = `Not sure: ${unsure.size}`;
 
     result.hidden = !on && !unsure.size;
@@ -161,6 +170,15 @@ export function setUpTest(toggle) {
     const rest = state.hide === 'all' ? [words(n, 'turn').replace(/^\W+/, ''), words(n, 'kihap')].filter(Boolean).map((t) => ` ${t}.`).join('') + ` ${words(n, 'say')}` : '';
     status.textContent = `Pose ${n}: ${words(n, 'name')}.${rest}`;
     bringIntoView(n);
+  }
+
+  /* The picture of the next pose, without its words. A second press takes it away. */
+  function showHint() {
+    const n = nextHidden(count, state.shown, state.last);
+    hinted = hinted === n ? 0 : n;
+    status.textContent = hinted ? `The picture of pose ${n} is shown.` : '';
+    paint();
+    if (hinted) bringIntoView(n);
   }
 
   function hideAgain(n) {
@@ -212,6 +230,7 @@ export function setUpTest(toggle) {
       status.textContent = `Next is pose ${n}, ${counts[n - 1]}.${state.shown.has(n - 1) ? ` Before it: ${words(n - 1, 'name')}.` : ''}`;
     }
   });
+  hint.addEventListener('click', showHint);
   toList.addEventListener('click', () => goTo($('cp-result-title')));
   $('cp-again').addEventListener('click', () => beginAtFirst((n) => state.unsure.has(n)));
   $('cp-restart').addEventListener('click', () => beginAtFirst(() => true));

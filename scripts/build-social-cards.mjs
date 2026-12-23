@@ -230,11 +230,11 @@ export function problems(list = cards(), known = record(), image = (id) => (exis
 
 /* ── taking the pictures ── */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.woff2': 'font/woff2', '.bin': 'application/octet-stream' };
-/** This folder on this computer only, plus /card/<id>. The site's own preview server hides scripts/ and forbids inline styles. */
-function serve(list) {
+/** This folder on this computer only, plus the pages that `pageAt(path)` gives. The site's own preview server hides scripts/ and forbids inline styles. */
+export function serve(pageAt) {
   const server = createServer((req, res) => {
-    const path = decodeURIComponent(new URL(req.url, 'http://x').pathname), card = list.find((c) => `/card/${c.id}` === path);
-    if (card) return res.writeHead(200, { 'content-type': TYPES['.html'] }).end(cardPage(card));
+    const path = decodeURIComponent(new URL(req.url, 'http://x').pathname), page = pageAt(path);
+    if (page) return res.writeHead(200, { 'content-type': TYPES['.html'] }).end(page);
     const file = join(ROOT, path), type = TYPES[extname(file)];
     if (path.includes('..') || path.includes('/.') || !type || !existsSync(file)) return res.writeHead(404).end();
     res.writeHead(200, { 'content-type': type }).end(readFileSync(file));
@@ -243,9 +243,11 @@ function serve(list) {
 }
 const CHROMES = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'];
 
+export const chromeProgram = () => CHROMES.find((p) => p && existsSync(p));
+
 /** A Chrome without a window and with an empty profile of its own, spoken to through its DevTools socket. */
-async function openChrome() {
-  const program = CHROMES.find((p) => p && existsSync(p));
+export async function openChrome() {
+  const program = chromeProgram();
   if (!program) throw new Error('No Chrome found. Set CHROME to the path of the program.');
   const profile = mkdtempSync(join(tmpdir(), 'tkdflow-cards-'));
   let child;
@@ -291,7 +293,8 @@ async function build(all) {
   const todo = list.filter((c) => all || wrong.has(c.id));
   if (todo.length) {
     mkdirSync(join(ROOT, 'assets/social'), { recursive: true });
-    const server = await serve(list), chrome = await openChrome();
+    const cardAt = (path) => { const card = list.find((c) => `/card/${c.id}` === path); return card && cardPage(card); };
+    const server = await serve(cardAt), chrome = await openChrome();
     try {
       for (const card of todo) {
         const { bytes, edges } = await photograph(chrome, `http://127.0.0.1:${server.address().port}/card/${card.id}`);

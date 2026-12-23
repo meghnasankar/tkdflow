@@ -34,7 +34,7 @@ export const FLOOR_WORDS = {
 };
 
 /** How to read the map: the same for every form, except for the dashed line. */
-export const readMap = (map) => 'You see the floor from above. The top of the map is the way you face at the start. Each number stands beside the spot where that movement ends, and the point on its label shows the way your body faces there. Your eyes may look another way.'
+export const readMap = (map) => 'You see the floor from above. The top of the map is the way you face at the start. Each number stands beside the spot where that movement ends, and the point on its label shows the way your stance faces there. In most side kicks it shows the way the kick goes. Your eyes may look another way.'
   + (map.steps.length ? ' The dashed line is a step across, from one line to another.' : '') + ' The map follows the figure in the lesson, so your own steps can be longer or shorter.';
 
 /** How the books of each style show the same map: [text, address and title of an example]. */

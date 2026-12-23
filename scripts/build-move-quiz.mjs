@@ -91,7 +91,7 @@ function reachOf({ poseAtTime }, { after, at, kick }, side) {
   return (((angle + 180) % 360 + 360) % 360 - 180) * (side === 'left' ? 1 : -1);
 }
 /** The side a technique's question starts from (degrees, + towards the performer's left). */
-function startTurn(motion, plan, technique, id) {
+export function startTurn(motion, plan, technique, id) {
   const { side } = plan.actions.at(-1), one = side === 'left' || side === 'right', away = (one ? side : plan.entry?.lead) === 'right' ? 1 : -1;
   const turn = OWN_TURN_OF[id] ?? OWN_TURN[technique] ?? (one && Math.abs(reachOf(motion, plan, side)) >= 50 ? TURN.sideways : TURN.forward);
   return turn * away || 0;

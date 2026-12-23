@@ -44,11 +44,11 @@ test('a lesson is found by its number, its Korean name, the word its style uses 
   }
 });
 
-test('a text version says that it is to read and print, and does not promise what the lesson has', () => {
+test('a text version says that it has a picture chart to print, and does not promise what the lesson has', () => {
   for (const f of forms) {
     const p = at(`companions/${f.id}.html`), title = titleOf(p), text = meta(p, 'description');
-    assert.match(title, /: text to read and print — TKDflow$/); assert.equal(title.split(/ (?:poomsae|ITF|ATA)|: /)[0], titleOf(at(f.lessonUrl)).split(/ (?:poomsae|ITF|ATA)/)[0], 'the same name as the lesson');
-    assert.doesNotMatch(title, /step|moves|3D|belt/); assert.match(text, /^Printable text of /);
+    assert.match(title, /: picture chart and text — TKDflow$/); assert.equal(title.split(/ (?:poomsae|ITF|ATA)|: /)[0], titleOf(at(f.lessonUrl)).split(/ (?:poomsae|ITF|ATA)/)[0], 'the same name as the lesson');
+    assert.doesNotMatch(title, /step|moves|3D|belt/); assert.match(text, /^Printable picture chart of /);
   }
 });
 

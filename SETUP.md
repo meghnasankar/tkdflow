@@ -26,6 +26,7 @@ options, SMTP, applied SQL) are owner records, kept in the dated sections at the
 | `form-draw.html`, `data/form-draws.json`, `js/lib/form-draw.js` | “Draw a form”: the official lists with their sources, the draw and the address without a page around them. `form-draw.html` and `first-tournament.html` show the same lists as text; `tests/form-draw.test.mjs` compares them |
 | `js/config.js` | Public site + account-service configuration |
 | `data/move-quiz.json` | The moves that “Which move is this?” (`move-quiz.html`) can ask about, made from the lessons by `scripts/build-move-quiz.mjs` (part of `npm run sync`). Which names may be asked, and which must not stand side by side, is in `js/lib/move-quiz.js`: a new technique is not asked before its name is added there |
+| `assets/poses/`, `layout/pose-pictures.json` | A picture of every pose of every lesson, for the text versions and the printed charts, and what each was made from. Drawn by `scripts/build-pose-pictures.mjs` (part of `npm run sync`; needs Chrome): `docs/pose-pictures.md` |
 | `js/lib/*.js` | Tested logic: catalogue, events, auth flows, validation, DOM helpers |
 | `js/pages/*.js` | One controller per page |
 | `data/*.json` | Content: forms catalogue, events, forum/community preview examples |
@@ -63,7 +64,7 @@ npm run check
 ```
 
 This verifies that the generated files are current (stamped layout and sitemap,
-read and print companions, technique index, quiz moves; each has a `--check` drift mode)
+read and print companions, technique index, quiz moves, pictures of the poses; each has a `--check` drift mode)
 and runs every test:
 script syntax, no inline scripts/handlers/styles or raw HTML injection, no
 `href="#"` or dead local links, labels/accessible names, metadata,

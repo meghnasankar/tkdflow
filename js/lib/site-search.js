@@ -177,8 +177,8 @@ function besideName(form, said) {
   for (const len of [4, 3, 2, 1]) for (let i = 0; i + len <= said.length; i++) if (names.includes(said.slice(i, i + len).join(''))) return [...said.slice(0, i), ...said.slice(i + len)];
   return null;
 }
-/** On paper: every lesson has a version to read and print. */
-const ON_PAPER = /\b(?:pdfs?|print(?:able|outs?|ed|ing|s)?|worksheets?|handouts?)\b/gi;
+/** On paper: every lesson has a picture chart and a text to read and print. */
+const ON_PAPER = /\b(?:pdfs?|print(?:able|outs?|ed|ing|s)?|worksheets?|handouts?|charts?|posters?)\b/gi;
 /** The forms that “taegeuk 1 pdf” or “printable koryo” asks for, or null. */
 function onPaper(site, text) {
   const bare = text.replace(ON_PAPER, ' ').replace(/\s+/g, ' ').trim(), ids = bare && bare !== text ? exactNameMatches(site.forms, bare) : null;
@@ -187,8 +187,8 @@ function onPaper(site, text) {
 }
 function lessons(site, asked) {
   const { forms } = site, printed = onPaper(site, asked.text);
-  if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${form.name}: to read and print`, ko: form.koreanName, href: `/companions/${form.id}.html`,
-    note: 'Every movement in words, on a few pages', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
+  if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${form.name}: picture chart and text`, ko: form.koreanName, href: `/companions/${form.id}.html`,
+    note: 'Every pose with its picture and its words, to read or print', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
   const q = asked.text, exact = exactNameMatches(forms, q), item = (form, rank) => ({ kind: 'lesson', form, rank, title: form.name, ko: form.koreanName, href: `/${form.lessonUrl || `forms.html?q=${encodeURIComponent(form.name)}`}`,
     note: [form.organization, form.beltLabel, `${form.moves} movements`].join(' · '), more: form.lessonUrl ? { href: `/companions/${form.id}.html`, text: 'Read or print' } : null });
   const said = wordsOf(plain(q));

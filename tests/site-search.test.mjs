@@ -105,6 +105,10 @@ test('a form on paper: “taegeuk 1 pdf” leads to its version to read and prin
  assert.equal(group('itf forms pdf','lessons').items.length,6);assert.equal(first('do-san worksheet'),'lessons /companions/do-san.html');
  for(const q of ['printable forms','poomsae pdf','handout for students','pdf'])assert.equal(first(q),'pages /companions.html',q);
  assert.equal(first('koryo'),'lessons /koryo.html');
+ // The same pages have a chart with a picture of every pose.
+ for(const q of ['taegeuk 1 chart','poster taegeuk 1','taegeuk 1 charts']){assert.equal(first(q),'lessons /companions/taegeuk-1.html',q);assert.equal(find(q).note,null,q);}
+ for(const q of ['poomsae chart','poster','wall chart','picture chart','forms chart'])assert.equal(first(q),'pages /companions.html',q);
+ assert.equal(group('koryo chart','lessons').items[0].title,'Koryo: picture chart and text');
 });
 
 test('questions as people type them: small words more, a silent k, and para taekwondo is no parallel stance',()=>{
