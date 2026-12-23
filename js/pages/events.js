@@ -3,7 +3,7 @@
    Back/Forward) reuse unchanged cards and option nodes, so keyboard focus and
    an open select survive. Focus moves only after an explicit Show more or
    Search, or when what had it is gone. */
-import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,isOver,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes,eventPage,regionName,STATE_WORDS,asksNearby} from '../lib/events.js';
+import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,isOver,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes,eventPage,regionName,STATE_WORDS,asksNearby,LABELS,disciplineName} from '../lib/events.js';
 import {validateEvents} from '../lib/validators.js';
 import {loadInto,showEmpty} from '../lib/data.js';
 import {h,replaceChildren,safeHref} from '../lib/dom.js';
@@ -16,10 +16,6 @@ import {SITE} from '../config.js';
 import {keepFocus,findKey,focusTarget,setHidden} from '../lib/focus-keep.js';
 import {fillBox,filtersButton,followTyping,sayCount,showCount} from '../lib/search-view.js';
 const $=id=>document.getElementById(id);
-const LABELS={style:{wt:'WT / Kukkiwon',itf:'ITF',ata:'ATA',open:'Open / all styles'},level:{local:'Local / regional',national:'National',international:'International',unspecified:'Level not specified'},type:{poomsae:'Poomsae',patterns:'Patterns / traditional forms',sparring:'Sparring',para:'Para taekwondo',breaking:'Breaking','special-techniques':'Special techniques','power-test':'Power test'}};
-/** What each style calls the forms that are not Kukkiwon poomsae. */
-const PATTERNS={itf:'Patterns / tul',ata:'Songahm forms',wt:'Traditional forms'};
-const disciplineName=(ev,type)=>(type==='patterns'&&PATTERNS[ev.style])||LABELS.type[type]||type;
 const STATUS={past:'Past',ongoing:'Happening now',upcoming:'Upcoming',announced:'Dates to be announced',cancelled:'Canceled',postponed:'Postponed'};
 const SELECT_KEYS=['year','organization','country','region','kind','style','level','type'];
 const ALL_LABELS={year:'All years',organization:'All organizations',country:'All countries',region:'All regions',kind:'All event formats',style:'All styles',level:'All levels',type:'All disciplines'};
@@ -278,6 +274,7 @@ function setup() {
  if(['region','kind','style','level','type','month'].some(k=>filters[k]!==DEFAULT_FILTERS[k]))document.querySelector('.event-advanced').open=true;
  if(early&&(typed.trim()||filters.q)){set({q:typed},{replaceUrl:true});followTyping($('events-summary'),$('event-filters'));}   // also in the address, for a reload and for Back
  else{syncInputs();render();}
+ if(location.hash==='#by-place')$('by-place').scrollIntoView({behavior:'instant'});   // the cards have just pushed it down, and Safari does not follow
 }
 filtersButton($('ev-filters-toggle'));
 // The words of the address stand in the box at once, so that what is typed there before the list arrives is not lost to them. Who has tapped

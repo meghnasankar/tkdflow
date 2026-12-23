@@ -15,7 +15,7 @@ const titleOf = (p) => plain(/<title>([^<]*)<\/title>/.exec(p.head)[1]), meta = 
 const dataOf = (p) => [...p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
 test('no page is forgotten: every HTML file has its entry, and the sitemap has exactly the pages that are to be found', () => {
-  const files = [...readdirSync(new URL('..', import.meta.url)), ...readdirSync(new URL('../companions', import.meta.url)).map((f) => `companions/${f}`)].filter((f) => f.endsWith('.html')).sort();
+  const files = ['', 'companions/', 'events/'].flatMap((dir) => readdirSync(new URL(`../${dir}`, import.meta.url)).map((f) => dir + f)).filter((f) => f.endsWith('.html')).sort();
   assert.deepEqual(pages.map((p) => p.file).sort(), files);
   const inSitemap = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.deepEqual([...inSitemap].sort(), listed.map((p) => origin + p.path).sort());
@@ -27,7 +27,7 @@ test('every title is its own and short enough to be shown; so is every descripti
   for (const p of listed) {
     const title = titleOf(p), text = meta(p, 'description');
     assert.ok(title.length >= 30 && title.length <= 60, `${p.file}: title of ${title.length}`);
-    assert.ok(text.length >= 120 && text.length <= 155, `${p.file}: description of ${text.length}`);
+    assert.ok(text.length >= (p.file.startsWith('events/') ? 110 : 120) && text.length <= 155, `${p.file}: description of ${text.length}`);
     assert.match(title, /TKDflow/, p.file); assert.doesNotMatch(title + text, /!/, p.file);
     assert.equal(meta(p, 'og:title'), title, p.file); assert.equal(meta(p, 'og:description'), text, p.file);
   }

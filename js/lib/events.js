@@ -75,7 +75,7 @@ export function isCalendarDate(value) {
 export const DEFAULT_FILTERS = Object.freeze({ status: 'upcoming', style: 'all', level: 'all', country: 'all', state: 'all', type: 'all', month: '', q: '', year: 'all', region: 'all', organization: 'all', major: false, kind: 'all', unstated: false });
 
 /* US and Canadian places end in two letters ("Allen, TX, United States"); people search for the full name. */
-const REGION_NAMES = {
+export const REGION_NAMES = {
   US: {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',PR:'Puerto Rico',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'},
   CA: {AB:'Alberta',BC:'British Columbia',MB:'Manitoba',NB:'New Brunswick',NL:'Newfoundland and Labrador',NS:'Nova Scotia',NT:'Northwest Territories',NU:'Nunavut',ON:'Ontario',PE:'Prince Edward Island',QC:'Quebec',SK:'Saskatchewan',YT:'Yukon'},
 };
@@ -86,6 +86,16 @@ export function regionName(ev) {
 
 /** What a state is called in the countries whose events can be narrowed to one. */
 export const STATE_WORDS = { 'United States': ['State', 'All states'], Canada: ['Province', 'All provinces'] };
+
+/** The words for the codes in the list, on the cards and on the pages of the places. */
+export const LABELS = {
+  style: { wt: 'WT / Kukkiwon', itf: 'ITF', ata: 'ATA', open: 'Open / all styles' },
+  level: { local: 'Local / regional', national: 'National', international: 'International', unspecified: 'Level not specified' },
+  type: { poomsae: 'Poomsae', patterns: 'Patterns / traditional forms', sparring: 'Sparring', para: 'Para taekwondo', breaking: 'Breaking', 'special-techniques': 'Special techniques', 'power-test': 'Power test' },
+};
+/** What each style calls the forms that are not Kukkiwon poomsae. */
+const PATTERNS = { itf: 'Patterns / tul', ata: 'Songahm forms', wt: 'Traditional forms' };
+export const disciplineName = (ev, type) => (type === 'patterns' && PATTERNS[ev.style]) || LABELS.type[type] || type;
 
 /** The event's own page, or null where it is gone: ATA takes the page of a tournament down soon after it, and its few lasting pages
  *  (Worlds, Fall Nationals) are about the next edition by then. The calendar it was listed in stays, as `source`. */

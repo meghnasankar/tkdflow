@@ -1,0 +1,226 @@
+{
+ "note": "Places and organizations with a page in events/. scripts/build-event-pages.mjs adds new ones. Never remove one: people have links to its page.",
+ "places": [
+  {
+   "slug": "arizona",
+   "kind": "state",
+   "country": "United States",
+   "name": "Arizona"
+  },
+  {
+   "slug": "california",
+   "kind": "state",
+   "country": "United States",
+   "name": "California"
+  },
+  {
+   "slug": "florida",
+   "kind": "state",
+   "country": "United States",
+   "name": "Florida"
+  },
+  {
+   "slug": "georgia",
+   "kind": "state",
+   "country": "United States",
+   "name": "Georgia"
+  },
+  {
+   "slug": "indiana",
+   "kind": "state",
+   "country": "United States",
+   "name": "Indiana"
+  },
+  {
+   "slug": "kansas",
+   "kind": "state",
+   "country": "United States",
+   "name": "Kansas"
+  },
+  {
+   "slug": "minnesota",
+   "kind": "state",
+   "country": "United States",
+   "name": "Minnesota"
+  },
+  {
+   "slug": "missouri",
+   "kind": "state",
+   "country": "United States",
+   "name": "Missouri"
+  },
+  {
+   "slug": "nevada",
+   "kind": "state",
+   "country": "United States",
+   "name": "Nevada"
+  },
+  {
+   "slug": "north-carolina",
+   "kind": "state",
+   "country": "United States",
+   "name": "North Carolina"
+  },
+  {
+   "slug": "ohio",
+   "kind": "state",
+   "country": "United States",
+   "name": "Ohio"
+  },
+  {
+   "slug": "oregon",
+   "kind": "state",
+   "country": "United States",
+   "name": "Oregon"
+  },
+  {
+   "slug": "pennsylvania",
+   "kind": "state",
+   "country": "United States",
+   "name": "Pennsylvania"
+  },
+  {
+   "slug": "tennessee",
+   "kind": "state",
+   "country": "United States",
+   "name": "Tennessee"
+  },
+  {
+   "slug": "texas",
+   "kind": "state",
+   "country": "United States",
+   "name": "Texas"
+  },
+  {
+   "slug": "british-columbia",
+   "kind": "state",
+   "country": "Canada",
+   "name": "British Columbia"
+  },
+  {
+   "slug": "brazil",
+   "kind": "country",
+   "region": "South America",
+   "name": "Brazil"
+  },
+  {
+   "slug": "bulgaria",
+   "kind": "country",
+   "region": "Europe",
+   "name": "Bulgaria"
+  },
+  {
+   "slug": "china",
+   "kind": "country",
+   "region": "Asia",
+   "name": "China"
+  },
+  {
+   "slug": "croatia",
+   "kind": "country",
+   "region": "Europe",
+   "name": "Croatia"
+  },
+  {
+   "slug": "finland",
+   "kind": "country",
+   "region": "Europe",
+   "name": "Finland"
+  },
+  {
+   "slug": "france",
+   "kind": "country",
+   "region": "Europe",
+   "name": "France"
+  },
+  {
+   "slug": "india",
+   "kind": "country",
+   "region": "Asia",
+   "name": "India"
+  },
+  {
+   "slug": "italy",
+   "kind": "country",
+   "region": "Europe",
+   "name": "Italy"
+  },
+  {
+   "slug": "mali",
+   "kind": "country",
+   "region": "Africa",
+   "name": "Mali"
+  },
+  {
+   "slug": "russia",
+   "kind": "country",
+   "region": "Europe",
+   "name": "Russia"
+  },
+  {
+   "slug": "serbia",
+   "kind": "country",
+   "region": "Europe",
+   "name": "Serbia"
+  },
+  {
+   "slug": "south-korea",
+   "kind": "country",
+   "region": "Asia",
+   "name": "South Korea"
+  },
+  {
+   "slug": "spain",
+   "kind": "country",
+   "region": "Europe",
+   "name": "Spain"
+  },
+  {
+   "slug": "switzerland",
+   "kind": "country",
+   "region": "Europe",
+   "name": "Switzerland"
+  },
+  {
+   "slug": "united-kingdom",
+   "kind": "country",
+   "region": "Europe",
+   "name": "United Kingdom"
+  },
+  {
+   "slug": "aau",
+   "kind": "organization",
+   "name": "AAU"
+  },
+  {
+   "slug": "ata",
+   "kind": "organization",
+   "name": "ATA"
+  },
+  {
+   "slug": "itf-sport",
+   "kind": "organization",
+   "name": "ITF (itftkd.sport)"
+  },
+  {
+   "slug": "itf-vienna",
+   "kind": "organization",
+   "name": "ITF (Vienna)"
+  },
+  {
+   "slug": "taekwondo-canada",
+   "kind": "organization",
+   "name": "Taekwondo Canada"
+  },
+  {
+   "slug": "usa-taekwondo",
+   "kind": "organization",
+   "name": "USATKD"
+  },
+  {
+   "slug": "world-taekwondo",
+   "kind": "organization",
+   "name": "WT"
+  }
+ ]
+}

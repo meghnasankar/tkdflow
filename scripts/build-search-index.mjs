@@ -9,7 +9,8 @@
      techniques  the groups of the technique finder: [name, number of poses, ids of the lessons]
      stances     the stances that the spoken instructions name: [name, ids of the lessons]
      words       the glossary: { id, term, hangul, english, names }; names are other spellings and the lessons' own names
-     pages       { url, title, parts }; a part is a heading with the text under it: { at, above, title, also, text }. `at` is the id its
+     pages       { url, title, parts, place, organization }; `place` has the names of a page with the events of one place or organization: it is
+                 an answer only for a search that names it. `organization` is true for one of an organization. A part is a heading with the text under it: { at, above, title, also, text }. `at` is the id its
                  link leads to, `above` the heading above one that has no id, `also` what else people type for it, and `text` has one line for
                  each paragraph, so that the search page can show the sentence that was found
      guides      the discussion guides, and the resources of the Community page that are no page of their own: { url, title, text }
@@ -17,6 +18,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buildTechniqueIndex } from './build-technique-index.mjs';
+import { pageFile, placeNames } from './build-event-pages.mjs';
 import { STANCES } from '../js/lib/technique-names.js';
 
 const ROOT = new URL('..', import.meta.url);
@@ -30,8 +32,11 @@ const LEFT_OUT = ['index.html', '404.html', 'forum.html', 'search.html'];
 /** Lists of the lessons: every form's name stands there, and the answer is the lesson itself. Only what comes before the list counts. */
 const LISTS = ['companions.html'];
 
+/** The pages with the events of one place: its name, and how people ask for it. The events themselves are searched in the list. */
+const places = new Map(json('layout/event-places.json').places.map((place) => [pageFile(place), { names: placeNames(place), organization: place.kind === 'organization' || undefined }]));
+
 /** Parts whose words are only the frame of what a script shows there: no text to find. */
-const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title'];
+const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title', 'competitions.html#by-place'];
 
 /** What people type for a page or a part of one that does not say it in these words. The key is the address without the first slash; an address that is
  *  gone stops the build. A word that stands only in the description of layout/pages.json belongs here too: that text is written for search engines. */
@@ -49,7 +54,7 @@ const ALSO_ASKED = {
   'school-forms.html': ['my school', 'curriculum', 'belt order', 'for teachers', 'for instructors', 'for coaches'],
   'videos.html': ['videos', 'youtube', 'movies', 'video gallery'],
   'history.html': ['who invented taekwondo', 'where taekwondo comes from'],
-  'competitions.html': ['tournaments', 'competitions', 'calendar', 'event calendar', 'tournament near me', 'championships', 'saved events', 'google calendar', 'calendar subscription', 'events by year, country and discipline'],
+  'competitions.html': ['tournaments', 'competitions', 'calendar', 'event calendar', 'tournament near me', 'championships', 'saved events', 'google calendar', 'calendar subscription', 'events by year, country and discipline', 'events by state', 'events by country', 'tournaments by state'],
   'first-tournament.html': ['tournament guide', 'competition guide', 'how to compete'],
   'first-tournament.html#ft-judged': ['poomsae scoring', 'forms scoring', 'poomsae rules', 'poomsae judging'],
   'first-tournament.html#ft-s2': ['cost', 'fees', 'membership', 'how much does it cost'],
@@ -163,7 +168,8 @@ export function buildSearchIndex() {
     stances: Object.entries(STANCES),
     words: json('data/glossary.json').terms.map((t) => ({ id: t.id, term: t.term, hangul: t.hangul || undefined, english: t.english, names: namesOf(t) })),
     pages: shown.map((page) => {
-      const post = posts.find((p) => p.url === page.file);
+      const post = posts.find((p) => p.url === page.file), events = places.get(page.file), names = events?.names;
+      if (events) return { url: page.path, title: page.title.replace(/ [—|] TKDflow$/, ''), place: names, organization: events.organization, parts: [{ at: '', title: '', also: names.flatMap((name) => [name, `${name} tournaments`, `${name} events`, `${name} calendar`, `events in ${name}`]), text: page.description }] };
       // What a page behind the sign-in shows depends on who looks: only its description counts.
       const [first, ...parts] = page.noindex ? [{ at: '', text: '' }] : partsOf(read(page.file), page.file).slice(0, LISTS.includes(page.file) ? 1 : undefined).filter((p) => !NO_TEXT.includes(`${page.file}#${p.at}`));
       const text = [...new Set([page.description, post?.body, ...first.text.split('\n')])].filter(Boolean).join('\n');

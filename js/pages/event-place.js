@@ -1,0 +1,25 @@
+/* The events of one place or organization (events/*.html, made by scripts/build-event-pages.mjs). The page was right on the day the list was last
+   checked. What is over by the visitor's own date since then goes to the past events here, so that nothing old looks like a coming event.
+   Without this script every event still has its date and its year. */
+const $ = (id) => document.getElementById(id);
+const now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+const months = $('ep-months'), past = $('ep-past'), list = past.querySelector('.ep-events');
+
+const over = [...months.querySelectorAll('.ep-event')].filter((item) => item.dataset.lastDay && item.dataset.lastDay < today);   // a postponed one has no last day
+for (const item of over) {
+  // The page of an ATA tournament is taken down soon after it, and who may enter matters only before.
+  for (const link of item.querySelectorAll('a[data-goes]')) { link.before(...link.childNodes); link.remove(); }
+  for (const source of item.querySelectorAll('.ep-source')) source.hidden = false;
+  for (const note of item.querySelectorAll('.ep-entry')) note.remove();
+  const below = item.querySelector('h4'), name = document.createElement('h3');   // below “Past events” now, no longer below a month
+  name.append(...below.childNodes); below.before(name); below.remove();
+  list.prepend(item);   // the newest first
+}
+if (over.length) {
+  for (const month of months.querySelectorAll('.ep-month')) if (!month.querySelector('.ep-event')) month.remove();
+  $('ep-past-count').textContent = list.children.length;
+  past.hidden = false;
+  const none = !months.querySelector('.ep-event');
+  $('ep-none').hidden = !none;
+  $('ep-check').hidden = none;
+}

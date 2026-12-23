@@ -71,6 +71,7 @@ test('a lesson and its text version show the picture of their form, with the nam
 test('the named pages have their own picture, all other pages keep the general one', () => {
   const own = { 'start-here.html': 'start-here', 'forms.html': 'forms', 'glossary.html': 'glossary', 'competitions.html': 'events', 'first-tournament.html': 'first-tournament', 'referee.html': 'referee', 'referee-guide.html': 'referee-guide', 'scoreboard.html': 'scoreboard', 'words.html': 'words', 'move-quiz.html': 'move-quiz' };
   const lessons = new Set(forms.flatMap((f) => [f.lessonUrl, `companions/${f.id}.html`]));
+  for (const { file } of manifest.pages) if (file.startsWith('events/')) own[file] = 'events';   // the events of one place
   for (const page of manifest.pages) {
     const html = read(page.file), image = meta(html, 'og:image').replace('https://tkdflow.com/', '');
     if (!lessons.has(page.file)) assert.equal(image, own[page.file] ? imageFile(own[page.file]) : GENERAL, page.file);
