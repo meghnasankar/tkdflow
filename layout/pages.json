@@ -64,7 +64,15 @@
       "path": "/glossary.html",
       "sitemap": true,
       "title": "Taekwondo words explained — TKDflow",
-      "description": "Short, plain-English meanings for Korean taekwondo terms from Kukkiwon’s terminology reference, such as Chagi, Makgi and Junbi-jase, with source pages and lesson examples where the forms have them."
+      "description": "What Korean taekwondo words mean in plain English: counting, commands, stances, blocks, punches and kicks, with their sources and examples in the lessons."
+    },
+    {
+      "file": "words.html",
+      "key": "forms",
+      "path": "/words.html",
+      "sitemap": true,
+      "title": "Practice the words — TKDflow",
+      "description": "Practice Korean taekwondo words by group: counting, commands, stances, blocks, punches and kicks. Pick from four answers or turn over a card. Free, no account."
     },
     {
       "file": "history.html",

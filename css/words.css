@@ -1,0 +1,48 @@
+/* Practice the words. */
+.page-hero.wp-hero { padding: 28px 0 24px; }
+.wp-hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
+.wp-hero p { margin-top: 6px; font-size: .98rem; }
+.wp-main { padding-top: 16px; padding-bottom: 48px; }
+/* Room for the form while the words load, so that the footer does not move into view and away again. */
+@media (scripting: enabled) { .wp-main { min-height: 560px; } }
+.wp-back { margin-bottom: 12px; }
+.wp-back a, .wp-again a { display: inline-block; padding: 4px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.wp-setup h2, .wp-done h2 { font-size: 1.35rem; margin: 0 0 12px; }
+.wp-saved { padding: 16px; margin-bottom: 24px; border: 1px solid var(--gray-300); border-radius: var(--radius); background: var(--off-white); }
+.wp-saved h2 { font-size: 1.1rem; margin-bottom: 4px; }
+.wp-cleared { margin-bottom: 16px; font-weight: 600; color: var(--navy); }
+.wp-field { margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
+.wp-field legend, .wp-label { display: block; padding: 0; margin-bottom: 6px; font-weight: 700; color: var(--navy); }
+.wp-field select { width: 100%; max-width: 26rem; min-height: 44px; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); font: inherit; color: var(--navy); }
+.wp-radio { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.wp-field input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--red-dark); }
+@media (min-width: 560px) {
+  fieldset.wp-field { display: flex; flex-wrap: wrap; column-gap: 28px; }
+  .wp-field legend { width: 100%; margin-bottom: 0; }
+}
+.wp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
+.wp-note { margin: 12px 0 0; font-size: .9rem; color: var(--gray-600); }
+
+.wp-round, .wp-done { max-width: 640px; overflow-wrap: anywhere; }
+.wp-place { display: block; font-size: .92rem; font-weight: 600; color: var(--gray-600); }
+.wp-term { display: block; font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 700; line-height: 1.3; color: var(--navy); }
+.wp-round h2 { margin: 0; }
+.wp-lesson { display: block; font-size: .92rem; font-weight: 400; color: var(--gray-600); }
+.wp-term .wp-lesson { font-size: 1rem; }
+.wp-again .wp-lesson { display: inline; }
+/* Korean in the device's own letters: a new card never waits for a font file. */
+.wp-ko { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-family: var(--font-kr); font-weight: 600; word-break: keep-all; }
+.wp-ask { margin: 4px 0 12px; color: var(--gray-600); }
+.wp-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 10px; }
+.wp-choice { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 10px 14px; border: 2px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.wp-choice:not(:disabled):hover { border-color: var(--navy); }
+.wp-choice:disabled { cursor: default; color: var(--gray-600); }
+.wp-choice.is-correct { background: #E7F6EC; border-color: #1E7B3A; color: #14532D; }
+.wp-choice.is-wrong { background: #FDECEC; border-color: var(--red-dark); color: var(--red-dark); }
+.wp-mark { font-weight: 700; }
+.wp-back-side { padding: 14px 16px; border: 2px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--off-white); }
+.wp-result { min-height: 9.5rem; padding-top: 16px; scroll-margin-bottom: 16px; }   /* the place of the answer: End practice stays where it is */
+.wp-verdict { margin: 0; padding: 4px 0; color: var(--gray-800); }
+.wp-end { margin: 12px 0 0; }
+.wp-again { margin: 8px 0; padding-left: 20px; }
+.wp-again li { margin: 4px 0; }

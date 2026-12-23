@@ -1,27 +1,50 @@
 /* Taekwondo words explained. */
+html { scroll-behavior: auto; }   /* a link to a word goes there at once: on a phone the list is some 20,000 px long */
 .page-hero.gl-hero { padding: 28px 0 24px; }
 .gl-hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
 .gl-hero p { margin-top: 6px; font-size: .98rem; }
 .gl-main { padding-top: 20px; padding-bottom: 48px; }
-.gl-intro { color: var(--gray-600); margin-top: 12px; }
+.gl-search { scroll-margin-top: 80px; }   /* followTyping reckons with it */
 .gl-search .search-bar, #gl-q { min-height: 44px; }
 .script-on .gl-search[hidden] { display: block !important; visibility: hidden; }   /* the script is on its way: its place stays free, so nothing jumps */
 .gl-summary { margin: 10px 0; font-weight: 600; color: var(--navy); }
 .script-on .gl-summary:empty::before { content: "\00a0"; }   /* the same for the line with the count */
-.gl-list { display: grid; gap: 12px; }
+.gl-intro { color: var(--gray-600); margin-bottom: 12px; }
+.gl-practice { margin: 0 0 16px; }
 /* With a search in the address, the whole list would be drawn first and then replaced by the words found. It waits for the script, but not for
    longer than four seconds: if the script does not arrive, the words are there to read. */
-.searching .gl-list { visibility: hidden; animation: gl-show 0s 4s forwards; }
+.searching:not(.gl-ready) .gl-groups, .searching:not(.gl-ready) .gl-group { visibility: hidden; animation: gl-show 0s 4s forwards; }
 @keyframes gl-show { to { visibility: visible; } }
-.gl-entry { padding: 14px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); overflow-wrap: anywhere; scroll-margin-top: 90px; }   /* clear of the header */
-.gl-entry h2 { font-size: 1.15rem; margin: 0; }
+.gl-groups ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.gl-groups a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1px solid var(--gray-300); border-radius: 22px; background: var(--white); color: var(--navy); font-weight: 600; font-size: .92rem; }
+.gl-groups a:hover { border-color: var(--navy); }
+.gl-group { padding-top: 28px; scroll-margin-top: calc(32px + 1.5rem); }   /* the heading, clear of the header, which grows with large letters */
+.gl-entry, .gl-groups { scroll-margin-top: calc(60px + 1.5rem); }
+.gl-group h2, .gl-source h2 { font-size: 1.35rem; margin: 0; }
+.gl-note { margin: 4px 0 12px; color: var(--gray-600); }
+.gl-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 12px; }
+.gl-list-short { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); }   /* numbers: a word and its meaning, no more */
+.gl-entry { padding: 14px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); overflow-wrap: anywhere; }
+.gl-entry h3 { font-size: 1.15rem; margin: 0; }
 /* Korean in the device's own letters: the words of this list would need ten more font files, which was half of the page's download. */
-.gl-list [lang="ko"] { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+.gl-main [lang="ko"] { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
 .gl-ko { font-weight: 600; color: var(--gray-600); margin-left: 4px; word-break: keep-all; }   /* a Korean word is not split at the end of a line */
 .gl-en { margin: 2px 0 0; font-weight: 600; color: var(--navy); }
-.gl-also { margin: 2px 0 0; color: var(--gray-600); }
-.gl-plain { margin: 4px 0 0; }
+.gl-plain, .gl-also, .gl-more { margin: 4px 0 0; }
+.gl-also { font-size: .92rem; color: var(--gray-600); }
 .gl-meta { margin: 8px 0 0; font-size: .88rem; color: var(--gray-600); }
 .gl-note-source { font-size: .88rem; color: var(--gray-600); }
-.gl-meta a, .gl-note-source a, .gl-source a { color: var(--red-dark); text-decoration: underline; }
-.gl-source { margin-top: 20px; font-size: .88rem; color: var(--gray-600); }
+.gl-note a, .gl-meta a, .gl-note-source a, .gl-source a { color: var(--red-dark); text-decoration: underline; }
+.gl-source { margin-top: 32px; font-size: .88rem; color: var(--gray-600); }
+.gl-source ul { margin: 8px 0; padding-left: 20px; }
+.gl-source li { margin: 4px 0; }
+/* While something is searched for, the words found follow the count: the introduction steps aside, and so does the line under each heading, which
+   offers to practice the whole group. */
+.searching #gl-about, .searching .gl-note { display: none; }
+.searching .gl-group { padding-top: 20px; }
+.searching .gl-list { margin-top: 10px; }
+@media (max-width: 860px) {
+  .searching .gl-hero h1 + p { display: none; }
+  .searching .page-hero.gl-hero { padding: 4px 0; }
+  .searching .gl-main { padding-top: 8px; }
+}
