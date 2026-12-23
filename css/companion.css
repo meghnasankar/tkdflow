@@ -3,6 +3,7 @@
 .cp-hero .kr-title { font-size: .6em; font-weight: 600; margin-left: 6px; }
 .cp-meta-line { color: rgba(255,255,255,.86); margin-top: 6px; }
 .cp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+@media (max-width: 340px) { .cp-actions { column-gap: 4px; } }   /* the row must not break only until the text font is there */
 .cp-hero .cp-actions { max-width: none; }   /* on a wide screen the Print button fits into the row, so nothing moves down when it appears */
 .cp-main { max-width: 760px; padding-top: 24px; padding-bottom: 56px; }
 .cp-note { color: var(--gray-600); line-height: 1.6; margin-bottom: 20px; }

@@ -66,6 +66,7 @@ export function mountLessonLearning({id,title,count,player}) {
   if(generation!==state.generation){if(ready){interacted=false;lastStored=null;}offerAgain=false;note=null;said.textContent='';}
   generation=state.generation;
   const record=service.get(id),saving=canSave(state),studied=studiedDate(record);
+  if(lastStored!==null&&record?.last_pose!==lastStored)lastStored=null;   // changed on another page: the next use of the player is saved again
   // Once offered, the button stays although Play or a press on it makes the date today: a button that goes away would move the
   // player under the finger, and would hand a second Enter to the button that removes the mark.
   offerAgain=!!record?.practised&&(offerAgain||isEarlierDay(studied));

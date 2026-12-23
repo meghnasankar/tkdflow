@@ -739,6 +739,29 @@ test('the service that every page uses draws again when the visitor comes back o
  }finally{await settle(5);env.restore();}
 }));
 
+test('a page shown again by Back knows what was saved and who signed out on the pages in between, and never empties itself for it',async()=>{
+ const env=installDom({url:'https://tkdflow.com/learning.html',session:{[ELIGIBILITY_KEY]:INELIGIBLE}}),KEY='tkdflow.learning.browser.v1',save=(...records)=>localStorage.setItem(KEY,JSON.stringify({version:1,records}));
+ const shown=async persisted=>{env.win.dispatchEvent(env.event('pageshow',{persisted}));await settle(5);};
+ try{
+  save(row('koryo',{last_pose:3,pose_count:52}));
+  const learning=(await import(REAL+'-back')).getLearningService();await settle(5);   // browser saves only at first: the account service is not asked
+  assert.equal(learning.mode,'browser');let modes=[];learning.subscribe(state=>modes.push(state.mode));
+  save(row('koryo',{last_pose:12,pose_count:52,practised:true}));   // the lesson saved; Safari sends no storage event to this page
+  await shown(false);assert.equal(learning.get('koryo').last_pose,3,'only a page that was kept has to look again');
+  await shown(true);assert.equal(learning.get('koryo').last_pose,12);assert.equal(learning.get('koryo').practised,true);
+  assert.ok(modes.every(mode=>mode==='browser'),'the cards stay where they are meanwhile');
+
+  sessionStorage.removeItem(ELIGIBILITY_KEY);learning.allowAccount=true;
+  const srv=server([row('do-san',{practised:true})]);let session={user:{id:'owner-1'}};
+  srv.client.auth={getSession:async()=>({data:{session},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})};
+  await learning.connect(srv.client,'owner-1');modes=[];
+  srv.client.rpc('set_learning',{lesson_id:'do-san',save_form:null,pose_index:6,pose_total:24,practise:null,reset_progress:false});await srv.release();
+  await shown(true);assert.equal(learning.get('do-san').last_pose,6);assert.ok(modes.every(mode=>mode==='account'));
+  session=null;await shown(true);
+  assert.equal(learning.mode,'browser');assert.equal(learning.get('do-san'),null,'nothing of the account is left on the page after signing out');assert.equal(learning.get('koryo').last_pose,12);
+ }finally{await settle(5);env.restore();}
+});
+
 test('lesson box: using the player never sets the practiced mark, and a form practiced today is not offered again',async()=>{
  const listeners=[],player={subscribe:fn=>listeners.push(fn),select(){},index:0};
  const env=await lessonWidget({rows:[row('koryo')]},'koryo',player);
