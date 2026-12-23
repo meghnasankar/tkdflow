@@ -286,7 +286,13 @@ test('choosing a pose in the list brings the view back when it is out of sight, 
   assert.deepEqual(await from(700,13),['start'],'below the screen');
   // A quick double tap: the page is still where it was when the second tap comes, and moves once.
   wrap.rect={top:-1029,bottom:-669,height:360};doc.scrolls.length=0;tap(14);await later(200);assert.equal(doc.scrolls.length,0);tap(14);await later(200);assert.equal(doc.scrolls.length,0,'the wait starts again');await later(250);assert.equal(doc.scrolls.length,1);
-  doc.scrolls.length=0;wrap.rect={top:-1029,bottom:-669,height:360};for(const id of ['btn-next','btn-prev','frame-next','btn-last'])p.click(p.$(id));await later(400);assert.equal(doc.scrolls.length,0,'the buttons beside the view leave the page where it is');
+  doc.scrolls.length=0;wrap.rect={top:-1029,bottom:-669,height:360};for(const id of ['btn-next','btn-prev'])p.click(p.$(id));await later(400);assert.equal(doc.scrolls.length,0,'the buttons beside the view leave the page where it is');
+  // The second row can stand on a low screen without the picture: what a button does is shown, and a press for one frame leaves time for the next.
+  for(const id of ['btn-last','btn-first','btn-replay-move']){
+   doc.scrolls.length=0;wrap.rect={top:-308,bottom:-108,height:200};p.click(p.$(id));await later(400);assert.deepEqual(doc.scrolls.map(x=>x.element===wrap.parentNode),[true],id);
+   doc.scrolls.length=0;wrap.rect={top:69,bottom:315,height:246};p.click(p.$(id));await later(400);assert.equal(doc.scrolls.length,0,`${id}: the picture is in sight`);
+  }
+  doc.scrolls.length=0;wrap.rect={top:-308,bottom:-108,height:200};for(let i=0;i<3;i++){p.click(p.$('frame-next'));await later(400);}assert.equal(doc.scrolls.length,0,'the page waits while frames are stepped');await later(1300);assert.equal(doc.scrolls.length,1);
   // A phone held sideways, where the picture cannot stay on the screen: a press on a camera button shows what it did.
   for(const s of ['[data-lesson-focus="arms"]','[data-camera="behind"]']){
    doc.scrolls.length=0;wrap.rect={top:-308,bottom:-108,height:200};p.click(doc.querySelector(s));await later(400);assert.deepEqual(doc.scrolls.map(x=>x.element===wrap.parentNode),[true],s);
@@ -373,7 +379,10 @@ test('stylesheet: two groups of buttons; their rows fit a 320 px phone with 44 p
  const styles=read('styles.css'),phonePad=parseFloat(styles.match(/@media \(max-width: 480px\) \{[^]*?\.container \{ padding: 0 (\d+)px; \}/)[1]);
  const bar=RULES.find(r=>r.selector==='.lesson-controls, .lesson-more'),pad=s=>parseFloat(prop(RULES.find(r=>r.selector===s&&!r.media),'padding').split(' ')[1]),barPad=12,gap=parseFloat(prop(bar,'gap').split(' ')[1]);
  assert.deepEqual([pad('.lesson-controls'),pad('.lesson-more')],[barPad,barPad]);assert.match(css,/\.lesson-controls, \.lesson-more \{ display: flex; align-items: center; justify-content: center; flex-wrap: wrap;/,'a wrapping, centered flex row');
- assert.ok(!RULES.some(r=>/(^|[;\s])order:|-reverse/.test(r.body)),'nothing is reordered, so the order of Tab is the order on the screen');
+ // The order of Tab is the order on the screen: only a low window moves something, and only the instruction, which holds no button.
+ const onItsSide='@media (max-height: 33.74em)',inPage='body:not(.lesson-study) .player-region >';
+ assert.deepEqual(RULES.filter(r=>/(^|[;\s])order:|-reverse/.test(r.body)).map(r=>[r.media,r.selector]),[[onItsSide,`${inPage} .move-info`],[onItsSide,`${inPage} .lesson-more ~ *`]]);
+ assert.doesNotMatch(read('layout/lesson-player.html').split('id="move-info"')[1].split('</div>')[0],/<(a|button|input|select)\b/);
  const ctrl=44,play=parseFloat(prop(RULES.find(r=>r.selector==='.lesson-play[data-practice="step"]'),'min-width')),primaryRow=ctrl+play+ctrl+2*gap;
  const pageWidth=320-2*phonePad-2-2*barPad;               // container padding, card border, bar padding
  const studyWidth=320-2*8-2-2*10;                          // Study card inset 8 px on phones, bar padding 10 px

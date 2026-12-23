@@ -182,7 +182,7 @@ test('the text versions carry the map as a drawing without a script, with its wo
 test('on a phone, where the map fills more than a screen, a link before it leads to the poses',()=>{
  const css=read('css/companion.css');
  for(const {form} of all){const html=read(pageFile(form.id)),link=html.indexOf('<a href="#cp-poses-title">Go to the poses</a>');assert.ok(link>0&&link<html.indexOf('class="cp-floor"')&&html.includes('id="cp-poses-title"'),form.id);}
- assert.match(css,/@media \(min-width: 700px\) \{\s*\.cp-to-poses \{ display: none; \}/);assert.match(css,/@media print \{[^]*\.cp-to-poses \{ display: none; \}/);
+ assert.match(css,/@media \(min-width: 700px\) \{\s*\.cp-to-poses \{ display: none; \}/);assert.match(css,/@media print \{[^]*\.cp-to-poses, #cp-note-link \{ display: none; \}/);
 });
 
 /* ── inside the lesson ── */
