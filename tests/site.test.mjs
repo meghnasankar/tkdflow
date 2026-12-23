@@ -237,6 +237,24 @@ test('fonts load locally, preserve licensed files, and add no outside requests t
   for (const license of ['Inter-OFL.txt', 'Noto-Sans-KR-OFL.txt']) assert.match(read('assets/fonts/' + license), /SIL OPEN FONT LICENSE/);
 });
 
+test('until Inter has arrived a built-in font stands in for it at the same width, and only for its characters', () => {
+  assert.match(read('styles.css'), /--font:\s*'Inter', 'Inter stand-in', system-ui/);
+  const faces = [...read('css/fonts.css').matchAll(/@font-face \{([^}]+)\}/g)].map(([, body]) => Object.fromEntries([...body.matchAll(/([a-z-]+):\s*([^;]+);/g)].map(([, k, v]) => [k, v])));
+  const standIns = faces.filter((face) => face['font-family'] === "'Inter stand-in'");
+  const latin = faces.find((face) => face['font-family'] === "'Inter'" && face['unicode-range'].startsWith('U+0000-00FF'));
+  assert.deepEqual(standIns.map((face) => face['font-weight']), ['400 500', '600 900']);
+  for (const face of standIns) {
+    assert.match(face.src, /^local\('Arial/, 'nothing to download');
+    assert.doesNotMatch(face.src, /url\(/);
+    assert.equal(face['unicode-range'], latin['unicode-range'], 'other characters keep the fonts they had');
+    const width = parseFloat(face['size-adjust']);
+    assert.ok(width > 100 && width < 110, 'a little wider than Arial');
+    // Inter is 0.969 em above and 0.241 em below the line, whatever the letters are scaled by.
+    assert.ok(Math.abs(parseFloat(face['ascent-override']) * width / 100 - 96.9) < 0.1);
+    assert.ok(Math.abs(parseFloat(face['descent-override']) * width / 100 - 24.1) < 0.1);
+  }
+});
+
 test('no privileged Supabase key appears in any shipped file', () => {
   const shipped = [...pages.map((p) => p.file), ...walk('js', ['.js']), ...walk('data', ['.json']), ...walk('css', ['.css']),
     'styles.css', 'vercel.json', 'robots.txt', 'sitemap.xml'];

@@ -29,7 +29,7 @@
   --gray-800:   #1F2937;
   --focus:      #1A56A0;   /* outer focus ring: ≥3:1 on light backgrounds */
   --focus-halo: #FFFFFF;   /* inner focus ring: ≥3:1 on navy/dark heroes */
-  --font:      'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font:      'Inter', 'Inter stand-in', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-kr:   'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --radius:    12px;
   --radius-sm: 8px;
