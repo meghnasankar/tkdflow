@@ -1,0 +1,117 @@
+/* Which move is this? First the page with the choice, then one question at a time, which has the window to itself: on a phone the figure,
+   the question and all four answers are on the screen together. */
+.page-hero.mq-hero { padding: 28px 0 24px; }
+.mq-page { padding-top: 24px; }
+.mq-page a, .mq-links a, .mq-missed a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+/* Room for the choice, which the script shows, so that the text below does not jump down. Without scripts nothing comes. */
+.mq-room { min-height: 452px; margin-bottom: 40px; }
+.mq-note, .mq-resume { margin-bottom: 20px; padding: 14px 16px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); }
+.mq-resume { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; border: 2px solid var(--navy); }
+.mq-resume p { flex: 1 1 240px; color: var(--navy); font-weight: 600; }
+.mq-setup { display: grid; gap: 20px; padding: 20px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50); }
+.mq-setup fieldset { min-width: 0; border: 0; }
+.mq-setup legend, .mq-field label { display: block; margin-bottom: 6px; color: var(--navy); font-weight: 700; }
+.mq-field select { width: 100%; min-height: 48px; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font-size: 1rem; }
+/* Two columns while the longest word fits beside its circle, else one. */
+.mq-ask-for { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(56px + 4em, 40%)), 1fr)); gap: 8px; }
+.mq-ask-for legend { grid-column: 1 / -1; }
+.mq-choice { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); }
+.mq-choice:first-of-type { grid-column: 1 / -1; }
+.mq-choice:focus-within { border-color: var(--focus); }
+.mq-choice input { flex: none; width: 22px; height: 22px; accent-color: var(--navy); }
+.mq-choice label { flex: 1; min-width: 0; padding: 8px 0; color: var(--navy); line-height: 1.3; cursor: pointer; }
+.mq-few { min-height: 1.6em; font-size: .92rem; }
+.mq-submit .btn { width: 100%; max-width: 360px; }
+.mq-list { display: grid; gap: 10px; margin: 16px 0; padding-left: 20px; color: var(--gray-600); line-height: 1.6; list-style: disc; }
+@media (max-width: 480px) { .page-hero.mq-hero { padding: 18px 0 16px; } .mq-hero .section-label { display: none; } .mq-page { padding-top: 14px; } .mq-setup { gap: 14px; padding: 14px 12px; } .mq-room { min-height: 480px; } }   /* Start is on the first screen */
+@media (scripting: none) { .mq-room { min-height: 0; } .mq-wait { display: none; } }
+
+/* ── A question ── */
+.mq-open :is(.mq-hero, .footer) { display: none; }
+.mq-quiz {
+  --top: 0px; --window: 100vh; --edge: 16px;   /* --edge: the padding above and below */
+  display: grid; gap: 8px; max-width: 1240px; min-height: calc(var(--window) - var(--top)); margin: 0 auto; padding: 6px 12px 10px;
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(150px, 1fr) auto auto auto;
+}
+@supports (height: 100svh) { .mq-quiz { --window: 100svh; } }
+.mq-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.mq-bar p { color: var(--gray-600); font-size: .92rem; font-weight: 600; line-height: 1.3; }
+.mq-bar p:first-child { color: var(--navy); } #mq-score, .mq-leave { flex: none; white-space: nowrap; }
+.mq-leave { min-width: 64px; min-height: 44px; margin-left: auto; padding: 6px 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font-size: .88rem; font-weight: 600; }
+
+/* The figure takes the room that is left. The canvas lies in its box and never makes it larger. */
+.mq-figure { position: relative; overflow: hidden; border-radius: var(--radius-sm); background: #e8edf1; }
+.mq-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.mq-canvas[data-dragging] { cursor: grabbing; }
+.mq-canvas.is-waiting { opacity: 0 !important; }
+.mq-loading, .mq-words { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 12px 76px; color: var(--navy); text-align: center; }
+.mq-words { gap: 6px; padding: 12px 16px; overflow-y: auto; background: var(--off-white); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); }
+.mq-words p { max-width: 34em; margin: auto auto 0; color: var(--navy); font-size: 1.2rem; font-weight: 600; line-height: 1.45; }
+.mq-words p + p { margin: 0 auto auto; }
+.mq-words .mq-words-label { color: var(--gray-600); font-size: .92rem; font-weight: 500; }
+.mq-tool { position: relative; min-width: 60px; min-height: 44px; padding: 4px 8px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font-size: .82rem; font-weight: 600; line-height: 1.2; }
+.mq-tool[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: var(--white); }
+.mq-play { position: absolute; left: 6px; bottom: 6px; }
+.mq-views { position: absolute; right: 6px; bottom: 6px; display: grid; gap: 4px; }
+
+/* The question gives way to "Right" or "Not this time" on the same spot. */
+.mq-line { display: grid; align-items: center; min-height: 1.9rem; }
+.mq-line > * { grid-area: 1 / 1; font-size: 1.12rem; font-weight: 700; line-height: 1.3; }
+.mq-line h2 { color: var(--navy); }
+.mq-line h2:focus, .mq-result h2:focus { outline: none; box-shadow: none; }   /* focus is only put here so that a screen reader starts here */
+.mq-quiz.is-answered .mq-line h2 { visibility: hidden; }
+.mq-verdict { color: #991B1B; }
+.mq-verdict.is-right { color: #14532D; }
+
+.mq-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.2em, 40%)), 1fr)); gap: 8px; }
+.mq-answer {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr 1.1rem; min-height: 68px; padding: 5px 8px 3px;
+  border: 2px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); line-height: 1.2; text-align: center; touch-action: manipulation;
+}
+.mq-name { align-self: end; font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; hyphens: manual; }
+.mq-mark { font-size: .78rem; font-weight: 700; line-height: 1.1rem; }
+.mq-key { display: none; }
+.mq-answer[data-mark="right"] { border-color: #1E7B3A; background: #E7F6EC; color: #14532D; }
+.mq-answer[data-mark="wrong"] { border-color: #991B1B; background: #FFF0F0; color: #991B1B; }
+.mq-answer[data-mark="other"] { border-color: var(--gray-200); color: var(--gray-500); cursor: default; }
+@media (hover: hover) { .mq-answer:not([aria-disabled]):hover { border-color: var(--navy); } }
+
+/* What comes after an answer has its room from the start, so that nothing moves. */
+.mq-after { min-height: 8.75rem; }
+.mq-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.mq-swap { min-height: 44px; padding: 8px 16px; }
+.mq-keys { display: none; font-size: .88rem; }
+.mq-keys kbd { padding: 1px 6px; border: 1px solid var(--gray-300); border-radius: 6px; background: var(--gray-50); color: var(--navy); font: 700 .82rem var(--font); }
+.mq-told { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: end; }
+.mq-lesson { grid-column: 1 / -1; align-self: start; min-height: 4.05em; font-size: .95rem; line-height: 1.35; }
+.mq-links p { font-size: .95rem; line-height: 1.3; }
+.mq-links a { display: inline-block; padding: 3px 0; }
+.mq-next { min-width: 112px; min-height: 52px; padding: 10px 18px; font-size: 1.05rem; }
+@media (hover: hover) and (pointer: fine) { .mq-keys { display: block; } .mq-answer { position: relative; padding-left: 1.3rem; padding-right: 1.3rem; } .mq-key { display: block; position: absolute; top: 6px; left: 9px; color: var(--gray-500); font-size: .78rem; font-weight: 600; } }
+
+/* Small windows: the site's header steps aside for the round. */
+@media (max-width: 767px), (max-height: 599px) { .mq-open :is(.navbar, .skip-link) { display: none; } }
+@media (min-width: 768px) and (min-height: 600px) { .mq-quiz { --top: 69px; --edge: 40px; padding: 16px 24px 24px; gap: 12px; } .mq-answer { min-height: 76px; } .mq-name { font-size: 1.1rem; } .mq-line > * { font-size: 1.3rem; } }
+/* Beside each other: a phone held sideways, and laptops. */
+@media (min-width: 640px) and (orientation: landscape) {
+  .mq-quiz { grid-template-columns: minmax(0, 1fr) minmax(300px, 46%); grid-template-rows: auto auto auto 1fr; column-gap: 16px; }
+  /* With large letters the other column is longer than the window: the figure stays in view beside it. */
+  .mq-figure { position: sticky; top: calc(var(--top) + 6px); align-self: start; grid-row: 1 / -1; grid-column: 1; height: calc(var(--window) - var(--top) - var(--edge)); min-height: 240px; max-height: 800px; }
+  .mq-bar, .mq-line, .mq-answers, .mq-after { grid-column: 2; }
+}
+@media (min-width: 1000px) and (min-height: 600px) and (orientation: landscape) { .mq-quiz { grid-template-columns: minmax(0, 1fr) 440px; row-gap: 16px; column-gap: 24px; } }
+@media (min-width: 640px) and (max-height: 430px) { .mq-quiz { row-gap: 5px; } }
+/* The longest names on the narrowest phones */
+@media (max-width: 379px) {
+  .mq-line { min-height: 2.5rem; } .mq-line > * { font-size: 1.05rem; line-height: 1.2; } .mq-answer { padding: 5px 3px 3px; } .mq-name { font-size: .88rem; }
+  .mq-told { gap: 6px 8px; } .mq-lesson, .mq-links p { font-size: .88rem; } .mq-lesson { min-height: 4.05em; } .mq-next { min-width: 92px; padding: 10px 12px; }
+}
+
+/* ── The end of a round ── */
+.mq-result { padding-top: 32px; }
+.mq-result h2 { margin-bottom: 8px; font-size: 1.8rem; }
+.mq-missed { display: grid; gap: 8px; margin: 14px 0 24px; padding-left: 1.6em; list-style: decimal; }
+.mq-missed li { padding: 6px 0; border-bottom: 1px solid var(--gray-200); }
+.mq-missed a { padding: 4px 0; }
+.mq-missed span { display: block; color: var(--gray-600); font-size: .92rem; }
+.mq-again { display: grid; gap: 12px; max-width: 360px; margin-top: 20px; }

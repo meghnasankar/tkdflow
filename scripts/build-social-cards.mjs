@@ -85,6 +85,8 @@ const pageCards = () => [
     figure: figure('taegeuk-2', 13, 25, 590), prop: wordCard(word('makgi')), alt: `Taekwondo words. Korean terms in plain English. The figure of the lessons blocks, beside the word ${word('makgi').hangul}, Makgi.` },
   { id: 'words', lines: ['Practice', 'the words'], note: 'Korean taekwondo words, one by one',
     figure: figure('taegeuk-1', 2, -40, 590), prop: wordCard({ hangul: word('jireugi').hangul, term: '?' }, 'stack'), alt: `Practice the words. Korean taekwondo words, one by one. The figure of the lessons punches, beside a card with the word ${word('jireugi').hangul} and a question mark.` },
+  { id: 'move-quiz', lines: ['Which move', 'is this?'], note: 'Name blocks, kicks and stances',
+    figure: figure('taegeuk-1', 11, -30, 580), prop: wordCard({ hangul: '?', term: 'High block?' }).replace('>', ' style="top: 330px">'), alt: 'Which move is this? Name blocks, kicks and stances. The figure of the lessons blocks high, beside a card with a question mark and the name “High block?”.' },
   { id: 'start-here', lines: ['Start here'], accent: 'New to taekwondo forms?', note: 'First steps for students and parents',
     figure: figure('taegeuk-1', 0, -20, 725), alt: 'Start here. New to taekwondo forms? First steps for students and parents. The figure of the lessons in ready stance.' },
 ].map((card) => ({ ...card, alt: `TKDflow: ${card.alt}` }));

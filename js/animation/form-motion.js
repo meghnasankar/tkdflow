@@ -802,14 +802,13 @@ function buildMotion(form){
  // Rotation-minimizing knee planes are prepared on the same deterministic timeline. They follow the previous anatomical
  // plane through side kicks and turns, rather than switching poles at a threshold.
  const frameRate=90;
- function buildPlanes(scales=[]){const table=[];let previous=null,held=-1;
-  for(let n=0;n<=Math.ceil(DURATION*frameRate);n++){
+ function buildPlanes(scales=[],from=0,to=plans.length-1){const first=from?Math.floor(plans[from].at*frameRate):0,table=Object.assign([],{first});let previous=null,held=-1;
+  for(let n=first;n<=Math.ceil((to<plans.length-1?plans[to+1].start:DURATION)*frameRate);n++){
    const t=Math.min(DURATION,n/frameRate),i=indexAtTime(t);
    if(i!==held){previous=solve(stateAtTime(t,scales[i]||1,false),t,previous,true);if(i===0||t>=plans[i].at)held=i;}   // nothing moves while a pose is held
    table.push({...previous});
   }
-  swivelKnees(table,scales);
-  return table;
+  return swivelKnees(table,scales,from,to)?table:buildPlanes(scales,from-1,to);
  }
  /* Each leg's knee plane swivels about the hip-to-ankle line, relative to the transported bend, so that at the held moment
     of every movement a planted leg's knee bends over its own toes (the way its foot points). Without this the carried
@@ -817,10 +816,10 @@ function buildMotion(form){
     Like the elbows' swivel it eases (minimum jerk) over the whole movement and stays put through every hold, the short
     way. A leg in the air at the held moment (a kick, a crane or bending-ready stance) points its knee where its hip turns it
     (kneeAhead). */
- function swivelKnees(table,scales=[]){
-  const N=table.length,frameAt=t=>Math.min(N-1,Math.max(0,Math.round(t*frameRate)));
+ function swivelKnees(table,scales,first,last){
+  const N=table.length,frameAt=t=>Math.min(N-1,Math.max(0,Math.round(t*frameRate)-table.first));
   const unwrap=(v,from)=>{while(v-from>Math.PI)v-=2*Math.PI;while(from-v>Math.PI)v+=2*Math.PI;return v;};
-  const heldStates=plans.map((p,i)=>stateAtTime(i===0?0:p.at,scales[i]||1,false));
+  const heldStates=plans.map((p,i)=>i<first||i>last?null:stateAtTime(i===0?0:p.at,scales[i]||1,false));
   for(const side of sides){
    const key=side+'-leg',target=i=>{
     const s=heldStates[i],f=s.feet[side];const {direction,bend}=table[frameAt(i===0?0:plans[i].at)][key];
@@ -828,19 +827,21 @@ function buildMotion(form){
     const toes=rotY([0,0,1],(f.yaw??s.yaw)-s.yaw+(plans[i].after.feet[side].knee||0));   // (a cat stance's front knee a little inside them)
     const d=sub(toes,scale(direction,dot(toes,direction))),l=Math.hypot(...d);return l<.3?null:signedAngle(bend,scale(d,1/l),direction);
    };
-   let phi=target(0)??0;const held=[phi];
-   for(let i=1;i<plans.length;i++){let v=target(i);v=v===null?phi:unwrap(v,phi);held.push(v);phi=v;}
+   let phi=target(first);if(phi===null){if(first)return false;phi=0;}   // (a knee that goes on from the movement before: begin there)
+   const held=[];held[first]=phi;
+   for(let i=first+1;i<=last;i++){let v=target(i);v=v===null?phi:unwrap(v,phi);held.push(v);phi=v;}
    for(let n=0;n<N;n++){
-    const t=Math.min(DURATION,n/frameRate),i=indexAtTime(t),p=plans[i];
-    const f=i===0||t>=p.at?held[i]:held[i-1]+(held[i]-held[i-1])*minimumJerk(clamp((t-p.start)/(p.at-p.start),0,1));
+    const t=Math.min(DURATION,(table.first+n)/frameRate),i=Math.max(first,indexAtTime(t)),p=plans[i];
+    const f=i===first||t>=p.at?held[i]:held[i-1]+(held[i]-held[i-1])*minimumJerk(clamp((t-p.start)/(p.at-p.start),0,1));
     const {direction,bend}=table[n][key],c=Math.cos(f),sn=Math.sin(f);
     table[n][key]={direction,bend:norm(add(add(scale(bend,c),scale(cross(direction,bend),sn)),scale(direction,dot(direction,bend)*(1-c))))};
    }
   }
+  return true;
  }
  let frames=null;   // built on first use: a narrated lesson has its own (narrationSampler)
  function planeAt(t,table=frames??=buildPlanes()){
-  const x=clamp(t,0,DURATION)*frameRate,i=Math.floor(x),u=x-i,result={};
+  const x=Math.max(0,clamp(t,0,DURATION)*frameRate-table.first),i=Math.floor(x),u=x-i,result={};
   for(const key of Object.keys(table[0])){
    const a=table[Math.max(0,i-1)][key].bend,b=table[Math.min(i,table.length-1)][key].bend,c=table[Math.min(i+1,table.length-1)][key].bend,d=table[Math.min(i+2,table.length-1)][key].bend;
    result[key]={bend:norm(b.map((v,j)=>.5*((2*v)+(-a[j]+c[j])*u+(2*a[j]-5*v+4*c[j]-d[j])*u*u+(-a[j]+3*v-3*c[j]+d[j])*u*u*u)))};
@@ -849,6 +850,9 @@ function buildMotion(form){
  }
  function poseAtTime(t,{durationScale=1}={}){return solve(stateAtTime(t,durationScale),t,planeAt(t));}
  function narrationSampler(scales){const calibrated=buildPlanes(scales);return(t,{durationScale=1,legs=t}={})=>solve(stateAtTime(t,durationScale,true,legs),t,planeAt(legs,calibrated));}
+ /* One movement by itself, for a page that shows nothing else of the form (js/animation/move-clip.js): poseAtTime from the end of the movement
+    before to the end of this one. Only the knees of these seconds are worked out; a whole lesson's take a slow phone up to a second. */
+ function movementSampler(index){const planes=buildPlanes([],Math.max(0,index-1),index);return t=>solve(stateAtTime(t),t,planeAt(t,planes));}
  const LESSON={id:form.id,officialMovements:form.movementCount??form.sequence.length,poseCount:POSES.length,mappingStatus:'draft',review:{status:'pending',reviewer:null,reviewedOn:null,openQuestions:[`Reference: ${form.referenceLabel||'the sources linked below'}.`,...(form.unresolved||[]),...(form.corrections||[]).map(c=>`Reference interpretation at count ${c.n}: ${c.chosen}`),...form.sequence.filter(e=>e.footworkVariant).map(e=>`Count ${e.n}: ${e.footworkVariant}`),'The modeled stance depths, hand shapes, paths, timing and closing transition need instructor review.','Belt mappings and teaching conventions vary by school.']}};
- return {POSES,LESSON,CHAPTERS,DURATION,indexAtTime,poseAtTime,referencePlans:plans,narrationSampler,poseAtIndex:i=>poseAtTime(CHAPTERS[clamp(Math.trunc(i),0,CHAPTERS.length-1)].at)};
+ return {POSES,LESSON,CHAPTERS,DURATION,indexAtTime,poseAtTime,referencePlans:plans,narrationSampler,movementSampler,poseAtIndex:i=>poseAtTime(CHAPTERS[clamp(Math.trunc(i),0,CHAPTERS.length-1)].at)};
 }

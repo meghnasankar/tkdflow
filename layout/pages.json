@@ -342,6 +342,15 @@
       "description": "Who decides what, how a bout runs, what scores, Gam-jeom penalties and exceptions, commands, stoppages and video review under World Taekwondo’s November 2026 rules, plus AAU youth and Grassroot head-contact rules, with article and page references."
     },
     {
+      "file": "move-quiz.html",
+      "card": "move-quiz",
+      "key": "move-quiz",
+      "path": "/move-quiz.html",
+      "sitemap": true,
+      "title": "Which move is this? Practice taekwondo technique names — TKDflow",
+      "description": "Watch a 3D figure do one block, strike, kick or stance from a form and pick its name from four. Ten questions a round, for WT, ITF and ATA forms, with links to the lessons."
+    },
+    {
       "file": "scoreboard.html",
       "card": "scoreboard",
       "key": "scoreboard",

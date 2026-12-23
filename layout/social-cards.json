@@ -180,6 +180,17 @@
     "bottom": 558
    }
   },
+  "move-quiz": {
+   "alt": "TKDflow: Which move is this? Name blocks, kicks and stances. The figure of the lessons blocks high, beside a card with a question mark and the name “High block?”.",
+   "inputsSha256": "3da6194805f96e8602c419120870c0852ef7a06416aca150e8b53e56b2b9e293",
+   "imageSha256": "fe780ca690b412b9268e373c8f4417c30679ebb26f3e55aa2e0f8335da36be94",
+   "edges": {
+    "left": 696,
+    "top": 77,
+    "right": 888,
+    "bottom": 554
+   }
+  },
   "start-here": {
    "alt": "TKDflow: Start here. New to taekwondo forms? First steps for students and parents. The figure of the lessons in ready stance.",
    "inputsSha256": "26db79ce2a11b024959d56762b590d57b6d543f3b039304ffc231b8fc9b4767b",

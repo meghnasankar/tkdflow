@@ -20,10 +20,11 @@ options, SMTP, applied SQL) are owner records, kept in the dated sections at the
 | `layout/pages.json` | Page titles, descriptions, canonical URLs, sitemap/noindex flags |
 | `styles.css`, `css/*.css` | Global and page styles (no inline styles — CSP forbids them) |
 | `js/site.js` | Navigation + account link, loaded on every page (works without Supabase) |
-| `js/load-check.js` | On the lessons and the referee page: says so, and offers a reload, when the page’s own script did not arrive. On the lessons it also asks early for the large files the lesson is about to need (`data-early` on its script tag) |
+| `js/load-check.js` | On the lessons, the referee page and the quiz: says so, and offers a reload, when the page’s own script did not arrive. On the lessons it also asks early for the large files the lesson is about to need (`data-early` on its script tag) |
 | `scripts/pack-avatar.mjs` | Packs the performer (`assets/animation/avatar-v2.*`) into the smaller files that visitors download (`avatar-v3.*`); `--check` says whether they are up to date |
 | `scoreboard.html`, `js/lib/scoreboard.js`, `js/pages/scoreboard.js` | Round timer and scoreboard: the rules and the clock without a page around them, and the page. The match stays in the tab |
 | `js/config.js` | Public site + account-service configuration |
+| `data/move-quiz.json` | The moves that “Which move is this?” (`move-quiz.html`) can ask about, made from the lessons by `scripts/build-move-quiz.mjs` (part of `npm run sync`). Which names may be asked, and which must not stand side by side, is in `js/lib/move-quiz.js`: a new technique is not asked before its name is added there |
 | `js/lib/*.js` | Tested logic: catalogue, events, auth flows, validation, DOM helpers |
 | `js/pages/*.js` | One controller per page |
 | `data/*.json` | Content: forms catalogue, events, forum/community preview examples |
@@ -61,7 +62,7 @@ npm run check
 ```
 
 This verifies that the generated files are current (stamped layout and sitemap,
-read and print companions, technique index; each has a `--check` drift mode)
+read and print companions, technique index, quiz moves; each has a `--check` drift mode)
 and runs every test:
 script syntax, no inline scripts/handlers/styles or raw HTML injection, no
 `href="#"` or dead local links, labels/accessible names, metadata,
