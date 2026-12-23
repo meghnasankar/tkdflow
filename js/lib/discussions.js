@@ -105,5 +105,6 @@ export async function reviewSubmissions(client){
 }
 export function discussionUrl({category='all',query='',topic=null}={}){
  const params=new URLSearchParams();if(category!=='all')params.set('category',category);if(query.trim())params.set('q',query.trim());if(topic)params.set('topic',topic);
- return '/community.html'+(params.size?'?'+params:'');
+ const asked=String(params);   // not their size: Safari has that only from version 17
+ return '/community.html'+(asked?'?'+asked:'');
 }

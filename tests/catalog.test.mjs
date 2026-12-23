@@ -91,6 +91,16 @@ test('search includes visible belt, difficulty and technique descriptions',()=>{
  assert.deepEqual(names(applyState(forms,S({q:'belt yellow'}))),names(yellow));
 });
 
+test('half of the word “green” finds the green belt forms, not the “degree” of every black belt form', () => {
+  const found = (q) => forms.filter((f) => matchesQuery(f, q)).map((f) => f.id), green = found('green');
+  assert.deepEqual(green, ['taegeuk-3', 'taegeuk-4', 'won-hyo', 'yul-gok']);
+  for (const q of ['gre', 'gree']) assert.deepEqual(found(q), green, q);
+  const dan = forms.filter((f) => /\bDan\b/.test(f.beltLabel)).map((f) => f.id);
+  assert.ok(dan.length > 4);
+  for (const q of ['deg', 'degre', 'degree']) assert.deepEqual(found(q), dan, q);
+  for (const q of ['1st degree', '1stdegree', 'first degree', 'black belt 1st degree']) assert.deepEqual(found(q), found('1st dan'), q);
+});
+
 test('official and common spellings find the one intended form, and punctuation is ignored', () => {
   const only = (q) => applyState(forms, S({ q })).map((f) => f.id);
   // Kukkiwon's own spelling, ATA's sheet title, Revised Romanization and a common Taegeuk spelling.

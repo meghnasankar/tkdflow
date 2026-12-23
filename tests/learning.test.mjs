@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {FORM_IDS,GUEST_KEY,learningRecord,validPatch,mergePatch,applyLearningPatch,resumePose,learningUrl,createBrowserLearningStore} from '../js/lib/learning-model.js';
-import {LearningState,learningMessage} from '../js/lib/learning-service.js';
+import {FORM_IDS,GUEST_KEY,learningRecord,validPatch,mergePatch,applyLearningPatch,resumePose,learningUrl,createBrowserLearningStore,studiedDate,isEarlierDay,daysAgo,sortLearning,formToRevisit} from '../js/lib/learning-model.js';
+import {LearningState,learningMessage,watchDay} from '../js/lib/learning-service.js';
 const NOW='2026-11-17T12:00:00Z',id='taegeuk-1';
 const row=(over={})=>({form_id:id,saved:true,last_pose:5,pose_count:20,practised:false,studied_at:NOW,updated_at:NOW,...over});
 const ok=data=>({data,error:null}),tick=()=>new Promise(r=>setTimeout(r,0));
@@ -94,4 +94,74 @@ test('the first browser-ready notification already includes stored progress for 
 test('known under-age visitors are not invited to sign in, and blocked storage is still described accurately',()=>{
  assert.doesNotMatch(learningMessage({mode:'browser',persistent:true,allowAccount:false}),/sign in/i);
  assert.match(learningMessage({mode:'browser',persistent:false,allowAccount:false}),/page stays open/);
+});
+
+
+/* When a form was last studied. Local times, so that the results hold in every time zone the tests run in. */
+const at=(y,m,d,hour=12,minute=0)=>new Date(y,m-1,d,hour,minute),dated=(form_id,date,over={})=>row({form_id,studied_at:date.toISOString(),updated_at:date.toISOString(),...over});
+test('a page that still holds an old list changes only the form it saves, and never brings back what another page removed',async()=>{
+ const s=storage(),lesson=stateFor(s),kept=stateFor(s),stored=()=>Object.fromEntries(createBrowserLearningStore(s).read().map(r=>[r.form_id,r]));
+ await lesson.connect(null,null);lesson.update('koryo',{saved:true});lesson.update('do-san',{saved:true});await kept.connect(null,null);
+ lesson.update('koryo',{last_pose:12,pose_count:52});lesson.update('koryo',{practised:true});
+ kept.update('chon-ji',{saved:true});
+ assert.equal(stored().koryo.last_pose,12,'the pose saved on the other page is still there');assert.equal(stored().koryo.practised,true);assert.equal(stored()['chon-ji'].saved,true);
+ assert.equal(kept.get('koryo').last_pose,12,'and is shown from now on');
+ lesson.update('do-san',{saved:false});assert.equal(stored()['do-san'],undefined);
+ kept.update('koryo',{saved:false});assert.equal(stored()['do-san'],undefined,'a form removed on the other page does not come back');assert.equal(stored().koryo.last_pose,12);
+});
+test('reading an account’s list again shows the old one until the answer is there, and gives way to a newer save',async()=>{
+ const answers=[],client={rpc:name=>name==='my_learning'?new Promise(done=>answers.push(done)):Promise.resolve(ok({version:1,record:row({saved:false})}))};
+ const state=stateFor(storage()),list=(...records)=>answers.shift()(ok({version:1,records})),first=state.connect(client,'one');list(row());await first;
+ const modes=[];state.subscribe(x=>modes.push(x.mode));
+ let again=state.reread();assert.equal(state.get(id).last_pose,5);list(row({last_pose:9}));await again;assert.equal(state.get(id).last_pose,9);
+ again=state.reread();state.update(id,{saved:false});await tick();list(row({last_pose:9}));await again;assert.equal(state.get(id).saved,false,'an answer from before the save does not undo it');
+ again=state.reread();answers.shift()({data:null,error:{message:'offline'}});await again;assert.equal(state.get(id).saved,false);assert.equal(state.error,'');
+ assert.ok(modes.every(mode=>mode==='account'),'the page is never emptied meanwhile');
+});
+test('the day of study is counted in calendar days of the visitor’s clock',()=>{
+ const words=(then,now)=>daysAgo(studiedDate(dated(id,then),now),now),now=at(2026,12,23,1);
+ assert.equal(words(at(2026,12,23,0,5),now),'today');
+ assert.equal(words(at(2026,12,22,23,50),now),'yesterday','an hour ago, but before midnight');
+ assert.equal(words(at(2026,12,21,0,5),at(2026,12,23,23,55)),'2 days ago','almost three times 24 hours');
+ for(const [days,text] of [[3,'3 days ago'],[13,'13 days ago'],[14,'2 weeks ago'],[20,'2 weeks ago'],[21,'3 weeks ago'],[27,'3 weeks ago'],[28,'on November 25']])assert.equal(words(at(2026,12,23-days),now),text);
+ assert.equal(words(at(2026,12,30),at(2027,3,1)),'on December 30, 2026','another year is named');
+});
+test('days with a clock change count as one day',()=>{
+ const zone=process.env.TZ;
+ try{process.env.TZ='America/New_York';for(const [y,m,d] of [[2027,3,13],[2027,3,14],[2027,11,6],[2027,11,7]])for(const h of [0,23])assert.equal(daysAgo(at(y,m,d,h),at(y,m,d+1,23-h)),'yesterday',`${y}-${m}-${d} ${h}:00`);}
+ finally{if(zone===undefined)delete process.env.TZ;else process.env.TZ=zone;}
+});
+test('a missing date or a wrong clock gives no date rather than nonsense',()=>{
+ const now=at(2026,12,23,23,58);
+ for(const bad of [null,undefined,'','soon','1970-01-01T00:00:00Z','2001-05-05T10:00:00Z',at(2026,12,25).toISOString(),'2031-01-01T00:00:00Z'])assert.equal(studiedDate(row({studied_at:bad}),now),null,String(bad));
+ assert.equal(studiedDate(dated(id,at(2026,12,20)),at(2019,1,1)),null,'a clock that runs years behind');
+ const near=studiedDate(dated(id,at(2026,12,24,0,2)),now);assert.equal(daysAgo(near,now),'today','two clocks a few minutes apart around midnight');assert.ok(near<=now);
+ assert.equal(studiedDate(null),null);assert.equal(isEarlierDay(null),false);
+ assert.equal(studiedDate(row({last_pose:null,pose_count:null,studied_at:at(2026,12,20).toISOString()}),now),null,'only saved: a date left by a removed mark is not a study date');
+});
+test('both orders use the day of study, then the day of saving, and put forms without a usable date last',()=>{
+ const now=at(2026,12,23),saved={last_pose:null,pose_count:null,studied_at:null};
+ const rows=[dated('koryo',at(2026,12,20)),row({form_id:'do-san',studied_at:null,updated_at:null}),dated('taegeuk-1',at(2026,12,1)),dated('chon-ji',at(2026,12,10),saved),dated('dan-gun',at(2031,1,1))],ids=list=>list.map(r=>r.form_id);
+ assert.deepEqual(ids(sortLearning(rows,false,now)),['koryo','chon-ji','taegeuk-1','do-san','dan-gun']);
+ assert.deepEqual(ids(sortLearning(rows,true,now)),['taegeuk-1','chon-ji','koryo','do-san','dan-gun']);
+ assert.equal(rows[0].form_id,'koryo','the given list is not changed');
+});
+test('the form to go back to is the saved or practiced one left longest, with two dated forms and never one studied today',()=>{
+ const now=at(2026,12,23),old=dated('taegeuk-1',at(2026,12,1),{saved:false}),koryo=dated('koryo',at(2026,12,10)),done=dated('do-san',at(2026,12,5),{saved:false,practised:true}),today=dated('dan-gun',now);
+ assert.equal(formToRevisit([old,koryo,done,today],now).form_id,'do-san');assert.equal(formToRevisit([old,koryo],now).form_id,'koryo');
+ assert.equal(formToRevisit([koryo],now),null);assert.equal(formToRevisit([koryo,row({form_id:'chon-ji',last_pose:null,pose_count:null})],now),null,'a form that was only saved has no study date');
+ assert.equal(formToRevisit([today,dated('koryo',now)],now),null);assert.equal(formToRevisit([],now),null);
+});
+test('a page left open is drawn again on the next day, and only then',()=>{
+ let now=at(2026,12,23,22),draws=0,back;const doc={visibilityState:'visible',addEventListener:(type,fn)=>{assert.equal(type,'visibilitychange');back=fn;}};
+ watchDay({emit:()=>draws++},doc,()=>now);
+ back();assert.equal(draws,0);now=at(2026,12,24,7);doc.visibilityState='hidden';back();assert.equal(draws,0);
+ doc.visibilityState='visible';back();back();assert.equal(draws,1);
+});
+test('taking the practiced mark away is not studying: the date stays, and marking moves it',()=>{
+ const before='2026-11-05T09:00:00Z',marked=row({practised:true,studied_at:before});
+ const removed=applyLearningPatch(marked,id,{practised:false},NOW);
+ assert.equal(removed.practised,false);assert.equal(removed.studied_at,before);assert.equal(removed.updated_at,NOW);
+ assert.equal(applyLearningPatch(removed,id,{practised:true},NOW).studied_at,NOW);
+ assert.equal(applyLearningPatch(marked,id,{practised:false,last_pose:6,pose_count:20},NOW).studied_at,NOW,'the player was used as well');
 });

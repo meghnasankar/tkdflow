@@ -80,8 +80,8 @@ It makes read-only GET requests to `https://tkdflow.com` (or `--base <origin>`, 
 a bare https origin with no credentials, path or query). It fails if:
 - any sitemap page, script or stylesheet, or any public file named on the command line,
   differs byte for byte from this checkout;
-- the global `vercel.json` headers differ on the home page, `/styles.css` or a favicon, or
-  a favicon's own `Cache-Control` differs;
+- the global `vercel.json` headers differ on the home page, `/styles.css`, a favicon or a file in
+  `/assets/fonts/`, or the own `Cache-Control` of a favicon or of that font folder differs;
 - a `vercel.json` redirect differs;
 - any development path answers anything but 404: every `.vercelignore` entry, `vercel.json`
   and every dot-file.

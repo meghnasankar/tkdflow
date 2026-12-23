@@ -237,6 +237,36 @@ test('fonts load locally, preserve licensed files, and add no outside requests t
   for (const license of ['Inter-OFL.txt', 'Noto-Sans-KR-OFL.txt']) assert.match(read('assets/fonts/' + license), /SIL OPEN FONT LICENSE/);
 });
 
+test('browsers may keep the fonts for a year, because a name always stands for the same bytes', () => {
+  const rule = JSON.parse(read('vercel.json')).headers.find((h) => h.source === '/assets/fonts/(.*)');
+  assert.deepEqual(rule.headers, [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]);
+  const { files } = JSON.parse(read('assets/fonts/manifest.json')), sha = (data) => createHash('sha256').update(data).digest('hex');
+  const present = readdirSync(join(ROOT, 'assets/fonts')).filter((f) => f.endsWith('.woff2'));
+  assert.deepEqual(files.map((f) => f.file).sort(), present.sort());
+  for (const { file, source, sha256 } of files) {
+    assert.equal(file.replace(/^[a-z-]+-([0-9a-f]{16})\.woff2$/, '$1'), sha(source).slice(0, 16), `${file} is named after its versioned address`);
+    assert.equal(sha(readFileSync(join(ROOT, 'assets/fonts', file))), sha256, `${file}: changed bytes need a new name`);
+  }
+});
+
+test('until Inter has arrived a built-in font stands in for it at the same width, and only for its characters', () => {
+  assert.match(read('styles.css'), /--font:\s*'Inter', 'Inter stand-in', system-ui/);
+  const faces = [...read('css/fonts.css').matchAll(/@font-face \{([^}]+)\}/g)].map(([, body]) => Object.fromEntries([...body.matchAll(/([a-z-]+):\s*([^;]+);/g)].map(([, k, v]) => [k, v])));
+  const standIns = faces.filter((face) => face['font-family'] === "'Inter stand-in'");
+  const latin = faces.find((face) => face['font-family'] === "'Inter'" && face['unicode-range'].startsWith('U+0000-00FF'));
+  assert.deepEqual(standIns.map((face) => face['font-weight']), ['400 500', '600 900']);
+  for (const face of standIns) {
+    assert.match(face.src, /^local\('Arial/, 'nothing to download');
+    assert.doesNotMatch(face.src, /url\(/);
+    assert.equal(face['unicode-range'], latin['unicode-range'], 'other characters keep the fonts they had');
+    const width = parseFloat(face['size-adjust']);
+    assert.ok(width > 100 && width < 110, 'a little wider than Arial');
+    // Inter is 0.969 em above and 0.241 em below the line, whatever the letters are scaled by.
+    assert.ok(Math.abs(parseFloat(face['ascent-override']) * width / 100 - 96.9) < 0.1);
+    assert.ok(Math.abs(parseFloat(face['descent-override']) * width / 100 - 24.1) < 0.1);
+  }
+});
+
 test('no privileged Supabase key appears in any shipped file', () => {
   const shipped = [...pages.map((p) => p.file), ...walk('js', ['.js']), ...walk('data', ['.json']), ...walk('css', ['.css']),
     'styles.css', 'vercel.json', 'robots.txt', 'sitemap.xml'];
@@ -307,6 +337,20 @@ test('CI workflow runs the release checks with read-only permissions', () => {
   assert.doesNotMatch(yml, /pull_request_target|workflow_run|allow-unsafe-pr-checkout|package-manager-cache|registry-url/);
   assert.doesNotMatch(yml, /secrets\./, 'the check job needs no secrets');
   assert.ok(existsSync(join(ROOT, 'package-lock.json')), 'npm ci needs a lockfile');
+});
+
+test('the live site is checked once a day, read only, and not from a copy of the repository', () => {
+  const yml = read('.github/workflows/live.yml'), check = read('.github/workflows/check.yml');
+  assert.match(yml, /^permissions:\n {2}contents: read$/m);
+  assert.doesNotMatch(yml, /:\s*write\b|secrets\.|pull_request|workflow_run/);
+  assert.match(yml, /^on:\n {2}schedule:\n {4}- cron: "\d+ \d+ \* \* \*"[^\n]*\n {2}workflow_dispatch:\n/m, 'once a day, and by hand');
+  assert.match(yml, /if: github\.repository == 'meghnasankar\/tkdflow'/);
+  assert.match(yml, /persist-credentials: false/); assert.match(yml, /timeout-minutes: \d+/);
+  const uses = (text) => [...text.matchAll(/uses: (\S+@[0-9a-f]{40} # v\S+)/g)].map((m) => m[1]);
+  assert.deepEqual(uses(yml), uses(check), 'the pinned versions of the release checks');
+  assert.equal(yml.match(/uses:/g).length, uses(yml).length, 'nothing else is run from outside');
+  assert.match(yml, /run: npm run check:live \|\| \(sleep \d+ && npm run check:live\)$/m, 'one lost answer is no alarm, and a second failure is');
+  assert.ok(JSON.parse(read('package.json')).scripts['check:live']);
 });
 
 test('release runbook exists, is linked, and invents no owners or contacts', () => {

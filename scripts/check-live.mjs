@@ -17,7 +17,7 @@
       checkout, of a public type, and not a dot-file or development path.
    2. Headers: the headers vercel.json sets for every path, exactly, on an HTML
       page, a stylesheet and each favicon, each of which must answer 200; plus each path-specific rule (the
-      favicons' Cache-Control). With --csp report-only the policy is expected as
+      Cache-Control of the favicons and of the fonts, looked at on one font file). With --csp report-only the policy is expected as
       Content-Security-Policy-Report-Only and the enforcing header must be absent.
    3. Redirects: each vercel.json redirect answers 308 (or 307) to its destination.
    4. Development files stay private: every .vercelignore entry (a real file inside
@@ -85,25 +85,30 @@ export function privatePaths(root=DEFAULT_ROOT){
  }
  return [...out].sort();
 }
-/** Public files compared byte for byte: sitemap pages, scripts, stylesheets and named files. */
+/** Public files compared byte for byte: every page that is not redirected, scripts, stylesheets, the 3D and account libraries,
+ *  the data (events, forms, lessons) and named files. Pictures, sounds and fonts are not compared. */
 export function publicFiles(root=DEFAULT_ROOT,extra=[]){
  if(extra.length>LIMITS.files)throw new UsageError(`at most ${LIMITS.files} named files`);
  for(const f of extra){const problem=publicFileProblem(root,f);if(problem)throw new UsageError(`${f}: ${problem}`);}
- const pages=JSON.parse(readFileSync(join(root,'layout/pages.json'),'utf8')).pages.filter(p=>p.sitemap).map(p=>({path:p.path,file:p.file}));
- const code=[...walk(join(root,'js'),root,n=>n.endsWith('.js')),...walk(join(root,'css'),root,n=>n.endsWith('.css')),'styles.css'].filter(f=>existsSync(join(root,f)));
+ const moved=new Set((JSON.parse(readFileSync(join(root,'vercel.json'),'utf8')).redirects||[]).map(r=>r.source));
+ const pages=JSON.parse(readFileSync(join(root,'layout/pages.json'),'utf8')).pages.filter(p=>p.file!=='404.html'&&!moved.has(p.path)).map(p=>({path:p.path,file:p.file}));
+ const folder=(name,end)=>existsSync(join(root,name))?walk(join(root,name),root,n=>n.endsWith(end)):[];
+ const code=[...folder('js','.js'),...folder('css','.css'),'styles.css',...folder('vendor','.js'),...folder('data','.json')].filter(f=>existsSync(join(root,f)));
  const seen=new Set(pages.map(p=>p.file));
  return [...pages,...[...code,...extra.map(f=>f.replace(/^\//,''))].filter(f=>!seen.has(f)&&seen.add(f)).map(f=>({path:'/'+f,file:f}))];
 }
 /** Header expectations per path: the global rule on an HTML page, a stylesheet and
- *  each path a specific rule names, plus that rule's own headers. */
-export function headerExpectations(config,csp='enforced'){
+ *  each path a specific rule names, plus that rule's own headers. A rule for a whole folder
+ *  ("/assets/fonts/(.*)") is looked at on the folder's first file. */
+export function headerExpectations(config,csp='enforced',root=DEFAULT_ROOT){
  const CSP='Content-Security-Policy',REPORT='Content-Security-Policy-Report-Only';
  const global=((config.headers||[]).find(h=>h.source==='/(.*)')?.headers||[]).map(h=>csp==='report-only'&&h.key===CSP?{key:REPORT,value:h.value}:h);
  if(csp==='report-only')global.push({key:CSP,value:null});
  const specific=new Map();
  for(const rule of config.headers||[]){
   if(rule.source==='/(.*)')continue;
-  const m=rule.source.match(/^\/\(([\w.|-]+)\)$/)||rule.source.match(/^\/([\w.-]+)$/);
+  const folder=rule.source.match(/^\/([\w-]+(?:\/[\w-]+)*)\/\(\.\*\)$/)?.[1];
+  const m=folder?[null,`${folder}/${readdirSync(join(root,folder)).filter(n=>!n.startsWith('.')).sort()[0]}`]:rule.source.match(/^\/\(([\w.|-]+)\)$/)||rule.source.match(/^\/([\w.-]+)$/);
   if(!m)throw new Error(`Unsupported header source in vercel.json: ${rule.source}`);
   for(const name of m[1].split('|'))specific.set('/'+name,[...(specific.get('/'+name)||[]),...rule.headers]);
  }
@@ -123,7 +128,7 @@ const discard=r=>r.body?.cancel?.().catch(()=>{});
 export async function runLiveChecks({origin=DEFAULT_ORIGIN,root=DEFAULT_ROOT,files=[],csp='enforced',fetchImpl=globalThis.fetch,timeoutMs=15000,concurrency=8}={}){
  origin=parseOrigin(origin);
  const config=JSON.parse(readFileSync(join(root,'vercel.json'),'utf8'));
- const list=publicFiles(root,files),expected=headerExpectations(config,csp);
+ const list=publicFiles(root,files),expected=headerExpectations(config,csp,root);
  const results=[],ok=(name,pass,detail='')=>results.push({name,pass,detail});
  const get=path=>fetchImpl(new URL(path,origin).href,{method:'GET',redirect:'manual',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(timeoutMs)});
  const pool=async(items,fn)=>{let i=0;await Promise.all(Array.from({length:Math.min(concurrency,items.length)},async()=>{while(i<items.length)await fn(items[i++]);}));};

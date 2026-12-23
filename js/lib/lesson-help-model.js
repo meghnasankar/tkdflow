@@ -44,7 +44,8 @@ export function poseHref(lesson,index){
 }
 export function faqHref(lesson,entryId){
  const params=new URLSearchParams();if(isLesson(lesson))params.set('lesson',lesson);
- return `/lesson-faq.html${params.size?'?'+params:''}${isUuid(entryId)?`#faq-${entryId}`:''}`;
+ const asked=String(params);   // not their size: Safari has that only from version 17
+ return `/lesson-faq.html${asked?'?'+asked:''}${isUuid(entryId)?`#faq-${entryId}`:''}`;
 }
 
 /** https only, no credentials, no whitespace or quote characters. */

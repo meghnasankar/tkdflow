@@ -29,7 +29,8 @@ export const INDEX = 'companions.html';
 export const pageFile = (id) => `companions/${id}.html`;
 const STYLE = Object.fromEntries(ORGS.filter((o) => o.id !== 'all').map((o) => [o.id, o.label]));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-export const NOTE = 'Pose numbers count the lesson’s study poses; the count shows the movement or reference count the lesson labels. Left and right are the performer’s own. Each pose links to the lesson, paused on that pose.';
+export const NOTE = 'Pose numbers count the lesson’s study poses; the count shows the movement or reference count the lesson labels. Left and right are the performer’s own.';
+const NOTE_LINK = 'Each pose links to the lesson, paused on that pose.';   // hidden while "Test yourself" is on, because then it is not so
 export const VOICE = 'Instructions are the text of the lesson’s spoken guidance.';
 
 /** The turn wording the lesson's pose counter uses. */
@@ -59,6 +60,25 @@ export function lessonReferences(form) {
 export function lessonPoses(form) {
   return form.id === 'taegeuk-1' ? TAEGEUK_1 : createFormMotion(JSON.parse(read(`data/lessons/${form.id}.json`))).POSES;
 }
+
+/* "Test yourself" (js/lib/test-yourself.js): written into the page but hidden, so without JavaScript the page only shows the text. */
+const testHead = (id) => `<div class="cp-poses-head"><h2 id="cp-poses-title">Poses</h2> <button type="button" class="btn btn-secondary" data-test-yourself="${id}" hidden>Test yourself</button></div>
+<div class="cp-test" id="cp-test" hidden>
+<p>Say or do the next move. Then tap the pose to see it.</p>
+<fieldset><legend>What to hide</legend>
+<label for="cp-hide-all"><input type="radio" id="cp-hide-all" name="cp-hide" value="all" checked> Everything: name, instruction, turn and kihap</label>
+<label for="cp-hide-names"><input type="radio" id="cp-hide-names" name="cp-hide" value="names"> Only the names</label></fieldset>
+<p class="cp-test-print"><button type="button" class="btn btn-secondary" data-print hidden>Print the test sheet</button> <span>While the test is on, the page prints as a sheet to fill in: the name of the form, and an empty line for each pose. An instructor can hand it out to a class.</span></p>
+</div>
+<p class="cp-sheet">Write down each move. Then check it with the lesson.</p>
+<p class="sr-only" id="cp-status" role="status"></p>`;
+const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" class="btn btn-primary" id="cp-next">Show pose 1</button> <button type="button" class="btn btn-secondary" id="cp-to-list">Not sure: 0</button></div>
+<section class="cp-result" id="cp-result" aria-labelledby="cp-result-title" hidden>
+<h2 id="cp-result-title" tabindex="-1">Poses you marked “Not sure”</h2>
+<p id="cp-result-text"></p>
+<ul class="cp-index" id="cp-unsure" role="list"></ul>
+<p class="cp-result-actions"><button type="button" class="btn btn-primary" id="cp-again">Go through only these</button> <button type="button" class="btn btn-secondary" id="cp-restart">Hide all poses again</button> <button type="button" class="btn btn-secondary" id="cp-stop">Stop the test</button> <button type="button" class="btn btn-secondary" id="cp-clear">Clear the marks</button></p>
+</section>`;
 
 /** One lesson's companion as plain data (used by the renderer and the tests). */
 export function companion(form) {
@@ -93,12 +113,13 @@ export function renderCompanion(c) {
 <p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All companions</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this companion</button></p>
 </div></div>
 <div class="container cp-main">
-<p class="cp-note">${esc(NOTE)}</p>
+<p class="cp-note">${esc(NOTE)} <span id="cp-note-link">${esc(NOTE_LINK)}</span></p>
 <p class="cp-print-url">Lesson: https://tkdflow.com${c.lessonUrl}</p>
-<h2 id="cp-poses-title">Poses</h2>
+${testHead(c.id)}
 <ol class="cp-poses" role="list" aria-labelledby="cp-poses-title">
 ${rows}
 </ol>
+${TEST_END}
 <section class="cp-sources" aria-labelledby="cp-sources-title">
 <h2 id="cp-sources-title">Sources</h2>
 <p>${esc(c.references.label)}:</p>

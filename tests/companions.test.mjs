@@ -113,7 +113,9 @@ test('pages work without JavaScript; the Print button is hidden until the script
   assert.equal(printed,0,'no print dialog on load');
   button.listeners.click();assert.equal(printed,1,'prints on click');
  }finally{delete globalThis.document;delete globalThis.window;}
+ // "Test yourself" may keep its marks for this visit (sessionStorage); nothing is kept longer or sent.
  assert.doesNotMatch(read('js/pages/companion.js'),/fetch\(|localStorage|sessionStorage|account-service/);
+ assert.doesNotMatch(read('js/lib/test-yourself.js'),/fetch\(|sendBeacon|XMLHttpRequest|localStorage|account-service/);
 });
 
 test('print styles hide navigation and controls, keep each pose whole, and nothing is wider than the page',()=>{
@@ -124,6 +126,18 @@ test('print styles hide navigation and controls, keep each pose whole, and nothi
  assert.match(print,/\.cp-print-url \{ display: block;/,'the lesson address prints once');
  assert.doesNotMatch(css,/(^|[;{\s])width:\s*\d{3,}px/,'no fixed pixel widths');
  assert.match(css,/\.cp-poses li \{[^}]*overflow-wrap: anywhere/,'long words wrap at 320px');
+ // The Print and Test buttons appear when the script runs: the rows they stand in are wide or high enough before that.
+ assert.match(css,/\.cp-hero \.cp-actions \{ max-width: none; \}/,'the Print button starts no second row on a wide screen');
+ assert.match(css,/\.cp-poses-head \{[^}]*min-height: 44px/,'the heading row does not grow with its button');
+});
+
+test('“Test yourself” is hidden in the page as served, so without JavaScript only the text shows; the index mentions it',()=>{
+ for(const f of forms){
+  const html=page(f.id);
+  assert.ok(html.includes(`data-test-yourself="${f.id}" hidden>Test yourself</button>`),f.id);
+  for(const id of ['cp-test','cp-bar','cp-result'])assert.match(html,new RegExp(`<(div|section) class="${id}" id="${id}"[^>]* hidden>`),`${f.id}: ${id}`);
+ }
+ assert.ok(main(read(INDEX)).includes('You can also use the pages to test yourself.'));
 });
 
 test('the wording explains study poses vs counts and claims no review, endorsement or verification',()=>{

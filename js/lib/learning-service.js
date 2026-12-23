@@ -8,7 +8,7 @@ export function setupNeeded(error){return error?.code==='42501'&&/Confirm your e
 export class LearningState {
  constructor({browserStore=createBrowserLearningStore(),now=()=>new Date().toISOString(),ms=8000}={}) {
   this.browserStore=browserStore;this.now=now;this.ms=ms;this.mode='loading';this.owner=null;this.client=null;
-  this.records=new Map();this.pending=new Map();this.listeners=new Set();this.generation=0;this.worker=null;this.error='';this.allowAccount=true;this.reason=null;
+  this.records=new Map();this.pending=new Map();this.listeners=new Set();this.generation=0;this.changes=0;this.worker=null;this.error='';this.allowAccount=true;this.reason=null;
  }
  /* signedIn/accountReady/reason describe account state for page CTAs without any personal details.
     reason: 'setup' (signed in, email or profile not complete), 'error' (could not load), 'session' (sign-in could not be checked). */
@@ -16,10 +16,11 @@ export class LearningState {
  subscribe(fn){this.listeners.add(fn);fn(this.snapshot());return()=>this.listeners.delete(fn);}
  emit(){const state=this.snapshot();for(const fn of this.listeners)fn(state);}
  get(id){const row=this.records.get(id);return row?{...row}:null;}
+ readBrowser(){this.records=new Map(this.browserStore.read().map(row=>[row.form_id,row]));}
  async connect(client,owner) {
   const generation=++this.generation;this.client=client;this.owner=owner;this.pending.clear();this.worker=null;this.records.clear();this.error='';this.reason=null;
   this.mode='loading';this.emit();
-  if(!owner){for(const row of this.browserStore.read())this.records.set(row.form_id,row);this.mode='browser';this.emit();return;}
+  if(!owner){this.readBrowser();this.mode='browser';this.emit();return;}
   const result=await bounded(()=>client.rpc('my_learning',{account_id:owner}),{ms:this.ms,label:'Learning list'});
   if(generation!==this.generation)return;
   if(result.error||result.data?.version!==1||!Array.isArray(result.data.records)){
@@ -32,6 +33,9 @@ export class LearningState {
  update(id,patch) {
   const clean=validPatch(patch);
   if(!FORM_IDS.includes(id)||!clean||!['browser','account'].includes(this.mode))return false;
+  // Another tab, or the page this one was left for, may have saved meanwhile: change the list as it is stored now, never an older copy.
+  if(this.mode==='browser')this.readBrowser();
+  this.changes++;
   const next=applyLearningPatch(this.records.get(id),id,clean,this.now());
   if(next)this.records.set(id,next);else this.records.delete(id);
   if(this.mode==='browser'){this.browserStore.write([...this.records.values()]);this.emit();return true;}
@@ -62,6 +66,14 @@ export class LearningState {
  }
  async retry(){if(this.mode==='account'){this.error='';return this.drain();}if(!this.owner)return this.start?.();return this.connect(this.client,this.owner);}
  async refresh(){if(this.mode==='unavailable'||this.pending.size||this.worker)return this.retry();return this.connect(this.client,this.owner);}
+ /** Read the list again and leave what is shown until the new one is there: nobody loses the place on the page. */
+ async reread(){
+  if(this.mode==='browser'){this.readBrowser();this.emit();return;}
+  if(this.mode!=='account'||this.pending.size||this.worker)return;
+  const {generation,changes,owner}=this,result=await bounded(()=>this.client.rpc('my_learning',{account_id:owner}),{ms:this.ms,label:'Learning list'});
+  if(generation!==this.generation||changes!==this.changes||result.error||result.data?.version!==1||!Array.isArray(result.data.records))return;
+  this.records=new Map(result.data.records.map(learningRecord).filter(Boolean).map(row=>[row.form_id,row]));this.emit();
+ }
  browserRecords(){return this.browserStore.read();}
  importBrowser(){
   if(this.mode!=='account')return;
@@ -72,6 +84,11 @@ export class LearningState {
    this.update(row.form_id,patch);
   }
  }
+}
+/** "Yesterday" goes stale in a tab that stays open, as phone tabs do: draw again when the visitor comes back on another day. */
+export function watchDay(learning,doc=document,now=()=>new Date()){
+ let day=now().toDateString();
+ doc.addEventListener('visibilitychange',()=>{const next=now().toDateString();if(doc.visibilityState==='visible'&&next!==day){day=next;learning.emit();}});
 }
 let singleton;
 export function getLearningService(){
@@ -94,8 +111,16 @@ export function getLearningService(){
   if(result.error){learning.client=client;learning.unavailable();return;}
   await learning.connect(client,result.session?.user?.id||null);
  }
- learning.start=start;start();
- window.addEventListener('storage',event=>{if(event.key===GUEST_KEY&&learning.mode==='browser')learning.connect(learning.client,null);});
+ learning.start=start;start();watchDay(learning);
+ window.addEventListener('storage',event=>{if(event.key===GUEST_KEY&&learning.mode==='browser')learning.reread();});
+ // Safari keeps a page for Back and does not tell it what the pages in between saved, or who signed in or out there.
+ window.addEventListener('pageshow',async event=>{
+  if(!event.persisted||!['browser','account'].includes(learning.mode))return;
+  const {client,owner}=learning;if(!owner)learning.reread();
+  const result=client?await currentSession(client):{},id=result.session?.user?.id||null;
+  if(result.error||client!==learning.client||owner!==learning.owner)return;
+  if(id!==owner||(learning.allowAccount&&createEligibilityStore().read()===INELIGIBLE))start();else if(owner)learning.reread();
+ });
  return learning;
 }
 export function learningMessage(state) {

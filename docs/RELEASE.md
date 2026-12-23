@@ -112,10 +112,16 @@ console shows no CSP violations from the application.
 
 ## 6. Monitoring (minimum)
 
-Tool and alert recipient: **TBD**. Minimum checks once configured:
+Once a day (10:17 UTC) GitHub runs `.github/workflows/live.yml`: `npm run check:live` from main, and once more five minutes later if
+something failed. It compares every page, script, stylesheet and data file (events, forms, lessons), the headers, the redirects and the
+private paths, so it also notices a release that did not go live. Pictures, sounds and fonts are not compared. It can be started by hand: Actions > Live site > Run workflow. GitHub writes to the person who last
+changed the schedule in that file, if that person has emails for failed workflows switched on (GitHub > Settings > Notifications >
+Actions); who that should be is still **TBD**. GitHub switches a schedule off after 60 days without a commit.
+
+Between two runs nobody notices an outage. An uptime tool and its alert recipient: **TBD**. Minimum checks once configured:
 
 - `https://tkdflow.com/` and `https://tkdflow.com/data/forms.json` return 200.
-- Security headers present (§5; `npm run check:live` is a manual command, nothing schedules it).
+- Security headers present (§5; the daily run checks them).
 - After accounts are enabled: Supabase project health, auth error rate and email delivery (**TBD**: how).
 - CSP violation reporting is not configured yet (**TBD**); until then, check the browser console on releases.
 

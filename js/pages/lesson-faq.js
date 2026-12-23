@@ -11,7 +11,7 @@ import {FORM_IDS} from '../lib/learning-model.js';
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
 let lesson=isLesson(params.get('lesson'))?params.get('lesson'):'',query=(params.get('q')||'').slice(0,100),names={},request=0,timer=null,opened=false;
 
-function writeUrl(){const p=new URLSearchParams();if(lesson)p.set('lesson',lesson);if(query.trim())p.set('q',query.trim());history.replaceState(null,'',`${location.pathname}${p.size?'?'+p:''}${location.hash}`);}
+function writeUrl(){const p=new URLSearchParams();if(lesson)p.set('lesson',lesson);if(query.trim())p.set('q',query.trim());const asked=String(p);history.replaceState(null,'',`${location.pathname}${asked?'?'+asked:''}${location.hash}`);}   // not their size: Safari has that only from version 17
 function status(text){$('faq-status').textContent=text;}
 async function load(){
  const current=++request;$('faq-retry').hidden=true;status('Loading answers…');

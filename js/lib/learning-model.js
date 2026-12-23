@@ -29,9 +29,43 @@ export function applyLearningPatch(record,id,patch,now=new Date().toISOString())
  if(patch.reset){next.last_pose=null;next.pose_count=null;next.practised=false;next.studied_at=null;}
  {
   if(patch.last_pose!==undefined){next.last_pose=patch.last_pose;next.pose_count=patch.pose_count;next.studied_at=now;}
-  if(patch.practised!==undefined){next.practised=patch.practised;next.studied_at=now;}
+  if(patch.practised!==undefined){next.practised=patch.practised;if(patch.practised)next.studied_at=now;}   // taking the mark away is not studying (the account's function does date it: see the lesson box)
  }
  return next.saved||next.last_pose!==null||next.practised?next:null;
+}
+/* When a form was last studied, for reading. Dates come from the visitor's or the server's clock and either can be wrong, so a
+   date that cannot be true is treated as unknown: no words are better than "in 3 years". */
+const FIRST_SAVES=Date.UTC(2026,10,1);   // saved learning did not exist before November 2026
+const DAY=86400000;
+/** Calendar days on the visitor's own clock: 11 at night and 1 in the morning are a day apart, and a day with a clock change counts as one. */
+const daysBetween=(from,to)=>Math.round((Date.UTC(to.getFullYear(),to.getMonth(),to.getDate())-Date.UTC(from.getFullYear(),from.getMonth(),from.getDate()))/DAY);
+function pastDate(value,now) {
+ const date=new Date(value||NaN);
+ if(!(date>=FIRST_SAVES)||daysBetween(now,date)>1)return null;
+ return date>now?new Date(now):date;   // two clocks that differ a little around midnight: that is today, not tomorrow
+}
+/** The date a form was last studied, or null. The stored date also stays after a practiced mark is removed; without a pose or a mark there is nothing it could be the date of. */
+export const studiedDate=(record,now=new Date())=>record&&(record.last_pose!==null||record.practised)?pastDate(record.studied_at,now):null;
+export const isEarlierDay=(date,now=new Date())=>!!date&&daysBetween(date,now)>0;
+/** "today", "yesterday", "3 days ago", "2 weeks ago", then the date itself. */
+export function daysAgo(date,now=new Date()) {
+ const days=daysBetween(date,now);
+ if(days<1)return 'today';
+ if(days===1)return 'yesterday';
+ if(days<14)return `${days} days ago`;
+ if(days<28)return `${Math.floor(days/7)} weeks ago`;
+ return `on ${date.toLocaleDateString('en-US',{month:'long',day:'numeric',...(date.getFullYear()===now.getFullYear()?{}:{year:'numeric'})})}`;
+}
+/** Sorted copy: by the day of study, or for a form that was only saved, by its last change. Forms without a usable date come last either way. */
+export function sortLearning(records,longestFirst=false,now=new Date()) {
+ const time=record=>(studiedDate(record,now)||pastDate(record.updated_at,now))?.getTime()??null;
+ return records.map(record=>({record,at:time(record)})).sort((a,b)=>a.at===null||b.at===null?(a.at===null)-(b.at===null):longestFirst?a.at-b.at:b.at-a.at).map(entry=>entry.record);
+}
+/** The saved or practiced form that was left the longest; null when fewer than two forms have a date, or when it was studied today. */
+export function formToRevisit(records,now=new Date()) {
+ const dated=records.filter(record=>studiedDate(record,now));
+ const oldest=sortLearning(dated.filter(record=>record.saved||record.practised),true,now)[0];
+ return dated.length>1&&oldest&&isEarlierDay(studiedDate(oldest,now),now)?oldest:null;
 }
 export function resumePose(record,count) {
  return !record||!Number.isInteger(record.last_pose)||!Number.isInteger(count)||count<1?null:Math.max(0,Math.min(count-1,record.last_pose));
