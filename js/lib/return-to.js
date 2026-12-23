@@ -82,7 +82,8 @@ export function watchSignInLinks(target = window) {
     if (e.target?.closest?.('.lesson-layout')) used = true;
     const link = e.target?.closest?.('a[href]');
     if (!link || !/^\/(?:auth|profile)\.html(?:[?#]|$)/.test(link.getAttribute('href'))) return;
-    if (location.pathname !== SIGN_IN_PAGE) rememberReturn(currentPlace(link, { used }));   // "Log in" on the sign-in page itself keeps what is there
+    if (document.body?.dataset.page === '404') forgetReturn();   // nobody wants to come back to "Page not found"
+    else if (location.pathname !== SIGN_IN_PAGE) rememberReturn(currentPlace(link, { used }));   // "Log in" on the sign-in page itself keeps what is there
   });
 }
 

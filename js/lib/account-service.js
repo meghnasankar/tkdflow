@@ -41,10 +41,13 @@ export function storedSessionState(cfg = ACCOUNTS, storage) {
 }
 
 /** True only when it is certain that nobody is signed in in this browser. A page that just wants to know who is there needs no
- *  account library then: 51 KB to download, 215 KB to read, and a question to the account service on every lesson. */
+ *  account library then: 51 KB to download, 215 KB to read, and a question to the account service on every lesson. A link from an email of the
+ *  account service can end on any page, with the sign-in after the "#": the library has to read that. */
 export function nobodySignedIn(cfg = ACCOUNTS, storage) {
-  return storedSessionState(cfg, storage) === 'absent';
+  return storedSessionState(cfg, storage) === 'absent' && !/[#&]access_token=/.test(globalThis.location?.hash || '');
 }
+/** Sent to the page when the library signs somebody in or out here, also when it could not renew an old sign-in: no other tab tells the header then. */
+export const SESSION_EVENT = 'tkdflow:session';
 
 /** Calls back when somebody signs in in another tab of this browser, or did so before this page was shown again by Back.
  *  With the library loaded its own signal does that. */
@@ -163,6 +166,9 @@ export async function initAccountService(cfg = ACCOUNTS, deps = {}) {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
     });
     if (!client?.auth) return unavailable('createClient returned no client');
+    client.auth.onAuthStateChange?.((event) => {
+      if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') setTimeout(() => globalThis.window?.dispatchEvent?.(new Event(SESSION_EVENT)), 0);
+    });
     return { status: 'ready', client };
   } catch (err) {
     return unavailable(err?.message || 'createClient');

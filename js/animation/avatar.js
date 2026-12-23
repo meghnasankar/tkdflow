@@ -9,6 +9,7 @@ import { MEDIA } from './media.js';
 import { buildGarmentGeometry } from './avatar-geometry.js';
 import { createAvatarCore } from './avatar-core.js';
 import {unpackAvatar} from './avatar-pack.js';
+import {earlyFetch} from '../lib/data.js';
 const RAD=Math.PI/180;
 const material=(colour,roughness=.8)=>new THREE.MeshStandardMaterial({color:colour,roughness});
 function mesh(geo,mat){const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;return m;}
@@ -196,7 +197,7 @@ export function createProceduralAvatar({onReady,onError}={}){
 
 const CORE=createAvatarCore(THREE);
 /* Load and validate the detailed avatar (same-origin assets only). Rejects on any fetch, length, checksum or decode problem. */
-export async function loadDetailedAvatar({load=src=>globalThis.fetch(src),image=asset}={}){
+export async function loadDetailedAvatar({load=earlyFetch,image=asset}={}){
  const get=async(src,kind)=>{const r=await load(src);if(!r.ok)throw new Error(`avatar asset ${src}: ${r.status}`);return r[kind]();};
  const [meta,buffer,emblem]=await Promise.all([get(MEDIA.avatar.json,'json'),get(MEDIA.avatar.bin,'arrayBuffer'),image(MEDIA.emblem.src).catch(()=>null)]);
  const av=CORE.buildAvatar(meta,unpackAvatar(meta,buffer),{beltName:MEDIA.character.beltName,emblem});

@@ -5,7 +5,7 @@
    Log out button; a page view never starts it, and a known under-13 tab never
    shows the button. */
 import { ACCOUNTS } from './config.js';
-import { accountsConfigured, hasStoredSession, sessionStorageKey, storedSessionState, logoutVerdict } from './lib/account-service.js';
+import { accountsConfigured, hasStoredSession, sessionStorageKey, storedSessionState, logoutVerdict, SESSION_EVENT } from './lib/account-service.js';
 import { h, replaceChildren } from './lib/dom.js';
 import { sharedEligibilityStore, onEligibilityChange, INELIGIBLE } from './lib/age-gate.js';
 import { watchSignInLinks } from './lib/return-to.js';
@@ -149,20 +149,23 @@ export async function headerLogout({ cfg = ACCOUNTS, deps = {} } = {}) {
   return state === 'unknown' ? 'unconfirmed' : outcome.kind === 'unavailable' ? 'unavailable' : 'error';
 }
 
-/** Keep the header link current without the account client: another tab
- *  signing in or out changes the stored session (a `storage` event here), a
- *  page restored by Back/Forward may have been cached before a sign-out, and
- *  the age screen on this page may record a result (shared store change).
+/** Keep the header link current: another tab signing in or out changes the
+ *  stored session (a `storage` event here), a page restored by Back/Forward
+ *  may have been cached before a sign-out, the age screen on this page may
+ *  record a result (shared store change), and an account library that runs
+ *  here may find that an old sign-in can't be renewed (SESSION_EVENT).
  *  Returns a function that removes the listeners. */
 export function watchAccountNav(win = window, render = renderAccountNav, cfg = ACCOUNTS) {
   const key = sessionStorageKey(cfg);
   const onStorage = (e) => { if (e.key === null || (key && e.key === key)) render(cfg); };
   // A page restored by Back/Forward is never left showing an old "Logging out…".
   const onShow = (e) => { if (e.persisted) { cancelLogout(); render(cfg); } };
+  const onSession = () => render(cfg);
   win.addEventListener('storage', onStorage);
+  win.addEventListener(SESSION_EVENT, onSession);
   win.addEventListener('pageshow', onShow);
   const stopAge = onEligibilityChange(() => { if (sharedEligibilityStore().read() === INELIGIBLE) cancelLogout(); render(cfg); });
-  return () => { win.removeEventListener('storage', onStorage); win.removeEventListener('pageshow', onShow); stopAge(); };
+  return () => { win.removeEventListener('storage', onStorage); win.removeEventListener('pageshow', onShow); win.removeEventListener(SESSION_EVENT, onSession); stopAge(); };
 }
 
 function initYear() {

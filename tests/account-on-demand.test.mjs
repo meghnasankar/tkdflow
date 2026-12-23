@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ACCOUNTS } from '../js/config.js';
-import { nobodySignedIn, sessionStorageKey } from '../js/lib/account-service.js';
+import { nobodySignedIn, sessionStorageKey, initAccountService, SESSION_EVENT } from '../js/lib/account-service.js';
 import { installDom, settle } from './helpers/mini-dom.mjs';
 
 const KEY = sessionStorageKey(ACCOUNTS), SESSION = '{"access_token":"synthetic"}';
@@ -27,6 +27,24 @@ test('only a browser that says so has nobody signed in', () => {
   assert.equal(nobodySignedIn(ACCOUNTS, storage(SESSION)), false);
   assert.equal(nobodySignedIn(ACCOUNTS, { getItem() { throw new Error('refused'); } }), false, 'storage that cannot be read proves nothing');
   assert.equal(nobodySignedIn({ ...ACCOUNTS, supabaseUrl: '' }, storage(null)), false);
+  // A link from an email of the account service, on a page other than the sign-in page: the library has to read what is after the "#".
+  const page = installDom({ url: 'https://tkdflow.com/' });
+  try {
+    for (const [hash, nobody] of [['', true], ['#player', true], ['#access_token=synthetic&type=signup', false], ['#expires_in=3600&access_token=synthetic', false]]) {
+      globalThis.location.hash = hash; assert.equal(nobodySignedIn(ACCOUNTS, storage(null)), nobody, hash);
+    }
+  } finally { page.restore(); }
+});
+
+test('the page hears when its own library signs somebody in or out', async () => {
+  const env = installDom({ url: 'https://tkdflow.com/koryo.html' }), heard = [];
+  try {
+    env.win.addEventListener(SESSION_EVENT, () => heard.push(1));
+    let tell; const client = { auth: { onAuthStateChange(fn) { tell = fn; return { data: { subscription: { unsubscribe() {} } } }; } } };
+    const service = await initAccountService(ACCOUNTS, { loadSdk: async () => {}, reachable: async () => true, createClient: () => client });
+    assert.equal(service.status, 'ready');
+    for (const [event, count] of [['INITIAL_SESSION', 0], ['TOKEN_REFRESHED', 0], ['SIGNED_OUT', 1], ['SIGNED_IN', 2]]) { tell(event, null); await settle(); assert.equal(heard.length, count, event); }
+  } finally { env.restore(); }
 });
 
 test('saved learning: no account library for a visitor, until somebody signs in in another tab', async () => {

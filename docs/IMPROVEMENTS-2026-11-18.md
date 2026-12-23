@@ -4355,7 +4355,7 @@ Sources: World Taekwondo, Competition Rules and Interpretation, in force as of N
 
 ### Small repairs from the reviews of release 2
 
-- **A grade typed letter by letter.** In the forms library "2nd de", "second deg", "8th ku" and "eighth" showed "No forms match these filters" on the way to a search that finds a form. Now the list never becomes empty on the way. 426 whole searches from the tests give the same answers as before.
+- **A grade typed letter by letter.** In the forms library "2nd de", "second deg", "8th ku" and "eighth" showed "No forms match these filters" on the way to a search that finds a form. Now the list does not become empty on the way to a grade, nor to searches such as "first kukkiwon form": tried letter by letter for 360 of them, from "first form" to "10th grade". Of 455 whole searches from the tests, 450 give the same answers as before; "second", "third", "sixth", "seventh" and "tenth" find the forms for that grade as well as the form with that number.
 - **The player stays where it is when Play is pressed.** The line above it ("Your study position is saved …", "Last studied on November 24 …") takes two rows on a phone and one after Play. Browsers that do not hold the page in place by themselves (Safari before version 27) moved the player up by 25 px under the finger. The line now keeps its room. Measured with that browser feature switched off, at six sizes from 320 to 1,280 px, on a first visit and for a form last studied today, 3 days ago and 30 days ago: 0 px.
 - **Referee practice with large letters.** With letters at 200 % on a phone "Focus mode" and the camera buttons left the page on the right. The rows now go on to a second line. At normal letter size every button is where it was (six window sizes compared).
 - **Ways to the scoreboard.** The referee practice, the referee guide and the first-tournament guide link to the round timer and scoreboard.
@@ -4367,6 +4367,31 @@ Sources: World Taekwondo, Competition Rules and Interpretation, in force as of N
 - **Home page.** It no longer promises "public answers to lesson questions" while none are published. The cards of started forms keep the keyboard focus when the list is drawn again.
 - **Privacy text on About.** It now also names the day a form was last studied, what "Test yourself" keeps in the tab, and what the scoreboard keeps in the tab.
 
+### Small repairs from the reviews of release 3
+
+Four reviewers looked at this release before it went out. Two faults would have stopped it: the header that slid on every page (above) and the scoreboard's main button. Both are repaired.
+
+- **Scoreboard, "Start round 2".** For a second after the rest the button did nothing. It is now asleep only right after a round has ended by itself, so that a press meant for the clock does not start the rest.
+- **Scoreboard, two people pressing.** Browsers send no "click" while two fingers touch the screen, so two points given at the same moment were lost, and so was every press while a finger rested on the board. The buttons now answer each finger by itself. Quick presses count one by one, a finger that slides off counts nothing, and a scroll that starts on a button counts nothing. Tried in Chrome with two touches 0, 30 and 60 milliseconds apart.
+- **Scoreboard, opening it.** A double tap on "Open the board" gave a warning or started the clock, because the second tap landed on the button that appeared under it. For half a second the new board takes no presses.
+- **Scoreboard, large letters.** Words on the buttons broke in the middle from 125 % on. They stay whole now, up to 200 %, on six screen sizes.
+- **Glossary.** The first visit on a phone loads 1 font file instead of 18 (124 KB instead of 435): the Korean words use the device's own Korean letters.
+- **School planner.** The footer no longer jumps down when the plan appears.
+- **Lesson answers.** A question opened by its address is no longer behind the header.
+- **Lesson files in Safari.** Safari downloaded the figure and the data of a lesson twice, because it does not use a "preload" link for a later request. The first script of the page now asks for them itself and keeps the answers for the player.
+- **Back to a lesson that was left while its sound was loading.** The sound was never taken up again, and after ten seconds the lesson said "No voice". It is asked for again now.
+- **A speed chosen before the lesson had loaded** was shown in the menu but not used. Now it is.
+- **A phone that takes the 3D picture away** (short of memory) and gives it back got an empty stage until Play was pressed. It is drawn again at once.
+- **An old sign-in that the service no longer renews.** My learning said "Loading your learning…" for good, and the header still offered "Log out". Both now show a visitor's page.
+- **A link from an account email that opens another page than the sign-in page** signs in again there, as before this release.
+- **"Log in" on "Page not found"** no longer leads back to "Page not found" after signing in.
+- **After the last form of a style** the player says that it was the last one and points to the library.
+- **Start here** writes its two dates in the same order as the other pages for visitors in the United States. **First tournament** says that ATA allows medical bracelets and required religious medals (ATA tournament rules 2026–2027).
+
 **Still open**
+- Community: after reporting a reply the answer appears far below, out of sight.
+- Referee practice: in Focus mode on a phone held sideways, letters at 200 % cut off the name of the rule set.
+- The forms library shows nothing without JavaScript. The time slider of a lesson is very short at 320 pixels with letters at 200 %.
+- The scoreboard's tones were not listened to, and nothing here was tried on a real phone.
 - The privacy text describes what the site does today. The owner should read it once as a whole.
 - Older notes in this folder name accounts, tools and local folders. They hold no password or key, and they were public before. The owner decides whether to reword them.

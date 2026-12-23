@@ -27,7 +27,7 @@
 
 /* ── FAQ entries ── */
 .faq-list { display: grid; gap: 10px; }
-.faq-item { border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); }
+.faq-item { scroll-margin-top: calc(60px + 1.5rem); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); }
 .faq-item + .faq-item { margin-top: 8px; }
 .faq-item summary { cursor: pointer; padding: 12px 14px; min-height: 44px; list-style-position: inside; }
 .faq-item summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
