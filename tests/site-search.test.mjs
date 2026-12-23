@@ -19,7 +19,7 @@ const noted=q=>(find(q).note||[]).map(p=>p.text||p).join('');
 
 test('the index is made from the site as it is now, is small, and is what the page accepts',()=>{
  assert.equal(read(FILE),expected(),'run: npm run sync');
- const size=gzipSync(read(FILE),{level:9}).length;assert.ok(size<72*1024,`${size} bytes compressed`);   // Only the search page loads it, once; Vercel sends it about a sixth smaller (Brotli).
+ const size=gzipSync(read(FILE),{level:9}).length;assert.ok(size<88*1024,`${size} bytes compressed`);   // Only the search page loads it, once; Vercel sends it about a sixth smaller (Brotli).
  assert.equal(indexProblem(index),null);assert.ok(indexProblem({})&&indexProblem(null)&&indexProblem({...index,pages:null}),'something else is refused');
  assert.doesNotMatch(read(FILE),/[\w.+-]+@[\w-]+\.\w/,'no mail address for collectors');
 });

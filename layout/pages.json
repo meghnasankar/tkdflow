@@ -787,6 +787,16 @@
       "description": "How to choose a taekwondo school, which costs to ask about, what to wear, what happens in your first class, ten words to know, and how to tie the belt."
     },
     {
+      "file": "belts.html",
+      "card": "belts",
+      "key": "forms",
+      "path": "/belts.html",
+      "sitemap": true,
+      "name": "Taekwondo belts in order",
+      "title": "Taekwondo belts in order: WT, ITF and ATA — TKDflow",
+      "description": "All taekwondo belts in order from white to black for WT, ITF and ATA, with the form of each belt, what the colors mean, and black belt grades and ages."
+    },
+    {
       "file": "belt-test.html",
       "card": "belt-test",
       "key": "forms",

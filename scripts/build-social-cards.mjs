@@ -64,6 +64,9 @@ const figure = (form, pose, angle, x, width = 440) => ({ form, pose, angle, x, w
 const arena = (scenario, time, view, zoom, more = {}) => ({ scenario, time, view, zoom, height: 630, ...more });
 const wordCard = (t, extra = '') => `<div class="sheet word ${extra}"><b lang="ko">${esc(t.hangul)}</b><span>${esc(t.term)}</span></div>`;
 
+/** The six colors that WT and ITF belts share, as css/belts.css draws them. */
+const BELT_FILLS = ['#FFF', '#F9D423', '#2E8B57', '#1A56A0', '#C8102E', '#1B1B1B'];
+
 /* No number that changes (events, forms), no date, and no emblem of an organization. */
 const pageCards = () => [
   { id: 'referee', lines: ['Referee', 'practice'], note: 'Watch the exchange. Decide the points.',
@@ -82,6 +85,9 @@ const pageCards = () => [
   { id: 'belt-test', lines: ['Get ready for', 'a belt test'], note: 'A plan for your form, step by step',
     figure: figure('taegeuk-1', 0, -25, 590), prop: `<div class="sheet list">${'<p><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg><i></i></p>'.repeat(4)}</div>`,
     alt: 'Get ready for a belt test. A plan for your form, step by step. The figure of the lessons in ready stance beside a checklist.' },
+  { id: 'belts', lines: ['Taekwondo', 'belts in order'], note: 'WT, ITF and ATA, white to black',
+    figure: figure('taegeuk-1', 0, -25, 590), prop: `<div class="sheet list"><svg viewBox="0 0 96 165" style="display:block;width:100%;height:auto;stroke-linejoin:miter">${BELT_FILLS.map((fill, i) => `<rect x="1.5" y="${1.5 + i * 28}" width="93" height="21" fill="${fill}" stroke="#000" stroke-width="1.5"/>`).join('')}</svg></div>`,
+    alt: 'Taekwondo belts in order. WT, ITF and ATA, white to black. The figure of the lessons in ready stance beside six belts: white, yellow, green, blue, red and black.' },
   { id: 'first-class', lines: ['Your first', 'class'], note: 'What to wear, ask and expect',
     figure: figure('taegeuk-1', 0, -25, 590), prop: wordCard({ hangul: word('kyeong-rye').hangul, term: word('kyeong-rye').english }),
     alt: `Your first class. What to wear, ask and expect. The figure of the lessons in ready stance, beside a card with the word ${word('kyeong-rye').hangul}, Bow.` },

@@ -44,6 +44,9 @@ const basics = new Map(json('layout/basics.json').techniques.map((t) => [`techni
  *  it. Who asks “what is ITF” wants the page that explains it. */
 const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title', 'competitions.html#by-place', 'techniques.html#tb-title', ...['wt', 'itf', 'ata'].map((style) => `videos.html#whole-forms-${style}`)];
 
+/** “What comes after yellow belt”, for each color. */
+const askedNext = (color) => [`what comes after ${color} belt`, `after ${color} belt`, `belt after ${color}`, `next belt after ${color}`];
+
 /** What people type for a page or a part of one that does not say it in these words. The key is the address without the first slash; an address that is
  *  gone stops the build. A word that stands only in the description of layout/pages.json belongs here too: that text is written for search engines. */
 const ALSO_ASKED = {
@@ -51,7 +54,7 @@ const ALSO_ASKED = {
   'start-here.html#sh-styles': ['difference between WT and ITF', 'kinds of taekwondo'],
   // Who types only the name of an organization wants to know what it is, not the words it uses.
   'start-here.html#sh-style-wt': ['wt', 'kukkiwon'], 'start-here.html#sh-style-itf': ['itf'], 'start-here.html#sh-style-ata': ['ata'],
-  'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'belt', 'belt colors', 'search for a form', 'search by style, belt and difficulty'],
+  'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'search for a form', 'search by style, belt and difficulty'],
   'techniques.html': ['techniques', 'kicks', 'blocks', 'strikes', 'punches', 'moves'],
   'start-here.html#sh-tools': ['slow motion', 'turn the camera', 'lesson controls'],
   'glossary.html': ['glossary', 'dictionary', 'korean words', 'korean terms', 'terminology', 'vocabulary', 'itf words', 'itf terminology'],
@@ -61,13 +64,27 @@ const ALSO_ASKED = {
   'form-draw.html': ['random poomsae', 'random form', 'poomsae draw', 'random poomsae generator', 'form generator', 'which form will be drawn', 'which poomsae will be drawn', 'draw lots', 'compulsory poomsae', 'surprise me'],
   'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'itf words', 'itf terminology', 'itf korean words', 'vocabulary quiz', 'vocabulary test'],
   'companions.html': ['print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'chart', 'poomsae chart', 'forms chart', 'pattern chart', 'picture chart', 'wall chart', 'poster', 'poomsae poster', 'test yourself', 'quiz'],
-  'school-forms.html': ['my school', 'curriculum', 'belt order', 'for teachers', 'for instructors', 'for coaches', 'send a list to students', 'qr code'],
+  'school-forms.html': ['my school', 'curriculum', 'for teachers', 'for instructors', 'for coaches', 'send a list to students', 'qr code'],
   'videos.html': ['videos', 'youtube', 'movies', 'video gallery'],
   'videos.html#vg-taegeuk-1': ['Taegeuk 1 move by move video'],
   'videos.html#vg-taegeuk-8': ['Taegeuk 8 jumping kicks video'],
   'videos.html#whole-forms': ['real speed', 'full speed', 'real time', 'form videos', 'poomsae videos', 'pattern videos', 'watch a form', 'watch a person do a form', 'whole form', 'videos of Kukkiwon WT poomsae', 'videos of ITF patterns', ...askedFor(json('data/forms.json'))],
   'history.html': ['who invented taekwondo', 'where taekwondo comes from'],
   'competitions.html': ['tournaments', 'competitions', 'calendar', 'event calendar', 'tournament near me', 'championships', 'saved events', 'google calendar', 'calendar subscription', 'events by year, country and discipline', 'events by state', 'events by country', 'tournaments by state'],
+  'belts.html': ['belt', 'belts', 'belt colors', 'belts in order', 'belt order', 'order of belts', 'belt ranks', 'belt levels', 'belt chart', 'belt colors in order', 'taekwondo belts'],
+  'belts.html#bo-wt': ['wt belts', 'kukkiwon belts', 'geup'],
+  'belts.html#bo-itf': ['itf belts', 'gup'],
+  'belts.html#bo-ata': ['ata belts', 'songahm belts', ...['orange', 'camo', 'purple', 'brown'].flatMap(askedNext)],
+  'belts.html#bo-ata-tigers': ['ata tigers', 'tiger belt'],
+  'belts.html#bo-wt-black': ['poom ages', 'dan ages', 'black belt degrees'],
+  'belts.html#bo-after': ['next belt', 'which belt is next'],
+  ...Object.fromEntries(['white', 'yellow', 'green', 'blue', 'red'].map((color) => [`belts.html#bo-after-${color}`, askedNext(color)])),
+  'belts.html#bo-stripe': ['belt stripe', 'stripe on a belt', 'belt tag', 'belt tip', 'yellow belt with green stripe', 'yellow belt green stripe'],
+  'belts.html#bo-red': ['red belt or black belt', 'which belt is higher', 'highest belt', 'red and black belt', 'red black belt'],
+  'belts.html#bo-camo': ['camo belt', 'camouflage belt'],
+  'belts.html#bo-purple': ['purple belt', 'brown belt', 'orange belt'],
+  'belts.html#bo-time': ['how long does it take to get a black belt', 'how long to black belt', 'how many years to black belt'],
+  'belts.html#bo-change': ['change schools', 'keep my belt', 'switch from itf to wt', 'new school belt'],
   'belt-test.html': ['belt test', 'belt exam', 'grading', 'promotion test', 'test for the next belt', 'what to know for a belt test', 'how to prepare for a belt test'],
   'belt-test.html#bt-styles': ['black belt test', 'poom test', 'dan test'],
   'belt-test.html#bt-itf-theory': ['itf theory', 'theory test', 'tenets', 'student oath', 'oath', 'taekwondo oath'],

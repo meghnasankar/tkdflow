@@ -164,6 +164,17 @@
     "bottom": 553
    }
   },
+  "belts": {
+   "alt": "TKDflow: Taekwondo belts in order. WT, ITF and ATA, white to black. The figure of the lessons in ready stance beside six belts: white, yellow, green, blue, red and black.",
+   "inputsSha256": "002230e0e4ae8bf3e16d1f18f4c30fd0056485de59d1a3cd5c0f309719f6e013",
+   "imageSha256": "32894428053db4998bfa6eed947ea3501494035b791d9679b032993b1688a23f",
+   "edges": {
+    "left": 719,
+    "top": 80,
+    "right": 883,
+    "bottom": 553
+   }
+  },
   "first-class": {
    "alt": "TKDflow: Your first class. What to wear, ask and expect. The figure of the lessons in ready stance, beside a card with the word 경례, Bow.",
    "inputsSha256": "ead76a72d948fb6ae6b053eb7306f96d73673c725e2dc693bb81f29f8fddde14",
