@@ -142,7 +142,7 @@ function renderResults() {
   const grid = $('forms-grid');
   // The default order ranks by name match while searching; say so in the sort control too.
   const defaultSort = [...$('sort').children].find((o) => o.value === DEFAULT_STATE.sort);
-  if (defaultSort) defaultSort.textContent = ranksBySearch(state) ? 'Closest name match, then curriculum' : SORTS.find((s) => s.id === DEFAULT_STATE.sort).label;
+  if (defaultSort) defaultSort.textContent = ranksBySearch(state) ? 'Closest name match' : SORTS.find((s) => s.id === DEFAULT_STATE.sort).label;
   if (!forms.length) {
     $('results-summary').textContent = 'Showing 0 of 0 forms.';
     showEmpty(grid, 'The forms catalog is empty right now. Please check back later.');

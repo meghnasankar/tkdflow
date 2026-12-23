@@ -56,7 +56,7 @@ test('one glossary: no word stands there twice, each is in one group, and each f
  }
  // Two entries for one technique of the lessons: only where the lessons have one name for two techniques.
  const owners=new Map();for(const t of data.terms.filter(x=>!x.hand))for(const key of t.techniques||[])owners.set(key,[...(owners.get(key)||[]),t.id]);
- assert.deepEqual([...owners].filter(([,ids])=>ids.length>1),[['mountain block',['santeul-makgi','oesanteul-makgi']]]);
+ assert.deepEqual([...owners].filter(([,ids])=>ids.length>1),[['mountain block',['santeul-makgi','hecheo-santeul-makgi','oesanteul-makgi']]]);
  // Every word in one group, in the order of the page; no group too long to practice.
  assert.deepEqual(data.groups.flatMap(g=>g.words),data.terms.map(t=>t.id));
  for(const g of data.groups){assert.ok(g.words.length>=5&&g.words.length<=15,`${g.id}: ${g.words.length} words`);assert.ok(g.title&&g.short,g.id);}
@@ -106,7 +106,7 @@ test('the line in the technique finder: a part of the hand goes with the techniq
  const line=(key,...styles)=>renderMeaning({key,forms:styles.map(id=>({id}))},data.terms,id=>id).replace(/<[^>]+>/g,'').trim();
  assert.equal(line('ridgehand opening block','wt'),'What it means: Hecheo-makgi (Scattered block) with Sonnaldeung (Reverse knife hand)');
  assert.equal(line('knifehand cross low block','wt'),'What it means: Eotgeoreo-makgi (Cross block) with Sonnal (Knife hand)');
- assert.equal(line('mountain block','wt'),'What it means: Santeul-makgi (Mountain block) or Oesanteul-makgi (Single mountain block)');
+ assert.equal(line('mountain block','wt'),'What it means: Santeul-makgi (Mountain block), Hecheo-santeul-makgi (Scattered mountain block) or Oesanteul-makgi (Single mountain block)');
  assert.equal(line('assisted block','wt','itf'),'Kukkiwon’s name: Geodeureo-makgi (Supporting block)');
  assert.equal(line('assisted block','ata'),'Kukkiwon’s name: Geodeureo-makgi (Supporting block)');
  assert.equal(line('spearhand','wt','itf'),'Kukkiwon’s word for the hand: Pyeonsonkkeut (Spear hand)','a part of the hand is not the name of the technique');

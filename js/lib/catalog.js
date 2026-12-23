@@ -60,7 +60,7 @@ const degree = (form) => normalize(form.beltLabel.replace(/\bdan\b/i, 'degree'))
 const CARDINALS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
 /** A grade as the cards write it: 1st, 2nd, 8th. */
-const nth = (n) => `${n}${['st', 'nd', 'rd'][n - 1] || 'th'}`;
+export const nth = (n) => `${n}${['st', 'nd', 'rd'][n - 1] || 'th'}`;
 const ORGANIZATIONS = { world: 'WT', international: 'ITF', american: 'ATA' };
 const asGrade = (word) => { const i = ORDINALS.indexOf(word.trim().toLowerCase()); return i < 0 ? word : nth(i + 1); };
 /** What people type, and how the library's cards say it. The sport's name is left out: it tells no form from another. */
@@ -95,7 +95,7 @@ const ON_THE_WAY = [
 const figure = (word) => String(CARDINALS.indexOf(word) + 1);
 /** Words of a question that do not say which form: “what is the name of the yellow belt form”, “show me all black belt forms”. */
 export const SMALL_WORDS = new Set(('the a an this that these those any some each every all i im id me my we us our you your he she his her him it its they them their ones r ' +
-  'what whats which who how when where wheres why is are am be was were do does did can could should would will has have had got ' +
+  'what whats which who how when where wheres why is are am be was were do does did can cant cannot could should would will has have had got vs versus ' +
   'of for with in on to from at by about as and or need needs want learn know show tell give find see get teach watch read like please help go goes ' +
   'name names called list number many kind kinds type types order mean means meaning there here').split(' '));
 /** “Which form does my son need for yellow belt”. Only after “my”, “her” and such: “do son” is Do-San. */

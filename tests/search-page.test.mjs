@@ -10,12 +10,20 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const main=file=>{const t=read(file);return t.slice(t.indexOf('<main'),t.indexOf('</main>')+7);};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let copy=0;
+/** The events file, with some that are always still to come: these tests must not fail when the last real one of a place is over. */
+const DAY=864e5,inDays=n=>new Date(Date.now()+n*DAY).toISOString().slice(0,10);
+function events(){
+ const data=JSON.parse(read('data/competitions.json')),{status:_,registration:__,...model}=data.events.find(e=>e.start&&/, TX/.test(e.location));
+ const made=(id,name,location,from)=>({...model,id,name,location,start:inDays(from),end:inDays(from+1),year:Number(inDays(from).slice(0,4))});
+ return {...data,events:[...data.events,made('made-1','Quillfeather Cup','Waco, TX',40),made('made-2','Quillfeather Cup Finals','Waco, TX',100),made('made-3','Cup Finals','Quillfeather, TX',130)]};
+}
 /** Opens /search.html with `query`. `missing`: files that do not load; `hold`: the events wait for release(). */
 async function open(query='',{missing=[],hold=false}={}){
  const asked=[];let release=()=>{};const gate=hold?new Promise(r=>{release=r;}):null;
  const env=installDom({url:`https://tkdflow.com/search.html${query}`,fetch:async url=>{
   const path=String(url);asked.push(path);if(/competitions/.test(path)&&gate)await gate;
   if(missing.some(m=>path.includes(m)))throw new TypeError('no network');
+  if(/competitions/.test(path)){const data=events();return {ok:true,status:200,headers:{get:()=>'application/json'},json:async()=>data,text:async()=>JSON.stringify(data)};}
   const text=read(path.replace(/^https:\/\/[^/]+/,'').replace(/^\//,'').replace(/\?.*/,''));
   return {ok:true,status:200,headers:{get:()=>'application/json'},json:async()=>JSON.parse(text),text:async()=>text};
  }});
@@ -68,6 +76,17 @@ run('a screen reader hears the number of answers once, after the typing has stop
 run('nothing is called missing before the events are looked through','?q=texas',{hold:true},async p=>{
  assert.match(p.$('ss-summary').textContent,/^Looking for “texas”/);assert.equal(p.$('ss-note').hidden,true);assert.equal(p.$('ss-places').hidden,true);
  p.release();await settle();assert.match(p.$('ss-summary').textContent,/coming events/);
+});
+
+run('an event opens the calendar with itself first: where its name brings others before it, its month is chosen too','?q=quillfeather',{},async p=>{
+ const links=p.links('ss-events').filter(href=>/q=/.test(href)),of=name=>links.find(href=>new URLSearchParams(href.split('?')[1]).get('q')===name);
+ assert.equal(of('Quillfeather Cup'),'/competitions.html?q=Quillfeather+Cup','first by its name alone');
+ assert.equal(new URLSearchParams(of('Cup Finals').split('?')[1]).get('month'),inDays(130).slice(0,7),'the Quillfeather Cup Finals would come first');
+});
+
+run('nothing found: a place with coming events is offered, though no page tells of it','?q=weekday+quillfeather+championship+xyz',{},async p=>{
+ assert.match(p.$('ss-summary').textContent,/^Nothing found/);
+ const offered=p.$('ss-note').querySelectorAll('a').map(a=>a.textContent);assert.ok(offered.includes('quillfeather'),offered.join());assert.ok(!offered.includes('xyz'));
 });
 
 run('the index does not load: the page says so, keeps the separate searches, and “Try again” works','?q=koryo',{missing:['search-index']},async p=>{

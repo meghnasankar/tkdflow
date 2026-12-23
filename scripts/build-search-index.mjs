@@ -44,7 +44,7 @@ const ALSO_ASKED = {
   'glossary.html': ['glossary', 'dictionary', 'korean words', 'korean terms', 'terminology', 'vocabulary'],
   'glossary.html#g-counting': ['korean numbers', 'numbers in korean', 'count to ten', 'count to 10'],
   'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'vocabulary quiz', 'vocabulary test'],
-  'companions.html': ['print', 'printable', 'pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'download', 'test yourself', 'quiz'],
+  'companions.html': ['print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'test yourself', 'quiz'],
   'school-forms.html': ['my school', 'curriculum', 'belt order', 'for teachers', 'for instructors', 'for coaches'],
   'videos.html': ['videos', 'youtube', 'movies'],
   'history.html': ['who invented taekwondo', 'where taekwondo comes from'],

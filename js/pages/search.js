@@ -1,9 +1,10 @@
 /* Search for the whole site. The index is one small file that is fetched when the page opens. What is typed is looked up here, in the browser: no
-   request carries it. The events are a large file, so they are fetched only once something is asked for and the other answers are shown; they
-   stand below those, so nothing moves when they arrive.
+   request is made for it. (The address has the words, and the browser tells the host that address with the next file or page; About says so.)
+   The events are a large file, so they are fetched only once something is asked for and the other answers are shown; they stand below those, so
+   nothing moves when they arrive.
    The address keeps the words (?q=), so that a link can be shared and Back works. Typing replaces the address and adds nothing to the history;
    a link to another search (“Did you mean Koryo?”) adds one step. */
-import { INDEX_URL, MAX_QUERY, SHOWN, indexProblem, prepareSite, searchSite, searchEvents, betterSpelling, singleWords } from '../lib/site-search.js';
+import { INDEX_URL, MAX_QUERY, SHOWN, indexProblem, prepareSite, searchSite, searchEvents, betterSpelling, singleWords, readAsked } from '../lib/site-search.js';
 import { loadJSON, showError } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
 import { focusTarget } from '../lib/focus-keep.js';
@@ -50,9 +51,14 @@ function groupBox(g, cards) {
 }
 
 const day = (iso) => new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+/** The calendar with this event first. Where its name brings others before it (“U.S. National Championships”), its month is chosen too. */
+function eventLink(ev) {
+  const name = ev.name.slice(0, 120), { lib, events } = calendar, first = lib.filterEvents(events, { q: name })[0];
+  return `/competitions.html?${new URLSearchParams({ q: name, ...(first && first !== ev && ev.start ? { month: ev.start.slice(0, 7) } : {}) })}`;
+}
 function eventCard(ev) {
   const dates = !ev.start ? `${ev.year}, dates to be announced` : ev.start === ev.end ? day(ev.start) : `${day(ev.start)} – ${day(ev.end)}`;
-  return card({ title: ev.name, href: `/competitions.html?${new URLSearchParams({ q: ev.name.slice(0, 120) })}`, note: `${dates} · ${ev.location}` });
+  return card({ title: ev.name, href: eventLink(ev), note: `${dates} · ${ev.location}` });
 }
 const NEARBY = 'TKDflow doesn’t know where you are. Type a state, a city or a country instead of “near me”.';
 /** The coming events for the words, once the calendar is here. */
@@ -79,7 +85,8 @@ function countText(events) {
 function help() {
   const better = betterSpelling(site, found.asked, options());
   if (better) return ['Did you mean ', searchLink(better), '?'];
-  const single = singleWords(site, found.asked, options());
+  const alone = new Set(singleWords(site, found.asked, options())), dated = (word) => calendarState === 'ready' && word.length > 2 && searchEvents(calendar.lib, calendar.events, readAsked(word, site.formNames))?.total;
+  const single = [...new Set(found.asked.telling)].filter((word) => alone.has(word) || (found.asked.telling.length > 1 && dated(word)));   // a place has events, though no page tells of it
   if (single.length) return ['No page has all of these words together. Search for one of them: ', ...single.flatMap((word, i) => [i ? ', ' : '', searchLink(word)]), '.'];
   return ['Try fewer words or another spelling, or look in one place below.'];
 }
