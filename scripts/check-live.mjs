@@ -35,7 +35,7 @@ import {canonicalPath} from './serve.mjs';
 const DEFAULT_ROOT=fileURLToPath(new URL('..',import.meta.url));
 const DEFAULT_ORIGIN='https://tkdflow.com';
 export const LIMITS=Object.freeze({files:100,fileBytes:25*1024*1024,pathLength:300});
-const PUBLIC_EXT=new Set(['.html','.css','.js','.json','.svg','.woff2','.ico','.png','.webp','.jpg','.jpeg','.mp3','.wav','.txt','.xml']);
+const PUBLIC_EXT=new Set(['.html','.css','.js','.json','.svg','.woff2','.ico','.png','.webp','.jpg','.jpeg','.mp3','.wav','.txt','.xml','.ics']);
 const LOOPBACK=new Set(['localhost','127.0.0.1','[::1]']);
 export class UsageError extends Error{}
 const sha=b=>createHash('sha256').update(b).digest('hex');

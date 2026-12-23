@@ -73,7 +73,8 @@
       <h2 class="sr-only" id="events-title">Event listings</h2>
       <div class="tabs" role="group" aria-label="Show">
         <button type="button" class="tab-btn" data-status="upcoming" aria-pressed="true">Upcoming</button>
-        <button type="button" class="tab-btn" data-status="past" aria-pressed="false">Past events</button>
+        <button type="button" class="tab-btn" data-status="saved" aria-pressed="false">Saved</button>
+        <button type="button" class="tab-btn" data-status="past" aria-pressed="false">Past<span class="tab-rest"> events</span></button>
         <button type="button" class="tab-btn" data-status="announced" aria-pressed="false">Dates TBA</button>
         <button type="button" class="tab-btn" data-status="all" aria-pressed="false">All</button>
       </div>
@@ -101,8 +102,21 @@
       <p class="results-summary" id="events-summary" aria-live="polite"></p>
       <button type="button" class="btn btn-secondary btn-sm" id="ev-unstated" hidden></button>
       <div class="active-filters" id="events-active-filters" role="group" aria-label="Active event filters" hidden></div>
+      <div class="saved-panel" id="events-saved" hidden></div>
       <div id="events-list"></div>
       <p class="results-summary" id="events-reviewed"></p>
+      <details class="whole-calendars" id="whole-calendars" hidden>
+        <summary>Add a whole calendar</summary>
+        <p>Subscribe to all events of one organization, or to all in the United States. Your calendar then takes over new and changed dates from this list by itself. Events without firm dates are not in it yet.</p>
+        <div class="filter-field"><label for="feed-choice">Calendar</label><select id="feed-choice" class="select-input"></select></div>
+        <h3>iPhone, iPad and Mac</h3>
+        <p>Open this link and confirm that you want to subscribe. To stop, delete the calendar in your Calendar app.</p>
+        <p><a class="btn btn-secondary btn-sm" id="feed-subscribe" href="/calendars/united-states.ics">Subscribe in Apple Calendar</a></p>
+        <h3>Google Calendar, also for Android</h3>
+        <p>Copy the address and open Google Calendar on a computer: the app cannot add it. Beside “Other calendars”, press the plus sign, choose “From URL” and paste the address (<a href="https://support.google.com/calendar/answer/37100" target="_blank" rel="noopener noreferrer">Google’s help page</a>).</p>
+        <div class="feed-copy"><div class="filter-field"><label for="feed-address">Address of the calendar</label><input type="text" id="feed-address" class="select-input" readonly></div><button type="button" class="btn btn-secondary btn-sm" id="feed-copy">Copy address</button></div>
+        <p class="feed-status" id="feed-status" role="status"></p>
+      </details>
     </section>
 
     <div class="notice notice-info events-notice" id="events-notice">

@@ -35,6 +35,11 @@ export function eventStatus(ev, now = new Date()) {
   return 'upcoming';
 }
 
+/** Past, or canceled and its days have gone by. A postponed event is never over: its new date is still to come. */
+export function isOver(ev, now = new Date(), status = eventStatus(ev, now)) {
+  return status === 'past' || (status === 'cancelled' && Boolean(ev.end) && now >= eventWindow(ev).end);
+}
+
 /** 'event-finished' | 'registration-closed' | 'unverified' | 'see-organiser'.
  *  A passed registration deadline is NOT the same as a finished event. */
 export function registrationState(ev, now = new Date()) {
@@ -183,12 +188,14 @@ function matchesEvent(ev,f,status,skip) {
 }
 /** A shared status snapshot avoids repeated time-zone calculations across facets. */
 export function eventStatuses(events,now=new Date()) { return new Map(events.map(ev=>[ev,eventStatus(ev,now)])); }
-/** The next event first, and past ones newest first. With all dates, everything that is still to come precedes what is over. */
+/** The next event first, and past ones newest first. With all dates, and among the saved events (the page passes only those, whatever their
+ *  dates), everything that is still to come precedes what is over. A postponed event whose old days have gone by is still to come for
+ *  whoever saved it. */
 export function filterEvents(events, filters, now = new Date(), statuses = eventStatuses(events,now)) {
   const f={...DEFAULT_FILTERS,...filters},found=events.filter(ev=>matchesEvent(ev,f,statuses.get(ev)));
   const soonest=(a,b)=>(a.start||`${a.year}-99-99`).localeCompare(b.start||`${b.year}-99-99`),newest=(a,b)=>(b.start||'').localeCompare(a.start||'');
-  if(f.status!=='all')return found.sort(f.status==='past'?newest:soonest);
-  const over=new Set(found.filter(ev=>{const status=statuses.get(ev);return status==='past'||(status!=='upcoming'&&status!=='ongoing'&&ev.end&&now>=eventWindow(ev).end);}));
+  if(f.status!=='all'&&f.status!=='saved')return found.sort(f.status==='past'?newest:soonest);
+  const over=new Set(found.filter(ev=>{const status=statuses.get(ev);return isOver(ev,now,status)||(f.status==='all'&&status==='postponed'&&ev.end&&now>=eventWindow(ev).end);}));
   return [...found.filter(ev=>!over.has(ev)).sort(soonest),...[...over].sort(newest)];
 }
 /** How many more events the chosen discipline leaves out only because their pages do not say whether they have it. */
@@ -220,7 +227,7 @@ export function eventFiltersFromParams(params,events) {
   if(events.some(ev=>String(ev.year)===p.get('year')))f.year=p.get('year');
   if(events.some(ev=>ev.eventTypes?.includes(p.get('type'))))f.type=p.get('type');
   f.unstated=f.type!=='all'&&p.get('unstated')==='1';
-  if(['upcoming','past','all','announced'].includes(p.get('status')))f.status=p.get('status');
+  if(['upcoming','saved','past','all','announced'].includes(p.get('status')))f.status=p.get('status');
   if(/^\d{4}-(0[1-9]|1[0-2])$/.test(p.get('month')||''))f.month=p.get('month');
   f.major=p.get('major')==='1'; f.q=(p.get('q')||'').slice(0,120);
   return f;

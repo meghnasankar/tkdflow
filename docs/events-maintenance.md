@@ -14,6 +14,21 @@ Never invent a future edition or dates from last year's pattern. Announced but u
 
 Major flags are for major championships/circuits, particularly ATU Nationals, AAU Nationals, USATKD Nationals, ATA nationals/worlds and international championships. Courses and camps are not major championships. For USATKD, AAU and ATU, whose majors have shortcuts on the page, `major` is true exactly for championships and selections (`kind`) of national or international `level`; a test checks it. Preserve ATA Class A/B/C labels as organiserClass (the card of an upcoming Class C listing and its calendar file then say by themselves that students can compete only if their school’s owner is hosting or co-hosting it, as ATA’s [tournament rules](https://atamartialarts.com/events/tournament-rules/) and Class C event pages do; the sentence is `entryNote` in `js/lib/events.js`); class tiers alone do not establish a local/national/international level. Keep ITF organizations/circuits distinct. Keep separate para, poomsae, kyorugi or age-group events when their official entries are distinct.
 
+### Registration deadlines
+
+`registrationDeadline` is one day: the last day on which an athlete can still enter, as the organizer states it. While it is ahead, the card shows it as "Registration closes", and calendar files have an entry of its own for it. Where an organizer gives different last days (coaches and athletes, or two time zones), leave it null and say so in `notes`, as now for the 2027 USA Taekwondo Team Trials, or agree on a rule first.
+
+### Saved events and calendars
+
+Visitors save events in their own browser by `id`, with the name, dates, place and page as they were then (`js/lib/saved-events.js`). The page tells them when the dates or the place are different now, and when the event is canceled or postponed. So:
+
+- Keep the `id` of an event for good, also when its date, name or year of listing changes. A new id looks like an event that left the list, and it is a second event in calendars.
+- Write a place the same way as before unless it really changed: every difference in `location` is told as a new place.
+- Do not take a canceled event out of the list: set its `status` to `cancelled`, or to `postponed`, and keep its dates. Those who saved it are told that; without the listing they only read that it is no longer listed. When a postponed event has its new date, set it back to `scheduled` with the new date under the same `id`.
+- A deleted duplicate is shown as "no longer listed" to those who had saved it. Where there is a choice, keep the older id.
+
+`scripts/build-calendars.mjs` writes `calendars/*.ics` from the list: one calendar with all events in the United States and one per organization, for people who subscribe to them. The files depend only on `data/competitions.json` ("today" is `lastReviewed`), and `npm run check` fails when they are out of date. Events without firm dates, canceled and postponed ones are not in them. An organization keeps its file while it has any event in the list, also a past one, because a file that goes away is an error in every calendar that uses it; the page offers only those with coming events. The name of the file comes from `organization`: do not rename one without need.
+
 ### Disciplines
 
 `eventTypes` lists only what an official page, information packet or rule book of the organizer states for that event: `sparring`, `poomsae`, `patterns`, `para`, `breaking` and so on. Leave it empty where nothing is stated; a badge, a logo or last year's edition is not a statement. Where the pages name some disciplines and leave the rest open ("details to follow"), list those, set `eventTypesPartial: true` and say in `notes` that "other disciplines are not stated yet" or "full program not published yet"; a test compares the two.
@@ -42,9 +57,9 @@ Known initial coverage is broad published-calendar coverage, not every local eve
    - FAILED with words ("no answer in 20 s", a connection error): run the script again later before changing anything.
    - REFUSED: the site turns scripts away (AAU does). Open the address in a browser.
    - ITF Vienna's site answers every address in the same way, also those of events that do not exist. Compare its listings with its [calendar](https://itf-tkd.org/events/) instead.
-6. Run `node --test tests/events.test.mjs`, then `npm run check`. Inspect a representative desktop and phone preview: year, country, state, region, organization, major, discipline, format, TBA and month filters, link destinations, pagination and empty states. Check at least AAU, ATU and USATKD major-event records.
+6. Run `node scripts/build-calendars.mjs` after the last change to the list and commit the files in `calendars/` with it. Then run `node --test tests/events.test.mjs tests/calendars.test.mjs` and `npm run check`. Inspect a representative desktop and phone preview: year, country, state, region, organization, major, discipline, format, TBA and month filters, link destinations, pagination and empty states. Check at least AAU, ATU and USATKD major-event records.
 7. Use the isolated `/Users/visakh/projects/tkdflow/.git/tkdflow-gh` profile only (Meghna). Commit the event changes, push a review branch, create a PR and attach it to the chat. Wait for CI and the hosting preview, then merge verified event changes. If the production webhook does not start, use the authenticated hosting dashboard to deploy main or promote the verified preview only after its code tree is confirmed identical to main; do not change project security or account settings. Do not change account/cloud settings or other product features as part of this routine.
-8. Verify production JSON matches the released data, the events page loads correctly, links use HTTPS and no temporary files are public. Synchronize only the released changes into the original checkout with before-hash checks and a backup.
+8. Verify production JSON matches the released data, `npm run check:live -- calendars/united-states.ics` passes and that address answers with the type `text/calendar`, the events page loads correctly, links use HTTPS and no temporary files are public. Synchronize only the released changes into the original checkout with before-hash checks and a backup.
 9. Report material additions, corrections, cancellations, major-event announcements and coverage gaps. If access, source conflicts or tests block publication, keep the last verified release live and report the concrete blocker.
 
 ## Weekly review log

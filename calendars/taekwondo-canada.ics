@@ -1,0 +1,106 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TKDflow//Event calendar//EN
+CALSCALE:GREGORIAN
+NAME:Taekwondo events: Taekwondo Canada (TKDflow)
+X-WR-CALNAME:Taekwondo events: Taekwondo Canada (TKDflow)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:taekwondo-canada-taekwondo-canada-national-championships-2026@events.tk
+ dflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260205
+DTEND;VALUE=DATE:20260208
+SUMMARY:Taekwondo Canada National Championships
+LOCATION:Halifax\, NS\, Canada
+URL:https://taekwondo-canada.com/events/list/?tribe_event_display=past&trib
+ e_paged=1
+DESCRIPTION:Taekwondo Canada\n\nOfficial event page: https://taekwondo-cana
+ da.com/events/list/?tribe_event_display=past&tribe_paged=1\n\nSource check
+ ed: 2026-11-16\n\nFrom the event list on tkdflow.com. Check the official e
+ vent page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taekwondo-canada-canada-open-2026@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260226
+DTEND;VALUE=DATE:20260301
+SUMMARY:Canada Open
+LOCATION:Calgary\, AB\, Canada
+URL:https://taekwondo-canada.com/event/2026-canada-open/
+DESCRIPTION:Taekwondo Canada\n\nOfficial event page: https://taekwondo-cana
+ da.com/event/2026-canada-open/\n\nSource checked: 2026-12-06\n\nFrom the e
+ vent list on tkdflow.com. Check the official event page before you registe
+ r or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taekwondo-canada-kukkiwon-itm-and-tpe-examiners-course-2027@events.tkdf
+ low.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270118
+SUMMARY:Kukkiwon ITM and TPE Examiners Course
+LOCATION:Toronto\, ON\, Canada
+URL:https://taekwondo-canada.com/event/kukkiwon-itm-and-tpe-examiners-cours
+ e/
+DESCRIPTION:Taekwondo Canada\n\nRegistration deadline: December 18\, 2026 a
+ t 5 p.m. EST (the organizer’s stated time). International Taekwondo Mast
+ er Course (ITM) January 11–14\, 2027\; Taekwondo Poom/Dan Examiner Cours
+ e (TPE) January 15–17\, 2027. Courtyard by Marriott Toronto Downtown\, 4
+ 75 Yonge Street\, Toronto.\n\nOfficial event page: https://taekwondo-canad
+ a.com/event/kukkiwon-itm-and-tpe-examiners-course/\n\nSource checked: 2026
+ -12-14\n\nFrom the event list on tkdflow.com. Check the official event pag
+ e before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taekwondo-canada-taekwondo-canada-national-championships-2027@events.tk
+ dflow.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270305
+SUMMARY:Taekwondo Canada National Championships
+LOCATION:Vancouver\, BC\, Canada
+URL:https://taekwondo-canada.com/event/2027-national-championships/
+DESCRIPTION:Taekwondo Canada\n\nOfficial event page: https://taekwondo-cana
+ da.com/event/2027-national-championships/\n\nSource checked: 2026-12-14\n\
+ nFrom the event list on tkdflow.com. Check the official event page before 
+ you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taekwondo-canada-canada-open-2027@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:Canada Open
+LOCATION:Vancouver\, BC\, Canada
+URL:https://taekwondo-canada.com/event/2027-canada-open/
+DESCRIPTION:Taekwondo Canada\n\nRegistration closes February 14\, 2027.\n\n
+ Canada Place. World Taekwondo G2 event: poomsae on March 5\, sparring on M
+ arch 6–7. Late registration\, at a higher fee\, runs from February 8 to 
+ 14\; there is no registration on site.\n\nOfficial event page: https://tae
+ kwondo-canada.com/event/2027-canada-open/\n\nSource checked: 2026-12-23\n\
+ nFrom the event list on tkdflow.com. Check the official event page before 
+ you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taekwondo-canada-canada-open-2027-registration@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Registration closes: Canada Open
+URL:https://taekwondo-canada.com/event/2027-canada-open/
+DESCRIPTION:Last day to register\, as the organizer gives it. The event: Ma
+ rch 5\, 2027\, Vancouver\, BC\, Canada. Check the official page for the ti
+ me of day and the fee.\n\nOfficial event page: https://taekwondo-canada.co
+ m/event/2027-canada-open/\n\nSource checked: 2026-12-23\n\nFrom the event 
+ list on tkdflow.com. Check the official event page before you register or 
+ travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

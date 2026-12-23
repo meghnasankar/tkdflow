@@ -1,0 +1,326 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TKDflow//Event calendar//EN
+CALSCALE:GREGORIAN
+NAME:Taekwondo events: PATU (TKDflow)
+X-WR-CALNAME:Taekwondo events: PATU (TKDflow)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:patu-qualifying-central-american-and-caribbean-games-2026-2026@events.t
+ kdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260409
+DTEND;VALUE=DATE:20260411
+SUMMARY:Qualifying Central American and Caribbean Games 2026
+LOCATION:Santo Domingo\, Dominican Republic
+URL:https://www.patutkd.org/en/event/qualifying-central-american-and-caribb
+ ea-games-2026/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/q
+ ualifying-central-american-and-caribbea-games-2026/\n\nSource checked: 202
+ 6-11-16\n\nFrom the event list on tkdflow.com. Check the official event pa
+ ge before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-dominican-open-2026-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260413
+SUMMARY:Dominican Open 2026
+LOCATION:Santo Domingo\, Dominican Republic
+URL:https://www.patutkd.org/en/event/domincan-open-2026/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/d
+ omincan-open-2026/\n\nSource checked: 2026-11-16\n\nFrom the event list on
+  tkdflow.com. Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-south-american-youth-games-taekwondo-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260421
+DTEND;VALUE=DATE:20260425
+SUMMARY:South American Youth Games — Taekwondo
+LOCATION:Panama City\, Panama
+URL:https://www.patutkd.org/en/event/iv-juegos-suramericanos-de-la-juventud
+ -panama-2026/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/i
+ v-juegos-suramericanos-de-la-juventud-panama-2026/\n\nSource checked: 2026
+ -11-16\n\nFrom the event list on tkdflow.com. Check the official event pag
+ e before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-pan-american-para-poomsae-championships-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260507
+DTEND;VALUE=DATE:20260508
+SUMMARY:Pan American Para Poomsae Championships
+LOCATION:Rio de Janeiro\, Brazil
+URL:https://www.patutkd.org/en/event/campeonato-panamericano-para-taekwondo
+ -adultos-poomsae-g4-2026/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/c
+ ampeonato-panamericano-para-taekwondo-adultos-poomsae-g4-2026/\n\nSource c
+ hecked: 2026-11-16\n\nFrom the event list on tkdflow.com. Check the offici
+ al event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-pan-american-senior-taekwondo-championships-2026@events.tkdflow.co
+ m
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260507
+DTEND;VALUE=DATE:20260509
+SUMMARY:Pan American Senior Taekwondo Championships
+LOCATION:Rio de Janeiro\, Brazil
+URL:https://www.patutkd.org/en/event/campeonato-panamericano-adultos-g4-202
+ 6/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/c
+ ampeonato-panamericano-adultos-g4-2026/\n\nSource checked: 2026-11-16\n\nF
+ rom the event list on tkdflow.com. Check the official event page before yo
+ u register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-pan-american-open-2026-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260509
+DTEND;VALUE=DATE:20260511
+SUMMARY:Pan American Open 2026
+LOCATION:Rio de Janeiro\, Brazil
+URL:https://www.patutkd.org/en/event/campeonato-panamericano-open-2026-2/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/c
+ ampeonato-panamericano-open-2026-2/\n\nSource checked: 2026-11-16\n\nFrom 
+ the event list on tkdflow.com. Check the official event page before you re
+ gister or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-pan-american-para-kyorugi-championships-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260510
+DTEND;VALUE=DATE:20260511
+SUMMARY:Pan American Para Kyorugi Championships
+LOCATION:Rio de Janeiro\, Brazil
+URL:https://www.patutkd.org/en/event/campeonato-panamericano-para-taekwondo
+ -adultos-kyorugi-g4-2026/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/c
+ ampeonato-panamericano-para-taekwondo-adultos-kyorugi-g4-2026/\n\nSource c
+ hecked: 2026-11-16\n\nFrom the event list on tkdflow.com. Check the offici
+ al event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-fisu-america-2026-taekwondo-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260723
+DTEND;VALUE=DATE:20260725
+SUMMARY:FISU America 2026 — Taekwondo
+LOCATION:Lima\, Peru
+URL:https://www.patutkd.org/en/event/fisu-america-2026/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/f
+ isu-america-2026/\n\nSource checked: 2026-11-16\n\nFrom the event list on 
+ tkdflow.com. Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-central-american-and-caribbean-games-taekwondo-2026@events.tkdflow
+ .com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260725
+DTEND;VALUE=DATE:20260729
+SUMMARY:Central American and Caribbean Games — Taekwondo
+LOCATION:Santo Domingo\, Dominican Republic
+URL:https://www.patutkd.org/en/event/13671/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/1
+ 3671/\n\nSource checked: 2026-11-16\n\nFrom the event list on tkdflow.com.
+  Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-colombia-open-g1-2026-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260805
+DTEND;VALUE=DATE:20260808
+SUMMARY:Colombia Open G1 2026
+LOCATION:Sincelejo\, Colombia
+URL:https://www.patutkd.org/en/event/colombia-open-g1-2026/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/c
+ olombia-open-g1-2026/\n\nSource checked: 2026-11-16\n\nFrom the event list
+  on tkdflow.com. Check the official event page before you register or trav
+ el.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-wt-president-s-cup-america-2026-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260826
+DTEND;VALUE=DATE:20260829
+SUMMARY:WT President’s Cup America 2026
+LOCATION:Lima\, Peru
+URL:https://www.patutkd.org/en/event/wt-presidents-cup-america-2026/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/w
+ t-presidents-cup-america-2026/\n\nSource checked: 2026-11-16\n\nFrom the e
+ vent list on tkdflow.com. Check the official event page before you registe
+ r or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-peru-pan-am-series-patu12-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260829
+DTEND;VALUE=DATE:20260831
+SUMMARY:Peru — Pan Am Series PATU12
+LOCATION:Lima\, Peru
+URL:https://www.patutkd.org/en/event/peru-pan-am-series-patu12/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/p
+ eru-pan-am-series-patu12/\n\nSource checked: 2026-11-16\n\nFrom the event 
+ list on tkdflow.com. Check the official event page before you register or 
+ travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-ecuador-pan-am-series-patu12-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260909
+DTEND;VALUE=DATE:20260911
+SUMMARY:Ecuador — Pan Am Series PATU12
+LOCATION:Quito\, Ecuador
+URL:https://www.patutkd.org/en/event/ecuador-pan-am-series-patu12/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/e
+ cuador-pan-am-series-patu12/\n\nSource checked: 2026-11-16\n\nFrom the eve
+ nt list on tkdflow.com. Check the official event page before you register 
+ or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-pan-american-children-s-championships-2026-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260909
+DTEND;VALUE=DATE:20260911
+SUMMARY:Pan American Children’s Championships 2026
+LOCATION:Quito\, Ecuador
+URL:https://www.patutkd.org/en/event/campeonato-panamericano-infantil-2026-
+ ecuador/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/c
+ ampeonato-panamericano-infantil-2026-ecuador/\n\nSource checked: 2026-11-1
+ 6\n\nFrom the event list on tkdflow.com. Check the official event page bef
+ ore you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-copa-de-naciones-2026-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260914
+SUMMARY:Copa de Naciones 2026
+LOCATION:Quito\, Ecuador
+URL:https://www.patutkd.org/en/event/copa-de-naciones-2026/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/c
+ opa-de-naciones-2026/\n\nSource checked: 2026-11-16\n\nFrom the event list
+  on tkdflow.com. Check the official event page before you register or trav
+ el.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-brazil-open-30-taekwondo-championship-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260924
+DTEND;VALUE=DATE:20260928
+SUMMARY:Brazil Open 30 Taekwondo Championship
+LOCATION:Londrina\, Brazil
+URL:https://www.patutkd.org/en/event/brazil-open-30-taekwondo-championship/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/b
+ razil-open-30-taekwondo-championship/\n\nSource checked: 2026-11-16\n\nFro
+ m the event list on tkdflow.com. Check the official event page before you 
+ register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-colombia-pan-am-series-patu12-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261005
+DTEND;VALUE=DATE:20261012
+SUMMARY:Colombia — Pan Am Series PATU12
+LOCATION:Sogamoso\, Colombia
+URL:https://www.patutkd.org/en/event/colombia-pan-am-series-patu12/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/c
+ olombia-pan-am-series-patu12/\n\nSource checked: 2026-11-16\n\nFrom the ev
+ ent list on tkdflow.com. Check the official event page before you register
+  or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-honduras-pan-am-series-patu12-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261019
+SUMMARY:Honduras — Pan Am Series PATU12
+LOCATION:Tegucigalpa\, Honduras
+URL:https://www.patutkd.org/en/event/honduras-pan-am-series-patu12/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/h
+ onduras-pan-am-series-patu12/\n\nSource checked: 2026-11-16\n\nFrom the ev
+ ent list on tkdflow.com. Check the official event page before you register
+  or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-3rd-pan-american-kukkiwon-cup-2026@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261116
+SUMMARY:3rd Pan American Kukkiwon Cup
+LOCATION:Lima\, Peru
+URL:https://www.patutkd.org/en/event/3era-copa-panamericana-kukkiwon-2026/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/3
+ era-copa-panamericana-kukkiwon-2026/\n\nSource checked: 2026-11-16\n\nFrom
+  the event list on tkdflow.com. Check the official event page before you r
+ egister or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-technical-taekwondo-festival-2026-2026@events.tkdflow.com
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261207
+SUMMARY:Technical Taekwondo Festival 2026
+LOCATION:Santiago\, Chile
+URL:https://www.patutkd.org/en/event/festival-tecnico-de-taekwondo-2026/
+DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/f
+ estival-tecnico-de-taekwondo-2026/\n\nSource checked: 2026-11-29\n\nFrom t
+ he event list on tkdflow.com. Check the official event page before you reg
+ ister or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-referee-congress-2027@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270208
+SUMMARY:PATU12 Pan American Referee Congress
+LOCATION:Aguascalientes\, Mexico
+URL:https://www.patutkd.org/en/event/congreso-panamericano-de-arbitraje-pat
+ u12/
+DESCRIPTION:PATU\n\nIn-person referee education. The online PATU Congress i
+ s a separate event.\n\nOfficial event page: https://www.patutkd.org/en/eve
+ nt/congreso-panamericano-de-arbitraje-patu12/\n\nSource checked: 2026-12-2
+ 0\n\nFrom the event list on tkdflow.com. Check the official event page bef
+ ore you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-online-congress-2027@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270208
+SUMMARY:PATU 2027 Congress
+LOCATION:Online
+URL:https://www.patutkd.org/en/event/patu-2027-congress/
+DESCRIPTION:PATU\n\nOnline education. See the official English or Spanish o
+ utline for session times.\n\nOfficial event page: https://www.patutkd.org/
+ en/event/patu-2027-congress/\n\nSource checked: 2026-12-20\n\nFrom the eve
+ nt list on tkdflow.com. Check the official event page before you register 
+ or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,2 +1,4 @@
 # Keep pinned third-party bytes intact; check whitespace in our own source.
 vendor/three/*.js -whitespace
+# Calendar files need CRLF line ends, and a folded line may end with a space (RFC 5545).
+calendars/*.ics -text -whitespace

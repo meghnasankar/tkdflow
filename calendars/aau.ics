@@ -1,0 +1,365 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TKDflow//Event calendar//EN
+CALSCALE:GREGORIAN
+NAME:Taekwondo events: AAU (TKDflow)
+X-WR-CALNAME:Taekwondo events: AAU (TKDflow)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:aau-southeastern-aau-taekwondo-district-championship-2026@events.tkdflo
+ w.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20260320
+DTEND;VALUE=DATE:20260321
+SUMMARY:Southeastern AAU Taekwondo District Championship
+LOCATION:Smyrna\, TN\, United States
+URL:https://image.aausports.org/dnn/tkd/SEAAU2026LicenseApp.pdf
+DESCRIPTION:AAU\n\nOfficial event page: https://image.aausports.org/dnn/tkd
+ /SEAAU2026LicenseApp.pdf\n\nSource checked: 2026-11-16\n\nFrom the event l
+ ist on tkdflow.com. Check the official event page before you register or t
+ ravel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-aau-taekwondo-national-championships-2026@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20260628
+DTEND;VALUE=DATE:20260705
+SUMMARY:AAU Taekwondo National Championships
+LOCATION:Fort Lauderdale\, FL\, United States
+URL:https://aausports.org/taekwondo/2026-nationals
+DESCRIPTION:AAU\n\nAAU official championship page gives June 28–July 4. T
+ he linked Uventex registration listing uses June 28–July 5\; follow AAU
+ ’s competition schedule.\n\nOfficial event page: https://aausports.org/t
+ aekwondo/2026-nationals\n\nSource checked: 2026-12-06\n\nFrom the event li
+ st on tkdflow.com. Check the official event page before you register or tr
+ avel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-usat-joint-training-camp-2026-12@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:AAU Taekwondo × USA Taekwondo Joint Training Camp
+LOCATION:Rock Hill\, SC\, United States
+URL:https://image.aausports.org/dnn/tkd/AAU-x-USAT-Joint-Training-Camp-Flye
+ r.jpg
+DESCRIPTION:AAU\n\nFlyer: Rock Hill Sports & Event Center. The sparring ref
+ eree certification runs December 11–12.\n\nOfficial event page: https://
+ image.aausports.org/dnn/tkd/AAU-x-USAT-Joint-Training-Camp-Flyer.jpg\n\nSo
+ urce checked: 2026-12-06\n\nFrom the event list on tkdflow.com. Check the 
+ official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-tournament-of-champions-2026-12@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:AAU Tournament of Champions
+LOCATION:Fort Myers\, FL\, United States
+URL:https://image.aausports.org/dnn/tkd/TOC%20FLYER.jpg
+DESCRIPTION:AAU\n\nQualifier for the 2027 AAU Nationals. Flyer: Fort Myers 
+ Skatium.\n\nOfficial event page: https://image.aausports.org/dnn/tkd/TOC%2
+ 0FLYER.jpg\n\nSource checked: 2026-12-23\n\nFrom the event list on tkdflow
+ .com. Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-new-jersey-state-hanmadang-sport-poomsae-qualifier-2027@events.tkdf
+ low.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:4th New Jersey State Hanmadang & Sport Poomsae Qualifier
+LOCATION:Elmwood Park\, NJ\, United States
+URL:https://image.aausports.org/dnn/tkd/image1%281%29.jpeg
+DESCRIPTION:AAU\n\nAAU-licensed\; listed on the AAU 2026-27 licensed events
+  page. Flyer: Elmwood Park Memorial High School.\n\nOfficial event page: h
+ ttps://image.aausports.org/dnn/tkd/image1%281%29.jpeg\n\nSource checked: 2
+ 026-12-23\n\nFrom the event list on tkdflow.com. Check the official event 
+ page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-georgia-state-championship-2027@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:AAU Georgia State Taekwondo Championship
+LOCATION:Austell\, GA\, United States
+URL:https://image.aausports.org/dnn/tkd/AAU%20GEORGIA%20STATE%20Taekwondo%2
+ 0Championship.pdf
+DESCRIPTION:AAU\n\nRegistration closes February 5\, 2027.\n\nFlyer: South C
+ obb High School.\n\nOfficial event page: https://image.aausports.org/dnn/t
+ kd/AAU%20GEORGIA%20STATE%20Taekwondo%20Championship.pdf\n\nSource checked:
+  2026-12-23\n\nFrom the event list on tkdflow.com. Check the official even
+ t page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-georgia-state-championship-2027-registration@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Registration closes: AAU Georgia State Taekwondo Championship
+URL:https://image.aausports.org/dnn/tkd/AAU%20GEORGIA%20STATE%20Taekwondo%2
+ 0Championship.pdf
+DESCRIPTION:Last day to register\, as the organizer gives it. The event: Fe
+ bruary 6\, 2027\, Austell\, GA\, United States. Check the official page fo
+ r the time of day and the fee.\n\nOfficial event page: https://image.aausp
+ orts.org/dnn/tkd/AAU%20GEORGIA%20STATE%20Taekwondo%20Championship.pdf\n\nS
+ ource checked: 2026-12-23\n\nFrom the event list on tkdflow.com. Check the
+  official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-super-regional-south-2027@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:2027 AAU Taekwondo Super Regional South (A10)
+LOCATION:Northlake\, TX\, United States
+URL:https://image.aausports.org/dnn/tkd/super%20regional%20texas.jpg
+DESCRIPTION:AAU\n\nRegistration closes February 3\, 2027.\n\nFlyer: Star Ce
+ nter Multi Sport\; weigh-ins Friday\, February 5. The registration date is
+  the end of late registration.\n\nOfficial event page: https://image.aausp
+ orts.org/dnn/tkd/super%20regional%20texas.jpg\n\nSource checked: 2026-12-2
+ 3\n\nFrom the event list on tkdflow.com. Check the official event page bef
+ ore you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-super-regional-south-2027-registration@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:Registration closes: 2027 AAU Taekwondo Super Regional South (A10)
+URL:https://image.aausports.org/dnn/tkd/super%20regional%20texas.jpg
+DESCRIPTION:Last day to register\, as the organizer gives it. The event: Fe
+ bruary 6\, 2027\, Northlake\, TX\, United States. Check the official page 
+ for the time of day and the fee.\n\nOfficial event page: https://image.aau
+ sports.org/dnn/tkd/super%20regional%20texas.jpg\n\nSource checked: 2026-12
+ -23\n\nFrom the event list on tkdflow.com. Check the official event page b
+ efore you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-super-regional-east-2027@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:2027 AAU Taekwondo Super Regional East (A10)
+LOCATION:Sarasota\, FL\, United States
+URL:https://image.aausports.org/dnn/tkd/east%20super%20regional%20fl.jpg
+DESCRIPTION:AAU\n\nRegistration closes February 10\, 2027.\n\nFlyer: Robart
+ s Arena\; weigh-ins Friday\, February 12. The registration date is the end
+  of late registration.\n\nOfficial event page: https://image.aausports.org
+ /dnn/tkd/east%20super%20regional%20fl.jpg\n\nSource checked: 2026-12-23\n\
+ nFrom the event list on tkdflow.com. Check the official event page before 
+ you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-super-regional-east-2027-registration@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:Registration closes: 2027 AAU Taekwondo Super Regional East (A10)
+URL:https://image.aausports.org/dnn/tkd/east%20super%20regional%20fl.jpg
+DESCRIPTION:Last day to register\, as the organizer gives it. The event: Fe
+ bruary 13\, 2027\, Sarasota\, FL\, United States. Check the official page 
+ for the time of day and the fee.\n\nOfficial event page: https://image.aau
+ sports.org/dnn/tkd/east%20super%20regional%20fl.jpg\n\nSource checked: 202
+ 6-12-23\n\nFrom the event list on tkdflow.com. Check the official event pa
+ ge before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-oregon-taekwondo-state-qualifier-2027@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:2027 AAU Oregon Taekwondo State Qualifier
+LOCATION:Portland\, OR\, United States
+URL:https://image.aausports.org/dnn/tkd/Dynamic%20Blue%20Taekwondo%20Qualif
+ ier%20Poster.jpg
+DESCRIPTION:AAU\n\nAAU-licensed\; listed on the AAU 2026-27 licensed events
+  page. Flyer: Parkrose High School.\n\nOfficial event page: https://image.
+ aausports.org/dnn/tkd/Dynamic%20Blue%20Taekwondo%20Qualifier%20Poster.jpg\
+ n\nSource checked: 2026-12-23\n\nFrom the event list on tkdflow.com. Check
+  the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-new-york-metropolitan-state-championships-2027@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270314
+SUMMARY:2027 AAU New York Metropolitan State Championships
+LOCATION:Carle Place\, NY\, United States
+URL:https://image.aausports.org/dnn/tkd/Event%20Flyer%20-%202027%20AAU%20Ne
+ w%20York%20Metropolitan%20State%20Championships.pdf
+DESCRIPTION:AAU\n\nAAU-licensed\; hosted by NY Metro TKD. The flyer names t
+ he town\, not a venue.\n\nOfficial event page: https://image.aausports.org
+ /dnn/tkd/Event%20Flyer%20-%202027%20AAU%20New%20York%20Metropolitan%20Stat
+ e%20Championships.pdf\n\nSource checked: 2026-12-06\n\nFrom the event list
+  on tkdflow.com. Check the official event page before you register or trav
+ el.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-gulf-district-championships-2027@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:AAU Taekwondo Gulf District Championships
+LOCATION:Huntsville\, TX\, United States
+URL:https://image.aausports.org/dnn/tkd/Gulf%20flyer%202.png
+DESCRIPTION:AAU\n\nFlyer: Bernard G. Johnson Coliseum.\n\nOfficial event pa
+ ge: https://image.aausports.org/dnn/tkd/Gulf%20flyer%202.png\n\nSource che
+ cked: 2026-12-06\n\nFrom the event list on tkdflow.com. Check the official
+  event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-ohio-district-qualifier-2027@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:2027 AAU Ohio State District Qualifier
+LOCATION:Liberty Township\, OH\, United States
+URL:https://image.aausports.org/dnn/tkd/2027%20Ohio%20District%20Qualifier%
+ 20pg%202.pdf
+DESCRIPTION:AAU\n\nRegistration closes March 29\, 2027.\n\nFlyer: Lakota Ea
+ st High School campus. Late registration closes March 29\, 2027.\n\nOffici
+ al event page: https://image.aausports.org/dnn/tkd/2027%20Ohio%20District%
+ 20Qualifier%20pg%202.pdf\n\nSource checked: 2026-12-23\n\nFrom the event l
+ ist on tkdflow.com. Check the official event page before you register or t
+ ravel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-ohio-district-qualifier-2027-registration@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Registration closes: 2027 AAU Ohio State District Qualifier
+URL:https://image.aausports.org/dnn/tkd/2027%20Ohio%20District%20Qualifier%
+ 20pg%202.pdf
+DESCRIPTION:Last day to register\, as the organizer gives it. The event: Ap
+ ril 3\, 2027\, Liberty Township\, OH\, United States. Check the official p
+ age for the time of day and the fee.\n\nOfficial event page: https://image
+ .aausports.org/dnn/tkd/2027%20Ohio%20District%20Qualifier%20pg%202.pdf\n\n
+ Source checked: 2026-12-23\n\nFrom the event list on tkdflow.com. Check th
+ e official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-new-england-district-qualifier-2027@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:2027 AAU Taekwondo New England District Qualifier
+LOCATION:To be announced\, United States
+URL:https://image.aausports.org/dnn/tkd/2027%20nedq.png
+DESCRIPTION:AAU\n\nAAU-licensed\; the flyer states the date but no venue or
+  city.\n\nOfficial event page: https://image.aausports.org/dnn/tkd/2027%20
+ nedq.png\n\nSource checked: 2026-12-06\n\nFrom the event list on tkdflow.c
+ om. Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-red-river-qualifier-oklahoma-2027@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:Red River Qualifier — Oklahoma State Taekwondo Championship
+LOCATION:To be announced\, OK\, United States
+URL:https://image.aausports.org/dnn/tkd/Red%20River%20qualifier%202027.jpg
+DESCRIPTION:AAU\n\nSave-the-date flyer: location "Southern Oklahoma (TBA)".
+ \n\nOfficial event page: https://image.aausports.org/dnn/tkd/Red%20River%2
+ 0qualifier%202027.jpg\n\nSource checked: 2026-12-06\n\nFrom the event list
+  on tkdflow.com. Check the official event page before you register or trav
+ el.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-tennessee-state-championship-2027@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:AAU Tennessee State Championship
+LOCATION:Clarksville\, TN\, United States
+URL:https://image.aausports.org/dnn/tkd/IMG_6973.png
+DESCRIPTION:AAU\n\nFlyer: West Creek High School.\n\nOfficial event page: h
+ ttps://image.aausports.org/dnn/tkd/IMG_6973.png\n\nSource checked: 2026-12
+ -23\n\nFrom the event list on tkdflow.com. Check the official event page b
+ efore you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-colorado-state-championship-2027@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:AAU Colorado State Championship — National Qualifier
+LOCATION:Aurora\, CO\, United States
+URL:https://image.aausports.org/dnn/tkd/882140651_18070783460627604_4753526
+ 93198330907_n.jpg
+DESCRIPTION:AAU\n\nSave-the-date flyer\; no venue is named.\n\nOfficial eve
+ nt page: https://image.aausports.org/dnn/tkd/882140651_18070783460627604_4
+ 75352693198330907_n.jpg\n\nSource checked: 2026-12-23\n\nFrom the event li
+ st on tkdflow.com. Check the official event page before you register or tr
+ avel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-indiana-state-championship-2027@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:AAU Taekwondo 2027 Indiana State Championship and National Qualifie
+ r
+LOCATION:Columbus\, IN\, United States
+URL:https://image.aausports.org/dnn/tkd/IN%20State%20Championshp.png
+DESCRIPTION:AAU\n\nRegistration closes April 25\, 2027.\n\nFlyer: NexusPark
+ . The registration date is the end of late registration.\n\nOfficial event
+  page: https://image.aausports.org/dnn/tkd/IN%20State%20Championshp.png\n\
+ nSource checked: 2026-12-23\n\nFrom the event list on tkdflow.com. Check t
+ he official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-indiana-state-championship-2027-registration@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Registration closes: AAU Taekwondo 2027 Indiana State Championship 
+ and National Qualifier
+URL:https://image.aausports.org/dnn/tkd/IN%20State%20Championshp.png
+DESCRIPTION:Last day to register\, as the organizer gives it. The event: Ma
+ y 1\, 2027\, Columbus\, IN\, United States. Check the official page for th
+ e time of day and the fee.\n\nOfficial event page: https://image.aausports
+ .org/dnn/tkd/IN%20State%20Championshp.png\n\nSource checked: 2026-12-23\n\
+ nFrom the event list on tkdflow.com. Check the official event page before 
+ you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aau-new-jersey-state-championship-2027@events.tkdflow.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:2027 New Jersey AAU Taekwondo State Championship
+LOCATION:Hackensack\, NJ\, United States
+URL:https://image.aausports.org/dnn/tkd/2027%20flyer.png
+DESCRIPTION:AAU\n\nAAU-licensed (A3 event)\; flyer: Bogota Savings Bank Cen
+ ter.\n\nOfficial event page: https://image.aausports.org/dnn/tkd/2027%20fl
+ yer.png\n\nSource checked: 2026-12-06\n\nFrom the event list on tkdflow.co
+ m. Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

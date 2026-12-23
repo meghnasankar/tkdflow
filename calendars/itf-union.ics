@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TKDflow//Event calendar//EN
+CALSCALE:GREGORIAN
+NAME:Taekwondo events: ITF Union (TKDflow)
+X-WR-CALNAME:Taekwondo events: ITF Union (TKDflow)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:itfu-lanzarote-worlds-2027@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270405
+SUMMARY:World Taekwon-Do ITFU Open Championships 2027
+LOCATION:Arrecife & Teguise\, Lanzarote\, Spain
+URL:https://www.itfunion.com/world-championships-lanzarote-2027/
+DESCRIPTION:ITF Union\n\nRegistration closes February 28\, 2027.\n\nITF Uni
+ on event. Black belt world championships and the World Open ITFU Cup have 
+ separate age and belt categories. Competition registration closes February
+  28\, 2027 per the official page\; the December 15 date applies to hotel r
+ ates\, not entry.\n\nOfficial event page: https://www.itfunion.com/world-c
+ hampionships-lanzarote-2027/\n\nSource checked: 2026-12-23\n\nFrom the eve
+ nt list on tkdflow.com. Check the official event page before you register 
+ or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfu-lanzarote-worlds-2027-registration@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Registration closes: World Taekwon-Do ITFU Open Championships 2027
+URL:https://www.itfunion.com/world-championships-lanzarote-2027/
+DESCRIPTION:Last day to register\, as the organizer gives it. The event: Ap
+ ril 1\, 2027\, Arrecife & Teguise\, Lanzarote\, Spain. Check the official 
+ page for the time of day and the fee.\n\nOfficial event page: https://www.
+ itfunion.com/world-championships-lanzarote-2027/\n\nSource checked: 2026-1
+ 2-23\n\nFrom the event list on tkdflow.com. Check the official event page 
+ before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfu-india-iic-2027@events.tkdflow.com
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270830
+SUMMARY:GMD International Instructor Course
+LOCATION:Vijayawada\, Andhra Pradesh\, India
+URL:https://www.itfunion.com/2026/09/14/gmd-international-instructor-course
+ -vijayawada-india-iic-2027/
+DESCRIPTION:ITF Union\n\nOfficial event page: https://www.itfunion.com/2026
+ /09/14/gmd-international-instructor-course-vijayawada-india-iic-2027/\n\nS
+ ource checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the
+  official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

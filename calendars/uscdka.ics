@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TKDflow//Event calendar//EN
+CALSCALE:GREGORIAN
+NAME:Taekwondo events: USCDKA (TKDflow)
+X-WR-CALNAME:Taekwondo events: USCDKA (TKDflow)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:uscdka-uscdka-national-championships-2027@events.tkdflow.com
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20270707
+DTEND;VALUE=DATE:20270711
+SUMMARY:USCDKA National Championships
+LOCATION:Orlando\, FL\, United States
+URL:https://uscdka.com/
+DESCRIPTION:USCDKA\n\nOfficial event page: https://uscdka.com/\n\nSource ch
+ ecked: 2026-11-16\n\nFrom the event list on tkdflow.com. Check the officia
+ l event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

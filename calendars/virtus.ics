@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TKDflow//Event calendar//EN
+CALSCALE:GREGORIAN
+NAME:Taekwondo events: Virtus (TKDflow)
+X-WR-CALNAME:Taekwondo events: Virtus (TKDflow)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wt-2027-27414@events.tkdflow.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270304
+SUMMARY:2027 Virtus Asia-Oceania Games
+LOCATION:Bangkok\, Thailand
+URL:https://virtus.sport/eventsvs/2027-virtus-asia-oceania-games/
+DESCRIPTION:Virtus\n\nGames for athletes with intellectual impairments. Vir
+ tus names taekwondo among the sports\; other disciplines are not stated ye
+ t. World Taekwondo no longer lists the event in its own calendar.\n\nOffic
+ ial event page: https://virtus.sport/eventsvs/2027-virtus-asia-oceania-gam
+ es/\n\nSource checked: 2026-12-23\n\nFrom the event list on tkdflow.com. C
+ heck the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
