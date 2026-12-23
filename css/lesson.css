@@ -5,12 +5,12 @@
 @media (min-width: 961px) {
   .page-hero { padding: 28px 0; }
   .page-hero > .container { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 24px; place-items: start; }
-  .page-hero h1 { margin-bottom: 0; }
+  .page-hero h1 { margin-bottom: 0; font-size: clamp(2rem, 4.5vw, 3.3rem); }   /* one line, also “Taegeuk Yuk Jang 태극 6장” */
   .page-hero .hero-about { grid-column: 2; grid-row: 1 / span 5; align-self: center; }
   .page-hero .hero-about p { font-size: 1rem; }
   .page-hero .hero-about p:first-child { margin-top: 0; }
 }
-.kr-title { color: rgba(255,255,255,.7); font-size: 0.65em; font-weight: 700; }
+.kr-title { color: rgba(255,255,255,.7); font-size: 0.65em; font-weight: 700; white-space: nowrap; }   /* never a syllable alone on the next line */
 .hero-badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .review-details { margin-top: 8px; }

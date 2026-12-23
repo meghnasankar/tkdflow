@@ -27,7 +27,7 @@ html { scroll-behavior: auto; }   /* a link to a word goes there at once: on a p
 .gl-entry { padding: 14px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); overflow-wrap: anywhere; }
 .gl-entry h3 { font-size: 1.15rem; margin: 0; }
 /* Korean in the device's own letters: the words of this list would need ten more font files, which was half of the page's download. */
-.gl-main [lang="ko"] { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+.gl-main [lang="ko"] { font-family: var(--font-kr); }
 .gl-ko { font-weight: 600; color: var(--gray-600); margin-left: 4px; word-break: keep-all; }   /* a Korean word is not split at the end of a line */
 .gl-en { margin: 2px 0 0; font-weight: 600; color: var(--navy); }
 .gl-plain, .gl-also, .gl-more { margin: 4px 0 0; }

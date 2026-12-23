@@ -178,6 +178,14 @@ test('what is over on the visitor’s day goes to the past events, the newest fi
  }
 });
 
+test('what is over is put away before the page is painted: an ordinary script right behind the lists, which leaves no names behind',()=>{
+ const script=read('js/pages/event-place.js');assert.doesNotMatch(script,/^\s*(?:import|export)\b/m,'no module');assert.match(script,/\*\/\n'use strict';\n\{\n[^]*\n\}\n$/,'everything in one block');
+ for(const place of places){const html=read(file(place));
+  assert.match(html,/<!-- \/event-place -->\n<script src="\/js\/pages\/event-place\.js"><\/script>\n<\/main>/,file(place));
+  assert.equal(html.split('event-place.js').length-1,2,'the script, and in the head a word that it will be needed');assert.match(html.slice(0,html.indexOf('</head>')),/<link rel="preload" href="\/js\/pages\/event-place\.js" as="script">/);
+ }
+});
+
 test('a last day to register that is behind the visitor is told as past, also when the event is still to come',async()=>{
  let seen=0;
  for(const path of places.map(file)){

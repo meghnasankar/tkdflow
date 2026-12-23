@@ -2,7 +2,7 @@
    And the home page's way into each style (index.html, js/pages/home.js). */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readdirSync,readFileSync} from 'node:fs';
 import {ORGS,sortForms,stateFromParams} from '../js/lib/catalog.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
@@ -47,4 +47,15 @@ test('home page: the first form of each style leads the featured row',()=>{
  const ids=[...read('js/pages/home.js').match(/const FEATURED = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map(m=>m[1]);
  assert.deepEqual(ids.slice(0,3),['wt','itf','ata'].map(org=>sortForms(forms.filter(f=>f.category===org),'curriculum')[0].id));
  assert.equal(new Set(ids).size,8,'eight different forms');for(const id of ids)assert.ok(forms.some(f=>f.id===id),id);
+});
+
+test('Korean words use the shared list of letters everywhere, so that the site’s own files help a device without Korean letters',()=>{
+ for(const name of readdirSync(new URL('../css/',import.meta.url)).filter(name=>name.endsWith('.css')&&name!=='fonts.css'))
+  assert.doesNotMatch(read(`css/${name}`),/Apple SD Gothic|Malgun Gothic/,`${name}: use var(--font-kr)`);
+ assert.match(read('styles.css'),/--font-kr:\s*'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;/);
+});
+
+test('the Korean name in a title is never broken inside a word, and a lesson’s title stands on one line on a computer',()=>{
+ for(const name of ['lesson','companion'])assert.match(read(`css/${name}.css`),/^(?:\.cp-hero )?\.kr-title \{[^}]*white-space: nowrap;/m,name);
+ const wide=/@media \(min-width: 961px\) \{([^]*?)\n\}/.exec(read('css/lesson.css'))[1];assert.match(wide,/\.page-hero h1 \{[^}]*font-size: clamp\(2rem, 4\.5vw, 3\.3rem\);/);
 });

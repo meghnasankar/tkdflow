@@ -1,6 +1,6 @@
 /* Read-and-print lesson companions. Plain, narrow text; no fixed widths.
    Lists use role="list" in the markup so list-style:none keeps list semantics. */
-.cp-hero .kr-title { font-size: .6em; font-weight: 600; margin-left: 6px; }
+.cp-hero .kr-title { font-size: .6em; font-weight: 600; margin-left: 6px; white-space: nowrap; }
 .cp-meta-line { color: rgba(255,255,255,.86); margin-top: 6px; }
 .cp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 @media (max-width: 340px) { .cp-actions { column-gap: 4px; } }   /* the row must not break only until the text font is there */

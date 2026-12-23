@@ -240,13 +240,14 @@ const SKELETON = `<!DOCTYPE html>
 <!-- layout:head -->
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/event-places.css">
-<script type="module" src="/js/pages/event-place.js"></script>
+<link rel="preload" href="/js/pages/event-place.js" as="script">
 </head><body data-page="events">
 <!-- layout:header -->
 <!-- /layout:header -->
 <main id="main" tabindex="-1">
 <!-- event-place -->
 <!-- /event-place -->
+<script src="/js/pages/event-place.js"></script>
 </main>
 <!-- layout:footer -->
 <!-- /layout:footer -->

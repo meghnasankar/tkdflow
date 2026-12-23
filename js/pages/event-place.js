@@ -1,6 +1,9 @@
 /* The events of one place or organization (events/*.html, made by scripts/build-event-pages.mjs). The page was right on the day the list was last
    checked. What is over by the visitor's own date since then goes to the past events here, so that nothing old looks like a coming event.
-   Without this script every event still has its date and its year. */
+   Without this script every event still has its date and its year.
+   An ordinary script right behind the lists, no module: a module runs after the first picture of the page, and the list would jump. */
+'use strict';
+{
 const $ = (id) => document.getElementById(id);
 const now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 const months = $('ep-months'), past = $('ep-past'), list = past.querySelector('.ep-events');
@@ -25,4 +28,5 @@ if (over.length) {
   const none = !months.querySelector('.ep-event');
   $('ep-none').hidden = !none;
   $('ep-check').hidden = none;
+}
 }
