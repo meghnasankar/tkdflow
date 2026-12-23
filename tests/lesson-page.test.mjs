@@ -72,13 +72,15 @@ test('the floor pattern is drawn when it is opened, follows the lesson, and a pr
  await l.stop();
 });
 
-test('Study view opens the floor pattern where the window is wide, and leaves it as it was afterwards',async()=>{
- for(const wide of [false,true]){
-  const l=await lesson({wide}),box=l.$('lesson-floor'),study=()=>l.click(l.$('study-view'));box.open=false;
-  study();assert.equal(box.open,wide,`wide: ${wide}`);study();assert.equal(box.open,false);
-  box.open=true;study();assert.equal(box.open,true);study();assert.equal(box.open,true,'it was open before');
-  await l.stop();
- }
+test('Study view leaves the floor pattern as it is, and gives it room of its own only on a big screen',async()=>{
+ const l=await lesson(),box=l.$('lesson-floor'),study=()=>l.click(l.$('study-view'));
+ for(const open of [false,true]){box.open=open;study();assert.equal(box.open,open);study();assert.equal(box.open,open);}
+ await l.stop();
+ const css=read('css/lesson.css').replace(/\/\*[^]*?\*\//g,'');assert.match(css,/\n\.lesson-study \.lesson-floor \{ display: none; \}/);
+ const big=css.slice(css.indexOf('@media (min-width: 1200px) and (min-height: 561px) {\n  .lesson-study .lesson-floor'));
+ assert.match(big,/^[^}]*\{ display: block; position: absolute;/,'closed, a sign over the corner of the picture');
+ assert.match(big,/:has\(> \.lesson-floor\[open\]\) \{ display: grid; grid-template-columns: max\(300px, 23vw\) minmax\(0, 1fr\);/);
+ assert.match(big,/> \.player-region \{ grid-area: 1 \/ 2; --u: 1px; --u: clamp\(1px, min\(\.0563vw, \.13vh\), 3px\); \}/,'the letters go by what is left: .0732 of 77 %');
 });
 
 /* ── the next form ── */

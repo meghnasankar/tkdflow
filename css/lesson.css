@@ -441,10 +441,17 @@ main :is(a, button, input, select, textarea, summary, [tabindex]), footer a { sc
 .floor-map [role="button"]:focus { outline: none; }   /* a browser frames a pressed part of a drawing; the frame for the keyboard is the next rule */
 .floor-map [role="button"]:focus-visible .floor-cell { stroke: var(--focus); stroke-width: 3; }
 .lesson-study .lesson-floor { display: none; }
-@media (min-width: 1200px) and (min-height: 560px) {
-  .lesson-study .player-card { max-width: 1320px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: minmax(0, 1fr); }
-  .lesson-study .lesson-floor { display: block; min-height: 0; overflow: hidden auto; border-top: 0; border-left: 1px solid var(--gray-200); }
-  .lesson-study .floor-map { max-height: calc(100vh - 210px); }
+/* A big screen has room for it in the study view too: closed it is a small sign in the corner of the picture, opened a strip on the left, and the
+   performer and her controls share the rest (where :has() is unknown it lies over the picture). */
+@media (min-width: 1200px) and (min-height: 561px) {
+  .lesson-study .lesson-floor { display: block; position: absolute; z-index: 4; top: 10px; left: 10px; max-height: calc(100vh - 46px); overflow: hidden auto; border: 1px solid var(--gray-300); border-radius: 9px; background: var(--white); }
+  .lesson-study .lesson-floor summary { min-height: 42px; padding: 6px 14px; font-size: max(.85rem, min(.9vw, 1.6vh)); }
+  .lesson-study .lesson-floor[open] { width: max(300px, 23vw); }
+  .lesson-study .floor-map { max-height: calc(100vh - 250px); }
+  .lesson-study .lesson-floor-map { font-size: max(.85rem, min(.9vw, 1.6vh)); }
+  .lesson-study .player-card:has(> .lesson-floor[open]) { display: grid; grid-template-columns: max(300px, 23vw) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .lesson-study .player-card:has(> .lesson-floor[open]) > .lesson-floor { position: static; grid-area: 1 / 1; width: auto; min-height: 0; max-height: none; border-width: 0 1px 0 0; border-radius: 0; }
+  .lesson-study .player-card:has(> .lesson-floor[open]) > .player-region { grid-area: 1 / 2; --u: 1px; --u: clamp(1px, min(.0563vw, .13vh), 3px); }
 }
 @media (forced-colors: active) {
   .floor-map .floor-way { stroke: Highlight; }

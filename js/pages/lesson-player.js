@@ -119,10 +119,7 @@ function cameraChanged(state,reason){
 }
 function cameraAction(action){const cam=view?.camera;if(!cam||!applyCameraAction(cam.rig,action))return false;cam.changed('action');return true;}
 let studyScroll=0;
-/* In Study view the map has a column of its own where the window is wide enough (css/lesson.css), and stands open there. */
-const roomForFloor=window.matchMedia('(min-width: 1200px) and (min-height: 560px)');
-let floorWasOpen=false;
-function setStudy(on){if(on){floorWasOpen=floorBox.open;if(roomForFloor.matches)floorBox.open=true;}else floorBox.open=floorWasOpen;if(on)studyScroll=scrollY;document.body.classList.toggle('lesson-study',on);$('study-view').setAttribute('aria-pressed',String(on));$('study-view').textContent=on?'Exit study view':'Study view';if(!on)window.scrollTo({top:studyScroll,behavior:'instant'});requestFrame();}
+function setStudy(on){if(on)studyScroll=scrollY;document.body.classList.toggle('lesson-study',on);$('study-view').setAttribute('aria-pressed',String(on));$('study-view').textContent=on?'Exit study view':'Study view';if(!on)window.scrollTo({top:studyScroll,behavior:'instant'});requestFrame();}
 /* ── status line: deep-link problems and copy results ── */
 let status = { kind: null, pose: null };
 function setStatus(text, kind = null, pose = null) {
