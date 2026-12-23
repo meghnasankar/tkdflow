@@ -1,5 +1,5 @@
 /* RFC 5545 all-day calendar exports. Dates remain the organizer's local dates. */
-import {isCalendarDate,entryNote,otherNotes} from './events.js';
+import {isCalendarDate,entryNote,otherNotes,eventPage} from './events.js';
 function officialUrl(value){
  if(typeof value!=='string'||/[\x00-\x20]/.test(value))return null;
  try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}
@@ -14,11 +14,12 @@ function fold(line){
 export function eventCalendar(ev,now=new Date()){
  if(!canExportEvent(ev))return null;
  const end=new Date(ev.end+'T00:00:00Z');end.setUTCDate(end.getUTCDate()+1);
- const description=[ev.organization,entryNote(ev),otherNotes(ev),'Official event page: '+officialUrl(ev.eventUrl||ev.source),ev.lastChecked?'Source checked: '+ev.lastChecked:null,'Saved calendar copy. Check the official event page for changes; this entry does not update automatically.'].filter(Boolean).join('\n\n');
+ const page=officialUrl(eventPage(ev,now)),link=page||officialUrl(ev.source);   // the page of a finished ATA event is gone
+ const description=[ev.organization,entryNote(ev),otherNotes(ev),(page?'Official event page: ':'Calendar source: ')+link,ev.lastChecked?'Source checked: '+ev.lastChecked:null,'Saved calendar copy. Check the official event page for changes; this entry does not update automatically.'].filter(Boolean).join('\n\n');
  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TKDflow//Event calendar//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',
   'UID:'+encodeURIComponent(ev.id)+'@events.tkdflow.com','DTSTAMP:'+now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z'),
   'DTSTART;VALUE=DATE:'+ev.start.replaceAll('-',''),'DTEND;VALUE=DATE:'+end.toISOString().slice(0,10).replaceAll('-',''),
-  'SUMMARY:'+text(ev.name),'LOCATION:'+text(ev.location),'URL:'+officialUrl(ev.eventUrl||ev.source),'DESCRIPTION:'+text(description),'TRANSP:TRANSPARENT','END:VEVENT','END:VCALENDAR'];
+  'SUMMARY:'+text(ev.name),'LOCATION:'+text(ev.location),'URL:'+link,'DESCRIPTION:'+text(description),'TRANSP:TRANSPARENT','END:VEVENT','END:VCALENDAR'];
  return lines.map(fold).join('\r\n')+'\r\n';
 }
 export function downloadEventCalendar(ev){

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   zonedToUtc, eventStatus, registrationState, filterEvents, overlapsMonth, currentMonth, countdownParts, createTicker, eventRecordProblem,
   needsTicking, isCalendarDate, eventFacetCounts, eventStatuses, eventFiltersFromParams, eventFiltersToParams, DEFAULT_FILTERS,
-  matchesEventQuery, regionName, entryNote, otherNotes, unstatedCount,
+  matchesEventQuery, asksNearby, regionName, entryNote, otherNotes, unstatedCount, eventPage,
 } from '../js/lib/events.js';
 import { validateEvents } from '../js/lib/validators.js';
 
@@ -236,6 +236,87 @@ test('a search finds words that are still being typed, but not the middle of a s
  assert.match(readFileSync(new URL('../competitions.html',import.meta.url),'utf8'),/<input[^>]* id="ev-q"[^>]* placeholder="Event, city, state or country"|<input[^>]* placeholder="Event, city, state or country"[^>]* id="ev-q"/,'the box says that a state works');
 });
 
+test('plain words around a place find what the place alone finds; alone they find everything, or the tournaments',()=>{
+ const ids=q=>data.events.filter(e=>matchesEventQuery(e,q)).map(e=>e.id),same=(a,b)=>assert.deepEqual(ids(a),ids(b),`“${a}” finds what “${b}” finds`);
+ for(const place of ['Texas','Florida','Vancouver','South Korea','New York','TX']){
+  assert.ok(ids(place).length>0,place);
+  for(const q of [`${place} tournaments`,`events in ${place}`,`tournaments near ${place}`,`taekwondo competition in ${place}`,`the taekwon-do tournament in ${place}`,`${place} event`])same(q,place);
+ }
+ same('sparring tournaments in Texas','sparring Texas');same('Class C tournaments in Texas','Class C Texas');
+ for(const typed of ['Texas t','Texas tou','Texas eve','Texas co'])same(typed,'Texas');   // on the way to “tournaments”, “events”, “competition”
+ assert.equal(ids('events').length,data.events.length);assert.equal(ids('taekwondo events in').length,data.events.length,'a place is about to follow');
+ same('tournaments','tournament');assert.ok(ids('tournament').length<data.events.length);
+ // Many write it as three words.
+ for(const three of ['Tae Kwon Do','tae-kwon-do','Taekwon-Do','tae kwondo'])for(const [q,plain] of [[`${three} tournaments in Texas`,'Texas'],[`${three} Florida`,'Florida'],[`Florida ${three}`,'Florida'],[three,'taekwondo'],[`American ${three} Association`,'American Taekwondo Association'],[`International ${three} Federation`,'International Taekwondo Federation']]){assert.ok(ids(q).length>0,q);same(q,plain);}
+ for(const typed of ['Texas tae','Texas tae kwon','Texas tae kwon d'])same(typed,'Texas');
+ // “in” is also Indiana's code: alone, or behind a place.
+ const at=place=>q=>matchesEventQuery(ev({name:'Winter Open',location:`${place}, United States`,countryCode:'US',country:'United States'}),q);
+ assert.ok(at('Columbus, IN')('Columbus, IN')&&!at('Columbus, OH')('Columbus, IN'));assert.ok(at('Gary, IN')('in')&&!at('Allen, TX')('in'));
+ for(const q of ['Simpsonville, South C','Simpsonville, South Car','events in south car'])assert.ok(at('Simpsonville, SC')(q)&&!at('Sioux Falls, SD')(q),q);
+ assert.ok(!at('Simpsonville, SC')('South America'));
+});
+test('an organization is found by its full name, and the words of its name do not find all of its events',()=>{
+ const orgs=q=>[...new Set(data.events.filter(e=>matchesEventQuery(e,q)).map(e=>e.organization.split(' ')[0]))].sort(),all=org=>data.events.filter(e=>e.organization.split(' ')[0]===org).length,count=q=>data.events.filter(e=>matchesEventQuery(e,q)).length;
+ for(const [name,org] of [['American Taekwondo Association','ATA'],['american taekwondo asso','ATA'],['World Taekwondo Federation','WT'],['WTF','WT'],['World Taekwondo','WT'],['USA Taekwondo','USATKD'],['Amateur Athletic Union','AAU'],['American Taekwondo United','ATU'],
+  ['Pan American Taekwondo Union','PATU'],['European Taekwondo Union','ETU'],['International Taekwon-Do Federation','ITF'],['International Taekwondo Federation','ITF'],['National Collegiate Taekwondo Association','NCTA'],['United States Chung Do Kwan Association','USCDKA']]){
+  assert.deepEqual(orgs(name),[org],name);assert.equal(count(name),all(org),`${name}: all of them`);
+ }
+ const texas=data.events.filter(e=>e.organization==='ATA'&&regionName(e)==='Texas').length;assert.ok(texas>0);assert.equal(count('American Taekwondo Association tournaments in Texas'),texas);
+ // “Tournaments” behind the full name says as little as behind the initials.
+ for(const name of ['USA Taekwondo','American Taekwondo United','Pan American Taekwondo Union','Amateur Athletic Union','International Taekwondo Federation','World Taekwondo Federation','World Taekwondo','American Tae Kwon Do Association'])
+  for(const q of [`${name} tournaments`,`${name} tournament`,`${name} events`,`tournaments ${name}`,`${name} tourn`,`${name} events in`])if(name!=='World Taekwondo'||!/tourn$/.test(q)){assert.deepEqual(orgs(q),orgs(name),q);assert.equal(count(q),count(name),q);}
+ const club=place=>ev({organization:'AAU',location:`${place}, United States`,countryCode:'US',country:'United States'});
+ assert.ok(matchesEventQuery(club('Columbus, IN'),'Amateur Athletic Union Columbus, IN')&&!matchesEventQuery(club('Columbus, OH'),'Amateur Athletic Union Columbus, IN'),'“in” behind a city is Indiana');
+ assert.ok(!orgs('american').includes('ATA'));assert.ok(count('world championships')<all('WT')/2);assert.ok(count('world taekwondo championships')<all('WT')/2);
+});
+test('“womens” finds the women’s events, with either apostrophe; so do other possessives and the plural of a kind',()=>{
+ const womens=ev({name:'Women’s Open'}),games=ev({name:'8th Arab Women Sports Clubs Games'}),cup=ev({name:"WT President's Cup"}),other=ev({name:'Winter Open'});
+ for(const q of ['womens',"women's",'women’s','Womens Open'])assert.ok(matchesEventQuery(womens,q)&&!matchesEventQuery(other,q),q);assert.ok(matchesEventQuery(games,'womens'));
+ for(const q of ['presidents cup',"president's cup",'president cup'])assert.ok(matchesEventQuery(cup,q),q);
+ assert.ok(matchesEventQuery(ev({location:"St. John's, NL, Canada"}),"St. John's")&&matchesEventQuery(ev({location:"St. John's, NL, Canada"}),'st johns'));
+ assert.ok(matchesEventQuery(ev({kind:'Camp'}),'camps')&&!matchesEventQuery(ev({kind:'Course'}),'camps'));
+ assert.ok(data.events.some(e=>matchesEventQuery(e,'womens')));
+});
+test('“nationals”, “worlds” and “Junior Olympics” find the championships people call so, by their names and not their level',()=>{
+ const names=q=>data.events.filter(e=>matchesEventQuery(e,q)).map(e=>e.name);
+ for(const [q,name] of [['aau nationals',/^AAU Taekwondo National Championships$/],['usatkd nationals',/^U\.S\. National (?:Taekwondo )?Championships$/],['usa taekwondo nationals',/^U\.S\. National (?:Taekwondo )?Championships$/],['atu nationals',/^ATU National Championships$/],['aau junior olympics',/Junior Olympic/],['ata worlds',/^ATA World Championships/]]){
+  assert.ok(names(q).length>0,q);for(const n of names(q))assert.match(n,name,q);
+ }
+ const named=(name,q)=>matchesEventQuery(ev({name,level:'national'}),q);
+ assert.ok(named('ATA Spring Nationals','nationals'));for(const name of ['State Championship and National Qualifier','International Open Championships','National Team Camp','Winter Open'])assert.ok(!named(name,'nationals'),name);
+ assert.ok(named('Heraklion 2027 World Taekwondo Cadet Championships','worlds'));for(const name of ['World Taekwondo World Cup Team Championships Final','World Taekwondo Grand Prix','European Championships'])assert.ok(!named(name,'worlds'),name);
+});
+test('a month or a year in the search finds the events that have a day in it, also beside a place',()=>{
+ const found=q=>data.events.filter(e=>matchesEventQuery(e,q)),march=data.events.filter(e=>overlapsMonth(e,'2027-03'));assert.ok(march.length>5);
+ for(const q of ['march 2027','tournaments in March 2027','mar 2027'])for(const e of march)assert.ok(found(q).includes(e),`${q}: ${e.id}`);
+ assert.deepEqual(found('events in march 2027'),march);
+ const florida=data.events.filter(e=>regionName(e)==='Florida'&&['2026-03','2027-03'].some(month=>overlapsMonth(e,month)));assert.ok(florida.length>0);assert.deepEqual(found('florida in march'),florida);
+ const over=ev({name:'Winter Open',start:'2026-12-30',end:'2027-01-02'});for(const q of ['december','January','dec 2026','jan 2027','2026','2027'])assert.ok(matchesEventQuery(over,q),q);for(const q of ['february','november','2028','ja'])assert.ok(!matchesEventQuery(over,q),q);
+ const open=ev({name:'Winter Open',year:2027,start:null,end:null,dateStatus:'tba'});assert.ok(matchesEventQuery(open,'2027')&&!matchesEventQuery(open,'march'));
+});
+test('“near me” is no place: it does not find Montenegro (ME), and beside other words it is left out',()=>{
+ const found=q=>data.events.filter(e=>matchesEventQuery(e,q));
+ for(const q of ['near me','tournaments near me','Taekwondo near me','tae kwon do events around me','tournaments nearby']){assert.ok(asksNearby(q),q);assert.equal(found(q).length,0,q);}
+ for(const [q,plain] of [['ATA tournaments near me','ATA'],['tournaments near me in Texas','Texas'],['sparring near me','sparring']]){assert.ok(found(q).length>0,q);assert.deepEqual(found(q),found(plain),q);}
+ for(const q of ['me','near Melbourne','Portland, ME',''])assert.ok(!asksNearby(q),q);assert.ok(found('me').some(e=>e.countryCode==='ME'));
+});
+test('the page of a finished ATA event is gone, so nothing leads there; every other event keeps its page',()=>{
+ const ata=ev({organization:'ATA',eventUrl:'https://example.org/event',source:'https://example.org/schedule'}),before=new Date('2026-12-06T12:00:00Z'),after=new Date('2026-12-08T12:00:00Z');
+ assert.equal(eventPage(ata,before),ata.eventUrl);assert.equal(eventPage(ata,after),null);assert.equal(eventPage({...ata,organization:'AAU'},after),ata.eventUrl);assert.equal(eventPage({...ata,eventUrl:null},before),ata.source);assert.equal(eventPage(ev(),before),null);
+ for(const e of data.events.filter(e=>e.organization==='ATA'))assert.notEqual(e.source,e.eventUrl,`${e.id}: its calendar stays as a link when its own page is gone`);
+});
+test('a state narrows its country, and is counted, remembered and let go of with it',()=>{
+ const statuses=eventStatuses(data.events,REVIEW_DATE),us={status:'all',country:'United States'},find=f=>filterEvents(data.events,f,REVIEW_DATE,statuses);
+ const counts=eventFacetCounts(data.events,us,'state',REVIEW_DATE,statuses);assert.equal(counts.all,find(us).length);assert.ok(counts.Texas>1&&!('' in counts));
+ for(const [state,count] of Object.entries(counts))if(state!=='all'){const list=find({...us,state});assert.equal(list.length,count,state);for(const e of list)assert.equal(regionName(e),state);}
+ assert.equal(eventFacetCounts(data.events,{...us,year:'2027'},'state',REVIEW_DATE,statuses).Texas,find({...us,year:'2027',state:'Texas'}).length,'the other choices count too');
+ // Another country lets go of the state, so the countries are counted without it; everything else is counted within it.
+ const texas={...us,state:'Texas'};assert.deepEqual(eventFacetCounts(data.events,texas,'country',REVIEW_DATE,statuses),eventFacetCounts(data.events,{status:'all'},'country',REVIEW_DATE,statuses));
+ assert.equal(eventFacetCounts(data.events,texas,'organization',REVIEW_DATE,statuses).ATA,find({...texas,organization:'ATA'}).length);
+ const from=q=>eventFiltersFromParams(q,data.events);
+ assert.equal(from('?country=United+States&state=Texas').state,'Texas');assert.equal(from('?country=Canada&state=British+Columbia').state,'British Columbia');assert.equal(eventFiltersToParams(from('?country=United+States&state=Texas')).toString(),'country=United+States&state=Texas');
+ for(const q of ['?state=Texas','?country=Canada&state=Texas','?country=Italy&state=Texas','?country=United+States&state=Atlantis','?country=United+States&state='])assert.equal(from(q).state,'all',q);
+});
 test('event facet counts keep every other filter and match the resulting event list',()=>{
  const state={status:'all',country:'United States',year:'2026'},statuses=eventStatuses(data.events,REVIEW_DATE);
  for(const facet of ['country','organization','year','type','style','region','level','kind','status']) {
@@ -350,4 +431,45 @@ test('the 2027 Riyadh Games window does not imply confirmed taekwondo dates', as
   assert.deepEqual([ev.dateStatus, ev.start, ev.end], ['tba', null, null]);
   assert.equal(canExportEvent(ev), false);
   assert.equal(overlapsMonth(ev, '2027-03'), false);
+});
+
+test('every place in the United States and Canada that names a city names its state or province',()=>{
+ for(const e of data.events.filter(e=>['US','CA'].includes(e.countryCode)&&!/^To be announced/.test(e.location)))assert.ok(regionName(e),`${e.id}: ${e.location} – write it like “Las Vegas, NV, United States”`);
+});
+test('ITF Vienna’s calendar names no disciplines, so its listings have only what their own name or a source that was read says',()=>{
+ // docs/events-maintenance.md, “Disciplines”. A listing whose invitation was read is added here, with what the invitation is.
+ const READ={'itfv-13202':'the invitation (PDF) on its event page: tul and sparring, individual and team','itfv-13961':'the invitation (PDF) on its event page: individual patterns and sparring'},SAID={patterns:/\bpatterns?\b|\btul\b/i,sparring:/\bsparring\b|\bcombate\b/i,breaking:/\bbreaking\b/i,'special-techniques':/\bspecial techniques?\b/i};
+ for(const e of data.events.filter(e=>e.organization==='ITF (Vienna)'&&!READ[e.id]))for(const type of e.eventTypes)assert.match(e.name,SAID[type]||/$^/,`${e.id}: where does “${type}” come from?`);
+ // Its “ITF A Class” is international, whatever the country.
+ for(const id of ['itfv-13202','itfv-13142','itfv-13040','itfv-12440'])assert.equal(data.events.find(e=>e.id===id).level,'international',id);
+});
+
+/** Pairs of listings that look like one event in two calendars: the same country and city, days in common, the same words in the name
+ *  once the year, the place and the words of every name are left out. A para event beside the others is a listing of its own
+ *  (WT keeps them in a calendar of their own, typeCd=PT). */
+function likelyDoubles(events){
+ const plain=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim(),COMMON=/^(?:\d+(?:st|nd|rd|th)?|20\d\d|taekwondo|taekwon|do|international|tournament|championships?|the|of|and|in|wt|itf|ata|aau|usatkd|g\d)$/;
+ const words=e=>new Set(plain(e.name).split(' ').filter(w=>!COMMON.test(w))),city=e=>plain(e.location.replace(/^To be announced.*/i,'').split(', ').slice(e.location.split(', ').length>3?1:0)[0]);
+ const para=e=>/\bpara\b/i.test(e.name)||/typeCd=PT/.test(e.eventUrl||''),open=e=>e.start&&city(e)&&!['cancelled','postponed'].includes(e.status);
+ const alike=(a,b)=>{const [x,y]=[words(a),words(b)],both=[...x].filter(w=>y.has(w)).length;return x.size&&y.size?both/Math.min(x.size,y.size)>=.67:plain(a.name)===plain(b.name);};
+ return events.flatMap((a,i)=>open(a)?events.slice(i+1).filter(b=>open(b)&&a.countryCode===b.countryCode&&city(a)===city(b)&&a.start<=b.end&&b.start<=a.end&&para(a)===para(b)&&alike(a,b)).map(b=>[a.id,b.id]):[]);
+}
+test('no event stands in the list twice, once from each of two calendars',()=>{
+ const canada=ev({id:'organizer',name:'Canada Open',location:'Vancouver, BC, Canada',countryCode:'CA',start:'2027-03-05',end:'2027-03-07'}),wt={...canada,id:'wt',name:'2027 Canada Open',location:'Vancouver, Canada'};
+ assert.deepEqual(likelyDoubles([canada,wt]),[['organizer','wt']]);
+ for(const other of [{start:'2027-03-08',end:'2027-03-09'},{location:'Calgary, AB, Canada'},{name:'2027 Canada Open Para Taekwondo'},{name:'Kukkiwon Course'},{status:'cancelled'}])assert.deepEqual(likelyDoubles([canada,{...wt,...other}]),[],JSON.stringify(other));
+ // docs/events-maintenance.md says what to do with a pair. Two that were looked at and are separate events are added here.
+ const SEPARATE=[];
+ assert.deepEqual(likelyDoubles(data.events.filter(e=>!e.end||e.end>='2026-12-23')).filter(pair=>!SEPARATE.includes(pair.join(' '))),[]);
+});
+test('the 2027 Canada Open appears once, with the facts and the links of both calendars',()=>{
+ const [open,...more]=data.events.filter(e=>e.year===2027&&/Canada Open/.test(e.name));assert.equal(more.length,0);
+ assert.equal(open.organization,'Taekwondo Canada');assert.equal(new URL(open.eventUrl).hostname,'taekwondo-canada.com');assert.match(open.source,/worldtaekwondo\.org\/.*detailsKey=27539/);assert.equal(regionName(open),'British Columbia');assert.equal(open.registrationDeadline,'2027-02-14');
+});
+test('facts corrected from the organizers’ own pages on December 23, 2026 stay corrected',()=>{
+ // The sources are in docs/events-maintenance.md under that date. A later change by an organizer changes them here too.
+ const get=id=>data.events.find(e=>e.id===id);
+ for(const id of ['itfs-iic-kingston-jamaica-july-2027','itfs-central-american-caribbean-ultimate-taekwon-do-championship-2027']){const e=get(id);assert.equal(e.location,'Kingston, Jamaica');assert.equal(e.countryCode,'JM');assert.equal(e.timezone,'America/Jamaica');}
+ const virtus=get('wt-2027-27414');assert.equal(virtus.name,'2027 Virtus Asia-Oceania Games');for(const link of [virtus.eventUrl,virtus.source])assert.equal(new URL(link).hostname,'virtus.sport');assert.equal(virtus.organization,'Virtus','World Taekwondo no longer lists it');assert.ok(matchesEventQuery(virtus,'virtus')&&!matchesEventQuery(virtus,'World Taekwondo'));
+ assert.deepEqual([...get('itfu-lanzarote-worlds-2027').eventTypes].sort(),['breaking','patterns','sparring','special-techniques']);
 });

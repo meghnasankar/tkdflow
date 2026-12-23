@@ -61,7 +61,7 @@ export function isCalendarDate(value) {
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
 }
 
-export const DEFAULT_FILTERS = Object.freeze({ status: 'upcoming', style: 'all', level: 'all', country: 'all', type: 'all', month: '', q: '', year: 'all', region: 'all', organization: 'all', major: false, kind: 'all', unstated: false });
+export const DEFAULT_FILTERS = Object.freeze({ status: 'upcoming', style: 'all', level: 'all', country: 'all', state: 'all', type: 'all', month: '', q: '', year: 'all', region: 'all', organization: 'all', major: false, kind: 'all', unstated: false });
 
 /* US and Canadian places end in two letters ("Allen, TX, United States"); people search for the full name. */
 const REGION_NAMES = {
@@ -71,6 +71,15 @@ const REGION_NAMES = {
 /** The state or province of a US or Canadian event, or ''. */
 export function regionName(ev) {
   return REGION_NAMES[ev.countryCode]?.[/, ([A-Z]{2})(?:,|$)/.exec(ev.location || '')?.[1]] || '';
+}
+
+/** What a state is called in the countries whose events can be narrowed to one. */
+export const STATE_WORDS = { 'United States': ['State', 'All states'], Canada: ['Province', 'All provinces'] };
+
+/** The event's own page, or null where it is gone: ATA takes the page of a tournament down soon after it, and its few lasting pages
+ *  (Worlds, Fall Nationals) are about the next edition by then. The calendar it was listed in stays, as `source`. */
+export function eventPage(ev, now = new Date()) {
+  return ev.organization === 'ATA' && eventStatus(ev, now) === 'past' ? null : ev.eventUrl || ev.source || null;
 }
 
 /** Who may enter, where the organizer limits it. ATA's tournament rules keep a Class C event to the students of one school owner, or of
@@ -84,29 +93,76 @@ export function otherNotes(ev) {
   return entryNote(ev) ? String(ev.notes || '').replace(/^ATA Class C\.\s*/, '') : ev.notes || '';
 }
 
-/** "U.K." and "H.U. Lee" are also written "UK" and "HU Lee". */
-const joined = value => String(value ?? '').replace(/\b([a-z])\.(?=[a-z]\b)/gi,'$1');
+/** "U.K." and "H.U. Lee" are also written "UK" and "HU Lee", and "Women's" "Womens". */
+const joined = value => String(value ?? '').replace(/\b([a-z])\.(?=[a-z]\b)/gi,'$1').replace(/(\p{L})['’]s(?!\p{L})/giu,'$1s');
 const searchText = value => String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const CODES = new Set([...Object.keys(REGION_NAMES.US), ...Object.keys(REGION_NAMES.CA), 'UK'].map(code => code.toLowerCase()));
 const REGIONS = Object.values(REGION_NAMES).flatMap(names => Object.values(names)).map(searchText).sort((a, b) => b.length - a.length);
 /** Words that say something of their own when they are not followed by the rest of a state's name: "India" is not Indiana, and "South
  *  America" not South Dakota. */
 const NOT_A_STATE = ['india', 'mexico', 'south', 'british'], partOfState = term => term.length > 2 && !NOT_A_STATE.includes(term);
+/** Words around a place or a discipline ("events in Texas") that fit every listing here, so that they say nothing about one. */
+const FILLERS = ['taekwondo','tkd','tournament','tournaments','event','events','competition','competitions','in','near','around','at','the'];
+/** The full names of the organizations, which the cards give by their initials. WTF was World Taekwondo's name until 2017. The words of a
+ *  name are no words of the event: "American" is not every ATA event, nor "world" every one of WT's. So a name counts as a whole, or from
+ *  its third word on while it is being typed. */
+const ORGANIZATION_NAMES = [
+  ['ATA', 'american taekwondo association'], ['WT', 'world taekwondo federation'], ['WT', 'wtf'], ['USATKD', 'usa taekwondo'],
+  ['AAU', 'amateur athletic union'], ['ATU', 'american taekwondo united'], ['PATU', 'pan american taekwondo union'], ['ETU', 'european taekwondo union'],
+  ['ITF', 'international taekwondo federation'], ['NCTA', 'national collegiate taekwondo association'], ['USCDKA', 'united states chung do kwan association'],
+];
+/** Asked for in the plural, where a listing has the singular. */
+const PLURALS = { camps:'camp', championships:'championship', courses:'course', festivals:'festival', olympics:'olympic', seminars:'seminar', womens:'women' };
+/** What people call the big championships. Only the event's name counts: "national" as a level is half the list, and a World Cup is no Worlds. */
+const SHORT_NAMES = { nationals:/\bnational (?:\S+ ){0,3}championships?\b/, worlds:/\bworld (?!cup )(?:(?!world |cup )\S+ ){0,4}championships?\b/ };
+const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+/** True if the event has a day in the month ("march", "mar") or the year ("2027") that the word names. */
+function fallsIn(ev, term) {
+  if (/^20\d\d$/.test(term)) return ev.start ? ev.start.slice(0, 4) <= term && ev.end.slice(0, 4) >= term : String(ev.year) === term;
+  const month = term.length > 2 ? MONTHS.findIndex(name => name.startsWith(term)) + 1 : 0;
+  return month > 0 && Boolean(ev.start) && [ev.start, ev.end].some(day => overlapsMonth(ev, `${day.slice(0, 4)}-${String(month).padStart(2, '0')}`));
+}
+/** "Tae Kwon Do" and "Taekwon-Do" are one word here, also while the end of it is being typed. */
+const askedWords = query => searchText(joined(query)).replace(/\btae ?kwon(?: ?do\b|(?: d)?$)/g, 'taekwondo');
+const NEARBY = /(?:^| )(?:(?:near|around|by|close to) me|nearby)(?= |$)/;
+/** "Tournaments near me": the page does not know where anyone is, and "me" is not Montenegro (ME) or Maine here. */
+export const asksNearby = query => NEARBY.test(askedWords(query));
+const isOf = (ev, initials) => String(ev.organization || '').split(' ')[0] === initials;
+/** The search without its fillers. If nothing else is left, "tournaments" still means tournaments, and "taekwondo events" means all.
+ *  "in" at the end is Indiana ("Columbus, IN"), unless only fillers stand before it: then a place is about to follow. */
+function withoutFillers(terms, organization) {
+  const last = terms.length - 1, rest = terms.filter((term, i) => !FILLERS.includes(term) || (term === 'in' && i === last && !terms.slice(0, i).every(t => FILLERS.includes(t))));
+  if (organization && (!rest.length || rest.join() === 'in')) return [];   // "USA Taekwondo tournaments" is what "USATKD tournaments" is: all of its events
+  if (rest.length || terms.length === 0) return rest;
+  return terms.length === 1 && terms[0] === 'in' ? terms : terms.some(term => term.startsWith('tournament')) ? ['tournament'] : [];
+}
 /** Search the visible event vocabulary, accepting accents, punctuation and any word order. A full state or province name is looked up
  *  as one name, longest first: "North Carolina" is not "Carolina" in "North America", "Virginia" is not West Virginia and "Kansas" not
  *  Arkansas, even where an event's title has the longer name. A name that is still being typed ("calif", "south car") and part of one
  *  ("carolina") count too. One or two letters are a word of their own, such as a state's code or ATA's "Class C". At the end of the
- *  search, where the word may not be finished ("te"), they also find every word that starts so, unless they are a code or follow "class". */
+ *  search, where the word may not be finished ("te"), they also find every word that starts so, unless they are a code or follow "class".
+ *  "Near me" says nothing about a place: other words count without it, and alone it finds nothing (the page says why). */
 export function matchesEventQuery(ev, query) {
   const aliases = {US:'USA United States America',GB:'UK Great Britain United Kingdom',KR:'Korea South Korea',AE:'UAE United Arab Emirates'};
-  const text=searchText([ev.name,joined(ev.name),ev.organiserClass,ev.location,ev.country,ev.countryCode,aliases[ev.countryCode],ev.organization,ev.region,ev.kind,ev.style,{wt:'Kukkiwon',ata:'Songahm',itf:'Chang Hon'}[ev.style],ev.level,ev.level==='local'?'regional':'',...(ev.eventTypes || []).map(type=>({poomsae:'poomsae forms',patterns:'patterns tul traditional forms'}[type]||type))].join(' '));
-  const words=text.split(' '),region=searchText(regionName(ev)),q=searchText(joined(query)),named=REGIONS.find(name=>` ${q} `.includes(` ${name} `));
-  if(partOfState(q)&&region.startsWith(q))return true;
+  const said=askedWords(query),asked=said.replace(NEARBY,'').trim(),full=ORGANIZATION_NAMES.find(([,name])=>` ${asked} `.includes(` ${name} `));
+  const onlyFillers=words=>words.split(' ').every(word=>!word||FILLERS.includes(word));
+  if(asked!==said&&onlyFillers(asked))return false;
+  if(` ${asked} `.includes(' world taekwondo ')&&onlyFillers(` ${asked} `.replace(' world taekwondo ',' ')))return isOf(ev,'WT');
+  if(full&&!isOf(ev,full[0]))return false;
+  if(asked.split(' ').length>2&&ORGANIZATION_NAMES.some(([initials,name])=>name.startsWith(asked)&&isOf(ev,initials)))return true;
+  const text=searchText([ev.name,joined(ev.name),ev.organiserClass,ev.location,joined(ev.location),ev.country,ev.countryCode,aliases[ev.countryCode],ev.organization,ev.region,ev.kind,ev.style,{wt:'Kukkiwon',ata:'Songahm',itf:'Chang Hon'}[ev.style],ev.level,ev.level==='local'?'regional':'',...(ev.eventTypes || []).map(type=>({poomsae:'poomsae forms',patterns:'patterns tul traditional forms'}[type]||type))].join(' '));
+  const terms=withoutFillers((full?` ${asked} `.replace(` ${full[1]} `,' '):asked).split(' ').filter(Boolean),Boolean(full)),q=terms.join(' ');
+  const words=text.split(' '),region=searchText(regionName(ev)),named=REGIONS.find(name=>` ${q} `.includes(` ${name} `));
   if(named&&region!==named&&!` ${text} `.split(` ${region} `).join(' ').includes(` ${named} `))return false;
-  const starts=term=>region.split(' ').some(word=>word.startsWith(term)),terms=q.split(' '),typed=/[\p{L}\p{N}]$/u.test(query)&&terms.at(-2)!=='class'&&terms.at(-1);
-  return (named?` ${q} `.replace(` ${named} `,' '):q).split(' ').filter(Boolean).every(term=>term.length<=2||term==='india'?words.includes(term)
+  const starts=term=>region.split(' ').some(word=>word.startsWith(term)),typed=/[\p{L}\p{N}]$/u.test(query)&&terms.at(-2)!=='class'&&terms.at(-1);
+  // "Texas eve" is on its way to "Texas events": the list does not go empty in between.
+  const filling=term=>term===typed&&(terms.length>1||full)&&(named||!CODES.has(term))&&FILLERS.some(word=>word.startsWith(term));
+  const found=term=>filling(term)||(term.length<=2||term==='india'?words.includes(term)
       ||(term===typed&&term.length<=2&&!CODES.has(term)&&(starts(term)||words.some(word=>word.startsWith(term))))
-    :text.includes(term)||(partOfState(term)&&starts(term)));
+    :text.includes(term)||(PLURALS[term]&&text.includes(PLURALS[term]))||SHORT_NAMES[term]?.test(searchText(ev.name))||fallsIn(ev,term)||(partOfState(term)&&starts(term)));
+  // The last words may be the beginning of a state's name: "Simpsonville, South Car".
+  if(terms.some((_,i)=>{const tail=terms.slice(i).join(' ');return partOfState(tail)&&region.startsWith(tail)&&terms.slice(0,i).every(found);}))return true;
+  return (named?` ${q} `.replace(` ${named} `,' '):q).split(' ').filter(Boolean).every(found);
 }
 /** True while an event's official pages name no disciplines, or only some of them: nobody can tell from here whether it has the chosen one. */
 export const disciplinesOpen = ev => !ev.eventTypes?.length || ev.eventTypesPartial === true;
@@ -118,6 +174,7 @@ function matchesEvent(ev,f,status,skip) {
   }
   if(skip!=='year'&&f.year!=='all'&&!(ev.start?ev.start.slice(0,4)<=String(f.year)&&ev.end.slice(0,4)>=String(f.year):String(ev.year)===String(f.year)))return false;
   for(const key of ['region','organization','kind','style','level','country'])if(skip!==key&&f[key]!=='all'&&ev[key]!==f[key])return false;
+  if(skip!=='state'&&skip!=='country'&&f.state!=='all'&&regionName(ev)!==f.state)return false;
   if(skip!=='major'&&f.major&&!ev.major)return false;
   if(skip!=='type'&&f.type!=='all'&&!(ev.eventTypes||[]).includes(f.type)&&!(f.unstated&&disciplinesOpen(ev)))return false;
   if(skip!=='month'&&f.month&&!overlapsMonth(ev,f.month))return false;
@@ -139,7 +196,8 @@ export function unstatedCount(events, filters, now = new Date(), statuses = even
   const f={...DEFAULT_FILTERS,...filters};
   return f.type==='all'?0:events.filter(ev=>disciplinesOpen(ev)&&!ev.eventTypes?.includes(f.type)&&matchesEvent(ev,f,statuses.get(ev),'type')).length;
 }
-/** Counts keep every other selection; zero-result options remain visible. */
+/** Counts keep every other selection; zero-result options remain visible. Only the countries are counted without the chosen state, because
+ *  another country lets go of it. */
 export function eventFacetCounts(events,filters,facet,now=new Date(),statuses=eventStatuses(events,now)) {
   const f={...DEFAULT_FILTERS,...filters},counts={all:0};
   const any=facet==='type'&&f.unstated?[...new Set(events.flatMap(ev=>ev.eventTypes||[]))]:null;   // while they are included, an open event counts for every discipline
@@ -150,7 +208,7 @@ export function eventFacetCounts(events,filters,facet,now=new Date(),statuses=ev
     if(facet==='status') {const status=statuses.get(ev);values=[...(['upcoming','ongoing','announced'].includes(status)?['upcoming']:[]),...(['past','announced'].includes(status)?[status]:[])];}
     else if(facet==='type')values=any&&disciplinesOpen(ev)?any:ev.eventTypes||[];
     else if(facet==='year') {values=[];for(let year=Number(ev.start?.slice(0,4)||ev.year);year<=Number(ev.end?.slice(0,4)||ev.year);year++)values.push(String(year));}
-    else values=[ev[facet]];
+    else values=[facet==='state'?regionName(ev):ev[facet]];
     for(const value of new Set(values.filter(v=>v!==null&&v!==undefined&&v!=='')))counts[value]=(counts[value]||0)+1;
   }
   return counts;
@@ -158,6 +216,7 @@ export function eventFacetCounts(events,filters,facet,now=new Date(),statuses=ev
 export function eventFiltersFromParams(params,events) {
   const p=params instanceof URLSearchParams?params:new URLSearchParams(params), f={...DEFAULT_FILTERS};
   for(const key of ['style','level','country','region','organization','kind'])if(events.some(ev=>ev[key]===p.get(key)))f[key]=p.get(key);
+  if(STATE_WORDS[f.country]&&p.get('state')&&events.some(ev=>ev.country===f.country&&regionName(ev)===p.get('state')))f.state=p.get('state');
   if(events.some(ev=>String(ev.year)===p.get('year')))f.year=p.get('year');
   if(events.some(ev=>ev.eventTypes?.includes(p.get('type'))))f.type=p.get('type');
   f.unstated=f.type!=='all'&&p.get('unstated')==='1';

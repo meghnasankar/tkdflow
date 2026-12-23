@@ -12,17 +12,19 @@ const RealDate=Date;
 let clock=Date.parse('2026-11-18T12:00:00Z'),run=0;
 class FakeDate extends RealDate{constructor(...a){super(...(a.length?a:[clock]));}static now(){return clock;}}
 
-async function page({search='',typed='',early}={}){
+async function page({search='',typed='',early,focus=false}={}){
  let send;const sent=new Promise(r=>{send=r;});   // the list arrives only after `early`
  const env=installDom({url:`https://tkdflow.com/competitions.html${search}`,fetch:async url=>(await sent,{ok:true,status:200,text:async()=>JSON.stringify(data),json:async()=>data,url})});
  const {doc,el}=env;
  const selects=['year','organization','country','region','kind','style','level','type'].map(k=>el('select',{id:`ev-${k}`}));
- const form=el('form',{id:'event-filters'},el('input',{type:'search',id:'ev-q'}),...selects,el('input',{type:'month',id:'ev-month'}),el('input',{type:'checkbox',id:'ev-major'}),
+ const form=el('form',{id:'event-filters'},el('input',{type:'search',id:'ev-q'}),...selects,el('div',{id:'ev-state-field',hidden:''},el('label',{id:'ev-state-label',for:'ev-state'},'State'),el('select',{id:'ev-state'})),el('input',{type:'month',id:'ev-month'}),el('input',{type:'checkbox',id:'ev-major'}),
   el('button',{type:'button',id:'ev-filters-toggle',class:'filters-toggle','aria-expanded':'false'},'Filters'),el('button',{type:'button',id:'ev-this-month'},'This month'),el('details',{class:'event-advanced'},el('span',{id:'event-filter-count'})));
  doc.body.append(el('main',{},el('p',{id:'events-overview'}),el('p',{id:'events-coverage'}),form,
   ...['upcoming','past','announced','all'].map(s=>el('button',{type:'button','data-status':s},s)),
   el('p',{id:'events-summary','aria-live':'polite'}),el('button',{type:'button',id:'ev-unstated',hidden:''}),el('div',{id:'events-active-filters'}),el('div',{id:'events-list'}),el('p',{id:'events-reviewed'})));
- if(typed)doc.getElementById('ev-q').value=typed;
+ const box=doc.getElementById('ev-q');let selected=null;box.setSelectionRange=(...range)=>{selected=range;};
+ if(typed)box.value=typed;
+ if(focus)box.focus();
  let tick=null;
  globalThis.setInterval=fn=>{tick=fn;return 1;};globalThis.clearInterval=()=>{tick=null;};
  globalThis.Date=FakeDate;
@@ -31,7 +33,7 @@ async function page({search='',typed='',early}={}){
  await settle();
  const list=doc.getElementById('events-list');
  const cards=()=>list.children.filter(n=>n.dataset.event);
- return {...env,list,cards,tick:()=>tick?.(),key:k=>list.querySelectorAll('[data-fk]').find(n=>n.dataset.fk===k)};
+ return {...env,list,cards,selected,tick:()=>tick?.(),key:k=>list.querySelectorAll('[data-fk]').find(n=>n.dataset.fk===k)};
 }
 async function cleanup(env){await settle(5);env.restore();globalThis.Date=RealDate;clock=Date.parse('2026-11-18T12:00:00Z');}
 /* Identity checks: never let assert format whole (cyclic) DOM trees. */
@@ -244,8 +246,48 @@ test('words typed, or Search pressed, before the list has arrived are kept and u
   const env=await page({typed:'Texas',early});
   try{assert.equal(env.doc.getElementById('ev-q').value,'Texas');assert.equal(env.location.search,'?q=Texas','a reload keeps them');assert.equal(env.history.entries.length,1);assert.equal(env.cards().length,TEXAS);assert.match(env.doc.getElementById('events-summary').textContent,new RegExp(`^Showing ${TEXAS} of ${TEXAS} matching`));}finally{await cleanup(env);}
  }
- // The address wins over what a browser puts back into the box.
+ // The address wins over what a browser puts back into the box (it does so before the script starts, and gives the box no focus).
  const env=await page({search:'?q=Florida',typed:'Texas'});try{assert.equal(env.doc.getElementById('ev-q').value,'Florida');assert.equal(env.location.search,'?q=Florida');}finally{await cleanup(env);}
+});
+
+test('the words of the address stand in the box while the list is on its way, and what is typed or deleted there meanwhile counts',async()=>{
+ const count=q=>filterEvents(data.events,{...DEFAULT_FILTERS,q},new RealDate(clock)).length,box=env=>env.doc.getElementById('ev-q');
+ let shown;const typeIt=words=>env=>{shown=box(env).value;box(env).focus();box(env).value=words;box(env).dispatchEvent(env.event('input',{bubbles:true}));};
+ for(const [words,search] of [['Texas','?q=Texas&status=all'],['Florida USATKD','?q=Florida+USATKD&status=all'],['','?status=all']]){
+  const env=await page({search:'?status=all&q=Florida',early:typeIt(words)});
+  try{
+   assert.equal(shown,'Florida');assert.equal(box(env).value,words);assert.deepEqual([...new URLSearchParams(env.location.search)].sort(),[...new URLSearchParams(search)].sort());assert.equal(env.history.entries.length,1);is(env.doc.activeElement,box(env));
+   assert.match(env.doc.getElementById('events-summary').textContent,new RegExp(` of ${filterEvents(data.events,{...DEFAULT_FILTERS,status:'all',q:words},new RealDate(clock)).length} matching`));
+  }finally{await cleanup(env);}
+ }
+ // Tapped while it was still empty: the words that appear are selected, so that the first letter typed replaces them.
+ for(const focus of [true,false]){
+  const env=await page({search:'?q=Florida',focus});
+  try{const b=box(env),had=env.selected;assert.equal(b.value,'Florida');assert.deepEqual(had,focus?[0,7]:null,`focus ${focus}`);}finally{await cleanup(env);}
+ }
+ // Untouched, the address is used as it is.
+ const env=await page({search:'?q=Florida'});try{assert.equal(box(env).value,'Florida');assert.equal(env.location.search,'?q=Florida');assert.equal(env.cards().length,Math.min(24,count('Florida')));assert.equal(env.doc.scrolls.length,0);}finally{await cleanup(env);}
+});
+
+test('“near me”: the page says that it does not know where anyone is, instead of a list from anywhere without a word',async()=>{
+ let env=await page({search:'?q=tournaments+near+me'});
+ try{assert.equal(env.cards().length,0);assert.match(env.list.textContent,/doesn’t know where you are\. Type a state, a city or a country/);assert.equal(env.key('events:all-dates'),undefined,'all dates would find no more');assert.ok(env.key('events:clear'));}finally{await cleanup(env);}
+ env=await page({search:'?q=ATA+near+me'});
+ try{assert.ok(env.cards().length>0);assert.match(env.doc.getElementById('events-summary').textContent,/not sorted by distance/);}finally{await cleanup(env);}
+ env=await page({search:'?q=ATA'});try{assert.doesNotMatch(env.doc.getElementById('events-summary').textContent,/distance/);}finally{await cleanup(env);}
+});
+
+test('competitions.html has every field that the script fills, each with its label',()=>{
+ const html=readFileSync(new URL('../competitions.html',import.meta.url),'utf8');
+ for(const key of ['year','organization','country','state','region','kind','style','level','type']){assert.match(html,new RegExp(`<select id="ev-${key}"`),key);assert.match(html,new RegExp(`<label for="ev-${key}"[^>]*>[^<]+</label>`),key);}
+ assert.match(html,/<div class="filter-field" id="ev-state-field" hidden><label for="ev-state" id="ev-state-label">State<\/label><select id="ev-state"/,'hidden until a country with states is chosen');
+});
+
+test('choosing a country with states moves no other field: a fifth column only where there is room for it, else State stands under Country',()=>{
+ const css=readFileSync(new URL('../css/preview.css',import.meta.url),'utf8');
+ const columns=css.split('\n').map((line,i,all)=>/\.with-state \{[^}]*grid-template-columns/.test(line)?all[i-1]:null).filter(Boolean);
+ assert.equal(columns.length,1);assert.match(columns[0],/^@media \(min-width: 1200px\) \{/);
+ assert.match(css,/\n@media \(min-width: 861px\) and \(max-width: 1199px\) \{[^\n]*\n  #ev-state-field \{ grid-column: -2 \/ -1; \}/);
 });
 
 test('words typed with the filters unfolded while the list is on its way: when it arrives, the filters fold and the count comes into view',async()=>{
@@ -307,4 +349,64 @@ test('each style’s forms have their own name on the cards; the list of discipl
    assert.ok([...env.doc.getElementById('ev-type').options].some(o=>o.textContent.startsWith('Patterns / traditional forms (')));
   }finally{await cleanup(env);}
  }
+});
+
+test('the card of a finished ATA event has its name as text and no button to the event’s page, only the calendar it was listed in; others keep their links',async()=>{
+ clock=Date.parse('2026-12-23T12:00:00Z');const env=await page({search:'?organization=ATA&status=past'});
+ try{
+  assert.ok(env.cards().length>20);
+  for(const card of env.cards()){
+   const e=data.events.find(e=>e.id===card.dataset.event),links=card.querySelectorAll('a');assert.equal(card.querySelector('h3').textContent,e.name);
+   assert.deepEqual(links.map(a=>[a.textContent,a.getAttribute('href')]),[['Calendar source',e.source]],e.id);assert.ok(!card.textContent.includes('Official event page'),e.id);
+  }
+ }finally{await cleanup(env);}
+ clock=Date.parse('2026-12-23T12:00:00Z');for(const search of ['?organization=ATA','?organization=AAU&status=past']){
+  const env=await page({search});
+  try{assert.ok(env.cards().length>0);for(const card of env.cards()){const e=data.events.find(e=>e.id===card.dataset.event);assert.equal(card.querySelector('h3').querySelector('a').getAttribute('href'),e.eventUrl,e.id);assert.ok(card.textContent.includes('Official event page'),e.id);}}finally{await cleanup(env);}
+ }
+});
+
+test('an ATA event that ends while its name or its button has the focus keeps the focus on its name',async()=>{
+ const last=data.events.filter(e=>e.organization==='ATA'&&e.end).sort((a,b)=>a.end.localeCompare(b.end)).at(-1);
+ for(const control of ['title','official']){
+  clock=Date.parse(`${last.start}T12:00:00Z`);const env=await page({search:`?organization=ATA&status=all&q=${encodeURIComponent(last.name)}`});
+  try{
+   env.key(`event:${last.id}:${control}`).focus();clock=Date.parse(`${last.end}T12:00:00Z`)+3*86400000;env.tick();
+   const active=env.doc.activeElement;assert.equal(fk(active),`event:${last.id}:title`,control);assert.equal(active.tagName,'H3');
+  }finally{await cleanup(env);}
+ }
+});
+
+test('a card says when no discipline is stated: “yet” only while the event is still to come',async()=>{
+ for(const [search,words] of [['?organization=ITF+(Vienna)','Not stated yet'],['?organization=ITF+(Vienna)&status=past','Not stated']]){
+  clock=Date.parse('2026-12-23T12:00:00Z');const env=await page({search});let seen=0;
+  try{for(const card of env.cards()){const e=data.events.find(e=>e.id===card.dataset.event);if(!e.eventTypes.length){seen++;assert.ok(card.querySelector('.event-meta').textContent.endsWith(`Events${words}`),e.id);}}assert.ok(seen>5);}finally{await cleanup(env);}
+ }
+});
+
+test('the State menu stands beside the United States and Canada: only states with events, counted, in the address, as a label, and gone with the country',async()=>{
+ const env=await page(),$=id=>env.doc.getElementById(id),field=$('ev-state-field'),state=$('ev-state'),now=new RealDate(clock);
+ const choose=(id,value)=>{const s=$(id);s.focus();s.value=value;s.dispatchEvent(env.event('change',{bubbles:true}));},labels=()=>$('events-active-filters').querySelectorAll('.filter-chip').map(c=>c.textContent.trim()),count=f=>filterEvents(data.events,{...DEFAULT_FILTERS,...f},now).length;
+ try{
+  assert.equal(field.hidden,true,'no menu without a country that has states');choose('ev-country','Italy');assert.equal(field.hidden,true);
+  choose('ev-country','United States');assert.equal(field.hidden,false);is(env.doc.activeElement,$('ev-country'),'the focus stays');assert.equal($('ev-state-label').textContent,'State');
+  const [all,...rest]=state.options;assert.equal(all.textContent,`All states (${count({country:'United States'})})`);assert.ok(rest.length>20);assert.deepEqual(rest.map(o=>o.value),rest.map(o=>o.value).sort());
+  for(const o of rest){const n=count({country:'United States',state:o.value});assert.ok(n>0);assert.equal(o.textContent,`${o.value} (${n})`);}
+  choose('ev-state','Texas');assert.equal(env.location.search,'?country=United+States&state=Texas');assert.deepEqual(labels(),['Country: United States','State: Texas']);assert.match($('events-summary').textContent,new RegExp(` of ${count({country:'United States',state:'Texas'})} matching`));is(env.doc.activeElement,state);
+  // Another choice shortens the menu, but never takes away what is chosen.
+  choose('ev-organization','ATU');assert.equal(state.value,'Texas');assert.ok(state.options.some(o=>o.textContent==='Texas (0)'));assert.ok(state.options.length<5);choose('ev-organization','all');
+  // Its label takes it away alone; another country takes it along, and Canada has provinces.
+  $('events-active-filters').querySelectorAll('.filter-chip')[1].click();assert.equal(env.location.search,'?country=United+States');assert.equal(state.value,'all');
+  choose('ev-state','Texas');assert.ok(!$('ev-country').options.find(o=>o.value==='Canada').disabled,'the way to another country is open');
+  choose('ev-country','Canada');assert.equal(env.location.search,'?country=Canada');assert.equal($('ev-state-label').textContent,'Province');assert.match(state.options[0].textContent,/^All provinces \(/);assert.ok(state.options.some(o=>o.value==='British Columbia'));
+  choose('ev-state','British Columbia');assert.deepEqual(labels(),['Country: Canada','Province: British Columbia']);$('events-active-filters').querySelectorAll('.filter-chip')[0].click();assert.equal(env.location.search,'');assert.equal(field.hidden,true);
+  // Back with the focus in the menu: it goes, and the focus goes to Country.
+  choose('ev-country','United States');state.focus();env.history.replaceState(null,'','/competitions.html');env.win.dispatchEvent(env.event('popstate'));assert.equal(field.hidden,true);is(env.doc.activeElement,$('ev-country'));
+ }finally{await cleanup(env);}
+ const linked=await page({search:'?country=United+States&state=Texas'});try{assert.equal(linked.doc.getElementById('ev-state').value,'Texas');assert.ok(linked.cards().length>0);for(const card of linked.cards())assert.match(card.querySelector('.event-location').textContent,/, TX, United States$/);}finally{await cleanup(linked);}
+});
+
+test('“Calendar source”, the only link on the card of a finished ATA event, is a finger high',()=>{
+ const css=readFileSync(new URL('../css/preview.css',import.meta.url),'utf8');
+ assert.match(css,/^\.event-footer \.text-link \{ padding-block: 11px; margin-block: -11px; \}/m);
 });
