@@ -33,7 +33,7 @@ function render(){
  $('bt-for').textContent=form?`This plan is for ${form.name} (${STYLES[form.org]}).`:'This plan is for any form.';
  $('bt-address').textContent=printedAddress(form?.id);
  for(const {el,kind,href,text} of links){
-  const to=form&&planLink(kind,form);
+  const to=form&&planLink(kind,form,forms);
   el.setAttribute('href',to?to.href:href);
   // The link inside the text for parents keeps its words, because the sentence goes on after it.
   if(el.classList.contains('ft-source'))el.textContent=to?to.text:text;

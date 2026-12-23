@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {installDom,settle} from './helpers/mini-dom.mjs';
 import {parseInto} from './helpers/mini-html.mjs';
-import {ANY,STORAGE_KEY,createPlanStore,formFromSearch,formQuery,planLink,printedAddress} from '../js/lib/belt-test.js';
+import {ANY,BLACK_BELT_TEST,STORAGE_KEY,createPlanStore,formFromSearch,formQuery,planLink,printedAddress} from '../js/lib/belt-test.js';
+import {readAddress} from '../js/lib/form-draw.js';
 import {STORAGE_KEY as TOURNAMENT_KEY} from '../js/lib/tournament-guide.js';
 import {prepareSite,searchSite} from '../js/lib/site-search.js';
 import {validateCommunity} from '../js/lib/validators.js';
@@ -41,6 +42,14 @@ test('the list has every form of the library, by style, and every link of every 
   if(kind==='lesson')assert.match(read(file),/id="player"/);
  }
  assert.equal(planLink('other',forms[0]),null);
+ // "Draw a form" opens with the black belt test that always has the form, else with the visitor's forms up to this one; with one form there is nothing to draw.
+ const draws=JSON.parse(read('data/form-draws.json')),tests=draws.groups.find(g=>g.id==='kukkiwon').lists,list=forms.map(f=>({id:f.id,name:f.name,org:f.category}));
+ assert.deepEqual(BLACK_BELT_TEST,Object.fromEntries(tests.filter(l=>l.always&&l.always!=='taegeuk-8'&&ids.includes(l.always)).map(l=>[l.always,l.id])));
+ for(const f of list){
+  const link=planLink('draw',f,list);if(['taegeuk-1','chon-ji','songahm-1'].includes(f.id)){assert.equal(link,null,f.id);continue;}
+  const asked=readAddress(link.href.split('.html')[1],draws,ids);assert.ok(link.text.includes(f.name));
+  if(BLACK_BELT_TEST[f.id])assert.equal(asked.list,BLACK_BELT_TEST[f.id]);else{assert.equal(asked.list,'own');assert.equal(asked.forms.at(-1),f.id);assert.ok(asked.forms.length>1&&asked.forms.every(id=>list.find(x=>x.id===id).org===f.org),f.id);}
+ }
  for(const f of forms.filter(x=>x.category==='itf'))assert.match(read(f.lessonUrl),/<section class="info-section" id="about-form"/,`${f.id}: the meaning stands in the lesson`);
 });
 
@@ -69,11 +78,11 @@ test('a chosen form: its name, its links, and only the steps for its style',asyn
  try{
   assert.equal(p.$('bt-choose').hidden,false);assert.equal(p.$('bt-form').value,'yul-gok');
   assert.equal(p.$('bt-for').textContent,'This plan is for Yul-Gok (ITF).');
-  assert.deepEqual(p.links(),{lesson:['/yul-gok.html#player','Yul-Gok lesson'],text:['/companions/yul-gok.html','Yul-Gok as text'],meaning:['/yul-gok.html#about-form','What Yul-Gok means'],test:['/companions/yul-gok.html#test','Test yourself on Yul-Gok'],theory:['/theory.html?form=yul-gok','Theory questions for Yul-Gok']});
+  assert.deepEqual(p.links(),{lesson:['/yul-gok.html#player','Yul-Gok lesson'],text:['/companions/yul-gok.html','Yul-Gok as text'],meaning:['/yul-gok.html#about-form','What Yul-Gok means'],test:['/companions/yul-gok.html#test','Test yourself on Yul-Gok'],theory:['/theory.html?form=yul-gok','Theory questions for Yul-Gok'],draw:['/form-draw.html?list=own&forms=chon-ji.dan-gun.do-san.won-hyo.yul-gok','Let the page draw one of your forms up to Yul-Gok']});
   assert.ok(p.shown().includes('meaning')&&p.shown().includes('words-itf')&&!p.shown().includes('words')&&!p.shown().includes('words-list'));
-  p.choose('koryo');
+  p.choose('koryo');assert.deepEqual(p.links().draw,['/form-draw.html?list=kukkiwon-2','Draw the forms of a test with Koryo']);
   assert.equal(p.location.search,'?form=koryo');assert.ok(!p.shown().includes('meaning')&&p.shown().includes('words')&&!p.shown().includes('words-itf'));
-  p.choose('songahm-1');assert.ok(p.shown().includes('words-list')&&!p.shown().includes('words')&&!p.shown().includes('words-itf'));p.choose('koryo');
+  p.choose('songahm-1');assert.deepEqual(p.links().draw,['/form-draw.html?list=own','Let the page draw one of your forms']);assert.ok(p.shown().includes('words-list')&&!p.shown().includes('words')&&!p.shown().includes('words-itf'));p.choose('koryo');
   assert.equal(p.$('bt-progress').textContent,`0 of ${p.shown().length} steps checked · Koryo`);
   p.choose('');
   assert.equal(p.location.search,'');assert.equal(p.shown().length,items.length);
