@@ -35,3 +35,4 @@
   .cf-cards { grid-template-columns: minmax(0, 1fr); }
 }
 .cf-desc { margin: 8px 0 0; font-size: .92rem; line-height: 1.55; }
+@media screen { main { min-height: calc(100vh - 69px); } }   /* the script fills this page: until then the footer stays below the window instead of jumping */

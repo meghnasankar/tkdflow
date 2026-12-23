@@ -1,5 +1,6 @@
 /* Shared styles for auth.html and profile.html */
 body { background: var(--off-white); }
+@media screen { main { min-height: calc(100vh - 69px); } }   /* the scripts of both pages choose what the card shows: until then the footer stays below the window instead of jumping */
 
 .auth-hero, .profile-hero {
   background: linear-gradient(135deg, var(--navy) 0%, #1a2a3a 55%, #2d1218 100%);
