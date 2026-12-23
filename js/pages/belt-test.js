@@ -23,6 +23,11 @@ function updateProgress(){
  // Only when it is new: a screen reader may read a status line again each time it is written.
  const note=storageMessage(store.state);if($('bt-storage').textContent!==note)$('bt-storage').textContent=note;
 }
+/** Whoever comes back without the link to their plan finds the way to it: the checkmarks are kept separately for each form. */
+function updateElsewhere(){
+ const other=store.last,show=Boolean(other)&&other!==key()&&!store.get(key()).size;
+ $('bt-elsewhere').hidden=!show;if(show)$('bt-elsewhere-text').textContent=other===ANY?'You have checkmarks in the plan for any form.':`You have checkmarks for ${chosen(other).name}.`;
+}
 function render(){
  $('bt-form').value=form?form.id:'';
  $('bt-for').textContent=form?`This plan is for ${form.name} (${STYLES[form.org]}).`:'This plan is for any form.';
@@ -38,20 +43,22 @@ function render(){
   li.hidden=!applies({orgs:parseScope(li.dataset.org)},{org:form?form.org:'all',discipline:'both'});
   box(li).checked=!li.hidden&&ticks.has(li.dataset.item);
  }
- updateProgress();
+ updateProgress();updateElsewhere();
+}
+function choose(id){
+ form=chosen(id);
+ history.replaceState(null,'',`${location.pathname}${formQuery(form?.id)}${location.hash}`);
+ $('bt-copy-status').textContent='';
+ render();
 }
 
 $('bt-choose').hidden=false;$('bt-tools').hidden=false;
 $('bt-choose').addEventListener('submit',e=>e.preventDefault());
-$('bt-form').addEventListener('change',e=>{
- form=chosen(e.target.value);
- history.replaceState(null,'',`${location.pathname}${formQuery(form?.id)}${location.hash}`);
- $('bt-copy-status').textContent='';
- render();
-});
+$('bt-form').addEventListener('change',e=>choose(e.target.value));
+$('bt-elsewhere-open').addEventListener('click',()=>{choose(store.last);$('bt-form').focus();});
 for(const li of items)box(li).addEventListener('change',()=>{
  store.set(key(),shown().filter(x=>box(x).checked).map(x=>x.dataset.item));
- updateProgress();
+ updateProgress();updateElsewhere();
 });
 $('bt-reset').addEventListener('click',()=>{
  if(!confirm(`Clear your checkmarks for ${label()}? Checkmarks for other forms stay.`))return;

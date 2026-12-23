@@ -54,6 +54,7 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 
 .ft-tools { margin: 12px 0 18px; padding: 14px 16px; border-left: 3px solid var(--navy); background: var(--gray-50); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; display: grid; gap: 6px; }
 .ft-progress { font-weight: 700; color: var(--navy); }
+.ft-elsewhere { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .ft-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .ft-print-context { font-weight: 700; color: var(--navy); }
 
@@ -86,7 +87,7 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 
 /* Print: the chosen context's checklist with its context line and source links. */
 @media print {
-  header, footer, .skip-link, .page-hero, .ft-toc, .ft-context, .ft-actions, #ft-storage, #ft-copy-status,
+  header, footer, .skip-link, .page-hero, .ft-toc, .ft-context, .ft-actions, .ft-elsewhere, #ft-storage, #ft-copy-status,
   #ft-levels, #ft-disciplines, #ft-judged, #ft-questions, #ft-glossary, .ft-notice + .ft-toc { display: none !important; }
   body { background: #fff; color: #000; }
   .ft-main { padding: 0; max-width: none; }

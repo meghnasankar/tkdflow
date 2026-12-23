@@ -98,6 +98,21 @@ test('checkmarks stay in this browser, one list for each form, apart from the to
  assert.equal(store.set('nonsense',['watch']),false);assert.equal(store.set(ANY,['watch','other']),true);assert.deepEqual([...store.get(ANY)],['watch']);
 });
 
+test('back without the link: the page leads to the plan that has checkmarks, the last one that was changed',async()=>{
+ const storage=memory();
+ let p=await open('?form=koryo',{storage});
+ try{assert.ok(p.$('bt-elsewhere').hidden,'nothing to offer yet');p.check('watch');p.choose('taegeuk-3');assert.ok(!p.$('bt-elsewhere').hidden);p.check('bow');assert.ok(p.$('bt-elsewhere').hidden,'this plan has checkmarks of its own');p.choose('koryo');p.check('eat');}finally{p.done();}
+ p=await open('',{storage});
+ try{
+  assert.match(p.$('bt-progress').textContent,/^0 of .*Any form$/);assert.equal(p.$('bt-elsewhere-text').textContent,'You have checkmarks for Koryo.');
+  p.$('bt-elsewhere-open').click();
+  assert.match(p.$('bt-progress').textContent,/^2 of .*Koryo$/);assert.ok(p.$('bt-elsewhere').hidden);assert.equal(globalThis.location.search,'?form=koryo');
+  assert.ok(p.$('bt-form')===globalThis.document.activeElement,'the button is gone: the focus stands on the choice of the form');
+  p.$('bt-reset').click();assert.equal(p.$('bt-elsewhere-text').textContent,'You have checkmarks for Taegeuk Sam Jang.');
+  p.choose('');p.check('watch');p.choose('taegeuk-8');assert.equal(p.$('bt-elsewhere-text').textContent,'You have checkmarks in the plan for any form.');
+ }finally{p.done();}
+});
+
 test('a tick that another tab has stored is taken over; news about other data changes nothing',async()=>{
  const storage=memory(),p=await open('?form=koryo',{storage});
  try{

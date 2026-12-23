@@ -87,17 +87,20 @@ export function createChecklistStore(source=()=>globalThis.localStorage,{known=n
   const parsed=parse(raw);
   if(parsed===null){contexts={};state='corrupt';}else contexts=parsed;
  }
- const withLocal=(base)=>{const next={...base};for(const k of dirty){if(contexts[k]?.length)next[k]=contexts[k];else delete next[k];}return next;};
+ // A view that this tab has changed goes to the end of the list: `last` is read from there.
+ const withLocal=(base)=>{const next={...base};for(const k of dirty){delete next[k];if(contexts[k]?.length)next[k]=contexts[k];}return next;};
  return {
   get state(){load();return state;},
   /** True while this tab shows ticks that aren't stored yet. */
   get unsaved(){load();return dirty.size>0;},
   get(key){load();return new Set(contexts[key]||[]);},
+  /** The view whose ticks were changed last, or '' when no view has any. */
+  get last(){load();return Object.keys(contexts).at(-1)||'';},
   /** Returns true when saved in the browser, false when kept only on this page. */
   set(key,ids){
    load();if(!isContext(key))return false;
    const list=clean([...ids]);
-   if(list.length)contexts[key]=list;else delete contexts[key];
+   delete contexts[key];if(list.length)contexts[key]=list;
    dirty.add(key);
    let target,raw;
    try{target=storage();raw=target.getItem(storageKey);}catch{state='unavailable';return false;}

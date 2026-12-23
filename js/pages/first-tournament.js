@@ -19,6 +19,12 @@ function updateProgress(){
  // Only when it is new: a screen reader may read a status line again each time it is written.
  const note=storageMessage(store.state);if($('ft-storage').textContent!==note)$('ft-storage').textContent=note;
 }
+/** Whoever comes back without the link to their view finds the way to it: the checkmarks are kept separately for each view. */
+const viewOf=key=>{const [org,discipline]=key.split(':');return {org,discipline};};
+function updateElsewhere(){
+ const here=contextKey(ctx),other=store.last,show=Boolean(other)&&other!==here&&!store.get(here).size;
+ $('ft-elsewhere').hidden=!show;if(show)$('ft-elsewhere-text').textContent=`You have checkmarks for ${contextLabel(viewOf(other))}.`;
+}
 function render(){
  $('ft-org').value=ctx.org;$('ft-discipline').value=ctx.discipline;
  for(const el of scoped)el.hidden=!applies(scopeOf(el),ctx);
@@ -28,7 +34,7 @@ function render(){
   li.querySelector('input').checked=!li.hidden&&ticks.has(li.dataset.item);
  }
  $('ft-print-context').textContent=`Showing guidance for ${contextLabel(ctx)}.`;
- updateProgress();
+ updateProgress();updateElsewhere();
 }
 function setContext(next){
  ctx={...ctx,...next};
@@ -43,8 +49,9 @@ $('ft-org').addEventListener('change',e=>setContext({org:Object.hasOwn(ORGS,e.ta
 $('ft-discipline').addEventListener('change',e=>setContext({discipline:Object.hasOwn(DISCIPLINES,e.target.value)?e.target.value:'both'}));
 for(const li of items)li.querySelector('input').addEventListener('change',()=>{
  store.set(contextKey(ctx),visibleItems().filter(x=>x.querySelector('input').checked).map(x=>x.dataset.item));
- updateProgress();
+ updateProgress();updateElsewhere();
 });
+$('ft-elsewhere-open').addEventListener('click',()=>{setContext(viewOf(store.last));$('ft-org').focus();});
 $('ft-reset').addEventListener('click',()=>{
  if(!confirm(`Clear your checkmarks for ${contextLabel(ctx)}? Checkmarks for other views stay.`))return;
  store.set(contextKey(ctx),[]);render();
