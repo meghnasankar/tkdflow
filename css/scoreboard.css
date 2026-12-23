@@ -65,6 +65,7 @@
   grid-template-columns: 52px minmax(0, 1fr) 10px minmax(0, 1fr) 52px;
   grid-template-rows: auto auto auto minmax(0, 1fr) auto;
   grid-template-areas: "top top top top top" "minus clock clock clock plus" "strip strip strip strip strip" "blue blue . red red" "undo main main main injury";
+  --word: max(12.8px, 4vw); --tool: 15px;   /* letters up to 200 %: the words on the buttons grow only as far as the buttons are wide */
   touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
 }
 @supports (height: 100dvh) { .sb-board { --h: 100dvh; } }
@@ -80,8 +81,9 @@
 .sb-board[data-state="injury"] .sb-clock { background: var(--gold-light); color: var(--gold-dark); }
 
 .sb-tool, .sb-small, .sb-main, .sb-decide, .sb-point { border-radius: var(--radius-sm); font-weight: 700; line-height: 1.15; touch-action: manipulation; }
+.sb-point, .sb-main, .sb-small { touch-action: pan-x pan-y; }   /* two thumbs on two buttons are two presses, not the start of a zoom */
 .sb-tool { flex: 1 1 0; min-width: min-content; min-height: 48px; padding: 4px; overflow-wrap: normal; background: var(--navy-mid); color: var(--white); font-size: .82rem; }
-.sb-small { min-width: 48px; min-height: 48px; padding: 2px; background: var(--navy-mid); color: var(--white); font-size: .82rem; }
+.sb-small { min-width: 48px; min-height: 48px; padding: 2px; background: var(--navy-mid); color: var(--white); font-size: min(.82rem, var(--tool)); }
 .sb-minus { grid-area: minus; } .sb-plus { grid-area: plus; } .sb-undo { grid-area: undo; } .sb-injury { grid-area: injury; }
 .sb-main { grid-area: main; min-height: 60px; padding: 6px; background: var(--white); color: var(--navy); font-size: 1.15rem; }
 .sb-board[data-main="stop"] .sb-main { background: var(--gold); }
@@ -106,19 +108,19 @@
 .sb-meta { min-height: 1.25em; margin-bottom: 4px; font-size: max(.75rem, 1.8vh); font-weight: 600; text-align: center; }
 .sb-side.is-winner { outline: 4px solid var(--gold); }
 .sb-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.sb-point { position: relative; min-height: var(--row); padding: 2px; background: var(--white); color: var(--navy); font-size: .75rem; }
+.sb-point { position: relative; min-height: var(--row); padding: 2px; background: var(--white); color: var(--navy); font-size: min(.75rem, var(--word)); }
 .sb-point b { display: block; font-size: 1.2rem; font-weight: 800; }
 .sb-gamjeom { background: transparent; border: 2px solid var(--white); color: var(--white); }
-.sb-point.sb-gamjeom b { font-size: .7rem; letter-spacing: -.03em; }
+.sb-point.sb-gamjeom b { font-size: min(.7rem, var(--word)); letter-spacing: -.03em; }
 .sb-point:active, .sb-main:active, .sb-small:active:enabled { filter: brightness(.82); }
 .sb-point kbd { display: none; position: absolute; top: 4px; right: 5px; opacity: .75; font: 700 .72rem var(--font); }
 @media (hover: hover) and (pointer: fine) { .sb-point kbd { display: block; } .sb-keys-off kbd { display: none; } }
-@media (min-width: 361px) { .sb-point { font-size: .8rem; } .sb-strip p { font-size: .88rem; } .sb-tool, .sb-small { font-size: .88rem; } .sb-point.sb-gamjeom b { font-size: .86rem; } }
+@media (min-width: 361px) { .sb-point { font-size: min(.8rem, var(--word)); } .sb-strip p, .sb-tool { font-size: .88rem; } .sb-small { font-size: min(.88rem, var(--tool)); } .sb-point.sb-gamjeom b { font-size: min(.86rem, var(--word)); } }
 @media (min-width: 700px) and (min-height: 700px) {
-  .sb-board { --time: min(30vw, var(--h) * .19); --score: min(30vw, var(--h) * .22); --row: 72px; gap: 10px; padding: 10px; }
+  .sb-board { --time: min(30vw, var(--h) * .19); --score: min(30vw, var(--h) * .22); --row: 72px; --tool: 16px; gap: 10px; padding: 10px; }
   .sb-state { font-size: min(2.4vw, 4vh); } .sb-name { font-size: min(2.4vw, 3.4vh); } .sb-meta { font-size: max(1rem, 2.2vh); }
-  .sb-point { font-size: 1rem; } .sb-point b { font-size: 1.7rem; } .sb-point.sb-gamjeom b { font-size: min(1.15rem, 1.45vw); }
-  .sb-main { min-height: 76px; font-size: 1.6rem; } .sb-small, .sb-tool { font-size: 1rem; }
+  .sb-point { font-size: min(1rem, var(--word)); } .sb-point b { font-size: 1.7rem; } .sb-point.sb-gamjeom b { font-size: min(1.15rem, 1.45vw); }
+  .sb-main { min-height: 76px; font-size: 1.6rem; } .sb-tool { font-size: 1rem; } .sb-small { font-size: min(1rem, var(--tool)); }
   .sb-strip { height: 4.6rem; } .sb-strip p { font-size: 1.05rem; } .sb-decide { padding: 4px 18px; font-size: 1.05rem; }
 }
 
@@ -132,14 +134,14 @@
 @media (orientation: landscape) and (min-width: 560px) {
   .sb-board {
     --time: max(48px, min(19vw, var(--h) - 256px)); --score: max(48px, min(20.2vw, var(--h) - 186px));
-    column-gap: 14px;
+    --word: max(12.8px, 1.7vw); --tool: max(14.1px, 1.9vw); column-gap: 14px;
     grid-template-columns: minmax(0, 2.8fr) repeat(4, minmax(0, 1fr)) minmax(0, 2.8fr);
     grid-template-rows: auto minmax(0, 1fr) auto auto auto;
     grid-template-areas: "blue top top top top red" "blue clock clock clock clock red" "blue strip strip strip strip red" "blue main main main main red" "blue minus plus undo injury red";
   }
   .sb-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (orientation: landscape) and (min-width: 560px) and (max-width: 900px) { .sb-point.sb-gamjeom b { font-size: .74rem; } }
+@media (orientation: landscape) and (min-width: 560px) and (max-width: 900px) { .sb-point.sb-gamjeom b { font-size: min(.74rem, var(--word)); } }
 /* A small phone held sideways: three buttons next to each other would be narrower than a thumb and break their words, so there are two. */
 @media (orientation: landscape) and (min-width: 560px) and (max-width: 760px) {
   .sb-board { --score: max(48px, min(20.2vw, var(--h) - 240px)); }

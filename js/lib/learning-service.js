@@ -105,7 +105,8 @@ export function getLearningService(){
   subscription=client.auth.onAuthStateChange((event,session)=>{
    if(!['SIGNED_IN','SIGNED_OUT','USER_UPDATED','TOKEN_REFRESHED'].includes(event))return;
    authObserved=true;
-   setTimeout(()=>{const id=session?.user?.id||null;if(id!==learning.owner||(event==='USER_UPDATED'&&learning.mode==='unavailable'))learning.connect(client,id);},0);
+   // (The first answer counts also when it is “nobody”: an old sign-in that could not be renewed.)
+   setTimeout(()=>{const id=session?.user?.id||null;if(id!==learning.owner||!learning.generation||(event==='USER_UPDATED'&&learning.mode==='unavailable'))learning.connect(client,id);},0);
   }).data?.subscription;
   const result=await currentSession(client);
   if(authObserved)return;

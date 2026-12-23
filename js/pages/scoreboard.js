@@ -11,7 +11,7 @@ const KEYS = { q: ['blue', 'punch'], w: ['blue', 'trunk'], e: ['blue', 'head'], 
 
 const clock = sb.pageClock(() => performance.now(), () => Date.now());
 let match = sb.newMatch({ preset: 'usa-aspiring' }), options = { sound: true, keys: true };
-let boardOpen = false, timer = 0, changedByItself = -Infinity, saidSoon = false, noteSaid = '', undone = '', pageTop = 0;
+let boardOpen = false, openedAt = -Infinity, timer = 0, roundEnded = -Infinity, began = null, saidSoon = false, noteSaid = '', undone = '', pageTop = 0;
 
 const setText = (el, text) => { if (el.textContent !== text) el.textContent = text; };   // unchanged text is left alone: no work, nothing read out
 const isOpen = (id) => $(id).hasAttribute('open');
@@ -126,7 +126,7 @@ function drawResume(now) {
 function tick() {
   clearTimeout(timer);
   const events = sb.advance(match, clock.now()), last = events[events.length - 1];
-  if (last) { changedByItself = clock.now(); saidSoon = false; changed(EVENTS[last]()); if (isOpen('sb-more')) drawMore(); return; }
+  if (last) { if (events.includes('round-over')) roundEnded = clock.now(); saidSoon = false; changed(EVENTS[last]()); if (isOpen('sb-more')) drawMore(); return; }
   const now = clock.now(), soon = sb.inLastSeconds(match, now) && sb.runs(match);
   if (soon && !saidSoon) say('10 seconds left.');
   saidSoon = soon;
@@ -184,9 +184,15 @@ const ACTIONS = {
   more: () => { openMore(); return ''; },
 };
 function act(name) { const words = ACTIONS[name](); if (name !== 'more') changed(words); }
-/** A press meant for "Stop" can come just after the time ran out, when the button already says something else: it counts for nothing. */
-function tooLate() { tick(); return clock.now() - changedByItself < 1000; }
-function pressMain() { if (!tooLate()) act(sb.mainButton(match).do); }
+/** A press meant for "Stop" can come just after the time ran out, when the button already says something else: it counts for nothing. After a rest or
+    an injury there is no such pause, because the tone calls for the next press at that very moment. */
+function tooLate() { tick(); return clock.now() - roundEnded < 1000; }
+/** `began` is what the button did when the finger or the key went down: if the clock has changed the button since, the press was not meant for it. */
+function pressMain() {
+  const meant = began, late = tooLate(), now = sb.mainButton(match).do;
+  began = null;
+  if (!late && (!meant || meant === now)) act(now);
+}
 
 /* ── The two dialogs ── */
 
@@ -287,7 +293,7 @@ function openBoard({ step = true } = {}) {
   boardOpen = true;
   document.documentElement.classList.add('sb-open');
   $('sb-board').hidden = false;
-  if (step) history.pushState({ sb: true }, '');
+  if (step) { openedAt = clock.now(); history.pushState({ sb: true }, ''); }
   window.scrollTo?.(0, 0);
   $('sb-main').focus({ preventScroll: true });
   drawOptions(); tick();
@@ -346,8 +352,28 @@ function drawOptions() {
 }
 function startMatch() { match = sb.newMatch(readSetup()); noteSaid = ''; $('sb-confirm').hidden = true; changed(); openBoard(); }
 
+/* Fingers. A browser sends no click while two fingers touch the screen, so with a thumb on each side the points of Blue and Red, and even Stop, would
+   be lost. The board therefore answers each finger by itself, and tells the browser not to send a click as well. */
+const touches = new Map();
+function onTouch(e) {
+  for (const t of e.changedTouches) {
+    const key = t.target.closest?.('.sb-point, .sb-main, .sb-small'), start = touches.get(t.identifier);
+    if (e.type === 'touchstart') { if (key) touches.set(t.identifier, { key, does: $('sb-board').dataset.main, top: window.scrollY }); continue; }
+    touches.delete(t.identifier);
+    if (e.type !== 'touchend' || !start || !e.cancelable || Math.abs(window.scrollY - start.top) > 4) continue;   // the finger moved the page
+    e.preventDefault();
+    if (!start.key.contains(document.elementFromPoint(t.clientX, t.clientY))) continue;   // it slid off the button
+    began = start.does; start.key.click(); began = null;
+  }
+}
+/** A second tap on "Open the board" lands on whatever appears under the finger. */
+const justOpened = () => clock.now() - openedAt < 500;
+
 function onKey(e) {
-  if (!boardOpen || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isOpen('sb-note') || isOpen('sb-more')) return;
+  if (!boardOpen) return;
+  // A key that is held down presses a button once, not again and again.
+  if (e.key === 'Enter' && e.repeat && e.target.closest?.('button')) { e.preventDefault(); return; }
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isOpen('sb-note') || isOpen('sb-more')) return;
   const key = String(e.key).toLowerCase();
   if (key === ' ') {
     if (e.target.closest?.('button, a')) return;   // the space bar presses the button the keyboard stands on
@@ -377,6 +403,10 @@ function init() {
   $('sb-confirm-no').addEventListener('click', () => { $('sb-confirm').hidden = true; $('sb-open').focus(); });
   $('sb-back').addEventListener('click', () => openBoard());
 
+  $('sb-board').addEventListener('click', (e) => { if (justOpened()) { e.stopPropagation(); e.preventDefault(); } }, true);
+  for (const type of ['touchstart', 'touchend', 'touchcancel']) $('sb-board').addEventListener(type, onTouch, { passive: type !== 'touchend' });
+  for (const type of ['pointerdown', 'keydown']) $('sb-main').addEventListener(type, () => { began = $('sb-board').dataset.main; });
+  $('sb-main').addEventListener('pointercancel', () => { began = null; });
   // A mouse does not take the keyboard's place along: after a click on a point, the space bar still belongs to the clock.
   $('sb-board').addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
   $('sb-board').addEventListener('click', (e) => { const b = e.target.closest('.sb-point'); if (b && !b.disabled) addPoint(b.dataset.side, b.dataset.kind); });

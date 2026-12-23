@@ -3,7 +3,7 @@
    player's current pose but never moves the player, changes the address or
    writes saved learning. Private text is held in memory only. */
 import {h,replaceChildren} from './dom.js';
-import {getAccountService,nobodySignedIn,onSignInElsewhere} from './account-service.js';
+import {accountsConfigured,getAccountService,nobodySignedIn,onSignInElsewhere} from './account-service.js';
 import {currentSession} from './account-ops.js';
 import {createEligibilityStore,INELIGIBLE} from './age-gate.js';
 import {helpAccess,submitQuestion} from './lesson-help-service.js';
@@ -96,7 +96,7 @@ export function mountLessonHelp({id,title,count=null,player=null,poseName=()=>''
  async function refreshAccess(){
   const request=++state.request;
   if(createEligibilityStore().read()===INELIGIBLE){state.account=null;notice(accessMessage('ineligible'));return;}
-  if(!state.client&&nobodySignedIn()){askToSignIn();return;}
+  if(!state.client&&accountsConfigured()&&nobodySignedIn()){askToSignIn();return;}
   const service=await getAccountService();if(request!==state.request)return;
   if(service.status!=='ready'){state.account=null;notice(accessMessage('unavailable'));return;}
   state.client=service.client;

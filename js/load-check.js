@@ -21,8 +21,11 @@ addEventListener('click', (event) => {
 
 /* The performer is the largest file of a lesson, and the page's own script asks for her only when forty other files have arrived one
    after another. Her download starts here instead, and the script finds it under way. Links in the page's head would do the same,
-   but there they held up the first text by a quarter of a second. The page names the files: data-early on the script tag. */
+   but there they held up the first text by a quarter of a second. The page names the files: data-early on the script tag. Data is
+   asked for here and its answer kept for earlyFetch() in js/lib/data.js: Safari does not use a "preload" link for a later request,
+   it downloaded these files twice. */
+window.earlyFiles = new Map();
 for (const href of (document.currentScript?.dataset.early ?? '').split(' ').filter(Boolean)) {
-  const link = href.endsWith('.js') ? { rel: 'modulepreload' } : { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous' };
-  document.head.append(Object.assign(document.createElement('link'), link, { href }));
+  if (href.endsWith('.js')) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href }));
+  else window.earlyFiles.set(href, fetch(href).then((res) => (res.ok ? res.arrayBuffer() : null)).catch(() => null));
 }

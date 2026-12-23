@@ -65,12 +65,13 @@ async function page(t, { session = {}, state = null, storage = true, full = fals
   };
   return api;
 }
-const begin = async (t, options) => { const p = await page(t, options); p.press('sb-open'); return p; };
+/** Opens the board and waits a moment: for half a second a press counts for nothing, because it can be the second half of a double tap. */
+const begin = async (t, options) => { const p = await page(t, options); p.press('sb-open'); p.pass(0.6); return p; };
 
 test('the board opens over the page, Back closes it, and the match stays', async (t) => {
   const p = await page(t);
   assert.equal(p.$('sb-setup').hidden, false); assert.equal(p.$('sb-board').hidden, true);
-  p.press('sb-open');
+  p.press('sb-open'); p.pass(0.6);
   assert.ok(p.open()); assert.equal(p.$('sb-board').hidden, false);
   assert.equal(p.doc.activeElement.id, 'sb-main');
   p.press('sb-main'); p.point('blue', 'head'); p.pass(5);
@@ -134,6 +135,58 @@ test('a press on Stop that comes just after the end does not skip the rest', asy
   assert.equal(p.text('sb-state'), 'Round 2 of 3: ready');
 });
 
+test('after the rest and after an injury the next press counts at once: the tone has just called for it', async (t) => {
+  const p = await begin(t);
+  p.press('sb-main'); p.pass(60 + 30.1);
+  assert.equal(p.text('sb-state'), 'Round 2 of 3: ready');
+  p.press('sb-main'); p.pass(3);
+  assert.equal(p.text('sb-time'), '0:57', 'pressed a tenth of a second after the rest, the clock of round 2 runs');
+  p.press('sb-injury'); p.pass(60.1); p.press('sb-main');
+  assert.equal(p.text('sb-main'), 'Go on'); assert.equal(p.text('sb-time'), '0:57');
+});
+
+test('a press that began while the button still said something else counts for nothing', async (t) => {
+  const p = await begin(t), down = () => p.$('sb-main').dispatchEvent(p.env.event('pointerdown', { bubbles: true }));
+  p.press('sb-main'); p.pass(60 + 29.9);
+  assert.equal(p.text('sb-main'), 'Skip the rest');
+  down(); p.pass(0.2);
+  assert.equal(p.text('sb-main'), 'Start round 2');
+  p.press('sb-main'); p.pass(2);
+  assert.equal(p.text('sb-time'), '1:00', 'the finger went down on “Skip the rest”');
+  down(); p.press('sb-main'); p.pass(2);
+  assert.equal(p.text('sb-time'), '0:58', 'the next press starts the round');
+});
+
+test('two fingers at once: both count, once each, and one that moves the page or leaves its button does not', async (t) => {
+  const p = await begin(t), at = new Map();
+  p.doc.elementFromPoint = (x) => at.get(x);
+  const button = (side, kind) => p.doc.querySelectorAll('.sb-point').find((b) => b.dataset.side === side && b.dataset.kind === kind);
+  const finger = (type, id, el, over = el) => { at.set(id, over); const e = p.env.event(type, { bubbles: true, cancelable: true, changedTouches: [{ identifier: id, target: el, clientX: id, clientY: 0 }] }); el.dispatchEvent(e); return e; };
+  const blue = button('blue', 'trunk'), red = button('red', 'head');
+  finger('touchstart', 1, blue); finger('touchstart', 2, red);
+  assert.equal(p.scores(), '0:0');
+  assert.ok(finger('touchend', 1, blue).defaultPrevented, 'the browser sends no click as well');
+  assert.ok(finger('touchend', 2, red).defaultPrevented);
+  assert.equal(p.scores(), '2:3');
+  finger('touchstart', 3, p.$('sb-time')); finger('touchstart', 4, p.$('sb-main')); finger('touchend', 4, p.$('sb-main'));
+  assert.equal(p.text('sb-main'), 'Stop', 'with a finger resting on the clock');
+  assert.ok(!finger('touchend', 3, p.$('sb-time')).defaultPrevented);
+  finger('touchstart', 5, blue); finger('touchend', 5, blue, p.$('sb-time'));
+  finger('touchstart', 6, blue); finger('touchcancel', 6, blue); finger('touchend', 6, blue);
+  finger('touchstart', 7, blue); p.env.win.scrollY = 40; finger('touchend', 7, blue);
+  assert.equal(p.scores(), '2:3', 'slid off, taken away by the browser, moved the page');
+});
+
+test('the second half of a double tap on “Open the board” presses nothing, and a key held down presses once', async (t) => {
+  const p = await page(t);
+  p.press('sb-open'); p.pass(0.13); p.press('sb-main'); p.point('blue', 'gamjeom');
+  assert.equal(p.text('sb-main'), 'Start round 1'); assert.equal(p.scores(), '0:0');
+  p.pass(0.4); p.press('sb-main');
+  assert.equal(p.text('sb-main'), 'Stop');
+  assert.ok(p.key('Enter', { repeat: true }).defaultPrevented, 'Enter held down does not press the button again and again');
+  assert.ok(!p.key('Enter').defaultPrevented);
+});
+
 test('keys: space for the clock, letters for the points, and the letters can be turned off', async (t) => {
   const p = await begin(t);
   p.doc.activeElement = p.doc.body;
@@ -173,7 +226,7 @@ test('every letter on the page is the key that works', async (t) => {
 test('the sound begins with a press, its tones are placed ahead, and the switch takes them away', async (t) => {
   const p = await page(t);
   assert.equal(p.contexts.length, 0, 'nothing before the visitor pressed something');
-  p.press('sb-open'); p.press('sb-main'); const start = p.now();
+  p.press('sb-open'); p.pass(1); p.press('sb-main'); const start = p.now();
   const at = (...list) => list.map((x) => Math.round((start + x) * 10) / 10);
   assert.deepEqual(p.tones(), at(50, 50.2, 60));
   p.pass(20); p.press('sb-minus');
@@ -204,10 +257,10 @@ test('the screen is kept on only while a clock runs, and asked for again when th
 
 test('a reload keeps the match, the clock and the open board', async (t) => {
   const p = await page(t);
-  p.set('sb-name-blue', 'Mia'); p.press('sb-open'); p.press('sb-main'); p.pass(10); p.point('blue', 'turn-trunk'); p.pass(2);
+  p.set('sb-name-blue', 'Mia'); p.press('sb-open'); p.pass(0.6); p.press('sb-main'); p.pass(10); p.point('blue', 'turn-trunk'); p.pass(2);
   const stored = p.session();
   p.env.restore();
-  const q = await page(t, { session: { 'tkdflow.scoreboard.v1': stored }, state: { sb: true }, date: 1e12 + 15000 });
+  const q = await page(t, { session: { 'tkdflow.scoreboard.v1': stored }, state: { sb: true }, date: 1e12 + 15600 });
   assert.ok(q.open());
   assert.equal(q.text('sb-time'), '0:45', 'the clock was started 15 seconds ago');
   assert.equal(q.scores(), '4:0'); assert.equal(q.text('sb-blue-who'), 'Mia');
@@ -223,7 +276,7 @@ test('the page works where storage is refused', async (t) => {
 
 test('a note says what the rules say, and the person decides or goes on', async (t) => {
   const p = await page(t);
-  p.set('sb-preset', 'wt'); p.press('sb-open'); p.press('sb-main');
+  p.set('sb-preset', 'wt'); p.press('sb-open'); p.pass(0.6); p.press('sb-main');
   p.point('red', 'turn-head'); p.point('red', 'turn-head'); assert.ok(p.$('sb-decide').hidden);
   p.point('red', 'head');
   assert.equal(p.text('sb-line'), 'Red leads by 15 in this round: under World Taekwondo’s rules the round ends by point gap.');
@@ -369,7 +422,7 @@ test('clock only: your own rounds, no points anywhere', async (t) => {
   assert.ok(p.$('sb-points-only').hidden); assert.equal(p.$('sb-own').hidden, false);
   p.set('sb-rounds', '2'); p.set('sb-round', '15'); p.set('sb-rest', '10');
   assert.match(p.text('sb-times'), /^2 rounds of 15 seconds, 10 seconds of rest\./);
-  p.press('sb-open'); assert.ok(p.$('sb-board').classList.contains('sb-only'));
+  p.press('sb-open'); p.pass(0.6); assert.ok(p.$('sb-board').classList.contains('sb-only'));
   p.press('sb-main'); p.key('q'); p.key('Backspace'); p.pass(15); p.pass(10);
   assert.equal(p.text('sb-state'), 'Round 2 of 2: ready');
   p.press('sb-main'); p.key(' '); p.pass(1.5); p.press('sb-main'); p.pass(16); p.pass(1.1);

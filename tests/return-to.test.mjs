@@ -101,6 +101,14 @@ test('back on the page without signing in: the address is deleted, also when Bac
  }
 });
 
+test('signing in from “Page not found” does not lead back there, nor to an older page',()=>{
+ const env=installDom({url:'https://tkdflow.com/no-such-page.html'});
+ try{
+  const link=env.el('a',{href:'/auth.html'});env.doc.body.append(link);env.doc.body.dataset.page='404';rememberReturn('/koryo.html?pose=10#player');
+  watchSignInLinks(env.win);env.win.dispatchEvent({type:'click',target:link});assert.equal(readReturn(),null);
+ }finally{env.restore();}
+});
+
 test('a press on a link to sign-in keeps the page with its filters; other links do not',()=>{
  const env=installDom({url:'https://tkdflow.com/forms.html?q=side&belt=black'});
  try{

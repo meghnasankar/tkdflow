@@ -200,7 +200,10 @@ function replayStatus(cause,index){
   const el=$('replay-status');if(!el)return;
   if(cause==='move-replay')el.textContent=`Replaying pose ${index+1}: ${POSES[index].name}.`;
   else if(cause==='move-ended')el.textContent=`Paused on pose ${index+1}: ${POSES[index].name}.`;
-  else if(cause==='ended')el.textContent=canvas.hidden?'End of the form.':`End of the form. ${[...$('lesson-offer').children].map(part=>part.textContent).join(': ')}.`;
+  else if(cause==='ended'){
+    const [note='',name='']=[...$('lesson-offer').children].map(part=>part.textContent);   // “Next form”, “Taegeuk Yi Jang”, or “Last WT form here”, “All WT forms”
+    el.textContent=canvas.hidden?'End of the form.':note.startsWith('Last')?`End of the form. This is the l${note.slice(1)}. The link on the picture leads to a${name.slice(1)}.`:`End of the form. ${note}: ${name}.`;
+  }
   else if(MANUAL_CAUSES.has(cause))el.textContent='';
 }
 function togglePlayback(){if(!player.playing&&$('btn-play').disabled)return;if(!player.playing&&replaySelection&&indexForReplay())player.seek(MOTION.CHAPTERS[player.index].start,'replay-move');player.toggle();}
@@ -263,6 +266,7 @@ function init() {
   $('btn-last').addEventListener('click', () => player.last());
   $('lesson-progress').addEventListener('input', (e) => player.seek(Number(e.target.value)));
   $('speed').addEventListener('change', (e) => player.setRate(Number(e.target.value)));
+  if(Number($('speed').value)>0)player.setRate(Number($('speed').value));   // chosen before this script had arrived
   $('player-region').addEventListener('keydown', onRegionKey);
   $('frame-prev').addEventListener('click',()=>player.step(-1));
   $('frame-next').addEventListener('click',()=>player.step(1));
@@ -282,6 +286,8 @@ function init() {
   lifecycle.start();
   viewReady||=!!view?.ready;playable(viewReady||canvas.hidden);offerStart();   // (also covers a character that was ready before the page finished wiring up)
   window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',e=>{if(e.matches)player.pause();});
+  // A browser that keeps the page for Back does not go on with a sound that was still on its way when the page was left: ask for it again.
+  window.addEventListener('pageshow',e=>{if(e.persisted&&soundAsked)for(const sound of [audio,effectsAudio])if(sound.src&&sound.readyState===0)sound.load();});
 }
 
 init();

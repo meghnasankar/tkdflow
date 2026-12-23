@@ -8,6 +8,17 @@ export class DataError extends Error {
   }
 }
 
+/** fetch(), or the answer that js/load-check.js has already asked for. Each of those is used once; if it did not arrive, the file is asked for again. */
+export async function earlyFetch(url, options) {
+  const kept = globalThis.earlyFiles?.get(url);
+  if (kept) {
+    globalThis.earlyFiles.delete(url);
+    const body = await kept;
+    if (body) return new Response(body);
+  }
+  return globalThis.fetch(url, options);
+}
+
 /**
  * Fetch and validate a JSON file.
  * @param {string} url
@@ -16,7 +27,7 @@ export class DataError extends Error {
  *   maxLength (optional) bounds the response: a larger declared Content-Length
  *   is refused before the body is read, and a longer body before parsing.
  */
-export async function loadJSON(url, { validate, timeoutMs = 10000, maxLength, fetchImpl = globalThis.fetch } = {}) {
+export async function loadJSON(url, { validate, timeoutMs = 10000, maxLength, fetchImpl = earlyFetch } = {}) {
   const controller = new AbortController();
   let timer;
   // One deadline covers the whole exchange: headers AND body download/parse.

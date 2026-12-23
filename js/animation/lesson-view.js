@@ -27,6 +27,8 @@ export function createLessonView(canvas,{onReady=()=>{},onError=()=>{},requestFr
  const changed=reason=>{requestFrame();onCamera(rig.state,reason);};
  const input=attachCameraInput(canvas,{onDrag(dAz,dEl){rig.drag(dAz,dEl);changed('drag');},onPinch(f){rig.pinch(f);changed('drag');},onEnd(){changed('settled');}});
  const sizer=new ResizeObserver(resize);sizer.observe(canvas);resize();
+ // A browser may take the 3D picture away (a phone short of memory) and give it back empty: draw again, also while the lesson stands still.
+ const redraw=()=>requestFrame();canvas.addEventListener('webglcontextrestored',redraw);
  /* `camera` is for keys and buttons; `setView` keeps the named review angles for the QA lab. */
- return{draw,resize,camera:{rig,changed},setView(name){if(rig.preset(name))changed('preset');},get ready(){return actor.ready;},destroy(){input.detach();sizer.disconnect();renderer.dispose();}};
+ return{draw,resize,camera:{rig,changed},setView(name){if(rig.preset(name))changed('preset');},get ready(){return actor.ready;},destroy(){input.detach();sizer.disconnect();canvas.removeEventListener('webglcontextrestored',redraw);renderer.dispose();}};
 }

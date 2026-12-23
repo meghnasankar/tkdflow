@@ -34,7 +34,7 @@ globalThis.document={
 globalThis.window=new EventTarget();
 
 const {ACCOUNTS}=await import('../js/config.js');
-const {sessionStorageKey}=await import('../js/lib/account-service.js');
+const {sessionStorageKey,SESSION_EVENT}=await import('../js/lib/account-service.js');
 const {renderAccountNav}=await import('../js/site.js');   // renders once and starts watching, as on every page
 const KEY=sessionStorageKey(ACCOUNTS);
 // Links only; the member-mode Log out button and its status are checked separately.
@@ -77,6 +77,12 @@ test('unrelated storage changes are ignored; a whole-storage change re-reads the
  emit(null);                                     // e.g. storage cleared or restored elsewhere: key is null
  assert.deepEqual(links(),['My profile→/profile.html']);
  otherTab(null);                                 // localStorage.clear() in another tab
+ assert.deepEqual(links(),['Log in→/auth.html','Join free→/auth.html?mode=register']);
+});
+
+test('an old sign-in that could not be renewed on this page: the header goes back to “Log in” without a word from another tab',()=>{
+ store.set(KEY,'{"access_token":"old"}');restored(true);assert.deepEqual(links(),['My profile→/profile.html']);
+ store.delete(KEY);window.dispatchEvent(new Event(SESSION_EVENT));
  assert.deepEqual(links(),['Log in→/auth.html','Join free→/auth.html?mode=register']);
 });
 
