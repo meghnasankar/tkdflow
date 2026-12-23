@@ -70,6 +70,15 @@ test('what people type finds the right thing first: forms in all spellings, tech
  for(const org of ['AAU','ATA','ATU','USA Taekwondo'])assert.ok(find(org).total,org);
 });
 
+// The descriptions in layout/pages.json are written for search engines. A word that stood only there must not take its page out of this search.
+test('a page is found by what it is for, whatever its description says at the moment',()=>{
+ for(const [q,want] of Object.entries({'search for a form':'/forms.html','search forms':'/forms.html',search:'/forms.html','events by year':'/competitions.html','tournaments by year':'/competitions.html','events by discipline':'/competitions.html','events by country and year':'/competitions.html','search by belt':'/forms.html',
+  'finding my form':'/start-here.html','sources behind tkdflow':'/about.html','video gallery':'/videos.html'}))assert.equal(first(q),`pages ${want}`,q);
+ // Also without any description.
+ const bare=prepareSite({...index,pages:index.pages.map(p=>({...p,parts:p.parts.map((part,i)=>i?part:{...part,text:''})}))});
+ for(const [q,want] of [['search for a form','/forms.html'],['events by year','/competitions.html'],['finding my form','/start-here.html']])assert.equal(searchSite(bare,q).groups[0]?.items[0].href,want,q);
+});
+
 test('a form is found first by its name with the words its style uses, also while they are typed',()=>{
  const words={wt:['poomsae','form','forms','kukkiwon','hyung','kata'],itf:['tul','pattern','form','itf','hyung'],ata:['form','ata','songahm']};
  for(const form of index.forms)for(const word of words[form.category])for(const q of [`${form.name} ${word}`,`${word} ${form.name.toLowerCase().replace('-',' ')}`]){

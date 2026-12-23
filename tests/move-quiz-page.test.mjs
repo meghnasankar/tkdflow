@@ -181,8 +181,9 @@ test('a round opened again where the figure is lost goes on in words', async (t)
 });
 
 test('a wrong “Ready stance” leads to the first pose of the lesson, which is one', async (t) => {
-  const p = await begin(t, { url: '/move-quiz.html?style=ata&ask=stances' }); await drawn(p);
-  p.press(p.buttons().find((b) => b.dataset.name === 'ready stance')); const [, link] = p.$('mq-links').querySelectorAll('a');
+  const p = await begin(t, { url: '/move-quiz.html?style=ata&ask=stances' }), is = () => p.item().options.includes('ready stance') && p.q().answer !== 'ready stance';
+  while (!is()) { p.answer(); assert.ok(p.round().at < 9, 'a question of the round offers it'); p.press('mq-next'); await drawn(p); }   // which questions a round has is left to chance
+  await drawn(p); p.press(p.buttons().find((b) => b.dataset.name === 'ready stance')); const [, link] = p.$('mq-links').querySelectorAll('a');
   assert.equal(link.getAttribute('href'), `/${p.q().move.form}.html?pose=1#player`); assert.match(link.textContent, /ready stance/); assert.doesNotMatch(p.text('mq-links'), /have no/);
 });
 

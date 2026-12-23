@@ -34,11 +34,11 @@ const LISTS = ['companions.html'];
 const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title'];
 
 /** What people type for a page or a part of one that does not say it in these words. The key is the address without the first slash; an address that is
- *  gone stops the build. */
+ *  gone stops the build. A word that stands only in the description of layout/pages.json belongs here too: that text is written for search engines. */
 const ALSO_ASKED = {
-  'start-here.html': ['beginner', 'new student', 'parents', 'for kids', 'help'],
+  'start-here.html': ['beginner', 'new student', 'parents', 'for kids', 'help', 'finding your form'],
   'start-here.html#sh-styles': ['difference between WT and ITF', 'kinds of taekwondo'],
-  'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'belt', 'belt colors'],
+  'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'belt', 'belt colors', 'search for a form', 'search by style, belt and difficulty'],
   'techniques.html': ['techniques', 'kicks', 'blocks', 'strikes', 'punches', 'moves'],
   'start-here.html#sh-tools': ['slow motion', 'turn the camera', 'lesson controls'],
   'glossary.html': ['glossary', 'dictionary', 'korean words', 'korean terms', 'terminology', 'vocabulary'],
@@ -47,9 +47,9 @@ const ALSO_ASKED = {
   'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'vocabulary quiz', 'vocabulary test'],
   'companions.html': ['print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'test yourself', 'quiz'],
   'school-forms.html': ['my school', 'curriculum', 'belt order', 'for teachers', 'for instructors', 'for coaches'],
-  'videos.html': ['videos', 'youtube', 'movies'],
+  'videos.html': ['videos', 'youtube', 'movies', 'video gallery'],
   'history.html': ['who invented taekwondo', 'where taekwondo comes from'],
-  'competitions.html': ['tournaments', 'competitions', 'calendar', 'event calendar', 'tournament near me', 'championships', 'saved events', 'google calendar', 'calendar subscription'],
+  'competitions.html': ['tournaments', 'competitions', 'calendar', 'event calendar', 'tournament near me', 'championships', 'saved events', 'google calendar', 'calendar subscription', 'events by year, country and discipline'],
   'first-tournament.html': ['tournament guide', 'competition guide', 'how to compete'],
   'first-tournament.html#ft-judged': ['poomsae scoring', 'forms scoring', 'poomsae rules', 'poomsae judging'],
   'first-tournament.html#ft-s2': ['cost', 'fees', 'membership', 'how much does it cost'],
@@ -67,7 +67,7 @@ const ALSO_ASKED = {
   'community.html': ['forum', 'discussions', 'chat'],
   'auth.html': ['account', 'log in', 'login', 'sign up', 'register', 'join', 'create an account', 'password', 'forgot password', 'reset password'],
   'profile.html': ['account', 'change password', 'change my name', 'log out', 'logout', 'settings'],
-  'about.html': ['about', 'about us', 'about TKDflow'],
+  'about.html': ['about', 'about us', 'about TKDflow', 'sources behind TKDflow'],
   'about.html#age-policy': ['ages', 'age limit', 'how old', 'children'],
   'about.html#delete-account': ['delete my account', 'close my account', 'remove my account', 'delete account', 'delete my data'],
   'about.html#privacy': ['privacy', 'privacy policy', 'cookies', 'my data'],
@@ -170,7 +170,7 @@ export function buildSearchIndex() {
       const seen = new Set();
       return {
         url: page.path,
-        title: page.title.replace(/ [—|] TKDflow$/, ''),
+        title: page.name || page.title.replace(/ [—|] TKDflow$/, ''),   // the title is for the lists of search engines, the name for this one
         account: ['auth', 'profile'].includes(page.key) || undefined,
         parts: [{ at: '', title: '', also: [...(post ? [post.title] : []), ...(also(page.file) || [])], text },
           // Two headings may share an address (one of them has no id of its own): the words of this list belong to the first.

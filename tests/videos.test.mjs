@@ -70,7 +70,7 @@ test('only YouTube thumbnails are loaded from outside: the CSP gains https://i.y
   const imgs = [...main.matchAll(/<img [^>]*>/g)].map(m => m[0]);
   assert.equal(imgs.length, 7);
   for (const i of imgs) { assert.match(i, /src="https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/maxresdefault\.jpg"/); assert.match(i, /referrerpolicy="no-referrer"/); assert.match(i, /loading="lazy"/); }
-  assert.doesNotMatch(html, /<script(?! type="module" src="\/js\/(site|pages\/videos)\.js")/);
+  assert.doesNotMatch(html, /<script(?! type="module" src="\/js\/(site|pages\/videos)\.js"| type="application\/ld\+json">)/);
   const external = [...main.matchAll(/(?:href|src)="(https?:[^"]+)"/g)].map(m => new URL(m[1]).host);
   assert.deepEqual([...new Set(external)].sort(), ['i.ytimg.com', 'www.taekwondo.cz', 'www.youtube.com']);
   for (const m of main.matchAll(/<a [^>]*href="https?:[^"]+"[^>]*>/g)) assert.match(m[0], /rel="noopener"/);

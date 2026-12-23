@@ -48,9 +48,10 @@ test('every script parses', () => {
   }
 });
 
+// A data block for search engines (tests/search-engines.test.mjs) is no script: browsers do not run that type.
 test('no inline scripts, inline handlers, inline styles or raw HTML injection', () => {
   for (const p of pages) {
-    assert.doesNotMatch(p.html, /<script(?![^>]*\bsrc=)[^>]*>/i, `${p.file} has an inline <script>`);
+    assert.doesNotMatch(p.html, /<script(?![^>]*\bsrc=)(?! type="application\/ld\+json">)[^>]*>/i, `${p.file} has an inline <script>`);
     assert.doesNotMatch(p.html, /\son[a-z]+\s*=/i, `${p.file} has an inline event handler`);
     assert.doesNotMatch(p.html, /\sstyle\s*=/i, `${p.file} has an inline style attribute`);
     assert.doesNotMatch(p.html, /<style[\s>]/i, `${p.file} has an inline <style> block`);

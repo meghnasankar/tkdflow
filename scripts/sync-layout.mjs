@@ -38,7 +38,36 @@ export function socialCard(page) {
   return { file: `assets/social/${id}.jpg`, type: 'image/jpeg', alt: socialCards[id].alt };
 }
 
-export function renderHead(page) {
+/* What search engines read about a page as data (docs/search-engines.md): the way to it from its section of the site, and on the start page the
+   site's name and publisher. The policy against inline scripts does not concern this block: a browser never runs a script element of this type. */
+const PUBLISHER = { '@type': 'Organization', name: 'TKDflow', url: `${manifest.origin}/`, logo: `${manifest.origin}/favicon.svg` };
+const COMPANIONS = { name: 'Read and print companions', path: '/companions.html' };
+
+/** The section a page belongs to, with the name and the address it has in the header; "About" is only in the footer. */
+function section(page) {
+  if (page.key === 'about') return { name: 'About', path: '/about.html' };
+  const link = read('layout/header.html').match(new RegExp(`<li><a href="([^"]+)" data-nav="${page.key}">([^<]+)</a>`));
+  return link && page.key !== 'home' ? { name: link[2], path: link[1] } : null;
+}
+
+export function structuredData(page, html) {
+  if (page.noindex) return null;
+  if (page.path === '/') return { '@context': 'https://schema.org', '@type': 'WebSite', name: 'TKDflow', url: `${manifest.origin}/`, publisher: PUBLISHER };
+  const top = section(page), h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html);
+  if (!top || top.path === page.path || !h1) return null;   // one step alone is no trail
+  const name = h1[1].replace(/<span[\s\S]*?<\/span>/g, '').replaceAll('&amp;', '&').trim();
+  const trail = [top, ...(page.file.startsWith('companions/') ? [COMPANIONS] : []), { name, path: page.path }];
+  return { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: trail.map((step, i) => ({ '@type': 'ListItem', position: i + 1, name: step.name, item: manifest.origin + step.path })) };
+}
+
+function renderData(page, html) {
+  const data = structuredData(page, html);
+  // "<" could end the block early or open a comment.
+  return data ? `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>` : '';
+}
+
+export function renderHead(page, html = '') {
   const url = manifest.origin + page.path;
   const card = socialCard(page);
   const canonical = page.canonical === false ? '' : `<link rel="canonical" href="${esc(url)}">\n`;
@@ -51,6 +80,7 @@ export function renderHead(page) {
     .replace('{{robots}}', page.noindex ? '<meta name="robots" content="noindex">\n' : '')
     .replace('{{canonical}}', canonical)
     .replace('{{ogUrl}}', page.canonical === false ? '' : `<meta property="og:url" content="${esc(url)}">\n`)
+    .replace('{{data}}', () => renderData(page, html))
     .trimEnd();
 }
 
@@ -133,7 +163,7 @@ function replaceRegion(html, name, content, file) {
 export function renderPage(page, html) {
   const form = forms.find((f) => f.lessonUrl === page.file);
   let out = renderLang(html, page.file);
-  out = replaceRegion(out, 'head', renderHead(form ? { ...page, description: lessonDescription(form, page) } : page), page.file);
+  out = replaceRegion(out, 'head', renderHead(form ? { ...page, description: lessonDescription(form, page) } : page, out), page.file);
   out = replaceRegion(out, 'header', renderHeader(page), page.file);
   out = replaceRegion(out, 'footer', renderFooter(), page.file);
   if (form) out = replaceRegion(out, 'lesson-belt', renderLessonBelt(form), page.file);

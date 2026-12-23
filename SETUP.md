@@ -17,7 +17,7 @@ options, SMTP, applied SQL) are owner records, kept in the dated sections at the
 | Path | What it is |
 |---|---|
 | `*.html` | Pages. Shared head/header/footer are stamped in from `layout/`, and the 23 lesson pages also get their player, pose list, help section and links to other forms from `layout/lesson-*.html`, and the line with the typical belt from `data/forms.json`. What the names and numbers of the ITF patterns stand for, with the sources, is in `data/form-notes.json` |
-| `layout/pages.json` | Page titles, descriptions, canonical URLs, sitemap/noindex flags |
+| `layout/pages.json` | Page titles, descriptions, canonical URLs, sitemap/noindex flags (rules: `docs/search-engines.md`) |
 | `styles.css`, `css/*.css` | Global and page styles (no inline styles — CSP forbids them) |
 | `js/site.js` | Navigation + account link, loaded on every page (works without Supabase) |
 | `js/load-check.js` | On the lessons, the referee page and the quiz: says so, and offers a reload, when the page’s own script did not arrive. On the lessons it also asks early for the large files the lesson is about to need (`data-early` on its script tag) |
