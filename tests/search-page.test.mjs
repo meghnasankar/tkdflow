@@ -73,8 +73,8 @@ run('a screen reader hears the number of answers once, after the typing has stop
  await wait(950);assert.match(line.textContent,/for “koryo”\.$/);
 });
 
-run('nothing is called missing before the events are looked through','?q=texas',{hold:true},async p=>{
- assert.match(p.$('ss-summary').textContent,/^Looking for “texas”/);assert.equal(p.$('ss-note').hidden,true);assert.equal(p.$('ss-places').hidden,true);
+run('nothing is called missing before the events are looked through','?q=allen',{hold:true},async p=>{
+ assert.match(p.$('ss-summary').textContent,/^Looking for “allen”/);assert.equal(p.$('ss-note').hidden,true);assert.equal(p.$('ss-places').hidden,true);
  p.release();await settle();assert.match(p.$('ss-summary').textContent,/coming events/);
 });
 

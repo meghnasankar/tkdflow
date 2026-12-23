@@ -311,6 +311,24 @@ test('page: retrying a search with no named match (Koryo “throat”) updates s
  }finally{await p.done();}
 });
 
+test('page: words that only the instructions have (“back stance”): the empty result offers to search there, with one press',async()=>{
+ const p=await page('');
+ try{
+  p.submit('back stance');
+  const more=p.$('tf-empty-cues');
+  assert.equal(view('back stance').groups.length,0,'stances are not in the technique names');
+  assert.equal(p.shown(p.$('tf-empty')),true);assert.equal(more.hidden,false);assert.equal(p.$('tf-empty-more').hidden,false);
+  more.focus();more.click();
+  assert.equal(p.location.search,'?q=back+stance&cues=1','a choice like the box in the filters');assert.equal(p.$('tf-cues').checked,true);
+  assert.ok(p.doc.activeElement===p.$('tf-summary'),'the button is gone, so the focus is on the count');
+  assert.equal(more.hidden,true,'nothing more to offer');
+  await p.srv.reply('ok');
+  assert.equal(p.shown(p.$('tf-empty')),false);assert.ok(p.visibleCues().length>50);
+  p.back();assert.equal(p.$('tf-cues').checked,false);assert.equal(more.hidden,false);
+  p.submit('');assert.equal(p.shown(p.$('tf-empty')),false);assert.equal(more.hidden,true);
+ }finally{await p.done();}
+});
+
 test('page: Back while Try again is focused hands focus to the option; Clear keeps the option',async()=>{
  const p=await page('');
  try{

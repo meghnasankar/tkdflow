@@ -1,0 +1,37 @@
+/* The events of one place or organization (events/*.html), and the list of these pages at the end of competitions.html. */
+.ep-hero { padding: 28px 0 32px; }
+.ep-hero h1 { font-size: min(clamp(1.6rem, 5vw, 2.6rem), 10vw); overflow-wrap: break-word; }   /* 10vw: with letters at 200 % no word breaks on a small phone */
+.ep-hero .btn { margin-top: 6px; }
+.ep-back { margin: 0 0 6px; }
+.page-hero .ep-back { margin-top: 0; }
+.ep-back a { display: inline-block; padding: 10px 0; color: var(--white); font-size: .92rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.ep-main { padding-top: 24px; padding-bottom: 56px; line-height: 1.6; }
+.ep-main > * { max-width: 860px; }
+.ep-main h2 { margin: 32px 0 10px; font-size: clamp(1.3rem, 3vw, 1.6rem); }
+.ep-main > p + p, .ep-main section > p + p { margin-top: 10px; }
+.ep-main p a, .ep-event h3 a, .ep-event h4 a { color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.ep-main p a { padding-block: 3px; }
+.ep-month h3 { margin: 26px 0 10px; font-size: 1.1rem; }
+
+.ep-events { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ep-event { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 2px 18px; padding: 14px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); overflow-wrap: anywhere; }
+.ep-event p { font-size: .92rem; color: var(--gray-600); }
+.ep-event .ep-date, .ep-event .ep-entry { color: var(--navy); font-weight: 600; }
+.ep-event h3, .ep-event h4 { margin-bottom: 3px; font-size: 1rem; line-height: 1.4; }
+.ep-event a { display: inline-block; padding: 4px 0; }
+.ep-event h3 a, .ep-event h4 a { margin: -4px 0; }
+@media (max-width: 40em) { .ep-event { grid-template-columns: minmax(0, 1fr); } }
+
+.ep-past { margin-top: 32px; padding: 0 16px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--off-white); }
+.ep-past summary { min-height: 44px; padding: 10px 0; font-weight: 700; color: var(--navy); cursor: pointer; }
+.ep-past summary h2 { display: inline; margin: 0; font-size: 1rem; }   /* inline: beside the triangle */
+.ep-past .ep-events { padding-bottom: 16px; }
+
+/* Links in one flow, each a finger high: three or four beside each other on a phone. */
+.ep-places { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; list-style: none; color: var(--gray-600); }
+.ep-places a { display: inline-block; padding: 10px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.ep-numbers { font-size: .92rem; color: var(--gray-600); }
+.by-place { margin-bottom: 64px; scroll-margin-top: 84px; }
+.by-place h2 { margin-bottom: 10px; font-size: clamp(1.3rem, 3vw, 1.6rem); }
+.by-place h3 { margin-top: 18px; font-size: 1rem; }

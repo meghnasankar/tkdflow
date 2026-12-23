@@ -1,30 +1,43 @@
 /* A deterministic clock: pausing preserves the exact in-between frame.
    The page owns requestAnimationFrame; no independent limb/pose timers.
    playMove() plays one move once on the same clock and stops on its pose:
-   Pause keeps that stop, while any seek, pose change or frame step clears it. */
+   Pause keeps that stop, while any seek, pose change or frame step clears it.
+   playPart() is for practicing: it plays on to the end of a movement and stops there, or rests and plays the movement again. */
 import {CHAPTERS,DURATION,indexAtTime} from './taegeuk-1-motion.js';
 import {clamp} from './motion-math.js';
 /* The speeds offered. Above 1× because the spoken instructions draw a lesson out to about one and a half times the movements' own pace. */
 export const SPEEDS=[.25,.5,1,1.5,2];
+/* Seconds between two rounds of a repeated movement, time to go back to where it began: shorter at a higher speed, never longer at a slower one. */
+export const REST=2;
 export class LessonTimeline{
- constructor(motion={CHAPTERS,DURATION,indexAtTime}){this.chapters=motion.CHAPTERS;this.duration=motion.DURATION;this.indexAtTime=motion.indexAtTime;this.count=this.chapters.length;this.time=0;this.index=0;this.rate=1;this.playing=false;this.stopAt=null;this.listeners=new Set();}
+ constructor(motion={CHAPTERS,DURATION,indexAtTime}){this.chapters=motion.CHAPTERS;this.duration=motion.DURATION;this.indexAtTime=motion.indexAtTime;this.count=this.chapters.length;this.time=0;this.index=0;this.rate=1;this.playing=false;this.free();this.listeners=new Set();}
  get atEnd(){return this.time>=this.duration;}
+ /** Between two rounds of a repeated movement: still playing, but nothing moves and nothing is to be heard. */
+ get resting(){return this.rest>0;}
+ /** Forgets where to stop and what to repeat; whatever is playing plays on. */
+ free(){this.stopAt=null;this.again=null;this.rest=0;}
  subscribe(fn){this.listeners.add(fn);return()=>this.listeners.delete(fn);}
  emit(from,cause){const value={index:this.index,from,playing:this.playing,cause,time:this.time,rate:this.rate,count:this.count};for(const fn of this.listeners)fn(value);}
- select(index,cause='select'){const from=this.index;this.stopAt=null;this.index=clamp(Math.trunc(Number(index))||0,0,this.count-1);this.time=this.index===this.count-1?this.duration:this.chapters[this.index].at;this.playing=false;this.emit(from,cause);}
- seek(time,cause='seek'){const from=this.index;this.stopAt=null;this.time=clamp(Number(time)||0,0,this.duration);this.index=this.indexAtTime(this.time);this.playing=false;this.emit(from,cause);}
+ select(index,cause='select'){const from=this.index;this.free();this.index=clamp(Math.trunc(Number(index))||0,0,this.count-1);this.time=this.index===this.count-1?this.duration:this.chapters[this.index].at;this.playing=false;this.emit(from,cause);}
+ seek(time,cause='seek'){const from=this.index;this.free();this.time=clamp(Number(time)||0,0,this.duration);this.index=this.indexAtTime(this.time);this.playing=false;this.emit(from,cause);}
  next(){this.select(this.index+1,'next');}prev(){this.select(this.index-1,'prev');}first(){this.select(0,'first');}last(){this.select(this.count-1,'last');}
  play(){if(this.playing)return;const from=this.index;if(this.atEnd){this.time=0;this.index=0;}this.playing=true;this.emit(from,'play');}
  pause(){if(!this.playing)return;this.playing=false;this.emit(this.index,'pause');}
  toggle(){this.playing?this.pause():this.play();}
  /** Play move `index` once, from `start` to `stop`, then pause there. */
- playMove(index,{start,stop}){const from=this.index;this.time=clamp(Number(start)||0,0,this.duration);this.stopAt=clamp(Number(stop),this.time,this.duration);this.index=this.indexAtTime(this.time);this.playing=true;this.emit(from,'move-replay');}
- advance(seconds){if(!this.playing)return;const from=this.index,limit=this.stopAt??this.duration;this.time=Math.min(limit,this.time+Math.max(0,seconds)*this.rate);this.index=this.indexAtTime(this.time);
+ playMove(index,{start,stop}){const from=this.index;this.free();this.time=clamp(Number(start)||0,0,this.duration);this.stopAt=clamp(Number(stop),this.time,this.duration);this.index=this.indexAtTime(this.time);this.playing=true;this.emit(from,'move-replay');}
+ /** Play from `start` to `stop` and pause there (without a stop: to the end of the form), or, with `again`, rest and go on from that moment, over and over. */
+ playPart({start=this.time,stop=null,again=null}){const from=this.index;this.free();this.time=clamp(Number(start)||0,0,this.duration);if(stop!==null)this.stopAt=clamp(Number(stop),this.time,this.duration);this.again=again;this.index=this.indexAtTime(this.time);this.playing=true;this.emit(from,'play');}
+ /* The first half of the rest shows the finished movement, the second half the position it starts from. */
+ takeRest(seconds){const from=this.index,before=this.rest>REST/2;this.rest=Math.max(0,this.rest-seconds*Math.max(1,this.rate));if(before&&this.rest<=REST/2){this.time=this.again;this.index=this.indexAtTime(this.time);this.emit(from,'tick');}}
+ advance(seconds){if(!this.playing)return;if(this.resting){this.takeRest(Math.max(0,seconds));return;}const from=this.index,limit=this.stopAt??this.duration;this.time=Math.min(limit,this.time+Math.max(0,seconds)*this.rate);this.index=this.indexAtTime(this.time);
+  // (a repeated movement only ever ticks: to those who note or announce the pose, a new round is nothing new)
+  if(this.again!==null){if(this.time>=limit)this.rest=REST;this.emit(from,'tick');return;}
   if(this.stopAt!==null&&this.time>=this.stopAt){this.stopAt=null;this.playing=false;this.emit(from,'move-ended');return;}
   if(this.atEnd)this.playing=false;this.emit(from,this.atEnd?'ended':this.index===from?'tick':'advance');}
  step(direction){const frame=direction>0?Math.floor(this.time*30+1e-7)+1:Math.ceil(this.time*30-1e-7)-1;this.seek(frame/30,'frame');}
  setRate(rate){if(!SPEEDS.includes(Number(rate)))return;this.rate=Number(rate);this.emit(this.index,'rate');}
- destroy(){this.playing=false;this.stopAt=null;this.listeners.clear();}
+ destroy(){this.playing=false;this.free();this.listeners.clear();}
 }
 /** Where a replay of move `index` starts and stops: from the move's start through
  *  its pose and a short hold. A silent hold is capped at 1 s after the pose, but

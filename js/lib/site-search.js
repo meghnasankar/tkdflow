@@ -250,14 +250,18 @@ function partRank(page, part, asked) {
   if (own < 4 || !asked.words.some((word) => part.names.some((name) => nameHas(name, word)))) return own;
   return nameRank([...part.names, ...page.parts[0].names], asked);
 }
+/** “What is ITF” asks what it is, and not for its tournaments: without one of these words the page with an organization's events comes after the parts
+ *  that explain it. */
+const EVENT_WORDS = ['tournament', 'event', 'calendar'];
 function places(list, asked) {
+  const forEvents = asked.words.some((word) => EVENT_WORDS.some((said) => isWord(said, word, true)));
   return list.flatMap((page) => {
     const parts = page.parts.flatMap((part, at) => {
       const named = partRank(page, part, asked), text = textRank(part, asked);
       const { rank, line } = named < 4 ? { rank: named, line: text.line >= 0 ? text.line : nearestLine(part.lines, asked) } : text;
       if (rank === Infinity) return [];
-      const main = at === 0, demoted = SOURCES.test(part.title) ? 4 : 0;
-      return [{ rank: rank + demoted, weight: main ? 1 : 0, title: main ? page.title : [part.above, part.title].filter(Boolean).join(': '), page: main ? '' : page.title, href: page.url + (part.at ? `#${part.at}` : ''), excerpt: excerpt(part.raw[line] || '', asked) }];
+      const main = at === 0, demoted = SOURCES.test(part.title) ? 4 : 0, least = page.organization && !forEvents ? 3 : 0;
+      return [{ rank: Math.max(rank + demoted, least), weight: main ? 1 : 0, title: main ? page.title : [part.above, part.title].filter(Boolean).join(': '), page: main ? '' : page.title, href: page.url + (part.at ? `#${part.at}` : ''), excerpt: excerpt(part.raw[line] || '', asked) }];
     });
     return parts.sort((a, b) => a.rank - b.rank).filter((p, i, all) => all.findIndex((o) => o.href === p.href) === i).slice(0, PER_PAGE);
   });
@@ -286,7 +290,9 @@ export function searchSite(site, q, { accounts = true } = {}) {
   if (asked.wholes.every((whole) => whole.length < (/^[a-z0-9]/.test(whole) ? 2 : 1))) return { asked, groups: [], total: 0, note: null, empty: true };
   const none = NO_PAGE.find(([pattern, , word]) => pattern.test(asked.text) && !(word && site.words.some((w) => w.names.some((name) => name.whole === word))));
   if (none) return { asked, groups: [], total: 0, note: [none[1]], known: true };
-  const pages = site.pages.filter((page) => accounts || !page.account);
+  // “Tournaments” asks for the calendar, not for the page of each state: those answer only when their place is named.
+  const names = (page) => page.place.some((name) => wordsOf(name).every((word) => word === 'taekwondo' || asked.words.some((a) => isWord(word, a, true))));
+  const pages = site.pages.filter((page) => (accounts || !page.account) && (!page.place || names(page)));
   let groups = [
     lessons(site, asked), techniques(site, asked), words(site, asked), group('pages', 'Pages and guides', places(pages, asked)),
     group('community', 'Discussion guides', places(site.guides, asked), { href: link('/community.html', asked.telling.join(' ')), text: 'in the discussions' }),
@@ -352,9 +358,9 @@ export function singleWords(site, asked, options) {
 
 /** The calendar's own search also looks inside words, which is right there. Here “ring” would bring every event with sparring, and “old” every world
  *  championship. */
-function onlyInside(ev, asked) {
+function onlyInside(ev, words) {
   const said = wordsOf([ev.name, ev.location, ev.country, ev.organization, ev.organiserClass, ev.region, ev.kind, ...(ev.eventTypes || [])].join(' '));
-  return asked.words.some(({ word, one }) => said.some((w) => w.includes(one)) && !said.some((w) => w.startsWith(one) || word.startsWith(w)));
+  return words.some(({ word, one }) => said.some((w) => w.includes(one)) && !said.some((w) => w.startsWith(one) || word.startsWith(w)));
 }
 /** The coming events for a search, next one first. `lib` is events.js, which is loaded only when it is needed. */
 export function searchEvents(lib, events, asked, now = new Date()) {
@@ -362,7 +368,9 @@ export function searchEvents(lib, events, asked, now = new Date()) {
   const statuses = lib.eventStatuses(events, now), nearby = lib.asksNearby(asked.text);
   // A question (“when is the next tournament in Texas”) is asked again without its small words.
   for (const q of new Set([asked.text, asked.telling.join(' ')])) {
-    const found = lib.filterEvents(events, { q }, now, statuses).filter((ev) => !onlyInside(ev, asked));
+    const beside = lib.besideDays(q, now), others = beside === null ? null : wordsOf(beside);   // the 27 of "February 27" is no part of the name "Open 2027"
+    const words = others ? asked.words.filter(({ word }) => others.includes(word)) : asked.words;
+    const found = lib.filterEvents(events, { q }, now, statuses).filter((ev) => !onlyInside(ev, words));
     if (found.length || nearby) return { id: 'events', title: 'Coming events', total: found.length, nearby, items: found, all: { href: link('/competitions.html', q), text: 'in the events calendar' } };
   }
   return null;

@@ -421,7 +421,7 @@ const kickRed = (kind, region, extra = {}) => kick({A0: BLUE0, D: RED0, side: 'r
 const redFor = (kind, region) => region !== 'head' ? RED0 : kind === 'spin' ? RED_REAR_LOW : RED_LEAD_LOW;
 const S = [];
 
-/* ── WT, 1 November 2026 ── */
+/* ── WT, November 1, 2026 ── */
 { const k = kickRed('roundhouse', 'trunk'); S.push(scenario({
   id: 'wt-trunk-kick', profile: 'wt-2026', title: 'Roundhouse kick to the trunk', clock: 42, tc: 1.5,
   keys: {blue: k.keys, red: rock(RED0, 1.5, .06, k.push)}, contact: {by: 'blue', limb: k.limb, region: 'trunk', on: 'red'},
@@ -605,7 +605,7 @@ S.push(retreatOut(8, 'wt-boundary-last10', 'Stepping over the line with 8 second
   }));
 }
 
-/* ── AAU, 1 November 2026 ── */
+/* ── AAU, November 1, 2026 ── */
 { const k = kickRed('roundhouse', 'head', {depth: .006, speed: 1, D: redFor('roundhouse', 'head')}); S.push(scenario({
   id: 'aau-grassroot-head-touch', profile: 'aau-grassroot', title: 'Grassroot: a kick that touches the head', clock: 30, tc: 1.5,
   keys: {blue: k.keys, red: still(redFor('roundhouse', 'head'))}, contact: {by: 'blue', limb: k.limb, region: 'head', on: 'red'},

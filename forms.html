@@ -4,14 +4,14 @@
 <!-- layout:head -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forms Library — TKDflow</title>
-<meta name="description" content="Search and filter taekwondo forms by style, belt and difficulty. WT/Kukkiwon poomsae, ITF patterns and ATA Songahm forms.">
+<title>Taekwondo forms library by belt and style — TKDflow</title>
+<meta name="description" content="Find your taekwondo form by name, belt or style: WT/Kukkiwon poomsae, ITF patterns (tul) and ATA Songahm forms, each with a free 3D lesson.">
 <link rel="canonical" href="https://tkdflow.com/forms.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TKDflow">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Forms Library — TKDflow">
-<meta property="og:description" content="Search and filter taekwondo forms by style, belt and difficulty. WT/Kukkiwon poomsae, ITF patterns and ATA Songahm forms.">
+<meta property="og:title" content="Taekwondo forms library by belt and style — TKDflow">
+<meta property="og:description" content="Find your taekwondo form by name, belt or style: WT/Kukkiwon poomsae, ITF patterns (tul) and ATA Songahm forms, each with a free 3D lesson.">
 <meta property="og:url" content="https://tkdflow.com/forms.html">
 <meta property="og:image" content="https://tkdflow.com/assets/social/forms.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -120,6 +120,46 @@
         <p class="technique-hint" id="technique-hint" hidden></p>
         <div class="active-filters" id="forms-active-filters" role="group" aria-label="Active filters" hidden></div>
         <p id="forms-learning-status" class="learning-storage-note" role="status"></p><button type="button" id="forms-learning-retry" class="btn btn-secondary btn-sm" hidden>Retry saved forms</button>
+        <!-- layout:forms-plain -->
+        <noscript>
+          <link rel="stylesheet" href="/css/noscript.css">
+          <div class="plain-forms">
+            <p class="plain-note">Searching the library and the moving figures need JavaScript, which is off in this browser. These text versions work without it. They list every pose in order, with the words the voice says. Schools differ in which belt learns a form.</p>
+            <h3>WT / Kukkiwon poomsae</h3>
+            <ul>
+              <li><a href="/companions/taegeuk-1.html">Taegeuk Il Jang</a> Typical belt: yellow</li>
+              <li><a href="/companions/taegeuk-2.html">Taegeuk Yi Jang</a> Typical belt: yellow</li>
+              <li><a href="/companions/taegeuk-3.html">Taegeuk Sam Jang</a> Typical belt: green</li>
+              <li><a href="/companions/taegeuk-4.html">Taegeuk Sa Jang</a> Typical belt: green</li>
+              <li><a href="/companions/taegeuk-5.html">Taegeuk Oh Jang</a> Typical belt: blue</li>
+              <li><a href="/companions/taegeuk-6.html">Taegeuk Yuk Jang</a> Typical belt: blue</li>
+              <li><a href="/companions/taegeuk-7.html">Taegeuk Chil Jang</a> Typical belt: red</li>
+              <li><a href="/companions/taegeuk-8.html">Taegeuk Pal Jang</a> Typical belt: red (pre-dan, the last grade before black belt)</li>
+              <li><a href="/companions/koryo.html">Koryo</a> Typical belt: black (1st dan or higher)</li>
+              <li><a href="/companions/keumgang.html">Keumgang</a> Typical belt: black (2nd dan or higher)</li>
+              <li><a href="/companions/taebaek.html">Taebaek</a> Typical belt: black (3rd dan or higher)</li>
+              <li><a href="/companions/pyongwon.html">Pyongwon</a> Typical belt: black (4th dan or higher)</li>
+              <li><a href="/companions/sipjin.html">Sipjin</a> Typical belt: black (5th dan or higher)</li>
+              <li><a href="/companions/jitae.html">Jitae</a> Typical belt: black (6th dan or higher)</li>
+            </ul>
+            <h3>ITF patterns</h3>
+            <ul>
+              <li><a href="/companions/chon-ji.html">Chon-Ji</a> Typical belt: white with a yellow stripe (9th gup)</li>
+              <li><a href="/companions/dan-gun.html">Dan-Gun</a> Typical belt: yellow (8th gup)</li>
+              <li><a href="/companions/do-san.html">Do-San</a> Typical belt: yellow with a green stripe (7th gup)</li>
+              <li><a href="/companions/won-hyo.html">Won-Hyo</a> Typical belt: green (6th gup)</li>
+              <li><a href="/companions/yul-gok.html">Yul-Gok</a> Typical belt: green with a blue stripe (5th gup)</li>
+              <li><a href="/companions/joong-gun.html">Joong-Gun</a> Typical belt: blue (4th gup)</li>
+            </ul>
+            <h3>ATA Songahm forms</h3>
+            <ul>
+              <li><a href="/companions/songahm-1.html">Songahm 1</a> Typical belt: white</li>
+              <li><a href="/companions/songahm-2.html">Songahm 2</a> Typical belt: orange</li>
+              <li><a href="/companions/songahm-3.html">Songahm 3</a> Typical belt: yellow</li>
+            </ul>
+          </div>
+        </noscript>
+<!-- /layout:forms-plain -->
         <div id="forms-grid"></div>
       </section>
     </div>
@@ -143,6 +183,7 @@
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/companions.html">Read and print companions</a></li>
+          <li><a href="/belt-test.html">Belt test plan</a></li>
           <li><a href="/school-forms.html">My school’s forms</a></li>
           <li><a href="/learning.html">Saved forms &amp; progress</a></li>
           <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>

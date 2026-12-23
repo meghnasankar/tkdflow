@@ -7,14 +7,17 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const about=read('about.html'),privacy=about.slice(about.indexOf('id="privacy"'),about.indexOf('</section>',about.indexOf('id="privacy"'))).replace(/<[^>]*>/g,'').replace(/&amp;/g,'&');
 /** Each name, and the words in the privacy text that tell what stands under it. */
 const TOLD={
- 'tkdflow.learning.browser.v1':/keeps form IDs, the last studied animation pose, the day you last studied the form and optional practiced marks in this browser/,
+ 'tkdflow.learning.browser.v1':/keeps form IDs, the last studied animation pose, the day and time you last studied the form and optional practiced marks in this browser/,
  'tkdflow.refereePractice.v1':/Referee practice keeps only your scenario answer results/,
  'tkdflow.wordPractice.v1':/Word practice keeps only the list of words you did not know/,
  'tkdflow.savedEvents.v1':/Events that you save on the events page stay in this browser/,
- 'tkdflow.tournamentChecklist.v1':/The checklists for a first tournament keep your check marks/,
- 'tkdflow.schoolForms.v1':/My school’s forms keeps the belts or levels and the forms you write down/,
+ 'tkdflow.beltTestPlan.v1':/Checkmarks in the belt test plan and in the first tournament checklists stay in this browser/,
+ 'tkdflow.tournamentChecklist.v1':/Checkmarks in the belt test plan and in the first tournament checklists stay in this browser/,
+ 'tkdflow.schoolForms.v1':/My school’s forms keeps your list in this browser/,
+ 'tkdflow.player.v1':/The lesson player keeps your speed, whether the voice and the effects are on, and the side you look from in this browser/,
  'tkdflow.scoreboard.v1':/the scoreboard keeps the match and any names you type, in this browser tab until you close it/,
  'tkdflow.test-yourself.':/“Test yourself” on a form’s text version keeps your place and the poses you were not sure about/,
+ 'tkdflow.move-quiz.v1':/“Which move is this\?” keeps your round, .*in this browser tab until you close it/,
  'tkdflow.ageScreen.v1':/a tab-only eligibility result for the age screen/,
  'tkdflow.returnTo.v1':/this tab also keeps the address of that page/,
 };
@@ -26,6 +29,16 @@ test('everything the site keeps in the browser is told in the privacy text on Ab
  for(const file of files)for(const [,name] of read(`js/${file}`).matchAll(/['"`](tkdflow[.:_-][\w.:-]*)/g))if(!OTHER.has(name))found.add(name);
  assert.deepEqual([...found].filter(name=>!TOLD[name]),[],'a new name: tell in about.html#privacy-services what is kept, and add it here');
  for(const [name,words] of Object.entries(TOLD)){assert.ok(found.has(name),`${name} is still used`);assert.match(privacy,words,name);}
+});
+
+test('what somebody collects here over weeks comes with a word about Safari, which forgets it after a week without a visit',()=>{
+ for(const page of ['belt-test.html','first-tournament.html','school-forms.html','js/pages/events.js'])assert.match(read(page),/only in this browser|in this browser only/,page);
+ for(const page of ['belt-test.html','first-tournament.html','school-forms.html','js/pages/events.js'])assert.match(read(page),/Safari may delete (?:them|it) if you do not visit TKDflow for a week/,page);
+});
+
+test('the privacy text tells that a lesson asks the account service, also for somebody without an account',()=>{
+ assert.match(read('js/lib/learning-service.js')+read('js/pages/form-lesson.js')+readdirSync(new URL('../js/',import.meta.url),{recursive:true}).filter(f=>String(f).endsWith('.js')).map(f=>read(`js/${f}`)).join(''),/public_lesson_faq/);
+ assert.match(privacy.slice(privacy.indexOf('Learning without an account'),privacy.indexOf('Age and account rules')),/lessons, lesson answers and the community pages also ask Supabase, the account service, for what is published there, so it receives the same connection information and which lesson was opened/);
 });
 
 test('the privacy text says truthfully who can see what is searched for',()=>{

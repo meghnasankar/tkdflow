@@ -1,6 +1,6 @@
 /* Only the selected form's factual sequence is loaded. */
 import {loadJSON,DataError} from '../lib/data.js';
-import {sayLost} from '../lib/lost-files.js';
+import {sayLost,sayNoFloor} from '../lib/lost-files.js';
 import {createFormMotion} from '../animation/form-motion.js';
 import {mountLesson} from './lesson-player.js';
 import {mountLessonHelp} from '../lib/lesson-help-ui.js';
@@ -17,7 +17,7 @@ async function start(){
   if(error instanceof DataError)sayLost(loading,'Part of this lesson did not download.');
   else{loading.hidden=true;const message=document.getElementById('lesson-fallback');message.hidden=false;message.textContent='This animation could not load. Reload the page to try again, or use the movement references below.';}
   document.querySelectorAll('.lesson-controls button,.lesson-controls select,#lesson-progress,#btn-copy-link,#study-view,[data-lesson-focus],[data-camera]').forEach(control=>{control.disabled=true;});
-  document.getElementById('lesson-clock').textContent='Lesson unavailable';
+  document.getElementById('lesson-clock').textContent='Lesson unavailable';sayNoFloor();
   // Questions and published answers still work without the animation.
   mountLessonHelp({id,title:document.querySelector('h1')?.firstChild?.textContent?.trim()||'this lesson'});
  }

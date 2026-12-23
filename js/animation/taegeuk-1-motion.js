@@ -28,4 +28,4 @@ const motion=createFormMotion({
 });
 if(motion.CHAPTERS.length!==POSES.length)throw new Error('Taegeuk 1 has one pose for each of its names');
 export const CHAPTERS=Object.freeze(motion.CHAPTERS.map(c=>Object.freeze(c))),DURATION=motion.DURATION;
-export const {indexAtTime,poseAtTime,poseAtIndex,referencePlans,narrationSampler}=motion;
+export const {indexAtTime,poseAtTime,poseAtIndex,referencePlans,narrationSampler,movementSampler}=motion;

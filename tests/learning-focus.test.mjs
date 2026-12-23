@@ -90,7 +90,7 @@ async function myLearning(opts,view='saved'){
 }
 async function lessonWidget(opts,id='koryo',player={subscribe(){},select(){},index:0}){
  const env=installDom({url:`https://tkdflow.com/${id}.html`});const {doc,el}=env;
- doc.body.append(el('main',{id:'main'},el('div',{class:'lesson-layout'})));
+ doc.body.append(el('main',{id:'main'},el('div',{class:'lesson-layout'},el('section',{class:'player-card',id:'player'}),el('section',{class:'move-panel'}),el('section',{class:'info-section'}))));
  const svc=await service(opts);
  const {mountLessonLearning}=await import('../js/lib/learning-ui.js');
  mountLessonLearning({id,title:'Koryo',count:52,player});
@@ -842,7 +842,19 @@ test('the study buttons are 44 px high, and the footer does not jump when the fo
  for(const rule of [/\.reset-learning \{[^}]*min-height:44px/,/\.learning-order select \{ min-height:44px/,/\.learning-order select \{ font-size:min\(1rem, 8\.5vw\)/,/\.learning-main \{[^}]*min-height:calc\(100vh - 300px\)/])assert.match(css,rule);
 });
 
-test('the line about the study position keeps its room when Play makes it shorter, so the player does not move', () => {
+test('the box with Save form comes late, so it stands below the player and nothing above moves; every column layout has a place for it',async()=>{
+ const env=await lessonWidget({});try{
+  const layout=env.doc.querySelector('.lesson-layout');
+  assert.deepEqual(layout.children.map(n=>n.getAttribute('class')),['player-card','lesson-learning','move-panel','info-section']);
+  assert.ok(layout.classList.contains('has-learning'));
+ }finally{await done(env);}
+ const css=readFileSync(new URL('../css/lesson.css',import.meta.url),'utf8');
+ assert.match(css,/\.lesson-learning \{ grid-area: learning; \}/);
+ assert.match(css,/\.lesson-layout\.has-learning \{ grid-template-areas: "player list" "learning list" "info list"; grid-template-rows: auto auto 1fr; \}/);
+ assert.match(css,/@media \(max-width: 960px\) \{[^@]*\.lesson-layout\.has-learning \{ grid-template-areas: "player" "learning" "list" "info"; grid-template-rows: none; \}/);
+});
+
+test('the line about the study position keeps its room when Play makes it shorter, so the list below it does not move', () => {
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  assert.match(css,/@media \(max-width:700px\) \{ \.lesson-learning > \.learning-card-actions \+ p \{ min-height:3\.2em; \} \}/,'two rows on a phone');
  assert.match(css,/@media \(max-width:340px\) \{ \.lesson-learning > \.learning-card-actions \+ p \{ min-height:4\.8em; \} \}/,'three on the narrowest');

@@ -75,7 +75,7 @@ export function isCalendarDate(value) {
 export const DEFAULT_FILTERS = Object.freeze({ status: 'upcoming', style: 'all', level: 'all', country: 'all', state: 'all', type: 'all', month: '', q: '', year: 'all', region: 'all', organization: 'all', major: false, kind: 'all', unstated: false });
 
 /* US and Canadian places end in two letters ("Allen, TX, United States"); people search for the full name. */
-const REGION_NAMES = {
+export const REGION_NAMES = {
   US: {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',PR:'Puerto Rico',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'},
   CA: {AB:'Alberta',BC:'British Columbia',MB:'Manitoba',NB:'New Brunswick',NL:'Newfoundland and Labrador',NS:'Nova Scotia',NT:'Northwest Territories',NU:'Nunavut',ON:'Ontario',PE:'Prince Edward Island',QC:'Quebec',SK:'Saskatchewan',YT:'Yukon'},
 };
@@ -86,6 +86,16 @@ export function regionName(ev) {
 
 /** What a state is called in the countries whose events can be narrowed to one. */
 export const STATE_WORDS = { 'United States': ['State', 'All states'], Canada: ['Province', 'All provinces'] };
+
+/** The words for the codes in the list, on the cards and on the pages of the places. */
+export const LABELS = {
+  style: { wt: 'WT / Kukkiwon', itf: 'ITF', ata: 'ATA', open: 'Open / all styles' },
+  level: { local: 'Local / regional', national: 'National', international: 'International', unspecified: 'Level not specified' },
+  type: { poomsae: 'Poomsae', patterns: 'Patterns / traditional forms', sparring: 'Sparring', para: 'Para taekwondo', breaking: 'Breaking', 'special-techniques': 'Special techniques', 'power-test': 'Power test' },
+};
+/** What each style calls the forms that are not Kukkiwon poomsae. */
+const PATTERNS = { itf: 'Patterns / tul', ata: 'Songahm forms', wt: 'Traditional forms' };
+export const disciplineName = (ev, type) => (type === 'patterns' && PATTERNS[ev.style]) || LABELS.type[type] || type;
 
 /** The event's own page, or null where it is gone: ATA takes the page of a tournament down soon after it, and its few lasting pages
  *  (Worlds, Fall Nationals) are about the next edition by then. The calendar it was listed in stays, as `source`. */
@@ -133,6 +143,151 @@ function fallsIn(ev, term) {
   const month = term.length > 2 ? MONTHS.findIndex(name => name.startsWith(term)) + 1 : 0;
   return month > 0 && Boolean(ev.start) && [ev.start, ev.end].some(day => overlapsMonth(ev, `${day.slice(0, 4)}-${String(month).padStart(2, '0')}`));
 }
+/* Days in the search: "March 18", "18 March 2027", "March 17-20", "February 27 to March 1", "March 18 and 19", "3/18/2027" (the month first, as
+   here in the US, unless it cannot be one), "2027-03-18", "this week", "next month". A number is a day only beside a month, so the "12th King of
+   Taekwon-Do" stays a name. A year of which only the beginning is typed ("March 18, 20") is left out until it is complete. */
+const two = n => String(n).padStart(2, '0'), isoDay = d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+const DAY = String.raw`(0?[1-9]|[12]\d|3[01])(?:st|nd|rd|th)?`, YEAR = String.raw`(?:[\s,]+(20\d\d|2(?:0\d?)?$))?`;
+const MONTH = `(${MONTHS.flatMap(name => Array.from({ length: name.length - 2 }, (_, i) => name.slice(0, name.length - i))).join('|')})\\.?`;
+const monthOf = word => MONTHS.findIndex(name => name.startsWith(word)) + 1;
+const ENDS = String.raw`(?![\p{L}\p{N}])`, asDate = pattern => new RegExp(String.raw`(?:^|[^\p{L}\p{N}])(?:(?:on|in|from)\s+)?${pattern}${ENDS}`, 'u');
+/** Each way to write a date: how it looks anywhere, how it looks at the beginning of a text, and [month, day, year, the day before it with its "to" or "and"]. */
+const DATES = [
+  [String.raw`${MONTH}\s*${DAY}${YEAR}`, h => [monthOf(h[1]), h[2], h[3]]],
+  [String.raw`(?:${DAY}\s*([-–—,&]|(?:to|and|or)\s)\s*)?${DAY}\s*(?:of\s+)?${MONTH}${YEAR}`, h => [monthOf(h[4]), h[3], h[5], h[1], h[2]]],
+  [String.raw`(20\d\d)-(\d{1,2})-(\d{1,2})`, h => [h[2], h[3], h[1]]],
+  [String.raw`(\d{1,2})/(\d{1,2})(?:/(20\d\d|2(?:0\d?)?$|\d\d|$))?`, h => (Number(h[1]) > 12 ? [h[2], h[1], h[3]] : [h[1], h[2], h[3]])],
+].map(([pattern, read]) => [asDate(pattern), new RegExp(`^${pattern}${ENDS}`, 'u'), read]);
+const DAY_LETTER = asDate(String.raw`${DAY}\s+(?:of\s+)?([a-z]{1,2})$`), DAY_ALONE = new RegExp(`^${DAY}${YEAR}${ENDS}`, 'u');
+const RELATIVE = asDate(String.raw`(this|next)\s+(weeke(?:nd?)?$|weekends?|w(?:e(?:ek?)?)?$|week|m(?:o(?:n(?:th?)?)?)?$|month)(?:['’]s)?`);
+const TO = /^\s*(?:[-–—]|(?:to|through|thru|until|till)\s)\s*/, AND = /^(?:[\s,]*(?:(?:and|or)\s+|[&/]\s*)|[\s,]+)/;
+/** "March 18 to", "March 18 to Ap": the second date has only begun. */
+const BEGUN = /^\s*(?:[-–—&]\s*|(?:to?|and?|through|until)(?:\s+|$))([a-z]*)$/;
+const WEEKDAYS = /(^|[^\p{L}\p{N}])(?:(?:mon|tues|wednes|thurs|fri|satur|sun)days?|mon|tues?|wed|thu(?:rs?)?|fri|sat|sun)(?![\p{L}\p{N}])[.,]*/gu;
+/** The last day of a month; February has 29 while no year is said. */
+const lastDay = ({ month, year }) => new Date(Date.UTC(Number(year) || 2028, month, 0)).getUTCDate();
+
+/** The first date in a text, or the one it begins with: {spans, from, end, half}, or null. `half`: its day may have a second number to come. */
+function dateIn(text, begins) {
+  let best = null;
+  for (const [anywhere, first, read] of DATES) {
+    const hit = (begins ? first : anywhere).exec(text);
+    if (!hit || (best && best.from <= hit.index)) continue;
+    const [month, day, said, before, sign] = read(hit), date = { month: Number(month), day: Number(day), year: '' };
+    if (date.month < 1 || date.month > 12 || date.day < 1 || date.day > 31) continue;
+    if (/^\d\d$/.test(said || '') && said !== '20') date.year = `20${said}`; else if (said?.length === 4) date.year = said;
+    const earlier = before && { ...date, day: Number(before) }, range = earlier && !/[,&aor]/.test(sign.replace('to', ''));
+    best = { from: hit.index, end: hit.index + hit[0].length, half: !said && /\D[1-3]$/.test(hit[0]) && hit[0].endsWith(day),
+      spans: !earlier ? [[date, date]] : range ? [[earlier, date]] : [[earlier, earlier], [date, date]] };
+  }
+  return best;
+}
+/** The days that a search names: {rest, spans: [[first, last], …]} with days as {month, day, year}, or {rest, from, to, relative} for "next
+ *  weekend", or null. `rest` is the search without them. "March 1" at the end may be on its way to "March 18", so it has the days 10 to 19 too. */
+function readDays(query, now) {
+  const typed = String(query ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trimStart();
+  const said = typed.replace(WEEKDAYS, '$1');   // "Saturday, March 20": the date says it all
+  const found = dateIn(said);
+  if (found) {
+    const { spans } = found;
+    let end = found.end;
+    for (;;) {   // "to March 1", "-20", "and 19", ", 19"
+      const tail = said.slice(end), to = TO.exec(tail), sign = to || AND.exec(tail), last = spans[spans.length - 1];
+      if (!sign || (to && last[0] !== last[1])) break;
+      const text = tail.slice(sign[0].length), date = dateIn(text, true);
+      let next = date?.spans, length = date?.end;
+      if (!next) {
+        const hit = DAY_ALONE.exec(text), day = Number(hit?.[1]);
+        // "March 18, 12th King of Taekwon-Do": without "and" or "to", a "12th" is a day only after another one ("March 18th, 19th").
+        if (!hit || (/^[\s,]+$/.test(sign[0]) && /^\d+[a-z]/.test(text) && !/\d[a-z]+$/.test(said.slice(0, end)))) break;
+        length = hit[0].length;
+        if (day > last[1].day) { const at = { month: last[1].month, day, year: hit[2]?.length === 4 ? hit[2] : last[1].year }; next = [[at, at]]; }
+        else if (to || /^\d$/.test(text)) next = [];   // "March 17-2" is on its way to "17-20"
+        else break;
+      }
+      if (to && next.length) last[1] = next.shift()[1];
+      spans.push(...next);
+      end += sign[0].length + length;
+    }
+    if (found.half && end === found.end && end === said.length) {
+      const { month, day } = spans[0][0], ten = d => ({ month, day: d, year: '' });
+      spans.push([ten(day * 10), ten(day * 10 + 9)]);
+    }
+    // A year said once counts for the days beside it: "December 30 to January 2, 2027" begins in 2026.
+    const days = spans.flat();
+    for (let i = days.length - 2; i >= 0; i--) if (!days[i].year && days[i + 1].year) days[i].year = String(Number(days[i + 1].year) - (days[i].month > days[i + 1].month ? 1 : 0));
+    for (let i = 1; i < days.length; i++) if (!days[i].year && days[i - 1].year) days[i].year = String(Number(days[i - 1].year) + (days[i].month < days[i - 1].month ? 1 : 0));
+    // Only days that exist: April ends on the 30th.
+    const real = spans.filter(([first]) => first.day <= lastDay(first)).map(([first, last]) => {
+      const day = Math.min(last.day, lastDay(last));
+      return [first, last.month === first.month && last.year === first.year && day <= first.day ? first : { ...last, day }];
+    });
+    const tail = said.slice(end), begun = BEGUN.exec(tail);
+    return { rest: `${said.slice(0, found.from)} ${begun && (!begun[1] || monthOf(begun[1])) ? '' : tail}`, spans: real, never: real.length ? null : spans[0][0] };
+  }
+  let hit = RELATIVE.exec(said);
+  const without = () => `${said.slice(0, hit.index)} ${said.slice(hit.index + hit[0].length)}`;
+  if (hit) {
+    const next = hit[1] === 'next', at = (month, day) => isoDay(new Date(now.getFullYear(), month, day)), month = now.getMonth() + (next ? 1 : 0);
+    if (hit[2][0] === 'm') return { rest: without(), from: at(month, 1), to: at(month + 1, 0), relative: `${hit[1]} month` };
+    // A week begins on Monday here, so that its weekend is in one piece: on a Sunday, "this weekend" is the one that ends today.
+    const monday = now.getDate() - (now.getDay() + 6) % 7 + (next ? 7 : 0), weekend = hit[2].startsWith('weeke');
+    return { rest: without(), from: at(now.getMonth(), monday + (weekend ? 5 : 0)), to: at(now.getMonth(), monday + 6), relative: `${hit[1]} week${weekend ? 'end' : ''}` };
+  }
+  // "18 m" is on its way to "18 March", but "7th m" may become "7th Mt. Everest" as well.
+  if ((hit = DAY_LETTER.exec(said))) {
+    const spans = MONTHS.flatMap((name, i) => { const date = { month: i + 1, day: Number(hit[1]), year: '' }; return name.startsWith(hit[2]) && date.day <= lastDay(date) ? [[date, date]] : []; });
+    return spans.length ? { rest: without(), spans, unsure: true } : null;
+  }
+  return null;
+}
+let lastAsked = {};   // one search is held against hundreds of events
+function askedDays(query, now) {
+  const key = `${isoDay(now)} ${query}`;
+  if (lastAsked.key !== key) {
+    const asked = readDays(query, now), words = asked && askedWords(asked.rest).replace(NEARBY, '').trim();
+    // What else is asked for, or '' if that says nothing. The word before the day is finished.
+    if (asked) asked.others = words.split(' ').every(word => !word || FILLERS.includes(word)) ? '' : words + (/[\p{L}\p{N}]$/u.test(asked.rest) ? '' : ' ');
+    lastAsked = { key, asked };
+  }
+  return lastAsked.asked;
+}
+/** What a search with days asks for beside them, '' for nothing; null for a search without days. */
+export function besideDays(query, now = new Date()) {
+  const asked = askedDays(query, now);
+  return asked && !asked.unsure ? asked.others : null;
+}
+function onDays(ev, { from, to, spans }) {
+  if (!ev.start || !ev.end) return false;
+  if (from) return ev.start <= to && ev.end >= from;
+  const starts = Number(ev.start.slice(0, 4)), iso = (date, year) => `${year}-${two(date.month)}-${two(date.day)}`;
+  return spans.some(([first, last]) => (first.year ? [Number(first.year)] : [starts - 1, starts, Number(ev.end.slice(0, 4))]).some(year => {
+    const begin = iso(first, year), end = iso(last, last.year || year + (last.month < first.month ? 1 : 0));
+    return isCalendarDate(begin) && ev.start <= end && ev.end >= begin;
+  }));
+}
+/** What the page says about them: "Taking place on March 18.", or ''. If nothing is found and more was asked for than days, it is not the days
+ *  that find nothing, and naming them would read as if nothing took place then. */
+export function daysInWords(query, now = new Date(), found = true) {
+  const asked = askedDays(query, now);
+  if (!asked || asked.unsure) return '';
+  const say = (iso, options) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long', ...options }).format(new Date(`${iso}T00:00:00Z`));
+  const name = ({ month, day }) => `${say(`2028-${two(month)}-01`, {})} ${day}`;
+  if (asked.never) return `There is no ${name(asked.never)}${asked.never.month === 2 && asked.never.day === 29 ? ` in ${asked.never.year}` : ''}.`;
+  if (!found && asked.others) return '';
+  if (asked.relative?.endsWith('month')) return `Taking place ${asked.relative}: ${say(asked.from, { year: 'numeric' })}.`;
+  if (asked.relative) {
+    const last = asked.from.slice(0, 7) === asked.to.slice(0, 7) ? Number(asked.to.slice(8)) : say(asked.to, { day: 'numeric' });
+    return `Taking place ${asked.relative}: ${say(asked.from, { day: 'numeric' })} ${asked.relative.endsWith('weekend') ? 'and' : 'to'} ${last}.`;
+  }
+  const { spans } = asked, year = spans.flat().every(date => date.year === spans[0][0].year) ? spans[0][0].year : '';   // one year is said once, at the end
+  const full = (date, before) => `${before && before.month === date.month && before.year === date.year ? date.day : name(date)}${date.year && !year ? `, ${date.year}` : ''}`;
+  const parts = spans.map(([first, last], i) => {
+    const before = i && spans[i - 1][0] === spans[i - 1][1] ? spans[i - 1][0] : null;
+    return first === last ? `${before ? '' : 'on '}${full(first, before)}` : `from ${full(first)} to ${full(last, first)}`;
+  });
+  return `Taking place ${parts.length > 1 ? `${parts.slice(0, -1).join(', ')} or ${parts[parts.length - 1]}` : parts[0]}${year ? `, ${year}` : ''}.`;
+}
 /** "Tae Kwon Do" and "Taekwon-Do" are one word here, also while the end of it is being typed. */
 const askedWords = query => searchText(joined(query)).replace(/\btae ?kwon(?: ?do\b|(?: d)?$)/g, 'taekwondo');
 const NEARBY = /(?:^| )(?:(?:near|around|by|close to) me|nearby)(?= |$)/;
@@ -152,8 +307,17 @@ function withoutFillers(terms, organization) {
  *  Arkansas, even where an event's title has the longer name. A name that is still being typed ("calif", "south car") and part of one
  *  ("carolina") count too. One or two letters are a word of their own, such as a state's code or ATA's "Class C". At the end of the
  *  search, where the word may not be finished ("te"), they also find every word that starts so, unless they are a code or follow "class".
- *  "Near me" says nothing about a place: other words count without it, and alone it finds nothing (the page says why). */
-export function matchesEventQuery(ev, query) {
+ *  "Near me" says nothing about a place: other words count without it, and alone it finds nothing (the page says why). A day or a weekend
+ *  finds what takes place then, and the rest of the search counts beside it. */
+export function matchesEventQuery(ev, query, now = new Date()) {
+  const days=askedDays(query,now);
+  if(days){
+   if(onDays(ev,days)&&(!days.others||matchesWords(ev,days.others)))return true;
+   if(!days.unsure)return false;
+  }
+  return matchesWords(ev,query);
+}
+function matchesWords(ev, query) {
   const aliases = {US:'USA United States America',GB:'UK Great Britain United Kingdom',KR:'Korea South Korea',AE:'UAE United Arab Emirates'};
   const said=askedWords(query),asked=said.replace(NEARBY,'').trim(),full=ORGANIZATION_NAMES.find(([,name])=>` ${asked} `.includes(` ${name} `));
   const onlyFillers=words=>words.split(' ').every(word=>!word||FILLERS.includes(word));
@@ -177,7 +341,7 @@ export function matchesEventQuery(ev, query) {
 }
 /** True while an event's official pages name no disciplines, or only some of them: nobody can tell from here whether it has the chosen one. */
 export const disciplinesOpen = ev => !ev.eventTypes?.length || ev.eventTypesPartial === true;
-function matchesEvent(ev,f,status,skip) {
+function matchesEvent(ev,f,status,now,skip) {
   if(skip!=='status') {
     if(f.status==='upcoming'&&!['upcoming','ongoing','announced'].includes(status))return false;
     if(f.status==='announced'&&status!=='announced')return false;
@@ -189,7 +353,7 @@ function matchesEvent(ev,f,status,skip) {
   if(skip!=='major'&&f.major&&!ev.major)return false;
   if(skip!=='type'&&f.type!=='all'&&!(ev.eventTypes||[]).includes(f.type)&&!(f.unstated&&disciplinesOpen(ev)))return false;
   if(skip!=='month'&&f.month&&!overlapsMonth(ev,f.month))return false;
-  if(skip!=='q'&&f.q&&!matchesEventQuery(ev,f.q))return false;
+  if(skip!=='q'&&f.q&&!matchesEventQuery(ev,f.q,now))return false;
   return true;
 }
 /** A shared status snapshot avoids repeated time-zone calculations across facets. */
@@ -198,7 +362,7 @@ export function eventStatuses(events,now=new Date()) { return new Map(events.map
  *  dates), everything that is still to come precedes what is over. A postponed event whose old days have gone by is still to come for
  *  whoever saved it. */
 export function filterEvents(events, filters, now = new Date(), statuses = eventStatuses(events,now)) {
-  const f={...DEFAULT_FILTERS,...filters},found=events.filter(ev=>matchesEvent(ev,f,statuses.get(ev)));
+  const f={...DEFAULT_FILTERS,...filters},found=events.filter(ev=>matchesEvent(ev,f,statuses.get(ev),now));
   const soonest=(a,b)=>(a.start||`${a.year}-99-99`).localeCompare(b.start||`${b.year}-99-99`),newest=(a,b)=>(b.start||'').localeCompare(a.start||'');
   if(f.status!=='all'&&f.status!=='saved')return found.sort(f.status==='past'?newest:soonest);
   const over=new Set(found.filter(ev=>{const status=statuses.get(ev);return isOver(ev,now,status)||(f.status==='all'&&status==='postponed'&&ev.end&&now>=eventWindow(ev).end);}));
@@ -207,7 +371,7 @@ export function filterEvents(events, filters, now = new Date(), statuses = event
 /** How many more events the chosen discipline leaves out only because their pages do not say whether they have it. */
 export function unstatedCount(events, filters, now = new Date(), statuses = eventStatuses(events,now)) {
   const f={...DEFAULT_FILTERS,...filters};
-  return f.type==='all'?0:events.filter(ev=>disciplinesOpen(ev)&&!ev.eventTypes?.includes(f.type)&&matchesEvent(ev,f,statuses.get(ev),'type')).length;
+  return f.type==='all'?0:events.filter(ev=>disciplinesOpen(ev)&&!ev.eventTypes?.includes(f.type)&&matchesEvent(ev,f,statuses.get(ev),now,'type')).length;
 }
 /** Counts keep every other selection; zero-result options remain visible. Only the countries are counted without the chosen state, because
  *  another country lets go of it. */
@@ -215,7 +379,7 @@ export function eventFacetCounts(events,filters,facet,now=new Date(),statuses=ev
   const f={...DEFAULT_FILTERS,...filters},counts={all:0};
   const any=facet==='type'&&f.unstated?[...new Set(events.flatMap(ev=>ev.eventTypes||[]))]:null;   // while they are included, an open event counts for every discipline
   for(const ev of events) {
-    if(!matchesEvent(ev,f,statuses.get(ev),facet))continue;
+    if(!matchesEvent(ev,f,statuses.get(ev),now,facet))continue;
     counts.all++;
     let values;
     if(facet==='status') {const status=statuses.get(ev);values=[...(['upcoming','ongoing','announced'].includes(status)?['upcoming']:[]),...(['past','announced'].includes(status)?[status]:[])];}

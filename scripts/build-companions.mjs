@@ -20,7 +20,11 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createFormMotion } from '../js/animation/form-motion.js';
 import { POSES as TAEGEUK_1 } from '../js/lessons/taegeuk-1-data.js';
+import * as TAEGEUK_1_MOTION from '../js/animation/taegeuk-1-motion.js';
 import { officialLabel } from '../js/lib/lesson-nav.js';
+import { floorPlan } from '../js/lib/floor-plan.js';
+import { floorMap, drawing } from '../js/lib/floor-map.js';
+import { FLOOR_WORDS, readMap, BOOKS } from '../js/lib/floor-words.js';
 import { ORGS } from '../js/lib/catalog.js';
 import { typicalBelt, aboutName, nameSources } from './form-notes.mjs';
 
@@ -58,18 +62,40 @@ export function lessonReferences(form) {
   return { label: data.referenceLabel, sources: data.sources.map((s) => ({ url: s.url, title: s.title, pdfPages: s.pdfPages || null })) };
 }
 
-export function lessonPoses(form) {
-  return form.id === 'taegeuk-1' ? TAEGEUK_1 : createFormMotion(JSON.parse(read(`data/lessons/${form.id}.json`))).POSES;
+/** The poses of a lesson, and where the figure stands after each of them. */
+export function lessonMotion(form) {
+  const motion = form.id === 'taegeuk-1' ? { POSES: TAEGEUK_1, ...TAEGEUK_1_MOTION } : createFormMotion(JSON.parse(read(`data/lessons/${form.id}.json`)));
+  return { poses: motion.POSES, plans: motion.referencePlans };
 }
 
-/* "Test yourself" (js/lib/test-yourself.js): written into the page but hidden, so without JavaScript the page only shows the text. */
-const testHead = (id) => `<div class="cp-poses-head"><h2 id="cp-poses-title">Poses</h2> <button type="button" class="btn btn-secondary" data-test-yourself="${id}" hidden>Test yourself</button></div>
+const svg = (node) => (typeof node === 'string' ? esc(node) : `<${node[0]} ${Object.entries(node[1]).map(([k, v]) => `${k}="${v}"`).join(' ')}>${node[2].map(svg).join('')}</${node[0]}>`);
+/** The floor pattern: the same drawing as in the lesson (js/lib/floor-view.js), written into the page so that it needs no script and can be printed. */
+function renderFloor({ floor, name, id, category }) {
+  const { layers, words, numbers } = drawing(floor), [books, url, title] = BOOKS[category];
+  return `<section class="cp-floor" aria-labelledby="cp-floor-title">
+<h2 id="cp-floor-title">Floor pattern</h2>
+<svg class="floor-map" viewBox="${floor.viewBox}" role="img" aria-label="Floor pattern of ${esc(name)}" aria-describedby="cp-floor-walk">
+${[...layers, ...words].map(svg).join('\n')}
+${numbers.map(svg).join('')}
+</svg>
+<div class="cp-floor-words">
+<p id="cp-floor-walk">${esc(FLOOR_WORDS[id])}</p>
+<p>${esc(readMap(floor))}</p>
+<p>${esc(books)} Example: <a href="${esc(url)}" rel="noopener">${esc(title)}</a> (PDF).</p>
+</div>
+</section>`;
+}
+
+/* "Test yourself" (js/lib/test-yourself.js): written into the page but hidden, so without JavaScript the page only shows the text,
+   and the lesson's link to #test leads to the first pose. */
+const testHead = (id) => `<div class="cp-poses-head" id="test"><h2 id="cp-poses-title">Poses</h2> <button type="button" class="btn btn-secondary" data-test-yourself="${id}" hidden>Test yourself</button></div>
 <div class="cp-test" id="cp-test" hidden>
 <p>Say or do the next move. Then tap the pose to see it.</p>
 <fieldset><legend>What to hide</legend>
 <label for="cp-hide-all"><input type="radio" id="cp-hide-all" name="cp-hide" value="all" checked> Everything: name, instruction, turn and kihap</label>
 <label for="cp-hide-names"><input type="radio" id="cp-hide-names" name="cp-hide" value="names"> Only the names</label></fieldset>
 <p class="cp-test-print"><button type="button" class="btn btn-secondary" data-print hidden>Print the test sheet</button> <span>While the test is on, the page prints as a sheet to fill in: the name of the form, and an empty line for each pose. An instructor can hand it out to a class.</span></p>
+<p class="cp-test-plan">Is a belt test coming up? <a href="/belt-test.html?form=${id}#bt-plan">Open the plan for this form</a></p>
 </div>
 <p class="cp-sheet">Write down each move. Then check it with the lesson.</p>
 <p class="sr-only" id="cp-status" role="status"></p>`;
@@ -83,11 +109,11 @@ const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" c
 
 /** One lesson's companion as plain data (used by the renderer and the tests). */
 export function companion(form) {
-  const poses = lessonPoses(form);
+  const { poses, plans } = lessonMotion(form);
   const cues = JSON.parse(read(`data/narration/${form.id}.json`)).cues;
   if (cues.length !== poses.length) throw new Error(`${form.id}: ${cues.length} cues for ${poses.length} poses`);
   return {
-    id: form.id, name: form.name, korean: form.koreanName, style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
+    id: form.id, name: form.name, korean: form.koreanName, category: form.category, floor: floorMap(floorPlan({ poses, plans })), style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
     count: lessonCount(form), references: lessonReferences(form),
     belt: typicalBelt(form), about: aboutName(form), nameSources: nameSources(form),
     rows: poses.map((pose, i) => ({
@@ -118,7 +144,9 @@ export function renderCompanion(c) {
 <div class="container cp-main">
 <p class="cp-note">${esc(NOTE)} <span id="cp-note-link">${esc(NOTE_LINK)}</span></p>
 <p class="cp-print-url">Lesson: https://tkdflow.com${c.lessonUrl}</p>
-${c.about ? `<p class="cp-about">${esc(c.about)}</p>\n` : ''}${testHead(c.id)}
+${c.about ? `<p class="cp-about">${esc(c.about)}</p>\n` : ''}<p class="cp-to-poses"><a href="#cp-poses-title">Go to the poses</a></p>
+${renderFloor(c)}
+${testHead(c.id)}
 <ol class="cp-poses" role="list" aria-labelledby="cp-poses-title">
 ${rows}
 </ol>

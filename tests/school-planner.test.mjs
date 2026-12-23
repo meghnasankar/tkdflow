@@ -35,6 +35,13 @@ test('text is cleaned and bounded; nothing is prefilled',()=>{
  assert.equal(cleanText('Café',60),'Café','NFC');
  assert.equal(cleanText('😀'.repeat(70),60),'😀'.repeat(60),'counted by character, never splitting one');
  assert.equal(addLevel(emptyList(),'   ').error,'Type a belt or level name first.');
+ // Letters that draw nothing (zero-width, Hangul filler, empty Braille pattern) are no name; beside others they stay, since emoji are joined with one.
+ const blank='\u200b\u3164\u2800',white=build(['White']);
+ assert.equal(addLevel(emptyList(),blank).error,'Type a belt or level name first.');assert.equal(renameLevel(white,white.levels[0].id,blank).error,'A level needs a name.');
+ assert.equal(addForm(white,white.levels[0].id,{kind:'custom',name:blank}).error,'Type a form name first.');
+ assert.match(validateLevels([{label:blank,forms:[]}]).error,/no name/);assert.match(validateLevels([{label:'A',forms:[{name:blank}]}]).error,/no name/);
+ assert.equal(validateLevels([{label:blank,forms:[{name:blank}]}],{keepIds:true}).error,undefined,'a list that is saved already stays readable');
+ assert.equal(cleanText('👨‍👩‍👧 띠',60),'👨‍👩‍👧 띠');
  let l=emptyList();for(let i=0;i<LIMITS.levels;i++)l=addLevel(l,`L${i}`).list;
  assert.match(addLevel(l,'one more').error,/up to 30 levels/);
  let one=build(['White']);const id=one.levels[0].id;
@@ -236,7 +243,7 @@ test('page: keyboard adding keeps focus where you type; lessons link to the less
   const own=p.level(0).li.querySelectorAll('.sp-form')[1];
   assert.equal(own.querySelector('a'),null,'no link for your own entry');assert.equal(own.querySelector('img'),null,'no markup');
   assert.equal(own.querySelector('.sp-form-name').textContent,'<img src=x onerror=alert(1)> Kibon','shown as literal text');
-  assert.equal(own.querySelector('.sp-form-meta').textContent,'Your entry · no TKDflow lesson');
+  assert.equal(own.querySelector('.sp-form-meta').textContent,'School’s own form · no TKDflow lesson');
   assert.deepEqual(p.saved().levels[0].forms.map(f=>f.lesson||f.name),['koryo','<img src=x onerror=alert(1)> Kibon']);
   const remove=p.key(`fr:${p.saved().levels[0].forms[0].id}`);
   assert.equal(remove.getAttribute('aria-labelledby'),`${remove.id} sp-n-${p.saved().levels[0].forms[0].id}`,'named “Remove Koryo”');
@@ -347,6 +354,7 @@ test('page: import shows a literal preview first; Cancel keeps the list, Replace
   assert.deepEqual(p.saved().levels.map(l=>l.label),['Mine']);
   await choose(file(good).f);p.$('sp-preview-replace').click();
   assert.deepEqual(p.saved().levels.map(l=>l.label),['<b>Black</b>','Red']);is(p.doc.activeElement,p.$('sp-list-title'));
+  is(p.doc.scrolls.at(-1)?.element,p.$('sp-status'),'and the page moves up to what was done');
   assert.equal(p.status(),'Imported 2 levels, 2 forms.');assert.equal(p.level(0).head.textContent,'<b>Black</b>');
   // The largest valid list, measured as a real file is (UTF-8 bytes), still imports.
   const biggest=exportText(worst('😀'));
@@ -660,4 +668,8 @@ test('page: after a failed write and a failed read, another tab’s later save s
   p.storageEvent(p.real.getItem(STORAGE_KEY));
   assert.equal(p.shown(p.$('sp-conflict')),false);assert.deepEqual([...p.levels()].map(li=>li.querySelector('h3').textContent),['Red']);
  }finally{await p.done?.();}
+});
+
+test('the browser’s own button for choosing a file is as high as a finger needs (18 px on an iPhone without a rule)',()=>{
+ assert.match(read('css/planner.css'),/input\[type="file"\]::file-selector-button \{ min-height: 44px;/);
 });

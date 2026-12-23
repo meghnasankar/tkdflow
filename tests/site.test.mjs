@@ -48,9 +48,10 @@ test('every script parses', () => {
   }
 });
 
+// A data block for search engines (tests/search-engines.test.mjs) is no script: browsers do not run that type.
 test('no inline scripts, inline handlers, inline styles or raw HTML injection', () => {
   for (const p of pages) {
-    assert.doesNotMatch(p.html, /<script(?![^>]*\bsrc=)[^>]*>/i, `${p.file} has an inline <script>`);
+    assert.doesNotMatch(p.html, /<script(?![^>]*\bsrc=)(?! type="application\/ld\+json">)[^>]*>/i, `${p.file} has an inline <script>`);
     assert.doesNotMatch(p.html, /\son[a-z]+\s*=/i, `${p.file} has an inline event handler`);
     assert.doesNotMatch(p.html, /\sstyle\s*=/i, `${p.file} has an inline style attribute`);
     assert.doesNotMatch(p.html, /<style[\s>]/i, `${p.file} has an inline <style> block`);
@@ -117,6 +118,19 @@ test('the mobile menu control is present on every page and styled to open', () =
   const mobile = css.slice(css.indexOf('@container header (max-width: 58.75em)'));
   assert.match(mobile, /\.nav-links\.open\s*\{\s*display:\s*flex/);
   assert.match(mobile, /\.nav-toggle\s*\{\s*display:\s*inline-flex/);
+});
+
+test('the header without scripts, under a finger and at the edge of the content', () => {
+  const styles = read('styles.css');
+  const none = /\n@media \(scripting: none\) \{\n([^]*?)\n\}/.exec(styles)[1];
+  assert.match(none, /\.nav-toggle \{ display: none !important; \}/, 'a button that can do nothing is not shown');
+  assert.match(none, /\.navbar \.nav-links \{ display: flex; flex-flow: row wrap; position: static;/, 'the links stand there instead');
+  assert.match(none, /\.navbar \{ position: static; \}/, 'and do not stay over the page');
+  const finger = /\n@media \(pointer: coarse\) \{\n  \.navbar-logo([^]*?)\n\}/.exec(styles)[1];
+  assert.equal(finger.match(/min-height: 44px/g).length, 3, 'name, links and account buttons');
+  assert.ok(styles.indexOf(finger) > styles.indexOf('.nav-links { display: flex;'), 'after the rules it changes');
+  const gap = /\.navbar \.container \{[^}]*gap: (\d+)px/.exec(styles)[1];
+  assert.equal(styles.split(`.site-nav { position: static; width: 0; margin-left: -${gap}px; }`).length, 3, 'the closed menu is empty: no gap before it');
 });
 
 test('ids are unique and every form field has a programmatic label', () => {
@@ -390,6 +404,27 @@ test('public files carry no voluntary AI or tool credits; provenance stays in de
   assert.equal(catalog.provider, 'ElevenLabs', 'provenance is kept in docs/narration/catalog.json');
   assert.ok(ignored.has('docs'), 'docs/ is excluded from deployment');
   assert.doesNotMatch(read('scripts/build-companions.mjs'), CREDIT, 'the companion generator cannot add it back');
+});
+
+test('choice lists: an arrow of our own, because Safari’s own list ignores height and padding', () => {
+  const styles = read('styles.css');
+  const rule = /\nselect:not\(\[multiple\]\):not\(\[size\]\) \{([^}]*)\}/.exec(styles)?.[1] || '';
+  assert.match(rule, /(?:^|\s)appearance: none;/);
+  assert.match(rule, /-webkit-appearance: none;/);
+  assert.match(rule, /background-image: url\("data:image\/svg\+xml,/);
+  assert.match(rule, /text-overflow: ellipsis;/, 'a long choice ends in … instead of half a letter');
+  assert.match(/@media \(forced-colors: active\) \{\n([^]*?)\n\}/.exec(styles)[1], /select:not\(\[multiple\]\):not\(\[size\]\) \{ -webkit-appearance: auto; appearance: auto; background-image: none; \}/, 'in high contrast the browser draws the list');
+  // The rules of the pages must leave room for the arrow and must not take it away again.
+  for (const file of readdirSync(join(ROOT, 'css')).filter(f => f.endsWith('.css'))) {
+    for (const [, selector, body] of read(`css/${file}`).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const own = selector.split(',').filter(s => /(?:\bselect|-select|#practice|#speed)\s*$/.test(s.trim()));
+      const strong = own.some(s => (s.match(/[.#[]|:(?!:|not|where)/g) || []).length >= 3);   // stronger than the rule above
+      if (!strong) continue;
+      assert.doesNotMatch(body, /background: |appearance: |background-image: /, `${file}: ${selector.trim().slice(0, 80)}`);
+      const padding = /(?:^|\s)padding: ([^;]+);/.exec(body)?.[1];
+      if (padding) assert.match(padding, /(?:26px|2\.1em)/, `${file}: ${selector.trim().slice(0, 80)} leaves no room for the arrow`);
+    }
+  }
 });
 
 test('every page address inside a script exists', () => {

@@ -7,7 +7,7 @@ import {readFileSync} from 'node:fs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const pages = JSON.parse(read('layout/pages.json')).pages;
 const mainOf = f => { const s = read(f); return s.slice(s.indexOf('<main'), s.indexOf('</main>')); };
-const lessons = pages.filter(p => /Study .+ with full-body 3D animation/.test(p.description)).map(p => p.file);
+const lessons = JSON.parse(read('data/forms.json')).map(f => f.lessonUrl);
 
 test('lesson copy describes the turnable camera, not fixed camera views', () => {
   assert.equal(lessons.length, 23, 'all 23 lessons');

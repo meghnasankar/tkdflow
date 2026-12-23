@@ -36,7 +36,7 @@ test('every place the index leads to exists, and is not hidden',()=>{
 });
 
 test('an answer opens at the heading it names: no two headings share an address',()=>{
- for(const page of index.pages.filter(p=>!['/community.html','/start-here.html','/founder.html'].includes(p.url))){   // there the heading is on the first screen; see the notes on “Community guidelines”
+ for(const page of index.pages){
   const at=page.parts.map(p=>p.at);assert.deepEqual(at.filter((a,i)=>at.indexOf(a)!==i),[],page.url);
  }
 });
@@ -68,6 +68,15 @@ test('what people type finds the right thing first: forms in all spellings, tech
  for(const href of ['/chon-ji.html','/taegeuk-1.html'])assert.ok(group('white belt','lessons').items.some(i=>i.href===href),`white belt, ${href}`);
  assert.equal(group('koryo side kick','techniques').items[0].href,'/techniques.html?q=side+kick&form=koryo','a technique in one form leads to that form');
  for(const org of ['AAU','ATA','ATU','USA Taekwondo'])assert.ok(find(org).total,org);
+});
+
+// The descriptions in layout/pages.json are written for search engines. A word that stood only there must not take its page out of this search.
+test('a page is found by what it is for, whatever its description says at the moment',()=>{
+ for(const [q,want] of Object.entries({'search for a form':'/forms.html','search forms':'/forms.html',search:'/forms.html','events by year':'/competitions.html','tournaments by year':'/competitions.html','events by discipline':'/competitions.html','events by country and year':'/competitions.html','search by belt':'/forms.html',
+  'finding my form':'/start-here.html','sources behind tkdflow':'/about.html','video gallery':'/videos.html'}))assert.equal(first(q),`pages ${want}`,q);
+ // Also without any description.
+ const bare=prepareSite({...index,pages:index.pages.map(p=>({...p,parts:p.parts.map((part,i)=>i?part:{...part,text:''})}))});
+ for(const [q,want] of [['search for a form','/forms.html'],['events by year','/competitions.html'],['finding my form','/start-here.html']])assert.equal(searchSite(bare,q).groups[0]?.items[0].href,want,q);
 });
 
 test('a form is found first by its name with the words its style uses, also while they are typed',()=>{
@@ -181,6 +190,12 @@ test('events: only coming ones, by whole words, and “near me” is no place',(
  for(const ev of look('ATA').items)assert.ok(!ev.end||ev.end>='2026-12-24',ev.name);
  assert.equal(look('ring')?.total||0,0,'“ring” is not “sparring”');assert.equal(look('the'),null);
  const near=look('tournaments near me');assert.ok(near.nearby);
+});
+
+test('events by day: the same ones as on the events page, also those with the day’s number inside another one (“Open 2027” on February 27)',()=>{
+ const all=json('data/competitions.json').events,look=q=>searchEvents(events,all,find(q).asked,NOW),ids=list=>list.map(e=>e.id);
+ for(const q of ['February 27','Feb 27 - Mar 1','next week','Saturday, March 20']){const same=events.filterEvents(all,{q},NOW);assert.ok(same.length>1,q);assert.deepEqual(ids(look(q).items),ids(same),q);}
+ assert.ok(look('ATA February 27').items.every(e=>/ATA/.test(e.organization)));
 });
 
 test('a tab with a known under-13 result is not led to the pages for accounts',()=>{

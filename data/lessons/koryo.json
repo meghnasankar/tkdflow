@@ -305,7 +305,8 @@
       "actions": [
         {
           "type": "opening-block",
-          "side": "both"
+          "side": "both",
+          "edge": "inner"
         }
       ],
       "turn": -180,
@@ -344,7 +345,8 @@
       "actions": [
         {
           "type": "opening-block",
-          "side": "both"
+          "side": "both",
+          "edge": "inner"
         }
       ],
       "travel": "pull-front-foot-back",
@@ -685,7 +687,10 @@
         }
       ],
       "turn": 180,
-      "notes": "",
+      "notes": [
+        "Front stance. Left knifehand strike outward to the neck: the hand comes from the right shoulder and ends palm down.",
+        ""
+      ],
       "footAction": "step-left",
       "simultaneous": false
     },
@@ -699,7 +704,7 @@
           "type": "knifehand-strike",
           "side": "right",
           "phase": 0,
-          "mode": "neck"
+          "mode": "inside-neck"
         },
         {
           "type": "knifehand-low-block",
@@ -707,7 +712,10 @@
           "phase": 1
         }
       ],
-      "notes": "",
+      "notes": [
+        "Front stance. Right knifehand strike inward to the neck: the hand comes from beside the head to the middle line and ends palm up.",
+        ""
+      ],
       "footAction": "step-right",
       "simultaneous": false
     },
@@ -721,7 +729,7 @@
           "type": "knifehand-strike",
           "side": "left",
           "phase": 0,
-          "mode": "neck"
+          "mode": "inside-neck"
         },
         {
           "type": "knifehand-low-block",
@@ -729,7 +737,10 @@
           "phase": 1
         }
       ],
-      "notes": "",
+      "notes": [
+        "Front stance. Left knifehand strike inward to the neck: the hand comes from beside the head to the middle line and ends palm up.",
+        ""
+      ],
       "footAction": "step-left",
       "simultaneous": false
     },

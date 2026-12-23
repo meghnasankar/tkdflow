@@ -30,7 +30,7 @@
   --focus:      #1A56A0;   /* outer focus ring: ≥3:1 on light backgrounds */
   --focus-halo: #FFFFFF;   /* inner focus ring: ≥3:1 on navy/dark heroes */
   --font:      'Inter', 'Inter stand-in', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-kr:   'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-kr:   'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
   --radius:    12px;
   --radius-sm: 8px;
   --radius-lg: 20px;
@@ -44,7 +44,9 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 /* 100% is 16px, or the letter size a visitor has chosen in the browser. An iPhone held sideways would enlarge single
    paragraphs by itself; text-size-adjust stops only that, not the visitor's own setting. */
-html { scroll-behavior: smooth; font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Only once the page has loaded (js/site.js): a link from another page would glide past everything, and stop in the wrong place when the letters arrive on the way. */
+:where(html.page-loaded) { scroll-behavior: smooth; }
 body {
   font-family: var(--font);
   color: var(--gray-800);
@@ -58,6 +60,13 @@ a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 button { font-family: var(--font); cursor: pointer; border: none; background: none; color: inherit; }
 input, textarea, select { font-family: var(--font); font-size: 1rem; }
+/* Choice lists. Safari draws a small list of its own and ignores our height and padding; with an arrow of our own the list is as high as
+   the fields beside it, in every browser. The two :not() let this win over the rules of the pages, which set only padding, color and border. */
+select:not([multiple]):not([size]) {
+  -webkit-appearance: none; appearance: none; padding-right: clamp(26px, 1.9em, 34px); text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231A2B45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.75 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right clamp(8px, .75em, 13px) center; background-size: clamp(10px, .75em, 13px) auto;
+}
 [hidden] { display: none !important; }
 
 /* --- Accessibility helpers --- */
@@ -195,7 +204,7 @@ p  { color: var(--gray-600); }
 .navbar-logo .kr { font-size: 0.75rem; font-weight: 500; color: var(--gray-400); margin-left: 2px; }
 .nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-links a:not(.btn) {
-  display: block;
+  display: block; white-space: nowrap;   /* also while “Logging out…” needs a little more room than “Log out” */
   padding: 8px 14px; border-radius: var(--radius-sm);
   font-size: 0.9rem; font-weight: 500; color: var(--gray-600);
 }
@@ -207,6 +216,8 @@ p  { color: var(--gray-600); }
 .nav-links a.active { font-weight: 700; color: var(--red-dark); background: var(--red-light); }
 .nav-account { display: flex; gap: 8px; margin-left: 8px; }
 .nav-account { position: relative; }
+/* Until the script has put “Log in” and “Join free” in the place of “Account”, their room is kept: the menu does not move while a page loads. */
+.nav-account:not([data-nav-state]) { min-width: 10.86em; }
 .nav-logout[aria-disabled="true"] { opacity: .7; cursor: progress; }
 .nav-logout-status { position: absolute; top: calc(100% + 4px); right: 0; max-width: 260px; font-size: .8rem; font-weight: 600; color: var(--red-dark); background: var(--white); }
 .nav-logout-status:empty { display: none; }
@@ -460,7 +471,7 @@ p  { color: var(--gray-600); }
 .navbar { container: header / inline-size; }
 @container header (max-width: 58.75em) {
   .nav-toggle { display: inline-flex; margin-left: auto; }
-  .site-nav { position: static; width: 0; }
+  .site-nav { position: static; width: 0; margin-left: -12px; }   /* no room for the gap before an empty box */
   .nav-links {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 2px;
@@ -469,10 +480,24 @@ p  { color: var(--gray-600); }
     max-height: calc(100vh - 68px); overflow-y: auto;
   }
   .nav-links.open { display: flex; }
-  .nav-links a:not(.btn) { padding: 12px 14px; font-size: 1rem; }
+  .nav-links a:not(.btn) { padding: 12px 14px; font-size: 1rem; white-space: normal; }
   .nav-account { margin: 8px 0 0; flex-wrap: wrap; }
   .nav-account .btn { flex: 1; min-height: 44px; }   /* comfortable touch targets in the mobile menu */
   .nav-logout-status { position: static; flex-basis: 100%; max-width: none; }
+}
+/* A finger needs 44px in the full header too (a tablet held sideways). */
+@media (pointer: coarse) {
+  .navbar-logo { min-height: 44px; }
+  .nav-links a:not(.btn) { display: flex; align-items: center; min-height: 44px; }
+  .nav-account .btn { min-height: 44px; }
+}
+/* Without scripts nothing can open the menu, so the links stand there, and the header does not stay on the screen with them. */
+@media (scripting: none) {
+  .navbar { position: static; }
+  .navbar .container { flex-wrap: wrap; }
+  .nav-toggle { display: none !important; }
+  .navbar .site-nav { width: auto; margin-left: 0; }
+  .navbar .nav-links { display: flex; flex-flow: row wrap; position: static; max-height: none; padding: 0 0 10px; border: 0; box-shadow: none; }
 }
 /* Narrow desktop (941–1160px, or wider with larger letters): the full header is shown but space is tight.
    Hide the decorative Korean logotype and trim padding so nav labels and
@@ -486,13 +511,14 @@ p  { color: var(--gray-600); }
   .navbar-logo .kr { display: none; }
   .nav-links a:not(.btn) { padding: 8px 6px; white-space: nowrap; }
   .nav-account { margin-left: 2px; gap: 6px; }
+  .nav-account:not([data-nav-state]) { min-width: 9.23em; }
   .nav-account .btn { padding: 6px 10px; white-space: nowrap; }
 }
 /* The same two sets of rules for browsers without container queries (Safari 15, Chrome 104, Firefox 109). */
 @supports not (container-type: inline-size) {
   @media (max-width: 58.75em) {
     .nav-toggle { display: inline-flex; margin-left: auto; }
-    .site-nav { position: static; width: 0; }
+    .site-nav { position: static; width: 0; margin-left: -12px; }   /* no room for the gap before an empty box */
     .nav-links {
       display: none; position: absolute; top: 100%; left: 0; right: 0;
       flex-direction: column; align-items: stretch; gap: 2px;
@@ -501,7 +527,7 @@ p  { color: var(--gray-600); }
       max-height: calc(100vh - 68px); overflow-y: auto;
     }
     .nav-links.open { display: flex; }
-    .nav-links a:not(.btn) { padding: 12px 14px; font-size: 1rem; }
+    .nav-links a:not(.btn) { padding: 12px 14px; font-size: 1rem; white-space: normal; }
     .nav-account { margin: 8px 0 0; flex-wrap: wrap; }
     .nav-account .btn { flex: 1; min-height: 44px; }
     .nav-logout-status { position: static; flex-basis: 100%; max-width: none; }
@@ -512,13 +538,16 @@ p  { color: var(--gray-600); }
     .navbar-logo .kr { display: none; }
     .nav-links a:not(.btn) { padding: 8px 6px; white-space: nowrap; }
     .nav-account { margin-left: 2px; gap: 6px; }
+    .nav-account:not([data-nav-state]) { min-width: 9.23em; }
     .nav-account .btn { padding: 6px 10px; white-space: nowrap; }
   }
 }
 @media (max-width: 480px) {
   .container { padding: 0 16px; }
   .grid-4 { grid-template-columns: minmax(0, 1fr); }
-  h1 { font-size: 1.9rem; }
+  /* With very large letters, the longest words ("tournament", "Organizations") still fit on a line. */
+  h1 { font-size: min(1.9rem, 13vw); }
+  .page-hero .section-label { font-size: min(1.05rem, 8.5vw); }
   .navbar-logo { font-size: 1.2rem; }
   .navbar-logo .kr { display: none; }
 }
@@ -598,10 +627,10 @@ p  { color: var(--gray-600); }
 .learning-main .btn-sm, .learning-card .btn-sm, .lesson-learning .btn-sm { min-height:44px; }
 /* Busy while a change is saving: still focusable, visibly unavailable (matches .btn[aria-disabled]). */
 .reset-learning[aria-disabled="true"] { opacity:.6; cursor:not-allowed; text-decoration:none; }
-.lesson-learning { padding:16px 20px; border:1px solid var(--gray-200); border-radius:var(--radius); margin-top:24px; background:var(--white); }
+.lesson-learning { padding:16px 20px; border:1px solid var(--gray-200); border-radius:var(--radius); background:var(--white); }
 .lesson-learning > p { margin:4px 0; }
 /* On a phone the line about your study position takes two rows, or one after Play ("Last studied today: …"). It keeps the room of two, so that
-   the player below does not move under the finger. */
+   the list below does not move under the finger. */
 @media (max-width:700px) { .lesson-learning > .learning-card-actions + p { min-height:3.2em; } }
 @media (max-width:340px) { .lesson-learning > .learning-card-actions + p { min-height:4.8em; } }   /* three at first */
 .lesson-study .lesson-learning { display:none; }
@@ -609,9 +638,23 @@ p  { color: var(--gray-600); }
 @media(max-width:900px){.learning-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:560px){.learning-grid{grid-template-columns:minmax(0,1fr);}.learning-card-body{padding:16px;}}
 
+/* The floor pattern of a form (js/lib/floor-map.js), in the lessons and in their text versions. Lengths in it are units of the drawing,
+   which is 320 wide. What is marked as the present movement (lessons only) is filled, not only colored. */
+.floor-map { display: block; width: 100%; max-width: 26rem; margin: 0 auto; font: 700 13px var(--font); }
+.floor-map path { fill: none; stroke: var(--navy); stroke-linecap: round; }
+.floor-map text { fill: var(--navy); text-anchor: middle; }
+.floor-map .floor-line { stroke: var(--gray-400); stroke-width: 5; stroke-linejoin: round; }
+.floor-map .floor-step { stroke-width: 1.6; stroke-dasharray: 4 4; }
+.floor-map .floor-lead { stroke-width: 1.1; }
+.floor-map .floor-spot { stroke-width: 7.5; }
+.floor-map .floor-point, .floor-map .floor-ends { fill: var(--navy); stroke: none; }
+.floor-map .floor-box { fill: var(--white); stroke-width: 1.4; }
+.floor-map .floor-word { fill: var(--white); font-size: 11.5px; }
+
 /* High-contrast colors (Windows contrast themes): the visitor's own colors replace ours, and backgrounds and shadows go. What was
    said only by them gets another sign here: what is chosen, the bars of the menu button, the focus of a search box. */
 @media (forced-colors: active) {
+  select:not([multiple]):not([size]) { -webkit-appearance: auto; appearance: auto; background-image: none; }   /* the browser draws the list */
   button[aria-pressed="true"], button[aria-current="step"], button[aria-current="true"], nav a[aria-current="page"], .nav-links a[aria-current="page"] {
     forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; border-color: Highlight !important;
   }
@@ -623,4 +666,9 @@ p  { color: var(--gray-600); }
   .badge, .difficulty .dot { border: 1px solid; }
   .difficulty .dot.filled { background: CanvasText; }
   .belt-stripe, .belt-dot, .swatch { forced-color-adjust: none; }   /* the color itself is what they say */
+  .floor-map path, .floor-map .floor-line { stroke: CanvasText; }
+  .floor-map .floor-point, .floor-map .floor-ends { fill: CanvasText; }
+  .floor-map .floor-box { fill: Canvas; }
+  .floor-map text { forced-color-adjust: none; fill: CanvasText; }
+  .floor-map .floor-word { fill: Canvas; }
 }

@@ -27,7 +27,7 @@ html { scroll-behavior: auto; }   /* a link to a word goes there at once: on a p
 .gl-entry { padding: 14px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); overflow-wrap: anywhere; }
 .gl-entry h3 { font-size: 1.15rem; margin: 0; }
 /* Korean in the device's own letters: the words of this list would need ten more font files, which was half of the page's download. */
-.gl-main [lang="ko"] { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+.gl-main [lang="ko"] { font-family: var(--font-kr); }
 .gl-ko { font-weight: 600; color: var(--gray-600); margin-left: 4px; word-break: keep-all; }   /* a Korean word is not split at the end of a line */
 .gl-en { margin: 2px 0 0; font-weight: 600; color: var(--navy); }
 .gl-plain, .gl-also, .gl-more { margin: 4px 0 0; }
@@ -35,6 +35,10 @@ html { scroll-behavior: auto; }   /* a link to a word goes there at once: on a p
 .gl-meta { margin: 8px 0 0; font-size: .88rem; color: var(--gray-600); }
 .gl-note-source { font-size: .88rem; color: var(--gray-600); }
 .gl-note a, .gl-meta a, .gl-note-source a, .gl-source a { color: var(--red-dark); text-decoration: underline; }
+/* A finger's 24 px for each link: the lines are that far apart, and a link fills its line without making it taller. */
+.gl-meta, .gl-note-source, .gl-source { line-height: max(24px, 1.7em); }
+.gl-meta a, .gl-note-source a, .gl-source a { padding-block: .25em; }
+.gl-note a { padding-block: .16em; }
 .gl-source { margin-top: 32px; font-size: .88rem; color: var(--gray-600); }
 .gl-source ul { margin: 8px 0; padding-left: 20px; }
 .gl-source li { margin: 4px 0; }

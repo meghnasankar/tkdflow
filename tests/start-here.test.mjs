@@ -77,8 +77,12 @@ test('lesson tools described are the controls the lesson player actually has',()
  assert.deepEqual(focus,['Whole body','Armwork','Footwork']);
  assert.ok(tools.includes('1, 2 or 3 for '+focus.slice(0,2).join(', ')+' or '+focus[2]),'focus keys and names match the lesson');
  const pad=[...lesson.matchAll(/data-camera="[a-z]+" aria-label="([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(pad,['Move camera left','Move camera right','Raise camera','Lower camera','Zoom out','Zoom in','Reset camera']);
- assert.match(tools,/move left or right \(each press goes to the next side\), raise or lower, zoom out or in, and Reset/);
+ assert.deepEqual(pad,['Move camera left','Move camera right','Raise camera','Lower camera','Zoom out','Zoom in','Reset camera','From behind the performer']);
+ assert.match(tools,/move left or right \(each press goes to the next side\), raise or lower, and zoom out or in\. From behind shows [^.]*, and Reset goes back to the front\./);
+ const ways=[...lesson.match(/<select [^>]*id="practice"[^]*?<\/select>/)[0].matchAll(/<option [^>]*>([^<]+)</g)].map(m=>m[1]);
+ assert.deepEqual(ways,['Play on','Stop after each move','Repeat this move']);for(const w of ways)assert.ok(tools.includes(`${w} `),`${w} is explained`);
+ assert.match(tools,/The player opens the next lesson with the speed, the voice, the effects and the side you used last\. This browser keeps them/);
+ assert.match(tools,/“Test yourself: which move comes next\?” above each lesson’s pose list/);assert.match(lesson,/>Test yourself: which move comes next\?<\/a>/);
  const keys=[...lesson.match(/<p class="player-keys"[^]*?<\/p>/)[0].matchAll(/<kbd>([^<]+)<\/kbd>/g)].map(m=>m[1]);
  for(const k of keys)assert.ok(tools.includes(k),`key ${k} is explained`);
  for(const id of ['voice-toggle','effects-toggle','study-view','btn-copy-link','move-list'])assert.ok(lesson.includes(`id="${id}"`),`lesson control ${id}`);
@@ -91,7 +95,7 @@ test('1× is called a teaching pace, here and beside Speed on every lesson page,
  assert.match(plain(html),/Watch it once at 1×, our teaching pace; a real performance is much faster\./);assert.match(plain(section('sh-tools')),/1× is a teaching pace[^.]*turn the voice off to shorten them\./);
  for(const {lessonUrl} of JSON.parse(read('data/forms.json'))){
   const page=read(lessonUrl);assert.match(page,/<select class="speed-select" id="speed" aria-describedby="speed-note">/,lessonUrl);
-  assert.match(page,/<\/label>\s*<p class="speed-note" id="speed-note">1× is a teaching pace\. Voice off shortens the pauses\.<\/p>\s*<\/div>/,lessonUrl);
+  assert.match(page,/<\/label>\s*<p class="speed-note" id="speed-note">1× is a teaching pace\. Voice off shortens the pauses\.<\/p>/,lessonUrl);
  }
 });
 

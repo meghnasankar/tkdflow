@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   zonedToUtc, eventStatus, registrationState, filterEvents, overlapsMonth, currentMonth, countdownParts, createTicker, eventRecordProblem,
   needsTicking, isCalendarDate, eventFacetCounts, eventStatuses, eventFiltersFromParams, eventFiltersToParams, DEFAULT_FILTERS,
-  matchesEventQuery, asksNearby, regionName, entryNote, otherNotes, unstatedCount, eventPage,
+  matchesEventQuery,daysInWords, asksNearby, regionName, entryNote, otherNotes, unstatedCount, eventPage,
 } from '../js/lib/events.js';
 import { validateEvents } from '../js/lib/validators.js';
 
@@ -295,6 +295,63 @@ test('a month or a year in the search finds the events that have a day in it, al
  const florida=data.events.filter(e=>regionName(e)==='Florida'&&['2026-03','2027-03'].some(month=>overlapsMonth(e,month)));assert.ok(florida.length>0);assert.deepEqual(found('florida in march'),florida);
  const over=ev({name:'Winter Open',start:'2026-12-30',end:'2027-01-02'});for(const q of ['december','January','dec 2026','jan 2027','2026','2027'])assert.ok(matchesEventQuery(over,q),q);for(const q of ['february','november','2028','ja'])assert.ok(!matchesEventQuery(over,q),q);
  const open=ev({name:'Winter Open',year:2027,start:null,end:null,dateStatus:'tba'});assert.ok(matchesEventQuery(open,'2027')&&!matchesEventQuery(open,'march'));
+});
+test('a day in the search finds what takes place on it, however it is written and also while it is typed',()=>{
+ const now=new Date(2026,11,24,12),found=q=>data.events.filter(e=>matchesEventQuery(e,q,now)),on=(...days)=>data.events.filter(e=>e.start&&days.some(day=>e.start<=day&&e.end>=day));
+ const day=on('2026-03-18','2027-03-18'),in27=on('2027-03-18');assert.ok(in27.length>1&&in27.some(e=>e.start<'2027-03-18'),'also one that has begun before');
+ for(const q of ['March 18','march 18','Mar. 18','18 March','18 mar','the 18th of March','March 18th','3/18','on March 18','tournaments on March 18','March 18, ','March 18, 20','3/18/','3/18/2'])assert.deepEqual(found(q),day,q);
+ for(const q of ['March 18, 2027','18 March 2027','3/18/2027','3/18/27','18/3/2027','2027-03-18'])assert.deepEqual(found(q),in27,q);
+ assert.deepEqual(found('March 17–20, 2027'),on('2027-03-17','2027-03-18','2027-03-19','2027-03-20'));
+ for(const e of day)for(const q of ['March 1','3/1','18 m','18 ma'])assert.ok(found(q).includes(e),`${q} is on the way: ${e.id}`);
+ assert.deepEqual(found('March 1 '),on('2026-03-01','2027-03-01'),'a space, and the day is finished');
+ const usa=in27.filter(e=>e.organization==='USATKD');assert.ok(usa.length&&usa.length<in27.length);for(const q of ['USATKD March 18, 2027','March 18, 2027 USATKD','usa taekwondo 3/18/2027'])assert.deepEqual(found(q),usa,q);
+ const over=ev({name:'Winter Open',start:'2026-12-30',end:'2027-01-02'}),short=ev({name:'Open',start:'2027-02-28',end:'2027-03-02'});
+ for(const q of ['December 31','January 1','12/31/2026','1/1/2027'])assert.ok(matchesEventQuery(over,q),q);for(const q of ['January 3','12/31/2027','December 3 '])assert.ok(!matchesEventQuery(over,q),q);
+ assert.ok(!matchesEventQuery(short,'February 30'),'no such day');assert.ok(!matchesEventQuery(ev({start:null,end:null,year:2027,dateStatus:'tba'}),'March 18'));
+});
+test('several days, a span over two months and the name of a weekday are read, and the line says what was read',()=>{
+ const now=new Date(2026,11,24,12),found=q=>data.events.filter(e=>matchesEventQuery(e,q,now)),within=(...spans)=>data.events.filter(e=>e.start&&spans.some(([from,to=from])=>e.start<=to&&e.end>=from));
+ const turn=within(['2026-02-27','2026-03-01'],['2027-02-27','2027-03-01']),turn27=within(['2027-02-27','2027-03-01']),both=within(['2026-03-18'],['2026-03-19'],['2027-03-18'],['2027-03-19']),span=within(['2026-03-18','2026-03-20'],['2027-03-18','2027-03-20']),day=within(['2026-03-20'],['2027-03-20']);
+ assert.ok(turn27.length>1&&both.length>1&&day.length>1);
+ for(const [list,words,...asked] of [
+  [turn,'from February 27 to March 1','February 27 to March 1','Feb 27 - Mar 1','Feb 27–Mar 1','2/27-3/1','27 February to 1 March','from February 27th through March 1st'],
+  [turn27,'from February 27 to March 1, 2027','February 27 to March 1, 2027','February 27, 2027 to March 1','2027-02-27 to 2027-03-01'],
+  [both,'on March 18 or 19','March 18, 19','March 18 and 19','18 and 19 March','March 18th, 19th','March 18/19'],
+  [span,'from March 18 to 20','3/18-3/20','3/18-20','March 18 to 20','Thu March 18 - Sat March 20'],
+  [day,'on March 20','Saturday, March 20','Sat March 20','March 20 (Saturday)','Saturday, 20 March'],
+  [within(['2026-12-30','2027-01-02']),'from December 30, 2026 to January 2, 2027','Dec 30 to Jan 2, 2027','Dec 30, 2026 to Jan 2'],
+  [within(['2026-05-01'],['2026-05-09'],['2027-05-01'],['2027-05-09']),'on May 1 or 9','May 1 and 9','May 1, May 9'],
+ ])for(const q of asked){assert.deepEqual(found(q),list,q);assert.equal(daysInWords(q,now),`Taking place ${words}.`,q);}
+ // While the second date is typed, the first one keeps its events.
+ for(const q of ['March 20 t','March 20 to','March 20 to A','March 20 to April','March 20 and','March 20 -','March 20, 2'])assert.deepEqual(found(q),day,q);
+ // A number of a name behind the date stays with the name.
+ assert.ok(matchesEventQuery(ev({name:'12th King of Taekwon-Do',start:'2027-03-08',end:'2027-03-08'}),'March 8, 12th King',now));assert.equal(daysInWords('March 8, 12th King',now),'Taking place on March 8.');
+ assert.equal(daysInWords('March 18 zzz',now,false),'','not the day finds nothing, but the rest');assert.equal(daysInWords('tournaments on March 18',now,false),'Taking place on March 18.');
+});
+test('the line names only days that exist',()=>{
+ const now=new Date(2026,11,24,12);
+ for(const [q,words] of [['February 3','Taking place on February 3.'],['April 3','Taking place on April 3 or 30.'],['May 3','Taking place on May 3 or from May 30 to 31.'],['February 2','Taking place on February 2 or from February 20 to 29.'],['April 31','There is no April 31.'],['February 30','There is no February 30.'],['2/29/2027','There is no February 29 in 2027.'],['February 29','Taking place on February 29.'],['April 28 to 31','Taking place from April 28 to 30.']])assert.equal(daysInWords(q,now),words,q);
+});
+test('a day in the search takes nothing from the names with a number, nor from a month or a year',()=>{
+ const now=new Date(2026,11,24,12);
+ for(const e of data.events)if(!/ 30 MAI/.test(e.name))assert.equal(daysInWords(e.name,now),'',e.name);
+ for(const q of ['March','March 2027','2027','12th King of Taekwon-Do','aged 11-13','under 21','March 45','7th M'])assert.equal(daysInWords(q,now),'',q);
+ for(const [name,q] of [['12th King of Taekwon-Do. ITF World Cup','12th King of Taekwon-Do'],['4th Mt. Everest Open','4th M'],['8th Asian Open','8th A']])assert.ok(matchesEventQuery(ev({name,start:'2026-10-10',end:'2026-10-11'}),q,now),q);
+});
+test('“this weekend”, “next weekend” and “next month” are days as well, and the page says which',()=>{
+ const thursday=new Date(2026,11,24,12),on=(start,end=start)=>ev({name:'Winter Open',start,end}),hit=(q,day,now=thursday)=>matchesEventQuery(on(day),q,now);
+ assert.ok(hit('this weekend','2026-12-26')&&hit('this weekend','2026-12-27')&&!hit('this weekend','2026-12-25')&&!hit('this weekend','2026-12-28'));
+ assert.ok(hit('next weekend','2027-01-02')&&!hit('next weekend','2026-12-26'));assert.ok(hit('next month','2027-01-31')&&!hit('next month','2026-12-31')&&!hit('next month','2027-02-01'));
+ for(const q of ['this w','this weeke','tournaments this weekend','this weekend near me','Winter this weekend'])assert.ok(hit(q,'2026-12-26'),q);assert.ok(!hit('Summer this weekend','2026-12-26'));
+ for(const day of [26,27])assert.equal(daysInWords('this weekend',new Date(2026,11,day,12)),'Taking place this weekend: December 26 and 27.','on the weekend itself');
+ for(const [q,words] of [['next weekend','Taking place next weekend: January 2 and 3.'],['next month','Taking place next month: January 2027.'],['March 18','Taking place on March 18.'],['3/18/2027','Taking place on March 18, 2027.'],['mar 1','Taking place on March 1 or from March 10 to 19.'],['march 17-20','Taking place from March 17 to 20.']])assert.equal(daysInWords(q,thursday),words,q);
+ assert.equal(daysInWords('this weekend',new Date(2027,0,29,12)),'Taking place this weekend: January 30 and 31.');assert.equal(daysInWords('next weekend',new Date(2027,6,24,12)),'Taking place next weekend: July 31 and August 1.');
+});
+test('“this week” and “next week” are the whole week, Monday to Sunday, not its weekend',()=>{
+ const thursday=new Date(2026,11,24,12),hit=(q,day,now=thursday)=>matchesEventQuery(ev({name:'Winter Open',start:day,end:day}),q,now);
+ for(const q of ['next week','next w','next week’s tournaments',"next week's",'Winter next week'])for(const [day,yes] of [['2026-12-27',false],['2026-12-28',true],['2026-12-29',true],['2027-01-03',true],['2027-01-04',false]])assert.equal(hit(q,day),yes,`${q}: ${day}`);
+ for(const now of [new Date(2026,11,21,12),thursday,new Date(2026,11,27,12)]){assert.ok(hit('this week','2026-12-21',now)&&hit('this week','2026-12-27',now)&&!hit('this week','2026-12-20',now)&&!hit('this week','2026-12-28',now));assert.equal(daysInWords('this week',now),'Taking place this week: December 21 to 27.');}
+ assert.equal(daysInWords('next week',thursday),'Taking place next week: December 28 to January 3.');assert.ok(!hit('next weeke','2026-12-29'),'on the way to “weekend”');
 });
 test('“near me” is no place: it does not find Montenegro (ME), and beside other words it is left out',()=>{
  const found=q=>data.events.filter(e=>matchesEventQuery(e,q));

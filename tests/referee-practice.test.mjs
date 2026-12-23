@@ -117,7 +117,7 @@ test('the full-body framing is never cropped by layout: the arena is 16:9 in eve
   assert.match(sideways, /\.rf-focus \.rf-viewer \{ max-width: calc\(\(100vh - 136px\) \* 16 \/ 9\); max-width: calc\(\(100dvh - 136px\) \* 16 \/ 9\); \}/);
   assert.doesNotMatch(sideways, /display: none/, 'nothing is taken away there: the rule profile stays on the screen');
   // The facts take little room there, so that all four answers stand on the screen with them (on a 667 × 375 screen the last one or two were cut off).
-  for (const rule of [/\.rf-focus \.rf-evidence h3 \{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset\(50%\); \}/, /\.rf-focus \.rf-evidence dl > div \{ grid-template-columns: 5\.4em minmax\(0, 1fr\); \}/, /\.rf-focus \.rf-evidence :is\(dt, dd\) \{ font-size: \.76rem; line-height: 1\.3; \}/, /\.rf-focus \.rf-panel \{ gap: 6px; \}/]) assert.match(sideways, rule);
+  for (const rule of [/\.rf-focus \.rf-evidence h3 \{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset\(50%\); \}/, /\.rf-focus \.rf-evidence dt \{ flex-basis: 5\.4rem; \}/, /\.rf-focus \.rf-evidence :is\(dt, dd\) \{ font-size: \.76rem; line-height: 1\.3; \}/, /\.rf-focus \.rf-panel \{ gap: 6px; \}/]) assert.match(sideways, rule);
 });
 
 test('focus mode and the reset confirmation are keyboard- and screen-reader-friendly', () => {
@@ -149,4 +149,9 @@ test('with large letters on a phone the rows of the practice go on to a second l
   for (const row of ['rf-bar-tools', 'rf-camera']) assert.doesNotMatch(phone.match(new RegExp(`\\.${row} \\{[^}]*\\}`))[0], /nowrap/, row);
   assert.match(phone, /\.rf-focus-toggle, \.rf-views \{ flex: 1 1 0; min-width: min-content; max-width: max-content; \}/, 'at normal size each row stays one row: words break first');
   assert.match(phone, /\.rf-count \{ white-space: normal; \}/);
+});
+test('Focus mode on a phone held sideways: the name of the rules is never cut off, and with large letters the buttons go below it',()=>{
+ const css=read('css/referee.css'),side=css.slice(css.indexOf('@media (orientation: landscape) and (max-height: 500px)')),rule=s=>side.slice(side.indexOf(`  .rf-focus ${s} {`)).split('}')[0];
+ assert.doesNotMatch(rule('.rf-profile'),/nowrap|ellipsis|hidden/);
+ assert.match(rule('.rf-bar'),/flex-wrap: wrap/);assert.match(rule('.rf-head'),/flex: 1 1 10rem/,'room for words, measured in letters');
 });

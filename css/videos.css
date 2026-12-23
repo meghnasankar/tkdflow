@@ -2,6 +2,8 @@
    by type and tradition. If a thumbnail can't load, its frame keeps a plain play panel and the watch link stays. */
 .vg-filters { display: grid; gap: 10px; margin-bottom: 22px; }
 .vg-filters[hidden], .vg-empty[hidden], .vg-card[hidden] { display: none; }
+/* The choices need the script. Where scripts run they keep their room until it is there, so that the videos below do not move. */
+@media (scripting: enabled) { .vg-filters[hidden] { display: grid !important; visibility: hidden; } }
 .vg-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .vg-filter-label { min-width: 76px; font-weight: 700; color: var(--navy); font-size: .92rem; }
 .vg-chip { font: inherit; font-size: .9rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--gray-200, #dde3ea); background: white; color: var(--navy); cursor: pointer; min-height: 36px; }

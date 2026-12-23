@@ -70,8 +70,14 @@
 @media (min-width: 1200px) {   /* State beside Country, in the same row */
   .event-filters.with-state { grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr)); }
 }
-@media (min-width: 861px) and (max-width: 1199px) {   /* too narrow for five: no field moves, and State stands under Country, in the last column */
-  #ev-state-field { grid-column: -2 / -1; }
+@media (min-width: 861px) and (max-width: 1199px) {   /* too narrow for five: no field moves, State stands under Country, and "More filters" takes the room beside it */
+  .event-filters.with-state { grid-auto-flow: row dense; }
+  #ev-state-field { grid-column: -2 / -1; align-self: start; }
+  .with-state .event-advanced { grid-column: 1 / -2; align-self: start; padding-top: 1.6rem; }   /* level with the menu, below its label */
+  .with-state .advanced-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr)); }
+}
+@media (min-width: 861px) and (max-width: 900px) {   /* half the page: two short columns, as the empty other half would be a hole again */
+  .with-state .advanced-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.75rem), 1fr)); }
 }
 @media (max-width: 860px) {
   /* Phones: title, shortcuts, date tabs, search box and count, then the events. */
@@ -145,7 +151,11 @@
 .discussion-form .discussion-consent { display:flex;align-items:flex-start;gap:10px;font-size:.86rem; }
 .discussion-consent input { width:18px;flex:0 0 18px;margin-top:3px; }
 .discussion-form button { justify-self:start; }
-.report-button { text-decoration:underline;color:var(--gray-600);font-size:.82rem;padding:8px 0;display:block; }
+.report-button { text-decoration:underline;color:var(--gray-600);font-size:.82rem;min-height:44px;display:block; }
+.report-box .form-status,.discussion-form .form-status,#moderation-queue .form-status { margin:0;overflow-wrap:anywhere; }
+#moderation-queue > .form-status { margin-bottom:18px; }
+.report-box .form-status,#moderation-queue .form-status { scroll-margin-top:90px; }
+.report-box { margin-bottom:12px; }   /* room for the focus frame around the answer */
 .community-guidelines { padding:0 0 60px; }
 .form-status.error { color:var(--red-dark); }
 .discussion-actions,.discussion-section-head { display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0; }

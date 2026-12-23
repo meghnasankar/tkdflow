@@ -14,8 +14,8 @@ const KEY = 'tkdflow.test-yourself.koryo';
 const visible = (el) => { for (let n = el; n?.tagName; n = n.parentNode) if (n.hidden) return false; return true; };
 const same = (a, b, what) => assert.ok(a === b, `${what} (got ${a?.id || a?.className || a?.tagName})`);
 
-async function open(id = 'koryo', { session = {}, type = 'navigate', referrer = '', refused = false } = {}) {
-  const env = installDom({ url: `https://tkdflow.com/companions/${id}.html`, session });
+async function open(id = 'koryo', { session = {}, type = 'navigate', referrer = '', refused = false, hash = '' } = {}) {
+  const env = installDom({ url: `https://tkdflow.com/companions/${id}.html${hash}`, session });
   env.doc.referrer = referrer;
   const html = read(`companions/${id}.html`), main = env.el('main', { id: 'main' });
   env.doc.body.append(main);
@@ -29,6 +29,8 @@ async function open(id = 'koryo', { session = {}, type = 'navigate', referrer = 
   await import(`../js/pages/companion.js?run=${++run}`);   // a new address, so that the page script runs for this page
   const toggle = env.doc.querySelector('[data-test-yourself]');
   performance.getEntriesByType = timing;
+  // As a browser does once the scripts have run: it goes to the fragment, and the focus is gone.
+  if (location.hash) { env.doc.scrolls.push({ element: env.doc.querySelector(location.hash), options: 'fragment' }); env.doc.activeElement = env.doc.body; }
   const $ = (sel) => env.doc.querySelector(sel);
   return {
     env, main, before, scrolls, toggle, $, count: env.doc.querySelectorAll('.cp-poses li').length,
@@ -285,4 +287,45 @@ test('the test sheet prints the numbers and an empty line, also for poses alread
   for (const s of ['.is-test .cp-head', '.is-test.hides-all .cp-meta', '.is-test.hides-all .cp-say', '.is-test .cp-row-actions', '.is-test .cp-sources', '.cp-test', '.cp-bar', '.cp-result', '.cp-poses-head .btn']) assert.ok(gone.includes(s), s);
   assert.match(print, /\.is-test \.cp-poses li::after \{[^}]*border-bottom: 1px solid #000/);
   for (const id of lessons) assert.match(read(`companions/${id}.html`), /data-print hidden>Print the test sheet<\/button> <span>While the test is on, the page prints as a sheet to fill in/, `${id}: said next to the button`);
+});
+
+test('the link in each lesson opens the text version ready for the test: every pose hidden, from the heading on', async () => {
+  for (const id of lessons) {
+    const html = read(`${id}.html`);
+    // Both ways to the text version stand above the list of the poses, first the one to practice with.
+    const links = [...html.matchAll(/<p class="move-panel-link"><a href="([^"]+)">([^<]+)<\/a><\/p>/g)].map((m) => ({ at: m.index, href: m[1], text: m[2] })), test = links.find((l) => l.href === `/companions/${id}.html#test`);
+    const list = html.indexOf('id="move-list"'), text = links.find((l) => l.href === `/companions/${id}.html`);
+    assert.equal(test?.text, 'Test yourself: which move comes next?', id);
+    assert.equal(text?.text, 'Read or print this lesson as text', id);
+    assert.ok(test.at < text.at && text.at < list, `${id}: above the poses, practice first`);
+    assert.match(read(`companions/${id}.html`), /<div class="cp-poses-head" id="test"><h2 id="cp-poses-title">Poses<\/h2>/, `${id}: without JavaScript the link leads to the poses`);
+  }
+  const p = await open('koryo', { hash: '#test', referrer: 'https://tkdflow.com/koryo.html' });
+  assert.ok(visible(p.$('#cp-test')) && visible(p.$('#cp-bar')));
+  for (let n = 1; n <= p.count; n++) assert.deepEqual(p.sees(n), [], `pose ${n}`);
+  assert.equal(p.$('#cp-next').textContent, 'Show pose 1');
+  assert.equal(p.toggle.textContent, 'Stop the test');
+  same(p.env.doc.activeElement, p.toggle, 'the keyboard starts at the heading of the poses');
+  p.env.restore();
+});
+
+test('the link goes on with a test that is not finished, starts a finished one again and keeps the marks; after a reload a stopped test stays stopped', async () => {
+  const saved = (o) => ({ [KEY]: JSON.stringify({ on: true, hide: 'all', shown: [1, 2], unsure: [2], last: 2, ...o }) }), link = { hash: '#test' };
+  let p = await open('koryo', { ...link, session: saved({}) });
+  assert.equal(p.$('#cp-next').textContent, 'Show pose 3');
+  assert.ok(p.sees(2).length, 'what was shown is still there');
+  same(p.env.doc.activeElement, p.button(3), 'at the question');
+  assert.deepEqual(p.env.doc.scrolls.map((s) => s.element.id), ['pose-2'], 'with the pose before it, and the browser does not jump back up to the heading');
+  p.env.restore();
+  p = await open('koryo', { ...link, session: saved({ shown: Array.from({ length: 52 }, (_, i) => i + 1), last: 52 }) });
+  assert.deepEqual([p.$('#cp-next').textContent, p.$('#cp-to-list').textContent], ['Show pose 1', 'Not sure: 1']);
+  p.env.restore();
+  p = await open('koryo', { ...link, session: saved({ on: false }) });
+  assert.equal(p.$('#cp-next').textContent, 'Show pose 1', 'after an earlier test was stopped');
+  p.env.restore();
+  for (const type of ['reload', 'back_forward']) {
+    p = await open('koryo', { ...link, type, session: saved({ on: false }) });
+    assert.ok(!visible(p.$('#cp-test')), type);
+    p.env.restore();
+  }
 });

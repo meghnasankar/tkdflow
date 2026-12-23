@@ -113,3 +113,7 @@ test('the page is self-contained: same-origin images, no embeds or scripts of it
   assert.match(main, /not affiliated with any of these organizations/);
   assert.equal(createHash('sha256').update(read('assets/history/kukkiwon-south-gate-2026.webp')).digest('hex').length, 64);
 });
+
+test('a long name among the sources breaks instead of making the page wider than a phone',()=>{
+  assert.match(read('css/history.css').toString('utf8'),/\.hi-sources ul \{ overflow-wrap: anywhere;/);
+});

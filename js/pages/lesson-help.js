@@ -26,7 +26,7 @@ let client=null,account=null,access=null,names={},connection=0,editing=null,faqB
 let modEpoch=0;
 const offline=()=>navigator.onLine===false?' You appear to be offline.':'';
 const lessonName=id=>names[id]||id;
-const fmt=value=>value?new Date(value).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const fmt=value=>value?new Date(value).toLocaleString('en-US',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
 const badge=status=>h('span',{class:`help-status help-status-${status}`},STATUS_LABELS[status]);
 function setStatus(text){$('help-status').textContent=text;}
 

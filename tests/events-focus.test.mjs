@@ -274,6 +274,15 @@ test('the words of the address stand in the box while the list is on its way, an
  const env=await page({search:'?q=Florida'});try{assert.equal(box(env).value,'Florida');assert.equal(env.location.search,'?q=Florida');assert.equal(env.cards().length,Math.min(24,count('Florida')));assert.equal(env.doc.scrolls.length,0);}finally{await cleanup(env);}
 });
 
+test('a day in the search: the line under the count says which days are shown, once, also when nothing takes place then',async()=>{
+ clock=Date.parse('2026-12-24T12:00:00Z');const env=await page({search:'?q=March+18'}),said=()=>env.doc.getElementById('events-summary').textContent;
+ try{assert.match(said(),/^Showing [1-9]\d* of \d+ matching events? · \d+ listed in total\. Taking place on March 18\.$/);}finally{await cleanup(env);}
+ const none=await page({search:'?q=February+30'});try{assert.match(none.doc.getElementById('events-summary').textContent,/^Showing 0 of 0 .* There is no February 30\.$/);}finally{await cleanup(none);}
+ // "Zzz" finds nothing, on any day: the line must not read as if nothing took place on March 18.
+ const other=await page({search:'?q=March+18+zzz'});try{assert.match(other.doc.getElementById('events-summary').textContent,/^Showing 0 of 0 matching events · \d+ listed in total\.$/);}finally{await cleanup(other);}
+ const plain=await page({search:'?q=March'});try{assert.doesNotMatch(plain.doc.getElementById('events-summary').textContent,/Taking place/);}finally{await cleanup(plain);}
+});
+
 test('“near me”: the page says that it does not know where anyone is, instead of a list from anywhere without a word',async()=>{
  let env=await page({search:'?q=tournaments+near+me'});
  try{assert.equal(env.cards().length,0);assert.match(env.list.textContent,/doesn’t know where you are\. Type a state, a city or a country/);assert.equal(env.key('events:all-dates'),undefined,'all dates would find no more');assert.ok(env.key('events:clear'));}finally{await cleanup(env);}
@@ -292,7 +301,9 @@ test('choosing a country with states moves no other field: a fifth column only w
  const css=readFileSync(new URL('../css/preview.css',import.meta.url),'utf8');
  const columns=css.split('\n').map((line,i,all)=>/\.with-state \{[^}]*grid-template-columns/.test(line)?all[i-1]:null).filter(Boolean);
  assert.equal(columns.length,1);assert.match(columns[0],/^@media \(min-width: 1200px\) \{/);
- assert.match(css,/\n@media \(min-width: 861px\) and \(max-width: 1199px\) \{[^\n]*\n  #ev-state-field \{ grid-column: -2 \/ -1; \}/);
+ const between=/\n@media \(min-width: 861px\) and \(max-width: 1199px\) \{([^]*?)\n\}/.exec(css)[1];
+ assert.match(between,/#ev-state-field \{ grid-column: -2 \/ -1;/);
+ assert.match(between,/\.with-state \{ grid-auto-flow: row dense; \}[^]*\.with-state \.event-advanced \{ grid-column: 1 \/ -2;/,'“More filters” stands beside State, which would leave a hole in a row of its own');
 });
 
 test('words typed with the filters unfolded while the list is on its way: when it arrives, the filters fold and the count comes into view',async()=>{

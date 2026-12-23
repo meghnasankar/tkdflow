@@ -1,5 +1,6 @@
+# Pages that should not be listed say so themselves (robots "noindex" in their head). They are not
+# blocked here: a search engine that may not open a page cannot read that it does not want to be listed.
 User-agent: *
-Disallow: /auth.html
-Disallow: /profile.html
+Disallow:
 
 Sitemap: https://tkdflow.com/sitemap.xml

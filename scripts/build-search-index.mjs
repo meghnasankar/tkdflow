@@ -9,7 +9,8 @@
      techniques  the groups of the technique finder: [name, number of poses, ids of the lessons]
      stances     the stances that the spoken instructions name: [name, ids of the lessons]
      words       the glossary: { id, term, hangul, english, names }; names are other spellings and the lessons' own names
-     pages       { url, title, parts }; a part is a heading with the text under it: { at, above, title, also, text }. `at` is the id its
+     pages       { url, title, parts, place, organization }; `place` has the names of a page with the events of one place or organization: it is
+                 an answer only for a search that names it. `organization` is true for one of an organization. A part is a heading with the text under it: { at, above, title, also, text }. `at` is the id its
                  link leads to, `above` the heading above one that has no id, `also` what else people type for it, and `text` has one line for
                  each paragraph, so that the search page can show the sentence that was found
      guides      the discussion guides, and the resources of the Community page that are no page of their own: { url, title, text }
@@ -17,6 +18,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buildTechniqueIndex } from './build-technique-index.mjs';
+import { pageFile, placeNames } from './build-event-pages.mjs';
 import { STANCES } from '../js/lib/technique-names.js';
 
 const ROOT = new URL('..', import.meta.url);
@@ -30,25 +32,32 @@ const LEFT_OUT = ['index.html', '404.html', 'forum.html', 'search.html'];
 /** Lists of the lessons: every form's name stands there, and the answer is the lesson itself. Only what comes before the list counts. */
 const LISTS = ['companions.html'];
 
+/** The pages with the events of one place: its name, and how people ask for it. The events themselves are searched in the list. */
+const places = new Map(json('layout/event-places.json').places.map((place) => [pageFile(place), { names: placeNames(place), organization: place.kind === 'organization' || undefined }]));
+
 /** Parts whose words are only the frame of what a script shows there: no text to find. */
-const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title'];
+const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title', 'competitions.html#by-place'];
 
 /** What people type for a page or a part of one that does not say it in these words. The key is the address without the first slash; an address that is
- *  gone stops the build. */
+ *  gone stops the build. A word that stands only in the description of layout/pages.json belongs here too: that text is written for search engines. */
 const ALSO_ASKED = {
-  'start-here.html': ['beginner', 'new student', 'parents', 'for kids', 'help'],
+  'start-here.html': ['beginner', 'new student', 'parents', 'for kids', 'help', 'finding your form'],
   'start-here.html#sh-styles': ['difference between WT and ITF', 'kinds of taekwondo'],
-  'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'belt', 'belt colors'],
+  'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'belt', 'belt colors', 'search for a form', 'search by style, belt and difficulty'],
   'techniques.html': ['techniques', 'kicks', 'blocks', 'strikes', 'punches', 'moves'],
   'start-here.html#sh-tools': ['slow motion', 'turn the camera', 'lesson controls'],
   'glossary.html': ['glossary', 'dictionary', 'korean words', 'korean terms', 'terminology', 'vocabulary'],
   'glossary.html#g-counting': ['korean numbers', 'numbers in korean', 'count to ten', 'count to 10'],
+  'move-quiz.html': ['name the move', 'which move is this', 'move quiz', 'technique quiz', 'quiz', 'test yourself', 'practice names', 'learn the names of moves', 'game'],
   'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'vocabulary quiz', 'vocabulary test'],
   'companions.html': ['print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'test yourself', 'quiz'],
-  'school-forms.html': ['my school', 'curriculum', 'belt order', 'for teachers', 'for instructors', 'for coaches'],
-  'videos.html': ['videos', 'youtube', 'movies'],
+  'school-forms.html': ['my school', 'curriculum', 'belt order', 'for teachers', 'for instructors', 'for coaches', 'send a list to students', 'qr code'],
+  'videos.html': ['videos', 'youtube', 'movies', 'video gallery'],
   'history.html': ['who invented taekwondo', 'where taekwondo comes from'],
-  'competitions.html': ['tournaments', 'competitions', 'calendar', 'event calendar', 'tournament near me', 'championships', 'saved events', 'google calendar', 'calendar subscription'],
+  'competitions.html': ['tournaments', 'competitions', 'calendar', 'event calendar', 'tournament near me', 'championships', 'saved events', 'google calendar', 'calendar subscription', 'events by year, country and discipline', 'events by state', 'events by country', 'tournaments by state'],
+  'belt-test.html': ['belt test', 'belt exam', 'grading', 'promotion test', 'test for the next belt', 'what to know for a belt test', 'how to prepare for a belt test'],
+  'belt-test.html#bt-styles': ['black belt test', 'poom test', 'dan test'],
+  'belt-test.html#bt-parents-again': ['fail a belt test', 'failed belt test'],
   'first-tournament.html': ['tournament guide', 'competition guide', 'how to compete'],
   'first-tournament.html#ft-judged': ['poomsae scoring', 'forms scoring', 'poomsae rules', 'poomsae judging'],
   'first-tournament.html#ft-s2': ['cost', 'fees', 'membership', 'how much does it cost'],
@@ -66,7 +75,7 @@ const ALSO_ASKED = {
   'community.html': ['forum', 'discussions', 'chat'],
   'auth.html': ['account', 'log in', 'login', 'sign up', 'register', 'join', 'create an account', 'password', 'forgot password', 'reset password'],
   'profile.html': ['account', 'change password', 'change my name', 'log out', 'logout', 'settings'],
-  'about.html': ['about', 'about us', 'about TKDflow'],
+  'about.html': ['about', 'about us', 'about TKDflow', 'sources behind TKDflow'],
   'about.html#age-policy': ['ages', 'age limit', 'how old', 'children'],
   'about.html#delete-account': ['delete my account', 'close my account', 'remove my account', 'delete account', 'delete my data'],
   'about.html#privacy': ['privacy', 'privacy policy', 'cookies', 'my data'],
@@ -162,14 +171,15 @@ export function buildSearchIndex() {
     stances: Object.entries(STANCES),
     words: json('data/glossary.json').terms.map((t) => ({ id: t.id, term: t.term, hangul: t.hangul || undefined, english: t.english, names: namesOf(t) })),
     pages: shown.map((page) => {
-      const post = posts.find((p) => p.url === page.file);
+      const post = posts.find((p) => p.url === page.file), events = places.get(page.file), names = events?.names;
+      if (events) return { url: page.path, title: page.title.replace(/ [—|] TKDflow$/, ''), place: names, organization: events.organization, parts: [{ at: '', title: '', also: names.flatMap((name) => [name, `${name} tournaments`, `${name} events`, `${name} calendar`, `events in ${name}`]), text: page.description }] };
       // What a page behind the sign-in shows depends on who looks: only its description counts.
       const [first, ...parts] = page.noindex ? [{ at: '', text: '' }] : partsOf(read(page.file), page.file).slice(0, LISTS.includes(page.file) ? 1 : undefined).filter((p) => !NO_TEXT.includes(`${page.file}#${p.at}`));
       const text = [...new Set([page.description, post?.body, ...first.text.split('\n')])].filter(Boolean).join('\n');
       const seen = new Set();
       return {
         url: page.path,
-        title: page.title.replace(/ [—|] TKDflow$/, ''),
+        title: page.name || page.title.replace(/ [—|] TKDflow$/, ''),   // the title is for the lists of search engines, the name for this one
         account: ['auth', 'profile'].includes(page.key) || undefined,
         parts: [{ at: '', title: '', also: [...(post ? [post.title] : []), ...(also(page.file) || [])], text },
           // Two headings may share an address (one of them has no id of its own): the words of this list belong to the first.

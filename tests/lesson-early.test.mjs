@@ -99,14 +99,24 @@ test('while the 3D library is on its way the poses can be read and chosen; the s
     assert.equal(p.$('btn-play').disabled, true); assert.deepEqual(p.loads, []); assert.ok(!p.$('lesson-audio').src);
     p.arrive(); assert.equal(await p.wait(() => p.t.opts), true);
     assert.ok(p.t.opts.framing.whole.points.length > 100, 'the framing was ready before the view'); assert.deepEqual(p.loads, [], 'the library alone starts no sound');
-    p.t.opts.onReady(); assert.deepEqual(p.loads, ['lesson-audio', 'lesson-effects']); assert.equal(p.$('btn-play').disabled, false); assert.equal(p.$('character-loading').hidden, true);
-    p.t.opts.onReady(); assert.equal(p.loads.length, 2, 'once');
+    p.t.opts.onReady(); assert.deepEqual(p.loads, ['lesson-audio']); assert.equal(p.$('btn-play').disabled, false); assert.equal(p.$('character-loading').hidden, true);
+    p.t.opts.onReady(); assert.equal(p.loads.length, 1, 'once');
+  } finally { await p.stop(); }
+});
+
+test('the effects are fetched when the form plays, and not at all while they are off', async () => {
+  const p = await lesson();
+  try {
+    p.arrive(); assert.equal(await p.wait(() => p.t.opts), true); p.t.opts.onReady(); p.click(p.$('btn-next')); p.click(p.$('frame-next')); p.click(p.$('effects-toggle'));
+    p.click(p.$('btn-play')); assert.deepEqual(p.loads, ['lesson-audio'], 'off, and only the voice was asked for');
+    p.click(p.$('effects-toggle')); assert.deepEqual(p.loads, ['lesson-audio', 'lesson-effects']); assert.match(p.$('lesson-effects').src, /koryo-effects/);
+    p.click(p.$('btn-play')); p.click(p.$('btn-play')); assert.equal(p.loads.length, 2, 'once'); p.click(p.$('btn-play'));
   } finally { await p.stop(); }
 });
 
 test('a speed that was chosen before the script had arrived is used', async () => {
   for (const speed of ['0.25', '1']) {
-    const p = await lesson({ before: ($) => { $('speed').value = speed; } });
+    const p = await lesson({ before: ($) => { for (const o of $('speed').options) o.defaultSelected = o.value === '1'; $('speed').value = speed; } });
     try { assert.equal(p.t.player.rate, Number(speed)); assert.equal(p.$('speed').value, speed); } finally { await p.stop(); }
   }
 });
@@ -117,6 +127,7 @@ test('back on a lesson that was left while its sound was on the way: the sound i
     back(true); assert.deepEqual(p.loads, [], 'no sound was asked for yet');
     p.arrive(); assert.equal(await p.wait(() => p.t.opts), true); p.t.opts.onReady(); p.loads.length = 0;
     back(false); assert.deepEqual(p.loads, []);
+    p.click(p.$('btn-play')); p.click(p.$('btn-play')); p.loads.length = 0;
     p.$('lesson-effects').readyState = 4; back(true); assert.deepEqual(p.loads, ['lesson-audio'], 'the effects had arrived');
   } finally { await p.stop(); }
 });
@@ -126,7 +137,7 @@ test('without the 3D library the page says so, and the voice and the captions st
   try {
     p.lose(new Error('Failed to fetch dynamically imported module')); assert.equal(await p.wait(() => !p.$('btn-play').disabled), true);
     assert.match(p.$('character-loading').textContent, /The performer did not download\. You can still read every pose below\./); assert.match(p.$('character-loading').textContent, /Reload the page/);
-    assert.equal(p.$('lesson-canvas').hidden, true); assert.deepEqual(p.loads, ['lesson-audio', 'lesson-effects']); assert.equal(p.$('lesson-start').hidden, true);
+    assert.equal(p.$('lesson-canvas').hidden, true); assert.deepEqual(p.loads, ['lesson-audio']); assert.equal(p.$('lesson-start').hidden, true);
   } finally { await p.stop(); }
 });
 

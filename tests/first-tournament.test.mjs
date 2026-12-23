@@ -377,6 +377,20 @@ test('data that became unreadable after the page loaded is not overwritten witho
  assert.deepEqual(stored(s),{'all:both':['choose-packet'],'aau:forms':['pay-forms','choose-packet']});
 });
 
+test('page: back without the link, the guide leads to the view that has checkmarks',async()=>{
+ const html=read('first-tournament.html'),mainHtml=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7);
+ const env=installDom({url:'https://tkdflow.com/first-tournament.html'}),$=id=>env.doc.getElementById(id);
+ try{
+  const item=/<li data-item="(choose-instructor)">/.exec(mainHtml)[1];
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,contexts:{'usatkd:both':[item],'aau:forms':[item]}}));
+  parseInto(env.doc,env.doc.body,mainHtml);await import(`../js/pages/first-tournament.js?run=${Date.now()}b`);await settle(4);
+  assert.equal($('ft-elsewhere-text').textContent,'You have checkmarks for AAU Taekwondo · Forms.');assert.ok(!$('ft-elsewhere').hidden);
+  $('ft-elsewhere-open').click();
+  assert.match($('ft-progress').textContent,/^1 of .*AAU Taekwondo · Forms$/);assert.ok($('ft-elsewhere').hidden);assert.equal(location.search,'?org=aau&discipline=forms');
+  assert.ok(env.doc.activeElement===$('ft-org'));
+ }finally{env.restore();}
+});
+
 test('page: a failed tick is shown honestly and saved by the next tick; another tab’s update keeps this tab’s unsaved tick',async()=>{
  const html=read('first-tournament.html'),mainHtml=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7);
  const env=installDom({url:'https://tkdflow.com/first-tournament.html'});
@@ -441,6 +455,18 @@ test('page: unreadable data, then another tab’s readable save, shows the right
   env.win.dispatchEvent(env.event('storage',{key:STORAGE_KEY,newValue:valid}));
   assert.equal(status(),storageMessage('ok'),'the warning clears');
   assert.equal(boxes()[0].querySelector('input').checked,true,'the other tab’s tick is shown');
+ }finally{env.restore();}
+});
+
+test('page: a tick writes only the count, not the unchanged line about storage again',async()=>{
+ const html=read('first-tournament.html'),mainHtml=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7);
+ const env=installDom({url:'https://tkdflow.com/first-tournament.html'});
+ try{
+  parseInto(env.doc,env.doc.body,mainHtml);
+  await import(`../js/pages/first-tournament.js?run=${Date.now()}-e`);await settle(4);
+  const line=env.doc.getElementById('ft-storage'),was=line.firstChild,box=env.doc.querySelector('#ft-checklist li[data-item]').querySelector('input');
+  box.checked=true;box.dispatchEvent(env.event('change',{bubbles:true}));
+  assert.match(env.doc.getElementById('ft-progress').textContent,/^1 of /);assert.ok(line.firstChild===was,'the same text is still there');
  }finally{env.restore();}
 });
 

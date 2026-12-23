@@ -39,13 +39,14 @@ export function createLessonAudio(audio,{onFail=()=>{},onInterrupt=()=>{},onOuts
 }
 /* One lesson frame. When the voice is playing, its own playback position is the clock, so frame hitches and
    effects stalls never push the voice out of step (which used to force a seek and a muted gap). Effects follow
-   the clock and never hold it. Without voice, the clock runs on frame time. */
+   the clock and never hold it. Without voice, the clock runs on frame time, and so it does while a repeated movement rests between
+   two rounds, when both are silent. */
 export function tickClock({now,lastNow,player,voice,effects,maxStep=.25}){
  const dt=lastNow?Math.min(maxStep,Math.max(0,(now-lastNow)/1000)):0;
- const t=player.playing&&voice.enabled?voice.time:null;
+ const sounding=()=>player.playing&&!player.resting,t=sounding()&&voice.enabled?voice.time:null;
  if(t!==null){if(t>player.time)player.advance((t-player.time)/player.rate);}
- const ready=voice.update({time:player.time,playing:player.playing,rate:player.rate});
+ const ready=voice.update({time:player.time,playing:sounding(),rate:player.rate});
  if(t===null&&player.playing&&ready)player.advance(dt);
- effects.update({time:player.time,playing:player.playing,rate:player.rate});
+ effects.update({time:player.time,playing:sounding(),rate:player.rate});
  return now;
 }

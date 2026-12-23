@@ -4,17 +4,17 @@
 
 export const PROFILES = Object.freeze({
   'wt-2026': {
-    id: 'wt-2026', name: 'World Taekwondo, rules in force from 1 November 2026', short: 'WT 2026',
+    id: 'wt-2026', name: 'World Taekwondo, rules in force from November 1, 2026', short: 'WT 2026',
     source: {title: 'WT Competition Rules and Interpretation, in force as of November 1, 2026', url: 'https://www.taekwondobond.nl/wp-content/uploads/WT-Competition-Rules-and-Interpretation-November-1-2026.pdf', publisherNote: 'hosted by the Dutch national federation; WT’s rules directory: https://www.worldtaekwondo.org/inside/documents/rar/list'},
     headContact: 'scoring', turningHeadBonus: true
   },
   'aau-youth': {
-    id: 'aau-youth', name: 'AAU Taekwondo Olympic-style sparring, youth safety rules (all belts 5–11, color belts 12–17), effective 1 November 2026', short: 'AAU youth',
+    id: 'aau-youth', name: 'AAU Taekwondo Olympic-style sparring, youth safety rules (all belts 5–11, color belts 12–17), effective November 1, 2026', short: 'AAU youth',
     source: {title: 'AAU Taekwondo Competition Rules & Regulations Handbook, effective 11-01-2026', url: 'https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing', publisherNote: 'linked from AAU Taekwondo’s Rules menu: https://aausports.org/taekwondo/'},
     headContact: 'light', turningHeadBonus: false
   },
   'aau-grassroot': {
-    id: 'aau-grassroot', name: 'AAU Taekwondo Grassroot Olympic-style sparring, effective 1 November 2026', short: 'AAU Grassroot',
+    id: 'aau-grassroot', name: 'AAU Taekwondo Grassroot Olympic-style sparring, effective November 1, 2026', short: 'AAU Grassroot',
     source: {title: 'AAU Taekwondo Competition Rules & Regulations Handbook, effective 11-01-2026', url: 'https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing', publisherNote: 'linked from AAU Taekwondo’s Rules menu: https://aausports.org/taekwondo/'},
     headContact: 'none', turningHeadBonus: false
   }

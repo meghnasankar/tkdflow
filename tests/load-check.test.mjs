@@ -37,7 +37,7 @@ test('when the page’s own script fails, the page says so, offers a reload and 
    assert.equal(line(),before,'anything else that fails is not its business');assert.ok(!box.classList.contains('load-failed'));assert.ok(controls().some(c=>!c.disabled));
    p.fail(script(file==='koryo.html'?'/js/pages/form-lesson.js':file==='referee.html'?'/js/pages/referee.js':'/js/pages/lesson-taegeuk-1.js'));
    assert.match(line(),file==='referee.html'?/^Part of this page did not download\.Reload the page$/:/^This lesson could not load\.Reload the page$/,file);
-   if(file==='referee.html')assert.equal(p.$('#rf-title').textContent,'Referee practice could not load');else assert.equal(p.$('#lesson-clock').textContent,'Lesson unavailable');
+   if(file==='referee.html')assert.equal(p.$('#rf-title').textContent,'Referee practice could not load');else{assert.equal(p.$('#lesson-clock').textContent,'Lesson unavailable');assert.equal(p.$('#lesson-floor-map').textContent,'The floor pattern did not load. See it in the text version');}
    assert.equal(p.tap(box.querySelector('.load-late a')),true,'the link reloads the page where it stands');assert.equal(p.tap(box),false);assert.equal(p.tap(p.env.doc),false,'a click on the document itself');
    assert.deepEqual(p.calls,file==='referee.html'?['reload']:['#player','reload'],'a lesson comes back with the player where it was: the box it adds above would push it down');
    assert.ok(box.classList.contains('load-failed'));assert.ok(controls().length>10&&controls().every(c=>c.disabled),'every control is off');

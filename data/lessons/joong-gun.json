@@ -43,11 +43,12 @@
           "type": "front-kick",
           "side": "left",
           "height": "low",
-          "keepHands": true
+          "keepHands": true,
+          "body": 45
         }
       ],
       "footAction": "kick-left",
-      "notes": "Low front snap kick with the left foot. The hands stay where the block left them.",
+      "notes": "Low side front snap kick with the left foot: the front foot kicks straight out while the body stays half turned. The hands stay where the block left them.",
       "simultaneous": false
     },
     {
@@ -97,11 +98,12 @@
           "type": "front-kick",
           "side": "right",
           "height": "low",
-          "keepHands": true
+          "keepHands": true,
+          "body": 45
         }
       ],
       "footAction": "kick-right",
-      "notes": "Low front snap kick with the right foot. The hands stay where the block left them.",
+      "notes": "Low side front snap kick with the right foot: the front foot kicks straight out while the body stays half turned. The hands stay where the block left them.",
       "simultaneous": false
     },
     {

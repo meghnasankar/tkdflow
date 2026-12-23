@@ -20,6 +20,7 @@ export function cameraKeyAction(e){
  if(e.shiftKey)return null;
  if(k==='w'||k==='s')return {type:'tilt',degrees:k==='w'?TILT_STEP:-TILT_STEP};
  if(k==='0')return {type:'reset'};
+ if(k==='b')return {type:'behind'};
  if(FOCUS_KEYS[k])return {type:'focus',focus:FOCUS_KEYS[k]};
  return null;
 }
@@ -32,13 +33,14 @@ export function applyCameraAction(rig,action){
   case 'tilt':rig.tilt(action.degrees);return true;
   case 'zoom':rig.zoomBy(action.factor);return true;
   case 'reset':rig.reset();return true;
+  case 'behind':rig.stand('back');return true;
   case 'focus':return rig.setFocus(action.focus);
   default:return false;
  }
 }
 
 /* The camera buttons: one press for each change, so dragging is never required. */
-export const BUTTON_ACTIONS=Object.freeze({left:{type:'turn-next',dir:-1},right:{type:'turn-next',dir:1},up:{type:'tilt',degrees:TILT_STEP},down:{type:'tilt',degrees:-TILT_STEP},in:{type:'zoom',factor:ZOOM_STEP},out:{type:'zoom',factor:1/ZOOM_STEP},reset:{type:'reset'}});
+export const BUTTON_ACTIONS=Object.freeze({left:{type:'turn-next',dir:-1},right:{type:'turn-next',dir:1},up:{type:'tilt',degrees:TILT_STEP},down:{type:'tilt',degrees:-TILT_STEP},in:{type:'zoom',factor:ZOOM_STEP},out:{type:'zoom',factor:1/ZOOM_STEP},reset:{type:'reset'},behind:{type:'behind'}});
 
 /**
  * Drag to turn (a full canvas width is 180°, a full height 90°), two fingers

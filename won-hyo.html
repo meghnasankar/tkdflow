@@ -4,14 +4,14 @@
 <!-- layout:head -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Won-Hyo — 3D study lesson | TKDflow</title>
-<meta name="description" content="Study Won-Hyo with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side. Typical belt: green (6th gup).">
+<title>Won-Hyo ITF pattern (tul) moves for green belts — TKDflow</title>
+<meta name="description" content="Won-Hyo step by step: a free 3D lesson with spoken instructions and a camera you can turn to any side. Typical belt: green (6th gup).">
 <link rel="canonical" href="https://tkdflow.com/won-hyo.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TKDflow">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Won-Hyo — 3D study lesson | TKDflow">
-<meta property="og:description" content="Study Won-Hyo with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side. Typical belt: green (6th gup).">
+<meta property="og:title" content="Won-Hyo ITF pattern (tul) moves for green belts — TKDflow">
+<meta property="og:description" content="Won-Hyo step by step: a free 3D lesson with spoken instructions and a camera you can turn to any side. Typical belt: green (6th gup).">
 <meta property="og:url" content="https://tkdflow.com/won-hyo.html">
 <meta property="og:image" content="https://tkdflow.com/assets/social/won-hyo.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <script type="module" src="/js/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Forms Library","item":"https://tkdflow.com/forms.html"},{"@type":"ListItem","position":2,"name":"Won-Hyo","item":"https://tkdflow.com/won-hyo.html"}]}</script>
 <!-- /layout:head -->
   <link rel="stylesheet" href="/css/lesson.css">
 <link rel="stylesheet" href="/css/help.css">
@@ -75,10 +76,12 @@
       <p><strong>Typical belt:</strong> green (6th gup). Schools differ.</p>
 <!-- /layout:lesson-belt -->
       <p class="hero-jump"><a class="btn btn-primary btn-sm" href="#player">Jump to the player</a></p>
-      <p>Study the source-based sequence with the full-body 3D character, a camera you can turn to any side, slow playback and frame controls. Combination counts are split into separate study poses.</p>
+      <div class="hero-about">
+        <p>Study the source-based sequence with the full-body 3D character, a camera you can turn to any side, slow playback and frame controls. Combination counts are split into separate study poses.</p>
       <!-- layout:lesson-name -->
       <p>Named after Wonhyo (617–686), a Buddhist monk and scholar of the Silla kingdom. ITF teaches that he brought Buddhism to Silla in 686. Historians say that Buddhism came to Silla earlier, that he spread it among ordinary people, and that 686 is the year he died. The ITF texts used for this page give no meaning for the number of movements, 28.</p>
 <!-- /layout:lesson-name -->
+      </div>
     </div>
   </div>
 
@@ -112,16 +115,19 @@
               <button type="button" data-camera="out" aria-label="Zoom out" title="Zoom out (-)"><span aria-hidden="true">⊖</span></button>
               <button type="button" data-camera="in" aria-label="Zoom in" title="Zoom in (+)"><span aria-hidden="true">⊕</span></button>
               <button type="button" data-camera="reset" aria-label="Reset camera" title="Reset camera (0)">Reset</button>
+              <button type="button" data-camera="behind" aria-label="From behind the performer" title="From behind (B)">From behind</button>
             </div>
           </div>
-          <p class="lesson-view-note">Drag the view, or use the camera buttons, to look from any side. The camera stays put when the performer turns. Directions use the performer’s left and right.</p>
         </div>
         <div class="canvas-wrap">
           <canvas id="lesson-canvas" width="640" height="640" role="img" aria-label="3D character showing the selected pose"></canvas>
           <p class="character-loading" id="character-loading" role="status"><span data-load-failed="This lesson could not load.">Loading the 3D character…</span><span class="load-late"><span data-load-failed="">This can take a minute on a slow connection. Still nothing after that? </span><a href="">Reload the page</a></span></p>
           <p class="lesson-fallback" id="lesson-fallback" hidden>The 3D view could not load in this browser. The pose descriptions, movement list and pose links are still available.</p>
-          <div class="lesson-start" id="lesson-start" hidden>
-            <button type="button" class="lesson-start-button" id="btn-start" aria-label="Play lesson"><svg class="lesson-start-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg><span class="lesson-start-label">Play lesson</span></button>
+          <div class="lesson-over">
+            <div class="lesson-start" id="lesson-start" hidden>
+              <button type="button" class="lesson-start-button" id="btn-start" aria-label="Play lesson"><svg class="lesson-start-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg><span class="lesson-start-label">Play lesson</span></button>
+            </div>
+            <div class="lesson-waiting" id="voice-off" hidden><span>The voice is off, as last time.</span> <button type="button" id="btn-voice-on">Turn it on</button></div>
           </div>
           <div class="lesson-waiting" id="voice-waiting" hidden><span>Loading the voice…</span> <button type="button" id="btn-without-voice">Go on without it</button></div>
           <a class="lesson-offer" id="lesson-offer" href="/yul-gok.html#player" hidden><span class="lesson-offer-note">Next form</span> <span class="lesson-offer-name">Yul-Gok</span></a>
@@ -142,16 +148,26 @@
           <button type="button" class="lesson-ctrl" id="frame-next" aria-label="Next frame" title="Next frame"><span aria-hidden="true">+</span></button>
           <button type="button" class="lesson-ctrl" id="btn-last" aria-label="Last pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M18.8 5.5H21v13h-2.2zM10.8 5.5v13l7.6-6.5zM3 5.5v13l7.6-6.5z" fill="currentColor"/></svg></button>
           <button type="button" class="lesson-ctrl lesson-replay" id="btn-replay-move" disabled><span aria-hidden="true">↺</span><span class="replay-label">Replay move</span></button>
-          <label class="speed-label" for="speed">Speed
-            <select class="speed-select" id="speed" aria-describedby="speed-note">
-              <option value="0.25">0.25×</option>
-              <option value="0.5">0.5×</option>
-              <option value="1" selected>1×</option>
-              <option value="1.5">1.5×</option>
-              <option value="2">2×</option>
-            </select>
-          </label>
-          <p class="speed-note" id="speed-note">1× is a teaching pace. Voice off shortens the pauses.</p>
+          <div class="lesson-pace">
+            <label class="speed-label" for="speed">Speed
+              <select class="speed-select" id="speed" aria-describedby="speed-note">
+                <option value="0.25">0.25×</option>
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="1.5">1.5×</option>
+                <option value="2">2×</option>
+              </select>
+            </label>
+            <label class="speed-label" for="practice">Practice
+              <select class="speed-select" id="practice" aria-describedby="practice-note" autocomplete="off">
+                <option value="on" selected>Play on</option>
+                <option value="step">Stop after each move</option>
+                <option value="repeat">Repeat this move</option>
+              </select>
+            </label>
+            <p class="speed-note" id="speed-note">1× is a teaching pace. Voice off shortens the pauses.</p>
+            <p class="speed-note" id="practice-note" hidden></p>
+          </div>
         </div>
 
         <div class="move-info" id="move-info" aria-live="polite">
@@ -162,8 +178,14 @@
           <p class="move-desc" id="move-desc"></p>
         </div>
 
-        <p class="player-keys" id="player-keys">Keys (with the player selected): <kbd>←</kbd> <kbd>→</kbd> step one frame (Shift for a pose), <kbd>Home</kbd> <kbd>End</kbd> first/last pose, <kbd>Space</kbd> or <kbd>K</kbd> play/pause, <kbd>R</kbd> replay the current move once. Camera: <kbd>A</kbd> <kbd>D</kbd> move around (Shift for the next side), <kbd>W</kbd> <kbd>S</kbd> raise or lower, <kbd>+</kbd> <kbd>-</kbd> zoom, <kbd>0</kbd> reset, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> whole body, armwork or footwork.</p>
+        <p class="lesson-view-note">Drag the view, or use the camera buttons, to look from any side. The camera stays put when the performer turns. Directions use the performer’s left and right.</p>
+        <p class="player-keys" id="player-keys">Keys (with the player selected): <kbd>←</kbd> <kbd>→</kbd> step one frame (Shift for a pose), <kbd>Home</kbd> <kbd>End</kbd> first/last pose, <kbd>Space</kbd> or <kbd>K</kbd> play/pause, <kbd>R</kbd> replay the current move once. Camera: <kbd>A</kbd> <kbd>D</kbd> move around (Shift for the next side), <kbd>W</kbd> <kbd>S</kbd> raise or lower, <kbd>+</kbd> <kbd>-</kbd> zoom, <kbd>0</kbd> reset, <kbd>B</kbd> from behind, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> whole body, armwork or footwork.</p>
         </div>
+
+        <details class="lesson-floor" id="lesson-floor">
+          <summary>Floor pattern</summary>
+          <div class="lesson-floor-map" id="lesson-floor-map"><p><span data-load-failed="The floor pattern did not load.">Loading the floor pattern…</span> <a href="/companions/won-hyo.html#cp-floor-title">See it in the text version</a></p></div>
+        </details>
 
         <audio id="lesson-effects" preload="none" aria-hidden="true"></audio>
         <audio id="lesson-audio" preload="none" aria-hidden="true"></audio>
@@ -191,10 +213,12 @@
           <h2 id="moves-title">All poses</h2>
           <span>Reference count and study pose are shown separately</span>
         </div>
-        <p class="move-panel-link"><a href="/techniques.html">Find a technique across all form lessons</a></p>
+        <p class="move-panel-link"><a href="/companions/won-hyo.html#test">Test yourself: which move comes next?</a></p>
+        <p class="move-panel-link"><a href="/move-quiz.html?form=won-hyo">Practice the names: which move is this?</a></p>
         <p class="move-panel-link"><a href="/companions/won-hyo.html">Read or print this lesson as text</a></p>
-        <p class="move-panel-link"><a href="/start-here.html#sh-reading">How to read poses, counts and directions</a></p>
         <ol class="move-list" id="move-list"></ol>
+        <p class="move-panel-link"><a href="/start-here.html#sh-reading">How to read poses, counts and directions</a></p>
+        <p class="move-panel-link"><a href="/techniques.html">Find a technique across all form lessons</a></p>
       </section>
 <!-- /layout:lesson-poses -->
 
@@ -271,6 +295,7 @@
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/companions.html">Read and print companions</a></li>
+          <li><a href="/belt-test.html">Belt test plan</a></li>
           <li><a href="/school-forms.html">My school’s forms</a></li>
           <li><a href="/learning.html">Saved forms &amp; progress</a></li>
           <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>

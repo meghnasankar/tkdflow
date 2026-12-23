@@ -33,6 +33,10 @@ export function initNav(root = document) {
   document.addEventListener('click', (e) => {
     if (toggle.getAttribute('aria-expanded') === 'true' && !e.target.closest('.navbar')) setOpen(false);
   });
+  /* Tab, or a screen reader's focus, has left the header: the menu would cover what comes next. (No new place: only the window was left.) */
+  root.querySelector('.navbar')?.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && toggle.getAttribute('aria-expanded') === 'true' && !e.relatedTarget.closest('.navbar')) setOpen(false);
+  });
   const wide = window.matchMedia('(min-width: 58.76em)');   // 941px, or more with larger letters: the header menu folds below it (styles.css)
   wide.addEventListener?.('change', (e) => { if (e.matches) setOpen(false); });
   return { setOpen };
@@ -177,6 +181,9 @@ export function prefersReducedMotion() {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 }
 
+window.addEventListener('load', () => document.documentElement.classList.add('page-loaded'));   // see styles.css
+// Only a link to a heading needs this file (see there).
+if (window.location?.hash) import('./lib/linked-place.js').then((m) => m.holdLinkedPlace()).catch(() => {});
 initNav();
 renderAccountNav();
 watchAccountNav();

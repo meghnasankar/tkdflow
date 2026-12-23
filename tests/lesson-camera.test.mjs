@@ -339,7 +339,7 @@ test('two fingers pinch-zoom without turning; a cancelled touch, lost capture or
 });
 
 const lessons=forms.map(f=>f.lessonUrl);
-test('all 23 lesson pages offer three focus buttons, seven labelled camera buttons, a camera status and the camera keys',()=>{
+test('all 23 lesson pages offer three focus buttons, eight labelled camera buttons, a camera status and the camera keys',()=>{
  assert.equal(lessons.length,23);
  for(const url of lessons){
   const html=read(url);
@@ -352,7 +352,7 @@ test('all 23 lesson pages offer three focus buttons, seven labelled camera butto
   assert.match(html,/role="group" aria-label="Camera focus"/);assert.match(html,/role="group" aria-label="Move the camera"/);
   assert.match(html,/<span class="sr-only" id="camera-status" role="status"><\/span>/,url);
   const hint=html.match(/<p class="player-keys"[^]*?<\/p>/)[0];
-  for(const k of ['A','D','W','S','+','-','0','1','2','3'])assert.match(hint,new RegExp(`<kbd>${k.replace('+','\\+')}</kbd>`),`${url} hint ${k}`);
+  for(const k of ['A','D','W','S','+','-','0','B','1','2','3'])assert.match(hint,new RegExp(`<kbd>${k.replace('+','\\+')}</kbd>`),`${url} hint ${k}`);
   assert.match(html,/Drag the view, or use the camera buttons, to look from any side\. The camera stays put when the performer turns\. Directions use the performer’s left and right\./);
  }
 });
@@ -406,6 +406,6 @@ test('on the real lesson page, the focus and camera buttons work, drags are not 
   assert.equal(p.$('camera-status').textContent,'','a drag in progress is not read out');
   p.t.opts.onError();
   const controls=p.env.doc.querySelectorAll('[data-lesson-focus],[data-camera]');
-  assert.equal(controls.length,10);assert.ok(controls.every(c=>c.disabled),'no dead buttons once the 3D view fails');
+  assert.equal(controls.length,11);assert.ok(controls.every(c=>c.disabled),'no dead buttons once the 3D view fails');
  }finally{await settle(2);p.env.restore();}
 });

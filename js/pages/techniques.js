@@ -9,7 +9,7 @@
 import { createFinderController, selectView, summaryText, shouldReplaceInput, cuesProblem, prepareCues, DEFAULT_FINDER, CUES_URL, CUES_MAX_LENGTH } from '../lib/technique-finder.js';
 import { h } from '../lib/dom.js';
 import { loadJSON } from '../lib/data.js';
-import { setHidden } from '../lib/focus-keep.js';
+import { focusTarget, setHidden } from '../lib/focus-keep.js';
 import { fillBox, filtersButton, followTyping, sayCount, showCount } from '../lib/search-view.js';
 
 const $ = (id) => document.getElementById(id);
@@ -156,6 +156,7 @@ function apply() {
   if (!view.filtered) openedByFilter = new Set();
   document.documentElement.classList.toggle('searching', view.filtered);
   empty.hidden = !(view.filtered && !view.groups.length);
+  $('tf-empty-more').hidden = $('tf-empty-cues').hidden = empty.hidden || state.cues || !state.q.trim();
   $('tf-library').href = `/forms.html${state.q.trim() ? `?q=${encodeURIComponent(state.q.trim())}` : ''}`;
   sayCount(summary, summaryText(view, state, totals, cueStatus));
   showCueStatus();
@@ -193,6 +194,8 @@ const clear = () => {
 };
 $('tf-clear').addEventListener('click', clear);
 $('tf-empty-clear').addEventListener('click', clear);
+// The pressed button goes away with its box: the count beside the search says what happens next.
+$('tf-empty-cues').addEventListener('click', () => { controller.choose({ cues: true, q: input.value }); focusTarget(summary, { scroll: true, scrollTarget: controls }); });
 filtersButton(filtersToggle);
 
 controls.hidden = false;

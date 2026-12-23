@@ -67,7 +67,11 @@ export function setUpTest(toggle) {
   const type = globalThis.performance?.getEntriesByType?.('navigation')[0]?.type, returned = type === 'reload' || type === 'back_forward';
   const lesson = location.origin + rows[0].querySelector('.cp-head a').getAttribute('href').split('?')[0];
   const byLink = !returned && document.referrer.split(/[?#]/)[0] === lesson;
-  if (!returned && !byLink) state.on = false;
+  // The lesson's link "Test yourself" ends in #test: it opens the page with every pose hidden, or goes on with a test that is not
+  // finished. After a reload or Back the page is as it was left, so a stopped test stays stopped.
+  const asked = !returned && location.hash === '#test', fresh = asked && !(state.on && nextHidden(count, state.shown, 0));
+  if (!returned && !byLink && !asked) state.on = false;
+  if (fresh) Object.assign(state, { on: true, last: 0, shown: new Set() });
 
   let kept = true;
   const save = () => {
@@ -220,7 +224,12 @@ export function setUpTest(toggle) {
 
   toggle.hidden = false;
   if (state.on || state.unsure.size) paint();
-  if (state.on && byLink) {   // the browser starts such a page at the top; after a reload or Back it finds the place itself
+  // The browser goes to #test only after this script, and would take the page and the focus away from the place chosen here.
+  if (asked) history.replaceState(history.state, '', location.pathname + location.search);
+  if (fresh) {   // from the heading on: what to do in the test comes before its first question
+    toggle.focus({ preventScroll: true });
+    toggle.parentNode.scrollIntoView({ block: 'start', behavior: 'instant' });
+  } else if (state.on && (byLink || asked)) {   // the browser starts such a page at the top; after a reload or Back it finds the place itself
     const n = nextHidden(count, state.shown, state.last);
     (n ? part(n, 'pose-btn') : $('cp-result-title')).focus({ preventScroll: true });
     if (n) ask(n, 'instant'); else $('cp-result-title').scrollIntoView({ block: 'start', behavior: 'instant' });

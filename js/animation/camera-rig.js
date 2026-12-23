@@ -6,6 +6,8 @@ export const FOCUS=Object.freeze({whole:'Whole body',arms:'Armwork',feet:'Footwo
 export const LIMITS=Object.freeze({minElevation:0,maxElevation:70,minZoom:.75,maxZoom:2.5});
 export const DEFAULT_CAMERA=Object.freeze({azimuth:50,elevation:18,zoom:1});
 export const PRESETS=Object.freeze({front:{azimuth:0,elevation:11},back:{azimuth:180,elevation:11},side:{azimuth:90,elevation:10},'other-side':{azimuth:-90,elevation:10},'three-quarter':{azimuth:50,elevation:18}});
+/* The eight sides directionName() knows, for a camera that is to stand on one of them. The usual view is from the front, a little to the left. */
+export const SIDES=Object.freeze({front:0,'front-left':DEFAULT_CAMERA.azimuth,'left side':90,'back-left':135,back:180,'back-right':-135,'right side':-90,'front-right':-45});
 export const FOV=30;
 const RAD=Math.PI/180,TAN=Math.tan(FOV/2*RAD),PAD=.095,CELL=.015,MARGIN=1.035,TAU=90;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -135,10 +137,10 @@ export function heightName(elevation){return elevation<8?'level':elevation<35?'s
 
 /* Footwork looks this far around the current lesson time, so it widens before a kick starts and settles back after it lands. */
 export const FOLLOW=Object.freeze({before:.25,after:.75,step:.05,outMs:80,inMs:450,aimMs:150});
-export function createCameraRig({framing,aspect=1,reducedMotion=()=>false,sample=null,duration=0}={}){
+export function createCameraRig({framing,aspect=1,reducedMotion=()=>false,sample=null,duration=0,side='front-left'}={}){
  const fits=new Map(),legCache=new Map();let shape=aspect,time=0,followed=null;
  const fitFor=(focus,a=shape)=>{const key=focus+'@'+a.toFixed(2);if(!fits.has(key))fits.set(key,fitDistance(framing[focus],a));return fits.get(key);};
- const goal={azimuth:DEFAULT_CAMERA.azimuth,elevation:DEFAULT_CAMERA.elevation,zoom:DEFAULT_CAMERA.zoom,focus:'whole'};
+ const goal={azimuth:SIDES[side]??DEFAULT_CAMERA.azimuth,elevation:DEFAULT_CAMERA.elevation,zoom:DEFAULT_CAMERA.zoom,focus:'whole'};
  const following=()=>goal.focus==='feet'&&!!sample&&!reducedMotion();
  function followGoal(){
   const key=time.toFixed(3)+'@'+shape.toFixed(2);if(followed?.key===key)return followed;
@@ -192,7 +194,9 @@ export function createCameraRig({framing,aspect=1,reducedMotion=()=>false,sample
   setFocus(name){if(!FOCUS[name])return false;goal.focus=name;goal.zoom=1;settle();return true;},
   /** Lesson time without easing, for tests and the first frame. */
   at(t){time=Number(t)||0;keepInFrame();return rig;},
-  reset(){Object.assign(goal,{azimuth:DEFAULT_CAMERA.azimuth,elevation:DEFAULT_CAMERA.elevation,zoom:DEFAULT_CAMERA.zoom});settle();},
+  reset(){rig.stand('front-left');},
+  /* To one of the eight sides, at the usual height and distance. */
+  stand(name){Object.assign(goal,{azimuth:SIDES[name],elevation:DEFAULT_CAMERA.elevation,zoom:DEFAULT_CAMERA.zoom});settle();},
   preset(name){const p=PRESETS[name];if(!p)return false;Object.assign(goal,p,{zoom:1});snap();return true;},
   /* Dragging and pinching follow the pointer directly. */
   drag(dAz,dEl){goal.azimuth=wrap(goal.azimuth+dAz);goal.elevation=clamp(goal.elevation+dEl,LIMITS.minElevation,LIMITS.maxElevation);now.azimuth=goal.azimuth;now.elevation=goal.elevation;keepInFrame();},

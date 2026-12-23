@@ -3,14 +3,14 @@
 <!-- layout:head -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Find a technique in the form lessons — TKDflow</title>
-<meta name="description" content="Search the blocks, strikes and kicks named in every TKDflow form lesson and open each lesson paused on the exact study pose.">
+<title>Taekwondo kicks, blocks and strikes in each form — TKDflow</title>
+<meta name="description" content="Search the kicks, blocks and strikes of the taekwondo forms by name and see which form has them. Each result opens the 3D lesson at that exact pose.">
 <link rel="canonical" href="https://tkdflow.com/techniques.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TKDflow">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Find a technique in the form lessons — TKDflow">
-<meta property="og:description" content="Search the blocks, strikes and kicks named in every TKDflow form lesson and open each lesson paused on the exact study pose.">
+<meta property="og:title" content="Taekwondo kicks, blocks and strikes in each form — TKDflow">
+<meta property="og:description" content="Search the kicks, blocks and strikes of the taekwondo forms by name and see which form has them. Each result opens the 3D lesson at that exact pose.">
 <meta property="og:url" content="https://tkdflow.com/techniques.html">
 <meta property="og:image" content="https://tkdflow.com/assets/og-animation-v2.png">
 <meta property="og:image:type" content="image/png">
@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <script type="module" src="/js/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Forms Library","item":"https://tkdflow.com/forms.html"},{"@type":"ListItem","position":2,"name":"Find a technique","item":"https://tkdflow.com/techniques.html"}]}</script>
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/content.css">
 <link rel="stylesheet" href="/css/techniques.css">
@@ -125,6 +126,7 @@
 <p class="tf-stats">702 technique poses from all 23 lessons, in 90 technique groups (each lesson’s opening and closing ready poses aren’t counted).</p>
 <!-- /technique-stats -->
    <p class="tf-brief">Pose numbers are each lesson’s study poses, not official movement counts; every result also shows its count label. Each link opens the lesson paused on that pose.</p>
+   <p class="tf-brief"><a href="/move-quiz.html">Practice the names: which move is this?</a></p>
   </div>
 
   <details class="tf-about">
@@ -142,7 +144,8 @@
    <p class="tf-summary" id="tf-summary" role="status">Open a technique to see every pose that uses it.</p>
    <div class="status-panel status-empty tf-empty" id="tf-empty" hidden>
     <p>No study poses match. Try fewer words, another style or form, or search the forms library instead.</p>
-    <p><button type="button" class="btn btn-secondary btn-sm" id="tf-empty-clear">Clear search and filters</button> <a class="btn btn-secondary btn-sm" id="tf-library" href="/forms.html">Search the forms library</a></p>
+    <p id="tf-empty-more" hidden>Stances such as “back stance” are named in the instructions, not in the technique names.</p>
+    <p><button type="button" class="btn btn-primary btn-sm" id="tf-empty-cues" hidden>Search the spoken instructions too</button> <button type="button" class="btn btn-secondary btn-sm" id="tf-empty-clear">Clear search and filters</button> <a class="btn btn-secondary btn-sm" id="tf-library" href="/forms.html">Search the forms library</a></p>
    </div>
    <div class="tf-groups" id="tf-groups">
 <!-- technique-index -->
@@ -653,6 +656,7 @@
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/companions.html">Read and print companions</a></li>
+          <li><a href="/belt-test.html">Belt test plan</a></li>
           <li><a href="/school-forms.html">My school’s forms</a></li>
           <li><a href="/learning.html">Saved forms &amp; progress</a></li>
           <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>

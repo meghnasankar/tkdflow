@@ -296,3 +296,11 @@ test('the glossary is reachable from Start here and Community, not the header',(
  assert.doesNotMatch(read('layout/header.html'),/glossary/);
  assert.equal(JSON.parse(read('layout/pages.json')).pages.find(p=>p.file==='glossary.html').sitemap,true);
 });
+
+test('a link to a source has a finger’s 24 px: its lines are that far apart, and it fills its line',()=>{
+ const css=read('css/glossary.css');
+ assert.match(css,/\n\.gl-meta, \.gl-note-source, \.gl-source \{ line-height: max\(24px, 1\.7em\); \}/);
+ const pad=/\n\.gl-meta a, \.gl-note-source a, \.gl-source a \{ padding-block: (\.\d+)em; \}/.exec(css);assert.ok(pad);
+ // The letters of the page's font are 17 px high at .88rem (14.08 px).
+ assert.ok(17+2*Number(pad[1])*.88*16>=24);
+});

@@ -123,8 +123,8 @@
   },
   "referee-guide": {
    "alt": "TKDflow: Refereeing sparring. A guide: what scores, and who decides. A fighter in blue kicks to the trunk of a fighter in red in the 3D arena.",
-   "inputsSha256": "ed13b040a022483cb3313ad9c8c174a9bb4fe75e1251c03ee30108ec4309dd3c",
-   "imageSha256": "75c29b2aeb17501790e07a4b9d5b0c9bfd1202755785144315a062d538169979"
+   "inputsSha256": "6abd9243aa7f9b8d7e6c8d060fd7473b33c570de341c8402d73b846645749c3c",
+   "imageSha256": "ca6b379c897133a42f1d333be624d3fb09ad8843be85c3c817104bd463231c2d"
   },
   "scoreboard": {
    "alt": "TKDflow: Round timer and scoreboard. For sparring practice beside the mat. A board with the points of Blue and Red and the round clock, above two fighters.",
@@ -153,6 +153,17 @@
     "bottom": 551
    }
   },
+  "belt-test": {
+   "alt": "TKDflow: Get ready for a belt test. A plan for your form, step by step. The figure of the lessons in ready stance beside a checklist.",
+   "inputsSha256": "1c456cf8eee9d646c5c4bdc7ea32f47143538bf8fb21556a00c2ac8b3b6e4472",
+   "imageSha256": "a3cf0e386461b1cef518ca00e6ea1c292dd8bc4facdc72f46962c62aa8d6fb2c",
+   "edges": {
+    "left": 719,
+    "top": 80,
+    "right": 883,
+    "bottom": 553
+   }
+  },
   "forms": {
    "alt": "TKDflow: Forms library. WT, ITF and ATA forms in 3D. Four pictures from the library, each with the figure in another pose.",
    "inputsSha256": "809286c20b69858d4f41beffd96cd26d941decaae732e6bbce7d31a4de638eb7",
@@ -178,6 +189,17 @@
     "top": 81,
     "right": 871,
     "bottom": 558
+   }
+  },
+  "move-quiz": {
+   "alt": "TKDflow: Which move is this? Name blocks, kicks and stances. The figure of the lessons blocks high, beside a card with a question mark and the name “High block?”.",
+   "inputsSha256": "3da6194805f96e8602c419120870c0852ef7a06416aca150e8b53e56b2b9e293",
+   "imageSha256": "fe780ca690b412b9268e373c8f4417c30679ebb26f3e55aa2e0f8335da36be94",
+   "edges": {
+    "left": 696,
+    "top": 77,
+    "right": 888,
+    "bottom": 554
    }
   },
   "start-here": {

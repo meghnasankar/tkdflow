@@ -92,13 +92,13 @@ test('the index lists every lesson by style in curriculum order with its pose co
   assert.ok(entry&&entry.sitemap===true&&entry.key==='forms'&&entry.path===`/${file}`,`${file} in the manifest`);
   assert.ok(sitemap.includes(`<loc>https://tkdflow.com/${file}</loc>`),`${file} in the sitemap`);
  }
- for(const f of forms)assert.match(manifest.find(p=>p.file===`companions/${f.id}.html`).title,new RegExp(`^${f.name} — read and print companion — TKDflow$`));
+ for(const f of forms)assert.match(manifest.find(p=>p.file===`companions/${f.id}.html`).title,/: text to read and print — TKDflow$/);
 });
 
 test('pages work without JavaScript; the Print button is hidden until the script runs and prints only on click',async()=>{
  for(const file of [INDEX,...forms.map(f=>`companions/${f.id}.html`)]){
   const html=read(file);
-  assert.doesNotMatch(html,/<script(?![^>]*\bsrc=)|\son[a-z]+=|\sstyle=/,`${file}: no inline script, handler or style`);
+  assert.doesNotMatch(html,/<script(?![^>]*\bsrc=)(?! type="application\/ld\+json">)|\son[a-z]+=|\sstyle=/,`${file}: no inline script, handler or style`);
   const scripts=[...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]).filter(s=>s!=='/js/site.js');
   assert.deepEqual(scripts,file===INDEX?[]:['/js/pages/companion.js']);
   assert.ok(Buffer.byteLength(html)<45000,`${file}: compact page (${Buffer.byteLength(html)} bytes)`);
