@@ -764,6 +764,17 @@ test('lesson box: a tab looked at again the next day no longer says that todayâ€
  }finally{await done(env);}
 }));
 
+test('lesson box: a lesson left open until the next day is dated again by the player on the same pose, and only once',()=>withClock(async setDays=>{
+ const listeners=[],env=await lessonWidget({mode:'browser',rows:[studied('koryo',3)]},'koryo',{subscribe:fn=>listeners.push(fn),select(){},index:4});
+ let writes=0;const update=env.s.update;env.s.update=function(...a){writes++;return update.apply(this,a);};
+ const replay=()=>{for(const fn of listeners)fn({index:4,cause:'play'});};
+ try{
+  replay();replay();assert.equal(writes,1);assert.equal(boxLines(env)[0],'Last studied today: pose 5 of 52.');
+  setDays(1);env.s.emit();assert.equal(boxLines(env)[0],'Last studied yesterday: pose 5 of 52.');
+  replay();replay();assert.equal(writes,2);assert.equal(boxLines(env)[0],'Last studied today: pose 5 of 52.');
+ }finally{await done(env);}
+}));
+
 test('the service that every page uses draws again when the visitor comes back on another day',()=>withClock(async setDays=>{
  const env=installDom({url:'https://tkdflow.com/learning.html',session:{[ELIGIBILITY_KEY]:INELIGIBLE}});   // browser saves only: the account service is not asked
  try{

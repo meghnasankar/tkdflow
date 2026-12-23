@@ -4365,6 +4365,9 @@ Sources: World Taekwondo, Competition Rules and Interpretation, in force as of N
 - **Referee practice with large letters.** With letters at 200 % on a phone "Focus mode" and the camera buttons left the page on the right. The rows now go on to a second line. At normal letter size every button is where it was (six window sizes compared).
 - **Ways to the scoreboard.** The referee practice, the referee guide and the first-tournament guide link to the round timer and scoreboard.
 - **First-tournament checklists.** Events and Community now say that there is one for ATA too.
+- **A lesson left open until the next day.** Using the player on the same pose now counts as studying today. Before, the date changed only at the next pose.
+- **Test yourself.** Starting it brings the heading to the top, so that the explanation and "What to hide" are on the screen of a phone. Links and buttons of the result list are no longer hidden behind the header when someone goes back with Shift+Tab. Where the browser lets the site store nothing, the list says that the marks are gone when the page is left.
+- **Signing in and Back.** A page shown again by Back in Safari notices that somebody signed in on the page in between (saved forms and lesson questions).
 - **Home page.** It no longer promises "public answers to lesson questions" while none are published. The cards of started forms keep the keyboard focus when the list is drawn again.
 - **Privacy text on About.** It now also names the day a form was last studied, what "Test yourself" keeps in the tab, and what the scoreboard keeps in the tab.
 

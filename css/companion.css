@@ -46,7 +46,7 @@
 .cp-mark[aria-pressed="true"] { background: var(--gold-light); border-color: var(--gold-dark); color: var(--gold-dark); }
 .cp-mark[aria-pressed="true"]::before { content: '✓'; margin-right: 6px; }
 /* Reached with Tab, a control stops clear of the header and of the bar below. */
-.is-test .cp-poses button, .cp-test button, .cp-test input { scroll-margin: 90px 0 110px; }
+.is-test .cp-poses button, .cp-test button, .cp-test input, .cp-result a, .cp-result button, .cp-bar button { scroll-margin: 90px 0 110px; }
 
 .cp-bar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding: 8px 0; background: var(--white); border-top: 1px solid var(--gray-200); }
 .cp-bar .btn { flex: 1 1 auto; padding: 12px; touch-action: manipulation; }   /* quick taps are taps, not a zoom */

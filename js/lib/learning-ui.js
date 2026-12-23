@@ -45,13 +45,13 @@ export function mountLessonLearning({id,title,count,player}) {
  // This box goes in above the player after the browser has already gone to #player: keep the player where the link put it, until
  // the visitor touches the page.
  if(location.hash==='#player'&&typeof ResizeObserver==='function'){const card=document.getElementById('player'),keep=new ResizeObserver(()=>card?.scrollIntoView({block:'start',behavior:'instant'})),free=()=>keep.disconnect();keep.observe(holder);for(const e of ['wheel','touchstart','pointerdown','keydown'])addEventListener(e,free,{once:true,passive:true});setTimeout(free,4000);}
- let interacted=false,ready=false,generation=null,lastStored=null,offerAgain=false,note=null;
+ let interacted=false,ready=false,generation=null,lastStored=null,storedOn='',offerAgain=false,note=null;
  const explicitPose=new URLSearchParams(location.search).has('pose');
  const observe=({index,cause})=>{
   if(['init','resume','link','rate','tick'].includes(cause))return;
   interacted=true;
-  if(index===lastStored)return;
-  if(service.update(id,{last_pose:index,pose_count:count}))lastStored=index;
+  if(index===lastStored&&storedOn===today())return;   // the same pose on another day is studying it again
+  if(service.update(id,{last_pose:index,pose_count:count})){lastStored=index;storedOn=today();}
  };
  player.subscribe(observe);
  // What a press on a practiced button did is said once, in a line of its own, when it is saved. The line then stays while the
