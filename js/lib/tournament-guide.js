@@ -44,6 +44,13 @@ export function eventsHref(org){
  const code=ORGS[org]?.events;
  return code?`/competitions.html?organization=${encodeURIComponent(code)}&status=all`:'/competitions.html';
 }
+/** The way from an event to the checklists of its organization, or null for an organization that the guide does not cover
+ *  and for team trials: they are by invitation or after an earlier result, and the guide is for a first tournament. */
+export function eventChecklist(ev){
+ if(ev.kind==='Selection')return null;
+ const org=Object.keys(ORGS).find(key=>ORGS[key].events&&ORGS[key].events===ev.organization);
+ return org?{href:`/first-tournament.html${contextQuery({org,discipline:'both'})}#ft-checklist`,text:`Checklist for this ${org==='usatkd'?ORGS.usatkd.label:ORGS[org].events} event`}:null;
+}
 
 /** A plain count of items checked. The page states once, beside it, that ticks
  *  are reminders and do not confirm eligibility, registration or readiness. */

@@ -3,7 +3,7 @@
    Back/Forward) reuse unchanged cards and option nodes, so keyboard focus and
    an open select survive. Focus moves only after an explicit Show more or
    Search, or when what had it is gone. */
-import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,isOver,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes,eventPage,regionName,STATE_WORDS,asksNearby,daysInWords,LABELS,disciplineName} from '../lib/events.js';
+import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,isOver,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes,eventPage,cheapestUntil,disciplinesTitle,linkName,regionName,STATE_WORDS,asksNearby,daysInWords,LABELS,LEARNING,disciplineName} from '../lib/events.js';
 import {validateEvents} from '../lib/validators.js';
 import {loadInto,showEmpty} from '../lib/data.js';
 import {h,replaceChildren,safeHref} from '../lib/dom.js';
@@ -11,6 +11,7 @@ import {icon} from '../lib/icons.js';
 import {renderFilterChips} from '../lib/filter-chips.js';
 import {canExportEvent,downloadEventCalendar,downloadEventsCalendar,calendarFeeds} from '../lib/event-calendar.js';
 import {SAVED_KEY,createSavedStore,changeSince,goneEvent} from '../lib/saved-events.js';
+import {eventChecklist} from '../lib/tournament-guide.js';
 import {copyText} from '../lib/lesson-nav.js';
 import {SITE} from '../config.js';
 import {keepFocus,findKey,focusTarget,setHidden} from '../lib/focus-keep.js';
@@ -28,6 +29,14 @@ const letGo=new Set();
 const ticker=createTicker(()=>render(),{intervalMs:60000});
 const fmt=iso=>new Intl.DateTimeFormat('en-US',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(`${iso}T00:00:00Z`));
 function flag(code){return /^[A-Z]{2}$/.test(code||'')?[...code].map(c=>String.fromCodePoint(c.charCodeAt(0)+127397)).join(''):'';}
+/** The last day to register, and before it the last day of the lowest fee: the deadline alone would name the most expensive day. */
+function registration(ev,now){
+ const cheap=cheapestUntil(ev,now),last=fmt(ev.registrationDeadline);if(!cheap)return ['Registration closes',last];
+ const until=fmt(cheap),sameYear=cheap.slice(0,4)===ev.registrationDeadline.slice(0,4);
+ return ['Registration',`Cheapest until ${sameYear?until.replace(/, \d{4}$/,''):until}, last day ${last}`];
+}
+/** A link that leaves the site, with the sign that says so. */
+const leaves=(href,words,props)=>h('a',{href,target:'_blank',rel:'noopener noreferrer',...props},words,h('span',{'aria-hidden':'true'},'\u00a0↗'));
 /** Update a select in place: option nodes are only created when the set of
  *  values changes; otherwise only changed labels/disabled flags are written,
  *  so an open list or keyboard position is not disturbed. */
@@ -54,7 +63,7 @@ function goneCard(ev,now){
   h('dl',{class:'event-meta'},h('div',{},h('dt',{},'Dates when you saved it'),h('dd',{},datesOf(ev)))),
   h('p',{class:'event-notes event-entry'},`TKDflow no longer lists this event.${over?'':' It may have been moved or canceled. Check the organizer’s page.'}`),
   h('div',{class:'event-footer'},h('div',{class:'event-links'},h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':`event:${ev.id}:save`,'aria-label':`Remove ${ev.name} from your saved events`,on:{click:()=>{store.remove([ev.id]);render();}}},'Remove'),
-   href&&!over?h('a',{href,target:'_blank',rel:'noopener noreferrer',class:'btn btn-secondary btn-sm','data-fk':`event:${ev.id}:official`},'Organizer’s page ↗'):null))));
+   href&&!over?leaves(href,linkName(href),{class:'btn btn-secondary btn-sm','data-fk':`event:${ev.id}:official`}):null))));
 }
 const datesOf=ev=>ev.start?(ev.start===ev.end?fmt(ev.start):`${fmt(ev.start)} – ${fmt(ev.end)}`):`${ev.year?`${ev.year} · `:''}dates to be announced`;
 /** Word, sign and state of the button. It is changed in place, so that it keeps the focus and a finger's second press. */
@@ -68,25 +77,27 @@ function card(ev,now,change){
  const status=eventStatus(ev,now),href=safeHref(eventPage(ev,now)),source=safeHref(ev.source);
  const entry=status==='past'?'':entryNote(ev),notes=entry?otherNotes(ev):ev.notes;   // who may enter matters while someone can still plan
  const unstated=status==='past'?'not stated':'not stated yet';
- const closes=ev.registrationDeadline&&['upcoming','ongoing'].includes(status)&&registrationState(ev,now)==='see-organiser';
+ const closes=ev.registrationDeadline&&['upcoming','ongoing'].includes(status)&&registrationState(ev,now)==='see-organiser'?registration(ev,now):null;
+ const over=['past','cancelled'].includes(status),guide=over||LEARNING.includes(ev.kind)?null:eventChecklist(ev);
  return h('article',{class:`event-card ${status}${ev.major?' major-event':''}`,'data-event':ev.id},
   h('div',{class:'strip','aria-hidden':'true'}),h('div',{class:'event-body'},
    h('div',{class:'example-meta'},h('span',{class:`badge ${status==='past'?'badge-muted':'badge-navy'}`},STATUS[status]),
     ev.major?h('span',{class:'badge badge-gold'},icon('trophy'),' Major event'):null,
     h('span',{class:'badge badge-muted'},ev.organization||LABELS.style[ev.style]),
     h('span',{class:'badge badge-muted'},ev.organiserClass||LABELS.level[ev.level]||ev.level)),
-   h('h3',{'data-fk':href?null:`event:${ev.id}:title`},href?h('a',{href,target:'_blank',rel:'noopener noreferrer','data-fk':`event:${ev.id}:title`},ev.name):ev.name),
+   h('h3',{'data-fk':href?null:`event:${ev.id}:title`},href?leaves(href,ev.name,{'data-fk':`event:${ev.id}:title`}):ev.name),
    h('p',{class:'event-location'},h('span',{'aria-hidden':'true'},`${flag(ev.countryCode)} `),ev.location),
    change?h('div',{class:'event-change'},h('p',{},change.text),h('p',{},`An entry that you added to your calendar earlier ${change.status&&status==='cancelled'?'stays there until you delete it':'does not change by itself'}.`),
     h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':`event:${ev.id}:accept`,on:{click:()=>{store.save(ev);drawSaved(new Date());drawList(new Date());}}},change.status?'OK, keep it saved':`Save the new ${change.dates?change.place?'date and place':'date':'place'}`)):null,
-   h('dl',{class:'event-meta'},h('div',{},h('dt',{},'Dates'),h('dd',{},datesOf(ev))),closes?h('div',{},h('dt',{},'Registration closes'),h('dd',{},fmt(ev.registrationDeadline))):null,h('div',{},h('dt',{},'Events'),h('dd',{},(ev.eventTypes||[]).map(x=>disciplineName(ev,x)).join(' · ')+(ev.eventTypesPartial?` · others ${unstated}`:'')||unstated[0].toUpperCase()+unstated.slice(1)))),
+   h('dl',{class:'event-meta'},h('div',{},h('dt',{},'Dates'),h('dd',{},datesOf(ev))),closes?h('div',{},h('dt',{},closes[0]),h('dd',{},closes[1])):null,h('div',{},h('dt',{},disciplinesTitle(ev,over)),h('dd',{},(ev.eventTypes||[]).map(x=>disciplineName(ev,x)).join(' · ')+(ev.eventTypesPartial?` · others ${unstated}`:'')||unstated[0].toUpperCase()+unstated.slice(1)))),
    entry?h('p',{class:'event-notes event-entry'},entry):null,
    notes?h('p',{class:'event-notes'},notes):null,
+   guide?h('p',{class:'event-guide'},h('a',{href:guide.href,class:'text-link','data-fk':`event:${ev.id}:guide`},guide.text)):null,
    h('div',{class:'event-footer'},h('span',{},`Checked ${fmt(ev.lastChecked)}`),
     h('div',{class:'event-links'},h('button',{type:'button',class:'btn btn-secondary btn-sm save-event','data-fk':`event:${ev.id}:save`,on:{click:()=>toggleSaved(ev)}}),
      canExportEvent(ev)?h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':`event:${ev.id}:calendar`,'aria-label':`Add ${ev.name} to calendar`,title:'Download an all-day calendar entry. Saved copies do not update automatically.',on:{click:()=>downloadEventCalendar(ev)}},'Add to calendar'):null,
-     source&&source!==href?h('a',{href:source,target:'_blank',rel:'noopener noreferrer',class:'text-link','data-fk':`event:${ev.id}:source`},'Calendar source'):null,
-     href?h('a',{href,target:'_blank',rel:'noopener noreferrer',class:'btn btn-secondary btn-sm','data-fk':`event:${ev.id}:official`},'Official event page ↗'):null)),
+     source&&source!==href?leaves(source,'Calendar source',{class:'text-link','data-fk':`event:${ev.id}:source`}):null,
+     href?leaves(href,linkName(href),{class:'btn btn-secondary btn-sm','data-fk':`event:${ev.id}:official`}):null)),
    registrationState(ev,now)==='registration-closed'?h('p',{class:'event-notes'},'The organizer’s published registration deadline has passed.'):null));
 }
 /* Cards are cached per event and reused while their visible state (status,
@@ -95,7 +106,7 @@ function card(ev,now,change){
 const cards=new Map();
 function cachedCard(ev,now,saved){
  const change=saved.has(ev.id)&&!ev.gone&&!isOver(ev,now)?changeSince(saved.get(ev.id),ev):null;
- const signature=`${ev.gone?'gone':''}${eventStatus(ev,now)}|${registrationState(ev,now)}|${change?.text||''}`,hit=cards.get(ev.id),node=hit?.signature===signature?hit.node:card(ev,now,change);
+ const signature=`${ev.gone?'gone':''}${eventStatus(ev,now)}|${registrationState(ev,now)}|${cheapestUntil(ev,now)||''}|${change?.text||''}`,hit=cards.get(ev.id),node=hit?.signature===signature?hit.node:card(ev,now,change);
  if(node!==hit?.node)cards.set(ev.id,{signature,node});
  if(!ev.gone)showSaved(findKey(node,`event:${ev.id}:save`),ev,saved.has(ev.id));
  return node;

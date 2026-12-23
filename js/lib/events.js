@@ -58,6 +58,12 @@ export function registrationState(ev, now = new Date()) {
   return 'see-organiser';
 }
 
+/** The last day of the lowest entry fee, while it is still ahead, or null. */
+export function cheapestUntil(ev, now = new Date()) {
+  const day = ev.cheapestUntil;
+  return day && registrationState(ev, now) === 'see-organiser' && now < eventWindow({ ...ev, start: day, end: day }).end ? day : null;
+}
+
 /** True while any event can still change state (starts, ends or closes
  *  registration) — the page keeps its single timer running until then. */
 export function needsTicking(events, now = new Date()) {
@@ -103,15 +109,34 @@ export function eventPage(ev, now = new Date()) {
   return ev.organization === 'ATA' && eventStatus(ev, now) === 'past' ? null : ev.eventUrl || ev.source || null;
 }
 
-/** Who may enter, where the organizer limits it. ATA's tournament rules keep a Class C event to the students of one school owner, or of
- *  owners who combine their schools for it; its event pages say "only school owner students can compete in this tournament". */
+/** Who may enter, where the organizer limits it. ATA's tournament rules let only its members compete who train at an ATA-licensed school, in
+ *  every class. They keep a Class C event to the students of one school owner, or of owners who combine their schools for it; its event
+ *  pages say "only school owner students can compete in this tournament". */
 export function entryNote(ev) {
-  return ev.organization === 'ATA' && ev.organiserClass === 'Class C'
-    ? 'Class C is an in-school tournament: students can compete only if their school’s owner is hosting or co-hosting it. Ask your school before planning.' : '';
+  if (ev.organization !== 'ATA') return '';
+  if (ev.organiserClass === 'Class C') return 'Class C is an in-school tournament: students can compete only if their school’s owner is hosting or co-hosting it. Ask your school before planning.';
+  return 'Only for students of ATA schools.';
 }
-/** An event's own notes, without the "ATA Class C." that the entry note already says. */
+/** An event's own notes, without the "ATA Class A.": the badge and the entry note say it better. */
 export function otherNotes(ev) {
-  return entryNote(ev) ? String(ev.notes || '').replace(/^ATA Class C\.\s*/, '') : ev.notes || '';
+  return entryNote(ev) ? String(ev.notes || '').replace(/^ATA Class [A-C]+\+?\.\s*/, '') : ev.notes || '';
+}
+
+/** What people learn at, and do not compete in. */
+export const LEARNING = ['Seminar', 'Course', 'Camp', 'Congress'];
+/** Where a school's students sign up themselves. Team trials, national and international championships and World Taekwondo's opens can ask for an
+ *  invitation, an earlier result, a black belt or a national team: there the card promises nothing. */
+const openToStudents = (ev) => ['Open', 'Tournament', 'Championship'].includes(ev.kind) && ['local', 'unspecified'].includes(ev.level) && Boolean(ev.eventTypes?.length);
+/** The words before the disciplines. "Events" would be read as other tournaments on a page that is called Events. */
+export const disciplinesTitle = (ev, over) => (LEARNING.includes(ev.kind) ? 'About' : !over && openToStudents(ev) ? 'You can enter' : 'Disciplines');
+
+/** Two federations list the events of others: there the page is theirs, not the organizer's. */
+const LISTED_BY = { 'www.worldtaekwondo.org': 'World Taekwondo’s page', 'data.taekwondo-itf.com': 'ITF’s page' };
+/** What is behind the link to an event: a parent on a phone wants to know that a PDF or a picture opens. */
+export function linkName(href) {
+  const { hostname, pathname } = new URL(href), type = /\.(pdf|png|jpe?g)$/i.exec(pathname)?.[1].toLowerCase();
+  if (type) return type !== 'pdf' ? 'Organizer’s flyer (picture)' : hostname === 'image.aausports.org' ? 'Organizer’s flyer (PDF)' : 'Organizer’s information (PDF)';
+  return LISTED_BY[hostname] || 'Organizer’s page';
 }
 
 /** "U.K." and "H.U. Lee" are also written "UK" and "HU Lee", and "Women's" "Womens". */
@@ -444,10 +469,11 @@ export function eventRecordProblem(ev) {
   }
   const tba = ev.dateStatus === 'tba' && ev.start === null && ev.end === null && Number.isInteger(ev.year);
   if (!tba && (!isCalendarDate(ev.start) || !isCalendarDate(ev.end) || ev.end < ev.start)) return `${ev.id}: start/end must be real dates (YYYY-MM-DD), end on or after start`;
-  for (const k of ['registrationDeadline', 'lastChecked']) {
+  for (const k of ['registrationDeadline', 'cheapestUntil', 'lastChecked']) {
     if (ev[k] != null && !isCalendarDate(ev[k])) return `${ev.id}: "${k}" must be a real date (YYYY-MM-DD) or null`;
   }
   if (ev.registrationDeadline && (!ev.end || ev.registrationDeadline > ev.end)) return `${ev.id}: registrationDeadline is after the event ends`;
+  if (ev.cheapestUntil && !(ev.cheapestUntil < ev.registrationDeadline)) return `${ev.id}: cheapestUntil needs a later registrationDeadline`;
   if (ev.eventTypes != null && !Array.isArray(ev.eventTypes)) return `${ev.id}: eventTypes must be a list`;
   if (ev.eventTypesPartial != null && (ev.eventTypesPartial !== true || !ev.eventTypes?.length)) return `${ev.id}: eventTypesPartial is true beside the disciplines that are stated, or absent`;
   try { new Intl.DateTimeFormat('en-US', { timeZone: ev.timezone }); } catch { return `${ev.id}: bad timezone`; }

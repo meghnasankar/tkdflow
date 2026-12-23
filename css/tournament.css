@@ -29,6 +29,29 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 .ft-org a, .ft-sources a, .ft-source, .ft-checklist-section a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 .ft-org-links { font-size: .9rem; }
 
+/* For parents: five short answers. */
+.ft-parents h3 { margin: 26px 0 6px; font-size: 1.2rem; scroll-margin-top: 90px; }
+.ft-parents h4 { margin: 18px 0 6px; font-size: 1.02rem; scroll-margin-top: 90px; }
+.ft-parents > p, .ft-signs p { color: var(--gray-600); font-size: 1rem; line-height: 1.65; }
+.ft-parents .ft-list { margin: 8px 0; gap: 6px; line-height: 1.6; }
+.ft-parents .ft-ref { color: var(--gray-500); font-size: .85rem; line-height: 1.5; }
+.ft-parents > * + p { margin-top: 10px; }
+.ft-parents > p.ft-ref { margin-top: 0; }
+.ft-parents .ft-table thead th:first-child { width: 38%; }   /* "Taekwondo" in one piece on a phone */
+.ft-notice a { color: inherit; font-weight: 700; text-decoration: underline; }
+.ft-signs { margin: 16px 0; padding: 14px 16px; border-left: 3px solid var(--red); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--gray-50); }
+.ft-signs h4 { margin-top: 0; }
+.ft-signs p + p { margin-top: 8px; }
+
+/* What few readers need is folded. The script opens a fold that a link leads into (js/pages/first-tournament.js). */
+.ft-fold { margin: 8px 0; scroll-margin-top: 90px; }
+.ft-fold > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 2px; font-weight: 700; color: var(--navy); cursor: pointer; list-style: none; }
+.ft-fold > summary::-webkit-details-marker { display: none; }
+.ft-fold > summary::before { content: ""; flex: none; width: .55em; height: .55em; margin: 0 .2em 0 .1em; border: solid var(--red-dark); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.ft-fold[open] > summary::before { transform: rotate(45deg) translate(-.12em, -.12em); }
+.ft-choice { margin-top: 12px; }
+.ft-to-parents a { padding-block: 3px; }   /* 24 px for a finger */
+
 /* How forms are judged: one part per organization, small tables that fit a 320 px phone. */
 .ft-judge { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--gray-200); }
 .ft-judge h3, #ft-judged-practice { font-size: 1.2rem; margin-bottom: 8px; scroll-margin-top: 90px; }
@@ -59,6 +82,7 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 .ft-elsewhere { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .ft-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .ft-print-context { font-weight: 700; color: var(--navy); }
+@media screen { .ft-print-context { display: none; } }   /* the line above the buttons says the same */
 
 .ft-stage { margin-top: 20px; }
 .ft-stage h3 { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; margin-bottom: 8px; }
@@ -92,13 +116,14 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 /* Print: the chosen context's checklist with its context line and source links. */
 @media print {
   header, footer, .skip-link, .page-hero, .ft-toc, .ft-context, .ft-actions, .ft-elsewhere, #ft-storage, #ft-copy-status,
-  #ft-levels, #ft-disciplines, #ft-judged, #ft-questions, #ft-glossary, .ft-notice + .ft-toc { display: none !important; }
+  #ft-parents, .ft-to-parents, #ft-choice, #ft-levels, #ft-disciplines, #ft-judged, #ft-questions, #ft-glossary, .ft-notice + .ft-toc { display: none !important; }
   body { background: #fff; color: #000; }
   .ft-main { padding: 0; max-width: none; }
   .ft-notice { border: 1px solid #000; background: none; color: #000; }
   .ft-items li { break-inside: avoid; border-color: #999; }
   .ft-items input { accent-color: #000; }
   .ft-stage { break-inside: avoid-page; }
+  .ft-fold[open] > summary { display: none; }   /* the script opens the folds for the print; without it, a closed one still says what is missing */
   .ft-org, .ft-tools { border-color: #999; background: none; }
   #ft-checklist a[href^="http"]::after, #ft-organizations a[href^="http"]::after, #ft-sources a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; font-size: .8em; word-break: break-all; }
   [hidden] { display: none !important; }

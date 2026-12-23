@@ -78,7 +78,7 @@ onLists('every event with a place is on exactly one page of a place, if its plac
  assert.deepEqual([...on].sort(),[...counts].sort());assert.ok(expected.length>200);
 });
 
-onLists('an item says what a visitor needs: the date with its year, the official page, and who may enter an ATA Class C tournament',(doc,page)=>{
+onLists('an item says what a visitor needs: the date with its year, the official page, and who may enter an ATA tournament',(doc,page)=>{
  const ata=eventsOn(page('events/ata.html')),byKey=new Map();let notes=0;
  for(const ev of doc.events)byKey.set(key(ev),[...(byKey.get(key(ev))||[]),ev]);   // an open can stand in two organizations’ calendars
  for(const place of places)for(const [part,list] of Object.entries(eventsOn(page(file(place)))))for(const item of list){
@@ -189,11 +189,11 @@ test('what is over is put away before the page is painted: an ordinary script ri
 test('a last day to register that is behind the visitor is told as past, also when the event is still to come',async()=>{
  let seen=0;
  for(const path of places.map(file)){
-  const html=main(path),dated=[...html.matchAll(/<li class="ep-event" data-last-day="([\d-]+)">[\s\S]*?data-register-by="([\d-]+)">Last day to register: ([^<]+)<\/p>/g)].filter(([part,end,by])=>part.split('<li ').length===2&&by<end)[0];
+  const html=main(path),dated=[...html.matchAll(/<li class="ep-event" data-last-day="([\d-]+)">[\s\S]*?data-register-by="([\d-]+)">(?:<span class="ep-cheapest"[^>]*>[^<]*<\/span>)?Last day to register: ([^<]+)<\/p>/g)].filter(([part,end,by])=>part.split('<li ').length===2&&by<end)[0];
   if(!dated)continue;
   const [,,by,words]=dated,next=new Date(`${by}T12:00:00Z`);next.setUTCDate(next.getUTCDate()+1);
   const lines=async day=>{const p=await visit(html,`${day}T12:30:00Z`);try{return p.$('ep-months').querySelectorAll('[data-register-by]').filter(l=>l.dataset.registerBy===by).map(l=>l.textContent);}finally{p.env.restore();}};
-  assert.ok((await lines(by)).includes(`Last day to register: ${words}`),`${path}: still open on the day itself`);
+  assert.ok((await lines(by)).some(l=>l.endsWith(`Last day to register: ${words}`)),`${path}: still open on the day itself`);
   const after=await lines(next.toISOString().slice(0,10));
   assert.ok(after.length&&after.every(l=>l===`The last day to register was ${words}.`),`${path}: ${after}`);
   if(++seen===6)break;
@@ -244,4 +244,18 @@ test('the site search answers with a place’s page when the place is named, and
   assert.equal(pages(q)[0],first,q);assert.ok(pages(q).includes(`/events/${after}.html`),q);
  }
  for(const [q,want] of Object.entries({'itf tournament':'itf-','itf competition':'itf-','wt events':'world-taekwondo','ata calendar':'ata','ata tourn':'ata','world taekwondo':'world-taekwondo'}))assert.ok(pages(q)[0].startsWith(`/events/${want}`),q);
+});
+
+test('an item says what can be entered, until when it is cheapest, and leads to the checklists of its organization; the visitor’s day takes away what is over',async()=>{
+ const make1=over=>({id:'cup',name:'Cup',year:2027,dateStatus:'confirmed',status:'scheduled',start:'2027-04-03',end:'2027-04-03',timezone:'America/New_York',location:'Dayton, OH, United States',country:'United States',countryCode:'US',region:'North America',organization:'AAU',style:'wt',level:'local',kind:'Tournament',eventTypes:['sparring','patterns'],source:'https://example.org/cup',eventUrl:'https://example.org/cup',lastChecked:'2026-12-20',registrationDeadline:'2027-03-29',cheapestUntil:'2027-02-28',notes:'',...over});
+ const place=named('Ohio'),html=`<main>${renderPlace(place,places,{...doc,events:[make1(),make1({id:'ata',name:'Songahm Cup',organization:'ATA',style:'ata',organiserClass:'Class B',registrationDeadline:null,cheapestUntil:null})]})}</main>`;
+ const items=async day=>{const p=await visit(html,`${day}T12:30:00Z`);try{return p.env.doc.querySelectorAll('.ep-event').map(li=>({text:li.textContent.replace(/\s+/g,' '),links:li.querySelectorAll('a').map(a=>a.getAttribute('href'))}));}finally{p.env.restore();}};
+ const [ata,aau]=await items('2027-02-28');
+ assert.match(aau.text,/You can enter: Sparring, Traditional forms/);assert.match(aau.text,/Cheapest until February 28, 2027\. Last day to register: March 29, 2027/);assert.match(aau.text,/Cup\s↗/);
+ assert.ok(aau.links.includes('/first-tournament.html?org=aau#ft-checklist'));assert.match(aau.text,/Checklist for this AAU event/);
+ assert.match(ata.text,/Only for students of ATA schools\./);assert.ok(ata.links.includes('/first-tournament.html?org=ata#ft-checklist'));
+ // Team trials are not for everybody: no "You can enter", and no checklist for a first tournament.
+ const trials=eventsOn(`<main>${renderPlace(place,places,{...doc,events:[make1({kind:'Selection',level:'national'})]})}</main>`);assert.match(JSON.stringify(trials),/Disciplines: Sparring/);assert.doesNotMatch(JSON.stringify(trials),/You can enter|Checklist for/);
+ const later=(await items('2027-03-01'))[1].text;assert.doesNotMatch(later,/Cheapest/);assert.match(later,/Last day to register: March 29, 2027/);
+ for(const item of await items('2027-04-04')){assert.match(item.text,/Disciplines: Sparring/);assert.doesNotMatch(item.text,/You can enter|Checklist for|Only for students|Songahm Cup\s?↗/);}
 });

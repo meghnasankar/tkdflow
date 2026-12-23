@@ -2,7 +2,7 @@
    shown). With it, visitors filter by organization and discipline, share the
    view by URL, keep browser-only ticks per view, and print the selected
    checklist. No account client, personal data or network request is used. */
-import {parseContext,contextQuery,contextKey,contextLabel,parseScope,applies,progressText,createChecklistStore,storageMessage,ORGS,DISCIPLINES,STORAGE_KEY} from '../lib/tournament-guide.js';
+import {parseContext,contextQuery,contextKey,contextLabel,DEFAULT_CONTEXT,parseScope,applies,progressText,createChecklistStore,storageMessage,ORGS,DISCIPLINES,STORAGE_KEY} from '../lib/tournament-guide.js';
 
 const $=id=>document.getElementById(id);
 const items=[...document.querySelectorAll('#ft-checklist li[data-item]')];
@@ -34,7 +34,18 @@ function render(){
   li.querySelector('input').checked=!li.hidden&&ticks.has(li.dataset.item);
  }
  $('ft-print-context').textContent=`Showing guidance for ${contextLabel(ctx)}.`;
+ $('ft-choice').hidden=contextKey(ctx)===contextKey(DEFAULT_CONTEXT);$('ft-choice-text').textContent=`Shown: ${contextLabel(ctx)}.`;
  updateProgress();updateElsewhere();
+}
+/** A link into a fold, or to a part whose text is folded, opens it: the reader asked for just that. */
+function unfold(){
+ let target=null;try{target=$(decodeURIComponent(location.hash.slice(1)));}catch{/* no address of ours */}
+ if(!target)return;
+ const folds=[];for(let fold=target.closest('.ft-fold');fold;fold=fold.parentNode.closest('.ft-fold'))folds.push(fold);
+ const part=target.closest('.ft-judge')||target.closest('.ft-org')||target,own=[...part.children].filter(child=>child.matches('.ft-fold'));
+ if(own.length===1)folds.push(own[0]);   // a part with several, like the one for parents, is read without them
+ const closed=folds.filter(fold=>!fold.open);for(const fold of closed)fold.open=true;
+ if(closed.length)target.scrollIntoView();   // the page has grown while the browser was on its way, or it found nothing in a closed fold
 }
 function setContext(next){
  ctx={...ctx,...next};
@@ -56,6 +67,12 @@ $('ft-reset').addEventListener('click',()=>{
  if(!confirm(`Clear your checkmarks for ${contextLabel(ctx)}? Checkmarks for other views stay.`))return;
  store.set(contextKey(ctx),[]);render();
 });
+// On paper a closed fold would be a gap that nobody sees.
+let opened=[];
+window.addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('.ft-fold')].filter(fold=>!fold.open);for(const fold of opened)fold.open=true;});
+window.addEventListener('afterprint',()=>{for(const fold of opened)fold.open=false;opened=[];});
+window.addEventListener('hashchange',unfold);
+$('main').addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]');if(link&&link.hash===location.hash)unfold();});   // the same link again, after the fold was closed
 $('ft-print').addEventListener('click',()=>window.print());
 $('ft-copy').addEventListener('click',async()=>{
  const url=`${location.origin}${location.pathname}${contextQuery(ctx)}#ft-checklist`;
@@ -65,4 +82,4 @@ $('ft-copy').addEventListener('click',async()=>{
 window.addEventListener('popstate',()=>{ctx=parseContext(location.search);render();});
 // Another tab changed ticks: take its views, keeping any this tab hasn't stored yet.
 window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY||e.key===null){store.external(e.key===null?null:e.newValue);render();}});
-render();
+render();unfold();

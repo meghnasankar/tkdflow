@@ -1,20 +1,22 @@
 # First tournament guide (`/first-tournament.html`)
 
-Written 2026-11-17. Updated 2026-12-23: ATA, how forms are judged, and the AAU handbook in effect since November 1, 2026.
+Written 2026-11-17. Updated 2026-12-23: ATA, how forms are judged, and the AAU handbook in effect since November 1, 2026. Updated 2026-12-24: the part for parents, the choice beside the checklists, and folds.
 
 ## What it is
 
 A public, static guide for a first USA Taekwondo (USAT/USATKD), AAU Taekwondo, American Taekwondo United (ATU) or ATA Martial Arts (ATA) tournament.
 
 - **Content:**
+  - for parents, at the top: what it costs, what to bring, is it safe, how the day goes, may a beginner enter. Chips with the same names lead to the answers. This part shows all four organizations, whatever is chosen below;
+  - five staged checklists: choose an event, before you pay, after you register, pack, and competition day. The choice of organization and discipline stands at their beginning, and the parts after them follow it;
   - how local/open, qualifying and national events differ;
   - one card per organization, keeping ATU, ATA and the Asian Taekwondo Union apart;
   - forms (traditional forms vs sport poomsae) and sparring formats;
   - how forms are judged: score parts, deductions, time limit and a new start, one part per organization, the forms for each belt with links to the lessons, and what that means for practice;
-  - five staged checklists: choose an event, before you pay, after you register, pack, and competition day;
   - questions for the coach and the organizer;
   - a glossary and a dated source list.
 - **Without JavaScript:** everything is shown and readable. The organization and discipline selector and the checklist tools appear only when the script runs; a `<noscript>` note explains this.
+- **Folds:** what few readers need is in `<details class="ft-fold">`: the examples of prices and plans, the details of an organization, score tables, questions, glossary and source list. A link into a fold, or to a part with one fold, opens it; printing opens all of them and closes them again.
 - **With JavaScript:**
   - native `<select>` controls filter by organization (`org=all|usatkd|aau|atu|ata`) and discipline (`discipline=both|forms|sparring`);
   - the URL updates without reloading, so links are shareable, and back/forward works;
@@ -27,6 +29,7 @@ A public, static guide for a first USA Taekwondo (USAT/USATKD), AAU Taekwondo, A
 - **The count** reads "N of M items checked …". It never says or implies the visitor is eligible, registered or ready.
 - **No account client, network request, cloud service or package is used.** Organization-specific items carry an **Organizer rule** badge only when that organization's own rules or official page state the rule. Event-specific examples are labelled as such, and everything else is editorial advice.
 - **Discoverability:**
+  - "Checklist for this AAU event" on each coming tournament card and each item of the state pages, except team trials (`eventChecklist` in `js/lib/tournament-guide.js`), which opens the checklists with the organization chosen. The first line there leads back up to the answers for parents;
   - a link in the Events page notice;
   - a "Competition guide" entry in Community learning resources;
   - a footer link under Community;
@@ -46,6 +49,10 @@ A public, static guide for a first USA Taekwondo (USAT/USATKD), AAU Taekwondo, A
 | [ATU original site](https://americantaekwondounited.com/), [current site](https://www.joinatu.com/), [event info and registration](https://www.joinatu.com/eventinfo) | Current pages | Where to start; 2027 Nationals on May 28–29 in Duluth, Georgia |
 | [2026 ATU Nationals packet (PDF)](https://storage.googleapis.com/mailerlite-uploads-prod/1358458/9skn6kz5FfhhjjpiErxu64zlAjKpUhAhIxRqoNcr.pdf) | 2026 event; the 2027 packet was not out yet | Labeled past example: divisions, fees, weigh-in, safety equipment, forms for each belt |
 | [ATU spectator tickets](https://joinatu.online/) | 2026 ticket site | Spectator tickets are separate from athlete entry and coach passes |
+| [AAU Ohio District Qualifier 2027 (flyer)](https://image.aausports.org/dnn/tkd/2027%20Ohio%20District%20Qualifier%20pg%202.pdf), [AAU Georgia State Championship 2027 (flyer)](https://image.aausports.org/dnn/tkd/AAU%20GEORGIA%20STATE%20Taekwondo%20Championship.pdf) | One event each; read 2026-12-24 | For parents: examples of fees, membership, tickets, gear and times |
+| [USA Taekwondo Florida State Championship 2027 (packet)](https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt8058a57cf6791b81/6b201f35f31439de43841549/FL_Info_Packet.pdf), [American Open East 2027 (packet)](https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt352f0111b0193188/6b2adb0417e4b79edad939f5/2027_American_Open_East_Information_Packet_-_Event_Colors.pdf) | One event each; read 2026-12-24 | For parents: examples of fees, tickets, refunds, weigh-in, report times, belts |
+| [USA Taekwondo head contact rules (PDF)](https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt5089793bfec99d7c/6b0d93669d4b522ca649394a/USATKD_Kyorugi_Modified_Head_Contact_Rules_11302026.pdf) | In effect from January 1, 2027; read 2026-12-24 | For parents: head contact by age and belt, what "light" means, what happens after a hard hit |
+| CDC HEADS UP: [signs](https://www.cdc.gov/heads-up/signs-symptoms/index.html), [what to do](https://www.cdc.gov/heads-up/response/index.html), [sheet for parents (PDF)](https://www.cdc.gov/heads-up/media/pdfs/youthsports/parents_eng.pdf) | Current pages; read 2026-12-24 | For parents: signs of a concussion, stop for the day, who decides, when to call 911 |
 | [ATA tournament rules](https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/), [first-time competitors](https://atamartialarts.com/events/first-time-competitor/), [questions and answers](https://atamartialarts.com/events/tournament-faqs/), [ATAezsignup](https://www.ataezsignup.com/) | Season 2026–2027 | Classes of tournaments, who may enter, registration and its closing date, equipment, coaching from the side, and how traditional forms are judged |
 
 Not known, and said so on the page: how ATU scores forms, what ITF judges look at, and the schedule and fee of an ATA event (the school or host decides). The closing date for a regional ATA tournament is known: 8:00 a.m. Central Time on the Wednesday before (last chapter of the ATA rules, “Major Changes”).
@@ -59,6 +66,9 @@ USA Taekwondo's traditional list for 2027 prints Taegeuk 1 and 2 for green belts
 - Re-check the sources before each season.
 - For every number in "How forms are judged", compare the rule book, article and page given under it. A new edition can move or change them.
 - Update the dates in the page's Sources section and in this table.
+- The prices and times for parents are examples of single events. When all of them are over, replace them with coming ones, with the day they were read. The first sentence under "What it costs" gives the range of the examples: change it with them.
+- What AAU allows to the head stands in the referee practice too (`js/referee/rules.js`); a test compares the two. Compare the other rows with their rules each season. The signs of a concussion come only from the CDC: do not add advice of our own.
+- Keep the page as short on a phone as it is. On December 24, 2026 it was 32.2 screens at 390 px (43.0 before).
 - Keep paraphrases brief.
 - Never present an example from one event or edition as a rule for others. Keep "Organizer rule" badges for statements an official organizer page makes.
 - Add checklist items as `<li data-item="id" [data-org="usatkd|aau|atu|ata"] [data-discipline="forms|sparring"]>`. IDs must stay stable, because saved ticks refer to them. Other parts of the page use the same attributes; `data-org="usatkd aau"` shows a part for both.
@@ -73,9 +83,8 @@ USA Taekwondo's traditional list for 2027 prints Taegeuk 1 and 2 for green belts
 ## Limits and open questions
 
 - English only. There are no event-specific packets, and no automatic updates from organizers.
-- The guide does not choose divisions, check eligibility, or recommend equipment brands, methods for counting age, contact rules or qualification routes.
+- The guide does not choose divisions, check eligibility, or recommend equipment brands, methods for counting age or qualification routes.
 - **Owner/reviewer questions:**
   - Should a qualified instructor or official review the checklist wording?
   - Can an ATA instructor or school owner read the ATA card and the ATA judging part?
   - Should future seasons add more organizations?
-  - Should the Events page show the guide link per organization?
