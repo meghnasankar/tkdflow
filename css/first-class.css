@@ -1,0 +1,80 @@
+/* First class page. Builds on content.css and tournament.css; on paper it is two sheets: what to ask and bring before the class, and the class with the belt. */
+.fc-who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.fc-who .pair-card { padding: 18px; }
+.fc-who .fc-who-title { font-weight: 800; font-size: 1.1rem; color: var(--navy); }
+.fc-who .ft-chips { margin-top: 12px; }
+.fc-who .ft-chips a { color: var(--red-dark); font-weight: 600; }
+.fc-print { margin-bottom: 32px; }
+.fc-print .btn { min-height: 44px; }
+
+.fc-asks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.fc-asks > div { padding: 18px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); min-width: 0; }
+.fc-asks > .fc-wide { grid-column: 1 / -1; }
+.fc-asks h3, .fc-ask, .fc-done h3 { font-size: 1.1rem; margin-bottom: 6px; scroll-margin-top: 90px; }
+.fc-asks p, .fc-asks li, .fc-done p, .fc-flow { color: var(--gray-600); line-height: 1.65; }
+.fc-asks p + p, .fc-done p + p { margin-top: 10px; }
+.fc-asks ul { display: grid; gap: 8px; margin: 10px 0; padding-left: 20px; list-style: disc; }
+
+.fc-flow { display: grid; gap: 8px; margin: 14px 0; padding-left: 22px; }
+.fc-ask { margin: 28px 0 8px; }
+.fc-keep { white-space: nowrap; }
+.fc-words dt span { font-family: var(--font-kr); font-weight: 400; }
+@media screen and (max-width: 640px) {
+  .fc-words { gap: 8px; }
+  .fc-words div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; align-items: center; padding: 8px 14px; }   /* word and meaning side by side: ten short rows */
+  .fc-words dd { margin: 0; }
+}
+/* The words are taps of their own, close to each other on a phone. */
+.fc-words dt a { display: inline-block; padding: 4px 0; }
+#fc-class > .fc-practice { margin-top: 16px; }
+
+/* The number stands on the picture, so that a step stays together in one, two or three columns. */
+.fc-knot { counter-reset: knot; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0 16px; padding: 0; list-style: none; }
+.fc-knot li { counter-increment: knot; position: relative; padding: 12px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); min-width: 0; }
+.fc-knot li::before { content: counter(knot); position: absolute; top: 10px; left: 10px; display: flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; border-radius: 15px; background: var(--navy); color: var(--white); font-weight: 800; }
+.fc-knot img { width: 100%; max-width: 320px; height: auto; margin: 0 auto 10px; }
+.fc-knot p { color: var(--gray-600); line-height: 1.6; }
+.fc-knot strong { color: var(--navy); }
+.fc-done { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: center; padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--off-white); }
+.fc-done img { width: 100%; height: auto; }
+
+@media (max-width: 760px) {
+  .fc-who, .fc-asks { grid-template-columns: minmax(0, 1fr); }
+  .fc-knot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .fc-knot, .fc-done { grid-template-columns: minmax(0, 1fr); }
+  .fc-knot img, .fc-done img { max-width: 260px; margin-left: auto; margin-right: auto; }
+}
+
+/* Two sheets, Letter or A4: small letters in two columns, no frames. The links are gone on paper, so the page's address stands on both. */
+.fc-address { display: none; }
+@media print {
+  @page { margin: 10mm; }
+  .fc-who, .fc-print, #fc-next, #fc-sources, .ft-main .section-label, .fc-practice, .fc-styles, #fc-belt > .content-note { display: none !important; }
+  .ft-main { font-size: 8.3pt; line-height: 1.27; }
+  .ft-main p, .ft-main li, .ft-main dd, .ft-main dt { font-size: inherit !important; line-height: inherit !important; color: #000; }
+  .ft-main a { color: #000 !important; font-weight: inherit !important; text-decoration: none !important; }
+  .ft-notice { display: block; margin: 0 0 3pt; padding: 2pt 6pt; font-size: inherit; }
+  .fc-address { display: block; margin-bottom: 5pt; }
+  .content-section { margin: 0 0 4pt; }
+  #fc-class { break-before: page; }
+  .content-section h2 { margin: 0 0 2pt; font-size: 13pt; break-after: avoid; }
+  .fc-asks { display: block; columns: 2; column-gap: 7mm; margin-top: 3pt; }
+  .fc-asks > div { padding: 0 0 3pt; border: 0; }   /* it may go on in the next column, else the first page is not enough */
+  .fc-asks h3, .fc-ask, .fc-done h3 { margin: 0 0 1pt; font-size: 9.6pt; break-after: avoid; }
+  .fc-asks ul { gap: 1pt; margin: 1pt 0; padding-left: 10pt; }
+  .fc-asks p + p, .fc-done p + p, .content-section > p + p { margin-top: 2pt; }
+  .fc-flow { display: block; columns: 2; column-gap: 7mm; margin: 2pt 0; padding-left: 13pt; line-height: inherit; }
+  .fc-flow li { break-inside: avoid; }
+  #fc-before .fc-asks { columns: 3; column-gap: 5mm; }
+  .fc-words { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2pt 8pt; margin-top: 2pt; }
+  .fc-words div { padding: 0; border: 0; }
+  .fc-words dt a { padding: 0; }
+  .fc-words dd { margin: 0; }
+  .fc-knot { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4pt 5mm; margin: 4pt 0; }
+  .fc-knot li { display: grid; grid-template-columns: 27mm minmax(0, 1fr); gap: 2mm; padding: 0; border: 0; break-inside: avoid; }
+  .fc-knot li::before { top: 0; left: 0; min-width: 14pt; height: 14pt; border: 1px solid #000; background: #fff; color: #000; }
+  .fc-knot img { margin: 0; }
+  .fc-done { grid-template-columns: 27mm minmax(0, 1fr); gap: 2mm; padding: 0; border: 0; background: none; break-inside: avoid; }
+}

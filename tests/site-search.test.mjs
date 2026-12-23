@@ -148,7 +148,7 @@ test('forms TKDflow does not have, misspellings and single words: the search say
  assert.ok(group('uniform','pages').items.some(i=>i.href==='/first-tournament.html#ft-s4'),'the packing list as well as the word');
  const lost=find('hook kick');assert.equal(lost.total,0);assert.ok(singleWords(site,lost.asked).includes('kick'));
  for(const word of singleWords(site,lost.asked))assert.ok(find(word).total,`${word} leads somewhere`);
- assert.match(noted('how to tie a belt'),/no page about tying a belt/);
+ assert.equal(noted('how to tie a belt'),'');assert.equal(first('how to tie a belt'),'pages /first-class.html#fc-belt','there is a page about it now');
  assert.match(noted('classes near me'),/no list of schools/);
 });
 
@@ -159,7 +159,7 @@ test('“Did you mean” offers names, not any word that looks alike; short word
 });
 
 test('a tie in a match is not the tying of a belt; the Korean numbers are missed only as long as the glossary has none',()=>{
- for(const q of ['how to tie','how do I tie my belt','tying a black belt','belt knot'])assert.match(noted(q),/no page about tying a belt/,q);
+ for(const q of ['how to tie','how do I tie my belt','tying a black belt','belt knot']){assert.equal(noted(q),'',q);assert.equal(first(q),'pages /first-class.html#fc-belt',q);}
  for(const q of ['tie','how is a tie decided','how is a tie broken','how do you break a tie in sparring','how to win a tie','what happens in a tie']){
   const [a,b]=group(q,'pages').items;assert.equal(noted(q),'',q);   // the two systems each have their own answer, and the sentence about it is shown
   assert.deepEqual([a.href,b.href],['/referee-guide.html#rg-winning-best','/referee-guide.html#rg-winning-total'],q);

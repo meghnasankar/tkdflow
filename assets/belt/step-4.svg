@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 290" width="320" height="290" fill="none">
+<defs><marker id="a" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#C8102E"/></marker></defs>
+<path d="M92,0 L88,104 L68,290 H252 L232,104 L228,0" fill="#EDF0F3" stroke="#8A94A3" stroke-width="2"/><path d="M130,0 L160,42 L190,0" stroke="#8A94A3" stroke-width="2"/><path d="M160,290 V236" stroke="#8A94A3" stroke-width="2"/>
+<path d="M170,132 Q168,84 208,14" stroke="#FFFFFF" stroke-width="30"/><path d="M170,132 Q168,84 208,14" stroke="#0D1B2A" stroke-width="25"/>
+<path d="M87,100 Q160,114 233,100" stroke="#0D1B2A" stroke-width="25"/><path d="M87,100 Q160,114 233,100" stroke="#B9C1CB" stroke-width="20"/>
+<path d="M234,106 Q196,116 166,128 Q134,144 122,240" stroke="#0D1B2A" stroke-width="25"/><path d="M234,106 Q196,116 166,128 Q134,144 122,240" stroke="#FFFFFF" stroke-width="20"/>
+<path d="M109.6,238.4 L134.4,241.6" stroke="#0D1B2A" stroke-width="2.5"/>
+<path d="M86,106 Q124,114 154,128 L172,144" stroke="#FFFFFF" stroke-width="30"/><path d="M86,106 Q124,114 154,128 L172,144" stroke="#0D1B2A" stroke-width="25"/>
+<path d="M240,62 L254,30" stroke="#FFFFFF" stroke-width="10"/><path d="M240,62 L254,30" stroke="#C8102E" stroke-width="4.5" marker-end="url(#a)"/>
+<path d="M90,196 L84,230" stroke="#FFFFFF" stroke-width="10"/><path d="M90,196 L84,230" stroke="#C8102E" stroke-width="4.5" marker-end="url(#a)"/>
+</svg>

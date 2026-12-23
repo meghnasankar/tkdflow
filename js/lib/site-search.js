@@ -275,11 +275,10 @@ function asksForForms(q) {
   return words.every((word) => GRADES.has(word)) || (n !== null && n < 30 && tokens.some((word) => saysStyle(word) && !['wt', 'itf', 'ata', 'kukkiwon'].includes(word)));
 }
 
-/** What TKDflow has no page about, though people ask for it and single words of the question stand somewhere. A tie in a match is not this one. The
- *  third says nothing any more once the glossary has that word. */
+/** What TKDflow has no page about, though people ask for it and single words of the question stand somewhere. The
+ *  second says nothing any more once the glossary has that word. */
 const NO_PAGE = [
   [/\b(?:class|classes|schools?|dojangs?|dojos?|gyms?|clubs?)\b.*\b(?:near|nearby|close to)\b/i, 'TKDflow has no list of schools or classes near you.'],
-  [/^(?!.*\b(?:match|rounds?|bout|fight|spar|sparring|scores?|points?|break|broken|decided?|win|won|happens?)\b).*(?:\bhow (?:to|do i|do you|do we|can i|should i) tie\b|\b(?:tie|tying|knot)\b.*\bbelts?\b|\bbelts?\b.*\b(?:tie|tying|knot)\b)/i, 'TKDflow has no page about tying a belt. Your instructor can show you how.'],
   [/\bcount(?:ing)?\b.*\bkorean\b|\bkorean\b.*\b(?:numbers?|count(?:ing)?)\b|\bnumbers?\b.*\bkorean\b/i, 'TKDflow has no page with the Korean numbers.', 'hana'],
 ];
 

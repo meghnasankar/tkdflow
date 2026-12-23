@@ -164,6 +164,17 @@
     "bottom": 553
    }
   },
+  "first-class": {
+   "alt": "TKDflow: Your first class. What to wear, ask and expect. The figure of the lessons in ready stance, beside a card with the word 경례, Bow.",
+   "inputsSha256": "ead76a72d948fb6ae6b053eb7306f96d73673c725e2dc693bb81f29f8fddde14",
+   "imageSha256": "5da6e5553fd83c5678dd3dacc0ccda349ccb77a2caf4cb146feaaeb59d8ddfcd",
+   "edges": {
+    "left": 719,
+    "top": 80,
+    "right": 883,
+    "bottom": 553
+   }
+  },
   "forms": {
    "alt": "TKDflow: Forms library. WT, ITF and ATA forms in 3D. Four pictures from the library, each with the figure in another pose.",
    "inputsSha256": "809286c20b69858d4f41beffd96cd26d941decaae732e6bbce7d31a4de638eb7",

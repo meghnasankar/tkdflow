@@ -679,6 +679,15 @@
       "description": "World Taekwondo tournaments by month, 2026–2027: dates, places, what you can compete in, and links to the official event pages."
     },
     {
+      "file": "first-class.html",
+      "card": "first-class",
+      "key": "forms",
+      "path": "/first-class.html",
+      "sitemap": true,
+      "title": "Your first taekwondo class and choosing a school — TKDflow",
+      "description": "How to choose a taekwondo school, what it costs, what to wear, what happens in your first class, ten words to know, and how to tie the belt."
+    },
+    {
       "file": "belt-test.html",
       "card": "belt-test",
       "key": "forms",
