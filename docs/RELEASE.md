@@ -48,7 +48,7 @@ Keep records in a place the release owner chooses (**TBD**); do not store secret
 
 ## 3. Preview deployment and QA
 
-1. Push the branch; the **Checks** GitHub Actions workflow must pass (`npm ci` + `npm run check`).
+1. Push the branch; the **Checks** GitHub Actions workflow must pass (`npm ci` + `npm run check`; four jobs share the test files, so all four have to be green).
 2. Open the Vercel **preview** deployment for that commit and record its URL.
 3. QA on the preview:
    - All 34 pages (`/`, `/start-here.html`, `/forms.html`, `/taegeuk-1.html`, `/community.html`, `/forum.html`, `/competitions.html`, `/about.html`, `/founder.html`, `/auth.html`, `/profile.html`, `/taegeuk-2.html`, `/taegeuk-3.html`, `/taegeuk-4.html`, `/taegeuk-5.html`, `/taegeuk-6.html`, `/taegeuk-7.html`, `/taegeuk-8.html`, `/chon-ji.html`, `/dan-gun.html`, `/do-san.html`, `/won-hyo.html`, `/yul-gok.html`, `/joong-gun.html`, `/songahm-1.html`, `/songahm-2.html`, `/songahm-3.html`, `/keumgang.html`, `/koryo.html`, `/taebaek.html`, `/pyongwon.html`, `/sipjin.html`, `/jitae.html`, an unknown path → 404) at **320, 375, 390, 768 and 1280 px** — 170 checks:

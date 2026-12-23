@@ -17,8 +17,14 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    # The full suite takes 5-7 minutes on the runner (every lesson is checked frame by frame); 20 minutes leaves room
-    # for a slower runner without letting a stuck job run for long.
+    # Every lesson is checked frame by frame, and in December 2026 one runner needed 15 minutes for that. So four share the
+    # test files: Node takes every fourth one (--test-shard). Each part compares the generated files too, which takes seconds.
+    # A part that fails does not stop the others: one run shows everything that is wrong.
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    # Room for a slower runner without letting a stuck job run for long.
     timeout-minutes: 20
     steps:
       # Pinned to full commit SHAs (immutable); the comment names the release. Sources: the action's release page,
@@ -32,3 +38,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+        env:
+          NODE_OPTIONS: --test-shard=${{ matrix.part }}/4

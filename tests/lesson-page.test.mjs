@@ -141,12 +141,11 @@ test('with letters at 200 % a form’s name in the player stays in whole words, 
 test('with large letters the player’s buttons keep their words whole, and none runs out of the card',()=>{
  // Looked at in the browser at 320, 390, 430 and 1024 px with letters at 200 %; here: the rules that do it. A button may shrink to its longest word, not further, and what no longer fits goes on to the next row.
  const rule=s=>css.split('\n').filter(l=>l.startsWith(s+' {')).join(' ');
- for(const row of ['.lesson-view-toolbar > div:first-child','.lesson-focus-switch'])assert.match(rule(row),/flex-wrap: wrap/,row);
- for(const word of ['.lesson-render-label','.lesson-actions button','.lesson-focus-switch button'])assert.match(rule(word),/min-width: min-content/,word);
- assert.match(rule('.lesson-actions'),/display: contents/,'the label and the buttons share one row');
+ for(const row of ['.lesson-actions','.lesson-focus-switch'])assert.match(rule(row),/flex-wrap: wrap/,row);
+ for(const word of ['.lesson-actions button','.lesson-focus-switch button'])assert.match(rule(word),/min-width: min-content/,word);
  assert.match(rule('.lesson-camera-pad'),/minmax\(min-content,1\.5fr\)/,'Reset');
  assert.match(rule('.lesson-camera-pad button'),/font-size: min\(1\.05rem, 22px\)/,'a sign does not outgrow its button');
- assert.match(rule('.lesson-study .lesson-actions'),/repeat\(3,minmax\(min-content,1fr\)\); gap: 6px/,'Study view');
+ assert.match(rule('.lesson-study .lesson-actions'),/repeat\(2,minmax\(min-content,1fr\)\)/,'Study view');
  // The time line: 54 px were left of it at 320 px. It keeps 7 rem, or the time goes below it; the time has room for “289.99 / 290.12 s” (13.54 ch as drawn) from the start, so that the line keeps its length while it plays.
  assert.match(rule('body:not(.lesson-study) .progress-wrap'),/flex-wrap: wrap/);assert.match(rule('body:not(.lesson-study) #lesson-progress'),/flex-basis: 7rem/);
  assert.ok(Number(/min-width: ([\d.]+)ch/.exec(rule('.lesson-clock'))?.[1])>=13.54);
@@ -199,8 +198,8 @@ test('a lesson whose own data was lost offers a reload as well',async()=>{
  try{
   const floor=()=>env.doc.getElementById('lesson-floor-map').textContent;assert.match(floor(),/^Loading the floor pattern…/);
   globalThis.fetch=async()=>{throw new TypeError('Failed to fetch');};await import(`../js/pages/form-lesson.js?page=${Math.random()}`);await settle(5);
-  const line=env.doc.getElementById('character-loading');assert.equal(line.textContent,'Part of this lesson did not download.Reload the page');assert.ok(line.classList.contains('load-failed'));
-  assert.equal(env.doc.getElementById('lesson-fallback').hidden,true);assert.equal(env.doc.getElementById('btn-play').disabled,true);
+  const line=env.doc.getElementById('character-loading');assert.equal(line.textContent,'Part of this lesson did not download.Reload the page');assert.ok(env.doc.getElementById('player-region').classList.contains('no-view'),'the box grows with the message');assert.ok(line.classList.contains('load-failed'));
+  assert.equal(env.doc.getElementById('lesson-fallback').hidden,true);assert.deepEqual(env.doc.querySelectorAll('.lesson-controls button, .lesson-more button, .lesson-more select').filter(e=>!e.disabled).map(e=>e.id),[],'every playback button is off');
   assert.equal(floor(),'The floor pattern did not load. See it in the text version');assert.equal(env.doc.querySelector('#lesson-floor-map a').getAttribute('href'),'/companions/koryo.html#cp-floor-title');
  }finally{globalThis.fetch=web;env.restore();}
 });
@@ -282,9 +281,19 @@ test('the direction arrows of the pose list are drawn as text',async()=>{
  const p=await lesson();try{const arrows=p.env.doc.querySelectorAll('.move-row-dir').map(e=>e.textContent);assert.ok(arrows.length>40&&arrows.every(a=>/^.\uFE0E$/u.test(a)),arrows.join(' '));}finally{await p.stop();}
 });
 
+test('a finger that scrolls the page from the slider leaves the lesson where it was; a finger that moves the slider moves it',async()=>{
+ const p=await lesson(),slider=p.$('lesson-progress'),touch=(type,pointerType='touch')=>slider.dispatchEvent(Object.assign(p.env.event(type,{bubbles:true}),{pointerType}));
+ try{p.seek(40);const from=p.time();
+ touch('pointerdown');p.seek(218);assert.equal(p.time(),218,'the slider jumps to the finger');
+ touch('pointercancel');assert.equal(p.time(),from,'the browser scrolls instead');
+ touch('pointerdown');p.seek(100);touch('pointerup');assert.equal(p.time(),100);
+ touch('pointerdown','mouse');p.seek(120);touch('pointercancel','mouse');assert.equal(p.time(),120);
+ }finally{await p.stop();}
+});
+
 test('focus stops below the sticky header, a tablet held upright has one column, and the links above the poses are indented',()=>{
  const header=parseFloat(styles.match(/\.navbar \.container \{ min-height: (\d+)px/)[1])+1,ring=6;
- const [,kinds,margin]=css.match(/\nmain :is\(([^)]+)\), footer a \{ scroll-margin-top: (\d+)px; \}/);
+ const [,kinds,margin]=css.match(/\nmain :is\(([^)]+)\) \{ scroll-margin-top: (\d+)px; \}/);assert.match(styles,/:where\(footer\) :where\(a\) \{ scroll-margin-top: 84px; \}/,'and on every page in the footer');
  for(const kind of ['a','button','input','select','textarea','summary','[tabindex]'])assert.ok(kinds.split(', ').includes(kind),kind);
  assert.ok(Number(margin)>=header+ring,`${margin} px for a header of ${header} px and the focus ring`);
  const plain=css.replace(/\/\*[^]*?\*\//g,''),columns=[...plain.matchAll(/(?:@media\s*\(max-width:\s*(\d+)px\)\s*\{\s*)?\.lesson-layout \{[^}]*?grid-template-columns: ?([^;]+);/g)].map(m=>[m[1]?Number(m[1]):Infinity,m[2]]);

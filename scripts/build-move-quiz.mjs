@@ -21,7 +21,6 @@ export const LEFT_OUT = Object.freeze({
   'taegeuk-8:12': 'one arm high, one low: Kukkiwon calls it a single mountain block, the lesson only “Mountain block”',
   'taegeuk-8:26': 'a low assisted block, which is a low block as well',
   'koryo:34': 'the palm presses down here, and a low block goes down too', 'koryo:42': 'the palm presses down here, and a low block goes down too',
-  'taebaek:11': 'an open hand that pushes an attack away, not the palm block of the other lessons', 'taebaek:13': 'as pose 11', 'taebaek:15': 'as pose 11',
   'sipjin:5': 'the arm of a middle punch, only with an open hand', 'sipjin:14': 'as pose 5', 'sipjin:23': 'as pose 5',
   'koryo:44': 'both hands end low in front of the body, where the strike can hardly be seen',
 });
@@ -91,7 +90,7 @@ function reachOf({ poseAtTime }, { after, at, kick }, side) {
   return (((angle + 180) % 360 + 360) % 360 - 180) * (side === 'left' ? 1 : -1);
 }
 /** The side a technique's question starts from (degrees, + towards the performer's left). */
-function startTurn(motion, plan, technique, id) {
+export function startTurn(motion, plan, technique, id) {
   const { side } = plan.actions.at(-1), one = side === 'left' || side === 'right', away = (one ? side : plan.entry?.lead) === 'right' ? 1 : -1;
   const turn = OWN_TURN_OF[id] ?? OWN_TURN[technique] ?? (one && Math.abs(reachOf(motion, plan, side)) >= 50 ? TURN.sideways : TURN.forward);
   return turn * away || 0;

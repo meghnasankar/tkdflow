@@ -94,7 +94,7 @@ test('1× is called a teaching pace, here and beside Speed on every lesson page,
  assert.doesNotMatch(plain(html),/full speed/i);
  assert.match(plain(html),/Watch it once at 1×, our teaching pace; a real performance is much faster\./);assert.match(plain(section('sh-tools')),/1× is a teaching pace[^.]*turn the voice off to shorten them\./);
  for(const {lessonUrl} of JSON.parse(read('data/forms.json'))){
-  const page=read(lessonUrl);assert.match(page,/<select class="speed-select" id="speed" aria-describedby="speed-note">/,lessonUrl);
+  const page=read(lessonUrl);assert.match(page,/<select class="speed-select" id="speed" aria-describedby="speed-note" autocomplete="off">/,lessonUrl);
   assert.match(page,/<\/label>\s*<p class="speed-note" id="speed-note">1× is a teaching pace\. Voice off shortens the pauses\.<\/p>/,lessonUrl);
  }
 });
@@ -105,7 +105,7 @@ test('directions are explained relative to the performer, never as a mirror that
  assert.match(reading,/At the ready position, a camera behind the performer shows the form facing the way you would/);
  assert.match(reading,/does not mirror or follow the way they face/);
  assert.doesNotMatch(text,/faces the same way you do|their left is your left/,'no claim that a camera behind always matches the viewer');
- assert.match(read('taegeuk-1.html'),/The camera stays put when the performer turns\. Directions use the performer’s left and right\./,'matches the lesson’s own note');
+ assert.match(read('taegeuk-1.html'),/The camera stays where you put it when the performer turns\. Left and right are the performer’s own\./,'matches the lesson’s own note');
 });
 
 test('account, age and posting statements match the age policy',()=>{
@@ -132,7 +132,7 @@ test('organization facts are sourced, dated and official; guidance makes no endo
  assert.ok(external.length>=5);
  for(const url of external){
   assert.match(url,/^https:\/\//);
-  assert.match(new URL(url.replace(/&amp;/g,'&')).hostname,/(^|\.)(kukkiwon\.or\.kr|worldtaekwondo\.org|itf-d\.de|itf-tkd\.org|itftkd\.sport|tkddigitallibrary\.co\.nz|atamartialarts\.com)$/,url);
+  assert.match(new URL(url.replace(/&amp;/g,'&')).hostname,/(^|\.)(kukkiwon\.or\.kr|worldtaekwondo\.org|itf-d\.de|itf-tkd\.org|itftkd\.sport|tkddigitallibrary\.co\.nz|atamartialarts\.com|taekwondo\.dk)$|^assets\.contentstack\.io$/,url);   // national member federations: Denmark, and USA Taekwondo, which keeps its rule books there
   assert.ok(sources.includes(url),`${url} is listed under Sources`);
  }
  assert.doesNotMatch(text,/approved by|endorsed|certified|reviewed by|has not been reviewed|official TKDflow curriculum/i);
@@ -150,4 +150,11 @@ test('the guide is discoverable from home, library, community, footer, 404 and s
  assert.match(read('404.html'),/href="\/start-here\.html">Start here</);
  const entry=JSON.parse(read('data/community.json')).posts.find(p=>p.id==='start-here');
  assert.equal(entry.url,'start-here.html');assert.equal(entry.kind,'Beginner guide');
+});
+
+test('a new student who does not know the name of the form finds the first form of each style in the first step',()=>{
+ const step=html.slice(html.indexOf('id="sh-path-student"')).split('<li>')[1].split('</li>')[0];
+ for(const f of forms.filter(x=>x.first))assert.ok(step.includes(`<a href="/${f.lessonUrl}">`),f.id);
+ // ATA's rules ask for the patch on every white uniform but a white belt's, and the reader is one.
+ assert.match(step,/ATA patch\. A white belt’s uniform may not have the patch yet/);
 });

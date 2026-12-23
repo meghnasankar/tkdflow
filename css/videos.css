@@ -40,6 +40,17 @@
 .vg-at:hover { color: var(--navy); }
 .vg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: auto 0 0; padding-top: 8px; }
 .vg-onsite { font-size: .9rem; }
+/* Whole forms, performed by a person: a plain list, two columns where there is room. */
+.vg-whole { scroll-margin-top: 84px; margin-bottom: 32px; color: var(--gray-600); line-height: 1.6; }
+.vg-whole h2 { font-size: 1.4rem; color: var(--navy); margin-bottom: 6px; }
+.vg-whole h3 { font-size: 1.05rem; color: var(--navy); margin: 20px 0 2px; }
+.vg-jump { margin-bottom: 12px; }
+.vg-jump a { display: inline-block; padding: 10px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.vg-forms { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); column-gap: 32px; }
+.vg-forms li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; padding: 1px 0; border-bottom: 1px solid var(--gray-200, #dde3ea); min-width: 0; }
+.vg-form { flex: 1 1 9rem; padding-top: 6px; color: var(--navy); font-weight: 600; }
+.vg-links { display: flex; flex-wrap: wrap; column-gap: 14px; }   /* together on the next line where the name leaves too little room */
+.vg-forms a { display: inline-block; padding: 10px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; font-variant-numeric: tabular-nums; }
 .vg-more { color: var(--gray-600); }
 @media (prefers-reduced-motion: reduce) { .vg-img { transition: none; } .vg-card:hover .vg-img { transform: none; } }
 @media print { .vg-filters, .vg-empty, .vg-thumb { display: none !important; } .vg-card[hidden] { display: flex; } }

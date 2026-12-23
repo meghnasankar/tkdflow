@@ -19,7 +19,7 @@ test('the skip link hides by its own height, so that no letter size shows a stri
 });
 
 test('moving back with Shift+Tab stops below the header, and the rule never outweighs one for a single control',()=>{
- const margin=css.match(/\n(:where\(main\) :where\(([^)]*)\)) \{ scroll-margin-top: (\d+)px; \}/);assert.ok(margin,'both halves in :where(), which counts for nothing');
+ const margin=css.match(/\n(:where\(main\) :where\(([^)]*)\)), :where\(footer\) :where\(a\) \{ scroll-margin-top: (\d+)px; \}/);assert.ok(margin,'both halves in :where(), which counts for nothing');
  for(const control of ['a','button','summary','input','select','textarea','[tabindex]'])assert.ok(margin[2].split(', ').includes(control),control);
  const header=+rule('.navbar').match(/min-height: (\d+)px/)[1]+1;
  assert.ok(+margin[3]>=header+6,'room for the header and the 6 px of the focus ring');
@@ -57,5 +57,5 @@ test('Korean words use the shared list of letters everywhere, so that the siteâ€
 
 test('the Korean name in a title is never broken inside a word, and a lessonâ€™s title stands on one line on a computer',()=>{
  for(const name of ['lesson','companion'])assert.match(read(`css/${name}.css`),/^(?:\.cp-hero )?\.kr-title \{[^}]*white-space: nowrap;/m,name);
- const wide=/@media \(min-width: 961px\) \{([^]*?)\n\}/.exec(read('css/lesson.css'))[1];assert.match(wide,/\.page-hero h1 \{[^}]*font-size: clamp\(2rem, 4\.5vw, 3\.3rem\);/);
+ assert.match(read('css/lesson.css'),/\n\.lesson-top \.container \{ display: grid; justify-items: start; \}\n/,'the name has the whole width: nothing stands beside it');
 });

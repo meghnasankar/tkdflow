@@ -58,7 +58,7 @@
 </header>
 <!-- /layout:header -->
 <main id="main" tabindex="-1">
- <div class="page-hero wp-hero"><div class="container"><p class="section-label on-dark">Forms library</p><h1>Practice the words</h1><p>Korean taekwondo words, one at a time. No time limit and no score.</p></div></div>
+ <div class="page-hero wp-hero"><div class="container"><p class="section-label on-dark">Forms library</p><h1>Practice the words</h1><p>Korean taekwondo words, one at a time. No time limit and no score.</p><p class="wp-which" id="wp-which">WT / Kukkiwon words and ITF words.</p></div></div>
 
  <div class="container content-narrow wp-main">
   <p class="wp-back"><a href="/glossary.html">Read all the words, with their sources</a></p>
@@ -67,6 +67,12 @@
 
   <div id="wp-app" hidden>
    <form class="wp-setup" id="wp-setup">
+    <fieldset class="wp-field wp-style" id="wp-style"><legend>Which words does your school use?</legend>
+     <label class="wp-radio" for="wp-org-wt"><input type="radio" name="wp-org" id="wp-org-wt" value="wt"> WT / Kukkiwon</label>
+     <label class="wp-radio" for="wp-org-itf"><input type="radio" name="wp-org" id="wp-org-itf" value="itf"> ITF</label>
+    </fieldset>
+    <p class="wp-note wp-ata">There is no ATA list here: we found none that is open to everyone. ATA students get their words from their school.</p>
+    <div id="wp-rest" hidden>
     <div class="wp-saved" id="wp-saved" hidden>
      <h2>Words you didn’t know</h2>
      <p id="wp-saved-words"></p>
@@ -84,7 +90,8 @@
      <label class="wp-radio" for="wp-how-card"><input type="radio" name="wp-how" id="wp-how-card" value="card"> Turn over a card</label>
     </fieldset>
     <p class="wp-actions"><button type="submit" class="btn btn-primary" id="wp-start">Start</button></p>
-    <p class="wp-note">The spellings are those of the word list. Your school may use others.</p>
+    <p class="wp-note" id="wp-spelling"></p>
+    </div>
    </form>
 
    <section class="wp-round" id="wp-round" hidden>
@@ -111,12 +118,14 @@
         <h2>Learn</h2>
         <ul>
           <li><a href="/start-here.html">Start here</a></li>
+          <li><a href="/first-class.html">Your first class</a></li>
           <li><a href="/history.html">History of taekwondo</a></li>
           <li><a href="/videos.html">Video gallery</a></li>
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/companions.html">Read and print companions</a></li>
           <li><a href="/belt-test.html">Belt test plan</a></li>
+          <li><a href="/form-draw.html">Draw a form</a></li>
           <li><a href="/school-forms.html">My school’s forms</a></li>
           <li><a href="/learning.html">Saved forms &amp; progress</a></li>
           <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>

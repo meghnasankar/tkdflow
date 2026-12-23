@@ -18,7 +18,7 @@ const page=id=>read(`companions/${id}.html`);
 const main=html=>html.slice(html.indexOf('<main'),html.indexOf('</main>'));
 const posesOf=f=>f.id==='taegeuk-1'?T1:createFormMotion(JSON.parse(read(`data/lessons/${f.id}.json`))).POSES;
 const cuesOf=f=>JSON.parse(read(`data/narration/${f.id}.json`)).cues;
-const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)"><p class="cp-head"><a href="([^"]+)">Pose (\d+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-ko" lang="ko">([^<]*)<\/span>)?<\/p><p class="cp-meta"><span class="cp-count">([^<]*)<\/span>(?: <span class="cp-turn">([^<]*)<\/span>)?( <span class="cp-kihap">Kihap<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
+const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)"><p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><a href="([^"]+)">Pose (\d+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-ko" lang="ko">([^<]*)<\/span>)?<\/p><p class="cp-meta"(?: data-form="[^"]*")?><span class="cp-count">([^<]*)<\/span>(?: <span class="cp-turn">([^<]*)<\/span>)?( <span class="cp-kihap">Kihap<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
  .map(m=>({id:Number(m[1]),href:m[2],n:Number(m[3]),name:unescape(m[4]),korean:m[5]?unescape(m[5]):'',label:unescape(m[6]),turn:m[7]?unescape(m[7]):'',kihap:Boolean(m[8]),say:unescape(m[9])}));
 
 test('every companion and the index are exactly what the generator builds; npm run check enforces it',()=>{
@@ -60,10 +60,8 @@ test('Korean pose names appear only where the lesson has them (Taegeuk Il Jang)'
 test('the heading line states the lesson’s own count wording and value; sources are the lesson’s own, exactly',()=>{
  for(const f of forms){
   const html=main(page(f.id)),lesson=read(f.lessonUrl);
-  const [,term,value]=lesson.match(/<dt>(Movements|Reference counts?)<\/dt><dd>(\d+)/);
-  const phrase=term==='Movements'?`${value} movements in the reference`:`${value} ${term.toLowerCase()}`;
+  const [,value]=lesson.match(/<dt>Movements<\/dt><dd>(\d+)/),phrase=`${value} movements`;
   assert.ok(html.includes(` · ${posesOf(f).length} study poses · ${phrase}</p>`),`${f.id}: ${phrase}`);
-  assert.doesNotMatch(html,/reference counts? in the reference/,`${f.id}: no doubled “reference”`);
   const listed=[...html.slice(html.indexOf('cp-sources-title')).matchAll(/<li><a href="([^"]+)" rel="noopener">([^<]+)<\/a>( \(PDF pages (\d+)–(\d+)\))?<\/li>/g)]
    .map(m=>({url:unescape(m[1]),title:unescape(m[2]),pages:m[3]?[Number(m[4]),Number(m[5])]:null}));
   if(f.id==='taegeuk-1'){
@@ -92,7 +90,7 @@ test('the index lists every lesson by style in curriculum order with its pose co
   assert.ok(entry&&entry.sitemap===true&&entry.key==='forms'&&entry.path===`/${file}`,`${file} in the manifest`);
   assert.ok(sitemap.includes(`<loc>https://tkdflow.com/${file}</loc>`),`${file} in the sitemap`);
  }
- for(const f of forms)assert.match(manifest.find(p=>p.file===`companions/${f.id}.html`).title,/: text to read and print — TKDflow$/);
+ for(const f of forms)assert.match(manifest.find(p=>p.file===`companions/${f.id}.html`).title,/: picture chart and text — TKDflow$/);
 });
 
 test('pages work without JavaScript; the Print button is hidden until the script runs and prints only on click',async()=>{
@@ -142,8 +140,8 @@ test('“Test yourself” is hidden in the page as served, so without JavaScript
 
 test('the wording explains study poses vs counts and claims no review, endorsement or verification',()=>{
  for(const file of [INDEX,...forms.map(f=>`companions/${f.id}.html`)]){
-  const text=main(read(file)).replace(/<[^>]+>/g,' ');
-  assert.ok(text.includes('Pose numbers count the lesson’s study poses; the count shows the movement or reference count the lesson labels. Left and right are the performer’s own.'),file);
+  const text=main(read(file)).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+  assert.ok(text.includes('Pose numbers count the lesson’s study poses. “Movement” gives the number of the movement in the form. Left and right are the performer’s own.'),file);
   assert.doesNotMatch(text,/instructor[- ]approved|instructor[- ]reviewed|verified|certified|endorsed|reviewed by|not been reviewed|unreviewed/i,file);
  }
 });
@@ -151,7 +149,7 @@ test('the wording explains study poses vs counts and claims no review, endorseme
 test('every lesson links its own companion and the reading guide; the keyboard hint matches the player',()=>{
  for(const f of forms){
   const html=read(f.lessonUrl);
-  assert.ok(html.includes(`<p class="move-panel-link"><a href="/companions/${f.id}.html">Read or print this lesson as text</a></p>`),f.lessonUrl);
+  assert.ok(html.includes(`<p class="move-panel-link"><a href="/companions/${f.id}.html">Picture chart and text, to read or print</a></p>`),f.lessonUrl);
   assert.ok(html.includes('<p class="move-panel-link"><a href="/start-here.html#sh-reading">How to read poses, counts and directions</a></p>'),f.lessonUrl);
   assert.ok(html.includes('<kbd>Home</kbd> <kbd>End</kbd> first/last pose,'),`${f.lessonUrl}: Home/End hint names poses`);
  }

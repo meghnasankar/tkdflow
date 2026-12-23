@@ -20,8 +20,8 @@ export const FLOOR_WORDS = {
   keumgang: `The lines look like the Chinese character for mountain: one line from side to side, with three lines going up from it. You walk the middle one first, then the one on the left, then the one on the right. ${HOME}`,
   taebaek: `${LETTER_I} ${HOME}`,
   pyongwon: `The whole form stays on one line from side to side. You go to the left first, then to the right. ${HOME}`,
-  sipjin: `The lines cross like a plus sign with a long lower part. You go to the left and to the right, then a long way back, and then ahead past the start. ${BEHIND}`,
-  jitae: `You walk a line from side to side at the start, then a long line ahead. The way back goes past the start, to a short line behind it. ${oneSide('that short line', 'left')} ${BEHIND}`,
+  sipjin: `The lines cross like a plus sign, and books draw its four arms equally long. You go to the left and to the right, then a long way back, and then ahead past the start. ${BEHIND}`,
+  jitae: `You walk a line from side to side at the start, then a long line ahead. The way back goes past the start, to a short line behind it. ${BEHIND}`,
   'chon-ji': `The lines cross like a plus sign, with the start in the middle. You go out to each of the four sides twice. ${HOME}`,
   'dan-gun': `${LETTER_I} ${HOME}`,
   'do-san': `You walk straight ahead, from a line at the start to a line at the far end. There you go out on two slanting lines, first back to the right, then back to the left, and walk back to the first line. ${HOME}`,
@@ -34,7 +34,7 @@ export const FLOOR_WORDS = {
 };
 
 /** How to read the map: the same for every form, except for the dashed line. */
-export const readMap = (map) => 'You see the floor from above. The top of the map is the way you face at the start. Each number stands beside the spot where that movement ends, and the point on its label shows the way your body faces there. Your eyes may look another way.'
+export const readMap = (map) => 'You see the floor from above. The top of the map is the way you face at the start. Each number stands beside the spot where that movement ends, and the point on its label shows the way your stance faces there. In most side kicks it shows the way the kick goes. Your eyes may look another way.'
   + (map.steps.length ? ' The dashed line is a step across, from one line to another.' : '') + ' The map follows the figure in the lesson, so your own steps can be longer or shorter.';
 
 /** How the books of each style show the same map: [text, address and title of an example]. */

@@ -13,6 +13,18 @@
       ]
     },
     {
+      "id": "first-class",
+      "category": "Forms & curriculum",
+      "kind": "Beginner guide",
+      "title": "Choose a school and get ready for your first class",
+      "body": "Ten questions to ask a taekwondo school, what to wear and bring, what happens in the first class, and how to put on the uniform and tie the belt.",
+      "url": "first-class.html",
+      "tags": [
+        "Beginners",
+        "Parents"
+      ]
+    },
+    {
       "id": "forms",
       "category": "Forms & curriculum",
       "kind": "Study guide",
@@ -41,7 +53,7 @@
       "category": "Forms & curriculum",
       "kind": "Lesson companion",
       "title": "Read or print any lesson as text",
-      "body": "Every form lesson as plain text: study poses with their count labels, turns, kihap and spoken instructions, each linked to the paused lesson.",
+      "body": "Every form lesson as a picture chart and as text: each pose with its count, turn, kihap and spoken instruction, linked to the lesson paused on it.",
       "url": "companions.html",
       "tags": [
         "All lessons",

@@ -88,7 +88,11 @@
 .sp-got-forms a:focus-visible { outline-offset: -2px; }
 .sp-got-none { padding: 0 16px 14px; font-size: .9rem; }
 
-.sp-print-note, .sp-print-url, .sp-print-title, .sp-print-code, .sp-got-who { display: none; }   /* whose words they are stands in the head of the page on the screen */
+.sp-paper { margin-top: 14px; }
+.sp-paper summary { display: list-item; min-height: 44px; padding: 10px 0; color: var(--navy); font-weight: 600; cursor: pointer; }
+.sp-paper label { display: block; margin: 10px 0 4px; }
+.sp-paper input { display: block; width: 100%; max-width: 34rem; min-height: 44px; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font: inherit; }
+.sp-print-note, .sp-print-url, .sp-print-title, .sp-print-line, .sp-print-code, .sp-got-who { display: none; }   /* whose words they are stands in the head of the page on the screen */
 
 @media (max-width: 480px) {
   .sp-add-level, .sp-level { padding: 12px; }
@@ -100,7 +104,7 @@
   .sp-empty, .sp-tools, .sp-rename, .sp-add-form, .sp-buttons, .sp-forms-empty, .sp-error, .sp-nojs,
   .sp-screen-title, .sp-got-how, .sp-got-actions, .sp-keep-confirm, .sp-got-text, .sp-got-close { display: none !important; }
   body { background: #fff; color: #000; }
-  .sp-main { padding: 0; max-width: none; }
+  .sp-main { padding: 0 1px; max-width: none; }   /* a frame on the very edge of the paper's text would lose half of its right side */
   .sp-list h2 { margin-top: 0; }
   .sp-level { border: 1px solid #999; break-inside: avoid; padding: 8px 12px; }
   .sp-level h3, .sp-level h3::before, .sp-form-meta { color: #000; }
@@ -117,5 +121,6 @@
   .sp-got-forms > li { min-height: 0; }
   .sp-got-forms a { padding: 3px 0; }
   .sp-got-name { flex: 0 1 auto; }
-  .sp-print-title { display: block; font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; }
+  .sp-print-title { display: block; font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; overflow-wrap: anywhere; }
+  .sp-print-line:not(:empty) { display: block; margin-bottom: 10px; color: #000; overflow-wrap: anywhere; }
 }

@@ -11,19 +11,22 @@
      <!-- layout:header -->…<!-- /layout:header -->
      <!-- layout:footer -->…<!-- /layout:footer -->
    and declares its navigation key with <body data-page="…">.
-   The 23 lesson pages also share the line with the typical belt, their player, the top of “All poses”, the help section and the links to the forms before and
-   after them (layout/lesson-*.html, in regions of the same names; the order is that of data/forms.json).
+   The 23 lesson pages also share the block on top, their player, the line with a video of a person (scripts/form-videos.mjs), the top of “All poses”, what is said about the form, the help section and the links
+   to the forms before and after them (layout/lesson-*.html, in regions of the same names; the order is that of data/forms.json).
    The forms library gets the plain list that is shown without JavaScript (“forms-plain”). */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { typicalBelt, aboutName, nameSources } from './form-notes.mjs';
+import { typicalBelt, beltLine, usualBelt, aboutName, nameSources } from './form-notes.mjs';
+import { renderLessonVideo, renderFormVideos } from './form-videos.mjs';
+import { lessonPoses } from './build-technique-index.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 
 export const manifest = JSON.parse(read('layout/pages.json'));
 const forms = JSON.parse(read('data/forms.json'));
+const facts = JSON.parse(read('data/form-facts.json')).forms;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -106,6 +109,22 @@ export function neighbors(form) {
   return { previous: style[i - 1] || null, next: style[i + 1] || null };
 }
 
+/** The one line under a lesson's name: “Taegeuk 3 · WT · usually green belt · 20 movements”. For the first form of a style that is what a white belt
+ *  looks for, in the words of the home page: “Taegeuk 1 · first WT form · 18 movements”. Its belts stand under “About this form”. */
+export function lessonLine(form) {
+  const number = /^taegeuk-(\d)$/.exec(form.id)?.[1];
+  const what = form.first ? [form.first.title] : [form.organization, `usually ${usualBelt(form)}`];
+  const line = [number && `Taegeuk ${number}`, ...what, `${form.moves} movements`].filter(Boolean).join(' · ');
+  return line.replace(' · First ', ' · first ');
+}
+
+/** Why a lesson has more poses than the form has movements: said once, above the list of poses. */
+export function posesNote(form, page) {
+  const { studyPoses } = facts[form.id], ends = 'the ready position is there at the start and the end';
+  if (page.posesNote) return page.posesNote;
+  return `The lesson shows ${studyPoses} poses for the ${form.moves} movements: ${studyPoses > form.moves + 2 ? `a movement with more than one part has a pose for each part, and ${ends}` : ends}.`;
+}
+
 /** What the shared lesson parts say about one form. */
 function lessonValues(form, page) {
   const { previous, next } = neighbors(form), library = `/forms.html?org=${form.category}`, org = form.organization;
@@ -114,7 +133,14 @@ function lessonValues(form, page) {
     id: form.id,
     name: esc(form.name),
     org: esc(org),
-    posesNote: esc(page.posesNote || 'Reference count and study pose are shown separately'),
+    korean: esc(form.koreanName),
+    line: esc(lessonLine(form)),
+    meaning: esc(aboutName(form) || page.about || form.description),
+    beltTitle: esc(beltLine(form)[0]),
+    belt: esc(beltLine(form)[1]),
+    level: esc(form.difficultyLabel),
+    moves: String(form.moves),
+    posesNote: esc(posesNote(form, page)),
     moreForms: [link('prev', previous), link('next', next), `<li><a href="${library}">Choose another form</a></li>`].filter(Boolean).join('\n'),
     // Offered over the view when the lesson has played to its end.
     offerHref: next ? `/${next.lessonUrl}#player` : library,
@@ -131,21 +157,26 @@ export function renderLessonPart(part, form, page) {
   });
 }
 
-/** Under the lesson's title, before the button to the player. */
-export const renderLessonBelt = (form) => `      <p><strong>Typical belt:</strong> ${esc(typicalBelt(form))}. Schools differ.</p>`;
-
-/** What name and number of an ITF pattern stand for. After the button, like every longer text: it stays on a phone's first screen. */
-export const renderLessonName = (form) => `      <p>${esc(aboutName(form))}</p>`;
-
 export function renderNameSources(form) {
   const link = (s) => `          <li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`;
   return `        <h3>Name, number and belt</h3>\n        <ul class="lesson-sources">\n${nameSources(form).map(link).join('\n')}\n        </ul>`;
 }
 
+/** What js/home-early.js has to know to say “Continue Won-Hyo, movement 7” before the page is drawn: the name of each form as people say it, and for each of
+ *  its movements how many poses the lesson has. (Taegeuk 1 has none for movements 6 and 12: they are shown together with the one before.) */
+export function renderHomeEarly() {
+  const list = forms.map((f) => {
+    const counts = Array(f.moves).fill(0);
+    for (const { pose } of lessonPoses(f)) if (pose.official) counts[pose.official[0] - 1]++;
+    return `${f.id}|${f.category === 'wt' ? f.name.replace(/^Taegeuk .*/, `Taegeuk ${f.id.slice(8)}`) : f.name}|${counts.join('')}`;
+  });
+  return `<script src="/js/home-early.js" data-forms="${esc(list.join(';'))}"></script>`;
+}
+
 /** The forms library without JavaScript: a plain list, inside <noscript>. It leads to the text versions, because a lesson needs scripts itself. */
 export function renderPlainForms() {
   const groups = [['wt', 'WT / Kukkiwon poomsae'], ['itf', 'ITF patterns'], ['ata', 'ATA Songahm forms']].map(([style, title]) => {
-    const items = forms.filter((f) => f.category === style).map((f) => `              <li><a href="/companions/${f.id}.html">${esc(f.name)}</a> Typical belt: ${esc(typicalBelt(f))}</li>`);
+    const items = forms.filter((f) => f.category === style).map((f) => `              <li><a href="/companions/${f.id}.html">${esc(f.name)}</a> ${esc(beltLine(f).join(': '))}</li>`);
     return `            <h3>${title}</h3>\n            <ul>\n${items.join('\n')}\n            </ul>`;
   });
   return `        <noscript>
@@ -159,7 +190,7 @@ ${groups.join('\n')}
 
 /** For search engines: the typical belt too, where the whole is short enough to be shown. */
 export function lessonDescription(form, page) {
-  const longer = `${page.description} Typical belt: ${typicalBelt(form)}.`;
+  const longer = `${page.description} Typical belt: ${form.first?.belts.length > 1 ? form.first.belts.join(' or ') : typicalBelt(form)}.`;
   return longer.length <= 155 ? longer : page.description;
 }
 
@@ -179,16 +210,19 @@ function replaceRegion(html, name, content, file) {
 export function renderPage(page, html) {
   const form = forms.find((f) => f.lessonUrl === page.file);
   let out = renderLang(html, page.file);
+  if (form) for (const part of ['top', 'player', 'poses', 'about', 'more', 'help']) out = replaceRegion(out, `lesson-${part}`, renderLessonPart(part, form, page), page.file);
   out = replaceRegion(out, 'head', renderHead(form ? { ...page, description: lessonDescription(form, page) } : page, out), page.file);
   out = replaceRegion(out, 'header', renderHeader(page), page.file);
   out = replaceRegion(out, 'footer', renderFooter(), page.file);
   if (page.file === 'forms.html') out = replaceRegion(out, 'forms-plain', renderPlainForms(), page.file);
-  if (form) out = replaceRegion(out, 'lesson-belt', renderLessonBelt(form), page.file);
-  if (form && aboutName(form)) {
-    out = replaceRegion(out, 'lesson-name', renderLessonName(form), page.file);
-    out = replaceRegion(out, 'lesson-name-sources', renderNameSources(form), page.file);
+  if (page.file === 'index.html') out = replaceRegion(out, 'home-early', renderHomeEarly(), page.file);
+  if (form) {
+    // Without a video the row for its line would leave a gap below the player, so only a page that has one says so.
+    const line = renderLessonVideo(form);
+    out = replaceRegion(out, 'lesson-video', line, page.file).replace(/<div class="lesson-layout(?: has-video)?">/, `<div class="lesson-layout${line && ' has-video'}">`);
   }
-  if (form) for (const part of ['player', 'poses', 'more', 'help']) out = replaceRegion(out, `lesson-${part}`, renderLessonPart(part, form, page), page.file);
+  if (page.file === 'videos.html') out = replaceRegion(out, 'form-videos', renderFormVideos(forms), page.file);
+  if (form && aboutName(form)) out = replaceRegion(out, 'lesson-name-sources', renderNameSources(form), page.file);
   return out;
 }
 

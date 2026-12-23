@@ -6,8 +6,9 @@ Written 2026-12-24.
 
 A public, static page for students and parents before a belt test. It uses the frame and the styles of the first tournament guide (`docs/first-tournament-guide.md`).
 
-- **Content:** what a test usually has, a plan in five stages with 22 steps, the test day, what WT/Kukkiwon, ITF and ATA have published, a part for parents, and the sources.
+- **Content:** what a test usually has, a plan in five stages with 23 steps, the test day, what WT/Kukkiwon, ITF and ATA have published, a part for parents, and the sources.
 - **The plan for one form:** the list has the 23 lessons. `?form=yul-gok` opens the plan for Yul-Gok. The links then lead to its lesson, its text version and “Test yourself”, and only the steps for its style are shown. An unknown name gives the plan for any form.
+- **Words:** each style has a step of its own: WT / Kukkiwon and ITF lead to the practice of their words (`/words.html?group=…&org=…`), ATA to the school's own list. The theory of ITF tests (tenets, student oath, belt colors) is under “Tests in ITF schools”; the oath is told in our own words with a link to the official text, not copied.
 - **Without JavaScript:** the plan is complete, in general words. The list and the tools appear only when the script runs.
 - **Checkmarks** stay in the browser (`localStorage` key `tkdflow.beltTestPlan.v1`), one list for each form and one, `any`, for the general plan. The storage code is `createChecklistStore` of the tournament guide, with its own key.
 - **On paper** only the plan is printed, on one page (Letter and A4), with the address of the plan, because the links are not printed. After a change to the steps, print the plan without a chosen form too: it is the longest.

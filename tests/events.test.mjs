@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   zonedToUtc, eventStatus, registrationState, filterEvents, overlapsMonth, currentMonth, countdownParts, createTicker, eventRecordProblem,
   needsTicking, isCalendarDate, eventFacetCounts, eventStatuses, eventFiltersFromParams, eventFiltersToParams, DEFAULT_FILTERS,
-  matchesEventQuery,daysInWords, asksNearby, regionName, entryNote, otherNotes, unstatedCount, eventPage,
+  matchesEventQuery,daysInWords, asksNearby, regionName, entryNote, otherNotes, unstatedCount, eventPage, cheapestUntil, linkName, disciplinesTitle,
 } from '../js/lib/events.js';
 import { validateEvents } from '../js/lib/validators.js';
 
@@ -149,10 +149,13 @@ test('an ATA regional shows one class: title, class badge, notes and event link 
   assert.equal(e.major,false,e.id);assert.equal(e.kind,'Tournament',e.id);
  }
 });
-test('every ATA Class C listing says who can enter, as its event page does; no other listing does',()=>{
+test('every ATA listing says who can enter, Class C as its event page does, the others as the tournament rules do; no other organization’s listing does',()=>{
  const classC=data.events.filter(e=>e.organization==='ATA'&&e.organiserClass==='Class C');assert.ok(classC.length>=30);
  for(const e of classC){assert.match(entryNote(e),/students can compete only if their school’s owner is hosting or co-hosting it/,e.id);assert.doesNotMatch(otherNotes(e),/^ATA Class C/,`${e.id}: not said twice`);assert.ok(e.notes.endsWith(otherNotes(e)),`${e.id}: the rest of its notes is kept`);}
- for(const e of data.events)if(!classC.includes(e)){assert.equal(entryNote(e),'',e.id);assert.equal(otherNotes(e),e.notes||'',e.id);}
+ for(const e of data.events)if(!classC.includes(e)){
+  if(e.organization!=='ATA'){assert.equal(entryNote(e),'',e.id);assert.equal(otherNotes(e),e.notes||'',e.id);continue;}
+  assert.equal(entryNote(e),'Only for students of ATA schools.',e.id);assert.doesNotMatch(otherNotes(e),/^ATA Class/,`${e.id}: not said twice`);assert.ok((e.notes||'').endsWith(otherNotes(e)),e.id);
+ }
  assert.equal(entryNote({...classC[0],organization:'AAU'}),'','another organization’s Class C is not ATA’s');
 });
 test('ATA class tiers are kept separate from a national or international level',()=>{
@@ -220,6 +223,13 @@ test('the first letters of a word already find something; a code or a finished s
  // On the real list every first and second letter of the busiest states narrows the list instead of emptying it.
  for(const name of ['Texas','Florida','California','Virginia','New York'])for(const n of [1,2,3,4])assert.ok(data.events.some(e=>matchesEventQuery(e,name.slice(0,n))),name.slice(0,n));
 });
+test('three letters are the beginning of a word: ATA is not inside Qatar or Ulaanbaatar',()=>{
+ const at=(name,location,over={})=>q=>matchesEventQuery(ev({name,location,...over}),q);
+ for(const place of [at('7th Qatar Open','Doha, Qatar',{countryCode:'QA',country:'Qatar'}),at('Ulaanbaatar Open','Ulaanbaatar, Mongolia',{countryCode:'MN',country:'Mongolia'})])assert.ok(!place('ata'));
+ const ata=at('ATA Class B Tournament','Lincoln, NE, United States',{style:'ata',organization:'ATA'});assert.ok(ata('ata')&&ata('ATA lin')&&!ata('atu')&&!ata('lnc'));
+ const cup=at('Balkan Cup','Zrenjanin, Serbia',{countryCode:'RS',country:'Serbia'});assert.ok(cup('cup')&&cup('zre')&&cup('bal')&&cup('renj')&&!cup('jan'));
+});
+
 test('initials are found with and without their full stops; an ATA class by its name',()=>{
  const at=(location,countryCode,country,name='Winter Open',over={})=>q=>matchesEventQuery(ev({name,location,countryCode,country,...over}),q);
  const london=at('London','GB','United Kingdom'),greenville=at('Greenville, SC','US','United States'),classic=at('Little Rock, AR','US','United States','ATA H.U. Lee Classic'),open=at('Reno, NV','US','United States','U.S. Open Taekwondo Championships');
@@ -531,4 +541,24 @@ test('facts corrected from the organizers’ own pages on December 23, 2026 stay
  for(const id of ['itfs-iic-kingston-jamaica-july-2027','itfs-central-american-caribbean-ultimate-taekwon-do-championship-2027']){const e=get(id);assert.equal(e.location,'Kingston, Jamaica');assert.equal(e.countryCode,'JM');assert.equal(e.timezone,'America/Jamaica');}
  const virtus=get('wt-2027-27414');assert.equal(virtus.name,'2027 Virtus Asia-Oceania Games');for(const link of [virtus.eventUrl,virtus.source])assert.equal(new URL(link).hostname,'virtus.sport');assert.equal(virtus.organization,'Virtus','World Taekwondo no longer lists it');assert.ok(matchesEventQuery(virtus,'virtus')&&!matchesEventQuery(virtus,'World Taekwondo'));
  assert.deepEqual([...get('itfu-lanzarote-worlds-2027').eventTypes].sort(),['breaking','patterns','sparring','special-techniques']);
+});
+
+test('the last day of the lowest fee stands beside a later last day to register, and is only said until it has passed where the event is',()=>{
+ const e=ev({start:'2027-04-03',end:'2027-04-03',timezone:'America/New_York',source:'https://example.org',lastChecked:'2026-12-24',registrationDeadline:'2027-03-29',cheapestUntil:'2027-02-28'});
+ assert.equal(eventRecordProblem(e),null);
+ assert.equal(cheapestUntil(e,new Date('2027-03-01T04:59:00Z')),'2027-02-28','still that day in Ohio');assert.equal(cheapestUntil(e,new Date('2027-03-01T05:01:00Z')),null);
+ assert.equal(cheapestUntil({...e,status:'cancelled'},new Date('2028-01-01T00:00:00Z')),null);
+ for(const bad of [{cheapestUntil:'2027-02-30'},{cheapestUntil:'2027-03-29'},{registrationDeadline:null}])assert.match(eventRecordProblem({...e,...bad}),/cheapestUntil/);
+ assert.deepEqual(data.events.filter(e=>e.cheapestUntil).map(e=>[e.id,e.cheapestUntil,e.registrationDeadline]).sort(),[
+  ['aau-georgia-state-championship-2027','2027-01-05','2027-02-05'],['aau-indiana-state-championship-2027','2027-03-31','2027-04-25'],['aau-ohio-district-qualifier-2027','2027-02-28','2027-03-29'],
+  ['aau-super-regional-east-2027','2026-12-15','2027-02-10'],['aau-super-regional-south-2027','2026-12-25','2027-02-03']],'read on the flyers; a new one is added here with its flyer read');
+});
+test('a link to an event says what opens, and the words before the disciplines fit the event',()=>{
+ for(const [href,want] of [['https://image.aausports.org/a%20b.pdf','Organizer’s flyer (PDF)'],['https://image.aausports.org/a.JPEG','Organizer’s flyer (picture)'],['https://assets.example.org/manual.pdf','Organizer’s information (PDF)'],['https://www.usatkd.org/x','Organizer’s page'],['https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=1','World Taekwondo’s page'],['https://data.taekwondo-itf.com/x','ITF’s page']])assert.equal(linkName(href),want);
+ for(const e of data.events)assert.doesNotThrow(()=>linkName(e.eventUrl),e.id);
+ assert.equal(disciplinesTitle(ev({kind:'Open'}),false),'You can enter');assert.equal(disciplinesTitle(ev({kind:'Open'}),true),'Disciplines');assert.equal(disciplinesTitle(ev({kind:'Camp'}),false),'About');
+ // "You can enter" only where a school's students sign up themselves, and where it is known for what.
+ for(const over of [{kind:'Selection'},{kind:'Cup'},{kind:'Championship',level:'national'},{kind:'Championship',level:'international'},{kind:'Open',level:'international'},{kind:'Open',eventTypes:[]}])assert.equal(disciplinesTitle(ev(over),false),'Disciplines',JSON.stringify(over));
+ const title=id=>disciplinesTitle(data.events.find(e=>e.id===id),false),named=name=>data.events.find(e=>e.name===name&&e.start>'2027').id;
+ assert.equal(title('aau-ohio-district-qualifier-2027'),'You can enter');for(const name of ['U.S. National Taekwondo Team Trials','Heraklion 2027 World Taekwondo Cadet Championships'])assert.equal(title(named(name)),'Disciplines',name);
 });

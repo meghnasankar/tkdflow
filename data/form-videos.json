@@ -1,0 +1,300 @@
+{
+ "about": "One video for each form in which a person performs all of it without a stop, published by the organization itself. Used by scripts/form-videos.mjs for the line below the player of each lesson and for the list on videos.html. docs/form-videos.md says how to replace one.",
+ "fields": "url: the plain address of the video. start: where the whole form begins in it. length: how long the form takes from there to the end, not the length of the video (that is “video”). by: who performs, as the pages say it. watch: one sentence for the visitor, only where it was seen in this video. differs: where the performer does something other than our lesson, with the time in the video. none: why a form has no video.",
+ "compared": "The order of the moves, the directions, the kicks and the last move were compared with the lesson in still pictures one or two seconds apart, some closer. Small details of the hands cannot be judged that way, so an empty “differs” means that none was seen, not that there is none. How high the kicks go was compared only for the ITF patterns, Taegeuk 8, Taebaek and the first side kicks of Koryo. In other WT videos kicks go to head height or above it too, for example in Taegeuk 1 at 1:49, Taegeuk 4 at 2:00 and Taegeuk 6 at 1:39. Those lessons name no height for their kicks, and “differs” leaves it out.",
+ "checked": "2026-12-24",
+ "forms": {
+  "taegeuk-1": {
+   "url": "https://www.youtube.com/watch?v=WhkjRruCBTo",
+   "start": "1:27",
+   "length": "0:37",
+   "by": "the Kukkiwon",
+   "channel": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+   "title": "TAEGEUK 1JANG",
+   "video": "16:09",
+   "published": "2021-03-15",
+   "differs": []
+  },
+  "taegeuk-2": {
+   "url": "https://www.youtube.com/watch?v=tGlrUplKHh8",
+   "start": "1:12",
+   "length": "0:42",
+   "by": "the Kukkiwon",
+   "channel": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+   "title": "TAEGEUK 2JANG",
+   "video": "9:16",
+   "published": "2020-10-14",
+   "differs": []
+  },
+  "taegeuk-3": {
+   "url": "https://www.youtube.com/watch?v=ksSqKt0UkWo",
+   "start": "1:16",
+   "length": "0:45",
+   "by": "the Kukkiwon",
+   "channel": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+   "title": "TAEGEUK 3JANG",
+   "video": "13:55",
+   "published": "2020-10-14",
+   "differs": []
+  },
+  "taegeuk-4": {
+   "url": "https://www.youtube.com/watch?v=Lt917gacJho",
+   "start": "1:34",
+   "length": "0:48",
+   "by": "the Kukkiwon",
+   "channel": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+   "title": "TAEGEUK 4JANG",
+   "video": "13:30",
+   "published": "2020-10-14",
+   "watch": "In part of the form, a small picture shows the same moves from the other side.",
+   "differs": []
+  },
+  "taegeuk-5": {
+   "url": "https://www.youtube.com/watch?v=VdqNEAHWCBM",
+   "start": "1:18",
+   "length": "0:49",
+   "by": "the Kukkiwon",
+   "channel": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+   "title": "TAEGEUK 5JANG",
+   "video": "13:31",
+   "published": "2020-10-14",
+   "differs": []
+  },
+  "taegeuk-6": {
+   "url": "https://www.youtube.com/watch?v=jcBwWo4wN7c",
+   "start": "0:59",
+   "length": "0:57",
+   "by": "the Kukkiwon",
+   "channel": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+   "title": "TAEGEUK 6JANG",
+   "video": "13:54",
+   "published": "2020-10-14",
+   "differs": []
+  },
+  "taegeuk-7": {
+   "url": "https://www.youtube.com/watch?v=6FUM1p6qqhQ",
+   "start": "1:05",
+   "length": "1:02",
+   "by": "the Kukkiwon",
+   "channel": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+   "title": "TAEGEUK 7JANG",
+   "video": "22:42",
+   "published": "2021-03-15",
+   "watch": "With the feet together, watch how slowly the hands rise to the mouth.",
+   "differs": []
+  },
+  "taegeuk-8": {
+   "url": "https://www.youtube.com/watch?v=Gr_Je2ZkgkI",
+   "start": "1:11",
+   "length": "1:06",
+   "by": "the Kukkiwon",
+   "channel": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+   "title": "TAEGEUK 8JANG",
+   "video": "17:04",
+   "published": "2021-03-15",
+   "watch": "Watch how slowly the fist rises in the two pulling uppercuts.",
+   "differs": [
+    {
+     "at": "1:20",
+     "what": "The front kick goes to about head height. Our lesson names no height for it."
+    }
+   ]
+  },
+  "koryo": {
+   "url": "https://www.youtube.com/watch?v=mGa60JDtWmg",
+   "start": "0:52",
+   "length": "1:06",
+   "by": "the Kukkiwon",
+   "channel": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+   "title": "KORYO",
+   "video": "22:05",
+   "published": "2020-11-02",
+   "watch": "Watch how slowly both hands circle from above the head down to the belt.",
+   "differs": [
+    {
+     "at": "1:00",
+     "what": "The second side kick (movement 2) goes to about head height. The data of our lesson says middle. Its spoken words name no height."
+    },
+    {
+     "at": "1:05",
+     "what": "The second side kick (movement 6) goes to about head height. The data of our lesson says middle. Its spoken words name no height."
+    }
+   ]
+  },
+  "keumgang": {
+   "url": "https://www.youtube.com/watch?v=CRGVSOmaQaY",
+   "start": "1:16",
+   "length": "1:41",
+   "by": "the Kukkiwon",
+   "channel": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+   "title": "KEUMGANG",
+   "video": "19:38",
+   "published": "2020-10-14",
+   "watch": "Watch how long and how still the performer stands on one leg.",
+   "differs": []
+  },
+  "taebaek": {
+   "url": "https://www.youtube.com/watch?v=Q4dYdFRbE4U",
+   "start": "0:57",
+   "length": "0:56",
+   "by": "the Kukkiwon",
+   "channel": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+   "title": "TAEBAEK",
+   "video": "14:59",
+   "published": "2020-10-14",
+   "watch": "In part of the form, a small picture shows the same moves from the other side.",
+   "differs": [
+    {
+     "at": "1:21",
+     "what": "The side kick goes to about head height. Our lesson names no height for it."
+    },
+    {
+     "at": "1:41",
+     "what": "The front kick goes to about head height. Our lesson names no height for it."
+    }
+   ]
+  },
+  "pyongwon": {
+   "url": "https://www.youtube.com/watch?v=RB-7mBtvtZw",
+   "start": "0:56",
+   "length": "1:02",
+   "by": "the Kukkiwon",
+   "channel": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+   "title": "PYEONGWON",
+   "video": "25:04",
+   "published": "2020-10-14",
+   "differs": []
+  },
+  "sipjin": {
+   "url": "https://www.youtube.com/watch?v=hOZB0IESJ38",
+   "start": "1:00",
+   "length": "1:55",
+   "by": "the Kukkiwon",
+   "channel": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+   "title": "SIPJIN",
+   "video": "29:45",
+   "published": "2020-10-22",
+   "watch": "In part of the form, a small picture shows the same moves from the other side.",
+   "differs": []
+  },
+  "jitae": {
+   "url": "https://www.youtube.com/watch?v=nur2WsN7dQw",
+   "start": "0:54",
+   "length": "1:22",
+   "by": "the Kukkiwon",
+   "channel": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+   "title": "JITAE",
+   "video": "18:25",
+   "published": "2020-10-15",
+   "differs": []
+  },
+  "chon-ji": {
+   "url": "https://www.youtube.com/watch?v=EZGF16nVOlU",
+   "start": "0:16",
+   "length": "0:32",
+   "by": "Master Pak Chung Song for ITF HQ",
+   "channel": "ITF HQ",
+   "title": "Chon-Ji Tul (천지틀) - Performed by Master Pak Chung Song 박충성",
+   "video": "0:48",
+   "published": "2025-12-04",
+   "watch": "A small picture beside the performer shows the same moves from another side.",
+   "differs": []
+  },
+  "dan-gun": {
+   "url": "https://www.youtube.com/watch?v=HHgs7cAogCI",
+   "start": "0:50",
+   "length": "0:36",
+   "by": "Pak Ryon Song for ITF HQ",
+   "channel": "ITF HQ",
+   "title": "Dan-Gun Tul (단군틀) - Performed by Ms. Pak Ryon Song 박련성",
+   "video": "1:26",
+   "published": "2025-12-12",
+   "watch": "A small picture beside the performer shows the same moves from another side.",
+   "differs": []
+  },
+  "do-san": {
+   "url": "https://www.youtube.com/watch?v=azUlXylxVaY",
+   "start": "0:51",
+   "length": "0:42",
+   "by": "Kim Yu Sim for ITF HQ",
+   "channel": "ITF HQ",
+   "title": "Do-San Tul (도산틀) - Performed by Ms. Kim Yu Sim 김유심",
+   "video": "1:34",
+   "published": "2025-12-19",
+   "watch": "A small picture beside the performer shows the same moves from another side.",
+   "differs": []
+  },
+  "won-hyo": {
+   "url": "https://www.youtube.com/watch?v=oI53ksM_oIM",
+   "start": "0:40",
+   "length": "0:50",
+   "by": "Kim Yu Sim for ITF HQ",
+   "channel": "ITF HQ",
+   "title": "Won-Hyo Tul (원효틀) - Performed by Ms. Kim Yu Sim 김유심",
+   "video": "1:30",
+   "published": "2026-01-09",
+   "watch": "A small picture beside the performer shows the same moves from another side.",
+   "differs": [
+    {
+     "at": "1:13",
+     "what": "The front kick (movement 20) reaches about belt height. Our lesson calls it low."
+    },
+    {
+     "at": "1:17",
+     "what": "The front kick (movement 23) reaches about belt height. Our lesson calls it low."
+    }
+   ]
+  },
+  "yul-gok": {
+   "url": "https://www.youtube.com/watch?v=LFAtC4p75sk",
+   "start": "1:13",
+   "length": "0:56",
+   "by": "Pak Ji Hyang for ITF HQ",
+   "channel": "ITF HQ",
+   "title": "Yul-Gok Tul (률곡틀) - Performed by Ms. Pak Ji Hyang 박지향",
+   "video": "2:09",
+   "published": "2026-01-16",
+   "watch": "A small picture beside the performer shows the same moves from another side.",
+   "differs": [
+    {
+     "at": "1:25",
+     "what": "The front kick (movement 8) reaches about belt height. Our lesson calls it low."
+    },
+    {
+     "at": "1:29",
+     "what": "The front kick (movement 12) reaches about belt height. Our lesson calls it low."
+    }
+   ]
+  },
+  "joong-gun": {
+   "url": "https://www.youtube.com/watch?v=htwX8pQDHvo",
+   "start": "2:00",
+   "length": "0:57",
+   "by": "Pak Ryon Song for ITF HQ",
+   "channel": "ITF HQ",
+   "title": "Joon-Gun Tul (중근틀) - Performed by Ms. Pak Ryon Song 박련성",
+   "video": "2:57",
+   "published": "2026-01-30",
+   "watch": "A small picture beside the performer shows the same moves from another side.",
+   "differs": [
+    {
+     "at": "2:03",
+     "what": "The front kick (movement 2) reaches about belt height. Our lesson calls it low."
+    },
+    {
+     "at": "2:07",
+     "what": "The front kick (movement 5) reaches about belt height. Our lesson calls it low."
+    }
+   ]
+  },
+  "songahm-1": {
+   "none": "The channel “ATA Martial Arts”, which atamartialarts.com links to, has weapon forms but no Songahm 1 to 3. What else is on YouTube comes from single schools and instructors."
+  },
+  "songahm-2": {
+   "none": "The channel “ATA Martial Arts”, which atamartialarts.com links to, has weapon forms but no Songahm 1 to 3. What else is on YouTube comes from single schools and instructors."
+  },
+  "songahm-3": {
+   "none": "The channel “ATA Martial Arts”, which atamartialarts.com links to, has weapon forms but no Songahm 1 to 3. What else is on YouTube comes from single schools and instructors."
+  }
+ }
+}

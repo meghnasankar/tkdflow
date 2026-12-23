@@ -43,15 +43,18 @@ export function compareQuery({ a, b }) {
 
 export const styleLabel = (form) => ORGS.find((o) => o.id === form.category)?.label || form.organization;
 
+/** The belt as the library gives it. A first form that is under two colors there has both here: “White or Yellow Belt”. */
+const beltOf = (form) => (form.first?.belts.length > 1 ? `${form.first.belts.map((belt) => belt.replace(/^./, (c) => c.toUpperCase())).join(' or ')} Belt` : form.beltLabel);
+
 /** The facts shown for one form, in display order. Difficulty and review notes are deliberately not shown. */
 export function factRows(form, facts) {
   const rows = [
     ['Style', styleLabel(form)],
     ['Series', form.series],
-    ['Typical belt / level', form.beltLabel],
+    ['Typical belt / level', beltOf(form)],
   ];
   const f = facts?.[form.id];
-  if (f) rows.push(['Reference counts', String(f.referenceCounts)], ['Study poses', String(f.studyPoses)]);
+  if (f) rows.push(['Movements', String(f.referenceCounts)], ['Study poses', String(f.studyPoses)]);
   return rows;
 }
 

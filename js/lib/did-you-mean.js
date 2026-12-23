@@ -11,7 +11,7 @@
 
    A search for a technique or a stance gets a link to the technique finder
    instead, and only when a lesson has one of that name. */
-import { normalize, plain, SMALL_WORDS, saysStyle, readQuery, countedForms, exactNameMatches, matchesQuery, matchRank } from './catalog.js';
+import { normalize, plain, SMALL_WORDS, saysStyle, readQuery, countedForms, exactNameMatches, matchesQuery, matchRank, firstForms } from './catalog.js';
 import { TECHNIQUES, STANCES } from './technique-names.js';
 
 /** Real forms that are not in the library, so that a search for one is not answered with a form that merely sounds alike
@@ -121,13 +121,16 @@ export function suggestion(forms, q) {
 /** What to say beside the count, or null: nothing when the words are in a form's name, or when a form that is meant already comes first (“taegeuk green
  *  belt”, but not “taegeuk su jang”, where the number is wrong). (“do son” finds forms that have those letters somewhere in their text, with Do-San among the last.)
  *  The whole name of a form that is not here is always answered: “Choong Jung” also finds Joong-Gun, by two of its spellings. A search for a
- *  technique gets its link instead (“koryo front kick”). The other filters play no part. */
+ *  technique gets its link instead (“koryo front kick”). A white belt who is shown the form that is meant is not asked about it (“white belt taegeuk 1”).
+ *  The other filters play no part. */
 export function answerFor(forms, q) {
   if (!String(q ?? '').trim()) return null;
   const exact = exactNameMatches(forms, q), found = forms.filter((f) => (exact ? exact.has(f.id) : matchesQuery(f, q))), { tokens, words, style, count } = readQuery(q);
   if (exact && found.length && count > found.length) return { range: true, forms: found };   // “24 ITF patterns”: these are the ones the library has
   if (found.length && ![tokens, words].some((said) => MISSING.has(said.join(''))) && (exact || found.some((f) => matchRank(f, q) < 3))) return null;
   const told = suggestion(forms, q) || (style ? { range: true, forms: forms.filter((f) => f.category === style) } : null);   // “itf black belt patterns”
+  const starts = firstForms(forms, q);
+  if (starts.length && told?.forms && starts.every((f) => told.forms.includes(f))) return null;
   const meant = found.length && told?.forms?.includes(found[0]) && !(told.series && /\bjang\b/i.test(q));
   return meant || (told?.forms && techniqueFor(forms, q)) ? null : told;
 }

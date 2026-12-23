@@ -1,7 +1,7 @@
 /* forms.html controller — one state object drives search, style tabs,
    belt/difficulty/lesson filters, sorting, counts and the URL. */
 import {
-  ORGS, LEVELS, SORTS, applyState, facetCounts, stateFromParams, stateToParams, isDefaultState, DEFAULT_STATE, ranksBySearch, matchRank, firstWtForm, firstItfForm
+  ORGS, LEVELS, SORTS, applyState, facetCounts, stateFromParams, stateToParams, isDefaultState, DEFAULT_STATE, ranksBySearch, matchRank, firstWtForm, firstItfForm, startingWith
 } from '../lib/catalog.js';
 import { answerFor, wording, techniqueFor } from '../lib/did-you-mean.js';
 import {getLearningService,learningMessage} from '../lib/learning-service.js';
@@ -74,7 +74,9 @@ function card(f, heading = 'h3') {
       h(heading, { class: 'form-card-title' }, f.name),
       h('p', { class: 'kr-name' }, h('span', { lang: 'ko' }, f.koreanName), f.meaning ? ` — ${f.meaning}` : ''),
       difficultyDots(f.difficulty, f.difficultyLabel),
-      h('p', { class: 'meta-line' }, `${f.moves} movements · ${f.beltLabel}`),
+      // The first form of a style says so: “Yellow Belt” alone tells a white belt that it is for later.
+      f.first ? h('p', { class: 'first-line' }, h('strong', {}, f.first.title), ` · usually learned as a ${f.first.learned}`) : null,
+      h('p', { class: 'meta-line' }, f.first ? `${f.moves} movements` : `${f.moves} movements · ${f.beltLabel === 'Pre-Dan' ? 'Red Belt, the last before black' : f.beltLabel}`),
       h('p', { class: 'description' }, f.description)),
     // (the organisation is already the card's first tag; the footer holds the two actions, side by side)
     h('div', { class: 'form-card-footer' }, h('div', { class: 'form-card-actions' }, action, saveFormButton(f,learning.get(f.id),learningState,learning))));
@@ -150,13 +152,14 @@ function renderResults() {
   }
   // The answer to a misspelled name stands beside the count, right under the search box, where a phone's keyboard does not cover it.
   const q = state.q.trim(), answer = answerFor(forms, q);
-  // White-belt forms leave out the first WT form, which is filed under yellow: say where it is. ITF has no pattern for the 10th gup: say which comes first.
+  // The first WT form is also under yellow: say why it is among the white-belt forms. ITF has no pattern for the 10th gup: say which comes first.
   const first = firstWtForm(forms, state), tul = firstItfForm(forms, state);
-  const why = [...(first ? ['WT / Kukkiwon schools usually start with ', h('a', { href: first.lessonUrl }, first.name), `. It is under ${first.beltLabel} here.`] : []),
+  const why = [...(first ? ['WT / Kukkiwon schools usually start with ', h('a', { href: first.lessonUrl }, first.name), '. Some teach it to white belts, others to yellow belts, so it is under both colors here.'] : []),
     ...(tul ? [`${first ? ' ' : ''}ITF white belts (10th gup) learn single exercises first. The first pattern, `, h('a', { href: tul.lessonUrl }, tul.name), ', comes at the 9th gup.'] : [])];
+  const starts = startingWith(forms, q, results);
   grid.closest('.forms-layout')?.classList.toggle('searching', Boolean(q));
   sayCount($('results-summary'), `Showing ${results.length} of ${forms.length} forms` +
-    (q ? ` matching “${q}”` : '') + (results.length < 2 ? '' : ranksBySearch(state) ? ', closest name matches first'
+    (q ? ` matching “${q}”` : '') + (results.length < 2 ? '' : ranksBySearch(state) ? (starts ? `, starting with ${starts}` : ', closest name matches first')
       : state.sort === DEFAULT_STATE.sort ? '' : `, sorted by ${SORTS.find((s) => s.id === state.sort).label.replace(/^./, (c) => c.toLowerCase())}`) + '.',
     answer && [' ', h('strong', { class: 'did-you-mean' }, ...wording(answer).map((part) => (part.text ? suggested(part) : part)))],
     // Where nothing is found, this is the answer, and a screen reader hears it with the count. Beside results it is a note.
@@ -263,7 +266,17 @@ setupControls();
 $('forms-learning-retry').addEventListener('click',()=>learning.retry());
 // A focused Retry that is hidden once its retry starts hands focus to the status message.
 // On phones the line stands aside while someone searches (css/forms.css), but not when it says that a save failed or will not last.
-learning.subscribe(snapshot=>{learningState=snapshot;$('forms-learning-status').textContent=learningMessage(snapshot);$('forms-learning-status').dataset.kind=snapshot.error||(snapshot.mode==='browser'&&!snapshot.persistent)?'warning':'note';setHidden($('forms-learning-retry'),!snapshot.error,$('forms-learning-status'));render();});
+learning.subscribe(snapshot=>{
+  learningState=snapshot;
+  const line=$('forms-learning-status'),grid=$('forms-grid'),top=loaded&&grid.getBoundingClientRect?.().top;
+  line.dataset.kind=snapshot.error||(snapshot.mode==='browser'&&!snapshot.persistent)?'warning':'note';
+  // Before anything is saved, the line would only stand between the visitor and the first form. A Retry that has just worked gives its focus to it.
+  line.hidden=line.dataset.kind==='note'&&!snapshot.records.length&&!snapshot.pending&&![line,$('forms-learning-retry')].includes(document.activeElement);
+  line.textContent=line.hidden?'':learningMessage(snapshot);
+  setHidden($('forms-learning-retry'),!snapshot.error,line);render();
+  // The first save brings the line and the last “Unsave” takes it away: the card under the finger stays where it is.
+  const moved=loaded&&Math.round(grid.getBoundingClientRect?.().top-top);if(moved)window.scrollBy({top:moved,behavior:'instant'});
+});
 loadInto($('forms-grid'), '/data/forms.json', {
   title: 'The forms library could not be loaded.',
   validate: validateForms,

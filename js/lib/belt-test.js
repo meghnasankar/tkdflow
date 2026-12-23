@@ -19,7 +19,7 @@ export function planLink(kind,{id,name}){
  return {
   lesson:{href:`/${id}.html#player`,text:`${name} lesson`},
   text:{href:`/companions/${id}.html`,text:`${name} as text`},
-  meaning:{href:`/${id}.html`,text:`What ${name} means`},
+  meaning:{href:`/${id}.html#about-form`,text:`What ${name} means`},
   // #test opens the text version with the test already on.
   test:{href:`/companions/${id}.html#test`,text:`Test yourself on ${name}`},
  }[kind]||null;

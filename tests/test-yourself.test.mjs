@@ -55,6 +55,7 @@ test('each lesson: starting the test hides name, instruction, turn and kihap of 
     for (let n = 1; n <= p.count; n++) {
       assert.deepEqual(p.sees(n), [], `${id} pose ${n}: nothing of the answer is there`);
       assert.ok(!visible(p.$(`#pose-${n} .cp-head`)), `${id} pose ${n}: no Korean name either`);
+      assert.ok(!visible(p.$(`#pose-${n} .cp-fig`)), `${id} pose ${n}: the picture would tell the move, and its arrow the turn`);
       const count = p.$(`#pose-${n} .cp-count`).textContent, said = p.button(n).textContent;
       if (/\([a-z]+\)/.test(count)) assert.match(said, /^Pose \d+ Movement \d+ \(\d\)$/, `${id} pose ${n}: “${count}” does not tell the kick or the punch`);
       else assert.equal(said, `Pose ${n} ${count}`, `${id} pose ${n}`);
@@ -106,6 +107,53 @@ test('only the names: the rest stays readable, a tap anywhere on the row shows t
   p.env.restore();
 });
 
+test('the picture alone is a hint for the next pose: a second press takes it away, the next pose has none, and showing the pose shows both', async () => {
+  const p = await open(), hint = p.$('#cp-hint'), next = p.$('#cp-next'), picture = (n) => visible(p.$(`#pose-${n} .cp-fig`));
+  p.toggle.click();
+  next.click();   // pose 1 is shown
+  assert.ok(picture(1) && !picture(2));
+  hint.focus();
+  hint.click();
+  assert.ok(picture(2) && !picture(3), 'only the pose that is asked for');
+  assert.deepEqual(p.sees(2), [], 'its words stay hidden');
+  assert.equal(hint.getAttribute('aria-pressed'), 'true');
+  assert.equal(p.$('#cp-status').textContent, 'The picture of pose 2 is shown.');
+  assert.equal(p.button(2).getAttribute('aria-expanded'), 'false', 'the pose still counts as hidden');
+  same(p.env.doc.activeElement, hint, 'focus stays on the button');
+  hint.click();
+  assert.ok(!picture(2)); assert.equal(hint.getAttribute('aria-pressed'), 'false');
+  hint.click(); next.click();
+  assert.ok(picture(2)); assert.deepEqual(p.sees(2), ['.cp-name', '.cp-say', '.cp-turn']);
+  assert.ok(!picture(3), 'the hint is for one pose'); assert.equal(hint.getAttribute('aria-pressed'), 'false');
+  assert.equal(p.$('#pose-3 img').loading, 'eager', 'the next picture is on its way'); assert.notEqual(p.$('#pose-4 img').loading, 'eager');
+  p.choose('names');
+  assert.ok(picture(3) && picture(20), 'with only the names hidden the pictures ask the question');
+  assert.ok(!visible(hint));
+  for (const n of [3, 20]) assert.ok(!p.sees(n).includes('.cp-name'));
+  p.env.restore();
+});
+
+/* Widths measured in the site's font, in em: the bar has to hold them in one row, whatever the numbers are, or “Not sure” moves under the thumb. */
+test('the bar keeps room for the longest labels from the start, and its three buttons stand in one row from 320 px on', () => {
+  const css = readFileSync(new URL('../css/companion.css', import.meta.url), 'utf8'), LABEL = { next: 6.85, hint: 3.7, 'to-list': 6.2 };
+  const room = Object.fromEntries(['next', 'to-list'].map((id) => [id, Number(new RegExp(`#cp-${id} \\{ min-width: calc\\(([\\d.]+)em \\+ 2 \\* var\\(--side\\)\\)`).exec(css)?.[1])]));
+  for (const [id, em] of Object.entries(room)) assert.ok(em >= LABEL[id], id);
+  const [, narrow, less] = /@media \(max-width: ([\d.]+)em\) \{ \.cp-bar \{ --side: (\d+)px; \} \}/.exec(css).map(Number), [, small, rem] = /@media \(max-width: ([\d.]+)em\) \{ \.cp-bar \.btn \{ font-size: ([\d.]+)rem; \} \}/.exec(css).map(Number);
+  for (const width of [320, 340, 343, 344, 360, 375, 384, 385, 390, 402]) {
+    const side = width <= narrow * 16 ? less : 12, font = 16 * (width <= small * 16 ? rem : 0.95);
+    const needs = (room.next + LABEL.hint + room['to-list']) * font + 6 * side + 16;
+    assert.ok(needs <= width - 32, `${width}: ${needs}`);
+  }
+});
+
+test('during the test there is no choice for the paper: the test sheet has no pictures', async () => {
+  const p = await open(), paper = p.$('#cp-paper');
+  assert.ok(visible(paper));
+  p.toggle.click(); assert.ok(!visible(paper));
+  p.toggle.click(); assert.ok(visible(paper));
+  p.env.restore();
+});
+
 test('the lower button goes through all hidden poses and keeps the focus; at the end it leads to the list', async () => {
   const p = await open(), next = p.$('#cp-next');
   p.toggle.click();
@@ -131,9 +179,11 @@ test('the lower button goes through all hidden poses and keeps the focus; at the
 test('marked poses are listed with the lesson link, can be gone through alone, and the list never tells a hidden name', async () => {
   const p = await open(), next = p.$('#cp-next');
   p.toggle.click();
+  assert.deepEqual([p.$('#cp-to-list').textContent, p.$('#cp-to-list').disabled], ['Your list: 0', true], 'an empty list cannot be pressed');
   for (const n of [5, 3]) { p.button(n).click(); p.mark(n).click(); }
   assert.equal(p.mark(3).getAttribute('aria-pressed'), 'true');
-  assert.equal(p.$('#cp-to-list').textContent, 'Not sure: 2');
+  assert.equal(p.$('#cp-to-list').textContent, 'Your list: 2');
+  assert.equal(p.$('#cp-to-list').disabled, false);
   const items = () => p.$('#cp-unsure').children.map((li) => [li.querySelector('a').getAttribute('href'), li.textContent]);
   assert.deepEqual(items(), [['/koryo.html?pose=3#player', 'Pose 3 Movement 2 (1) · Right side kick'], ['/koryo.html?pose=5#player', 'Pose 5 Movement 2 (3) · Right knifehand strike']]);
   p.$('#cp-again').click();
@@ -296,7 +346,7 @@ test('the link in each lesson opens the text version ready for the test: every p
     const links = [...html.matchAll(/<p class="move-panel-link"><a href="([^"]+)">([^<]+)<\/a><\/p>/g)].map((m) => ({ at: m.index, href: m[1], text: m[2] })), test = links.find((l) => l.href === `/companions/${id}.html#test`);
     const list = html.indexOf('id="move-list"'), text = links.find((l) => l.href === `/companions/${id}.html`);
     assert.equal(test?.text, 'Test yourself: which move comes next?', id);
-    assert.equal(text?.text, 'Read or print this lesson as text', id);
+    assert.equal(text?.text, 'Picture chart and text, to read or print', id);
     assert.ok(test.at < text.at && text.at < list, `${id}: above the poses, practice first`);
     assert.match(read(`companions/${id}.html`), /<div class="cp-poses-head" id="test"><h2 id="cp-poses-title">Poses<\/h2>/, `${id}: without JavaScript the link leads to the poses`);
   }
@@ -318,7 +368,7 @@ test('the link goes on with a test that is not finished, starts a finished one a
   assert.deepEqual(p.env.doc.scrolls.map((s) => s.element.id), ['pose-2'], 'with the pose before it, and the browser does not jump back up to the heading');
   p.env.restore();
   p = await open('koryo', { ...link, session: saved({ shown: Array.from({ length: 52 }, (_, i) => i + 1), last: 52 }) });
-  assert.deepEqual([p.$('#cp-next').textContent, p.$('#cp-to-list').textContent], ['Show pose 1', 'Not sure: 1']);
+  assert.deepEqual([p.$('#cp-next').textContent, p.$('#cp-to-list').textContent], ['Show pose 1', 'Your list: 1']);
   p.env.restore();
   p = await open('koryo', { ...link, session: saved({ on: false }) });
   assert.equal(p.$('#cp-next').textContent, 'Show pose 1', 'after an earlier test was stopped');

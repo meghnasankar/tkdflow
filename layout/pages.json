@@ -45,8 +45,8 @@
       "path": "/companions.html",
       "sitemap": true,
       "name": "Read and print companions for every lesson",
-      "title": "Printable taekwondo forms: every lesson as text — TKDflow",
-      "description": "Read or print every form lesson as plain text: each pose with its count, turn, kihap and spoken instruction. For WT poomsae, ITF patterns and ATA forms."
+      "title": "Printable taekwondo forms: picture charts and text — TKDflow",
+      "description": "Read or print every form as a picture chart or as text: each pose with its count, turn and kihap. For WT poomsae, ITF patterns and ATA forms."
     },
     {
       "file": "school-forms.html",
@@ -56,6 +56,16 @@
       "name": "My school’s forms",
       "title": "My school’s taekwondo forms by belt: make a list — TKDflow",
       "description": "Write down your school’s belts or levels in your own order, add the forms for each, and print the list or share it as a link or QR code. No account."
+    },
+    {
+      "file": "form-draw.html",
+      "card": "form-draw",
+      "key": "forms",
+      "path": "/form-draw.html",
+      "sitemap": true,
+      "name": "Draw a form",
+      "title": "Draw a taekwondo form: random poomsae — TKDflow",
+      "description": "Let the page draw one or two forms from the official poomsae list for your belt, age or black belt test, as at a tournament, or from your own list."
     },
     {
       "file": "compare.html",
@@ -101,200 +111,201 @@
       "sitemap": true,
       "name": "Taekwondo videos",
       "title": "Taekwondo videos: forms and Olympic sparring — TKDflow",
-      "description": "Seven taekwondo videos worth watching, from Kukkiwon, ITF and ATA forms explained move by move to Olympic sparring, with notes on what to look for."
+      "description": "Taekwondo videos: 20 whole WT and ITF forms performed by a person, and seven that explain forms or Olympic sparring, with notes on what to look for."
     },
     {
       "file": "companions/taegeuk-1.html",
       "key": "forms",
       "path": "/companions/taegeuk-1.html",
       "sitemap": true,
-      "title": "Taegeuk 1 (Il Jang): text to read and print — TKDflow",
-      "description": "Printable text of Taegeuk Il Jang (Taegeuk 1), a WT poomsae: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Taegeuk 1 (Il Jang): picture chart and text — TKDflow",
+      "description": "Printable picture chart of Taegeuk Il Jang (Taegeuk 1), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taegeuk-2.html",
       "key": "forms",
       "path": "/companions/taegeuk-2.html",
       "sitemap": true,
-      "title": "Taegeuk 2 (Yi Jang): text to read and print — TKDflow",
-      "description": "Printable text of Taegeuk Yi Jang (Taegeuk 2), a WT poomsae: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Taegeuk 2 (Yi Jang): picture chart and text — TKDflow",
+      "description": "Printable picture chart of Taegeuk Yi Jang (Taegeuk 2), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taegeuk-3.html",
       "key": "forms",
       "path": "/companions/taegeuk-3.html",
       "sitemap": true,
-      "title": "Taegeuk 3 (Sam Jang): text to read and print — TKDflow",
-      "description": "Printable text of Taegeuk Sam Jang (Taegeuk 3), a WT poomsae: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Taegeuk 3 (Sam Jang): picture chart and text — TKDflow",
+      "description": "Printable picture chart of Taegeuk Sam Jang (Taegeuk 3), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taegeuk-4.html",
       "key": "forms",
       "path": "/companions/taegeuk-4.html",
       "sitemap": true,
-      "title": "Taegeuk 4 (Sa Jang): text to read and print — TKDflow",
-      "description": "Printable text of Taegeuk Sa Jang (Taegeuk 4), a WT poomsae: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Taegeuk 4 (Sa Jang): picture chart and text — TKDflow",
+      "description": "Printable picture chart of Taegeuk Sa Jang (Taegeuk 4), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taegeuk-5.html",
       "key": "forms",
       "path": "/companions/taegeuk-5.html",
       "sitemap": true,
-      "title": "Taegeuk 5 (Oh Jang): text to read and print — TKDflow",
-      "description": "Printable text of Taegeuk Oh Jang (Taegeuk 5), a WT poomsae: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Taegeuk 5 (Oh Jang): picture chart and text — TKDflow",
+      "description": "Printable picture chart of Taegeuk Oh Jang (Taegeuk 5), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taegeuk-6.html",
       "key": "forms",
       "path": "/companions/taegeuk-6.html",
       "sitemap": true,
-      "title": "Taegeuk 6 (Yuk Jang): text to read and print — TKDflow",
-      "description": "Printable text of Taegeuk Yuk Jang (Taegeuk 6), a WT poomsae: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Taegeuk 6 (Yuk Jang): picture chart and text — TKDflow",
+      "description": "Printable picture chart of Taegeuk Yuk Jang (Taegeuk 6), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taegeuk-7.html",
       "key": "forms",
       "path": "/companions/taegeuk-7.html",
       "sitemap": true,
-      "title": "Taegeuk 7 (Chil Jang): text to read and print — TKDflow",
-      "description": "Printable text of Taegeuk Chil Jang (Taegeuk 7), a WT poomsae: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Taegeuk 7 (Chil Jang): picture chart and text — TKDflow",
+      "description": "Printable picture chart of Taegeuk Chil Jang (Taegeuk 7), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taegeuk-8.html",
       "key": "forms",
       "path": "/companions/taegeuk-8.html",
       "sitemap": true,
-      "title": "Taegeuk 8 (Pal Jang): text to read and print — TKDflow",
-      "description": "Printable text of Taegeuk Pal Jang (Taegeuk 8), a WT poomsae: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Taegeuk 8 (Pal Jang): picture chart and text — TKDflow",
+      "description": "Printable picture chart of Taegeuk Pal Jang (Taegeuk 8), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/koryo.html",
       "key": "forms",
       "path": "/companions/koryo.html",
       "sitemap": true,
-      "title": "Koryo poomsae: text to read and print — TKDflow",
-      "description": "Printable text of Koryo, a WT poomsae: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Koryo poomsae: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Koryo, a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/keumgang.html",
       "key": "forms",
       "path": "/companions/keumgang.html",
       "sitemap": true,
-      "title": "Keumgang poomsae: text to read and print — TKDflow",
-      "description": "Printable text of Keumgang, a WT poomsae: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Keumgang poomsae: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Keumgang, a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taebaek.html",
       "key": "forms",
       "path": "/companions/taebaek.html",
       "sitemap": true,
-      "title": "Taebaek poomsae: text to read and print — TKDflow",
-      "description": "Printable text of Taebaek, a WT poomsae: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Taebaek poomsae: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Taebaek, a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/pyongwon.html",
       "key": "forms",
       "path": "/companions/pyongwon.html",
       "sitemap": true,
-      "title": "Pyongwon poomsae: text to read and print — TKDflow",
-      "description": "Printable text of Pyongwon, a WT poomsae: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Pyongwon poomsae: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Pyongwon, a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/sipjin.html",
       "key": "forms",
       "path": "/companions/sipjin.html",
       "sitemap": true,
-      "title": "Sipjin poomsae: text to read and print — TKDflow",
-      "description": "Printable text of Sipjin, a WT poomsae: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Sipjin poomsae: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Sipjin, a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/jitae.html",
       "key": "forms",
       "path": "/companions/jitae.html",
       "sitemap": true,
-      "title": "Jitae poomsae: text to read and print — TKDflow",
-      "description": "Printable text of Jitae, a WT poomsae: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Jitae poomsae: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Jitae, a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/chon-ji.html",
       "key": "forms",
       "path": "/companions/chon-ji.html",
       "sitemap": true,
-      "title": "Chon-Ji ITF pattern: text to read and print — TKDflow",
-      "description": "Printable text of Chon-Ji, an ITF pattern: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Chon-Ji ITF pattern: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Chon-Ji, an ITF pattern: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/dan-gun.html",
       "key": "forms",
       "path": "/companions/dan-gun.html",
       "sitemap": true,
-      "title": "Dan-Gun ITF pattern: text to read and print — TKDflow",
-      "description": "Printable text of Dan-Gun, an ITF pattern: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Dan-Gun ITF pattern: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Dan-Gun, an ITF pattern: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/do-san.html",
       "key": "forms",
       "path": "/companions/do-san.html",
       "sitemap": true,
-      "title": "Do-San ITF pattern: text to read and print — TKDflow",
-      "description": "Printable text of Do-San, an ITF pattern: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Do-San ITF pattern: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Do-San, an ITF pattern: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/won-hyo.html",
       "key": "forms",
       "path": "/companions/won-hyo.html",
       "sitemap": true,
-      "title": "Won-Hyo ITF pattern: text to read and print — TKDflow",
-      "description": "Printable text of Won-Hyo, an ITF pattern: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Won-Hyo ITF pattern: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Won-Hyo, an ITF pattern: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/yul-gok.html",
       "key": "forms",
       "path": "/companions/yul-gok.html",
       "sitemap": true,
-      "title": "Yul-Gok ITF pattern: text to read and print — TKDflow",
-      "description": "Printable text of Yul-Gok, an ITF pattern: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Yul-Gok ITF pattern: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Yul-Gok, an ITF pattern: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/joong-gun.html",
       "key": "forms",
       "path": "/companions/joong-gun.html",
       "sitemap": true,
-      "title": "Joong-Gun ITF pattern: text to read and print — TKDflow",
-      "description": "Printable text of Joong-Gun, an ITF pattern: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Joong-Gun ITF pattern: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Joong-Gun, an ITF pattern: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/songahm-1.html",
       "key": "forms",
       "path": "/companions/songahm-1.html",
       "sitemap": true,
-      "title": "Songahm 1 ATA form: text to read and print — TKDflow",
-      "description": "Printable text of Songahm 1, an ATA form: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Songahm 1 ATA form: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Songahm 1, an ATA form: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/songahm-2.html",
       "key": "forms",
       "path": "/companions/songahm-2.html",
       "sitemap": true,
-      "title": "Songahm 2 ATA form: text to read and print — TKDflow",
-      "description": "Printable text of Songahm 2, an ATA form: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Songahm 2 ATA form: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Songahm 2, an ATA form: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/songahm-3.html",
       "key": "forms",
       "path": "/companions/songahm-3.html",
       "sitemap": true,
-      "title": "Songahm 3 ATA form: text to read and print — TKDflow",
-      "description": "Printable text of Songahm 3, an ATA form: every pose with its count, turn, kihap and spoken instruction, linked to the 3D lesson."
+      "title": "Songahm 3 ATA form: picture chart and text — TKDflow",
+      "description": "Printable picture chart of Songahm 3, an ATA form: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "taegeuk-1.html",
       "key": "forms",
       "path": "/taegeuk-1.html",
       "sitemap": true,
-      "title": "Taegeuk 1 (Il Jang) poomsae steps for yellow belts — TKDflow",
+      "title": "Taegeuk 1 (Il Jang) poomsae, white & yellow belts — TKDflow",
       "description": "Taegeuk Il Jang (Taegeuk 1) step by step: a free 3D lesson with spoken instructions and a camera you can turn to any side.",
-      "posesNote": "Reference counts and Korean terms"
+      "about": "The first of the eight Taegeuk forms, built on the trigram ☰ Geon (heaven and light). It is usually counted as 18 movements. Count every technique, and there are 20.",
+      "posesNote": "The lesson shows 20 poses for the 18 movements: a front kick and the punch after it have a pose each, two blocks share a pose with the punch that follows, and the ready position is there at the start and the end."
     },
     {
       "file": "community.html",
@@ -467,7 +478,7 @@
       "path": "/events/british-columbia.html",
       "sitemap": true,
       "title": "Taekwondo events in British Columbia, 2026–2027 — TKDflow",
-      "description": "Taekwondo tournaments in British Columbia by month, 2026–2027: dates, cities, organizations (ATA, Taekwondo Canada) and links to the official event pages."
+      "description": "Taekwondo events in British Columbia by month, 2026–2027: dates, cities, organizations (ATA, Taekwondo Canada) and links to the official event pages."
     },
     {
       "file": "events/brazil.html",
@@ -602,7 +613,7 @@
       "path": "/events/united-kingdom.html",
       "sitemap": true,
       "title": "Taekwondo events in the United Kingdom, 2026–2027 — TKDflow",
-      "description": "Taekwondo tournaments in the United Kingdom by month, 2026–2027: dates, cities, organizations and links to the official event pages."
+      "description": "Taekwondo events in the United Kingdom by month, 2026–2027: dates, cities, organizations and links to the official event pages."
     },
     {
       "file": "events/aau.html",
@@ -666,6 +677,15 @@
       "sitemap": true,
       "title": "World Taekwondo tournaments, 2026–2027 — TKDflow",
       "description": "World Taekwondo tournaments by month, 2026–2027: dates, places, what you can compete in, and links to the official event pages."
+    },
+    {
+      "file": "first-class.html",
+      "card": "first-class",
+      "key": "forms",
+      "path": "/first-class.html",
+      "sitemap": true,
+      "title": "Your first taekwondo class and choosing a school — TKDflow",
+      "description": "How to choose a taekwondo school, which costs to ask about, what to wear, what happens in your first class, ten words to know, and how to tie the belt."
     },
     {
       "file": "belt-test.html",

@@ -15,7 +15,8 @@
           node scripts/build-event-pages.mjs --check   fail if one is stale, missing or left over */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_FILTERS, LABELS, REGION_NAMES, disciplineName, entryNote, eventFiltersToParams, regionName } from '../js/lib/events.js';
+import { DEFAULT_FILTERS, LABELS, LEARNING, REGION_NAMES, disciplineName, disciplinesTitle, entryNote, eventFiltersToParams, regionName } from '../js/lib/events.js';
+import { eventChecklist } from '../js/lib/tournament-guide.js';
 import { calendarFeeds } from '../js/lib/event-calendar.js';
 
 const ROOT = new URL('..', import.meta.url);
@@ -108,7 +109,6 @@ export function dateWords(start, end = start) {
   return a.m === b.m ? `${a.m} ${a.d}–${b.d}, ${a.y}` : `${a.m} ${a.d} – ${b.m} ${b.d}, ${b.y}`;
 }
 const and = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
-const LEARNING = ['Seminar', 'Course', 'Camp', 'Congress'];
 /** People look for tournaments; a page that has mostly courses and seminars says “events”. */
 const kindWord = (events) => (events.filter((ev) => LEARNING.includes(ev.kind)).length * 2 > events.length ? 'events' : 'tournaments');
 const yearsOf = (doc) => `${doc.years[0]}–${doc.years.at(-1)}`;
@@ -124,11 +124,12 @@ function organizers(events) {
 /** The entry of a page in layout/pages.json. */
 export function pageEntry(place, doc) {
   const events = eventsOf(place, doc.events), head = heading(place, events), title = `${head}, ${yearsOf(doc)}`, known = organizers(events).slice(0, 3).map(([name]) => name).join(', ');
-  const start = `${head} by month, ${yearsOf(doc)}: dates, `, descriptions = place.kind === 'organization'
+  const shown = [title, title.replace('tournaments', 'events')].map((t) => `${t} — TKDflow`).find((t) => t.length <= 60) || title;   // what a list of search results has room for
+  const start = `${/tournaments/.test(shown) ? head : head.replace('tournaments', 'events')} by month, ${yearsOf(doc)}: dates, `, descriptions = place.kind === 'organization'
     ? [`${start}places, what you can compete in, and links to the official event pages.`]
     : [`${start}cities, organizations (${known}) and links to the official event pages.`, `${start}cities, organizations and links to the official event pages.`];
   return { file: pageFile(place), card: 'events', key: 'events', path: `/${pageFile(place)}`, sitemap: true,
-    title: [title, title.replace('tournaments', 'events')].map((t) => `${t} — TKDflow`).find((t) => t.length <= 60) || title,   // what a list of search results has room for
+    title: shown,
     description: descriptions.find((d) => d.length <= 155 && !d.includes('()')) || descriptions.at(-1) };
 }
 
@@ -147,7 +148,7 @@ const listAddress = (filters) => `/${LIST}?${eventFiltersToParams({ ...DEFAULT_F
 /** The same choice in the event list. */
 export const inTheList = (place) => listAddress(place.kind === 'organization' ? { organization: place.name } : place.kind === 'state' ? { country: place.country, state: place.name } : { country: place.name });
 
-const outside = (href, text, more = '') => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer"${more}>${text}</a>`;
+const outside = (href, text, more = '') => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer"${more}>${text}<span aria-hidden="true">&nbsp;↗</span></a>`;
 function eventItem(ev, over) {
   const tag = over ? 'h3' : 'h4';   // the coming ones stand below their month, the past ones directly below “Past events”
   // ATA takes the page of a tournament down soon after it (eventPage in js/lib/events.js). The script lets go of such a link
@@ -156,13 +157,17 @@ function eventItem(ev, over) {
   const status = { cancelled: 'Canceled', postponed: 'Postponed' }[ev.status], entry = over ? '' : entryNote(ev), learning = LEARNING.includes(ev.kind);
   const when = !ev.start ? `${ev.year}, dates to be announced` : status === 'Postponed' ? `Was planned for ${dateWords(ev.start, ev.end)}` : dateWords(ev.start, ev.end);
   const types = (ev.eventTypes || []).map((type) => disciplineName(ev, type)), level = ev.organiserClass || (ev.level === 'unspecified' ? '' : LABELS.level[ev.level]);
-  const about = types.length ? `${learning ? 'About' : 'Competition in'}: ${types.join(', ')}${ev.eventTypesPartial ? '; others not stated' : ''}` : learning ? '' : 'What you can compete in is not stated.';
+  // The script changes the words that are only true before the event (js/pages/event-place.js).
+  const title = disciplinesTitle(ev, over || status === 'Canceled'), after = disciplinesTitle(ev, true);
+  const about = types.length ? `${title !== after ? `<span data-past="${after}">${title}</span>` : title}: ${esc(types.join(', '))}${ev.eventTypesPartial ? '; others not stated' : ''}` : learning ? '' : 'What you can compete in is not stated.';
+  const cheapest = ev.cheapestUntil && !over ? `<span class="ep-cheapest" data-until="${ev.cheapestUntil}">Cheapest until ${dateWords(ev.cheapestUntil)}. </span>` : '';
+  const guide = over || learning || status === 'Canceled' ? null : eventChecklist(ev);
   return `<li class="ep-event"${ev.status === 'postponed' ? '' : ` data-last-day="${lastDay(ev)}"`}>
 <p class="ep-date">${when}</p>
 <div><${tag}>${page ? outside(page, name, goes ? ' data-goes' : '') : name}</${tag}>${status ? ` <p><span class="badge badge-red">${status}</span></p>` : ''}
 <p>${esc(ev.location)}</p>
 <p>${esc([organizationName(ev.organization), level, learning ? ev.kind : ''].filter(Boolean).join(' · '))}</p>
-${about ? `<p>${esc(about)}</p>\n` : ''}${ev.registrationDeadline && !status ? `<p${over ? '' : ` data-register-by="${ev.registrationDeadline}"`}>Last day to register: ${dateWords(ev.registrationDeadline)}</p>\n` : ''}${entry ? `<p class="ep-entry">${esc(entry)}</p>\n` : ''}${goes ? `<p class="ep-source"${over ? '' : ' hidden'}>${outside(ev.source, 'Calendar source')}</p>\n` : ''}</div></li>`;
+${about ? `<p>${about}</p>\n` : ''}${ev.registrationDeadline && !status ? `<p${over ? '' : ` data-register-by="${ev.registrationDeadline}"`}>${cheapest}Last day to register: ${dateWords(ev.registrationDeadline)}</p>\n` : ''}${entry ? `<p class="ep-entry">${esc(entry)}</p>\n` : ''}${guide ? `<p class="ep-guide"><a href="${guide.href}">${guide.text}</a></p>\n` : ''}${goes ? `<p class="ep-source"${over ? '' : ' hidden'}>${outside(ev.source, 'Calendar source')}</p>\n` : ''}</div></li>`;
 }
 const listOf = (events, over = false) => `<ul class="ep-events" role="list">\n${events.map((ev) => eventItem(ev, over)).join('\n')}\n</ul>`;
 

@@ -37,7 +37,7 @@ test('every question of every style has one right name and three wrong ones of t
 test('names that mean the same, or are part of each other, never stand together', () => {
   for (const [a, b] of [['low block', 'knifehand low block'], ['outside block', 'outside high block'], ['outside block', 'knifehand block'], ['inside block', 'palm block'], ['diamond block', 'high block'], ['back stance', 'fixed stance'],
     ['walking stance', 'low stance'], ['side kick', 'turning side kick'], ['front kick', 'jump front kick'], ['backfist', 'assisted backfist'], ['hammerfist', 'side punch'],
-    ['knifehand high block', 'outside block'], ['knifehand high block', 'knifehand side block'], ['pulling backfist', 'pulling uppercut']]) {
+    ['knifehand high block', 'outside block'], ['knifehand high block', 'knifehand side block'], ['pulling backfist', 'pulling uppercut'], ['bull block', 'high block'], ['hooking block', 'knifehand block'], ['reverse knifehand block', 'upward palm block']]) {
     assert.ok(clash(a, b, 'wt') && clash(b, a, 'wt'), `${a} / ${b}`);
     assert.ok(all.filter((q) => q.answer === a && (q.move.style === 'wt' || !a.startsWith('knifehand high'))).every((q) => !namesBeside(q, moves).includes(b)), `${b} beside ${a}`);
   }
@@ -161,4 +161,11 @@ test('only the last few lessons stay in memory, and one that did not arrive is a
   assert.equal(asked.join(''), 'abcdb', 'the oldest one made room');
   await assert.rejects(lessonMotion('lost', from)); await new Promise((done) => setImmediate(done));
   assert.equal((await lessonMotion('lost', from)).id, 'lost');
+});
+
+test('on a projector or a TV the answers are written for the back of the room', () => {
+  const css = read('css/move-quiz.css'), big = css.match(/@media \(min-width: 1500px\) and \(min-height: 840px\) and \(orientation: landscape\) \{([^]*?)\n\}/)?.[1] || '';
+  const size = (rule) => Number(big.split(`${rule} {`)[1]?.split('}')[0].match(/font-size: ([\d.]+)rem/)?.[1]);
+  assert.ok(size('.mq-name') >= 1.9, 'the answers'); assert.ok(size('.mq-line > *') >= 2, 'the question');
+  assert.ok(css.indexOf(big) > css.indexOf('@media (min-width: 1000px)'), 'it comes after the rule for laptops, which would win otherwise');
 });

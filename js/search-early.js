@@ -4,5 +4,9 @@
 (() => {
   const root = document.documentElement, asked = new URLSearchParams(location.search);
   root.classList.add('script-on');
+  // The glossary shows one style's words to someone who chose it, there or in an address: its list waits for the script too.
+  let style = asked.get('org');
+  try { style = style || localStorage.getItem('tkdflow.wordStyle.v1'); } catch { /* nothing is kept in this browser */ }
+  if (style) root.classList.add('one-style');
   if (['q', 'style', 'form'].some((name) => (asked.get(name) || '').trim())) root.classList.add('searching');
 })();

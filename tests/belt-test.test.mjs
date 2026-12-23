@@ -35,12 +35,13 @@ test('the list has every form of the library, by style, and every link of every 
  const options=[...main.matchAll(/<option value="([^"]+)" data-org="([^"]+)">([^<]+)<\/option>/g)].map(m=>[m[1],m[2],m[3]]);
  assert.deepEqual(options,forms.map(f=>[f.id,f.category,f.name]),'as in data/forms.json');
  for(const f of forms)for(const kind of ['lesson','text','meaning','test']){
-  const {href,text:words}=planLink(kind,f),file=href.replace(/^\//,'').replace(/#.*/,'');
+  const {href,text:words}=planLink(kind,f),[file,place]=href.slice(1).split('#');
+  if(place)assert.ok(existsSync(new URL('../'+file,import.meta.url))&&read(file).includes(`id="${place}"`),href);
   assert.ok(existsSync(new URL('../'+file,import.meta.url)),href);assert.ok(words.includes(f.name),words);
   if(kind==='lesson')assert.match(read(file),/id="player"/);
  }
  assert.equal(planLink('other',forms[0]),null);
- for(const f of forms.filter(x=>x.category==='itf'))assert.match(read(f.lessonUrl),/layout:lesson-name/,`${f.id}: the meaning stands in the lesson`);
+ for(const f of forms.filter(x=>x.category==='itf'))assert.match(read(f.lessonUrl),/<section class="info-section" id="about-form"/,`${f.id}: the meaning stands in the lesson`);
 });
 
 test('the form comes from the address; anything else gives the plan for any form',()=>{
@@ -68,10 +69,11 @@ test('a chosen form: its name, its links, and only the steps for its style',asyn
  try{
   assert.equal(p.$('bt-choose').hidden,false);assert.equal(p.$('bt-form').value,'yul-gok');
   assert.equal(p.$('bt-for').textContent,'This plan is for Yul-Gok (ITF).');
-  assert.deepEqual(p.links(),{lesson:['/yul-gok.html#player','Yul-Gok lesson'],text:['/companions/yul-gok.html','Yul-Gok as text'],meaning:['/yul-gok.html','What Yul-Gok means'],test:['/companions/yul-gok.html#test','Test yourself on Yul-Gok']});
-  assert.ok(p.shown().includes('meaning')&&p.shown().includes('words-list')&&!p.shown().includes('words'));
+  assert.deepEqual(p.links(),{lesson:['/yul-gok.html#player','Yul-Gok lesson'],text:['/companions/yul-gok.html','Yul-Gok as text'],meaning:['/yul-gok.html#about-form','What Yul-Gok means'],test:['/companions/yul-gok.html#test','Test yourself on Yul-Gok']});
+  assert.ok(p.shown().includes('meaning')&&p.shown().includes('words-itf')&&!p.shown().includes('words')&&!p.shown().includes('words-list'));
   p.choose('koryo');
-  assert.equal(p.location.search,'?form=koryo');assert.ok(!p.shown().includes('meaning')&&p.shown().includes('words'));
+  assert.equal(p.location.search,'?form=koryo');assert.ok(!p.shown().includes('meaning')&&p.shown().includes('words')&&!p.shown().includes('words-itf'));
+  p.choose('songahm-1');assert.ok(p.shown().includes('words-list')&&!p.shown().includes('words')&&!p.shown().includes('words-itf'));p.choose('koryo');
   assert.equal(p.$('bt-progress').textContent,`0 of ${p.shown().length} steps checked · Koryo`);
   p.choose('');
   assert.equal(p.location.search,'');assert.equal(p.shown().length,items.length);
@@ -139,12 +141,14 @@ test('the copied link opens the plan for the chosen form; when copying is refuse
 });
 
 test('a tick writes only the count: the unchanged line about storage is not written again',async()=>{
- const p=await open('?form=koryo');
+ let p=await open('?form=koryo',{storage:null});
  try{
-  const line=p.$('bt-storage'),was=line.firstChild,count=p.$('bt-progress').firstChild;
+  p.check('ask-form');const line=p.$('bt-storage'),was=line.firstChild,count=p.$('bt-progress').firstChild;assert.ok(was,'what goes wrong is told');
   p.check('watch');
   assert.ok(line.firstChild===was,'the same text is still there');assert.ok(p.$('bt-progress').firstChild!==count);
  }finally{p.done();}
+ p=await open('?form=koryo');
+ try{p.check('watch');assert.equal(p.$('bt-storage').textContent,'','nothing to say as long as all is well: where checkmarks are kept stands below the buttons');}finally{p.done();}
 });
 
 test('a browser that refuses to store says so, and the plan still works',async()=>{
@@ -180,7 +184,7 @@ test('the printed plan says where it is on the site, with the chosen form',async
 
 test('the step about words leads to every group that it names',()=>{
  const step=main.match(/<li data-item="words" [^]*?<\/li>/)[0],groups=JSON.parse(read('data/glossary.json')).groups;
- const linked=[...step.matchAll(/words\.html\?group=([a-z-]+)">([^<]+)</g)];
+ const linked=[...step.matchAll(/words\.html\?group=([a-z-]+)&amp;org=wt">([^<]+)</g)];
  assert.deepEqual(linked.map(m=>m[1]),['counting','commands','dojang-words']);
  for(const [,id] of linked)assert.ok(groups.some(g=>g.id===id),id);
 });

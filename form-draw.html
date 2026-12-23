@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-US"><head>
+<!-- layout:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw a taekwondo form: random poomsae — TKDflow</title>
+<meta name="description" content="Let the page draw one or two forms from the official poomsae list for your belt, age or black belt test, as at a tournament, or from your own list.">
+<link rel="canonical" href="https://tkdflow.com/form-draw.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TKDflow">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Draw a taekwondo form: random poomsae — TKDflow">
+<meta property="og:description" content="Let the page draw one or two forms from the official poomsae list for your belt, age or black belt test, as at a tournament, or from your own list.">
+<meta property="og:url" content="https://tkdflow.com/form-draw.html">
+<meta property="og:image" content="https://tkdflow.com/assets/social/form-draw.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TKDflow: Draw a form. Practice for tournaments and tests. The figure of the lessons in the ready stance of Koryo, beside a stack of cards with the name Koryo (고려).">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tkdflow.com/assets/social/form-draw.jpg">
+<meta name="twitter:image:alt" content="TKDflow: Draw a form. Practice for tournaments and tests. The figure of the lessons in the ready stance of Koryo, beside a stack of cards with the name Koryo (고려).">
+<meta name="theme-color" content="#0D1B2A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/js/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Forms Library","item":"https://tkdflow.com/forms.html"},{"@type":"ListItem","position":2,"name":"Draw a form","item":"https://tkdflow.com/form-draw.html"}]}</script>
+<!-- /layout:head -->
+<link rel="stylesheet" href="/css/content.css">
+<link rel="stylesheet" href="/css/form-draw.css">
+<script type="module" src="/js/pages/form-draw.js"></script>
+</head><body data-page="forms">
+<!-- layout:header -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="navbar">
+  <div class="container">
+    <a href="/" class="navbar-logo" data-nav="home">
+      <span class="logo-icon" aria-hidden="true">道</span>
+      <span>TKDflow</span><span class="kr" lang="ko">태권도 플로우</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Open menu</span><span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" aria-label="Main">
+      <ul class="nav-links" id="site-nav">
+        <li><a href="/" data-nav="home">Home</a></li>
+        <li><a href="/forms.html" data-nav="forms" class="active" aria-current="page">Forms Library</a></li>
+        <li><a href="/community.html" data-nav="community">Community</a></li>
+        <li><a href="/competitions.html" data-nav="events">Events</a></li>
+        <li><a href="/referee-guide.html" data-nav="referee">Referee training</a></li>
+        <li><a href="/search.html" data-nav="search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg> Search</a></li>
+        <li class="nav-account" id="nav-account"><a href="/auth.html" class="btn btn-secondary btn-sm nav-account-link">Account</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /layout:header -->
+<main id="main" tabindex="-1">
+ <div class="page-hero fd-hero"><div class="container"><h1>Draw a form</h1><p>At many tournaments and black belt tests, your form is drawn. Practice that here.</p></div></div>
+
+ <div class="container fd-main">
+  <div class="fd-room">
+   <noscript><p class="fd-note">The draw needs JavaScript, which is turned off in this browser. The lists are below: write the names on slips of paper and draw one.</p></noscript>
+   <p class="fd-note fd-wait" id="fd-wait" role="status"><span>Loading the lists…</span> <span class="load-late"><span>This can take a minute on a slow connection. Still nothing after that? </span><a href="">Reload the page</a></span></p>
+
+   <form class="fd-setup" id="fd-setup" hidden>
+    <p class="fd-field"><label for="fd-group">Tournament or test</label><select id="fd-group"></select></p>
+    <p class="fd-field" id="fd-list-field"><label for="fd-list" id="fd-list-label">Your belt or age</label><select id="fd-list"></select></p>
+    <div class="fd-own" id="fd-own" hidden>
+     <details id="fd-own-box">
+      <summary><span id="fd-own-count">Forms on my list: 0</span></summary>
+      <div class="fd-school" id="fd-school" hidden>
+       <p class="fd-field"><label for="fd-level">From “My school’s forms”, up to</label><select id="fd-level"></select></p>
+       <button type="button" class="btn btn-secondary" id="fd-take">Put these on my list</button>
+       <p id="fd-school-said" role="status"></p>
+      </div>
+      <div id="fd-own-forms"></div>
+      <button type="button" class="btn btn-secondary" id="fd-clear">Clear my list</button>
+     </details>
+    </div>
+    <fieldset class="fd-field fd-counts" id="fd-counts"><legend>How many forms?</legend>
+     <label class="fd-tick" for="fd-count-1"><input type="radio" name="fd-count" id="fd-count-1" value="1"><span>One</span></label>
+     <label class="fd-tick" for="fd-count-2"><input type="radio" name="fd-count" id="fd-count-2" value="2"><span>Two</span></label>
+    </fieldset>
+    <div class="fd-field fd-practice">
+     <label class="fd-tick" for="fd-practice"><input type="checkbox" id="fd-practice" aria-describedby="fd-practice-note" checked><span>Not the ones I just had</span></label>
+     <p class="fd-small" id="fd-practice-note">For practice: every form comes up once before one comes again. Real events have their own rules for this.</p>
+    </div>
+   </form>
+
+   <section class="fd-panel" id="fd-panel" aria-label="The draw" hidden>
+    <div class="fd-top"><p class="fd-name" id="fd-name"></p><button type="button" class="btn btn-primary fd-draw" id="fd-draw">Draw</button><p class="fd-times" id="fd-times"></p></div>
+    <p class="fd-said" id="fd-said" role="status"></p>
+    <div class="fd-cards" id="fd-cards"></div>
+    <p class="fd-progress" id="fd-progress"></p>
+   </section>
+
+   <div class="fd-share" id="fd-share" hidden>
+    <p id="fd-words"></p>
+    <p id="fd-rule"></p>
+    <p id="fd-source"><a href="#fd-usatkd">The rule and its source</a></p>
+    <p class="fd-copy"><button type="button" class="btn btn-secondary" id="fd-copy">Copy the link to this list</button> <span id="fd-copied" role="status"></span></p>
+    <p class="fd-field" id="fd-copy-box" hidden><label for="fd-url">Link to this list</label><input id="fd-url" type="text" readonly></p>
+   </div>
+  </div>
+
+  <div class="fd-lists">
+   <h2 id="fd-lists">The lists and the rules</h2>
+   <p>We read these lists in the rules on December 24, 2026. Rules change, so ask the organizer or your instructor before an event or a test. “Taegeuk 4 to 8” means the forms number 4, 5, 6, 7 and 8. There are no lessons here yet for Chonkwon, Hansu and Ilyeo.</p>
+
+   <section aria-labelledby="fd-usatkd">
+    <h3 id="fd-usatkd">Drawn at USA Taekwondo events</h3>
+    <p>One or two forms are drawn for each round: at big events two from the quarterfinal on, and one in most earlier rounds. In a cut-off event, where the best scores go on to the next round, the forms of the round before are left out; for other events the rules do not say whether a form can come again.</p>
+    <table class="fd-table">
+     <caption>Color belts, all ages</caption>
+     <thead><tr><th scope="col">Belt</th><th scope="col">Forms on the list</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Yellow belt <span class="fd-small">8th and 7th geup</span></th><td>Taegeuk 1 and 2</td></tr>
+      <tr><th scope="row">Green belt <span class="fd-small">6th and 5th geup</span></th><td>Taegeuk 1 to 4</td></tr>
+      <tr><th scope="row">Blue belt <span class="fd-small">4th and 3rd geup</span></th><td>Taegeuk 3 to 6</td></tr>
+      <tr><th scope="row">Red belt <span class="fd-small">2nd and 1st geup</span></th><td>Taegeuk 4 to 8</td></tr>
+     </tbody>
+    </table>
+    <table class="fd-table">
+     <caption>Black belts who compete alone</caption>
+     <thead><tr><th scope="col">Age</th><th scope="col">Forms on the list</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Black belt, ages 6–11</th><td>Taegeuk 4 to 8, Koryo, Keumgang</td></tr>
+      <tr><th scope="row">Black belt, ages 12–14</th><td>Taegeuk 4 to 8, Koryo, Keumgang, Taebaek</td></tr>
+      <tr><th scope="row">Black belt, ages 15–17</th><td>Taegeuk 5 to 8, Koryo, Keumgang, Taebaek, Pyongwon</td></tr>
+      <tr><th scope="row">Black belt, ages 18–40</th><td>Taegeuk 7 and 8, Koryo, Keumgang, Taebaek, Pyongwon, Sipjin, Jitae</td></tr>
+      <tr><th scope="row">Black belt, ages 41–50</th><td>Taegeuk 8, Koryo, Keumgang, Taebaek, Pyongwon, Sipjin, Jitae, Chonkwon</td></tr>
+      <tr><th scope="row">Black belt, ages 51 and over</th><td>Koryo, Keumgang, Taebaek, Pyongwon, Sipjin, Jitae, Chonkwon, Hansu</td></tr>
+     </tbody>
+    </table>
+    <p>Your age is counted by the year, not by your birthday. Pairs and teams of ages 31–50 have the list for ages 41–50. The list has no line for white belts. In traditional poomsae, another event, you choose your form: <a href="/first-tournament.html#ft-traditional">see that list</a>.</p>
+    <p class="fd-source-line">Source: <a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt6408541822f2137a/6b05a22f32e090392a98e689/USATKD_Poomsae_Rules.pdf">USA Taekwondo: Poomsae Competition Rules & Interpretation</a>, in effect from January 1, 2027. Art. 6, pp. 10–11; Art. 7, pp. 12–15; Art. 8, pp. 16–17.</p>
+   </section>
+
+   <section aria-labelledby="fd-aau">
+    <h3 id="fd-aau">Drawn at AAU events</h3>
+    <p>One or two forms are drawn for each round. In a cut-off event, where the best scores go on to the next round, the semifinal and the final always have two forms, and no form comes twice. For other events the handbook does not say whether a form can come again.</p>
+    <p>The lists are the same as those of USA Taekwondo above. One thing is missing in the handbook: its table has no line for black belts of ages 8–9. The groups before and after them have the same list, so we use it for them too. Ask the organizer to be sure. In AAU combined forms, another event, you choose your form.</p>
+    <p class="fd-source-line">Source: <a href="https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing">AAU Taekwondo handbook</a>, in effect since November 1, 2026. Ch. 6, Art. 2.2, pp. 91–92; Art. 3, pp. 93–95; Art. 4, pp. 95–97.</p>
+   </section>
+
+   <section aria-labelledby="fd-wt">
+    <h3 id="fd-wt">Drawn by WT rules</h3>
+    <p>Two forms come up in every round, and athletes do not choose them. The rules do not say whether a form can come again in a later round.</p>
+    <table class="fd-table">
+     <caption>Athletes who compete alone</caption>
+     <thead><tr><th scope="col">Age</th><th scope="col">Forms on the list</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Ages 12–14</th><td>Taegeuk 4 to 8, Koryo, Keumgang, Taebaek</td></tr>
+      <tr><th scope="row">Ages 15–17</th><td>Taegeuk 5 to 8, Koryo, Keumgang, Taebaek, Pyongwon</td></tr>
+      <tr><th scope="row">Ages 18–40</th><td>Taegeuk 7 and 8, Koryo, Keumgang, Taebaek, Pyongwon, Sipjin, Jitae</td></tr>
+      <tr><th scope="row">Ages 41–50</th><td>Taegeuk 8, Koryo, Keumgang, Taebaek, Pyongwon, Sipjin, Jitae, Chonkwon</td></tr>
+      <tr><th scope="row">Ages 51 and over</th><td>Koryo, Keumgang, Taebaek, Pyongwon, Sipjin, Jitae, Chonkwon, Hansu</td></tr>
+     </tbody>
+    </table>
+    <p>Pairs and teams of ages 31–50 have the list for ages 41–50.</p>
+    <p class="fd-source-line">Source: <a href="https://www.worldtaekwondo.org/att_file/documents/Poomsae%20Competition%20Rules%20and%20Interpretation%20(In%20force%20as%20of%20September%2030%202024).pdf">World Taekwondo: Poomsae Competition Rules & Interpretation</a>, in force as of September 30, 2024. Art. 6, p. 10; Art. 7.3, p. 12; Art. 8, pp. 14–15; Art. 11.6, p. 18.</p>
+   </section>
+
+   <section aria-labelledby="fd-kukkiwon">
+    <h3 id="fd-kukkiwon">Drawn at a Kukkiwon black belt test</h3>
+    <p>One form is drawn, and the second form is the same for everyone who tests for that rank. Only for the 1st poom are both forms drawn. The draw is held in public on the day of the test. For the 1st poom, the organization that holds the test may do it at another time or in another way.</p>
+    <table class="fd-table is-three">
+     <caption>Forms in the test, by rank</caption>
+     <thead><tr><th scope="col">Rank</th><th scope="col">One is drawn from</th><th scope="col">Always in the test</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">1st poom <span class="fd-small">under 15</span></th><td>Taegeuk 1 to 8: two are drawn</td><td>None</td></tr>
+      <tr><th scope="row">1st dan <span class="fd-small">15 and over</span></th><td>Taegeuk 1 to 7</td><td>Taegeuk Pal Jang</td></tr>
+      <tr><th scope="row">2nd poom or dan</th><td>Taegeuk 1 to 8</td><td>Koryo</td></tr>
+      <tr><th scope="row">3rd poom or dan</th><td>Taegeuk 1 to 8, Koryo</td><td>Keumgang</td></tr>
+      <tr><th scope="row">4th poom or dan</th><td>Taegeuk 1 to 8, Koryo, Keumgang</td><td>Taebaek</td></tr>
+      <tr><th scope="row">5th dan</th><td>Taegeuk 1 to 8, Koryo, Keumgang, Taebaek</td><td>Pyongwon</td></tr>
+      <tr><th scope="row">6th dan</th><td>Taebaek, Pyongwon, Sipjin</td><td>Jitae</td></tr>
+      <tr><th scope="row">7th dan</th><td>Pyongwon, Sipjin, Jitae</td><td>Chonkwon</td></tr>
+      <tr><th scope="row">8th dan</th><td>Sipjin, Jitae, Chonkwon</td><td>Hansu</td></tr>
+      <tr><th scope="row">9th dan</th><td>Jitae, Chonkwon, Hansu</td><td>Ilyeo</td></tr>
+     </tbody>
+    </table>
+    <p>Were you told to show Koryo and one drawn Taegeuk form for your first black belt? In this table, that is the test for the 2nd. Choose “2nd poom or dan” to practice that draw, and ask your instructor which list your test uses.</p>
+    <p>A poom is the black belt rank for people under 15, or under 18 for the 4th poom. The test has other parts too: <a href="/belt-test.html#bt-wt">see the belt test page</a>.</p>
+    <p class="fd-source-line">Source: <a href="https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=27&amp;boardNo=973">Kukkiwon: Promotion Test Rules, in Korean</a>, as changed on June 1, 2026. Art. 17, pp. 5–6; Table 3, p. 23.</p>
+   </section>
+
+   <section aria-labelledby="fd-others">
+    <h3 id="fd-others">What ITF and ATA do</h3>
+    <p><strong>ITF:</strong> patterns are drawn at tournaments too. The information for each event says which patterns color belts need. Several organizations use the name ITF; we read the <a href="https://itf-tkd.org/wp-content/uploads/2026/03/itf-tournament-rules-ver.22.03.2026.pdf">2026 tournament rules of the one with this website</a> (Art. 8.1 and 8.3, pp. 34–35). TKDflow has lessons for only the first six patterns, so there is no ready list here. Choose “My own list” and check the ones you need.</p>
+    <p><strong>ATA:</strong> nothing is drawn. Color belts show the form their instructor picked, and black belts choose from the forms up to their rank (<a href="https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/">ATA tournament rules 2026–2027</a>). For practice, you can still make your own list.</p>
+   </section>
+
+   <h2 id="fd-fair">How the draw works here</h2>
+   <p>Every form on the list has the same chance. Two forms in one draw are never the same. With “Not the ones I just had”, the page goes through the whole list before a form comes again. Without it, every draw is new, so the same form can come up twice in a row. Real events can be different: some leave out the forms of earlier rounds, as the rules above say. Your browser does the draw, and nothing is saved. Your list is in the address of the page, so you can bookmark it or send it. The pictures of the drawn forms load from TKDflow, so the hosting provider can see both.</p>
+   <p>Getting ready for an event or a test? See <a href="/first-tournament.html">your first tournament</a> and <a href="/belt-test.html">the belt test plan</a>.</p>
+  </div>
+ </div>
+</main>
+<!-- layout:footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="logo">TKDflow<span>.</span></p>
+        <p>A free taekwondo learning resource created by Meghna Sankar from her training and research.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="/start-here.html">Start here</a></li>
+          <li><a href="/first-class.html">Your first class</a></li>
+          <li><a href="/history.html">History of taekwondo</a></li>
+          <li><a href="/videos.html">Video gallery</a></li>
+          <li><a href="/forms.html">Forms library</a></li>
+          <li><a href="/techniques.html">Find a technique</a></li>
+          <li><a href="/companions.html">Read and print companions</a></li>
+          <li><a href="/belt-test.html">Belt test plan</a></li>
+          <li><a href="/form-draw.html">Draw a form</a></li>
+          <li><a href="/school-forms.html">My school’s forms</a></li>
+          <li><a href="/learning.html">Saved forms &amp; progress</a></li>
+          <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>
+          <li><a href="/taegeuk-1.html">Taegeuk Il Jang lesson</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Community</h2>
+        <ul>
+          <li><a href="/community.html">Discussions</a></li>
+          <li><a href="/community.html?view=resources">Learning resources</a></li>
+          <li><a href="/competitions.html">Events</a></li>
+          <li><a href="/first-tournament.html">First tournament guide</a></li>
+          <li><a href="/referee-guide.html">Referee guide</a></li>
+          <li><a href="/referee.html">Referee practice</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>About</h2>
+        <ul>
+          <li><a href="/about.html">About &amp; project status</a></li>
+          <li><a href="/founder.html">Meet Meghna</a></li>
+          <li><a href="/about.html#privacy">Privacy</a></li>
+          <li><a href="/about.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-current-year>2026</span> TKDflow</span>
+      <span>Free to use · No ads</span>
+    </div>
+  </div>
+</footer>
+<!-- /layout:footer -->
+</body>
+</html>

@@ -109,6 +109,8 @@
 .event-location { color: var(--gray-600); }
 .event-notes { font-size: .84rem; margin: 12px 0; color: var(--gray-600); }
 .event-entry { color: var(--navy); font-weight: 600; }
+.event-guide { margin: 4px 0; font-size: .9rem; }
+.event-guide .text-link { display: inline-block; padding-block: 11px; }   /* a finger's height */
 .event-links { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
 .event-links .btn, .event-change .btn, .saved-panel .btn, .whole-calendars .btn, .events-section .empty-actions .btn { min-height:44px; }
 .save-event { min-width:92px; padding-inline:10px; gap:6px; }   /* as wide for "Save" as for "Saved": nothing moves under the finger */

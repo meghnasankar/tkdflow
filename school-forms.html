@@ -108,7 +108,8 @@
    <div class="sp-status-row"><p class="sp-status" id="sp-status" role="status" tabindex="-1"></p><button type="button" class="btn btn-secondary btn-sm sp-undo" id="sp-undo" hidden>Undo</button></div>
 
    <section class="sp-list" aria-labelledby="sp-list-title">
-    <p class="sp-print-title">My school’s forms</p>
+    <p class="sp-print-title" id="sp-paper-head">My school’s forms</p>
+    <p class="sp-print-line" id="sp-paper-text"></p>
     <h2 class="sp-screen-title" id="sp-list-title" tabindex="-1">Your list</h2>
     <p class="sp-empty" id="sp-empty">No levels yet. Add your first belt or level above.</p>
     <ol class="sp-levels" id="sp-levels"></ol>
@@ -119,6 +120,14 @@
     <h2 id="sp-tools-title">Share, print, export or import</h2>
     <p class="sp-actions"><button type="button" class="btn btn-primary btn-sm" id="sp-share-open" aria-expanded="false" aria-controls="sp-share">Share this list</button> <button type="button" class="btn btn-secondary btn-sm" id="sp-print">Print this list</button> <button type="button" class="btn btn-secondary btn-sm" id="sp-export">Export a copy (.json)</button> <button type="button" class="btn btn-secondary btn-sm" id="sp-clear">Clear the list</button></p>
     <p class="sp-status sp-share-status" id="sp-share-none" role="status"></p>
+    <details class="sp-paper">
+     <summary>Put your own title and a note on the printed list</summary>
+     <label for="sp-paper-title">Title</label>
+     <input type="text" id="sp-paper-title" maxlength="80" autocomplete="off" placeholder="For example: your school’s name">
+     <label for="sp-paper-note">Note for students or parents</label>
+     <input type="text" id="sp-paper-note" maxlength="160" autocomplete="off" placeholder="For example: This week, please practice the first two forms.">
+     <p class="sp-hint">Both are only on paper: they aren’t saved, and they aren’t in the link.</p>
+    </details>
     <section class="sp-share" id="sp-share" aria-labelledby="sp-share-title" hidden>
      <h3 id="sp-share-title" tabindex="-1">Send the list as a link</h3>
      <p>Everyone who has the link can read the list and pass it on, so check that no one’s name is in it. The link holds the list as it is now: if you change the list later, send a new link.</p>
@@ -164,12 +173,14 @@
         <h2>Learn</h2>
         <ul>
           <li><a href="/start-here.html">Start here</a></li>
+          <li><a href="/first-class.html">Your first class</a></li>
           <li><a href="/history.html">History of taekwondo</a></li>
           <li><a href="/videos.html">Video gallery</a></li>
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/companions.html">Read and print companions</a></li>
           <li><a href="/belt-test.html">Belt test plan</a></li>
+          <li><a href="/form-draw.html">Draw a form</a></li>
           <li><a href="/school-forms.html">My school’s forms</a></li>
           <li><a href="/learning.html">Saved forms &amp; progress</a></li>
           <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>

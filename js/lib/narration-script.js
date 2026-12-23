@@ -153,7 +153,7 @@ function actionText(a,plan){
  // A strike that goes out to the side of the body (each of these lines is joined from words the narrator recorded).
  const aside=a.heading!==undefined&&Math.abs(((a.heading-(plan.after?.facing??plan.after?.chestYaw??0)+540)%360+360)%360-180)>=60;
  if(a.type==='grasp-chamber')return '';
- if(a.type==='palm-block'&&a.mode==='pushing')return `Press the attack away with your ${side} palm.`;
+ if(a.type==='knifehand-turnover-grab')return `Press the attack away with your ${side} palm.`;
  if(a.type==='spearhand'&&a.orientation==='palm-down')return `Thrust your ${side} fingertips forward.`;
  if(a.type==='wrist-release'&&plan.arms?.tradition!=='itf')return `Pull down with your ${side} wrist to release the grip.`;
  if(a.type==='knifehand-high-block'&&a.detail==='twisting')return `Raise your ${side} knifehand outward to block.`;

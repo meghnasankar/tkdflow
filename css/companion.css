@@ -5,9 +5,15 @@
 .cp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 @media (max-width: 340px) { .cp-actions { column-gap: 4px; } }   /* the row must not break only until the text font is there */
 .cp-hero .cp-actions { max-width: none; }   /* on a wide screen the Print button fits into the row, so nothing moves down when it appears */
+/* What the Print button prints. Its place is free from the start, so nothing moves when the script shows it. */
+.cp-paper { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 4px; border: 0; padding: 0; color: rgba(255,255,255,.86); font-size: .92rem; }
+.cp-paper[hidden] { display: flex !important; visibility: hidden; }
+.cp-paper legend { float: left; font-weight: 700; }   /* (a legend is only in the row if it floats) */
+.cp-paper label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.cp-paper input { flex: none; width: 20px; height: 20px; accent-color: var(--red); }
 .cp-main { max-width: 760px; padding-top: 24px; padding-bottom: 56px; }
 .cp-note { color: var(--gray-600); line-height: 1.6; margin-bottom: 20px; }
-.cp-print-url { display: none; }
+.cp-print-url, .cp-lacks { display: none; }
 .cp-about { line-height: 1.6; margin-bottom: 20px; }
 .cp-main h2 { font-size: clamp(1.25rem, 3vw, 1.5rem); margin: 8px 0 10px; }
 /* The map, and from tablets on its words beside it. While the test is on it is away: it shows the turns. */
@@ -26,9 +32,17 @@
 
 .cp-poses { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .cp-poses li { padding: 12px 14px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); overflow-wrap: anywhere; scroll-margin-top: 90px; }
+/* The picture of the pose, beside its words. The words are boxes of their own: next to the picture as long as they have room there (very large
+   letters: below it), and never wrapped around it. */
+.cp-fig { float: left; position: relative; width: 96px; margin: 0 14px 0 0; }
+.cp-fig img { display: block; width: 100%; height: auto; border-radius: 6px; background: #e3e9ee; }   /* the color of the picture, until it is there */
+.cp-fig span { display: block; color: var(--navy); font-size: 18px; font-weight: 700; line-height: 24px; text-align: center; }   /* below the picture: in it the arrow would cover a foot */
+.cp-head, .cp-say { display: flow-root; }
+.cp-head, .cp-meta, .cp-say { min-width: 8em; }
+@media (min-width: 700px) { .cp-fig { width: 9em; margin-right: 18px; } }
 .cp-head { font-weight: 700; color: var(--navy); }
 .cp-head a { color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; margin-right: 4px; }
-.cp-ko { font-weight: 500; color: var(--gray-600); margin-left: 4px; }
+.cp-ko { font-weight: 500; color: var(--gray-600); margin-left: 4px; word-break: keep-all; }
 .cp-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: .86rem; color: var(--gray-600); margin-top: 2px; }
 .cp-kihap { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--red-dark); }
 .cp-say { margin-top: 6px; line-height: 1.6; }
@@ -51,22 +65,30 @@
 .is-test .cp-poses .is-next { box-shadow: inset 4px 0 0 var(--navy); }
 .is-test .cp-head, .is-test .cp-meta, .is-test .cp-say { padding: 0 14px; }
 .is-test .cp-say { padding-bottom: 12px; }
+.is-test .cp-fig { margin: 0 0 12px 14px; }
+.is-test .cp-fig-note { display: none; }
 .cp-pose-btn { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; width: 100%; min-height: 48px; padding: 10px 40px 10px 14px; position: relative; font-size: .95rem; line-height: 1.4; color: var(--gray-600); text-align: left; border-radius: var(--radius-sm); }
 @media (hover: hover) { .cp-pose-btn:hover { background: var(--gray-50); } }
 .cp-pose-btn:focus-visible { outline-offset: -3px; }   /* outside the row the frame would cover the name below it */
 .cp-pose-n { font-weight: 700; color: var(--navy); }
 .cp-pose-btn::after { content: ''; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border: solid var(--gray-500); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .cp-pose-btn[aria-expanded="true"]::after { margin-top: -2px; transform: rotate(225deg); }
-.cp-row-actions { padding: 0 14px 12px; }
+.cp-row-actions { display: flow-root; padding: 0 14px 12px; }
 .cp-mark { min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--gray-400); border-radius: var(--radius-sm); font-size: .9rem; font-weight: 600; color: var(--navy); background: var(--white); }
 .cp-mark[aria-pressed="true"] { background: var(--gold-light); border-color: var(--gold-dark); color: var(--gold-dark); }
 .cp-mark[aria-pressed="true"]::before { content: '✓'; margin-right: 6px; }
 /* Reached with Tab, a control stops clear of the header and of the bar below. */
-.is-test .cp-poses button, .cp-test button, .cp-test input, .cp-result a, .cp-result button, .cp-bar button { scroll-margin: 90px 0 110px; }
+.is-test .cp-poses button, .cp-test button, .cp-test input, .cp-result a, .cp-result button, .cp-bar button { scroll-margin: 90px 0 110px; scroll-margin: 90px 0 calc(60px + 4.5rem); }   /* with large letters the bar has two rows */
 
-.cp-bar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding: 8px 0; background: var(--white); border-top: 1px solid var(--gray-200); }
-.cp-bar .btn { flex: 1 1 auto; padding: 12px; touch-action: manipulation; }   /* quick taps are taps, not a zoom */
+.cp-bar { position: sticky; bottom: 0; z-index: 5; --side: 12px; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding: 8px 0; background: var(--white); border-top: 1px solid var(--gray-200); }
+.cp-bar .btn { flex: 1 1 auto; padding: 12px var(--side); touch-action: manipulation; }   /* quick taps are taps, not a zoom */
 .cp-bar .btn-primary { flex-grow: 3; box-shadow: none; }
+/* Room for “Show pose 52” and “Not sure: 52” from the start: the bar must not get a second row on the way, or the next tap hits another button. */
+#cp-next { min-width: calc(7em + 2 * var(--side)); }
+#cp-to-list { min-width: calc(6.4em + 2 * var(--side)); }
+@media (max-width: 24em) { .cp-bar { --side: 6px; } }
+@media (max-width: 22em) { .cp-bar .btn { font-size: .85rem; } }   /* one row at 320px too */
+.cp-bar [aria-pressed="true"] { background: var(--gold-light); border-color: var(--gold-dark); color: var(--gold-dark); }
 @media (max-height: 20em) { .cp-bar { position: static; } }   /* very large letters or a very low window: the bar would cover the poses */
 .cp-result { margin-top: 28px; line-height: 1.6; }
 .cp-result h2 { scroll-margin-top: 90px; }
@@ -84,17 +106,22 @@
 .cp-more { margin-top: 28px; color: var(--gray-600); }
 
 @media print {
-  @page { margin: 14mm; }
+  @page { margin: 10mm 14mm; }
   .skip-link, .navbar, .footer, [data-print], .cp-actions, .cp-more, .cp-poses-head .btn, .cp-test, .cp-bar, .cp-result { display: none !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
-  .page-hero, .cp-hero { background: none !important; color: #000; padding: 0 0 6pt; }
+  .page-hero, .cp-hero { background: none !important; color: #000; padding: 0 0 3pt; }
   .cp-hero h1, .cp-meta-line, .cp-hero .section-label { color: #000 !important; }
+  .cp-hero .container { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10pt; max-width: none; padding: 0; }
+  .cp-hero .section-label { display: none; }
+  .cp-hero h1 { margin: 0; font-size: 18pt; line-height: 1.2; }
+  .cp-hero .cp-meta-line { max-width: none; margin-top: 0; font-size: 9pt; line-height: 1.35; }
   .cp-main { max-width: none; padding: 0; }
   .cp-print-url { display: block; font-size: 9pt; margin-bottom: 6pt; }
+  .lacks-pictures .cp-lacks { display: block; font-size: 9pt; margin-bottom: 6pt; }
   .cp-poses { gap: 4pt; }
   .cp-poses li { border: 0; border-bottom: 1px solid #999; border-radius: 0; padding: 4pt 0; break-inside: avoid; page-break-inside: avoid; }
   .cp-main h2 { break-after: avoid; page-break-after: avoid; }
-  .cp-to-poses { display: none; }
+  .cp-to-poses, #cp-note-link { display: none; }   /* paper has no links */
   .cp-floor { display: grid; grid-template-columns: 85mm minmax(0, 1fr); column-gap: 8mm; break-inside: avoid; page-break-inside: avoid; margin-bottom: 10pt; }   /* the map stays on the first sheet */
   .cp-floor h2 { grid-column: 1 / -1; }
   .cp-floor-words { margin-top: 0; font-size: 10pt; }
@@ -111,4 +138,26 @@
   .cp-main, .cp-main h2, .cp-main p, .cp-head, .cp-name, .cp-say, .cp-meta, .cp-count, .cp-turn, .cp-ko, .cp-kihap,
   .cp-sources, .cp-sources li, .cp-note, .cp-index li, .cp-index-meta, .cp-floor-words p + p { color: #000; }
   .cp-pose-btn, .cp-pose-n { color: #000; }
+
+  .cp-paper, .cp-paper[hidden], .cp-fig, .cp-fig-note { display: none !important; }   /* words only, and the test sheet */
+  /* With pictures: a chart, six in a row on a sheet of A4 or Letter. The poses are letters of a text to the printer: no browser cuts one in two at
+     the end of a sheet, as some do with the rows of a grid. The head is short and the pictures lose a strip above and below in which no figure
+     reaches (LOOK, the edges in layout/pose-pictures.json), so that a form of 25 poses fits on one sheet. */
+  .prints-chart:not(.is-test) .cp-fig { display: block !important; }
+  .prints-chart:not(.is-test) .cp-fig-note { display: inline !important; }
+  .prints-chart:not(.is-test) > :not(.cp-note):not(.cp-print-url):not(.cp-poses) { display: none; }
+  .prints-chart:not(.is-test) .cp-say, .prints-chart:not(.is-test) .cp-note-counts { display: none; }
+  .prints-chart:not(.is-test) { font-size: 8pt; line-height: 1.3; }
+  .prints-chart:not(.is-test) .cp-note, .prints-chart:not(.is-test) .cp-print-url { display: inline; font-size: inherit; line-height: inherit; }
+  .prints-chart:not(.is-test) .cp-print-url { margin-right: 4pt; }
+  .prints-chart:not(.is-test) .cp-poses { display: block; margin-top: 4pt; font-size: 7.5pt; line-height: 1.2; orphans: 1; widows: 1; }
+  .prints-chart:not(.is-test) .cp-poses li { display: inline-block; vertical-align: top; width: 28mm; margin: 0 .6mm 1mm; padding: 0; border: 0; }
+  .prints-chart:not(.is-test) .cp-fig { float: none; width: auto; margin: 0; }
+  .prints-chart:not(.is-test) .cp-fig img { width: 26.5mm; height: 31.8mm; object-fit: cover; border-radius: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .prints-chart:not(.is-test) .cp-fig span { float: right; margin: 0; padding: 0 1mm; font-size: 13pt; line-height: 1; }
+  .prints-chart:not(.is-test) .cp-head, .prints-chart:not(.is-test) .cp-meta { min-width: 0; font-size: inherit; }
+  .prints-chart:not(.is-test) .cp-head { display: block; }
+  .prints-chart:not(.is-test) .cp-meta { margin-top: 0; gap: 0 4pt; }
+  .prints-chart:not(.is-test) .cp-turn { order: 1; }   /* “Movement 10 KIHAP” is one line, with the turn between them it would be three */
+  .prints-chart:not(.is-test) .cp-meta[data-form]::after { content: attr(data-form); order: 2; flex: 0 0 100%; font-style: italic; }   /* a second sheet says which form it belongs to */
 }

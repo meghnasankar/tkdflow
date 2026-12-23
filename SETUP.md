@@ -16,15 +16,17 @@ options, SMTP, applied SQL) are owner records, kept in the dated sections at the
 
 | Path | What it is |
 |---|---|
-| `*.html` | Pages. Shared head/header/footer are stamped in from `layout/`, and the 23 lesson pages also get their player, pose list, help section and links to other forms from `layout/lesson-*.html`, and the line with the typical belt from `data/forms.json`. What the names and numbers of the ITF patterns stand for, with the sources, is in `data/form-notes.json` |
+| `*.html` | Pages. Shared head/header/footer are stamped in from `layout/`, and the 23 lesson pages also get their player, pose list, help section and links to other forms from `layout/lesson-*.html`, and the line with the typical belt from `data/forms.json`. What the names and numbers of the ITF patterns stand for, with the sources, is in `data/form-notes.json`. The line with a video of a person comes from `data/form-videos.json` (`docs/form-videos.md`) |
 | `layout/pages.json` | Page titles, descriptions, canonical URLs, sitemap/noindex flags (rules: `docs/search-engines.md`) |
 | `styles.css`, `css/*.css` | Global and page styles (no inline styles — CSP forbids them) |
 | `js/site.js` | Navigation + account link, loaded on every page (works without Supabase) |
 | `js/load-check.js` | On the lessons, the referee page and the quiz: says so, and offers a reload, when the page’s own script did not arrive. On the lessons it also asks early for the large files the lesson is about to need (`data-early` on its script tag) |
 | `scripts/pack-avatar.mjs` | Packs the performer (`assets/animation/avatar-v2.*`) into the smaller files that visitors download (`avatar-v3.*`); `--check` says whether they are up to date |
 | `scoreboard.html`, `js/lib/scoreboard.js`, `js/pages/scoreboard.js` | Round timer and scoreboard: the rules and the clock without a page around them, and the page. The match stays in the tab |
+| `form-draw.html`, `data/form-draws.json`, `js/lib/form-draw.js` | “Draw a form”: the official lists with their sources, the draw and the address without a page around them. `form-draw.html` and `first-tournament.html` show the same lists as text; `tests/form-draw.test.mjs` compares them |
 | `js/config.js` | Public site + account-service configuration |
 | `data/move-quiz.json` | The moves that “Which move is this?” (`move-quiz.html`) can ask about, made from the lessons by `scripts/build-move-quiz.mjs` (part of `npm run sync`). Which names may be asked, and which must not stand side by side, is in `js/lib/move-quiz.js`: a new technique is not asked before its name is added there |
+| `assets/poses/`, `layout/pose-pictures.json` | A picture of every pose of every lesson, for the text versions and the printed charts, and what each was made from. Drawn by `scripts/build-pose-pictures.mjs` (part of `npm run sync`; needs Chrome): `docs/pose-pictures.md` |
 | `js/lib/*.js` | Tested logic: catalogue, events, auth flows, validation, DOM helpers |
 | `js/pages/*.js` | One controller per page |
 | `data/*.json` | Content: forms catalogue, events, forum/community preview examples |
@@ -62,7 +64,7 @@ npm run check
 ```
 
 This verifies that the generated files are current (stamped layout and sitemap,
-read and print companions, technique index, quiz moves; each has a `--check` drift mode)
+read and print companions, technique index, quiz moves, pictures of the poses; each has a `--check` drift mode)
 and runs every test:
 script syntax, no inline scripts/handlers/styles or raw HTML injection, no
 `href="#"` or dead local links, labels/accessible names, metadata,

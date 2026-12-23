@@ -19,7 +19,7 @@ const noted=q=>(find(q).note||[]).map(p=>p.text||p).join('');
 
 test('the index is made from the site as it is now, is small, and is what the page accepts',()=>{
  assert.equal(read(FILE),expected(),'run: npm run sync');
- const size=gzipSync(read(FILE),{level:9}).length;assert.ok(size<60*1024,`${size} bytes compressed`);
+ const size=gzipSync(read(FILE),{level:9}).length;assert.ok(size<72*1024,`${size} bytes compressed`);   // Only the search page loads it, once; Vercel sends it about a sixth smaller (Brotli).
  assert.equal(indexProblem(index),null);assert.ok(indexProblem({})&&indexProblem(null)&&indexProblem({...index,pages:null}),'something else is refused');
  assert.doesNotMatch(read(FILE),/[\w.+-]+@[\w-]+\.\w/,'no mail address for collectors');
 });
@@ -58,14 +58,17 @@ const FIRST={
  timer:'pages /scoreboard.html',scoreboard:'pages /scoreboard.html',referee:'pages /referee-guide.html',tournaments:'pages /competitions.html',videos:'pages /videos.html',print:'pages /companions.html',beginner:'pages /start-here.html',glossary:'pages /glossary.html',
  ages:'pages /about.html#age-policy','how old':'pages /about.html#age-policy',privacy:'pages /about.html#privacy',contact:'pages /about.html#contact','delete my account':'pages /about.html#delete-account',password:'pages /auth.html','sign up':'pages /auth.html',account:'pages /auth.html',
  'breaking boards':'words /glossary.html#gyeokpa','practice sheet':'pages /companions.html','for teachers':'pages /school-forms.html','how long is a round':'pages /scoreboard.html','slow motion':'pages /start-here.html#sh-tools',
- uniform:'words /glossary.html#dobok','high section':'words /glossary.html#eolgul','korean numbers':'pages /glossary.html#g-counting','count to 10 in korean':'pages /glossary.html#g-counting',flashcards:'pages /words.html','what to bring':'pages /first-tournament.html#ft-s4',cost:'pages /first-tournament.html#ft-s2','korean commands':'pages /referee-guide.html#rg-commands',
+ uniform:'words /glossary.html#dobok','high section':'words /glossary.html#eolgul','korean numbers':'pages /glossary.html#g-counting','count to 10 in korean':'pages /glossary.html#g-counting',flashcards:'pages /words.html','what to bring':'pages /first-tournament.html#ft-parents-bring',cost:'pages /first-tournament.html#ft-parents-cost','how much does it cost':'pages /first-tournament.html#ft-parents-cost','entry fee':'pages /first-tournament.html#ft-parents-cost',
+ 'is it safe':'pages /first-tournament.html#ft-parents-safe','is taekwondo safe':'pages /first-tournament.html#ft-parents-safe','is it safe for kids':'pages /first-tournament.html#ft-parents-safe','is taekwondo dangerous':'pages /first-tournament.html#ft-parents-safe',hurt:'pages /first-tournament.html#ft-parents-safe','kicked in the head':'pages /first-tournament.html#ft-parents-safe',concussion:'pages /first-tournament.html#ft-parents-concussion',
+ 'beginner tournament':'pages /first-tournament.html#ft-parents-beginner','white belt tournament':'pages /first-tournament.html#ft-parents-beginner','how long does a tournament take':'pages /first-tournament.html#ft-parents-day','weigh in':'pages /first-tournament.html#ft-parents-day','korean commands':'pages /referee-guide.html#rg-commands',
  about:'pages /about.html','about us':'pages /about.html','about tkdflow':'pages /about.html','poomsae scoring':'pages /first-tournament.html#ft-judged',
  ATU:'pages /first-tournament.html#ft-org-atu-title',progress:'pages /learning.html','google sign in':'pages /about.html#privacy-google',
  'referee guide penalties':'pages /referee-guide.html#rg-penalties','how do i score points in sparring':'pages /referee-guide.html#rg-scoring','how a round and a match are won':'pages /referee-guide.html#rg-winning',
 };
 test('what people type finds the right thing first: forms in all spellings, techniques, Korean words, and the common words of parents and children',()=>{
  for(const [q,want] of Object.entries(FIRST))assert.equal(first(q),want,q);
- for(const href of ['/chon-ji.html','/taegeuk-1.html'])assert.ok(group('white belt','lessons').items.some(i=>i.href===href),`white belt, ${href}`);
+ for(const q of ['white belt','first form','beginner'])assert.deepEqual(group(q,'lessons').items.slice(0,3).map(i=>i.href),['/taegeuk-1.html','/chon-ji.html','/songahm-1.html'],`${q}: the first form of each style`);
+ assert.match(group('white belt','lessons').items[0].note,/^First WT form · usually learned as a white or yellow belt/);
  assert.equal(group('koryo side kick','techniques').items[0].href,'/techniques.html?q=side+kick&form=koryo','a technique in one form leads to that form');
  for(const org of ['AAU','ATA','ATU','USA Taekwondo'])assert.ok(find(org).total,org);
 });
@@ -89,13 +92,13 @@ test('a form is found first by its name with the words its style uses, also whil
  assert.ok(!group('koryo side kick','lessons'),'the technique is asked for, not the form');
 });
 
-test('a grade in any spelling finds the pattern that the library finds; the 10th gup finds the first form of both styles',()=>{
+test('a grade in any spelling finds the pattern that the library finds; the 10th gup finds the first form of every style',()=>{
  const own=q=>applyState(index.forms,stateFromParams(new URLSearchParams({q}))).map(f=>f.id),shown=q=>(group(q,'lessons')?.items||[]).map(i=>i.form.id);
  for(const n of [9,8,7,6,5,4])for(const q of [`${n}th gup`,`${n}th kup`,`gup ${n}`,`${n}. kup`,`${n}gup`,`${['fourth','fifth','sixth','seventh','eighth','ninth'][n-4]} gup`,`itf ${n}th kup`]){
   const want=own(q);assert.equal(want.length>0,true,q);assert.deepEqual(want.filter(id=>!shown(q).includes(id)),[],q);
  }
  for(const q of ['10th gup','10. kup','gup 10']){
-  assert.deepEqual(shown(q).sort(),['chon-ji','taegeuk-1'],q);
+  assert.deepEqual(shown(q),['taegeuk-1','chon-ji','songahm-1'],q);
   assert.match(group(q,'lessons').items.find(i=>i.form.id==='chon-ji').note,/ITF white belts \(10th gup\) learn single exercises first\. This is the first pattern, for the 9th gup\./);
  }
 });
@@ -105,6 +108,10 @@ test('a form on paper: “taegeuk 1 pdf” leads to its version to read and prin
  assert.equal(group('itf forms pdf','lessons').items.length,6);assert.equal(first('do-san worksheet'),'lessons /companions/do-san.html');
  for(const q of ['printable forms','poomsae pdf','handout for students','pdf'])assert.equal(first(q),'pages /companions.html',q);
  assert.equal(first('koryo'),'lessons /koryo.html');
+ // The same pages have a chart with a picture of every pose.
+ for(const q of ['taegeuk 1 chart','poster taegeuk 1','taegeuk 1 charts']){assert.equal(first(q),'lessons /companions/taegeuk-1.html',q);assert.equal(find(q).note,null,q);}
+ for(const q of ['poomsae chart','poster','wall chart','picture chart','forms chart'])assert.equal(first(q),'pages /companions.html',q);
+ assert.equal(group('koryo chart','lessons').items[0].title,'Koryo: picture chart and text');
 });
 
 test('questions as people type them: small words more, a silent k, and para taekwondo is no parallel stance',()=>{
@@ -142,9 +149,10 @@ test('forms TKDflow does not have, misspellings and single words: the search say
  assert.match(noted('tae back'),/Did you mean Taebaek\?/);
  assert.equal(betterSpelling(site,find('roundhouse kickx').asked),'roundhouse kick');
  assert.ok(group('uniform','pages').items.some(i=>i.href==='/first-tournament.html#ft-s4'),'the packing list as well as the word');
+ for(const q of ['uniform','dobok'])assert.deepEqual(group(q,'words').items.map(i=>i.href),['/glossary.html#dobok'],`${q} is no question about the ITF word Guk Gi`);assert.ok(group('gi','words').items.some(i=>i.href==='/glossary.html#dobok'));
  const lost=find('hook kick');assert.equal(lost.total,0);assert.ok(singleWords(site,lost.asked).includes('kick'));
  for(const word of singleWords(site,lost.asked))assert.ok(find(word).total,`${word} leads somewhere`);
- assert.match(noted('how to tie a belt'),/no page about tying a belt/);
+ assert.equal(noted('how to tie a belt'),'');assert.equal(first('how to tie a belt'),'pages /first-class.html#fc-belt','there is a page about it now');
  assert.match(noted('classes near me'),/no list of schools/);
 });
 
@@ -155,7 +163,7 @@ test('“Did you mean” offers names, not any word that looks alike; short word
 });
 
 test('a tie in a match is not the tying of a belt; the Korean numbers are missed only as long as the glossary has none',()=>{
- for(const q of ['how to tie','how do I tie my belt','tying a black belt','belt knot'])assert.match(noted(q),/no page about tying a belt/,q);
+ for(const q of ['how to tie','how do I tie my belt','tying a black belt','belt knot']){assert.equal(noted(q),'',q);assert.equal(first(q),'pages /first-class.html#fc-belt',q);}
  for(const q of ['tie','how is a tie decided','how is a tie broken','how do you break a tie in sparring','how to win a tie','what happens in a tie']){
   const [a,b]=group(q,'pages').items;assert.equal(noted(q),'',q);   // the two systems each have their own answer, and the sentence about it is shown
   assert.deepEqual([a.href,b.href],['/referee-guide.html#rg-winning-best','/referee-guide.html#rg-winning-total'],q);

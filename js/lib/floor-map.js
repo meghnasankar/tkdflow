@@ -1,7 +1,7 @@
 /* Draws a floor pattern (floor-plan.js) as a map seen from above. The same drawing goes into the text versions (written by
    scripts/build-companions.mjs) and into the lesson (floor-view.js, when it is opened). The top of the map is the way the performer faces at
    the start, as in the diagrams of the Danish federation's Kukkiwon books, ITF Deutschland and the ATA.
-   Each movement has its number beside the spot where it ends; the point on the label shows the way the performer's body faces there. */
+   Each movement has its number beside the spot where it ends; the point on the label shows the way the performer's stance faces there. */
 export const WIDTH = 320;
 const SCALE = 132, TALLEST = 390;   // units for one metre at most; the pattern's own height at most
 const SIDE = 30, ABOVE = 40, EDGE = 2;   // room for labels beside the pattern, above and below it; what stays free at the edge

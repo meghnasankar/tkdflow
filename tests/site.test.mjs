@@ -340,7 +340,11 @@ test('CI workflow runs the release checks with read-only permissions', () => {
   assert.doesNotMatch(yml, /:\s*write\b/, 'no write permissions');
   assert.match(yml, /node-version: 24/);
   assert.match(yml, /run: npm ci/);
-  assert.match(yml, /run: npm run check/);
+  assert.match(yml, /run: npm run check$/m);
+  // Several runners share the test files. If the parts and their number do not fit together, some tests would never run and nothing would say so.
+  const parts = yml.match(/^ {8}part: \[([\d, ]+)\]$/m)[1].split(', ').map(Number), of = Number(yml.match(/^ {10}NODE_OPTIONS: --test-shard=\$\{\{ matrix\.part \}\}\/(\d+)$/m)[1]);
+  assert.deepEqual(parts, Array.from({length: of}, (_, i) => i + 1));
+  assert.match(yml, /fail-fast: false/);
   assert.match(yml, /persist-credentials: false/);
   // Third-party actions are pinned to full commit SHAs with the release named in a comment (no movable tags).
   const uses = [...yml.matchAll(/uses: ([^\s@]+)@(\S+)(?: # (v\d+\.\d+\.\d+))?/g)].map(m => ({action: m[1], ref: m[2], version: m[3]}));

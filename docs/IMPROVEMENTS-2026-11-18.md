@@ -4634,7 +4634,7 @@ The numbers are those of the site review of 22 December. Each part was built, th
 - **What is new.** All 23 text versions have a "Floor pattern" section: a map of the floor from above with the lines walked, the start, the end, and every movement's number beside the spot where it ends. The point on a label shows the way the performer's body faces there; the page adds that the eyes may look another way (in Taegeuk Pal Jang 5 and 7 they look to the opposite side). The map is part of the page, needs no JavaScript and prints in black on white on the first sheet. While "Test yourself" is on, the map is hidden on the screen and on the test sheet, because it shows the turns. On a phone, where the map and its words fill more than a screen, a link "Go to the poses" stands before it.
 - **Finding the spot of a number.** Each label is joined to its spot by a thin line. The drawing now looks for places where no thin line is hidden on a walked line, no thin lines cross, and no label stands on a walked line unless its own spot is right beside it. In the first version number 9 of Keumgang stood on the wrong side of the start; numbers in Koryo, Taebaek, Sipjin, Chon-Ji, Do-San and Taegeuk Sam Jang had thin lines that lay on a walked line. All 23 maps are free of this now. Three lines of Taegeuk Sam Jang that were drawn slightly crooked are straight.
 - **In the lesson.** "Floor pattern" is a closed line below the player's buttons. When it is opened, the same map marks the present movement (the number is filled, and the piece of line walked is thicker) and follows while the lesson plays. A press on a number goes to that pose; a press a little beside a number takes the nearest one. With the keyboard the map is one stop: arrow keys, Home and End go from number to number, and Enter goes to the pose. In Study view it is a small sign in the corner of the picture from a window width of 1200 px and a height of 561 px, and opens as a strip on the left; in smaller windows Study view leaves it out. The map's files are loaded only when it is opened. If they do not arrive, or the lesson itself does not load, the box says so and leads to the text version.
-- **Where the map comes from.** It is worked out from the motion data that moves the 3D figure, not drawn by hand. Movements in the same direction that follow one another belong to one line. Lines of the same direction are one line when they lie within 0.65 m of each other; the closest two that the diagrams show as separate are about 0.75 m apart on our map (Taegeuk Sam Jang). Each movement moves onto its line. The largest shift from the figure's own spot is 1.2 m (the end of Sipjin), and it changes by less than 0.9 m from one movement to the next.
+- **Where the map comes from.** It is worked out from the motion data that moves the 3D figure, not drawn by hand. Movements in the same direction that follow one another belong to one line. Lines of the same direction are one line when they lie within 0.65 m of each other; the closest two that the diagrams show as separate are about 0.75 m apart on our map (Taegeuk Sam Jang). Each movement moves onto its line. The largest shift from the figure's own spot is 1.2 m (the end of Sipjin), and it changes by less than 0.9 m from one movement to the next. In cat and back stances the hips stay over the back foot, so there the front foot counts, unless the next movement goes on the same way and ends behind it: in Taegeuk 7 the steps to the left stand left of the middle, those to the right on the right, as in the books.
 - **Which way up.** The top of the map is the way faced at the start, for all three styles. The Danish federation's poomsae books, the ITF Germany booklets and the ATA sheets show it like this. The German federation's poomsae cards show it the other way up, and the WT pages say that some books do. The ITF pages explain the letters A, B, C and D, and the ATA pages the compass points.
 - **The words.** One to four short sentences for each form say how it goes over the floor. A test compares the order of the lines, the shape and the place of the end with the motion data. Where the figure walks a side line on one side of the middle only and the diagrams draw it to both, the words say so (Taegeuk 2, 3, 4, 6, 8 and Jitae).
 
@@ -4653,7 +4653,7 @@ The comparison was of the lines, by eye. The position of each single movement wa
 
 The maps were not bent to hide these.
 
-- **A line on one side only.** The diagrams draw these lines to both sides of the middle; the figure stays on one side of it: Taegeuk Yi Jang 13–14 (right), Taegeuk Sam Jang 7–10 (left), Taegeuk Sa Jang 9–12 and 15–18 (right), Taegeuk Yuk Jang 12–15 (left), Taegeuk Pal Jang 20–27 (left) and Jitae 25–28 (left; both sides in the German card, the Danish diagram does not have this line). The Danish tables place Taegeuk Yi Jang 14, Taegeuk Sa Jang 11–12 and 17–18 on the left, and Taegeuk Sam Jang 9–10, Taegeuk Yuk Jang 14–15 and Taegeuk Pal Jang 24–27 on the right. In Taegeuk Il Jang the far line (13–16) goes only 6 cm past the middle on the right. The words beside the maps name the first six; the motion was not changed. In Do-San the published diagram has the first line only on the left and the far line only on the right, as on our map.
+- **A line on one side only.** The diagrams draw these lines to both sides of the middle; the figure stays on one side of it: Taegeuk Yi Jang 13–14 (right), Taegeuk Sam Jang 7–10 (left), Taegeuk Sa Jang 9–12 and 15–18 (right), Taegeuk Yuk Jang 12–15 (left) and Taegeuk Pal Jang 20–27 (left). (Jitae 25–28 goes to both sides on the map, as in the German card, since its numbers stand at the front foot; the Danish diagram does not have this line.) The Danish tables place Taegeuk Yi Jang 14, Taegeuk Sa Jang 11–12 and 17–18 on the left, and Taegeuk Sam Jang 9–10, Taegeuk Yuk Jang 14–15 and Taegeuk Pal Jang 24–27 on the right. In Taegeuk Il Jang the far line (13–16) goes only 6 cm past the middle on the right. The words beside the maps name these five forms; the motion was not changed. In Do-San the published diagram has the first line only on the left and the far line only on the right, as on our map.
 - **Jitae 25–28 and the end.** The figure walks a second line 1.0 m behind the start and ends 1.3 m behind it. The German card shows this too; the Danish diagram has only one line there.
 - **Sipjin, the end.** The figure ends 1.8 m behind the start and 0.9 m to its left. The map shows the end on the middle line, 1.0 m behind the start. The German cards say that the end does not have to be the start.
 - **Ends drawn at the start although the figure stops beside it:** Do-San 0.79 m, Yul-Gok 0.76 m, Taegeuk Oh Jang 0.70 m, Joong-Gun 0.61 m, Songahm 3 0.60 m, Taegeuk Pal Jang 0.56 m, Won-Hyo 0.54 m, Chon-Ji 0.45 m. The ATA diagram of Songahm 3 closes at the start.
@@ -5028,3 +5028,648 @@ Two people used the site for the first time, one as a ten-year-old white belt an
 - **Checklists: the way back to one's own marks.** The belt test plan and the first tournament checklists keep the checkmarks separately for each form and each organization. Whoever came back without the exact link saw an empty list. The page now says "You have checkmarks for Koryo" and opens that plan with one press.
 - **Study view on a big screen:** the floor pattern is a small sign in the corner of the picture. Opened it stands in a strip on the left, and the performer and the buttons share the rest at a size that fits.
 - Tests: `tests/site-menu.test.mjs` (menu), `tests/lesson-early.test.mjs` (effects), `tests/lesson-page.test.mjs` and `tests/study-view.test.mjs` (floor pattern in Study view), and the tests of the pages named above.
+
+## 24 December 2026 — Release 6: the first form, the first class, the first tournament
+
+The numbers are those of the site review of 22 December. Each part was built, then tried and reviewed again before it was put together.
+
+### Draw a form (`form-draw.html`)
+
+At poomsae events of USA Taekwondo, AAU and World Taekwondo, and in the Kukkiwon's black belt test, people do not choose their form: it is drawn. The new page lets a student, a parent or an instructor practice that.
+
+- **The draw.** Choose the event or test and the belt, age or rank, and press one large button. One or two forms come up with name, Hangul, "Taegeuk 4" beside "Taegeuk Sa Jang", and the picture of the library. Two links lead to the lesson at its first pose and to the text version with "Test yourself". The button then says "Draw again" and stays where it is. Each draw has a number, because the same form can come up twice in a row. On a wide screen the panel grows to 1,680 px and the names are 70 to 102 px high, for a projector. The forms fade in within 0.2 seconds, and not at all with reduced motion. A screen reader hears one sentence for each draw.
+- **The lists** stand once in `data/form-draws.json`, with document, edition, article and page, read on December 24, 2026:
+  - USA Taekwondo, Poomsae Competition Rules & Interpretation, in effect from January 1, 2027 (https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt6408541822f2137a/6b05a22f32e090392a98e689/USATKD_Poomsae_Rules.pdf): Art. 6–8, pp. 10–17. Color belts by belt, black belts by age including adults.
+  - AAU Taekwondo handbook, in effect since November 1, 2026 (https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing): Ch. 6, Art. 2.2, 3 and 4, pp. 91–97. Same lists as USA Taekwondo. In a cut-off event the first round has one or two forms, the semifinal and the final always two, and no form comes twice (p. 96).
+  - World Taekwondo, Poomsae Competition Rules & Interpretation, in force as of September 30, 2024 (https://www.worldtaekwondo.org/att_file/documents/Poomsae%20Competition%20Rules%20and%20Interpretation%20(In%20force%20as%20of%20September%2030%202024).pdf): Art. 6, 7.3, 8 and 11.6, pp. 10–18. The outline of the 2026 World Taekwondo Poomsae Championships has the same lists (https://worldtkd.simplycompete.com/files/eventDocuments/058a9ecc-583d-456d-8b65-0970632ecf04.pdf, p. 5).
+  - Kukkiwon, Promotion Test Rules in Korean, as changed on June 1, 2026 (https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=27&boardNo=973): Art. 17, pp. 5–6, and Table 3, p. 23. 1st poom to 9th dan. One form is drawn and one is always the same; only for the 1st poom are both drawn.
+- **How many forms, and can one come twice?** The page says for each list what its rules say. Where the rules are silent (single elimination at USA Taekwondo, other formats than cut-off at AAU, later rounds at World Taekwondo), the page says that they do not say.
+- **Forms without a lesson.** Chonkwon, Hansu and Ilyeo are on official lists, so they are drawn too. The card says that there is no lesson yet and links to the Kukkiwon's poomsae pages.
+- **ITF and ATA** have no ready list. ITF patterns are drawn too (ITF Tournament Rules 2026, Art. 8.1 and 8.3, pp. 34–35, https://itf-tkd.org/wp-content/uploads/2026/03/itf-tournament-rules-ver.22.03.2026.pdf), but the event says which ones, and only six have a lesson here. At ATA nothing is drawn (https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/). For both the page offers "My own list".
+- **My own list.** Choose any of the 23 forms, or take those up to a level from "My school's forms" if that list is in the browser. The page only reads it. Names typed there by hand have no lesson and are left out, and the page says how many.
+- **Fair.** The numbers come from the browser's own source of random numbers, without the small error that a simple remainder makes. "Not the ones I just had" is on at first: the page goes through the whole list before a form comes again, and the forms on the screen wait when the list starts again. Without it, every draw is new and a form can come twice in a row. The page says that this is for practice and that real events have their own rules: cut-off events of USA Taekwondo and AAU leave out forms of earlier rounds.
+- **Address.** List, own forms, number and kind of draw are in the address, so it can be bookmarked or sent ("Copy the link to this list"). Another list is a step for the Back button. Back from a lesson shows the same draw again. A link inside the page ("The rule and its source", the skip link) leaves the forms, their number and the pass through the list as they are. After Back or Forward to another list, the box with the link to copy is closed, so nobody sends the link of the wrong list. The ticks of "My own list" are kept while an official list is shown. Unknown words in the address are left out. Nothing is stored.
+- **Without JavaScript** all lists, rules and sources can be read as tables on the page.
+- **Ways to the page.** The tournament guide where it says that forms are drawn, and in the row for adults, which until now only pointed to page 17 of the rules; the belt test page (step 3 and the part about the Kukkiwon's test); the tools of the forms library; the footer; the site search ("random poomsae", "poomsae draw", "which form will be drawn").
+
+#### Checked
+
+- The lists are typed a second time in the test and compared with the data, the tables on the page and the tables in the tournament guide.
+- 20,000 draws of every list, one and two forms, real and practice: every form equally often within five standard deviations, never two the same. The test uses a fixed row of random numbers, so it cannot fail by chance.
+- Ten faults put in on purpose (a changed list, an uneven draw, a lost step for Back and others) each made a test fail. After a review, seven points were repaired, each with a test that fails without the repair: what the page says about real events, the forms after a link inside the page, the link box after Back, the Hangul on a phone held sideways, the AAU rule, the focus ring on the navy panel (now white), and the ticks after Back and Forward.
+- In the browser: 320, 390, 402, 768, 1280 and 1920 px, and sideways 667 × 375, 750 × 292, 844 × 390 and 932 × 430, where both names are in view under the button; letters at 200 % at 320 px, the longest name, keyboard alone, reduced motion, no JavaScript, Back and Forward, a made-up address. Nothing is cut off and nothing scrolls sideways.
+
+#### Open
+
+- On the smallest phones held sideways (568 × 320) the names end just below the screen, so one has to scroll a little.
+- The AAU table has no line for black belts of ages 8–9. The page uses the list of the ages before and after them, which is the same, and says so. AAU could confirm it.
+- Pairs and teams of ages 31–50 have another list than single athletes of 31–40. The page says so in one sentence; there is no choice of its own for them.
+- When a new edition of the rules comes out, change `data/form-draws.json`, the tables in `form-draw.html` and `first-tournament.html`, and the lists in the test.
+
+### Every form as a picture chart
+
+**What is new.** Each text version of a lesson now has a picture beside each of its poses, and prints as a picture chart. Students and teachers often ask for exactly that: all moves of a form on one or two sheets.
+
+- **The pictures.** All 748 poses of the 23 lessons have one: 320 × 400 pixels, 4.2 KB at most, 2.9 MB together. They show the lesson's own figure in the lesson's own pose, whole, on a plain light background and at one scale. A record keeps what each picture was made from. The site check names every picture that is out of date and needs no browser for that; only those are drawn again. `docs/pose-pictures.md` says how, and what to do without a browser that draws 3D.
+- **The side.** We tried two ways with Taegeuk Sam Jang and Yul-Gok. Seen from a fixed place like a judge's, Taegeuk Sam Jang 26–35 and Yul-Gok 26–28 and 33–37 show only a back, and the punches of Yul-Gok 2–7 and 16–22 come straight at the viewer and hide themselves. So the camera turns with the performer, and an arrow tells the way the stance faces. The arrow is the same as in the lesson's list of poses and on the floor pattern; a test compares all three. The sides come from "Which move is this?", where they were chosen so that a move can be recognized. Koryo 42 and Sipjin 39 got a side of their own, because an arm or a shoulder hid the move.
+- **What the arrow means in a side kick.** In 23 of the 26 side kicks the hips are turned 85° away from the arrow, and the arrow is the way the kick goes. The note above the poses names these poses of the form; the words of the floor pattern say it too. In Songahm 1 (8 and 17) and Jitae 30 the body does face the way of the arrow.
+- **On the page.** The picture is 96 px wide on a phone and 144 px on a wider screen. The arrow stands below it, so it covers no foot. Only pictures near the screen load (none to five at the start, depending on the screen), and nothing moves when they come. The words beside a picture say what it shows, so a screen reader passes over it. With letters twice as large the words go below the picture.
+- **"Test yourself."** "Everything" hides the picture and the arrow too: they would tell the move and the turn. A new button, "Picture", shows the next pose without its words, as a hint. That is the better exercise, because first you remember, then you get help, then you check. "Only the names" leaves the pictures in place, so they ask the question. The bar with the buttons has one row on every phone from 320 px on and keeps its height for all poses, so quick taps always hit the same button.
+- **On paper.** Beside the Print button you choose "With pictures" or "Words only". The chart has six poses in a row, each with its number, name, count, arrow, turn and kihap. Without the turn, a full turn of Keumgang would look like no turn, and a turn of 270° like a quarter turn the other way. The first pose of each row names the form, so that loose second sheets can be told apart. On top stand the form, the belt and the address of the lesson. Every form fits on one or two sheets, A4 or Letter. The 25 poses of Taegeuk Yi Jang and Songahm 2 fit on one sheet. The Print button waits until all pictures are there, 8 seconds at most, and asks again for one that failed. The browser’s own print command cannot wait: if pictures are missing then, it prints the words, and a line says how to get the chart. "Words only" prints the text with the floor pattern as before. The test sheet has no pictures.
+- **Ways to it.** The lesson says "Picture chart and text, to read or print". The page of all text versions, Start here, the page titles and the descriptions name the pictures. The site search finds "taegeuk 1 chart", "poomsae chart" and "poster".
+
+**Checked.** Every one of the 748 pictures was looked at. The charts of Taegeuk Il Jang, Koryo, Yul-Gok, Songahm 3 and Jitae were looked at page by page on both paper sizes, and Jitae also in gray. For all 23 forms on both sizes every picture on paper was counted: none is missing. The edges of all figures were compared with the part that is printed: none is cut. The chart and the words were also printed with Safari’s engine on a Mac, with all pictures, with slow ones and with a blocked one. Thirteen quick taps on one spot at 320 and 360 px showed poses 1 to 13. The pages were measured at 320, 360, 390, 768, 1024, 1280 and 844 × 390, and with letters twice as large: nothing goes past the side and nothing jumps. Printing was also tried without a script, on a slow line, and with pictures that do not come.
+
+**Older tests changed on purpose.** The tests of the text versions allow for the form’s name in the count line. The tests of the text versions, of "Test yourself" and of the page titles now expect the new titles, the new line in the lesson and the picture in each row. One of them asked for an order of the links in the lesson that the lesson no longer had, and could not pass before this work either; it now asks for the order that is there. The whole test suite has not been run, only the tests these changes touch.
+
+#### Poses that look wrong or alike
+
+Nothing was changed in the movements. Someone who knows the forms should look at these.
+
+- **Taegeuk Il Jang 6 and 11** ("Low block + middle punch") are two moves in one pose. The picture shows only the punch at the end.
+- **Keumgang 17 and 18** (both "Large hinge") look the same. 10 and 11, 20 and 21, 27 and 28 differ only in the head.
+- **Koryo 24 and 27** ("Opening block") look the same; they are the same move, done twice.
+- **Jitae 34 and 35** (both "Right middle punch") differ only in the leg in front.
+- **Jitae 30** ("Right side kick"): the foot stands upright, as in a front kick, and the kick is higher than in Jitae 33 ("Left side kick").
+- **Koryo 44** ("Left target hammerfist"): the hands are low in front of the belt and hard to make out at 96 px.
+- **Pyongwon 6 and 19** (rising elbow): the arm covers the face.
+- **Small hinges on one leg** (Taebaek 27, Pyongwon 17, Jitae 29): the raised knee covers part of the belt; the pose on the other leg is clearer.
+- **Sipjin 33 and 39** have the same name ("Small hinge"), but in 39 the hips are turned much farther.
+
+#### Open
+
+- The charts were printed to files with Chrome and with Safari’s engine. The Safari app, an iPhone, Firefox and a paper printer have not been tried.
+- With the browser’s own print command many people will get the words, not the chart, if they have not scrolled through the page. That is on purpose: loading all pictures on every visit would cost each reader about 130 KB for a chart that few print.
+- If the figure or its light changes, all 748 pictures have to be drawn again (about half a minute) and looked at.
+
+### The first screen of a lesson
+
+**The lesson is on the first screen.** On a phone each of the 23 lessons now opens with the way back, the name with its Hangul, one line (“WT · usually 1st dan black belt · 30 movements”) and the whole performer with “Play lesson” on her, without scrolling. Before, the picture began 742 to 994 px down the page at 390 × 664; now it begins at 191 px. Measured on all 23 lessons, the lower edge of the small Play button is at most at 529 px of 664 (390 px wide), 535 of 640 (360), 561 of 752 (430) and 540 of 568 (320). At 320 × 568 the instruction needs a short scroll. The badges, the button “Jump to the player” and the long text on top are gone. What the form means, the typical belt, the level, the organization and the number of movements stand once, under “About this form” below the list of poses. Both blocks come from `layout/lesson-top.html` and `layout/lesson-about.html` through `scripts/sync-layout.mjs`.
+
+**Tips for beginners.** The sentence “Study the source-based sequence…” is gone. Below the camera buttons every lesson says the same: choose “Stop after each move” or “Repeat this move”, slow it down, look from behind; Study view is larger, and the text version has every move in words. It is written once, in `layout/lesson-player.html`.
+
+**One number, one word.** “30 reference counts” is now “30 movements” in the lessons, the text versions, the comparison page and the share pictures (22 pictures drawn again). One sentence above the list of poses says why a lesson has more poses than movements; the script works it out from the numbers and leaves out the part about movements with several parts where there are none. Taegeuk 1 keeps both ways to count: 18 movements, or 20 if every technique is counted.
+- WT: the 14 numbers equal the numbers of movements in the WT material already in the research notes (18, 18, 20, 20, 20, 19, 25, 27; 30, 27, 26, 21, 28, 28).
+- ITF: the six numbers equal those of the ITF texts already in the research notes (19, 21, 24, 28, 38, 32).
+- ATA: 18, 23 and 28, read on December 24, 2026 on ATA’s own form sheets: https://media.atamartialarts.com/media/11789/9th-grade-white-belt-form-songahm-1final.pdf, https://media.atamartialarts.com/media/11050/8th-grade-orange-belt-form-songahm-2final.pdf, https://media.atamartialarts.com/media/11049/7th-grade-yellow-belt-form-songahm-3final.pdf. The ready position has no number there.
+
+**The order in the player.** Picture, time, Previous / Play / Next, name and instruction, then the step buttons, speed and practice, then effects, Study view and camera. The voice has its button on the picture, so it can be switched off before the first press on Play. The page has the same order in its source, so Tab follows what is seen (WCAG 2.2, 1.3.2 and 2.4.3); no style rule changes the order. After “Play lesson” at 390 × 664 the picture, the instruction and Pause are on the screen together, without moving the page. The box with the instruction keeps room for the longest of all 748 poses at every width, so no button moves while a lesson plays. The longer description moved to the end of the box (“More about this pose”).
+
+**The picture stays in sight while the buttons under it are used.** The camera buttons are now below the picture, too far down for a phone to show both. So the picture stops below the header while the page moves past the player: with “Armwork”, “From behind”, the speed or the practice mode under the thumb, the performer is visible (69 to 315 px at 390 × 664; the same at 320 × 568 up to 1440 × 900). Tab and Shift+Tab stop below the picture, not behind it. Windows lower than 540 px, such as a phone held sideways, have no room for this: there the page goes back to the picture after a press on a camera button, as it does after choosing a pose in the list. In Safari before version 16 the upper corners of the box are square; nothing else differs.
+
+**Study view.** The same order, with the picture first. Upright phone: the picture is as large as before (192 px at 390 × 664), and it no longer changes its height with the length of the text. Phone held sideways: nothing has to be scrolled at 844 × 390 any more (before: 12 px with the longest texts). The voice button stands beside “Effects on” there, at every size: on a small picture it lay over “Play lesson”. A window of 800 × 540 now has the picture beside the controls, 526 px high instead of 224. The picture keeps to the height of the window when the window is made smaller, when a tablet is turned, and while a lesson plays, also with letters at 200 %. Laptop and large screens keep the picture on the left with its full height; the floor pattern still opens beside it. In the lowest wide windows (1200 × 561) with the floor pattern open, the longest text still makes the right side scroll by 46 px (before: 126).
+
+**Links to a pose.** `?pose=12#player` stops with the picture 16 px below the header, not at a row of buttons. “What Yul-Gok means” in the belt test plan leads to “About this form” (`#about-form`), and the heading stays below the header while the list of poses arrives above it. Whoever has scrolled or touched the page in the meantime is left where they are. This uses `js/lib/linked-place.js`, which is older than this release.
+
+**Share this pose.** Where the browser has a share sheet, a button beside “Copy pose link” hands over the lesson, the move and the link. Elsewhere it is hidden. Closing the sheet says nothing; if sharing fails, the link is copied instead.
+
+**Without JavaScript, without 3D, on a slow connection, with large letters.** Without JavaScript the link to the text version stands where the picture would be, on the first screen. If 3D fails, the message stands in the picture’s place and the controls work; the box grows with the message, so that all of it can be read with letters at 200 %, below the voice button. On a slow connection “Loading the 3D character…” holds the place. Layout shift: 0 to 0.0002 on a phone, 0.014 at 1280 × 720. With letters at 200 % nothing runs off the side; the picture then starts lower, and the voice button touches the top of the performer’s head. In Study view on an upright phone the controls then have to be scrolled.
+
+**Height of the page** (px, before and now):
+
+| Lesson | 320 × 568 | 360 × 640 | 390 × 664 | 430 × 752 |
+|---|---|---|---|---|
+| Koryo | 6304, 5981 | 5829, 5507 | 5688, 5377 | 5534, 5335 |
+| Yul-Gok | 7024, 6643 | 6511, 6163 | 6311, 5910 | 6098, 5817 |
+| Taegeuk 1 | 5867, 5839 | 5495, 5405 | 5383, 5234 | 5215, 5171 |
+| Songahm 2 | 6135, 5783 | 5718, 5399 | 5577, 5223 | 5442, 5207 |
+| Chon-Ji | 6613, 6233 | 6092, 5798 | 5926, 5526 | 5681, 5450 |
+
+**Checked.** Five lessons at eight widths and in Study view at five sizes, before and after, every picture looked at; all 23 lessons measured on four phone sizes. After the review: Study view at ten window sizes for 13 seconds each, idle and playing (844 × 390 also with letters at 115 % and 200 %), and at four sizes changed while it was open; every pose of the longest lesson text (Taebaek) in Study view at ten sizes, where no button moves while the floor pattern is closed; the camera buttons at twelve sizes; the link to “About this form” at five; the message without 3D at four, at three of them also with letters at 200 %; 36 steps with Tab and 36 with Shift+Tab at four sizes and with letters at 200 %. New tests in `tests/lesson-first-screen.test.mjs`.
+
+**Still open.** With the floor pattern open in the lowest wide windows (1200 × 561), the buttons below the text move by up to 46 px from pose to pose. At 320 × 568 the last row of camera buttons in Study view needs a short scroll (44 px). The measurements come from one browser engine that imitates phones. The share sheet, the first screen and Study view should be tried once on a real iPhone and a real Android phone. The footer is 1225 px of every page on a phone, and the list of poses 770; making those shorter would shorten the page the most.
+
+### From every lesson to a person who performs the form
+
+#### What changed
+
+- **One line in 20 lessons.** Right below the player it says, for example: "See a person perform it: Koryo by the Kukkiwon, 1:06 (opens YouTube)". The link starts where the form starts. The line says what else is in the video, because YouTube shows a longer time. Where it was seen in that video, one sentence says what to watch for. It is a plain link: no player, no picture, and the lesson still asks no other host for anything. The box with "Save form" comes after the line, also for the keyboard and for a screen reader.
+- **Three lessons without a line.** Songahm 1 to 3: no video from ATA itself was found. The lesson says nothing, and the gallery says that none was found.
+- **A list in the video gallery, "Whole forms, performed by a person".** By style, with name, who performs, how long it takes, and the lesson. A link above the cards leads to it, and its heading stops below the page header. The seven cards stay as they were.
+- **One source.** `data/form-videos.json` holds the addresses, times, titles, the date of the check and the differences. The lines and the list are written from it.
+- **Search.** "koryo video", "taegeuk 3 video", "real speed" and "form videos" lead to the list. "watch taegeuk 3" shows the lesson first and then the list. "taegeuk 1 video" and "taegeuk 8 video" show the card about that form too. "ITF", "ATA" and "WT" still show first what these are: the headings in the list are no answers of their own.
+- **For the owner.** `docs/form-videos.md` says how to replace a video that is gone, and what to look at.
+
+#### How the videos were chosen
+
+- WT: the Kukkiwon published a series in 2020 and 2021 with one video for each form. Each begins with the whole form at real speed and goes on with explanations. A newer series of 2025 teaches the Taegeuk forms. The one for Taegeuk 1 was looked through and has no whole performance. The description of the one for Taegeuk 8 says that the series is not a plain demonstration. The videos for Taegeuk 2 to 8 of that series were not looked through.
+- ITF: the channel ITF HQ published all six patterns between December 2025 and January 2026. Each shows single parts first and then the whole pattern. There are several organizations named ITF. The lessons follow the booklets of ITF Deutschland.
+- ATA: the channel that atamartialarts.com links to has weapon forms, but a search of it found no Songahm 1 to 3. Videos of single schools and instructors were left out.
+
+#### What was checked, and how far
+
+All 20 addresses answered on December 24, 2026 with the title and channel below. They play without signing in. Every performance was looked at from the first ready position to the last, in still pictures one or two seconds apart. The ITF kicks and last steps, and some places in Taebaek, Taegeuk 7 and Taegeuk 8, were looked at more closely. Order, directions, kicking leg and last move agree with the lessons as far as such pictures show. In Sipjin only one front kick was caught at its height (2:29, about head height), so its three kicks are the least certain. Small details of the hands cannot be judged that way. "None seen" is not a promise that there is no difference.
+
+#### Where performer and lesson differ
+
+- **Won-Hyo, Yul-Gok and Joong-Gun:** the front kicks that the lessons call low reach about belt height in the videos (Won-Hyo 1:13 and 1:17, Yul-Gok 1:25 and 1:29, Joong-Gun 2:03 and 2:07). A question for an instructor: how low is "low" here? The lessons were not changed.
+- **Koryo:** the second of the two side kicks goes to about head height (1:00 and 1:05). The data of the lesson calls it "middle". The spoken words name no height. Also a question for an instructor.
+- **Taebaek and Taegeuk 8:** some kicks go to about head height (Taebaek 1:21 and 1:41, Taegeuk 8 1:20). The lessons name no height for them.
+- **The other WT forms:** the heights of the kicks were not compared one by one, and the table does not list them. Many go to head height or above it, for example in Taegeuk 1 at 1:49, Taegeuk 4 at 2:00 and Taegeuk 6 at 1:39. Those lessons name no height either.
+
+#### All 23 forms
+
+| Form | Video, channel, published | Whole form | Video length | Seen at | Differs from our lesson |
+|---|---|---|---|---|---|
+| Taegeuk Il Jang | [TAEGEUK 1JANG](https://www.youtube.com/watch?v=WhkjRruCBTo&t=87s), KUKKIWON WORLD TAEKWONDO HEADQUARTERS, 2021-03-15 | 1:27 to 2:04 (0:37) | 16:09 | ready 1:27, ready again 2:01, title card of the next part 2:06 | none seen |
+| Taegeuk Yi Jang | [TAEGEUK 2JANG](https://www.youtube.com/watch?v=tGlrUplKHh8&t=72s), KUKKIWON WORLD TAEKWONDO HEADQUARTERS, 2020-10-14 | 1:12 to 1:54 (0:42) | 9:16 | ready 1:12, ready again from about 1:48, next card 1:56 | none seen |
+| Taegeuk Sam Jang | [TAEGEUK 3JANG](https://www.youtube.com/watch?v=ksSqKt0UkWo&t=76s), KUKKIWON WORLD TAEKWONDO HEADQUARTERS, 2020-10-14 | 1:16 to 2:01 (0:45) | 13:55 | ready 1:16, ready again 1:57, next card 2:04 | none seen |
+| Taegeuk Sa Jang | [TAEGEUK 4JANG](https://www.youtube.com/watch?v=Lt917gacJho&t=94s), KUKKIWON WORLD TAEKWONDO HEADQUARTERS, 2020-10-14 | 1:34 to 2:22 (0:48) | 13:30 | ready 1:34, small picture from the other side 2:01 to 2:04 and 2:10 to 2:15, ready again 2:17, next card 2:23 | none seen |
+| Taegeuk Oh Jang | [TAEGEUK 5JANG](https://www.youtube.com/watch?v=VdqNEAHWCBM&t=78s), KUKKIWON WORLD TAEKWONDO HEADQUARTERS, 2020-10-14 | 1:18 to 2:07 (0:49) | 13:31 | ready 1:18, ready again 2:02, next card 2:08 | none seen |
+| Taegeuk Yuk Jang | [TAEGEUK 6JANG](https://www.youtube.com/watch?v=jcBwWo4wN7c&t=59s), KUKKIWON WORLD TAEKWONDO HEADQUARTERS, 2020-10-14 | 0:59 to 1:56 (0:57) | 13:54 | ready 0:59, high turning kicks 1:15 and 1:34, ready again 1:50, next card 1:57 | none seen |
+| Taegeuk Chil Jang | [TAEGEUK 7JANG](https://www.youtube.com/watch?v=6FUM1p6qqhQ&t=65s), KUKKIWON WORLD TAEKWONDO HEADQUARTERS, 2021-03-15 | 1:05 to 2:07 (1:02) | 22:42 | ready 1:05, hands rise slowly with the feet together 1:29 to 1:35, past the chin at 1:33, in front of the mouth at the end, ready again 2:03, next card 2:09 | none seen |
+| Taegeuk Pal Jang | [TAEGEUK 8JANG](https://www.youtube.com/watch?v=Gr_Je2ZkgkI&t=71s), KUKKIWON WORLD TAEKWONDO HEADQUARTERS, 2021-03-15 | 1:11 to 2:17 (1:06) | 17:04 | ready 1:11, jump and front kick 1:20, slow pulling uppercuts 1:28 to 1:32 and 1:38 to 1:43, ready again 2:11, next card 2:18 | 1:20: The front kick goes to about head height. Our lesson names no height for it. |
+| Koryo | [KORYO](https://www.youtube.com/watch?v=mGa60JDtWmg&t=52s), KUKKIWON WORLD TAEKWONDO HEADQUARTERS, 2020-11-02 | 0:52 to 1:58 (1:06) | 22:05 | ready with the title 0:52, first side kicks 1:00, slow circle of the hands 1:36 to 1:42, ready again 1:52, next part 1:59 | 1:00 and 1:05: The second side kick (movements 2 and 6) goes to about head height. The data of our lesson says middle. |
+| Keumgang | [KEUMGANG](https://www.youtube.com/watch?v=CRGVSOmaQaY&t=76s), KUKKIWON WORLD TAEKWONDO HEADQUARTERS, 2020-10-14 | 1:16 to 2:57 (1:41) | 19:38 | title 1:16, ready 1:21, on one leg 1:35 to 1:42, 2:00 to 2:07, 2:12 to 2:19 and 2:38 to 2:45, ready again 2:51 to 2:57 | none seen |
+| Taebaek | [TAEBAEK](https://www.youtube.com/watch?v=Q4dYdFRbE4U&t=57s), KUKKIWON WORLD TAEKWONDO HEADQUARTERS, 2020-10-14 | 0:57 to 1:53 (0:56) | 14:59 | ready 1:01, front kicks 1:05 and 1:09, side kicks 1:21 and 1:29, small picture from the other side 1:30 to 1:38, front kicks 1:41 and 1:45, ready again 1:49 | 1:21: The side kick goes to about head height. Our lesson names no height for it. 1:41: The front kick goes to about head height. Our lesson names no height for it. |
+| Pyongwon | [PYEONGWON](https://www.youtube.com/watch?v=RB-7mBtvtZw&t=56s), KUKKIWON WORLD TAEKWONDO HEADQUARTERS, 2020-10-14 | 0:56 to 1:58 (1:02) | 25:04 | ready 1:01, hands rise 1:06, front and turning side kick 1:16, side kick 1:29, kicks 1:32 and 1:33, last side kick 1:45, ready again 1:52 | none seen |
+| Sipjin | [SIPJIN](https://www.youtube.com/watch?v=hOZB0IESJ38&t=60s), KUKKIWON WORLD TAEKWONDO HEADQUARTERS, 2020-10-22 | 1:00 to 2:55 (1:55) | 29:45 | ready 1:06, overhead block 1:09, small picture from the other side 1:38 to 1:58 and 2:32 to 2:47, last part from 2:26, ready again 2:49 | none seen |
+| Jitae | [JITAE](https://www.youtube.com/watch?v=nur2WsN7dQw&t=54s), KUKKIWON WORLD TAEKWONDO HEADQUARTERS, 2020-10-15 | 0:54 to 2:16 (1:22) | 18:25 | ready 0:58, front kicks 1:21 and 1:29, front kick 1:41, side kicks 1:53 and 1:56, last moves 2:03 to 2:11, ready again 2:12 | none seen |
+| Chon-Ji | [Chon-Ji Tul (천지틀) - Performed by Master Pak Chung Song 박충성](https://www.youtube.com/watch?v=EZGF16nVOlU&t=16s), ITF HQ, 2025-12-04 | 0:16 to 0:48 (0:32) | 0:48 | single parts 0:09 to 0:14, whole pattern from 0:16, last punches 0:40 to 0:45, ready 0:46 | none seen |
+| Dan-Gun | [Dan-Gun Tul (단군틀) - Performed by Ms. Pak Ryon Song 박련성](https://www.youtube.com/watch?v=HHgs7cAogCI&t=50s), ITF HQ, 2025-12-12 | 0:50 to 1:26 (0:36) | 1:26 | single parts 0:08 to 0:48, whole pattern from 0:50, four rising blocks 1:10 to 1:16, last punch 1:22, ready 1:25 | none seen |
+| Do-San | [Do-San Tul (도산틀) - Performed by Ms. Kim Yu Sim 김유심](https://www.youtube.com/watch?v=azUlXylxVaY&t=51s), ITF HQ, 2025-12-19 | 0:51 to 1:33 (0:42) | 1:34 | single parts 0:07 to 0:50, whole pattern from 0:51, release turn 1:03, front kicks 1:15 and 1:20, knife-hand strikes 1:27 and 1:30, ready 1:33 | none seen |
+| Won-Hyo | [Won-Hyo Tul (원효틀) - Performed by Ms. Kim Yu Sim 김유심](https://www.youtube.com/watch?v=oI53ksM_oIM&t=40s), ITF HQ, 2026-01-09 | 0:40 to 1:30 (0:50) | 1:30 | single parts 0:06 to 0:39, whole pattern from 0:40, side kicks 0:54 and 1:22, front kicks 1:13 and 1:17, guarding blocks 1:24 and 1:27, ready 1:29 | 1:13: The front kick (movement 20) reaches about belt height. Our lesson calls it low. 1:17: The front kick (movement 23) reaches about belt height. Our lesson calls it low. |
+| Yul-Gok | [Yul-Gok Tul (률곡틀) - Performed by Ms. Pak Ji Hyang 박지향](https://www.youtube.com/watch?v=LFAtC4p75sk&t=73s), ITF HQ, 2026-01-16 | 1:13 to 2:09 (0:56) | 2:09 | single parts 0:07 to 1:12, whole pattern from 1:13, front kicks 1:25 and 1:29, side kicks 1:41 and 1:45, last blocks 2:02 and 2:04, ready 2:07 | 1:25: The front kick (movement 8) reaches about belt height. Our lesson calls it low. 1:29: The front kick (movement 12) reaches about belt height. Our lesson calls it low. |
+| Joong-Gun | [Joon-Gun Tul (중근틀) - Performed by Ms. Pak Ryon Song 박련성](https://www.youtube.com/watch?v=htwX8pQDHvo&t=120s), ITF HQ, 2026-01-30 | 2:00 to 2:57 (0:57) | 2:57 | single parts 0:06 to 1:59, whole pattern from 2:00, front kicks 2:03 and 2:07, X-block 2:21, side kicks 2:33 and 2:37, U-shape blocks 2:51 and 2:53, ready 2:56 | 2:03: The front kick (movement 2) reaches about belt height. Our lesson calls it low. 2:07: The front kick (movement 5) reaches about belt height. Our lesson calls it low. |
+| Songahm 1 | none | – | – | The channel “ATA Martial Arts”, which atamartialarts.com links to, has weapon forms but no Songahm 1 to 3. What else is on YouTube comes from single schools and instructors. | – |
+| Songahm 2 | none | – | – | The channel “ATA Martial Arts”, which atamartialarts.com links to, has weapon forms but no Songahm 1 to 3. What else is on YouTube comes from single schools and instructors. | – |
+| Songahm 3 | none | – | – | The channel “ATA Martial Arts”, which atamartialarts.com links to, has weapon forms but no Songahm 1 to 3. What else is on YouTube comes from single schools and instructors. | – |
+
+#### Open
+
+- The three Songahm forms need a video from ATA itself. The owner could ask ATA.
+- A video can disappear without a test noticing it. The links should be opened now and then.
+- The heights of the kicks in most WT videos are not compared one by one.
+- An instructor should watch each video next to its lesson once. Nobody has done that yet.
+- The planned title was "Every form, performed by a person". Three forms have no video, so the list says "Whole forms".
+
+### First class page
+
+**A new page, "Your first taekwondo class".** It is for two groups that had no page: a parent or adult who looks for a school, and someone whose first class is this week. The first box on the page has one card for each group with links to its parts. The headings are questions. The page works without JavaScript.
+
+- **Choosing a school.** Ten questions: a trial class, the style, the teacher, the black belt certificate, child protection, all costs, the contract, class size and ages, sparring for beginners, the room. A yellow box says that TKDflow does not check or recommend schools. Schools and clubs appear only as sources, and the page says that a link is no recommendation.
+- **Before the class and in the class.** What to wear, bring and leave at home, what the instructor should know, how a class usually goes, where to stand, how to call the instructor, what to do when something is not clear. Ten words, spelled as in the glossary, lead to the glossary and to the word practice.
+- **Uniform and belt.** Four steps for the uniform and six drawn steps for the belt, with a seventh picture of the finished knot. The drawings are our own. One end is dark and one is light, so they stay clear in black and white. Left in a picture is always the reader's left, also in the picture of the back. Step 5 says to which side the dark end is folded: back to the side it came from in step 3. Folded to the other side, the same words would give a granny knot. A test works out from the crossings in the drawings that it is a square knot. Nobody has tied a real belt after the pictures yet.
+- **Paper.** A button prints the page on two sheets, Letter and A4. The first sheet is nearly full on Letter. Letters are small there (8.3 points).
+- **Ways to the page.** One link in Start here ("I'm a new student"), one in the belt test page (test day), the sitemap, a picture of its own for shared links, and the search. "How to tie a taekwondo belt", "what to wear", "how to choose a taekwondo school", "taekwondo cost" and "is my school legit" each show the right part first.
+- **The search no longer says something untrue.** It had a fixed sentence, "TKDflow has no page about tying a belt". It hid every answer, so it was taken out. Two checks in the search tests expected the sentence; they now expect the new part of the page.
+
+#### Checked
+
+- Pictures at 320, 360, 390, 402 x 680, 768, 1024 and 1280 px, and sideways at 844 x 390 and 750 x 292; letters at 200 % at 320, 402 and 1280 px: no sideways scrolling, nothing cut off.
+- Keyboard: every stop in the page visible, none behind the header. All seven jump links land below the header. The print button works by touch and by mouse. Page looked at without JavaScript.
+- Both paper sizes looked at: two pages each. All this in Chrome only, not in Safari or Firefox.
+- Thirteen tests of its own. More than twenty deliberate mistakes were made one after the other, among them a drawing of a granny knot; each made the matching test fail, and each was put back.
+
+#### Open
+
+- **Belt instructions from a federation were not found.** We searched for the Kukkiwon, World Taekwondo, USA Taekwondo, ITF and ATA. The steps come from the handbook of a group of schools and three more guides that make the same knot. The page says so. The task asked for two official or federation sources; these are not. Still open when the page went live: an instructor should tie a belt after the drawings.
+- **No official video either.** The page links a SportsEdTV guide that has a video. The video itself was not watched.
+- **Looking up a black belt.** The ITF that the page links has a public lookup by name or number and a list of its International Instructors. The page links both and says that they cover only this one ITF. We found no such page of the Kukkiwon or ATA. One school's blog says that the Kukkiwon has one. The page says only that we found none for these two.
+- **One cost has a number:** USA Taekwondo membership, $60. It can change. School prices are left out.
+- **Not used because the page did not open:** the attorneys general of Maryland, New Hampshire and Ohio. The Federal Trade Commission's guide on joining a gym exists only as an old archive copy; a consumer alert of 2025 is linked instead.
+
+#### Facts, sources and what they say
+
+All read on December 24, 2026. The last column is a short summary in our words.
+
+| On the page | Source | What it says |
+|---|---|---|
+| Compare with at least two others, ask for a free pass, no hurry | [New York Attorney General](https://ag.ny.gov/resources/individuals/consumer-issues/health-clubs-gyms) | Visit or call at least two other clubs; ask for free passes; do not give in to pressure |
+| New York's law covers martial arts lessons; three days to cancel | same page | The act names martial arts; cancel within three days of signing |
+| Ask about length, canceling, money back | [Washington Attorney General](https://www.atg.wa.gov/health-clubs) | Read the contract; understand cancellation, refunds and duration |
+| A contract may go on until you cancel | [Federal Trade Commission, August 22, 2025](https://www.consumer.ftc.gov/consumer-alerts/2025/08/la-fitness-made-it-difficult-people-cancel-gym-memberships-ftc-says) | Check the terms; automatic renewal goes on until canceled |
+| Find your state's attorney general | [USA.gov](https://www.usa.gov/state-attorney-general) | List for each state |
+| Kukkiwon app with QR code since May 2026; use outside Korea is planned | [Kukkiwon news, in Korean](https://kukkiwon.or.kr/base/board/read?boardManagementNo=6&boardNo=3958) | App opens May 14; certificates can be shown by QR code; use abroad is to follow |
+| Who may test in ITF, ask to see proof | [ITF](https://www.itf-administration.com/constitution/) | 4th degree or above and a passed instructor course; ask to see the qualifications |
+| Look up a member or certificate by name or number; no login | [ITF certificate lookup](https://www.itf-administration.com/members/search.asp) | Fields for first and last name, status card, certificate and member number; a note with the result says that members of an expired organization do not show |
+| List of International Instructors | [ITF](https://www.itf-administration.com/members/iic/) | 181 names on that day, with a search |
+| ATA licenses schools and certifies instructors | [ATA](https://atamartialarts.com/about/about-ata) | Independently owned, licensed schools; instructors finish a certification |
+| ATA program for ages 7 to 12 | [ATA Martial Arts Kids](https://atamartialarts.com/programs/ata-martial-arts-kids/) | Made for children from 7 through 12 |
+| Background check every two years, SafeSport training every year | [USA Taekwondo](https://www.usatkd.org/usatkd-safest-place-to-play) | For adult members, among them coaches, instructors and club owners |
+| One adult with one child: others can see and step in; private lessons: parents may watch and agree in writing | [USA Taekwondo rules of 2025](https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltc98bdd1b8b552e18/677bf96ce7ac4f4df70e4411/2025_USA_Taekwondo_MAAPP_1_1_25.pdf), pages 14 and 18 | Observable and interruptible; written consent each year; parents must be allowed to observe |
+| AAU checks adults; one-to-one open to view; parents encouraged to come; tell police and AAU | [AAU policy](https://image.aausports.org/pdf/AthleteProtectionandAbusePreventionPolicy.pdf), pages 7 and 20 | Background check for adult membership; observable and interruptible; same-day report to police and AAU office |
+| 911, local authorities first, phone number, without a name, no authority over AAU | [U.S. Center for SafeSport](https://uscenterforsafesport.org/report-a-concern/) | Says each of these |
+| $60 for one year, for people who compete | [USA Taekwondo membership](https://www.usatkd.org/usatkd-athlete-membership) | Individual membership; for local to national competition |
+| Beginners first without contact; clean mats; no gear shown to prevent concussions | [American Academy of Pediatrics](https://www.healthychildren.org/English/healthy-living/sports/Pages/Martial-Arts.aspx), May 16, 2025 | Says each of these |
+| Loose workout clothes, no shoes or jewelry, short nails, come early, lines by rank, bowing, Sir or Ma'am, one layer at the back | [Blue Wave handbook](https://bluewavetkd.com/wp-content/uploads/2024/06/bwhandbook0807.pdf), 2007, pages 3, 4, 12 to 18 | Says each of these for its own schools |
+| T-shirt and sweatpants | [University of Vermont club](https://blog.uvm.edu/tkd/) | Comfortable athletic clothes |
+| Tell about an injury before class; hair tied back | [Stanford club rules](https://web.stanford.edu/group/Taekwondo/documents/TKDRules.html) | Tell the instructor before class; short nails, no jewelry |
+| Bow at the door and to partners; wait to ask; ask when late | [Chicago](https://taekwondo.uchicago.edu/etiquette.html), [Oxford](https://users.ox.ac.uk/~outkd/Rules_and_Etiquette.html) | Says these for their own clubs |
+| A warm-up of 25 minutes | [University of Illinois club](https://publish.illinois.edu/tkd-illinois/new-student-information/) | A typical class starts with 25 minutes of warm-ups |
+| Jacket outside the pants | [AAU handbook](https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing), Article IV, page 5 | The top may not be tucked in |
+| Belt, six steps | Blue Wave handbook, page 15; [a WT school](https://www.jhc-tkd.com/education-center/how-to-properly-tie-a-belt); [an ITF school](https://icenitaekwondo.co.uk/how-to-tie-your-belt/); [SportsEdTV](https://sportsedtv.com/blog/taekwondo-how-to-tie-your-belt) | Middle in front, cross, under all layers and up, fold down over the other end, through the loop. The ITF school crosses the belt at the back; the page says that this exists |
+
+**General advice, marked as such on the page:** water and medicine, asking how a teacher learned to teach, first aid, patches, what to say when you do not want to spar, trying again when the knot is crooked, bowing and religion, the order of pants, jacket and belt.
+
+### A white belt finds the first form
+
+- **The first form of a style is a fact in the data.** `data/forms.json` has a field `first` on Taegeuk 1, Chon-Ji and Songahm 1: the title ("First WT form"), the belts it is shown under, the words for the reader and the sources. The belt of each form is unchanged: Taegeuk 1 stays yellow. The library card, the belt line of the lesson, the text version, the list without JavaScript and the site search all read this one field ("First WT form · usually learned as a white or yellow belt").
+  Sources: Kukkiwon's page on Taegeuk 1 (the first poomsae to practice); the grading rules of the Danish federation, 2012, page 5 (Taegeuk 1 is asked for on the test for yellow belt, so white belts learn it); USA Taekwondo's rules for 2027, Article 8 (yellow belts show Taegeuk 1 or 2); the ITF chapter on patterns and the New Zealand syllabus sheets (Chon-Ji at the 9th gup); ATA's form sheet (Songahm 1, white belt).
+- **Searches and the filter.** "white belt", "first form" and "10th gup" show the first form of all three styles; "beginner" shows them first and then the other beginner forms. With a style chosen, its own first form comes. The filter White shows Taegeuk 1 too, so no style has a 0 there. One line says why Taegeuk 1 is under two colors. For the 10th gup the note stays that ITF white belts learn single exercises first. "white belt kick" and "koryo white belt" do not bring the first forms of other styles. The count says what leads the results that are shown: the first form of each style, or only "the first WT form" when one style is chosen or the other first forms do not match. "White belt taegeuk 1" shows the form without also asking "Did you mean Taegeuk Il Jang?". The comparison of two forms gives "White or Yellow Belt" for Taegeuk 1, like the library.
+- **Home page.** The first button says "Start with the first WT form: Taegeuk 1", because it is not the first form in ITF or ATA schools. Right under it are three links, one for each style, and then the button to the library. The text above is shorter, so that the button is on the first screen of a phone of 320 by 568.
+- **Coming back.** With a place saved in this browser the same button says "Continue Won-Hyo, movement 7". The browser keeps the number of a pose, so a small script (`js/home-early.js`) knows for each lesson which pose belongs to which movement; `scripts/sync-layout.mjs` writes that table into the page. It runs before the page is drawn. After the last pose it says "Practice Chon-Ji again". When somebody is signed in, the button stays the one for a stranger, because those places are in the account and what is in the browser can be another person's. "Continue learning" further down leaves that form out, and its cards have their room before they arrive.
+- **Start here**, step 1, names the three first forms as links and says how to tell the style: the official ITF uniform has the ITF emblem on the chest, the official ATA uniform an ATA patch (a white belt's may not have it yet, so the page says to look at a higher belt's uniform; the rules ask for the patch on every white uniform in competition except a white belt's), and a black belt certificate from the Kukkiwon belongs to the WT style. Sources: ITF approved clothing (2015), page 3; ATA tournament rules 2026–2027; Kukkiwon's page on the promotion test.
+- **"Plan your study"** is now "Save your place, make a plan". It says what My learning keeps and leads to the belt test plan, which has steps to check off for any form. The plan has one more sentence: without a test, steps 2 and 3 work for any form.
+- **Words.** A new group, "The eight Taegeuk forms": Taegeuk, Jang and the eight names, each with its number, how to say it and what its sign stands for. The number words Il to Pal now say how they sound too. The practice page offers the group by itself. Kukkiwon writes the names with a figure (태극 4장); the practice shows that spelling only with the answer, because the figure would tell which answer is right. The sign of Taegeuk 1 has both spellings, Keon (Kukkiwon) and Geon (our lesson). Sources: Kukkiwon's page on each form; the two dictionaries of the National Institute of Korean Language for Taegeuk and Jang.
+- **The line about saving in the library** appears with the first saved form and goes with the last. Warnings are always shown. The card under the finger does not move when the line comes or goes.
+
+#### Checked
+
+- Home at 320, 360, 390, 402, 768, 1024, 1280 and 1440 px and at 844×390 and 750×292: for a stranger, with one place, with three places, and with storage refused. No sideways scroll. Layout shift 0 on phones and at most 0.0008 on wide windows; with three places it was 0.06 before on a tablet and at 1440 px. In every frame the button had only its final words.
+- Letters at 200 % on the home page at 390 px: nothing cut, no sideways scroll.
+- Saving in the library with a real press at 390 and 1280 px: the card stays in place.
+- The path of the child with real presses at 390 px: the button on the home page, then "Play lesson". Two presses, then the figure moves. Back on the home page the button says "Continue Taegeuk 1, movement 1".
+
+- After the review: the first screen again at 320, 360, 390, 402, 768, 1280, 844×390 and 750×292. At 360×640 and 390×664 the button and all three style links are on the first screen. No sideways scroll; layout shift 0 at 320, 390, 768 and 1280 px, for a stranger and with three places.
+
+#### Open
+
+- On a phone of 320 by 568 the three style links begin just below the first screen, and on a phone held sideways the button does too. The button names its style, so nobody is told a wrong first form.
+- Somebody who is signed in and comes back still gets the button for a stranger; "Continue learning" further down has the forms. The places are in the account and arrive after the page is drawn. A line with the last form would need reserved room and a check with a real account.
+- The belt of Taegeuk 1 in the data (yellow), and the title of its page, which still says it is for yellow belts, are for the owner.
+- No solid source was found that Kibon forms are a first form in WT schools, so they are not named. Palgwe 1 is named as another beginning; it is not in the library.
+- No official source was read for a mark on the uniform of WT schools. Only the certificate is named.
+- How to say the Korean words is our own spelling for English readers. A Korean speaker should read it.
+
+### ITF words and ITF theory
+
+#### What changed and why
+
+- **The word list has ITF words now.** An ITF student could learn WT words without noticing: “walking stance” gave only Ap-seogi, the short WT step. The list now has 193 words, with the names of the eight Taegeuk forms: 62 only for WT / Kukkiwon, 74 only for ITF, and 57 that both have. A word of both stands in the data once. Each entry says “WT”, “ITF” or “WT and ITF”.
+- **The reader chooses the style.** In the word list the choice is Both, WT / Kukkiwon or ITF. With ITF chosen, a word of both shows its ITF spelling, and the WT name stands in a line below. The choice is in the address (`?org=itf`) and is remembered in the browser. A link never changes what is remembered. About tells what is kept.
+- **Words that ITF lists have too are not marked as WT's alone.** These have an ITF side now: the second set of numbers (Il, I, Sam), the match words Chong, Hong and Kamjom, Naeryo Makgi, Ollyo Makgi, An Makgi, Bakat Makgi and Yop Jirugi. Four of these blocks have the same name in both styles but are used for another block. Their entries say so and lead to the ITF word for the block that a WT student means.
+- **With a style chosen, its own names count first in the search.** With ITF, “low block” gives Najunde Makgi alone, not the wedging block, which only WT lessons call a kind of low block. If no word has that name in the chosen style, the other style's name still helps: “axe kick” leads to Naeryo Chagi.
+- **Back brings the style back** that was shown before a link opened both styles, also when the style was only remembered and not in the address.
+- **The word list and the practice pass the style on to each other**, also when it came from a link and the browser remembers the other one.
+- **The introduction of the word list is shorter.** Where the spellings come from stands with the sources. On a phone 390 px wide the first word starts at 1448 px. It was 1576 px with the long introduction, and 1157 px before there was a choice of style.
+- **Nothing seems to be missing.** A search in one style says when the other style has more words, with a button that shows both. A link to a word of the other style opens it and shows both styles.
+- **The practice asks for the style first.** Until it is chosen there are no words. The line under the title says whose words they are. Wrong answers come only from the same style. Old links with only a group still work: a group that one style has opens that style; for other groups it is the style chosen last, or WT.
+- **The list of words not known** shows only the words of the chosen style. Clearing it leaves the words of the other style.
+- **Same English name, different word.** Both entries say so and lead to each other: walking stance, low block, high block, outside block, L-stance and back stance, knifehand block, crescent kick and others. A test finds every pair with the same name. No WT entry uses “fixed stance”, so that entry only explains the ITF stance.
+- **“L-stance” finds the back stance** (Dwitgubi, then Niunja Sogi). A single letter before another word now counts as a word.
+- **ATA:** one sentence on both pages says that we found no list open to everyone, and that students get theirs from their school.
+- **Theory** is on the belt test page under “Tests in ITF schools”, because a student who prepares for a test looks there. It names the five tenets and says in our own words what the student oath promises, with a link to the official text. The oath is not copied. The belt colors were there already and have a heading of their own now. The tenets, with their Korean names and what each asks for, are a group of the word list, so that they can be practiced.
+- **The belt test plan** has a step for ITF (counting, commands, tenets, stances, blocks, and a link to all groups) that says what our list does not have. The step for ATA is separate. With one more step the plan did not fit on one Letter page, so its paper margin is 12 mm instead of 14 mm.
+- **The search** finds all the words that found nothing before, and “itf theory”, “itf terminology”, “jumbi”, “charyot”, “kyong-ye”, “gunnun”, “niunja” and “green belt meaning”. A result says when a word is only WT’s or only ITF’s, or how ITF spells it. “Obverse punch”, “inner forearm block” and “ready stance” lead to ITF words too.
+- The six ITF lessons have no link to the practice, so nothing was changed there.
+
+#### Sources
+
+The spelling is that of the ITF Germany booklets where they have the word in the same form; five words show another common spelling too. For the stances the booklets write “So” (Gunnun So); we use “Sogi”, as the other lists do, and the search knows both. Each word stands in lists of at least two organizations, and each entry links to the page:
+
+- the word index of the Condensed Encyclopedia (1999), printed in a thesis of 2025 on the website of one International Taekwon-Do Federation
+- the test sheets, the handbook sample and two essays of International Taekwon-Do New Zealand
+- the word list of the Czech Taekwon-Do ITF federation (January 2019), with Korean letters
+- the technique names of the ITF association of Japan, with Korean letters
+- two booklets of ITF Germany, the ITF protocol, and the grading syllabus of the Oxford University club
+
+The Czech page numbers are those of the 2019 file. Its Korean letters could not be read by machine, so they were read in the edition of 2011 and in the Japanese list. The two editions differ for the punch (지르기 and 찌르기); we use 찌르기, as the 2019 and the Japanese lists do. The numbers of the second set and the word Hong are not in the word index itself. The thesis that prints the index names them on page 5 as words in use, and the Czech list has them with their Korean letters. For ten names no list prints the whole name in Korean letters. They were put together from printed parts and are marked in the table.
+
+#### Left out, and why
+
+- Kyokpa (breaking): not in the ITF index.
+- Ap Chagi, Yop Chagi and Dwit Chagi: only the Czech list has them, as short names for the snap kick and the piercing kicks. Our entries for the WT kicks lead to the full ITF names.
+- Hechyo (break, in a match) and other words for matches, except Chong, Hong and Kamjom.
+- Junbi Jase (ready posture) and Ppaegi (releasing): only one ITF list has each.
+- Jungshin, words for moving and dodging, flying kicks, vital spots, and techniques after Joong-Gun: too much for color belts at the start. The plan says that we have few words for matches and none for higher grades.
+- “Nopunde Makgi” (high block) has no entry of its own. It is explained under Nopunde.
+
+#### What was checked
+
+- Tests: a new file with 18 tests, and the tests of the neighbors. Each repair was undone once, and a test failed each time.
+- Back and Forward after a link to the other style, with real presses on a phone size: the style, the count and the place on the page come back.
+- Tests changed on purpose: the group size of 5 to 15 words, and “no word twice”, count for each style now; the search lists of the glossary test run with WT chosen; the practice tests open with WT; the belt test plan expects a step for each style. The test of the introduction looks for the origin of the spellings in the sources. The test of an old link to a group that only WT has uses the group of strikes, because the second group of blocks has ITF words now. The stand-in for the browser in the tests keeps the state of a step in the history.
+- In the browser: 320, 360, 390, 402 by 680, 750 by 292, 768, 844 by 390, 1024 and 1280 px, with no sideways scrolling. Letters at 200 percent at 320 and 390 px. Keyboard, names for screen readers, storage refused, and without JavaScript.
+- On paper the plan is one page on Letter and A4, with and without a chosen form. The practice prints as the form on the screen; it has no sheet of its own.
+
+#### Open
+
+- An instructor of an ITF school should read the short explanations, above all those of the stances and the tenets.
+- A word of both styles is one word in the list of words not known: someone who missed Charyot sees Cha-ryeot under WT too.
+- There is still no ATA list.
+- The word list page is larger: about 26 KB instead of 14 KB when sent compressed.
+
+#### All ITF words
+
+| Word | Korean letters | Meaning | Korean letters from | Sources |
+| --- | --- | --- | --- | --- |
+| **Counting to ten** | | | | |
+| Hana | 하나 | One | the same as the WT word, printed | ITF word index, p. 15; ITF New Zealand handbook, p. 25; Czech ITF list, p. 13 |
+| Dool | 둘 | Two | the same as the WT word, printed | ITF word index, p. 11; ITF New Zealand handbook, p. 25; Czech ITF list, p. 13 |
+| Set | 셋 | Three | the same as the WT word, printed | ITF word index, p. 22; ITF New Zealand handbook, p. 25; Czech ITF list, p. 13 |
+| Net | 넷 | Four | the same as the WT word, printed | ITF word index, p. 19; ITF New Zealand handbook, p. 25; Czech ITF list, p. 13 |
+| Dasot | 다섯 | Five | the same as the WT word, printed | ITF word index, p. 11; ITF New Zealand handbook, p. 25; Czech ITF list, p. 13 |
+| Yosot | 여섯 | Six | the same as the WT word, printed | ITF word index, p. 27; ITF New Zealand handbook, p. 25; Czech ITF list, p. 13 |
+| Ilgop | 일곱 | Seven | the same as the WT word, printed | ITF word index, p. 15; ITF New Zealand handbook, p. 25; Czech ITF list, p. 13 |
+| Yodul | 여덟 | Eight | the same as the WT word, printed | ITF word index, p. 27; ITF New Zealand handbook, p. 25; Czech ITF list, p. 13 |
+| Ahop | 아홉 | Nine | the same as the WT word, printed | ITF word index, p. 8; ITF New Zealand handbook, p. 25; Czech ITF list, p. 13 |
+| Yol | 열 | Ten | the same as the WT word, printed | ITF New Zealand handbook, p. 25; Czech ITF list, p. 13; Oxford ITF-style club |
+| **Numbers in names** | | | | |
+| Il | 일 | One | the same as the WT word, printed | ITF word index, p. 5; Czech ITF list, p. 13 |
+| I | 이 | Two | the same as the WT word, printed | ITF word index, p. 5; Czech ITF list, p. 13 |
+| Sam | 삼 | Three | the same as the WT word, printed | ITF word index, p. 5; Czech ITF list, p. 13 |
+| Sa | 사 | Four | the same as the WT word, printed | ITF word index, p. 5; Czech ITF list, p. 13 |
+| Oh | 오 | Five | the same as the WT word, printed | ITF word index, p. 5; Czech ITF list, p. 13 |
+| Yuk | 육 | Six | the same as the WT word, printed | ITF word index, p. 5; Czech ITF list, p. 13 |
+| Chil | 칠 | Seven | the same as the WT word, printed | ITF word index, p. 5; Czech ITF list, p. 13 |
+| Pal | 팔 | Eight | the same as the WT word, printed | ITF word index, p. 5; Czech ITF list, p. 13 |
+| Ku | 구 | Nine | the same as the WT word, printed | ITF word index, p. 5; Czech ITF list, p. 13 |
+| Sip | 십 | Ten | the same as the WT word, printed | ITF word index, p. 5; Czech ITF list, p. 13 |
+| **Commands in class and in a match** | | | | |
+| Charyot | 차렷 | Attention | the same as the WT word, printed | ITF word index, p. 10; ITF New Zealand handbook, p. 25; Czech ITF list, p. 12 |
+| Kyong Ye | 경례 | Bow | the same as the WT word, printed | ITF word index, p. 17; ITF New Zealand handbook, p. 25; Czech ITF list, p. 12 |
+| Junbi | 준비 | Ready | the same as the WT word, printed | ITF word index, p. 16; ITF New Zealand handbook, p. 25; Czech ITF list, p. 12 |
+| Si Jak | 시작 | Start | the same as the WT word, printed | ITF word index, p. 22; ITF New Zealand handbook, p. 25; Czech ITF list, p. 13 |
+| Baro | 바로 | Return | the same as the WT word, printed | ITF New Zealand handbook, p. 25; ITF word index, p. 10; Czech ITF list, p. 12; Oxford ITF-style club |
+| Swiyo | 쉬어 | At ease | the same as the WT word, printed | ITF word index, p. 23; ITF New Zealand handbook, p. 25; Czech ITF list, p. 13 |
+| Kesok | 계속 | Continue | the same as the WT word, printed | ITF word index, p. 17; Czech ITF list, p. 12 |
+| Guman | 그만 | Stop | the same as the WT word, printed | ITF word index, p. 13; ITF New Zealand handbook, p. 25; Czech ITF list, p. 12 |
+| Chong | 청 | Blue | the same as the WT word, printed | ITF word index, p. 10; Czech ITF list, p. 14 |
+| Hong | 홍 | Red | the same as the WT word, printed | ITF word index, p. 5; Czech ITF list, p. 14 |
+| Kamjom | 감점 | Minus point | the same as the WT word, printed | ITF word index, p. 17; Czech ITF list, p. 14; Oxford ITF-style club |
+| Hae San | 해산 | Dismiss | printed in the lists | ITF word index, p. 15; ITF New Zealand handbook, p. 25; Czech ITF list, p. 12 |
+| **People and things in the dojang** | | | | |
+| Do Jang | 도장 | Training hall | the same as the WT word, printed | ITF word index, p. 11; Czech ITF list, p. 14 |
+| Do Bok | 도복 | Uniform | the same as the WT word, printed | ITF word index, p. 11; Czech ITF list, p. 14 |
+| Ti | 띠 | Belt | the same as the WT word, printed | ITF word index, p. 24; Czech ITF list, p. 14 |
+| Sabum | 사범 | Instructor | the same as the WT word, printed | ITF word index, p. 22; ITF New Zealand handbook, p. 5; Czech ITF list, p. 10 |
+| Kihap | 기합 | Yell | the same as the WT word, printed | ITF New Zealand handbook, p. 25; Czech ITF list, p. 10 |
+| Gup | 급 | Color belt grade | the same as the WT word, printed | ITF word index, p. 14; ITF New Zealand test sheets, p. 1; Czech ITF list, p. 10 |
+| Dan | 단 | Black belt grade | the same as the WT word, printed | ITF word index, p. 11; ITF New Zealand handbook, p. 5; Czech ITF list, p. 11 |
+| **What you train** | | | | |
+| Sogi | 서기 | Stance | the same as the WT word, printed | ITF word index, p. 22; ITF New Zealand handbook, p. 26; Czech ITF list, p. 17 |
+| Makgi | 막기 | Blocking | the same as the WT word, printed | ITF word index, p. 18; Czech ITF list, p. 17 |
+| Jirugi | 찌르기 | Punching | printed in the lists (another word than in WT) | ITF word index, p. 16; ITF New Zealand test sheets, p. 6; Czech ITF list, p. 17 |
+| Chagi | 차기 | Kicking | the same as the WT word, printed | ITF word index, p. 10; Czech ITF list, p. 17 |
+| Tul | 틀 | Pattern | printed in the lists | ITF word index, p. 24; ITF New Zealand test sheets, p. 4; Czech ITF list, p. 11; Oxford ITF-style club |
+| Matsogi | 맞서기 | Sparring | printed in the lists | ITF word index, p. 18; ITF New Zealand test sheets, p. 4; Czech ITF list, p. 10 |
+| Taerigi | 때리기 | Strike | printed in the lists | ITF word index, p. 24; ITF New Zealand test sheets, p. 4; Czech ITF list, p. 17 |
+| Tulgi | 뚫기 | Thrust | printed in the lists | ITF word index, p. 24; ITF New Zealand test sheets, p. 6; Czech ITF list, p. 17 |
+| **Stances** | | | | |
+| Moa Sogi | 모아서기 | Close stance | the same as the WT word, printed | ITF word index, p. 18; ITF New Zealand test sheets, p. 5; ITF New Zealand on stances, p. 26; Czech ITF list, p. 20 |
+| Narani Sogi | 나란히서기 | Parallel stance | the same as the WT word, printed | ITF word index, p. 19; ITF New Zealand test sheets, p. 9; ITF New Zealand on stances, p. 28; Czech ITF list, p. 20 |
+| Charyot Sogi | 차렷서기 | Attention stance | printed in the lists | ITF word index, p. 10; ITF New Zealand test sheets, p. 9; ITF New Zealand handbook, p. 26; Czech ITF list, p. 20 |
+| Junbi Sogi | 준비서기 | Ready stance | printed in the lists | ITF word index, p. 16; ITF New Zealand test sheets, p. 9; Czech ITF list, p. 20 |
+| Gunnun Sogi | 걷는서기 | Walking stance | printed in the lists | ITF word index, p. 13; ITF New Zealand test sheets, p. 9; ITF New Zealand on stances, p. 4; Czech ITF list, p. 20 |
+| Niunja Sogi | ㄴ자서기 | L-stance | printed in the lists | ITF word index, p. 19; ITF New Zealand test sheets, p. 8; ITF New Zealand on stances, p. 6; Czech ITF list, p. 20; Oxford ITF-style club |
+| Annun Sogi | 앉는서기 | Sitting stance | printed in the lists | ITF word index, p. 8; ITF New Zealand test sheets, p. 8; ITF New Zealand on stances, p. 10; Czech ITF list, p. 19 |
+| Guburyo Sogi | 구부려서기 | Bending stance | printed in the lists | ITF word index, p. 13; ITF New Zealand test sheets, p. 5; ITF New Zealand on stances, p. 18; Czech ITF list, p. 20 |
+| Gojung Sogi | 고정서기 | Fixed stance | printed in the lists | ITF word index, p. 13; ITF New Zealand test sheets, p. 5; ITF New Zealand on stances, p. 8; Czech ITF list, p. 20; Oxford ITF-style club |
+| Kyocha Sogi | 교차서기 | X-stance | printed in the lists | ITF word index, p. 17; ITF New Zealand test sheets, p. 4; ITF New Zealand on stances, p. 12; Czech ITF list, p. 20 |
+| Nachuo Sogi | 낮춰서기 | Low stance | printed in the lists | ITF word index, p. 19; ITF New Zealand test sheets, p. 3; ITF New Zealand on stances, p. 24; Czech ITF list, p. 20 |
+| Dwitbal Sogi | 뒷발서기 | Rear foot stance | printed in the lists | ITF word index, p. 12; ITF New Zealand test sheets, p. 3; ITF New Zealand on stances, p. 22; Czech ITF list, p. 22 |
+| Soojik Sogi | 수직서기 | Vertical stance | printed in the lists | ITF word index, p. 23; ITF New Zealand test sheets, p. 1; ITF New Zealand on stances, p. 20; Czech ITF list, p. 21 |
+| **Blocks** | | | | |
+| Naeryo Makgi | 내려막기 | Downward block | the same as the WT word, printed | ITF word index, p. 19; ITF New Zealand test sheets, p. 5; Czech ITF list, p. 20 |
+| An Makgi | 안막기 | Inside block | the same as the WT word, printed | ITF word index, p. 8; Czech ITF list, p. 17; Oxford ITF-style club |
+| Bakat Makgi | 바깥막기 | Outside block | the same as the WT word, printed | ITF word index, p. 9; Czech ITF list, p. 17; Oxford ITF-style club |
+| Ollyo Makgi | 올려막기 | Upward block | the same as the WT word, printed | ITF word index, p. 21; ITF New Zealand test sheets, p. 3; Czech ITF list, p. 20 |
+| Hechyo Makgi | 헤쳐막기 | Wedging block | the same as the WT word, printed | ITF New Zealand test sheets, p. 6; Czech ITF list, p. 20; Oxford ITF-style club |
+| Najunde Makgi | 낮은데 막기 | Low block | put together from printed parts | ITF word index, p. 19; ITF New Zealand test sheets, p. 9; Czech ITF list, p. 15 |
+| Chukyo Makgi (also Chookyo Makgi) | 추켜막기 | Rising block | printed in the lists | ITF Germany, Dan-Gun booklet; ITF word index, p. 10; ITF New Zealand test sheets, p. 7; Czech ITF list, p. 20 |
+| Yop Makgi | 옆막기 | Side block | printed in the lists | ITF word index, p. 27; ITF New Zealand test sheets, p. 6; Czech ITF list, p. 20 |
+| Daebi Makgi | 대비막기 | Guarding block | printed in the lists | ITF word index, p. 11; ITF New Zealand test sheets, p. 7; Czech ITF list, p. 21 |
+| Golcho Makgi | 걸쳐막기 | Hooking block | printed in the lists | ITF word index, p. 13; ITF New Zealand test sheets, p. 4; Czech ITF list, p. 20; Oxford ITF-style club |
+| Nullo Makgi (also Noollo Makgi) | 눌러막기 | Pressing block | printed in the lists | ITF Germany, Joong-Gun booklet; ITF word index, p. 20; ITF New Zealand test sheets, p. 3; Czech ITF list, p. 20 |
+| **More blocks in the forms** | | | | |
+| Sang Palmok Makgi | 쌍팔목 막기 | Twin forearm block | put together from printed parts | ITF word index, p. 22; ITF New Zealand test sheets, p. 7; Czech ITF list, p. 19 |
+| Sang Sonkal Makgi | 쌍손칼 막기 | Twin knife-hand block | put together from printed parts | ITF word index, p. 22; ITF New Zealand test sheets, p. 4; Czech ITF list, p. 19; Oxford ITF-style club |
+| Doo Palmok Makgi | 두팔목 막기 | Double forearm block | put together from printed parts | ITF word index, p. 11; ITF New Zealand test sheets, p. 4; Czech ITF list, p. 19; Oxford ITF-style club |
+| Dollimyo Makgi | 돌리며막기 | Circular block | printed in the lists | ITF word index, p. 11; ITF New Zealand test sheets, p. 5; Czech ITF list, p. 21 |
+| Digutja Makgi | ㄷ자막기 | U-shape block | printed in the lists | ITF word index, p. 11; ITF New Zealand test sheets, p. 3; Czech ITF list, p. 21 |
+| **Punches, strikes and the hand** | | | | |
+| Joomuk | 주먹 | Fist | the same as the WT word, printed | ITF word index, p. 16; ITF New Zealand test sheets, p. 3; Czech ITF list, p. 18 |
+| Dung Joomuk | 등주먹 | Back fist | the same as the WT word, printed | ITF word index, p. 11; ITF New Zealand test sheets, p. 6; Czech ITF list, p. 18 |
+| Palkup | 팔굽 | Elbow | the same as the WT word, printed | ITF word index, p. 21; ITF New Zealand test sheets, p. 4; Czech ITF list, p. 18 |
+| Yop Jirugi | 옆찌르기 | Side punch | printed in the lists (another word than in WT) | ITF word index, p. 27; Czech ITF list, p. 20 |
+| Baro Jirugi | 바로 찌르기 | Obverse punch | put together from printed parts | ITF word index, p. 13; ITF New Zealand test sheets, p. 5; Czech ITF list, p. 15; Oxford ITF-style club |
+| Bandae Jirugi | 반대 찌르기 | Reverse punch | put together from printed parts | ITF word index, p. 13; ITF New Zealand test sheets, p. 6; Czech ITF list, p. 15; Oxford ITF-style club |
+| Sewo Jirugi | 세워찌르기 | Vertical punch | printed in the lists | ITF word index, p. 22; ITF New Zealand test sheets, p. 3; Czech ITF list, p. 21 |
+| Dwijibo Jirugi | 뒤집어찌르기 | Upset punch | printed in the lists | ITF word index, p. 12; ITF New Zealand test sheets, p. 3; Czech ITF list, p. 21 |
+| Kiokja Jirugi (also Giokja Jirugi) | ㄱ자찌르기 | Angle punch | printed in the lists | ITF Germany, Joong-Gun booklet; ITF word index, p. 13; ITF New Zealand test sheets, p. 3; Czech ITF list, p. 20 |
+| Sonkal Taerigi | 손칼 때리기 | Knife-hand strike | put together from printed parts | ITF New Zealand test sheets, p. 7; ITF word index, p. 20; Czech ITF list, p. 21 |
+| Ap Palkup Taerigi | 앞팔굽 때리기 | Front elbow strike | put together from printed parts | ITF word index, p. 9; ITF New Zealand test sheets, p. 4; Czech ITF list, p. 18; Oxford ITF-style club |
+| Wi Palkup Taerigi | 윗팔굽 때리기 | Upper elbow strike | put together from printed parts | ITF word index, p. 26; ITF New Zealand test sheets, p. 3; Czech ITF list, p. 19; Oxford ITF-style club |
+| Sun Sonkut Tulgi | 선손끝 뚫기 | Straight fingertip thrust | put together from printed parts | ITF New Zealand test sheets, p. 6; Czech ITF list, p. 19; Oxford ITF-style club |
+| **Parts you block, strike and kick with** | | | | |
+| Ap Joomuk | 앞주먹 | Forefist | printed in the lists | ITF word index, p. 9; ITF New Zealand test sheets, p. 9; Czech ITF list, p. 18; Oxford ITF-style club |
+| Sonkal | 손칼 | Knife-hand | printed in the lists | ITF word index, p. 23; ITF New Zealand test sheets, p. 9; Czech ITF list, p. 18; Oxford ITF-style club |
+| Sonkal Dung | 손칼등 | Reverse knife-hand | printed in the lists | ITF word index, p. 23; ITF New Zealand test sheets, p. 7; Czech ITF list, p. 18; Oxford ITF-style club |
+| Sonbadak | 손바닥 | Palm | printed in the lists | ITF New Zealand test sheets, p. 5; Czech ITF list, p. 18; Oxford ITF-style club |
+| Sun Sonkut | 선손끝 | Straight fingertip | printed in the lists | ITF word index, p. 23; ITF New Zealand test sheets, p. 6; Czech ITF list, p. 19 |
+| Palmok | 팔목 | Forearm | printed in the lists | ITF word index, p. 21; ITF New Zealand test sheets, p. 9; Czech ITF list, p. 12 |
+| An Palmok | 안팔목 | Inner forearm | printed in the lists | ITF word index, p. 8; ITF New Zealand test sheets, p. 9; Czech ITF list, p. 18; Oxford ITF-style club |
+| Bakat Palmok (also Pakat Palmok) | 바깥팔목 | Outer forearm | printed in the lists | ITF word index, p. 9; ITF New Zealand test sheets, p. 6; Czech ITF list, p. 18; Oxford ITF-style club |
+| Ap Kumchi | 앞꿈치 | Ball of the foot | printed in the lists | ITF word index, p. 9; Czech ITF list, p. 18; Oxford ITF-style club |
+| Balkal | 발칼 | Footsword | printed in the lists | ITF word index, p. 9; Czech ITF list, p. 18; Oxford ITF-style club |
+| Dwichook | 뒷축 | Back heel | printed in the lists | ITF word index, p. 12; Czech ITF list, p. 18 |
+| Moorup | 무릎 | Knee | printed in the lists | ITF word index, p. 18; Czech ITF list, p. 18 |
+| **Kicks** | | | | |
+| Dollyo Chagi | 돌려차기 | Turning kick | the same as the WT word, printed | ITF word index, p. 11; ITF New Zealand test sheets, p. 8; Czech ITF list, p. 21 |
+| Naeryo Chagi | 내려차기 | Downward kick | the same as the WT word, printed | ITF word index, p. 19; ITF New Zealand test sheets, p. 5; Czech ITF list, p. 20 |
+| Apcha Olligi | 앞차올리기 | Front rising kick | printed in the lists | ITF word index, p. 9; ITF New Zealand test sheets, p. 9; Czech ITF list, p. 19; Oxford ITF-style club |
+| Apcha Busigi | 앞차부시기 | Front snap kick | printed in the lists | ITF word index, p. 9; ITF New Zealand test sheets, p. 9; Czech ITF list, p. 19; Oxford ITF-style club |
+| Yopcha Olligi | 옆차올리기 | Side rising kick | printed in the lists | ITF word index, p. 27; ITF New Zealand test sheets, p. 8; Czech ITF list, p. 20 |
+| Yopcha Jirugi | 옆차찌르기 | Side piercing kick | printed in the lists | ITF word index, p. 27; ITF New Zealand test sheets, p. 7; Czech ITF list, p. 20; Oxford ITF-style club |
+| Dwitcha Jirugi | 뒷차찌르기 | Back piercing kick | printed in the lists | ITF word index, p. 12; ITF New Zealand test sheets, p. 6; Czech ITF list, p. 22; Oxford ITF-style club |
+| Bandal Chagi | 반달차기 | Crescent kick | printed in the lists | ITF word index, p. 9; ITF New Zealand test sheets, p. 5; Czech ITF list, p. 21 |
+| Bandae Dollyo Chagi | 반대돌려차기 | Reverse turning kick | printed in the lists | ITF word index, p. 9; ITF New Zealand test sheets, p. 5; Czech ITF list, p. 21 |
+| Bituro Chagi | 비틀어차기 | Twisting kick | printed in the lists | ITF word index, p. 10; ITF New Zealand test sheets, p. 4; Czech ITF list, p. 21 |
+| **Set sparring and exercises** | | | | |
+| Sambo Matsogi | 3보맞서기 | Three-step sparring | printed in the lists | ITF word index, p. 22; ITF New Zealand test sheets, p. 8; Czech ITF list, p. 17; Oxford ITF-style club |
+| Ibo Matsogi | 2보맞서기 | Two-step sparring | printed in the lists | ITF word index, p. 15; ITF New Zealand test sheets, p. 5; Czech ITF list, p. 17; Oxford ITF-style club |
+| Ilbo Matsogi | 1보맞서기 | One-step sparring | printed in the lists | ITF word index, p. 15; ITF New Zealand test sheets, p. 3; Czech ITF list, p. 17; Oxford ITF-style club |
+| Jayu Matsogi | 자유맞서기 | Free sparring | printed in the lists | ITF word index, p. 16; ITF New Zealand test sheets, p. 4; Czech ITF list, p. 17 |
+| Saju Jirugi | 사주찌르기 | Four direction punch | printed in the lists | ITF word index, p. 22; ITF New Zealand test sheets, p. 9; Czech ITF list, p. 17; Oxford ITF-style club |
+| Saju Makgi | 사주막기 | Four direction block | printed in the lists | ITF word index, p. 22; ITF New Zealand test sheets, p. 9; Czech ITF list, p. 17; Oxford ITF-style club |
+| Hosin Sul | 호신술 | Self-defense | printed in the lists | ITF word index, p. 15; Czech ITF list, p. 10 |
+| **Levels and sides** | | | | |
+| Orun | 오른 | Right | the same as the WT word, printed | ITF word index, p. 21; Czech ITF list, p. 15; Oxford ITF-style club |
+| Wen | 왼 | Left | the same as the WT word, printed | ITF word index, p. 26; Czech ITF list, p. 15; Oxford ITF-style club |
+| Nopunde | 높은데 | High | printed in the lists | ITF word index, p. 20; ITF New Zealand test sheets, p. 9; Czech ITF list, p. 15 |
+| Kaunde | 가운데 | Middle | printed in the lists | ITF word index, p. 17; ITF New Zealand test sheets, p. 9; Czech ITF list, p. 15 |
+| Najunde | 낮은데 | Low | printed in the lists | ITF word index, p. 19; ITF New Zealand test sheets, p. 9; Czech ITF list, p. 15 |
+| Bandae | 반대 | Reverse | printed in the lists | ITF word index, p. 9; ITF New Zealand test sheets, p. 6; Czech ITF list, p. 15; Oxford ITF-style club |
+| Anuro | 안으로 | Inward | printed in the lists | ITF word index, p. 8; ITF New Zealand test sheets, p. 4; Czech ITF list, p. 15 |
+| Bakuro | 밖으로 | Outward | printed in the lists | ITF word index, p. 9; ITF New Zealand test sheets, p. 4; Czech ITF list, p. 15 |
+| **The five tenets** | | | | |
+| Ye Ui | 예의 | Courtesy | printed in the lists | ITF word index, p. 27; ITF New Zealand on the tenets; ITF protocol, p. 9; Czech ITF list, p. 5 |
+| Yom Chi | 염치 | Integrity | printed in the lists | ITF word index, p. 27; ITF New Zealand on the tenets; ITF protocol, p. 9; Czech ITF list, p. 5 |
+| In Nae | 인내 | Perseverance | printed in the lists | ITF word index, p. 16; ITF New Zealand on the tenets; ITF protocol, p. 9; Czech ITF list, p. 5 |
+| Guk Gi | 극기 | Self-control | printed in the lists | ITF word index, p. 13; ITF New Zealand on the tenets; ITF protocol, p. 9; Czech ITF list, p. 5 |
+| Baekjul Boolgool (also Baekjool Boolgool) | 백절불굴 | Indomitable spirit | printed in the lists | ITF word index, p. 9; ITF New Zealand on the tenets; ITF protocol, p. 9; Czech ITF list, p. 5 |
+
+### The way into a movement, after the official texts
+
+In seven WT / Kukkiwon forms the figure ended in the right place but got there in another way than the official texts describe. The held poses are the same as before, except for the three grabs in Taebaek. No ITF or ATA form changed.
+
+Sources:
+
+- **KR:** Korea Taekwondo Association, poomsae competition rules 2026, https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf
+- **DC:** German Taekwondo Union, poomsae cards 2025, https://www.dtu.de/fileadmin/user_upload/Poomsae_Cards_2025.pdf
+- **DB:** Danish Taekwondo Federation, poomsae book, 1999, https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_poomse_bog.pdf (pages of the file)
+
+What changed:
+
+- **Taebaek 11, 13 and 15 are no palm block any more.** The hand comes round in front of the chest, goes out again, turns over and takes hold of the attacker's wrist. The next pose pulls that wrist to the hip and punches. The pose is now called "Knifehand turnover grab", after the Korean 손날 엎어잡기, and both poses have a note that explains this. The recorded sentence ("Press the attack away with your right palm.") stays. It is still true for the way out, but it does not mention the grab; the note does.
+- **Taegeuk 6, poses 8 and 19:** the twisting block now starts with crossed arms, not with one hand beside the ear.
+- **Sipjin 35, 38, 45 and 46:** the fork punch now starts with both fists at one hip.
+- **Opening blocks:** the arms cross with the arm on the side of the moving foot outside. This is one rule for all WT opening blocks, with no exceptions. Where both feet move, the arm on the side of the foot that ends in front counts. On the spot it is the left arm, as the German cards say for Sipjin.
+- **Taebaek 2 and 6, Pyongwon 2, Sipjin 28 and 29:** before these knifehand and ridgehand opening blocks the open hands cross, as the Korean rules say (KR p. 43). Before, the hands were fists while the arms crossed, even where they were open in the pose before.
+- **Sipjin 43:** the low cross block now starts with both open hands already crossed at one hip, and they stay crossed, the left arm underneath, until the end. Before, the hands came from both sides of the belly and only crossed on the way down. The Korean rules call that a fault (KR p. 63).
+- **Found while looking for the same faults, Pyongwon 14 and 27, Sipjin 11 and 20:** before both elbows strike to the sides, the arms now lie one above the other, with the arm on the side of travel underneath. Before, the left arm was always the inner one and the arms were crossed at the wrists.
+
+What did not change:
+
+- **Sipjin 30 is still wrong, on purpose.** The official texts have no new block here: the open hands of pose 29 close to fists where they are, and at about two thirds the knees straighten (KR p. 63, DC p. 23 no. 7, DB p. 97). Our recorded voice says "Spread both forearms outward at a low level." With the right movement the forearms would not spread at all, so the voice would give an order that the figure does not follow. A new recording is needed first, for example: "Slowly close your hands to fists, then straighten your knees." The movement was built and looked at, and works. Until then only the crossing before it follows the general rule (left arm outside).
+- **ITF and ATA:** Do-San's wedging block and the ATA's double low block are as before. No source of theirs was found that says which arm is outside.
+- **Keumgang 12, 15, 22 and 25:** the plain mountain blocks are as before. No source names the outer arm for them.
+- The poses where the sources differ (Koryo 4 and 10, Taebaek 33, 36 and 40, Yul-Gok 36, the ITF's high punch with side kicks, Joong-Gun's kick titles) were not touched.
+
+| Pose | Before | Now | Source | For an instructor |
+| --- | --- | --- | --- | --- |
+| Taebaek 11, 15 (right), 13 (left) | open palm pushed forward, "palm block" | hand comes round before the chest, turns over, takes hold | KR p. 59; DC p. 18 no. 3; DB p. 56–57, photos 6-1, 7-1, 8-1 | Is the hand high enough, and is the arc wide enough? The German card says that the arc covers the area from the face down to the low section. Ours is a sweep at chest height: the wrist goes from 47 cm above the hips (pose 11; 31 cm in 13 and 15) down to 27 cm and up to 40 cm. In the Danish photo 6-1 the left hand is still above the forehead while the right wrist turns; in our pose 11 the left fist is already at the hip halfway through. It was the same before. The Danish book does it slowly, in about 5 seconds; ours takes the normal pace. |
+| Taebaek 12, 14, 16 | punch from the pushed palm | the grabbing hand pulls to the hip during the punch | KR p. 59; DB p. 56 | Pull and punch at the same time: right? |
+| Taegeuk 6, 8 and 19 | hand starts beside the ear | arms cross first | KR p. 50; DC p. 9 no. 1 | Which arm is on top in the crossing? The texts only say crossed. |
+| Taegeuk 6, 18 | right arm outside | left | KR p. 57; DC p. 9 no. 3 | |
+| Taegeuk 7, 19 | right arm outside | left | KR p. 57; DC p. 10 no. 4 | |
+| Taegeuk 7, 23 | left arm outside | right | KR p. 57; DC p. 10 no. 4 | |
+| Koryo 24 | left arm outside | right | KR p. 57; DC p. 14 no. 4 | Both feet move here; the cards name the right arm. |
+| Koryo 27 | right arm outside | left | KR p. 57; DC p. 14 no. 4 | |
+| Keumgang 2, 13, 14 | right arm outside | left | KR p. 57; DC p. 4 | |
+| Taebaek 2 | right arm outside, fists | left, open hands | KR p. 43 and 57; DC p. 4 | |
+| Taebaek 6 | left arm outside, fists | right, open hands | KR p. 43 and 57; DC p. 4 | |
+| Pyongwon 2 | right arm outside, fists | left, open hands | KR p. 43 and 57; DC p. 4 | |
+| Pyongwon 28 | right arm outside | left | KR p. 60; DC p. 22 no. 3 | |
+| Sipjin 17 | right arm outside | left | KR p. 57 and 63; DC p. 4 | |
+| Sipjin 28 | right arm outside, fists | left, open hands | KR p. 43, 57 and 63; DC p. 4 | |
+| Sipjin 29 | right arm outside, fists | left, open hands | KR p. 43 and 57; DC p. 23 no. 6; DB p. 97 | |
+| Sipjin 30 | right arm outside | left; still a second opening | the general rule only | See above: the movement itself waits for a new voice line. |
+| Sipjin 35, 38, 45, 46 | fists at both hips | both fists at one hip | KR p. 63; DC p. 23 | In 45 and 46 the hinge is at the hip of the rear leg. The texts do not name the hip. |
+| Sipjin 43 | hands come from both sides, cross on the way down | hands crossed at the right hip from the start | KR p. 63 | Which hip? The text only says crossed, at the hip bone. We took the hip of the rear leg, as for the fork punch. The left arm is underneath because it ends there, and the rules forbid changing the hands. |
+| Pyongwon 14, 27; Sipjin 11, 20 | wrists crossed, left arm always inside | forearms one above the other, right one below in 14 and 11, left one below in 27 and 20 | DC p. 21 no. 4 and p. 23 no. 4 (which arm is lower); KR p. 60 (only that the hands cross and must not change places) | How far apart should the forearms be? |
+
+Right before and still right: Keumgang 23 and 24, Pyongwon 15, Sipjin 8 (right arm outside).
+
+What follows the change: the text version of Taebaek, the technique list, the search and the name quiz. The quiz does not ask for the new grab. No form picture or share picture shows a changed pose. The tests hold every pose of the table by name, so a later change of the rule can't turn one of them round unnoticed.
+
+How it was checked: pictures of every changed way in from the front, the side and above, next to the version before (for some poses the side view shows the new version only). Every changed movement was also looked at from the front at the lesson's own speed, one picture every 40 ms. Of the source photos, only the grab in Taebaek (photo 6-1) and the fork punch show the arms closely enough to compare; for the crossing arms the texts were followed. Photo 6-1 also shows a difference that is still there: the left hand comes down later than ours (see the table). The pages of Taebaek and Sipjin were looked at in four window sizes. All 23 forms were compared with the version before: only the poses of the table differ. The checks for arms that go through each other, the body or a leg still pass.
+
+Open:
+
+- A new voice line for Sipjin 30, and if one is recorded, also one for Taebaek 11, 13 and 15 that names the grab.
+- An instructor has not looked at any of this yet.
+
+### The tournament guide for parents, and event cards that say more
+
+#### What changed and why
+
+- **For parents.** The tournament guide begins with a part for parents, as the belt test page does. Five chips lead to five short answers with the same names: What it costs, What to bring, Is it safe?, How the day goes, May a beginner enter? Prices and times are examples of named events, with their dates and the day they were read. The part does not change with the choice of organization, so nothing moves above the checklists.
+- **Is it safe?** A small table says for six sets of rules what may touch the head of a color belt, by age. It names the kinds of sparring apart: in AAU point sparring, hands may score at the head too. Below it stands that full head contact starts at USA Taekwondo at 12 for some black belts, and at 17 for color belts who enter the Senior division. The AAU rows are compared by a test with the data of the referee practice, so the two cannot drift apart. The signs of a concussion, the stop for the day, who decides and when to call 911 are the CDC's, with links. The list for 911 has all danger signs of the CDC for children, and the page says that signs can come hours or days later. The page promises nothing about safety.
+- **The choice stands where the checklists begin.** It was in the part about organizations. The checklists now follow the part for parents, and the parts below them follow the choice and say what is shown, with a link back. Whoever comes from an event card finds a first line there with links up to the answers about cost, safety and the day. Old addresses such as `?org=aau` work as before.
+- **The guide is shorter.** What few readers need is folded: details of each organization, score tables, questions, glossary, sources, example prices and plans. A link into a fold opens it, and paper gets everything open. Sentences that stood twice were taken out.
+- **"The organizer's own information"** (flyer, event page or packet) replaces "packet" where many events have only a flyer.
+- **Event cards and state pages.** "You can enter" stands before the disciplines of local tournaments and of ATA tournaments, where a school's students sign up themselves. Team trials, national and international championships, Grand Prix events, cups, games and World Taekwondo's opens say "Disciplines", because they can ask for an invitation, an earlier result, a black belt or a national team. After the event it is "Disciplines" for all; for courses it is "About". Every ATA event says "Only for students of ATA schools." Where the flyer names an earlier day for the lowest fee, the card says "Cheapest until Feb 28, last day Mar 29, 2027". The button names what opens ("Organizer's flyer (PDF)", "Organizer's page"), and every link that leaves the site has the same arrow. Coming tournaments of the four organizations link to their checklists ("Checklist for this AAU event"), but not team trials.
+- **Search.** The questions of parents ("how much does it cost", "entry fee", "is it safe", "is it safe for kids", "dangerous", "hurt", "concussion", "kicked in the head", "white belt tournament", "how long does a tournament take", "what to bring", "weigh in") lead to these answers.
+- **Start here** names all four organizations with checklists.
+
+#### Length on a phone
+
+Screens of the whole guide, before and after. The ATU view is longer than before: by 0.2 screens at 390 px and 0.7 at 320 px. The repairs about safety needed the space.
+
+| View | 390 px before | 390 px after | 320 px before | 320 px after |
+|---|---|---|---|---|
+| All organizations | 43.0 | 32.2 | 59.7 | 44.0 |
+| USA Taekwondo | 30.3 | 27.8 | 40.8 | 37.5 |
+| AAU | 27.9 | 26.2 | 38.0 | 35.6 |
+| ATU | 24.3 | 24.5 | 32.6 | 33.3 |
+| ATA | 27.5 | 25.2 | 37.5 | 34.2 |
+| AAU, sparring only | 21.8 | 21.5 | 29.4 | 29.0 |
+
+#### Every fact, with its source
+
+All read on December 24, 2026.
+
+| Fact on the page | Source | Words that carry it |
+|---|---|---|
+| Ohio: $109, $129, $149; each further event $30 | AAU Ohio flyer | "Early Registration: $109 - One Event - closes Sunday February 28, 2027"; "Regular … $129 … March 21"; "Late … $149 … March 29"; "($30 Each Additional Event)" |
+| Ohio: tickets $15 and $20 | same | "$15 Presale"; "$20 At the Door" |
+| Ohio: doors 8:00, start 9:00, sparring first, breaking all day, may change | same | "8:00 AM Doors Open 9:00 AM Competition Begins"; "TENTATIVE EVENT SCHEDULE"; "Breaking (Throughout the Day)" |
+| Georgia: membership $20 for a child | AAU Georgia flyer | "This requires a $20 fee for youth" |
+| Georgia: color belts bring their gear | same | "All color belts must supply their own sparring gear" |
+| Georgia: 8:45, 10:45, 11:00, 2:30; may change | same, p. 3 | "8:45 AM COLOR BELT SPORT / ALL BOARD BREAKING / WEAPONS"; "Schedule is subject to change"; "10:45 AM ALL FORMS"; "11:00 AM OLYMPIC SPARRING - COLOR BELTS"; "2:30 PM … POINT SPARRING" |
+| Florida: $135 and $25 a division; tickets $25; no refunds | USA Taekwondo Florida packet | "Athlete Registration $135.00 $25.00"; "Spectator Entry $25.00"; "USATKD HAS A NO REFUND POLICY" |
+| Florida: weigh-in the day before, only for sparring | same | "Weigh-ins are required for all sparring competitors. Weigh-ins will be held Saturday, February 13th" |
+| Florida: birth certificate for a child without an ID | same | "If the athlete is a minor and does not have a valid ID, they may provide a copy of the athlete's birth certificate" |
+| Florida: belt from the member profile | same, p. 6 | "eligible to compete at the event at the current belt they hold on the Sport80 platform" |
+| USA Taekwondo: lists for head contact and forms start at yellow | Modified Head Contact Rules, p. 10; Traditional Poomsae rules, Art. 8, p. 12 | the first belt in both lists is yellow |
+| ATU: no refunds | ATU 2026 Nationals packet, p. 4 | "ALL FEES ARE NON-REFUNDABLE AND NON-TRANSFERABLE" |
+| American Open East: $195, $30 a division, $5 card fee; one-day ticket $20, then $25; no refunds | its packet | "Athlete $195 $5 $30"; "Single Day – Adult (18+) $20.00 $25.00"; "USATKD has a no-refund policy" |
+| American Open East: times the night before | same | "Final report times and brackets will be posted the night before" |
+| ATU 2026: $120, then $130; tickets $20 and $25 | ATU 2026 Nationals packet, pp. 3–4 | fee table with "$130" and "$120"; "Online Purchase $20.00. At the Door $25" |
+| ATU 2026: 9:00, 11:00, 1:00, 2:00 until done; from age 4; lists from yellow | same, pp. 3, 5–7 | "2:00pm until ALL divisions are completed"; "ALL competitors ages 4+"; "Yellow to Red Belt" |
+| ATU 2026: head contact 6–11 none, 12–17 light | same, p. 7 | "Yellow to Red Belt No Head Contact"; "Yellow to Regular Black Belt Light Head Contact" |
+| USA Taekwondo: color belts up to 11 none, 12–17 light; full contact for some black belts from 12 | Modified Head Contact Rules, from January 1, 2027, Art. 2, 3, 5 and chart, pp. 2–10 | the chart on p. 10 |
+| USA Taekwondo: full head contact at 17 for color belts in the Senior division | same rules, Art. 5, p. 9; American Open East packet | "Ages 17–32 All Belts"; "Senior (17+)". The chart on p. 10 starts Senior at 18, and Art. 3 gives light contact to color belts aged 15–17 in the Junior division |
+| AAU point sparring: light, hands and feet, where the headgear covers the head; continuous: anywhere on the head | AAU handbook, Ch. 5, pp. 73 and 80 | "any valid hand technique executed to the legal body or head area"; "with light contact"; "All areas of the head, including the face shield" |
+| Light contact is a touch to a tap | same, p. 5; AAU handbook, p. 59 | "anything from a touch to a tap"; "ranging from a touch to a light tap" |
+| AAU Olympic-style light, Grassroot none | AAU handbook, Art. 22–23, pp. 59–61 | the two articles, as in the referee practice |
+| Harder contact: stop, medical staff, penalty | both rule books, same places | the steps after excessive contact |
+| After a hard hit: no more sparring that day, check, 50 and 40 days, clearance | both rule books, same places | "Shall not compete further in sparring that day"; "14 and under: 50 days"; "15 to 17: 40 days"; USA Taekwondo: "unless fully cleared" |
+| ATA: headgear is the target, light to moderate, with feet only | ATA rules 2026–2027, point sparring | "Hand techniques may only strike the front of the torso"; "may make light to moderate contact to legal areas"; "Any area of the head covered by headgear" |
+| ATA: concussion, not back that day, nobody overrules | same, Injuries and Concussions | "NO ONE MAY 'OVERRULE' THE HEALTH-CARE PROFESSIONAL!" |
+| ATA: members of ATA schools with the instructor's permission; Recreational divisions | same | "Be a member and train regularly at an ATA-licensed school or club. Have his/her instructor's permission"; "for any student wanting to compete but not yet ready" for a Champions ring |
+| AAU: Novice is white, yellow and orange | AAU handbook, p. 9 | "Novice White, Yellow, and Orange Belts" |
+| AAU: a district qualifier comes first | same, p. 7 | "qualify at a District or Regional Qualifying tournament" |
+| Signs, stop for the day, who decides, danger signs | CDC HEADS UP, signs and response pages | "Only a healthcare provider should assess an athlete for a possible concussion"; "Call 911 or go to your nearest emergency department" |
+| Signs can come later | CDC HEADS UP, signs page; CDC sheet for parents, p. 2 | "may take hours or days to appear"; "may not show up for hours or days" |
+| No helmet prevents every concussion | CDC sheet for parents | "There is no 'concussion-proof' helmet" |
+| Lowest fee until: Georgia Jan 5, Ohio Feb 28, Indiana Mar 31, Super Regional South Dec 25, East Dec 15 | the five AAU flyers | the first line of each fee list |
+
+#### Checked
+
+- Pages at 320, 360, 390, 402x680, 750x292, 768, 844x390, 1024 and 1280 px: no sideways scroll. Letters at 200 % at all these widths, with all folds open: words in the table about the head stay whole, and the table scrolls inside its frame on phones. Links into folds land below the header. Print of the AAU view: seven pages, checklists first, folds open. Without JavaScript, a closed part keeps its line on paper, so that one sees what is missing.
+- The tests of all files concerned and all generators with --check. Changes were undone one at a time in a copy, and a test failed for each.
+
+#### Tests changed on purpose
+
+- First tournament: prices and the word "concussion" are allowed only in the part for parents; the CDC and the AAU flyers are allowed as sources; the dates of the sources are said once, under Sources.
+- Events: ATA events of every class say who can enter, not only Class C; "You can enter", the arrow and the new names of the buttons; the deadline of the Georgia event.
+- Search: "what to bring" and "cost" lead to the new answers.
+
+#### Open
+
+- The Georgia flyer does not explain "color belt sport". The page quotes the words and says to ask.
+- USA Taekwondo's rules disagree with themselves about color belts aged 17 (Junior: light; "17–32 All Belts": full). The page names the Senior division only.
+- The American Opens are open to all belts, but as national championships their cards say "Disciplines". Their note says "open to all belts".
+- We found no public price, plan or entry rule for a single regional ATA tournament. The page says so for prices.
+- Whether white belts may enter at USA Taekwondo and ATU events is not stated in what we read. The page says to ask.
+- Canada Open 2027 has a higher fee from February 8, but it is not clear whether a still lower one ends earlier, so its card names only the last day.
+- The Super Regional East's lowest fee ended on December 15; its card shows only the last day.
+- When the examples are over, new ones are needed (the first is over on February 14, 2027).
+
+### Small changes in many places
+
+- **Maps of the floor.** In cat and back stances a number stands at the front foot, so steps to the left are left of the middle and those to the right on the right. Sipjin’s plus sign has four arms of equal length, as in the books.
+- The quiz of the moves no longer offers eight pairs of names that are both true. On a projector or a TV the answers have letters of 31 px (they had 18 px).
+- The checklists for a belt test and a tournament say once where checkmarks are kept, and their buttons are 44 px high.
+- While the account pages and the comparison load, the footer stays below the window. It used to stand in the first window for a moment and then jump (layout shift at 1280 px: sign-in page 0.35, now 0.02).
+- A school can put its own title and a note on the printed list of forms. Both are on paper only. The frame of the list is no longer cut at the edge of the sheet.
+- In a lesson, "Repeat this move" goes on when a movement is chosen on the floor pattern, and Back no longer brings an old speed back. The page of a place keeps an event under "Coming events" until its last day has ended everywhere on earth.
+- GitHub runs the release checks in four parts side by side.
+
+### Repairs after the review and two pairs of first-time visitors
+
+Two reviewers of the text, of the merged whole and two pairs of people who saw the site for the first time (a student and a parent of an ATA school; an adult beginner and a teenager before a test for the first black belt) went through the release. Put right:
+
+- **A finger that scrolls the page may set off from the time slider.** The slider jumped to the finger at once, so Koryo went from pose 1 to pose 40 and that wrong place was saved. When the browser takes the finger over to scroll, the lesson goes back to where it was.
+- With enlarged letters the figure scrolls away with the page instead of covering half of a phone.
+- "Your list: 0" in the test sheet can no longer be pressed. The name of the form is repeated on paper only from the second sheet on.
+- Events: three letters are the beginning of a word, so "ATU" finds 2 events instead of 25 and "ATA" no longer finds "strategic".
+- "Study view" is no longer called larger: on a phone held upright it is not. It has the figure and all buttons on one screen.
+- "Lesson by Meghna Sankar" in "About this form" (it said "Created by", as if the form were hers).
+- The word list named the ITF of Vienna as the publisher of two files of the ITF at itftkd.sport. "Both" stays chosen when the page loads again. Two Czech letters no longer load a second font file of 85 KB.
+- Text: the page of the AAU handbook about the jacket; the yearly membership of USA Taekwondo in the list of costs; who a poom is for; what stands in the address of a page (privacy text and the draw); what the page of videos holds; Taegeuk 1 is for white and yellow belts in the title and the description too.
+- A search for "uniform" no longer shows Guk Gi, the ITF word for self-control. "How to start taekwondo" leads to the page about the first class, which now has links on the home page, in the footer and in the learning resources.
+- The belt test plan is one Letter sheet again when no form is chosen.

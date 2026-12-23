@@ -4,7 +4,7 @@
      node scripts/build-glossary.mjs --check   fail if glossary.html is stale */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { groupWords } from '../js/lib/word-practice.js';
+import { STYLES, groupWords, inStyle } from '../js/lib/word-practice.js';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
@@ -14,7 +14,8 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 /* The fields of data/glossary.json. Each has one meaning, here and for every other reader (js/lib/word-practice.js, build-technique-index.mjs):
      source      the Kukkiwon's terminology book; `pages` of a word are pages of its PDF
      sources     the other sources by their id; `refs` of a word name one, with a `page`, an `entry` or a `word` of it
-     groups      the groups of the page and of the practice, in order: id, short (for the link at the top), title, note (one sentence), words (ids)
+     groups      the groups of the page and of the practice, in order: id, short (for the link at the top), title, note (one sentence), words (ids);
+                 `itf` has the note for ITF, where it is another one
      terms       the words:
        term        the word in English letters, as its source spells it; `hangul` the same in Korean
        english     what the source calls it in English
@@ -28,7 +29,10 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
        techniques  the groups of the technique finder it explains; the finder links back. Only where it fits every pose of the group: “Knifehand strike”
                    has outward strikes too, so the inward one does not name it
        hand        true for a part of the hand: it goes together with a technique (“Scattered block with the Reverse knife hand”)
-       near        ids of words that mean nearly the same: the practice never offers both */
+       near        ids of words that mean nearly the same: the practice never offers both
+       org         “itf” for a word that only ITF schools use; a word without it is one of WT / Kukkiwon
+       itf         what ITF schools write for the same Korean word: term, hangul, english, lesson, plain, example, where they are other ones, and always refs
+       elsewhere   what the other style says for it, or what the same English name means there: text, and the id of that word */
 const link = (href, text) => `<a href="${esc(href)}" rel="noopener">${text}</a>`;
 const pageLinks = (url, pages) => pages.map((p) => link(`${url}#page=${p}`, `p.&nbsp;${p}`)).join(', ');
 
@@ -49,19 +53,60 @@ function namesOf(t, data) {
   return [t.term, t.hangul, t.english, t.lesson, t.alias?.term, t.alias?.hangul, t.alias?.english, ...(t.spellings || []), ...(t.find || []),
     ...(t.techniques || []).filter((key) => !t.hand || !ofTechnique(key))].filter(Boolean);
 }
+/** What ITF schools call a word of both styles. Its other names are WT's: for a reader who chose ITF, “low block” is not the wedging block. */
+const namesInItf = (itf) => [itf.term, itf.hangul, itf.english, itf.lesson].filter(Boolean);
 
-function entry(t, data) {
+/** “In ITF schools: Charyot 차렷 (Attention)”: only what the other style says in another way. */
+function otherName(t, other, label) {
+  if (!other || (t.term === other.term && t.hangul === other.hangul && t.english === other.english)) return '';
+  return `${label}: ${esc(other.term)}${other.hangul === t.hangul ? '' : ` <span lang="ko">${esc(other.hangul)}</span>`}${other.english === t.english ? '' : ` (${esc(other.english)})`}`;
+}
+
+/** What an entry says in one style. `other` is the line about the other one. */
+function face(t, data, tag, other) {
   const line = (kind, content) => (content ? `\n<p class="gl-${kind}">${content}</p>` : '');
-  // The names are kept apart (|), so that a search never matches the end of one with the start of the next.
-  return `<article class="gl-entry" id="${esc(t.id)}" data-names="${esc(namesOf(t, data).join('|'))}">
-<h3><span class="gl-term">${esc(t.term)}</span>${t.hangul ? ` <span class="gl-ko" lang="ko">${esc(t.hangul)}</span>` : ''}</h3>
-<p class="gl-en">${esc(t.english)}</p>${line('also', t.lesson && `In the lessons: ${esc(t.lesson)}`)
-  }${line('plain', t.plain && esc(t.plain))
+  const apart = t.elsewhere && data.terms.find((x) => x.id === t.elsewhere.word);
+  return `<h3><span class="gl-term">${esc(t.term)}</span>${t.hangul ? ` <span class="gl-ko" lang="ko">${esc(t.hangul)}</span>` : ''}</h3>
+<p class="gl-en">${esc(t.english)} <span class="gl-org">${tag}</span></p>${line('also', t.lesson && `In the lessons: ${esc(t.lesson)}`)
+  }${line('plain', t.plain && esc(t.plain).replace(/[\u3131-\u318E\uAC00-\uD7A3]+/g, '<span lang="ko">$&</span>'))
   }${line('also', t.alias && `Also called: ${esc(t.alias.term)} <span lang="ko">${esc(t.alias.hangul)}</span> (${esc(t.alias.english)})`)
   }${line('also', t.spellings && `Also spelled: ${esc(t.spellings.join(', '))}`)
+  }${line('also', other)
+  }${line('also', apart && `${esc(t.elsewhere.text)} <a href="#${esc(apart.id)}">${esc(apart.term)}</a>`)
   }${line('more', t.note && `${esc(t.note.text)} <span class="gl-note-source">Source: ${sourceLinks({ ...t, pages: [], refs: [t.note] }, data)}</span>`)}
-<p class="gl-meta">Source: ${sourceLinks(t, data)}${t.example ? ` · <a href="${esc(t.example.href)}">${esc(t.example.label)}</a>` : ''}</p>
+<p class="gl-meta">Source: ${sourceLinks(t, data)}${t.example ? ` · <a href="${esc(t.example.href)}">${esc(t.example.label)}</a>` : ''}</p>`;
+}
+
+/** A word of both styles has two faces: the page shows one, with the other style's name in a line of it, and changes them for a reader who chose ITF.
+    Without JavaScript the first one stands there. */
+function entry(t, data) {
+  const itf = t.itf && inStyle(t, 'itf'), tag = itf ? 'WT and ITF' : t.org === 'itf' ? 'ITF' : 'WT';
+  // The names are kept apart (|), so that a search never matches the end of one with the start of the next.
+  const open = `<article class="gl-entry" id="${esc(t.id)}" data-org="${t.org || (itf ? 'wt itf' : 'wt')}" data-names="${esc(namesOf(t, data).join('|'))}"${itf ? ` data-itf="${esc(namesInItf(itf).join('|'))}"` : ''}>\n`;
+  if (!itf) return `${open}${face(t, data, tag)}\n</article>`;
+  const both = { ...t, refs: [...(t.refs || []), itf.refs[0]] };   // one of ITF's sources is enough here, the other face has them all
+  return `${open}<div class="gl-face" data-face="wt">
+${face(both, data, tag, otherName(t, itf, 'In ITF schools'))}
+</div>
+<div class="gl-face" data-face="itf" hidden>
+${face({ ...itf, elsewhere: undefined }, data, tag, otherName(itf, t, 'In WT schools'))}
+</div>
 </article>`;
+}
+
+/** The sentence under a heading, for each style where they differ, and the ways on. */
+function note(g, data) {
+  const itf = data.groups.find((x) => x.id === g.id)?.itf?.note;
+  const text = itf ? `<span class="gl-face" data-face="wt">${esc(g.note)}</span><span class="gl-face" data-face="itf" hidden>${esc(itf)}</span> ` : g.note ? `${esc(g.note)} ` : '';
+  return `<p class="gl-note">${text}${practice(g, data)}<a href="#gl-groups">All groups</a></p>`;
+}
+
+/** One link for each style that has words in this group. */
+function practice(g, data) {
+  return Object.entries(STYLES).map(([org, name]) => {
+    const n = groupWords(data, org).find((x) => x.id === g.id)?.terms.length;
+    return n ? `<span data-org="${org}"><a href="/words.html?group=${esc(g.id)}&amp;org=${org}">Practice these ${n} ${name} words</a> · </span>` : '';
+  }).join('');
 }
 
 export function renderGlossary(data) {
@@ -71,23 +116,32 @@ export function renderGlossary(data) {
     const short = g.terms.every((t) => t.english.length < 7);
     return `<section class="gl-group" id="g-${esc(g.id)}">
 <h2>${esc(g.title)}</h2>
-<p class="gl-note">${g.note ? `${esc(g.note)} ` : ''}<a href="/words.html?group=${esc(g.id)}">Practice these ${g.terms.length} words</a> · <a href="#gl-groups">All groups</a></p>
+${note(g, data)}
 <div class="gl-list${short ? ' gl-list-short' : ''}">
 ${g.terms.map((t) => entry(t, data)).join('\n')}
 </div>
 </section>`;
   }).join('\n');
-  const sources = Object.values(data.sources).map((s) => `<li>${esc(s.publisher)}, <cite>${esc(s.title)}</cite>${s.edition ? ` (${esc(s.edition)})` : ''}: “${esc(s.name)}”.</li>`).join('\n');
+  const usedByItf = new Set(data.terms.flatMap((t) => (t.org === 'itf' ? t.refs : t.itf?.refs || [])).map((x) => x.source));
+  const foreign = (s, html) => (s.lang ? `<span lang="${s.lang}">${html}</span>` : html);   // css/glossary.css: letters that the site's font would need a second file for
+  const list = (itf) => Object.entries(data.sources).filter(([id]) => usedByItf.has(id) === itf).map(([, s]) => `<li>${foreign(s, esc(s.publisher))}, <cite${s.lang ? ` lang="${s.lang}"` : ''}>${esc(s.title)}</cite>${s.edition ? ` (${esc(s.edition)})` : ''}: “${esc(s.name)}”.</li>`).join('\n');
   return `<nav class="gl-groups" id="gl-groups" aria-label="Groups of words"><ul>
 ${groups.map((g) => `<li><a href="#g-${esc(g.id)}">${esc(g.short || g.title)}</a></li>`).join('\n')}
 </ul></nav>
 ${sections}
 <section class="gl-source">
 <h2 id="g-sources">Sources</h2>
+<h3 id="g-sources-wt">Sources for WT / Kukkiwon</h3>
 <ul>
 <li>${esc(src.publisher)}, <cite>${esc(src.title)}</cite> (${esc(src.edition)}): “Kukkiwon”.</li>
-${sources}
+${list(false)}
 </ul>
+<p>Most WT spellings come from the Kukkiwon and World Taekwondo. The numbers and a few everyday words follow Korea’s official spelling rules.</p>
+<h3 id="g-sources-itf">Sources for ITF</h3>
+<ul>
+${list(true)}
+</ul>
+<p>There is more than one ITF federation, and they spell some words in different ways. Each ITF word stands in at least two of these lists. The Korean letters follow the Czech and the Japanese list; for some words we put them together from the parts these lists print.</p>
 <p>The page numbers are those of the PDF file, not the printed ones. The dictionary gives no spelling in English letters. Where only the dictionary is named, the spelling follows <a href="https://www.korean.go.kr/front_eng/roman/roman_01.do" rel="noopener">Korea’s official rules for writing Korean in English letters</a>.</p>
 </section>`;
 }

@@ -44,15 +44,15 @@ test('a lesson is found by its number, its Korean name, the word its style uses 
   }
 });
 
-test('a text version says that it is to read and print, and does not promise what the lesson has', () => {
+test('a text version says that it has a picture chart to print, and does not promise what the lesson has', () => {
   for (const f of forms) {
     const p = at(`companions/${f.id}.html`), title = titleOf(p), text = meta(p, 'description');
-    assert.match(title, /: text to read and print — TKDflow$/); assert.equal(title.split(/ (?:poomsae|ITF|ATA)|: /)[0], titleOf(at(f.lessonUrl)).split(/ (?:poomsae|ITF|ATA)/)[0], 'the same name as the lesson');
-    assert.doesNotMatch(title, /step|moves|3D|belt/); assert.match(text, /^Printable text of /);
+    assert.match(title, /: picture chart and text — TKDflow$/); assert.equal(title.split(/ (?:poomsae|ITF|ATA)|: /)[0], titleOf(at(f.lessonUrl)).split(/ (?:poomsae|ITF|ATA)/)[0], 'the same name as the lesson');
+    assert.doesNotMatch(title, /step|moves|3D|belt/); assert.match(text, /^Printable picture chart of /);
   }
 });
 
-// The picture says “30 reference counts” and the lesson has 52 poses: both are true, but a shared link has no room to say why they differ.
+// The picture says “30 movements” and the lesson has 52 poses: both are true, but a shared link has no room to say why they differ.
 test('a shared link gives no other number than its picture', () => {
   const numbers = (s) => [...s.matchAll(/(\d+) (?:\w+ )?(?:poses|counts|movements|moves|steps)\b/g)].map((m) => m[1]);
   for (const f of forms) for (const file of [f.lessonUrl, `companions/${f.id}.html`]) {
@@ -62,10 +62,10 @@ test('a shared link gives no other number than its picture', () => {
   }
 });
 
-test('who comes for “Taegeuk 1” sees it above the name of the form, and the name itself stays', () => {
+test('who comes for “Taegeuk 1” sees it right below the name of the form, and the name itself stays', () => {
   for (const f of forms) {
-    const { main } = at(f.lessonUrl), n = /^태극 (\d)장$/.exec(f.koreanName)?.[1], badges = main.slice(main.indexOf('hero-badge-row'), main.indexOf('<h1'));
-    assert.deepEqual([...badges.matchAll(/>(Taegeuk [^<]*)</g)].map((m) => m[1]), n ? [`Taegeuk ${n}`] : [], f.id);
+    const { main } = at(f.lessonUrl), n = /^태극 (\d)장$/.exec(f.koreanName)?.[1], line = /<\/h1>\s*<p class="lesson-line">([^<]+)<\/p>/.exec(main)[1];
+    assert.deepEqual(line.match(/Taegeuk \d/g) ?? [], n ? [`Taegeuk ${n}`] : [], f.id); if (n) assert.ok(line.startsWith(`Taegeuk ${n} · `), f.id);
     assert.ok(main.includes(`<h1>${f.name} <span class="kr-title" lang="ko">${f.koreanName}</span></h1>`), f.id);
   }
 });

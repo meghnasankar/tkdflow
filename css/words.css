@@ -2,6 +2,7 @@
 .page-hero.wp-hero { padding: 28px 0 24px; }
 .wp-hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
 .wp-hero p { margin-top: 6px; font-size: .98rem; }
+.wp-hero .wp-which { font-weight: 700; }
 .wp-main { padding-top: 16px; padding-bottom: 48px; }
 /* Room for the form while the words load, so that the footer does not move into view and away again. */
 @media (scripting: enabled) { .wp-main { min-height: 560px; } }
@@ -20,6 +21,7 @@
   fieldset.wp-field { display: flex; flex-wrap: wrap; column-gap: 28px; }
   .wp-field legend { width: 100%; margin-bottom: 0; }
 }
+.wp-setup .wp-ata { margin: 0 0 20px; }
 .wp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
 .wp-note { margin: 12px 0 0; font-size: .9rem; color: var(--gray-600); }
 

@@ -3,7 +3,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
-import {ORGS,DISCIPLINES,DEFAULT_CONTEXT,STORAGE_KEY,parseContext,contextQuery,contextKey,contextLabel,parseScope,applies,eventsHref,progressText,createChecklistStore,storageMessage} from '../js/lib/tournament-guide.js';
+import {ORGS,DISCIPLINES,DEFAULT_CONTEXT,STORAGE_KEY,parseContext,contextQuery,contextKey,contextLabel,parseScope,applies,eventsHref,progressText,createChecklistStore,storageMessage,eventChecklist} from '../js/lib/tournament-guide.js';
+import {PROFILES} from '../js/referee/rules.js';
 import {validateCommunity} from '../js/lib/validators.js';
 import {installDom,settle} from './helpers/mini-dom.mjs';
 import {parseInto} from './helpers/mini-html.mjs';
@@ -14,7 +15,7 @@ const main=html.slice(html.indexOf('<main'),html.indexOf('</main>'));
 const items=[...main.matchAll(/<li data-item="([^"]+)"([^>]*)>([\s\S]*?)<\/li>/g)].map(([,id,attrs,body])=>({
  id,orgs:parseScope(attrs.match(/data-org="([^"]*)"/)?.[1]),disciplines:parseScope(attrs.match(/data-discipline="([^"]*)"/)?.[1]),body}));
 const CONTEXTS=Object.keys(ORGS).flatMap(org=>Object.keys(DISCIPLINES).map(discipline=>({org,discipline})));
-const OFFICIAL=/^https:\/\/(www\.usatkd\.org|aausports\.org|application\.aausports\.org|drive\.google\.com\/file\/d\/1POLryUPZUwdIX03Texak8eYgY9vKfxx2\/|assets\.contentstack\.io\/v3\/assets\/blteb7d012fc7ebef7f\/|atamartialarts\.com\/events\/|www\.ataezsignup\.com\/|www\.aautkdaz\.com|americantaekwondounited\.com|www\.joinatu\.com|joinatu\.online|storage\.googleapis\.com\/mailerlite-uploads-prod\/1358458\/)/;
+const OFFICIAL=/^https:\/\/(www\.usatkd\.org|aausports\.org|application\.aausports\.org|drive\.google\.com\/file\/d\/1POLryUPZUwdIX03Texak8eYgY9vKfxx2\/|assets\.contentstack\.io\/v3\/assets\/blteb7d012fc7ebef7f\/|atamartialarts\.com\/events\/|www\.ataezsignup\.com\/|www\.aautkdaz\.com|americantaekwondounited\.com|www\.joinatu\.com|joinatu\.online|storage\.googleapis\.com\/mailerlite-uploads-prod\/1358458\/|image\.aausports\.org\/dnn\/tkd\/|www\.cdc\.gov\/heads-up\/)/;   // the flyers of AAU events, and the CDC for the signs of a concussion
 
 function memoryStorage(initial=null){
  const data=new Map(initial===null?[]:[[STORAGE_KEY,initial]]);
@@ -142,7 +143,7 @@ test('organizer-rule badges and external links point to dated official sources',
  for(const href of new Set(external))assert.ok(sources.includes(`href="${href}"`),`listed in Sources: ${href}`);
  assert.match(sources,/last checked on December 23, 2026\. AAU’s own website could not be opened that day, so the three AAU web pages below were last read on November 17, 2026/);
  assert.equal((sources.match(/href="https:\/\/(application\.)?aausports\.org\//g)||[]).length,3,'the three pages the note means');
- assert.match(main,/Sources were checked on December 23, 2026, except AAU’s own website, which was last read on November 17, 2026/);
+ assert.match(sources,/The part for parents, with the flyers, packets and CDC pages, was read on December 24, 2026/);
  assert.match(sources,/historical 2026 example/);
 });
 
@@ -156,8 +157,11 @@ test('content keeps organizations distinct and avoids unsupported or universal c
  assert.doesNotMatch(text,/Most students start|most welcoming/);
  assert.match(text,/head protector, chest protector, mouthguard, forearm and shin\/instep guards and groin protection; electronic scoring socks or gloves only where the event requires them/);
  assert.doesNotMatch(text,/\b(Adidas|Daedo|KP&P|KPNP|Mooto|Century|Macho|Hayabusa|Proforce)\b/i,'no brand claims');
- assert.doesNotMatch(text,/\$\s?\d|USD\s?\d|\b\d+\s?dollars/i,'no fees');
- assert.doesNotMatch(text,/weight[- ]cut|dehydrat|diagnos|concussion|treatment/i,'no medical or weight-cutting advice');
+ // Prices stand only in the part for parents, as examples of one event each; the signs of a concussion only there too, from the CDC.
+ const elsewhere=[main.slice(0,main.indexOf('id="ft-parents"')),main.slice(main.indexOf('id="ft-checklist"'))].join(' ').replace(/<ul class="ft-sources">[\s\S]*?<\/ul>/,'').replace(/<[^>]+>/g,' ');
+ assert.doesNotMatch(elsewhere,/\$\s?\d|USD\s?\d|\b\d+\s?dollars/i,'no fees');
+ assert.doesNotMatch(elsewhere.replace('the signs of a concussion are the CDC’s',''),/diagnos|concussion|treatment/i,'no medical advice');
+ assert.doesNotMatch(text,/weight[- ]cut|dehydrat|diagnos|treatment/i,'no medical or weight-cutting advice');
  assert.doesNotMatch(text,/you (are|will be) (eligible|qualified|ready)/i);
  assert.equal((text.match(/current packet|event’s official packet/g)||[]).length<=3,true,'one clear packet note, not repeated cautions');
  assert.match(text,/Exact 2027 dates were still to be announced on November 17, 2026/);
@@ -487,4 +491,73 @@ test('page: a tick refused because the data was damaged, then another tab’s re
   assert.equal(status(),storageMessage('unsaved'));assert.equal(boxes()[1].checked,true,'the unsaved tick is still shown');
   tick(2);assert.equal(status(),storageMessage('ok'),'the next tick stores everything');
  }finally{env.restore();}
+});
+
+/* ── the part for parents, and the choice beside the checklists ─────── */
+test('for parents: five answers at the top, each with its chip; the examples have a source, a date and the day they were read',()=>{
+ const parents=part('id="ft-parents"','  </section>'),text=plain(parents);
+ assert.ok(main.indexOf('id="ft-parents"')<main.indexOf('id="ft-checklist"')&&main.indexOf('id="ft-checklist"')<main.indexOf('id="ft-levels"'),'the answers, then the checklists, then the rest');
+ const chips=[...parents.matchAll(/<li><a href="#([^"]+)">([^<]+)<\/a><\/li>/g)].map(m=>[m[1],m[2]]);
+ assert.deepEqual(chips,[...parents.matchAll(/<h3 id="([^"]+)">([^<]+)<\/h3>/g)].map(m=>[m[1],m[2]]),'chips and headings have the same names, in the same order');assert.equal(chips.length,5);
+ const prices=parents.slice(parents.indexOf('id="ft-parents-prices"'),parents.indexOf('id="ft-parents-bring"'));
+ assert.match(prices,/We read them on December 24, 2026/);
+ const events=[...prices.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m=>m[1]);assert.equal(events.length,4);
+ for(const e of events){assert.match(e,/<a href="https:/);assert.match(plain(e),/202[67]/);assert.match(e,/\$\d/);}
+ assert.match(text,/four examples below, read in December 2026/);assert.match(text,/start at yellow belt, so ask about white belts\. Florida packet, p\. 6; head contact rules, p\. 10; traditional poomsae rules, p\. 12/,'the pages where the lists stand');
+ assert.match(plain(prices),/The two USA Taekwondo events and the ATU Nationals give no refunds/);assert.match(text,/AAU Georgia:[^:]*8:45 a\.m\./,'the day starts with its first part');
+ assert.doesNotMatch(text,/you (?:are|will be) safe|completely safe|perfectly safe|!/i);
+ assert.match(text,/Forms have no contact/);assert.match(text,/ATA: only for ATA members who train at an ATA school and whose instructor agrees/);
+ // The signs and the day off are the CDC's, and it is linked beside them.
+ const signs=parents.slice(parents.indexOf('class="ft-signs"'),parents.indexOf('</div>',parents.indexOf('class="ft-signs"')));
+ assert.match(plain(signs),/stops for the day/);assert.match(plain(signs),/Only a healthcare provider can say/);assert.match(plain(signs),/Call 911/);assert.match(plain(signs),/hours or days later/);
+ for(const sign of ['seizure','passes out','stay awake','throwing up','headache that gets worse','slurs','weak','numb','cannot move as well','confused','restless','behaves unusually','know people or places','sees double','pupil'])assert.ok(plain(signs).split('Call 911')[1].includes(sign),`the CDC names it as a danger sign: ${sign}`);assert.equal((signs.match(/href="https:\/\/www\.cdc\.gov\/heads-up\//g)||[]).length,2);
+});
+
+test('for parents: what AAU allows to the head is what the referee practice uses, and the referee guide explains it',()=>{
+ const table=part('id="ft-parents-head"','</table>'),rows=Object.fromEntries([...table.matchAll(/<tr><th scope="row">([^<]+)<\/th>([\s\S]*?)<\/tr>/g)].map(m=>[m[1],[...m[2].matchAll(/<td[^>]*>([^<]*)</g)].map(c=>c[1])]));
+ const said={light:'Light only',none:'Not allowed'};
+ assert.match(rows['AAU point sparring'][0],/headgear covers the head, light only, with hands and feet/,'a kind of sparring where the hands score at the head too');assert.match(plain(part('id="ft-parents-safe"','id="ft-parents-day"')),/the kind of sparring, the age and the belt[\s\S]*continuous point sparring, anywhere on the head[\s\S]*full head contact starts at 12 for some black belts, and at 17 for color belts who enter the Senior division/);
+ assert.match(PROFILES['aau-youth'].name,/all belts 5–11, color belts 12–17/,'the ages of the two columns');
+ assert.deepEqual(rows['AAU Olympic-style'],Array(2).fill(said[PROFILES['aau-youth'].headContact]));assert.deepEqual(rows['AAU Grassroot'],Array(2).fill(said[PROFILES['aau-grassroot'].headContact]));
+ assert.deepEqual([rows['USA Taekwondo'],rows['ATU Nationals 2026']],[['Not allowed','Light only'],['Not allowed','Light only']]);
+ assert.match(part('id="ft-parents-head"','id="ft-parents-day"'),/href="\/referee-guide\.html#rg-aau"/);assert.match(read('referee-guide.html'),/id="rg-aau"/);
+});
+
+async function opened(address,then){
+ const mainHtml=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7),env=installDom({url:`https://tkdflow.com/first-tournament.html${address}`});
+ try{parseInto(env.doc,env.doc.body,mainHtml);await import(`../js/pages/first-tournament.js?run=${encodeURIComponent(address)}-${Date.now()}`);await settle(4);return await then(env,id=>env.doc.getElementById(id));}finally{env.restore();}
+}
+test('page: the choice stands where the checklists begin, takes the address of an event card, and the organizations below say what is shown',async()=>{
+ const check=main.slice(main.indexOf('id="ft-checklist"'));assert.ok(check.indexOf('id="ft-context"')<check.indexOf('class="ft-stage"'));assert.equal(main.split('id="ft-org"').length,2,'one choice, not two');
+ // Who comes from an event card lands here, below the answers for parents.
+ const way=check.slice(0,check.indexOf('id="ft-context"'));for(const id of ['ft-parents-cost','ft-parents-safe','ft-parents-day'])assert.ok(way.includes(`href="#${id}"`),id);
+ for(const [code,org] of [['AAU','aau'],['USATKD','usatkd'],['ATU','atu'],['ATA','ata']])assert.equal(eventChecklist({organization:code}).href,`/first-tournament.html?org=${org}#ft-checklist`);
+ assert.equal(eventChecklist({organization:'WT'}),null);assert.equal(eventChecklist({}),null);assert.equal(eventChecklist({organization:'USATKD',kind:'Selection'}),null,'team trials are not a first tournament');
+ await opened('?org=aau#ft-checklist',(env,$)=>{
+  assert.equal($('ft-org').value,'aau');assert.match($('ft-progress').textContent,/AAU Taekwondo/);
+  assert.ok(!$('ft-choice').hidden);assert.equal($('ft-choice-text').textContent,'Shown: AAU Taekwondo · Forms and sparring.');
+ });
+ await opened('',(env,$)=>assert.equal($('ft-choice').hidden,true,'nothing is left out, so nothing is said'));
+});
+
+test('page: a link to a folded part opens it, and paper has every fold open',async()=>{
+ const folds=main.match(/<details class="ft-fold"/g);assert.ok(folds.length>=8);assert.doesNotMatch(main,/<details class="ft-fold"[^>]* open/);
+ const open=env=>env.doc.querySelectorAll('.ft-fold').filter(f=>f.open).length;
+ await opened('',env=>{
+  assert.equal(open(env),0);
+  env.win.dispatchEvent(env.event('beforeprint'));assert.equal(open(env),folds.length);env.win.dispatchEvent(env.event('afterprint'));assert.equal(open(env),0,'and closes them again');
+ });
+ for(const address of ['#ft-traditional','#ft-org-atu-title','#ft-judged-ata','#ft-glossary','#ft-sources','#ft-parents-prices'])await opened(address,env=>{assert.equal(open(env),1,address);assert.equal(env.doc.scrolls.length,1,`${address}: the page has grown`);});
+ await opened('#ft-parents',env=>assert.equal(open(env),0));await opened('#%E0%A4%A',env=>assert.equal(open(env),0,'a broken address does no harm'));
+});
+
+test('without a script, a closed fold keeps its line on paper; the table about the head scrolls in a frame instead of breaking its words',()=>{
+ const css=read('css/tournament.css'),print=css.slice(css.indexOf('@media print'));
+ const hides=[...print.matchAll(/([^{}]*summary[^{}]*)\{[^}]*display:\s*none/g)].map(m=>m[1].trim());assert.deepEqual(hides,['.ft-fold[open] > summary'],'only the line of an open fold goes');
+ assert.match(main,/<div class="table-frame"><table class="ft-table" id="ft-parents-head">/);assert.doesNotMatch(css,/\.ft-parents \.ft-table \{[^}]*overflow-wrap/);
+});
+
+test('start-here names all four organizations that the guide has checklists for',()=>{
+ const sentence=read('start-here.html').match(/The first tournament guide has step-by-step checklists for [^.]*\./)[0];
+ for(const name of ['USA Taekwondo','AAU Taekwondo','American Taekwondo United','ATA'])assert.ok(sentence.includes(name),name);
 });

@@ -3,14 +3,14 @@
    After each press the focus goes to the text that is new, so a screen reader reads it once and no live region is needed. */
 import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
-import { choicesFor, createList, createRound, groupWords } from '../lib/word-practice.js';
+import { STYLES, choicesFor, createList, createRound, groupWords, saveStyle, savedStyle } from '../lib/word-practice.js';
 
 const $ = (id) => document.getElementById(id);
 const storage = () => { try { return window.localStorage; } catch { return null; } };
 const validate = (d) => (Array.isArray(d?.terms) && Array.isArray(d?.groups) && d.terms.length ? null : 'no words');
 const count = (n) => `${n} ${n === 1 ? 'word' : 'words'}`;
 
-let groups = [], all = [], list = null, round = null, way = 'ko', how = 'pick', changed = -Infinity;
+let data = null, org = '', groups = [], all = [], list = null, round = null, way = 'ko', how = 'pick', changed = -Infinity;
 
 /** New text brings new buttons to where the last one was. The second tap of a double tap must not press them: it could end the
     practice or answer a word nobody has read. Keys (detail 0) never land on a button by accident. */
@@ -20,6 +20,8 @@ const korean = (t) => [t.term, t.hangul && [' ', h('span', { class: 'wp-ko', lan
 /** The source's name and, where the lessons use another one, that too: someone who knows only “High block” must see that “Upward block” is it. */
 const english = (t) => [t.english, t.lesson && [' ', h('span', { class: 'wp-lesson' }, `(in the lessons: ${t.lesson})`)]];
 const side = (t, isKorean) => (isKorean ? korean(t) : english(t));
+/** The same in a question and its answers. Hangul with a figure in it (“태극 4장”) would tell which “Taegeuk 4” is right, so it waits for the answer. */
+const asked = (t, isKorean) => side(isKorean && /\d/.test(t.hangul) ? { ...t, hangul: null } : t, isKorean);
 /** “Ap-chagi means “Front kick.”” and, where there is one, the sentence that explains it. */
 const meaning = (t) => `${t.term} means “${t.english}.”${t.lesson ? ` In the lessons: “${t.lesson}.”` : ''}${t.plain ? ` ${t.plain}` : ''}`;
 
@@ -52,12 +54,12 @@ function start(terms) {
 
 function ask() {
   const t = round.term, group = groups.find((g) => g.terms.includes(t));
-  replaceChildren($('wp-word'), h('span', { class: 'wp-place' }, `${round.place} · ${group.title}`), h('span', { class: 'sr-only' }, ': '), h('span', { class: 'wp-term' }, side(t, way === 'ko')));
+  replaceChildren($('wp-word'), h('span', { class: 'wp-place' }, `${round.place} · ${group.title}`), h('span', { class: 'sr-only' }, ': '), h('span', { class: 'wp-term' }, asked(t, way === 'ko')));
   $('wp-ask').textContent = way === 'ko' ? 'What does it mean?' : 'What is it in Korean?';
   replaceChildren($('wp-result'));
   replaceChildren($('wp-answers'), how === 'card' ? button('Show the answer', 'primary', turn)
     : h('div', { class: 'wp-choices', role: 'group', 'aria-labelledby': 'wp-ask' }, choicesFor(t, groups).map((c) => {
-      const b = h('button', { type: 'button', class: 'wp-choice', dataset: { word: c.id } }, h('span', {}, side(c, way === 'en')));
+      const b = h('button', { type: 'button', class: 'wp-choice', dataset: { word: c.id } }, h('span', {}, asked(c, way === 'en')));
       b.addEventListener('click', press(() => pick(b)));
       return b;
     })));
@@ -98,7 +100,7 @@ function finish() {
   const parts = [title];
   if (again.length) parts.push(
     h('p', {}, `${seen}Look at ${again.length === 1 ? 'this word' : `these ${again.length} words`} again:`),
-    h('ul', { class: 'wp-again' }, again.map((t) => h('li', {}, h('a', { href: `/glossary.html#${t.id}` }, korean(t)), ' ', english(t)))),
+    h('ul', { class: 'wp-again' }, again.map((t) => h('li', {}, h('a', { href: `/glossary.html?org=${org}#${t.id}` }, korean(t)), ' ', english(t)))),
     h('p', { class: 'wp-note' }, list.kept ? 'This browser keeps the list, so that you can practice only these next time.' : 'This browser doesn’t let the page keep anything, so the list is gone when you leave.'));
   else parts.push(h('p', {}, round.tried ? `${seen}You knew ${round.tried === 1 ? 'it' : 'each of them'} the first time.` : 'You didn’t answer a word.'));
   parts.push(h('p', { class: 'wp-actions' },
@@ -116,21 +118,47 @@ function setup() {
   $('wp-saved-words').textContent = `${words.slice(0, 8).map((t) => t.term).join(', ')}${words.length > 8 ? ` and ${words.length - 8} more` : ''}. ${list.kept ? 'Only this browser keeps the list.' : 'The list is gone when you leave the page.'}`;
 }
 
+const NOTES = {
+  wt: 'The spellings are those of the word list. Your school may use others.',
+  itf: 'There is more than one ITF federation, and they spell some words in different ways. The list of your own school decides.',
+};
+/** Takes the words of one style, and says so under the title. A group that both styles have stays chosen. */
+function useStyle(next, group = $('wp-group').value) {
+  org = next;
+  groups = groupWords(data, org); all = groups.flatMap((g) => g.terms);
+  replaceChildren($('wp-group'), ...groups.map((g) => h('option', { value: g.id }, `${g.title} (${g.terms.length})`)), h('option', { value: 'all' }, `All ${STYLES[org]} words (${all.length})`));
+  $('wp-group').value = group === 'all' || groups.some((g) => g.id === group) ? group : groups[0].id;
+  $(`wp-org-${org}`).checked = true;
+  $('wp-which').textContent = `Words of ${STYLES[org]} schools.`;
+  $('wp-spelling').textContent = NOTES[org];
+  document.querySelector('.wp-back a').href = `/glossary.html?org=${org}`;   // the list opens with the same words
+  $('wp-rest').hidden = false;
+  setup();
+}
+/** The address names what is chosen, so that it can be sent to a class. */
+function share() { history.replaceState(null, '', `${location.pathname}?group=${$('wp-group').value}&org=${org}`); }
+/** An address from before there were ITF words names only a group. One that only one style has says which it is; for the others it is the style chosen
+ *  last, or WT, whose words these links meant. */
+function styleOf(asked, group) {
+  if (Object.hasOwn(STYLES, asked)) return asked;
+  const having = Object.keys(STYLES).filter((id) => groupWords(data, id).some((g) => g.id === group));
+  return having.length === 1 ? having[0] : savedStyle(storage()) || (having.length || group === 'all' ? 'wt' : '');
+}
+
 async function init() {
   $('wp-nojs').hidden = true;
-  let data;
   try { data = await loadJSON('/data/glossary.json', { validate }); }
   catch { $('wp-load-error').hidden = false; return; }
-  groups = groupWords(data); all = groups.flatMap((g) => g.terms);
-  list = createList(storage(), all.map((t) => t.id));
-  replaceChildren($('wp-group'), ...groups.map((g) => h('option', { value: g.id }, `${g.title} (${g.terms.length})`)), h('option', { value: 'all' }, `All words (${all.length})`));
-  const asked = new URLSearchParams(location.search).get('group');
-  $('wp-group').value = asked === 'all' || groups.some((g) => g.id === asked) ? asked : groups[0].id;
-  $('wp-setup').addEventListener('submit', (e) => { e.preventDefault(); const g = groups.find((x) => x.id === $('wp-group').value); start(g ? g.terms : all); });
+  list = createList(storage(), data.terms.map((t) => t.id));
+  const address = new URLSearchParams(location.search), group = address.get('group'), style = styleOf(address.get('org') ?? '', group);
+  // Nothing says which words this visitor needs: the first question stands alone, and no word of the wrong style can come.
+  if (style) useStyle(style, group);
+  for (const id of Object.keys(STYLES)) $(`wp-org-${id}`).addEventListener('change', () => { useStyle(id); saveStyle(storage(), id); share(); });
+  $('wp-group').addEventListener('change', share);
+  $('wp-setup').addEventListener('submit', (e) => { e.preventDefault(); if (!org) return; const g = groups.find((x) => x.id === $('wp-group').value); start(g ? g.terms : all); });
   $('wp-saved-only').addEventListener('click', press(() => start(saved())));
-  $('wp-saved-clear').addEventListener('click', press(() => { list.clear(); setup(); $('wp-cleared').hidden = false; $('wp-cleared').focus(); }));
+  $('wp-saved-clear').addEventListener('click', press(() => { list.clear(all.map((t) => t.id)); setup(); $('wp-cleared').hidden = false; $('wp-cleared').focus(); }));
   $('wp-end').addEventListener('click', press(finish));
-  setup();
   $('wp-app').hidden = false;
 }
 init();

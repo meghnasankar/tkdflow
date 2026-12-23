@@ -1,0 +1,118 @@
+/* Draw a form. */
+.page-hero.fd-hero { padding: 20px 0 16px; }
+.fd-hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
+.fd-hero p { margin-top: 6px; font-size: .98rem; }
+.fd-main { padding-top: 16px; padding-bottom: 56px; }
+/* Room for the choices while the lists load, so that the text below does not move into view and away again. */
+@media (scripting: enabled) { .fd-room { min-height: 560px; } }
+.fd-note { margin: 0 0 16px; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--gray-100); color: var(--gray-800); }
+@media (scripting: none) { .fd-wait { display: none; } }
+
+.fd-setup { display: grid; gap: 12px 28px; }
+.fd-field { min-width: 0; margin: 0; padding: 0; border: 0; }
+.fd-field > label, .fd-field legend { display: block; margin-bottom: 4px; padding: 0; font-weight: 700; color: var(--navy); }
+.fd-field select, .fd-field input[type="text"] { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); font: inherit; color: var(--navy); }
+.fd-field > .fd-tick, .fd-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-weight: 400; color: var(--gray-800); }
+.fd-tick input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--red-dark); }
+.fd-tick span { min-width: 0; overflow-wrap: anywhere; }
+.fd-counts { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; }
+.fd-counts[hidden] { display: none; }
+.fd-counts legend { float: left; margin: 0; }   /* on one line with the two answers */
+.fd-small { font-size: .88rem; font-weight: 400; color: var(--gray-600); }
+.fd-own summary { min-height: 44px; padding: 10px 0; font-weight: 700; color: var(--navy); cursor: pointer; }
+.fd-ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); column-gap: 12px; min-width: 0; margin: 0 0 12px; padding: 0; border: 0; }
+.fd-ticks legend { padding: 0; font-weight: 700; color: var(--navy); }
+.fd-school { display: grid; gap: 8px; justify-items: start; margin: 4px 0 16px; padding: 12px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--off-white); }
+.fd-school[hidden] { display: none; }
+.fd-school .fd-field { width: 100%; max-width: 26rem; }
+.fd-school [role="status"]:empty { display: none; }
+@media (min-width: 720px) {
+  .fd-setup { grid-template-columns: 1fr 1fr; }
+  .fd-own { grid-column: 1 / -1; }
+}
+
+/* The draw is read from across a room: large names, white on navy. The button is above the forms, so that it stays under the finger. */
+.fd-panel { margin-top: 16px; scroll-margin-top: 80px; padding: 16px; border-radius: var(--radius-lg); background: var(--navy); color: var(--white); overflow-wrap: break-word; }
+.fd-panel p { color: var(--white); }
+.fd-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.fd-name { flex: 1 1 100%; margin: 0; font-weight: 600; }
+.fd-draw { flex: 0 1 auto; min-width: min(100%, 13rem); min-height: 60px; font-size: 1.3rem; }
+.fd-draw:focus-visible { outline-color: var(--white); }   /* the shadow of the red button takes the place of the white halo, and blue on navy is too dark */
+.fd-times { margin: 0; font-weight: 700; }
+.fd-said { margin: 0; font-weight: 700; }
+.fd-cards { display: grid; gap: 12px; margin-top: 14px; }
+.fd-cards:empty { display: none; }
+.fd-card { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px; border-radius: var(--radius); background: var(--white); color: var(--navy); animation: fd-in .2s ease-out; }
+@keyframes fd-in { from { opacity: 0; } }
+.fd-card p { margin: 0; color: var(--gray-800); }
+.fd-card h2 { margin: 0; font-size: clamp(1.5rem, 6.4vw, 2.6rem); line-height: 1.12; color: var(--navy); }
+/* The picture stands beside the name, and above it when the letters are very large. */
+.fd-picture { display: block; flex: 2 1 5rem; min-width: 0; width: 5rem; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); object-fit: cover; }
+.fd-no-picture { display: grid; place-items: center; white-space: nowrap; background: var(--gray-100); font: 700 clamp(1.8rem, 8vw, 5rem)/1 var(--font-kr); color: var(--navy); }
+.fd-form { flex: 3 1 8rem; min-width: 0; }
+.fd-card .fd-tag { font-size: .92rem; font-weight: 700; color: var(--red-dark); }
+.fd-card .fd-other { margin-top: 4px; font-size: 1.1rem; }
+.fd-other [lang="ko"] { font-family: var(--font-kr); }
+.fd-card .fd-links { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fd-links .btn { flex: 1 1 auto; min-height: 44px; padding: 8px 10px; font-size: .9rem; }
+.fd-look-up { display: inline-block; padding: 4px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.fd-panel .fd-progress { margin: 12px 0 0; }
+.fd-progress:empty { display: none; }
+@media (min-width: 720px) {
+  .fd-panel { padding: 24px; }
+  .fd-cards:not(.is-one) { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .fd-cards:not(.is-one) .fd-picture, .fd-cards:not(.is-one) .fd-form { flex-basis: 100%; }
+  .fd-card { align-content: start; }
+  .fd-card h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
+  .is-one .fd-card h2 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); }
+  .fd-card { padding: 16px; }
+  .fd-card .fd-other { font-size: 1.4rem; }
+  .fd-card .fd-tag { font-size: 1.1rem; }
+}
+/* A phone on its side: the names of both forms fit under the button. */
+@media (max-height: 480px) and (min-width: 560px) {
+  .fd-cards:not(.is-one) { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fd-panel { padding: 12px 16px; }
+  .fd-panel .fd-card { padding: 10px; }
+  .fd-panel .fd-card .fd-picture { flex: 0 1 6rem; }
+  .fd-no-picture { font-size: 2.2rem; }   /* two syllables beside each other in 6rem */
+  .fd-panel .fd-card .fd-form { flex: 1 1 8rem; }
+  .fd-panel .fd-card h2 { font-size: 1.5rem; }
+  .fd-panel .fd-card .fd-other { font-size: 1.1rem; }
+}
+/* On a projector the panel grows past the column of text. */
+@media (min-width: 1400px) {
+  .fd-panel { width: min(1680px, calc(100vw - 96px)); margin-left: 50%; transform: translateX(-50%); }
+  .fd-card h2 { font-size: 4.4rem; }
+  .is-one .fd-card h2 { font-size: 6.4rem; }
+  .fd-card .fd-other { font-size: 2.2rem; }
+  .fd-card .fd-tag, .fd-name, .fd-times { font-size: 1.4rem; }
+}
+
+.fd-share { max-width: 812px; margin-top: 16px; }
+.fd-share p { margin: 0 0 10px; }
+.fd-share a, .fd-lists a { color: var(--red-dark); text-decoration: underline; overflow-wrap: anywhere; }
+.fd-share #fd-source a { display: inline-block; padding: 4px 0; font-weight: 600; }
+.fd-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.fd-lists { max-width: 812px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--gray-200); }
+.fd-lists h2 { font-size: 1.5rem; margin: 0 0 8px; }
+.fd-lists h3 { font-size: 1.2rem; margin: 28px 0 6px; }
+.fd-lists h2, .fd-lists h3 { scroll-margin-top: 88px; }
+.fd-lists section + h2 { margin-top: 36px; }
+.fd-lists p { margin: 0 0 12px; }
+.fd-table { width: 100%; margin: 14px 0; border-collapse: collapse; background: var(--white); }
+.fd-table caption { padding-bottom: 6px; text-align: left; font-weight: 700; color: var(--navy); }
+.fd-table th, .fd-table td { padding: 9px 12px; border: 1px solid var(--gray-200); text-align: left; vertical-align: top; line-height: 1.5; color: var(--gray-800); }
+.fd-table th { color: var(--navy); }
+.fd-table thead th { background: var(--gray-100); }
+.fd-table .fd-small { display: block; }
+.fd-lists .fd-source-line { font-size: .92rem; color: var(--gray-600); }
+@media (max-width: 480px) {
+  .fd-table { table-layout: fixed; }
+  .fd-table th, .fd-table td { padding: 8px; overflow-wrap: anywhere; }
+  .fd-table thead th:first-child { width: 34%; }
+  .fd-table.is-three thead th { width: 43%; }
+  .fd-table.is-three thead th:first-child { width: 27%; }
+  .fd-table.is-three thead th:last-child { width: 30%; }
+}
+@media (max-width: 480px) { .fd-main { padding-top: 10px; } .fd-setup { row-gap: 8px; } .fd-panel { margin-top: 10px; } }   /* a phone: the button stands on the first screen */

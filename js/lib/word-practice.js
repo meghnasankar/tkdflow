@@ -2,13 +2,35 @@
    words to look at again. js/pages/words.js shows it; scripts/build-glossary.mjs uses the same groups for the glossary. */
 
 export const STORE_KEY = 'tkdflow.wordPractice.v1';
+/** The styles that have words here, by their name in an address (?org=). ATA has no list that is open to everyone. */
+export const STYLES = Object.freeze({ wt: 'WT / Kukkiwon', itf: 'ITF' });
+const STYLE_KEY = 'tkdflow.wordStyle.v1';
 
-/** The groups of data/glossary.json in their order, each with its words. A word that no group names still has a place: the last group. */
-export function groupWords(data) {
-  const byId = new Map(data.terms.map((t) => [t.id, t])), named = new Set(data.groups.flatMap((g) => g.words));
-  const groups = data.groups.map(({ words, ...g }) => ({ ...g, terms: words.map((id) => byId.get(id)).filter(Boolean) }));
-  const rest = data.terms.filter((t) => !named.has(t.id));
-  return rest.length ? [...groups, { id: 'more', title: 'More words from the forms', note: null, terms: rest }] : groups;
+/** The style a visitor chose on one of the two word pages, or ''. A browser that keeps nothing has none. */
+export function savedStyle(storage) {
+  try { const org = storage.getItem(STYLE_KEY); return Object.hasOwn(STYLES, org) ? org : ''; } catch { return ''; }
+}
+export function saveStyle(storage, org) {
+  try { if (org) storage.setItem(STYLE_KEY, org); else storage.removeItem(STYLE_KEY); } catch { /* the address still has it */ }
+}
+
+/** A word as one style writes it, or null if the style does not have it. ITF's names take the place of the Kukkiwon's; what only the Kukkiwon says
+    of a word (its pages, its other names, a pose of a WT form) goes. */
+export function inStyle(t, org) {
+  if (org !== 'itf') return t.org === 'itf' ? null : t;
+  if (t.org === 'itf') return t;
+  return t.itf ? { ...t, pages: [], refs: [], alias: undefined, note: undefined, spellings: undefined, elsewhere: undefined, example: null, ...t.itf } : null;
+}
+
+/** The groups of data/glossary.json in their order, each with its words; with a style only that style's words, and no empty group. A word that no
+    group names still has a place: the last group. */
+export function groupWords(data, org = '') {
+  const terms = org ? data.terms.map((t) => inStyle(t, org)).filter(Boolean) : data.terms;
+  const byId = new Map(terms.map((t) => [t.id, t])), named = new Set(data.groups.flatMap((g) => g.words));
+  const groups = data.groups.map(({ words, itf, ...g }) => ({ ...g, ...(org === 'itf' ? itf : {}), terms: words.map((id) => byId.get(id)).filter(Boolean) }));
+  const rest = terms.filter((t) => !named.has(t.id));
+  if (rest.length) groups.push({ id: 'more', title: 'More words from the forms', note: null, terms: rest });
+  return groups.filter((g) => g.terms.length);
 }
 
 const parts = (text) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
@@ -85,6 +107,10 @@ export function createList(storage, ids) {
       if (kept) try { list = read(); } catch { /* the list of this visit goes on */ }
       save(ids.filter((x) => (x === id ? !knew : list.includes(x))));
     },
-    clear() { save([]); },
+    /** Takes these words off the list: those of one style, while the other's stay. */
+    clear(gone = ids) {
+      if (kept) try { list = read(); } catch { /* the list of this visit */ }
+      save(list.filter((id) => !gone.includes(id)));
+    },
   };
 }

@@ -134,8 +134,27 @@ test('the words fit the plan: where the form ends, its shape and the order of it
  assert.deepEqual(on(one('keumgang').plan,0).filter((v,i,l)=>l.indexOf(v)===i).map(Math.sign),[0,1,-1],'middle, left, right');
 });
 
+test('a step to the left stands left of the middle, one to the right on the right, as in the books, also in stances with the weight on the back foot',()=>{
+ const LEFT={'taegeuk-4':[1,2],'taegeuk-6':[1,2],'taegeuk-7':[1,2,7,8],koryo:[1,2,3,4],taebaek:[1,2],'won-hyo':[1,2,3],'joong-gun':[1,2,3],jitae:[1,2,25,26]};
+ const RIGHT={'taegeuk-4':[3,4],'taegeuk-6':[3,4],'taegeuk-7':[3,4,9,10],koryo:[5,6,7,8],taebaek:[3,4],'won-hyo':[4,5,6],'joong-gun':[4,5,6],jitae:[3,4,28]};
+ for(const [id,left] of Object.entries(LEFT)){const {plan}=one(id),x=n=>plan.moves.find(m=>m.numbers.includes(n)).at[0];
+  for(const n of left)assert.ok(x(n)>0,`${id} ${n}: ${x(n).toFixed(2)}`);for(const n of RIGHT[id])assert.ok(x(n)<0,`${id} ${n}: ${x(n).toFixed(2)}`);}
+});
+
+test('a number in such a stance never stands ahead of the next one that goes on the same way, and never off its line',()=>{
+ let counted=0;
+ for(const {form,plans,plan} of all)for(const [i,m] of plan.moves.entries()){
+  const {stance,pelvis,facing}=plans[m.last].after,way=[Math.sin(facing*Math.PI/180),Math.cos(facing*Math.PI/180)],ahead=at=>(at[0]-pelvis[0])*way[0]+(at[1]-pelvis[2])*way[1];
+  const across=at=>(at[0]-pelvis[0])*way[1]-(at[1]-pelvis[2])*way[0];assert.ok(Math.abs(across(m.raw))<1e-6,`${form.id} ${m.numbers}: beside its line`);
+  if(!['cat','back','rear-foot'].includes(stance)){assert.ok(Math.abs(ahead(m.raw))<1e-6,`${form.id} ${m.numbers}: at the hips`);continue;}
+  const next=plan.moves[i+1];counted++;
+  if(next?.facing===m.facing)assert.ok(ahead(m.raw)<=Math.max(0,ahead(next.raw))+1e-6,`${form.id} ${m.numbers} stands ahead of ${next.numbers}`);
+ }
+ assert.ok(counted>90,`${counted} movements`);
+});
+
 test('a side line that the figure walks on one side of the middle only is named, with its side',()=>{
- const NAMES={'taegeuk-2':['the far line'],'taegeuk-3':['the second'],'taegeuk-4':['the second and the third'],'taegeuk-6':['the far line'],'taegeuk-8':['the line at the start'],jitae:['that short line']};
+ const NAMES={'taegeuk-2':['the far line'],'taegeuk-3':['the second'],'taegeuk-4':['the second and the third'],'taegeuk-6':['the far line'],'taegeuk-8':['the line at the start']};
  const found={};
  for(const {form:{id},plan} of all){
   if(['songahm-2','songahm-3','do-san'].includes(id))continue;   // (the published diagrams have these lines on one side as well)
@@ -144,7 +163,7 @@ test('a side line that the figure walks on one side of the middle only is named,
   if(!sides.length){assert.equal(said,null,id);continue;}
   assert.ok(said,`${id}: ${sides.length} on the ${sides[0]}`);assert.deepEqual([[said[1]],said[2],said[3]],[NAMES[id],sides[0],sides.length>1?'them':'it'],id);assert.ok(sides.every(s=>s===sides[0]));found[id]=sides.length;
  }
- assert.deepEqual(found,{'taegeuk-2':1,'taegeuk-3':1,'taegeuk-4':2,'taegeuk-6':1,'taegeuk-8':1,jitae:1});
+ assert.deepEqual(found,{'taegeuk-2':1,'taegeuk-3':1,'taegeuk-4':2,'taegeuk-6':1,'taegeuk-8':1});
 });
 
 /* ── the text versions ── */
@@ -163,7 +182,7 @@ test('the text versions carry the map as a drawing without a script, with its wo
 test('on a phone, where the map fills more than a screen, a link before it leads to the poses',()=>{
  const css=read('css/companion.css');
  for(const {form} of all){const html=read(pageFile(form.id)),link=html.indexOf('<a href="#cp-poses-title">Go to the poses</a>');assert.ok(link>0&&link<html.indexOf('class="cp-floor"')&&html.includes('id="cp-poses-title"'),form.id);}
- assert.match(css,/@media \(min-width: 700px\) \{\s*\.cp-to-poses \{ display: none; \}/);assert.match(css,/@media print \{[^]*\.cp-to-poses \{ display: none; \}/);
+ assert.match(css,/@media \(min-width: 700px\) \{\s*\.cp-to-poses \{ display: none; \}/);assert.match(css,/@media print \{[^]*\.cp-to-poses, #cp-note-link \{ display: none; \}/);
 });
 
 /* ── inside the lesson ── */

@@ -82,6 +82,9 @@ const pageCards = () => [
   { id: 'belt-test', lines: ['Get ready for', 'a belt test'], note: 'A plan for your form, step by step',
     figure: figure('taegeuk-1', 0, -25, 590), prop: `<div class="sheet list">${'<p><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg><i></i></p>'.repeat(4)}</div>`,
     alt: 'Get ready for a belt test. A plan for your form, step by step. The figure of the lessons in ready stance beside a checklist.' },
+  { id: 'first-class', lines: ['Your first', 'class'], note: 'What to wear, ask and expect',
+    figure: figure('taegeuk-1', 0, -25, 590), prop: wordCard({ hangul: word('kyeong-rye').hangul, term: word('kyeong-rye').english }),
+    alt: `Your first class. What to wear, ask and expect. The figure of the lessons in ready stance, beside a card with the word ${word('kyeong-rye').hangul}, Bow.` },
   { id: 'forms', lines: ['Forms', 'library'], note: 'WT, ITF and ATA forms in 3D',
     tiles: ['taegeuk-3', 'koryo', 'joong-gun', 'songahm-3'], alt: 'Forms library. WT, ITF and ATA forms in 3D. Four pictures from the library, each with the figure in another pose.' },
   { id: 'glossary', lines: ['Taekwondo', 'words'], note: 'Korean terms in plain English',
@@ -90,6 +93,8 @@ const pageCards = () => [
     figure: figure('taegeuk-1', 2, -40, 590), prop: wordCard({ hangul: word('jireugi').hangul, term: '?' }, 'stack'), alt: `Practice the words. Korean taekwondo words, one by one. The figure of the lessons punches, beside a card with the word ${word('jireugi').hangul} and a question mark.` },
   { id: 'move-quiz', lines: ['Which move', 'is this?'], note: 'Name blocks, kicks and stances',
     figure: figure('taegeuk-1', 11, -30, 580), prop: wordCard({ hangul: '?', term: 'High block?' }).replace('>', ' style="top: 330px">'), alt: 'Which move is this? Name blocks, kicks and stances. The figure of the lessons blocks high, beside a card with a question mark and the name “High block?”.' },
+  { id: 'form-draw', lines: ['Draw', 'a form'], note: 'Practice for tournaments and tests',
+    figure: figure('koryo', 0, -25, 590), prop: wordCard({ hangul: forms.find((f) => f.id === 'koryo').koreanName, term: 'Koryo' }, 'stack'), alt: `Draw a form. Practice for tournaments and tests. The figure of the lessons in the ready stance of Koryo, beside a stack of cards with the name Koryo (${forms.find((f) => f.id === 'koryo').koreanName}).` },
   { id: 'start-here', lines: ['Start here'], accent: 'New to taekwondo forms?', note: 'First steps for students and parents',
     figure: figure('taegeuk-1', 0, -20, 725), alt: 'Start here. New to taekwondo forms? First steps for students and parents. The figure of the lessons in ready stance.' },
 ].map((card) => ({ ...card, alt: `TKDflow: ${card.alt}` }));
@@ -228,11 +233,11 @@ export function problems(list = cards(), known = record(), image = (id) => (exis
 
 /* ── taking the pictures ── */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.woff2': 'font/woff2', '.bin': 'application/octet-stream' };
-/** This folder on this computer only, plus /card/<id>. The site's own preview server hides scripts/ and forbids inline styles. */
-function serve(list) {
+/** This folder on this computer only, plus the pages that `pageAt(path)` gives. The site's own preview server hides scripts/ and forbids inline styles. */
+export function serve(pageAt) {
   const server = createServer((req, res) => {
-    const path = decodeURIComponent(new URL(req.url, 'http://x').pathname), card = list.find((c) => `/card/${c.id}` === path);
-    if (card) return res.writeHead(200, { 'content-type': TYPES['.html'] }).end(cardPage(card));
+    const path = decodeURIComponent(new URL(req.url, 'http://x').pathname), page = pageAt(path);
+    if (page) return res.writeHead(200, { 'content-type': TYPES['.html'] }).end(page);
     const file = join(ROOT, path), type = TYPES[extname(file)];
     if (path.includes('..') || path.includes('/.') || !type || !existsSync(file)) return res.writeHead(404).end();
     res.writeHead(200, { 'content-type': type }).end(readFileSync(file));
@@ -241,9 +246,11 @@ function serve(list) {
 }
 const CHROMES = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'];
 
+export const chromeProgram = () => CHROMES.find((p) => p && existsSync(p));
+
 /** A Chrome without a window and with an empty profile of its own, spoken to through its DevTools socket. */
-async function openChrome() {
-  const program = CHROMES.find((p) => p && existsSync(p));
+export async function openChrome() {
+  const program = chromeProgram();
   if (!program) throw new Error('No Chrome found. Set CHROME to the path of the program.');
   const profile = mkdtempSync(join(tmpdir(), 'tkdflow-cards-'));
   let child;
@@ -289,7 +296,8 @@ async function build(all) {
   const todo = list.filter((c) => all || wrong.has(c.id));
   if (todo.length) {
     mkdirSync(join(ROOT, 'assets/social'), { recursive: true });
-    const server = await serve(list), chrome = await openChrome();
+    const cardAt = (path) => { const card = list.find((c) => `/card/${c.id}` === path); return card && cardPage(card); };
+    const server = await serve(cardAt), chrome = await openChrome();
     try {
       for (const card of todo) {
         const { bytes, edges } = await photograph(chrome, `http://127.0.0.1:${server.address().port}/card/${card.id}`);

@@ -5,7 +5,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {installDom,settle} from './helpers/mini-dom.mjs';
-import {eventStatus,filterEvents,DEFAULT_FILTERS,eventStatuses,otherNotes} from '../js/lib/events.js';
+import {eventStatus,filterEvents,DEFAULT_FILTERS,eventStatuses,otherNotes,linkName,disciplinesTitle} from '../js/lib/events.js';
 import {SAVED_KEY,savedRecord} from '../js/lib/saved-events.js';
 import {parseCalendar} from './helpers/ics.mjs';
 
@@ -63,20 +63,20 @@ test('Show more moves focus to the first newly shown event, without scrolling',a
  }finally{await cleanup(env);}
 });
 
-test('a Class C card says who can enter, before its other notes, while someone can still plan; past and Class B cards do not',async()=>{
+test('an ATA card says who can enter, before its other notes, while someone can still plan; past cards do not',async()=>{
  let own=0;assert.match(readFileSync(new URL('../css/preview.css',import.meta.url),'utf8'),/\n\.event-entry \{ color: var\(--navy\); font-weight: 600; \}/);
- for(const [letter,status] of [['C','upcoming'],['C','past'],['B','all']]){
-  if(letter==='C')clock=Date.parse(status==='past'?'2027-06-01T12:00:00Z':'2026-12-23T12:00:00Z');   // after the season's last Class C event; ten are left
+ for(const [letter,status] of [['C','upcoming'],['C','past'],['B','upcoming'],['B','past']]){
+  clock=Date.parse(status==='past'?'2027-06-01T12:00:00Z':'2026-12-23T12:00:00Z');   // after the season's last Class C event; ten are left
   const env=await page({search:`?q=ata+class+${letter}&status=${status}`});
   try{
    const cards=env.cards();assert.ok(cards.length>0,`${letter} ${status}`);
    for(const card of cards){
     const e=data.events.find(e=>e.id===card.dataset.event),notes=card.querySelectorAll('.event-notes').map(n=>n.textContent);
     assert.equal(e.organiserClass,`Class ${letter}`,e.id);
-    if(letter==='C'&&status==='upcoming'){
-     assert.match(notes[0],/^Class C is an in-school tournament: students can compete only if their school’s owner is hosting or co-hosting it\. Ask your school before planning\.$/);
+    if(status==='upcoming'){
+     assert.match(notes[0],letter==='C'?/^Class C is an in-school tournament: students can compete only if their school’s owner is hosting or co-hosting it\. Ask your school before planning\.$/:/^Only for students of ATA schools\.$/);
      assert.equal(card.querySelector('.event-entry').textContent,notes[0],`${e.id}: it stands out`);assert.deepEqual(notes.slice(1),otherNotes(e)?[otherNotes(e)]:[],`${e.id}: its other notes follow, and nothing is said twice`);own+=notes.length-1;
-    }else{assert.ok(!notes.some(n=>/students can compete/.test(n)),e.id);if(e.notes)assert.equal(notes[0],e.notes,e.id);}
+    }else{assert.ok(!notes.some(n=>/students can compete|Only for students/.test(n)),e.id);if(e.notes)assert.equal(notes[0],e.notes,e.id);}
    }
   }finally{await cleanup(env);}
  }
@@ -231,7 +231,7 @@ test('the button about unstated disciplines hands focus to the count when it goe
  try{
   assert.equal(one.cards().length,0);assert.match(one.doc.getElementById('events-summary').textContent,/ 1 more event doesn’t say whether it has this discipline\.$/);assert.equal(one.doc.getElementById('ev-unstated').textContent,'Include it');
   one.doc.getElementById('ev-unstated').click();assert.equal(one.cards().length,1);assert.match(one.doc.getElementById('events-summary').textContent,/ 1 of these doesn’t say whether it has this discipline\.$/);assert.equal(one.doc.getElementById('ev-unstated').textContent,'Leave it out');
-  assert.match(one.cards()[0].textContent,/EventsSparring · others not stated yet/);
+  assert.match(one.cards()[0].textContent,/You can enterSparring · others not stated yet/);
  }finally{await cleanup(one);}
 });
 
@@ -373,12 +373,12 @@ test('the card of a finished ATA event has its name as text and no button to the
   assert.ok(env.cards().length>20);
   for(const card of env.cards()){
    const e=data.events.find(e=>e.id===card.dataset.event),links=card.querySelectorAll('a');assert.equal(card.querySelector('h3').textContent,e.name);
-   assert.deepEqual(links.map(a=>[a.textContent,a.getAttribute('href')]),[['Calendar source',e.source]],e.id);assert.ok(!card.textContent.includes('Official event page'),e.id);
+   assert.deepEqual(links.map(a=>[a.textContent,a.getAttribute('href')]),[['Calendar source\u00a0↗',e.source]],e.id);assert.ok(!card.textContent.includes('Organizer’s'),e.id);
   }
  }finally{await cleanup(env);}
  clock=Date.parse('2026-12-23T12:00:00Z');for(const search of ['?organization=ATA','?organization=AAU&status=past']){
   const env=await page({search});
-  try{assert.ok(env.cards().length>0);for(const card of env.cards()){const e=data.events.find(e=>e.id===card.dataset.event);assert.equal(card.querySelector('h3').querySelector('a').getAttribute('href'),e.eventUrl,e.id);assert.ok(card.textContent.includes('Official event page'),e.id);}}finally{await cleanup(env);}
+  try{assert.ok(env.cards().length>0);for(const card of env.cards()){const e=data.events.find(e=>e.id===card.dataset.event);assert.equal(card.querySelector('h3').querySelector('a').getAttribute('href'),e.eventUrl,e.id);assert.equal(env.key(`event:${e.id}:official`).textContent,`${linkName(e.eventUrl)}\u00a0↗`,e.id);}}finally{await cleanup(env);}
  }
 });
 
@@ -396,7 +396,7 @@ test('an ATA event that ends while its name or its button has the focus keeps th
 test('a card says when no discipline is stated: “yet” only while the event is still to come',async()=>{
  for(const [search,words] of [['?organization=ITF+(Vienna)','Not stated yet'],['?organization=ITF+(Vienna)&status=past','Not stated']]){
   clock=Date.parse('2026-12-23T12:00:00Z');const env=await page({search});let seen=0;
-  try{for(const card of env.cards()){const e=data.events.find(e=>e.id===card.dataset.event);if(!e.eventTypes.length){seen++;assert.ok(card.querySelector('.event-meta').textContent.endsWith(`Events${words}`),e.id);}}assert.ok(seen>5);}finally{await cleanup(env);}
+  try{for(const card of env.cards()){const e=data.events.find(e=>e.id===card.dataset.event);if(!e.eventTypes.length){seen++;assert.ok(card.querySelector('.event-meta').textContent.endsWith(`${disciplinesTitle(e,/past/.test(search))}${words}`),e.id);}}assert.ok(seen>5);}finally{await cleanup(env);}
  }
 });
 
@@ -516,7 +516,7 @@ test('one button makes one file with the saved events that are still to come and
   const later=globalThis.setTimeout;globalThis.setTimeout=()=>0;button.click();globalThis.setTimeout=later;   // the file is let go of after 30 seconds, which nobody has to wait for here
   const entries=parseCalendar(await blob.text()).events;
   assert.deepEqual(entries.map(e=>[e.SUMMARY,e.start]).sort(),COMING.map(event).flatMap(e=>[[e.name,e.start],[`Registration closes: ${e.name}`,e.registrationDeadline]]).sort());
-  for(const id of COMING)assert.match(env.cards().find(c=>c.dataset.event===id).textContent,/Registration closesJan 31, 2027|Registration closesFeb 5, 2027/);
+  for(const id of COMING)assert.match(env.cards().find(c=>c.dataset.event===id).textContent,/Registration closesJan 31, 2027|RegistrationCheapest until Jan 5, last day Feb 5, 2027/);
  }finally{[URL.createObjectURL,URL.revokeObjectURL]=real;await cleanup(env);}
 });
 
@@ -587,4 +587,32 @@ test('“Add a whole calendar” offers only calendars with coming events, and i
   assert.match(names[0],/^United States \(\d+ coming\)$/);assert.ok(names.some(n=>n.startsWith('AAU (')));assert.ok(!names.some(n=>n.startsWith('Australian')),'nothing is coming there');
   for(const [i,option] of choice.options.entries()){choice.selectedIndex=i;choice.dispatchEvent(env.event('change'));assert.equal($('feed-subscribe').href,`webcal://tkdflow.com/${option.value}`);assert.equal($('feed-address').value,`https://tkdflow.com/${option.value}`);assert.ok(readFileSync(new URL(`../${option.value}`,import.meta.url)).length);}
  }finally{await cleanup(env);}
+});
+
+test('a card names the last day of the lowest fee while it is ahead, and after it only the last day to register',async()=>{
+ const id='aau-ohio-district-qualifier-2027';
+ for(const [now,want] of [['2027-02-28T20:00:00Z','RegistrationCheapest until Feb 28, last day Mar 29, 2027'],['2027-03-02T12:00:00Z','Registration closesMar 29, 2027']]){
+  clock=Date.parse(now);const env=await page({search:'?q=ohio+district'});
+  try{assert.ok(cardOf(env,id).querySelector('.event-meta').textContent.includes(want),now);
+   if(now.startsWith('2027-02')){clock=Date.parse('2027-03-02T12:00:00Z');env.tick();assert.ok(cardOf(env,id).querySelector('.event-meta').textContent.includes('Registration closesMar 29, 2027'),'an open page follows');}
+  }finally{await cleanup(env);}
+ }
+ clock=Date.parse('2026-12-24T12:00:00Z');const env=await page({search:'?q=super+regional+south'});
+ try{assert.match(cardOf(env,'aau-super-regional-south-2027').textContent,/Cheapest until Dec 25, 2026, last day Feb 3, 2027/,'two years are both named');}finally{await cleanup(env);}
+});
+
+test('a card leads to the checklists of its organization, only for something to compete in that is still ahead; links that leave the site have the arrow',async()=>{
+ clock=Date.parse('2026-12-24T12:00:00Z');
+ for(const [search,href,text] of [['?organization=AAU','aau','AAU'],['?organization=ATA','ata','ATA'],['?organization=USATKD','usatkd','USA Taekwondo'],['?organization=ATU','atu','ATU'],['?organization=WT'],['?organization=AAU&status=past']]){
+  const env=await page({search});
+  try{
+   assert.ok(env.cards().length>0,search);
+   for(const card of env.cards()){
+    const e=data.events.find(e=>e.id===card.dataset.event),guide=env.key(`event:${e.id}:guide`);
+    if(!href||['Camp','Seminar','Selection'].includes(e.kind))assert.ok(!guide,e.id);
+    else assert.deepEqual([guide.textContent,guide.getAttribute('href'),guide.getAttribute('target')],[`Checklist for this ${text} event`,`/first-tournament.html?org=${href}#ft-checklist`,null],e.id);
+    for(const a of card.querySelectorAll('a'))assert.equal(a.getAttribute('target')==='_blank',a.textContent.endsWith('\u00a0↗'),`${e.id}: ${a.textContent}`);
+   }
+  }finally{await cleanup(env);}
+ }
 });

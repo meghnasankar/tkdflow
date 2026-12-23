@@ -59,7 +59,7 @@ export function poseUrl(origin, index, path = LESSON_PATH) {
  * Keep the selected pose in step with browser history.
  * - start(): applies the current URL once and adds ONE popstate listener
  *   (calling start() again does nothing).
- * - Fragment-only navigation (skip link, "Jump to the player") leaves the pose alone.
+ * - Fragment-only navigation (the skip link) leaves the pose alone.
  * - Every applied link selects its pose PAUSED (player.select always pauses).
  * - push(index): selects the pose paused and records its link without reloading.
  */
@@ -198,6 +198,19 @@ export async function copyText(text, { clipboard, timeoutMs = 3000, schedule = s
 export function copyStatusText(result, poseNumber) {
   if (result.ok) return `Link to pose ${poseNumber} copied.`;
   return `Could not copy automatically. The link to pose ${poseNumber} is selected below; copy it with your keyboard or menu.`;
+}
+
+/**
+ * Hand a pose to the browser's share sheet.
+ * @returns {Promise<'shared'|'closed'|'failed'>} 'closed' when the visitor shut the sheet or it is still open: nothing to report.
+ */
+export async function sharePose({ title, pose, index, url }, nav) {
+  try {
+    await nav.share({ title: `${title}, pose ${index + 1}`, text: `${title}, pose ${index + 1}: ${pose.name}`, url });
+    return 'shared';
+  } catch (error) {
+    return ['AbortError', 'InvalidStateError'].includes(error?.name) ? 'closed' : 'failed';
+  }
 }
 
 /** Draft movement label for a pose, e.g. "Movement 4" or "Movements 2–3 (kick)". */

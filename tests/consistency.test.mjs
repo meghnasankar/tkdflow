@@ -23,7 +23,7 @@ test('lesson copy describes the turnable camera, not fixed camera views', () => 
   for (const f of dataDriven) {
     const m = mainOf(f);
     assert.match(m, /Camera directions, such as front or left side, are measured from the starting stance\./, f);
-    assert.match(m, /Turn the camera to any side and slow the playback to study stance, target height and movement paths\./, f);
+    assert.match(m, /Drag the picture to look from any side\./, f);
   }
   // The direction words used in that note are the ones the camera announces.
   assert.match(read('js/animation/camera-rig.js'), /const names=\['front','front-left','left side',/);

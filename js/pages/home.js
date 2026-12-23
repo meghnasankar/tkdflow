@@ -26,7 +26,8 @@ async function forms() {
     set('lessons', data.filter((f) => f.lessonUrl).length);
     const picks = FEATURED.map((id) => data.find((f) => f.id === id)).filter(Boolean);
     const learning=getLearningService();
-    learning.subscribe(state=>{const records=new Map(state.records.map(r=>[r.form_id,r]));const recent=data.filter(f=>records.get(f.id)?.last_pose!=null&&!records.get(f.id).practised).sort((a,b)=>(records.get(b.id).studied_at||'').localeCompare(records.get(a.id).studied_at||'')).slice(0,3);$('home-learning').hidden=!recent.length;$('home-learning-status').textContent=learningMessage(state);keepFocus($('home-learning-cards'),()=>$('home-learning-cards').replaceChildren(...recent.map(f=>learningCard(f,records.get(f.id),state,learning))));});
+    // The form that the first button goes on with (js/home-early.js) is not named again. While the records are on their way, its empty cards stay.
+    learning.subscribe(state=>{if(state.mode==='loading')return;const top=$('hero-main').dataset.form,records=new Map(state.records.map(r=>[r.form_id,r]));const recent=data.filter(f=>records.get(f.id)?.last_pose!=null&&!records.get(f.id).practised&&f.id!==top).sort((a,b)=>(records.get(b.id).studied_at||'').localeCompare(records.get(a.id).studied_at||'')).slice(0,3);$('home-learning').hidden=!recent.length;$('home-learning-status').textContent=learningMessage(state);keepFocus($('home-learning-cards'),()=>$('home-learning-cards').replaceChildren(...recent.map(f=>learningCard(f,records.get(f.id),state,learning))));});
     replaceChildren(list, ...picks.map((f) => h('li', {},
       h('a', { class: 'form-mini-card', href: destinationFor(f) },
         h('div', { class: 'form-mini-visual', 'aria-hidden': 'true' }, f.thumbnail ? h('img',{src:f.thumbnail.src,width:f.thumbnail.width,height:f.thumbnail.height,alt:'',loading:'lazy',decoding:'async'}) : icon('forms')),
@@ -35,6 +36,7 @@ async function forms() {
           h('p', { class: 'sub' }, h('span', { lang: 'ko' }, f.koreanName), ` · ${f.organization} · ${f.difficultyLabel}`),
           h('span', { class: 'go' }, f.lessonUrl ? 'Open lesson →' : 'View in library →'))))));
   } catch (error) {
+    $('home-learning').hidden = true;
     replaceChildren(list, h('li', { class: 'status-panel status-error', role: 'alert' },
       'Featured forms could not be loaded. ', h('a', { href: '/forms.html', class: 'text-link' }, 'Open the library')));
   }

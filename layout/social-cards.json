@@ -7,114 +7,114 @@
    "imageSha256": "fbb172dbae03e00f81555c1009be194c1c32aff6e1c00ec69637c3de219a24e0"
   },
   "taegeuk-2": {
-   "alt": "TKDflow: Taegeuk Yi Jang (태극 2장), Form 2, WT form, 18 reference counts. The lesson’s figure shows the pose “Left high block”.",
-   "inputsSha256": "c32f9f94b4558fa9ac563df3c610b22c771a7e6873ff37b20a908f4127f7d35f",
-   "imageSha256": "c2ab756fa1bfd7238bb0bcb631d058198749e4f0a4b58b8d3f64b6025a0dfe06"
+   "alt": "TKDflow: Taegeuk Yi Jang (태극 2장), Form 2, WT form, 18 movements. The lesson’s figure shows the pose “Left high block”.",
+   "inputsSha256": "ed0a7f2bfd13085ed3db79ae8689bdacb36715ba5860cb6a6857f2e2be0e3ecb",
+   "imageSha256": "d3e57d86f2e3ffccdf828e4a81fce48dfb43497dd528004918c204f0cda14cdf"
   },
   "taegeuk-3": {
-   "alt": "TKDflow: Taegeuk Sam Jang (태극 3장), Form 3, WT form, 20 reference counts. The lesson’s figure shows the pose “Right knifehand strike”.",
-   "inputsSha256": "17d4b002f70165c11ae591fa5e349a2e94af73c45b90d28c5a059cb5970f3158",
-   "imageSha256": "3fcf7e8da801397941a912c1d699f2a8759e64fb9409e6ef9f56dddc0cc23497"
+   "alt": "TKDflow: Taegeuk Sam Jang (태극 3장), Form 3, WT form, 20 movements. The lesson’s figure shows the pose “Right knifehand strike”.",
+   "inputsSha256": "c7dacda84e12141c038a4fa1229c9c5a6a64c174960f148534d0d752866c9367",
+   "imageSha256": "c0ad80853f5e10df4d6f1f1f300c30afd845c9029924d64b74715cbfdc5024b8"
   },
   "taegeuk-4": {
-   "alt": "TKDflow: Taegeuk Sa Jang (태극 4장), Form 4, WT form, 20 reference counts. The lesson’s figure shows the pose “Left side kick”.",
-   "inputsSha256": "f1892a5d6bcabc4049a64694ffaa7198312d59bcffd2ca8ab2311a682e3143a3",
-   "imageSha256": "9d9fe0f341d481d1c24e980f97668bb2d1edd2f4a9e716492d5753f11220f1b1"
+   "alt": "TKDflow: Taegeuk Sa Jang (태극 4장), Form 4, WT form, 20 movements. The lesson’s figure shows the pose “Left side kick”.",
+   "inputsSha256": "5324a0ff3625c9b4b67c414914e317b7cfd69c3e3c87470e07529409fbe5c25a",
+   "imageSha256": "1230fc14bfad64571a5f3a5b781fb42a85ca9fa69d395f4b901a756905ebbdd4"
   },
   "taegeuk-5": {
-   "alt": "TKDflow: Taegeuk Oh Jang (태극 5장), Form 5, WT form, 20 reference counts. The lesson’s figure shows the pose “Right elbow strike”.",
-   "inputsSha256": "87b5ac5882188cb3ef27d5fb4a77d4da04bf518062aa885fefdbf6a7c6680473",
-   "imageSha256": "80db6ebd616df2871256dbb627bc1ddf94952f6256e4c50668f5ef88c4e04531"
+   "alt": "TKDflow: Taegeuk Oh Jang (태극 5장), Form 5, WT form, 20 movements. The lesson’s figure shows the pose “Right elbow strike”.",
+   "inputsSha256": "88bcfde056431c89163a05a184ed27b03df4340827ba76aa2a2ed4b1276deecd",
+   "imageSha256": "373960d81da316f483ca54de95e9c2e78084c56a9ae412cee9aa69a4c5892c3f"
   },
   "taegeuk-6": {
-   "alt": "TKDflow: Taegeuk Yuk Jang (태극 6장), Form 6, WT form, 19 reference counts. The lesson’s figure shows the pose “Left roundhouse kick”.",
-   "inputsSha256": "193caf8ee0d3bfc195722a222910364c3d23f229b270077b0216d931cb5118d2",
-   "imageSha256": "1d205fce6cdff81704f0c5dba56fd845efeecd016dbd27b160fb0d2fe7f459d1"
+   "alt": "TKDflow: Taegeuk Yuk Jang (태극 6장), Form 6, WT form, 19 movements. The lesson’s figure shows the pose “Left roundhouse kick”.",
+   "inputsSha256": "cd79006c96e8af89614321fbabe30998afd1556b0db81e190c382456c993dea0",
+   "imageSha256": "12464fe26c0710770d54be78102afbeee049ffb9591d9c9ff37b455876d73211"
   },
   "taegeuk-7": {
-   "alt": "TKDflow: Taegeuk Chil Jang (태극 7장), Form 7, WT form, 25 reference counts. The lesson’s figure shows the pose “Left scissor block”.",
-   "inputsSha256": "a1ecb64803970ce6ad99e3f73268aa159c0abdce41eab5c4ec0b083bfec7eb7b",
-   "imageSha256": "9b7db5a2ae6bf4ef243beffd95075ad2a4f34fe57602679c3b84f030a0876f89"
+   "alt": "TKDflow: Taegeuk Chil Jang (태극 7장), Form 7, WT form, 25 movements. The lesson’s figure shows the pose “Left scissor block”.",
+   "inputsSha256": "fe7cf78e0ac1db0b39256b6adb6ca71e47d5174766fce077ce8dd9cc36a8acf6",
+   "imageSha256": "6a8067694bf263b5fe05c3df5d037368d61e735caca81caca06de854e9bc7dbc"
   },
   "taegeuk-8": {
-   "alt": "TKDflow: Taegeuk Pal Jang (태극 8장), Form 8, WT form, 27 reference counts. The lesson’s figure shows the pose “Right mountain block”.",
-   "inputsSha256": "4a9d06b2ddc9db78c5373009f9ea4abae6b8302d54082be799e1d554135d1709",
-   "imageSha256": "e83e3a5995a905cec8a00689ff24885317a77e12ac62cefdac948d08f6fb1d6b"
+   "alt": "TKDflow: Taegeuk Pal Jang (태극 8장), Form 8, WT form, 27 movements. The lesson’s figure shows the pose “Right mountain block”.",
+   "inputsSha256": "d8b5e95e7044aa51d69386612baf7878cc6c47ad6dfa08bcf8eb343bd1688509",
+   "imageSha256": "8347e065d15fad8eeb8f0b4344968504e13a08b0514cbfcf97a7235537567ee1"
   },
   "koryo": {
-   "alt": "TKDflow: Koryo (고려), WT form, 30 reference counts. The lesson’s figure shows the pose “Right side kick”.",
-   "inputsSha256": "277045f9a2b82f4867506b759e07b27c0a6918010ce5b2696f2443d13776a2fa",
-   "imageSha256": "15157610ca751b5445b30b60d3683662b5b8d53b85d0067964b9d41a8d17ad9b"
+   "alt": "TKDflow: Koryo (고려), WT form, 30 movements. The lesson’s figure shows the pose “Right side kick”.",
+   "inputsSha256": "19f65f6f4aa8ad33a462e85f2d8a4585071c8979ef827c6323d875cab664c46b",
+   "imageSha256": "51a27249d6053b0cb1b34f1d05a51b0f6b97e60f9460fc5df5d0ad2267232796"
   },
   "keumgang": {
-   "alt": "TKDflow: Keumgang (금강), WT form, 27 reference counts. The lesson’s figure shows the pose “Left diamond block”.",
-   "inputsSha256": "9f2ad9793b2c0fc82c7a5147d78a76a38cf57058694e4eb3fbca3e926a012d30",
-   "imageSha256": "46ac06b7cd1277517c314f3a907160b77af5877fe0928766d9821d05e99e4350"
+   "alt": "TKDflow: Keumgang (금강), WT form, 27 movements. The lesson’s figure shows the pose “Left diamond block”.",
+   "inputsSha256": "25e3c0e44398f000da18d0e00ea2b092154406fec70ca1665fb1b29d95578885",
+   "imageSha256": "8a7ba9bb1676d9ccd6e323cb274e8b39a65f975505185fccd8e50ed20a449892"
   },
   "taebaek": {
-   "alt": "TKDflow: Taebaek (태백), WT form, 26 reference counts. The lesson’s figure shows the pose “Left knifehand high block + Right knifehand strike”.",
-   "inputsSha256": "18ffa17f3cb351e556dfc25a3e9d835192894a7c420e244f44d7c69c55ca62fa",
-   "imageSha256": "f07584816705eb4dcd8132d8ac728cfa1a334acd6a394a3195c7a382a6225dad"
+   "alt": "TKDflow: Taebaek (태백), WT form, 26 movements. The lesson’s figure shows the pose “Left knifehand high block + Right knifehand strike”.",
+   "inputsSha256": "2127c5ddb51b9377e838dd51acdae8ca5e1814c68e1423c47648df464073f4c6",
+   "imageSha256": "eb2ff7cea7ac8a6fa72c528204e696807eb6c8645b645688c7eb85851e0f87b3"
   },
   "pyongwon": {
-   "alt": "TKDflow: Pyongwon (평원), WT form, 21 reference counts. The lesson’s figure shows the pose “Left turning side kick”.",
-   "inputsSha256": "1c6f2792622e60bef4970cedfdec4286b43bab1bc11e642ff4b7dd958e7968f7",
-   "imageSha256": "ce8597b234fa8edf74a3022185bd4fb212a1b8d179f89029f1bb6c40ea2463bb"
+   "alt": "TKDflow: Pyongwon (평원), WT form, 21 movements. The lesson’s figure shows the pose “Left turning side kick”.",
+   "inputsSha256": "42674ecb7be66f474c9a12ff0bf2c4d7912a6fde0982b75d0844700ccee6e18e",
+   "imageSha256": "12bcd9f38b4f5e37a3e4eb6a578aadd8bd5f2744659689e088cc57b3807fb8de"
   },
   "sipjin": {
-   "alt": "TKDflow: Sipjin (십진), WT form, 28 reference counts. The lesson’s figure shows the pose “Rock pushing”.",
-   "inputsSha256": "43d57bc2b05999e9969320a173607ad511f7b200585439dc6917a433589d63ef",
-   "imageSha256": "653b8693ee75c0afcae1b0df6f22f7ef6ab197686d5ae65b472595f9064be046"
+   "alt": "TKDflow: Sipjin (십진), WT form, 28 movements. The lesson’s figure shows the pose “Rock pushing”.",
+   "inputsSha256": "bd9928531ef4f99096decb64bdffcfd9d120c77349fa7c0b33d644878a92a40f",
+   "imageSha256": "0096d2d1fd756b9a443188bdfabc0ac4ab5e7d4cbac376bbf32b8727d634422c"
   },
   "jitae": {
-   "alt": "TKDflow: Jitae (지태), WT form, 28 reference counts. The lesson’s figure shows the pose “Diamond front punch”.",
-   "inputsSha256": "cae99235e849bb311960a7fccf7d3e98ff1584c8703671d862b3172019315593",
-   "imageSha256": "7a1b64e6b56eb04c3436bb5f6ce99f97fe3be760c018f27fd944ccdf6d2aa7fb"
+   "alt": "TKDflow: Jitae (지태), WT form, 28 movements. The lesson’s figure shows the pose “Diamond front punch”.",
+   "inputsSha256": "a34dbb39152ffb5e72535611600281eef39e3faaec41f597842610f55122e91c",
+   "imageSha256": "5ad81be6a8d215812ea69223d710a6c57f0487525e8e75c4fa9a34c4b2a78cf9"
   },
   "chon-ji": {
-   "alt": "TKDflow: Chon-Ji (천지), ITF pattern, 19 reference counts. The lesson’s figure shows the pose “Left low block”.",
-   "inputsSha256": "4c437073846f8ca012d0e77d9b9fcd18bf542dd3e39e5ce8bbcb6d1fc9afaa13",
-   "imageSha256": "9359460caa32ebed11d610bd20e6e579df5b93d2ebeb7c0372ecb5eece5dd700"
+   "alt": "TKDflow: Chon-Ji (천지), ITF pattern, 19 movements. The lesson’s figure shows the pose “Left low block”.",
+   "inputsSha256": "7c70dc2b6dda8567c3f93f008655e4fac98cf8c4aefcc45f5562b9dbe3c3128b",
+   "imageSha256": "989e9deee490b87535ad5284645fe74b40760e9fe0b1550eb4a298df92698b1f"
   },
   "dan-gun": {
-   "alt": "TKDflow: Dan-Gun (단군), ITF pattern, 21 reference counts. The lesson’s figure shows the pose “Left twin forearm block”.",
-   "inputsSha256": "3d26753f1701d86accecdbe2fbe7c21ab9b11a82b1c9c5dadd6bae3846bb8ddb",
-   "imageSha256": "34fe8418562ae8857a071c7da62fda9837a00f7c0874f9613c212cf4dcabdfce"
+   "alt": "TKDflow: Dan-Gun (단군), ITF pattern, 21 movements. The lesson’s figure shows the pose “Left twin forearm block”.",
+   "inputsSha256": "dc974abd27760be56400285a8a2046c2d9919d0cd4703057baa73a45888dbb93",
+   "imageSha256": "bc20599a9a850952090d876061061e394c120aac690efc7041fc8a368cfbec0d"
   },
   "do-san": {
-   "alt": "TKDflow: Do-San (도산), ITF pattern, 24 reference counts. The lesson’s figure shows the pose “Wedging block”.",
-   "inputsSha256": "11cce3ccb8b4cf6df1d2e8460cfeec9aec11638e55517065920b2e2f44cb3062",
-   "imageSha256": "c2ddc2572a349e42c14d15effc68e669863d251f7fe7c2f21358eb1ea6cf6004"
+   "alt": "TKDflow: Do-San (도산), ITF pattern, 24 movements. The lesson’s figure shows the pose “Wedging block”.",
+   "inputsSha256": "d8edf1820af759fa3b509c1629b776708c37bf0bfad67cbc1e09cf2d1777e1ee",
+   "imageSha256": "9beeba5edec71750c412d0e42f637b5cb6e673bc3cc3fb2cc8a2cf43d58ae2c6"
   },
   "won-hyo": {
-   "alt": "TKDflow: Won-Hyo (원효), ITF pattern, 28 reference counts. The lesson’s figure shows the pose “Right bending ready stance”.",
-   "inputsSha256": "acbe5d2e822a80574758a8318a692c3b1a8d426c66fdd523ba952c33974ba838",
-   "imageSha256": "f46e5b9155776c20c4f8bb425ed7c5041ef43f1e0e097f094695694c429ad6aa"
+   "alt": "TKDflow: Won-Hyo (원효), ITF pattern, 28 movements. The lesson’s figure shows the pose “Right bending ready stance”.",
+   "inputsSha256": "3f636497df24619b6389e691084232a5acf9f4efb9b389f59a93d18bd1e81f9a",
+   "imageSha256": "4bc2694d7a46beec1ae9964ea4148e0f95ec1a0a46445c858fcee03d446163fb"
   },
   "yul-gok": {
-   "alt": "TKDflow: Yul-Gok (율곡), ITF pattern, 38 reference counts. The lesson’s figure shows the pose “Right elbow strike”.",
-   "inputsSha256": "f512b80a5ac0ddb7af6e93cd48902f2f8ad68ca2f4ffd814509490d2f128d76a",
-   "imageSha256": "f1fab4bdae0a8f9206ee39bdbe7e2df2e65516c9dac972195126919190d656a1"
+   "alt": "TKDflow: Yul-Gok (율곡), ITF pattern, 38 movements. The lesson’s figure shows the pose “Right elbow strike”.",
+   "inputsSha256": "e3ca5801c2ef86eb4f0e61345fe96026b71dcdef56d352fd280b369c7ab1dba2",
+   "imageSha256": "a9e9721dce26e56aef1184249b30beac51a43f92a8efd29dae5f5799c33331c0"
   },
   "joong-gun": {
-   "alt": "TKDflow: Joong-Gun (중근), ITF pattern, 32 reference counts. The lesson’s figure shows the pose “Right U shape block”.",
-   "inputsSha256": "88afd19bff9ea36f37b9fff05566ed322a1b41a64a083d1e810b43899c15bcd8",
-   "imageSha256": "d80eac96a7ec6f5fde0f71ceec93ff33a8977368d4241943d599e51e923e9096"
+   "alt": "TKDflow: Joong-Gun (중근), ITF pattern, 32 movements. The lesson’s figure shows the pose “Right U shape block”.",
+   "inputsSha256": "a7fba0b3b90d72aaadd8f29fdfa2f89166cd15417dec794a796f75df7cb02a4d",
+   "imageSha256": "9ab1d424aac77f97d97e544b35b14304d179fcd93dadc6ffbdb484607f884dd6"
   },
   "songahm-1": {
-   "alt": "TKDflow: Songahm 1 (송암 1), ATA form, 18 reference counts. The lesson’s figure shows the pose “Right side kick”.",
-   "inputsSha256": "21f9d9eb9a2a8be2b62f5056821b4ddd0c469dafb04e7d5d800a8f42e87a2bde",
-   "imageSha256": "fbaeaf7a3f4cfd7ccc6d0b5dd79559f9f8436d62833c3b67da4bc1b37074eded"
+   "alt": "TKDflow: Songahm 1 (송암 1), ATA form, 18 movements. The lesson’s figure shows the pose “Right side kick”.",
+   "inputsSha256": "2cbfeeaf29c047a0d4c89055697691d0334388713e5255e0de3f4bd152694d6f",
+   "imageSha256": "0070124361482c0a5d5442825a7a5194d6afcbf0b8da0655984cfbc44bb0695a"
   },
   "songahm-2": {
-   "alt": "TKDflow: Songahm 2 (송암 2), ATA form, 23 reference counts. The lesson’s figure shows the pose “Right roundhouse kick”.",
-   "inputsSha256": "04063ffbaa6dd3a98dea419ba23ea9a213a2c78bf80d9164819d660a8aca206a",
-   "imageSha256": "58894befcfaac5561f7436c08dd1754c5608fd695f3a873ddb763eb3fb8311d1"
+   "alt": "TKDflow: Songahm 2 (송암 2), ATA form, 23 movements. The lesson’s figure shows the pose “Right roundhouse kick”.",
+   "inputsSha256": "aa4c9df7fc406f2f48ca6a20308041f1e45ad3490be6cadaaffbdfeff5b5d137",
+   "imageSha256": "702b81a7d6ae1bcfe8d2576f456da9b62dcb5cf97089df6b67355199ec766f45"
   },
   "songahm-3": {
-   "alt": "TKDflow: Songahm 3 (송암 3), ATA form, 28 reference counts. The lesson’s figure shows the pose “Right spearhand”.",
-   "inputsSha256": "773e485fdc7a487d7fe0176d7cd7a9751244ae6528df2f3aac88baef27869fef",
-   "imageSha256": "23b9ea7a5a0740f674c0b382fa4db968bf63fb6867a6d67e91e69d62352cf6f0"
+   "alt": "TKDflow: Songahm 3 (송암 3), ATA form, 28 movements. The lesson’s figure shows the pose “Right spearhand”.",
+   "inputsSha256": "6e5fdd030973aeec2f9813a7d9fe33b152251c2daaf45ff0647d1d1630e63b4d",
+   "imageSha256": "f43c90da05b95d5c48f3fe1d272bf2af5ec33e0c8bb881b54369875228c81ee5"
   },
   "referee": {
    "alt": "TKDflow: Referee practice. Watch the exchange. Decide the points. A fighter in blue kicks to the head of a fighter in red in the 3D arena.",
@@ -164,6 +164,17 @@
     "bottom": 553
    }
   },
+  "first-class": {
+   "alt": "TKDflow: Your first class. What to wear, ask and expect. The figure of the lessons in ready stance, beside a card with the word 경례, Bow.",
+   "inputsSha256": "ead76a72d948fb6ae6b053eb7306f96d73673c725e2dc693bb81f29f8fddde14",
+   "imageSha256": "5da6e5553fd83c5678dd3dacc0ccda349ccb77a2caf4cb146feaaeb59d8ddfcd",
+   "edges": {
+    "left": 719,
+    "top": 80,
+    "right": 883,
+    "bottom": 553
+   }
+  },
   "forms": {
    "alt": "TKDflow: Forms library. WT, ITF and ATA forms in 3D. Four pictures from the library, each with the figure in another pose.",
    "inputsSha256": "809286c20b69858d4f41beffd96cd26d941decaae732e6bbce7d31a4de638eb7",
@@ -200,6 +211,17 @@
     "top": 77,
     "right": 888,
     "bottom": 554
+   }
+  },
+  "form-draw": {
+   "alt": "TKDflow: Draw a form. Practice for tournaments and tests. The figure of the lessons in the ready stance of Koryo, beside a stack of cards with the name Koryo (고려).",
+   "inputsSha256": "5d1eba71d58dce2a33727d36dad6b547d2ab61b7d2564f5ac992cea729edb360",
+   "imageSha256": "4566a76749af67ef66b243057efed28370ff096cbbd041dec122d07109071a56",
+   "edges": {
+    "left": 732,
+    "top": 81,
+    "right": 882,
+    "bottom": 546
    }
   },
   "start-here": {

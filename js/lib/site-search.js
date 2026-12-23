@@ -6,7 +6,7 @@
      0 its name is exactly the words   1 its name begins with them   2 one name has them all   3 its names have them together (with its page's)
      4 its text has the words side by side   5 one paragraph has them all   6 its text has them all   7 as the beginning of longer words
    A group stands where its best answer stands. The events come later and always below. */
-import { normalize, plain, applyState, exactNameMatches, matchRank, firstWtForm, firstItfForm, nth, readQuery, saysStyle, SMALL_WORDS, STYLE_TERMS, DEFAULT_STATE, BELTS } from './catalog.js';
+import { normalize, plain, applyState, exactNameMatches, matchRank, firstForms, firstItfForm, nth, readQuery, saysStyle, SMALL_WORDS, STYLE_TERMS, DEFAULT_STATE, BELTS } from './catalog.js';
 import { answerFor, wording, techniqueFor, letterDistance, soundKey } from './did-you-mean.js';
 
 export const MAX_QUERY = 80;
@@ -29,10 +29,11 @@ export const wordsOf = (text) => String(text ?? '').normalize('NFKD').replace(/[
 const single = (word) => (/^[a-z]{4,}$/.test(word) ? word.replace(/(ch|sh|ss|x)es$/, '$1').replace(/([^s])s$/, '$1') : word);
 /** What people type, and what the pages say. */
 const SAME = [
-  ['uniform', 'dobok', 'gi'], ['tournament', 'competition'], ['kid', 'child', 'children'], ['yell', 'shout', 'kihap'], ['sparring', 'gyeorugi', 'kyorugi', 'kyeorugi'],
+  ['uniform', 'dobok'], ['tournament', 'competition'], ['kid', 'child', 'children'], ['yell', 'shout', 'kihap'], ['sparring', 'gyeorugi', 'kyorugi', 'kyeorugi'],
   ['cost', 'price', 'fee'], ['login', 'signin'], ['signup', 'register'], ['email', 'mail'], ['headgear', 'helmet'], ['delete', 'deletion'], ['tie', 'tied'],
 ];
 const sameAs = new Map(SAME.flatMap((group) => group.map((word) => [word, group])));
+sameAs.set('gi', ['gi', 'uniform', 'dobok']);   // not the other way round: “uniform” is no question about the ITF word Guk Gi, self-control
 
 /** The places of the words that make one of the `names` together: “do” and “san” in “do san tul”. */
 function placesIn(words, names) {
@@ -177,8 +178,8 @@ function besideName(form, said) {
   for (const len of [4, 3, 2, 1]) for (let i = 0; i + len <= said.length; i++) if (names.includes(said.slice(i, i + len).join(''))) return [...said.slice(0, i), ...said.slice(i + len)];
   return null;
 }
-/** On paper: every lesson has a version to read and print. */
-const ON_PAPER = /\b(?:pdfs?|print(?:able|outs?|ed|ing|s)?|worksheets?|handouts?)\b/gi;
+/** On paper: every lesson has a picture chart and a text to read and print. */
+const ON_PAPER = /\b(?:pdfs?|print(?:able|outs?|ed|ing|s)?|worksheets?|handouts?|charts?|posters?)\b/gi;
 /** The forms that “taegeuk 1 pdf” or “printable koryo” asks for, or null. */
 function onPaper(site, text) {
   const bare = text.replace(ON_PAPER, ' ').replace(/\s+/g, ' ').trim(), ids = bare && bare !== text ? exactNameMatches(site.forms, bare) : null;
@@ -187,10 +188,10 @@ function onPaper(site, text) {
 }
 function lessons(site, asked) {
   const { forms } = site, printed = onPaper(site, asked.text);
-  if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${form.name}: to read and print`, ko: form.koreanName, href: `/companions/${form.id}.html`,
-    note: 'Every movement in words, on a few pages', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
+  if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${form.name}: picture chart and text`, ko: form.koreanName, href: `/companions/${form.id}.html`,
+    note: 'Every pose with its picture and its words, to read or print', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
   const q = asked.text, exact = exactNameMatches(forms, q), item = (form, rank) => ({ kind: 'lesson', form, rank, title: form.name, ko: form.koreanName, href: `/${form.lessonUrl || `forms.html?q=${encodeURIComponent(form.name)}`}`,
-    note: [form.organization, form.beltLabel, `${form.moves} movements`].join(' · '), more: form.lessonUrl ? { href: `/companions/${form.id}.html`, text: 'Read or print' } : null });
+    note: [...(form.first ? [form.first.title, `usually learned as a ${form.first.learned}`] : [form.organization, form.beltLabel]), `${form.moves} movements`].join(' · '), more: form.lessonUrl ? { href: `/companions/${form.id}.html`, text: 'Read or print' } : null });
   const said = wordsOf(plain(q));
   // A grade as the cards write it: “ninth kup” and “gup 9” are “9th gup”.
   const read = said.includes('gup') ? readAsked(plain(q).replace(/\b(\d{1,2})(?= gup\b)/g, (n) => nth(Number(n))), site.formNames) : asked;
@@ -205,12 +206,12 @@ function lessons(site, asked) {
     const whole = read.words.every((word) => own.some((said) => isWord(said, word)));   // “yell” is not “yellow”
     return [item(form, !whole ? 7 : asked.words.length > 1 && asked.telling.includes('belt') ? 1 : 5)];
   });
-  // White-belt forms leave out the first WT form, which is filed under yellow: the library says so, and so does this.
-  const first = firstWtForm(forms, { ...DEFAULT_STATE, q });
-  if (first && !found.some((i) => i.form === first)) found.push({ ...item(first, 1), note: `WT / Kukkiwon schools usually start with this form · ${first.beltLabel} here` });
-  // ITF has no pattern for the 10th gup, and the word is mostly theirs: the first one belongs here too.
-  const tul = firstItfForm(forms, { ...DEFAULT_STATE, q });
-  if (tul && !found.some((i) => i.form === tul)) found.push({ ...item(tul, 1), note: 'ITF white belts (10th gup) learn single exercises first. This is the first pattern, for the 9th gup.' });
+  // Who asks as a beginner gets the first form of each style, before the others.
+  const starts = firstForms(forms, q), tul = firstItfForm(forms, { ...DEFAULT_STATE, q });
+  if (starts.length) return group('lessons', 'Form lessons', [...starts.map((form) => ({ ...item(form, exact ? 0 : 1),
+    // ITF has no pattern for the 10th gup, and the word is mostly theirs.
+    ...(form === tul ? { note: 'ITF white belts (10th gup) learn single exercises first. This is the first pattern, for the 9th gup.' } : {}) })),
+  ...found.filter((i) => !starts.includes(i.form)).map((i) => ({ ...i, rank: Math.max(i.rank, 1) }))], { href: link('/forms.html', q), text: 'in the forms library' });
   return group('lessons', 'Form lessons', found, { href: link('/forms.html', q), text: 'in the forms library' });
 }
 
@@ -238,7 +239,7 @@ function techniques(site, asked) {
 function words(site, asked) {
   const found = site.words.flatMap((w) => {
     const rank = nameRank(w.names, asked);
-    return rank < 4 ? [{ rank, title: w.term, ko: w.hangul, href: `/glossary.html#${w.id}`, note: w.english }] : [];
+    return rank < 4 ? [{ rank, title: w.term, ko: w.hangul, href: `/glossary.html#${w.id}`, note: w.english + (w.org ? ` (${w.org})` : w.itf ? `. ITF: ${w.itf}` : '') }] : [];
   });
   return group('words', 'Taekwondo words', found, { href: link('/glossary.html', asked.words.map(({ one }) => one).join(' ')), text: 'in the glossary' });
 }
@@ -275,11 +276,10 @@ function asksForForms(q) {
   return words.every((word) => GRADES.has(word)) || (n !== null && n < 30 && tokens.some((word) => saysStyle(word) && !['wt', 'itf', 'ata', 'kukkiwon'].includes(word)));
 }
 
-/** What TKDflow has no page about, though people ask for it and single words of the question stand somewhere. A tie in a match is not this one. The
- *  third says nothing any more once the glossary has that word. */
+/** What TKDflow has no page about, though people ask for it and single words of the question stand somewhere. The
+ *  second says nothing any more once the glossary has that word. */
 const NO_PAGE = [
   [/\b(?:class|classes|schools?|dojangs?|dojos?|gyms?|clubs?)\b.*\b(?:near|nearby|close to)\b/i, 'TKDflow has no list of schools or classes near you.'],
-  [/^(?!.*\b(?:match|rounds?|bout|fight|spar|sparring|scores?|points?|break|broken|decided?|win|won|happens?)\b).*(?:\bhow (?:to|do i|do you|do we|can i|should i) tie\b|\b(?:tie|tying|knot)\b.*\bbelts?\b|\bbelts?\b.*\b(?:tie|tying|knot)\b)/i, 'TKDflow has no page about tying a belt. Your instructor can show you how.'],
   [/\bcount(?:ing)?\b.*\bkorean\b|\bkorean\b.*\b(?:numbers?|count(?:ing)?)\b|\bnumbers?\b.*\bkorean\b/i, 'TKDflow has no page with the Korean numbers.', 'hana'],
 ];
 

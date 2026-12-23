@@ -17,10 +17,10 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TKDflow: Yul-Gok (율곡), ITF pattern, 38 reference counts. The lesson’s figure shows the pose “Right elbow strike”.">
+<meta property="og:image:alt" content="TKDflow: Yul-Gok (율곡), ITF pattern, 38 movements. The lesson’s figure shows the pose “Right elbow strike”.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tkdflow.com/assets/social/yul-gok.jpg">
-<meta name="twitter:image:alt" content="TKDflow: Yul-Gok (율곡), ITF pattern, 38 reference counts. The lesson’s figure shows the pose “Right elbow strike”.">
+<meta name="twitter:image:alt" content="TKDflow: Yul-Gok (율곡), ITF pattern, 38 movements. The lesson’s figure shows the pose “Right elbow strike”.">
 <meta name="theme-color" content="#0D1B2A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -62,31 +62,18 @@
 <!-- /layout:header -->
 
 <main id="main" tabindex="-1">
-  <div class="page-hero">
+  <!-- layout:lesson-top -->
+  <div class="page-hero lesson-top">
     <div class="container">
       <a class="back-link" href="/forms.html">← Back to the forms library</a>
-      <div class="hero-badge-row">
-        <span class="badge badge-red">ITF</span>
-        <span class="badge badge-gold">Intermediate</span>
-        <span class="badge badge-navy">38 reference counts</span>
-
-      </div>
       <h1>Yul-Gok <span class="kr-title" lang="ko">율곡</span></h1>
-      <!-- layout:lesson-belt -->
-      <p><strong>Typical belt:</strong> green with a blue stripe (5th gup). Schools differ.</p>
-<!-- /layout:lesson-belt -->
-      <p class="hero-jump"><a class="btn btn-primary btn-sm" href="#player">Jump to the player</a></p>
-      <div class="hero-about">
-        <p>Study the source-based sequence with the full-body 3D character, a camera you can turn to any side, slow playback and frame controls. Combination counts are split into separate study poses.</p>
-      <!-- layout:lesson-name -->
-      <p>Named after the great philosopher and scholar Yi I (1536–1584), whose pen name was Yul-Gok. ITF teaches that the 38 movements stand for his birthplace at 38 degrees latitude, a line on the map that crosses Korea. The town, Gangneung, lies a little south of that line. ITF also teaches that the diagram, the path you follow on the floor, stands for “scholar.”</p>
-<!-- /layout:lesson-name -->
-      </div>
+      <p class="lesson-line">ITF · usually green belt, blue stripe · 38 movements</p>
     </div>
   </div>
+<!-- /layout:lesson-top -->
 
   <div class="container">
-    <div class="lesson-layout">
+    <div class="lesson-layout has-video">
       <!-- layout:lesson-player -->
       <section class="player-card" id="player">
         <noscript>
@@ -99,28 +86,9 @@
         </noscript>
         <div class="player-region" id="player-region" tabindex="0" role="group" aria-labelledby="player-title" aria-describedby="player-keys">
         <h2 class="sr-only" id="player-title">Animation player</h2>
-        <div class="lesson-view-toolbar">
-          <div><span class="lesson-render-label">3D study lesson</span><div class="lesson-actions"><button type="button" class="lesson-voice-toggle" id="voice-toggle" aria-pressed="true" aria-controls="lesson-audio" disabled>Voice on</button><button type="button" class="lesson-effects-toggle" id="effects-toggle" aria-pressed="true" aria-controls="lesson-effects" disabled>Effects on</button><button type="button" class="lesson-study-toggle" id="study-view" aria-pressed="false">Study view</button></div></div>
-          <div class="lesson-camera">
-            <div class="lesson-focus-switch" role="group" aria-label="Camera focus">
-              <button type="button" data-lesson-focus="whole" aria-pressed="true">Whole body</button>
-              <button type="button" data-lesson-focus="arms" aria-pressed="false">Armwork</button>
-              <button type="button" data-lesson-focus="feet" aria-pressed="false">Footwork</button>
-            </div>
-            <div class="lesson-camera-pad" role="group" aria-label="Move the camera">
-              <button type="button" data-camera="left" aria-label="Move camera left" title="Move camera left (A)"><svg class="camera-orbit" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19 15.5a7.5 7 0 0 0-13.6-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M2.2 9.6l6.4.6-3.6 5.1z" fill="currentColor"/></svg></button>
-              <button type="button" data-camera="right" aria-label="Move camera right" title="Move camera right (D)"><svg class="camera-orbit" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 24 0)"><path d="M19 15.5a7.5 7 0 0 0-13.6-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M2.2 9.6l6.4.6-3.6 5.1z" fill="currentColor"/></g></svg></button>
-              <button type="button" data-camera="up" aria-label="Raise camera" title="Raise camera (W)"><span aria-hidden="true">↑</span></button>
-              <button type="button" data-camera="down" aria-label="Lower camera" title="Lower camera (S)"><span aria-hidden="true">↓</span></button>
-              <button type="button" data-camera="out" aria-label="Zoom out" title="Zoom out (-)"><span aria-hidden="true">⊖</span></button>
-              <button type="button" data-camera="in" aria-label="Zoom in" title="Zoom in (+)"><span aria-hidden="true">⊕</span></button>
-              <button type="button" data-camera="reset" aria-label="Reset camera" title="Reset camera (0)">Reset</button>
-              <button type="button" data-camera="behind" aria-label="From behind the performer" title="From behind (B)">From behind</button>
-            </div>
-          </div>
-        </div>
         <div class="canvas-wrap">
           <canvas id="lesson-canvas" width="640" height="640" role="img" aria-label="3D character showing the selected pose"></canvas>
+          <button type="button" class="lesson-voice-toggle" id="voice-toggle" aria-pressed="true" aria-controls="lesson-audio" disabled>Voice on</button>
           <p class="character-loading" id="character-loading" role="status"><span data-load-failed="This lesson could not load.">Loading the 3D character…</span><span class="load-late"><span data-load-failed="">This can take a minute on a slow connection. Still nothing after that? </span><a href="">Reload the page</a></span></p>
           <p class="lesson-fallback" id="lesson-fallback" hidden>The 3D view could not load in this browser. The pose descriptions, movement list and pose links are still available.</p>
           <div class="lesson-over">
@@ -136,13 +104,22 @@
         <div class="progress-wrap">
           <label class="sr-only" for="lesson-progress">Time in the form</label>
           <input type="range" id="lesson-progress" min="0" max="1" step="0.01" value="0">
-          <output id="lesson-clock" class="lesson-clock" for="lesson-progress" data-load-failed="Lesson unavailable">Loading lesson…</output>
+          <output id="lesson-clock" class="lesson-clock" for="lesson-progress" aria-live="off" data-load-failed="Lesson unavailable">Loading lesson…</output>
         </div>
 
         <div class="lesson-controls" role="group" aria-label="Playback">
           <button type="button" class="lesson-ctrl" id="btn-prev" aria-label="Previous pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5.5h2.4v13H5zM19 5.5v13L8.6 12z" fill="currentColor"/></svg></button>
           <button type="button" class="lesson-ctrl lesson-play" id="btn-play" aria-label="Play" disabled><svg class="ctrl-sign sign-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg><svg class="ctrl-sign sign-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" fill="currentColor"/></svg><span id="play-label">Play</span></button>
           <button type="button" class="lesson-ctrl" id="btn-next" aria-label="Next pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M16.6 5.5H19v13h-2.4zM5 5.5v13L15.4 12z" fill="currentColor"/></svg></button>
+        </div>
+
+        <div class="move-info" id="move-info" aria-live="polite">
+          <p class="move-counter" id="move-counter">Ready position</p>
+          <h3 class="move-name" id="move-name">Ready stance</h3>
+          <p class="voice-caption" id="voice-instruction"></p>
+        </div>
+
+        <div class="lesson-more" role="group" aria-label="More playback">
           <button type="button" class="lesson-ctrl" id="btn-first" aria-label="First pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h2.2v13H3zM13.2 5.5v13L5.6 12zM21 5.5v13L13.4 12z" fill="currentColor"/></svg></button>
           <button type="button" class="lesson-ctrl" id="frame-prev" aria-label="Previous frame" title="Previous frame"><span aria-hidden="true">−</span></button>
           <button type="button" class="lesson-ctrl" id="frame-next" aria-label="Next frame" title="Next frame"><span aria-hidden="true">+</span></button>
@@ -150,7 +127,7 @@
           <button type="button" class="lesson-ctrl lesson-replay" id="btn-replay-move" disabled><span aria-hidden="true">↺</span><span class="replay-label">Replay move</span></button>
           <div class="lesson-pace">
             <label class="speed-label" for="speed">Speed
-              <select class="speed-select" id="speed" aria-describedby="speed-note">
+              <select class="speed-select" id="speed" aria-describedby="speed-note" autocomplete="off">
                 <option value="0.25">0.25×</option>
                 <option value="0.5">0.5×</option>
                 <option value="1" selected>1×</option>
@@ -170,15 +147,31 @@
           </div>
         </div>
 
-        <div class="move-info" id="move-info" aria-live="polite">
-          <p class="move-counter" id="move-counter">Ready position</p>
-          <h3 class="move-name" id="move-name">Ready stance</h3>
-          <p class="voice-caption" id="voice-instruction"></p>
-          <p class="move-korean" lang="ko" id="move-korean"></p>
-          <p class="move-desc" id="move-desc"></p>
+        <div class="lesson-view-toolbar">
+          <div class="lesson-actions"><button type="button" class="lesson-effects-toggle" id="effects-toggle" aria-pressed="true" aria-controls="lesson-effects" disabled>Effects on</button><button type="button" class="lesson-study-toggle" id="study-view" aria-pressed="false">Study view</button></div>
+          <div class="lesson-camera">
+            <div class="lesson-focus-switch" role="group" aria-label="Camera focus">
+              <button type="button" data-lesson-focus="whole" aria-pressed="true">Whole body</button>
+              <button type="button" data-lesson-focus="arms" aria-pressed="false">Armwork</button>
+              <button type="button" data-lesson-focus="feet" aria-pressed="false">Footwork</button>
+            </div>
+            <div class="lesson-camera-pad" role="group" aria-label="Move the camera">
+              <button type="button" data-camera="left" aria-label="Move camera left" title="Move camera left (A)"><svg class="camera-orbit" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19 15.5a7.5 7 0 0 0-13.6-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M2.2 9.6l6.4.6-3.6 5.1z" fill="currentColor"/></svg></button>
+              <button type="button" data-camera="right" aria-label="Move camera right" title="Move camera right (D)"><svg class="camera-orbit" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 24 0)"><path d="M19 15.5a7.5 7 0 0 0-13.6-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M2.2 9.6l6.4.6-3.6 5.1z" fill="currentColor"/></g></svg></button>
+              <button type="button" data-camera="up" aria-label="Raise camera" title="Raise camera (W)"><span aria-hidden="true">↑</span></button>
+              <button type="button" data-camera="down" aria-label="Lower camera" title="Lower camera (S)"><span aria-hidden="true">↓</span></button>
+              <button type="button" data-camera="out" aria-label="Zoom out" title="Zoom out (-)"><span aria-hidden="true">⊖</span></button>
+              <button type="button" data-camera="in" aria-label="Zoom in" title="Zoom in (+)"><span aria-hidden="true">⊕</span></button>
+              <button type="button" data-camera="reset" aria-label="Reset camera" title="Reset camera (0)">Reset</button>
+              <button type="button" data-camera="behind" aria-label="From behind the performer" title="From behind (B)">From behind</button>
+            </div>
+          </div>
         </div>
 
-        <p class="lesson-view-note">Drag the view, or use the camera buttons, to look from any side. The camera stays put when the performer turns. Directions use the performer’s left and right.</p>
+        <div class="lesson-view-note">
+          <p>New to this form? Choose “Stop after each move” or “Repeat this move”, slow it down, and look from behind. Study view has the figure and all buttons on one screen, and the <a href="/companions/yul-gok.html">text version</a> has every move in words.</p>
+          <p>Drag the picture to look from any side. The camera stays where you put it when the performer turns. Left and right are the performer’s own.</p>
+        </div>
         <p class="player-keys" id="player-keys">Keys (with the player selected): <kbd>←</kbd> <kbd>→</kbd> step one frame (Shift for a pose), <kbd>Home</kbd> <kbd>End</kbd> first/last pose, <kbd>Space</kbd> or <kbd>K</kbd> play/pause, <kbd>R</kbd> replay the current move once. Camera: <kbd>A</kbd> <kbd>D</kbd> move around (Shift for the next side), <kbd>W</kbd> <kbd>S</kbd> raise or lower, <kbd>+</kbd> <kbd>-</kbd> zoom, <kbd>0</kbd> reset, <kbd>B</kbd> from behind, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> whole body, armwork or footwork.</p>
         </div>
 
@@ -193,10 +186,10 @@
         <span class="sr-only" id="replay-status" role="status"></span>
         <span class="sr-only" id="camera-status" role="status"></span>
         <div class="pose-share">
-          <p class="pose-share-note">Pose numbers count the animation’s poses, not the form’s movements.</p>
           <div class="pose-share-actions">
             <a class="pose-link" id="pose-link" href="/yul-gok.html?pose=1#player">Link to pose 1</a>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-link">Copy pose link</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-share-pose" hidden>Share this pose</button>
           </div>
           <p class="pose-status" id="player-status" role="status"></p>
           <div class="pose-fallback" id="copy-fallback" hidden>
@@ -204,33 +197,49 @@
             <input type="text" id="pose-url" readonly>
           </div>
         </div>
+        <div class="move-details">
+          <h3>More about this pose</h3>
+          <div id="move-details" aria-live="polite">
+            <p class="move-korean" lang="ko" id="move-korean"></p>
+            <p class="move-desc" id="move-desc"></p>
+          </div>
+        </div>
       </section>
 <!-- /layout:lesson-player -->
+
+      <!-- layout:lesson-video -->
+      <p class="lesson-video">See a person perform it: <a href="https://www.youtube.com/watch?v=LFAtC4p75sk&amp;t=73s" target="_blank" rel="noopener noreferrer">Yul-Gok by Pak Ji Hyang for ITF HQ, 0:56 (opens YouTube)</a>. The link starts at the whole form. Single parts come before it. A small picture beside the performer shows the same moves from another side.</p>
+<!-- /layout:lesson-video -->
 
       <!-- layout:lesson-poses -->
       <section class="move-panel" aria-labelledby="moves-title">
         <div class="move-panel-header">
           <h2 id="moves-title">All poses</h2>
-          <span>Reference count and study pose are shown separately</span>
+          <span>The lesson shows 40 poses for the 38 movements: the ready position is there at the start and the end.</span>
         </div>
         <p class="move-panel-link"><a href="/companions/yul-gok.html#test">Test yourself: which move comes next?</a></p>
         <p class="move-panel-link"><a href="/move-quiz.html?form=yul-gok">Practice the names: which move is this?</a></p>
-        <p class="move-panel-link"><a href="/companions/yul-gok.html">Read or print this lesson as text</a></p>
+        <p class="move-panel-link"><a href="/companions/yul-gok.html">Picture chart and text, to read or print</a></p>
         <ol class="move-list" id="move-list"></ol>
         <p class="move-panel-link"><a href="/start-here.html#sh-reading">How to read poses, counts and directions</a></p>
         <p class="move-panel-link"><a href="/techniques.html">Find a technique across all form lessons</a></p>
       </section>
 <!-- /layout:lesson-poses -->
 
-      <section class="info-section" aria-labelledby="details-title">
-        <h2 id="details-title">Lesson references</h2>
+      <section class="info-section" id="about-form" aria-labelledby="about-title">
+        <!-- layout:lesson-about -->
+        <h2 id="about-title">About this form</h2>
+        <p>Named after the great philosopher and scholar Yi I (1536–1584), whose pen name was Yul-Gok. ITF teaches that the 38 movements stand for his birthplace at 38 degrees latitude, a line on the map that crosses Korea. The town, Gangneung, lies a little south of that line. ITF also teaches that the diagram, the path you follow on the floor, stands for “scholar.”</p>
+        <p><strong>Typical belt:</strong> green with a blue stripe (5th gup). Schools differ.</p>
         <dl class="info-grid">
           <div><dt>Organization</dt><dd>ITF</dd></div>
-          <div><dt>Reference counts</dt><dd>38 — combinations can contain several study poses</dd></div>
-          <div><dt>Reference edition</dt><dd>NP/Intrepid Yul-Gok numbered school curriculum</dd></div>
-          <div><dt>Created by</dt><dd>Meghna Sankar · training and research</dd></div>
+          <div><dt>Level</dt><dd>Intermediate</dd></div>
+          <div><dt>Movements</dt><dd>38</dd></div>
+          <div><dt>Lesson by</dt><dd>Meghna Sankar · training and research</dd></div>
         </dl>
+<!-- /layout:lesson-about -->
         <h3>Movement references</h3>
+        <p><strong>Reference edition:</strong> NP/Intrepid Yul-Gok numbered school curriculum.</p>
         <p>Original 3D visualization of the referenced movement sequence. Source videos and illustrations have not been copied. Camera directions, such as front or left side, are measured from the starting stance.</p>
         <ul class="lesson-sources">
           <li><a href="https://itkdc.com/wp-content/uploads/patterns/yul-gok-pattern.pdf" target="_blank" rel="noopener noreferrer">NP/Intrepid Yul-Gok numbered school curriculum</a></li>
@@ -246,7 +255,6 @@
           <li><a href="https://encykorea.aks.ac.kr/Article/E0001105" target="_blank" rel="noopener noreferrer">Academy of Korean Studies, Encyclopedia of Korean Culture: Gangneung and where it lies (in Korean)</a></li>
         </ul>
 <!-- /layout:lesson-name-sources -->
-        <p>Turn the camera to any side and slow the playback to study stance, target height and movement paths.</p>
         <!-- layout:lesson-more -->
         <ul class="lesson-neighbors">
           <li><a rel="prev" href="/won-hyo.html"><span>Previous form:</span> Won-Hyo</a></li>
@@ -291,12 +299,14 @@
         <h2>Learn</h2>
         <ul>
           <li><a href="/start-here.html">Start here</a></li>
+          <li><a href="/first-class.html">Your first class</a></li>
           <li><a href="/history.html">History of taekwondo</a></li>
           <li><a href="/videos.html">Video gallery</a></li>
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/companions.html">Read and print companions</a></li>
           <li><a href="/belt-test.html">Belt test plan</a></li>
+          <li><a href="/form-draw.html">Draw a form</a></li>
           <li><a href="/school-forms.html">My school’s forms</a></li>
           <li><a href="/learning.html">Saved forms &amp; progress</a></li>
           <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>

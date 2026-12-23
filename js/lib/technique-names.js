@@ -45,6 +45,7 @@ export const TECHNIQUES = Object.freeze({
   'knifehand low opening block': 'taebaek pyongwon sipjin',
   'knifehand side block': 'taegeuk-7 koryo pyongwon jitae',
   'knifehand strike': 'taegeuk-3 koryo taebaek dan-gun do-san songahm-1 songahm-2 songahm-3',
+  'knifehand turnover grab': 'taebaek',
   'large hinge': 'keumgang',
   'lifting block': 'sipjin',
   'low block': 'taegeuk-1 taegeuk-2 taegeuk-3 taegeuk-5 taegeuk-6 koryo jitae chon-ji dan-gun songahm-1 songahm-2 songahm-3',

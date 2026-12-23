@@ -181,7 +181,7 @@ export function installDom({url='https://tkdflow.com/',reducedMotion=false,sessi
  const location={origin:parsed.origin,protocol:parsed.protocol,host:parsed.host,hostname:parsed.hostname,pathname:parsed.pathname,search:parsed.search,hash:parsed.hash,get href(){return this.origin+this.pathname+this.search+this.hash;}};
  const win=new Target();
  const setUrl=u=>{const next=new URL(u,location.href);location.pathname=next.pathname;location.search=next.search;location.hash=next.hash;};
- const history={entries:[location.href],pushState(_s,_t,u){setUrl(u);this.entries.push(location.href);},replaceState(_s,_t,u){setUrl(u);this.entries[this.entries.length-1]=location.href;}};
+ const history={entries:[location.href],state:null,pushState(s,_t,u){this.state=s;setUrl(u);this.entries.push(location.href);},replaceState(s,_t,u){this.state=s;setUrl(u);this.entries[this.entries.length-1]=location.href;}};
  const store=init=>{const m=new Map(Object.entries(init));return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),clear:()=>m.clear()};};
  Object.assign(win,{location,history,document:doc,matchMedia:q=>({matches:/reduce/.test(q)?reducedMotion:false,addEventListener(){},removeEventListener(){}})});
  const globals={document:doc,window:win,location,history,Node:MiniNode,HTMLElement:MiniElement,

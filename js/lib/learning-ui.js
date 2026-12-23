@@ -42,7 +42,8 @@ export function mountLessonLearning({id,title,count,player}) {
  const learningLink=h('a',{href:'/learning.html',class:'text-link'},'My learning');
  holder.append(actions,position,status,said,retry,learningLink);
  // Below the player: it comes a second after the page, and what stands above it must not move then.
- const layout=document.querySelector('.lesson-layout'),card=layout.querySelector('.player-card');if(card)card.after(holder);else layout.prepend(holder);layout.classList.add('has-learning');
+ // The line with a video of a person stands between the two, also for the keyboard and for a screen reader.
+ const layout=document.querySelector('.lesson-layout'),card=layout.querySelector('.lesson-video')||layout.querySelector('.player-card');if(card)card.after(holder);else layout.prepend(holder);layout.classList.add('has-learning');
  let interacted=false,ready=false,generation=null,lastStored=null,storedOn='',offerAgain=false,note=null;
  const explicitPose=new URLSearchParams(location.search).has('pose');
  const observe=({index,cause})=>{

@@ -34,7 +34,7 @@ test('every link preview picture is the one its sources give now', () => {
 test('the check notices a changed text, pose, description, picture and a missing one', () => {
   const only = (change, record = known, image) => { const card = clone(list.find((c) => c.id === 'koryo')); change(card); return problems([card, ...list.filter((c) => c.id !== 'koryo')], record, image); };
   assert.match(only((c) => { c.lines = ['Koreo']; })[0], /^koryo: made from older data/);
-  assert.match(only((c) => { c.note = '31 reference counts'; })[0], /^koryo: made from older data/);
+  assert.match(only((c) => { c.note = '31 movements'; })[0], /^koryo: made from older data/);
   assert.match(only((c) => { c.alt += ' More.'; })[0], /^koryo: the description has changed/);
   const start = clone(list.find((c) => c.id === 'start-here')), fight = clone(list.find((c) => c.id === 'referee'));
   start.figure.pose = 1; fight.arena.time = 1;
@@ -58,7 +58,7 @@ test('the pictures are 1200 × 630, small enough for a message, and all differen
 test('a lesson and its text version show the picture of their form, with the name, the Hangul and the count of the lesson', () => {
   assert.equal(forms.length, 23);
   for (const f of forms) {
-    const lesson = read(f.lessonUrl), count = lesson.match(/<dt>(Movements|Reference counts?)<\/dt><dd>(\d+)/), shown = cardPage(list.find((c) => c.id === f.id));
+    const lesson = read(f.lessonUrl), count = lesson.match(/<dt>(Movements)<\/dt><dd>(\d+)/), shown = cardPage(list.find((c) => c.id === f.id));
     const text = shown.replace(/<style>[\s\S]*?<\/style>/, '').replace(/<\/?i\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     for (const part of [f.name, f.koreanName, f.organization, `${count[2]} ${count[1].toLowerCase()}`, 'TKDflow']) assert.ok(text.includes(part), `${f.id}: "${part}" in "${text}"`);
     for (const html of [lesson, read(`companions/${f.id}.html`)]) {
@@ -69,7 +69,7 @@ test('a lesson and its text version show the picture of their form, with the nam
 });
 
 test('the named pages have their own picture, all other pages keep the general one', () => {
-  const own = { 'start-here.html': 'start-here', 'forms.html': 'forms', 'glossary.html': 'glossary', 'competitions.html': 'events', 'first-tournament.html': 'first-tournament', 'referee.html': 'referee', 'referee-guide.html': 'referee-guide', 'scoreboard.html': 'scoreboard', 'words.html': 'words', 'move-quiz.html': 'move-quiz', 'belt-test.html': 'belt-test' };
+  const own = { 'start-here.html': 'start-here', 'forms.html': 'forms', 'glossary.html': 'glossary', 'competitions.html': 'events', 'first-tournament.html': 'first-tournament', 'referee.html': 'referee', 'referee-guide.html': 'referee-guide', 'scoreboard.html': 'scoreboard', 'words.html': 'words', 'move-quiz.html': 'move-quiz', 'belt-test.html': 'belt-test', 'form-draw.html': 'form-draw', 'first-class.html': 'first-class' };
   const lessons = new Set(forms.flatMap((f) => [f.lessonUrl, `companions/${f.id}.html`]));
   for (const { file } of manifest.pages) if (file.startsWith('events/')) own[file] = 'events';   // the events of one place
   for (const page of manifest.pages) {

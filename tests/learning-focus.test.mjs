@@ -88,9 +88,9 @@ async function myLearning(opts,view='saved'){
  const cards=()=>doc.getElementById('learning-cards').children.filter(n=>n.dataset.form);
  return {...env,...svc,cards,key:k=>doc.querySelector(`[data-fk="${k}"]`)};
 }
-async function lessonWidget(opts,id='koryo',player={subscribe(){},select(){},index:0}){
+async function lessonWidget(opts,id='koryo',player={subscribe(){},select(){},index:0},video=false){
  const env=installDom({url:`https://tkdflow.com/${id}.html`});const {doc,el}=env;
- doc.body.append(el('main',{id:'main'},el('div',{class:'lesson-layout'},el('section',{class:'player-card',id:'player'}),el('section',{class:'move-panel'}),el('section',{class:'info-section'}))));
+ doc.body.append(el('main',{id:'main'},el('div',{class:'lesson-layout'},el('section',{class:'player-card',id:'player'}),...(video?[el('p',{class:'lesson-video'})]:[]),el('section',{class:'move-panel'}),el('section',{class:'info-section'}))));
  const svc=await service(opts);
  const {mountLessonLearning}=await import('../js/lib/learning-ui.js');
  mountLessonLearning({id,title:'Koryo',count:52,player});
@@ -430,8 +430,8 @@ test('Library search: cards render in the ranked order, across series, with no s
  }finally{await done(p);}
 });
 
-test('Library: White, or a search for “white belt”, says where the first WT form is; a technique search keeps its own hint',async()=>{
- const START='WT / Kukkiwon schools usually start with Taegeuk Il Jang. It is under Yellow Belt here.';
+test('Library: White, or a search for “white belt”, says why the first WT form is among them; a technique search keeps its own hint',async()=>{
+ const START='WT / Kukkiwon schools usually start with Taegeuk Il Jang. Some teach it to white belts, others to yellow belts, so it is under both colors here.';
  assert.match(readFileSync(new URL('../forms.html',import.meta.url),'utf8'),/<p class="technique-hint" id="technique-hint" hidden><\/p>/,'the line is on the page');
  const TECHNIQUE='Looking for a technique? See every lesson pose for “block”.',WT='taegeuk-1.html',FINDER='/techniques.html?q=block';
  const ITF='ITF white belts (10th gup) learn single exercises first. The first pattern, Chon-Ji, comes at the 9th gup.';
@@ -551,7 +551,7 @@ test('Library: each style says which forms are here and which are not, in every 
  for(const org of ['wt','itf','ata']){
   const have=sortForms(forms.filter(f=>f.category===org),'curriculum'),[first,last]=[have[0].name,have.at(-1).name];
   const here=org==='wt'?`Here: Taegeuk 1 to 8 and Koryo to ${last}.`:org==='itf'?`Here: ${first} to ${last}.`:`Here: ${first} to ${last.replace('Songahm ','')}.`;
-  for(const [search,where] of [[`?org=${org}`,'.style-header'],['','.style-header'],[`?org=${org}&sort=name`,'#forms-grid'],[`?org=${org}&belt=${org==='wt'?'white':'red'}`,'.status-empty']]){
+  for(const [search,where] of [[`?org=${org}`,'.style-header'],['','.style-header'],[`?org=${org}&sort=name`,'#forms-grid'],[`?org=${org}&belt=${org==='wt'?'orange':'red'}`,'.status-empty']]){
    const p=await library({search});
    try{
     const said=p.doc.querySelectorAll(where).map(e=>e.textContent).filter(t=>t.includes('Not here:')&&t.includes(here));
@@ -579,6 +579,37 @@ test('Library: one press of the filter button shows the filters even if they wer
   const p=await library(),$=id=>p.doc.getElementById(id),button=$('filters-toggle'),press=()=>button.dispatchEvent(p.event('click',{bubbles:true}));
   try{button.setAttribute('aria-expanded',before);$('filters').open=false;press();assert.deepEqual([$('filters').open,button.getAttribute('aria-expanded')],[true,'true'],before);press();assert.equal(button.getAttribute('aria-expanded'),'false','the next one folds them');}finally{await done(p);}
  }
+});
+
+test('Library: a first form says on its card that it is the first of its style; no other card does',async()=>{
+ for(const search of ['','?q=white+belt','?belt=white']){
+  const p=await library({search});
+  try{
+   const said=p.doc.querySelectorAll('.form-card').map(c=>[c.querySelector('a').getAttribute('href'),c.querySelector('.first-line')?.textContent]).filter(([,text])=>text);
+   assert.deepEqual(said,[['taegeuk-1.html','First WT form · usually learned as a white or yellow belt'],['chon-ji.html','First ITF pattern · usually learned as a white belt with a yellow stripe (9th gup)'],['songahm-1.html','First ATA form · usually learned as a white belt']],search);
+   if(search.includes('q='))assert.match(p.doc.getElementById('results-summary').textContent,/, starting with the first form of each style/,'and the count says what comes first');
+  }finally{await done(p);}
+ }
+});
+
+test('Library: the count says which first forms lead, and only those that are shown',async()=>{
+ const NAMES='closest name matches first',EACH='starting with the first form of each style',WT='starting with the first WT form',ITF='starting with the first ITF pattern';
+ for(const [search,want] of [['?q=beginner',EACH],['?q=first+form',EACH],['?q=beginner&org=wt',WT],['?q=beginner&org=itf',ITF],['?q=beginner+poomsae',WT],['?q=beginner+yellow+belt',WT],
+  ['?q=beginner+block','starting with the first WT form and the first ITF pattern'],['?q=beginner&belt=green',NAMES],['?q=taegeuk',NAMES],['?q=itf',NAMES],['?q=black+belt',NAMES]]){
+  const p=await library({search});
+  try{assert.ok(p.doc.getElementById('results-summary').textContent.endsWith(`, ${want}.`),`${search}: ${p.doc.getElementById('results-summary').textContent}`);}finally{await done(p);}
+ }
+});
+
+test('Library: the line about saving comes with the first saved form and goes with the last; a warning is always there',async()=>{
+ const p=await library({mode:'browser'}),line=p.doc.getElementById('forms-learning-status'),press=async()=>{p.save('koryo').dispatchEvent(p.event('click',{bubbles:true}));await settle();};
+ try{
+  assert.deepEqual([line.hidden,line.textContent],[true,''],'nothing is saved: nothing between the visitor and the first form');
+  await press();assert.equal(line.hidden,false);assert.match(line.textContent,/^Saved on this browser only\./);
+  await press();assert.equal(line.hidden,true);
+ }finally{await done(p);}
+ const blocked=await library({mode:'browser',blocked:true});
+ try{const warning=blocked.doc.getElementById('forms-learning-status');assert.equal(warning.hidden,false);assert.equal(warning.dataset.kind,'warning');}finally{await done(blocked);}
 });
 
 test('Library: on phones the line about saving makes way for a search, but not when it says that a save failed or will not last',async()=>{
@@ -852,6 +883,16 @@ test('the box with Save form comes late, so it stands below the player and nothi
  assert.match(css,/\.lesson-learning \{ grid-area: learning; \}/);
  assert.match(css,/\.lesson-layout\.has-learning \{ grid-template-areas: "player list" "learning list" "info list"; grid-template-rows: auto auto 1fr; \}/);
  assert.match(css,/@media \(max-width: 960px\) \{[^@]*\.lesson-layout\.has-learning \{ grid-template-areas: "player" "learning" "list" "info"; grid-template-rows: none; \}/);
+});
+
+test('with a video line below the player, the box comes after it: Tab and a screen reader follow the picture',async()=>{
+ const env=await lessonWidget({},'koryo',undefined,true);try{
+  const order=['player-card','lesson-video','lesson-learning','move-panel','info-section'];
+  assert.deepEqual(env.doc.querySelector('.lesson-layout').children.map(n=>n.getAttribute('class')),order);
+  // The rows of the grid on a phone have the same order.
+  const css=readFileSync(new URL('../css/lesson.css',import.meta.url),'utf8');
+  assert.match(css,/\.lesson-layout\.has-video\.has-learning \{ grid-template-areas: "player" "video" "learning" "list" "info";/);
+ }finally{await done(env);}
 });
 
 test('the line about the study position keeps its room when Play makes it shorter, so the list below it does not move', () => {
