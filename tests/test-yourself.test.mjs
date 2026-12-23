@@ -292,7 +292,12 @@ test('the test sheet prints the numbers and an empty line, also for poses alread
 test('the link in each lesson opens the text version ready for the test: every pose hidden, from the heading on', async () => {
   for (const id of lessons) {
     const html = read(`${id}.html`);
-    assert.match(html, new RegExp(`>Read or print this lesson as text</a></p>\\s*<p class="move-panel-link"><a href="/companions/${id}\\.html#test">Test yourself: which move comes next\\?</a>`), id);
+    // Both ways to the text version stand above the list of the poses, first the one to practice with.
+    const links = [...html.matchAll(/<p class="move-panel-link"><a href="([^"]+)">([^<]+)<\/a><\/p>/g)].map((m) => ({ at: m.index, href: m[1], text: m[2] })), test = links.find((l) => l.href === `/companions/${id}.html#test`);
+    const list = html.indexOf('id="move-list"'), text = links.find((l) => l.href === `/companions/${id}.html`);
+    assert.equal(test?.text, 'Test yourself: which move comes next?', id);
+    assert.equal(text?.text, 'Read or print this lesson as text', id);
+    assert.ok(test.at < text.at && text.at < list, `${id}: above the poses, practice first`);
     assert.match(read(`companions/${id}.html`), /<div class="cp-poses-head" id="test"><h2 id="cp-poses-title">Poses<\/h2>/, `${id}: without JavaScript the link leads to the poses`);
   }
   const p = await open('koryo', { hash: '#test', referrer: 'https://tkdflow.com/koryo.html' });

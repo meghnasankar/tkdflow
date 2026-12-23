@@ -46,7 +46,9 @@ test('Study view in a low window: the longest name and instruction fit between t
 
 test('Study view on phones and tablets keeps its own rules: nothing of the wide layout reaches them',()=>{
  for(const q of ['@media(orientation:landscape) and (min-width:560px) and (max-height:500px)','@media(min-width:560px) and (max-height:560px)'])assert.ok(css.includes(q),q);
- assert.ok(!/--u/.test(css.replace(wide,'')),'the sizes that grow with the screen are used on wide screens only');
+ // The strip of the floor pattern (below the wide layout in the file) sets the size again for the room it leaves, in the same window sizes.
+ const strip=block('@media (min-width: 1200px) and (min-height: 561px)');assert.match(strip,/\.lesson-floor\[open\]\)/);
+ assert.ok(!/--u/.test(css.replace(wide,'').replace(strip,'')),'the sizes that grow with the screen are used on wide screens only');
 });
 
 test('the line about the keys: on the page where a keyboard is likely, else for a screen reader and for a connected keyboard, without moving anything',()=>{
