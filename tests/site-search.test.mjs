@@ -149,6 +149,7 @@ test('forms TKDflow does not have, misspellings and single words: the search say
  assert.match(noted('tae back'),/Did you mean Taebaek\?/);
  assert.equal(betterSpelling(site,find('roundhouse kickx').asked),'roundhouse kick');
  assert.ok(group('uniform','pages').items.some(i=>i.href==='/first-tournament.html#ft-s4'),'the packing list as well as the word');
+ for(const q of ['uniform','dobok'])assert.deepEqual(group(q,'words').items.map(i=>i.href),['/glossary.html#dobok'],`${q} is no question about the ITF word Guk Gi`);assert.ok(group('gi','words').items.some(i=>i.href==='/glossary.html#dobok'));
  const lost=find('hook kick');assert.equal(lost.total,0);assert.ok(singleWords(site,lost.asked).includes('kick'));
  for(const word of singleWords(site,lost.asked))assert.ok(find(word).total,`${word} leads somewhere`);
  assert.equal(noted('how to tie a belt'),'');assert.equal(first('how to tie a belt'),'pages /first-class.html#fc-belt','there is a page about it now');

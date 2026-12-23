@@ -66,7 +66,7 @@ test('the tips for beginners are the same in every lesson and name things that a
 
 /* The rules for one selector on a page of a given size, the last one that fits counts. */
 const mediaRules=(()=>{const out=[],stack=[];let sel='';for(const m of css.matchAll(/([^{}]*)([{}])/g)){if(m[2]==='{'){const s=m[1].trim();if(s.startsWith('@'))stack.push(s);else{sel=s;stack.push(null);}continue;}if(stack.pop()===null)out.push({media:stack.filter(Boolean),selector:sel,body:m[1]});}return out;})();
-const fits=(query,w,h)=>query.replace('@media','').split(',').some(q=>!/not all|prefers|forced|print/.test(q)&&[...q.matchAll(/\((min|max)-(width|height): ?(\d+)px\)/g)].every(([,side,axis,n])=>side==='min'?(axis==='width'?w:h)>=+n:(axis==='width'?w:h)<=+n)&&(!/orientation: ?portrait/.test(q)||h>=w)&&(!/orientation: ?landscape/.test(q)||w>h));
+const fits=(query,w,h,letters=16)=>query.replace('@media','').split(',').some(q=>!/not all|prefers|forced|print/.test(q)&&[...q.matchAll(/\((min|max)-(width|height): ?([\d.]+)(px|em)\)/g)].every(([,side,axis,size,unit])=>{const n=size*(unit==='em'?letters:1);return side==='min'?(axis==='width'?w:h)>=n:(axis==='width'?w:h)<=n;})&&(!/orientation: ?portrait/.test(q)||h>=w)&&(!/orientation: ?landscape/.test(q)||w>h));
 const value=(selector,name,w,h)=>mediaRules.filter(r=>r.selector.split(',').some(s=>s.trim()===selector)&&r.media.every(q=>fits(q,w,h))).flatMap(r=>[...r.body.matchAll(new RegExp(`(?:^|[;\\s])${name}: ([^;]+)`,'g'))].map(m=>m[1].trim())).at(-1);
 
 test('the first screen of a phone holds the whole picture, the time and Play, and at 390 px the longest instruction too',()=>{
@@ -89,13 +89,14 @@ test('the box with the instruction keeps room for the longest one at every width
 
 test('the picture stays below the header while the buttons under it are used, and leaves them room; Tab stops below it',()=>{
  const stays='body:not(.lesson-study) .player-region:not(.no-view) .canvas-wrap',margin='body:not(.lesson-study) .player-region:not(.no-view) > :not(.canvas-wrap) :is(a, button, input, select)';
- const rule=(selector,name,w,h)=>mediaRules.filter(r=>r.selector===selector&&r.media.every(q=>fits(q,w,h))).map(r=>new RegExp(`${name}: ([^;]+)`).exec(r.body)?.[1]).at(-1);
+ const rule=(selector,name,w,h,letters)=>mediaRules.filter(r=>r.selector===selector&&r.media.every(q=>fits(q,w,h,letters))).map(r=>new RegExp(`${name}: ([^;]+)`).exec(r.body)?.[1]).at(-1);
  for(const [w,h] of [[320,568],[375,548],[360,640],[390,664],[402,680],[430,752],[768,1024],[1280,600],[1280,800]]){
   assert.equal(rule(stays,'position',w,h),'sticky',`${w} × ${h}`);const top=parseFloat(rule(stays,'top',w,h));assert.equal(top,69);
   const picture=Math.max(200,w<=480&&h>w?.37*h:Math.min(.48*h,360));assert.ok(h-top-picture>=200,`${w} × ${h}: the camera buttons, 144 px high at most, are on the screen with it`);
   assert.equal(rule(margin,'scroll-margin-top',w,h),'calc(84px + max(200px, min(48vh, 360px)))');assert.ok(84+Math.max(200,Math.min(.48*h,360))>=top+picture,'nothing that has the focus is behind the picture');
  }
  for(const [w,h] of [[844,390],[750,292]])assert.equal(rule(stays,'position',w,h),undefined,'too low for a picture that stays');
+ assert.equal(rule(stays,'position',390,664,24),undefined,'with letters half as large again only a few lines would be left below it');assert.equal(rule(stays,'position',1280,900,24),'sticky');
  assert.equal(value('.player-card','overflow',390,664),'clip','with “hidden” nothing in the card can stay');
 });
 

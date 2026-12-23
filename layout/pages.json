@@ -111,7 +111,7 @@
       "sitemap": true,
       "name": "Taekwondo videos",
       "title": "Taekwondo videos: forms and Olympic sparring — TKDflow",
-      "description": "Seven taekwondo videos worth watching, from Kukkiwon, ITF and ATA forms explained move by move to Olympic sparring, with notes on what to look for."
+      "description": "Taekwondo videos: 20 whole WT and ITF forms performed by a person, and seven that explain forms or Olympic sparring, with notes on what to look for."
     },
     {
       "file": "companions/taegeuk-1.html",
@@ -302,7 +302,7 @@
       "key": "forms",
       "path": "/taegeuk-1.html",
       "sitemap": true,
-      "title": "Taegeuk 1 (Il Jang) poomsae steps for yellow belts — TKDflow",
+      "title": "Taegeuk 1 (Il Jang) poomsae, white & yellow belts — TKDflow",
       "description": "Taegeuk Il Jang (Taegeuk 1) step by step: a free 3D lesson with spoken instructions and a camera you can turn to any side.",
       "about": "The first of the eight Taegeuk forms, built on the trigram ☰ Geon (heaven and light). It is usually counted as 18 movements. Count every technique, and there are 20.",
       "posesNote": "The lesson shows 20 poses for the 18 movements: a front kick and the punch after it have a pose each, two blocks share a pose with the punch that follows, and the ready position is there at the start and the end."
@@ -478,7 +478,7 @@
       "path": "/events/british-columbia.html",
       "sitemap": true,
       "title": "Taekwondo events in British Columbia, 2026–2027 — TKDflow",
-      "description": "Taekwondo tournaments in British Columbia by month, 2026–2027: dates, cities, organizations (ATA, Taekwondo Canada) and links to the official event pages."
+      "description": "Taekwondo events in British Columbia by month, 2026–2027: dates, cities, organizations (ATA, Taekwondo Canada) and links to the official event pages."
     },
     {
       "file": "events/brazil.html",
@@ -613,7 +613,7 @@
       "path": "/events/united-kingdom.html",
       "sitemap": true,
       "title": "Taekwondo events in the United Kingdom, 2026–2027 — TKDflow",
-      "description": "Taekwondo tournaments in the United Kingdom by month, 2026–2027: dates, cities, organizations and links to the official event pages."
+      "description": "Taekwondo events in the United Kingdom by month, 2026–2027: dates, cities, organizations and links to the official event pages."
     },
     {
       "file": "events/aau.html",
@@ -685,7 +685,7 @@
       "path": "/first-class.html",
       "sitemap": true,
       "title": "Your first taekwondo class and choosing a school — TKDflow",
-      "description": "How to choose a taekwondo school, what it costs, what to wear, what happens in your first class, ten words to know, and how to tie the belt."
+      "description": "How to choose a taekwondo school, which costs to ask about, what to wear, what happens in your first class, ten words to know, and how to tie the belt."
     },
     {
       "file": "belt-test.html",

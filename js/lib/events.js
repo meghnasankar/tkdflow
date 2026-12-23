@@ -359,7 +359,7 @@ function matchesWords(ev, query) {
   const filling=term=>term===typed&&(terms.length>1||full)&&(named||!CODES.has(term))&&FILLERS.some(word=>word.startsWith(term));
   const found=term=>filling(term)||(term.length<=2||term==='india'?words.includes(term)
       ||(term===typed&&term.length<=2&&!CODES.has(term)&&(starts(term)||words.some(word=>word.startsWith(term))))
-    :text.includes(term)||(PLURALS[term]&&text.includes(PLURALS[term]))||SHORT_NAMES[term]?.test(searchText(ev.name))||fallsIn(ev,term)||(partOfState(term)&&starts(term)));
+    :(term.length===3?words.some(word=>word.startsWith(term)):text.includes(term))||(PLURALS[term]&&text.includes(PLURALS[term]))||SHORT_NAMES[term]?.test(searchText(ev.name))||fallsIn(ev,term)||(partOfState(term)&&starts(term)));
   // The last words may be the beginning of a state's name: "Simpsonville, South Car".
   if(terms.some((_,i)=>{const tail=terms.slice(i).join(' ');return partOfState(tail)&&region.startsWith(tail)&&terms.slice(0,i).every(found);}))return true;
   return (named?` ${q} `.replace(` ${named} `,' '):q).split(' ').filter(Boolean).every(found);

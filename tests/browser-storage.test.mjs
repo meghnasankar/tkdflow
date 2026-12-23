@@ -9,7 +9,7 @@ const about=read('about.html'),privacy=about.slice(about.indexOf('id="privacy"')
 const TOLD={
  'tkdflow.learning.browser.v1':/keeps form IDs, the last studied animation pose, the day and time you last studied the form and optional practiced marks in this browser/,
  'tkdflow.refereePractice.v1':/Referee practice keeps only your scenario answer results/,
- 'tkdflow.wordPractice.v1':/Word practice keeps only the list of words you did not know/,
+ 'tkdflow.wordPractice.v1':/Word practice keeps the list of words you did not know/,
  'tkdflow.wordStyle.v1':/If you choose WT \/ Kukkiwon or ITF on the two word pages, this browser remembers it/,
  'tkdflow.savedEvents.v1':/Events that you save on the events page stay in this browser/,
  'tkdflow.beltTestPlan.v1':/Checkmarks in the belt test plan and in the first tournament checklists stay in this browser/,
@@ -46,5 +46,5 @@ test('the privacy text says truthfully who can see what is searched for',()=>{
  // The words stand in the address, and with this policy the browser names that address to the site itself with each file and page.
  const policy=JSON.parse(read('vercel.json')).headers.flatMap(h=>h.headers).find(h=>h.key==='Referrer-Policy').value;
  assert.equal(policy,'strict-origin-when-cross-origin');
- assert.match(privacy,/The words you search for become part of the page’s address, so the hosting provider can receive them: when the page loads another file, when you open the next page, when you reload the page, or when you open such a link\./);
+ assert.match(privacy,/The words you search for, and a style or a list of forms that you choose on some pages, become part of the page’s address, so the hosting provider can receive them: when the page loads another file, when you open the next page, when you reload the page, or when you open such a link\./);
 });

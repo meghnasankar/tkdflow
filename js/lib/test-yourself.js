@@ -129,7 +129,7 @@ export function setUpTest(toggle) {
     hint.hidden = !n || state.hide === 'names';
     hint.setAttribute('aria-pressed', String(!!n && n === hinted));
     if (on && n) part(n, 'fig').querySelector('img').loading = 'eager';   // the next answer is there when it is asked for
-    toList.textContent = `Not sure: ${unsure.size}`;
+    toList.textContent = `Your list: ${unsure.size}`; toList.disabled = !unsure.size;   // an empty list is no place to go: it would look like an answer
 
     result.hidden = !on && !unsure.size;
     $('cp-result-text').textContent = (on && !n ? 'You have seen every pose. ' : '') + (unsure.size

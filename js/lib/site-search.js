@@ -29,10 +29,11 @@ export const wordsOf = (text) => String(text ?? '').normalize('NFKD').replace(/[
 const single = (word) => (/^[a-z]{4,}$/.test(word) ? word.replace(/(ch|sh|ss|x)es$/, '$1').replace(/([^s])s$/, '$1') : word);
 /** What people type, and what the pages say. */
 const SAME = [
-  ['uniform', 'dobok', 'gi'], ['tournament', 'competition'], ['kid', 'child', 'children'], ['yell', 'shout', 'kihap'], ['sparring', 'gyeorugi', 'kyorugi', 'kyeorugi'],
+  ['uniform', 'dobok'], ['tournament', 'competition'], ['kid', 'child', 'children'], ['yell', 'shout', 'kihap'], ['sparring', 'gyeorugi', 'kyorugi', 'kyeorugi'],
   ['cost', 'price', 'fee'], ['login', 'signin'], ['signup', 'register'], ['email', 'mail'], ['headgear', 'helmet'], ['delete', 'deletion'], ['tie', 'tied'],
 ];
 const sameAs = new Map(SAME.flatMap((group) => group.map((word) => [word, group])));
+sameAs.set('gi', ['gi', 'uniform', 'dobok']);   // not the other way round: “uniform” is no question about the ITF word Guk Gi, self-control
 
 /** The places of the words that make one of the `names` together: “do” and “san” in “do san tul”. */
 function placesIn(words, names) {

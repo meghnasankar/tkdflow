@@ -349,6 +349,11 @@ function init() {
   $('btn-first').addEventListener('click', () => choose(() => player.first()));
   $('btn-last').addEventListener('click', () => choose(() => player.last()));
   let dragged = false;   // the slider pauses while it is moved; let go, a repeating movement goes on from there
+  // A finger that scrolls the page may set off from the slider, which jumps to it at once. Then the browser takes the finger over
+  // (pointercancel), and the lesson goes back to where it was.
+  let touched = null;
+  $('lesson-progress').addEventListener('pointerdown', (e) => { touched = e.pointerType === 'touch' ? { time: player.time, playing: player.playing } : null; });
+  $('lesson-progress').addEventListener('pointercancel', () => { if (!touched) return; const { time, playing } = touched; touched = null; dragged = false; player.seek(time); if (playing) togglePlayback(); });
   $('lesson-progress').addEventListener('input', (e) => { dragged ||= practice === 'repeat' && player.playing; player.seek(Number(e.target.value)); });
   $('lesson-progress').addEventListener('change', () => { if (dragged && !player.playing && practice === 'repeat') player.playPart(partFrom(false)); dragged = false; });
   const speed = $('speed'), usual = [...speed.options].find((o) => o.defaultSelected);

@@ -189,8 +189,9 @@ main :is(a, button, input, select, textarea, summary, [tabindex]), footer a { sc
   .progress-wrap { padding: 4px 14px 0; }
 }
 /* The picture stays below the header while the buttons under it are used: what a camera button does can be seen when it is pressed. Tab
-   and Shift+Tab stop below the picture then. (A phone held sideways is too low for this: there the page goes back to the picture.) */
-@media (min-height: 540px) {
+   and Shift+Tab stop below the picture then. (A phone held sideways is too low for this: there the page goes back to the picture. So is a
+   phone with letters half as large again, which has room for a few lines only: 33.75em are 540px with normal letters.) */
+@media (min-height: 33.75em) {
   body:not(.lesson-study) .player-region:not(.no-view) .canvas-wrap { position: sticky; top: 69px; z-index: 2; }
   body:not(.lesson-study) .player-region:not(.no-view) > :not(.canvas-wrap) :is(a, button, input, select) { scroll-margin-top: calc(84px + max(200px, min(48vh, 360px))); }
 }

@@ -202,14 +202,14 @@ test('the chart on paper: six fixed columns that no browser cuts, black words, a
   assert.match(css, /\.cp-paper\[hidden\] \{ display: flex !important; visibility: hidden; \}/);
 });
 
-test('on paper each turn stands with its pose, and the first pose of each row names the form', () => {
+test('on paper each turn stands with its pose, and a second sheet names the form', () => {
   const css = read('css/companion.css'), print = css.slice(css.indexOf('@media print'));
   const hidden = [...print.matchAll(/([^{}]+)\{[^}]*display: none[^}]*\}/g)].map((m) => m[1]).join();
   assert.ok(!/\.cp-turn/.test(hidden), 'Keumgang 17 and 18 differ only in the full turn'); assert.match(hidden, /\.prints-chart:not\(\.is-test\) \.cp-say/);
   assert.match(print, /\.cp-meta\[data-form\]::after \{ content: attr\(data-form\)/);
   for (const f of forms) {
     const metas = [...read(`companions/${f.id}.html`).matchAll(/<p class="cp-meta"(?: data-form="([^"]+)")?>/g)].map((m) => m[1]);
-    assert.deepEqual(metas, lessonMotion(f).poses.map((_, i) => (i % 6 ? undefined : f.name)), f.id);
+    assert.deepEqual(metas, lessonMotion(f).poses.map((_, i) => (i >= 30 && i % 6 === 0 ? f.name : undefined)), f.id);
   }
 });
 
