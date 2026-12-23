@@ -106,7 +106,7 @@ test('while the 3D library is on its way the poses can be read and chosen; the s
 
 test('a speed that was chosen before the script had arrived is used', async () => {
   for (const speed of ['0.25', '1']) {
-    const p = await lesson({ before: ($) => { $('speed').value = speed; } });
+    const p = await lesson({ before: ($) => { for (const o of $('speed').options) o.defaultSelected = o.value === '1'; $('speed').value = speed; } });
     try { assert.equal(p.t.player.rate, Number(speed)); assert.equal(p.$('speed').value, speed); } finally { await p.stop(); }
   }
 });

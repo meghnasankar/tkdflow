@@ -126,7 +126,7 @@ test('with large letters the player’s buttons keep their words whole, and none
  assert.match(rule('.lesson-study .lesson-actions'),/repeat\(3,minmax\(min-content,1fr\)\); gap: 6px/,'Study view');
 });
 test('the links above the poses stand one to a line, with no dot left hanging',async()=>{
- const p=await lesson();try{const lines=p.env.doc.querySelectorAll('.move-panel-link');assert.equal(lines.length,3);for(const line of lines){assert.equal(line.querySelectorAll('a').length,1);assert.equal(line.textContent,line.querySelector('a').textContent);}}finally{await p.stop();}
+ const p=await lesson();try{const lines=p.env.doc.querySelectorAll('.move-panel-link');assert.equal(lines.length,4);for(const line of lines){assert.equal(line.querySelectorAll('a').length,1);assert.equal(line.textContent,line.querySelector('a').textContent);}}finally{await p.stop();}
 });
 
 /* ── without JavaScript ── */

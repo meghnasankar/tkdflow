@@ -291,8 +291,8 @@ test('choosing a pose in the list brings the view back when it is out of sight, 
 });
 
 /* ── markup and stylesheet ── */
-const PRIMARY=['btn-prev','btn-play','btn-next'],SECONDARY=['btn-first','frame-prev','frame-next','btn-last','btn-replay-move','speed'];
-const controlsOf=html=>html.match(/<div class="lesson-controls"[^]*?<\/div>/)[0];
+const PRIMARY=['btn-prev','btn-play','btn-next'],SECONDARY=['btn-first','frame-prev','frame-next','btn-last','btn-replay-move','speed','practice'];
+const controlsOf=html=>html.match(/<div class="lesson-controls"[^]*?<\/div>\s*<\/div>/)[0];   // (Speed and Practice stand in a box of their own)
 test('all 23 lesson pages: start button over the view; timeline and bar follow the view, then the current move; DOM order is the visual order',async()=>{
  assert.equal(forms.length,23);
  for(const {lessonUrl:url} of forms){
@@ -313,7 +313,7 @@ test('all 23 lesson pages: start button over the view; timeline and bar follow t
  try{
   parseInto(env.doc,env.doc.body,html.slice(html.indexOf('<main'),html.indexOf('</main>')+7));
   const region=env.doc.getElementById('player-region');
-  const tab=region.querySelectorAll('button,select,input,a').filter(e=>!e.closest('.lesson-view-toolbar, #character-loading, #voice-waiting, #lesson-offer')).map(e=>e.id);   // (a reload link shows only while loading, and the other two only while the voice loads and at the end)
+  const tab=region.querySelectorAll('button,select,input,a').filter(e=>!e.closest('.lesson-view-toolbar, #character-loading, #voice-waiting, #voice-off, #lesson-offer')).map(e=>e.id);   // (a reload link shows only while loading, and the other three only while the voice loads, while it is off from the last visit, and at the end)
   assert.deepEqual(tab.slice(0,2+PRIMARY.length+SECONDARY.length),['btn-start','lesson-progress',...PRIMARY,...SECONDARY]);
  }finally{env.restore();}
 });
@@ -328,7 +328,9 @@ function rules(text){
  }
  return out;
 }
-const RULES=rules(css),SHORT='@media(min-width:560px) and (max-height:560px)',PHONE='@media(max-width:400px)';
+const RULES=rules(css),WIDE='@media(min-width:1200px) and (min-height:561px)',SHORT='@media(min-width:560px) and (max-height:560px)',PHONE='@media(max-width:400px)';
+/* On a wide screen Study view counts in --u, which is never less than 1 px: “calc(44*var(--u))” is at least 44 px. */
+const atLeast=v=>parseFloat(/^calc\(([\d.]+)\*var\(--u\)\)$/.exec(v)?.[1]??v);
 const prop=(r,name)=>r.body.match(new RegExp(`(?:^|;)\\s*${name}:\\s*([^;]+)`))?.[1]?.trim();
 
 test('stylesheet: Play/Pause stays labeled and large in every layout, Study view included; nothing in the bar is visually hidden',()=>{
@@ -337,7 +339,7 @@ test('stylesheet: Play/Pause stays labeled and large in every layout, Study view
  const signs='.lesson-play:not([aria-pressed="true"]) .sign-pause, .lesson-play[aria-pressed="true"] .sign-play';assert.equal(prop(RULES.find(r=>r.selector===signs),'display'),'none');
  for(const r of RULES.filter(r=>r.selector!==signs&&/play-label|lesson-play|replay-label|speed-label|#btn-|#frame-/.test(r.selector)))
   assert.doesNotMatch(r.body,HIDES,`${r.media||'all'} ${r.selector}: never visually hidden`);
- const playHeights=RULES.filter(r=>/(^|[ ,])\.lesson-play( |,|$)/.test(r.selector)&&prop(r,'height')).map(r=>[r.media||'all',parseFloat(prop(r,'height'))]);
+ const playHeights=RULES.filter(r=>/(^|[ ,])\.lesson-play( |,|$)/.test(r.selector)&&prop(r,'height')).map(r=>[r.media||'all',atLeast(prop(r,'height'))]);
  assert.ok(playHeights.some(([m])=>m===SHORT),'short landscape Study sets its own Play height');
  for(const [m,h] of playHeights)assert.ok(h>=44,`${m}: Play is ${h}px tall`);
  assert.match(css,/\.lesson-play \{ border-radius: 999px; width: auto; min-width: 132px; height: 52px;/,'the shared large Play');
@@ -349,8 +351,8 @@ test('stylesheet: every playback target is at least 44 × 44 px; only short land
  let checked=0;
  for(const r of RULES.filter(r=>target.test(r.selector)&&!/:hover|:disabled/.test(r.selector))){
   for(const name of ['width','height','min-width','min-height']){
-   const v=prop(r,name);if(!v||!/^\d+(\.\d+)?px$/.test(v))continue;checked++;
-   const px=parseFloat(v),secondaryOnly=!primary.test(r.selector)&&!/(^|[ ,])\.lesson-ctrl( |,|$)/.test(r.selector);
+   const v=prop(r,name);if(!v||!/^\d+(\.\d+)?px$|var\(--u\)/.test(v))continue;checked++;
+   const px=atLeast(v),secondaryOnly=!primary.test(r.selector)&&!/(^|[ ,])\.lesson-ctrl( |,|$)/.test(r.selector);
    const min=r.media===SHORT&&secondaryOnly?36:44;
    assert.ok(px>=min,`${r.media||'all'} ${r.selector} ${name}: ${px}px (at least ${min})`);
   }
@@ -366,32 +368,53 @@ test('stylesheet: one shared two-tier bar; the rows fit a 320 px phone with 44 p
  assert.match(css,/\n\.lesson-controls::after \{ content: ""; order: 1; flex-basis: 100%; height: 0; \}/,'the row break, shared by page and Study view');
  // The secondary controls sit after the break (order 2) and the primary ones before it (default 0): exactly the markup's split.
  const ORDER=/(^|[;\s])order:/,second=RULES.find(r=>/(^|[;\s])order: 2/.test(r.body)&&!r.media);
- assert.deepEqual(second.selector.split(',').map(s=>s.trim().replace('.lesson-controls > ','')),['#btn-first','#frame-prev','#frame-next','#btn-last','#btn-replay-move','.speed-label','.speed-note']);
+ assert.deepEqual(second.selector.split(',').map(s=>s.trim().replace('.lesson-controls > ','')),['#btn-first','#frame-prev','#frame-next','#btn-last','#btn-replay-move','.lesson-pace']);
  assert.ok(!RULES.some(r=>ORDER.test(r.body)&&r!==second&&!/::after/.test(r.selector)),'no other reordering, so tab order is the seen order');
- const ctrl=44,play=132,primaryRow=ctrl+play+ctrl+2*gap;
+ const ctrl=44,play=parseFloat(prop(RULES.find(r=>r.selector==='.lesson-play[data-practice="step"]'),'min-width')),primaryRow=ctrl+play+ctrl+2*gap;
  const pageWidth=320-2*phonePad-2-2*barPad;               // container padding, card border, bar padding
  const studyWidth=320-2*8-2-2*10;                          // Study card inset 8 px on phones, bar padding 10 px
+ assert.ok(play>=154,'room for the longest word on Play, “Next move”, so that nothing beside it moves when it changes');   // 82 px of letters, the sign, a gap and the padding
  assert.ok(primaryRow<=pageWidth,`page: Previous | Play | Next is ${primaryRow}px of ${pageWidth}px`);
  assert.ok(primaryRow<=studyWidth,`Study: ${primaryRow}px of ${studyWidth}px`);
  assert.ok(4*ctrl+3*gap<=pageWidth,'First, frame steps and Last fit one secondary row');
  assert.match(css,/\.lesson-study \.player-card \{ inset: 8px;/);assert.match(css,/\.lesson-study \.lesson-controls \{ padding: 4px 10px 8px; \}/);
  assert.ok(!RULES.some(r=>r.selector.includes('.lesson-controls')&&/display: grid/.test(r.body)),'no fixed grid that would clip or squeeze controls');
- // From 360 px on, Replay move fits beside the step buttons and Speed shares the next row with its line, so the pose's name stays where it was. “Replay move” is 81 px wide as drawn, with a border of 1.5 px, and the Speed control 123 px, 70 of them its list. The arrow is 13.2 px wide in Android's font: on narrow phones it has a width of its own, and from the next pixel on there is room for it.
- const upTo=389,narrow=RULES.filter(r=>r.media===`@media (max-width: ${upTo}px)`),near=parseFloat(prop(narrow.find(r=>r.selector.endsWith(' .lesson-controls')),'column-gap')),replay=narrow.find(r=>r.selector.endsWith(' .lesson-replay')),pad=parseFloat(prop(replay,'padding').split(' ')[1]),arrow=/flex: 0 0 (\d+)px; min-width: 0;/.exec(narrow.find(r=>r.selector.endsWith(' .lesson-replay > [aria-hidden]')).body)[1];
- const inside=360-2*phonePad-2-2*barPad,line=parseFloat(prop(RULES.find(r=>r.selector==='.speed-note'&&r.media),'flex-basis'));
+ // From 360 px on, Replay move fits beside the step buttons, and Speed and Practice share the next row. “Replay move” is 81 px wide as drawn, with a border of 1.5 px. The arrow is 13.2 px wide in Android's font: on narrow phones it has a width of its own, and from the next pixel on there is room for it.
+ const upTo=389,narrow=RULES.filter(r=>r.media===`@media (max-width: ${upTo}px)`),near=parseFloat(prop(narrow.find(r=>r.selector==='.lesson-controls'),'column-gap')),replay=narrow.find(r=>r.selector==='.lesson-ctrl.lesson-replay'),pad=parseFloat(prop(replay,'padding').split(' ')[1]),arrow=/flex: 0 0 (\d+)px; min-width: 0;/.exec(narrow.find(r=>r.selector==='.lesson-replay > [aria-hidden]').body)[1];
+ const inside=360-2*phonePad-2-2*barPad;
  assert.ok(4*ctrl+4*near+Number(arrow)+parseFloat(prop(replay,'gap'))+81+3+2*pad<=inside,`360 px: the step buttons and Replay move in ${inside} px`);
  const usual=RULES.find(r=>r.selector==='.lesson-ctrl.lesson-replay'&&!r.media),wider=upTo+1-2*phonePad-2-2*barPad;
  assert.ok(4*ctrl+4*gap+13.2+parseFloat(prop(usual,'gap'))+81+3+2*parseFloat(prop(usual,'padding').split(' ')[1])<=wider,`${upTo+1} px: the same row at its usual sizes in ${wider} px`);
  assert.equal(prop(RULES.find(r=>r.selector==='.lesson-controls .speed-select'&&!r.media),'min-width'),'70px');
- assert.ok(123+near+line<=inside,`360 px: Speed and its line in ${inside} px`);
- assert.ok(narrow.every(r=>r.selector.startsWith('body:not(.lesson-study) ')),'Study view keeps its own sizes');
+ // Speed and Practice in one row even at 320 px: there their names stand above them, and Practice is 176 px wide with “Stop after each move” in it.
+ const pace=RULES.filter(r=>r.media==='@media (max-width: 480px)');
+ assert.match(pace.find(r=>r.selector==='body:not(.lesson-study) .speed-label').body,/flex-direction: column;/);
+ assert.ok(70+parseFloat(prop(pace.find(r=>r.selector==='.lesson-pace'),'gap').split(' ')[1])+176<=pageWidth,`320 px: Speed and Practice in ${pageWidth} px`);
  const note=RULES.filter(r=>/\.speed-note$/.test(r.selector)||r.selector.includes('.speed-note,'));assert.equal(prop(RULES.find(r=>r.selector==='.speed-note'&&!r.media),'flex'),'1 0 100%','a line of its own on wider screens');
  assert.match(RULES.find(r=>r.selector==='.speed-note'&&!r.media).body,/-webkit-text-size-adjust: 100%; text-size-adjust: 100%;/,'an iPhone held sideways leaves its size alone');
  assert.deepEqual(note.filter(r=>/display: none/.test(r.body)).map(r=>[r.media,/^\.lesson-study .*\.lesson-study \.speed-note$/s.test(r.selector)]),[['',true]],'the line is left out in Study view only');
+ assert.match(RULES.find(r=>r.media===WIDE&&r.selector==='.lesson-study .speed-note:not([hidden])').body,/display: block/,'and there it is back on a wide screen, which has the room');
  assert.ok(RULES.some(r=>r.selector.split(/,\s*/).includes('.lesson-study-toggle:disabled')&&parseFloat(prop(r,'opacity'))<1),'a switched-off Study view button looks it');
  const phone=RULES.filter(r=>r.media===PHONE&&/lesson-play|lesson-ctrl|lesson-controls/.test(r.selector));
  assert.deepEqual(phone.map(r=>r.selector),['.lesson-study .lesson-play'],'phone Study only makes Play a little shorter');
  assert.equal(prop(phone[0],'height'),'48px');
+ // The name of the move stays on a small screen: in Study view the names of Speed and Practice take no line of their own (each box begins where its name does) …
+ const inPhone=s=>RULES.find(r=>r.media===PHONE&&r.selector===s),name=inPhone('.lesson-study .speed-label'),box=inPhone('.lesson-study .speed-select');
+ assert.equal(prop(name,'line-height'),'1');assert.ok(Math.abs(parseFloat(prop(name,'padding-top'))+parseFloat(prop(name,'font-size'))+parseFloat(prop(box,'margin-top')))<1e-9,'the box reaches up to the top of its name');
+ assert.equal(prop(box,'background'),'none','and does not cover it');assert.ok(parseFloat(prop(box,'padding'))>=parseFloat(prop(name,'padding-top'))+parseFloat(prop(name,'font-size')),'the value stands below the name');
+ // … and at 320 px Replay move, on two lines and 70 px wide as drawn, stands beside the step buttons.
+ assert.match(RULES.find(r=>r.media==='@media(max-width:359px)'&&r.selector==='.lesson-study .replay-label').body,/width: min-content;/);assert.ok(4*ctrl+4*near+70<=studyWidth);
+});
+
+test('“Play lesson” and the line about a voice that is off share the view: the button has its own row and moves up where there is no room for both',()=>{
+ for(const {lessonUrl} of forms){
+  const html=read(lessonUrl),box=html.slice(html.indexOf('<div class="lesson-over">'),html.indexOf('id="lesson-offer"'));
+  assert.ok(html.includes('<div class="lesson-over">')&&box.indexOf('id="lesson-start"')>0&&box.indexOf('id="voice-off"')>box.indexOf('id="lesson-start"'),lessonUrl);
+ }
+ const at=s=>RULES.find(r=>r.selector===s&&!r.media);
+ assert.match(at('.lesson-over').body,/grid-template: minmax\(0,1fr\) auto minmax\(min-content,1fr\) \//,'in the middle, unless the line below needs more than its half');
+ assert.equal(prop(at('.lesson-start'),'grid-row'),'2');assert.equal(prop(at('.lesson-over > .lesson-waiting'),'grid-row'),'3');assert.equal(prop(at('.lesson-over > .lesson-waiting'),'position'),'static');
+ assert.match(prop(at('.lesson-over > .lesson-waiting'),'font-size'),/^min\(.+, 19px\)$/,'with letters at 200 % both still fit the lowest view');
 });
 
 test('stylesheet: short landscape Study keeps Previous | labeled Play | Next at 44 px; the compact secondary group follows on the same line when it fits',()=>{
@@ -404,7 +427,7 @@ test('stylesheet: short landscape Study keeps Previous | labeled Play | Next at 
 
 test('stylesheet: only the start button takes pointer events, the target is large, contrast holds, and motion respects the user setting',()=>{
  const rule=sel=>RULES.find(r=>r.selector===sel&&!r.media);
- assert.match(rule('.lesson-start').body,/position: absolute; inset: 0;[^]*pointer-events: none;/,'the layer lets drags through to the canvas');
+ assert.match(rule('.lesson-over').body,/position: absolute; inset: 0;[^]*pointer-events: none;/,'the layer lets drags through to the canvas');
  assert.match(rule('.lesson-start-button').body,/pointer-events: auto;/);
  assert.match(css,/\.lesson-start\[hidden\] \{ display: none; \}/);
  const heights=RULES.filter(r=>r.selector==='.lesson-start-button'&&prop(r,'min-height')).map(r=>parseFloat(prop(r,'min-height')));
@@ -425,6 +448,6 @@ test('stylesheet: only the start button takes pointer events, the target is larg
 test('Study view: its five-row grid still gives the view the flexible row after the move',()=>{
  assert.match(css,/\.lesson-study \.player-region \{[^}]*grid-template-rows: auto minmax\(min\(140px, 25svh\), 1fr\) auto auto auto;/);
  const html=read('koryo.html'),region=html.slice(html.indexOf('id="player-region"'),html.indexOf('<audio'));
- const children=[...region.matchAll(/\n {8}<(div|p|h2) class="([^"]+)"/g)].map(m=>m[2]).filter(c=>!/sr-only|player-keys/.test(c));
+ const children=[...region.matchAll(/\n {8}<(div|p|h2) class="([^"]+)"/g)].map(m=>m[2]).filter(c=>!/sr-only|player-keys|lesson-view-note/.test(c));   // (the last two are not shown there)
  assert.deepEqual(children,['lesson-view-toolbar','canvas-wrap','progress-wrap','lesson-controls','move-info'],'the view is the second (flexible) row');
 });

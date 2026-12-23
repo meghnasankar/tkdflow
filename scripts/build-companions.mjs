@@ -62,8 +62,9 @@ export function lessonPoses(form) {
   return form.id === 'taegeuk-1' ? TAEGEUK_1 : createFormMotion(JSON.parse(read(`data/lessons/${form.id}.json`))).POSES;
 }
 
-/* "Test yourself" (js/lib/test-yourself.js): written into the page but hidden, so without JavaScript the page only shows the text. */
-const testHead = (id) => `<div class="cp-poses-head"><h2 id="cp-poses-title">Poses</h2> <button type="button" class="btn btn-secondary" data-test-yourself="${id}" hidden>Test yourself</button></div>
+/* "Test yourself" (js/lib/test-yourself.js): written into the page but hidden, so without JavaScript the page only shows the text,
+   and the lesson's link to #test leads to the first pose. */
+const testHead = (id) => `<div class="cp-poses-head" id="test"><h2 id="cp-poses-title">Poses</h2> <button type="button" class="btn btn-secondary" data-test-yourself="${id}" hidden>Test yourself</button></div>
 <div class="cp-test" id="cp-test" hidden>
 <p>Say or do the next move. Then tap the pose to see it.</p>
 <fieldset><legend>What to hide</legend>

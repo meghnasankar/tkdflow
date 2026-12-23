@@ -1,0 +1,58 @@
+/* Study view on a laptop, a TV or a projector, and the line about the keys: read from the stylesheet (what it looks like was checked in
+   a browser). The numbers are worked out for real screens, so a size that shrinks is noticed. */
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const css=read('css/lesson.css').replace(/\/\*[^]*?\*\//g,'');
+const block=query=>{const from=css.indexOf(query+'{')>=0?css.indexOf(query+'{'):css.indexOf(query+' {');assert.ok(from>=0,query);let depth=0;for(let i=css.indexOf('{',from);;i++){if(css[i]==='{')depth++;if(css[i]==='}'&&!--depth)return css.slice(css.indexOf('{',from)+1,i);}};
+const wide=block('@media(min-width:1200px) and (min-height:561px)');
+const rule=(text,selector)=>text.split('}').map(r=>r.split('{')).filter(([s])=>s?.split(',').some(one=>one.trim()===selector)).map(([,body])=>body).join(';');
+/** Works out a size in px on a screen of w × h with letters of `rem` px. */
+function size(value,{w,h,rem=16}){
+ const [,vw,vh,most]=/--u: clamp\(1px, min\(([\d.]+)vw, ([\d.]+)vh\), ([\d.]+)px\)/.exec(wide).map(Number),u=Math.min(most,Math.max(1,Math.min(vw*w/100,vh*h/100)));
+ const js=value.replace(/calc\(([\d.]+)\*var\(--u\)\)/g,(_,n)=>String(n*u)).replace(/([\d.]+)rem/g,(_,n)=>String(n*rem)).replace(/\b(max|min)\(/g,'Math.$1(');
+ assert.match(js,/^[\d.\s,()Mathminx]+$/,value);return Function(`return ${js}`)();
+}
+const font=selector=>/font-size: ([^;]+);/.exec(rule(wide,selector))[1];
+
+test('Study view on a wide screen: she has the full height on one side, the words and the controls stand beside her, and the whole width is used',()=>{
+ assert.match(rule(wide,'.lesson-study .player-card'),/max-width: none/);
+ assert.match(rule(wide,'.lesson-study .player-region'),/grid-template-columns: minmax\(0,1\.2fr\) minmax\(0,1fr\); grid-template-rows: auto minmax\(min-content,1fr\) auto auto/);
+ assert.match(rule(wide,'.lesson-study .canvas-wrap'),/grid-area: 1 \/ 1 \/ 5 \/ 2;/,'all four rows');
+ const rows=['.lesson-view-toolbar','.move-info','.progress-wrap','.lesson-controls'].map(s=>/grid-area: (\d) \/ 2;/.exec(rule(wide,`.lesson-study ${s}`))?.[1]);assert.deepEqual(rows,['1','2','3','4']);
+});
+
+test('Study view on a wide screen: the move and its instruction can be read across a room, larger on a larger screen',()=>{
+ const name=font('.lesson-study .move-name'),words=font('.lesson-study .voice-caption');
+ const laptop={w:1366,h:768},tv={w:1920,h:1080},large={w:3840,h:2160};
+ assert.ok(size(name,laptop)>=32&&size(words,laptop)>=22,'1366 × 768');assert.ok(size(name,{w:1200,h:600})>=32&&size(words,{w:1200,h:600})>=22,'the smallest such window');
+ assert.ok(size(name,tv)>=size(name,laptop)*1.3&&size(words,tv)>=size(words,laptop)*1.3,'1920 × 1080');assert.ok(size(name,large)>=size(name,tv)*1.9&&size(words,large)>=size(words,tv)*1.9,'3840 × 2160 at 100 %');
+ assert.ok(size(name,{...laptop,rem:32})>=size(name,laptop)*1.2,'letters somebody has enlarged are larger here too');
+ for(const s of ['.lesson-study .lesson-pace #practice','.lesson-study #play-label','.lesson-study .lesson-camera-pad button'])assert.ok(size(font(s),large)>=size(font(s),laptop)*2,`${s}: the controls grow too`);
+ for(const s of ['.lesson-study .lesson-ctrl','.lesson-study .lesson-play'])assert.ok(size(/height: ([^;]+);/.exec(rule(wide,s))[1],laptop)>=44,s);
+});
+
+test('Study view in a low window: the longest name and instruction fit between the controls, so that Play stays where it is',()=>{
+ const low=block('@media(min-width:1200px) and (min-height:561px) and (max-height:679px)'),[left,right]=/grid-template-columns: minmax\(0,([\d.]*)fr\) minmax\(0,([\d.]+)fr\)/.exec(rule(low,'.lesson-study .player-region')).slice(1).map(Number);
+ const inside=(1200-26)*right/(left+right)-2*20;   // the smallest such window, without the card's edges and the padding of the rows
+ const basis=s=>16*Number(/flex: 1 1 ([\d.]+)rem/.exec(rule(low,`.lesson-study ${s}`))[1]);
+ assert.ok(basis('.lesson-focus-switch')+basis('.lesson-camera-pad')+10<=inside,'the camera buttons stand in one row');
+ assert.match(rule(low,'.lesson-study .lesson-controls::after'),/display: none/);assert.ok(44+172+44+4*44+126+7*6<=inside,'and so do the playback buttons');
+ // toolbar, time, playback buttons, Speed and Practice, the line below them; the words need 221 px at most (Taebaek, pose 10, as drawn)
+ assert.ok((12+44+6+50+6)+(8+32)+(4+56+6+44+6+22+16)+221<=561-26,'everything fits the lowest window');
+});
+
+test('Study view on phones and tablets keeps its own rules: nothing of the wide layout reaches them',()=>{
+ for(const q of ['@media(orientation:landscape) and (min-width:560px) and (max-height:500px)','@media(min-width:560px) and (max-height:560px)'])assert.ok(css.includes(q),q);
+ assert.ok(!/--u/.test(css.replace(wide,'')),'the sizes that grow with the screen are used on wide screens only');
+});
+
+test('the line about the keys: on the page where a keyboard is likely, else for a screen reader and for a connected keyboard, without moving anything',()=>{
+ const touch=block('@media not all and (hover: hover) and (pointer: fine)'),away=rule(touch,'.player-keys'),shown=rule(touch,'.player-region:focus-visible .player-keys');
+ assert.match(away,/position: absolute; width: 1px; height: 1px;[^]*overflow: hidden; clip-path: inset\(50%\);/);assert.doesNotMatch(away,/display: none|visibility/,'a screen reader still finds it');
+ assert.match(shown,/width: auto; height: auto;[^]*clip-path: none;/);assert.doesNotMatch(shown,/position: (static|relative)/,'it lies over the view: nothing below moves');
+ assert.match(rule(touch,'.player-region'),/position: relative/);
+ for(const {lessonUrl} of JSON.parse(read('data/forms.json')))assert.match(read(lessonUrl),/id="player-region" tabindex="0" role="group" aria-labelledby="player-title" aria-describedby="player-keys">/,lessonUrl);
+});
