@@ -41,10 +41,8 @@ export function mountLessonLearning({id,title,count,player}) {
  const service=getLearningService(),holder=h('section',{class:'lesson-learning','aria-label':'Saved form and lesson progress'}),actions=h('div',{class:'learning-card-actions'}),position=h('p'),said=h('p',{role:'status'}),status=h('p',{role:'status',class:'learning-storage-note'}),retry=h('button',{type:'button',class:'btn btn-secondary btn-sm',hidden:true,on:{click:()=>service.retry()}},'Retry saving');
  const learningLink=h('a',{href:'/learning.html',class:'text-link'},'My learning');
  holder.append(actions,position,status,said,retry,learningLink);
- document.querySelector('.lesson-layout').before(holder);
- // This box goes in above the player after the browser has already gone to #player: keep the player where the link put it, until
- // the visitor touches the page.
- if(location.hash==='#player'&&typeof ResizeObserver==='function'){const card=document.getElementById('player'),keep=new ResizeObserver(()=>card?.scrollIntoView({block:'start',behavior:'instant'})),free=()=>keep.disconnect();keep.observe(holder);for(const e of ['wheel','touchstart','pointerdown','keydown'])addEventListener(e,free,{once:true,passive:true});setTimeout(free,4000);}
+ // Below the player: it comes a second after the page, and what stands above it must not move then.
+ const layout=document.querySelector('.lesson-layout'),card=layout.querySelector('.player-card');if(card)card.after(holder);else layout.prepend(holder);layout.classList.add('has-learning');
  let interacted=false,ready=false,generation=null,lastStored=null,storedOn='',offerAgain=false,note=null;
  const explicitPose=new URLSearchParams(location.search).has('pose');
  const observe=({index,cause})=>{

@@ -1,5 +1,15 @@
-.page-hero { padding: 48px 0 36px; }
+.page-hero { padding: 24px 0; }
 .page-hero h1 { margin: 6px 0 10px; }
+.page-hero .hero-about p:first-child { margin-top: 18px; }
+/* The player belongs on the first screen: where there is room, the words about the form stand beside its name. */
+@media (min-width: 961px) {
+  .page-hero { padding: 28px 0; }
+  .page-hero > .container { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 24px; place-items: start; }
+  .page-hero h1 { margin-bottom: 0; }
+  .page-hero .hero-about { grid-column: 2; grid-row: 1 / span 5; align-self: center; }
+  .page-hero .hero-about p { font-size: 1rem; }
+  .page-hero .hero-about p:first-child { margin-top: 0; }
+}
 .kr-title { color: rgba(255,255,255,.7); font-size: 0.65em; font-weight: 700; }
 .hero-badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -12,14 +22,16 @@
 
 .lesson-layout {
   display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
-  grid-template-areas: "player list" "info list";
+  grid-template-areas: "player list" "info list"; grid-template-rows: auto 1fr;   /* a list longer than both boxes leaves no gap between them */
   gap: 24px; align-items: start; padding: 28px 0 80px;
 }
+.lesson-layout.has-learning { grid-template-areas: "player list" "learning list" "info list"; grid-template-rows: auto auto 1fr; }
 /* Tab and Shift+Tab stop below the sticky header, not behind it. */
 main :is(a, button, input, select, textarea, summary, [tabindex]), footer a { scroll-margin-top: 84px; }
 .lesson-study .player-card * { scroll-margin-top: 0; }   /* no header there */
 .player-card { scroll-margin-top: 84px; grid-area: player; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); overflow: hidden; }
 .move-panel { grid-area: list; }
+.lesson-learning { grid-area: learning; }
 .info-section { grid-area: info; }
 
 .canvas-wrap { background: #0a0f1a; padding: 10px; display: flex; justify-content: center; }
@@ -115,7 +127,8 @@ main :is(a, button, input, select, textarea, summary, [tabindex]), footer a { sc
 .info-grid dd { font-size: .9rem; color: var(--navy); font-weight: 600; }
 
 @media (max-width: 960px) {
-  .lesson-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "player" "list" "info"; }
+  .lesson-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "player" "list" "info"; grid-template-rows: none; }
+  .lesson-layout.has-learning { grid-template-areas: "player" "learning" "list" "info"; grid-template-rows: none; }
   .move-list { max-height: 420px; }
 }
 @media (max-width: 420px) {
