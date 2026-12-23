@@ -25,11 +25,16 @@ let voiceOn=kept.voice!==false;
 player.setRate(kept.speed??1);
 // The sound waits for the performer. Its two files are ten times her size: on a slow phone they took two thirds of the line while she
 // was still loading, and Play (which waits for her) was there after 15 seconds instead of 7.
-let soundAsked=false;
+let soundAsked=false,effectsAsked=false;
 function loadSound(){
  if(soundAsked)return;soundAsked=true;
  if(narration){audio.src=narration.audioSrc;audio.load();}
- if(narration?.effectsSrc){effectsAudio.src=narration.effectsSrc;effectsAudio.volume=.65;effectsAudio.load();}
+}
+/* The effects are a file of up to 870 KB for a few short sounds: it is fetched when the form plays, not for somebody who only reads or steps
+   through the poses. The voice leads, so nothing waits for them. */
+function loadEffects(){
+ if(effectsAsked||!effects.enabled||!sounding())return;effectsAsked=true;
+ effectsAudio.src=narration.effectsSrc;effectsAudio.volume=.65;effectsAudio.load();
 }
 const effects=createLessonAudio(narration?.effectsSrc?effectsAudio:null,{onInterrupt(){player.pause();},onOutsidePlay(){if(!player.playing)togglePlayback();},onFail(){effectsButton.textContent='No effects';effectsButton.disabled=true;effectsButton.setAttribute('aria-pressed','false');requestFrame();}});
 effectsButton.disabled=!narration?.effectsSrc;
@@ -178,7 +183,7 @@ function render({index,playing,cause,time}) {
   replayStatus(cause,index);
   if(cause!=='rate')offerNext(cause==='ended'&&!canvas.hidden);
   screenLock.hold(playing);
-  voice.update({time,playing:sounding(),rate:player.rate});effects.update({time,playing:sounding(),rate:player.rate});
+  loadEffects();voice.update({time,playing:sounding(),rate:player.rate});effects.update({time,playing:sounding(),rate:player.rate});
   const pose=POSES[index],label=officialLabel(pose),turn=narration?.cues[index]?.turn||turnFact(MOTION.referencePlans?.[index],MOTION.referencePlans?.[index-1]),changed=index!==previousIndex;
   canvas.setAttribute('aria-label',poseDescription(pose,index,POSES.length));
   canvas.dataset.playing=String(playing);
@@ -338,7 +343,7 @@ function init() {
   document.querySelectorAll('[data-lesson-focus]').forEach(button=>button.addEventListener('click',()=>cameraAction({type:'focus',focus:button.dataset.lessonFocus})));
   document.querySelectorAll('[data-camera]').forEach(button=>button.addEventListener('click',()=>cameraAction(BUTTON_ACTIONS[button.dataset.camera])));
   $('study-view').addEventListener('click',()=>setStudy(!document.body.classList.contains('lesson-study')));
-  effectsButton.addEventListener('click',()=>{setEffects(!effects.enabled);settings.keep('effects',effects.enabled);effects.update({time:player.time,playing:sounding(),rate:player.rate});requestFrame();});
+  effectsButton.addEventListener('click',()=>{setEffects(!effects.enabled);settings.keep('effects',effects.enabled);loadEffects();effects.update({time:player.time,playing:sounding(),rate:player.rate});requestFrame();});
   voiceButton.addEventListener('click',()=>{setVoice(!voice.enabled);settings.keep('voice',voice.enabled);});
   $('btn-voice-on').addEventListener('click',()=>{setVoice(true);settings.keep('voice',true);});
   $('btn-without-voice').addEventListener('click',()=>setVoice(false));
