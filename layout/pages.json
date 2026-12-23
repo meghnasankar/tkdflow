@@ -71,6 +71,7 @@
     },
     {
       "file": "words.html",
+      "card": "words",
       "key": "forms",
       "path": "/words.html",
       "sitemap": true,
