@@ -13,7 +13,7 @@ const material=(colour,roughness=.8)=>new THREE.MeshStandardMaterial({color:colo
 function mesh(geo,mat){const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;return m;}
 function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
 function texture(c){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
-function asset(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src;});}
+function asset(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Object.assign(new Error(`picture did not arrive: ${src}`),{lost:true}));im.src=src;});}
 function uniformTexture(image){const c=canvas(128,128),ctx=c.getContext('2d');ctx.drawImage(image,220,1160,65,95,0,0,128,128);const t=texture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;}
 function beltTexture(label,emblem){const c=canvas(256,1024),ctx=c.getContext('2d');ctx.fillStyle='#13161b';ctx.fillRect(0,0,256,1024);if(label){ctx.save();ctx.translate(130,130);ctx.rotate(Math.PI/2);ctx.font='bold 180px Georgia,serif';ctx.fillStyle='#eac979';ctx.fillText(label,0,0);ctx.restore();}else{ctx.drawImage(emblem,30,280,196,148);ctx.fillStyle='#eac979';ctx.fillRect(30,855,196,18);ctx.fillRect(30,900,196,18);}return texture(c);}
 export function faceDepth(x,y){
@@ -202,7 +202,8 @@ export async function loadDetailedAvatar({load=src=>globalThis.fetch(src),image=
  return {av,apply:CORE.createPoser(av)};
 }
 /* The lesson character: the detailed avatar, or the procedural one if the detailed asset can't be used.
-   Same contract as before: {root, applyPose, ready}; onReady once either is showing, onError only if neither can be. */
+   Same contract as before: {root, applyPose, ready}; onReady once either is showing, onError only if neither can be
+   (its reason has `lost: true` when a file did not arrive, so that the page can offer a reload). */
 export function createAvatar({onReady,onError,load,image}={}){
  const root=new THREE.Group();root.name='meghna-avatar';let current=null;
  const ready=(model,applyPose,userData)=>{current={applyPose};Object.assign(root.userData,userData,{model});onReady?.();};

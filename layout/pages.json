@@ -272,7 +272,8 @@
       "path": "/taegeuk-1.html",
       "sitemap": true,
       "title": "Taegeuk Il Jang — 3D study lesson | TKDflow",
-      "description": "Study Taegeuk Il Jang with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side."
+      "description": "Study Taegeuk Il Jang with full-body 3D animation, spoken move instructions, slow playback and a camera you can turn to any side.",
+      "posesNote": "Reference counts and Korean terms"
     },
     {
       "file": "community.html",

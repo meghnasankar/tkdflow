@@ -151,7 +151,8 @@ test('the wording explains study poses vs counts and claims no review, endorseme
 test('every lesson links its own companion and the reading guide; the keyboard hint matches the player',()=>{
  for(const f of forms){
   const html=read(f.lessonUrl);
-  assert.ok(html.includes(`<p class="move-panel-link"><a href="/companions/${f.id}.html">Read or print this lesson as text</a> · <a href="/start-here.html#sh-reading">How to read poses, counts and directions</a></p>`),f.lessonUrl);
+  assert.ok(html.includes(`<p class="move-panel-link"><a href="/companions/${f.id}.html">Read or print this lesson as text</a></p>`),f.lessonUrl);
+  assert.ok(html.includes('<p class="move-panel-link"><a href="/start-here.html#sh-reading">How to read poses, counts and directions</a></p>'),f.lessonUrl);
   assert.ok(html.includes('<kbd>Home</kbd> <kbd>End</kbd> first/last pose,'),`${f.lessonUrl}: Home/End hint names poses`);
  }
  assert.equal(playerKeyAction({key:'Home',target:null}),'first');assert.equal(playerKeyAction({key:'End',target:null}),'last');

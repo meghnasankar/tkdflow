@@ -8,6 +8,8 @@ import {loadJSON} from '../lib/data.js';
 import {narratedMotion,narrationProblem} from '../animation/narrated-motion.js';
 import {turnFact} from '../lib/technique-facts.js';
 import {createLessonAudio,tickClock} from '../lib/lesson-audio.js';
+import {createScreenLock} from '../lib/screen-lock.js';
+import {sayLost} from '../lib/lost-files.js';
 import {cameraKeyAction,applyCameraAction,BUTTON_ACTIONS} from '../animation/camera-input.js';
 export async function mountLesson({POSES,LESSON,MOTION}){
 let narration=null;
@@ -29,9 +31,22 @@ voiceButton.setAttribute('aria-pressed',String(!!narration&&voiceOn));
 let replaySelection=false;
 function requestFrame(){if(raf===null)raf=requestAnimationFrame(tick);}
 function tick(now){
+ const since=lastNow?now-lastNow:0;
  raf=null;lastNow=tickClock({now,lastNow,player,voice,effects});
+ waited=player.playing&&voice.waiting?waited+Math.min(250,since):0;sayWaiting(waited>=1000);
  if(player.playing&&!voice.enabled&&MOTION.skipWait){const on=MOTION.skipWait(player.time);if(on>player.time)player.advance((on-player.time)/player.rate);}   // no voice, no waiting for it
  view?.draw(player.time);if(player.playing)requestFrame();else lastNow=0;}
+/* The voice leads the clock, so the figure stands still until the voice has arrived. After a second of that a line over the view says
+   so and offers to go on without it. The time is added up frame by frame: one long frame on a slow phone is not a slow connection. */
+let waited=0;
+function sayWaiting(on){
+ const note=$('voice-waiting');if(note.hidden===!on)return;
+ if(!on)handFocus(note);
+ note.hidden=!on;$('voice-status').textContent=on?'Loading the voice. You can go on without it.':voice.available?'':$('voice-status').textContent;
+}
+function setVoice(on){voiceOn=on;voice.setEnabled(on);voiceButton.textContent=on?'Voice on':'Voice off';voiceButton.setAttribute('aria-pressed',String(on));voice.update({time:player.time,playing:player.playing,rate:player.rate});requestFrame();}
+/* What lies over the view goes away by itself: if the keyboard is on it, it goes on to Play/Pause, right below the view. */
+function handFocus(box){if(box.contains(document.activeElement))$('btn-play').focus({preventScroll:true});}
 function settleCanvas(){view?.draw(player.time);}
 /* ── first play: a large "Play lesson" button over the viewer, offered only once the character is ready.
    It runs the same toggle as the bar's Play. It goes away for good once playback first starts (by any
@@ -45,13 +60,15 @@ let startDismissed=false,viewReady=false;
 function offerStart(){if(startOverlay)startOverlay.hidden=startDismissed||!viewReady||!!startButton?.disabled;}
 function dismissStart(){
  if(startDismissed)return;startDismissed=true;if(!startOverlay)return;
- const hadFocus=startOverlay.contains(document.activeElement);startOverlay.hidden=true;
- if(hadFocus)$('btn-play').focus({preventScroll:true});   // keyboard users land on the bar's Play/Pause, right below the view
+ handFocus(startOverlay);startOverlay.hidden=true;
 }
 // The bar's Play and Replay wait for the performer (on a slow connection the voice ran on over an empty view); if the 3D view can't
 // load, the voice and the captions still play.
 function playable(yes){for(const id of ['btn-play','btn-replay-move'])$(id).disabled=!yes;}
-view=createLessonView(canvas,{motion:MOTION,requestFrame,onCamera:cameraChanged,onReady(){$('character-loading').hidden=true;viewReady=true;playable(true);offerStart();},onError(){$('character-loading').hidden=true;playable(true);canvas.hidden=true;$('lesson-fallback').hidden=false;cameraControls().forEach(control=>{control.disabled=true;});if(startButton)startButton.disabled=true;if(startOverlay)startOverlay.hidden=true;}});   // (clean-main port of the Play change to animation-unavailable.js: never offer "Play lesson" for an animation that can't play)
+view=createLessonView(canvas,{motion:MOTION,requestFrame,onCamera:cameraChanged,onReady(){$('character-loading').hidden=true;viewReady=true;playable(true);offerStart();},onError(reason){
+ // Its files did not arrive: a reload helps, and the loading line says so. Anything else is a browser that can't show 3D.
+ if(reason?.lost)sayLost($('character-loading'),'The performer did not download. You can still read every pose below.');else{$('character-loading').hidden=true;$('lesson-fallback').hidden=false;}
+ playable(true);canvas.hidden=true;cameraControls().forEach(control=>{control.disabled=true;});if(startButton)startButton.disabled=true;if(startOverlay)startOverlay.hidden=true;}});   // (clean-main port of the Play change to animation-unavailable.js: never offer "Play lesson" for an animation that can't play)
 /* ── camera: focus buttons, camera buttons and keys; announced once it settles ── */
 function cameraControls(){return document.querySelectorAll('[data-lesson-focus],[data-camera]');}
 let cameraNote=null;
@@ -72,6 +89,14 @@ function setStatus(text, kind = null, pose = null) {
 }
 const MANUAL_CAUSES = new Set(['next', 'prev', 'first', 'last', 'select', 'play', 'advance', 'seek', 'frame']);
 
+/* When the lesson has played to its end, a link in the corner of the view leads to the next form. Anything done after that takes it away.
+   Without the performer the view holds a message instead, and the link would cover it: the same links are at the end of the page. */
+function offerNext(on){
+ const link=$('lesson-offer');if(link.hidden===!on)return;
+ if(!on)handFocus(link);
+ link.hidden=!on;
+}
+const screenLock=createScreenLock();   // the phone's screen stays on while a lesson plays
 /* ── one render function for every state change ── */
 let previousIndex=-1,previousPlaying=null;
 function render({index,playing,cause,time}) {
@@ -80,6 +105,8 @@ function render({index,playing,cause,time}) {
   if(['select','next','prev','first','last','link'].includes(cause))replaySelection=true;
   else if(['play','seek','frame','move-replay','move-ended'].includes(cause))replaySelection=false;
   replayStatus(cause,index);
+  if(cause!=='rate')offerNext(cause==='ended'&&!canvas.hidden);
+  screenLock.hold(playing);
   voice.update({time,playing,rate:player.rate});effects.update({time,playing,rate:player.rate});
   const pose=POSES[index],label=officialLabel(pose),turn=narration?.cues[index]?.turn||turnFact(MOTION.referencePlans?.[index],MOTION.referencePlans?.[index-1]),changed=index!==previousIndex;
   canvas.setAttribute('aria-label',poseDescription(pose,index,POSES.length));
@@ -99,7 +126,7 @@ function render({index,playing,cause,time}) {
     const list=$('move-list'),active=list.children[index];
     if(active){const top=active.offsetTop;if(top<list.scrollTop||top+active.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=top-list.clientHeight/2+active.offsetHeight/2;}
     const play=$('btn-play');play.setAttribute('aria-label',playing?'Pause':player.atEnd?'Replay from the start':'Play');
-    play.setAttribute('aria-pressed',String(playing));play.firstElementChild.textContent=playing?'⏸':'▶';$('play-label').textContent=playing?'Pause':'Play';
+    play.setAttribute('aria-pressed',String(playing));$('play-label').textContent=playing?'Pause':'Play';
     const focused=document.activeElement;
     $('btn-prev').disabled=$('btn-first').disabled=index===0;
     $('btn-next').disabled=$('btn-last').disabled=index===POSES.length-1;
@@ -132,7 +159,7 @@ function buildList() {
           h('span', { class: 'move-row-name' }, pose.name, pose.kihap ? h('span', { class: 'kihap-badge' }, '기합 kihap') : null,
             h('span', { class: 'sr-only' }, label ? `, ${label}` : '')),
           h('span', { class: 'move-row-kr', lang: 'ko' }, pose.korean)),
-        h('span', { class: 'move-row-dir', 'aria-hidden': 'true' }, pose.dir)));
+        h('span', { class: 'move-row-dir', 'aria-hidden': 'true' }, pose.dir+'\uFE0E')));   // (as text: an iPhone draws some of these arrows as blue pictures)
   }));
 }
 
@@ -155,6 +182,7 @@ function replayStatus(cause,index){
   const el=$('replay-status');if(!el)return;
   if(cause==='move-replay')el.textContent=`Replaying pose ${index+1}: ${POSES[index].name}.`;
   else if(cause==='move-ended')el.textContent=`Paused on pose ${index+1}: ${POSES[index].name}.`;
+  else if(cause==='ended')el.textContent=canvas.hidden?'End of the form.':`End of the form. ${[...$('lesson-offer').children].map(part=>part.textContent).join(': ')}.`;
   else if(MANUAL_CAUSES.has(cause))el.textContent='';
 }
 function togglePlayback(){if(!player.playing&&$('btn-play').disabled)return;if(!player.playing&&replaySelection&&indexForReplay())player.seek(MOTION.CHAPTERS[player.index].start,'replay-move');player.toggle();}
@@ -224,7 +252,8 @@ function init() {
   document.querySelectorAll('[data-camera]').forEach(button=>button.addEventListener('click',()=>cameraAction(BUTTON_ACTIONS[button.dataset.camera])));
   $('study-view').addEventListener('click',()=>setStudy(!document.body.classList.contains('lesson-study')));
   effectsButton.addEventListener('click',()=>{const on=!effects.enabled;effects.setEnabled(on);effectsButton.textContent=on?'Effects on':'Effects off';effectsButton.setAttribute('aria-pressed',String(on));effects.update({time:player.time,playing:player.playing,rate:player.rate});requestFrame();});
-  voiceButton.addEventListener('click',()=>{voiceOn=!voice.enabled;voice.setEnabled(voiceOn);voiceButton.textContent=voiceOn?'Voice on':'Voice off';voiceButton.setAttribute('aria-pressed',String(voiceOn));voice.update({time:player.time,playing:player.playing,rate:player.rate});requestFrame();});
+  voiceButton.addEventListener('click',()=>setVoice(!voice.enabled));
+  $('btn-without-voice').addEventListener('click',()=>setVoice(false));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('lesson-study')){setStudy(false);$('study-view').focus();}});
   $('pose-link').addEventListener('click', onPoseLinkClick);
   $('btn-copy-link').addEventListener('click', onCopyClick);

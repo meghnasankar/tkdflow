@@ -6,6 +6,7 @@ import {SCENARIOS, scenarioById} from '../referee/scenarios.js';
 import {PROFILES, decide} from '../referee/rules.js';
 import {createArena} from '../referee/arena.js';
 import {createProgress, progressText, savedNote} from '../referee/progress.js';
+import {sayLost} from '../lib/lost-files.js';
 
 const $ = id => document.getElementById(id);
 const NAMES = {blue: 'Chung (blue)', red: 'Hong (red)'};
@@ -110,7 +111,11 @@ function init() {
   try {
     arena = createArena($('rf-canvas'), {
       onReady() { $('rf-status').textContent = ''; $('rf-play').disabled = $('rf-replay').disabled = false; },   // the arena redraws itself; a scrub made while loading is kept
-      onError() { $('rf-status').textContent = 'The 3D fighters could not load. The description below has everything needed to answer.'; $('rf-steps-box').open = true; },
+      onError(reason) {
+        if (reason?.lost) sayLost($('rf-status'), 'The 3D fighters did not download. The text below is enough to answer.');   // a reload helps
+        else $('rf-status').textContent = 'The 3D fighters could not load. The description below has everything needed to answer.';
+        $('rf-steps-box').open = true;
+      },
       onFrame({time, playing}) { updateTime(time); $('rf-play').textContent = playing ? 'Pause' : 'Play'; }
     });
   } catch {

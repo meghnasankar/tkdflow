@@ -77,7 +77,16 @@
 
   <div class="container">
     <div class="lesson-layout">
+      <!-- layout:lesson-player -->
       <section class="player-card" id="player">
+        <noscript>
+          <link rel="stylesheet" href="/css/lesson-noscript.css">
+          <div class="lesson-noscript">
+            <p>The moving figure and its voice need JavaScript, and JavaScript is off in this browser.</p>
+            <p>The text version works without it. It lists every pose in order, with the words the voice says.</p>
+            <p><a class="btn btn-primary btn-sm" href="/companions/joong-gun.html">Read Joong-Gun as text</a></p>
+          </div>
+        </noscript>
         <div class="player-region" id="player-region" tabindex="0" role="group" aria-labelledby="player-title" aria-describedby="player-keys">
         <h2 class="sr-only" id="player-title">Animation player</h2>
         <div class="lesson-view-toolbar">
@@ -107,6 +116,8 @@
           <div class="lesson-start" id="lesson-start" hidden>
             <button type="button" class="lesson-start-button" id="btn-start" aria-label="Play lesson"><svg class="lesson-start-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg><span class="lesson-start-label">Play lesson</span></button>
           </div>
+          <div class="lesson-waiting" id="voice-waiting" hidden><span>Loading the voice…</span> <button type="button" id="btn-without-voice">Go on without it</button></div>
+          <a class="lesson-offer" id="lesson-offer" href="/forms.html?org=itf" hidden><span class="lesson-offer-note">Last ITF form here</span> <span class="lesson-offer-name">All ITF forms</span></a>
         </div>
 
         <div class="progress-wrap">
@@ -116,13 +127,13 @@
         </div>
 
         <div class="lesson-controls" role="group" aria-label="Playback">
-          <button type="button" class="lesson-ctrl" id="btn-prev" aria-label="Previous pose"><span aria-hidden="true">◀</span></button>
-          <button type="button" class="lesson-ctrl lesson-play" id="btn-play" aria-label="Play" disabled><span aria-hidden="true">▶</span><span id="play-label">Play</span></button>
-          <button type="button" class="lesson-ctrl" id="btn-next" aria-label="Next pose"><span aria-hidden="true">▶▏</span></button>
-          <button type="button" class="lesson-ctrl" id="btn-first" aria-label="First pose"><span aria-hidden="true">⏮</span></button>
+          <button type="button" class="lesson-ctrl" id="btn-prev" aria-label="Previous pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5.5h2.4v13H5zM19 5.5v13L8.6 12z" fill="currentColor"/></svg></button>
+          <button type="button" class="lesson-ctrl lesson-play" id="btn-play" aria-label="Play" disabled><svg class="ctrl-sign sign-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg><svg class="ctrl-sign sign-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" fill="currentColor"/></svg><span id="play-label">Play</span></button>
+          <button type="button" class="lesson-ctrl" id="btn-next" aria-label="Next pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M16.6 5.5H19v13h-2.4zM5 5.5v13L15.4 12z" fill="currentColor"/></svg></button>
+          <button type="button" class="lesson-ctrl" id="btn-first" aria-label="First pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h2.2v13H3zM13.2 5.5v13L5.6 12zM21 5.5v13L13.4 12z" fill="currentColor"/></svg></button>
           <button type="button" class="lesson-ctrl" id="frame-prev" aria-label="Previous frame" title="Previous frame"><span aria-hidden="true">−</span></button>
           <button type="button" class="lesson-ctrl" id="frame-next" aria-label="Next frame" title="Next frame"><span aria-hidden="true">+</span></button>
-          <button type="button" class="lesson-ctrl" id="btn-last" aria-label="Last pose"><span aria-hidden="true">⏭</span></button>
+          <button type="button" class="lesson-ctrl" id="btn-last" aria-label="Last pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M18.8 5.5H21v13h-2.2zM10.8 5.5v13l7.6-6.5zM3 5.5v13l7.6-6.5z" fill="currentColor"/></svg></button>
           <button type="button" class="lesson-ctrl lesson-replay" id="btn-replay-move" disabled><span aria-hidden="true">↺</span><span class="replay-label">Replay move</span></button>
           <label class="speed-label" for="speed">Speed
             <select class="speed-select" id="speed" aria-describedby="speed-note">
@@ -165,16 +176,20 @@
           </div>
         </div>
       </section>
+<!-- /layout:lesson-player -->
 
+      <!-- layout:lesson-poses -->
       <section class="move-panel" aria-labelledby="moves-title">
         <div class="move-panel-header">
           <h2 id="moves-title">All poses</h2>
           <span>Reference count and study pose are shown separately</span>
         </div>
         <p class="move-panel-link"><a href="/techniques.html">Find a technique across all form lessons</a></p>
-        <p class="move-panel-link"><a href="/companions/joong-gun.html">Read or print this lesson as text</a> · <a href="/start-here.html#sh-reading">How to read poses, counts and directions</a></p>
+        <p class="move-panel-link"><a href="/companions/joong-gun.html">Read or print this lesson as text</a></p>
+        <p class="move-panel-link"><a href="/start-here.html#sh-reading">How to read poses, counts and directions</a></p>
         <ol class="move-list" id="move-list"></ol>
       </section>
+<!-- /layout:lesson-poses -->
 
       <section class="info-section" aria-labelledby="details-title">
         <h2 id="details-title">Lesson references</h2>
@@ -191,10 +206,16 @@
           <li><a href="https://southburytkd.com/Media/Patterns/Joong-Gun.pdf" target="_blank" rel="noopener noreferrer">Southbury Taekwon-Do source crosscheck for counts18/27 (2026)</a></li>
         </ul>
         <p>Turn the camera to any side and slow the playback to study stance, target height and movement paths.</p>
-        <p><a href="/forms.html">Choose another form →</a></p>
+        <!-- layout:lesson-more -->
+        <ul class="lesson-neighbors">
+          <li><a rel="prev" href="/yul-gok.html"><span>Previous form:</span> Yul-Gok</a></li>
+          <li><a href="/forms.html?org=itf">Choose another form</a></li>
+        </ul>
+<!-- /layout:lesson-more -->
       </section>
     </div>
 
+    <!-- layout:lesson-help -->
     <section class="lesson-help" id="lesson-help" aria-labelledby="lesson-help-title">
       <h2 id="lesson-help-title">Help with this lesson</h2>
       <p class="lesson-help-intro">Read answers to common questions about this form, or ask TKDflow community moderators privately about the pose you are studying.</p>
@@ -204,6 +225,14 @@
       </div>
       <p class="lesson-help-links"><a href="/lesson-faq.html?lesson=joong-gun">All answers for this lesson</a> · <a href="/lesson-help.html">My lesson questions</a></p>
     </section>
+    <nav class="lesson-end" aria-labelledby="lesson-end-title">
+      <h2 id="lesson-end-title">More ITF forms</h2>
+      <ul class="lesson-neighbors">
+        <li><a rel="prev" href="/yul-gok.html"><span>Previous form:</span> Yul-Gok</a></li>
+        <li><a href="/forms.html?org=itf">Choose another form</a></li>
+      </ul>
+    </nav>
+<!-- /layout:lesson-help -->
   </div>
 </main>
 

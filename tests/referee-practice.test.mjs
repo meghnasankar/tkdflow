@@ -139,6 +139,7 @@ test('focus mode and the reset confirmation are keyboard- and screen-reader-frie
   assert.match(js, /\$\('rf-saved-note'\)\.textContent = savedNote\(progress\.status\);/, 'the label follows what storage actually did');
   assert.doesNotMatch(js, /window\.confirm|alert\(/);
   // If the 3D view can't load (an error from the arena, or no WebGL at all), the step-by-step text opens by itself.
-  assert.match(js, /onError\(\) \{ \$\('rf-status'\)\.textContent = 'The 3D fighters could not load\. The description below has everything needed to answer\.'; \$\('rf-steps-box'\)\.open = true; \}/);
+  // (What it says, and when it offers a reload, is run in lesson-page.test.mjs.)
+  assert.match(js, /onError\(reason\) \{[^]*?\$\('rf-steps-box'\)\.open = true;\s*\},/);
   assert.match(js, /\} catch \{\s*\$\('rf-status'\)\.textContent = 'This browser can’t show the 3D arena\. The description below has everything needed to answer\.';\s*\$\('rf-steps-box'\)\.open = true;/);
 });

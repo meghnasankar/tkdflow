@@ -15,6 +15,9 @@
   grid-template-areas: "player list" "info list";
   gap: 24px; align-items: start; padding: 28px 0 80px;
 }
+/* Tab and Shift+Tab stop below the sticky header, not behind it. */
+main :is(a, button, input, select, textarea, summary, [tabindex]), footer a { scroll-margin-top: 84px; }
+.lesson-study .player-card * { scroll-margin-top: 0; }   /* no header there */
 .player-card { scroll-margin-top: 84px; grid-area: player; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); overflow: hidden; }
 .move-panel { grid-area: list; }
 .info-section { grid-area: info; }
@@ -42,6 +45,8 @@
 .lesson-ctrl.lesson-replay { width: auto; padding: 0 12px; gap: 6px; font-size: .82rem; font-weight: 600; }
 .lesson-play { width: 52px; height: 52px; border-radius: 50%; background: var(--red); border-color: var(--red); color: white; font-size: 1.1rem; }
 .lesson-play:hover { background: var(--red-dark); }
+.ctrl-sign { flex: none; }
+.lesson-play:not([aria-pressed="true"]) .sign-pause, .lesson-play[aria-pressed="true"] .sign-play { display: none; }
 .speed-label { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 600; color: var(--gray-600); margin-left: 4px; }
 .player-region { outline-offset: -3px; }
 .player-keys { padding: 0 18px 14px; font-size: .8rem; color: var(--gray-600); text-align: center; line-height: 1.9; }
@@ -85,6 +90,16 @@
 
 .info-section { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 20px; }
 .info-section h2 { font-size: 1rem; margin-bottom: 12px; }
+.info-section h3 { font-size: .95rem; margin: 18px 0 4px; }
+.info-section a, .lesson-neighbors a { color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* The forms before and after this one: a list in the references box, and larger at the end of the page. */
+.lesson-neighbors { list-style: none; margin-top: 10px; }
+.lesson-neighbors a { display: inline-block; padding: 6px 0; }
+.lesson-end { margin: 24px 0 48px; }
+.lesson-end h2 { font-size: 1.15rem; margin-bottom: 0; }
+.lesson-end .lesson-neighbors { display: flex; flex-wrap: wrap; gap: 10px; }
+.lesson-end .lesson-neighbors a { padding: 11px 16px; min-height: 44px; background: var(--white); border: 1px solid var(--gray-300); border-radius: var(--radius-sm); }
+.lesson-end .lesson-neighbors a:hover { background: var(--gray-50); }
 .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .info-grid dt { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--gray-600); font-weight: 700; }
 .info-grid dd { font-size: .9rem; color: var(--navy); font-weight: 600; }
@@ -178,10 +193,26 @@
   .lesson-start-button { transition: background-color .15s ease, transform .15s ease; }
   .lesson-start-button:hover { transform: scale(1.03); }
 }
+/* While the voice is still loading: a line at the foot of the view. Only its button takes pointer events, as with "Play lesson". */
+.lesson-waiting {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0 auto; width: fit-content; max-width: calc(100% - 16px); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px;
+  padding: 4px 4px 4px 12px; border-radius: 12px; background: var(--white); color: var(--navy); font-size: .88rem; box-shadow: 0 2px 10px rgba(13,27,42,.25); pointer-events: none;
+}
+.lesson-waiting button { pointer-events: auto; min-height: 44px; padding: 0 6px; font-size: .83rem; color: var(--red-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+/* When the lesson has played to its end: the next form, in the corner beside the performer's head, so that the last pose stays free.
+   Enlarged letters stop at 19px here: any larger and a name breaks inside a word on a phone, or is cut off in Study view. */
+.lesson-offer {
+  position: absolute; top: 8px; right: 8px; max-width: calc(50% - 38px); min-height: 44px; padding: 6px 10px; border-radius: 10px;
+  background: var(--navy); color: var(--white); font-size: min(1rem, 19px); line-height: 1.25; overflow-wrap: normal; box-shadow: 0 2px 10px rgba(13,27,42,.25);
+}
+.lesson-offer:hover { background: var(--navy-mid); }
+.lesson-offer-note { display: block; font-size: .72em; }
+.lesson-offer-name { font-size: .92em; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 360px) { .lesson-offer-name { font-size: .86em; } }   /* the longest names stay in one piece */
 .lesson-study { overflow: hidden; }
 .lesson-study header, .lesson-study footer, .lesson-study .page-hero,
 .lesson-study .before-begin, .lesson-study .move-panel, .lesson-study .info-section,
-.lesson-study .lesson-references, .lesson-study .skip-link { display: none; }
+.lesson-study .lesson-references, .lesson-study .lesson-end, .lesson-study .skip-link { display: none; }
 .lesson-study .player-card { position: fixed; inset: 12px; width: calc(100% - 24px); height: calc(100svh - 24px); max-height: calc(100dvh - 24px); max-width: 920px; margin: auto; z-index: 1000; overflow: hidden auto; }
 /* The canvas keeps a usable minimum; if very large text needs more room than
    the screen has, the card scrolls instead of clipping the controls. At
@@ -200,7 +231,7 @@
 .lesson-study .move-desc, .lesson-study .move-korean, .lesson-study .player-keys, .lesson-study .pose-share, .lesson-study .speed-note { display: none; }
 .lesson-study .lesson-controls { padding: 4px 10px 8px; }
 .lesson-study .progress-wrap { padding: 2px 12px; }
-@media(max-width:760px){ .lesson-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "player" "list" "info"; } }
+@media(max-width:960px){ .lesson-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "player" "list" "info"; } }
 @media(max-width:400px){
  .lesson-study .player-card { inset: 8px; width: calc(100% - 16px); height: calc(100svh - 16px); max-height: calc(100dvh - 16px); }
  /* The shared bar: Previous | Play/Pause | Next, then the secondary controls on (at most) two more rows, all 44 px. */
@@ -270,5 +301,5 @@
 }
 
 /* Link from a lesson's pose list to the cross-lesson technique finder. */
-.move-panel-link { margin: -4px 0 10px; font-size: .88rem; }
-.move-panel-link a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.move-panel-link { margin: 6px 16px; font-size: .88rem; }
+.move-panel-link a { display: inline-block; padding: 4px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
