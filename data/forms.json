@@ -636,7 +636,7 @@
     "seriesDesc": "Traditional Chang Hon-style patterns from the ITF system",
     "seriesBg": "linear-gradient(135deg,#1a2a0d,#2a4a1a)",
     "belt": "white",
-    "beltLabel": "10th Gup",
+    "beltLabel": "White Belt, Yellow Stripe (9th Gup)",
     "moves": 19,
     "difficulty": 1,
     "difficultyLabel": "Beginner",
@@ -644,7 +644,7 @@
     "bgGradient": "linear-gradient(135deg,#1a2a0d,#2a3a1a)",
     "tags": [
       "ITF",
-      "10th Gup"
+      "9th Gup"
     ],
     "tagStyles": [
       "badge-green",
@@ -680,7 +680,7 @@
     "seriesDesc": "Traditional Chang Hon-style patterns from the ITF system",
     "seriesBg": "linear-gradient(135deg,#1a2a0d,#2a4a1a)",
     "belt": "yellow",
-    "beltLabel": "9th Gup",
+    "beltLabel": "Yellow Belt (8th Gup)",
     "moves": 21,
     "difficulty": 1,
     "difficultyLabel": "Beginner",
@@ -688,7 +688,7 @@
     "bgGradient": "linear-gradient(135deg,#0d1a2d,#1a2e4a)",
     "tags": [
       "ITF",
-      "9th Gup"
+      "8th Gup"
     ],
     "tagStyles": [
       "badge-green",
@@ -723,7 +723,7 @@
     "seriesDesc": "Traditional Chang Hon-style patterns from the ITF system",
     "seriesBg": "linear-gradient(135deg,#1a2a0d,#2a4a1a)",
     "belt": "yellow",
-    "beltLabel": "8th Gup",
+    "beltLabel": "Yellow Belt, Green Stripe (7th Gup)",
     "moves": 24,
     "difficulty": 2,
     "difficultyLabel": "Beginner+",
@@ -731,7 +731,7 @@
     "bgGradient": "linear-gradient(135deg,#1a0d2d,#2e1a4a)",
     "tags": [
       "ITF",
-      "8th Gup"
+      "7th Gup"
     ],
     "tagStyles": [
       "badge-green",
@@ -763,7 +763,7 @@
     "seriesDesc": "Traditional Chang Hon-style patterns from the ITF system",
     "seriesBg": "linear-gradient(135deg,#1a2a0d,#2a4a1a)",
     "belt": "green",
-    "beltLabel": "7th Gup",
+    "beltLabel": "Green Belt (6th Gup)",
     "moves": 28,
     "difficulty": 2,
     "difficultyLabel": "Beginner+",
@@ -771,7 +771,7 @@
     "bgGradient": "linear-gradient(135deg,#2d1a0d,#4a2e1a)",
     "tags": [
       "ITF",
-      "7th Gup"
+      "6th Gup"
     ],
     "tagStyles": [
       "badge-green",
@@ -806,7 +806,7 @@
     "seriesDesc": "Traditional Chang Hon-style patterns from the ITF system",
     "seriesBg": "linear-gradient(135deg,#1a2a0d,#2a4a1a)",
     "belt": "green",
-    "beltLabel": "6th Gup",
+    "beltLabel": "Green Belt, Blue Stripe (5th Gup)",
     "moves": 38,
     "difficulty": 3,
     "difficultyLabel": "Intermediate",
@@ -814,13 +814,13 @@
     "bgGradient": "linear-gradient(135deg,#0d1a0d,#1a2e1a)",
     "tags": [
       "ITF",
-      "6th Gup"
+      "5th Gup"
     ],
     "tagStyles": [
       "badge-green",
       "badge-navy"
     ],
-    "description": "Named after the great philosopher and scholar Yi I (1536–1584), nicknamed Yul-Gok.",
+    "description": "Named after the great philosopher and scholar Yi I (1536–1584), whose pen name was Yul-Gok.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
@@ -853,7 +853,7 @@
     "seriesDesc": "Traditional Chang Hon-style patterns from the ITF system",
     "seriesBg": "linear-gradient(135deg,#1a2a0d,#2a4a1a)",
     "belt": "blue",
-    "beltLabel": "5th Gup",
+    "beltLabel": "Blue Belt (4th Gup)",
     "moves": 32,
     "difficulty": 3,
     "difficultyLabel": "Intermediate",
@@ -861,13 +861,13 @@
     "bgGradient": "linear-gradient(135deg,#1a1a0d,#3a3a1a)",
     "tags": [
       "ITF",
-      "5th Gup"
+      "4th Gup"
     ],
     "tagStyles": [
       "badge-green",
       "badge-navy"
     ],
-    "description": "Named after the patriot Ahn Joong-Gun who assassinated Hiro-Bumi Ito in 1909.",
+    "description": "Named after the patriot Ahn Joong-Gun who assassinated Ito Hirobumi in 1909.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."

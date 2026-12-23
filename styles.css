@@ -276,6 +276,7 @@ p  { color: var(--gray-600); }
 }
 .page-hero h1 { color: white; }
 .page-hero p { color: rgba(255,255,255,.78); max-width: 620px; margin: 10px 0 0; font-size: 1.05rem; }
+.page-hero .hero-jump + p { margin-top: 18px; }
 .page-hero a.back-link { color: rgba(255,255,255,.78); font-size: 0.88rem; display: inline-flex; gap: 4px; margin-bottom: 14px; }
 .page-hero a.back-link:hover { color: white; text-decoration: underline; }
 

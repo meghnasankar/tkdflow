@@ -11,11 +11,12 @@
      <!-- layout:header -->…<!-- /layout:header -->
      <!-- layout:footer -->…<!-- /layout:footer -->
    and declares its navigation key with <body data-page="…">.
-   The 23 lesson pages also share their player, the top of “All poses”, the help section and the links to the forms before and
+   The 23 lesson pages also share the line with the typical belt, their player, the top of “All poses”, the help section and the links to the forms before and
    after them (layout/lesson-*.html, in regions of the same names; the order is that of data/forms.json). */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { typicalBelt, aboutName, nameSources } from './form-notes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -83,6 +84,23 @@ export function renderLessonPart(part, form, page) {
   });
 }
 
+/** Under the lesson's title, before the button to the player. */
+export const renderLessonBelt = (form) => `      <p><strong>Typical belt:</strong> ${esc(typicalBelt(form))}. Schools differ.</p>`;
+
+/** What name and number of an ITF pattern stand for. After the button, like every longer text: it stays on a phone's first screen. */
+export const renderLessonName = (form) => `      <p>${esc(aboutName(form))}</p>`;
+
+export function renderNameSources(form) {
+  const link = (s) => `          <li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`;
+  return `        <h3>Name, number and belt</h3>\n        <ul class="lesson-sources">\n${nameSources(form).map(link).join('\n')}\n        </ul>`;
+}
+
+/** For search engines: the typical belt too, where the whole is short enough to be shown. */
+export function lessonDescription(form, page) {
+  const longer = `${page.description} Typical belt: ${typicalBelt(form)}.`;
+  return longer.length <= 155 ? longer : page.description;
+}
+
 /** Every page declares the site language (layout/pages.json "lang") on its <html> element. */
 export function renderLang(html, file) {
   const re = /<html lang="[^"]*">/;
@@ -97,11 +115,16 @@ function replaceRegion(html, name, content, file) {
 }
 
 export function renderPage(page, html) {
+  const form = forms.find((f) => f.lessonUrl === page.file);
   let out = renderLang(html, page.file);
-  out = replaceRegion(out, 'head', renderHead(page), page.file);
+  out = replaceRegion(out, 'head', renderHead(form ? { ...page, description: lessonDescription(form, page) } : page), page.file);
   out = replaceRegion(out, 'header', renderHeader(page), page.file);
   out = replaceRegion(out, 'footer', renderFooter(), page.file);
-  const form = forms.find((f) => f.lessonUrl === page.file);
+  if (form) out = replaceRegion(out, 'lesson-belt', renderLessonBelt(form), page.file);
+  if (form && aboutName(form)) {
+    out = replaceRegion(out, 'lesson-name', renderLessonName(form), page.file);
+    out = replaceRegion(out, 'lesson-name-sources', renderNameSources(form), page.file);
+  }
   if (form) for (const part of ['player', 'poses', 'more', 'help']) out = replaceRegion(out, `lesson-${part}`, renderLessonPart(part, form, page), page.file);
   return out;
 }
