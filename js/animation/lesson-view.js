@@ -2,13 +2,12 @@
 import * as THREE from '../../vendor/three/three.module.js';
 import {createAvatar} from './avatar.js';
 import {createStage,createLights,createContactShadows} from './stage.js';
-import {poseAtTime,DURATION} from './taegeuk-1-motion.js';
 import {createCameraRig,framingPoints,directionName,FOV} from './camera-rig.js';
 import {attachCameraInput} from './camera-input.js';
-export function createLessonView(canvas,{onReady=()=>{},onError=()=>{},requestFrame=()=>{},onCamera=()=>{},motion={poseAtTime,DURATION}}={}){
+export function createLessonView(canvas,{onReady=()=>{},onError=()=>{},requestFrame=()=>{},onCamera=()=>{},motion,framing=framingPoints(motion.poseAtTime,motion.DURATION)}){
  const {poseAtTime:sample,DURATION:duration}=motion;
  const reducedMotion=()=>!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
- const rig=createCameraRig({framing:framingPoints(sample,duration),reducedMotion,sample,duration});
+ const rig=createCameraRig({framing,reducedMotion,sample,duration});
 
  const scene=new THREE.Scene();scene.background=new THREE.Color(0xe8edf1);scene.fog=new THREE.Fog(0xe8edf1,8,16);
  const camera=new THREE.PerspectiveCamera(FOV,1,.1,40);

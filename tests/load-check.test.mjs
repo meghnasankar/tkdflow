@@ -22,7 +22,7 @@ const script=src=>({tagName:'SCRIPT',src:'https://tkdflow.com'+src});
 test('the check stands alone and comes before the page’s own script, on the 23 lessons and the referee page',()=>{
  assert.equal(LESSONS.length,23);assert.doesNotMatch(source,/\b(import|export|require)\b\s*[({'"*\w]*['"(]/,'it needs no other file');
  for(const file of PAGES){
-  const scripts=[...read(file).matchAll(/<script\b([^>]*)>/g)].map(m=>m[1].trim()),at=scripts.indexOf('defer src="/js/load-check.js"'),own=scripts.findIndex(s=>/^type="module" src="\/js\/pages\/[\w-]+\.js"$/.test(s));
+  const scripts=[...read(file).matchAll(/<script\b([^>]*)>/g)].map(m=>m[1].trim()),at=scripts.findIndex(s=>/^defer src="\/js\/load-check\.js"( data-early="[^"]+")?$/.test(s)),own=scripts.findIndex(s=>/^type="module" src="\/js\/pages\/[\w-]+\.js"$/.test(s));
   assert.ok(at>=0&&own>at,`${file}: ${scripts}`);
  }
 });

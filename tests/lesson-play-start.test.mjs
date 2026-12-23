@@ -48,7 +48,7 @@ async function page(id='taegeuk-1',{search='',ready=false,sound=false}={}){
  }
  const t=globalThis.__playTest={framing:tiny,ready,views:0,destroyed:0,draws:[]};
  const {mountLesson}=await import(`../js/pages/lesson-player.js?run=${Math.random()}`);
- await mountLesson(PATHS[id]);
+ await mountLesson(PATHS[id]);assert.ok(await until(()=>t.views===1),'the view is made a moment after the page (what the page does until then: tests/lesson-early.test.mjs)');
  const $=i=>env.doc.getElementById(i),region=$('player-region');
  const press=(k,o={})=>{const target=o.target||region,e=env.event('keydown',{key:k,bubbles:true,...o});e.target=target;target.dispatchEvent(e);return e;};
  const click=el=>el.dispatchEvent(env.event('click',{bubbles:true}));

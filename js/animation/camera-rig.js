@@ -21,14 +21,26 @@ export const wrap=a=>{const w=((a+180)%360+360)%360-180;return w===-180?180:w;};
           lesson instead (see followGoal); this whole-lesson fit is its steady
           framing when reduced motion is on. */
 export function framingPoints(sample,duration,step=.1){
+ const work=framingWork(sample,duration,step);let part;do part=work.next();while(!part.done);return part.value;
+}
+/* The same without holding up the page: it lets go after every `slice` milliseconds of work, so that a tap or a scroll is answered
+   while a lesson is still loading. It also works out how far away the camera has to stand, which fitDistance then only looks up. */
+export async function framingInSlices(sample,duration,{slice=30,pause=()=>new Promise(done=>setTimeout(done)),now=()=>performance.now()}={}){
+ const work=framingWork(sample,duration,.1,true);let since=now(),part;
+ while(!(part=work.next()).done)if(now()-since>slice){await pause();since=now();}
+ return part.value;
+}
+function* framingWork(sample,duration,step,fit=false){
  const sets={whole:new Map(),arms:new Map(),feet:new Map()};
  const put=(name,p)=>{const key=p.map(x=>Math.round(x/CELL)).join();if(!sets[name].has(key))sets[name].set(key,p);};
  for(let t=0;t<=duration+1e-9;t+=step){
   const f=focusPoints(sample(Math.min(t,duration)));
   for(const name of ['whole','arms','feet'])for(const p of f[name])put(name,p);
+  yield;
  }
  const out={};
  for(const [name,map] of Object.entries(sets)){const pts=[...map.values()];let lo=Infinity,hi=-Infinity;for(const p of pts){lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1]);}out[name]={points:pts,targetY:(lo+hi)/2};}
+ if(fit)yield* tableWork(out.whole);
  return out;
 }
 
@@ -85,7 +97,10 @@ export function basis(azimuth,elevation){
    point per 1 cm band of sideways reach, so a new screen shape costs only a lookup. */
 const BAND=.01,tables=new WeakMap();
 function angleTable(f){
- if(tables.has(f))return tables.get(f);
+ if(!tables.has(f))for(const _ of tableWork(f));
+ return tables.get(f);
+}
+function* tableWork(f){
  const n=f.points.length,X=new Float64Array(n),Y=new Float64Array(n),Z=new Float64Array(n);let reach=0;
  f.points.forEach((p,i)=>{X[i]=p[0];Y[i]=p[1]-f.targetY;Z[i]=p[2];reach=Math.max(reach,Math.hypot(p[0],p[2]));});
  const bands=new Float64Array(Math.floor(reach/BAND)+2),rows=[];
@@ -98,9 +113,9 @@ function angleTable(f){
   }
   const wide=[];let deepest=-Infinity;
   for(let band=bands.length-1;band>=0;band--)if(bands[band]>deepest){deepest=bands[band];wide.push((band+1)*BAND+PAD,deepest);}
-  rows.push({tall,wide});
+  rows.push({tall,wide});yield;
  }
- tables.set(f,rows);return rows;
+ tables.set(f,rows);
 }
 export function fitDistance(f,aspect){
  let distance=1;

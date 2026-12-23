@@ -35,7 +35,7 @@ async function lesson({id='koryo'}={}){
   Object.defineProperty(el,'currentTime',{configurable:true,get:()=>from+(el.paused||el.readyState<3?0:(performance.now()-since)/1000),set(v){from=v;since=performance.now();}});
   Object.assign(el,{readyState:0,playbackRate:1,paused:true,ended:false,seeking:false,muted:false,duration:NaN,load(){},play(){since=performance.now();el.paused=false;return Promise.resolve();},pause(){el.paused=true;}});}
  const t=globalThis.__pageTest={},{mountLesson}=await import(`../js/pages/lesson-player.js?page=${Math.random()}`);
- await mountLesson({POSES:koryo.POSES,LESSON:koryo.LESSON,MOTION:koryo});
+ await mountLesson({POSES:koryo.POSES,LESSON:koryo.LESSON,MOTION:koryo});assert.ok(await until(()=>Boolean(t.opts)),'the view is made a moment after the page');
  const $=i=>env.doc.getElementById(i),click=el=>el.dispatchEvent(env.event('click',{bubbles:true})),time=()=>Number($('lesson-progress').value);
  return {env,t,$,click,time,playing:()=>$('lesson-canvas').dataset.playing==='true',
   seek(v){const s=$('lesson-progress');s.value=String(v);s.dispatchEvent(env.event('input',{bubbles:true}));},
@@ -115,6 +115,16 @@ test('with letters at 200 % a form’s name in the player stays in whole words, 
  assert.equal(size('.lesson-waiting button',32,32,320),2*size('.lesson-waiting button',16,16,320));
 });
 
+test('with large letters the player’s buttons keep their words whole, and none runs out of the card',()=>{
+ // Looked at in the browser at 320, 390, 430 and 1024 px with letters at 200 %; here: the rules that do it. A button may shrink to its longest word, not further, and what no longer fits goes on to the next row.
+ const rule=s=>css.split('\n').filter(l=>l.startsWith(s+' {')).join(' ');
+ for(const row of ['.lesson-view-toolbar > div:first-child','.lesson-focus-switch'])assert.match(rule(row),/flex-wrap: wrap/,row);
+ for(const word of ['.lesson-render-label','.lesson-actions button','.lesson-focus-switch button'])assert.match(rule(word),/min-width: min-content/,word);
+ assert.match(rule('.lesson-actions'),/display: contents/,'the label and the buttons share one row');
+ assert.match(rule('.lesson-camera-pad'),/minmax\(min-content,1\.5fr\)/,'Reset');
+ assert.match(rule('.lesson-camera-pad button'),/font-size: min\(1\.05rem, 22px\)/,'a sign does not outgrow its button');
+ assert.match(rule('.lesson-study .lesson-actions'),/repeat\(3,minmax\(min-content,1fr\)\); gap: 6px/,'Study view');
+});
 test('the links above the poses stand one to a line, with no dot left hanging',async()=>{
  const p=await lesson();try{const lines=p.env.doc.querySelectorAll('.move-panel-link');assert.equal(lines.length,3);for(const line of lines){assert.equal(line.querySelectorAll('a').length,1);assert.equal(line.textContent,line.querySelector('a').textContent);}}finally{await p.stop();}
 });

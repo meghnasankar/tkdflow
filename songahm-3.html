@@ -30,7 +30,7 @@
 <!-- /layout:head -->
   <link rel="stylesheet" href="/css/lesson.css">
 <link rel="stylesheet" href="/css/help.css">
-  <script defer src="/js/load-check.js"></script>
+  <script defer src="/js/load-check.js" data-early="/data/lessons/songahm-3.json /data/narration/songahm-3.json /assets/animation/avatar-v3.json /assets/animation/avatar-v3.bin /js/animation/lesson-view.js /js/animation/avatar.js /js/animation/avatar-core.js /js/animation/avatar-geometry.js /vendor/three/three.module.js /vendor/three/three.core.js"></script>
   <script type="module" src="/js/pages/form-lesson.js"></script>
 </head>
 <body data-page="forms" data-form-id="songahm-3">
@@ -158,8 +158,8 @@
         <p class="player-keys" id="player-keys">Keys (with the player selected): <kbd>←</kbd> <kbd>→</kbd> step one frame (Shift for a pose), <kbd>Home</kbd> <kbd>End</kbd> first/last pose, <kbd>Space</kbd> or <kbd>K</kbd> play/pause, <kbd>R</kbd> replay the current move once. Camera: <kbd>A</kbd> <kbd>D</kbd> move around (Shift for the next side), <kbd>W</kbd> <kbd>S</kbd> raise or lower, <kbd>+</kbd> <kbd>-</kbd> zoom, <kbd>0</kbd> reset, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> whole body, armwork or footwork.</p>
         </div>
 
-        <audio id="lesson-effects" preload="auto" aria-hidden="true"></audio>
-        <audio id="lesson-audio" preload="auto" aria-hidden="true"></audio>
+        <audio id="lesson-effects" preload="none" aria-hidden="true"></audio>
+        <audio id="lesson-audio" preload="none" aria-hidden="true"></audio>
         <span class="sr-only" id="voice-status" role="status"></span>
         <span class="sr-only" id="replay-status" role="status"></span>
         <span class="sr-only" id="camera-status" role="status"></span>

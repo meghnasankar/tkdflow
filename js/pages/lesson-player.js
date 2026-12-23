@@ -1,7 +1,7 @@
 import {mountLessonLearning} from '../lib/learning-ui.js';
 import {mountLessonHelp} from '../lib/lesson-help-ui.js';
 import {LessonTimeline,replayWindow} from '../animation/lesson-timeline.js';
-import {createLessonView} from '../animation/lesson-view.js';
+import {framingInSlices} from '../animation/camera-rig.js';
 import {officialLabel,poseDescription,poseUrl,poseLinkProblemText,handlePlayerKey,timelineKeyStep,createPoseHistory,createLifecyclePause,copyText,copyStatusText} from '../lib/lesson-nav.js';
 import {h,replaceChildren} from '../lib/dom.js';
 import {loadJSON} from '../lib/data.js';
@@ -19,8 +19,14 @@ const $=id=>document.getElementById(id),canvas=$('lesson-canvas'),player=new Les
 let raf=null,lastNow=0,view=null;
 const voiceButton=$('voice-toggle'),audio=$('lesson-audio'),effectsButton=$('effects-toggle'),effectsAudio=$('lesson-effects');
 let voiceOn=true;
-if(narration){audio.src=narration.audioSrc;audio.load();}
-if(narration?.effectsSrc){effectsAudio.src=narration.effectsSrc;effectsAudio.volume=.65;effectsAudio.load();}
+// The sound waits for the performer. Its two files are ten times her size: on a slow phone they took two thirds of the line while she
+// was still loading, and Play (which waits for her) was there after 15 seconds instead of 7.
+let soundAsked=false;
+function loadSound(){
+ if(soundAsked)return;soundAsked=true;
+ if(narration){audio.src=narration.audioSrc;audio.load();}
+ if(narration?.effectsSrc){effectsAudio.src=narration.effectsSrc;effectsAudio.volume=.65;effectsAudio.load();}
+}
 const effects=createLessonAudio(narration?.effectsSrc?effectsAudio:null,{onInterrupt(){player.pause();},onOutsidePlay(){if(!player.playing)togglePlayback();},onFail(){effectsButton.textContent='No effects';effectsButton.disabled=true;effectsButton.setAttribute('aria-pressed','false');requestFrame();}});
 effectsButton.disabled=!narration?.effectsSrc;effectsButton.textContent=narration?.effectsSrc?'Effects on':'No effects';effectsButton.setAttribute('aria-pressed',String(!!narration?.effectsSrc));
 const voice=createLessonAudio(narration?audio:null,{onInterrupt(){player.pause();},onOutsidePlay(){if(!player.playing)togglePlayback();},onFail(){voiceButton.textContent='No voice';voiceButton.disabled=true;voiceButton.setAttribute('aria-pressed','false');$('voice-status').textContent='Voice could not load. The animation and captions remain available.';requestFrame();}});
@@ -64,11 +70,23 @@ function dismissStart(){
 }
 // The bar's Play and Replay wait for the performer (on a slow connection the voice ran on over an empty view); if the 3D view can't
 // load, the voice and the captions still play.
-function playable(yes){for(const id of ['btn-play','btn-replay-move'])$(id).disabled=!yes;}
-view=createLessonView(canvas,{motion:MOTION,requestFrame,onCamera:cameraChanged,onReady(){$('character-loading').hidden=true;viewReady=true;playable(true);offerStart();},onError(reason){
+function playable(yes){if(yes)loadSound();for(const id of ['btn-play','btn-replay-move'])$(id).disabled=!yes;}
+/* The 3D library is half of what a lesson downloads. While it is on its way the page gets everything else ready: the list, the
+   captions and the controls, and the camera's framing, which looks at every pose of the lesson and took a second on a slow phone
+   once the library was there. */
+async function showPerformer(){
+ const library=import('../animation/lesson-view.js');library.catch(()=>{});
+ const framing=await framingInSlices(MOTION.poseAtTime,DURATION);
+ let made;try{made=await library;}catch{noPerformer({lost:true});return;}
+ try{view=made.createLessonView(canvas,{motion:MOTION,framing,requestFrame,onCamera:cameraChanged,onReady:performerReady,onError:noPerformer});}catch{noPerformer();return;}
+ if(view.ready&&!viewReady)performerReady();   // a figure that was there at once
+}
+function performerReady(){$('character-loading').hidden=true;viewReady=true;playable(true);offerStart();}
+function noPerformer(reason){
  // Its files did not arrive: a reload helps, and the loading line says so. Anything else is a browser that can't show 3D.
  if(reason?.lost)sayLost($('character-loading'),'The performer did not download. You can still read every pose below.');else{$('character-loading').hidden=true;$('lesson-fallback').hidden=false;}
- playable(true);canvas.hidden=true;cameraControls().forEach(control=>{control.disabled=true;});if(startButton)startButton.disabled=true;if(startOverlay)startOverlay.hidden=true;}});   // (clean-main port of the Play change to animation-unavailable.js: never offer "Play lesson" for an animation that can't play)
+ playable(true);canvas.hidden=true;cameraControls().forEach(control=>{control.disabled=true;});if(startButton)startButton.disabled=true;if(startOverlay)startOverlay.hidden=true;
+}   // (clean-main port of the Play change to animation-unavailable.js: never offer "Play lesson" for an animation that can't play)
 /* ── camera: focus buttons, camera buttons and keys; announced once it settles ── */
 function cameraControls(){return document.querySelectorAll('[data-lesson-focus],[data-camera]');}
 let cameraNote=null;
@@ -267,6 +285,7 @@ function init() {
 }
 
 init();
+showPerformer();
 
 function lessonTitle(){return LESSON.title||document.querySelector('h1')?.firstChild?.textContent?.trim()||'this lesson';}
 function indexForReplay(){return !!narration&&player.index>0&&!player.atEnd;}   // (with the sound off as well: the move was skipped)

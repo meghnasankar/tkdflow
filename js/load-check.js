@@ -18,3 +18,11 @@ addEventListener('click', (event) => {
   if (document.getElementById('player')) history.replaceState(null, '', '#player');
   location.reload();
 });
+
+/* The performer is the largest file of a lesson, and the page's own script asks for her only when forty other files have arrived one
+   after another. Her download starts here instead, and the script finds it under way. Links in the page's head would do the same,
+   but there they held up the first text by a quarter of a second. The page names the files: data-early on the script tag. */
+for (const href of (document.currentScript?.dataset.early ?? '').split(' ').filter(Boolean)) {
+  const link = href.endsWith('.js') ? { rel: 'modulepreload' } : { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous' };
+  document.head.append(Object.assign(document.createElement('link'), link, { href }));
+}

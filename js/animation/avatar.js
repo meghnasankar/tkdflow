@@ -1,5 +1,5 @@
 /* The lesson character. createAvatar() loads the detailed skinned avatar
-   (assets/animation/avatar-v2.*, posed by avatar-core.js); if that asset is
+   (assets/animation/avatar-v3.*, unpacked by avatar-pack.js, posed by avatar-core.js); if that asset is
    missing, truncated or fails to decode, it shows the procedural avatar below
    instead, so a lesson never plays without its character. No photograph is
    placed on either face and no head images are swapped during playback. */
@@ -8,6 +8,7 @@ import { BODY } from './motion-math.js';
 import { MEDIA } from './media.js';
 import { buildGarmentGeometry } from './avatar-geometry.js';
 import { createAvatarCore } from './avatar-core.js';
+import {unpackAvatar} from './avatar-pack.js';
 const RAD=Math.PI/180;
 const material=(colour,roughness=.8)=>new THREE.MeshStandardMaterial({color:colour,roughness});
 function mesh(geo,mat){const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;return m;}
@@ -198,7 +199,7 @@ const CORE=createAvatarCore(THREE);
 export async function loadDetailedAvatar({load=src=>globalThis.fetch(src),image=asset}={}){
  const get=async(src,kind)=>{const r=await load(src);if(!r.ok)throw new Error(`avatar asset ${src}: ${r.status}`);return r[kind]();};
  const [meta,buffer,emblem]=await Promise.all([get(MEDIA.avatar.json,'json'),get(MEDIA.avatar.bin,'arrayBuffer'),image(MEDIA.emblem.src).catch(()=>null)]);
- const av=CORE.buildAvatar(meta,buffer,{beltName:MEDIA.character.beltName,emblem});
+ const av=CORE.buildAvatar(meta,unpackAvatar(meta,buffer),{beltName:MEDIA.character.beltName,emblem});
  return {av,apply:CORE.createPoser(av)};
 }
 /* The lesson character: the detailed avatar, or the procedural one if the detailed asset can't be used.

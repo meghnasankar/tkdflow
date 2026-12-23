@@ -374,7 +374,7 @@ async function page(){
  env.win.scrollTo=()=>{};
  const t=globalThis.__camTest={framing:tiny,draws:0,changes:[]};
  const {mountLesson}=await import(`../js/pages/lesson-player.js?run=${Math.random()}`);
- await mountLesson({POSES,LESSON,MOTION:T1});
+ await mountLesson({POSES,LESSON,MOTION:T1});for(const end=Date.now()+3000;!t.view;){assert.ok(Date.now()<end,'the view is made a moment after the page');await new Promise(r=>setTimeout(r,5));}
  const $=id=>env.doc.getElementById(id),region=$('player-region');
  const press=(k,o={})=>{const e=env.event('keydown',{key:k,bubbles:true,...o});e.target=o.target||region;(o.target||region).dispatchEvent(e);return e;};
  return {env,t,$,region,press,rig:()=>t.view.camera.rig,pressed:()=>env.doc.querySelectorAll('[data-lesson-focus]').filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.lessonFocus)};
