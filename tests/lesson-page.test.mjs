@@ -293,7 +293,7 @@ test('a finger that scrolls the page from the slider leaves the lesson where it 
 
 test('focus stops below the sticky header, a tablet held upright has one column, and the links above the poses are indented',()=>{
  const header=parseFloat(styles.match(/\.navbar \.container \{ min-height: (\d+)px/)[1])+1,ring=6;
- const [,kinds,margin]=css.match(/\nmain :is\(([^)]+)\), footer a \{ scroll-margin-top: (\d+)px; \}/);
+ const [,kinds,margin]=css.match(/\nmain :is\(([^)]+)\) \{ scroll-margin-top: (\d+)px; \}/);assert.match(styles,/:where\(footer\) :where\(a\) \{ scroll-margin-top: 84px; \}/,'and on every page in the footer');
  for(const kind of ['a','button','input','select','textarea','summary','[tabindex]'])assert.ok(kinds.split(', ').includes(kind),kind);
  assert.ok(Number(margin)>=header+ring,`${margin} px for a header of ${header} px and the focus ring`);
  const plain=css.replace(/\/\*[^]*?\*\//g,''),columns=[...plain.matchAll(/(?:@media\s*\(max-width:\s*(\d+)px\)\s*\{\s*)?\.lesson-layout \{[^}]*?grid-template-columns: ?([^;]+);/g)].map(m=>[m[1]?Number(m[1]):Infinity,m[2]]);

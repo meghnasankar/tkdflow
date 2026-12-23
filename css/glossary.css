@@ -1,7 +1,7 @@
 /* Taekwondo words explained. */
 html { scroll-behavior: auto; }   /* a link to a word goes there at once: on a phone the list is some 20,000 px long */
 .page-hero.gl-hero { padding: 28px 0 24px; }
-.gl-hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
+.gl-hero h1 { font-size: clamp(min(1.6rem, 11vw), 3.2vw, 2.2rem); }   /* very large letters on a small phone: the word is not cut */
 .gl-hero p { margin-top: 6px; font-size: .98rem; }
 .gl-main { padding-top: 20px; padding-bottom: 48px; }
 .gl-search { scroll-margin-top: 80px; }   /* followTyping reckons with it */

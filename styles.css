@@ -95,7 +95,7 @@ main:focus { outline: none; }
 #main { scroll-margin-top: 72px; }
 /* Moving back with Shift+Tab: a control above the window stops below the header, not behind it. :where() counts for
    nothing, so every rule for a single control still wins. */
-:where(main) :where(a, button, summary, input, select, textarea, [tabindex]) { scroll-margin-top: 84px; }
+:where(main) :where(a, button, summary, input, select, textarea, [tabindex]), :where(footer) :where(a) { scroll-margin-top: 84px; }
 /* The same for a link that leads to a heading: the site search has many. */
 :where(main) :where(h2[id], h3[id], h4[id]) { scroll-margin-top: 84px; }
 

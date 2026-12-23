@@ -19,7 +19,7 @@ test('the skip link hides by its own height, so that no letter size shows a stri
 });
 
 test('moving back with Shift+Tab stops below the header, and the rule never outweighs one for a single control',()=>{
- const margin=css.match(/\n(:where\(main\) :where\(([^)]*)\)) \{ scroll-margin-top: (\d+)px; \}/);assert.ok(margin,'both halves in :where(), which counts for nothing');
+ const margin=css.match(/\n(:where\(main\) :where\(([^)]*)\)), :where\(footer\) :where\(a\) \{ scroll-margin-top: (\d+)px; \}/);assert.ok(margin,'both halves in :where(), which counts for nothing');
  for(const control of ['a','button','summary','input','select','textarea','[tabindex]'])assert.ok(margin[2].split(', ').includes(control),control);
  const header=+rule('.navbar').match(/min-height: (\d+)px/)[1]+1;
  assert.ok(+margin[3]>=header+6,'room for the header and the 6 px of the focus ring');

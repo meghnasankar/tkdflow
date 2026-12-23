@@ -68,7 +68,7 @@ function face(t, data, tag, other) {
   const apart = t.elsewhere && data.terms.find((x) => x.id === t.elsewhere.word);
   return `<h3><span class="gl-term">${esc(t.term)}</span>${t.hangul ? ` <span class="gl-ko" lang="ko">${esc(t.hangul)}</span>` : ''}</h3>
 <p class="gl-en">${esc(t.english)} <span class="gl-org">${tag}</span></p>${line('also', t.lesson && `In the lessons: ${esc(t.lesson)}`)
-  }${line('plain', t.plain && esc(t.plain))
+  }${line('plain', t.plain && esc(t.plain).replace(/[\u3131-\u318E\uAC00-\uD7A3]+/g, '<span lang="ko">$&</span>'))
   }${line('also', t.alias && `Also called: ${esc(t.alias.term)} <span lang="ko">${esc(t.alias.hangul)}</span> (${esc(t.alias.english)})`)
   }${line('also', t.spellings && `Also spelled: ${esc(t.spellings.join(', '))}`)
   }${line('also', other)

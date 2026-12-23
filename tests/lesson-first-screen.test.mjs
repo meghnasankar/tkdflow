@@ -177,6 +177,18 @@ test('in Study view the voice button stands beside “Effects on”, where it co
  }finally{await p.stop();}
 });
 
+test('a low window, a phone on its side: the second row of buttons stands below Play, near the picture, and what they do is shown',()=>{
+ const inPage='body:not(.lesson-study) .player-region';
+ for(const [w,h] of [[667,375],[740,360],[844,390],[932,430]]){
+  assert.equal(value(inPage,'display',w,h),'flex');assert.equal(value(inPage,'flex-direction',w,h),'column');
+  assert.equal(value(`${inPage} > .lesson-more`,'order',w,h),undefined,'the buttons keep their place after Play');
+  assert.equal(value(`${inPage} > .move-info`,'order',w,h),'1');assert.equal(value(`${inPage} > .lesson-more ~ *`,'order',w,h),'2');
+ }
+ for(const [w,h] of [[390,664],[1280,800],[1280,560]])assert.equal(value(`${inPage} > .move-info`,'order',w,h),undefined,'a higher window keeps the picture below the header instead');
+ const script=read('js/pages/lesson-player.js');
+ for(const id of ['btn-replay-move','btn-first','btn-last','frame-prev','frame-next'])assert.match(script,new RegExp(`\\$\\('${id}'\\)\\??\\.addEventListener\\('click',[^\\n]*showView\\(`),id);
+});
+
 test('without the 3D view the box grows with its message, which begins below the voice button and does not stay on the screen',async()=>{
  for(const reason of [Error('no WebGL'),{lost:true}]){
   const p=await lesson({});try{assert.ok(!p.$('player-region').classList.contains('no-view'));globalThis.__firstTest.opts.onError(reason);assert.ok(p.$('player-region').classList.contains('no-view'));}finally{await p.stop();}

@@ -227,13 +227,13 @@ function render({index,playing,cause,time}) {
    the page goes back to it; the pose's name and instruction follow just below. While half of it can be seen, nothing moves.
    It waits a moment first: the second tap of a quick double tap would land on whatever had just come under the finger. */
 let returning = 0;
-function showView() {
+function showView(wait = 350) {
   clearTimeout(returning);
   returning = setTimeout(() => {
     const wrap = canvas.closest('.canvas-wrap'), box = wrap.getBoundingClientRect();
     const top = document.querySelector('.navbar')?.getBoundingClientRect().bottom || 0;
     if (Math.min(box.bottom, window.innerHeight) - Math.max(box.top, top) < box.height / 2) wrap.parentNode.scrollIntoView({ block: 'start' });   // (its box: the picture itself moves along with the page)
-  }, 350);
+  }, wait);
 }
 
 function buildList() {
@@ -243,7 +243,7 @@ function buildList() {
       h('button', { type: 'button', class: 'move-row', on: { click: () => { choose(() => player.select(i)); showView(); } } },
         h('span', { class: 'move-num', 'aria-hidden': 'true' }, pose.official ? pose.official.join('–') : (i === 0 ? 'R' : 'E')),
         h('span', { class: 'move-row-body' },
-          h('span', { class: 'move-row-name' }, pose.name, pose.kihap ? h('span', { class: 'kihap-badge' }, '기합 kihap') : null,
+          h('span', { class: 'move-row-name' }, pose.name, pose.kihap ? h('span', { class: 'kihap-badge' }, h('span', { lang: 'ko' }, '기합'), ' kihap') : null,
             h('span', { class: 'sr-only' }, label ? `, ${label}` : '')),
           h('span', { class: 'move-row-kr', lang: 'ko' }, pose.korean)),
         h('span', { class: 'move-row-dir', 'aria-hidden': 'true' }, pose.dir+'\uFE0E')));   // (as text: an iPhone draws some of these arrows as blue pictures)
@@ -343,11 +343,11 @@ function init() {
   player.subscribe(render);
   $('btn-play').addEventListener('click',togglePlayback);
   startButton?.addEventListener('click',()=>{if(!player.playing)togglePlayback();});   // only ever starts playback
-  $('btn-replay-move')?.addEventListener('click',replayMove);
+  $('btn-replay-move')?.addEventListener('click',()=>{replayMove();showView();});   // in a low window the button may stand on the screen without the picture
   $('btn-next').addEventListener('click', () => go('next'));
   $('btn-prev').addEventListener('click', () => go('prev'));
-  $('btn-first').addEventListener('click', () => choose(() => player.first()));
-  $('btn-last').addEventListener('click', () => choose(() => player.last()));
+  $('btn-first').addEventListener('click', () => { choose(() => player.first()); showView(); });
+  $('btn-last').addEventListener('click', () => { choose(() => player.last()); showView(); });
   let dragged = false;   // the slider pauses while it is moved; let go, a repeating movement goes on from there
   // A finger that scrolls the page may set off from the slider, which jumps to it at once. Then the browser takes the finger over
   // (pointercancel), and the lesson goes back to where it was.
@@ -362,10 +362,10 @@ function init() {
   speed.addEventListener('change', (e) => { player.setRate(Number(e.target.value)); settings.keep('speed', player.rate); });
   $('practice').addEventListener('change', (e) => setPractice(e.target.value));
   $('player-region').addEventListener('keydown', onRegionKey);
-  $('frame-prev').addEventListener('click',()=>player.step(-1));
-  $('frame-next').addEventListener('click',()=>player.step(1));
+  $('frame-prev').addEventListener('click',()=>{player.step(-1);showView(1500);});   // pressed several times in a row
+  $('frame-next').addEventListener('click',()=>{player.step(1);showView(1500);});
   document.querySelectorAll('[data-lesson-focus]').forEach(button=>button.addEventListener('click',()=>{cameraAction({type:'focus',focus:button.dataset.lessonFocus});showView();}));
-  document.querySelectorAll('[data-camera]').forEach(button=>button.addEventListener('click',()=>{cameraAction(BUTTON_ACTIONS[button.dataset.camera]);showView();}));
+  document.querySelectorAll('[data-camera]').forEach(button=>button.addEventListener('click',()=>{cameraAction(BUTTON_ACTIONS[button.dataset.camera]);showView(['reset','behind'].includes(button.dataset.camera)?350:1500);}));   // an arrow is pressed several times: the page stays with it until the last press
   floorBox.addEventListener('toggle',openFloor);openFloor();   // (it may have been opened before this script had arrived)
   $('study-view').addEventListener('click',()=>setStudy(!document.body.classList.contains('lesson-study')));
   effectsButton.addEventListener('click',()=>{setEffects(!effects.enabled);settings.keep('effects',effects.enabled);loadEffects();effects.update({time:player.time,playing:sounding(),rate:player.rate});requestFrame();});
