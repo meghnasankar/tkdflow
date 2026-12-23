@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';
-import {createFormMotion} from '../js/animation/form-motion.js';import * as original from '../js/animation/taegeuk-1-motion.js';import {POSES} from '../js/lessons/taegeuk-1-data.js';import {narratedMotion} from '../js/animation/narrated-motion.js';import {rotY,sub} from '../js/animation/motion-math.js';import {drawnTurn} from '../js/lib/technique-facts.js';
+import {facing as palmOf} from './helpers/drawn-hand.mjs';import {createFormMotion} from '../js/animation/form-motion.js';import * as original from '../js/animation/taegeuk-1-motion.js';import {POSES} from '../js/lessons/taegeuk-1-data.js';import {narratedMotion} from '../js/animation/narrated-motion.js';import {rotY,sub} from '../js/animation/motion-math.js';import {drawnTurn} from '../js/lib/technique-facts.js';
 const json=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url))),forms=json('data/forms.json'),base=id=>id==='taegeuk-1'?{...original,POSES}:createFormMotion(json('data/lessons/'+id+'.json')),motions=new Map(forms.map(f=>{const b=base(f.id),d=json('data/narration/'+f.id+'.json');return[f.id,{b,d,m:narratedMotion(b,d,f.id)}];})),distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
 // A held hand as the technique has it: from the pelvis, ahead along the way the stance faces (the chest may be half turned from that).
 const ahead=(p,side)=>rotY(p.after.hands[side],(p.after.chestYaw??p.after.yaw)-p.after.facing);
@@ -72,4 +72,52 @@ test('powerful narrated execution keeps dense speed and acceleration within the 
 test('every source-prescribed 270-degree turn is spoken explicitly as a three-quarter turn',()=>{
  let count=0;for(const {d}of motions.values())for(const cue of d.cues)if(cue.turn?.degrees===270){count++;assert.match(cue.text,new RegExp('^Make a three-quarter turn to (your|the) '+cue.turn.side));}
  assert.equal(count,16);   // with Taegeuk 6's turn to the right
+});
+
+/* Koryo's three neck strikes and its two opening blocks, as two official texts have them: the Danish federation's official poomsae book (its text
+   calls only movement 27 outward, and its photographs show 28 and 29 palm up; 13 and 15 with the inside of the wrists) and the Korea Taekwondo
+   Association's 2026 poomsae rules (pp. 55 and 56: the strike goes inward). */
+const palmUp=(m,p,side)=>palmOf(m.poseAtTime(p.at),side).palm[1];
+test('Koryo strikes the neck outward once, then twice inward with the palm up',()=>{
+ const m=motions.get('koryo').b,strike=n=>m.referencePlans.find(p=>p.entry?.n===n&&p.actions[0].type==='knifehand-strike');
+ // How far out to its own side the hand is from the line the stance faces along (the shoulders turn with the strike): at the finish, and at its
+ // furthest on the way there.
+ const out=(p,side,t)=>{const a=m.poseAtTime(t);return rotY(sub(a.arms[side].wrist,a.pelvis),-p.after.facing)[0]*(side==='left'?1:-1);},furthest=(p,side)=>{let most=-1;for(let t=p.start;t<=p.at;t+=1/30)most=Math.max(most,out(p,side,t));return most;};
+ for(const n of [27,28,29]){const p=strike(n),side=p.actions[0].side;assert.ok(p.after.hands[side][1]>.38&&p.after.hands[side][1]<.60,'movement '+n+' at the neck: '+p.after.hands[side][1]);}
+ const first=strike(27);assert.ok(palmUp(m,first,first.actions[0].side)<-.7,'the outward strike ends palm down');
+ for(const n of [28,29]){const p=strike(n),side=p.actions[0].side,end=out(p,side,p.at);
+  assert.ok(palmUp(m,p,side)>.5,'movement '+n+' ends palm up: '+palmUp(m,p,side).toFixed(2));
+  assert.ok(Math.abs(end)<.10,'movement '+n+' ends on the middle line: '+end.toFixed(2));assert.ok(furthest(p,side)>end+.15,'movement '+n+' comes in from the side');}
+ // The names and the voice are alike for all three: the note says which way the hand goes.
+ for(const [n,way]of [[27,/ outward .* palm down\.$/],[28,/ inward .* palm up\.$/],[29,/ inward .* palm up\.$/]]){const p=strike(n);assert.match(m.POSES[p.index].desc,way,'the note of movement '+n);assert.doesNotMatch(m.POSES[p.index+1].desc,/strike/,'the low block keeps its own note');}
+});
+test('the opening blocks of Koryo and Keumgang turn the palms to the body, those of Taegeuk 7 away from it',()=>{
+ let count=0;for(const [id,toBody]of [['koryo',true],['keumgang',true],['taegeuk-7',false]]){const m=motions.get(id).b;
+  for(const p of m.referencePlans.filter(p=>p.actions.some(a=>a.type==='opening-block')))for(const side of ['left','right']){count++;
+   const a=m.poseAtTime(p.at),faces=palmOf(a,side).palm[2];assert.ok(toBody?faces<-.5:faces>.5,id+' movement '+p.entry.n+' '+side+': '+faces.toFixed(2));}}
+ assert.ok(count>=12,'hands looked at: '+count);
+});
+// With a side kick that an elbow strike into the hand follows, the fist of the same side goes out over the leg: one picture of it in the three
+// forms (the same rules, pp. 48, 59 and 61). The side kick before Pyongwon's rising elbow strike (13) keeps the hands at the body (the book, p. 79).
+test('the arm goes out along the side kick alike in Taegeuk 5, Taebaek and Pyongwon',()=>{
+ const seen=[];for(const id of ['taegeuk-5','taebaek','pyongwon']){const m=motions.get(id).b;
+  for(const p of m.referencePlans.filter(p=>p.kick?.type==='side-kick')){const side=p.kick.side,name=id+' movement '+p.entry.n,a=m.poseAtTime(p.at),leg=sub(a.legs[side].ankle,a.pelvis),arm=sub(a.arms[side].wrist,a.arms[side].shoulder);
+   const turn=Math.abs(((Math.atan2(arm[0],arm[2])-Math.atan2(leg[0],leg[2]))*180/Math.PI+540)%360-180),out=Math.hypot(arm[0],arm[2]);
+   if(name==='pyongwon movement 13'){assert.ok(out<.38,name+': the hand stays by the body');continue;}
+   seen.push(name);assert.ok(turn<25&&out>.38,name+': the arm is '+turn.toFixed(0)+' degrees from the leg');assert.ok(palmUp(m,p,side)<-.6,name+': palm down');}}
+ assert.deepEqual(seen,['taegeuk-5 movement 16','taegeuk-5 movement 18','taebaek movement 13','taebaek movement 18','pyongwon movement 21']);
+});
+/* ITF Deutschland's booklet and the New Zealand federation's pattern guide have movements 2 and 5 as a low SIDE front snap kick, with the hands as the
+   block before left them. The body stays half turned (the booklet's photograph), so the blocking hand stays over the kick instead of
+   swinging out to the side with the chest, and the knee still comes up and folds back on the line of the kick. */
+test('Joong-Gun 2 and 5 are side front snap kicks: the body half turned, the hand still on the target, the knee on the line of the kick',()=>{
+ const m=motions.get('joong-gun').b;for(const n of [2,5]){const p=m.referencePlans.find(p=>p.entry?.n===n),side=p.kick.side,s=side==='left'?1:-1,name='movement '+n;
+  assert.match(m.POSES[p.index].desc,new RegExp('^Low side front snap kick with the '+side+' foot'));
+  const from=(t,v)=>rotY(v(m.poseAtTime(t)),-p.after.facing),hand=q=>sub(q.arms[side].wrist,q.arms[side].shoulder),turned=q=>Math.abs(((q.chestYaw-p.after.facing)%360+540)%360-180);
+  for(let t=p.start;t<=p.at;t+=1/20){const h=from(t,hand),off=Math.atan2(Math.abs(h[0]),h[2])*180/Math.PI;assert.ok(off<25,name+' at '+t.toFixed(1)+': the hand points '+off.toFixed(0)+' degrees away from the kick');
+   const chest=turned(m.poseAtTime(t));assert.ok(chest>40&&chest<50,name+': the chest is '+chest.toFixed(0)+' degrees from the kick');}
+  // From the chamber to the kick, and as the foot folds back before it lands: knee and foot both ahead of the hip, not across the body.
+  const next=m.referencePlans[p.index+1];for(let t=p.start+.45*p.duration;t<next.start+.3*next.duration;t+=1/20)for(const part of ['knee','ankle']){const v=from(t,q=>sub(q.legs[side][part],q.legs[side].hip));
+   assert.ok(Math.abs(v[0])<.16,name+' at '+t.toFixed(1)+': the '+part+' is '+(v[0]*s*100).toFixed(0)+' cm out of the line of the kick');}
+ }
 });
