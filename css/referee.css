@@ -23,7 +23,7 @@ ol.rg-list { list-style: decimal; }
 .rg-table thead th { background: var(--gray-100); color: var(--navy); }
 /* Three columns of text on a phone: set widths and smaller cells, so the last column is not cut off. */
 @media (max-width: 480px) {
-  .rg-table { table-layout: fixed; font-size: .9rem; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+  .rg-table { table-layout: fixed; font-size: .9rem; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 3; overflow-wrap: anywhere; }   /* no “cas-es” */
   .rg-table caption { font-size: 1rem; }
   .rg-table th, .rg-table td { padding: 8px 6px; }
   .rg-table thead th:first-child { width: 32%; }

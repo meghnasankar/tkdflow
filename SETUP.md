@@ -22,6 +22,7 @@ options, SMTP, applied SQL) are owner records, kept in the dated sections at the
 | `js/site.js` | Navigation + account link, loaded on every page (works without Supabase) |
 | `js/load-check.js` | On the lessons and the referee page: says so, and offers a reload, when the page’s own script did not arrive. On the lessons it also asks early for the large files the lesson is about to need (`data-early` on its script tag) |
 | `scripts/pack-avatar.mjs` | Packs the performer (`assets/animation/avatar-v2.*`) into the smaller files that visitors download (`avatar-v3.*`); `--check` says whether they are up to date |
+| `scoreboard.html`, `js/lib/scoreboard.js`, `js/pages/scoreboard.js` | Round timer and scoreboard: the rules and the clock without a page around them, and the page. The match stays in the tab |
 | `js/config.js` | Public site + account-service configuration |
 | `js/lib/*.js` | Tested logic: catalogue, events, auth flows, validation, DOM helpers |
 | `js/pages/*.js` | One controller per page |
