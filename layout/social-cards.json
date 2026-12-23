@@ -1,0 +1,195 @@
+{
+ "note": "Written by scripts/build-social-cards.mjs: do not edit. What each link preview picture shows (og:image:alt), what it was made from, the picture itself, and the edges of a figure drawn for it.",
+ "cards": {
+  "taegeuk-1": {
+   "alt": "TKDflow: Taegeuk Il Jang (태극 1장), Form 1, WT form, 18 movements. The lesson’s figure shows the pose “Left low block”.",
+   "inputsSha256": "dfa8fa277d554b07765b9ba898cc9d1dcccc59215a12a29436f93ac40e72ac1c",
+   "imageSha256": "fbb172dbae03e00f81555c1009be194c1c32aff6e1c00ec69637c3de219a24e0"
+  },
+  "taegeuk-2": {
+   "alt": "TKDflow: Taegeuk Yi Jang (태극 2장), Form 2, WT form, 18 reference counts. The lesson’s figure shows the pose “Left high block”.",
+   "inputsSha256": "c32f9f94b4558fa9ac563df3c610b22c771a7e6873ff37b20a908f4127f7d35f",
+   "imageSha256": "c2ab756fa1bfd7238bb0bcb631d058198749e4f0a4b58b8d3f64b6025a0dfe06"
+  },
+  "taegeuk-3": {
+   "alt": "TKDflow: Taegeuk Sam Jang (태극 3장), Form 3, WT form, 20 reference counts. The lesson’s figure shows the pose “Right knifehand strike”.",
+   "inputsSha256": "17d4b002f70165c11ae591fa5e349a2e94af73c45b90d28c5a059cb5970f3158",
+   "imageSha256": "3fcf7e8da801397941a912c1d699f2a8759e64fb9409e6ef9f56dddc0cc23497"
+  },
+  "taegeuk-4": {
+   "alt": "TKDflow: Taegeuk Sa Jang (태극 4장), Form 4, WT form, 20 reference counts. The lesson’s figure shows the pose “Left side kick”.",
+   "inputsSha256": "f1892a5d6bcabc4049a64694ffaa7198312d59bcffd2ca8ab2311a682e3143a3",
+   "imageSha256": "9d9fe0f341d481d1c24e980f97668bb2d1edd2f4a9e716492d5753f11220f1b1"
+  },
+  "taegeuk-5": {
+   "alt": "TKDflow: Taegeuk Oh Jang (태극 5장), Form 5, WT form, 20 reference counts. The lesson’s figure shows the pose “Right elbow strike”.",
+   "inputsSha256": "87b5ac5882188cb3ef27d5fb4a77d4da04bf518062aa885fefdbf6a7c6680473",
+   "imageSha256": "80db6ebd616df2871256dbb627bc1ddf94952f6256e4c50668f5ef88c4e04531"
+  },
+  "taegeuk-6": {
+   "alt": "TKDflow: Taegeuk Yuk Jang (태극 6장), Form 6, WT form, 19 reference counts. The lesson’s figure shows the pose “Left roundhouse kick”.",
+   "inputsSha256": "193caf8ee0d3bfc195722a222910364c3d23f229b270077b0216d931cb5118d2",
+   "imageSha256": "1d205fce6cdff81704f0c5dba56fd845efeecd016dbd27b160fb0d2fe7f459d1"
+  },
+  "taegeuk-7": {
+   "alt": "TKDflow: Taegeuk Chil Jang (태극 7장), Form 7, WT form, 25 reference counts. The lesson’s figure shows the pose “Left scissor block”.",
+   "inputsSha256": "a1ecb64803970ce6ad99e3f73268aa159c0abdce41eab5c4ec0b083bfec7eb7b",
+   "imageSha256": "9b7db5a2ae6bf4ef243beffd95075ad2a4f34fe57602679c3b84f030a0876f89"
+  },
+  "taegeuk-8": {
+   "alt": "TKDflow: Taegeuk Pal Jang (태극 8장), Form 8, WT form, 27 reference counts. The lesson’s figure shows the pose “Right mountain block”.",
+   "inputsSha256": "4a9d06b2ddc9db78c5373009f9ea4abae6b8302d54082be799e1d554135d1709",
+   "imageSha256": "e83e3a5995a905cec8a00689ff24885317a77e12ac62cefdac948d08f6fb1d6b"
+  },
+  "koryo": {
+   "alt": "TKDflow: Koryo (고려), WT form, 30 reference counts. The lesson’s figure shows the pose “Right side kick”.",
+   "inputsSha256": "277045f9a2b82f4867506b759e07b27c0a6918010ce5b2696f2443d13776a2fa",
+   "imageSha256": "15157610ca751b5445b30b60d3683662b5b8d53b85d0067964b9d41a8d17ad9b"
+  },
+  "keumgang": {
+   "alt": "TKDflow: Keumgang (금강), WT form, 27 reference counts. The lesson’s figure shows the pose “Left diamond block”.",
+   "inputsSha256": "9f2ad9793b2c0fc82c7a5147d78a76a38cf57058694e4eb3fbca3e926a012d30",
+   "imageSha256": "46ac06b7cd1277517c314f3a907160b77af5877fe0928766d9821d05e99e4350"
+  },
+  "taebaek": {
+   "alt": "TKDflow: Taebaek (태백), WT form, 26 reference counts. The lesson’s figure shows the pose “Left knifehand high block + Right knifehand strike”.",
+   "inputsSha256": "18ffa17f3cb351e556dfc25a3e9d835192894a7c420e244f44d7c69c55ca62fa",
+   "imageSha256": "f07584816705eb4dcd8132d8ac728cfa1a334acd6a394a3195c7a382a6225dad"
+  },
+  "pyongwon": {
+   "alt": "TKDflow: Pyongwon (평원), WT form, 21 reference counts. The lesson’s figure shows the pose “Left turning side kick”.",
+   "inputsSha256": "1c6f2792622e60bef4970cedfdec4286b43bab1bc11e642ff4b7dd958e7968f7",
+   "imageSha256": "ce8597b234fa8edf74a3022185bd4fb212a1b8d179f89029f1bb6c40ea2463bb"
+  },
+  "sipjin": {
+   "alt": "TKDflow: Sipjin (십진), WT form, 28 reference counts. The lesson’s figure shows the pose “Rock pushing”.",
+   "inputsSha256": "43d57bc2b05999e9969320a173607ad511f7b200585439dc6917a433589d63ef",
+   "imageSha256": "653b8693ee75c0afcae1b0df6f22f7ef6ab197686d5ae65b472595f9064be046"
+  },
+  "jitae": {
+   "alt": "TKDflow: Jitae (지태), WT form, 28 reference counts. The lesson’s figure shows the pose “Diamond front punch”.",
+   "inputsSha256": "cae99235e849bb311960a7fccf7d3e98ff1584c8703671d862b3172019315593",
+   "imageSha256": "7a1b64e6b56eb04c3436bb5f6ce99f97fe3be760c018f27fd944ccdf6d2aa7fb"
+  },
+  "chon-ji": {
+   "alt": "TKDflow: Chon-Ji (천지), ITF pattern, 19 reference counts. The lesson’s figure shows the pose “Left low block”.",
+   "inputsSha256": "4c437073846f8ca012d0e77d9b9fcd18bf542dd3e39e5ce8bbcb6d1fc9afaa13",
+   "imageSha256": "9359460caa32ebed11d610bd20e6e579df5b93d2ebeb7c0372ecb5eece5dd700"
+  },
+  "dan-gun": {
+   "alt": "TKDflow: Dan-Gun (단군), ITF pattern, 21 reference counts. The lesson’s figure shows the pose “Left twin forearm block”.",
+   "inputsSha256": "3d26753f1701d86accecdbe2fbe7c21ab9b11a82b1c9c5dadd6bae3846bb8ddb",
+   "imageSha256": "34fe8418562ae8857a071c7da62fda9837a00f7c0874f9613c212cf4dcabdfce"
+  },
+  "do-san": {
+   "alt": "TKDflow: Do-San (도산), ITF pattern, 24 reference counts. The lesson’s figure shows the pose “Wedging block”.",
+   "inputsSha256": "11cce3ccb8b4cf6df1d2e8460cfeec9aec11638e55517065920b2e2f44cb3062",
+   "imageSha256": "c2ddc2572a349e42c14d15effc68e669863d251f7fe7c2f21358eb1ea6cf6004"
+  },
+  "won-hyo": {
+   "alt": "TKDflow: Won-Hyo (원효), ITF pattern, 28 reference counts. The lesson’s figure shows the pose “Right bending ready stance”.",
+   "inputsSha256": "acbe5d2e822a80574758a8318a692c3b1a8d426c66fdd523ba952c33974ba838",
+   "imageSha256": "f46e5b9155776c20c4f8bb425ed7c5041ef43f1e0e097f094695694c429ad6aa"
+  },
+  "yul-gok": {
+   "alt": "TKDflow: Yul-Gok (율곡), ITF pattern, 38 reference counts. The lesson’s figure shows the pose “Right elbow strike”.",
+   "inputsSha256": "f512b80a5ac0ddb7af6e93cd48902f2f8ad68ca2f4ffd814509490d2f128d76a",
+   "imageSha256": "f1fab4bdae0a8f9206ee39bdbe7e2df2e65516c9dac972195126919190d656a1"
+  },
+  "joong-gun": {
+   "alt": "TKDflow: Joong-Gun (중근), ITF pattern, 32 reference counts. The lesson’s figure shows the pose “Right U shape block”.",
+   "inputsSha256": "88afd19bff9ea36f37b9fff05566ed322a1b41a64a083d1e810b43899c15bcd8",
+   "imageSha256": "d80eac96a7ec6f5fde0f71ceec93ff33a8977368d4241943d599e51e923e9096"
+  },
+  "songahm-1": {
+   "alt": "TKDflow: Songahm 1 (송암 1), ATA form, 18 reference counts. The lesson’s figure shows the pose “Right side kick”.",
+   "inputsSha256": "21f9d9eb9a2a8be2b62f5056821b4ddd0c469dafb04e7d5d800a8f42e87a2bde",
+   "imageSha256": "fbaeaf7a3f4cfd7ccc6d0b5dd79559f9f8436d62833c3b67da4bc1b37074eded"
+  },
+  "songahm-2": {
+   "alt": "TKDflow: Songahm 2 (송암 2), ATA form, 23 reference counts. The lesson’s figure shows the pose “Right roundhouse kick”.",
+   "inputsSha256": "04063ffbaa6dd3a98dea419ba23ea9a213a2c78bf80d9164819d660a8aca206a",
+   "imageSha256": "58894befcfaac5561f7436c08dd1754c5608fd695f3a873ddb763eb3fb8311d1"
+  },
+  "songahm-3": {
+   "alt": "TKDflow: Songahm 3 (송암 3), ATA form, 28 reference counts. The lesson’s figure shows the pose “Right spearhand”.",
+   "inputsSha256": "773e485fdc7a487d7fe0176d7cd7a9751244ae6528df2f3aac88baef27869fef",
+   "imageSha256": "23b9ea7a5a0740f674c0b382fa4db968bf63fb6867a6d67e91e69d62352cf6f0"
+  },
+  "referee": {
+   "alt": "TKDflow: Referee practice. Watch the exchange. Decide the points. A fighter in blue kicks to the head of a fighter in red in the 3D arena.",
+   "inputsSha256": "a41904fe53599eb415e7858aba6c77274708d41d49132eb5a4c871ad84fcdea3",
+   "imageSha256": "881068ebbb7dba03b4f7934ab8a931dfd5f0db5d4802944ccde03d264e714eae"
+  },
+  "referee-guide": {
+   "alt": "TKDflow: Refereeing sparring. A guide: what scores, and who decides. A fighter in blue kicks to the trunk of a fighter in red in the 3D arena.",
+   "inputsSha256": "ed13b040a022483cb3313ad9c8c174a9bb4fe75e1251c03ee30108ec4309dd3c",
+   "imageSha256": "75c29b2aeb17501790e07a4b9d5b0c9bfd1202755785144315a062d538169979"
+  },
+  "scoreboard": {
+   "alt": "TKDflow: Round timer and scoreboard. For sparring practice beside the mat. A board with the points of Blue and Red and the round clock, above two fighters.",
+   "inputsSha256": "07841605f67fe077e7f623411a811e90e274bd2f1c3e3acef75681f7833beab1",
+   "imageSha256": "c00a8f0030dd6be0a4253ce5e9509e8dfdc08aa976c682542fdf05370f1a4dd0"
+  },
+  "events": {
+   "alt": "TKDflow: Taekwondo events. Find events by date and place. The figure of the lessons beside a calendar page with one day marked.",
+   "inputsSha256": "819384ae7a60b1f5a0c601384dd74fb4cb6e69ec51d31dd398b2e34d9befb11c",
+   "imageSha256": "95d7146c691de24c34b9f8cac81d1e1607fcd9537c8c0fb913d273f1e86c7951",
+   "edges": {
+    "left": 735,
+    "top": 82,
+    "right": 917,
+    "bottom": 565
+   }
+  },
+  "first-tournament": {
+   "alt": "TKDflow: Your first tournament. What to bring and what to expect. The figure of the lessons in ready stance beside a checklist.",
+   "inputsSha256": "8ae5ae3dd0c1e5bc20a1da53239ba9505ad71bddd3c9b677c2176f3ebc94df4c",
+   "imageSha256": "278b0b77837f926147cfde04a2644be28f1f6ac0b0c60b60a12fc58a416d9569",
+   "edges": {
+    "left": 734,
+    "top": 80,
+    "right": 901,
+    "bottom": 551
+   }
+  },
+  "forms": {
+   "alt": "TKDflow: Forms library. WT, ITF and ATA forms in 3D. Four pictures from the library, each with the figure in another pose.",
+   "inputsSha256": "809286c20b69858d4f41beffd96cd26d941decaae732e6bbce7d31a4de638eb7",
+   "imageSha256": "a6e175d6eeb0beddcf004252ab65db48bb16881024d7ab05bebc01b7198a3fa0"
+  },
+  "glossary": {
+   "alt": "TKDflow: Taekwondo words. Korean terms in plain English. The figure of the lessons blocks, beside the word 막기, Makgi.",
+   "inputsSha256": "3acae4375046972d40bc2c4e5dadb7078eb05de1093d1329c5879139ff04941d",
+   "imageSha256": "ba1f28927ee6d9c1d812eba5c70ab56717a1d024edac0eabdccadc78f392a676",
+   "edges": {
+    "left": 720,
+    "top": 76,
+    "right": 905,
+    "bottom": 566
+   }
+  },
+  "words": {
+   "alt": "TKDflow: Practice the words. Korean taekwondo words, one by one. The figure of the lessons punches, beside a card with the word 지르기 and a question mark.",
+   "inputsSha256": "06e5fa753719d480bb11ff71fa626aeebec30a5ddd5d256a448c1d5ea6591d51",
+   "imageSha256": "9cfbf56a0637db62a286556fa093de14f6b753408aaa783d6cae668e475bae87",
+   "edges": {
+    "left": 732,
+    "top": 81,
+    "right": 871,
+    "bottom": 558
+   }
+  },
+  "start-here": {
+   "alt": "TKDflow: Start here. New to taekwondo forms? First steps for students and parents. The figure of the lessons in ready stance.",
+   "inputsSha256": "26db79ce2a11b024959d56762b590d57b6d543f3b039304ffc231b8fc9b4767b",
+   "imageSha256": "856db3a6a29bd91b1a69d1bf2fde98d115aab458fd87599f8d0abfc13fc17d44",
+   "edges": {
+    "left": 853,
+    "top": 80,
+    "right": 1021,
+    "bottom": 552
+   }
+  }
+ }
+}

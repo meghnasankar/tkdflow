@@ -12,6 +12,7 @@
     },
     {
       "file": "start-here.html",
+      "card": "start-here",
       "key": "start",
       "path": "/start-here.html",
       "sitemap": true,
@@ -20,6 +21,7 @@
     },
     {
       "file": "forms.html",
+      "card": "forms",
       "key": "forms",
       "path": "/forms.html",
       "sitemap": true,
@@ -60,6 +62,7 @@
     },
     {
       "file": "glossary.html",
+      "card": "glossary",
       "key": "forms",
       "path": "/glossary.html",
       "sitemap": true,
@@ -303,6 +306,7 @@
     },
     {
       "file": "competitions.html",
+      "card": "events",
       "key": "events",
       "path": "/competitions.html",
       "sitemap": true,
@@ -311,6 +315,7 @@
     },
     {
       "file": "first-tournament.html",
+      "card": "first-tournament",
       "key": "events",
       "path": "/first-tournament.html",
       "sitemap": true,
@@ -319,6 +324,7 @@
     },
     {
       "file": "referee.html",
+      "card": "referee",
       "key": "referee",
       "path": "/referee.html",
       "sitemap": true,
@@ -327,6 +333,7 @@
     },
     {
       "file": "referee-guide.html",
+      "card": "referee-guide",
       "key": "referee",
       "path": "/referee-guide.html",
       "sitemap": true,
@@ -335,6 +342,7 @@
     },
     {
       "file": "scoreboard.html",
+      "card": "scoreboard",
       "key": "scoreboard",
       "path": "/scoreboard.html",
       "sitemap": true,

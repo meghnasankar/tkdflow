@@ -22,15 +22,32 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 
 export const manifest = JSON.parse(read('layout/pages.json'));
+const forms = JSON.parse(read('data/forms.json'));
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+/* The picture that messages show for a link. A lesson and its text version have that of their form, other pages the one
+   named by "card" in layout/pages.json, all the rest the general one (docs/social-preview.md). */
+const GENERAL_CARD = { file: 'assets/og-animation-v2.png', type: 'image/png', alt: 'TKDflow: Learn the forms. Step by step. The full-body animated black-belt character performs a side kick.' };
+const socialCards = JSON.parse(read('layout/social-cards.json')).cards;
+
+export function socialCard(page) {
+  const id = page.card || forms.find((f) => [f.lessonUrl, `companions/${f.id}.html`].includes(page.file))?.id;
+  if (!id) return GENERAL_CARD;
+  if (!socialCards[id]) throw new Error(`${page.file}: no picture "${id}" in layout/social-cards.json (node scripts/build-social-cards.mjs)`);
+  return { file: `assets/social/${id}.jpg`, type: 'image/jpeg', alt: socialCards[id].alt };
+}
+
 export function renderHead(page) {
   const url = manifest.origin + page.path;
+  const card = socialCard(page);
   const canonical = page.canonical === false ? '' : `<link rel="canonical" href="${esc(url)}">\n`;
   return read('layout/head.html')
     .replaceAll('{{title}}', esc(page.title))
     .replaceAll('{{description}}', esc(page.description))
+    .replaceAll('{{image}}', esc(`${manifest.origin}/${card.file}`))
+    .replaceAll('{{imageAlt}}', esc(card.alt))
+    .replace('{{imageType}}', card.type)
     .replace('{{robots}}', page.noindex ? '<meta name="robots" content="noindex">\n' : '')
     .replace('{{canonical}}', canonical)
     .replace('{{ogUrl}}', page.canonical === false ? '' : `<meta property="og:url" content="${esc(url)}">\n`)
@@ -51,7 +68,6 @@ export function renderFooter() {
 }
 
 /* ── lesson pages ── */
-const forms = JSON.parse(read('data/forms.json'));
 
 /** The forms before and after one, in the library's order and within its own style. */
 export function neighbors(form) {
