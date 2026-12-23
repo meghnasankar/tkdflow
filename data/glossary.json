@@ -174,6 +174,632 @@
         "href": "/taegeuk-4.html?pose=9",
         "label": "Taegeuk Sa Jang, pose 9: Left side kick"
       }
+    },
+    {
+      "id": "naeryeo-makgi",
+      "term": "Naeryeo-makgi",
+      "hangul": "내려막기",
+      "english": "Downward block",
+      "plain": "One arm blocks downward, to protect the belly and below.",
+      "pages": [
+        50
+      ],
+      "also": "Low block",
+      "alias": {
+        "term": "Arae-makgi",
+        "hangul": "아래막기"
+      },
+      "groups": [
+        "low block"
+      ],
+      "example": {
+        "href": "/taegeuk-1.html?pose=2",
+        "label": "Taegeuk Il Jang, pose 2: Left low block"
+      }
+    },
+    {
+      "id": "ollyeo-makgi",
+      "term": "Ollyeo-makgi",
+      "hangul": "올려막기",
+      "english": "Upward block",
+      "plain": "One arm blocks upward, to protect the face.",
+      "pages": [
+        51,
+        52
+      ],
+      "also": "High block",
+      "alias": {
+        "term": "Eolgul-makgi",
+        "hangul": "얼굴막기"
+      },
+      "groups": [
+        "high block"
+      ],
+      "example": {
+        "href": "/taegeuk-1.html?pose=12",
+        "label": "Taegeuk Il Jang, pose 12: Left high block"
+      }
+    },
+    {
+      "id": "an-makgi",
+      "term": "An-makgi",
+      "hangul": "안막기",
+      "english": "Inward block",
+      "plain": "The arm blocks from the outside of the body to the inside.",
+      "pages": [
+        44
+      ],
+      "also": "Inside block",
+      "alias": {
+        "term": "Momtong-makgi",
+        "hangul": "몸통막기"
+      },
+      "groups": [
+        "inside block"
+      ],
+      "example": {
+        "href": "/taegeuk-1.html?pose=7",
+        "label": "Taegeuk Il Jang, pose 7: Left inside block"
+      }
+    },
+    {
+      "id": "bakkat-makgi",
+      "term": "Bakkat-makgi",
+      "hangul": "바깥막기",
+      "english": "Outward block",
+      "plain": "The arm blocks from the inside of the body to the outside.",
+      "pages": [
+        45,
+        46
+      ],
+      "also": "Outside block",
+      "groups": [
+        "outside block"
+      ],
+      "example": {
+        "href": "/taegeuk-4.html?pose=12",
+        "label": "Taegeuk Sa Jang, pose 12: Left outside block"
+      }
+    },
+    {
+      "id": "sonnal",
+      "term": "Sonnal",
+      "hangul": "손날",
+      "english": "Knife hand",
+      "plain": "The outer edge of the open hand, from the little finger to the wrist.",
+      "pages": [
+        74,
+        75
+      ],
+      "hand": true,
+      "groups": [
+        "knifehand block",
+        "double knifehand block",
+        "knifehand cross low block",
+        "knifehand low opening block"
+      ],
+      "example": {
+        "href": "/taegeuk-3.html?pose=12",
+        "label": "Taegeuk Sam Jang, pose 12: Left knifehand block"
+      }
+    },
+    {
+      "id": "jageun-doljjeogwi",
+      "term": "Jageun-doljjeogwi",
+      "hangul": "작은 돌쩌귀",
+      "english": "Small hinge",
+      "plain": "Both fists are drawn to one hip, ready for the next move. The back of the upper fist faces forward.",
+      "pages": [
+        66
+      ],
+      "groups": [
+        "small hinge",
+        "grasp chamber"
+      ],
+      "note": {
+        "text": "Before Koryo’s side kicks, the pulling hands take this shape. The lesson calls that pose “Grasp chamber.”",
+        "label": "Korea Taekwondo Association, 2026 competition rules, p. 55 (in Korean)",
+        "href": "https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf#page=55"
+      },
+      "example": {
+        "href": "/taebaek.html?pose=20",
+        "label": "Taebaek, pose 20: Small hinge"
+      }
+    },
+    {
+      "id": "keun-doljjeogwi",
+      "term": "Keun-doljjeogwi",
+      "hangul": "큰 돌쩌귀",
+      "english": "Big hinge",
+      "plain": "One fist is at the hip and the other forearm lies across the body, ready for the next move. The back of the upper fist faces up.",
+      "pages": [
+        66
+      ],
+      "also": "Large hinge",
+      "groups": [
+        "large hinge"
+      ],
+      "example": {
+        "href": "/keumgang.html?pose=10",
+        "label": "Keumgang, pose 10: Large hinge"
+      }
+    },
+    {
+      "id": "bojumeok-junbi",
+      "term": "Bojumeok-junbi",
+      "hangul": "보주먹준비",
+      "english": "Covered fist posture",
+      "plain": "The left hand wraps around the right fist, and both rise in front of the body. The feet are together.",
+      "pages": [
+        40
+      ],
+      "also": "Covered ready",
+      "groups": [
+        "covered ready"
+      ],
+      "example": {
+        "href": "/taegeuk-7.html?pose=14",
+        "label": "Taegeuk Chil Jang, pose 14: Covered ready"
+      }
+    },
+    {
+      "id": "bawi-milgi",
+      "term": "Bawi-milgi",
+      "hangul": "바위밀기",
+      "english": "Rock pushing",
+      "plain": "You push an imaginary rock, from the waist up to the height of the face. It trains focus and breathing.",
+      "pages": [
+        53,
+        54
+      ],
+      "groups": [
+        "rock pushing"
+      ],
+      "example": {
+        "href": "/sipjin.html?pose=27",
+        "label": "Sipjin, pose 27: Rock pushing"
+      }
+    },
+    {
+      "id": "tong-milgi",
+      "term": "Tong-milgi",
+      "hangul": "통밀기",
+      "english": "Log pushing",
+      "plain": "Both palms rise from the lower belly, then push slowly forward as if against a log.",
+      "pages": [
+        55
+      ],
+      "also": "Tongmilgi",
+      "groups": [
+        "tongmilgi"
+      ],
+      "example": {
+        "href": "/pyongwon.html?pose=3",
+        "label": "Pyongwon, pose 3: Tongmilgi"
+      }
+    },
+    {
+      "id": "hwangso-makgi",
+      "term": "Hwangso-makgi",
+      "hangul": "황소막기",
+      "english": "Bull block",
+      "plain": "Both forearms rise above the head. They slope like the horns of a bull.",
+      "pages": [
+        50
+      ],
+      "groups": [
+        "bull block"
+      ],
+      "example": {
+        "href": "/sipjin.html?pose=2",
+        "label": "Sipjin, pose 2: Bull block"
+      }
+    },
+    {
+      "id": "santeul-makgi",
+      "term": "Santeul-makgi",
+      "hangul": "산틀막기",
+      "english": "Mountain block",
+      "plain": "Both arms block at the height of the face at the same time. Together they look like a mountain.",
+      "pages": [
+        52
+      ],
+      "groups": [
+        "mountain block"
+      ],
+      "example": {
+        "href": "/keumgang.html?pose=12",
+        "label": "Keumgang, pose 12: Mountain block"
+      }
+    },
+    {
+      "id": "hecheo-santeul-makgi",
+      "term": "Hecheo-santeul-makgi",
+      "hangul": "헤쳐 산틀막기",
+      "english": "Scattered mountain block",
+      "plain": "Both arms open outward, one to each side, into a mountain block.",
+      "pages": [
+        52
+      ],
+      "also": "Opening mountain block",
+      "groups": [
+        "opening mountain block"
+      ],
+      "example": {
+        "href": "/sipjin.html?pose=8",
+        "label": "Sipjin, pose 8: Opening mountain block"
+      }
+    },
+    {
+      "id": "oesanteul-makgi",
+      "term": "Oesanteul-makgi",
+      "hangul": "외산틀막기",
+      "english": "Single mountain block",
+      "plain": "One arm blocks at the height of the face while the other blocks low to the side.",
+      "pages": [
+        51
+      ],
+      "also": "Mountain block",
+      "groups": [
+        "mountain block"
+      ],
+      "example": {
+        "href": "/taegeuk-8.html?pose=10",
+        "label": "Taegeuk Pal Jang, pose 10: Right mountain block"
+      }
+    },
+    {
+      "id": "geumgang-makgi",
+      "term": "Geumgang-makgi",
+      "hangul": "금강막기",
+      "english": "Geumgang block",
+      "plain": "One arm blocks upward while the other blocks low to the side. It is named after the Diamond Warrior, a statue that guards temples.",
+      "pages": [
+        49
+      ],
+      "also": "Diamond block",
+      "groups": [
+        "diamond block"
+      ],
+      "example": {
+        "href": "/keumgang.html?pose=9",
+        "label": "Keumgang, pose 9: Left diamond block"
+      }
+    },
+    {
+      "id": "geumgang-bakkat-makgi",
+      "term": "Geumgang-bakkat-makgi",
+      "hangul": "금강 바깥막기",
+      "english": "Geumgang outward block",
+      "plain": "One arm blocks upward while the other blocks outward at the middle of the body.",
+      "pages": [
+        49
+      ],
+      "also": "Diamond middle block",
+      "groups": [
+        "diamond middle block"
+      ],
+      "example": {
+        "href": "/taebaek.html?pose=17",
+        "label": "Taebaek, pose 17: Left diamond middle block"
+      }
+    },
+    {
+      "id": "geumgang-ap-jireugi",
+      "term": "Geumgang-ap-jireugi",
+      "hangul": "금강 앞지르기",
+      "english": "Geumgang forward punch",
+      "plain": "One arm blocks upward while the other fist punches to the front.",
+      "pages": [
+        35
+      ],
+      "also": "Diamond front punch",
+      "groups": [
+        "diamond front punch"
+      ],
+      "example": {
+        "href": "/jitae.html?pose=17",
+        "label": "Jitae, pose 17: Diamond front punch"
+      }
+    },
+    {
+      "id": "gawi-makgi",
+      "term": "Gawi-makgi",
+      "hangul": "가위막기",
+      "english": "Scissors block",
+      "plain": "The arms cross in front of the chest like scissors. One blocks outward and the other blocks low.",
+      "pages": [
+        47,
+        48
+      ],
+      "also": "Scissor block",
+      "groups": [
+        "scissor block"
+      ],
+      "example": {
+        "href": "/taegeuk-7.html?pose=15",
+        "label": "Taegeuk Chil Jang, pose 15: Left scissor block"
+      }
+    },
+    {
+      "id": "hecheo-makgi",
+      "term": "Hecheo-makgi",
+      "hangul": "헤쳐막기",
+      "english": "Scattered block",
+      "plain": "The wrists cross and then pull apart, one to each side.",
+      "pages": [
+        49,
+        50
+      ],
+      "also": "Opening block",
+      "groups": [
+        "opening block",
+        "low opening block",
+        "knifehand low opening block",
+        "ridgehand opening block"
+      ],
+      "example": {
+        "href": "/taegeuk-7.html?pose=19",
+        "label": "Taegeuk Chil Jang, pose 19: Opening block"
+      }
+    },
+    {
+      "id": "eotgeoreo-makgi",
+      "term": "Eotgeoreo-makgi",
+      "hangul": "엇걸어막기",
+      "english": "Cross block",
+      "plain": "The two arms cross in front of the body to block.",
+      "pages": [
+        49
+      ],
+      "also": "Cross low block",
+      "groups": [
+        "cross low block",
+        "knifehand cross low block"
+      ],
+      "example": {
+        "href": "/taegeuk-7.html?pose=22",
+        "label": "Taegeuk Chil Jang, pose 22: Cross low block"
+      }
+    },
+    {
+      "id": "geodeureo-makgi",
+      "term": "Geodeureo-makgi",
+      "hangul": "거들어막기",
+      "english": "Supporting block",
+      "plain": "One arm blocks while the other supports it, so that the block is stronger.",
+      "pages": [
+        48
+      ],
+      "also": "Assisted block",
+      "groups": [
+        "assisted block",
+        "assisted high side block",
+        "assisted inside block"
+      ],
+      "example": {
+        "href": "/taegeuk-8.html?pose=2",
+        "label": "Taegeuk Pal Jang, pose 2: Left assisted block"
+      }
+    },
+    {
+      "id": "kkeureo-olligi",
+      "term": "Kkeureo-olligi",
+      "hangul": "끌어올리기",
+      "english": "Inside wrist upward block",
+      "plain": "One forearm lifts upward and blocks with the inside of the wrist.",
+      "pages": [
+        52
+      ],
+      "also": "Lifting block",
+      "groups": [
+        "lifting block"
+      ],
+      "example": {
+        "href": "/sipjin.html?pose=31",
+        "label": "Sipjin, pose 31: Left lifting block"
+      }
+    },
+    {
+      "id": "pyojeok-jireugi",
+      "term": "Pyojeok-jireugi",
+      "hangul": "표적지르기",
+      "english": "Target punch",
+      "plain": "One open hand is the target. The other fist punches toward it.",
+      "pages": [
+        35,
+        36
+      ],
+      "groups": [
+        "target punch"
+      ],
+      "example": {
+        "href": "/koryo.html?pose=29",
+        "label": "Koryo, pose 29: Right target punch"
+      }
+    },
+    {
+      "id": "danggyeo-jireugi",
+      "term": "Danggyeo-jireugi",
+      "hangul": "당겨지르기",
+      "english": "Pulling and punching",
+      "plain": "One hand pulls the opponent in while the other fist, turned over, strikes the chin or the body.",
+      "pages": [
+        33,
+        34
+      ],
+      "also": "Pulling uppercut",
+      "groups": [
+        "pulling uppercut"
+      ],
+      "example": {
+        "href": "/taegeuk-8.html?pose=11",
+        "label": "Taegeuk Pal Jang, pose 11: Right pulling uppercut"
+      }
+    },
+    {
+      "id": "jeocheo-jireugi",
+      "term": "Jeocheo-jireugi",
+      "hangul": "젖혀지르기",
+      "english": "Turn-over punch",
+      "plain": "A close punch that comes from below, with the fist turned over.",
+      "pages": [
+        35
+      ],
+      "also": "Double uppercut",
+      "groups": [
+        "double uppercut"
+      ],
+      "example": {
+        "href": "/taegeuk-7.html?pose=21",
+        "label": "Taegeuk Chil Jang, pose 21: Double uppercut"
+      }
+    },
+    {
+      "id": "chetdari-jireugi",
+      "term": "Chetdari-jireugi",
+      "hangul": "쳇다리지르기",
+      "english": "Fork punch",
+      "plain": "Both fists punch forward together, toward the opponent’s body. Seen from above, the arms look like a fork.",
+      "pages": [
+        33
+      ],
+      "groups": [
+        "fork punch"
+      ],
+      "example": {
+        "href": "/sipjin.html?pose=35",
+        "label": "Sipjin, pose 35: Fork punch"
+      }
+    },
+    {
+      "id": "jebipum-chigi",
+      "term": "Jebipum-chigi",
+      "hangul": "제비품치기",
+      "english": "Swallow strike",
+      "plain": "One hand blocks upward while the other strikes the neck or jaw.",
+      "pages": [
+        26
+      ],
+      "groups": [
+        "swallow strike"
+      ],
+      "example": {
+        "href": "/taegeuk-4.html?pose=6",
+        "label": "Taegeuk Sa Jang, pose 6: Right swallow strike"
+      }
+    },
+    {
+      "id": "meonge-chigi",
+      "term": "Meonge-chigi",
+      "hangul": "멍에치기",
+      "english": "Yoke strike",
+      "plain": "Both elbows strike at the same time, one to each side.",
+      "pages": [
+        28
+      ],
+      "also": "Double side elbow",
+      "groups": [
+        "double side elbow"
+      ],
+      "example": {
+        "href": "/pyongwon.html?pose=14",
+        "label": "Pyongwon, pose 14: Double side elbow"
+      }
+    },
+    {
+      "id": "ageumson-ap-chigi",
+      "term": "Ageumson-ap-chigi",
+      "hangul": "아금손 앞치기",
+      "english": "Arc hand forward strike",
+      "plain": "A strike to the front with the curve between the thumb and the first finger, which are spread wide.",
+      "pages": [
+        24,
+        69
+      ],
+      "also": "Arc hand strike",
+      "groups": [
+        "arc hand strike"
+      ],
+      "example": {
+        "href": "/koryo.html?pose=15",
+        "label": "Koryo, pose 15: Right arc hand strike"
+      }
+    },
+    {
+      "id": "mureup-nulleo-kkeokgi",
+      "term": "Mureup-nulleo-kkeokgi",
+      "hangul": "무릎 눌러꺾기",
+      "english": "Knee pressing and lock",
+      "plain": "One hand holds the opponent’s leg while the other presses on the knee.",
+      "pages": [
+        43
+      ],
+      "also": "Knee break",
+      "groups": [
+        "knee break"
+      ],
+      "example": {
+        "href": "/koryo.html?pose=23",
+        "label": "Koryo, pose 23: Knee break"
+      }
+    },
+    {
+      "id": "ppaegi",
+      "term": "Ppaegi",
+      "hangul": "빼기",
+      "english": "Pulling out",
+      "plain": "Twisting and pulling a wrist or ankle free when someone holds it.",
+      "pages": [
+        59
+      ],
+      "also": "Wrist release",
+      "groups": [
+        "wrist release"
+      ],
+      "example": {
+        "href": "/taebaek.html?pose=33",
+        "label": "Taebaek, pose 33: Right wrist release"
+      }
+    },
+    {
+      "id": "sonnaldeung",
+      "term": "Sonnaldeung",
+      "hangul": "손날등",
+      "english": "Reverse knife hand",
+      "plain": "The thumb side of the open hand, with the thumb tucked in.",
+      "pages": [
+        75
+      ],
+      "also": "Ridgehand",
+      "hand": true,
+      "groups": [
+        "ridgehand guard",
+        "ridgehand opening block"
+      ],
+      "example": {
+        "href": "/sipjin.html?pose=28",
+        "label": "Sipjin, pose 28: Ridgehand opening block"
+      }
+    },
+    {
+      "id": "pyeonsonkkeut",
+      "term": "Pyeonsonkkeut",
+      "hangul": "편손끝",
+      "english": "Spear hand",
+      "plain": "The tips of the straight, closed fingers. The middle finger bends a little, so that three tips are in line.",
+      "pages": [
+        74
+      ],
+      "hand": true,
+      "groups": [
+        "spearhand",
+        "low upturned spearhand"
+      ],
+      "example": {
+        "href": "/taegeuk-4.html?pose=3",
+        "label": "Taegeuk Sa Jang, pose 3: Right spearhand"
+      }
     }
   ]
 }

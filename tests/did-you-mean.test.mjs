@@ -91,8 +91,11 @@ test('a form that is not in the library is named as such, and never answered wit
   assert.equal(said(q),`${name} is not in the library yet.`,q);
  }
  for(const [q,name] of [['palgwe il jang','Palgwe'],['Pal Gwe 1','Palgwe'],['Pal Gwe Il Jang','Palgwe'],['Choong Jang tul','Choong-Jang'],['hwa rang tul','Hwa-Rang'],['how to do so san','So-San'],['how many moves in hwa rang','Hwa-Rang'],['kicks in hwa-rang','Hwa-Rang'],['moves of in wha','In Wha'],['songahm in wha','In Wha'],['ui am','Eui-Am'],['go dang','Ko-Dang'],['what is choong jung','Choong Jung'],['how do I learn Choong Jung','Choong Jung'],['hwa rang side kick','Hwa-Rang']])assert.equal(said(q),`${name} is not in the library yet.`,q);
+ // The newer competition poomsae, with a number and in Korean too.
+ for(const [q,name] of [['Bee-gak','Bigak'],['Bigak 1','Bigak'],['bigak sam jang','Bigak'],['비각 품새','Bigak'],['himchari poomsae','Himchari'],['새별','Saebyeol'],['Narsha','Nareusya']])assert.equal(said(q),`${name} is not in the library yet.`,q);
+ assert.deepEqual(parts('himchary'),['Did you mean Himchari? It is not in the library yet.']);
  // Written out: the loop above cannot miss a name that has dropped out of NOT_HERE.
- for(const q of ['Palgwe','Toi-Gye','Hwa-Rang','Choong-Moo','Kwang-Gae','Po-Eun','Ge-Baek','Eui-Am','Choong-Jang','Juche','Ko-Dang','Sam-Il','Yoo-Sin','Choi-Yong','Yon-Gae','Ul-Ji','Moon-Moo','So-San','Se-Jong','Tong-Il','Chonkwon','Hansu','Ilyeo','In Wha','Choong Jung','Cheongwon'])
+ for(const q of ['Palgwe','Toi-Gye','Hwa-Rang','Choong-Moo','Kwang-Gae','Po-Eun','Ge-Baek','Eui-Am','Choong-Jang','Juche','Ko-Dang','Sam-Il','Yoo-Sin','Choi-Yong','Yon-Gae','Ul-Ji','Moon-Moo','So-San','Se-Jong','Tong-Il','Chonkwon','Hansu','Ilyeo','In Wha','Choong Jung','Cheongwon','Bigak','Himchari','Saebyeol','Nareusya'])
   if(!here.has(normalize(q)))for(const said_ of [q,`taekwondo ${q}`,`${q} TKD`])assert.equal(said(said_),`${q==='Cheongwon'?'Chonkwon':q} is not in the library yet.`,said_);
  // Misspelled, it is asked about, and still before a form that is here but farther away: "kae bek" is not Taebaek.
  for(const [q,name] of [['toi gey','Toi-Gye'],['hwarnag','Hwa-Rang'],['kae bek','Ge-Baek'],['gay baek','Ge-Baek'],['choong mo','Choong-Moo'],['palgew','Palgwe'],['you shin','Yoo-Sin'],['you sin','Yoo-Sin'],['what is juchee','Juche']]){assert.deepEqual(parts(q),[`Did you mean ${name}? It is not in the library yet.`],q);}

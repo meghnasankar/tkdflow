@@ -7,6 +7,7 @@ import {icon} from '../lib/icons.js';
 import { validateCommunity } from '../lib/validators.js';
 import {starterGuides,discussionUrl} from '../lib/discussions.js';
 import {publicGuides} from '../lib/public-discussions.js';
+import { fillBox } from '../lib/search-view.js';
 import { resourceState, resourceQuery, resourceMatches, MAX_QUERY } from '../lib/community-resources.js';
 
 const $ = (id) => document.getElementById(id);
@@ -51,6 +52,7 @@ function render(note = '') {
 }
 function setState(patch, { push = false } = {}) {
   state = { ...state, ...patch };
+  fillBox($('resources-q'), state.q);
   const url = `${location.pathname}${resourceQuery(state)}`;
   if (location.pathname + location.search !== url) history[push ? 'pushState' : 'replaceState'](null, '', url);
   // Typing before the resources arrive only updates the address; the first
@@ -60,7 +62,7 @@ function setState(patch, { push = false } = {}) {
 function fromAddress() {
   const r = resourceState(location.search, [...new Set(posts.map((p) => p.category))]);
   state = { category: r.category, q: r.q };
-  if ($('resources-q').value !== state.q) $('resources-q').value = state.q;
+  fillBox($('resources-q'), state.q);
   render(!r.unknownCategory ? '' : state.q.trim() ? 'That category isn’t listed, so all categories are searched.' : 'That category isn’t listed, so all resources are shown.');
 }
 
@@ -72,7 +74,7 @@ if(resourceView)loadInto($('community-feed'), '/data/community.json', {
 if (resourceView) {
   $('resources-search').addEventListener('submit', (e) => e.preventDefault());
   $('resources-q').addEventListener('input', (e) => setState({ q: e.target.value.slice(0, MAX_QUERY) }));
-  $('resources-clear').addEventListener('click', () => { $('resources-q').value = ''; setState({ category: 'all', q: '' }, { push: true }); $('resources-q').focus(); });
+  $('resources-clear').addEventListener('click', () => { setState({ category: 'all', q: '' }, { push: true }); $('resources-q').focus(); });
   window.addEventListener('popstate', () => { if (posts.length) fromAddress(); });
 }
 

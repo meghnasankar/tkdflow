@@ -10,11 +10,13 @@ import { createFinderController, selectView, summaryText, shouldReplaceInput, cu
 import { h } from '../lib/dom.js';
 import { loadJSON } from '../lib/data.js';
 import { setHidden } from '../lib/focus-keep.js';
+import { fillBox, filtersButton, followTyping, sayCount, showCount } from '../lib/search-view.js';
 
 const $ = (id) => document.getElementById(id);
 const controls = $('tf-controls'), input = $('tf-q'), styleSelect = $('tf-style'), formSelect = $('tf-form');
 const container = $('tf-groups'), summary = $('tf-summary'), empty = $('tf-empty');
 const cuesBox = $('tf-cues'), cuesStatus = $('tf-cues-status'), cuesMessage = $('tf-cues-message'), cuesRetry = $('tf-cues-retry');
+const filtersToggle = $('tf-filters-toggle');
 
 /* Read the static index once into a model plus element references. */
 const formOptions = [...formSelect.options].filter((o) => o.value).map((o) => ({
@@ -63,6 +65,9 @@ function loadCues() {
     .then(() => apply());
 }
 
+/** Where focus goes when the message about the instructions leaves: to their box, or to the count while a phone has the fields folded away. */
+const nearCues = () => (window.matchMedia?.('(max-width: 860px)')?.matches && filtersToggle.getAttribute('aria-expanded') !== 'true' ? summary : cuesBox);
+
 function showCueStatus() {
   const on = state.cues && cueStatus !== 'ready' && cueStatus !== 'idle';
   cuesMessage.textContent = cueStatus === 'error'
@@ -70,8 +75,8 @@ function showCueStatus() {
     : 'Loading spoken instructions… Results show named techniques only for now.';
   // A focused “Try again” that just started a new attempt hands focus to this
   // message; if the whole message goes (Back, unticked), focus goes to the box.
-  setHidden(cuesRetry, !(on && cueStatus === 'error'), on ? cuesStatus : cuesBox);
-  setHidden(cuesStatus, !on, cuesBox);
+  setHidden(cuesRetry, !(on && cueStatus === 'error'), on ? cuesStatus : nearCues());
+  setHidden(cuesStatus, !on, nearCues());
 }
 
 /** The exact instruction under a pose found only through it, as text nodes. */
@@ -94,10 +99,13 @@ function fillForms() {
 }
 
 function syncControls() {
-  if (shouldReplaceInput(input.value, state.q)) input.value = state.q;
+  fillBox(input, shouldReplaceInput(input.value, state.q) ? state.q : input.value);
   styleSelect.value = state.style;
   cuesBox.checked = state.cues;
   fillForms();
+  // On a phone the fields are folded away: the button says that some of them are in use.
+  const used = [state.style, state.form, state.cues].filter(Boolean).length;
+  filtersToggle.textContent = used ? `Filters (${used} on)` : 'Filters';
 }
 
 function apply() {
@@ -146,9 +154,10 @@ function apply() {
     }
   }
   if (!view.filtered) openedByFilter = new Set();
+  document.documentElement.classList.toggle('searching', view.filtered);
   empty.hidden = !(view.filtered && !view.groups.length);
   $('tf-library').href = `/forms.html${state.q.trim() ? `?q=${encodeURIComponent(state.q.trim())}` : ''}`;
-  summary.textContent = summaryText(view, state, totals, cueStatus);
+  sayCount(summary, summaryText(view, state, totals, cueStatus));
   showCueStatus();
   if (hadFocus && document.activeElement !== active && active.isConnected && !active.closest('[hidden]')) active.focus({ preventScroll: true });
 }
@@ -156,6 +165,8 @@ function apply() {
 const controller = createFinderController({
   win: window,
   forms: formOptions,
+  // The controller's only timer is the one for typing.
+  setTimer: (search, ms) => setTimeout(() => { search(); followTyping(summary, controls); }, ms),
   onChange: (next) => {
     if (!previous || next.q !== previous.q || next.style !== previous.style || next.form !== previous.form || next.cues !== previous.cues) expanded = new Set();
     previous = state = next;
@@ -166,7 +177,7 @@ const controller = createFinderController({
 });
 
 input.addEventListener('input', () => controller.type(input.value));
-controls.addEventListener('submit', (e) => { e.preventDefault(); controller.choose({ q: input.value }); });
+controls.addEventListener('submit', (e) => { e.preventDefault(); controller.choose({ q: input.value }); showCount(summary, controls); });
 styleSelect.addEventListener('change', () => controller.choose({ style: styleSelect.value }));
 formSelect.addEventListener('change', () => controller.choose({ form: formSelect.value }));
 cuesBox.addEventListener('change', () => controller.choose({ cues: cuesBox.checked }));
@@ -175,9 +186,14 @@ cuesBox.addEventListener('change', () => controller.choose({ cues: cuesBox.check
 cuesRetry.addEventListener('click', () => { if (state.cues && cueStatus === 'error') { cueStatus = 'idle'; loadCues(); apply(); } });
 // Clear resets the search and filters; ticking spoken instructions is a search
 // option, not a filter, so it is kept.
-const clear = () => { controller.choose({ ...DEFAULT_FINDER, cues: state.cues }); input.focus(); };
+const clear = () => {
+  controller.choose({ ...DEFAULT_FINDER, cues: state.cues });
+  input.focus();
+  controls.scrollIntoView({ block: 'nearest', behavior: 'instant' });   // the box may have ended up under the header
+};
 $('tf-clear').addEventListener('click', clear);
 $('tf-empty-clear').addEventListener('click', clear);
+filtersButton(filtersToggle);
 
 controls.hidden = false;
 controller.start();

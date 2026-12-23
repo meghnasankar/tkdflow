@@ -89,6 +89,14 @@ test('page: no match shows an empty state; Show all resources clears both filter
  }finally{p.done();}
 });
 
+test('page: the words of the search are also what the box holds by default, which is what Safari shows after Back',async()=>{
+ const p=await page('?view=resources&q=print'),box=p.$('resources-q');
+ try{
+  assert.equal(box.defaultValue,'print');p.type('print read');assert.equal(box.defaultValue,'print read');
+  p.$('resources-clear').click();assert.deepEqual([box.value,box.defaultValue],['','']);
+ }finally{p.done();}
+});
+
 test('page: an unknown category in a shared link shows everything and says so',async()=>{
  const p=await page('?view=resources&category=nope');
  try{assert.equal(p.titles().length,posts.length);assert.match(p.$('community-summary').textContent,/^That category isn’t listed, so all resources are shown\./);}

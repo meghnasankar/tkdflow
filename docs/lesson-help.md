@@ -34,7 +34,7 @@ The owner approved staging checks and conditional production publication.
   - Nothing is emailed, and nothing is auto-published.
   - Loading, empty, offline and failed states are shown.
   - It is linked from every lesson, My learning, the profile page and the FAQ page.
-- **`/lesson-faq.html` (public, in the sitemap)** has search and a lesson filter, deep links (`?lesson=…`, `?q=…`, `#faq-<id>`), and plain-text answers. Each answer shows a link to its pose or form, an optional safe `https` reference and its contributor credit.
+- **`/lesson-faq.html` (public, in the sitemap)** has search and a lesson filter, deep links (`?lesson=…`, `?q=…`, `#faq-<id>`), and plain-text answers. Each answer shows a link to its pose or form, an optional safe `https` reference and its contributor credit. The search and the filter appear with the first published answer. While nothing is published, the page says so and links to the lessons in words, the glossary, the discussion guides and how to ask.
   - It is read through a stateless public request carrying only the public key (`js/lib/public-faq.js`). No account client or session is involved.
   - No questions, answers or endorsements are seeded. The page starts empty until moderators publish.
 

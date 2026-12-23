@@ -29,6 +29,7 @@
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/content.css">
 <link rel="stylesheet" href="/css/techniques.css">
+<script src="/js/search-early.js"></script>
 <script type="module" src="/js/pages/techniques.js"></script>
 </head><body data-page="forms">
 <!-- layout:header -->
@@ -59,18 +60,13 @@
  <div class="page-hero"><div class="container"><p class="section-label on-dark">Forms library</p><h1>Find a technique</h1><p>Look up a block, strike or kick by the name each TKDflow lesson gives its poses, and open the lesson paused on that pose.</p></div></div>
 
  <div class="container content-wide tf-main">
-  <div class="tf-intro">
-<!-- technique-stats -->
-<p class="tf-stats">702 technique poses from all 23 lessons, in 90 technique groups (each lesson’s opening and closing ready poses aren’t counted).</p>
-<!-- /technique-stats -->
-   <p class="tf-brief">Pose numbers are each lesson’s study poses, not official movement counts; every result also shows its count label. Each link opens the lesson paused on that pose.</p>
-  </div>
-
   <form class="tf-controls" id="tf-controls" action="/techniques.html" method="get" role="search" aria-label="Find a technique" hidden>
    <div class="tf-field tf-field-q">
     <label for="tf-q">Technique</label>
-    <input type="search" id="tf-q" name="q" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="For example: low block, knifehand, side kick">
+    <input type="search" id="tf-q" name="q" maxlength="80" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="For example: low block, knifehand, side kick">
    </div>
+   <button type="button" class="btn btn-secondary btn-sm filters-toggle" id="tf-filters-toggle" aria-expanded="false" aria-controls="tf-fields">Filters</button>
+   <div class="tf-fields" id="tf-fields">
    <div class="tf-field">
     <label for="tf-style">Style</label>
     <select id="tf-style" name="style">
@@ -118,9 +114,17 @@
     <input type="checkbox" id="tf-cues" name="cues" value="1" aria-describedby="tf-cues-hint">
     <label for="tf-cues">Also search spoken instructions</label>
     <p class="tf-hint" id="tf-cues-hint">Finds poses whose spoken instruction uses your words, even if the technique has another name.</p>
-    <p class="tf-cues-status" id="tf-cues-status" hidden><span id="tf-cues-message"></span> <button type="button" class="link-btn tf-cues-retry" id="tf-cues-retry" hidden>Try again</button></p>
    </div>
+   </div>
+   <p class="tf-cues-status" id="tf-cues-status" hidden><span id="tf-cues-message"></span> <button type="button" class="link-btn tf-cues-retry" id="tf-cues-retry" hidden>Try again</button></p>
   </form>
+
+  <div class="tf-intro">
+<!-- technique-stats -->
+<p class="tf-stats">702 technique poses from all 23 lessons, in 90 technique groups (each lesson’s opening and closing ready poses aren’t counted).</p>
+<!-- /technique-stats -->
+   <p class="tf-brief">Pose numbers are each lesson’s study poses, not official movement counts; every result also shows its count label. Each link opens the lesson paused on that pose.</p>
+  </div>
 
   <details class="tf-about">
    <summary>About this index</summary>
@@ -145,21 +149,25 @@
 <div class="tf-form" data-form="joong-gun"><p class="tf-form-name">Joong-Gun <span>ITF</span></p><ul aria-label="Joong-Gun poses"><li><a href="/joong-gun.html?pose=31#player">Pose 31 · Right angle punch</a> <span class="tf-ref">Movement 30</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-arc-hand-strike"><summary><span class="tf-name">Arc hand strike</span> <span class="tf-count">4 poses · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#ageumson-ap-chigi">Ageumson-ap-chigi (Arc hand forward strike)</a></p>
 <div class="tf-form" data-form="koryo"><p class="tf-form-name">Koryo <span>WT / Kukkiwon</span></p><ul aria-label="Koryo poses"><li><a href="/koryo.html?pose=15#player">Pose 15 · Right arc hand strike</a> <span class="tf-ref">Movement 9 (2)</span></li><li><a href="/koryo.html?pose=18#player">Pose 18 · Left arc hand strike</a> <span class="tf-ref">Movement 10 (3)</span></li><li><a href="/koryo.html?pose=21#player">Pose 21 · Right arc hand strike</a> <span class="tf-ref">Movement 11 (3)</span> <span class="tf-kihap">kihap</span></li><li><a href="/koryo.html?pose=51#player">Pose 51 · Right arc hand strike</a> <span class="tf-ref">Movement 30</span> <span class="tf-kihap">kihap</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-assisted-backfist"><summary><span class="tf-name">Assisted backfist</span> <span class="tf-count">1 pose · 1 form</span></summary>
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=41#player">Pose 41 · Right assisted backfist</a> <span class="tf-ref">Movement 23 (3)</span> <span class="tf-kihap">kihap</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-assisted-block"><summary><span class="tf-name">Assisted block</span> <span class="tf-count">9 poses · 4 forms</span></summary>
+<p class="tf-word">Kukkiwon’s name: <a href="/glossary.html#geodeureo-makgi">Geodeureo-makgi (Supporting block)</a></p>
 <div class="tf-form" data-form="taegeuk-8"><p class="tf-form-name">Taegeuk Pal Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Pal Jang poses"><li><a href="/taegeuk-8.html?pose=2#player">Pose 2 · Left assisted block</a> <span class="tf-ref">Movement 1</span></li><li><a href="/taegeuk-8.html?pose=26#player">Pose 26 · Right low assisted block</a> <span class="tf-ref">Movement 18</span></li></ul></div>
 <div class="tf-form" data-form="yul-gok"><p class="tf-form-name">Yul-Gok <span>ITF</span></p><ul aria-label="Yul-Gok poses"><li><a href="/yul-gok.html?pose=38#player">Pose 38 · Right assisted block</a> <span class="tf-ref">Movement 37</span></li><li><a href="/yul-gok.html?pose=39#player">Pose 39 · Left assisted block</a> <span class="tf-ref">Movement 38</span></li></ul></div>
 <div class="tf-form" data-form="joong-gun"><p class="tf-form-name">Joong-Gun <span>ITF</span></p><ul aria-label="Joong-Gun poses"><li><a href="/joong-gun.html?pose=21#player">Pose 21 · Left assisted block</a> <span class="tf-ref">Movement 20</span></li><li><a href="/joong-gun.html?pose=24#player">Pose 24 · Right assisted block</a> <span class="tf-ref">Movement 23</span></li></ul></div>
 <div class="tf-form" data-form="songahm-2"><p class="tf-form-name">Songahm 2 <span>ATA</span></p><ul aria-label="Songahm 2 poses"><li><a href="/songahm-2.html?pose=2#player">Pose 2 · Left assisted block</a> <span class="tf-ref">Movement 1</span></li><li><a href="/songahm-2.html?pose=13#player">Pose 13 · Right assisted block</a> <span class="tf-ref">Movement 12</span></li><li><a href="/songahm-2.html?pose=24#player">Pose 24 · Left assisted block</a> <span class="tf-ref">Movement 23</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-assisted-high-side-block"><summary><span class="tf-name">Assisted high side block</span> <span class="tf-count">2 poses · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#geodeureo-makgi">Geodeureo-makgi (Supporting block)</a></p>
 <div class="tf-form" data-form="pyongwon"><p class="tf-form-name">Pyongwon <span>WT / Kukkiwon</span></p><ul aria-label="Pyongwon poses"><li><a href="/pyongwon.html?pose=11#player">Pose 11 · Right assisted high side block</a> <span class="tf-ref">Movement 8</span></li><li><a href="/pyongwon.html?pose=24#player">Pose 24 · Left assisted high side block</a> <span class="tf-ref">Movement 16</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-assisted-inside-block"><summary><span class="tf-name">Assisted inside block</span> <span class="tf-count">1 pose · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#geodeureo-makgi">Geodeureo-makgi (Supporting block)</a></p>
 <div class="tf-form" data-form="jitae"><p class="tf-form-name">Jitae <span>WT / Kukkiwon</span></p><ul aria-label="Jitae poses"><li><a href="/jitae.html?pose=19#player">Pose 19 · Right assisted inside block</a> <span class="tf-ref">Movement 12 (2)</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-backfist"><summary><span class="tf-name">Backfist</span> <span class="tf-count">21 poses · 10 forms</span></summary>
@@ -179,6 +187,7 @@
 <div class="tf-form" data-form="yul-gok"><p class="tf-form-name">Yul-Gok <span>ITF</span></p><ul aria-label="Yul-Gok poses"><li><a href="/yul-gok.html?pose=23#player">Pose 23 · Right bending ready stance</a> <span class="tf-ref">Movement 22</span></li><li><a href="/yul-gok.html?pose=26#player">Pose 26 · Left bending ready stance</a> <span class="tf-ref">Movement 25</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-bull-block"><summary><span class="tf-name">Bull block</span> <span class="tf-count">2 poses · 2 forms</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#hwangso-makgi">Hwangso-makgi (Bull block)</a></p>
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=2#player">Pose 2 · Bull block</a> <span class="tf-ref">Movement 1</span></li></ul></div>
 <div class="tf-form" data-form="jitae"><p class="tf-form-name">Jitae <span>WT / Kukkiwon</span></p><ul aria-label="Jitae poses"><li><a href="/jitae.html?pose=24#player">Pose 24 · Bull block</a> <span class="tf-ref">Movement 15</span></li></ul></div>
 </details>
@@ -186,28 +195,34 @@
 <div class="tf-form" data-form="won-hyo"><p class="tf-form-name">Won-Hyo <span>ITF</span></p><ul aria-label="Won-Hyo poses"><li><a href="/won-hyo.html?pose=20#player">Pose 20 · Right circular block</a> <span class="tf-ref">Movement 19</span></li><li><a href="/won-hyo.html?pose=23#player">Pose 23 · Left circular block</a> <span class="tf-ref">Movement 22</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-covered-ready"><summary><span class="tf-name">Covered ready</span> <span class="tf-count">1 pose · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#bojumeok-junbi">Bojumeok-junbi (Covered fist posture)</a></p>
 <div class="tf-form" data-form="taegeuk-7"><p class="tf-form-name">Taegeuk Chil Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Chil Jang poses"><li><a href="/taegeuk-7.html?pose=14#player">Pose 14 · Covered ready</a> <span class="tf-ref">Movement 11</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-crescent-kick"><summary><span class="tf-name">Crescent kick</span> <span class="tf-count">2 poses · 1 form</span></summary>
 <div class="tf-form" data-form="taegeuk-7"><p class="tf-form-name">Taegeuk Chil Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Chil Jang poses"><li><a href="/taegeuk-7.html?pose=28#player">Pose 28 · Right crescent kick</a> <span class="tf-ref">Movement 21 (1)</span></li><li><a href="/taegeuk-7.html?pose=31#player">Pose 31 · Left crescent kick</a> <span class="tf-ref">Movement 23 (1)</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-cross-low-block"><summary><span class="tf-name">Cross low block</span> <span class="tf-count">2 poses · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#eotgeoreo-makgi">Eotgeoreo-makgi (Cross block)</a></p>
 <div class="tf-form" data-form="taegeuk-7"><p class="tf-form-name">Taegeuk Chil Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Chil Jang poses"><li><a href="/taegeuk-7.html?pose=22#player">Pose 22 · Cross low block</a> <span class="tf-ref">Movement 16</span></li><li><a href="/taegeuk-7.html?pose=26#player">Pose 26 · Cross low block</a> <span class="tf-ref">Movement 19</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-diamond-block"><summary><span class="tf-name">Diamond block</span> <span class="tf-count">6 poses · 2 forms</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#geumgang-makgi">Geumgang-makgi (Geumgang block)</a></p>
 <div class="tf-form" data-form="keumgang"><p class="tf-form-name">Keumgang <span>WT / Kukkiwon</span></p><ul aria-label="Keumgang poses"><li><a href="/keumgang.html?pose=9#player">Pose 9 · Left diamond block</a> <span class="tf-ref">Movement 8</span></li><li><a href="/keumgang.html?pose=16#player">Pose 16 · Right diamond block</a> <span class="tf-ref">Movement 15</span></li><li><a href="/keumgang.html?pose=19#player">Pose 19 · Right diamond block</a> <span class="tf-ref">Movement 18</span></li><li><a href="/keumgang.html?pose=26#player">Pose 26 · Left diamond block</a> <span class="tf-ref">Movement 25</span></li></ul></div>
 <div class="tf-form" data-form="pyongwon"><p class="tf-form-name">Pyongwon <span>WT / Kukkiwon</span></p><ul aria-label="Pyongwon poses"><li><a href="/pyongwon.html?pose=16#player">Pose 16 · Right diamond block</a> <span class="tf-ref">Movement 12 (1)</span></li><li><a href="/pyongwon.html?pose=29#player">Pose 29 · Left diamond block</a> <span class="tf-ref">Movement 20 (1)</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-diamond-front-punch"><summary><span class="tf-name">Diamond front punch</span> <span class="tf-count">1 pose · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#geumgang-ap-jireugi">Geumgang-ap-jireugi (Geumgang forward punch)</a></p>
 <div class="tf-form" data-form="jitae"><p class="tf-form-name">Jitae <span>WT / Kukkiwon</span></p><ul aria-label="Jitae poses"><li><a href="/jitae.html?pose=17#player">Pose 17 · Diamond front punch</a> <span class="tf-ref">Movement 11 (2)</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-diamond-middle-block"><summary><span class="tf-name">Diamond middle block</span> <span class="tf-count">2 poses · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#geumgang-bakkat-makgi">Geumgang-bakkat-makgi (Geumgang outward block)</a></p>
 <div class="tf-form" data-form="taebaek"><p class="tf-form-name">Taebaek <span>WT / Kukkiwon</span></p><ul aria-label="Taebaek poses"><li><a href="/taebaek.html?pose=17#player">Pose 17 · Left diamond middle block</a> <span class="tf-ref">Movement 9</span></li><li><a href="/taebaek.html?pose=24#player">Pose 24 · Right diamond middle block</a> <span class="tf-ref">Movement 14 (2)</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-diamond-ready"><summary><span class="tf-name">Diamond ready</span> <span class="tf-count">1 pose · 1 form</span></summary>
 <div class="tf-form" data-form="jitae"><p class="tf-form-name">Jitae <span>WT / Kukkiwon</span></p><ul aria-label="Jitae poses"><li><a href="/jitae.html?pose=16#player">Pose 16 · Diamond ready</a> <span class="tf-ref">Movement 11 (1)</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-double-knifehand-block"><summary><span class="tf-name">Double knifehand block</span> <span class="tf-count">17 poses · 8 forms</span></summary>
+<p class="tf-word">Kukkiwon’s word for the hand: <a href="/glossary.html#sonnal">Sonnal (Knife hand)</a></p>
 <div class="tf-form" data-form="taegeuk-4"><p class="tf-form-name">Taegeuk Sa Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Sa Jang poses"><li><a href="/taegeuk-4.html?pose=2#player">Pose 2 · Left double knifehand block</a> <span class="tf-ref">Movement 1</span></li><li><a href="/taegeuk-4.html?pose=4#player">Pose 4 · Right double knifehand block</a> <span class="tf-ref">Movement 3</span></li><li><a href="/taegeuk-4.html?pose=11#player">Pose 11 · Right double knifehand block</a> <span class="tf-ref">Movement 8 (2)</span></li></ul></div>
 <div class="tf-form" data-form="taegeuk-6"><p class="tf-form-name">Taegeuk Yuk Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Yuk Jang poses"><li><a href="/taegeuk-6.html?pose=27#player">Pose 27 · Left double knifehand block</a> <span class="tf-ref">Movement 16</span></li><li><a href="/taegeuk-6.html?pose=28#player">Pose 28 · Right double knifehand block</a> <span class="tf-ref">Movement 17</span></li></ul></div>
 <div class="tf-form" data-form="taegeuk-8"><p class="tf-form-name">Taegeuk Pal Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Pal Jang poses"><li><a href="/taegeuk-8.html?pose=14#player">Pose 14 · Left double knifehand block</a> <span class="tf-ref">Movement 9</span></li><li><a href="/taegeuk-8.html?pose=18#player">Pose 18 · Left double knifehand block</a> <span class="tf-ref">Movement 12</span></li><li><a href="/taegeuk-8.html?pose=22#player">Pose 22 · Right double knifehand block</a> <span class="tf-ref">Movement 15</span></li></ul></div>
@@ -223,10 +238,12 @@
 <div class="tf-form" data-form="jitae"><p class="tf-form-name">Jitae <span>WT / Kukkiwon</span></p><ul aria-label="Jitae poses"><li><a href="/jitae.html?pose=11#player">Pose 11 · Double knifehand low block</a> <span class="tf-ref">Movement 7 (2)</span></li><li><a href="/jitae.html?pose=14#player">Pose 14 · Double knifehand low block</a> <span class="tf-ref">Movement 9 (2)</span></li><li><a href="/jitae.html?pose=36#player">Pose 36 · Double knifehand low block</a> <span class="tf-ref">Movement 25</span></li><li><a href="/jitae.html?pose=38#player">Pose 38 · Double knifehand low block</a> <span class="tf-ref">Movement 27</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-double-side-elbow"><summary><span class="tf-name">Double side elbow</span> <span class="tf-count">4 poses · 2 forms</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#meonge-chigi">Meonge-chigi (Yoke strike)</a></p>
 <div class="tf-form" data-form="pyongwon"><p class="tf-form-name">Pyongwon <span>WT / Kukkiwon</span></p><ul aria-label="Pyongwon poses"><li><a href="/pyongwon.html?pose=14#player">Pose 14 · Double side elbow</a> <span class="tf-ref">Movement 10</span></li><li><a href="/pyongwon.html?pose=27#player">Pose 27 · Double side elbow</a> <span class="tf-ref">Movement 18</span></li></ul></div>
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=11#player">Pose 11 · Double side elbow</a> <span class="tf-ref">Movement 6</span></li><li><a href="/sipjin.html?pose=20#player">Pose 20 · Double side elbow</a> <span class="tf-ref">Movement 11</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-double-uppercut"><summary><span class="tf-name">Double uppercut</span> <span class="tf-count">3 poses · 2 forms</span></summary>
+<p class="tf-word">Kukkiwon’s name: <a href="/glossary.html#jeocheo-jireugi">Jeocheo-jireugi (Turn-over punch)</a></p>
 <div class="tf-form" data-form="taegeuk-7"><p class="tf-form-name">Taegeuk Chil Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Chil Jang poses"><li><a href="/taegeuk-7.html?pose=21#player">Pose 21 · Double uppercut</a> <span class="tf-ref">Movement 15 (2)</span></li><li><a href="/taegeuk-7.html?pose=25#player">Pose 25 · Double uppercut</a> <span class="tf-ref">Movement 18 (2)</span></li></ul></div>
 <div class="tf-form" data-form="joong-gun"><p class="tf-form-name">Joong-Gun <span>ITF</span></p><ul aria-label="Joong-Gun poses"><li><a href="/joong-gun.html?pose=13#player">Pose 13 · Double uppercut</a> <span class="tf-ref">Movement 12</span></li></ul></div>
 </details>
@@ -244,6 +261,7 @@
 <div class="tf-form" data-form="joong-gun"><p class="tf-form-name">Joong-Gun <span>ITF</span></p><ul aria-label="Joong-Gun poses"><li><a href="/joong-gun.html?pose=27#player">Pose 27 · Left forearm guarding block</a> <span class="tf-ref">Movement 26</span></li><li><a href="/joong-gun.html?pose=29#player">Pose 29 · Right forearm guarding block</a> <span class="tf-ref">Movement 28</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-fork-punch"><summary><span class="tf-name">Fork punch</span> <span class="tf-count">4 poses · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#chetdari-jireugi">Chetdari-jireugi (Fork punch)</a></p>
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=35#player">Pose 35 · Fork punch</a> <span class="tf-ref">Movement 21 (3)</span></li><li><a href="/sipjin.html?pose=38#player">Pose 38 · Fork punch</a> <span class="tf-ref">Movement 22 (3)</span></li><li><a href="/sipjin.html?pose=45#player">Pose 45 · Fork punch</a> <span class="tf-ref">Movement 27</span></li><li><a href="/sipjin.html?pose=46#player">Pose 46 · Fork punch</a> <span class="tf-ref">Movement 28</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-front-kick"><summary><span class="tf-name">Front kick</span> <span class="tf-count">66 poses · 20 forms</span></summary>
@@ -269,6 +287,7 @@
 <div class="tf-form" data-form="songahm-3"><p class="tf-form-name">Songahm 3 <span>ATA</span></p><ul aria-label="Songahm 3 poses"><li><a href="/songahm-3.html?pose=4#player">Pose 4 · Right front kick</a> <span class="tf-ref">Movement 3</span></li><li><a href="/songahm-3.html?pose=26#player">Pose 26 · Left front kick</a> <span class="tf-ref">Movement 25</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-grasp-chamber"><summary><span class="tf-name">Grasp chamber</span> <span class="tf-count">2 poses · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#jageun-doljjeogwi">Jageun-doljjeogwi (Small hinge)</a></p>
 <div class="tf-form" data-form="koryo"><p class="tf-form-name">Koryo <span>WT / Kukkiwon</span></p><ul aria-label="Koryo poses"><li><a href="/koryo.html?pose=30#player">Pose 30 · Grasp chamber</a> <span class="tf-ref">Movement 18 (1)</span></li><li><a href="/koryo.html?pose=38#player">Pose 38 · Grasp chamber</a> <span class="tf-ref">Movement 23 (1)</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-hammerfist"><summary><span class="tf-name">Hammerfist</span> <span class="tf-count">4 poses · 2 forms</span></summary>
@@ -276,6 +295,7 @@
 <div class="tf-form" data-form="taebaek"><p class="tf-form-name">Taebaek <span>WT / Kukkiwon</span></p><ul aria-label="Taebaek poses"><li><a href="/taebaek.html?pose=21#player">Pose 21 · Left side kick + Left hammerfist</a> <span class="tf-ref">Movement 13 (1)</span></li><li><a href="/taebaek.html?pose=28#player">Pose 28 · Right side kick + Right hammerfist</a> <span class="tf-ref">Movement 18 (1)</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-high-block"><summary><span class="tf-name">High block</span> <span class="tf-count">17 poses · 7 forms</span></summary>
+<p class="tf-word">Kukkiwon’s name: <a href="/glossary.html#ollyeo-makgi">Ollyeo-makgi (Upward block)</a></p>
 <div class="tf-form" data-form="taegeuk-1"><p class="tf-form-name">Taegeuk Il Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Il Jang poses"><li><a href="/taegeuk-1.html?pose=12#player">Pose 12 · Left high block</a> <span class="tf-ref">Movement 13</span> <span class="tf-ko" lang="ko">왼 얼굴막기</span></li><li><a href="/taegeuk-1.html?pose=15#player">Pose 15 · Right high block</a> <span class="tf-ref">Movement 15</span> <span class="tf-ko" lang="ko">오른 얼굴막기</span></li></ul></div>
 <div class="tf-form" data-form="taegeuk-2"><p class="tf-form-name">Taegeuk Yi Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Yi Jang poses"><li><a href="/taegeuk-2.html?pose=14#player">Pose 14 · Left high block</a> <span class="tf-ref">Movement 11</span></li><li><a href="/taegeuk-2.html?pose=15#player">Pose 15 · Right high block</a> <span class="tf-ref">Movement 12</span></li></ul></div>
 <div class="tf-form" data-form="taegeuk-5"><p class="tf-form-name">Taegeuk Oh Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Oh Jang poses"><li><a href="/taegeuk-5.html?pose=24#player">Pose 24 · Left high block</a> <span class="tf-ref">Movement 15</span></li><li><a href="/taegeuk-5.html?pose=27#player">Pose 27 · Right high block</a> <span class="tf-ref">Movement 17</span></li></ul></div>
@@ -300,6 +320,7 @@
 <div class="tf-form" data-form="songahm-1"><p class="tf-form-name">Songahm 1 <span>ATA</span></p><ul aria-label="Songahm 1 poses"><li><a href="/songahm-1.html?pose=7#player">Pose 7 · Right inner forearm outward block</a> <span class="tf-ref">Movement 6</span></li><li><a href="/songahm-1.html?pose=16#player">Pose 16 · Left inner forearm outward block</a> <span class="tf-ref">Movement 15</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-inside-block"><summary><span class="tf-name">Inside block</span> <span class="tf-count">28 poses · 9 forms</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#an-makgi">An-makgi (Inward block)</a></p>
 <div class="tf-form" data-form="taegeuk-1"><p class="tf-form-name">Taegeuk Il Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Il Jang poses"><li><a href="/taegeuk-1.html?pose=7#player">Pose 7 · Left inside block</a> <span class="tf-ref">Movement 7</span> <span class="tf-ko" lang="ko">왼 몸통 안막기</span></li><li><a href="/taegeuk-1.html?pose=9#player">Pose 9 · Right inside block</a> <span class="tf-ref">Movement 9</span> <span class="tf-ko" lang="ko">오른 몸통 안막기</span></li></ul></div>
 <div class="tf-form" data-form="taegeuk-2"><p class="tf-form-name">Taegeuk Yi Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Yi Jang poses"><li><a href="/taegeuk-2.html?pose=6#player">Pose 6 · Right inside block</a> <span class="tf-ref">Movement 5</span></li><li><a href="/taegeuk-2.html?pose=7#player">Pose 7 · Left inside block</a> <span class="tf-ref">Movement 6</span></li><li><a href="/taegeuk-2.html?pose=16#player">Pose 16 · Right inside block</a> <span class="tf-ref">Movement 13</span></li><li><a href="/taegeuk-2.html?pose=17#player">Pose 17 · Left inside block</a> <span class="tf-ref">Movement 14</span></li></ul></div>
 <div class="tf-form" data-form="taegeuk-3"><p class="tf-form-name">Taegeuk Sam Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Sam Jang poses"><li><a href="/taegeuk-3.html?pose=16#player">Pose 16 · Right inside block</a> <span class="tf-ref">Movement 11</span></li><li><a href="/taegeuk-3.html?pose=17#player">Pose 17 · Left inside block</a> <span class="tf-ref">Movement 12</span></li></ul></div>
@@ -317,12 +338,14 @@
 <div class="tf-form" data-form="songahm-3"><p class="tf-form-name">Songahm 3 <span>ATA</span></p><ul aria-label="Songahm 3 poses"><li><a href="/songahm-3.html?pose=14#player">Pose 14 · Right jump front kick</a> <span class="tf-ref">Movement 13</span></li><li><a href="/songahm-3.html?pose=18#player">Pose 18 · Left jump front kick</a> <span class="tf-ref">Movement 17</span> <span class="tf-kihap">kihap</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-knee-break"><summary><span class="tf-name">Knee break</span> <span class="tf-count">2 poses · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#mureup-nulleo-kkeokgi">Mureup-nulleo-kkeokgi (Knee pressing and lock)</a></p>
 <div class="tf-form" data-form="koryo"><p class="tf-form-name">Koryo <span>WT / Kukkiwon</span></p><ul aria-label="Koryo poses"><li><a href="/koryo.html?pose=23#player">Pose 23 · Knee break</a> <span class="tf-ref">Movement 12 (2)</span></li><li><a href="/koryo.html?pose=26#player">Pose 26 · Knee break</a> <span class="tf-ref">Movement 14 (2)</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-knee-strike"><summary><span class="tf-name">Knee strike</span> <span class="tf-count">2 poses · 1 form</span></summary>
 <div class="tf-form" data-form="taegeuk-7"><p class="tf-form-name">Taegeuk Chil Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Chil Jang poses"><li><a href="/taegeuk-7.html?pose=20#player">Pose 20 · Right knee strike</a> <span class="tf-ref">Movement 15 (1)</span></li><li><a href="/taegeuk-7.html?pose=24#player">Pose 24 · Left knee strike</a> <span class="tf-ref">Movement 18 (1)</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-knifehand-block"><summary><span class="tf-name">Knifehand block</span> <span class="tf-count">14 poses · 7 forms</span></summary>
+<p class="tf-word">Kukkiwon’s word for the hand: <a href="/glossary.html#sonnal">Sonnal (Knife hand)</a></p>
 <div class="tf-form" data-form="taegeuk-3"><p class="tf-form-name">Taegeuk Sam Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Sam Jang poses"><li><a href="/taegeuk-3.html?pose=12#player">Pose 12 · Left knifehand block</a> <span class="tf-ref">Movement 7</span></li><li><a href="/taegeuk-3.html?pose=14#player">Pose 14 · Right knifehand block</a> <span class="tf-ref">Movement 9</span></li></ul></div>
 <div class="tf-form" data-form="taegeuk-5"><p class="tf-form-name">Taegeuk Oh Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Oh Jang poses"><li><a href="/taegeuk-5.html?pose=15#player">Pose 15 · Left knifehand block</a> <span class="tf-ref">Movement 9</span></li><li><a href="/taegeuk-5.html?pose=17#player">Pose 17 · Right knifehand block</a> <span class="tf-ref">Movement 11</span></li></ul></div>
 <div class="tf-form" data-form="taegeuk-8"><p class="tf-form-name">Taegeuk Pal Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Pal Jang poses"><li><a href="/taegeuk-8.html?pose=32#player">Pose 32 · Left knifehand block</a> <span class="tf-ref">Movement 20</span></li><li><a href="/taegeuk-8.html?pose=36#player">Pose 36 · Right knifehand block</a> <span class="tf-ref">Movement 24</span></li></ul></div>
@@ -332,6 +355,7 @@
 <div class="tf-form" data-form="joong-gun"><p class="tf-form-name">Joong-Gun <span>ITF</span></p><ul aria-label="Joong-Gun poses"><li><a href="/joong-gun.html?pose=8#player">Pose 8 · Left knifehand block</a> <span class="tf-ref">Movement 7</span></li><li><a href="/joong-gun.html?pose=10#player">Pose 10 · Right knifehand block</a> <span class="tf-ref">Movement 9</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-knifehand-cross-low-block"><summary><span class="tf-name">Knifehand cross low block</span> <span class="tf-count">1 pose · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#eotgeoreo-makgi">Eotgeoreo-makgi (Cross block)</a> with <a href="/glossary.html#sonnal">Sonnal (Knife hand)</a></p>
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=43#player">Pose 43 · Knifehand cross low block</a> <span class="tf-ref">Movement 25</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-knifehand-high-block"><summary><span class="tf-name">Knifehand high block</span> <span class="tf-count">6 poses · 4 forms</span></summary>
@@ -351,6 +375,7 @@
 <div class="tf-form" data-form="songahm-3"><p class="tf-form-name">Songahm 3 <span>ATA</span></p><ul aria-label="Songahm 3 poses"><li><a href="/songahm-3.html?pose=6#player">Pose 6 · Left knifehand low block</a> <span class="tf-ref">Movement 5</span></li><li><a href="/songahm-3.html?pose=28#player">Pose 28 · Right knifehand low block</a> <span class="tf-ref">Movement 27</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-knifehand-low-opening-block"><summary><span class="tf-name">Knifehand low opening block</span> <span class="tf-count">4 poses · 3 forms</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#hecheo-makgi">Hecheo-makgi (Scattered block)</a> with <a href="/glossary.html#sonnal">Sonnal (Knife hand)</a></p>
 <div class="tf-form" data-form="taebaek"><p class="tf-form-name">Taebaek <span>WT / Kukkiwon</span></p><ul aria-label="Taebaek poses"><li><a href="/taebaek.html?pose=2#player">Pose 2 · Knifehand low opening block</a> <span class="tf-ref">Movement 1</span></li><li><a href="/taebaek.html?pose=6#player">Pose 6 · Knifehand low opening block</a> <span class="tf-ref">Movement 3</span></li></ul></div>
 <div class="tf-form" data-form="pyongwon"><p class="tf-form-name">Pyongwon <span>WT / Kukkiwon</span></p><ul aria-label="Pyongwon poses"><li><a href="/pyongwon.html?pose=2#player">Pose 2 · Knifehand low opening block</a> <span class="tf-ref">Movement 1</span></li></ul></div>
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=29#player">Pose 29 · Knifehand low opening block</a> <span class="tf-ref">Movement 17</span></li></ul></div>
@@ -372,12 +397,15 @@
 <div class="tf-form" data-form="songahm-3"><p class="tf-form-name">Songahm 3 <span>ATA</span></p><ul aria-label="Songahm 3 poses"><li><a href="/songahm-3.html?pose=2#player">Pose 2 · Left knifehand strike</a> <span class="tf-ref">Movement 1</span></li><li><a href="/songahm-3.html?pose=20#player">Pose 20 · Right knifehand strike</a> <span class="tf-ref">Movement 19</span></li><li><a href="/songahm-3.html?pose=22#player">Pose 22 · Left knifehand strike</a> <span class="tf-ref">Movement 21</span></li><li><a href="/songahm-3.html?pose=24#player">Pose 24 · Right knifehand strike</a> <span class="tf-ref">Movement 23</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-large-hinge"><summary><span class="tf-name">Large hinge</span> <span class="tf-count">8 poses · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#keun-doljjeogwi">Keun-doljjeogwi (Big hinge)</a></p>
 <div class="tf-form" data-form="keumgang"><p class="tf-form-name">Keumgang <span>WT / Kukkiwon</span></p><ul aria-label="Keumgang poses"><li><a href="/keumgang.html?pose=10#player">Pose 10 · Large hinge</a> <span class="tf-ref">Movement 9</span></li><li><a href="/keumgang.html?pose=11#player">Pose 11 · Large hinge</a> <span class="tf-ref">Movement 10</span></li><li><a href="/keumgang.html?pose=17#player">Pose 17 · Large hinge</a> <span class="tf-ref">Movement 16</span></li><li><a href="/keumgang.html?pose=18#player">Pose 18 · Large hinge</a> <span class="tf-ref">Movement 17</span></li><li><a href="/keumgang.html?pose=20#player">Pose 20 · Large hinge</a> <span class="tf-ref">Movement 19</span></li><li><a href="/keumgang.html?pose=21#player">Pose 21 · Large hinge</a> <span class="tf-ref">Movement 20</span></li><li><a href="/keumgang.html?pose=27#player">Pose 27 · Large hinge</a> <span class="tf-ref">Movement 26</span></li><li><a href="/keumgang.html?pose=28#player">Pose 28 · Large hinge</a> <span class="tf-ref">Movement 27</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-lifting-block"><summary><span class="tf-name">Lifting block</span> <span class="tf-count">1 pose · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#kkeureo-olligi">Kkeureo-olligi (Inside wrist upward block)</a></p>
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=31#player">Pose 31 · Left lifting block</a> <span class="tf-ref">Movement 19</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-low-block"><summary><span class="tf-name">Low block</span> <span class="tf-count">42 poses · 12 forms</span></summary>
+<p class="tf-word">Kukkiwon’s name: <a href="/glossary.html#naeryeo-makgi">Naeryeo-makgi (Downward block)</a></p>
 <div class="tf-form" data-form="taegeuk-1"><p class="tf-form-name">Taegeuk Il Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Il Jang poses"><li><a href="/taegeuk-1.html?pose=2#player">Pose 2 · Left low block</a> <span class="tf-ref">Movement 1</span> <span class="tf-ko" lang="ko">왼 아래막기</span></li><li><a href="/taegeuk-1.html?pose=4#player">Pose 4 · Right low block</a> <span class="tf-ref">Movement 3</span> <span class="tf-ko" lang="ko">오른 아래막기</span></li><li><a href="/taegeuk-1.html?pose=6#player">Pose 6 · Low block + middle punch</a> <span class="tf-ref">Movements 5–6</span> <span class="tf-ko" lang="ko">왼 아래막기 · 오른 몸통 바로지르기</span></li><li><a href="/taegeuk-1.html?pose=11#player">Pose 11 · Low block + middle punch</a> <span class="tf-ref">Movements 11–12</span> <span class="tf-ko" lang="ko">오른 아래막기 · 왼 몸통 바로지르기</span></li><li><a href="/taegeuk-1.html?pose=18#player">Pose 18 · Left low block</a> <span class="tf-ref">Movement 17</span> <span class="tf-ko" lang="ko">왼 아래막기</span></li></ul></div>
 <div class="tf-form" data-form="taegeuk-2"><p class="tf-form-name">Taegeuk Yi Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Yi Jang poses"><li><a href="/taegeuk-2.html?pose=2#player">Pose 2 · Left low block</a> <span class="tf-ref">Movement 1</span></li><li><a href="/taegeuk-2.html?pose=4#player">Pose 4 · Right low block</a> <span class="tf-ref">Movement 3</span></li><li><a href="/taegeuk-2.html?pose=8#player">Pose 8 · Left low block</a> <span class="tf-ref">Movement 7</span></li><li><a href="/taegeuk-2.html?pose=11#player">Pose 11 · Right low block</a> <span class="tf-ref">Movement 9</span></li><li><a href="/taegeuk-2.html?pose=18#player">Pose 18 · Left low block</a> <span class="tf-ref">Movement 15</span></li></ul></div>
 <div class="tf-form" data-form="taegeuk-3"><p class="tf-form-name">Taegeuk Sam Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Sam Jang poses"><li><a href="/taegeuk-3.html?pose=2#player">Pose 2 · Left low block</a> <span class="tf-ref">Movement 1</span></li><li><a href="/taegeuk-3.html?pose=6#player">Pose 6 · Right low block</a> <span class="tf-ref">Movement 3</span></li><li><a href="/taegeuk-3.html?pose=18#player">Pose 18 · Left low block</a> <span class="tf-ref">Movement 13</span></li><li><a href="/taegeuk-3.html?pose=22#player">Pose 22 · Right low block</a> <span class="tf-ref">Movement 15</span></li><li><a href="/taegeuk-3.html?pose=26#player">Pose 26 · Left low block</a> <span class="tf-ref">Movement 17 (1)</span></li><li><a href="/taegeuk-3.html?pose=28#player">Pose 28 · Right low block</a> <span class="tf-ref">Movement 18 (1)</span></li><li><a href="/taegeuk-3.html?pose=31#player">Pose 31 · Left low block</a> <span class="tf-ref">Movement 19 (2)</span></li><li><a href="/taegeuk-3.html?pose=34#player">Pose 34 · Right low block</a> <span class="tf-ref">Movement 20 (2)</span></li></ul></div>
@@ -392,6 +420,7 @@
 <div class="tf-form" data-form="songahm-3"><p class="tf-form-name">Songahm 3 <span>ATA</span></p><ul aria-label="Songahm 3 poses"><li><a href="/songahm-3.html?pose=12#player">Pose 12 · Right low block</a> <span class="tf-ref">Movement 11</span></li><li><a href="/songahm-3.html?pose=16#player">Pose 16 · Left low block</a> <span class="tf-ref">Movement 15</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-low-opening-block"><summary><span class="tf-name">Low opening block</span> <span class="tf-count">4 poses · 3 forms</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#hecheo-makgi">Hecheo-makgi (Scattered block)</a></p>
 <div class="tf-form" data-form="taegeuk-6"><p class="tf-form-name">Taegeuk Yuk Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Yuk Jang poses"><li><a href="/taegeuk-6.html?pose=18#player">Pose 18 · Low opening block</a> <span class="tf-ref">Movement 10</span></li></ul></div>
 <div class="tf-form" data-form="keumgang"><p class="tf-form-name">Keumgang <span>WT / Kukkiwon</span></p><ul aria-label="Keumgang poses"><li><a href="/keumgang.html?pose=14#player">Pose 14 · Low opening block</a> <span class="tf-ref">Movement 13</span></li><li><a href="/keumgang.html?pose=24#player">Pose 24 · Low opening block</a> <span class="tf-ref">Movement 23</span></li></ul></div>
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=30#player">Pose 30 · Low opening block</a> <span class="tf-ref">Movement 18</span></li></ul></div>
@@ -400,6 +429,7 @@
 <div class="tf-form" data-form="jitae"><p class="tf-form-name">Jitae <span>WT / Kukkiwon</span></p><ul aria-label="Jitae poses"><li><a href="/jitae.html?pose=25#player">Pose 25 · Left low side block</a> <span class="tf-ref">Movement 16</span></li><li><a href="/jitae.html?pose=28#player">Pose 28 · Right low side block</a> <span class="tf-ref">Movement 19</span></li><li><a href="/jitae.html?pose=31#player">Pose 31 · Left low side block</a> <span class="tf-ref">Movement 21 (2)</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-low-upturned-spearhand"><summary><span class="tf-name">Low upturned spearhand</span> <span class="tf-count">2 poses · 1 form</span></summary>
+<p class="tf-word">Kukkiwon’s word for the hand: <a href="/glossary.html#pyeonsonkkeut">Pyeonsonkkeut (Spear hand)</a></p>
 <div class="tf-form" data-form="koryo"><p class="tf-form-name">Koryo <span>WT / Kukkiwon</span></p><ul aria-label="Koryo poses"><li><a href="/koryo.html?pose=32#player">Pose 32 · Left low upturned spearhand</a> <span class="tf-ref">Movement 18 (3)</span></li><li><a href="/koryo.html?pose=40#player">Pose 40 · Right low upturned spearhand</a> <span class="tf-ref">Movement 23 (3)</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-measuring-punch"><summary><span class="tf-name">Measuring punch</span> <span class="tf-count">2 poses · 1 form</span></summary>
@@ -425,19 +455,23 @@
 <div class="tf-form" data-form="songahm-3"><p class="tf-form-name">Songahm 3 <span>ATA</span></p><ul aria-label="Songahm 3 poses"><li><a href="/songahm-3.html?pose=8#player">Pose 8 · Right middle punch</a> <span class="tf-ref">Movement 7</span> <span class="tf-kihap">kihap</span></li><li><a href="/songahm-3.html?pose=9#player">Pose 9 · Left middle punch</a> <span class="tf-ref">Movement 8</span> <span class="tf-kihap">kihap</span></li><li><a href="/songahm-3.html?pose=13#player">Pose 13 · Left middle punch</a> <span class="tf-ref">Movement 12</span></li><li><a href="/songahm-3.html?pose=15#player">Pose 15 · Left middle punch</a> <span class="tf-ref">Movement 14</span></li><li><a href="/songahm-3.html?pose=17#player">Pose 17 · Right middle punch</a> <span class="tf-ref">Movement 16</span></li><li><a href="/songahm-3.html?pose=19#player">Pose 19 · Right middle punch</a> <span class="tf-ref">Movement 18</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-mountain-block"><summary><span class="tf-name">Mountain block</span> <span class="tf-count">8 poses · 3 forms</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#santeul-makgi">Santeul-makgi (Mountain block)</a> or <a href="/glossary.html#oesanteul-makgi">Oesanteul-makgi (Single mountain block)</a></p>
 <div class="tf-form" data-form="taegeuk-8"><p class="tf-form-name">Taegeuk Pal Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Pal Jang poses"><li><a href="/taegeuk-8.html?pose=10#player">Pose 10 · Right mountain block</a> <span class="tf-ref">Movement 5</span></li><li><a href="/taegeuk-8.html?pose=12#player">Pose 12 · Left mountain block</a> <span class="tf-ref">Movement 7</span></li></ul></div>
 <div class="tf-form" data-form="keumgang"><p class="tf-form-name">Keumgang <span>WT / Kukkiwon</span></p><ul aria-label="Keumgang poses"><li><a href="/keumgang.html?pose=12#player">Pose 12 · Mountain block</a> <span class="tf-ref">Movement 11</span> <span class="tf-kihap">kihap</span></li><li><a href="/keumgang.html?pose=15#player">Pose 15 · Mountain block</a> <span class="tf-ref">Movement 14</span></li><li><a href="/keumgang.html?pose=22#player">Pose 22 · Mountain block</a> <span class="tf-ref">Movement 21</span> <span class="tf-kihap">kihap</span></li><li><a href="/keumgang.html?pose=25#player">Pose 25 · Mountain block</a> <span class="tf-ref">Movement 24</span></li></ul></div>
 <div class="tf-form" data-form="pyongwon"><p class="tf-form-name">Pyongwon <span>WT / Kukkiwon</span></p><ul aria-label="Pyongwon poses"><li><a href="/pyongwon.html?pose=15#player">Pose 15 · Mountain block</a> <span class="tf-ref">Movement 11</span></li><li><a href="/pyongwon.html?pose=28#player">Pose 28 · Mountain block</a> <span class="tf-ref">Movement 19</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-opening-block"><summary><span class="tf-name">Opening block</span> <span class="tf-count">7 poses · 3 forms</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#hecheo-makgi">Hecheo-makgi (Scattered block)</a></p>
 <div class="tf-form" data-form="taegeuk-7"><p class="tf-form-name">Taegeuk Chil Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Chil Jang poses"><li><a href="/taegeuk-7.html?pose=19#player">Pose 19 · Opening block</a> <span class="tf-ref">Movement 14</span></li><li><a href="/taegeuk-7.html?pose=23#player">Pose 23 · Opening block</a> <span class="tf-ref">Movement 17</span></li></ul></div>
 <div class="tf-form" data-form="koryo"><p class="tf-form-name">Koryo <span>WT / Kukkiwon</span></p><ul aria-label="Koryo poses"><li><a href="/koryo.html?pose=24#player">Pose 24 · Opening block</a> <span class="tf-ref">Movement 13</span></li><li><a href="/koryo.html?pose=27#player">Pose 27 · Opening block</a> <span class="tf-ref">Movement 15</span></li></ul></div>
 <div class="tf-form" data-form="keumgang"><p class="tf-form-name">Keumgang <span>WT / Kukkiwon</span></p><ul aria-label="Keumgang poses"><li><a href="/keumgang.html?pose=2#player">Pose 2 · Opening block</a> <span class="tf-ref">Movement 1</span></li><li><a href="/keumgang.html?pose=13#player">Pose 13 · Opening block</a> <span class="tf-ref">Movement 12</span></li><li><a href="/keumgang.html?pose=23#player">Pose 23 · Opening block</a> <span class="tf-ref">Movement 22</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-opening-mountain-block"><summary><span class="tf-name">Opening mountain block</span> <span class="tf-count">2 poses · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#hecheo-santeul-makgi">Hecheo-santeul-makgi (Scattered mountain block)</a></p>
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=8#player">Pose 8 · Opening mountain block</a> <span class="tf-ref">Movement 4</span></li><li><a href="/sipjin.html?pose=17#player">Pose 17 · Opening mountain block</a> <span class="tf-ref">Movement 9</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-outside-block"><summary><span class="tf-name">Outside block</span> <span class="tf-count">17 poses · 6 forms</span></summary>
+<p class="tf-word">Kukkiwon’s name: <a href="/glossary.html#bakkat-makgi">Bakkat-makgi (Outward block)</a></p>
 <div class="tf-form" data-form="taegeuk-4"><p class="tf-form-name">Taegeuk Sa Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Sa Jang poses"><li><a href="/taegeuk-4.html?pose=12#player">Pose 12 · Left outside block</a> <span class="tf-ref">Movement 9</span></li><li><a href="/taegeuk-4.html?pose=15#player">Pose 15 · Right outside block</a> <span class="tf-ref">Movement 11</span></li></ul></div>
 <div class="tf-form" data-form="taegeuk-6"><p class="tf-form-name">Taegeuk Yuk Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Yuk Jang poses"><li><a href="/taegeuk-6.html?pose=4#player">Pose 4 · Left outside block</a> <span class="tf-ref">Movement 2 (2)</span></li><li><a href="/taegeuk-6.html?pose=7#player">Pose 7 · Right outside block</a> <span class="tf-ref">Movement 4 (2)</span></li><li><a href="/taegeuk-6.html?pose=23#player">Pose 23 · Right outside block</a> <span class="tf-ref">Movement 13 (2)</span></li><li><a href="/taegeuk-6.html?pose=26#player">Pose 26 · Left outside block</a> <span class="tf-ref">Movement 15 (2)</span></li></ul></div>
 <div class="tf-form" data-form="jitae"><p class="tf-form-name">Jitae <span>WT / Kukkiwon</span></p><ul aria-label="Jitae poses"><li><a href="/jitae.html?pose=2#player">Pose 2 · Left outside block</a> <span class="tf-ref">Movement 1</span></li><li><a href="/jitae.html?pose=5#player">Pose 5 · Right outside block</a> <span class="tf-ref">Movement 3</span></li><li><a href="/jitae.html?pose=12#player">Pose 12 · Right outside block</a> <span class="tf-ref">Movement 8</span></li></ul></div>
@@ -468,6 +502,7 @@
 <div class="tf-form" data-form="pyongwon"><p class="tf-form-name">Pyongwon <span>WT / Kukkiwon</span></p><ul aria-label="Pyongwon poses"><li><a href="/pyongwon.html?pose=12#player">Pose 12 · Right pulling backfist</a> <span class="tf-ref">Movement 9 (1)</span> <span class="tf-kihap">kihap</span></li><li><a href="/pyongwon.html?pose=13#player">Pose 13 · Left pulling backfist</a> <span class="tf-ref">Movement 9 (2)</span></li><li><a href="/pyongwon.html?pose=25#player">Pose 25 · Left pulling backfist</a> <span class="tf-ref">Movement 17 (1)</span> <span class="tf-kihap">kihap</span></li><li><a href="/pyongwon.html?pose=26#player">Pose 26 · Right pulling backfist</a> <span class="tf-ref">Movement 17 (2)</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-pulling-uppercut"><summary><span class="tf-name">Pulling uppercut</span> <span class="tf-count">4 poses · 2 forms</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#danggyeo-jireugi">Danggyeo-jireugi (Pulling and punching)</a></p>
 <div class="tf-form" data-form="taegeuk-8"><p class="tf-form-name">Taegeuk Pal Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Pal Jang poses"><li><a href="/taegeuk-8.html?pose=11#player">Pose 11 · Right pulling uppercut</a> <span class="tf-ref">Movement 6</span></li><li><a href="/taegeuk-8.html?pose=13#player">Pose 13 · Left pulling uppercut</a> <span class="tf-ref">Movement 8</span></li></ul></div>
 <div class="tf-form" data-form="taebaek"><p class="tf-form-name">Taebaek <span>WT / Kukkiwon</span></p><ul aria-label="Taebaek poses"><li><a href="/taebaek.html?pose=18#player">Pose 18 · Right pulling uppercut</a> <span class="tf-ref">Movement 10</span></li><li><a href="/taebaek.html?pose=25#player">Pose 25 · Left pulling uppercut</a> <span class="tf-ref">Movement 15</span></li></ul></div>
 </details>
@@ -475,12 +510,15 @@
 <div class="tf-form" data-form="joong-gun"><p class="tf-form-name">Joong-Gun <span>ITF</span></p><ul aria-label="Joong-Gun poses"><li><a href="/joong-gun.html?pose=2#player">Pose 2 · Left reverse knifehand block</a> <span class="tf-ref">Movement 1</span></li><li><a href="/joong-gun.html?pose=5#player">Pose 5 · Right reverse knifehand block</a> <span class="tf-ref">Movement 4</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-ridgehand-guard"><summary><span class="tf-name">Ridgehand guard</span> <span class="tf-count">1 pose · 1 form</span></summary>
+<p class="tf-word">Kukkiwon’s word for the hand: <a href="/glossary.html#sonnaldeung">Sonnaldeung (Reverse knife hand)</a></p>
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=44#player">Pose 44 · Ridgehand guard</a> <span class="tf-ref">Movement 26</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-ridgehand-opening-block"><summary><span class="tf-name">Ridgehand opening block</span> <span class="tf-count">1 pose · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#hecheo-makgi">Hecheo-makgi (Scattered block)</a> with <a href="/glossary.html#sonnaldeung">Sonnaldeung (Reverse knife hand)</a></p>
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=28#player">Pose 28 · Ridgehand opening block</a> <span class="tf-ref">Movement 16</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-rock-pushing"><summary><span class="tf-name">Rock pushing</span> <span class="tf-count">3 poses · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#bawi-milgi">Bawi-milgi (Rock pushing)</a></p>
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=27#player">Pose 27 · Rock pushing</a> <span class="tf-ref">Movement 15</span></li><li><a href="/sipjin.html?pose=32#player">Pose 32 · Rock pushing</a> <span class="tf-ref">Movement 20</span></li><li><a href="/sipjin.html?pose=42#player">Pose 42 · Rock pushing</a> <span class="tf-ref">Movement 24</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-roundhouse-kick"><summary><span class="tf-name">Roundhouse kick</span> <span class="tf-count">8 poses · 3 forms</span></summary>
@@ -489,6 +527,7 @@
 <div class="tf-form" data-form="songahm-3"><p class="tf-form-name">Songahm 3 <span>ATA</span></p><ul aria-label="Songahm 3 poses"><li><a href="/songahm-3.html?pose=5#player">Pose 5 · Left roundhouse kick</a> <span class="tf-ref">Movement 4</span></li><li><a href="/songahm-3.html?pose=27#player">Pose 27 · Right roundhouse kick</a> <span class="tf-ref">Movement 26</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-scissor-block"><summary><span class="tf-name">Scissor block</span> <span class="tf-count">6 poses · 2 forms</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#gawi-makgi">Gawi-makgi (Scissors block)</a></p>
 <div class="tf-form" data-form="taegeuk-7"><p class="tf-form-name">Taegeuk Chil Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Chil Jang poses"><li><a href="/taegeuk-7.html?pose=15#player">Pose 15 · Left scissor block</a> <span class="tf-ref">Movement 12 (1)</span></li><li><a href="/taegeuk-7.html?pose=16#player">Pose 16 · Right scissor block</a> <span class="tf-ref">Movement 12 (2)</span></li><li><a href="/taegeuk-7.html?pose=17#player">Pose 17 · Right scissor block</a> <span class="tf-ref">Movement 13 (1)</span></li><li><a href="/taegeuk-7.html?pose=18#player">Pose 18 · Left scissor block</a> <span class="tf-ref">Movement 13 (2)</span></li></ul></div>
 <div class="tf-form" data-form="taebaek"><p class="tf-form-name">Taebaek <span>WT / Kukkiwon</span></p><ul aria-label="Taebaek poses"><li><a href="/taebaek.html?pose=36#player">Pose 36 · Left scissor block</a> <span class="tf-ref">Movement 23</span></li><li><a href="/taebaek.html?pose=40#player">Pose 40 · Right scissor block</a> <span class="tf-ref">Movement 25</span></li></ul></div>
 </details>
@@ -510,12 +549,14 @@
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=10#player">Pose 10 · Right side punch</a> <span class="tf-ref">Movement 5 (2)</span> <span class="tf-kihap">kihap</span></li><li><a href="/sipjin.html?pose=19#player">Pose 19 · Left side punch</a> <span class="tf-ref">Movement 10 (2)</span> <span class="tf-kihap">kihap</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-small-hinge"><summary><span class="tf-name">Small hinge</span> <span class="tf-count">11 poses · 4 forms</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#jageun-doljjeogwi">Jageun-doljjeogwi (Small hinge)</a></p>
 <div class="tf-form" data-form="taebaek"><p class="tf-form-name">Taebaek <span>WT / Kukkiwon</span></p><ul aria-label="Taebaek poses"><li><a href="/taebaek.html?pose=20#player">Pose 20 · Small hinge</a> <span class="tf-ref">Movement 12</span></li><li><a href="/taebaek.html?pose=23#player">Pose 23 · Small hinge</a> <span class="tf-ref">Movement 14 (1)</span></li><li><a href="/taebaek.html?pose=27#player">Pose 27 · Small hinge</a> <span class="tf-ref">Movement 17</span></li><li><a href="/taebaek.html?pose=30#player">Pose 30 · Small hinge</a> <span class="tf-ref">Movement 19 (1)</span></li></ul></div>
 <div class="tf-form" data-form="pyongwon"><p class="tf-form-name">Pyongwon <span>WT / Kukkiwon</span></p><ul aria-label="Pyongwon poses"><li><a href="/pyongwon.html?pose=17#player">Pose 17 · Small hinge</a> <span class="tf-ref">Movement 12 (2)</span></li><li><a href="/pyongwon.html?pose=30#player">Pose 30 · Small hinge</a> <span class="tf-ref">Movement 20 (2)</span></li></ul></div>
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=33#player">Pose 33 · Small hinge</a> <span class="tf-ref">Movement 21 (1)</span></li><li><a href="/sipjin.html?pose=36#player">Pose 36 · Small hinge</a> <span class="tf-ref">Movement 22 (1)</span></li><li><a href="/sipjin.html?pose=39#player">Pose 39 · Small hinge</a> <span class="tf-ref">Movement 23 (1)</span></li></ul></div>
 <div class="tf-form" data-form="jitae"><p class="tf-form-name">Jitae <span>WT / Kukkiwon</span></p><ul aria-label="Jitae poses"><li><a href="/jitae.html?pose=29#player">Pose 29 · Small hinge</a> <span class="tf-ref">Movement 20</span></li><li><a href="/jitae.html?pose=32#player">Pose 32 · Small hinge</a> <span class="tf-ref">Movement 22</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-spearhand"><summary><span class="tf-name">Spearhand</span> <span class="tf-count">12 poses · 7 forms</span></summary>
+<p class="tf-word">Kukkiwon’s word for the hand: <a href="/glossary.html#pyeonsonkkeut">Pyeonsonkkeut (Spear hand)</a></p>
 <div class="tf-form" data-form="taegeuk-4"><p class="tf-form-name">Taegeuk Sa Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Sa Jang poses"><li><a href="/taegeuk-4.html?pose=3#player">Pose 3 · Right spearhand</a> <span class="tf-ref">Movement 2</span></li><li><a href="/taegeuk-4.html?pose=5#player">Pose 5 · Left spearhand</a> <span class="tf-ref">Movement 4</span></li></ul></div>
 <div class="tf-form" data-form="taebaek"><p class="tf-form-name">Taebaek <span>WT / Kukkiwon</span></p><ul aria-label="Taebaek poses"><li><a href="/taebaek.html?pose=32#player">Pose 32 · Left palm block + Right spearhand</a> <span class="tf-ref">Movement 20</span></li></ul></div>
 <div class="tf-form" data-form="sipjin"><p class="tf-form-name">Sipjin <span>WT / Kukkiwon</span></p><ul aria-label="Sipjin poses"><li><a href="/sipjin.html?pose=5#player">Pose 5 · Right spearhand</a> <span class="tf-ref">Movement 3 (2)</span></li><li><a href="/sipjin.html?pose=14#player">Pose 14 · Left spearhand</a> <span class="tf-ref">Movement 8 (2)</span></li><li><a href="/sipjin.html?pose=23#player">Pose 23 · Left spearhand</a> <span class="tf-ref">Movement 13 (2)</span></li></ul></div>
@@ -525,6 +566,7 @@
 <div class="tf-form" data-form="songahm-3"><p class="tf-form-name">Songahm 3 <span>ATA</span></p><ul aria-label="Songahm 3 poses"><li><a href="/songahm-3.html?pose=10#player">Pose 10 · Right spearhand</a> <span class="tf-ref">Movement 9</span></li><li><a href="/songahm-3.html?pose=11#player">Pose 11 · Left spearhand</a> <span class="tf-ref">Movement 10</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-swallow-strike"><summary><span class="tf-name">Swallow strike</span> <span class="tf-count">2 poses · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#jebipum-chigi">Jebipum-chigi (Swallow strike)</a></p>
 <div class="tf-form" data-form="taegeuk-4"><p class="tf-form-name">Taegeuk Sa Jang <span>WT / Kukkiwon</span></p><ul aria-label="Taegeuk Sa Jang poses"><li><a href="/taegeuk-4.html?pose=6#player">Pose 6 · Right swallow strike</a> <span class="tf-ref">Movement 5</span></li><li><a href="/taegeuk-4.html?pose=18#player">Pose 18 · Right swallow strike</a> <span class="tf-ref">Movement 13</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-target-grab"><summary><span class="tf-name">Target grab</span> <span class="tf-count">2 poses · 1 form</span></summary>
@@ -535,9 +577,11 @@
 <div class="tf-form" data-form="jitae"><p class="tf-form-name">Jitae <span>WT / Kukkiwon</span></p><ul aria-label="Jitae poses"><li><a href="/jitae.html?pose=27#player">Pose 27 · Left target hammerfist</a> <span class="tf-ref">Movement 18</span> <span class="tf-kihap">kihap</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-target-punch"><summary><span class="tf-name">Target punch</span> <span class="tf-count">2 poses · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#pyojeok-jireugi">Pyojeok-jireugi (Target punch)</a></p>
 <div class="tf-form" data-form="koryo"><p class="tf-form-name">Koryo <span>WT / Kukkiwon</span></p><ul aria-label="Koryo poses"><li><a href="/koryo.html?pose=29#player">Pose 29 · Right target punch</a> <span class="tf-ref">Movement 17</span></li><li><a href="/koryo.html?pose=37#player">Pose 37 · Left target punch</a> <span class="tf-ref">Movement 22</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-tongmilgi"><summary><span class="tf-name">Tongmilgi</span> <span class="tf-count">1 pose · 1 form</span></summary>
+<p class="tf-word">What it means: <a href="/glossary.html#tong-milgi">Tong-milgi (Log pushing)</a></p>
 <div class="tf-form" data-form="pyongwon"><p class="tf-form-name">Pyongwon <span>WT / Kukkiwon</span></p><ul aria-label="Pyongwon poses"><li><a href="/pyongwon.html?pose=3#player">Pose 3 · Tongmilgi</a> <span class="tf-ref">Movement 2</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-turning-side-kick"><summary><span class="tf-name">Turning side kick</span> <span class="tf-count">2 poses · 1 form</span></summary>
@@ -569,6 +613,7 @@
 <div class="tf-form" data-form="do-san"><p class="tf-form-name">Do-San <span>ITF</span></p><ul aria-label="Do-San poses"><li><a href="/do-san.html?pose=14#player">Pose 14 · Wedging block</a> <span class="tf-ref">Movement 13</span></li><li><a href="/do-san.html?pose=18#player">Pose 18 · Wedging block</a> <span class="tf-ref">Movement 17</span></li></ul></div>
 </details>
 <details class="tf-group" id="t-wrist-release"><summary><span class="tf-name">Wrist release</span> <span class="tf-count">3 poses · 2 forms</span></summary>
+<p class="tf-word">Kukkiwon’s name: <a href="/glossary.html#ppaegi">Ppaegi (Pulling out)</a></p>
 <div class="tf-form" data-form="taebaek"><p class="tf-form-name">Taebaek <span>WT / Kukkiwon</span></p><ul aria-label="Taebaek poses"><li><a href="/taebaek.html?pose=33#player">Pose 33 · Right wrist release</a> <span class="tf-ref">Movement 21 (1)</span></li></ul></div>
 <div class="tf-form" data-form="joong-gun"><p class="tf-form-name">Joong-Gun <span>ITF</span></p><ul aria-label="Joong-Gun poses"><li><a href="/joong-gun.html?pose=16#player">Pose 16 · Left wrist release</a> <span class="tf-ref">Movement 15</span></li><li><a href="/joong-gun.html?pose=19#player">Pose 19 · Right wrist release</a> <span class="tf-ref">Movement 18</span></li></ul></div>
 </details>

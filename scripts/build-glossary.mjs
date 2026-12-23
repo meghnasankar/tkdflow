@@ -10,14 +10,22 @@ const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
 export const PAGE = 'glossary.html';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/* Besides the source's own name (`english`) a term may have
+     also    the lessons' name for it, where that is another one
+     alias   an older or shorter name for the same technique, from the same page of the source
+     hand    true for a part of the hand: it goes together with a technique (“Scattered block with the Reverse knife hand”)
+     groups  the technique groups of the technique finder it explains; the finder links back (build-technique-index.mjs)
+     note    one more fact, with its own source */
 export function renderGlossary(data) {
   const src = data.source;
+  // “Knifehand low opening block” is a name of the block, not of the hand: a search for “low block” should not find the hand.
+  const ofTechnique = new Set(data.terms.filter((t) => !t.hand).flatMap((t) => t.groups || []));
   const entries = data.terms.map((t) => {
-    const search = [t.term, t.hangul, t.english, t.plain].filter(Boolean).join(' ');
+    const names = [t.term, t.hangul, t.english, t.also, t.alias?.term, t.alias?.hangul, ...(t.groups || []).filter((key) => !t.hand || !ofTechnique.has(key))].filter(Boolean).join(' ');
     const pages = t.pages.map((p) => `<a href="${esc(src.url)}#page=${p}" rel="noopener">p.&nbsp;${p}</a>`).join(', ');
-    return `<article class="gl-entry" id="${esc(t.id)}" data-search="${esc(search)}">
+    return `<article class="gl-entry" id="${esc(t.id)}" data-names="${esc(names)}">
 <h2><span class="gl-term">${esc(t.term)}</span>${t.hangul ? ` <span class="gl-ko" lang="ko">${esc(t.hangul)}</span>` : ''}</h2>
-<p class="gl-en">${esc(t.english)}</p>${t.plain ? `\n<p class="gl-plain">${esc(t.plain)}</p>` : ''}
+<p class="gl-en">${esc(t.english)}</p>${t.also ? `\n<p class="gl-also">In the lessons: ${esc(t.also)}</p>` : ''}${t.alias ? `\n<p class="gl-also">Also called: ${esc(t.alias.term)} <span lang="ko">${esc(t.alias.hangul)}</span></p>` : ''}${t.plain ? `\n<p class="gl-plain">${esc(t.plain)}</p>` : ''}${t.note ? `\n<p class="gl-plain">${esc(t.note.text)} <span class="gl-note-source">Source: <a href="${esc(t.note.href)}" rel="noopener">${esc(t.note.label)}</a></span></p>` : ''}
 <p class="gl-meta">Source ${pages}${t.example ? ` · <a href="${esc(t.example.href)}">${esc(t.example.label)}</a>` : ''}</p>
 </article>`;
   }).join('\n');

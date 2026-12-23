@@ -106,6 +106,12 @@ test('forum sharing URLs preserve category, search text and selected topic witho
  assert.equal(discussionUrl(),'/community.html');assert.equal(params.size,3);
 });
 
+test('forum links also carry their parts in Safari before 17, where search parameters have no “size”',()=>{
+ const size=Object.getOwnPropertyDescriptor(URLSearchParams.prototype,'size');delete URLSearchParams.prototype.size;
+ try{assert.equal(discussionUrl({topic:A}),`/community.html?topic=${A}`);assert.equal(discussionUrl(),'/community.html');}
+ finally{Object.defineProperty(URLSearchParams.prototype,'size',size);}
+});
+
 test('an assigned teen moderator can review adult submissions without gaining public posting or private-profile access',async()=>{
  const id='10000000-0000-4000-8000-000000000003';
  await user(B,tx=>tx.query('update public.profiles set age=16 where id=$1',[B]));

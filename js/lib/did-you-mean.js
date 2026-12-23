@@ -27,6 +27,9 @@ export const NOT_HERE = Object.freeze({
   'In Wha': ['inhwa'], 'Choong Jung': ['chungjung'], 'Shim Jun': ['simjun'], 'Jung Yul': ['chungyul', 'joongyul'], 'Chung San': ['choongsan'], 'Sok Bong': [], 'Chung Hae': [], 'Jhang Soo': ['jangsoo'],
   'Chul Joon': [], 'Jeong Seung': ['jungseung'],
   'Pyung-Ahn': ['pyongahn', 'pyungan', 'pyongan', 'pinan', '평안'],
+  // New poomsae made for competition. Bigak: Kukkiwon's journal, 10(2), 2019, as “Beegak” (kci.go.kr ART002481799). All four, by their Korean names:
+  // a study of 2019 on the new poomsae of the Asian Taekwondo Union (kci.go.kr ART002453627).
+  Bigak: ['beegak', 'bikak', '비각'], Himchari: ['힘차리'], Saebyeol: ['saebyul', 'saebyol', '새별'], Nareusya: ['narsha', 'nareusha', '나르샤'],
   Kicho: ['gicho', '기초'], Kibon: ['gibon', '기본'], 'Saju Jirugi': ['사주지르기'], 'Saju Makgi': ['사주막기'],
 });
 const MISSING = new Map(Object.entries(NOT_HERE).flatMap(([name, other]) => [name, ...other].map((spelling) => [normalize(spelling), name])));

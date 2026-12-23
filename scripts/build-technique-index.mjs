@@ -99,12 +99,24 @@ function renderRow(form, row) {
     + '</li>';
 }
 
+/** The line that links a technique group to the glossary entries that explain it (data/glossary.json), or nothing. The glossary has Kukkiwon's
+ *  words; where a lesson of another style is in the group, the line says so. A part of the hand goes with the technique; two techniques are a
+ *  choice (the lessons call both of Kukkiwon's mountain blocks “Mountain block”). */
+export function renderMeaning(group, terms, styleOf) {
+  const found = terms.filter((t) => t.groups?.includes(group.key)), link = (t) => `<a href="/glossary.html#${t.id}">${esc(t.term)} (${esc(t.english)})</a>`;
+  if (!found.length) return '';
+  const label = found.every((t) => t.hand) ? 'Kukkiwon’s word for the hand' : group.forms.every((f) => styleOf(f.id) === 'wt') ? 'What it means' : 'Kukkiwon’s name';
+  return `<p class="tf-word">${label}: ${[found.filter((t) => !t.hand), found.filter((t) => t.hand)].filter((part) => part.length).map((part) => part.map(link).join(' or ')).join(' with ')}</p>\n`;
+}
+
 export function renderGroups(index) {
+  const terms = JSON.parse(read('data/glossary.json')).terms;
   const forms = new Map(index.forms.map((f) => [f.id, f]));
   return index.groups.map((g) => {
     const poses = g.forms.reduce((n, f) => n + f.rows.length, 0);
     return `<details class="tf-group" id="t-${slug(g.key)}"><summary><span class="tf-name">${esc(sentence(g.key))}</span> `
       + `<span class="tf-count">${poses} pose${poses === 1 ? '' : 's'} · ${g.forms.length} form${g.forms.length === 1 ? '' : 's'}</span></summary>\n`
+      + renderMeaning(g, terms, (id) => forms.get(id).style)
       + g.forms.map((f) => {
         const form = forms.get(f.id);
         return `<div class="tf-form" data-form="${f.id}"><p class="tf-form-name">${esc(form.name)} <span>${STYLE[form.style]}</span></p><ul aria-label="${esc(form.name)} poses">`

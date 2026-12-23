@@ -151,7 +151,7 @@ test('the finder needs no account, storage or new service; its only request is t
   const src=read(file);
   assert.doesNotMatch(src,/fetch\(|localStorage|sessionStorage|account-service|createClient|supabase|XMLHttpRequest|sendBeacon|innerHTML|https?:\/\//,file);
  }
- assert.deepEqual([...read('js/pages/techniques.js').matchAll(/from '([^']+)'/g)].map(m=>m[1]).sort(),['../lib/data.js','../lib/dom.js','../lib/focus-keep.js','../lib/technique-finder.js']);
+ assert.deepEqual([...read('js/pages/techniques.js').matchAll(/from '([^']+)'/g)].map(m=>m[1]).sort(),['../lib/data.js','../lib/dom.js','../lib/focus-keep.js','../lib/search-view.js','../lib/technique-finder.js']);
  const page=read('js/pages/techniques.js');
  assert.equal((page.match(/loadJSON\(/g)||[]).length,1,'one loader call');
  assert.match(page,/loadJSON\(CUES_URL, \{ validate: cuesProblem, timeoutMs: \d+, maxLength: CUES_MAX_LENGTH \}\)/,'bounded and shape-checked');
@@ -283,7 +283,7 @@ test('the search box is rewritten only when the restored query really differs',(
  assert.equal(shouldReplaceInput('kick',''),true,'Clear empties the box');
  assert.equal(shouldReplaceInput('   ',''),false);
  assert.equal(shouldReplaceInput('x'.repeat(MAX_QUERY+5),'x'.repeat(MAX_QUERY)),false,'the capped query matches the capped box');
- assert.match(read('js/pages/techniques.js'),/if \(shouldReplaceInput\(input\.value, state\.q\)\) input\.value = state\.q;/,'the page uses this rule');
+ assert.match(read('js/pages/techniques.js'),/fillBox\(input, shouldReplaceInput\(input\.value, state\.q\) \? state\.q : input\.value\);/,'the page uses this rule');
 });
 
 test('copy promises only what the index covers: named techniques, not stances',()=>{
@@ -313,11 +313,11 @@ test('collapsed groups show a decorative expand/collapse indicator and keep nati
  assert.doesNotMatch(read('js/pages/techniques.js'),/keydown|keyup|keypress|preventDefault\(\)[^;]*summary/,'Enter and Space toggle groups natively');
 });
 
-test('on a phone the search comes first: a short note, the controls, then a collapsed “About this index”',()=>{
+test('the search comes first, then a short note and a collapsed “About this index”',()=>{
  const at=s=>{const i=main.indexOf(s);assert.ok(i>0,s);return i;};
  const hero=at('<h1>Find a technique</h1>'),stats=at('<p class="tf-stats">'),brief=at('<p class="tf-brief">'),
   controls=at('<form class="tf-controls"'),about=at('<details class="tf-about">'),results=at('<h2 id="tf-results-title">Techniques</h2>');
- assert.ok(hero<stats&&stats<brief&&brief<controls&&controls<about&&about<results,'hero, stats, note, search, about, results');
+ assert.ok(hero<controls&&controls<stats&&stats<brief&&brief<about&&about<results,'hero, search, stats, note, about, results');
  const note=main.slice(brief,main.indexOf('</p>',brief)).replace(/<[^>]+>/g,'');
  assert.match(note,/not official movement counts/,'the always-visible note says pose numbers are not counts');
  assert.ok(note.length<220,'the always-visible note stays short');

@@ -7,15 +7,19 @@
 .tf-notes { display: grid; gap: 8px; margin: 8px 0 0; padding-left: 1.2em; color: var(--gray-600); line-height: 1.65; }
 
 .tf-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; align-items: end;
-  padding: 16px; margin-bottom: 20px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50); }
+  padding: 16px; margin-bottom: 16px; scroll-margin-top: 80px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50); }
+.script-on .tf-controls[hidden] { display: grid !important; visibility: hidden; }   /* the script is on its way: its place stays free, so nothing jumps */
 .tf-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .tf-field label { font-weight: 700; font-size: .85rem; color: var(--navy); }
 .tf-field input, .tf-field select { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); font: inherit; color: var(--navy); }
 .tf-clear { min-height: 44px; }
+.tf-fields { display: contents; }
 .tf-field-check { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: center; }
 .tf-field-check input { width: 22px; height: 22px; margin: 11px 0; accent-color: var(--red-dark); }
 .tf-field-check label { font-weight: 700; color: var(--navy); cursor: pointer; }
-.tf-hint, .tf-cues-status { grid-column: 2; font-size: .85rem; color: var(--gray-600); line-height: 1.5; }
+.tf-hint { grid-column: 2; }
+.tf-cues-status { grid-column: 1 / -1; }
+.tf-hint, .tf-cues-status { font-size: .85rem; color: var(--gray-600); line-height: 1.5; }
 .tf-cues-status { color: var(--navy); }
 .tf-cues-status:focus { outline: 3px solid var(--red); outline-offset: 2px; }
 .tf-cues-retry { min-height: 44px; padding: 6px 2px; background: none; border: 0; color: var(--red-dark); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
@@ -42,7 +46,12 @@
 .tf-count { font-size: .85rem; color: var(--gray-600); }
 .tf-group[open] > summary { border-bottom: 1px solid var(--gray-200); }
 
+/* What the technique's name means, in the glossary. */
+.tf-word { padding: 10px 16px 6px; font-size: .92rem; color: var(--gray-600); }
+.tf-word a { color: var(--red-dark); text-decoration: underline; }
+
 .tf-form { padding: 10px 16px 12px; }
+.tf-word + .tf-form { padding-top: 4px; }
 .tf-form + .tf-form { border-top: 1px dashed var(--gray-200); }
 .tf-form-name { font-weight: 700; color: var(--navy); margin-bottom: 4px; }
 .tf-form-name span { margin-left: 6px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--gray-600); }
@@ -58,11 +67,34 @@
 .tf-more { margin-top: 28px; color: var(--gray-600); }
 .tf-more a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 
-@media (max-width: 768px) {
-  .tf-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .tf-field-q { grid-column: 1 / -1; }
+@media (max-width: 860px) {
+  /* Phones: title, then the box with the button for the other fields, as in the forms library. While something is searched for, the count and
+     the first result follow at once. */
+  .page-hero { padding-top: 16px; padding-bottom: 16px; }
+  .page-hero .section-label { display: none; }
+  .page-hero h1 { font-size: clamp(1.4rem, 7.2vw, 1.9rem); margin-bottom: 4px; }
+  .page-hero h1 + p { font-size: .95rem; }
+  .tf-main { padding-top: 12px; }
+  .tf-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 8px; padding: 0; border: 0; background: none; }
+  .tf-field-q { flex: 1 1 10rem; }   /* with enlarged text the button goes under the box */
+  .tf-field input[type="search"], .tf-field select { min-height: 48px; font-size: 1rem; text-overflow: ellipsis; }
+  .tf-fields { display: grid; flex: 0 0 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .filters-toggle[aria-expanded="false"] + .tf-fields { display: none; }
+  .tf-clear { justify-self: start; }
+  .tf-cues-status { flex: 0 0 100%; }
+  .script-on .tf-controls[hidden] { display: flex !important; }
+  .searching .page-hero h1 + p, .searching .tf-intro, .searching .tf-about { display: none; }
+  .searching .tf-results h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* still read out */
 }
+@media (max-width: 860px) and (max-height: 430px) {
+  /* A phone held sideways: less air, so that the first pose found is still on the screen. */
+  .searching .page-hero { padding-top: 4px; padding-bottom: 4px; }
+  .searching .tf-main { padding-top: 6px; }
+  .searching .tf-controls, .searching .tf-summary { margin-bottom: 8px; }
+  .searching .tf-word { padding-top: 6px; padding-bottom: 2px; }
+}
+@media (hover: none) { .tf-summary:focus-visible { outline: none; box-shadow: none; } }   /* the Search key of a phone moves focus to the count: no frame round it */
 @media (max-width: 480px) {
-  .tf-controls { grid-template-columns: minmax(0, 1fr); padding: 12px; }
-  .tf-group > summary, .tf-form { padding-left: 12px; padding-right: 12px; }
+  .tf-fields { grid-template-columns: minmax(0, 1fr); }
+  .tf-group > summary, .tf-word, .tf-form { padding-left: 12px; padding-right: 12px; }
 }

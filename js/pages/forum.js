@@ -14,6 +14,7 @@ import {publicTopics,publicTopic,publicReplies,canonicalUuid} from '../lib/publi
 import {createCommunityConnection,communityControls,NOTICES} from '../lib/community-connection.js';
 import {keepFocus,findKey,focusTarget,captureFocus,restoreFocus} from '../lib/focus-keep.js';
 import {normalize} from '../lib/catalog.js';
+import {fillBox} from '../lib/search-view.js';
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
 /* Topic links may carry an upper-case UUID; the database returns lower case. */
 const topicParam=v=>canonicalUuid(v)||v;
@@ -280,9 +281,9 @@ async function queue(){
  if(!entries.length)holder.prepend(h('p',{},'No pending topics or replies.'));if(!reports.length)holder.append(h('p',{},'No reports to review.'));
 }
 $('refresh-discussions').addEventListener('click',connect);$('refresh-submissions').addEventListener('click',loadSubmissions);
-$('forum-q').value=query;
-$('forum-q').addEventListener('input',e=>{query=e.target.value;writeUrl();render();});$('forum-search').addEventListener('submit',e=>e.preventDefault());$('load-moderation').addEventListener('click',queue);
-window.addEventListener('popstate',()=>{const p=new URLSearchParams(location.search);active=p.get('category')||'all';selected=topicParam(p.get('topic'));query=p.get('q')||'';$('forum-q').value=query;render();});
+fillBox($('forum-q'),query);
+$('forum-q').addEventListener('input',e=>{query=e.target.value;fillBox(e.target,query);writeUrl();render();});$('forum-search').addEventListener('submit',e=>e.preventDefault());$('load-moderation').addEventListener('click',queue);
+window.addEventListener('popstate',()=>{const p=new URLSearchParams(location.search);active=p.get('category')||'all';selected=topicParam(p.get('topic'));query=p.get('q')||'';fillBox($('forum-q'),query);render();});
 if(params.get('view')!=='resources')try{doc=await loadJSON('/data/forum.json',{validate:validateForum});topics=doc.topics;
  connection=createCommunityConnection({eligibility:createEligibilityStore(),guard,staticTopics:doc.topics,selected:()=>selected,onState:applyConnection,
   account:{getService:getAccountService,retryService:retryAccountService,currentSession,discussionAccess,listTopics,listReplies,publishedTopic},

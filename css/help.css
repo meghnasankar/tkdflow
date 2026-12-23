@@ -41,6 +41,11 @@
 .faq-search { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px; align-items: end; margin-bottom: 12px; }
 .faq-search label { font-weight: 700; color: var(--navy); display: grid; gap: 4px; }
 
+.faq-none { margin-top: 10px; }
+.faq-none ul { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; }
+.faq-none a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+#faq-ask-title { scroll-margin-top: 90px; }   /* clear of the header */
+
 /* ── member questions and moderator review ── */
 .help-main { padding-top: 28px; padding-bottom: 56px; display: grid; gap: 24px; }
 .help-panel { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 20px; }
