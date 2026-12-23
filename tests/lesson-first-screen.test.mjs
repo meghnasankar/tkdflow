@@ -21,7 +21,7 @@ const posesOf=id=>id==='taegeuk-1'?T1_POSES:createFormMotion(JSON.parse(read(`da
 test('above the player stand only the way back, the name and one line with style, belt and number of movements',()=>{
  assert.equal(forms.length,23);
  for(const f of forms){
-  const page=main(read(f.lessonUrl)),top=page.slice(page.indexOf('class="page-hero'),page.indexOf('<div class="lesson-layout">'));
+  const page=main(read(f.lessonUrl)),top=page.slice(page.indexOf('class="page-hero'),page.search(/<div class="lesson-layout[ "]/));
   assert.deepEqual([...top.matchAll(/<(a|h1|p|ul|dl|button)\b/g)].map(m=>m[1]),['a','h1','p'],f.id);
   const line=/<p class="lesson-line">([^<]+)<\/p>/.exec(top)[1].split(' · ');
   assert.deepEqual([line.at(-3),line.at(-1)],[f.organization,`${f.moves} movements`],f.id);assert.match(line.at(-2),new RegExp(`^usually .*\\b${f.belt} (belt|with)`),f.id);

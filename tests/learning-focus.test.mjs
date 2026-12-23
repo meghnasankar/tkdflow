@@ -88,9 +88,9 @@ async function myLearning(opts,view='saved'){
  const cards=()=>doc.getElementById('learning-cards').children.filter(n=>n.dataset.form);
  return {...env,...svc,cards,key:k=>doc.querySelector(`[data-fk="${k}"]`)};
 }
-async function lessonWidget(opts,id='koryo',player={subscribe(){},select(){},index:0}){
+async function lessonWidget(opts,id='koryo',player={subscribe(){},select(){},index:0},video=false){
  const env=installDom({url:`https://tkdflow.com/${id}.html`});const {doc,el}=env;
- doc.body.append(el('main',{id:'main'},el('div',{class:'lesson-layout'},el('section',{class:'player-card',id:'player'}),el('section',{class:'move-panel'}),el('section',{class:'info-section'}))));
+ doc.body.append(el('main',{id:'main'},el('div',{class:'lesson-layout'},el('section',{class:'player-card',id:'player'}),...(video?[el('p',{class:'lesson-video'})]:[]),el('section',{class:'move-panel'}),el('section',{class:'info-section'}))));
  const svc=await service(opts);
  const {mountLessonLearning}=await import('../js/lib/learning-ui.js');
  mountLessonLearning({id,title:'Koryo',count:52,player});
@@ -852,6 +852,16 @@ test('the box with Save form comes late, so it stands below the player and nothi
  assert.match(css,/\.lesson-learning \{ grid-area: learning; \}/);
  assert.match(css,/\.lesson-layout\.has-learning \{ grid-template-areas: "player list" "learning list" "info list"; grid-template-rows: auto auto 1fr; \}/);
  assert.match(css,/@media \(max-width: 960px\) \{[^@]*\.lesson-layout\.has-learning \{ grid-template-areas: "player" "learning" "list" "info"; grid-template-rows: none; \}/);
+});
+
+test('with a video line below the player, the box comes after it: Tab and a screen reader follow the picture',async()=>{
+ const env=await lessonWidget({},'koryo',undefined,true);try{
+  const order=['player-card','lesson-video','lesson-learning','move-panel','info-section'];
+  assert.deepEqual(env.doc.querySelector('.lesson-layout').children.map(n=>n.getAttribute('class')),order);
+  // The rows of the grid on a phone have the same order.
+  const css=readFileSync(new URL('../css/lesson.css',import.meta.url),'utf8');
+  assert.match(css,/\.lesson-layout\.has-video\.has-learning \{ grid-template-areas: "player" "video" "learning" "list" "info";/);
+ }finally{await done(env);}
 });
 
 test('the line about the study position keeps its room when Play makes it shorter, so the list below it does not move', () => {

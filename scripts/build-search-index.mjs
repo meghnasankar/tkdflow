@@ -19,6 +19,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buildTechniqueIndex } from './build-technique-index.mjs';
 import { pageFile, placeNames } from './build-event-pages.mjs';
+import { askedFor } from './form-videos.mjs';
 import { STANCES } from '../js/lib/technique-names.js';
 
 const ROOT = new URL('..', import.meta.url);
@@ -35,8 +36,9 @@ const LISTS = ['companions.html'];
 /** The pages with the events of one place: its name, and how people ask for it. The events themselves are searched in the list. */
 const places = new Map(json('layout/event-places.json').places.map((place) => [pageFile(place), { names: placeNames(place), organization: place.kind === 'organization' || undefined }]));
 
-/** Parts whose words are only the frame of what a script shows there: no text to find. */
-const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title', 'competitions.html#by-place'];
+/** Parts that are no answer: their words are only the frame of what a script shows there, or a list of videos with the name of an organization above
+ *  it. Who asks “what is ITF” wants the page that explains it. */
+const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title', 'competitions.html#by-place', ...['wt', 'itf', 'ata'].map((style) => `videos.html#whole-forms-${style}`)];
 
 /** What people type for a page or a part of one that does not say it in these words. The key is the address without the first slash; an address that is
  *  gone stops the build. A word that stands only in the description of layout/pages.json belongs here too: that text is written for search engines. */
@@ -54,6 +56,9 @@ const ALSO_ASKED = {
   'companions.html': ['print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'chart', 'poomsae chart', 'forms chart', 'pattern chart', 'picture chart', 'wall chart', 'poster', 'poomsae poster', 'test yourself', 'quiz'],
   'school-forms.html': ['my school', 'curriculum', 'belt order', 'for teachers', 'for instructors', 'for coaches', 'send a list to students', 'qr code'],
   'videos.html': ['videos', 'youtube', 'movies', 'video gallery'],
+  'videos.html#vg-taegeuk-1': ['Taegeuk 1 move by move video'],
+  'videos.html#vg-taegeuk-8': ['Taegeuk 8 jumping kicks video'],
+  'videos.html#whole-forms': ['real speed', 'full speed', 'real time', 'form videos', 'poomsae videos', 'pattern videos', 'watch a form', 'watch a person do a form', 'whole form', 'videos of Kukkiwon WT poomsae', 'videos of ITF patterns', ...askedFor(json('data/forms.json'))],
   'history.html': ['who invented taekwondo', 'where taekwondo comes from'],
   'competitions.html': ['tournaments', 'competitions', 'calendar', 'event calendar', 'tournament near me', 'championships', 'saved events', 'google calendar', 'calendar subscription', 'events by year, country and discipline', 'events by state', 'events by country', 'tournaments by state'],
   'belt-test.html': ['belt test', 'belt exam', 'grading', 'promotion test', 'test for the next belt', 'what to know for a belt test', 'how to prepare for a belt test'],

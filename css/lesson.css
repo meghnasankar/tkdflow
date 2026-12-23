@@ -510,3 +510,14 @@ body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
   .floor-map [aria-current] text { fill: HighlightText; }
   .floor-map [role="button"]:focus-visible .floor-cell { stroke: CanvasText; }
 }
+
+/* A person performing the form: one line right below the player, for whoever has just watched the figure. Its row exists only where the page has it. */
+.lesson-video { grid-area: video; padding: 12px 16px; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); color: var(--gray-600); font-size: .92rem; line-height: 1.6; overflow-wrap: anywhere; }
+.lesson-video a { padding-block: 3px; color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.lesson-layout.has-video { grid-template-areas: "player list" "video list" "info list"; grid-template-rows: auto auto 1fr; }
+.lesson-layout.has-video.has-learning { grid-template-areas: "player list" "video list" "learning list" "info list"; grid-template-rows: auto auto auto 1fr; }
+@media(max-width:960px){
+ .lesson-layout.has-video { grid-template-areas: "player" "video" "list" "info"; grid-template-rows: none; }
+ .lesson-layout.has-video.has-learning { grid-template-areas: "player" "video" "learning" "list" "info"; grid-template-rows: none; }
+}
+.lesson-study .lesson-video { display: none; }

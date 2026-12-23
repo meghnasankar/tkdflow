@@ -11,13 +11,14 @@
      <!-- layout:header -->…<!-- /layout:header -->
      <!-- layout:footer -->…<!-- /layout:footer -->
    and declares its navigation key with <body data-page="…">.
-   The 23 lesson pages also share the block on top, their player, the top of “All poses”, what is said about the form, the help section and the links
+   The 23 lesson pages also share the block on top, their player, the line with a video of a person (scripts/form-videos.mjs), the top of “All poses”, what is said about the form, the help section and the links
    to the forms before and after them (layout/lesson-*.html, in regions of the same names; the order is that of data/forms.json).
    The forms library gets the plain list that is shown without JavaScript (“forms-plain”). */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { typicalBelt, usualBelt, aboutName, nameSources } from './form-notes.mjs';
+import { renderLessonVideo, renderFormVideos } from './form-videos.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -198,6 +199,12 @@ export function renderPage(page, html) {
   out = replaceRegion(out, 'header', renderHeader(page), page.file);
   out = replaceRegion(out, 'footer', renderFooter(), page.file);
   if (page.file === 'forms.html') out = replaceRegion(out, 'forms-plain', renderPlainForms(), page.file);
+  if (form) {
+    // Without a video the row for its line would leave a gap below the player, so only a page that has one says so.
+    const line = renderLessonVideo(form);
+    out = replaceRegion(out, 'lesson-video', line, page.file).replace(/<div class="lesson-layout(?: has-video)?">/, `<div class="lesson-layout${line && ' has-video'}">`);
+  }
+  if (page.file === 'videos.html') out = replaceRegion(out, 'form-videos', renderFormVideos(forms), page.file);
   if (form && aboutName(form)) out = replaceRegion(out, 'lesson-name-sources', renderNameSources(form), page.file);
   return out;
 }
