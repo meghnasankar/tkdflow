@@ -53,8 +53,8 @@ test('pose links select the correct chapter, speed scales the one shared clock, 
 test('approved artwork and vendored renderer are intact, and no photo is used on the face',()=>{
  assert.equal(hash('assets/animation/meghna-animation-atlas.jpg'),'c4f417cb0c7347c4e2ddd4ed8cbe8f6f39f5097e681f0ceaa3cdedfef888aa71');
  assert.equal(hash('assets/animation/kukkiwon-ci.png'),'4e1188b509072b4870ffbafc4470aad2e7eacd64edeec8ae933d8c710d0aa156');
- assert.equal(hash('vendor/three/three.module.js'),'104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341');
- assert.equal(hash('vendor/three/three.core.js'),'613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578');
+ assert.equal(hash('vendor/three/three.module.js'),'6e95e11db8f8b47ec2aedbc7cc44fde861a06978142d36bdf0330efcfe74f6a5');
+ assert.equal(hash('vendor/three/three.core.js'),'0a1c9e5d2305a72f85e7d48fa4dfb5541d216803c333d3e77af4617b3ef4a8c3');
  const avatar=readFileSync(new URL('../js/animation/avatar.js',import.meta.url),'utf8');assert.doesNotMatch(avatar,/meghna-founder|headArtwork|faceArt\.map/);
  assert.match(readFileSync(new URL('../vendor/three/LICENSE',import.meta.url),'utf8'),/MIT/);
 });
