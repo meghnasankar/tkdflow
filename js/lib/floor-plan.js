@@ -14,6 +14,20 @@ const EITHER = new Set(['closed', 'parallel', 'crane', 'cross', undefined]);
 export const SAME_LINE = 0.65;
 const ON_LINE = 0.45;   // a place without a line of its own belongs to one this near
 
+/* With the weight on the back foot the hips stay where she stood before, and a number there would hide her step: in Taegeuk 7 the steps to the left
+   would stand right of the middle, against the diagrams of the books. So these stances count from the front foot, unless the next movement goes on the
+   same way and ends behind that foot: a number never stands ahead of the one after it. Everything along the way she faces only, so that the lines stay. */
+const ON_BACK_FOOT = new Set(['cat', 'back', 'rear-foot']);
+function takeSteps(places, plans) {
+  for (let i = places.length - 2; i > 0; i--) {
+    const { pelvis, facing, stance, feet, lead } = plans[places[i].last].after, foot = ON_BACK_FOOT.has(stance) && feet?.[lead]?.pos;
+    if (!foot) continue;
+    const way = [Math.sin(facing * Math.PI / 180), Math.cos(facing * Math.PI / 180)], ahead = ([x, z]) => (x - pelvis[0]) * way[0] + (z - pelvis[2]) * way[1];
+    const next = i + 1 < places.length - 1 && places[i + 1].facing === places[i].facing ? ahead(places[i + 1].raw) : Infinity, step = Math.max(0, Math.min(ahead([foot[0], foot[2]]), next));
+    places[i].raw = [pelvis[0] + way[0] * step, pelvis[2] + way[1] * step];
+  }
+}
+
 /** Every movement of a form with the poses that belong to it, where it ends and the way it faces there. */
 export function floorPlan({ poses, plans }) {
   const places = [];
@@ -23,6 +37,7 @@ export function floorPlan({ poses, plans }) {
     if (numbers.length && last.numbers.length && last.numbers.at(-1) === numbers.at(-1)) Object.assign(last, place, { first: last.first });   // (a movement of several poses)
     else places.push(place);
   });
+  takeSteps(places, plans);
   const lines = findLines(places);
   settle(places, lines);
   const start = places[0], end = places.at(-1), moves = places.slice(1, -1);

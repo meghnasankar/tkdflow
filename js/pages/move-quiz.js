@@ -28,7 +28,7 @@ function addressOf({ forms: value, ask }) {
   return location.pathname + (query && `?${query}`);
 }
 function fillForms() {
-  const all = (style) => `All ${STYLES[style]} lessons (${forms.filter((f) => f.style === style).length})`, styles = Object.keys(STYLES).filter((style) => forms.some((f) => f.style === style));
+  const all = (style) => `All ${STYLES[style].split(' / ')[0]} lessons (${forms.filter((f) => f.style === style).length})`, styles = Object.keys(STYLES).filter((style) => forms.some((f) => f.style === style));
   replaceChildren($('mq-forms'), h('option', { value: 'first' }, 'First forms: Taegeuk 1 to 3 (WT)'), styles.map((style) => h('option', { value: style }, all(style))),
     styles.map((style) => h('optgroup', { label: `One form, ${STYLES[style]}` }, forms.filter((f) => f.style === style).map((f) => h('option', { value: f.id }, f.name)))));
 }

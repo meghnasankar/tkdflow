@@ -130,5 +130,5 @@ export function storageMessage(state){
  if(state==='corrupt')return 'Saved checkmarks on this browser could not be read, so the checklist started empty. Checking an item replaces the unreadable data.';
  if(state==='damaged')return 'The checkmarks saved in this browser became unreadable, so your latest checkmark wasn’t saved. Your checkmarks are still shown here; checking or unchecking an item replaces the unreadable data.';
  if(state==='unsaved')return 'Some of your latest checkmarks aren’t saved in this browser yet. They’re still shown here, and the page tries again when you check or uncheck an item.';
- return 'Checkmarks are saved on this browser only.';
+ return '';   // the text below the buttons says where checkmarks are kept; this line is for what goes wrong
 }

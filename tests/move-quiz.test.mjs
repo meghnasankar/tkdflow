@@ -37,7 +37,7 @@ test('every question of every style has one right name and three wrong ones of t
 test('names that mean the same, or are part of each other, never stand together', () => {
   for (const [a, b] of [['low block', 'knifehand low block'], ['outside block', 'outside high block'], ['outside block', 'knifehand block'], ['inside block', 'palm block'], ['diamond block', 'high block'], ['back stance', 'fixed stance'],
     ['walking stance', 'low stance'], ['side kick', 'turning side kick'], ['front kick', 'jump front kick'], ['backfist', 'assisted backfist'], ['hammerfist', 'side punch'],
-    ['knifehand high block', 'outside block'], ['knifehand high block', 'knifehand side block'], ['pulling backfist', 'pulling uppercut']]) {
+    ['knifehand high block', 'outside block'], ['knifehand high block', 'knifehand side block'], ['pulling backfist', 'pulling uppercut'], ['bull block', 'high block'], ['hooking block', 'knifehand block'], ['reverse knifehand block', 'upward palm block']]) {
     assert.ok(clash(a, b, 'wt') && clash(b, a, 'wt'), `${a} / ${b}`);
     assert.ok(all.filter((q) => q.answer === a && (q.move.style === 'wt' || !a.startsWith('knifehand high'))).every((q) => !namesBeside(q, moves).includes(b)), `${b} beside ${a}`);
   }

@@ -139,12 +139,14 @@ test('the copied link opens the plan for the chosen form; when copying is refuse
 });
 
 test('a tick writes only the count: the unchanged line about storage is not written again',async()=>{
- const p=await open('?form=koryo');
+ let p=await open('?form=koryo',{storage:null});
  try{
-  const line=p.$('bt-storage'),was=line.firstChild,count=p.$('bt-progress').firstChild;
+  p.check('ask-form');const line=p.$('bt-storage'),was=line.firstChild,count=p.$('bt-progress').firstChild;assert.ok(was,'what goes wrong is told');
   p.check('watch');
   assert.ok(line.firstChild===was,'the same text is still there');assert.ok(p.$('bt-progress').firstChild!==count);
  }finally{p.done();}
+ p=await open('?form=koryo');
+ try{p.check('watch');assert.equal(p.$('bt-storage').textContent,'','nothing to say as long as all is well: where checkmarks are kept stands below the buttons');}finally{p.done();}
 });
 
 test('a browser that refuses to store says so, and the plan still works',async()=>{

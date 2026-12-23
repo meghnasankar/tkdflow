@@ -53,6 +53,8 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 .ft-chips a:hover { border-color: var(--red); }
 
 .ft-tools { margin: 12px 0 18px; padding: 14px 16px; border-left: 3px solid var(--navy); background: var(--gray-50); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; display: grid; gap: 6px; }
+.ft-actions .btn-sm, .ft-elsewhere .btn-sm { min-height: 44px; }
+.ft-items a { padding: 3px 0; }   /* 24 px high for a finger, and no line moves */
 .ft-progress { font-weight: 700; color: var(--navy); }
 .ft-elsewhere { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .ft-actions { display: flex; flex-wrap: wrap; gap: 8px; }
