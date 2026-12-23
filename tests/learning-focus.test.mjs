@@ -18,7 +18,8 @@ export function setupNeeded(){return false;}`;
 register('data:text/javascript,'+encodeURIComponent(`export async function resolve(s,c,next){
  if(/(^|\\/)learning-service\\.js$/.test(s))return {url:'data:text/javascript,'+encodeURIComponent(${JSON.stringify(FAKE)}),shortCircuit:true};
  return next(s,c);}`));
-const {LearningState}=await import(REAL);
+const {LearningState,getLearningService:realLearningService}=await import(REAL);
+const {ELIGIBILITY_KEY,INELIGIBLE}=await import('../js/lib/age-gate.js');
 const {createBrowserLearningStore,applyLearningPatch}=await import('../js/lib/learning-model.js');
 
 const forms=JSON.parse(readFileSync(new URL('../data/forms.json',import.meta.url),'utf8'));
@@ -27,7 +28,7 @@ const row=(form_id,over={})=>({form_id,saved:true,last_pose:null,pose_count:null
 let run=0;
 
 /** Fake account server: my_learning returns `rows`; each set_learning waits for release(). */
-function server(rows){
+function server(rows,serverNow='2026-11-18T12:00:00Z'){
  const data=new Map(rows.map(r=>[r.form_id,{...r}])),calls=[],waiting=[];
  const client={rpc:(name,args)=>{
   if(name==='my_learning')return Promise.resolve({data:{version:1,records:[...data.values()]},error:null});
@@ -43,16 +44,17 @@ function server(rows){
    const a=next.args,patch={};
    if(a.save_form!==null)patch.saved=a.save_form;if(a.practise!==null)patch.practised=a.practise;if(a.reset_progress)patch.reset=true;
    if(a.pose_index!==null){patch.last_pose=a.pose_index;patch.pose_count=a.pose_total;}
-   const record=applyLearningPatch(data.get(a.lesson_id),a.lesson_id,patch,'2026-11-18T12:00:00Z');
+   const now=serverNow,record=applyLearningPatch(data.get(a.lesson_id),a.lesson_id,patch,now);
+   if(record&&a.practise!==null)record.studied_at=now;   // supabase/learning.sql dates every change of the mark, a removed one too
    if(record)data.set(a.lesson_id,record);else data.delete(a.lesson_id);
    next.resolve({data:{version:1,record},error:null});
   },
   get waiting(){return waiting.length;}};
 }
-async function service({mode='account',rows=[],owner='owner-1',browserRows=null,blocked=false}={}){
+async function service({mode='account',rows=[],owner='owner-1',browserRows=null,blocked=false,serverNow}={}){
  if(browserRows)localStorage.setItem('tkdflow.learning.browser.v1',JSON.stringify({version:1,records:browserRows}));
  const s=new LearningState({browserStore:createBrowserLearningStore(()=>globalThis.localStorage),ms:60000});
- const srv=server(rows);
+ const srv=server(rows,serverNow);
  globalThis.__learnTest={service:s};
  if(mode==='account')await s.connect(srv.client,owner);
  else{localStorage.setItem('tkdflow.learning.browser.v1',JSON.stringify({version:1,records:rows}));if(blocked)localStorage.getItem=localStorage.setItem=()=>{throw new Error('SecurityError (synthetic)');};await s.connect(null,null);}
@@ -75,21 +77,22 @@ async function library(opts={}){
  return {...env,...svc,save:id=>doc.querySelector(`[data-fk="save:${id}"]`)};
 }
 async function myLearning(opts,view='saved'){
- const env=installDom({url:`https://tkdflow.com/learning.html?view=${view}`,fetch:fetchJson});const {doc,el}=env;
+ const env=installDom({url:`https://tkdflow.com/learning.html?view=${view}`,fetch:opts.fetch||fetchJson});const {doc,el}=env;
  doc.body.append(el('main',{id:'main'},el('p',{id:'learning-status'}),el('button',{type:'button',id:'learning-refresh'}),el('button',{type:'button',id:'learning-retry'}),
   el('a',{id:'learning-sign-in',href:'/auth.html'}),el('div',{id:'learning-import'},el('button',{type:'button',id:'learning-import-button'})),
-  el('p',{id:'learning-summary'}),el('div',{id:'learning-tabs'}),el('div',{id:'learning-cards'})));
+  el('div',{id:'learning-tools',hidden:''},el('section',{id:'learning-next',hidden:''}),el('p',{id:'learning-summary'}),el('div',{id:'learning-tabs'}),
+   el('div',{id:'learning-order-field',hidden:''},el('select',{id:'learning-order'}))),el('div',{id:'learning-cards'})));
  const svc=await service(opts);
  await import(`../js/pages/learning.js?run=${++run}`);await settle(10);
  const cards=()=>doc.getElementById('learning-cards').children.filter(n=>n.dataset.form);
  return {...env,...svc,cards,key:k=>doc.querySelector(`[data-fk="${k}"]`)};
 }
-async function lessonWidget(opts,id='koryo'){
+async function lessonWidget(opts,id='koryo',player={subscribe(){},select(){},index:0}){
  const env=installDom({url:`https://tkdflow.com/${id}.html`});const {doc,el}=env;
  doc.body.append(el('main',{id:'main'},el('div',{class:'lesson-layout'})));
  const svc=await service(opts);
  const {mountLessonLearning}=await import('../js/lib/learning-ui.js');
- mountLessonLearning({id,title:'Koryo',count:52,player:{subscribe(){},select(){},index:0}});
+ mountLessonLearning({id,title:'Koryo',count:52,player});
  return {...svc,...env,key:k=>doc.querySelector(`.lesson-learning [data-fk="${k}"]`)};
 }
 const done=async env=>{env.srv?.flush();await settle(5);env.restore();globalThis.__learnTest=null;};
@@ -586,4 +589,181 @@ test('Library: while searching, only a warning about saved forms stands between 
   p.save('koryo').click();await p.srv.release('fail');await settle(10);assert.equal(status.dataset.kind,'warning');
   p.doc.getElementById('clear-filters').click();assert.equal(searching(),false);
  }finally{await done(p);}
+});
+
+/* ── when a form was last studied ── */
+const daysBack=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d.toISOString();};
+const studied=(id,n,over={})=>row(id,{last_pose:3,pose_count:52,studied_at:daysBack(n),updated_at:daysBack(n),...over});
+
+test('My learning: a card says when the form was last studied, with the exact date in a time element, and nothing untrue without one',async()=>{
+ const env=await myLearning({rows:[studied('koryo',3),studied('taegeuk-1',2,{last_pose:null,pose_count:null,practised:true,saved:false}),row('chon-ji'),
+  studied('do-san',0,{studied_at:'2001-01-01T00:00:00Z'}),row('dan-gun',{saved:false,practised:true})]},'all');
+ try{
+  const card=id=>env.cards().find(c=>c.dataset.form===id),line=id=>card(id).querySelectorAll('p')[1].textContent;
+  assert.equal(line('koryo'),'Last studied 3 days ago: pose 4 of 52');
+  const time=card('koryo').querySelector('time');assert.equal(time.getAttribute('datetime'),daysBack(3));assert.match(time.getAttribute('title'),/^[A-Z][a-z]+ \d+, \d{4}$/);
+  assert.equal(line('taegeuk-1'),'Last studied 2 days ago','a practiced form without a pose is not called “Saved for later”');
+  assert.equal(line('chon-ji'),'Saved for later');assert.equal(line('dan-gun'),'Marked as practiced');
+  assert.equal(line('do-san'),'Last studied: pose 4 of 52','a date that cannot be true is left out');assert.equal(card('do-san').querySelector('time'),null);
+ }finally{await done(env);}
+});
+
+test('My learning: the order is chosen, kept in the address with the view, and followed by Back',async()=>{
+ const env=await myLearning({rows:[studied('koryo',3),studied('taegeuk-1',20),studied('chon-ji',0)]},'saved');
+ try{
+  const order=env.doc.getElementById('learning-order'),shown=()=>env.cards().map(c=>c.dataset.form);
+  assert.equal(env.doc.getElementById('learning-order-field').hidden,false);assert.equal(order.value,'recent');
+  assert.deepEqual(shown(),['chon-ji','koryo','taegeuk-1']);
+  order.focus();order.value='longest';order.dispatchEvent(env.event('change'));
+  assert.deepEqual(shown(),['taegeuk-1','koryo','chon-ji']);is(env.doc.activeElement,order,'focus stays on the control');
+  assert.equal(env.location.search,'?view=saved&sort=longest');
+  env.key('view:progress').click();assert.equal(env.location.search,'?view=progress&sort=longest','another view keeps the order');
+  env.location.search='?view=saved';env.win.dispatchEvent(env.event('popstate'));
+  assert.equal(order.value,'recent');assert.deepEqual(shown(),['chon-ji','koryo','taegeuk-1']);
+ }finally{await done(env);}
+});
+
+test('My learning: an address with an order opens in it; an unknown one is ignored; one form needs no order',async()=>{
+ for(const [address,first] of [['saved&sort=longest','taegeuk-1'],['saved&sort=constructor','koryo']]){
+  const env=await myLearning({rows:[studied('koryo',3),studied('taegeuk-1',20)]},address);
+  try{assert.equal(env.cards()[0].dataset.form,first);assert.equal(env.doc.getElementById('learning-order').value,first==='koryo'?'recent':'longest');}finally{await done(env);}
+ }
+ const one=await myLearning({rows:[studied('koryo',3)]});
+ try{assert.equal(one.doc.getElementById('learning-order-field').hidden,true);}finally{await done(one);}
+});
+
+test('My learning: one suggestion opens the form left longest at its last pose, and goes away with the account it came from',async()=>{
+ const env=await myLearning({rows:[studied('koryo',3),studied('taegeuk-1',15),studied('chon-ji',40,{saved:false})]},'all');
+ try{
+  const box=env.doc.getElementById('learning-next');
+  assert.equal(box.hidden,false);assert.equal(box.querySelectorAll('a').length,1);
+  assert.match(box.textContent,/^Go back to Taegeuk Il Jang\?.*: 2 weeks ago\./);assert.equal(env.key('next').getAttribute('href'),'/taegeuk-1.html?resume=1#player');
+  env.key('next').focus();
+  let answer;const wait=env.s.connect({rpc:()=>new Promise(resolve=>{answer=resolve;})},'owner-2');await settle(2);
+  assert.equal(box.hidden,true);assert.equal(box.textContent,'','nothing of the old account stays while the next one loads');
+  is(env.doc.activeElement,env.doc.getElementById('learning-summary'),'focus is not lost');
+  answer({data:{version:1,records:[]},error:null});await wait;
+ }finally{await done(env);}
+});
+
+test('My learning: no counts are shown before the list is there',async()=>{
+ let arrive;const catalog=new Promise(resolve=>{arrive=async()=>resolve(await fetchJson());});
+ const env=await myLearning({rows:[studied('koryo',1)],fetch:()=>catalog},'all');
+ try{
+  const tools=env.doc.getElementById('learning-tools'),summary=env.doc.getElementById('learning-summary');
+  assert.equal(tools.hidden,true);assert.equal(summary.textContent,'','not “0 saved”');
+  await arrive();await settle(5);
+  assert.equal(tools.hidden,false);assert.match(summary.textContent,/^1 saved/);
+ }finally{await arrive();await done(env);}
+});
+
+const box=env=>env.doc.querySelector('.lesson-learning'),boxLines=env=>box(env).querySelectorAll('p').map(p=>p.textContent);
+test('lesson box: marking a form as practiced says once, when it is saved, that the date is noted; a second press says the mark is gone',async()=>{
+ const env=await lessonWidget({rows:[row('koryo')]});
+ try{
+  const [,,said]=box(env).querySelectorAll('p');assert.equal(said.getAttribute('role'),'status');assert.equal(said.textContent,'');
+  let writes=0;const set=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(Object.getPrototypeOf(said)),'textContent').set;
+  Object.defineProperty(said,'textContent',{configurable:true,get(){return this.childNodes.map(n=>n.textContent).join('');},set(v){if(v)writes++;set.call(this,v);}});
+  env.key('practised').click();
+  assert.equal(said.textContent,'','not said while it is still being saved');
+  await env.srv.release('fail');await settle(5);assert.equal(said.textContent,'','nor when saving failed');
+  env.s.retry();await settle(2);await env.srv.release();await settle(5);
+  assert.equal(said.textContent,'Marked as practiced. Today’s date is noted.');
+  env.s.update('koryo',{last_pose:4,pose_count:52});await env.srv.release();await settle(5);
+  assert.equal(writes,1,'said once, and it stays while the lesson plays');
+  env.key('practised').click();await env.srv.release();await settle(5);
+  assert.equal(said.textContent,'Practiced mark removed.');assert.equal(env.s.get('koryo').practised,false);
+ }finally{await done(env);}
+});
+
+test('lesson box: a form practiced on an earlier day can be dated again without losing its mark, and Play does not take the button away',async()=>{
+ const listeners=[],player={subscribe:fn=>listeners.push(fn),select(){},index:0};
+ const env=await lessonWidget({mode:'browser',rows:[studied('koryo',15,{practised:true})]},'koryo',player);
+ try{
+  assert.equal(boxLines(env)[0],'Last studied 2 weeks ago: pose 4 of 52.');assert.ok(env.key('practised-again'));
+  assert.equal(env.s.get('koryo').studied_at,daysBack(15),'opening a lesson is not studying it');
+  for(const fn of listeners)fn({index:5,cause:'play'});
+  assert.equal(boxLines(env)[0],'Last studied today: pose 6 of 52.','using the player moves the date');
+  assert.equal(env.s.get('koryo').practised,true);assert.ok(env.key('practised-again'),'nothing above the player goes away on Play');
+  env.key('practised-again').focus();env.key('practised-again').click();
+  assert.equal(env.s.get('koryo').practised,true);assert.equal(boxLines(env)[2],'Today’s date is noted. Your practiced mark stays.');
+  is(env.doc.activeElement,env.key('practised-again'),'focus stays on the button that was pressed');
+  env.doc.activeElement.click();env.doc.activeElement.click();
+  assert.equal(env.s.get('koryo').practised,true,'Enter pressed twice or held never removes the mark');
+  assert.equal(boxLines(env)[2],'Today’s date is noted. Your practiced mark stays.');
+  env.s.update('koryo',{practised:false});assert.equal(env.key('practised-again'),null);
+  is(env.doc.activeElement,box(env).querySelector('.learning-storage-note'),'when the button does go away, focus never lands on the one that changes the mark');
+ }finally{await done(env);}
+});
+
+test('lesson box: a removed mark leaves the date alone in the browser; in an account, which dates it today, the box says so',async()=>{
+ const browser=await lessonWidget({mode:'browser',rows:[studied('koryo',15,{practised:true})]});
+ try{
+  browser.key('practised').click();
+  assert.deepEqual([boxLines(browser)[0],boxLines(browser)[2]],['Last studied 2 weeks ago: pose 4 of 52.','Practiced mark removed.']);
+ }finally{await done(browser);}
+ for(const [days,said] of [[15,'Practiced mark removed. The “last studied” date is now today.'],[0,'Practiced mark removed.']]){
+  const env=await lessonWidget({rows:[studied('koryo',days,{practised:true})],serverNow:new Date().toISOString()});
+  try{
+   env.key('practised').click();await env.srv.release();await settle(5);
+   assert.deepEqual([boxLines(env)[0],boxLines(env)[2]],['Last studied today: pose 4 of 52.',said]);
+  }finally{await done(env);}
+ }
+});
+
+/** Runs `body` with a clock that can be moved on by whole days. */
+async function withClock(body){
+ const Real=Date;let days=0;
+ const moved=()=>{const d=new Real();d.setDate(d.getDate()+days);return d.getTime();};
+ globalThis.Date=class extends Real{constructor(...a){if(a.length)super(...a);else super(moved());}static now(){return moved();}};
+ try{await body(n=>{days=n;});}finally{globalThis.Date=Real;}
+}
+test('lesson box: a tab looked at again the next day no longer says that today’s date is noted, and the form can be dated again',()=>withClock(async setDays=>{
+ const env=await lessonWidget({mode:'browser',rows:[studied('koryo',15,{practised:true})]});
+ try{
+  env.key('practised-again').click();assert.equal(boxLines(env)[2],'Today’s date is noted. Your practiced mark stays.');
+  setDays(1);env.key('practised-again').click();
+  assert.equal(new Date(env.s.get('koryo').studied_at).toDateString(),new Date().toDateString(),'a press on the next day counts, also before the page was drawn again');
+  setDays(2);env.s.emit();
+  assert.equal(boxLines(env)[0],'Last studied yesterday: pose 4 of 52.');assert.equal(boxLines(env)[2],'');
+ }finally{await done(env);}
+}));
+
+test('the service that every page uses draws again when the visitor comes back on another day',()=>withClock(async setDays=>{
+ const env=installDom({url:'https://tkdflow.com/learning.html',session:{[ELIGIBILITY_KEY]:INELIGIBLE}});   // browser saves only: the account service is not asked
+ try{
+  const learning=realLearningService();await settle(5);
+  assert.equal(learning.mode,'browser');let draws=0;learning.subscribe(()=>draws++);const before=draws;
+  env.doc.dispatchEvent(env.event('visibilitychange'));assert.equal(draws,before,'the same day');
+  setDays(1);env.doc.dispatchEvent(env.event('visibilitychange'));assert.equal(draws,before+1);
+ }finally{await settle(5);env.restore();}
+}));
+
+test('lesson box: using the player never sets the practiced mark, and a form practiced today is not offered again',async()=>{
+ const listeners=[],player={subscribe:fn=>listeners.push(fn),select(){},index:0};
+ const env=await lessonWidget({rows:[row('koryo')]},'koryo',player);
+ try{
+  for(const cause of ['play','advance','select','ended'])for(const fn of listeners)fn({index:cause.length,cause});
+  while(env.srv.waiting){await env.srv.release();await settle(5);}
+  assert.ok(env.srv.calls.length);assert.ok(env.srv.calls.every(call=>call.practise===null));
+ }finally{await done(env);}
+ const today=await lessonWidget({rows:[studied('koryo',0,{practised:true})]});
+ try{assert.equal(today.key('practised-again'),null);}finally{await done(today);}
+});
+
+test('the storage message is not written again while it stays the same, on My learning and in the lesson box',async()=>{
+ const count=el=>{let n=0;const replace=el.replaceChildren;el.replaceChildren=function(...a){n++;return replace.apply(this,a);};return ()=>n;};
+ for(const open of [()=>myLearning({mode:'browser',rows:[studied('koryo',3)]}),()=>lessonWidget({mode:'browser',rows:[studied('koryo',3)]})]){
+  const env=await open();
+  try{
+   const status=env.doc.getElementById('learning-status')||env.doc.querySelector('.lesson-learning .learning-storage-note'),writes=count(status);
+   assert.match(status.textContent,/browser only/);env.s.update('koryo',{last_pose:9,pose_count:52});assert.equal(writes(),0);
+  }finally{await done(env);}
+ }
+});
+
+test('the study buttons are 44 px high, and the footer does not jump when the forms arrive',()=>{
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.learning-main \.btn-sm, \.learning-card \.btn-sm, \.lesson-learning \.btn-sm \{ min-height:44px; \}/);
+ for(const rule of [/\.reset-learning \{[^}]*min-height:44px/,/\.learning-order select \{ min-height:44px/,/\.learning-order select \{ font-size:min\(1rem, 8\.5vw\)/,/\.learning-main \{[^}]*min-height:calc\(100vh - 300px\)/])assert.match(css,rule);
 });

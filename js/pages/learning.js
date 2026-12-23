@@ -1,17 +1,29 @@
 import {loadInto,showEmpty} from '../lib/data.js';
 import {validateForms} from '../lib/validators.js';
 import {getLearningService,learningMessage} from '../lib/learning-service.js';
-import {learningCard,savingBusy,readyToSave} from '../lib/learning-ui.js';
+import {learningCard,studiedTime,openLabel,savingBusy,readyToSave} from '../lib/learning-ui.js';
+import {learningUrl,studiedDate,sortLearning,formToRevisit} from '../lib/learning-model.js';
 import {h} from '../lib/dom.js';
 import {keepFocus,findKey,setHidden,setDisabled} from '../lib/focus-keep.js';
 const $=id=>document.getElementById(id),service=getLearningService();
 const VIEWS={all:'All learning',saved:'Saved forms',progress:'In progress',practised:'Practiced'};
-let forms=[],loaded=false,view=new URLSearchParams(location.search).get('view')||'all',snapshot=service.snapshot();
-if(!VIEWS[view])view='all';
+const ORDERS={recent:'Last studied first',longest:'Longest ago first'};
+let forms=[],loaded=false,drawn=false,view='all',order='recent',snapshot=service.snapshot();
+function readAddress(){const p=new URLSearchParams(location.search);view=Object.hasOwn(VIEWS,p.get('view'))?p.get('view'):'all';order=Object.hasOwn(ORDERS,p.get('sort'))?p.get('sort'):'recent';}
+function writeAddress(){const p=new URLSearchParams();if(view!=='all')p.set('view',view);if(order!=='recent')p.set('sort',order);history.pushState(null,'',location.pathname+(p.toString()?`?${p}`:''));}
+readAddress();
+/** One calm suggestion, never a count or a goal: children read this. */
+function renderNext(records){
+ const box=$('learning-next'),record=formToRevisit([...records.values()]),form=record&&forms.find(f=>f.id===record.form_id);
+ keepFocus(box,()=>box.replaceChildren(...(form?[h('h2',{},`Go back to ${form.name}?`),
+  h('p',{},'Of your saved and practiced forms, this is the one you studied longest ago: ',studiedTime(studiedDate(record)),'.'),
+  h('a',{class:'btn btn-primary btn-sm','data-fk':'next','aria-label':`${openLabel(record)}: ${form.name}`,href:learningUrl(form.id,record)},openLabel(record))]:[])),{fallback:()=>$('learning-summary')});
+ box.hidden=!form;
+}
 function render(){
  const state=snapshot,records=new Map(state.records.map(row=>[row.form_id,row])),all=forms.filter(form=>records.has(form.id));
  const match=(form,key)=>{const r=records.get(form.id);return key==='saved'?r.saved:key==='progress'?r.last_pose!==null&&!r.practised:key==='practised'?r.practised:true;};
- $('learning-status').textContent=learningMessage(state);
+ const message=learningMessage(state);if($('learning-status').textContent!==message)$('learning-status').textContent=message;   // the same words written again would be read out again
  // Transient controls that go away while focused (Retry after it starts, Refresh while
  // loading, Import when nothing is left to import) hand focus to the status message.
  const statusEl=$('learning-status');
@@ -20,10 +32,17 @@ function render(){
  const busy=savingBusy(state)?'true':'false';
  setDisabled($('learning-refresh'),state.mode==='loading',statusEl);$('learning-refresh').setAttribute('aria-disabled',busy);
  setHidden($('learning-import'),state.mode!=='account'||!service.browserRecords().length,statusEl);$('learning-import-button').setAttribute('aria-disabled',busy);
- keepFocus($('learning-tabs'),()=>$('learning-tabs').replaceChildren(...Object.entries(VIEWS).map(([key,label])=>h('button',{type:'button',class:'btn btn-secondary btn-sm','aria-pressed':String(view===key),'data-fk':`view:${key}`,'data-learning-key':`view:${key}`,on:{click:()=>{view=key;const p=key==='all'?'':`?view=${key}`;history.pushState(null,'',location.pathname+p);render();}}},`${label} (${all.filter(form=>match(form,key)).length})`))));
+ // Counts and suggestions wait for the first list: zeros that change a moment later are wrong, and would push the page down.
+ const loading=!loaded||state.mode==='loading';
+ if(loading&&!drawn)return;
+ drawn=true;$('learning-tools').hidden=false;
+ renderNext(records);
+ keepFocus($('learning-tabs'),()=>$('learning-tabs').replaceChildren(...Object.entries(VIEWS).map(([key,label])=>h('button',{type:'button',class:'btn btn-secondary btn-sm','aria-pressed':String(view===key),'data-fk':`view:${key}`,'data-learning-key':`view:${key}`,on:{click:()=>{view=key;writeAddress();render();}}},`${label} (${all.filter(form=>match(form,key)).length})`))));
  $('learning-summary').textContent=`${all.filter(f=>match(f,'saved')).length} saved · ${all.filter(f=>match(f,'progress')).length} in progress · ${all.filter(f=>match(f,'practised')).length} marked practiced`;
- if(!loaded||state.mode==='loading'){$('learning-cards').replaceChildren();return;}
- const shown=all.filter(form=>match(form,view)).sort((a,b)=>(records.get(b.id).studied_at||records.get(b.id).updated_at||'').localeCompare(records.get(a.id).studied_at||records.get(a.id).updated_at||''));
+ if(loading){$('learning-cards').replaceChildren();return;}
+ const byId=new Map(all.filter(form=>match(form,view)).map(form=>[form.id,form]));
+ const shown=sortLearning([...byId.keys()].map(id=>records.get(id)),order==='longest').map(record=>byId.get(record.form_id));
+ $('learning-order').value=order;setHidden($('learning-order-field'),all.length<2,$('learning-summary'));
  const cards=$('learning-cards'),before=[...cards.children].map(n=>n.dataset?.form).filter(Boolean);
  // If the focused card leaves this view (e.g. Unsave on Saved), focus goes to
  // the card now in its place, then the empty-state link, then the summary.
@@ -41,5 +60,7 @@ service.subscribe(state=>{snapshot=state;render();});
 $('learning-retry').addEventListener('click',()=>service.retry());
 $('learning-refresh').addEventListener('click',()=>{const live=service.snapshot();if(live.mode!=='loading'&&!savingBusy(live))service.refresh();});
 $('learning-import-button').addEventListener('click',()=>{if(readyToSave(service))service.importBrowser();});
-window.addEventListener('popstate',()=>{view=new URLSearchParams(location.search).get('view')||'all';if(!VIEWS[view])view='all';render();});
+$('learning-order').append(...Object.entries(ORDERS).map(([value,label])=>h('option',{value},label)));
+$('learning-order').addEventListener('change',e=>{order=e.target.value;writeAddress();render();});
+window.addEventListener('popstate',()=>{readAddress();render();});
 loadInto($('learning-cards'),'/data/forms.json',{title:'Your form catalog could not load.',validate:validateForms,onData:data=>{forms=data;loaded=true;render();}});

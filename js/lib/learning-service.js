@@ -73,6 +73,11 @@ export class LearningState {
   }
  }
 }
+/** "Yesterday" goes stale in a tab that stays open, as phone tabs do: draw again when the visitor comes back on another day. */
+export function watchDay(learning,doc=document,now=()=>new Date()){
+ let day=now().toDateString();
+ doc.addEventListener('visibilitychange',()=>{const next=now().toDateString();if(doc.visibilityState==='visible'&&next!==day){day=next;learning.emit();}});
+}
 let singleton;
 export function getLearningService(){
  if(singleton)return singleton;
@@ -94,7 +99,7 @@ export function getLearningService(){
   if(result.error){learning.client=client;learning.unavailable();return;}
   await learning.connect(client,result.session?.user?.id||null);
  }
- learning.start=start;start();
+ learning.start=start;start();watchDay(learning);
  window.addEventListener('storage',event=>{if(event.key===GUEST_KEY&&learning.mode==='browser')learning.connect(learning.client,null);});
  return learning;
 }
