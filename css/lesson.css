@@ -92,6 +92,7 @@ main :is(a, button, input, select, textarea, summary, [tabindex]), footer a { sc
 .move-panel-header h2 { color: white; font-size: 1rem; }
 .move-panel-header span { font-size: .8rem; color: rgba(255,255,255,.78); }
 .move-list { max-height: 620px; overflow-y: auto; list-style: none; position: relative; }
+.move-list:empty { height: 620px; }   /* the poses come with the script: what stands below them keeps its place */
 .move-row {
   width: 100%; display: flex; align-items: flex-start; gap: 12px; text-align: left;
   padding: 11px 16px; border-bottom: 1px solid var(--gray-100);
@@ -130,6 +131,7 @@ main :is(a, button, input, select, textarea, summary, [tabindex]), footer a { sc
   .lesson-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "player" "list" "info"; grid-template-rows: none; }
   .lesson-layout.has-learning { grid-template-areas: "player" "learning" "list" "info"; grid-template-rows: none; }
   .move-list { max-height: 420px; }
+  .move-list:empty { height: 420px; }
 }
 @media (max-width: 420px) {
   .info-grid { grid-template-columns: minmax(0, 1fr); }
