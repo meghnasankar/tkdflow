@@ -49,24 +49,28 @@ function server(rows){
   },
   get waiting(){return waiting.length;}};
 }
-async function service({mode='account',rows=[],owner='owner-1',browserRows=null}={}){
+async function service({mode='account',rows=[],owner='owner-1',browserRows=null,blocked=false}={}){
  if(browserRows)localStorage.setItem('tkdflow.learning.browser.v1',JSON.stringify({version:1,records:browserRows}));
  const s=new LearningState({browserStore:createBrowserLearningStore(()=>globalThis.localStorage),ms:60000});
  const srv=server(rows);
  globalThis.__learnTest={service:s};
  if(mode==='account')await s.connect(srv.client,owner);
- else{localStorage.setItem('tkdflow.learning.browser.v1',JSON.stringify({version:1,records:rows}));await s.connect(null,null);}
+ else{localStorage.setItem('tkdflow.learning.browser.v1',JSON.stringify({version:1,records:rows}));if(blocked)localStorage.getItem=localStorage.setItem=()=>{throw new Error('SecurityError (synthetic)');};await s.connect(null,null);}
  return {s,srv};
 }
 const fetchJson=async url=>({ok:true,status:200,text:async()=>JSON.stringify(forms),json:async()=>forms,url});
 
 async function library(opts={}){
  const env=installDom({url:'https://tkdflow.com/forms.html'+(opts.search||''),fetch:fetchJson});const {doc,el}=env;
- doc.body.append(el('main',{id:'main'},el('p',{id:'hero-summary'}),el('form',{id:'search-form'},el('input',{type:'search',id:'search'})),
-  el('div',{id:'org-tabs'}),el('details',{id:'filters'},el('span',{id:'filter-count'}),el('div',{id:'belt-options'}),el('div',{id:'level-options'}),el('input',{type:'checkbox',id:'lesson-only'})),
-  el('select',{id:'sort'}),el('button',{type:'button',id:'clear-filters'}),el('div',{id:'forms-active-filters'}),el('p',{id:'results-summary'}),el('p',{id:'technique-hint',hidden:''}),
-  el('p',{id:'forms-learning-status'}),el('button',{type:'button',id:'forms-learning-retry'}),el('div',{id:'forms-grid'})));
+ doc.body.append(el('main',{id:'main'},el('details',{class:'fold-narrow hero-more'},el('p',{id:'hero-summary'})),el('form',{id:'search-form'},el('input',{type:'search',id:'search'})),
+  el('div',{id:'org-tabs'}),el('button',{type:'button',id:'filters-toggle',class:'filters-toggle','aria-expanded':'false','aria-controls':'filter-and-sort'}),
+  el('div',{id:'filter-and-sort'},el('select',{id:'sort'}),el('details',{id:'filters'},el('span',{id:'filter-count'}),el('div',{id:'belt-options'}),el('div',{id:'level-options'}),el('input',{type:'checkbox',id:'lesson-only'})),
+   el('button',{type:'button',id:'clear-filters'})),el('div',{id:'forms-active-filters'}),el('p',{id:'results-summary'}),el('p',{id:'technique-hint',hidden:''}),
+  el('p',{id:'forms-learning-status'}),el('button',{type:'button',id:'forms-learning-retry'}),el('div',{class:'forms-layout'},el('div',{id:'forms-grid'}))));
  const svc=await service(opts);
+ if(opts.typed)doc.getElementById('search').value=opts.typed;
+ if(opts.knows)globalThis.CSS.supports=rule=>rule===opts.knows;
+ if(opts.media)env.win.matchMedia=q=>({matches:opts.media.includes(q),addEventListener(){},removeEventListener(){}});
  await import(`../js/pages/forms.js?run=${++run}`);await settle(10);
  return {...env,...svc,save:id=>doc.querySelector(`[data-fk="save:${id}"]`)};
 }
@@ -426,8 +430,9 @@ test('Library: White, or a search for “white belt”, says where the first WT 
  const START='WT / Kukkiwon schools usually start with Taegeuk Il Jang. It is under Yellow Belt here.';
  assert.match(readFileSync(new URL('../forms.html',import.meta.url),'utf8'),/<p class="technique-hint" id="technique-hint" hidden><\/p>/,'the line is on the page');
  const TECHNIQUE='Looking for a technique? See every lesson pose for “block”.',WT='taegeuk-1.html',FINDER='/techniques.html?q=block';
- for(const [search,text,links] of [['?belt=white',START,[WT]],['?belt=white&org=wt',START,[WT]],['?q=white+belt',START,[WT]],['?q=white+belt+forms',START,[WT]],['?belt=white&org=itf','',[]],['?q=white+belt&org=itf','',[]],['','',[]],['?q=koryo+forms','',[]],['?q=black+belt+form','',[]],
-  ['?q=block',TECHNIQUE,[FINDER]],['?belt=white&q=block',START+' '+TECHNIQUE,[WT,FINDER]]]){
+ for(const [search,text,links] of [['?belt=white',START,[WT]],['?belt=white&org=wt',START,[WT]],['?q=white+belt',START,[WT]],['?q=white+belt+forms',START,[WT]],['?q=show+me+the+white+belt+form',START,[WT]],['?q=show+me+the+white+belt+poomsae',START,[WT]],['?belt=white&org=itf','',[]],['?q=white+belt&org=itf','',[]],['','',[]],['?q=koryo+forms','',[]],['?q=black+belt+form','',[]],['?q=pal','',[]],
+  ['?q=block',TECHNIQUE,[FINDER]],['?belt=white&q=block',START+' '+TECHNIQUE,[WT,FINDER]],
+  ['?q=which+taegeuk+has+a+side+kick','Looking for a technique? See every lesson pose for “side kick” in the Taegeuk forms.',['/techniques.html?q=Taegeuk+side+kick']],['?q=koryo+side+kick','Looking for a technique? See every lesson pose for “side kick” in Koryo.',['/techniques.html?q=side+kick&form=koryo']]]){
   const p=await library({search});
   try{
    const hint=p.doc.getElementById('technique-hint');
@@ -451,5 +456,134 @@ test('Library search: the closest name leads across series, and the sort control
   assert.doesNotMatch(p.doc.getElementById('results-summary').textContent,/closest/);
   assert.equal(label(p.doc),'Curriculum order','the default option keeps its plain label when another sort is chosen');
   assert.equal(p.doc.getElementById('sort').value,'name');
+ }finally{await done(p);}
+});
+
+test('Library search: “Did you mean Koryo?” makes that search here, without the other filters, and moves to the count',async()=>{
+ const p=await library({search:'?q=korio&org=itf&belt=blue&sort=name'}),$=id=>p.doc.getElementById(id);globalThis.innerHeight=800;
+ try{
+  assert.equal($('results-summary').textContent,'Showing 0 of 23 forms matching “korio”. Did you mean Koryo?');
+  const link=$('results-summary').querySelector('a');assert.equal(link.getAttribute('href'),'/forms.html?q=Koryo','an ordinary address for a new tab');
+  const other=p.event('click',{bubbles:true,cancelable:true});other.metaKey=true;link.dispatchEvent(other);assert.equal(other.defaultPrevented,false);assert.equal(p.location.search,'?q=korio&org=itf&belt=blue&sort=name');
+  const click=p.event('click',{bubbles:true,cancelable:true});link.focus();link.dispatchEvent(click);assert.equal(click.defaultPrevented,true);
+  assert.equal(p.location.search,'?q=Koryo&sort=name','the chosen order stays');assert.equal($('search').value,'Koryo');assert.deepEqual(cardOrder(p.doc),['koryo']);
+  assert.ok(p.doc.activeElement===$('results-summary'),'the link is gone, so focus is on the count');assert.equal(p.doc.scrolls.length,0,'which is in view');assert.equal($('results-summary').textContent,'Showing 1 of 23 forms matching “Koryo”.');
+ }finally{delete globalThis.innerHeight;await done(p);}
+});
+
+test('Library search: after “Did you mean” the count is brought back from under the header; the link itself never stops there',async()=>{
+ const p=await library({search:'?q=korio'}),$=id=>p.doc.getElementById(id);globalThis.innerHeight=800;
+ try{const link=$('results-summary').querySelector('a');link.focus();$('results-summary').rect={top:-30,bottom:-7};link.dispatchEvent(p.event('click',{bubbles:true,cancelable:true}));
+  assert.ok(p.doc.activeElement===$('results-summary'));assert.equal(p.doc.scrolls.length,1);assert.ok(p.doc.scrolls[0].element===$('search-form'));}finally{delete globalThis.innerHeight;await done(p);}
+ assert.match(readFileSync(new URL('../css/forms.css',import.meta.url),'utf8'),/\n\.did-you-mean a \{[^}]*scroll-margin-top: 1[0-2]\dpx;/);
+ assert.match(readFileSync(new URL('../styles.css',import.meta.url),'utf8'),/\n\.active-filters button \{[^}]*scroll-margin-top: 1[0-2]\dpx;/);
+});
+
+test('Library: clearing on a phone with the filters unfolded keeps the page where it is and goes to the count, unless the header covers it; elsewhere the search box is next, clear of the header',async()=>{
+ assert.match(readFileSync(new URL('../css/forms.css',import.meta.url),'utf8'),/\n\.results-summary \{[^}]*scroll-margin-top: 90px;/);
+ const PHONE=['(max-width: 860px)','(pointer: coarse)'];
+ for(const [media,open,which,to] of [[PHONE,true,'#clear-filters','results-summary'],[PHONE,true,'.filter-clear','results-summary'],[PHONE,true,'.filter-chip','results-summary'],[PHONE,false,'.filter-chip','results-summary'],[PHONE,false,'.filter-clear','search'],[null,true,'#clear-filters','search'],[null,false,'.filter-chip','results-summary']]){
+  const p=await library({search:'?belt=red',media}),$=id=>p.doc.getElementById(id),what=`${media}, ${open?'open':'closed'}, ${which}`;
+  try{
+   if(open)$('filters-toggle').dispatchEvent(p.event('click',{bubbles:true}));
+   const button=p.doc.querySelector(which);button.focus();button.dispatchEvent(p.event('click',{bubbles:true}));
+   assert.equal(p.location.search,'',what);assert.ok(p.doc.activeElement===$(to),`${what}: ${p.doc.activeElement?.id}`);assert.deepEqual(p.doc.scrolls.map(s=>[s.element.id,s.options.block]),[...(to==='search'?[['search-form','nearest']]:[]),...(which==='#clear-filters'?[]:[['results-summary','nearest']])],what);assert.equal($('filters-toggle').getAttribute('aria-expanded'),String(open),`${what}: the filters stay as they are`);
+  }finally{await done(p);}
+ }
+});
+
+test('Library search: a form that is not here, a number no style has, and a technique each get their own answer',async()=>{
+ for(const [search,answer,buttons] of [['?q=toi+gye',' Toi-Gye is not in the library yet.',['Clear search and filters']],['?q=Taegeuk+9',' The library has Taegeuk 1 to 8.',['Clear search and filters']],['?q=kicks','',['Clear search and filters','See every lesson pose for “kick”']],
+  ['?q=back+stance','',['Clear search and filters','See every lesson pose for “back stance”']],
+  ['?q=taegeuk+front+kick','',['Clear search and filters','See every lesson pose for “front kick” in the Taegeuk forms']],['?q=which+itf+pattern+has+a+roundhouse+kick','',['Clear search and filters','See every lesson pose for “roundhouse kick”']],['?q=tong+il',' Tong-Il is not in the library yet.',['Clear search and filters']],['?q=you+shin',' Did you mean Yoo-Sin? It is not in the library yet.',['Clear search and filters']],['?q=zzzz','',['Clear search and filters']]]){
+  const p=await library({search}),$=id=>p.doc.getElementById(id);
+  try{
+   assert.equal($('results-summary').textContent.replace(/^.*?”\./,''),answer,search);assert.deepEqual($('forms-grid').querySelectorAll('button,a').map(b=>b.textContent.trim()),buttons,search);
+   assert.equal($('forms-grid').querySelector('a')?.getAttribute('href')??null,{'?q=kicks':'/techniques.html?q=kick','?q=back+stance':'/techniques.html?q=back+stance&cues=1','?q=taegeuk+front+kick':'/techniques.html?q=Taegeuk+front+kick','?q=which+itf+pattern+has+a+roundhouse+kick':'/techniques.html?q=roundhouse+kick'}[search]??null,search);
+   assert.equal($('technique-hint').hidden,true,`${search}: the finder is offered once, in the empty list`);
+  }finally{await done(p);}
+ }
+});
+
+test('Library: an older browser on a wide screen cannot unfold the links by its styles alone, so the script does it, and only there',async()=>{
+ for(const [wide,knows,open] of [[true,false,true],[true,true,false],[false,false,false]]){
+  const p=await library({media:wide?['(min-width: 861px)']:null,knows:knows&&'selector(::details-content)'});
+  try{assert.equal(Boolean(p.doc.querySelector('.fold-narrow').open),open,`wide ${wide}, knows ::details-content ${knows}`);}finally{await done(p);}
+ }
+});
+
+test('Library: the count names the order that was chosen; in a narrow window the opened panel makes way for the forms',async()=>{
+ const PHONE=['(max-width: 860px)','(pointer: coarse)'];
+ // The last ones: chosen with a keyboard that is attached to the phone, by touch after that, and on a phone that was turned and is wide now.
+ for(const [media,open,folds,by=[]] of [[PHONE,true,true],[PHONE,false,false],[['(max-width: 860px)'],true,true],[['(max-width: 860px)'],true,true,['pointerdown']],[['(max-width: 860px)'],true,false,['keydown']],[null,true,false],[PHONE,true,false,['keydown']],[PHONE,true,true,['keydown','pointerdown']],[['(pointer: coarse)'],true,false]]){
+  const p=await library({media}),$=id=>p.doc.getElementById(id),button=$('filters-toggle'),sort=$('sort'),what=`${media}, panel ${open?'open':'closed'}, ${by}`;
+  try{
+   assert.equal($('results-summary').textContent,'Showing 23 of 23 forms.','the usual order needs no words');
+   if(open){button.dispatchEvent(p.event('click',{bubbles:true}));assert.equal(button.getAttribute('aria-expanded'),'true');}
+   sort.focus();for(const kind of by)sort.dispatchEvent(p.event(kind,{bubbles:true}));sort.value='name';sort.dispatchEvent(p.event('change',{bubbles:true}));
+   assert.equal($('results-summary').textContent,'Showing 23 of 23 forms, sorted by name (A–Z).',what);assert.equal(cardOrder(p.doc)[0],'chon-ji');
+   assert.equal(button.getAttribute('aria-expanded'),String(open&&!folds),what);assert.equal(p.doc.scrolls.length,folds?1:0,what);
+   assert.ok(p.doc.activeElement===(folds?$('results-summary'):sort),`${what}: with a keyboard every arrow key is a choice, so the sort box keeps focus`);
+  }finally{await done(p);}
+ }
+ for(const [search,words] of [['?q=Koryo&sort=name','Showing 1 of 23 forms matching “Koryo”.'],['?q=gun&sort=moves-desc','Showing 2 of 23 forms matching “gun”, sorted by movements (most first).']]){
+  const p=await library({search});try{assert.equal(p.doc.getElementById('results-summary').textContent,words);}finally{await done(p);}
+ }
+});
+
+test('Library: one press of the filter button shows the filters even if they were closed while the window was wide',async()=>{
+ for(const before of ['false','true']){
+  const p=await library(),$=id=>p.doc.getElementById(id),button=$('filters-toggle'),press=()=>button.dispatchEvent(p.event('click',{bubbles:true}));
+  try{button.setAttribute('aria-expanded',before);$('filters').open=false;press();assert.deepEqual([$('filters').open,button.getAttribute('aria-expanded')],[true,'true'],before);press();assert.equal(button.getAttribute('aria-expanded'),'false','the next one folds them');}finally{await done(p);}
+ }
+});
+
+test('Library: on phones the line about saving makes way for a search, but not when it says that a save failed or will not last',async()=>{
+ const kind=p=>[p.doc.getElementById('forms-learning-status').dataset.kind,p.doc.getElementById('forms-learning-status').textContent];
+ let p=await library({mode:'browser'});try{const [k,text]=kind(p);assert.equal(k,'note',text);}finally{await done(p);}
+ p=await library({mode:'browser',blocked:true});try{const [k,text]=kind(p);assert.equal(k,'warning');assert.match(text,/last only while this page stays open/);}finally{await done(p);}
+ p=await library();try{assert.equal(kind(p)[0],'note');p.save('koryo').dispatchEvent(p.event('click',{bubbles:true}));await settle();await p.srv.release('fail');await settle(10);assert.equal(kind(p)[0],'warning',kind(p)[1]);}finally{await done(p);}
+});
+
+test('Library search: words typed before the script came are used; the address wins over what a browser puts back',async()=>{
+ let p=await library({typed:'koryo'});try{assert.deepEqual(cardOrder(p.doc),['koryo']);assert.equal(p.doc.getElementById('search').value,'koryo');assert.equal(p.location.search,'?q=koryo','a reload keeps them');assert.equal(p.history.entries.length,1);}finally{await done(p);}
+ p=await library({search:'?q=Jitae',typed:'koryo'});try{assert.deepEqual(cardOrder(p.doc),['jitae']);assert.equal(p.doc.getElementById('search').value,'Jitae');assert.equal(p.location.search,'?q=Jitae');}finally{await done(p);}
+});
+
+test('Library search: when Safari has reset the box after Back, the words are still in it, and a style chosen then keeps them',async()=>{
+ const p=await library({search:'?q=koryo'}),box=p.doc.getElementById('search'),back=()=>{box.value=box.defaultValue||'';return box.value;};
+ try{
+  assert.equal(back(),'koryo');p.doc.getElementById('org-tabs').querySelectorAll('button')[1].click();assert.equal(p.location.search,'?q=koryo&org=wt');assert.deepEqual(cardOrder(p.doc),['koryo']);
+  box.value='jitae';box.dispatchEvent(p.event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,190));assert.equal(back(),'jitae','words that were typed');
+  p.history.pushState(null,'','/forms.html?q=dosan');p.win.dispatchEvent(p.event('popstate'));assert.equal(back(),'dosan','words from the address');
+  p.doc.querySelector('.filter-clear').click();assert.equal(back(),'','a cleared box stays empty');
+ }finally{await done(p);}
+ const early=await library({typed:'koryo'});try{const typed=early.doc.getElementById('search');assert.equal(typed.defaultValue,'koryo','words typed before the script came');}finally{await done(early);}
+});
+
+test('Library search: typing brings the count into view when it is hidden, and Search moves focus there; the styles keep their full names',async()=>{
+ const p=await library(),$=id=>p.doc.getElementById(id),box=$('search'),count=$('results-summary');
+ try{
+  globalThis.innerHeight=664;box.focus();count.rect={top:300,bottom:323};
+  const type=async words=>{box.value=words;box.dispatchEvent(p.event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,190));};
+  await type('koryo');assert.match(count.textContent,/^Showing 1 of 23/);assert.equal(p.doc.scrolls.length,0,'in view: nothing moves');
+  $('search-form').rect={top:615,bottom:687};count.rect={top:700,bottom:723};await type('jitae');assert.equal(p.doc.scrolls.length,1);assert.ok(p.doc.scrolls[0].element===$('search-form'));assert.ok(p.doc.activeElement===box);
+  $('search-form').dispatchEvent(p.event('submit',{bubbles:true,cancelable:true}));assert.ok(p.doc.activeElement===count);assert.equal(p.doc.scrolls.length,2);
+  assert.deepEqual($('org-tabs').querySelectorAll('button').map(b=>b.textContent.replace(/ \(\d+\)$/,'')),['All styles','WT / Kukkiwon','ITF','ATA / Songahm']);
+  assert.deepEqual($('org-tabs').querySelectorAll('.rest').map(s=>s.textContent),[' styles',' / Kukkiwon',' / Songahm'],'what a phone leaves out');
+ }finally{delete globalThis.innerHeight;await done(p);}
+});
+
+test('Library: the Filters button opens and closes the fields',async()=>{
+ const p=await library(),button=p.doc.getElementById('filters-toggle');
+ try{for(const open of ['true','false']){button.click();assert.equal(button.getAttribute('aria-expanded'),open);}}finally{await done(p);}
+});
+
+test('Library: while searching, only a warning about saved forms stands between the count and the forms',async()=>{
+ const p=await library({search:'?q=koryo',rows:[row('koryo')]}),status=p.doc.getElementById('forms-learning-status'),searching=()=>p.doc.querySelector('.forms-layout').classList.contains('searching');
+ try{
+  assert.equal(searching(),true);assert.equal(status.dataset.kind,'note');
+  p.save('koryo').click();await p.srv.release('fail');await settle(10);assert.equal(status.dataset.kind,'warning');
+  p.doc.getElementById('clear-filters').click();assert.equal(searching(),false);
  }finally{await done(p);}
 });

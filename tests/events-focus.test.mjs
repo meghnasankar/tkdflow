@@ -12,19 +12,22 @@ const RealDate=Date;
 let clock=Date.parse('2026-11-18T12:00:00Z'),run=0;
 class FakeDate extends RealDate{constructor(...a){super(...(a.length?a:[clock]));}static now(){return clock;}}
 
-async function page({search=''}={}){
- const env=installDom({url:`https://tkdflow.com/competitions.html${search}`,fetch:async url=>({ok:true,status:200,text:async()=>JSON.stringify(data),json:async()=>data,url})});
+async function page({search='',typed='',early}={}){
+ let send;const sent=new Promise(r=>{send=r;});   // the list arrives only after `early`
+ const env=installDom({url:`https://tkdflow.com/competitions.html${search}`,fetch:async url=>(await sent,{ok:true,status:200,text:async()=>JSON.stringify(data),json:async()=>data,url})});
  const {doc,el}=env;
  const selects=['year','organization','country','region','kind','style','level','type'].map(k=>el('select',{id:`ev-${k}`}));
  const form=el('form',{id:'event-filters'},el('input',{type:'search',id:'ev-q'}),...selects,el('input',{type:'month',id:'ev-month'}),el('input',{type:'checkbox',id:'ev-major'}),
-  el('button',{type:'button',id:'ev-this-month'},'This month'),el('details',{class:'event-advanced'},el('span',{id:'event-filter-count'})));
+  el('button',{type:'button',id:'ev-filters-toggle',class:'filters-toggle','aria-expanded':'false'},'Filters'),el('button',{type:'button',id:'ev-this-month'},'This month'),el('details',{class:'event-advanced'},el('span',{id:'event-filter-count'})));
  doc.body.append(el('main',{},el('p',{id:'events-overview'}),el('p',{id:'events-coverage'}),form,
   ...['upcoming','past','announced','all'].map(s=>el('button',{type:'button','data-status':s},s)),
-  el('div',{id:'events-active-filters'}),el('p',{id:'events-summary','aria-live':'polite'}),el('div',{id:'events-list'}),el('p',{id:'events-reviewed'})));
+  el('p',{id:'events-summary','aria-live':'polite'}),el('button',{type:'button',id:'ev-unstated',hidden:''}),el('div',{id:'events-active-filters'}),el('div',{id:'events-list'}),el('p',{id:'events-reviewed'})));
+ if(typed)doc.getElementById('ev-q').value=typed;
  let tick=null;
  globalThis.setInterval=fn=>{tick=fn;return 1;};globalThis.clearInterval=()=>{tick=null;};
  globalThis.Date=FakeDate;
  await import(`../js/pages/events.js?run=${++run}`);
+ early?.(env);send();
  await settle();
  const list=doc.getElementById('events-list');
  const cards=()=>list.children.filter(n=>n.dataset.event);
@@ -171,4 +174,137 @@ test('Back/Forward restores filters without moving focus',async()=>{
   is(env.doc.activeElement,search);
   assert.equal(env.doc.querySelector('[data-status="past"]').getAttribute('aria-pressed'),'true');
  }finally{await cleanup(env);}
+});
+
+test('the address names the filters also in Safari before 17, where search parameters have no “size”',async()=>{
+ const size=Object.getOwnPropertyDescriptor(URLSearchParams.prototype,'size');delete URLSearchParams.prototype.size;
+ let env;try{
+  env=await page({search:'?organization=AAU'});env.doc.querySelector('[data-status="all"]').click();
+  const asked=new URLSearchParams(env.location.search);assert.equal(asked.get('organization'),'AAU');assert.equal(asked.get('status'),'all');
+  env.doc.querySelector('.filter-clear').click();assert.equal(env.location.search,'');
+ }finally{Object.defineProperty(URLSearchParams.prototype,'size',size);if(env)await cleanup(env);}
+});
+
+test('when Safari has reset the search box after Back, the words are still in it, and a filter chosen then keeps them',async()=>{
+ const env=await page({search:'?q=Texas'}),box=env.doc.getElementById('ev-q'),back=()=>{box.value=box.defaultValue||'';return box.value;};
+ try{
+  assert.equal(back(),'Texas');env.doc.querySelector('[data-status="all"]').click();assert.equal(new URLSearchParams(env.location.search).get('q'),'Texas');assert.equal(new URLSearchParams(env.location.search).get('status'),'all');
+  env.history.pushState(null,'','/competitions.html?q=Florida');env.win.dispatchEvent(env.event('popstate'));assert.equal(back(),'Florida','words from the address');
+  env.doc.querySelector('.filter-clear').click();assert.equal(back(),'','a cleared box stays empty');
+ }finally{await cleanup(env);}
+});
+
+test('a discipline: the count says how many more events do not state theirs, and one button includes them or leaves them out',async()=>{
+ const US=data.events.filter(e=>e.country==='United States'&&['upcoming','ongoing','announced'].includes(eventStatus(e,new RealDate(clock))));
+ const has=US.filter(e=>e.eventTypes?.includes('sparring')).length,open=US.filter(e=>!e.eventTypes?.includes('sparring')&&(!e.eventTypes?.length||e.eventTypesPartial)).length;
+ assert.ok(has>1&&open>1);
+ const env=await page({search:'?country=United+States&type=sparring'}),$=id=>env.doc.getElementById(id),offer=$('ev-unstated'),chips=()=>$('events-active-filters').querySelectorAll('button').map(b=>b.textContent.replace(/\s+/g,' ').trim());
+ try{
+  const LEFT=`Showing 24 of ${has} matching events · ${data.events.length} listed in total. ${open} more events don’t say whether they have this discipline.`;
+  assert.equal($('events-summary').textContent,LEFT);assert.equal(offer.hidden,false);assert.equal(offer.textContent,'Include them');
+  offer.focus();offer.click();
+  assert.equal($('events-summary').textContent,`Showing 24 of ${has+open} matching events · ${data.events.length} listed in total. ${open} of these don’t say whether they have this discipline.`);
+  assert.equal(offer.textContent,'Leave them out');is(env.doc.activeElement,offer,'focus stays on the button');assert.equal(env.location.search,'?country=United+States&type=sparring&unstated=1');
+  assert.ok(chips().includes('Including disciplines not stated'),chips().join(' | '));
+  offer.click();assert.equal($('events-summary').textContent,LEFT);assert.equal(env.location.search,'?country=United+States&type=sparring');assert.ok(!chips().some(c=>/not stated/.test(c)));
+  // Without a discipline there is nothing to say, and the choice is forgotten.
+  offer.click();const type=$('ev-type');type.focus();type.value='all';type.dispatchEvent(env.event('change',{bubbles:true}));
+  assert.equal(offer.hidden,true);assert.equal($('events-summary').querySelector('.more-said'),null);assert.equal(env.location.search,'?country=United+States');
+ }finally{await cleanup(env);}
+});
+
+test('the button about unstated disciplines hands focus to the count when it goes, and one event is “it”',async()=>{
+ const env=await page({search:'?type=sparring'}),$=id=>env.doc.getElementById(id);
+ try{
+  $('ev-unstated').focus();env.history.replaceState(null,'','/competitions.html');env.win.dispatchEvent(env.event('popstate'));
+  assert.equal($('ev-unstated').hidden,true);is(env.doc.activeElement,$('events-summary'));
+ }finally{await cleanup(env);}
+ // One event that does not say: Minnesota's page names sparring, and nothing about poomsae yet.
+ clock=Date.parse('2026-12-23T12:00:00Z');const one=await page({search:'?type=poomsae&q=minnesota+usatkd'});
+ try{
+  assert.equal(one.cards().length,0);assert.match(one.doc.getElementById('events-summary').textContent,/ 1 more event doesn’t say whether it has this discipline\.$/);assert.equal(one.doc.getElementById('ev-unstated').textContent,'Include it');
+  one.doc.getElementById('ev-unstated').click();assert.equal(one.cards().length,1);assert.match(one.doc.getElementById('events-summary').textContent,/ 1 of these doesn’t say whether it has this discipline\.$/);assert.equal(one.doc.getElementById('ev-unstated').textContent,'Leave it out');
+  assert.match(one.cards()[0].textContent,/EventsSparring · others not stated yet/);
+ }finally{await cleanup(one);}
+});
+
+test('This month shows what is still to come this month; past events stay one tap away',async()=>{
+ const env=await page({search:'?status=past&year=2026'}),$=id=>env.doc.getElementById(id);
+ try{
+  $('ev-this-month').click();
+  assert.equal(env.location.search,'?month=2026-11');assert.equal(env.doc.querySelector('[data-status="upcoming"]').getAttribute('aria-pressed'),'true');
+  assert.ok(env.cards().length>0);for(const card of env.cards())assert.notEqual(eventStatus(data.events.find(e=>e.id===card.dataset.event),new RealDate(clock)),'past',card.dataset.event);
+  const past=env.doc.querySelector('[data-status="past"]');past.click();assert.equal(env.location.search,'?status=past&month=2026-11');assert.ok(env.cards().length>0);
+ }finally{await cleanup(env);}
+});
+
+test('words typed, or Search pressed, before the list has arrived are kept and used',async()=>{
+ const TEXAS=filterEvents(data.events,{...DEFAULT_FILTERS,q:'Texas'},new RealDate(clock)).length;
+ for(const early of [null,env=>{const e=env.event('submit',{bubbles:true,cancelable:true});env.doc.getElementById('event-filters').dispatchEvent(e);assert.equal(e.defaultPrevented,true,'no reload');assert.equal(env.doc.querySelectorAll('[data-event]').length,0,'the list is still on its way');}]){
+  const env=await page({typed:'Texas',early});
+  try{assert.equal(env.doc.getElementById('ev-q').value,'Texas');assert.equal(env.location.search,'?q=Texas','a reload keeps them');assert.equal(env.history.entries.length,1);assert.equal(env.cards().length,TEXAS);assert.match(env.doc.getElementById('events-summary').textContent,new RegExp(`^Showing ${TEXAS} of ${TEXAS} matching`));}finally{await cleanup(env);}
+ }
+ // The address wins over what a browser puts back into the box.
+ const env=await page({search:'?q=Florida',typed:'Texas'});try{assert.equal(env.doc.getElementById('ev-q').value,'Florida');assert.equal(env.location.search,'?q=Florida');}finally{await cleanup(env);}
+});
+
+test('words typed with the filters unfolded while the list is on its way: when it arrives, the filters fold and the count comes into view',async()=>{
+ const env=await page({typed:'Texas',early:env=>{const $=id=>env.doc.getElementById(id);$('ev-filters-toggle').click();$('ev-q').focus();globalThis.innerHeight=664;$('event-filters').rect={top:200,bottom:272};$('events-summary').rect={top:700,bottom:723};}});
+ try{assert.equal(env.doc.getElementById('ev-filters-toggle').getAttribute('aria-expanded'),'false');assert.equal(env.doc.scrolls.length,1);is(env.doc.scrolls[0].element,env.doc.getElementById('event-filters'));is(env.doc.activeElement,env.doc.getElementById('ev-q'));}finally{delete globalThis.innerHeight;await cleanup(env);}
+});
+
+test('the last label is removed, or all of them: focus goes to the count and the page stays, unless the header covers it; spaces alone are no search and get no label',async()=>{
+ for(const which of ['.filter-chip','.filter-clear'])for(const focus of [true,false]){   // Safari gives a pressed button no focus
+  const env=await page({search:'?organization=AAU'}),labels=env.doc.getElementById('events-active-filters');
+  try{const button=labels.querySelector(which);if(focus)button.focus();button.click();assert.equal(env.location.search,'');assert.equal(labels.hidden,true);if(focus)is(env.doc.activeElement,env.doc.getElementById('events-summary'),which);assert.deepEqual(env.doc.scrolls.map(s=>[s.element.id,s.options.block]),[['events-summary','nearest']],`${which}, ${focus}`);}finally{await cleanup(env);}
+ }
+ const env=await page({search:'?organization=AAU&year=2027'}),$=id=>env.doc.getElementById(id);
+ try{
+  const [first,second]=$('events-active-filters').querySelectorAll('.filter-chip');first.focus();first.click();is(env.doc.activeElement?.dataset.filterKey===second.dataset.filterKey,true,'the next label, while there is one');
+  assert.deepEqual(env.doc.scrolls.map(s=>[s.element.id,s.options.block]),[['events-summary','nearest']],'and the new count above it is not under the header');
+  $('ev-q').value='   ';$('event-filters').dispatchEvent(env.event('submit',{bubbles:true,cancelable:true}));assert.equal($('events-active-filters').querySelectorAll('.filter-chip').length,1);assert.doesNotMatch(env.location.search,/q=/);
+ }finally{await cleanup(env);}
+});
+
+test('the labels stay as they are while they say the same: the minute’s refresh does not pull the page back to the one that has focus',async()=>{
+ const env=await page({search:'?organization=AAU&year=2027'}),labels=env.doc.getElementById('events-active-filters'),chips=()=>labels.querySelectorAll('button');
+ try{
+  const [first]=chips();first.focus();first.click();const left=chips();assert.equal(left.length,2,'one label and “Clear all”');is(env.doc.activeElement,left[0]);
+  const calls=left[0].focusCalls.length;env.tick();env.tick();same(chips(),left,'the same buttons');is(env.doc.activeElement,left[0]);assert.equal(left[0].focusCalls.length,calls,'and nothing asks for focus again');
+  env.doc.getElementById('ev-year').value='2026';env.doc.getElementById('ev-year').dispatchEvent(env.event('change',{bubbles:true}));assert.equal(chips().length,3,'another choice still shows');
+  const label=()=>chips().map(c=>c.textContent).find(t=>/^Year/.test(t));assert.match(label(),/2026/);env.doc.getElementById('ev-year').value='2027';env.doc.getElementById('ev-year').dispatchEvent(env.event('change',{bubbles:true}));assert.match(label(),/2027/,'as many labels, and other words');
+ }finally{await cleanup(env);}
+});
+
+test('typing brings the count into view once it has changed; the minute’s refresh does not write the same count again',async()=>{
+ const env=await page(),$=id=>env.doc.getElementById(id),count=$('events-summary');
+ try{
+  const box=$('ev-q');box.focus();$('event-filters').rect={top:815,bottom:887};count.rect={top:900,bottom:923};globalThis.innerHeight=664;
+  box.value='Texas';box.dispatchEvent(env.event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,190));
+  assert.equal(env.location.search,'?q=Texas');assert.equal(env.doc.scrolls.length,1);is(env.doc.scrolls[0].element,$('event-filters'));is(env.doc.activeElement,box);
+  let written=0;const real=count.replaceChildren.bind(count);count.replaceChildren=(...a)=>{written++;return real(...a);};
+  env.tick();assert.equal(written,0);
+  $('event-filters').dispatchEvent(env.event('submit',{bubbles:true,cancelable:true}));is(env.doc.activeElement,count,'Search moves focus to a count that is out of sight');assert.equal(env.doc.scrolls.length,2);
+ }finally{delete globalThis.innerHeight;await cleanup(env);}
+});
+
+test('the Filters button opens and closes the fields',async()=>{
+ const env=await page(),button=env.doc.getElementById('ev-filters-toggle');
+ try{for(const open of ['true','false']){button.click();assert.equal(button.getAttribute('aria-expanded'),open);}}finally{await cleanup(env);}
+});
+
+test('Search pressed before the list has arrived keeps what a shortcut had chosen',async()=>{
+ const env=await page({search:'?organization=AAU&major=1&status=all',typed:'Olympic',early:env=>env.doc.getElementById('event-filters').dispatchEvent(env.event('submit',{bubbles:true,cancelable:true}))});
+ try{assert.equal(env.doc.getElementById('ev-organization').value,'AAU');assert.equal(env.doc.getElementById('ev-major').checked,true);assert.ok(env.cards().length>0);}finally{await cleanup(env);}
+});
+
+test('each style’s forms have their own name on the cards; the list of disciplines names them all',async()=>{
+ const NAMES={itf:'Patterns / tul',ata:'Songahm forms',wt:'Traditional forms'};
+ for(const [style,name] of Object.entries(NAMES)){
+  const env=await page({search:`?type=patterns&status=all&style=${style}`});
+  try{
+   assert.ok(env.cards().length>0,style);for(const card of env.cards())assert.ok(card.querySelector('.event-meta').textContent.includes(name),`${card.dataset.event}: ${name}`);
+   assert.ok([...env.doc.getElementById('ev-type').options].some(o=>o.textContent.startsWith('Patterns / traditional forms (')));
+  }finally{await cleanup(env);}
+ }
 });

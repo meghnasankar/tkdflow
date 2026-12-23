@@ -1,8 +1,9 @@
 /* forms.html controller — one state object drives search, style tabs,
    belt/difficulty/lesson filters, sorting, counts and the URL. */
 import {
-  ORGS, LEVELS, SORTS, applyState, facetCounts, stateFromParams, stateToParams, isDefaultState, DEFAULT_STATE, ranksBySearch, matchRank, firstWtForm, asksForWhiteBelt
+  ORGS, LEVELS, SORTS, applyState, facetCounts, stateFromParams, stateToParams, isDefaultState, DEFAULT_STATE, ranksBySearch, matchRank, firstWtForm
 } from '../lib/catalog.js';
+import { answerFor, wording, techniqueFor } from '../lib/did-you-mean.js';
 import {getLearningService,learningMessage} from '../lib/learning-service.js';
 import {saveFormButton} from '../lib/learning-ui.js';
 import {icon} from '../lib/icons.js';
@@ -11,7 +12,8 @@ import { validateForms } from '../lib/validators.js';
 import { BELT_FAMILIES } from '../lib/belts.js';
 import { loadInto, showEmpty } from '../lib/data.js';
 import { h, replaceChildren, safeGradient, safeClass, BADGE_CLASSES } from '../lib/dom.js';
-import { setHidden } from '../lib/focus-keep.js';
+import { setHidden, focusTarget } from '../lib/focus-keep.js';
+import { fillBox, filtersButton, followTyping, sayCount, showCount } from '../lib/search-view.js';
 
 const $ = (id) => document.getElementById(id);
 let forms = [];
@@ -27,7 +29,7 @@ function setState(patch, { replaceUrl = false } = {}) {
   const params = stateToParams(state).toString();
   const url = params ? `?${params}` : location.pathname;
   if (location.pathname + location.search !== location.pathname + (params ? `?${params}` : '')) history[replaceUrl ? 'replaceState' : 'pushState'](null, '', url);
-  $('search').value = state.q;
+  fillBox($('search'), state.q);
   $('sort').value = state.sort;
   render();
 }
@@ -67,10 +69,12 @@ function card(f, heading = 'h3') {
 
 function renderOrgTabs() {
   const counts = facetCounts(forms, state, 'org');
+  // “WT / Kukkiwon”: a phone shows the first word, so that all the styles fit on one line.
+  const label = (text) => { const [first, ...rest] = text.split(' '); return rest.length ? [first, h('span', { class: 'rest' }, ` ${rest.join(' ')}`)] : first; };
   replaceChildren($('org-tabs'), ...ORGS.map((o) => h('button', {
     type: 'button', class: 'org-tab', 'aria-pressed': String(state.org === o.id), 'data-fk': `org:${o.id}`,
     on: { click: () => setState({ org: o.id }) },
-  }, o.label, ' ', h('span', { class: 'count' }, `(${counts[o.id] || 0})`))));
+  }, label(o.label), ' ', h('span', { class: 'count' }, `(${counts[o.id] || 0})`))));
 }
 
 function radioGroup(container, name, options, current, counts, onChange) {
@@ -107,7 +111,17 @@ function renderFilters() {
   if (state.belt !== 'all') selections.push({key:'belt',label:`Belt: ${BELT_FAMILIES.find(b=>b.id===state.belt).label}`});
   if (state.level !== 'all') selections.push({key:'level',label:`Difficulty: ${LEVELS.find(l=>l.id===state.level).label}`});
   if (state.lesson && lessonFilter) selections.push({key:'lesson',label:'Step-by-step lessons'});
-  renderFilterChips($('forms-active-filters'),selections,key=>setState({[key]:DEFAULT_STATE[key]}),clearAll);
+  renderFilterChips($('forms-active-filters'),selections,key=>setState({[key]:DEFAULT_STATE[key]}),clearAll,$('results-summary'));
+}
+
+/** “Did you mean Koryo?”: the link makes that search here, without the other filters, and goes to the count. Opened in a new tab it is an ordinary link. */
+function suggested({ text, q }) {
+  return h('a', { href: `/forms.html?q=${encodeURIComponent(q)}`, 'data-fk': `suggested:${q}`, on: { click: (e) => {
+    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    setState({ ...DEFAULT_STATE, sort: state.sort, q });
+    focusTarget($('results-summary')); showCount($('results-summary'), $('search-form'));   // the link is gone now, and the count may be under the header
+  } } }, text);
 }
 
 function renderResults() {
@@ -121,23 +135,28 @@ function renderResults() {
     showEmpty(grid, 'The forms catalog is empty right now. Please check back later.');
     return;
   }
-  $('results-summary').textContent = `Showing ${results.length} of ${forms.length} forms` +
-    (state.q.trim() ? ` matching “${state.q.trim()}”` : '') + (ranksBySearch(state) && results.length > 1 ? ', closest name matches first' : '') + '.';
-  // A search that matches no form's name is most likely a technique: the library can only find forms whose own text
-  // mentions it, so it points to the technique finder, which lists every lesson pose with that technique.
+  // The answer to a misspelled name stands beside the count, right under the search box, where a phone's keyboard does not cover it.
+  const q = state.q.trim(), answer = answerFor(forms, q);
+  grid.closest('.forms-layout')?.classList.toggle('searching', Boolean(q));
+  sayCount($('results-summary'), `Showing ${results.length} of ${forms.length} forms` +
+    (q ? ` matching “${q}”` : '') + (results.length < 2 ? '' : ranksBySearch(state) ? ', closest name matches first'
+      : state.sort === DEFAULT_STATE.sort ? '' : `, sorted by ${SORTS.find((s) => s.id === state.sort).label.replace(/^./, (c) => c.toLowerCase())}`) + '.',
+    answer && [' ', h('strong', { class: 'did-you-mean' }, ...wording(answer).map((part) => (part.text ? suggested(part) : part)))]);
+  // The library can only find forms whose own text mentions a technique, so a search for one also points to the technique
+  // finder, which lists every lesson pose with it.
   // White-belt forms leave out the first WT form, which is filed under yellow: say where it is.
-  const q = state.q.trim(), hint = $('technique-hint'), first = firstWtForm(forms, state);
+  const hint = $('technique-hint'), first = firstWtForm(forms, state), technique = answer ? null : techniqueFor(forms, q);
   if (hint) {
-    const technique = Boolean(q) && !asksForWhiteBelt(q) && !/\bforms?\b/i.test(q) && results.length > 0 && !results.some((f) => matchRank(f, q) < 3);
+    const named = !results.length || results.some((f) => matchRank(f, q) < 3);
     replaceChildren(hint,
       ...(first ? ['WT / Kukkiwon schools usually start with ', h('a', { href: first.lessonUrl }, first.name), `. It is under ${first.beltLabel} here.`] : []),
-      ...(technique ? [`${first ? ' ' : ''}Looking for a technique? `, h('a', { href: `/techniques.html?q=${encodeURIComponent(q)}` }, `See every lesson pose for “${q}”`), '.'] : []));
-    hint.hidden = !first && !technique;
+      ...(technique && !named ? [`${first ? ' ' : ''}Looking for a technique? `, h('a', { href: technique.href }, `See every lesson pose for “${technique.words}”${technique.place}`), '.'] : []));
+    hint.hidden = !hint.textContent;
   }
   if (!results.length) {
     showEmpty(grid, 'No forms match these filters.',
       h('button', { type: 'button', class: 'btn btn-secondary btn-sm', on: { click: clearAll } }, 'Clear search and filters'),
-      q && !asksForWhiteBelt(q) ? h('a', { class: 'btn btn-secondary btn-sm', href: `/techniques.html?q=${encodeURIComponent(state.q.trim())}` }, 'Search lesson poses for this technique') : null);
+      technique ? h('a', { class: 'btn btn-secondary btn-sm', href: technique.href }, `See every lesson pose for “${technique.words}”${technique.place}`) : null);
     return;
   }
   // Series groups only for the plain curriculum view: a ranked search or a chosen
@@ -176,36 +195,55 @@ function render() {
   if (focusKey) document.querySelector(`[data-fk="${CSS.escape(focusKey)}"]`)?.focus();
 }
 
+/** Whether the filters are unfolded on a narrow window. They stand between the search box and the count there. */
+const unfolded = () => $('filters-toggle').getAttribute('aria-expanded') === 'true' && window.matchMedia('(max-width: 860px)').matches;
+
 function clearAll() {
   $('search').value = '';
   setState({ ...DEFAULT_STATE, sort: state.sort });
+  if (unfolded()) { focusTarget($('results-summary')); return; }
   $('search').focus();
+  $('search-form').scrollIntoView({ block: 'nearest', behavior: 'instant' });   // the box may have ended up under the header
 }
 
 function setupControls() {
   replaceChildren($('sort'), ...SORTS.map((s) => h('option', { value: s.id }, s.label)));
   $('sort').value = state.sort;
-  $('sort').addEventListener('change', (e) => setState({ sort: e.target.value }));
-  $('search').value = state.q;
+  let byKey = false;
+  for (const kind of ['pointerdown', 'keydown']) $('sort').addEventListener(kind, () => { byKey = kind === 'keydown'; });
+  $('sort').addEventListener('change', (e) => {
+    setState({ sort: e.target.value });
+    // In a narrow window the unfolded filters cover the forms: show them in their new order. With a keyboard every arrow key is a choice, so nothing moves.
+    if (unfolded() && !byKey) showCount($('results-summary'), $('search-form'));
+  });
+  const early = state.q ? '' : $('search').value.slice(0, 80);   // typed on a slow phone before this script was here
+  fillBox($('search'), state.q || early);
+  if (early.trim()) setState({ q: early }, { replaceUrl: true });   // also in the address, for a reload and for Back
+  filtersButton($('filters-toggle'));
+  $('filters-toggle').addEventListener('click', () => {   // the filters may have been closed by their heading while the window was wide
+    if ($('filters').open) return;
+    $('filters').open = true; $('filters-toggle').setAttribute('aria-expanded', 'true');
+  });
+  // An older browser cannot unfold the links on a wide screen by its styles alone (.fold-narrow in styles.css).
+  if (!globalThis.CSS?.supports?.('selector(::details-content)') && window.matchMedia('(min-width: 861px)').matches) document.querySelector('.fold-narrow').open = true;
   $('search').addEventListener('input', (e) => {
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => setState({ q: e.target.value },{replaceUrl:true}), 150);
+    searchTimer = setTimeout(() => { setState({ q: e.target.value },{replaceUrl:true}); followTyping($('results-summary'), $('search-form')); }, 150);
   });
-  $('search-form').addEventListener('submit', (e) => { e.preventDefault(); setState({ q: $('search').value }); });
+  $('search-form').addEventListener('submit', (e) => { e.preventDefault(); setState({ q: $('search').value }); showCount($('results-summary'), $('search-form')); });
   $('lesson-only').addEventListener('change', (e) => setState({ lesson: e.target.checked }));
   $('clear-filters').addEventListener('click', clearAll);
-  // Filters start collapsed on small screens so results are reachable without a long scroll.
-  if (window.matchMedia('(max-width: 860px)').matches) $('filters').open = false;
   window.addEventListener('popstate',()=>{
     clearTimeout(searchTimer); state=stateFromParams(location.search);
-    $('search').value=state.q; $('sort').value=state.sort; render();
+    fillBox($('search'),state.q); $('sort').value=state.sort; render();
   });
 }
 
 setupControls();
 $('forms-learning-retry').addEventListener('click',()=>learning.retry());
 // A focused Retry that is hidden once its retry starts hands focus to the status message.
-learning.subscribe(snapshot=>{learningState=snapshot;$('forms-learning-status').textContent=learningMessage(snapshot);setHidden($('forms-learning-retry'),!snapshot.error,$('forms-learning-status'));render();});
+// On phones the line stands aside while someone searches (css/forms.css), but not when it says that a save failed or will not last.
+learning.subscribe(snapshot=>{learningState=snapshot;$('forms-learning-status').textContent=learningMessage(snapshot);$('forms-learning-status').dataset.kind=snapshot.error||(snapshot.mode==='browser'&&!snapshot.persistent)?'warning':'note';setHidden($('forms-learning-retry'),!snapshot.error,$('forms-learning-status'));render();});
 loadInto($('forms-grid'), '/data/forms.json', {
   title: 'The forms library could not be loaded.',
   validate: validateForms,

@@ -4,7 +4,7 @@
     2026,
     2027
   ],
-  "note": "653 listings from official federation and organizer calendars for 2026–2027. Coverage includes published international, national and regional events, courses and camps; it is not a complete inventory of every local or unannounced event worldwide. Dates TBA means an organizer has announced the edition without final dates. Confirm details on the official event page before travel or entry.",
+  "note": "653 listings from official federation and organizer calendars for 2026–2027. Coverage includes published international, national and regional events, courses and camps; it is not a complete inventory of every local or unannounced event worldwide. Dates TBA means an organizer has announced the edition without final dates. For ATA tournaments that start by April 24, 2027, the disciplines come from ATA’s 2026–27 rule book, which has traditional forms, sparring and weapons events at every sanctioned tournament. Confirm details on the official event page before travel or entry.",
   "events": [
     {
       "id": "itfv-10961",
@@ -455,8 +455,8 @@
       "level": "national",
       "kind": "Tournament",
       "eventTypes": [
-        "patterns",
-        "sparring"
+        "sparring",
+        "breaking"
       ],
       "major": true,
       "status": "scheduled",
@@ -1380,6 +1380,7 @@
       "kind": "Tournament",
       "eventTypes": [
         "sparring",
+        "patterns",
         "breaking"
       ],
       "major": false,
@@ -1438,7 +1439,7 @@
       "kind": "Tournament",
       "eventTypes": [
         "patterns",
-        "sparring"
+        "special-techniques"
       ],
       "major": true,
       "status": "scheduled",
@@ -5006,7 +5007,8 @@
       "level": "international",
       "kind": "Championship",
       "eventTypes": [
-        "poomsae"
+        "poomsae",
+        "breaking"
       ],
       "major": true,
       "status": "scheduled",
@@ -5037,7 +5039,10 @@
       "style": "ata",
       "level": "international",
       "kind": "Championship",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": true,
       "status": "scheduled",
       "source": "https://atamartialarts.com/media/oovhibcn/ws26_digitalbrochure_compressed.pdf",
@@ -6865,7 +6870,7 @@
       "region": "Europe",
       "organization": "ITF (itftkd.sport)",
       "style": "itf",
-      "level": "national",
+      "level": "international",
       "kind": "Championship",
       "eventTypes": [
         "patterns",
@@ -7231,7 +7236,10 @@
       "style": "ata",
       "level": "national",
       "kind": "Championship",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": true,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/fall-nationals/fall-nationals-event-schedule/",
@@ -8612,7 +8620,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -8640,7 +8651,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -8696,7 +8710,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -8915,7 +8932,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -8943,7 +8963,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -8971,7 +8994,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -8999,7 +9025,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -9027,7 +9056,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -9055,7 +9087,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -9083,7 +9118,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -9688,7 +9726,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Championship",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": true,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -9747,7 +9788,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -9956,7 +10000,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -9984,7 +10031,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10012,7 +10062,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10040,7 +10093,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10068,7 +10124,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10223,7 +10282,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10338,7 +10400,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10366,7 +10431,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10394,7 +10462,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10451,14 +10522,15 @@
       "kind": "Selection",
       "eventTypes": [
         "poomsae",
-        "sparring"
+        "sparring",
+        "para"
       ],
       "major": true,
       "status": "scheduled",
       "source": "https://www.usatkd.org/2027-usa-taekwondo-competition-season",
       "eventUrl": "https://www.usatkd.org/2027-u-s-national-taekwondo-team-trials",
       "sourceTitle": "2027 USA Taekwondo Season Events",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
       "notes": "USATKD lists separate registration deadlines at noon Mountain Standard Time. Coaches must register by December 24, 2026, and athletes by January 2, 2027."
     },
@@ -10479,7 +10551,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10563,7 +10638,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10591,7 +10669,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10619,7 +10700,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10647,7 +10731,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10675,7 +10762,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10703,7 +10793,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10731,7 +10824,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10759,7 +10855,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10787,7 +10886,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10847,7 +10949,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10903,7 +11008,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10931,7 +11039,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -10959,7 +11070,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11048,7 +11162,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11076,7 +11193,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11104,7 +11224,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11132,7 +11255,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11191,7 +11317,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11277,7 +11406,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11336,7 +11468,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11395,7 +11530,10 @@
       "style": "ata",
       "level": "national",
       "kind": "Championship",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": true,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11454,7 +11592,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11482,7 +11623,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11510,7 +11654,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11568,7 +11715,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11596,7 +11746,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11624,7 +11777,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11652,7 +11808,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11680,7 +11839,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11706,7 +11868,7 @@
       "region": "Europe",
       "organization": "ITF (itftkd.sport)",
       "style": "itf",
-      "level": "national",
+      "level": "international",
       "kind": "Championship",
       "eventTypes": [
         "patterns",
@@ -11717,7 +11879,7 @@
       "source": "https://itftkd.sport/event/aetf-european-championships-2027/",
       "eventUrl": "https://itftkd.sport/event/aetf-european-championships-2027/",
       "sourceTitle": "AETF European Championships 2027",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
       "notes": "Check the official event page for entry rules and schedule changes.",
       "circuit": "ITF sport"
@@ -11739,7 +11901,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11767,7 +11932,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11795,7 +11963,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11855,7 +12026,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11883,7 +12057,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11911,7 +12088,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11939,7 +12119,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -11967,13 +12150,16 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": true,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
       "eventUrl": "https://atamartialarts.com/events/event-schedule/0423-252027-ata-eurocamp-lisbon-portugal/",
       "sourceTitle": "ATA Schedule of Events",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
       "notes": "ATA Class A+.",
       "organiserClass": "Class A+"
@@ -11995,7 +12181,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -12013,9 +12202,9 @@
       "dateStatus": "confirmed",
       "start": "2027-05-07",
       "end": "2027-05-09",
-      "timezone": "America/New_York",
-      "timezoneEstimated": true,
-      "location": "To be announced, United States",
+      "timezone": "America/Chicago",
+      "timezoneEstimated": false,
+      "location": "Birmingham Jefferson Convention Complex, Birmingham, AL, United States",
       "country": "United States",
       "countryCode": "US",
       "region": "North America",
@@ -12023,15 +12212,21 @@
       "style": "wt",
       "level": "national",
       "kind": "Championship",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "poomsae",
+        "patterns",
+        "para",
+        "breaking"
+      ],
       "major": true,
       "status": "scheduled",
       "source": "https://www.usatkd.org/2027-usa-taekwondo-competition-season",
-      "eventUrl": "https://www.usatkd.org/2027-usa-taekwondo-competition-season",
+      "eventUrl": "https://www.usatkd.org/2027-u-s-taekwondo-american-open-qualifier---east",
       "sourceTitle": "2027 USA Taekwondo Season Events",
-      "lastChecked": "2026-12-20",
-      "registrationDeadline": null,
-      "notes": "Dates announced by USA Taekwondo; host city and venue not yet published on the season page."
+      "lastChecked": "2026-12-23",
+      "registrationDeadline": "2027-04-15",
+      "notes": "National qualifier, open to all belts. USATKD lists April 15 at noon (MST) as the athlete and coach registration deadline. Poomsae includes freestyle and traditional divisions."
     },
     {
       "id": "itfv-13142",
@@ -12224,9 +12419,9 @@
       "dateStatus": "confirmed",
       "start": "2027-06-18",
       "end": "2027-06-20",
-      "timezone": "America/New_York",
-      "timezoneEstimated": true,
-      "location": "To be announced, United States",
+      "timezone": "America/Denver",
+      "timezoneEstimated": false,
+      "location": "Albuquerque Convention Center, Albuquerque, NM, United States",
       "country": "United States",
       "countryCode": "US",
       "region": "North America",
@@ -12234,15 +12429,21 @@
       "style": "wt",
       "level": "national",
       "kind": "Championship",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "poomsae",
+        "patterns",
+        "para",
+        "breaking"
+      ],
       "major": true,
       "status": "scheduled",
       "source": "https://www.usatkd.org/2027-usa-taekwondo-competition-season",
-      "eventUrl": "https://www.usatkd.org/2027-usa-taekwondo-competition-season",
+      "eventUrl": "https://www.usatkd.org/2027-u-s-taekwondo-american-open-qualifier---west",
       "sourceTitle": "2027 USA Taekwondo Season Events",
-      "lastChecked": "2026-12-20",
-      "registrationDeadline": null,
-      "notes": "Dates announced by USA Taekwondo; host city and venue not yet published on the season page."
+      "lastChecked": "2026-12-23",
+      "registrationDeadline": "2027-05-27",
+      "notes": "National qualifier, open to all belts. USATKD lists May 27 at noon (MST) as the athlete and coach registration deadline. Poomsae includes freestyle and traditional divisions."
     },
     {
       "id": "wt-2027-26890",
@@ -12283,9 +12484,9 @@
       "dateStatus": "confirmed",
       "start": "2027-07-07",
       "end": "2027-07-11",
-      "timezone": "America/New_York",
-      "timezoneEstimated": true,
-      "location": "To be announced, United States",
+      "timezone": "America/Chicago",
+      "timezoneEstimated": false,
+      "location": "Fort Worth, TX, United States",
       "country": "United States",
       "countryCode": "US",
       "region": "North America",
@@ -12293,15 +12494,19 @@
       "style": "wt",
       "level": "national",
       "kind": "Championship",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "poomsae"
+      ],
+      "eventTypesPartial": true,
       "major": true,
       "status": "scheduled",
       "source": "https://www.usatkd.org/2027-usa-taekwondo-competition-season",
       "eventUrl": "https://www.usatkd.org/2027-usa-taekwondo-competition-season",
       "sourceTitle": "2027 USA Taekwondo Season Events",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
-      "notes": "Dates announced by USA Taekwondo; host city and venue not yet published on the season page."
+      "notes": "Host city from USA Taekwondo’s 2027–28 pathways document; venue not published yet. Its American Open packets name sparring and poomsae for this edition; other disciplines are not stated yet."
     },
     {
       "id": "uscdka-uscdka-national-championships-2027",
@@ -12613,9 +12818,9 @@
       "dateStatus": "confirmed",
       "start": "2027-09-03",
       "end": "2027-09-05",
-      "timezone": "America/New_York",
-      "timezoneEstimated": true,
-      "location": "To be announced, United States",
+      "timezone": "America/Los_Angeles",
+      "timezoneEstimated": false,
+      "location": "Spokane, WA, United States",
       "country": "United States",
       "countryCode": "US",
       "region": "North America",
@@ -12623,15 +12828,18 @@
       "style": "wt",
       "level": "national",
       "kind": "Championship",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring"
+      ],
+      "eventTypesPartial": true,
       "major": true,
       "status": "scheduled",
       "source": "https://www.usatkd.org/2027-usa-taekwondo-competition-season",
       "eventUrl": "https://www.usatkd.org/2027-usa-taekwondo-competition-season",
       "sourceTitle": "2027 USA Taekwondo Season Events",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
-      "notes": "Dates announced by USA Taekwondo; host city and venue not yet published on the season page."
+      "notes": "Host city from USA Taekwondo’s 2027–28 pathways document, which also places the under-21 sparring Team Trials here; venue and full program not published yet."
     },
     {
       "id": "ata-fenton-mo-2027-09-10",
@@ -12844,19 +13052,21 @@
       "region": "South America",
       "organization": "ITF (itftkd.sport)",
       "style": "itf",
-      "level": "national",
+      "level": "international",
       "kind": "Championship",
       "eventTypes": [
         "patterns",
-        "sparring"
+        "sparring",
+        "breaking",
+        "special-techniques"
       ],
       "major": true,
       "status": "scheduled",
       "source": "https://itftkd.sport/event/itf-world-championships-2027/",
       "eventUrl": "https://itftkd.sport/event/itf-world-championships-2027/",
       "sourceTitle": "ITF World Championships 2027",
-      "lastChecked": "2026-12-20",
-      "registrationDeadline": null,
+      "lastChecked": "2026-12-23",
+      "registrationDeadline": "2027-09-17",
       "notes": "Check the official event page for entry rules and schedule changes.",
       "circuit": "ITF sport"
     },
@@ -17266,6 +17476,7 @@
       "kind": "Tournament",
       "eventTypes": [
         "poomsae",
+        "patterns",
         "breaking"
       ],
       "major": false,
@@ -17273,7 +17484,7 @@
       "source": "https://image.aausports.org/dnn/tkd/image1%281%29.jpeg",
       "eventUrl": "https://image.aausports.org/dnn/tkd/image1%281%29.jpeg",
       "sourceTitle": "4th New Jersey State Hanmadang & Sport Poomsae Qualifier",
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
       "notes": "AAU-licensed; listed on the AAU 2026-27 licensed events page. Flyer: Elmwood Park Memorial High School."
     },
@@ -17297,6 +17508,7 @@
       "eventTypes": [
         "sparring",
         "poomsae",
+        "patterns",
         "breaking"
       ],
       "major": false,
@@ -17304,7 +17516,7 @@
       "source": "https://image.aausports.org/dnn/tkd/Dynamic%20Blue%20Taekwondo%20Qualifier%20Poster.jpg",
       "eventUrl": "https://image.aausports.org/dnn/tkd/Dynamic%20Blue%20Taekwondo%20Qualifier%20Poster.jpg",
       "sourceTitle": "2027 AAU Oregon Taekwondo State Qualifier",
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
       "notes": "AAU-licensed; listed on the AAU 2026-27 licensed events page. Flyer: Parkrose High School."
     },
@@ -17587,6 +17799,7 @@
       "eventTypes": [
         "sparring",
         "poomsae",
+        "patterns",
         "breaking"
       ],
       "major": false,
@@ -17594,7 +17807,7 @@
       "source": "https://image.aausports.org/dnn/tkd/TOC%20FLYER.jpg",
       "eventUrl": "https://image.aausports.org/dnn/tkd/TOC%20FLYER.jpg",
       "sourceTitle": "AAU Tournament of Champions",
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
       "notes": "Qualifier for the 2027 AAU Nationals. Flyer: Fort Myers Skatium."
     },
@@ -17618,6 +17831,7 @@
       "eventTypes": [
         "sparring",
         "poomsae",
+        "patterns",
         "breaking",
         "para"
       ],
@@ -17626,8 +17840,8 @@
       "source": "https://image.aausports.org/dnn/tkd/AAU%20GEORGIA%20STATE%20Taekwondo%20Championship.pdf",
       "eventUrl": "https://image.aausports.org/dnn/tkd/AAU%20GEORGIA%20STATE%20Taekwondo%20Championship.pdf",
       "sourceTitle": "AAU Georgia State Taekwondo Championship",
-      "lastChecked": "2026-12-06",
-      "registrationDeadline": null,
+      "lastChecked": "2026-12-23",
+      "registrationDeadline": "2027-02-05",
       "notes": "Flyer: South Cobb High School."
     },
     {
@@ -17650,6 +17864,7 @@
       "eventTypes": [
         "sparring",
         "poomsae",
+        "patterns",
         "breaking"
       ],
       "major": false,
@@ -17657,7 +17872,7 @@
       "source": "https://image.aausports.org/dnn/tkd/super%20regional%20texas.jpg",
       "eventUrl": "https://image.aausports.org/dnn/tkd/super%20regional%20texas.jpg",
       "sourceTitle": "2027 AAU Taekwondo Super Regional South (A10)",
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": "2027-02-03",
       "notes": "Flyer: Star Center Multi Sport; weigh-ins Friday, February 5. The registration date is the end of late registration."
     },
@@ -17681,6 +17896,7 @@
       "eventTypes": [
         "sparring",
         "poomsae",
+        "patterns",
         "breaking"
       ],
       "major": false,
@@ -17688,7 +17904,7 @@
       "source": "https://image.aausports.org/dnn/tkd/east%20super%20regional%20fl.jpg",
       "eventUrl": "https://image.aausports.org/dnn/tkd/east%20super%20regional%20fl.jpg",
       "sourceTitle": "2027 AAU Taekwondo Super Regional East (A10)",
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": "2027-02-10",
       "notes": "Flyer: Robarts Arena; weigh-ins Friday, February 12. The registration date is the end of late registration."
     },
@@ -17711,6 +17927,7 @@
       "kind": "Tournament",
       "eventTypes": [
         "sparring",
+        "patterns",
         "breaking"
       ],
       "major": false,
@@ -17718,7 +17935,7 @@
       "source": "https://image.aausports.org/dnn/tkd/2027%20Ohio%20District%20Qualifier%20pg%202.pdf",
       "eventUrl": "https://image.aausports.org/dnn/tkd/2027%20Ohio%20District%20Qualifier%20pg%202.pdf",
       "sourceTitle": "2027 AAU Ohio State District Qualifier",
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": "2027-03-29",
       "notes": "Flyer: Lakota East High School campus. Late registration closes March 29, 2027."
     },
@@ -17772,6 +17989,7 @@
       "kind": "Championship",
       "eventTypes": [
         "sparring",
+        "patterns",
         "breaking"
       ],
       "major": false,
@@ -17779,7 +17997,7 @@
       "source": "https://image.aausports.org/dnn/tkd/IMG_6973.png",
       "eventUrl": "https://image.aausports.org/dnn/tkd/IMG_6973.png",
       "sourceTitle": "AAU Tennessee State Championship",
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
       "notes": "Flyer: West Creek High School."
     },
@@ -17829,6 +18047,7 @@
       "kind": "Championship",
       "eventTypes": [
         "sparring",
+        "patterns",
         "breaking"
       ],
       "major": false,
@@ -17836,7 +18055,7 @@
       "source": "https://image.aausports.org/dnn/tkd/IN%20State%20Championshp.png",
       "eventUrl": "https://image.aausports.org/dnn/tkd/IN%20State%20Championshp.png",
       "sourceTitle": "AAU Taekwondo 2027 Indiana State Championship and National Qualifier",
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": "2027-04-25",
       "notes": "Flyer: NexusPark. The registration date is the end of late registration."
     },
@@ -17857,15 +18076,13 @@
       "style": "wt",
       "level": "local",
       "kind": "Championship",
-      "eventTypes": [
-        "sparring"
-      ],
+      "eventTypes": [],
       "major": false,
       "status": "scheduled",
       "source": "https://image.aausports.org/dnn/tkd/882140651_18070783460627604_475352693198330907_n.jpg",
       "eventUrl": "https://image.aausports.org/dnn/tkd/882140651_18070783460627604_475352693198330907_n.jpg",
       "sourceTitle": "AAU Colorado State Championship — National Qualifier",
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
       "notes": "Save-the-date flyer; no venue is named."
     },
@@ -17886,15 +18103,18 @@
       "style": "itf",
       "level": "local",
       "kind": "Seminar",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring"
+      ],
+      "eventTypesPartial": true,
       "major": false,
       "status": "scheduled",
       "source": "https://itftkd.sport/event/kyrgyzstan-technical-and-sparring-seminar/",
       "eventUrl": "https://itftkd.sport/event/kyrgyzstan-technical-and-sparring-seminar/",
       "sourceTitle": "Kyrgyzstan Technical and Sparring Seminar",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": null,
-      "notes": "The event header shows February 24 (all day); the description schedules both seminars on February 24–25, which is the range used. Check the official event page for entry rules and schedule changes.",
+      "notes": "The event header shows February 24 (all day); the description schedules both seminars on February 24–25, which is the range used. One of the two is about sparring; other disciplines are not stated yet. Check the official event page for entry rules and schedule changes.",
       "circuit": "ITF sport"
     },
     {
@@ -17970,7 +18190,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -17998,7 +18221,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18026,7 +18252,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18054,7 +18283,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18082,7 +18314,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18278,7 +18513,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18306,7 +18544,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18334,7 +18575,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18362,7 +18606,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18390,7 +18637,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18418,7 +18668,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18446,7 +18699,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18474,7 +18730,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18502,7 +18761,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18530,7 +18792,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18558,7 +18823,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18586,7 +18854,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18614,7 +18885,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18642,7 +18916,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18670,7 +18947,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18698,7 +18978,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18726,7 +19009,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18754,7 +19040,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18782,7 +19071,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18810,7 +19102,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18838,7 +19133,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18866,7 +19164,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -18894,7 +19195,10 @@
       "style": "ata",
       "level": "unspecified",
       "kind": "Tournament",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "patterns"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://atamartialarts.com/events/event-schedule/",
@@ -19564,15 +19868,21 @@
       "style": "wt",
       "level": "local",
       "kind": "Championship",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring",
+        "poomsae",
+        "patterns",
+        "para",
+        "breaking"
+      ],
       "major": false,
       "status": "scheduled",
       "source": "https://www.usatkd.org/calendar",
       "eventUrl": "https://www.usatkd.org/2027-florida-state-championship-feb-14-2027",
       "sourceTitle": "USATKD — Florida State Championship",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": "2027-01-31",
-      "notes": "Sarasota County Fairgrounds. USATKD lists a January 31 registration deadline at 11:59 p.m. Eastern."
+      "notes": "Sarasota County Fairgrounds. USATKD lists a January 31 registration deadline at 11:59 p.m. Eastern. The information packet lists all divisions of each discipline shown here."
     },
     {
       "id": "usatkd-minnesota-state-championship-2027",
@@ -19591,15 +19901,18 @@
       "style": "wt",
       "level": "local",
       "kind": "Championship",
-      "eventTypes": [],
+      "eventTypes": [
+        "sparring"
+      ],
+      "eventTypesPartial": true,
       "major": false,
       "status": "scheduled",
       "source": "https://www.usatkd.org/calendar",
       "eventUrl": "https://www.usatkd.org/2027-minnesota-state-championship-march-6",
       "sourceTitle": "USATKD — Minnesota State Championship",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-23",
       "registrationDeadline": "2027-02-19",
-      "notes": "USATKD lists February 19 as the registration deadline."
+      "notes": "USATKD lists February 19 as the registration deadline. Its page gives a sparring weigh-in on March 5; other disciplines are not stated yet."
     },
     {
       "id": "patu-referee-congress-2027",

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   zonedToUtc, eventStatus, registrationState, filterEvents, overlapsMonth, currentMonth, countdownParts, createTicker, eventRecordProblem,
-  needsTicking, isCalendarDate, eventFacetCounts, eventStatuses, eventFiltersFromParams, eventFiltersToParams,
-  matchesEventQuery, regionName, entryNote, otherNotes,
+  needsTicking, isCalendarDate, eventFacetCounts, eventStatuses, eventFiltersFromParams, eventFiltersToParams, DEFAULT_FILTERS,
+  matchesEventQuery, regionName, entryNote, otherNotes, unstatedCount,
 } from '../js/lib/events.js';
 import { validateEvents } from '../js/lib/validators.js';
 
@@ -161,6 +161,7 @@ test('ATA class tiers are kept separate from a national or international level',
 
 
 test('event search matches separate words, accents, country aliases and visible discipline labels',()=>{
+ for(const q of ['patterns','tul','traditional forms','Songahm forms'])assert.ok(matchesEventQuery(ev({style:'ata',eventTypes:['sparring','patterns']}),q),q);
  const fixture=ev({name:'National Open',location:'São Paulo',country:'Brazil',countryCode:'BR',eventTypes:['patterns']});
  assert.equal(filterEvents([fixture],{q:'Paulo Sao'},REVIEW_DATE).length,1);
  assert.equal(filterEvents([fixture],{q:'tul'},REVIEW_DATE).length,1);
@@ -204,6 +205,30 @@ test('every state, DC, Puerto Rico, province and territory is found by its own n
   assert.equal(regionName(e),p.name,location);assert.deepEqual(places.filter(o=>matchesEventQuery(e,o.name)).map(o=>o.name),[p.name],location);
  }
 });
+test('the first letters of a word already find something; a code or a finished short word stays itself',()=>{
+ const at=(place,over={})=>q=>matchesEventQuery(ev({name:'Winter Open',location:`${place}, United States`,countryCode:'US',country:'United States',region:'North America',...over}),q);
+ const texas=at('Allen, TX'),penn=at('Paoli, PA'),ohio=at('Parma, OH'),kiev=at('Lviv',{location:'Lviv, Ukraine',countryCode:'UA',country:'Ukraine',region:'Europe'});
+ for(const q of ['t','te','w','op','open a','TX','tx','allen t'])assert.ok(texas(q),q);
+ for(const q of ['x','xa','te ','t open','ex'])assert.ok(!texas(q),`${q}|`);assert.ok(!texas('al'),'“AL” is Alabama, not Allen');
+ const inSchool=letter=>q=>matchesEventQuery(ev({name:`Charlotte ATA Class ${letter} Tournament`,location:'Charlotte, NC, United States',countryCode:'US',country:'United States',organization:'ATA'}),q);
+ for(const q of ['Class C','ata class c','class c charlotte','c','cl'])assert.ok(inSchool('C')(q),q);for(const q of ['Class C','ata class c','class c charlotte'])assert.ok(!inSchool('B')(q),`${q} is not Class B`);
+ assert.ok(penn('pa')&&penn('PA'));assert.ok(!ohio('pa'),'“PA” is Pennsylvania, not Parma');assert.ok(ohio('p')&&ohio('par'));
+ assert.ok(!kiev('UK'),'nor is Ukraine the UK');assert.ok(kiev('ukr'));
+ // A sign ends a word: “a+” is ATA's Class A+, and not every word that starts with an a.
+ const ids=q=>data.events.filter(e=>matchesEventQuery(e,q)).map(e=>e.id),plus=data.events.filter(e=>/Class A\+/.test([e.organiserClass,e.notes,e.name].join(' '))).map(e=>e.id);
+ assert.ok(plus.length>0);assert.deepEqual(ids('a+'),ids('a '));assert.ok(ids('a+').length*5<ids('a').length);for(const id of plus)assert.ok(ids('a+').includes(id)&&ids('ata a+').includes(id),id);
+ // On the real list every first and second letter of the busiest states narrows the list instead of emptying it.
+ for(const name of ['Texas','Florida','California','Virginia','New York'])for(const n of [1,2,3,4])assert.ok(data.events.some(e=>matchesEventQuery(e,name.slice(0,n))),name.slice(0,n));
+});
+test('initials are found with and without their full stops; an ATA class by its name',()=>{
+ const at=(location,countryCode,country,name='Winter Open',over={})=>q=>matchesEventQuery(ev({name,location,countryCode,country,...over}),q);
+ const london=at('London','GB','United Kingdom'),greenville=at('Greenville, SC','US','United States'),classic=at('Little Rock, AR','US','United States','ATA H.U. Lee Classic'),open=at('Reno, NV','US','United States','U.S. Open Taekwondo Championships');
+ for(const q of ['U.K.','u.k','UK'])assert.ok(london(q)&&!greenville(q),q);for(const q of ['S.C.','SC','U.S.','U.S.A.'])assert.ok(greenville(q)&&!london(q),q);
+ for(const q of ['H.U. Lee','H. U. Lee','h u lee','HU Lee'])assert.ok(classic(q)&&!open(q),q);for(const q of ['U.S. Open','US Open','u s open'])assert.ok(open(q)&&!classic(q),q);
+ // On the real list each finds what the letters alone find.
+ for(const [dotted,plain] of [['U.K.','UK'],['B.C.','BC'],['S.C.','SC'],['U.S.','US'],['U.A.E.','UAE']]){const ids=q=>data.events.filter(e=>matchesEventQuery(e,q)).map(e=>e.id);assert.ok(ids(plain).length>0);assert.deepEqual(ids(dotted),ids(plain),dotted);}
+ const spring=at('Orlando, FL','US','United States','ATA Spring Nationals',{organiserClass:'Class AA'});assert.ok(spring('class aa')&&!spring('class b')&&!greenville('class aa'));
+});
 test('a search finds words that are still being typed, but not the middle of a state’s name',()=>{
  const e=ev({name:'World Poomsae Championships',location:'Philadelphia, PA, United States',countryCode:'US',country:'United States'});
  for(const q of ['champ','poom','philadel','penn'])assert.ok(matchesEventQuery(e,q),q);
@@ -225,8 +250,55 @@ test('event filters reject malformed URL values and round-trip valid selections'
  const state=eventFiltersFromParams('?status=all&country=United+States&organization=AAU&year=2027&major=1&q=National',data.events);
  assert.equal(state.country,'United States');assert.equal(state.status,'all');assert.equal(state.major,true);
  assert.deepEqual(eventFiltersFromParams(eventFiltersToParams(state),data.events),state);
+ assert.equal(eventFiltersToParams({...DEFAULT_FILTERS,q:'   '}).toString(),'','spaces are no search');assert.equal(eventFiltersToParams({...DEFAULT_FILTERS,q:'te '}).toString(),'q=te+','but one after a short word means that it is finished');
  const invalid=eventFiltersFromParams('?month=2026-99&status=bogus&country=bogus&year=9999&major=false',data.events);
  assert.equal(invalid.month,'');assert.equal(invalid.status,'upcoming');assert.equal(invalid.country,'all');assert.equal(invalid.year,'all');assert.equal(invalid.major,false);
+});
+test('all dates: what is still to come stands first, soonest first; then what is over, newest first',()=>{
+ const on=(id,start,end=start,over={})=>ev({id,start,end,year:Number(start.slice(0,4)),...over}),now=new Date('2026-06-10T12:00:00Z');
+ const list=[on('past-old','2026-01-10'),on('tba','2027-01-01','2027-01-01',{start:null,end:null,dateStatus:'tba',year:2027}),on('later','2027-03-01'),on('called-off-later','2026-07-01','2026-07-01',{status:'cancelled'}),on('past-new','2026-05-20'),
+  on('called-off-before','2026-03-01','2026-03-01',{status:'cancelled'}),on('soon','2026-06-20'),on('now','2026-06-09','2026-06-11'),on('put-off','2026-04-01','2026-04-01',{status:'postponed'})];
+ const ids=f=>filterEvents(list,f,now).map(e=>e.id);
+ assert.deepEqual(ids({status:'all'}),['now','soon','called-off-later','later','tba','past-new','put-off','called-off-before','past-old']);
+ assert.deepEqual(ids({}),['now','soon','later','tba']);assert.deepEqual(ids({status:'past'}),['past-new','past-old']);
+ // The same on the real list: no finished event stands before one that is still to come.
+ const all=filterEvents(data.events,{status:'all'},REVIEW_DATE),over=all.map(e=>eventStatus(e,REVIEW_DATE)==='past');
+ assert.equal(all.length,data.events.length);assert.ok(over.includes(true)&&over.includes(false));assert.ok(!over.slice(over.indexOf(true)).includes(false));
+});
+test('events that do not state their disciplines are counted, and shown only when asked for',()=>{
+ const list=[ev({id:'has',eventTypes:['sparring','poomsae']}),ev({id:'has-not',eventTypes:['poomsae']}),ev({id:'silent',eventTypes:[]}),ev({id:'part',eventTypes:['poomsae'],eventTypesPartial:true}),ev({id:'part-has',eventTypes:['sparring'],eventTypesPartial:true}),ev({id:'elsewhere',eventTypes:[],country:'Korea'})];
+ const f={status:'all',type:'sparring',country:list[0].country},ids=g=>filterEvents(list,g,REVIEW_DATE).map(e=>e.id).sort();
+ assert.deepEqual(ids(f),['has','part-has']);assert.equal(unstatedCount(list,f,REVIEW_DATE),2);
+ assert.deepEqual(ids({...f,unstated:true}),['has','part','part-has','silent']);assert.equal(unstatedCount(list,{...f,unstated:true},REVIEW_DATE),2,'the same number while they are shown');
+ assert.equal(unstatedCount(list,{...f,type:'all'},REVIEW_DATE),0);assert.equal(ids({...f,type:'all',unstated:true}).length,5,'without a discipline it changes nothing');
+ // The other counts follow: what a choice says it has is what it shows.
+ const shown={status:'all',type:'sparring',unstated:true},statuses=eventStatuses(data.events,REVIEW_DATE);
+ for(const facet of ['country','organization','type'])for(const [value,count] of Object.entries(eventFacetCounts(data.events,shown,facet,REVIEW_DATE,statuses)))if(facet!=='type'||value!=='all')assert.equal(filterEvents(data.events,{...shown,[facet]:value},REVIEW_DATE,statuses).length,count,`${facet}: ${value}`);
+});
+test('the address remembers that events without stated disciplines are included, only beside a discipline',()=>{
+ const from=q=>eventFiltersFromParams(q,data.events);
+ assert.equal(from('?type=sparring&unstated=1').unstated,true);assert.equal(eventFiltersToParams(from('?type=sparring&unstated=1')).toString(),'type=sparring&unstated=1');
+ for(const q of ['?unstated=1','?type=bogus&unstated=1','?type=sparring&unstated=yes','?type=sparring'])assert.equal(from(q).unstated,false,q);
+});
+test('a record says that its disciplines are only some of them, beside those that are stated',()=>{
+ // A world or continental championship is international, whichever federation holds it. (Three of ITF sport were marked national.)
+ for(const e of data.events.filter(e=>e.kind==='Championship'&&/\b(?:world|european|asian|pan.?american|african|oceania)\b/i.test(e.name)))assert.equal(e.level,'international',e.name);
+ for(const e of data.events)assert.equal(Boolean(e.eventTypesPartial),/(?:disciplines are not stated|program not published) yet\./.test(e.notes||''),`${e.id}: its note and its card say the same`);
+ // What an event's name says, its card and the filter say too.
+ for(const [type,said] of [['breaking',/\bbreaking\b/i],['special-techniques',/\bspecial techniques?\b/i],['patterns',/\bpatterns?\b|\btul\b/i],['sparring',/\bsparring\b|\bcombate\b/i],['poomsae',/\bpoomsae\b/i]]){
+  const named=data.events.filter(e=>said.test(e.name));assert.ok(named.length>0,type);for(const e of named)assert.ok(e.eventTypes?.includes(type),`${e.id}: ${e.name}`);}
+ for(const id of ['usatkd-florida-state-championship-2027','usatkd-american-open-east-2027','usatkd-american-open-west-2027'])assert.deepEqual(data.events.find(e=>e.id===id).eventTypes,['sparring','poomsae','patterns','para','breaking'],id);
+ assert.equal(eventRecordProblem(ev({eventTypes:['sparring'],eventTypesPartial:true})),null);
+ for(const bad of [{eventTypes:[],eventTypesPartial:true},{eventTypes:['sparring'],eventTypesPartial:false},{eventTypes:['sparring'],eventTypesPartial:'yes'}])assert.match(eventRecordProblem(ev(bad)),/eventTypesPartial/);
+});
+test('ATA disciplines are shown for the season whose rule book was read, and for no other',()=>{
+ // docs/events-maintenance.md, “Disciplines”. When the next rule book is out, read it and add its season here.
+ const SEASONS=[['2026-07-14','2027-04-24']],ata=data.events.filter(e=>e.organization==='ATA'),stated=ata.filter(e=>e.eventTypes?.length);
+ assert.ok(stated.length>40);
+ const covered=e=>SEASONS.some(([first,last])=>e.start>=first&&e.start<=last);   // ATA Euro, April 23 to 25, counts for the season it starts in, says its own page
+ for(const e of stated)assert.ok(covered(e),`${e.id}: no rule book that was read covers ${e.start}`);
+ for(const e of ata.filter(covered))assert.deepEqual(e.eventTypes,['sparring','patterns'],`${e.id}: the rule book has both at every tournament of its season`);
+ assert.match(data.note,/For ATA tournaments that start by April 24, 2027, the disciplines come from ATA’s 2026–27 rule book/);
 });
 test('facet years count a cross-year event in both years and exclude undated events from months',()=>{
  const list=[ev({year:2026,start:'2026-12-30',end:'2027-01-02'}),ev({year:2027,start:null,end:null,dateStatus:'tba'})];

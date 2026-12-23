@@ -162,12 +162,12 @@ test('asking for white-belt forms points to the first WT form, which is filed un
   const said = (over) => firstWtForm(forms, S(over))?.id ?? null, first = forms.find((f) => f.id === 'taegeuk-1');
   assert.equal(first.belt, 'yellow', 'while it is, it needs pointing out'); assert.equal(first, forms.find((f) => f.category === 'wt'), 'the first WT form in the library');
   for (const over of [{ belt: 'white' }, { belt: 'white', org: 'wt' }, { belt: 'white', q: 'taegeuk' }, { q: 'white belt' }, { q: ' White ' }, { q: 'white belts', org: 'wt' },
-    ...['white belt forms', 'white belt poomsae', 'poomsae for a white belt', 'taekwondo white belt', 'my white belt form', 'WT white belt', 'White-belt form', 'whitebelt', 'beginner white belt', 'tkd white belt', 'tae kwon do white belt', 'white belt curriculum', 'white belt test', 'kids white belt', 'white belt poomse', '10th gup', '10th geup', '10 kup'].map((q) => ({ q }))]) {
+    ...['white belt forms', 'white belt poomsae', 'poomsae for a white belt', 'taekwondo white belt', 'my white belt form', 'WT white belt', 'White-belt form', 'whitebelt', 'beginner white belt', 'tkd white belt', 'tae kwon do white belt', 'white belt curriculum', 'white belt test', 'kids white belt', 'white belt poomse', '10th gup', '10th geup', '10 kup', 'tenth gup', 'World Taekwondo white belt', 'WTF white belt'].map((q) => ({ q }))]) {
     assert.equal(said(over), 'taegeuk-1', JSON.stringify(over));
     assert.ok(!applyState(forms, S(over)).includes(first), 'and it is not among the results');
   }
   for (const over of [{}, { belt: 'yellow' }, { belt: 'white', org: 'itf' }, { belt: 'white', org: 'ata' }, { belt: 'white', level: '5' }, { belt: 'white', q: 'koryo' }, { belt: 'white', q: 'Taegeuk Ee Jang' }, { q: 'white belt', belt: 'yellow' },
-    ...['white belt itf', 'white belt patterns', 'Songahm white belt', 'white belt kick', 'whiteboard', '110 gup', '1 gup'].map((q) => ({ q })), { q: 'white crane' }]) {
+    ...['white belt itf', 'white belt patterns', 'Songahm white belt', 'white belt kick', 'whiteboard', '110 gup', '1 gup', 'international taekwondo white belt', 'American Taekwondo Association white belt'].map((q) => ({ q })), { q: 'white crane' }]) {
     assert.equal(said(over), null, JSON.stringify(over));
   }
   assert.equal(firstWtForm(forms.map((f) => (f.id === 'taegeuk-1' ? { ...f, belt: 'white' } : f)), S({ belt: 'white' })), null, 'filed under white, it would be among the results');
