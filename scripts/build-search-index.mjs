@@ -8,7 +8,8 @@
      forms       data/forms.json, without what only a card shows
      techniques  the groups of the technique finder: [name, number of poses, ids of the lessons]
      stances     the stances that the spoken instructions name: [name, ids of the lessons]
-     words       the glossary: { id, term, hangul, english, names }; names are other spellings and the lessons' own names
+     words       the glossary: { id, term, hangul, english, org, itf, names }; org is “ITF” or “WT” for a word that only
+                   one style has, itf is ITF's spelling of a word of both, and names are other spellings and the lessons' own names
      pages       { url, title, parts, place, organization }; `place` has the names of a page with the events of one place or organization: it is
                  an answer only for a search that names it. `organization` is true for one of an organization. A part is a heading with the text under it: { at, above, title, also, text }. `at` is the id its
                  link leads to, `above` the heading above one that has no id, `also` what else people type for it, and `text` has one line for
@@ -48,11 +49,12 @@ const ALSO_ASKED = {
   'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'belt', 'belt colors', 'search for a form', 'search by style, belt and difficulty'],
   'techniques.html': ['techniques', 'kicks', 'blocks', 'strikes', 'punches', 'moves'],
   'start-here.html#sh-tools': ['slow motion', 'turn the camera', 'lesson controls'],
-  'glossary.html': ['glossary', 'dictionary', 'korean words', 'korean terms', 'terminology', 'vocabulary'],
+  'glossary.html': ['glossary', 'dictionary', 'korean words', 'korean terms', 'terminology', 'vocabulary', 'itf words', 'itf terminology'],
+  'glossary.html#g-tenets': ['tenets', 'tenets of taekwondo', 'five tenets', 'itf tenets'],
   'glossary.html#g-counting': ['korean numbers', 'numbers in korean', 'count to ten', 'count to 10'],
   'move-quiz.html': ['name the move', 'which move is this', 'move quiz', 'technique quiz', 'quiz', 'test yourself', 'practice names', 'learn the names of moves', 'game'],
   'form-draw.html': ['random poomsae', 'random form', 'poomsae draw', 'random poomsae generator', 'form generator', 'which form will be drawn', 'which poomsae will be drawn', 'draw lots', 'compulsory poomsae', 'surprise me'],
-  'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'vocabulary quiz', 'vocabulary test'],
+  'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'itf words', 'itf terminology', 'itf korean words', 'vocabulary quiz', 'vocabulary test'],
   'companions.html': ['print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'chart', 'poomsae chart', 'forms chart', 'pattern chart', 'picture chart', 'wall chart', 'poster', 'poomsae poster', 'test yourself', 'quiz'],
   'school-forms.html': ['my school', 'curriculum', 'belt order', 'for teachers', 'for instructors', 'for coaches', 'send a list to students', 'qr code'],
   'videos.html': ['videos', 'youtube', 'movies', 'video gallery'],
@@ -63,6 +65,8 @@ const ALSO_ASKED = {
   'competitions.html': ['tournaments', 'competitions', 'calendar', 'event calendar', 'tournament near me', 'championships', 'saved events', 'google calendar', 'calendar subscription', 'events by year, country and discipline', 'events by state', 'events by country', 'tournaments by state'],
   'belt-test.html': ['belt test', 'belt exam', 'grading', 'promotion test', 'test for the next belt', 'what to know for a belt test', 'how to prepare for a belt test'],
   'belt-test.html#bt-styles': ['black belt test', 'poom test', 'dan test'],
+  'belt-test.html#bt-itf-theory': ['itf theory', 'theory test', 'tenets', 'student oath', 'oath', 'taekwondo oath'],
+  'belt-test.html#bt-itf-colors': ['what belt colors mean', 'meaning of belt colors', 'belt color meaning', ...['white', 'yellow', 'green', 'blue', 'red', 'black'].map((color) => `${color} belt meaning`)],
   'belt-test.html#bt-parents-again': ['fail a belt test', 'failed belt test'],
   'first-class.html': ['first class', 'first lesson', 'first day', 'trial class', 'beginner class', 'what to expect in taekwondo class'],
   'first-class.html#fc-school': ['how to choose a taekwondo school', 'find a school', 'choose a dojang', 'taekwondo near me', 'best taekwondo school', 'is my school legit', 'mcdojo', 'questions to ask a taekwondo school'],
@@ -167,8 +171,8 @@ export function partsOf(html, file) {
 /** Every name of a glossary word beside its three main ones, whatever the field is called: a text, a list, or { term, hangul }. The names of
  *  the techniques it explains count too, but not for a part of the hand: “low block” should not find the hand. */
 export function namesOf(term) {
-  const flat = (v) => (Array.isArray(v) ? v.flatMap(flat) : v && typeof v === 'object' ? [v.term, v.hangul] : [v]);
-  const fields = ['also', 'alias', 'aliases', 'spellings', 'find', 'lesson', ...(term.hand ? [] : ['techniques', 'groups'])];
+  const flat = (v) => (Array.isArray(v) ? v.flatMap(flat) : v && typeof v === 'object' ? [v.term, v.hangul, v.english] : [v]);
+  const fields = ['itf', 'also', 'alias', 'aliases', 'spellings', 'find', 'lesson', ...(term.hand ? [] : ['techniques', 'groups'])];
   const main = [term.term, term.hangul, term.english];
   return [...new Set(fields.flatMap((f) => flat(term[f])).filter((n) => typeof n === 'string' && n && !main.includes(n)))];
 }
@@ -184,7 +188,7 @@ export function buildSearchIndex() {
       { id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first: first && { title: first.title, belts: first.belts, learned: first.learned }, moves, difficulty, difficultyLabel, tags, description, lessonUrl })),
     techniques: buildTechniqueIndex(forms).groups.map((g) => [g.key, g.forms.reduce((n, f) => n + f.rows.length, 0), g.forms.map((f) => f.id).join(' ')]),
     stances: Object.entries(STANCES),
-    words: json('data/glossary.json').terms.map((t) => ({ id: t.id, term: t.term, hangul: t.hangul || undefined, english: t.english, names: namesOf(t) })),
+    words: json('data/glossary.json').terms.map((t) => ({ id: t.id, term: t.term, hangul: t.hangul || undefined, english: t.english, org: t.org === 'itf' ? 'ITF' : t.itf ? undefined : 'WT', itf: t.itf?.term !== t.term ? t.itf?.term : undefined, names: namesOf(t) })),
     pages: shown.map((page) => {
       const post = posts.find((p) => p.url === page.file), events = places.get(page.file), names = events?.names;
       if (events) return { url: page.path, title: page.title.replace(/ [—|] TKDflow$/, ''), place: names, organization: events.organization, parts: [{ at: '', title: '', also: names.flatMap((name) => [name, `${name} tournaments`, `${name} events`, `${name} calendar`, `events in ${name}`]), text: page.description }] };

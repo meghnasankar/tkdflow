@@ -10,6 +10,7 @@ const TOLD={
  'tkdflow.learning.browser.v1':/keeps form IDs, the last studied animation pose, the day and time you last studied the form and optional practiced marks in this browser/,
  'tkdflow.refereePractice.v1':/Referee practice keeps only your scenario answer results/,
  'tkdflow.wordPractice.v1':/Word practice keeps only the list of words you did not know/,
+ 'tkdflow.wordStyle.v1':/If you choose WT \/ Kukkiwon or ITF on the two word pages, this browser remembers it/,
  'tkdflow.savedEvents.v1':/Events that you save on the events page stay in this browser/,
  'tkdflow.beltTestPlan.v1':/Checkmarks in the belt test plan and in the first tournament checklists stay in this browser/,
  'tkdflow.tournamentChecklist.v1':/Checkmarks in the belt test plan and in the first tournament checklists stay in this browser/,

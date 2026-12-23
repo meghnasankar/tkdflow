@@ -63,6 +63,83 @@
       "edition": "in Korean",
       "name": "Korea Taekwondo Association rules",
       "url": "https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf"
+    },
+    "itf-index": {
+      "title": "Index of the Condensed Encyclopedia of Taekwon-Do (1999)",
+      "publisher": "International Taekwon-Do Federation (Vienna)",
+      "edition": "in a thesis of 2025 on its website",
+      "name": "ITF word index",
+      "url": "https://itftkd.sport/wp-content/uploads/2025/12/2025-Thesis-Niklas-Enander-8th-Dan.pdf"
+    },
+    "itf-protocol": {
+      "title": "Official Protocol",
+      "publisher": "International Taekwon-Do Federation (Vienna)",
+      "edition": "in force from April 3, 2016",
+      "name": "ITF protocol",
+      "url": "https://itftkd.sport/wp-content/uploads/2021/01/Official-Protocol-ITF.pdf"
+    },
+    "itf-nz-sheets": {
+      "title": "Gup syllabus check sheets",
+      "publisher": "International Taekwon-Do New Zealand",
+      "edition": null,
+      "name": "ITF New Zealand test sheets",
+      "url": "https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Syllabus-Check-Sheets.pdf"
+    },
+    "itf-nz-handbook": {
+      "title": "Techniques Handbook, sample pages",
+      "publisher": "International Taekwon-Do New Zealand",
+      "edition": null,
+      "name": "ITF New Zealand handbook",
+      "url": "https://members.itkd.co.nz/handbooks/handbooks-sample.pdf"
+    },
+    "itf-nz-stances": {
+      "title": "Stances in Patterns",
+      "publisher": "International Taekwon-Do New Zealand",
+      "edition": "an essay by a member",
+      "name": "ITF New Zealand on stances",
+      "url": "https://members.itkd.co.nz/reference/essays/13-stances.pdf"
+    },
+    "itf-nz-tenets": {
+      "title": "Living the Tenets",
+      "publisher": "International Taekwon-Do New Zealand",
+      "edition": "an essay by a member",
+      "name": "ITF New Zealand on the tenets",
+      "url": "https://members.itkd.co.nz/reference/essays/11-living_the_tenets.php"
+    },
+    "itf-cz": {
+      "title": "Přehled výslovnosti korejské terminologie taekwonda ITF",
+      "publisher": "Český svaz Taekwon-Do ITF",
+      "edition": "January 2019, in Czech, with the Korean letters",
+      "name": "Czech ITF list",
+      "url": "https://www.taekwondoostrava.cz/wp-content/uploads/2024/01/prehled-vyslovnosti_2018.pdf"
+    },
+    "itf-jp": {
+      "title": "テコンドー基本動作名称",
+      "publisher": "ITF Taekwon-Do Association of Japan",
+      "edition": "in Japanese, with the Korean letters",
+      "name": "Japanese ITF list",
+      "url": "https://itf-taekwondo.jp/rule/rule8"
+    },
+    "itf-oxford": {
+      "title": "Grading syllabus",
+      "publisher": "Oxford University Taekwondo Club",
+      "edition": null,
+      "name": "Oxford ITF-style club",
+      "url": "https://users.ox.ac.uk/~outkd/"
+    },
+    "itf-d-dan-gun": {
+      "title": "Dan-Gun booklet",
+      "publisher": "ITF Deutschland",
+      "edition": "May 2013",
+      "name": "ITF Germany, Dan-Gun booklet",
+      "url": "https://itf-d.de/files/itf-d/downloads/taekwondo/english/Tul/02%20Dan-Gun%20Tul%20booklet.pdf"
+    },
+    "itf-d-joong-gun": {
+      "title": "Joong-Gun booklet",
+      "publisher": "ITF Deutschland",
+      "edition": "May 2013, in German",
+      "name": "ITF Germany, Joong-Gun booklet",
+      "url": "https://www.itf-d.de/files/itf-d/downloads/taekwondo/deutsch/Tul%20Hefte/06%20Joong-Gun%20Tul%20Heft.pdf"
     }
   },
   "groups": [
@@ -86,9 +163,12 @@
     },
     {
       "id": "form-numbers",
-      "short": "Form numbers",
-      "title": "Numbers in form names",
+      "short": "Numbers in names",
+      "title": "Numbers in names",
       "note": "This is the other set. The Taegeuk forms are numbered with it: Taegeuk Il Jang is number one.",
+      "itf": {
+        "note": "This is the other set. Names have it: Sambo Matsogi is three-step sparring."
+      },
       "words": [
         "il",
         "i",
@@ -137,7 +217,8 @@
         "keu-man",
         "chung",
         "hong",
-        "gam-jeom"
+        "gam-jeom",
+        "hae-san"
       ]
     },
     {
@@ -161,6 +242,9 @@
       "short": "What you train",
       "title": "What you train",
       "note": "The big words. Many other names end with one of them: Ap-chagi is a kick.",
+      "itf": {
+        "note": "The big words. Many other names end with one of them: Bandal Chagi is a kick."
+      },
       "words": [
         "poomsae",
         "gyeorugi",
@@ -170,7 +254,11 @@
         "jireugi",
         "chigi",
         "jjireugi",
-        "chagi"
+        "chagi",
+        "tul",
+        "matsogi",
+        "taerigi",
+        "tulgi"
       ]
     },
     {
@@ -178,6 +266,9 @@
       "short": "Stances",
       "title": "Stances",
       "note": "Seogi means stance.",
+      "itf": {
+        "note": "Sogi means stance."
+      },
       "words": [
         "junbi-jase",
         "moa-seogi",
@@ -186,7 +277,18 @@
         "apgubi",
         "dwitgubi",
         "juchum-seogi",
-        "beom-seogi"
+        "beom-seogi",
+        "charyot-sogi",
+        "junbi-sogi",
+        "gunnun-sogi",
+        "niunja-sogi",
+        "annun-sogi",
+        "guburyo-sogi",
+        "gojung-sogi",
+        "kyocha-sogi",
+        "nachuo-sogi",
+        "dwitbal-sogi",
+        "soojik-sogi"
       ]
     },
     {
@@ -200,7 +302,13 @@
         "bakkat-makgi",
         "ollyeo-makgi",
         "sonnal-bakkat-makgi",
-        "hecheo-makgi"
+        "hecheo-makgi",
+        "najunde-makgi",
+        "chukyo-makgi",
+        "yop-makgi",
+        "daebi-makgi",
+        "golcho-makgi",
+        "nullo-makgi"
       ]
     },
     {
@@ -218,7 +326,12 @@
         "geumgang-makgi",
         "geumgang-bakkat-makgi",
         "hwangso-makgi",
-        "kkeureo-olligi"
+        "kkeureo-olligi",
+        "sang-palmok-makgi",
+        "sang-sonkal-makgi",
+        "doo-palmok-makgi",
+        "dollimyo-makgi",
+        "digutja-makgi"
       ]
     },
     {
@@ -226,6 +339,9 @@
       "short": "Punches and hands",
       "title": "Punches, strikes and the hand",
       "note": "Jireugi means punching, and chigi means striking.",
+      "itf": {
+        "note": "Jirugi means punching, taerigi means striking, and tulgi means thrusting."
+      },
       "words": [
         "jumeok",
         "deungjumeok",
@@ -235,7 +351,16 @@
         "pyeonsonkkeut",
         "palgup",
         "yeop-jireugi",
-        "sonnal-an-chigi"
+        "sonnal-an-chigi",
+        "baro-jirugi",
+        "bandae-jirugi",
+        "sewo-jirugi",
+        "dwijibo-jirugi",
+        "kiokja-jirugi",
+        "sonkal-taerigi",
+        "ap-palkup-taerigi",
+        "wi-palkup-taerigi",
+        "sun-sonkut-tulgi"
       ]
     },
     {
@@ -255,6 +380,26 @@
       ]
     },
     {
+      "id": "tools",
+      "short": "Parts of the body",
+      "title": "Parts you block, strike and kick with",
+      "note": "The full ITF name of a technique often says which part it uses.",
+      "words": [
+        "ap-joomuk",
+        "sonkal",
+        "sonkal-dung",
+        "sonbadak",
+        "sun-sonkut",
+        "palmok",
+        "an-palmok",
+        "bakat-palmok",
+        "ap-kumchi",
+        "balkal",
+        "dwichook",
+        "moorup"
+      ]
+    },
+    {
       "id": "kicks",
       "short": "Kicks",
       "title": "Kicks",
@@ -266,7 +411,15 @@
         "dwi-chagi",
         "naeryeo-chagi",
         "an-chagi",
-        "bakkat-chagi"
+        "bakkat-chagi",
+        "apcha-olligi",
+        "apcha-busigi",
+        "yopcha-olligi",
+        "yopcha-jirugi",
+        "dwitcha-jirugi",
+        "bandal-chagi",
+        "bandae-dollyo-chagi",
+        "bituro-chagi"
       ]
     },
     {
@@ -285,6 +438,21 @@
       ]
     },
     {
+      "id": "sparring",
+      "short": "Set sparring",
+      "title": "Set sparring and exercises",
+      "note": "In set sparring both partners know what comes.",
+      "words": [
+        "sambo-matsogi",
+        "ibo-matsogi",
+        "ilbo-matsogi",
+        "jayu-matsogi",
+        "saju-jirugi",
+        "saju-makgi",
+        "hosin-sul"
+      ]
+    },
+    {
       "id": "levels",
       "short": "Levels and sides",
       "title": "Levels and sides",
@@ -294,7 +462,26 @@
         "momtong",
         "arae",
         "oreun",
-        "wen"
+        "wen",
+        "nopunde",
+        "kaunde",
+        "najunde",
+        "bandae",
+        "anuro",
+        "bakuro"
+      ]
+    },
+    {
+      "id": "tenets",
+      "short": "Tenets",
+      "title": "The five tenets",
+      "note": "Tenets are the rules for how to behave. ITF students learn these five.",
+      "words": [
+        "ye-ui",
+        "yom-chi",
+        "in-nae",
+        "guk-gi",
+        "baekjul-boolgool"
       ]
     }
   ],
@@ -315,6 +502,22 @@
       "find": [
         "hanna"
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 15
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -331,9 +534,25 @@
         }
       ],
       "find": [
-        "dool",
-        "tul"
+        "dool"
       ],
+      "itf": {
+        "term": "Dool",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 11
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -353,6 +572,22 @@
         "seht",
         "saet"
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 22
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -372,6 +607,22 @@
         "neht",
         "naet"
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 19
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -392,6 +643,23 @@
         "dasut",
         "tasut"
       ],
+      "itf": {
+        "term": "Dasot",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 11
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -412,6 +680,23 @@
         "yosut",
         "yasut"
       ],
+      "itf": {
+        "term": "Yosot",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 27
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -432,6 +717,22 @@
         "ilgup",
         "ilkop"
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 15
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -452,6 +753,23 @@
         "yodul",
         "yuhdul"
       ],
+      "itf": {
+        "term": "Yodul",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 27
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -471,6 +789,22 @@
         "ahob",
         "ahope"
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 8
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -491,6 +825,23 @@
         "yuhl",
         "yul"
       ],
+      "itf": {
+        "term": "Yol",
+        "refs": [
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          },
+          {
+            "source": "itf-oxford",
+            "word": "10kup.html"
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -506,6 +857,18 @@
           "entry": 31523
         }
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": {
         "href": "/taegeuk-1.html",
         "label": "Taegeuk Il Jang"
@@ -528,6 +891,18 @@
         "Yi",
         "Ee"
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": {
         "href": "/taegeuk-2.html",
         "label": "Taegeuk Yi Jang"
@@ -546,6 +921,18 @@
           "entry": 61854
         }
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": {
         "href": "/taegeuk-3.html",
         "label": "Taegeuk Sam Jang"
@@ -564,6 +951,18 @@
           "entry": 58114
         }
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": {
         "href": "/taegeuk-4.html",
         "label": "Taegeuk Sa Jang"
@@ -585,6 +984,19 @@
       "spellings": [
         "Oh"
       ],
+      "itf": {
+        "term": "Oh",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": {
         "href": "/taegeuk-5.html",
         "label": "Taegeuk Oh Jang"
@@ -606,6 +1018,18 @@
       "find": [
         "yook"
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": {
         "href": "/taegeuk-6.html",
         "label": "Taegeuk Yuk Jang"
@@ -627,6 +1051,18 @@
       "find": [
         "chill"
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": {
         "href": "/taegeuk-7.html",
         "label": "Taegeuk Chil Jang"
@@ -648,6 +1084,18 @@
       "find": [
         "pahl"
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": {
         "href": "/taegeuk-8.html",
         "label": "Taegeuk Pal Jang"
@@ -670,6 +1118,19 @@
         "ku",
         "goo"
       ],
+      "itf": {
+        "term": "Ku",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -689,6 +1150,18 @@
         "ship",
         "shib"
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -907,6 +1380,23 @@
         "charyot",
         "charyut"
       ],
+      "itf": {
+        "term": "Charyot",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 10
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 12
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -941,6 +1431,23 @@
         "kyungnae",
         "kyong rye"
       ],
+      "itf": {
+        "term": "Kyong Ye",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 17
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 12
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -966,8 +1473,26 @@
       "find": [
         "choonbi",
         "chunbi",
-        "joonbee"
+        "joonbee",
+        "jumbi"
       ],
+      "itf": {
+        "term": "Junbi",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 16
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 12
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -998,6 +1523,24 @@
         "shijack",
         "seejak"
       ],
+      "itf": {
+        "term": "Si Jak",
+        "plain": "The pattern, the round or the exercise begins.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 22
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1023,6 +1566,28 @@
       "find": [
         "paro"
       ],
+      "itf": {
+        "term": "Baro",
+        "plain": "Go back to the ready position. In names of techniques it means “obverse,” the opposite of Bandae.",
+        "refs": [
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-index",
+            "page": 10
+          },
+          {
+            "source": "itf-cz",
+            "page": 12
+          },
+          {
+            "source": "itf-oxford",
+            "word": "10kup.html"
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1049,6 +1614,24 @@
       "near": [
         "kal-yeo"
       ],
+      "itf": {
+        "term": "Swiyo",
+        "plain": "You can relax.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 23
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1103,6 +1686,20 @@
       "near": [
         "shi-jak"
       ],
+      "itf": {
+        "term": "Kesok",
+        "plain": "Go on.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 17
+          },
+          {
+            "source": "itf-cz",
+            "page": 12
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1127,6 +1724,24 @@
         "guman",
         "kuman"
       ],
+      "itf": {
+        "term": "Guman",
+        "plain": "Stop what you are doing.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 13
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 12
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1150,6 +1765,19 @@
         "cheong",
         "chong"
       ],
+      "itf": {
+        "term": "Chong",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 10
+          },
+          {
+            "source": "itf-cz",
+            "page": 14
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1169,6 +1797,18 @@
           "page": 33
         }
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 14
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1197,6 +1837,52 @@
         "kamjum",
         "gamjum"
       ],
+      "itf": {
+        "term": "Kamjom",
+        "english": "Minus point",
+        "plain": "One point is taken away.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 17
+          },
+          {
+            "source": "itf-cz",
+            "page": 14
+          },
+          {
+            "source": "itf-oxford",
+            "word": "8kup.html"
+          }
+        ]
+      },
+      "example": null
+    },
+    {
+      "id": "hae-san",
+      "org": "itf",
+      "term": "Hae San",
+      "hangul": "해산",
+      "english": "Dismiss",
+      "plain": "The class is over.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 15
+        },
+        {
+          "source": "itf-nz-handbook",
+          "page": 25
+        },
+        {
+          "source": "itf-cz",
+          "page": 12
+        }
+      ],
+      "find": [
+        "class dismissed"
+      ],
       "example": null
     },
     {
@@ -1218,6 +1904,19 @@
         "dochang",
         "dojahng"
       ],
+      "itf": {
+        "term": "Do Jang",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 11
+          },
+          {
+            "source": "itf-cz",
+            "page": 14
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1241,6 +1940,19 @@
         "tobok",
         "dobuk"
       ],
+      "itf": {
+        "term": "Do Bok",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 11
+          },
+          {
+            "source": "itf-cz",
+            "page": 14
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1262,6 +1974,19 @@
         "tee",
         "dee"
       ],
+      "itf": {
+        "term": "Ti",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 24
+          },
+          {
+            "source": "itf-cz",
+            "page": 14
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1284,6 +2009,24 @@
         "sahbum",
         "sabom"
       ],
+      "itf": {
+        "term": "Sabum",
+        "plain": "The title of an instructor with a 4th to 6th dan. You say Sabum Nim.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 22
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 10
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1308,6 +2051,18 @@
         "kiap",
         "kiyap"
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 10
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1334,6 +2089,24 @@
         "kup",
         "keup"
       ],
+      "itf": {
+        "term": "Gup",
+        "plain": "A grade before black belt. The numbers go down: 1st gup comes right before black belt.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 14
+          },
+          {
+            "source": "itf-nz-sheets",
+            "page": 1
+          },
+          {
+            "source": "itf-cz",
+            "page": 10
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1360,6 +2133,22 @@
       "near": [
         "poom"
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 11
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 11
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1413,6 +2202,10 @@
         "poomse",
         "pumse"
       ],
+      "elsewhere": {
+        "text": "ITF schools call it",
+        "word": "tul"
+      },
       "example": {
         "href": "/forms.html",
         "label": "Browse the forms library"
@@ -1436,6 +2229,10 @@
         "kyeorugi",
         "gyorugi"
       ],
+      "elsewhere": {
+        "text": "ITF schools call it",
+        "word": "matsogi"
+      },
       "example": null
     },
     {
@@ -1472,6 +2269,23 @@
         "sogi",
         "suhgi"
       ],
+      "itf": {
+        "term": "Sogi",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 22
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 26
+          },
+          {
+            "source": "itf-cz",
+            "page": 17
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1488,6 +2302,18 @@
         "makki",
         "maki"
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 18
+          },
+          {
+            "source": "itf-cz",
+            "page": 17
+          }
+        ]
+      },
       "example": {
         "href": "/techniques.html?q=block",
         "label": "Blocks in the lessons"
@@ -1508,6 +2334,25 @@
         "chirugi",
         "jireuki"
       ],
+      "itf": {
+        "term": "Jirugi",
+        "hangul": "찌르기",
+        "plain": "Hitting with the fist. The side and back piercing kicks have this word in their names too.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 16
+          },
+          {
+            "source": "itf-nz-sheets",
+            "page": 6
+          },
+          {
+            "source": "itf-cz",
+            "page": 17
+          }
+        ]
+      },
       "example": {
         "href": "/techniques.html?q=punch",
         "label": "Punches in the lessons"
@@ -1531,6 +2376,10 @@
         "jireugi",
         "jjireugi"
       ],
+      "elsewhere": {
+        "text": "ITF schools call it",
+        "word": "taerigi"
+      },
       "example": {
         "href": "/taegeuk-3.html?pose=10",
         "label": "Taegeuk Sam Jang, pose 10: Right knifehand strike"
@@ -1556,6 +2405,10 @@
       "near": [
         "jireugi"
       ],
+      "elsewhere": {
+        "text": "In ITF schools this Korean word is the punch, Jirugi. A thrust is called",
+        "word": "tulgi"
+      },
       "example": {
         "href": "/techniques.html?q=spearhand",
         "label": "Spearhand thrusts in the lessons"
@@ -1574,10 +2427,158 @@
       "find": [
         "chaki"
       ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 10
+          },
+          {
+            "source": "itf-cz",
+            "page": 17
+          }
+        ]
+      },
       "example": {
         "href": "/techniques.html?q=kick",
         "label": "Kicks in the lessons"
       }
+    },
+    {
+      "id": "tul",
+      "org": "itf",
+      "term": "Tul",
+      "hangul": "틀",
+      "english": "Pattern",
+      "plain": "A set order of moves against opponents you imagine.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 24
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 4
+        },
+        {
+          "source": "itf-cz",
+          "page": 11
+        },
+        {
+          "source": "itf-oxford",
+          "word": "9kup.html"
+        }
+      ],
+      "find": [
+        "patterns",
+        "teul"
+      ],
+      "elsewhere": {
+        "text": "WT schools call it",
+        "word": "poomsae"
+      },
+      "example": null
+    },
+    {
+      "id": "matsogi",
+      "org": "itf",
+      "term": "Matsogi",
+      "hangul": "맞서기",
+      "english": "Sparring",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 18
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 4
+        },
+        {
+          "source": "itf-cz",
+          "page": 10
+        }
+      ],
+      "find": [
+        "massogi",
+        "matseogi",
+        "matsoki"
+      ],
+      "elsewhere": {
+        "text": "WT schools call it",
+        "word": "gyeorugi"
+      },
+      "example": null
+    },
+    {
+      "id": "taerigi",
+      "org": "itf",
+      "term": "Taerigi",
+      "hangul": "때리기",
+      "english": "Strike",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 24
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 4
+        },
+        {
+          "source": "itf-cz",
+          "page": 17
+        }
+      ],
+      "find": [
+        "striking",
+        "ttaerigi"
+      ],
+      "elsewhere": {
+        "text": "WT schools call it",
+        "word": "chigi"
+      },
+      "example": null
+    },
+    {
+      "id": "tulgi",
+      "org": "itf",
+      "term": "Tulgi",
+      "hangul": "뚫기",
+      "english": "Thrust",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 24
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 6
+        },
+        {
+          "source": "itf-cz",
+          "page": 17
+        }
+      ],
+      "find": [
+        "thrusting",
+        "ttulgi"
+      ],
+      "near": [
+        "jireugi"
+      ],
+      "elsewhere": {
+        "text": "WT schools call it",
+        "word": "jjireugi"
+      },
+      "example": null
     },
     {
       "id": "junbi-jase",
@@ -1595,6 +2596,10 @@
         "choonbi",
         "chunbi"
       ],
+      "elsewhere": {
+        "text": "ITF schools call it",
+        "word": "junbi-sogi"
+      },
       "example": {
         "href": "/taegeuk-1.html?pose=1",
         "label": "Taegeuk Il Jang, pose 1: Junbi — Ready stance"
@@ -1613,6 +2618,30 @@
         "moa sogi",
         "moah"
       ],
+      "itf": {
+        "term": "Moa Sogi",
+        "english": "Close stance",
+        "lesson": "Closed stance",
+        "plain": "Feet together, with your weight on both.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 18
+          },
+          {
+            "source": "itf-nz-sheets",
+            "page": 5
+          },
+          {
+            "source": "itf-nz-stances",
+            "page": 26
+          },
+          {
+            "source": "itf-cz",
+            "page": 20
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1630,6 +2659,28 @@
         "narani sogi",
         "naranhi sogi"
       ],
+      "itf": {
+        "term": "Narani Sogi",
+        "plain": "Feet side by side, one shoulder width apart.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 19
+          },
+          {
+            "source": "itf-nz-sheets",
+            "page": 9
+          },
+          {
+            "source": "itf-nz-stances",
+            "page": 28
+          },
+          {
+            "source": "itf-cz",
+            "page": 20
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -1648,6 +2699,10 @@
       "near": [
         "apgubi"
       ],
+      "elsewhere": {
+        "text": "In ITF schools “walking stance” is another, longer stance:",
+        "word": "gunnun-sogi"
+      },
       "example": null
     },
     {
@@ -1680,8 +2735,13 @@
         "dwi kubi",
         "dwit kubi",
         "dwi gubi",
-        "dwikoobi"
+        "dwikoobi",
+        "l stance"
       ],
+      "elsewhere": {
+        "text": "ITF schools have a stance much like it, the L-stance:",
+        "word": "niunja-sogi"
+      },
       "example": null
     },
     {
@@ -1699,6 +2759,10 @@
         "joochum",
         "choochoom"
       ],
+      "elsewhere": {
+        "text": "ITF schools have a stance much like it:",
+        "word": "annun-sogi"
+      },
       "example": null
     },
     {
@@ -1716,6 +2780,389 @@
         "bum seogi",
         "bom sogi",
         "beom sogi"
+      ],
+      "example": null
+    },
+    {
+      "id": "charyot-sogi",
+      "org": "itf",
+      "term": "Charyot Sogi",
+      "hangul": "차렷서기",
+      "english": "Attention stance",
+      "plain": "How you stand after the command Charyot.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 10
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-nz-handbook",
+          "page": 26
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        }
+      ],
+      "example": null
+    },
+    {
+      "id": "junbi-sogi",
+      "org": "itf",
+      "term": "Junbi Sogi",
+      "hangul": "준비서기",
+      "english": "Ready stance",
+      "plain": "How you stand before a pattern begins, for example Narani Junbi Sogi, with parallel feet.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 16
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        }
+      ],
+      "find": [
+        "narani junbi sogi",
+        "joonbi sogi"
+      ],
+      "elsewhere": {
+        "text": "WT schools call it",
+        "word": "junbi-jase"
+      },
+      "example": {
+        "href": "/chon-ji.html?pose=1",
+        "label": "Chon-Ji, pose 1: Ready stance"
+      }
+    },
+    {
+      "id": "gunnun-sogi",
+      "org": "itf",
+      "term": "Gunnun Sogi",
+      "hangul": "걷는서기",
+      "english": "Walking stance",
+      "plain": "A long step: front knee bent, back leg straight, your weight even on both.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 13
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-nz-stances",
+          "page": 4
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        }
+      ],
+      "find": [
+        "gunnun so",
+        "gunnon sogi",
+        "geonneun seogi"
+      ],
+      "near": [
+        "nachuo-sogi"
+      ],
+      "elsewhere": {
+        "text": "In WT schools “walking stance” is another stance, only one normal step long:",
+        "word": "ap-seogi"
+      },
+      "example": null
+    },
+    {
+      "id": "niunja-sogi",
+      "org": "itf",
+      "term": "Niunja Sogi",
+      "hangul": "ㄴ자서기",
+      "english": "L-stance",
+      "lesson": "Back stance",
+      "plain": "Both knees bend. About 70 percent of your weight is on the back leg.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 19
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 8
+        },
+        {
+          "source": "itf-nz-stances",
+          "page": 6
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        },
+        {
+          "source": "itf-oxford",
+          "word": "9kup.html"
+        }
+      ],
+      "find": [
+        "niunja so",
+        "nieunja seogi"
+      ],
+      "near": [
+        "dwitbal-sogi"
+      ],
+      "elsewhere": {
+        "text": "WT schools have a stance much like it:",
+        "word": "dwitgubi"
+      },
+      "example": null
+    },
+    {
+      "id": "annun-sogi",
+      "org": "itf",
+      "term": "Annun Sogi",
+      "hangul": "앉는서기",
+      "english": "Sitting stance",
+      "lesson": "Horse stance",
+      "plain": "Feet parallel and wide, knees bent, your weight even on both.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 8
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 8
+        },
+        {
+          "source": "itf-nz-stances",
+          "page": 10
+        },
+        {
+          "source": "itf-cz",
+          "page": 19
+        }
+      ],
+      "find": [
+        "annun so",
+        "anneun seogi"
+      ],
+      "elsewhere": {
+        "text": "WT schools have a stance much like it:",
+        "word": "juchum-seogi"
+      },
+      "example": null
+    },
+    {
+      "id": "guburyo-sogi",
+      "org": "itf",
+      "term": "Guburyo Sogi",
+      "hangul": "구부려서기",
+      "english": "Bending stance",
+      "lesson": "Bending ready stance",
+      "plain": "You stand on one bent leg, often before a side or back kick.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 13
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 5
+        },
+        {
+          "source": "itf-nz-stances",
+          "page": 18
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        }
+      ],
+      "find": [
+        "goburyo sogi",
+        "guburyo junbi sogi"
+      ],
+      "example": null
+    },
+    {
+      "id": "gojung-sogi",
+      "org": "itf",
+      "term": "Gojung Sogi",
+      "hangul": "고정서기",
+      "english": "Fixed stance",
+      "plain": "Like an L-stance, but longer and with your weight even on both legs.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 13
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 5
+        },
+        {
+          "source": "itf-nz-stances",
+          "page": 8
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        },
+        {
+          "source": "itf-oxford",
+          "word": "6kup.html"
+        }
+      ],
+      "find": [
+        "gojung so",
+        "gojeong seogi"
+      ],
+      "example": null
+    },
+    {
+      "id": "kyocha-sogi",
+      "org": "itf",
+      "term": "Kyocha Sogi",
+      "hangul": "교차서기",
+      "english": "X-stance",
+      "lesson": "Cross stance",
+      "plain": "The feet cross. One foot carries your weight, the other is on its ball.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 17
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 4
+        },
+        {
+          "source": "itf-nz-stances",
+          "page": 12
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        }
+      ],
+      "find": [
+        "kyocha so",
+        "gyocha seogi"
+      ],
+      "example": null
+    },
+    {
+      "id": "nachuo-sogi",
+      "org": "itf",
+      "term": "Nachuo Sogi",
+      "hangul": "낮춰서기",
+      "english": "Low stance",
+      "plain": "Like a walking stance, but one foot longer.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 19
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 3
+        },
+        {
+          "source": "itf-nz-stances",
+          "page": 24
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        }
+      ],
+      "find": [
+        "nachuo so",
+        "nachau sogi"
+      ],
+      "example": null
+    },
+    {
+      "id": "dwitbal-sogi",
+      "org": "itf",
+      "term": "Dwitbal Sogi",
+      "hangul": "뒷발서기",
+      "english": "Rear foot stance",
+      "plain": "A short stance with most of your weight on the back foot.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 12
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 3
+        },
+        {
+          "source": "itf-nz-stances",
+          "page": 22
+        },
+        {
+          "source": "itf-cz",
+          "page": 22
+        }
+      ],
+      "find": [
+        "dwitbal so"
+      ],
+      "near": [
+        "soojik-sogi"
+      ],
+      "example": null
+    },
+    {
+      "id": "soojik-sogi",
+      "org": "itf",
+      "term": "Soojik Sogi",
+      "hangul": "수직서기",
+      "english": "Vertical stance",
+      "plain": "A short stance with both legs straight and a little more weight on the back leg.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 23
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 1
+        },
+        {
+          "source": "itf-nz-stances",
+          "page": 20
+        },
+        {
+          "source": "itf-cz",
+          "page": 21
+        }
+      ],
+      "find": [
+        "sujik seogi"
       ],
       "example": null
     },
@@ -1743,6 +3190,32 @@
       "techniques": [
         "low block"
       ],
+      "near": [
+        "najunde-makgi"
+      ],
+      "elsewhere": {
+        "text": "ITF schools call a block like this a low block, not a downward block:",
+        "word": "najunde-makgi"
+      },
+      "itf": {
+        "term": "Naeryo Makgi",
+        "lesson": null,
+        "plain": "The arm or the palm moves downward to block. The low block is another word: Najunde Makgi.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 19
+          },
+          {
+            "source": "itf-nz-sheets",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 20
+          }
+        ]
+      },
       "example": {
         "href": "/taegeuk-1.html?pose=2",
         "label": "Taegeuk Il Jang, pose 2: Left low block"
@@ -1771,6 +3244,30 @@
       "techniques": [
         "inside block"
       ],
+      "elsewhere": {
+        "text": "In ITF schools “inside block” means something else. The name of a block like this one has the word",
+        "word": "anuro"
+      },
+      "itf": {
+        "term": "An Makgi",
+        "english": "Inside block",
+        "lesson": null,
+        "plain": "Any block that meets the inner side of the attacking arm or leg.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 8
+          },
+          {
+            "source": "itf-cz",
+            "page": 17
+          },
+          {
+            "source": "itf-oxford",
+            "word": "9kup.html"
+          }
+        ]
+      },
       "example": {
         "href": "/taegeuk-1.html?pose=7",
         "label": "Taegeuk Il Jang, pose 7: Left inside block"
@@ -1794,6 +3291,30 @@
       "techniques": [
         "outside block"
       ],
+      "elsewhere": {
+        "text": "In ITF schools “outside block” means something else. A block like this one is a side block there:",
+        "word": "yop-makgi"
+      },
+      "itf": {
+        "term": "Bakat Makgi",
+        "english": "Outside block",
+        "lesson": null,
+        "plain": "Any block that meets the outer side of the attacking arm or leg.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 9
+          },
+          {
+            "source": "itf-cz",
+            "page": 17
+          },
+          {
+            "source": "itf-oxford",
+            "word": "9kup.html"
+          }
+        ]
+      },
       "example": {
         "href": "/taegeuk-4.html?pose=12",
         "label": "Taegeuk Sa Jang, pose 12: Left outside block"
@@ -1824,6 +3345,36 @@
       "techniques": [
         "high block"
       ],
+      "near": [
+        "chukyo-makgi"
+      ],
+      "elsewhere": {
+        "text": "ITF schools call a block like this a rising block, not a high block:",
+        "word": "chukyo-makgi"
+      },
+      "itf": {
+        "term": "Ollyo Makgi",
+        "lesson": null,
+        "plain": "The hand moves upward to block, for example the palm. The rising block is another word: Chukyo Makgi.",
+        "example": {
+          "href": "/joong-gun.html?pose=4",
+          "label": "Joong-Gun, pose 4: Right upward palm block"
+        },
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 21
+          },
+          {
+            "source": "itf-nz-sheets",
+            "page": 3
+          },
+          {
+            "source": "itf-cz",
+            "page": 20
+          }
+        ]
+      },
       "example": {
         "href": "/taegeuk-1.html?pose=12",
         "label": "Taegeuk Il Jang, pose 12: Left high block"
@@ -1842,6 +3393,10 @@
       "find": [
         "sonnal makki"
       ],
+      "elsewhere": {
+        "text": "In the ITF lessons here “knifehand block” is another block, a guarding block:",
+        "word": "daebi-makgi"
+      },
       "example": {
         "href": "/taegeuk-3.html?pose=12",
         "label": "Taegeuk Sam Jang, pose 12: Left knifehand block"
@@ -1869,9 +3424,260 @@
         "knifehand low opening block",
         "ridgehand opening block"
       ],
+      "itf": {
+        "term": "Hechyo Makgi",
+        "english": "Wedging block",
+        "lesson": null,
+        "plain": "Both forearms push outward, one to each side.",
+        "example": {
+          "href": "/do-san.html?pose=14",
+          "label": "Do-San, pose 14: Wedging block"
+        },
+        "refs": [
+          {
+            "source": "itf-nz-sheets",
+            "page": 6
+          },
+          {
+            "source": "itf-cz",
+            "page": 20
+          },
+          {
+            "source": "itf-oxford",
+            "word": "7kup.html"
+          }
+        ]
+      },
       "example": {
         "href": "/taegeuk-7.html?pose=19",
         "label": "Taegeuk Chil Jang, pose 19: Opening block"
+      }
+    },
+    {
+      "id": "najunde-makgi",
+      "org": "itf",
+      "term": "Najunde Makgi",
+      "hangul": "낮은데 막기",
+      "english": "Low block",
+      "plain": "A block that is low. The word does not say how the arm moves.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 19
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 15
+        }
+      ],
+      "find": [
+        "palmok najunde makgi"
+      ],
+      "elsewhere": {
+        "text": "In WT schools “low block” is one block, downward:",
+        "word": "naeryeo-makgi"
+      },
+      "example": {
+        "href": "/chon-ji.html?pose=2",
+        "label": "Chon-Ji, pose 2: Left low block"
+      }
+    },
+    {
+      "id": "chukyo-makgi",
+      "org": "itf",
+      "term": "Chukyo Makgi",
+      "hangul": "추켜막기",
+      "english": "Rising block",
+      "lesson": "High block",
+      "plain": "One forearm rises above the head.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-d-dan-gun"
+        },
+        {
+          "source": "itf-index",
+          "page": 10
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 7
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        }
+      ],
+      "spellings": [
+        "Chookyo Makgi"
+      ],
+      "find": [
+        "palmok chukyo makgi"
+      ],
+      "elsewhere": {
+        "text": "WT schools have a block much like it:",
+        "word": "ollyeo-makgi"
+      },
+      "example": {
+        "href": "/dan-gun.html?pose=15",
+        "label": "Dan-Gun, pose 15: Left high block"
+      }
+    },
+    {
+      "id": "yop-makgi",
+      "org": "itf",
+      "term": "Yop Makgi",
+      "hangul": "옆막기",
+      "english": "Side block",
+      "lesson": "Outside block",
+      "plain": "The forearm blocks, for example, with its inner side (An Palmok) or its outer side (Bakat Palmok).",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 27
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 6
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        }
+      ],
+      "find": [
+        "yeop makgi",
+        "outer forearm side block",
+        "inner forearm side block",
+        "inner forearm middle block",
+        "an palmok makgi",
+        "an palmok kaunde makgi",
+        "an palmok yop makgi"
+      ],
+      "elsewhere": {
+        "text": "WT schools have a block much like it:",
+        "word": "bakkat-makgi"
+      },
+      "example": {
+        "href": "/do-san.html?pose=2",
+        "label": "Do-San, pose 2: Left outside block"
+      }
+    },
+    {
+      "id": "daebi-makgi",
+      "org": "itf",
+      "term": "Daebi Makgi",
+      "hangul": "대비막기",
+      "english": "Guarding block",
+      "lesson": "Knifehand block",
+      "plain": "One arm blocks, and the other guards the body.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 11
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 7
+        },
+        {
+          "source": "itf-cz",
+          "page": 21
+        }
+      ],
+      "find": [
+        "sonkal daebi makgi",
+        "palmok daebi makgi",
+        "knife-hand guarding block",
+        "forearm guarding block"
+      ],
+      "near": [
+        "sang-sonkal-makgi"
+      ],
+      "elsewhere": {
+        "text": "In the WT lessons here “knifehand block” is another block:",
+        "word": "sonnal-bakkat-makgi"
+      },
+      "example": {
+        "href": "/dan-gun.html?pose=2",
+        "label": "Dan-Gun, pose 2: Left knifehand block"
+      }
+    },
+    {
+      "id": "golcho-makgi",
+      "org": "itf",
+      "term": "Golcho Makgi",
+      "hangul": "걸쳐막기",
+      "english": "Hooking block",
+      "plain": "The palm hooks the attacking arm and leads it away.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 13
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 4
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        },
+        {
+          "source": "itf-oxford",
+          "word": "5kup.html"
+        }
+      ],
+      "find": [
+        "geolchyeo makgi"
+      ],
+      "example": {
+        "href": "/yul-gok.html?pose=16",
+        "label": "Yul-Gok, pose 16: Right hooking block"
+      }
+    },
+    {
+      "id": "nullo-makgi",
+      "org": "itf",
+      "term": "Nullo Makgi",
+      "hangul": "눌러막기",
+      "english": "Pressing block",
+      "plain": "The hand presses the attack down.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-d-joong-gun"
+        },
+        {
+          "source": "itf-index",
+          "page": 20
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 3
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        }
+      ],
+      "spellings": [
+        "Noollo Makgi"
+      ],
+      "find": [
+        "nulleo makgi"
+      ],
+      "example": {
+        "href": "/joong-gun.html?pose=28",
+        "label": "Joong-Gun, pose 28: Right pressing block"
       }
     },
     {
@@ -1889,6 +3695,10 @@
         "assisted high side block",
         "assisted inside block"
       ],
+      "elsewhere": {
+        "text": "ITF schools have a block much like it:",
+        "word": "doo-palmok-makgi"
+      },
       "example": {
         "href": "/taegeuk-8.html?pose=2",
         "label": "Taegeuk Pal Jang, pose 2: Left assisted block"
@@ -2058,6 +3868,170 @@
       }
     },
     {
+      "id": "sang-palmok-makgi",
+      "org": "itf",
+      "term": "Sang Palmok Makgi",
+      "hangul": "쌍팔목 막기",
+      "english": "Twin forearm block",
+      "plain": "Both forearms block at the same time, one of them high.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 22
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 7
+        },
+        {
+          "source": "itf-cz",
+          "page": 19
+        }
+      ],
+      "near": [
+        "doo-palmok-makgi"
+      ],
+      "example": {
+        "href": "/dan-gun.html?pose=10",
+        "label": "Dan-Gun, pose 10: Left twin forearm block"
+      }
+    },
+    {
+      "id": "sang-sonkal-makgi",
+      "org": "itf",
+      "term": "Sang Sonkal Makgi",
+      "hangul": "쌍손칼 막기",
+      "english": "Twin knife-hand block",
+      "plain": "Both open hands block at the same time, one of them high.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 22
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 4
+        },
+        {
+          "source": "itf-cz",
+          "page": 19
+        },
+        {
+          "source": "itf-oxford",
+          "word": "5kup.html"
+        }
+      ],
+      "near": [
+        "sang-palmok-makgi"
+      ],
+      "example": {
+        "href": "/yul-gok.html?pose=29",
+        "label": "Yul-Gok, pose 29: Left twin knifehand block"
+      }
+    },
+    {
+      "id": "doo-palmok-makgi",
+      "org": "itf",
+      "term": "Doo Palmok Makgi",
+      "hangul": "두팔목 막기",
+      "english": "Double forearm block",
+      "lesson": "Assisted block",
+      "plain": "One forearm blocks while the other supports it.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 11
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 4
+        },
+        {
+          "source": "itf-cz",
+          "page": 19
+        },
+        {
+          "source": "itf-oxford",
+          "word": "5kup.html"
+        }
+      ],
+      "find": [
+        "du palmok makgi"
+      ],
+      "elsewhere": {
+        "text": "WT schools have a block much like it:",
+        "word": "geodeureo-makgi"
+      },
+      "example": {
+        "href": "/yul-gok.html?pose=38",
+        "label": "Yul-Gok, pose 38: Right assisted block"
+      }
+    },
+    {
+      "id": "dollimyo-makgi",
+      "org": "itf",
+      "term": "Dollimyo Makgi",
+      "hangul": "돌리며막기",
+      "english": "Circular block",
+      "plain": "The forearm blocks in a circle.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 11
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 5
+        },
+        {
+          "source": "itf-cz",
+          "page": 21
+        }
+      ],
+      "find": [
+        "dollimyeo makgi"
+      ],
+      "example": {
+        "href": "/won-hyo.html?pose=20",
+        "label": "Won-Hyo, pose 20: Right circular block"
+      }
+    },
+    {
+      "id": "digutja-makgi",
+      "org": "itf",
+      "term": "Digutja Makgi",
+      "hangul": "ㄷ자막기",
+      "english": "U-shape block",
+      "plain": "Named after the Korean letter ㄷ, which looks like a U on its side.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 11
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 3
+        },
+        {
+          "source": "itf-cz",
+          "page": 21
+        }
+      ],
+      "find": [
+        "digeutja makgi",
+        "degutcha makgi"
+      ],
+      "example": {
+        "href": "/joong-gun.html?pose=32",
+        "label": "Joong-Gun, pose 32: Right U shape block"
+      }
+    },
+    {
       "id": "jumeok",
       "term": "Jumeok",
       "hangul": "주먹",
@@ -2071,6 +4045,23 @@
         "joomuk",
         "chumok"
       ],
+      "itf": {
+        "term": "Joomuk",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 16
+          },
+          {
+            "source": "itf-nz-sheets",
+            "page": 3
+          },
+          {
+            "source": "itf-cz",
+            "page": 18
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -2088,6 +4079,24 @@
         "dung joomuk",
         "backfist"
       ],
+      "itf": {
+        "term": "Dung Joomuk",
+        "plain": null,
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 11
+          },
+          {
+            "source": "itf-nz-sheets",
+            "page": 6
+          },
+          {
+            "source": "itf-cz",
+            "page": 18
+          }
+        ]
+      },
       "example": {
         "href": "/techniques.html?q=backfist",
         "label": "Backfists in the lessons"
@@ -2114,6 +4123,10 @@
         "knifehand cross low block",
         "knifehand low opening block"
       ],
+      "elsewhere": {
+        "text": "ITF schools call it",
+        "word": "sonkal"
+      },
       "example": {
         "href": "/taegeuk-3.html?pose=12",
         "label": "Taegeuk Sam Jang, pose 12: Left knifehand block"
@@ -2134,6 +4147,10 @@
         "ridgehand guard",
         "ridgehand opening block"
       ],
+      "elsewhere": {
+        "text": "ITF schools call it",
+        "word": "sonkal-dung"
+      },
       "example": {
         "href": "/sipjin.html?pose=28",
         "label": "Sipjin, pose 28: Ridgehand opening block"
@@ -2194,6 +4211,23 @@
         "palgoop",
         "elbow strike"
       ],
+      "itf": {
+        "term": "Palkup",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 21
+          },
+          {
+            "source": "itf-nz-sheets",
+            "page": 4
+          },
+          {
+            "source": "itf-cz",
+            "page": 18
+          }
+        ]
+      },
       "example": {
         "href": "/techniques.html?q=elbow",
         "label": "Elbow strikes in the lessons"
@@ -2215,6 +4249,21 @@
       "techniques": [
         "side punch"
       ],
+      "itf": {
+        "term": "Yop Jirugi",
+        "hangul": "옆찌르기",
+        "plain": "A punch to the side.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 27
+          },
+          {
+            "source": "itf-cz",
+            "page": 20
+          }
+        ]
+      },
       "example": {
         "href": "/techniques.html?q=side%20punch",
         "label": "Side punches in the lessons"
@@ -2233,9 +4282,310 @@
       "find": [
         "sonnal chigi"
       ],
+      "elsewhere": {
+        "text": "ITF schools have a strike much like it:",
+        "word": "sonkal-taerigi"
+      },
       "example": {
         "href": "/taegeuk-3.html?pose=10",
         "label": "Taegeuk Sam Jang, pose 10: Right knifehand strike"
+      }
+    },
+    {
+      "id": "baro-jirugi",
+      "org": "itf",
+      "term": "Baro Jirugi",
+      "hangul": "바로 찌르기",
+      "english": "Obverse punch",
+      "plain": "You punch with the arm on the side of the leg that is bent more.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 13
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 5
+        },
+        {
+          "source": "itf-cz",
+          "page": 15
+        },
+        {
+          "source": "itf-oxford",
+          "word": "10kup.html"
+        }
+      ],
+      "find": [
+        "barro jirugi"
+      ],
+      "example": null
+    },
+    {
+      "id": "bandae-jirugi",
+      "org": "itf",
+      "term": "Bandae Jirugi",
+      "hangul": "반대 찌르기",
+      "english": "Reverse punch",
+      "plain": "You punch with the arm on the side of the leg that is bent less.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 13
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 6
+        },
+        {
+          "source": "itf-cz",
+          "page": 15
+        },
+        {
+          "source": "itf-oxford",
+          "word": "10kup.html"
+        }
+      ],
+      "find": [
+        "reverse punching"
+      ],
+      "example": null
+    },
+    {
+      "id": "sewo-jirugi",
+      "org": "itf",
+      "term": "Sewo Jirugi",
+      "hangul": "세워찌르기",
+      "english": "Vertical punch",
+      "lesson": "Twin vertical punch",
+      "plain": "The fist is upright.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 22
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 3
+        },
+        {
+          "source": "itf-cz",
+          "page": 21
+        }
+      ],
+      "find": [
+        "sang joomuk sewo jirugi"
+      ],
+      "example": {
+        "href": "/joong-gun.html?pose=12",
+        "label": "Joong-Gun, pose 12: Twin vertical punch"
+      }
+    },
+    {
+      "id": "dwijibo-jirugi",
+      "org": "itf",
+      "term": "Dwijibo Jirugi",
+      "hangul": "뒤집어찌르기",
+      "english": "Upset punch",
+      "lesson": "Double uppercut",
+      "plain": "The fist is turned over, with the palm side up.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 12
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 3
+        },
+        {
+          "source": "itf-cz",
+          "page": 21
+        }
+      ],
+      "find": [
+        "dwijibeo jireugi"
+      ],
+      "elsewhere": {
+        "text": "WT schools have a punch much like it:",
+        "word": "jeocheo-jireugi"
+      },
+      "example": {
+        "href": "/joong-gun.html?pose=13",
+        "label": "Joong-Gun, pose 13: Double uppercut"
+      }
+    },
+    {
+      "id": "kiokja-jirugi",
+      "org": "itf",
+      "term": "Kiokja Jirugi",
+      "hangul": "ㄱ자찌르기",
+      "english": "Angle punch",
+      "plain": "Named after the Korean letter ㄱ: the arm has a corner like it.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-d-joong-gun"
+        },
+        {
+          "source": "itf-index",
+          "page": 13
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 3
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        }
+      ],
+      "spellings": [
+        "Giokja Jirugi"
+      ],
+      "find": [
+        "giyeokja jireugi"
+      ],
+      "example": {
+        "href": "/joong-gun.html?pose=31",
+        "label": "Joong-Gun, pose 31: Right angle punch"
+      }
+    },
+    {
+      "id": "sonkal-taerigi",
+      "org": "itf",
+      "term": "Sonkal Taerigi",
+      "hangul": "손칼 때리기",
+      "english": "Knife-hand strike",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-nz-sheets",
+          "page": 7
+        },
+        {
+          "source": "itf-index",
+          "page": 20
+        },
+        {
+          "source": "itf-cz",
+          "page": 21
+        }
+      ],
+      "find": [
+        "sonkal yop taerigi"
+      ],
+      "elsewhere": {
+        "text": "WT schools have a strike much like it:",
+        "word": "sonnal-an-chigi"
+      },
+      "example": {
+        "href": "/dan-gun.html?pose=19",
+        "label": "Dan-Gun, pose 19: Left knifehand strike"
+      }
+    },
+    {
+      "id": "ap-palkup-taerigi",
+      "org": "itf",
+      "term": "Ap Palkup Taerigi",
+      "hangul": "앞팔굽 때리기",
+      "english": "Front elbow strike",
+      "lesson": "Elbow strike",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 9
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 4
+        },
+        {
+          "source": "itf-cz",
+          "page": 18
+        },
+        {
+          "source": "itf-oxford",
+          "word": "5kup.html"
+        }
+      ],
+      "example": {
+        "href": "/yul-gok.html?pose=25",
+        "label": "Yul-Gok, pose 25: Right elbow strike"
+      }
+    },
+    {
+      "id": "wi-palkup-taerigi",
+      "org": "itf",
+      "term": "Wi Palkup Taerigi",
+      "hangul": "윗팔굽 때리기",
+      "english": "Upper elbow strike",
+      "lesson": "Upward elbow",
+      "plain": "The elbow strikes upward.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 26
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 3
+        },
+        {
+          "source": "itf-cz",
+          "page": 19
+        },
+        {
+          "source": "itf-oxford",
+          "word": "4kup.html"
+        }
+      ],
+      "near": [
+        "ap-palkup-taerigi"
+      ],
+      "example": {
+        "href": "/joong-gun.html?pose=9",
+        "label": "Joong-Gun, pose 9: Right upward elbow"
+      }
+    },
+    {
+      "id": "sun-sonkut-tulgi",
+      "org": "itf",
+      "term": "Sun Sonkut Tulgi",
+      "hangul": "선손끝 뚫기",
+      "english": "Straight fingertip thrust",
+      "lesson": "Spearhand",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-nz-sheets",
+          "page": 6
+        },
+        {
+          "source": "itf-cz",
+          "page": 19
+        },
+        {
+          "source": "itf-oxford",
+          "word": "7kup.html"
+        }
+      ],
+      "elsewhere": {
+        "text": "WT schools have a technique much like it:",
+        "word": "jjireugi"
+      },
+      "example": {
+        "href": "/do-san.html?pose=7",
+        "label": "Do-San, pose 7: Right spearhand"
       }
     },
     {
@@ -2291,6 +4641,10 @@
       "techniques": [
         "double uppercut"
       ],
+      "elsewhere": {
+        "text": "ITF schools have a punch much like it:",
+        "word": "dwijibo-jirugi"
+      },
       "example": {
         "href": "/taegeuk-7.html?pose=21",
         "label": "Taegeuk Chil Jang, pose 21: Double uppercut"
@@ -2386,6 +4740,341 @@
       }
     },
     {
+      "id": "ap-joomuk",
+      "org": "itf",
+      "term": "Ap Joomuk",
+      "hangul": "앞주먹",
+      "english": "Forefist",
+      "plain": "The front of the fist. You punch with it.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 9
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 18
+        },
+        {
+          "source": "itf-oxford",
+          "word": "10kup.html"
+        }
+      ],
+      "find": [
+        "ap jumeok"
+      ],
+      "near": [
+        "jumeok"
+      ],
+      "example": null
+    },
+    {
+      "id": "sonkal",
+      "org": "itf",
+      "term": "Sonkal",
+      "hangul": "손칼",
+      "english": "Knife-hand",
+      "plain": "The edge of the open hand, on the side of the little finger.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 23
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 18
+        },
+        {
+          "source": "itf-oxford",
+          "word": "10kup.html"
+        }
+      ],
+      "elsewhere": {
+        "text": "WT schools call it",
+        "word": "sonnal"
+      },
+      "example": null
+    },
+    {
+      "id": "sonkal-dung",
+      "org": "itf",
+      "term": "Sonkal Dung",
+      "hangul": "손칼등",
+      "english": "Reverse knife-hand",
+      "plain": "The edge of the open hand, on the side of the index finger.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 23
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 7
+        },
+        {
+          "source": "itf-cz",
+          "page": 18
+        },
+        {
+          "source": "itf-oxford",
+          "word": "4kup.html"
+        }
+      ],
+      "elsewhere": {
+        "text": "WT schools call it",
+        "word": "sonnaldeung"
+      },
+      "example": null
+    },
+    {
+      "id": "sonbadak",
+      "org": "itf",
+      "term": "Sonbadak",
+      "hangul": "손바닥",
+      "english": "Palm",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-nz-sheets",
+          "page": 5
+        },
+        {
+          "source": "itf-cz",
+          "page": 18
+        },
+        {
+          "source": "itf-oxford",
+          "word": "5kup.html"
+        }
+      ],
+      "example": null
+    },
+    {
+      "id": "sun-sonkut",
+      "org": "itf",
+      "term": "Sun Sonkut",
+      "hangul": "선손끝",
+      "english": "Straight fingertip",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 23
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 6
+        },
+        {
+          "source": "itf-cz",
+          "page": 19
+        }
+      ],
+      "find": [
+        "sonkut",
+        "fingertips"
+      ],
+      "example": null
+    },
+    {
+      "id": "palmok",
+      "org": "itf",
+      "term": "Palmok",
+      "hangul": "팔목",
+      "english": "Forearm",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 21
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 12
+        }
+      ],
+      "example": null
+    },
+    {
+      "id": "an-palmok",
+      "org": "itf",
+      "term": "An Palmok",
+      "hangul": "안팔목",
+      "english": "Inner forearm",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 8
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 18
+        },
+        {
+          "source": "itf-oxford",
+          "word": "10kup.html"
+        }
+      ],
+      "example": null
+    },
+    {
+      "id": "bakat-palmok",
+      "org": "itf",
+      "term": "Bakat Palmok",
+      "hangul": "바깥팔목",
+      "english": "Outer forearm",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 9
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 6
+        },
+        {
+          "source": "itf-cz",
+          "page": 18
+        },
+        {
+          "source": "itf-oxford",
+          "word": "10kup.html"
+        }
+      ],
+      "spellings": [
+        "Pakat Palmok"
+      ],
+      "find": [
+        "bakkat palmok"
+      ],
+      "example": null
+    },
+    {
+      "id": "ap-kumchi",
+      "org": "itf",
+      "term": "Ap Kumchi",
+      "hangul": "앞꿈치",
+      "english": "Ball of the foot",
+      "plain": "You use it for the front snap kick and the turning kick.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 18
+        },
+        {
+          "source": "itf-oxford",
+          "word": "9kup.html"
+        }
+      ],
+      "find": [
+        "front sole"
+      ],
+      "example": null
+    },
+    {
+      "id": "balkal",
+      "org": "itf",
+      "term": "Balkal",
+      "hangul": "발칼",
+      "english": "Footsword",
+      "plain": "The outer edge of the foot. You use it for the side piercing kick.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 18
+        },
+        {
+          "source": "itf-oxford",
+          "word": "9kup.html"
+        }
+      ],
+      "example": null
+    },
+    {
+      "id": "dwichook",
+      "org": "itf",
+      "term": "Dwichook",
+      "hangul": "뒷축",
+      "english": "Back heel",
+      "plain": "The back of the heel.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 12
+        },
+        {
+          "source": "itf-cz",
+          "page": 18
+        }
+      ],
+      "find": [
+        "dwitchook",
+        "dwitchuk"
+      ],
+      "example": null
+    },
+    {
+      "id": "moorup",
+      "org": "itf",
+      "term": "Moorup",
+      "hangul": "무릎",
+      "english": "Knee",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 18
+        },
+        {
+          "source": "itf-cz",
+          "page": 18
+        }
+      ],
+      "find": [
+        "mureup",
+        "murup"
+      ],
+      "example": null
+    },
+    {
       "id": "ap-chagi",
       "term": "Ap-chagi",
       "hangul": "앞차기",
@@ -2400,6 +5089,10 @@
       "techniques": [
         "front kick"
       ],
+      "elsewhere": {
+        "text": "ITF schools call it",
+        "word": "apcha-busigi"
+      },
       "example": {
         "href": "/techniques.html?q=front%20kick",
         "label": "Front kicks in the lessons"
@@ -2422,6 +5115,25 @@
       "techniques": [
         "roundhouse kick"
       ],
+      "itf": {
+        "term": "Dollyo Chagi",
+        "english": "Turning kick",
+        "lesson": "Roundhouse kick",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 11
+          },
+          {
+            "source": "itf-nz-sheets",
+            "page": 8
+          },
+          {
+            "source": "itf-cz",
+            "page": 21
+          }
+        ]
+      },
       "example": {
         "href": "/techniques.html?q=roundhouse%20kick",
         "label": "Roundhouse kicks in the lessons"
@@ -2443,6 +5155,10 @@
       "techniques": [
         "side kick"
       ],
+      "elsewhere": {
+        "text": "ITF schools call it",
+        "word": "yopcha-jirugi"
+      },
       "example": {
         "href": "/taegeuk-4.html?pose=9",
         "label": "Taegeuk Sa Jang, pose 9: Left side kick"
@@ -2462,6 +5178,10 @@
         "twi chagi",
         "dui chagi"
       ],
+      "elsewhere": {
+        "text": "ITF schools call it",
+        "word": "dwitcha-jirugi"
+      },
       "example": null
     },
     {
@@ -2478,6 +5198,24 @@
         "neryo",
         "ax kick"
       ],
+      "itf": {
+        "term": "Naeryo Chagi",
+        "english": "Downward kick",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 19
+          },
+          {
+            "source": "itf-nz-sheets",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 20
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -2496,6 +5234,10 @@
       "techniques": [
         "crescent kick"
       ],
+      "elsewhere": {
+        "text": "ITF schools have a crescent kick too:",
+        "word": "bandal-chagi"
+      },
       "example": {
         "href": "/techniques.html?q=crescent%20kick",
         "label": "Crescent kicks in the lessons"
@@ -2513,6 +5255,241 @@
       "find": [
         "bakat",
         "outside crescent kick"
+      ],
+      "example": null
+    },
+    {
+      "id": "apcha-olligi",
+      "org": "itf",
+      "term": "Apcha Olligi",
+      "hangul": "앞차올리기",
+      "english": "Front rising kick",
+      "plain": "The straight leg swings up in front of you.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 9
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 19
+        },
+        {
+          "source": "itf-oxford",
+          "word": "10kup.html"
+        }
+      ],
+      "example": null
+    },
+    {
+      "id": "apcha-busigi",
+      "org": "itf",
+      "term": "Apcha Busigi",
+      "hangul": "앞차부시기",
+      "english": "Front snap kick",
+      "lesson": "Front kick",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 9
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 19
+        },
+        {
+          "source": "itf-oxford",
+          "word": "10kup.html"
+        }
+      ],
+      "elsewhere": {
+        "text": "WT schools call it",
+        "word": "ap-chagi"
+      },
+      "example": {
+        "href": "/do-san.html?pose=15",
+        "label": "Do-San, pose 15: Right front kick"
+      }
+    },
+    {
+      "id": "yopcha-olligi",
+      "org": "itf",
+      "term": "Yopcha Olligi",
+      "hangul": "옆차올리기",
+      "english": "Side rising kick",
+      "plain": "The straight leg swings up to the side.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 27
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 8
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        }
+      ],
+      "example": null
+    },
+    {
+      "id": "yopcha-jirugi",
+      "org": "itf",
+      "term": "Yopcha Jirugi",
+      "hangul": "옆차찌르기",
+      "english": "Side piercing kick",
+      "lesson": "Side kick",
+      "plain": "You kick with the footsword, the outer edge of the foot.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 27
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 7
+        },
+        {
+          "source": "itf-cz",
+          "page": 20
+        },
+        {
+          "source": "itf-oxford",
+          "word": "9kup.html"
+        }
+      ],
+      "elsewhere": {
+        "text": "WT schools call it",
+        "word": "yeop-chagi"
+      },
+      "example": {
+        "href": "/won-hyo.html?pose=9",
+        "label": "Won-Hyo, pose 9: Left side kick"
+      }
+    },
+    {
+      "id": "dwitcha-jirugi",
+      "org": "itf",
+      "term": "Dwitcha Jirugi",
+      "hangul": "뒷차찌르기",
+      "english": "Back piercing kick",
+      "plain": "You kick backward with the footsword.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 12
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 6
+        },
+        {
+          "source": "itf-cz",
+          "page": 22
+        },
+        {
+          "source": "itf-oxford",
+          "word": "6kup.html"
+        }
+      ],
+      "elsewhere": {
+        "text": "WT schools call it",
+        "word": "dwi-chagi"
+      },
+      "example": null
+    },
+    {
+      "id": "bandal-chagi",
+      "org": "itf",
+      "term": "Bandal Chagi",
+      "hangul": "반달차기",
+      "english": "Crescent kick",
+      "plain": "Bandal means half moon.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 9
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 5
+        },
+        {
+          "source": "itf-cz",
+          "page": 21
+        }
+      ],
+      "elsewhere": {
+        "text": "In the WT lessons here “crescent kick” is the inward kick:",
+        "word": "an-chagi"
+      },
+      "example": null
+    },
+    {
+      "id": "bandae-dollyo-chagi",
+      "org": "itf",
+      "term": "Bandae Dollyo Chagi",
+      "hangul": "반대돌려차기",
+      "english": "Reverse turning kick",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 9
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 5
+        },
+        {
+          "source": "itf-cz",
+          "page": 21
+        }
+      ],
+      "example": null
+    },
+    {
+      "id": "bituro-chagi",
+      "org": "itf",
+      "term": "Bituro Chagi",
+      "hangul": "비틀어차기",
+      "english": "Twisting kick",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 10
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 4
+        },
+        {
+          "source": "itf-cz",
+          "page": 21
+        }
+      ],
+      "find": [
+        "biteureo chagi"
       ],
       "example": null
     },
@@ -2650,6 +5627,213 @@
       }
     },
     {
+      "id": "sambo-matsogi",
+      "org": "itf",
+      "term": "Sambo Matsogi",
+      "hangul": "3보맞서기",
+      "english": "Three-step sparring",
+      "plain": "Set sparring: the attacker takes three steps.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 22
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 8
+        },
+        {
+          "source": "itf-cz",
+          "page": 17
+        },
+        {
+          "source": "itf-oxford",
+          "word": "9kup.html"
+        }
+      ],
+      "find": [
+        "3 step sparring",
+        "three step"
+      ],
+      "example": null
+    },
+    {
+      "id": "ibo-matsogi",
+      "org": "itf",
+      "term": "Ibo Matsogi",
+      "hangul": "2보맞서기",
+      "english": "Two-step sparring",
+      "plain": "Set sparring: the attacker takes two steps.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 15
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 5
+        },
+        {
+          "source": "itf-cz",
+          "page": 17
+        },
+        {
+          "source": "itf-oxford",
+          "word": "6kup.html"
+        }
+      ],
+      "find": [
+        "2 step sparring",
+        "two step"
+      ],
+      "example": null
+    },
+    {
+      "id": "ilbo-matsogi",
+      "org": "itf",
+      "term": "Ilbo Matsogi",
+      "hangul": "1보맞서기",
+      "english": "One-step sparring",
+      "plain": "Set sparring: the attacker takes one step.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 15
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 3
+        },
+        {
+          "source": "itf-cz",
+          "page": 17
+        },
+        {
+          "source": "itf-oxford",
+          "word": "5kup.html"
+        }
+      ],
+      "find": [
+        "1 step sparring",
+        "one step"
+      ],
+      "example": null
+    },
+    {
+      "id": "jayu-matsogi",
+      "org": "itf",
+      "term": "Jayu Matsogi",
+      "hangul": "자유맞서기",
+      "english": "Free sparring",
+      "plain": "Nobody knows what comes next.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 16
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 4
+        },
+        {
+          "source": "itf-cz",
+          "page": 17
+        }
+      ],
+      "find": [
+        "chayu matsogi"
+      ],
+      "example": null
+    },
+    {
+      "id": "saju-jirugi",
+      "org": "itf",
+      "term": "Saju Jirugi",
+      "hangul": "사주찌르기",
+      "english": "Four direction punch",
+      "plain": "An exercise, not a pattern. White belts learn it.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 22
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 17
+        },
+        {
+          "source": "itf-oxford",
+          "word": "10kup.html"
+        }
+      ],
+      "find": [
+        "four directional punch",
+        "4 direction punch"
+      ],
+      "example": null
+    },
+    {
+      "id": "saju-makgi",
+      "org": "itf",
+      "term": "Saju Makgi",
+      "hangul": "사주막기",
+      "english": "Four direction block",
+      "plain": "An exercise, not a pattern. White belts learn it.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 22
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 17
+        },
+        {
+          "source": "itf-oxford",
+          "word": "10kup.html"
+        }
+      ],
+      "find": [
+        "four directional block",
+        "4 direction block"
+      ],
+      "example": null
+    },
+    {
+      "id": "hosin-sul",
+      "org": "itf",
+      "term": "Hosin Sul",
+      "hangul": "호신술",
+      "english": "Self-defense",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 15
+        },
+        {
+          "source": "itf-cz",
+          "page": 10
+        }
+      ],
+      "example": null
+    },
+    {
       "id": "eolgul",
       "term": "Eolgul",
       "hangul": "얼굴",
@@ -2665,6 +5849,10 @@
         "olgool",
         "high section"
       ],
+      "elsewhere": {
+        "text": "ITF schools call it",
+        "word": "nopunde"
+      },
       "example": null
     },
     {
@@ -2682,6 +5870,10 @@
         "momdong",
         "middle section"
       ],
+      "elsewhere": {
+        "text": "ITF schools call it",
+        "word": "kaunde"
+      },
       "example": null
     },
     {
@@ -2699,6 +5891,10 @@
         "ahrae",
         "low section"
       ],
+      "elsewhere": {
+        "text": "ITF schools call it",
+        "word": "najunde"
+      },
       "example": null
     },
     {
@@ -2715,6 +5911,23 @@
         "orun",
         "oren"
       ],
+      "itf": {
+        "term": "Orun",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 21
+          },
+          {
+            "source": "itf-cz",
+            "page": 15
+          },
+          {
+            "source": "itf-oxford",
+            "word": "9kup.html"
+          }
+        ]
+      },
       "example": null
     },
     {
@@ -2730,6 +5943,369 @@
       "find": [
         "oen",
         "wehn"
+      ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 26
+          },
+          {
+            "source": "itf-cz",
+            "page": 15
+          },
+          {
+            "source": "itf-oxford",
+            "word": "9kup.html"
+          }
+        ]
+      },
+      "example": null
+    },
+    {
+      "id": "nopunde",
+      "org": "itf",
+      "term": "Nopunde",
+      "hangul": "높은데",
+      "english": "High",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 20
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 15
+        }
+      ],
+      "find": [
+        "nopeunde",
+        "nopun bubun",
+        "nopunde makgi"
+      ],
+      "note": {
+        "text": "Nopunde Makgi means “high block.” The rising block has a name of its own: Chukyo Makgi.",
+        "source": "itf-index",
+        "page": 20
+      },
+      "elsewhere": {
+        "text": "WT schools call it",
+        "word": "eolgul"
+      },
+      "example": null
+    },
+    {
+      "id": "kaunde",
+      "org": "itf",
+      "term": "Kaunde",
+      "hangul": "가운데",
+      "english": "Middle",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 17
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 15
+        }
+      ],
+      "find": [
+        "gaunde",
+        "kaunde bubun"
+      ],
+      "elsewhere": {
+        "text": "WT schools call it",
+        "word": "momtong"
+      },
+      "example": null
+    },
+    {
+      "id": "najunde",
+      "org": "itf",
+      "term": "Najunde",
+      "hangul": "낮은데",
+      "english": "Low",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 19
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 15
+        }
+      ],
+      "find": [
+        "najeunde",
+        "najun bubun"
+      ],
+      "elsewhere": {
+        "text": "WT schools call it",
+        "word": "arae"
+      },
+      "example": null
+    },
+    {
+      "id": "bandae",
+      "org": "itf",
+      "term": "Bandae",
+      "hangul": "반대",
+      "english": "Reverse",
+      "plain": "With a hand technique: the arm on the side of the leg that is bent less.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 9
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 6
+        },
+        {
+          "source": "itf-cz",
+          "page": 15
+        },
+        {
+          "source": "itf-oxford",
+          "word": "10kup.html"
+        }
+      ],
+      "example": null
+    },
+    {
+      "id": "anuro",
+      "org": "itf",
+      "term": "Anuro",
+      "hangul": "안으로",
+      "english": "Inward",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 8
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 4
+        },
+        {
+          "source": "itf-cz",
+          "page": 15
+        }
+      ],
+      "find": [
+        "annuro",
+        "aneuro",
+        "anuro makgi",
+        "inward block"
+      ],
+      "example": null
+    },
+    {
+      "id": "bakuro",
+      "org": "itf",
+      "term": "Bakuro",
+      "hangul": "밖으로",
+      "english": "Outward",
+      "plain": null,
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 9
+        },
+        {
+          "source": "itf-nz-sheets",
+          "page": 4
+        },
+        {
+          "source": "itf-cz",
+          "page": 15
+        }
+      ],
+      "find": [
+        "bakurro",
+        "bakkeuro",
+        "bakuro makgi",
+        "outward block"
+      ],
+      "example": null
+    },
+    {
+      "id": "ye-ui",
+      "org": "itf",
+      "term": "Ye Ui",
+      "hangul": "예의",
+      "english": "Courtesy",
+      "plain": "Be polite and considerate, to everyone and not only in class.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 27
+        },
+        {
+          "source": "itf-nz-tenets"
+        },
+        {
+          "source": "itf-protocol",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 5
+        }
+      ],
+      "find": [
+        "tenets"
+      ],
+      "example": null
+    },
+    {
+      "id": "yom-chi",
+      "org": "itf",
+      "term": "Yom Chi",
+      "hangul": "염치",
+      "english": "Integrity",
+      "plain": "Know right from wrong. If you did wrong, say so and put it right.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 27
+        },
+        {
+          "source": "itf-nz-tenets"
+        },
+        {
+          "source": "itf-protocol",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 5
+        }
+      ],
+      "find": [
+        "tenets",
+        "yeomchi"
+      ],
+      "example": null
+    },
+    {
+      "id": "in-nae",
+      "org": "itf",
+      "term": "In Nae",
+      "hangul": "인내",
+      "english": "Perseverance",
+      "plain": "Keep practicing when something is hard, dull or takes a long time.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 16
+        },
+        {
+          "source": "itf-nz-tenets"
+        },
+        {
+          "source": "itf-protocol",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 5
+        }
+      ],
+      "find": [
+        "tenets",
+        "patience"
+      ],
+      "example": null
+    },
+    {
+      "id": "guk-gi",
+      "org": "itf",
+      "term": "Guk Gi",
+      "hangul": "극기",
+      "english": "Self-control",
+      "plain": "Think before you act or speak, also when you are angry.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 13
+        },
+        {
+          "source": "itf-nz-tenets"
+        },
+        {
+          "source": "itf-protocol",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 5
+        }
+      ],
+      "find": [
+        "tenets",
+        "geukgi"
+      ],
+      "example": null
+    },
+    {
+      "id": "baekjul-boolgool",
+      "org": "itf",
+      "term": "Baekjul Boolgool",
+      "hangul": "백절불굴",
+      "english": "Indomitable spirit",
+      "plain": "Be brave and stand up for what is right, even against someone much stronger.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 9
+        },
+        {
+          "source": "itf-nz-tenets"
+        },
+        {
+          "source": "itf-protocol",
+          "page": 9
+        },
+        {
+          "source": "itf-cz",
+          "page": 5
+        }
+      ],
+      "spellings": [
+        "Baekjool Boolgool"
+      ],
+      "find": [
+        "tenets",
+        "baekjeol bulgul"
       ],
       "example": null
     }

@@ -238,7 +238,7 @@ function techniques(site, asked) {
 function words(site, asked) {
   const found = site.words.flatMap((w) => {
     const rank = nameRank(w.names, asked);
-    return rank < 4 ? [{ rank, title: w.term, ko: w.hangul, href: `/glossary.html#${w.id}`, note: w.english }] : [];
+    return rank < 4 ? [{ rank, title: w.term, ko: w.hangul, href: `/glossary.html#${w.id}`, note: w.english + (w.org ? ` (${w.org})` : w.itf ? `. ITF: ${w.itf}` : '') }] : [];
   });
   return group('words', 'Taekwondo words', found, { href: link('/glossary.html', asked.words.map(({ one }) => one).join(' ')), text: 'in the glossary' });
 }

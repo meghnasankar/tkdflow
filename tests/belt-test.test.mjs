@@ -70,9 +70,10 @@ test('a chosen form: its name, its links, and only the steps for its style',asyn
   assert.equal(p.$('bt-choose').hidden,false);assert.equal(p.$('bt-form').value,'yul-gok');
   assert.equal(p.$('bt-for').textContent,'This plan is for Yul-Gok (ITF).');
   assert.deepEqual(p.links(),{lesson:['/yul-gok.html#player','Yul-Gok lesson'],text:['/companions/yul-gok.html','Yul-Gok as text'],meaning:['/yul-gok.html#about-form','What Yul-Gok means'],test:['/companions/yul-gok.html#test','Test yourself on Yul-Gok']});
-  assert.ok(p.shown().includes('meaning')&&p.shown().includes('words-list')&&!p.shown().includes('words'));
+  assert.ok(p.shown().includes('meaning')&&p.shown().includes('words-itf')&&!p.shown().includes('words')&&!p.shown().includes('words-list'));
   p.choose('koryo');
-  assert.equal(p.location.search,'?form=koryo');assert.ok(!p.shown().includes('meaning')&&p.shown().includes('words'));
+  assert.equal(p.location.search,'?form=koryo');assert.ok(!p.shown().includes('meaning')&&p.shown().includes('words')&&!p.shown().includes('words-itf'));
+  p.choose('songahm-1');assert.ok(p.shown().includes('words-list')&&!p.shown().includes('words')&&!p.shown().includes('words-itf'));p.choose('koryo');
   assert.equal(p.$('bt-progress').textContent,`0 of ${p.shown().length} steps checked · Koryo`);
   p.choose('');
   assert.equal(p.location.search,'');assert.equal(p.shown().length,items.length);
@@ -183,7 +184,7 @@ test('the printed plan says where it is on the site, with the chosen form',async
 
 test('the step about words leads to every group that it names',()=>{
  const step=main.match(/<li data-item="words" [^]*?<\/li>/)[0],groups=JSON.parse(read('data/glossary.json')).groups;
- const linked=[...step.matchAll(/words\.html\?group=([a-z-]+)">([^<]+)</g)];
+ const linked=[...step.matchAll(/words\.html\?group=([a-z-]+)&amp;org=wt">([^<]+)</g)];
  assert.deepEqual(linked.map(m=>m[1]),['counting','commands','dojang-words']);
  for(const [,id] of linked)assert.ok(groups.some(g=>g.id===id),id);
 });

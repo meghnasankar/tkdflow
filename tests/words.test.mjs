@@ -8,14 +8,14 @@ import {parseInto} from './helpers/mini-html.mjs';
 import {STORE_KEY,choicesFor,createList,createRound,groupWords,tooClose} from '../js/lib/word-practice.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-const data=JSON.parse(read('data/glossary.json')),groups=groupWords(data),all=groups.flatMap(g=>g.terms),byId=new Map(all.map(t=>[t.id,t]));
+const data=JSON.parse(read('data/glossary.json')),groups=groupWords(data,'wt'),all=groups.flatMap(g=>g.terms),byId=new Map(all.map(t=>[t.id,t]));
 /** A repeatable stand-in for Math.random. */
 const seeded=n=>()=>{n=(n*16807)%2147483647;return n/2147483647;};
 const memory=(init={})=>{const m=new Map(Object.entries(init));return {m,getItem:k=>m.get(k)??null,setItem:(k,v)=>{m.set(k,String(v));},removeItem:k=>{m.delete(k);}};};
 
 test('every word is in one group, and a word that no group names still gets a place',()=>{
- assert.equal(all.length,data.terms.length);assert.equal(new Set(all).size,all.length,'no word twice');
- for(const g of data.groups)for(const id of g.words)assert.ok(byId.has(id),`${g.id}: ${id} exists`);
+ assert.equal(groupWords(data).flatMap(g=>g.terms).length,data.terms.length);assert.equal(new Set(all).size,all.length,'no word twice');
+ for(const g of data.groups)for(const id of g.words)assert.ok(data.terms.some(t=>t.id===id),`${g.id}: ${id} exists`);
  const extra={id:'new-word',term:'New',hangul:null,english:'New word',plain:null,pages:[1],example:null};
  const more=groupWords({...data,terms:[...data.terms,extra]});
  assert.deepEqual([more.at(-1).id,more.at(-1).terms.at(-1).id],['more','new-word']);
@@ -80,7 +80,7 @@ test('the list: known ids only, a known word leaves it, and it works when the br
 
 const html=read('words.html'),mainHtml=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7);
 let run=0;
-async function page({search='',storage=memory(),fail=false,refuse=false}={}){
+async function page({search='?org=wt',storage=memory(),fail=false,refuse=false}={}){
  const fetch=async url=>{assert.equal(String(url),'/data/glossary.json');return {ok:!fail,status:fail?500:200,headers:{get:()=>null},text:async()=>JSON.stringify(data)};};
  const env=installDom({url:`https://tkdflow.com/words.html${search}`,fetch});
  if(refuse)Object.defineProperty(env.win,'localStorage',{get(){throw new Error('refused');}});else env.win.localStorage=storage;
@@ -99,7 +99,7 @@ test('page: a whole round with four answers; the focus is on the new text and th
  const p=await page({search:'?group=kicks'}),kicks=groups.find(g=>g.id==='kicks').terms;
  try{
   assert.equal(p.$('wp-nojs').hidden,true);assert.equal(p.$('wp-app').hidden,false);assert.equal(p.$('wp-group').value,'kicks','the address chooses the group');
-  assert.deepEqual(p.$('wp-group').options.at(-1).textContent,`All words (${all.length})`);
+  assert.deepEqual(p.$('wp-group').options.at(-1).textContent,`All WT / Kukkiwon words (${all.length})`);
   p.start('kicks');
   assert.equal(p.active(),p.$('wp-word'));assert.equal(p.$('wp-ask').textContent,'What does it mean?');
   const first=p.current();
@@ -116,7 +116,7 @@ test('page: a whole round with four answers; the focus is on the new text and th
   p.press('Next word');assert.equal(p.current(),first,'the word not known comes again');assert.match(p.$('wp-word').textContent,/^Again: 1 word left/);
   p.choice(first.id).click();p.press('Finish');
   assert.equal(p.$('wp-round').hidden,true);assert.equal(p.active().tagName,'H2');assert.equal(p.active().textContent,'That was the last word');
-  assert.deepEqual(p.$('wp-done').querySelectorAll('.wp-again a').map(a=>a.getAttribute('href')),[`/glossary.html#${first.id}`]);
+  assert.deepEqual(p.$('wp-done').querySelectorAll('.wp-again a').map(a=>a.getAttribute('href')),[`/glossary.html?org=wt#${first.id}`]);
   assert.doesNotMatch(p.$('wp-done').textContent,/%|score|great|well done|good job/i);
   p.press('Practice only these');assert.equal(p.current(),first);p.choice(first.id).click();p.press('Finish');
   assert.match(p.$('wp-done').textContent,/You knew it the first time/);assert.equal(p.storage.getItem(STORE_KEY),null,'known the first time: off the list');
@@ -220,7 +220,7 @@ test('page: works when the browser refuses storage, and says so when the words c
 test('the practice and the glossary lead to each other, and the privacy text names what is kept',()=>{
  assert.match(html,/<a href="\/glossary\.html">/);
  const glossary=read('glossary.html');assert.match(glossary,/<a [^>]*href="\/words\.html">Practice the words<\/a>/);
- for(const g of groups)assert.ok(glossary.includes(`/words.html?group=${g.id}"`),g.id);
+ for(const g of groups)assert.ok(glossary.includes(`/words.html?group=${g.id}&amp;org=wt"`),g.id);
  assert.match(read('about.html'),/Word practice keeps only the list of words you did not know in this browser\./);
  assert.equal(JSON.parse(read('layout/pages.json')).pages.find(p=>p.file==='words.html').sitemap,true);
  assert.ok(read('sitemap.xml').includes('https://tkdflow.com/words.html'));
