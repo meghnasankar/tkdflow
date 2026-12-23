@@ -3961,3 +3961,65 @@ Found while trying these on the simulator, and changed with them:
 - Browsers older than Chrome and Edge 131, Safari 18.4 or Firefox 143 [do not know `::details-content`](https://caniuse.com/mdn-css_selectors_details-content), which shows the links of “Saved forms and more tools” on a wide screen. A line in `js/pages/forms.js` opens the fold-out for them there.
 - The first-letter rule, the suggestions and the positions were tried with an English keyboard. No real phone was used.
 - Letters twice as large fit on every phone size. On a computer the header’s menu is then 90 px too wide on every page, as before.
+
+## 24 December 2026 — test yourself, My learning with dates, faster loading, a daily check of the live site
+
+The numbers are those of the site review of 22 December. Each part was built, then tried and reviewed again before it was put together.
+
+### Test yourself on the text versions of the lessons (point 40)
+
+Until now every step of a lesson showed its answer. The 23 text versions now have a "Test yourself" button beside the heading "Poses".
+
+- **What it does.** The test hides the name, the instruction, the turn and the kihap of every pose. The pose number and the count stay. Four counts in Taegeuk Il Jang name the move, such as "Movement 14 (kick)". In the test and on the sheet they read "Movement 14 (1)", as in the other forms; the normal text is unchanged. The student says or does the next move and taps the row to see it. A second tap on the number line hides it again. The other choice hides only the names. The task named name, instruction and turn; the kihap is hidden too, because it is part of what has to be remembered.
+- **One thumb.** A bar at the bottom of the screen has "Show pose 7", which always names the next hidden pose. The page scrolls only as far as needed, so that the shown pose and the row after it stand above the bar. When the next hidden pose does not follow the last one, as in a second round with only the marked poses, the button first says "Go to pose 18". It brings pose 18 into view with pose 17 above it, and only the next tap shows the answer. In a very low window or with very large letters set in the browser, the bar stays at the end of the list instead of covering the poses.
+- **"Not sure".** Each shown pose has this button. The bar shows how many are marked and leads to the list, which is also where the test ends. Each entry links to the lesson paused on that pose. "Go through only these" hides just the marked poses. The others stay readable, because the pose before tells the student where they are. The list does not show the name of a pose that is hidden at that moment. There is no score, praise or clock.
+- **What is kept.** The marks and the state of the test stay in this browser tab (sessionStorage) and are gone when it is closed. Nothing is sent. Coming back from the lesson goes on with the test at the same place, with the Back button and also with the lesson's own link "Read or print this lesson as text". Reloading does too. Opening the page from anywhere else shows all the text and keeps the marks. A browser that does not tell a page where the visitor came from treats the lesson's link like any other. With storage refused, the test works until the page is left.
+- **Screen reader and keyboard.** Showing a pose gives one message with what was hidden. Going to a pose further on says its number and count and the name of the pose before it. Focus stays on the control that was used. Hidden text has the hidden attribute, so a screen reader and the browser's page search do not find it either.
+- **Printing.** While the test is on, the page prints as a sheet: the name of the form, each pose number and count, and an empty line, also for poses already shown. With "Only the names", the instructions are printed under the lines. The text beside the print button says so. Koryo with 52 poses takes 3 pages, or 5 with the instructions. Without a test, the printed page is the same as before.
+- **Note above the poses.** The sentence "Each pose links to the lesson, paused on that pose" is hidden while the test is on, because only the list of marked poses has links then.
+- **Without JavaScript** none of the new controls appear.
+- **Also repaired.** On wide screens the page moved down about 48 px while loading, because the Print button started a second row. The row is now wide enough.
+- **Overview page.** One sentence was added: "You can also use the pages to test yourself."
+
+Checked: tests for all 23 pages (tests/test-yourself.test.mjs, tests/companions.test.mjs). In headless Chrome: 320, 360, 390, 768, 1024 and 1280 px wide and 844 x 390, letters at 200 %, 40 steps with the keyboard, a round through marked poses that are far apart (320, 390 and 1280 px wide and 844 x 390), reload, back and the lesson's link, refused storage, no JavaScript, printing to PDF (compared with the page before the change for Koryo).
+
+Still open: not tried in Safari or Firefox, on a real phone, or with a real screen reader (only the browser's accessibility tree was read). The same test inside the lesson player is not built.
+
+No new facts were added, so there are no sources.
+
+### My learning: when a form was last studied (point 42)
+
+- **Dates in plain words.** Each card on My learning and on the home page, and the box above the player, now say when the form was last studied: "Last studied 3 days ago: pose 5 of 20". It is today, yesterday, a number of days up to 13, 2 or 3 weeks, and after that the date (with the year when it is another year). Days are calendar days on the visitor's own clock, also across a clock change. The exact date is in a time element and shows as a tooltip with a mouse. The dates were already stored; nothing new is saved and the database is unchanged.
+- **Wrong clocks.** A missing date, a date before November 2026 (saved learning did not exist) and a date more than a day ahead are left out; the card then says "Last studied: pose 5 of 20" as before. A few minutes ahead around midnight counts as today.
+- **A tab that stays open.** When the visitor comes back to an open page on another day, the words are brought up to date. This covers every page that shows saved learning.
+- **An order to choose.** "Sort by" offers "Last studied first" and "Longest ago first". The choice is in the address (`sort=longest`) next to the view, Back works, and the focus stays on the control. With letters at 200 % on the smallest phones the text in this control grows a little less, so that the chosen order is not cut off. It appears from two forms on. A form that was only saved is placed by its last change; forms without a usable date are last in both orders.
+- **One suggestion.** With two or more dated forms, a box at the top names the saved or practiced form that was left longest and opens it at its last pose. It stays away when that form was studied today. It has no streaks, points or goals. A form that is only in progress, neither saved nor practiced, is not suggested.
+- **Marking as practiced.** The box above the player says "Marked as practiced. Today's date is noted." once, after the change is saved, in a status line of its own. A second press says "Practiced mark removed." Removing a mark is not studying: for saves in the browser the date now stays as it was. An account sets the date to the day the mark was removed, and the line then adds "The “last studied” date is now today." The line is cleared when the page is looked at again on another day, so that it never contradicts the date above it.
+- **Practicing again.** Using the player already moved the date to today, and opening a lesson did not; this stays. A student who practiced without the player had to remove the mark and set it again. A form with a mark from an earlier day now has the button "I practiced it again today": the date moves, the mark stays. The button does not disappear when Play is pressed, so the player does not move under the finger. It also stays after it was pressed: Enter pressed twice, or held, notes the date once and never removes the mark.
+- **Found on the way.** A form that was practiced but not saved was called "Saved for later"; it no longer is. My learning no longer shows zeros before the list has loaded. The storage message is no longer written again, and so possibly read out again, when it has not changed. On wide screens the footer no longer jumps when the forms arrive (layout shift 0.22 to 0.31 before, 0.04 or less at 1280 px and wider; 0.05 at 1024 px). The study buttons are 44 px high; they were 40 px, and "Clear progress" was 16 px.
+- **Texts.** The "Practiced" explanation stays and now also says what changes the date. The notice about copying browser saves into an account says that progress is dated the day it is added, because the server writes the time.
+
+Sources: none needed; no facts about taekwondo were added.
+
+Checked: unit tests and page tests for each behavior above; 24 single changes were undone one at a time and each made a test fail. In Chrome with sample saves: My learning at 320, 390, 768, 1024, 1280 and 844 x 390 without sideways scrolling, 320 px with letters at 200 %, the lesson box at 320, 390 and 1280, the home page cards, an empty list, and storage refused. Account saving was tested with a stand-in for the server, not with a real account. Safari, Firefox and a real screen reader were not tried.
+
+Still open:
+- Removing a practiced mark in an account sets the study date to today. The lesson box says so; keeping the old date, as the browser does, needs a change to the account's database function.
+- On the home page the keyboard focus is lost when the saved-form cards are drawn again, for example on returning on another day. The page needs the same small focus step that My learning has.
+- The privacy text on the About page names the form, the last pose and the practiced mark kept in the browser, but not the dates that are kept with them. The owner should decide on a sentence.
+
+### Faster loading
+
+Measured with a simulated slow phone: 1.6 Mbit/s, 150 ms to the server, a processor four times slower than this computer. No real phone was used.
+
+- **The 3D library is 215 KB to download instead of 368 KB.** Two fifths of three.js are comments. `scripts/strip-comments.mjs` takes them and the indentation out and compares every token and the whole syntax tree with the official file before it writes anything. Three pages (Koryo pose 20, Taegeuk Il Jang pose 9, Referee practice) were drawn with both versions: every pixel is the same. The steps for the next version and all hashes are in `vendor/three/VENDOR.md`.
+- **Pages stay where they are when the text font arrives.** Until Inter has arrived, Arial (on Android Roboto) stands in for it at Inter's width. The glossary moved by 0.27 (layout shift score) while loading; now 0.03. The first text is as early as before. The width for Roboto is an estimate, because there is no Roboto on this computer.
+- **Browsers keep the fonts for a year.** Before, every page view asked the server again for every font, so the text changed its font on every page. A changed font needs a new name; a test checks this.
+
+### The live site is checked once a day (point 37)
+
+- **Until now** nobody was told when the site broke or a release did not go live; `npm run check:live` existed, but nothing ran it.
+- **Now** GitHub runs `.github/workflows/live.yml` once a day (10:17 UTC) from main, and once more five minutes later if something failed. It compares every page, script and stylesheet with main, and checks the headers, the redirects and the private paths: 229 checks, read only, no account, no secret. A copy of the repository on GitHub does not run it. It can be started by hand.
+- **Who hears of it:** GitHub writes to the person who last changed the schedule in that file, if that person has emails for failed workflows switched on. Who that should be is for the owners to say. An outage between two runs is still noticed by nobody; that needs an uptime tool.
+- **Links in older Safari:** links to discussions, lesson answers and the tournament guide lost their topic, lesson or organization in Safari before 17, which does not know `URLSearchParams.size`. The events page had the same fault until the release before this one. A test now looks for it in all scripts.
+- **Search:** “gre” and “gree”, on the way to “green”, found every black belt form as well, through the word “degree”.
