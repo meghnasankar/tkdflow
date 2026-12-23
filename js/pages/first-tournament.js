@@ -16,7 +16,8 @@ function visibleItems(){return items.filter(li=>!li.hidden);}
 function updateProgress(){
  const shown=visibleItems(),checked=shown.filter(li=>li.querySelector('input').checked).length;
  $('ft-progress').textContent=progressText(checked,shown.length,ctx);
- $('ft-storage').textContent=storageMessage(store.state);
+ // Only when it is new: a screen reader may read a status line again each time it is written.
+ const note=storageMessage(store.state);if($('ft-storage').textContent!==note)$('ft-storage').textContent=note;
 }
 function render(){
  $('ft-org').value=ctx.org;$('ft-discipline').value=ctx.discipline;

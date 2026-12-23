@@ -30,6 +30,8 @@
 .cp-test input { flex: none; width: 20px; height: 20px; accent-color: var(--red); }
 .cp-test-print { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: .9rem; }
 .cp-test-print span { flex: 1 1 240px; }
+.cp-test-plan { margin-top: 10px; font-size: .9rem; }
+.cp-test-plan a { display: inline-block; padding: 2px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 .cp-sheet { display: none; }
 
 .is-test .cp-poses li { padding: 0; cursor: pointer; scroll-margin-top: 80px; }

@@ -444,6 +444,18 @@ test('page: unreadable data, then another tab’s readable save, shows the right
  }finally{env.restore();}
 });
 
+test('page: a tick writes only the count, not the unchanged line about storage again',async()=>{
+ const html=read('first-tournament.html'),mainHtml=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7);
+ const env=installDom({url:'https://tkdflow.com/first-tournament.html'});
+ try{
+  parseInto(env.doc,env.doc.body,mainHtml);
+  await import(`../js/pages/first-tournament.js?run=${Date.now()}-e`);await settle(4);
+  const line=env.doc.getElementById('ft-storage'),was=line.firstChild,box=env.doc.querySelector('#ft-checklist li[data-item]').querySelector('input');
+  box.checked=true;box.dispatchEvent(env.event('change',{bubbles:true}));
+  assert.match(env.doc.getElementById('ft-progress').textContent,/^1 of /);assert.ok(line.firstChild===was,'the same text is still there');
+ }finally{env.restore();}
+});
+
 test('page: a tick refused because the data was damaged, then another tab’s readable save, keeps the tick and says it is unsaved',async()=>{
  const html=read('first-tournament.html'),mainHtml=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7);
  const env=installDom({url:'https://tkdflow.com/first-tournament.html'});

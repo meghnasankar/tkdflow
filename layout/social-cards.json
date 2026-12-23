@@ -153,6 +153,17 @@
     "bottom": 551
    }
   },
+  "belt-test": {
+   "alt": "TKDflow: Get ready for a belt test. A plan for your form, step by step. The figure of the lessons in ready stance beside a checklist.",
+   "inputsSha256": "1c456cf8eee9d646c5c4bdc7ea32f47143538bf8fb21556a00c2ac8b3b6e4472",
+   "imageSha256": "a3cf0e386461b1cef518ca00e6ea1c292dd8bc4facdc72f46962c62aa8d6fb2c",
+   "edges": {
+    "left": 719,
+    "top": 80,
+    "right": 883,
+    "bottom": 553
+   }
+  },
   "forms": {
    "alt": "TKDflow: Forms library. WT, ITF and ATA forms in 3D. Four pictures from the library, each with the figure in another pose.",
    "inputsSha256": "809286c20b69858d4f41beffd96cd26d941decaae732e6bbce7d31a4de638eb7",

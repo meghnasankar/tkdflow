@@ -668,6 +668,15 @@
       "description": "World Taekwondo tournaments by month, 2026–2027: dates, places, what you can compete in, and links to the official event pages."
     },
     {
+      "file": "belt-test.html",
+      "card": "belt-test",
+      "key": "forms",
+      "path": "/belt-test.html",
+      "sitemap": true,
+      "title": "Get ready for a taekwondo belt test — TKDflow",
+      "description": "What a taekwondo belt test usually has, a step-by-step plan with a checklist for your form, what to do on the test day, and answers for parents."
+    },
+    {
       "file": "first-tournament.html",
       "card": "first-tournament",
       "key": "events",

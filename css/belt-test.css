@@ -1,0 +1,30 @@
+/* Belt test page. Builds on content.css and tournament.css; on paper only the plan remains, on one page. */
+.ft-levels a, .bt-points a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+#bt-styles .ft-org p + p, #bt-styles .ft-org ul + p, #bt-parents .pair-card p + p { margin-top: 10px; }
+.bt-points { gap: 10px; margin-top: 12px; line-height: 1.65; }
+.bt-ask { margin: 26px 0 8px; font-size: 1.1rem; }
+.bt-noscript { margin: 12px 0; }
+/* A step can have several links, one under the other: each a tap of its own. */
+#bt-plan .ft-source { padding: 4px 0; }
+#bt-choose { max-width: 460px; }
+#bt-choose .field-help { margin-top: 8px; }
+/* Only on paper, where the links are gone. */
+.bt-address { display: none; }
+
+@media print {
+  @page { margin: 14mm; }
+  #main .ft-main > :not(#bt-plan), #bt-plan > .section-label, #bt-choose, #bt-tools > .field-help, .ft-items .ft-source { display: none !important; }
+  /* One page: smaller letters, and no boxes around the steps. */
+  #bt-plan { margin: 0; font-size: 10.5pt; }
+  #bt-plan h2 { margin: 0 0 4pt; font-size: 17pt; }
+  #bt-plan > p, .ft-item-label { font-size: 10.5pt; line-height: 1.35; }
+  .ft-print-context { margin-top: 4pt; font-size: 12pt; }
+  .bt-address { display: block; overflow-wrap: anywhere; }
+  .ft-tools { margin: 4pt 0; padding: 0; border: 0; }
+  .ft-stage { margin-top: 7pt; }
+  .ft-stage h3 { margin-bottom: 3pt; font-size: 12pt; }
+  .ft-step { width: 18pt; height: 18pt; border: 1px solid #000; background: none; color: #000; }
+  .ft-items { gap: 0; }
+  .ft-items li { padding: 1.5pt 0; border: 0; }
+  .ft-items input { width: 12pt; height: 12pt; margin-top: 1pt; }
+}

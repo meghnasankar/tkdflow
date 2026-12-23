@@ -65,8 +65,9 @@ export function progressText(checked,total,ctx){
  *  Saving re-reads what is stored and writes back only the views this tab has
  *  changed, so other tabs' ticks for other views are kept. For the same view the
  *  most recent save wins. Views changed here but not yet stored stay "unsaved"
- *  until a save succeeds, and another tab's update never replaces them. */
-export function createChecklistStore(source=()=>globalThis.localStorage,{known=null}={}){
+ *  until a save succeeds, and another tab's update never replaces them.
+ *  The belt test plan (js/lib/belt-test.js) keeps its ticks the same way, under its own key and with one view per form. */
+export function createChecklistStore(source=()=>globalThis.localStorage,{known=null,key:storageKey=STORAGE_KEY,isContext=key=>CONTEXT_KEY.test(key)}={}){
  let contexts={},state='ok',loaded=false;const dirty=new Set();
  const storage=()=>{const target=typeof source==='function'?source():source;if(!target)throw new Error('No storage');return target;};
  const clean=list=>[...new Set((Array.isArray(list)?list:[]).filter(id=>typeof id==='string'&&ITEM_ID.test(id)&&(!known||known.has(id))))].slice(0,MAX_ITEMS);
@@ -76,13 +77,13 @@ export function createChecklistStore(source=()=>globalThis.localStorage,{known=n
   try{
    const data=JSON.parse(raw);
    if(data?.version!==1||!data.contexts||typeof data.contexts!=='object'||Array.isArray(data.contexts))throw new Error('shape');
-   const out={};for(const [key,list] of Object.entries(data.contexts))if(CONTEXT_KEY.test(key)){const c=clean(list);if(c.length)out[key]=c;}
+   const out={};for(const [key,list] of Object.entries(data.contexts))if(isContext(key)){const c=clean(list);if(c.length)out[key]=c;}
    return out;
   }catch{return null;}
  }
  function load(){
   if(loaded)return;loaded=true;
-  let raw;try{raw=storage().getItem(STORAGE_KEY);}catch{state='unavailable';return;}
+  let raw;try{raw=storage().getItem(storageKey);}catch{state='unavailable';return;}
   const parsed=parse(raw);
   if(parsed===null){contexts={};state='corrupt';}else contexts=parsed;
  }
@@ -94,19 +95,19 @@ export function createChecklistStore(source=()=>globalThis.localStorage,{known=n
   get(key){load();return new Set(contexts[key]||[]);},
   /** Returns true when saved in the browser, false when kept only on this page. */
   set(key,ids){
-   load();if(!CONTEXT_KEY.test(key))return false;
+   load();if(!isContext(key))return false;
    const list=clean([...ids]);
    if(list.length)contexts[key]=list;else delete contexts[key];
    dirty.add(key);
    let target,raw;
-   try{target=storage();raw=target.getItem(STORAGE_KEY);}catch{state='unavailable';return false;}
+   try{target=storage();raw=target.getItem(storageKey);}catch{state='unavailable';return false;}
    const stored=parse(raw);
    // Data that became unreadable since this page loaded is never overwritten
    // unannounced: say so first; the visitor's next tick then replaces it.
    if(stored===null&&state!=='corrupt'&&state!=='damaged'){state='damaged';return false;}
    // Replacing unreadable data writes everything this tab knows; otherwise merge.
    const next=stored===null?{...contexts}:withLocal(stored);
-   try{target.setItem(STORAGE_KEY,JSON.stringify({version:1,contexts:next}));}catch{state='write-failed';return false;}
+   try{target.setItem(storageKey,JSON.stringify({version:1,contexts:next}));}catch{state='write-failed';return false;}
    contexts=next;dirty.clear();state='ok';return true;
   },
   /** Another tab's saved value: adopt its views, keeping this tab's unsaved ones. Unreadable values are ignored. */
