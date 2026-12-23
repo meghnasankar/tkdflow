@@ -7,7 +7,7 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const about=read('about.html'),privacy=about.slice(about.indexOf('id="privacy"'),about.indexOf('</section>',about.indexOf('id="privacy"'))).replace(/<[^>]*>/g,'').replace(/&amp;/g,'&');
 /** Each name, and the words in the privacy text that tell what stands under it. */
 const TOLD={
- 'tkdflow.learning.browser.v1':/keeps form IDs, the last studied animation pose, the day you last studied the form and optional practiced marks in this browser/,
+ 'tkdflow.learning.browser.v1':/keeps form IDs, the last studied animation pose, the day and time you last studied the form and optional practiced marks in this browser/,
  'tkdflow.refereePractice.v1':/Referee practice keeps only your scenario answer results/,
  'tkdflow.wordPractice.v1':/Word practice keeps only the list of words you did not know/,
  'tkdflow.savedEvents.v1':/Events that you save on the events page stay in this browser/,
