@@ -11,7 +11,7 @@ import { validateForms } from '../lib/validators.js';
 import { ORGS } from '../lib/catalog.js';
 import { keepFocus, findKey, focusTarget, setHidden } from '../lib/focus-keep.js';
 import {
-  STORAGE_KEY, EXPORT_NAME, MAX_IMPORT_BYTES, LIMITS, emptyList, formCount, countText,
+  STORAGE_KEY, EXPORT_NAME, MAX_IMPORT_BYTES, LIMITS, emptyList, formCount, countText, cleanText,
   addLevel, renameLevel, moveLevel, removeLevel, addForm, moveForm, removeForm, restoreRemoved,
   exportText, parseImport, createPlannerStore, storageMessage,
 } from '../lib/school-planner.js';
@@ -322,6 +322,10 @@ $('sp-clear-yes').addEventListener('click', () => {
 $('sp-clear-no').addEventListener('click', () => { setHidden($('sp-clear-confirm'), true, $('sp-clear')); focusTarget($('sp-clear')); });
 
 $('sp-print').addEventListener('click', () => window.print());
+// The title and the note of the printed list. They live in the two fields only: nothing keeps or sends them.
+const onPaper = () => { $('sp-paper-head').textContent = cleanText($('sp-paper-title').value, 80) || 'My school’s forms'; $('sp-paper-text').textContent = cleanText($('sp-paper-note').value, 160); };
+for (const id of ['sp-paper-title', 'sp-paper-note']) $(id).addEventListener('input', onPaper);
+window.addEventListener('beforeprint', onPaper);   // also what the browser itself has filled in again
 
 $('sp-export').addEventListener('click', () => {
   if (!list.levels.length) { say('Nothing to export yet: add a level first.'); return; }
@@ -434,7 +438,8 @@ $('sp-share-copy').addEventListener('click', async () => {
 $('sp-share-send').addEventListener('click', async () => {
   sayShare('');
   try { await navigator.share({ title: 'Our school’s forms', url: $('sp-share-link').value }); }
-  catch (e) { if (e?.name !== 'AbortError') sayShare('Sending did not work here. Copy the link instead.'); }   // AbortError: closed without sending
+  // AbortError: closed without sending. InvalidStateError: pressed twice, the first press has already opened the sheet.
+  catch (e) { if (!['AbortError', 'InvalidStateError'].includes(e?.name)) sayShare('Sending did not work here. Copy the link instead.'); }
 });
 
 /* ---------- a list that came with the link ---------- */

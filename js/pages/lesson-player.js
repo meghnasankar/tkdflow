@@ -142,7 +142,7 @@ let floor=null,floorAsked=false;
 function openFloor(){
  if(!floorBox.open||floorAsked)return;floorAsked=true;
  import('../lib/floor-view.js').then(({createFloorView})=>{
-  floor=createFloorView({poses:POSES,plans:MOTION.referencePlans,id:LESSON.id,name:lessonTitle(),onPick:index=>player.select(index)});
+  floor=createFloorView({poses:POSES,plans:MOTION.referencePlans,id:LESSON.id,name:lessonTitle(),onPick:index=>choose(()=>player.select(index))});
   replaceChildren($('lesson-floor-map'),...floor.nodes);floor.mark(player.index);
  }).catch(()=>{floorAsked=false;sayNoFloor();});
 }

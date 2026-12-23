@@ -163,9 +163,9 @@ async function visit(html,iso){
 const later=days=>new Date(checked.getTime()+days*864e5).toISOString().slice(0,10);
 const main=(path,html=read(path))=>{return html.slice(html.indexOf('<main'),html.indexOf('</main>')+7);};
 
-test('what is over on the visitor’s day goes to the past events, the newest first, and nothing is lost',async()=>{
+test('what is over goes to the past events, the newest first, and nothing is lost',async()=>{
  for(const {files} of LISTS)for(const path of [file(busy),'events/ata.html','events/mali.html'])for(const day of [178,410].map(later)){   // half a year and more than a year after the last check
-  const html=main(path,files.get(path)),all=[...html.matchAll(/data-last-day="([\d-]+)"/g)].map(m=>m[1]),waiting=html.split('<li class="ep-event">').length-1,p=await visit(html,`${day}T12:00:00`);
+  const html=main(path,files.get(path)),all=[...html.matchAll(/data-last-day="([\d-]+)"/g)].map(m=>m[1]),waiting=html.split('<li class="ep-event">').length-1,p=await visit(html,`${day}T12:30:00Z`);
   try{
    assert.deepEqual(p.coming.filter(Boolean).sort(),all.filter(d=>d>=day).sort(),`${path} ${day}`);assert.equal(p.coming.filter(d=>!d).length,waiting,'a postponed event is never over');assert.deepEqual([...p.past].sort(),all.filter(d=>d<day).sort());
    assert.equal(p.$('ep-past-count').textContent,String(p.past.length));assert.equal(p.$('ep-past').hidden,!p.past.length);
@@ -192,7 +192,7 @@ test('a last day to register that is behind the visitor is told as past, also wh
   const html=main(path),dated=[...html.matchAll(/<li class="ep-event" data-last-day="([\d-]+)">[\s\S]*?data-register-by="([\d-]+)">Last day to register: ([^<]+)<\/p>/g)].filter(([part,end,by])=>part.split('<li ').length===2&&by<end)[0];
   if(!dated)continue;
   const [,,by,words]=dated,next=new Date(`${by}T12:00:00Z`);next.setUTCDate(next.getUTCDate()+1);
-  const lines=async day=>{const p=await visit(html,`${day}T12:00:00`);try{return p.$('ep-months').querySelectorAll('[data-register-by]').filter(l=>l.dataset.registerBy===by).map(l=>l.textContent);}finally{p.env.restore();}};
+  const lines=async day=>{const p=await visit(html,`${day}T12:30:00Z`);try{return p.$('ep-months').querySelectorAll('[data-register-by]').filter(l=>l.dataset.registerBy===by).map(l=>l.textContent);}finally{p.env.restore();}};
   assert.ok((await lines(by)).includes(`Last day to register: ${words}`),`${path}: still open on the day itself`);
   const after=await lines(next.toISOString().slice(0,10));
   assert.ok(after.length&&after.every(l=>l===`The last day to register was ${words}.`),`${path}: ${after}`);
@@ -201,9 +201,9 @@ test('a last day to register that is behind the visitor is told as past, also wh
  assert.equal(seen,6);
 });
 
-test('an event is not over on its last day',async()=>{
+test('an event is not over before its last day has ended everywhere on earth: who looks from Seoul is a day ahead of Texas',async()=>{
  const place=named('Texas'),html=`<main>${renderPlace(place,places,{...doc,events:make(3,inState('TX'))})}</main>`,day=`${NEXT}-12-02`;
- for(const [time,there] of [[`${day}T23:30:00`,true],[`${dayAfter(day)}T00:30:00`,false]]){const p=await visit(html,time);try{assert.equal(p.coming.includes(day),there,time);}finally{p.env.restore();}}
+ for(const [time,there] of [[`${day}T16:00:00Z`,true],[`${dayAfter(day)}T11:30:00Z`,true],[`${dayAfter(day)}T12:30:00Z`,false]]){const p=await visit(html,time);try{assert.equal(p.coming.includes(day),there,time);}finally{p.env.restore();}}
  function dayAfter(iso){const d=new Date(`${iso}T00:00:00Z`);d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10);}
 });
 

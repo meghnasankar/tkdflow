@@ -364,6 +364,21 @@ test('page: import shows a literal preview first; Cancel keeps the list, Replace
  }finally{p.done();}
 });
 
+test('page: a title and a note for the printed list stand on paper only, and nothing keeps or sends them',async()=>{
+ const p=await page();const css=readFileSync(new URL('../css/planner.css',import.meta.url),'utf8'),print=css.slice(css.indexOf('@media print'));
+ try{
+  p.addLevelUI('White');p.addLesson(0,'taegeuk-1');const before=JSON.stringify(p.saved()),link=()=>{p.$('sp-share-open').click();const v=p.$('sp-share-link').value;p.$('sp-share-open').click();return v;},sent=link();
+  assert.equal(p.$('sp-paper-head').textContent,'My school’s forms');assert.equal(p.$('sp-paper-text').textContent,'');
+  const type=(id,v)=>{p.$(id).value=v;p.$(id).dispatchEvent(p.event('input',{bubbles:true}));};
+  type('sp-paper-title','  Riverside \u202eTaekwondo ');type('sp-paper-note','This week: <b>Taegeuk Il Jang</b>');
+  assert.equal(p.$('sp-paper-head').textContent,'Riverside Taekwondo');assert.equal(p.$('sp-paper-text').textContent,'This week: <b>Taegeuk Il Jang</b>');assert.equal(p.$('sp-paper-text').children.length,0,'only text');
+  assert.equal(JSON.stringify(p.saved()),before);assert.equal(link(),sent);
+  type('sp-paper-title','   ');assert.equal(p.$('sp-paper-head').textContent,'My school’s forms','an empty title is no title');
+  p.$('sp-paper-title').value='Filled in by the browser';p.win.dispatchEvent(p.event('beforeprint'));assert.equal(p.$('sp-paper-head').textContent,'Filled in by the browser');
+  assert.match(css.slice(0,css.indexOf('@media print')),/\.sp-print-line[^{]*\{ display: none; \}/);assert.match(print,/\.sp-print-line:not\(:empty\) \{ display: block;/);
+ }finally{p.done();}
+});
+
 test('page: export downloads exactly the list; print uses the browser; clearing asks first',async()=>{
  const p=await page();const realCreate=URL.createObjectURL,realRevoke=URL.revokeObjectURL;let blob=null;
  URL.createObjectURL=b=>{blob=b;return 'blob:test';};URL.revokeObjectURL=()=>{};

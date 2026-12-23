@@ -1,11 +1,12 @@
 /* The events of one place or organization (events/*.html, made by scripts/build-event-pages.mjs). The page was right on the day the list was last
-   checked. What is over by the visitor's own date since then goes to the past events here, so that nothing old looks like a coming event.
+   checked. What is over since then goes to the past events here, so that nothing old looks like a coming event.
    Without this script every event still has its date and its year.
    An ordinary script right behind the lists, no module: a module runs after the first picture of the page, and the list would jump. */
 'use strict';
 {
 const $ = (id) => document.getElementById(id);
-const now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+// The day it is where a day ends last on earth (UTC-12). A visitor in Seoul is a day ahead of an event in Texas that is still going on.
+const today = new Date(Date.now() - 12 * 36e5).toISOString().slice(0, 10);
 const months = $('ep-months'), past = $('ep-past'), list = past.querySelector('.ep-events');
 
 // A last day to register that is behind us is told as such, also for an event that is still to come.
