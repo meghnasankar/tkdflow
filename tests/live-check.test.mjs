@@ -37,6 +37,13 @@ test('a deployment that matches this checkout passes every check, read-only',asy
  assert.deepEqual([...methods],['GET']);
 });
 
+test('a missing 3D library, older data or an old page without a place in the sitemap is noticed',async()=>{
+ const broken={'/vendor/three/three.core.js':404,'/data/competitions.json':'{"events":[]}','/learning.html':'<p>An older page</p>'};
+ const failed=failures(await runLiveChecks({origin,root:ROOT,fetchImpl:(url,init)=>{const what=broken[new URL(url).pathname];return what===undefined?fetch(url,init):Promise.resolve(what===404?new Response('',{status:404}):new Response(what,{status:200}));}}));
+ for(const path of Object.keys(broken))assert.ok(failed.includes(`file ${path}`),path);
+ assert.equal(failed.length,3,failed.join(', '));
+});
+
 test('changed bytes, a missing header, a wrong redirect and a served private file are each reported',async()=>{
  const tamper=async(url,init)=>{
   const u=new URL(url);

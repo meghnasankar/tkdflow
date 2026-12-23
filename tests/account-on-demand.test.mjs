@@ -43,6 +43,19 @@ test('saved learning: no account library for a visitor, until somebody signs in 
   } finally { await p.end(); }
 });
 
+test('a page shown again by Back notices that somebody signed in on the page in between, and asks nothing when nobody did', async () => {
+  const p = await page(false), back = async (persisted) => { p.win.dispatchEvent(p.event('pageshow', { persisted })); await settle(); };
+  try {
+    const { getLearningService } = await import(`../js/lib/learning-service.js?on-demand=${p.fresh}`), { mountLessonHelp } = await import(`../js/lib/lesson-help-ui.js?on-demand=${p.fresh}`);
+    const saved = getLearningService(); mountLessonHelp({ id: 'koryo', title: 'Koryo' }); await settle();
+    const asksToSignIn = () => p.doc.getElementById('lesson-help').querySelectorAll('a').some((a) => a.textContent === 'Sign in');
+    await back(true); assert.equal(p.library(), 0); assert.equal(p.probes(), 0); assert.ok(asksToSignIn());
+    globalThis.localStorage.setItem(KEY, SESSION);                 // on the page in between; Safari sends nothing to the page that waits
+    await back(false); assert.equal(saved.snapshot().mode, 'browser', 'a page loaded anew looks by itself'); assert.ok(asksToSignIn());
+    await back(true); assert.notEqual(saved.snapshot().mode, 'browser', 'a member’s saves are not taken for a visitor’s'); assert.ok(!asksToSignIn(), 'a member is not asked to sign in');
+  } finally { await p.end(); }
+});
+
 test('lesson questions: a visitor is asked to sign in without the account library; a member gets it', async () => {
   for (const member of [false, true]) {
     const p = await page(member);

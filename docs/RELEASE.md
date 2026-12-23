@@ -113,8 +113,8 @@ console shows no CSP violations from the application.
 ## 6. Monitoring (minimum)
 
 Once a day (10:17 UTC) GitHub runs `.github/workflows/live.yml`: `npm run check:live` from main, and once more five minutes later if
-something failed. It compares every page, script and stylesheet, the headers, the redirects and the private paths, so it also notices
-a release that did not go live. It can be started by hand: Actions > Live site > Run workflow. GitHub writes to the person who last
+something failed. It compares every page, script, stylesheet and data file (events, forms, lessons), the headers, the redirects and the
+private paths, so it also notices a release that did not go live. Pictures, sounds and fonts are not compared. It can be started by hand: Actions > Live site > Run workflow. GitHub writes to the person who last
 changed the schedule in that file, if that person has emails for failed workflows switched on (GitHub > Settings > Notifications >
 Actions); who that should be is still **TBD**. GitHub switches a schedule off after 60 days without a commit.
 

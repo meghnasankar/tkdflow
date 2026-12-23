@@ -99,6 +99,25 @@ test('known under-age visitors are not invited to sign in, and blocked storage i
 
 /* When a form was last studied. Local times, so that the results hold in every time zone the tests run in. */
 const at=(y,m,d,hour=12,minute=0)=>new Date(y,m-1,d,hour,minute),dated=(form_id,date,over={})=>row({form_id,studied_at:date.toISOString(),updated_at:date.toISOString(),...over});
+test('a page that still holds an old list changes only the form it saves, and never brings back what another page removed',async()=>{
+ const s=storage(),lesson=stateFor(s),kept=stateFor(s),stored=()=>Object.fromEntries(createBrowserLearningStore(s).read().map(r=>[r.form_id,r]));
+ await lesson.connect(null,null);lesson.update('koryo',{saved:true});lesson.update('do-san',{saved:true});await kept.connect(null,null);
+ lesson.update('koryo',{last_pose:12,pose_count:52});lesson.update('koryo',{practised:true});
+ kept.update('chon-ji',{saved:true});
+ assert.equal(stored().koryo.last_pose,12,'the pose saved on the other page is still there');assert.equal(stored().koryo.practised,true);assert.equal(stored()['chon-ji'].saved,true);
+ assert.equal(kept.get('koryo').last_pose,12,'and is shown from now on');
+ lesson.update('do-san',{saved:false});assert.equal(stored()['do-san'],undefined);
+ kept.update('koryo',{saved:false});assert.equal(stored()['do-san'],undefined,'a form removed on the other page does not come back');assert.equal(stored().koryo.last_pose,12);
+});
+test('reading an account’s list again shows the old one until the answer is there, and gives way to a newer save',async()=>{
+ const answers=[],client={rpc:name=>name==='my_learning'?new Promise(done=>answers.push(done)):Promise.resolve(ok({version:1,record:row({saved:false})}))};
+ const state=stateFor(storage()),list=(...records)=>answers.shift()(ok({version:1,records})),first=state.connect(client,'one');list(row());await first;
+ const modes=[];state.subscribe(x=>modes.push(x.mode));
+ let again=state.reread();assert.equal(state.get(id).last_pose,5);list(row({last_pose:9}));await again;assert.equal(state.get(id).last_pose,9);
+ again=state.reread();state.update(id,{saved:false});await tick();list(row({last_pose:9}));await again;assert.equal(state.get(id).saved,false,'an answer from before the save does not undo it');
+ again=state.reread();answers.shift()({data:null,error:{message:'offline'}});await again;assert.equal(state.get(id).saved,false);assert.equal(state.error,'');
+ assert.ok(modes.every(mode=>mode==='account'),'the page is never emptied meanwhile');
+});
 test('the day of study is counted in calendar days of the visitor’s clock',()=>{
  const words=(then,now)=>daysAgo(studiedDate(dated(id,then),now),now),now=at(2026,12,23,1);
  assert.equal(words(at(2026,12,23,0,5),now),'today');

@@ -85,12 +85,15 @@ export function privatePaths(root=DEFAULT_ROOT){
  }
  return [...out].sort();
 }
-/** Public files compared byte for byte: sitemap pages, scripts, stylesheets and named files. */
+/** Public files compared byte for byte: every page that is not redirected, scripts, stylesheets, the 3D and account libraries,
+ *  the data (events, forms, lessons) and named files. Pictures, sounds and fonts are not compared. */
 export function publicFiles(root=DEFAULT_ROOT,extra=[]){
  if(extra.length>LIMITS.files)throw new UsageError(`at most ${LIMITS.files} named files`);
  for(const f of extra){const problem=publicFileProblem(root,f);if(problem)throw new UsageError(`${f}: ${problem}`);}
- const pages=JSON.parse(readFileSync(join(root,'layout/pages.json'),'utf8')).pages.filter(p=>p.sitemap).map(p=>({path:p.path,file:p.file}));
- const code=[...walk(join(root,'js'),root,n=>n.endsWith('.js')),...walk(join(root,'css'),root,n=>n.endsWith('.css')),'styles.css'].filter(f=>existsSync(join(root,f)));
+ const moved=new Set((JSON.parse(readFileSync(join(root,'vercel.json'),'utf8')).redirects||[]).map(r=>r.source));
+ const pages=JSON.parse(readFileSync(join(root,'layout/pages.json'),'utf8')).pages.filter(p=>p.file!=='404.html'&&!moved.has(p.path)).map(p=>({path:p.path,file:p.file}));
+ const folder=(name,end)=>existsSync(join(root,name))?walk(join(root,name),root,n=>n.endsWith(end)):[];
+ const code=[...folder('js','.js'),...folder('css','.css'),'styles.css',...folder('vendor','.js'),...folder('data','.json')].filter(f=>existsSync(join(root,f)));
  const seen=new Set(pages.map(p=>p.file));
  return [...pages,...[...code,...extra.map(f=>f.replace(/^\//,''))].filter(f=>!seen.has(f)&&seen.add(f)).map(f=>({path:'/'+f,file:f}))];
 }

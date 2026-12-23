@@ -1,4 +1,4 @@
-# Once a day: does tkdflow.com still serve exactly what main says? Read only: the GET requests of `npm run check:live`, without
+# Once a day: does tkdflow.com still serve the pages, scripts, styles and data that main has? Read only: the GET requests of `npm run check:live`, without
 # cookies or an account. A failed run shows in the Actions tab, and GitHub writes to the person who last changed the schedule
 # below, if that person has these emails switched on. It can also be started by hand (Actions > Live site > Run workflow).
 name: Live site
@@ -19,7 +19,7 @@ jobs:
     # Copies of this repository have no site to check.
     if: github.repository == 'meghnasankar/tkdflow'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30   # a site that takes every request and never answers needs over 8 minutes a try; a cancelled run is not a failed one
     steps:
       # The same pinned versions as in check.yml.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

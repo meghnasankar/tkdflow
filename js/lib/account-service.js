@@ -46,10 +46,13 @@ export function nobodySignedIn(cfg = ACCOUNTS, storage) {
   return storedSessionState(cfg, storage) === 'absent';
 }
 
-/** Calls back when somebody signs in in another tab of this browser. With the library loaded its own signal does that. */
+/** Calls back when somebody signs in in another tab of this browser, or did so before this page was shown again by Back.
+ *  With the library loaded its own signal does that. */
 export function onSignInElsewhere(callback, cfg = ACCOUNTS, win = globalThis.window) {
   const key = sessionStorageKey(cfg);
-  if (key) win?.addEventListener?.('storage', (event) => { if (event.key === key && event.newValue) callback(); });
+  if (!key) return;
+  win?.addEventListener?.('storage', (event) => { if (event.key === key && event.newValue) callback(); });
+  win?.addEventListener?.('pageshow', (event) => { if (event.persisted && hasStoredSession(cfg)) callback(); });
 }
 
 /** The same honest wording wherever a Log out is checked (header, profile). */
