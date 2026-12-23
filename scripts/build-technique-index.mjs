@@ -143,7 +143,7 @@ export function renderStyleOptions() {
 
 export function renderStats(index) {
   const s = indexStats(index);
-  return `<p class="tf-stats">${s.poses} technique poses from all ${index.lessons.length} lessons, in ${s.groups} technique groups (each lesson’s opening and closing ready poses aren’t counted).</p>`;
+  return `<p class="tf-summary" id="tf-summary" role="status">${s.groups} techniques in ${s.poses} study poses, from all ${index.lessons.length} lessons.</p>`;
 }
 
 /** The indexed poses' own spoken instructions, keyed "<lesson id>:<1-based pose>"

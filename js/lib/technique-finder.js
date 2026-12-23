@@ -127,7 +127,7 @@ export function selectView(model, state, { expanded = new Set(), cues = null } =
  *  only matters when the visitor asked for spoken instructions: until the data
  *  is in, the text says the results are named techniques only. */
 export function summaryText(view, state, totals, cueStatus = 'idle') {
-  if (!view.filtered) return `${totals.poses} study poses from ${totals.forms} lessons, in ${totals.groups} technique groups.`;
+  if (!view.filtered) return `${totals.groups} techniques in ${totals.poses} study poses, from all ${totals.forms} lessons.`;   // as scripts/build-technique-index.mjs writes it into the page
   const searching = Boolean(state.cues && state.q.trim() && !view.exactForms.length);
   const namesOnly = searching && cueStatus !== 'ready'
     ? (cueStatus === 'error' ? ' Named techniques only: spoken instructions could not load.' : ' Named techniques only for now: spoken instructions are loading.')

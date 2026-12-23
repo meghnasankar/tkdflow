@@ -1,7 +1,8 @@
 /* Find a technique: static grouped index, progressively filtered. */
 .tf-main { padding-top: 20px; }
-.tf-stats { font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-.tf-brief { color: var(--gray-600); line-height: 1.55; margin-bottom: 14px; max-width: 860px; }
+.tf-brief { color: var(--gray-600); line-height: 1.55; margin-bottom: 6px; }
+.tf-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 14px; }
+.tf-links a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; }
 .tf-about { margin: -6px 0 20px; max-width: 860px; }
 .tf-about > summary { font-weight: 700; color: var(--navy); }
 .tf-notes { display: grid; gap: 8px; margin: 8px 0 0; padding-left: 1.2em; color: var(--gray-600); line-height: 1.65; }
@@ -49,7 +50,7 @@
 
 /* What the technique's name means, in the glossary. */
 .tf-word { padding: 10px 16px 6px; font-size: .92rem; color: var(--gray-600); }
-.tf-word a, .tf-brief a { color: var(--red-dark); text-decoration: underline; }
+.tf-word a, .tf-links a { color: var(--red-dark); text-decoration: underline; }
 
 .tf-form { padding: 10px 16px 12px; }
 .tf-word + .tf-form { padding-top: 4px; }

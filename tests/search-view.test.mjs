@@ -89,8 +89,8 @@ test('what arrives late moves little: the shortcuts keep to one row on a phone, 
  // "USATKD majors", "AAU majors" and "ATU Nationals" needed 357 of the 358 px at 390 px, and took a second row until the site's font had arrived.
  const row=eventsPage.slice(eventsPage.indexOf('<nav class="major-shortcuts"')).split('</nav>')[0];
  assert.match(row,/aria-label="Major national championships"><span class="lead" aria-hidden="true">Majors:<\/span>/);
- assert.deepEqual([...row.matchAll(/<\/svg> <span>(.*?)<\/span><\/a>/g)].map(m=>m[1]),['USATKD<span class="rest"> majors</span>','AAU<span class="rest"> majors</span>','ATU<span class="rest"> Nationals</span>'],'the full names are still read out');
- assert.match(css.events,/\n\.major-shortcuts \.lead \{ display:none; \}\n@media\(max-width:560px\)\{[^@]*\.major-shortcuts \.lead \{ display:inline;[^@]*\.major-shortcuts \.rest \{ position:absolute;width:1px;height:1px;overflow:hidden;/);
+ assert.deepEqual([...row.matchAll(/<a [^>]+><span>(.*?)<\/span><\/a>/g)].map(m=>m[1]),['USATKD<span class="rest"> majors</span>','AAU<span class="rest"> majors</span>','ATU<span class="rest"> Nationals</span>','ATA<span class="rest"> majors</span>'],'the full names are still read out');
+ assert.match(css.events,/\n\.major-shortcuts \.rest \{ position:absolute;width:1px;height:1px;overflow:hidden;/,'the short names at every width');assert.doesNotMatch(css.events,/\.major-shortcuts \.lead \{ display:none/);
  assert.match(formsPage,/id="org-tabs"><\/div>/,'the script fills them in');assert.match(css.forms,/^\.org-tabs \{[^}]*min-height: 44px; \}/m);
 });
 
@@ -146,7 +146,7 @@ test('a fold-out for phones cannot lose its links: only a browser that can show 
 });
 
 test('competitions.html: title, shortcuts, dates, search box, filters, count, events, and the blue note last',()=>{
- inOrder(eventsPage,['<h1>','class="events-guide-link"','class="major-shortcuts"','class="tabs"','id="event-filters"','id="ev-q"','id="ev-filters-toggle"','id="ev-year"','id="ev-clear"','id="events-summary"','id="ev-unstated"','id="events-active-filters"','id="events-list"','id="events-reviewed"','id="events-notice"']);
+ inOrder(eventsPage,['<h1>','class="events-guide-link"','class="tabs"','class="major-shortcuts"','id="event-filters"','id="ev-q"','id="ev-filters-toggle"','id="ev-year"','id="ev-clear"','id="events-summary"','id="ev-unstated"','id="events-active-filters"','id="events-list"','id="events-reviewed"','id="events-notice"']);
  // Its three parts stand one under the other on phones, and its links are underlined.
  assert.match(eventsPage.slice(eventsPage.indexOf('id="events-notice"')),/<p id="events-overview">[^]*?<\/p>\s*<p>[^]*?<\/p>\s*<details class="calendar-coverage">/);
  assert.match(css.events,/\n\.events-notice \{ flex-direction: column;/);assert.doesNotMatch(css.events,/\.events-notice \{[^}]*flex-direction: row/);
@@ -210,8 +210,8 @@ test('the words of a search are also what its box holds by default: Safari reset
 test('the shortcuts to major events open on events that are still to come',()=>{
  const events=JSON.parse(read('data/competitions.json')).events,now=new Date('2026-12-23T12:00:00Z');
  const links=[...eventsPage.slice(eventsPage.indexOf('class="major-shortcuts"')).split('</nav>')[0].matchAll(/href="\/competitions\.html(\?[^"]+)"/g)].map(m=>m[1].replaceAll('&amp;','&'));
- assert.equal(links.length,3);
- assert.deepEqual(links.map(link=>eventFiltersFromParams(link,events).organization),['USATKD','AAU','ATU'],'each opens what it is called');
+ assert.equal(links.length,4);
+ assert.deepEqual(links.map(link=>eventFiltersFromParams(link,events).organization),['USATKD','AAU','ATU','ATA'],'each opens what it is called');
  for(const e of events.filter(e=>['USATKD','AAU','ATU'].includes(e.organization)))assert.equal(Boolean(e.major),['Championship','Selection'].includes(e.kind)&&['national','international'].includes(e.level),`${e.id}: in its shortcut or not`);
  for(const link of links){
   const f=eventFiltersFromParams(link,events),list=filterEvents(events,f,now);

@@ -60,7 +60,7 @@
 </header>
 <!-- /layout:header -->
 <main id="main" tabindex="-1">
- <div class="page-hero"><div class="container"><p class="section-label on-dark">Forms library</p><h1>Find a technique</h1><p>Look up a block, strike or kick by the name each TKDflow lesson gives its poses, and open the lesson paused on that pose.</p></div></div>
+ <div class="page-hero list-hero"><div class="container"><p class="section-label on-dark">Forms library</p><h1>Find a technique</h1><p>Look up a block, strike or kick by the name each TKDflow lesson gives its poses, and open the lesson paused on that pose.</p></div></div>
 
  <div class="container content-wide tf-main">
   <form class="tf-controls" id="tf-controls" action="/techniques.html" method="get" role="search" aria-label="Find a technique" hidden>
@@ -123,18 +123,14 @@
   </form>
 
   <div class="tf-intro">
-<!-- technique-stats -->
-<p class="tf-stats">702 technique poses from all 23 lessons, in 91 technique groups (each lesson’s opening and closing ready poses aren’t counted).</p>
-<!-- /technique-stats -->
-   <p class="tf-brief">Pose numbers are each lesson’s study poses, not official movement counts; every result also shows its count label. Each link opens the lesson paused on that pose.</p>
-   <p class="tf-brief"><a href="/move-quiz.html">Practice the names: which move is this?</a></p>
-   <p class="tf-brief"><a href="#basics">Learn the basic techniques step by step</a></p>
+   <p class="tf-brief">Pose numbers are each lesson’s study poses, not official movement counts. Each link opens the lesson paused on that pose.</p>
+   <p class="tf-links"><a href="#basics">Basic techniques, step by step</a> <a href="/move-quiz.html">Which move is this? Practice the names</a></p>
   </div>
 
   <details class="tf-about">
    <summary>About this index</summary>
    <ul class="tf-notes">
-    <li><strong>Study poses, not official counts.</strong> Results are the animation’s study poses, numbered as in each lesson. One counted movement can be split into several poses, so each pose also shows the number of its movement, as the lesson does.</li>
+    <li><strong>Study poses, not official counts.</strong> Results are the animation’s study poses, numbered as in each lesson. One counted movement can be split into several poses, so each pose also shows the number of its movement, as the lesson does. The ready poses at the beginning and the end of a lesson are not in the list.</li>
     <li><strong>Names follow each lesson’s own pose labels.</strong> The index covers the techniques those labels name; stances and turns are not indexed. Groups are by wording only: techniques with similar names in different styles are listed separately and are not claimed to be the same.</li>
     <li><strong>Korean pose names</strong> are currently available for Taegeuk Il Jang only.</li>
     <li><strong>Spoken instructions are optional.</strong> With “Also search spoken instructions” checked, a search also looks in each pose’s spoken instruction, word for word as the lesson says it (for example “chamber” or “turn left”), and shows that instruction under any pose found that way. Until the instructions have loaded, results are named techniques only.</li>
@@ -143,7 +139,9 @@
 
   <section class="tf-results" aria-labelledby="tf-results-title">
    <h2 id="tf-results-title">Techniques</h2>
-   <p class="tf-summary" id="tf-summary" role="status">Open a technique to see every pose that uses it.</p>
+<!-- technique-stats -->
+<p class="tf-summary" id="tf-summary" role="status">91 techniques in 702 study poses, from all 23 lessons.</p>
+<!-- /technique-stats -->
    <div class="status-panel status-empty tf-empty" id="tf-empty" hidden>
     <p>No study poses match. Try fewer words, another style or form, or search the forms library instead.</p>
     <p id="tf-empty-more" hidden>Stances such as “back stance” are named in the instructions, not in the technique names.</p>

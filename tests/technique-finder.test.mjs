@@ -54,7 +54,7 @@ test('all 23 lessons are covered: every mid-form pose appears, only the opening 
  assert.equal(seen.size,expected);
  const stats=indexStats(index);
  assert.equal(stats.poses,expected,'summary counts each (form, pose) once');
- assert.match(main,new RegExp(`<p class="tf-stats">${expected} technique poses from all ${lessons.length} lessons, in ${stats.groups} technique groups \\(each lesson’s opening and closing ready poses aren’t counted\\)\\.</p>`));
+ assert.match(main,new RegExp(`<p class="tf-summary" id="tf-summary" role="status">${stats.groups} techniques in ${expected} study poses, from all ${lessons.length} lessons\\.</p>`));
  assert.ok(index.groups.some(g=>g.key==='bending ready')&&index.groups.some(g=>g.key==='covered ready'),'mid-form ready techniques are kept');
 });
 
@@ -315,15 +315,16 @@ test('collapsed groups show a decorative expand/collapse indicator and keep nati
 
 test('the search comes first, then a short note and a collapsed “About this index”',()=>{
  const at=s=>{const i=main.indexOf(s);assert.ok(i>0,s);return i;};
- const hero=at('<h1>Find a technique</h1>'),stats=at('<p class="tf-stats">'),brief=at('<p class="tf-brief">'),
+ const hero=at('<h1>Find a technique</h1>'),stats=at('<p class="tf-summary"'),brief=at('<p class="tf-brief">'),
   controls=at('<form class="tf-controls"'),about=at('<details class="tf-about">'),results=at('<h2 id="tf-results-title">Techniques</h2>');
- assert.ok(hero<controls&&controls<stats&&stats<brief&&brief<about&&about<results,'hero, search, stats, note, about, results');
+ assert.ok(hero<controls&&controls<brief&&brief<about&&about<results&&results<stats,'hero, search, note, about, results with their number');
+ assert.equal(main.match(/\d+ study poses/g).length,1,'the page says its counts once');
  const note=main.slice(brief,main.indexOf('</p>',brief)).replace(/<[^>]+>/g,'');
  assert.match(note,/not official movement counts/,'the always-visible note says pose numbers are not counts');
  assert.ok(note.length<220,'the always-visible note stays short');
  const panel=main.slice(about,main.indexOf('</details>',about));
  assert.match(panel,/^<details class="tf-about">\s*<summary>About this index<\/summary>/,'collapsed by default, native summary');
- for(const t of [/Study poses, not official counts\./,/stances and turns are not indexed/,/not claimed to be the same/,/Taegeuk Il Jang only/])assert.match(panel,t);
+ for(const t of [/Study poses, not official counts\./,/The ready poses at the beginning and the end of a lesson are not in the list\./,/stances and turns are not indexed/,/not claimed to be the same/,/Taegeuk Il Jang only/])assert.match(panel,t);
  assert.equal((main.match(/<h1[ >]/g)||[]).length,1);
  assert.deepEqual([...main.matchAll(/<h([1-6])[ >]/g)].map(m=>Number(m[1])),[1,2,2,3,3,3,3],'one h1, the results h2, then the overview of the basic techniques with its groups: no skipped levels');
 });
