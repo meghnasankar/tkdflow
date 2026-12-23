@@ -181,7 +181,10 @@ main :is(a, button, input, select, textarea, summary, [tabindex]), footer a { sc
 .character-loading[hidden], .lesson-fallback[hidden] { display: none; }
 .progress-wrap { display: flex; align-items: center; gap: 10px; }
 #lesson-progress { min-width: 0; flex: 1; }
-.lesson-clock { color: var(--navy); font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lesson-clock { min-width: 13.6ch; color: var(--navy); font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }   /* room for three digits, so that the line does not get shorter while it plays */
+/* Enlarged letters: the time goes below the line, which stays long enough to choose a moment on it. */
+body:not(.lesson-study) .progress-wrap { flex-wrap: wrap; justify-content: flex-end; }
+body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
 .lesson-play { border-radius: 999px; width: auto; min-width: 132px; height: 52px; padding: 0 22px; gap: 8px; font-size: 1.05rem; }
 #play-label { font-size: 1rem; font-weight: 700; }
 .lesson-play[data-practice="step"] { min-width: 158px; }   /* "Next move" and "Pause" take turns there: the buttons beside it stay put */
