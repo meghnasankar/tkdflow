@@ -63,9 +63,18 @@
 <p class="cp-actions"><a class="btn btn-secondary btn-sm" href="/taebaek.html">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=taebaek">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All companions</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this companion</button></p>
 </div></div>
 <div class="container cp-main">
-<p class="cp-note">Pose numbers count the lesson’s study poses; the count shows the movement or reference count the lesson labels. Left and right are the performer’s own. Each pose links to the lesson, paused on that pose.</p>
+<p class="cp-note">Pose numbers count the lesson’s study poses; the count shows the movement or reference count the lesson labels. Left and right are the performer’s own. <span id="cp-note-link">Each pose links to the lesson, paused on that pose.</span></p>
 <p class="cp-print-url">Lesson: https://tkdflow.com/taebaek.html</p>
-<h2 id="cp-poses-title">Poses</h2>
+<div class="cp-poses-head"><h2 id="cp-poses-title">Poses</h2> <button type="button" class="btn btn-secondary" data-test-yourself="taebaek" hidden>Test yourself</button></div>
+<div class="cp-test" id="cp-test" hidden>
+<p>Say or do the next move. Then tap the pose to see it.</p>
+<fieldset><legend>What to hide</legend>
+<label for="cp-hide-all"><input type="radio" id="cp-hide-all" name="cp-hide" value="all" checked> Everything: name, instruction, turn and kihap</label>
+<label for="cp-hide-names"><input type="radio" id="cp-hide-names" name="cp-hide" value="names"> Only the names</label></fieldset>
+<p class="cp-test-print"><button type="button" class="btn btn-secondary" data-print hidden>Print the test sheet</button> <span>While the test is on, the page prints as a sheet to fill in: the name of the form, and an empty line for each pose. An instructor can hand it out to a class.</span></p>
+</div>
+<p class="cp-sheet">Write down each move. Then check it with the lesson.</p>
+<p class="sr-only" id="cp-status" role="status"></p>
 <ol class="cp-poses" role="list" aria-labelledby="cp-poses-title">
 <li id="pose-1"><p class="cp-head"><a href="/taebaek.html?pose=1#player">Pose 1</a> <span class="cp-name">Ready stance</span></p><p class="cp-meta"><span class="cp-count">Ready position</span></p><p class="cp-say">Stand ready, with your hands held in front.</p></li>
 <li id="pose-2"><p class="cp-head"><a href="/taebaek.html?pose=2#player">Pose 2</a> <span class="cp-name">Knifehand low opening block</span></p><p class="cp-meta"><span class="cp-count">Movement 1</span> <span class="cp-turn">↶ Turn left 90°</span></p><p class="cp-say">Turn left into a cat stance. Spread both open hands outward into the low block.</p></li>
@@ -112,6 +121,13 @@
 <li id="pose-43"><p class="cp-head"><a href="/taebaek.html?pose=43#player">Pose 43</a> <span class="cp-name">Right middle punch</span></p><p class="cp-meta"><span class="cp-count">Movement 26 (3)</span></p><p class="cp-say">Punch to the middle with your right fist.</p></li>
 <li id="pose-44"><p class="cp-head"><a href="/taebaek.html?pose=44#player">Pose 44</a> <span class="cp-name">Return to ready</span></p><p class="cp-meta"><span class="cp-count">Return</span> <span class="cp-turn">↶ Turn left 90°</span></p><p class="cp-say">Turn left. Return to the ready position.</p></li>
 </ol>
+<div class="cp-bar" id="cp-bar" hidden><button type="button" class="btn btn-primary" id="cp-next">Show pose 1</button> <button type="button" class="btn btn-secondary" id="cp-to-list">Not sure: 0</button></div>
+<section class="cp-result" id="cp-result" aria-labelledby="cp-result-title" hidden>
+<h2 id="cp-result-title" tabindex="-1">Poses you marked “Not sure”</h2>
+<p id="cp-result-text"></p>
+<ul class="cp-index" id="cp-unsure" role="list"></ul>
+<p class="cp-result-actions"><button type="button" class="btn btn-primary" id="cp-again">Go through only these</button> <button type="button" class="btn btn-secondary" id="cp-restart">Hide all poses again</button> <button type="button" class="btn btn-secondary" id="cp-stop">Stop the test</button> <button type="button" class="btn btn-secondary" id="cp-clear">Clear the marks</button></p>
+</section>
 <section class="cp-sources" aria-labelledby="cp-sources-title">
 <h2 id="cp-sources-title">Sources</h2>
 <p>DTaF 1999 reference edition:</p>

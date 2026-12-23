@@ -1,0 +1,271 @@
+/* "Test yourself" on the text versions of the lessons: the real pages and the real page script on the small test DOM. A hidden pose must
+   be hidden for everyone, showing it must say it once and leave the focus alone, and leaving the test must give the page back. */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { installDom } from './helpers/mini-dom.mjs';
+import { parseInto } from './helpers/mini-html.mjs';
+import { nextHidden, parseSaved, scrollNeeded, lineUp, testCounts } from '../js/lib/test-yourself.js';
+
+const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+const lessons = JSON.parse(read('data/forms.json')).filter((f) => f.lessonUrl).map((f) => f.id);
+let run = 0;
+const KEY = 'tkdflow.test-yourself.koryo';
+const visible = (el) => { for (let n = el; n?.tagName; n = n.parentNode) if (n.hidden) return false; return true; };
+const same = (a, b, what) => assert.ok(a === b, `${what} (got ${a?.id || a?.className || a?.tagName})`);
+
+async function open(id = 'koryo', { session = {}, type = 'navigate', referrer = '', refused = false } = {}) {
+  const env = installDom({ url: `https://tkdflow.com/companions/${id}.html`, session });
+  env.doc.referrer = referrer;
+  const html = read(`companions/${id}.html`), main = env.el('main', { id: 'main' });
+  env.doc.body.append(main);
+  parseInto(env.doc, main, html.slice(html.indexOf('<!-- companion -->'), html.indexOf('<!-- /companion -->')));
+  const before = snapshot(main);
+  const scrolls = [];
+  Object.assign(env.win, { innerHeight: 660, scrollBy: (x, y) => scrolls.push(y), print() {} });
+  if (refused) Object.defineProperty(globalThis, 'sessionStorage', { configurable: true, get() { throw new Error('SecurityError'); } });
+  const timing = performance.getEntriesByType;
+  performance.getEntriesByType = (t) => (t === 'navigation' ? [{ type }] : []);
+  await import(`../js/pages/companion.js?run=${++run}`);   // a new address, so that the page script runs for this page
+  const toggle = env.doc.querySelector('[data-test-yourself]');
+  performance.getEntriesByType = timing;
+  const $ = (sel) => env.doc.querySelector(sel);
+  return {
+    env, main, before, scrolls, toggle, $, count: env.doc.querySelectorAll('.cp-poses li').length,
+    row: (n) => $(`#pose-${n}`), button: (n) => $(`#pose-${n} .cp-pose-btn`), mark: (n) => $(`#pose-${n} .cp-mark`),
+    sees: (n) => ['.cp-name', '.cp-say', '.cp-turn', '.cp-kihap'].filter((s) => $(`#pose-${n} ${s}`) && visible($(`#pose-${n} ${s}`))),
+    choose(value) { const c = $(`#cp-test input[value="${value}"]`); c.checked = true; c.dispatchEvent(env.event('change', { bubbles: true })); },
+    saved: () => JSON.parse(sessionStorage.getItem(KEY)),
+  };
+}
+/** What a reader of the pose list gets: the text and links that are not hidden. */
+function snapshot(main) {
+  const out = [], walk = (n) => { if (n.hidden) return; if (n.tagName === 'A') out.push(n.getAttribute('href')); if (n.data !== undefined) out.push(n.data); (n.childNodes || []).forEach(walk); };
+  walk(main.querySelector('.cp-poses'));
+  return out.join('|');
+}
+
+test('each lesson: starting the test hides name, instruction, turn and kihap of every pose and leaves number and count; stopping gives all back', async () => {
+  for (const id of lessons) {
+    const p = await open(id);
+    assert.ok(visible(p.toggle), `${id}: the button appears`);
+    p.toggle.click();
+    for (let n = 1; n <= p.count; n++) {
+      assert.deepEqual(p.sees(n), [], `${id} pose ${n}: nothing of the answer is there`);
+      assert.ok(!visible(p.$(`#pose-${n} .cp-head`)), `${id} pose ${n}: no Korean name either`);
+      const count = p.$(`#pose-${n} .cp-count`).textContent, said = p.button(n).textContent;
+      if (/\([a-z]+\)/.test(count)) assert.match(said, /^Pose \d+ Movement \d+ \(\d\)$/, `${id} pose ${n}: “${count}” does not tell the kick or the punch`);
+      else assert.equal(said, `Pose ${n} ${count}`, `${id} pose ${n}`);
+      assert.equal(p.button(n).getAttribute('aria-expanded'), 'false');
+      assert.ok(visible(p.button(n)) && !visible(p.mark(n)), `${id} pose ${n}: no mark before it is shown`);
+    }
+    p.toggle.click();
+    assert.equal(snapshot(p.main), p.before, `${id}: the page reads as before`);
+    assert.ok(['#cp-test', '#cp-bar', '#cp-result'].every((s) => p.$(s).hidden), `${id}: nothing of the test is left`);
+    p.env.restore();
+  }
+});
+
+test('a tap or key on a row shows the pose, says it once and leaves the focus; the same row hides it again', async () => {
+  const p = await open();
+  p.toggle.click();
+  p.button(2).focus();
+  let said = 0;
+  const status = p.$('#cp-status'), text = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(Object.getPrototypeOf(status)), 'textContent');
+  Object.defineProperty(status, 'textContent', { get: () => text.get.call(status), set: (v) => { if (v) said++; text.set.call(status, v); } });
+  p.button(2).click();
+  same(p.env.doc.activeElement, p.button(2), 'focus stays on the row');
+  assert.deepEqual(p.sees(2), ['.cp-name', '.cp-say', '.cp-turn']);
+  assert.deepEqual(p.sees(3), [], 'only this one');
+  assert.equal(p.button(2).getAttribute('aria-expanded'), 'true');
+  assert.equal(status.getAttribute('role'), 'status');
+  assert.equal(status.textContent, 'Pose 2: Double knifehand block. Turn left 90°. Turn left into a back stance. Extend the front knifehand while the other hand guards your body.');
+  assert.equal(said, 1, 'one message');
+  p.button(2).click();
+  assert.deepEqual(p.sees(2), []);
+  assert.equal(status.textContent, '', 'no old answer left to read');
+  assert.equal(p.$('#cp-next').textContent, 'Show pose 2', 'it is the next one again');
+  p.env.restore();
+});
+
+test('only the names: the rest stays readable, a tap anywhere on the row shows the name, and only the name is said', async () => {
+  const p = await open();
+  p.toggle.click();
+  p.choose('names');
+  assert.deepEqual(p.sees(2), ['.cp-say', '.cp-turn']);
+  p.$('#pose-2 .cp-say').click();
+  assert.deepEqual(p.sees(2), ['.cp-name', '.cp-say', '.cp-turn']);
+  assert.equal(p.$('#cp-status').textContent, 'Pose 2: Double knifehand block.');
+  p.$('#pose-2 .cp-say').click();
+  assert.deepEqual(p.sees(2), ['.cp-name', '.cp-say', '.cp-turn'], 'a tap on the text of a shown pose does not take it away');
+  p.choose('all');
+  assert.deepEqual(p.sees(2), ['.cp-name', '.cp-say', '.cp-turn'], 'shown stays shown');
+  assert.deepEqual(p.sees(3), []);
+  p.env.restore();
+});
+
+test('the lower button goes through all hidden poses and keeps the focus; at the end it leads to the list', async () => {
+  const p = await open(), next = p.$('#cp-next');
+  p.toggle.click();
+  next.focus();
+  p.button(10).click();
+  for (let i = 1; i < p.count; i++) {
+    const n = i + 10 <= p.count ? i + 10 : i + 10 - p.count;
+    if (n === 1) { assert.equal(next.textContent, 'Go to pose 1', 'from the end back to the front'); next.click(); }
+    assert.equal(next.textContent, `Show pose ${n}`);
+    assert.ok(p.row(n).classList.contains('is-next'));
+    next.click();
+    assert.ok(p.sees(n).includes('.cp-name'), `pose ${n}`);
+    same(p.env.doc.activeElement, next, 'focus stays on the button');
+  }
+  assert.equal(next.textContent, 'Finish');
+  next.click();
+  same(p.env.doc.activeElement, p.$('#cp-result-title'), 'the list at the end');
+  assert.match(p.$('#cp-result-text').textContent, /^You have seen every pose\. You have not marked a pose/);
+  assert.doesNotMatch(p.main.textContent, /\d\s*%|well done|great|score/i, 'no score and no praise');
+  p.env.restore();
+});
+
+test('marked poses are listed with the lesson link, can be gone through alone, and the list never tells a hidden name', async () => {
+  const p = await open(), next = p.$('#cp-next');
+  p.toggle.click();
+  for (const n of [5, 3]) { p.button(n).click(); p.mark(n).click(); }
+  assert.equal(p.mark(3).getAttribute('aria-pressed'), 'true');
+  assert.equal(p.$('#cp-to-list').textContent, 'Not sure: 2');
+  const items = () => p.$('#cp-unsure').children.map((li) => [li.querySelector('a').getAttribute('href'), li.textContent]);
+  assert.deepEqual(items(), [['/koryo.html?pose=3#player', 'Pose 3 Movement 2 (1) · Right side kick'], ['/koryo.html?pose=5#player', 'Pose 5 Movement 2 (3) · Right knifehand strike']]);
+  p.$('#cp-again').click();
+  same(p.env.doc.activeElement, p.button(3), 'at the first of them');
+  assert.deepEqual(items().map((i) => i[1]), ['Pose 3 Movement 2 (1)', 'Pose 5 Movement 2 (3)']);
+  assert.ok(p.sees(4).includes('.cp-name') && !p.sees(3).length && !p.sees(5).length, 'only these are hidden');
+  next.click(); assert.equal(next.textContent, 'Go to pose 5');
+  next.click(); assert.equal(next.textContent, 'Show pose 5');
+  next.click(); assert.equal(next.textContent, 'See your list');
+  p.mark(3).click();
+  assert.deepEqual(items().map((i) => i[1]), ['Pose 5 Movement 2 (3) · Right knifehand strike'], 'the mark can be taken away');
+  p.$('#cp-stop').click();
+  assert.ok(visible(p.$('#cp-unsure')), 'the list stays after the test');
+  same(p.env.doc.activeElement, p.toggle, 'focus at the start button');
+  p.$('#cp-clear').click();
+  assert.ok(p.$('#cp-result').hidden);
+  assert.deepEqual(p.saved().unsure, []);
+  p.env.restore();
+});
+
+test('marked poses that are not neighbors: the button first goes to the next one, with the pose before it, and only then shows it', async () => {
+  const p = await open('koryo', { session: { [KEY]: JSON.stringify({ unsure: [9, 18, 19] }) } }), next = p.$('#cp-next');
+  p.$('#cp-bar').rect = { top: 600, bottom: 660, height: 60 };
+  p.$('#cp-again').click();
+  assert.equal(next.textContent, 'Show pose 9', 'the first one is in sight already');
+  next.focus();
+  next.click();
+  assert.equal(next.textContent, 'Go to pose 18');
+  p.row(17).rect = { top: 1880, bottom: 2053 }; p.row(18).rect = { top: 2061, bottom: 2111 };
+  p.env.doc.scrolls.length = 0;
+  next.click();
+  assert.deepEqual(p.sees(18), [], 'the answer is not given yet');
+  assert.deepEqual(p.env.doc.scrolls.map((s) => [s.element.id, s.options.block]), [['pose-17', 'start']], 'pose 17 is at the top, pose 18 after it');
+  assert.equal(p.$('#cp-status').textContent, `Next is pose 18, ${p.$('#pose-18 .cp-count').textContent}. Before it: ${p.$('#pose-17 .cp-name').textContent}.`);
+  same(p.env.doc.activeElement, next, 'focus stays on the button');
+  assert.equal(next.textContent, 'Show pose 18');
+  p.row(17).rect = { top: 80, bottom: 578 };
+  p.row(18).rect = { top: 586, bottom: 694 };
+  p.env.doc.scrolls.length = 0;
+  p.button(9).click(); p.button(9).click();   // away from pose 18 and back again
+  next.click();
+  assert.deepEqual(p.env.doc.scrolls.map((s) => [s.element.id, s.options.block]), [['pose-18', 'end']], 'not room for both: the asked pose is in sight');
+  assert.equal(p.row(18).style.scrollMarginBottom, '68px', 'above the bar, however high it is');
+  next.click();
+  assert.ok(p.sees(18).includes('.cp-name'));
+  assert.equal(next.textContent, 'Show pose 19', 'the row right after is in sight: no extra tap');
+  p.env.restore();
+});
+
+test('the lesson’s own link back to the text goes on with the test at the same place; a page opened from elsewhere does not', async () => {
+  const session = () => ({ [KEY]: JSON.stringify({ on: true, hide: 'all', shown: Array.from({ length: 20 }, (_, i) => i + 1), unsure: [20], last: 20 }) });
+  let p = await open('koryo', { session: session(), referrer: 'https://tkdflow.com/koryo.html?pose=20#player' });
+  assert.equal(p.$('#cp-next').textContent, 'Show pose 21');
+  assert.deepEqual(p.sees(21), []);
+  same(p.env.doc.activeElement, p.button(21), 'at the place where the student left');
+  assert.deepEqual(p.env.doc.scrolls.map((s) => s.element.id), ['pose-20'], 'with the pose before it');
+  p.env.restore();
+  p = await open('koryo', { session: { [KEY]: JSON.stringify({ on: true, shown: Array.from({ length: 52 }, (_, i) => i + 1), unsure: [20], last: 52 }) }, referrer: 'https://tkdflow.com/koryo.html' });
+  same(p.env.doc.activeElement, p.$('#cp-result-title'), 'all seen: at the list');
+  p.env.restore();
+  p = await open('koryo', { session: { [KEY]: JSON.stringify({ on: false, unsure: [20] }) }, referrer: 'https://tkdflow.com/koryo.html' });
+  assert.equal(snapshot(p.main), p.before, 'a test that was stopped stays stopped');
+  p.env.restore();
+  p = await open('koryo', { session: session(), type: 'reload', referrer: 'https://tkdflow.com/koryo.html' });
+  assert.deepEqual([p.$('#cp-next').textContent, p.env.doc.scrolls.length], ['Show pose 21', 0], 'a reload leaves the place to the browser');
+  p.env.restore();
+  for (const referrer of ['https://tkdflow.com/companions.html', 'https://tkdflow.com/taegeuk-1.html', 'https://example.com/koryo.html']) {
+    p = await open('koryo', { session: session(), referrer });
+    assert.equal(snapshot(p.main), p.before, referrer);
+    p.env.restore();
+  }
+});
+
+test('the note does not promise a link in each pose while the test is on', async () => {
+  const p = await open(), says = () => visible(p.$('#cp-note-link'));
+  assert.match(p.$('.cp-note').textContent, /own\. Each pose links to the lesson, paused on that pose\.$/);
+  assert.ok(says());
+  p.toggle.click();
+  assert.ok(!says());
+  p.toggle.click();
+  assert.ok(says());
+  p.env.restore();
+});
+
+test('back from the lesson the test goes on; opened anew the page is readable and keeps the marks; without storage it works too', async () => {
+  const session = { [KEY]: JSON.stringify({ on: true, hide: 'names', shown: [1, 2], unsure: [2], last: 2 }) };
+  let p = await open('koryo', { session, type: 'back_forward' });
+  assert.equal(p.$('#cp-next').textContent, 'Show pose 3');
+  assert.deepEqual(p.sees(3), ['.cp-say']);
+  p.env.restore();
+  p = await open('koryo', { session });
+  assert.equal(snapshot(p.main), p.before, 'everything is there to read');
+  assert.equal(p.$('#cp-unsure').children.length, 1);
+  p.env.restore();
+  p = await open('koryo', { refused: true });
+  p.toggle.click();
+  p.$('#cp-next').click();
+  assert.ok(p.sees(1).includes('.cp-name'));
+  p.env.restore();
+});
+
+test('saved data that is broken or from another lesson is dropped', () => {
+  for (const text of [null, '', '{', '[]', '7', 'null']) assert.deepEqual(parseSaved(text, 20), { on: false, hide: 'all', shown: new Set(), unsure: new Set(), last: 0 }, String(text));
+  assert.deepEqual(parseSaved('{"on":true,"shown":[1,99,"2",0],"unsure":"3","last":21}', 20), { on: true, hide: 'all', shown: new Set([1]), unsure: new Set(), last: 0 });
+  assert.equal(nextHidden(3, new Set([3]), 2), 1, 'from the front again');
+  assert.equal(nextHidden(3, new Set([1, 2, 3]), 0), 0);
+});
+
+test('the page moves only as far as needed: the pose and the next row above the bar, never under the header', () => {
+  assert.equal(scrollNeeded({ top: 200, bottom: 400 }, { bottom: 460 }, 600), 0, 'in sight: no movement');
+  assert.equal(scrollNeeded({ top: 400, bottom: 600 }, { bottom: 658 }, 600), 66);
+  assert.equal(scrollNeeded({ top: 90, bottom: 310 }, { bottom: 370 }, 327), 10, 'low window: the pose counts more than the next row');
+  assert.equal(scrollNeeded({ top: -300, bottom: -100 }, null, 600), -380, 'above: down to below the header');
+});
+
+test('going to a pose: the one before it on top; in a low window the asked pose counts more, but its start never goes under the header', () => {
+  assert.deepEqual(lineUp({ top: 1880 }, { top: 2061, bottom: 2111 }, 500), ['before', 'start']);
+  assert.deepEqual(lineUp({ top: 1000 }, { top: 1300, bottom: 1350 }, 240), ['pose', 'end']);
+  assert.deepEqual(lineUp({ top: 1000 }, { top: 1300, bottom: 1900 }, 240), ['pose', 'start']);
+});
+
+test('a word in the count that tells the answer becomes a number', () => {
+  assert.deepEqual(testCounts(['Ready position', 'Movement 1', 'Movement 14 (kick)', 'Movement 14 (punch)', 'Movement 2 (1)', 'Movement 16 (kick)', 'Movements 3–4', 'Return']),
+    ['Ready position', 'Movement 1', 'Movement 14 (1)', 'Movement 14 (2)', 'Movement 2 (1)', 'Movement 16 (1)', 'Movements 3–4', 'Return']);
+});
+
+test('the focus frame of a row stays inside it, so that it does not cover the name that appears below', () => {
+  assert.match(read('css/companion.css'), /\.cp-pose-btn:focus-visible \{ outline-offset: -\d+px; \}/);
+});
+
+test('the test sheet prints the numbers and an empty line, also for poses already shown, and none of the answers', () => {
+  const css = read('css/companion.css'), print = css.slice(css.indexOf('@media print'));
+  const gone = [...print.matchAll(/([^{}]+)\{ display: none !important; \}/g)].flatMap((m) => m[1].split(',').map((s) => s.replace(/\/\*[\s\S]*?\*\//g, '').trim()));
+  for (const s of ['.is-test .cp-head', '.is-test.hides-all .cp-meta', '.is-test.hides-all .cp-say', '.is-test .cp-row-actions', '.is-test .cp-sources', '.cp-test', '.cp-bar', '.cp-result', '.cp-poses-head .btn']) assert.ok(gone.includes(s), s);
+  assert.match(print, /\.is-test \.cp-poses li::after \{[^}]*border-bottom: 1px solid #000/);
+  for (const id of lessons) assert.match(read(`companions/${id}.html`), /data-print hidden>Print the test sheet<\/button> <span>While the test is on, the page prints as a sheet to fill in/, `${id}: said next to the button`);
+});

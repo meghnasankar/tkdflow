@@ -1,0 +1,227 @@
+/* "Test yourself" on the text version of a lesson: hides the poses until the student asks for them, so that they find out where memory
+   fails. No score. The marks and the state of the test stay in this tab (sessionStorage) and are never sent. */
+import { h } from './dom.js';
+
+const TOP = 80;   // the sticky header (69px) and a little air
+
+/** The next pose that is still hidden, counting on from `last` and starting again at the front; 0 when all are shown. */
+export function nextHidden(count, shown, last) {
+  for (let i = 0; i < count; i++) {
+    const n = ((last + i) % count) + 1;
+    if (!shown.has(n)) return n;
+  }
+  return 0;
+}
+
+/** What an earlier page view left behind, with everything unusable dropped. */
+export function parseSaved(text, count) {
+  let saved = null;
+  try { saved = JSON.parse(text); } catch { /* treated as nothing saved */ }
+  const numbers = (list) => new Set(Array.isArray(list) ? list.filter((n) => Number.isInteger(n) && n >= 1 && n <= count) : []);
+  return {
+    on: saved?.on === true, hide: saved?.hide === 'names' ? 'names' : 'all',
+    shown: numbers(saved?.shown), unsure: numbers(saved?.unsure), last: [...numbers([saved?.last])][0] || 0,
+  };
+}
+
+/** How far to scroll so that the pose, and the row after it if it fits, stands between the header and the bar. */
+export function scrollNeeded(pose, after, floor) {
+  let by = Math.max(0, Math.max(pose.bottom, after ? after.bottom : 0) + 8 - floor);
+  if (pose.top - by < TOP) by = pose.top - TOP;
+  return Math.round(by);
+}
+
+/** What to line up when the student is asked for a pose: the pose before it at the top if both fit into `room`, else the end of the
+    pose at the bar, or its start if it is higher than the room. */
+export function lineUp(before, pose, room) {
+  if (pose.bottom - before.top <= room) return ['before', 'start'];
+  return ['pose', pose.bottom - pose.top <= room ? 'end' : 'start'];
+}
+
+/** The counts as the test shows them: “Movement 14 (kick)” would tell the answer, so it becomes “Movement 14 (1)”, as in the other forms. */
+export function testCounts(counts) {
+  const seen = {};
+  return counts.map((text) => {
+    const base = text.replace(/ \([^\d)]+\)$/, '');
+    if (base === text) return text;
+    seen[base] = (seen[base] || 0) + 1;
+    return `${base} (${seen[base]})`;
+  });
+}
+
+const $ = (id) => document.getElementById(id);
+
+export function setUpTest(toggle) {
+  const main = toggle.closest('.cp-main'), list = main.querySelector('.cp-poses');
+  const panel = $('cp-test'), bar = $('cp-bar'), next = $('cp-next'), toList = $('cp-to-list'), result = $('cp-result'), status = $('cp-status');
+  const heroPrint = document.querySelector('.cp-actions [data-print]'), printLabel = heroPrint.textContent;
+  const key = `tkdflow.test-yourself.${toggle.dataset.testYourself}`;
+  const rows = [...list.querySelectorAll('li')];
+  const count = rows.length, choices = panel.querySelectorAll('input');
+
+  let text = null;
+  try { text = sessionStorage.getItem(key); } catch { /* storage refused: the test works, but only until the page is left */ }
+  const state = parseSaved(text, count);
+  // Coming back from the lesson goes on with the test, also by the lesson's own link to this page. A page opened anew from
+  // elsewhere starts with everything to read, and keeps the marks.
+  const type = globalThis.performance?.getEntriesByType?.('navigation')[0]?.type, returned = type === 'reload' || type === 'back_forward';
+  const lesson = location.origin + rows[0].querySelector('.cp-head a').getAttribute('href').split('?')[0];
+  const byLink = !returned && document.referrer.split(/[?#]/)[0] === lesson;
+  if (!returned && !byLink) state.on = false;
+
+  const save = () => {
+    try { sessionStorage.setItem(key, JSON.stringify({ ...state, shown: [...state.shown], unsure: [...state.unsure] })); } catch { /* see above */ }
+  };
+  const row = (n) => rows[n - 1];
+  const part = (n, name) => row(n).querySelector(`.cp-${name}`);
+  const words = (n, name) => part(n, name)?.textContent || '';
+  const counts = testCounts(rows.map((_, i) => words(i + 1, 'count')));
+
+  /* The button of a row stays in place when its pose is shown, so the focus stays too. */
+  function addControls(n) {
+    row(n).prepend(h('button', { type: 'button', class: 'cp-pose-btn' },
+      h('span', { class: 'cp-pose-n', text: `Pose ${n}` }), ' ', h('span', { text: counts[n - 1] })));
+    row(n).append(h('p', { class: 'cp-row-actions' },
+      h('button', { type: 'button', class: 'cp-mark', 'aria-label': `Not sure about pose ${n}`, text: 'Not sure' })));
+  }
+
+  /* Everything hidden gets the hidden attribute: nobody finds it, with eyes, a screen reader or the search of the browser. */
+  function paintRow(n) {
+    const { on } = state, shown = !on || state.shown.has(n), rest = shown || state.hide === 'names';
+    const button = part(n, 'pose-btn'), actions = part(n, 'row-actions');
+    row(n).querySelector('.cp-head a').hidden = on;
+    part(n, 'count').hidden = on;
+    part(n, 'head').hidden = !shown;
+    part(n, 'say').hidden = !rest;
+    part(n, 'meta').hidden = !rest || (on && !part(n, 'turn') && !part(n, 'kihap'));
+    if (!button) return;
+    button.hidden = !on;
+    actions.hidden = !on || !shown;
+    button.setAttribute('aria-expanded', String(shown));
+    part(n, 'mark').setAttribute('aria-pressed', String(state.unsure.has(n)));
+  }
+
+  function paint() {
+    const { on, unsure } = state, n = nextHidden(count, state.shown, state.last), marked = [...unsure].sort((a, b) => a - b);
+    if (on && !part(1, 'pose-btn')) rows.forEach((_, i) => addControls(i + 1));
+    main.classList.toggle('is-test', on);
+    main.classList.toggle('hides-all', on && state.hide === 'all');
+    rows.forEach((li, i) => { paintRow(i + 1); li.classList.toggle('is-next', on && i + 1 === n); });
+    toggle.textContent = on ? 'Stop the test' : 'Test yourself';
+    heroPrint.textContent = on ? 'Print the test sheet' : printLabel;
+    panel.hidden = bar.hidden = !on;
+    $('cp-note-link').hidden = on;   // no pose has its link during the test
+    choices.forEach((c) => { c.checked = c.value === state.hide; });
+    // A pose that does not follow the last one is out of sight: the button first goes there, so that the student sees the question before the answer.
+    next.textContent = n ? `${n === state.last + 1 ? 'Show' : 'Go to'} pose ${n}` : unsure.size ? 'See your list' : 'Finish';
+    toList.textContent = `Not sure: ${unsure.size}`;
+
+    result.hidden = !on && !unsure.size;
+    $('cp-result-text').textContent = (on && !n ? 'You have seen every pose. ' : '') + (unsure.size
+      ? 'Each link opens the lesson, paused on that pose. The marks stay in this browser and are gone when you close this tab.'
+      : 'You have not marked a pose. When you see a pose and did not know it, press “Not sure” under it.');
+    $('cp-unsure').replaceChildren(...marked.map((m) => h('li', {},
+      h('a', { href: row(m).querySelector('.cp-head a').getAttribute('href'), text: `Pose ${m}` }), ` ${counts[m - 1]}`,
+      !on || state.shown.has(m) ? ` · ${words(m, 'name')}` : null)));
+    $('cp-again').hidden = $('cp-clear').hidden = !unsure.size;
+    $('cp-restart').hidden = $('cp-stop').hidden = !on;
+    save();
+  }
+
+  function goTo(el, scrollTo = el) {
+    el.focus({ preventScroll: true });
+    scrollTo.scrollIntoView({ block: 'start' });
+  }
+
+  function bringIntoView(n) {
+    const floor = Math.min(window.innerHeight, bar.getBoundingClientRect().top);
+    const by = scrollNeeded(row(n).getBoundingClientRect(), rows[n]?.getBoundingClientRect(), floor);
+    if (by) window.scrollBy(0, by);
+  }
+
+  /* Makes this hidden pose the next one and brings it into view, with the pose before it: that is where the student comes from. */
+  function ask(n, behavior = 'auto') {
+    state.last = n - 1;
+    paint();
+    const before = row(Math.max(1, n - 1)), below = bar.getBoundingClientRect().height + 8;
+    const [which, block] = lineUp(before.getBoundingClientRect(), row(n).getBoundingClientRect(), window.innerHeight - TOP - below);
+    row(n).style.scrollMarginBottom = `${below}px`;   // large letters give the bar two lines
+    (which === 'before' ? before : row(n)).scrollIntoView({ block, behavior });
+  }
+
+  function show(n) {
+    state.shown.add(n);
+    state.last = n;
+    paint();
+    const rest = state.hide === 'all' ? [words(n, 'turn').replace(/^\W+/, ''), words(n, 'kihap')].filter(Boolean).map((t) => ` ${t}.`).join('') + ` ${words(n, 'say')}` : '';
+    status.textContent = `Pose ${n}: ${words(n, 'name')}.${rest}`;
+    bringIntoView(n);
+  }
+
+  function hideAgain(n) {
+    state.shown.delete(n);
+    state.last = n - 1;
+    status.textContent = '';
+    paint();
+  }
+
+  /* Hides these poses and goes to the first of them. */
+  function begin(hidden) {
+    state.on = true;
+    state.last = 0;
+    state.shown = new Set(rows.map((_, i) => i + 1).filter((n) => !hidden(n)));
+    status.textContent = '';
+    paint();
+  }
+  function beginAtFirst(hidden) {
+    begin(hidden);
+    const n = nextHidden(count, state.shown, 0);
+    part(n, 'pose-btn').focus({ preventScroll: true });
+    ask(n);
+  }
+  function stop() {
+    state.on = false;
+    status.textContent = '';
+    paint();
+    goTo(toggle, toggle.parentNode);
+  }
+
+  toggle.addEventListener('click', () => (state.on ? stop() : begin(() => true)));
+  choices.forEach((c) => c.addEventListener('change', () => { state.hide = c.value; paint(); }));
+  list.addEventListener('click', (e) => {
+    const li = e.target.closest('li');
+    if (!state.on || !li) return;
+    const n = rows.indexOf(li) + 1;
+    if (e.target.closest('.cp-mark')) {
+      if (!state.unsure.delete(n)) state.unsure.add(n);
+      paint();
+    } else if (!state.shown.has(n)) show(n);
+    else if (e.target.closest('.cp-pose-btn')) hideAgain(n);
+  });
+  next.addEventListener('click', () => {
+    const n = nextHidden(count, state.shown, state.last);
+    if (!n) goTo($('cp-result-title'));
+    else if (n === state.last + 1) show(n);
+    else {
+      ask(n);
+      status.textContent = `Next is pose ${n}, ${counts[n - 1]}.${state.shown.has(n - 1) ? ` Before it: ${words(n - 1, 'name')}.` : ''}`;
+    }
+  });
+  toList.addEventListener('click', () => goTo($('cp-result-title')));
+  $('cp-again').addEventListener('click', () => beginAtFirst((n) => state.unsure.has(n)));
+  $('cp-restart').addEventListener('click', () => beginAtFirst(() => true));
+  $('cp-stop').addEventListener('click', stop);
+  $('cp-clear').addEventListener('click', () => {
+    state.unsure.clear();
+    paint();
+    if (state.on) goTo($('cp-result-title')); else goTo(toggle, toggle.parentNode);
+  });
+
+  toggle.hidden = false;
+  if (state.on || state.unsure.size) paint();
+  if (state.on && byLink) {   // the browser starts such a page at the top; after a reload or Back it finds the place itself
+    const n = nextHidden(count, state.shown, state.last);
+    (n ? part(n, 'pose-btn') : $('cp-result-title')).focus({ preventScroll: true });
+    if (n) ask(n, 'instant'); else $('cp-result-title').scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+}
