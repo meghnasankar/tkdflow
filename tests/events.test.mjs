@@ -223,6 +223,13 @@ test('the first letters of a word already find something; a code or a finished s
  // On the real list every first and second letter of the busiest states narrows the list instead of emptying it.
  for(const name of ['Texas','Florida','California','Virginia','New York'])for(const n of [1,2,3,4])assert.ok(data.events.some(e=>matchesEventQuery(e,name.slice(0,n))),name.slice(0,n));
 });
+test('three letters are the beginning of a word: ATA is not inside Qatar or Ulaanbaatar',()=>{
+ const at=(name,location,over={})=>q=>matchesEventQuery(ev({name,location,...over}),q);
+ for(const place of [at('7th Qatar Open','Doha, Qatar',{countryCode:'QA',country:'Qatar'}),at('Ulaanbaatar Open','Ulaanbaatar, Mongolia',{countryCode:'MN',country:'Mongolia'})])assert.ok(!place('ata'));
+ const ata=at('ATA Class B Tournament','Lincoln, NE, United States',{style:'ata',organization:'ATA'});assert.ok(ata('ata')&&ata('ATA lin')&&!ata('atu')&&!ata('lnc'));
+ const cup=at('Balkan Cup','Zrenjanin, Serbia',{countryCode:'RS',country:'Serbia'});assert.ok(cup('cup')&&cup('zre')&&cup('bal')&&cup('renj')&&!cup('jan'));
+});
+
 test('initials are found with and without their full stops; an ATA class by its name',()=>{
  const at=(location,countryCode,country,name='Winter Open',over={})=>q=>matchesEventQuery(ev({name,location,countryCode,country,...over}),q);
  const london=at('London','GB','United Kingdom'),greenville=at('Greenville, SC','US','United States'),classic=at('Little Rock, AR','US','United States','ATA H.U. Lee Classic'),open=at('Reno, NV','US','United States','U.S. Open Taekwondo Championships');

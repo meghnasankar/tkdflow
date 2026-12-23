@@ -76,7 +76,7 @@ function card(f, heading = 'h3') {
       difficultyDots(f.difficulty, f.difficultyLabel),
       // The first form of a style says so: “Yellow Belt” alone tells a white belt that it is for later.
       f.first ? h('p', { class: 'first-line' }, h('strong', {}, f.first.title), ` · usually learned as a ${f.first.learned}`) : null,
-      h('p', { class: 'meta-line' }, f.first ? `${f.moves} movements` : `${f.moves} movements · ${f.beltLabel}`),
+      h('p', { class: 'meta-line' }, f.first ? `${f.moves} movements` : `${f.moves} movements · ${f.beltLabel === 'Pre-Dan' ? 'Red Belt, the last before black' : f.beltLabel}`),
       h('p', { class: 'description' }, f.description)),
     // (the organisation is already the card's first tag; the footer holds the two actions, side by side)
     h('div', { class: 'form-card-footer' }, h('div', { class: 'form-card-actions' }, action, saveFormButton(f,learning.get(f.id),learningState,learning))));

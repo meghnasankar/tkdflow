@@ -116,7 +116,7 @@ test('the description for search engines names the belt only where it stays shor
   for (const f of forms) {
     const page = pages.find((p) => p.file === f.lessonUrl), said = lessonDescription(f, page);
     assert.ok(said.length <= 155, `${f.id}: ${said.length}`); assert.ok(said.startsWith(page.description));
-    if (said !== page.description) { named++; assert.ok(said.endsWith(` Typical belt: ${typicalBelt(f)}.`)); }
+    if (said !== page.description) { named++; assert.ok(said.endsWith(` Typical belt: ${f.id === 'taegeuk-1' ? 'white or yellow' : typicalBelt(f)}.`), said); }
     assert.equal(plain(read(f.lessonUrl).match(/<meta name="description" content="([^"]*)">/)[1]), said, f.id);
   }
   assert.ok(named > 0 && named < forms.length);

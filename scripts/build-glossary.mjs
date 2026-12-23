@@ -71,7 +71,7 @@ function face(t, data, tag, other) {
   const apart = t.elsewhere && data.terms.find((x) => x.id === t.elsewhere.word);
   return `<h3><span class="gl-term">${esc(t.term)}</span>${t.hangul ? ` <span class="gl-ko" lang="ko">${esc(t.hangul)}</span>` : ''}</h3>
 <p class="gl-en">${esc(t.english)} <span class="gl-org">${tag}</span></p>${line('also', t.lesson && `In the lessons: ${esc(t.lesson)}`)
-  }${line('plain', t.plain && esc(t.plain))
+  }${line('plain', t.plain && esc(t.plain).replace(/[\u3131-\u318E\uAC00-\uD7A3]+/g, '<span lang="ko">$&</span>'))
   }${line('also', t.alias && `Also called: ${esc(t.alias.term)} <span lang="ko">${esc(t.alias.hangul)}</span> (${esc(t.alias.english)})`)
   }${line('also', t.spellings && `Also spelled: ${esc(t.spellings.join(', '))}`)
   }${line('also', other)
@@ -127,7 +127,8 @@ ${g.terms.map((t) => entry(t, data)).join('\n')}
 </section>`;
   }).join('\n');
   const usedByItf = new Set(data.terms.flatMap((t) => (t.org === 'itf' ? t.refs : t.itf?.refs || [])).map((x) => x.source));
-  const list = (itf) => Object.entries(data.sources).filter(([id]) => usedByItf.has(id) === itf).map(([, s]) => `<li>${esc(s.publisher)}, <cite>${esc(s.title)}</cite>${s.edition ? ` (${esc(s.edition)})` : ''}: “${esc(s.name)}”.</li>`).join('\n');
+  const foreign = (s, html) => (s.lang ? `<span lang="${s.lang}">${html}</span>` : html);   // css/glossary.css: letters that the site's font would need a second file for
+  const list = (itf) => Object.entries(data.sources).filter(([id]) => usedByItf.has(id) === itf).map(([, s]) => `<li>${foreign(s, esc(s.publisher))}, <cite${s.lang ? ` lang="${s.lang}"` : ''}>${esc(s.title)}</cite>${s.edition ? ` (${esc(s.edition)})` : ''}: “${esc(s.name)}”.</li>`).join('\n');
   return `<nav class="gl-groups" id="gl-groups" aria-label="Groups of words"><ul>
 ${groups.map((g) => `<li><a href="#g-${esc(g.id)}">${esc(g.short || g.title)}</a></li>`).join('\n')}
 </ul></nav>

@@ -45,7 +45,7 @@
 .fd-card { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px; border-radius: var(--radius); background: var(--white); color: var(--navy); animation: fd-in .2s ease-out; }
 @keyframes fd-in { from { opacity: 0; } }
 .fd-card p { margin: 0; color: var(--gray-800); }
-.fd-card h3 { margin: 0; font-size: clamp(1.5rem, 6.4vw, 2.6rem); line-height: 1.12; color: var(--navy); }
+.fd-card h2 { margin: 0; font-size: clamp(1.5rem, 6.4vw, 2.6rem); line-height: 1.12; color: var(--navy); }
 /* The picture stands beside the name, and above it when the letters are very large. */
 .fd-picture { display: block; flex: 2 1 5rem; min-width: 0; width: 5rem; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); object-fit: cover; }
 .fd-no-picture { display: grid; place-items: center; white-space: nowrap; background: var(--gray-100); font: 700 clamp(1.8rem, 8vw, 5rem)/1 var(--font-kr); color: var(--navy); }
@@ -63,8 +63,8 @@
   .fd-cards:not(.is-one) { grid-template-columns: 1fr 1fr; gap: 20px; }
   .fd-cards:not(.is-one) .fd-picture, .fd-cards:not(.is-one) .fd-form { flex-basis: 100%; }
   .fd-card { align-content: start; }
-  .fd-card h3 { font-size: clamp(2rem, 4vw, 3.4rem); }
-  .is-one .fd-card h3 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); }
+  .fd-card h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
+  .is-one .fd-card h2 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); }
   .fd-card { padding: 16px; }
   .fd-card .fd-other { font-size: 1.4rem; }
   .fd-card .fd-tag { font-size: 1.1rem; }
@@ -77,14 +77,14 @@
   .fd-panel .fd-card .fd-picture { flex: 0 1 6rem; }
   .fd-no-picture { font-size: 2.2rem; }   /* two syllables beside each other in 6rem */
   .fd-panel .fd-card .fd-form { flex: 1 1 8rem; }
-  .fd-panel .fd-card h3 { font-size: 1.5rem; }
+  .fd-panel .fd-card h2 { font-size: 1.5rem; }
   .fd-panel .fd-card .fd-other { font-size: 1.1rem; }
 }
 /* On a projector the panel grows past the column of text. */
 @media (min-width: 1400px) {
   .fd-panel { width: min(1680px, calc(100vw - 96px)); margin-left: 50%; transform: translateX(-50%); }
-  .fd-card h3 { font-size: 4.4rem; }
-  .is-one .fd-card h3 { font-size: 6.4rem; }
+  .fd-card h2 { font-size: 4.4rem; }
+  .is-one .fd-card h2 { font-size: 6.4rem; }
   .fd-card .fd-other { font-size: 2.2rem; }
   .fd-card .fd-tag, .fd-name, .fd-times { font-size: 1.4rem; }
 }
@@ -115,3 +115,4 @@
   .fd-table.is-three thead th:first-child { width: 27%; }
   .fd-table.is-three thead th:last-child { width: 30%; }
 }
+@media (max-width: 480px) { .fd-main { padding-top: 10px; } .fd-setup { row-gap: 8px; } .fd-panel { margin-top: 10px; } }   /* a phone: the button stands on the first screen */

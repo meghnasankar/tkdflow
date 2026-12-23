@@ -108,7 +108,7 @@ const testHead = (id) => `<div class="cp-poses-head" id="test"><h2 id="cp-poses-
 </div>
 <p class="cp-sheet">Write down each move. Then check it with the lesson.</p>
 <p class="sr-only" id="cp-status" role="status"></p>`;
-const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" class="btn btn-primary" id="cp-next">Show pose 1</button> <button type="button" class="btn btn-secondary" id="cp-hint" aria-pressed="false">Picture</button> <button type="button" class="btn btn-secondary" id="cp-to-list">Not sure: 0</button></div>
+const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" class="btn btn-primary" id="cp-next">Show pose 1</button> <button type="button" class="btn btn-secondary" id="cp-hint" aria-pressed="false">Picture</button> <button type="button" class="btn btn-secondary" id="cp-to-list" disabled>Your list: 0</button></div>
 <section class="cp-result" id="cp-result" aria-labelledby="cp-result-title" hidden>
 <h2 id="cp-result-title" tabindex="-1">Poses you marked “Not sure”</h2>
 <p id="cp-result-text"></p>
@@ -138,14 +138,15 @@ export const lessons = () => JSON.parse(read('data/forms.json')).filter((f) => f
 
 /* The words beside the picture say all that it shows, so a screen reader passes over it. \uFE0E: an iPhone draws some of these arrows as blue pictures. */
 const figure = ({ picture, way }) => `<p class="cp-fig" aria-hidden="true"><img src="${picture}" width="${LOOK.width}" height="${LOOK.height}" loading="lazy" alt=""><span>${way}\uFE0E</span></p>`;
-/* On paper six poses stand in a row, and the first of them says which form it is: not every browser can print a head on each sheet. */
+/* On paper six poses stand in a row and five rows on the first sheet. From the sixth row on the first pose says which form it is: a second sheet has
+   no title, and not every browser can print one there. */
 const PAPER_ROW = 6;
 const pages = (s) => (s.pdfPages ? ` (PDF pages ${s.pdfPages[0]}–${s.pdfPages.at(-1)})` : '');
 
 export function renderCompanion(c) {
   const rows = c.rows.map((r) => `<li id="pose-${r.n}">${figure(r)}<p class="cp-head"><a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>`
     + (r.korean ? ` <span class="cp-ko" lang="ko">${esc(r.korean)}</span>` : '') + '</p>'
-    + `<p class="cp-meta"${r.n % PAPER_ROW === 1 ? ` data-form="${esc(c.name)}"` : ''}><span class="cp-count">${esc(r.label)}</span>${r.turn ? ` <span class="cp-turn">${esc(r.turn)}</span>` : ''}${r.kihap ? ' <span class="cp-kihap">Kihap</span>' : ''}</p>`
+    + `<p class="cp-meta"${r.n > 5 * PAPER_ROW && r.n % PAPER_ROW === 1 ? ` data-form="${esc(c.name)}"` : ''}><span class="cp-count">${esc(r.label)}</span>${r.turn ? ` <span class="cp-turn">${esc(r.turn)}</span>` : ''}${r.kihap ? ' <span class="cp-kihap">Kihap</span>' : ''}</p>`
     + `<p class="cp-say">${esc(r.say)}</p></li>`).join('\n');
   const sources = c.references.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>${pages(s)}</li>`).join('\n');
   return `<div class="page-hero cp-hero"><div class="container">

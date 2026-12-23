@@ -190,7 +190,7 @@ ${groups.join('\n')}
 
 /** For search engines: the typical belt too, where the whole is short enough to be shown. */
 export function lessonDescription(form, page) {
-  const longer = `${page.description} Typical belt: ${typicalBelt(form)}.`;
+  const longer = `${page.description} Typical belt: ${form.first?.belts.length > 1 ? form.first.belts.join(' or ') : typicalBelt(form)}.`;
   return longer.length <= 155 ? longer : page.description;
 }
 

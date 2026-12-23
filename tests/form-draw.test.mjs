@@ -145,7 +145,7 @@ async function open(t, query, { state = null, saved = null, lost = false, refuse
   await import(`../js/pages/form-draw.js?run=${++run}`); await settle(6);
   env.$ = (id) => env.doc.getElementById(id);
   env.change = (id, value) => { const el = env.$(id); if (typeof value === 'boolean') el.checked = value; else el.value = value; el.dispatchEvent(env.event('change', { bubbles: true })); };
-  env.cards = () => env.$('fd-cards').children.map((c) => c.querySelector('h3').textContent);
+  env.cards = () => env.$('fd-cards').children.map((c) => c.querySelector('h2').textContent);
   return env;
 }
 
@@ -219,7 +219,10 @@ test('page: my own list, ticked or taken from “My school’s forms”, which i
   const saved = JSON.stringify({ version: 1, rev: 3, levels: [{ id: 'a1', label: 'Yellow', forms: [{ id: 'b1', kind: 'lesson', lesson: 'taegeuk-1' }, { id: 'b2', kind: 'custom', name: 'Palgwe 1' }] }, { id: 'a2', label: 'Green', forms: [{ id: 'b3', kind: 'lesson', lesson: 'chon-ji' }] }, { id: 'a3', label: 'Blue', forms: [{ id: 'b4', kind: 'lesson', lesson: 'koryo' }] }] });
   const env = await open(t, '?list=own', { saved }), { $ } = env, ticked = () => $('fd-own-forms').querySelectorAll('input').filter((i) => i.checked).map((i) => i.value);
   assert.equal($('fd-own-forms').querySelectorAll('input').length, 23); assert.ok($('fd-own-box').open && !$('fd-own').hidden && $('fd-list-field').hidden);
-  $('fd-draw').click(); assert.equal($('fd-said').textContent, 'Choose at least one form first.'); assert.deepEqual(env.cards(), []);
+  for (let press = 0; press < 2; press++) {   // a second press says it again: the line is emptied first
+    $('fd-draw').click(); assert.equal($('fd-said').textContent, ''); await new Promise((r) => setTimeout(r, 80)); assert.equal($('fd-said').textContent, 'Choose at least one form first.');
+  }
+  assert.deepEqual(env.cards(), []);
   assert.ok(!$('fd-school').hidden); $('fd-level').value = '1'; $('fd-take').click();
   assert.deepEqual(ticked(), ['taegeuk-1', 'chon-ji']); assert.equal(env.location.search, '?list=own&forms=taegeuk-1.chon-ji'); assert.equal($('fd-school-said').textContent, '2 forms are on your list now. One form has no lesson here and is left out.');
   $('fd-draw').click(); assert.equal(env.cards().length, 1); assert.equal($('fd-said').textContent, `Draw 1: ${env.cards()[0]}`);
@@ -237,7 +240,7 @@ test('page: no school list, refused storage and a lost file', async (t) => {
 });
 
 test('the ways to the page: tournament guide, belt test, forms library, every footer, and the site search', () => {
-  assert.match(read('belt-test.html'), /data-item="alone"[^\n]*href="\/form-draw\.html\?list=own"/); assert.match(read('belt-test.html'), /href="\/form-draw\.html\?list=kukkiwon-1-poom"/);
+  assert.match(read('belt-test.html'), /data-item="alone"[^\n]*href="\/form-draw\.html\?list=own"/); for (const rank of ['poom', 'dan']) assert.match(read('belt-test.html'), new RegExp(`href="/form-draw\\.html\\?list=kukkiwon-1-${rank}">1st ${rank}</a>`));
   assert.match(read('forms.html'), /<ul class="hero-tools"[\s\S]*?href="\/form-draw\.html"[\s\S]*?<\/ul>/); assert.match(read('about.html'), /<footer[\s\S]*href="\/form-draw\.html">Draw a form</);
   const site = prepareSite(json('data/search-index.json'));
   for (const q of ['random poomsae', 'poomsae draw', 'which form will be drawn', 'draw a form']) assert.match(searchSite(site, q).groups.find((g) => g.id === 'pages')?.items[0].href || '', /^\/form-draw\.html/, q);

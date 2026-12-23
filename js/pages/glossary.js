@@ -104,8 +104,8 @@ const askedStyle = () => { const asked = new URLSearchParams(location.search).ge
 const asked = () => new URLSearchParams(location.search).get('q') || '';
 field.addEventListener('input', () => { apply(field.value); followTyping($('gl-summary'), $('gl-search')); });
 $('gl-clear').addEventListener('click', () => { apply(''); field.focus(); });
-for (const id of ['', ...Object.keys(STYLES)]) $(`gl-org-${id || 'all'}`).addEventListener('change', () => { setStyle(id); apply(field.value); });
-$('gl-both-show').addEventListener('click', () => { setStyle('', { keep: false }); apply(field.value); $('gl-org-all').focus({ preventScroll: true }); });
+for (const id of ['', ...Object.keys(STYLES)]) $(`gl-org-${id || 'all'}`).addEventListener('change', () => { setStyle(id); apply(field.value); remember(); });
+$('gl-both-show').addEventListener('click', () => { setStyle('', { keep: false }); apply(field.value); remember(); $('gl-org-all').focus({ preventScroll: true }); });
 window.addEventListener('popstate', () => {
   const before = history.state?.org;   // a link on this page that was just pressed has none: the style stays
   if (before !== undefined && before !== org) setStyle(before, { keep: false });

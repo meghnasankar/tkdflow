@@ -221,7 +221,7 @@ test('the practice and the glossary lead to each other, and the privacy text nam
  assert.match(html,/<a href="\/glossary\.html">/);
  const glossary=read('glossary.html');assert.match(glossary,/<a [^>]*href="\/words\.html">Practice the words<\/a>/);
  for(const g of groups)assert.ok(glossary.includes(`/words.html?group=${g.id}&amp;org=wt"`),g.id);
- assert.match(read('about.html'),/Word practice keeps only the list of words you did not know in this browser\./);
+ assert.match(read('about.html'),/Word practice keeps the list of words you did not know in this browser\./);
  assert.equal(JSON.parse(read('layout/pages.json')).pages.find(p=>p.file==='words.html').sitemap,true);
  assert.ok(read('sitemap.xml').includes('https://tkdflow.com/words.html'));
 });

@@ -154,6 +154,12 @@ test('word list: with a style chosen, the words that have the name there come al
  }finally{p.restore();}
 });
 
+test('word list: “Both” stays chosen when the page loads again, although the browser had remembered a style',async()=>{
+ const storage=memory({[KEY]:'itf'}),p=await open('glossary.html',{storage});let state;
+ try{assert.equal(p.$('gl-org-itf').checked,true);p.choose('gl-org-all');state=p.history.state;assert.equal(p.location.search,'');}finally{p.restore();}
+ assert.deepEqual(state,{org:''},'a page that loads again gets this state back, and it goes before everything else');
+});
+
 test('word list: Back brings the style back that was shown, also one that only the browser remembers',async()=>{
  for(const search of ['?org=itf','']){
   const p=await open('glossary.html',{search,storage:memory({[KEY]:'itf'})});

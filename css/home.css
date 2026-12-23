@@ -75,6 +75,7 @@
 
 /* Beginner hub link under the hero actions. */
 .hero-start { margin: 0 0 40px; max-width: 600px; color: rgba(255,255,255,.82); font-size: .98rem; }
+.hero-start + .hero-start { margin-top: -28px; }
 .hero-start a { color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Cards of “Continue learning” that are still on their way (js/home-early.js): about as high as the real ones,

@@ -23,5 +23,5 @@ test('no page and no text in js/ or data/ puts the day before the month',()=>{
 test('dates that a script writes are in the site’s order, not in that of the browser or of another country',()=>{
  for(const f of all('js','.js'))for(const [call,locale] of code(read(f)).matchAll(/(?:toLocaleDateString|toLocaleTimeString|DateTimeFormat|toLocaleString(?=\([^()]*\{))\(([^,)]*)/g))assert.equal(locale,"'en-US'",`${f}: ${call}`);
  const env=installDom();
- try{assert.match(faqItem({id:'x',question:'Q',answer:'A',credit:'C',lesson_id:'koryo',pose_index:null,updated_at:'2026-11-18T12:00:00Z'}).textContent,/ · Updated November 18, 2026$/);}finally{env.restore();}
+ try{assert.match(faqItem({id:'x',question:'Q',answer:'A',credit:'C',lesson_id:'koryo',pose_index:null,updated_at:'2026-11-18T07:00:00Z'}).textContent,/ · Updated November 18, 2026$/);}finally{env.restore();}
 });

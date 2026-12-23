@@ -281,9 +281,19 @@ test('the direction arrows of the pose list are drawn as text',async()=>{
  const p=await lesson();try{const arrows=p.env.doc.querySelectorAll('.move-row-dir').map(e=>e.textContent);assert.ok(arrows.length>40&&arrows.every(a=>/^.\uFE0E$/u.test(a)),arrows.join(' '));}finally{await p.stop();}
 });
 
+test('a finger that scrolls the page from the slider leaves the lesson where it was; a finger that moves the slider moves it',async()=>{
+ const p=await lesson(),slider=p.$('lesson-progress'),touch=(type,pointerType='touch')=>slider.dispatchEvent(Object.assign(p.env.event(type,{bubbles:true}),{pointerType}));
+ try{p.seek(40);const from=p.time();
+ touch('pointerdown');p.seek(218);assert.equal(p.time(),218,'the slider jumps to the finger');
+ touch('pointercancel');assert.equal(p.time(),from,'the browser scrolls instead');
+ touch('pointerdown');p.seek(100);touch('pointerup');assert.equal(p.time(),100);
+ touch('pointerdown','mouse');p.seek(120);touch('pointercancel','mouse');assert.equal(p.time(),120);
+ }finally{await p.stop();}
+});
+
 test('focus stops below the sticky header, a tablet held upright has one column, and the links above the poses are indented',()=>{
  const header=parseFloat(styles.match(/\.navbar \.container \{ min-height: (\d+)px/)[1])+1,ring=6;
- const [,kinds,margin]=css.match(/\nmain :is\(([^)]+)\), footer a \{ scroll-margin-top: (\d+)px; \}/);
+ const [,kinds,margin]=css.match(/\nmain :is\(([^)]+)\) \{ scroll-margin-top: (\d+)px; \}/);assert.match(styles,/:where\(footer\) :where\(a\) \{ scroll-margin-top: 84px; \}/,'and on every page in the footer');
  for(const kind of ['a','button','input','select','textarea','summary','[tabindex]'])assert.ok(kinds.split(', ').includes(kind),kind);
  assert.ok(Number(margin)>=header+ring,`${margin} px for a header of ${header} px and the focus ring`);
  const plain=css.replace(/\/\*[^]*?\*\//g,''),columns=[...plain.matchAll(/(?:@media\s*\(max-width:\s*(\d+)px\)\s*\{\s*)?\.lesson-layout \{[^}]*?grid-template-columns: ?([^;]+);/g)].map(m=>[m[1]?Number(m[1]):Infinity,m[2]]);

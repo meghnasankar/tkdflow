@@ -124,11 +124,12 @@ function organizers(events) {
 /** The entry of a page in layout/pages.json. */
 export function pageEntry(place, doc) {
   const events = eventsOf(place, doc.events), head = heading(place, events), title = `${head}, ${yearsOf(doc)}`, known = organizers(events).slice(0, 3).map(([name]) => name).join(', ');
-  const start = `${head} by month, ${yearsOf(doc)}: dates, `, descriptions = place.kind === 'organization'
+  const shown = [title, title.replace('tournaments', 'events')].map((t) => `${t} — TKDflow`).find((t) => t.length <= 60) || title;   // what a list of search results has room for
+  const start = `${/tournaments/.test(shown) ? head : head.replace('tournaments', 'events')} by month, ${yearsOf(doc)}: dates, `, descriptions = place.kind === 'organization'
     ? [`${start}places, what you can compete in, and links to the official event pages.`]
     : [`${start}cities, organizations (${known}) and links to the official event pages.`, `${start}cities, organizations and links to the official event pages.`];
   return { file: pageFile(place), card: 'events', key: 'events', path: `/${pageFile(place)}`, sitemap: true,
-    title: [title, title.replace('tournaments', 'events')].map((t) => `${t} — TKDflow`).find((t) => t.length <= 60) || title,   // what a list of search results has room for
+    title: shown,
     description: descriptions.find((d) => d.length <= 155 && !d.includes('()')) || descriptions.at(-1) };
 }
 

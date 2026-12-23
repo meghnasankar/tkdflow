@@ -5119,7 +5119,7 @@ Nothing was changed in the movements. Someone who knows the forms should look at
 
 **Study view.** The same order, with the picture first. Upright phone: the picture is as large as before (192 px at 390 × 664), and it no longer changes its height with the length of the text. Phone held sideways: nothing has to be scrolled at 844 × 390 any more (before: 12 px with the longest texts). The voice button stands beside “Effects on” there, at every size: on a small picture it lay over “Play lesson”. A window of 800 × 540 now has the picture beside the controls, 526 px high instead of 224. The picture keeps to the height of the window when the window is made smaller, when a tablet is turned, and while a lesson plays, also with letters at 200 %. Laptop and large screens keep the picture on the left with its full height; the floor pattern still opens beside it. In the lowest wide windows (1200 × 561) with the floor pattern open, the longest text still makes the right side scroll by 46 px (before: 126).
 
-**Links to a pose.** `?pose=12#player` stops with the picture 16 px below the header, not at a row of buttons. “What Yul-Gok means” in the belt test plan leads to “About this form” (`#about-form`), and the heading stays below the header while the list of poses arrives above it. Whoever has scrolled or touched the page in the meantime is left where they are. This uses `js/lib/linked-place.js`, the same file as in the newer releases, and the same line in `js/site.js`.
+**Links to a pose.** `?pose=12#player` stops with the picture 16 px below the header, not at a row of buttons. “What Yul-Gok means” in the belt test plan leads to “About this form” (`#about-form`), and the heading stays below the header while the list of poses arrives above it. Whoever has scrolled or touched the page in the meantime is left where they are. This uses `js/lib/linked-place.js`, which is older than this release.
 
 **Share this pose.** Where the browser has a share sheet, a button beside “Copy pose link” hands over the lesson, the move and the link. Elsewhere it is hidden. Closing the sheet says nothing; if sharing fails, the link is copied instead.
 
@@ -5223,7 +5223,7 @@ All 20 addresses answered on December 24, 2026 with the title and channel below.
 
 #### Open
 
-- **Belt instructions from a federation were not found.** We searched for the Kukkiwon, World Taekwondo, USA Taekwondo, ITF and ATA. The steps come from the handbook of a group of schools and three more guides that make the same knot. The page says so. The task asked for two official or federation sources; these are not. An instructor should tie a belt after the drawings before the page goes live.
+- **Belt instructions from a federation were not found.** We searched for the Kukkiwon, World Taekwondo, USA Taekwondo, ITF and ATA. The steps come from the handbook of a group of schools and three more guides that make the same knot. The page says so. The task asked for two official or federation sources; these are not. Still open when the page went live: an instructor should tie a belt after the drawings.
 - **No official video either.** The page links a SportsEdTV guide that has a video. The video itself was not watched.
 - **Looking up a black belt.** The ITF that the page links has a public lookup by name or number and a list of its International Instructors. The page links both and says that they cover only this one ITF. We found no such page of the Kukkiwon or ATA. One school's blog says that the Kukkiwon has one. The page says only that we found none for these two.
 - **One cost has a number:** USA Taekwondo membership, $60. It can change. School prices are left out.
@@ -5279,7 +5279,7 @@ All read on December 24, 2026. The last column is a short summary in our words.
 - Home at 320, 360, 390, 402, 768, 1024, 1280 and 1440 px and at 844×390 and 750×292: for a stranger, with one place, with three places, and with storage refused. No sideways scroll. Layout shift 0 on phones and at most 0.0008 on wide windows; with three places it was 0.06 before on a tablet and at 1440 px. In every frame the button had only its final words.
 - Letters at 200 % on the home page at 390 px: nothing cut, no sideways scroll.
 - Saving in the library with a real press at 390 and 1280 px: the card stays in place.
-- The path of the child with real presses at 390 px: the button on the home page, "Jump to the player", "Play lesson". Three presses, then the figure moves. Back on the home page the button says "Continue Taegeuk 1, movement 1".
+- The path of the child with real presses at 390 px: the button on the home page, then "Play lesson". Two presses, then the figure moves. Back on the home page the button says "Continue Taegeuk 1, movement 1".
 
 - After the review: the first screen again at 320, 360, 390, 402, 768, 1280, 844×390 and 750×292. At 360×640 and 390×664 the button and all three style links are on the first screen. No sideways scroll; layout shift 0 at 320, 390, 768 and 1280 px, for a stranger and with three places.
 
@@ -5302,7 +5302,7 @@ All read on December 24, 2026. The last column is a short summary in our words.
 - **With a style chosen, its own names count first in the search.** With ITF, “low block” gives Najunde Makgi alone, not the wedging block, which only WT lessons call a kind of low block. If no word has that name in the chosen style, the other style's name still helps: “axe kick” leads to Naeryo Chagi.
 - **Back brings the style back** that was shown before a link opened both styles, also when the style was only remembered and not in the address.
 - **The word list and the practice pass the style on to each other**, also when it came from a link and the browser remembers the other one.
-- **The introduction of the word list is shorter.** Where the spellings come from stands with the sources. On a phone 390 px wide the first word starts at 1396 px. It was 1576 px with the long introduction, and 1157 px before there was a choice of style.
+- **The introduction of the word list is shorter.** Where the spellings come from stands with the sources. On a phone 390 px wide the first word starts at 1448 px. It was 1576 px with the long introduction, and 1157 px before there was a choice of style.
 - **Nothing seems to be missing.** A search in one style says when the other style has more words, with a button that shows both. A link to a word of the other style opens it and shows both styles.
 - **The practice asks for the style first.** Until it is chosen there are no words. The line under the title says whose words they are. Wrong answers come only from the same style. Old links with only a group still work: a group that one style has opens that style; for other groups it is the style chosen last, or WT.
 - **The list of words not known** shows only the words of the chosen style. Clearing it leaves the words of the other style.
@@ -5648,3 +5648,28 @@ All read on December 24, 2026.
 - Canada Open 2027 has a higher fee from February 8, but it is not clear whether a still lower one ends earlier, so its card names only the last day.
 - The Super Regional East's lowest fee ended on December 15; its card shows only the last day.
 - When the examples are over, new ones are needed (the first is over on February 14, 2027).
+
+### Small changes in many places
+
+- **Maps of the floor.** In cat and back stances a number stands at the front foot, so steps to the left are left of the middle and those to the right on the right. Sipjin’s plus sign has four arms of equal length, as in the books.
+- The quiz of the moves no longer offers eight pairs of names that are both true. On a projector or a TV the answers have letters of 31 px (they had 18 px).
+- The checklists for a belt test and a tournament say once where checkmarks are kept, and their buttons are 44 px high.
+- While the account pages and the comparison load, the footer stays below the window. It used to stand in the first window for a moment and then jump (layout shift at 1280 px: sign-in page 0.35, now 0.02).
+- A school can put its own title and a note on the printed list of forms. Both are on paper only. The frame of the list is no longer cut at the edge of the sheet.
+- In a lesson, "Repeat this move" goes on when a movement is chosen on the floor pattern, and Back no longer brings an old speed back. The page of a place keeps an event under "Coming events" until its last day has ended everywhere on earth.
+- GitHub runs the release checks in four parts side by side.
+
+### Repairs after the review and two pairs of first-time visitors
+
+Two reviewers of the text, of the merged whole and two pairs of people who saw the site for the first time (a student and a parent of an ATA school; an adult beginner and a teenager before a test for the first black belt) went through the release. Put right:
+
+- **A finger that scrolls the page may set off from the time slider.** The slider jumped to the finger at once, so Koryo went from pose 1 to pose 40 and that wrong place was saved. When the browser takes the finger over to scroll, the lesson goes back to where it was.
+- With enlarged letters the figure scrolls away with the page instead of covering half of a phone.
+- "Your list: 0" in the test sheet can no longer be pressed. The name of the form is repeated on paper only from the second sheet on.
+- Events: three letters are the beginning of a word, so "ATU" finds 2 events instead of 25 and "ATA" no longer finds "strategic".
+- "Study view" is no longer called larger: on a phone held upright it is not. It has the figure and all buttons on one screen.
+- "Lesson by Meghna Sankar" in "About this form" (it said "Created by", as if the form were hers).
+- The word list named the ITF of Vienna as the publisher of two files of the ITF at itftkd.sport. "Both" stays chosen when the page loads again. Two Czech letters no longer load a second font file of 85 KB.
+- Text: the page of the AAU handbook about the jacket; the yearly membership of USA Taekwondo in the list of costs; who a poom is for; what stands in the address of a page (privacy text and the draw); what the page of videos holds; Taegeuk 1 is for white and yellow belts in the title and the description too.
+- A search for "uniform" no longer shows Guk Gi, the ITF word for self-control. "How to start taekwondo" leads to the page about the first class, which now has links on the home page, in the footer and in the learning resources.
+- The belt test plan is one Letter sheet again when no form is chosen.

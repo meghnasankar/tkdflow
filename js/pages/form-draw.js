@@ -62,7 +62,7 @@ const stateNow = () => (shown ? { drawn: shown.drawn, had: shown.had, times: sho
 /* ── The draw ── */
 function draw() {
   const { from, always } = list();
-  if (!from.length) { $('fd-said').textContent = 'Choose at least one form first.'; $('fd-own-box').open = true; return; }
+  if (!from.length) { $('fd-said').textContent = ''; $('fd-own-box').open = true; setTimeout(() => { $('fd-said').textContent = 'Choose at least one form first.'; }, 50); return; }   // emptied first, so that it is said again
   const { drawn, had } = drawForms(from, choice.count, { practice: choice.practice, had: shown?.had, last: shown?.drawn });
   shown = { drawn, had, always, times: (shown?.times || 0) + 1 };
   history.replaceState(stateNow(), '', location.href);
@@ -74,7 +74,7 @@ function card(id, tag) {
   return h('article', { class: 'fd-card', 'aria-labelledby': `fd-card-${id}` },
     form.thumbnail ? h('img', { class: 'fd-picture', src: form.thumbnail.src, width: form.thumbnail.width, height: form.thumbnail.height, alt: '', decoding: 'async' })
       : h('div', { class: 'fd-picture fd-no-picture', lang: 'ko' }, form.koreanName),
-    h('div', { class: 'fd-form' }, tag && h('p', { class: 'fd-tag' }, tag), h('h3', { id: `fd-card-${id}` }, form.name),
+    h('div', { class: 'fd-form' }, tag && h('p', { class: 'fd-tag' }, tag), h('h2', { id: `fd-card-${id}` }, form.name),
       form.thumbnail && h('p', { class: 'fd-other' }, h('span', { lang: 'ko' }, form.koreanName), number && ` · ${number}`)),
     form.lessonUrl ? h('p', { class: 'fd-links' }, to(`/${form.lessonUrl}?pose=1#player`, 'Open the lesson'), to(`/companions/${id}.html#test`, 'Text and “Test yourself”'))
       : h('p', { class: 'fd-links' }, h('span', {}, 'There is no lesson for this form on TKDflow yet.'), h('a', { class: 'fd-look-up', href: LOOK_UP, rel: 'noopener' }, 'Kukkiwon’s poomsae pages')));

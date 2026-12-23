@@ -179,9 +179,11 @@ test('the lower button goes through all hidden poses and keeps the focus; at the
 test('marked poses are listed with the lesson link, can be gone through alone, and the list never tells a hidden name', async () => {
   const p = await open(), next = p.$('#cp-next');
   p.toggle.click();
+  assert.deepEqual([p.$('#cp-to-list').textContent, p.$('#cp-to-list').disabled], ['Your list: 0', true], 'an empty list cannot be pressed');
   for (const n of [5, 3]) { p.button(n).click(); p.mark(n).click(); }
   assert.equal(p.mark(3).getAttribute('aria-pressed'), 'true');
-  assert.equal(p.$('#cp-to-list').textContent, 'Not sure: 2');
+  assert.equal(p.$('#cp-to-list').textContent, 'Your list: 2');
+  assert.equal(p.$('#cp-to-list').disabled, false);
   const items = () => p.$('#cp-unsure').children.map((li) => [li.querySelector('a').getAttribute('href'), li.textContent]);
   assert.deepEqual(items(), [['/koryo.html?pose=3#player', 'Pose 3 Movement 2 (1) · Right side kick'], ['/koryo.html?pose=5#player', 'Pose 5 Movement 2 (3) · Right knifehand strike']]);
   p.$('#cp-again').click();
@@ -366,7 +368,7 @@ test('the link goes on with a test that is not finished, starts a finished one a
   assert.deepEqual(p.env.doc.scrolls.map((s) => s.element.id), ['pose-2'], 'with the pose before it, and the browser does not jump back up to the heading');
   p.env.restore();
   p = await open('koryo', { ...link, session: saved({ shown: Array.from({ length: 52 }, (_, i) => i + 1), last: 52 }) });
-  assert.deepEqual([p.$('#cp-next').textContent, p.$('#cp-to-list').textContent], ['Show pose 1', 'Not sure: 1']);
+  assert.deepEqual([p.$('#cp-next').textContent, p.$('#cp-to-list').textContent], ['Show pose 1', 'Your list: 1']);
   p.env.restore();
   p = await open('koryo', { ...link, session: saved({ on: false }) });
   assert.equal(p.$('#cp-next').textContent, 'Show pose 1', 'after an earlier test was stopped');
