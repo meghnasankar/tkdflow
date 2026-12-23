@@ -202,6 +202,17 @@
     "bottom": 554
    }
   },
+  "form-draw": {
+   "alt": "TKDflow: Draw a form. Practice for tournaments and tests. The figure of the lessons in the ready stance of Koryo, beside a stack of cards with the name Koryo (고려).",
+   "inputsSha256": "5d1eba71d58dce2a33727d36dad6b547d2ab61b7d2564f5ac992cea729edb360",
+   "imageSha256": "4566a76749af67ef66b243057efed28370ff096cbbd041dec122d07109071a56",
+   "edges": {
+    "left": 732,
+    "top": 81,
+    "right": 882,
+    "bottom": 546
+   }
+  },
   "start-here": {
    "alt": "TKDflow: Start here. New to taekwondo forms? First steps for students and parents. The figure of the lessons in ready stance.",
    "inputsSha256": "26db79ce2a11b024959d56762b590d57b6d543f3b039304ffc231b8fc9b4767b",

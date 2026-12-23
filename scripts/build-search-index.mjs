@@ -49,6 +49,7 @@ const ALSO_ASKED = {
   'glossary.html': ['glossary', 'dictionary', 'korean words', 'korean terms', 'terminology', 'vocabulary'],
   'glossary.html#g-counting': ['korean numbers', 'numbers in korean', 'count to ten', 'count to 10'],
   'move-quiz.html': ['name the move', 'which move is this', 'move quiz', 'technique quiz', 'quiz', 'test yourself', 'practice names', 'learn the names of moves', 'game'],
+  'form-draw.html': ['random poomsae', 'random form', 'poomsae draw', 'random poomsae generator', 'form generator', 'which form will be drawn', 'which poomsae will be drawn', 'draw lots', 'compulsory poomsae', 'surprise me'],
   'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'vocabulary quiz', 'vocabulary test'],
   'companions.html': ['print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'test yourself', 'quiz'],
   'school-forms.html': ['my school', 'curriculum', 'belt order', 'for teachers', 'for instructors', 'for coaches', 'send a list to students', 'qr code'],

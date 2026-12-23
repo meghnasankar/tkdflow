@@ -58,6 +58,16 @@
       "description": "Write down your school’s belts or levels in your own order, add the forms for each, and print the list or share it as a link or QR code. No account."
     },
     {
+      "file": "form-draw.html",
+      "card": "form-draw",
+      "key": "forms",
+      "path": "/form-draw.html",
+      "sitemap": true,
+      "name": "Draw a form",
+      "title": "Draw a taekwondo form: random poomsae — TKDflow",
+      "description": "Let the page draw one or two forms from the official poomsae list for your belt, age or black belt test, as at a tournament, or from your own list."
+    },
+    {
       "file": "compare.html",
       "key": "forms",
       "path": "/compare.html",

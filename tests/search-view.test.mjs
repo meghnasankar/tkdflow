@@ -128,7 +128,7 @@ test('forms.html: title, more tools, styles, search box, filters, count, forms, 
  inOrder(formsPage,['<h1>','<details class="fold-narrow hero-more">','id="org-tabs"','id="search-form"','id="search"','id="filters-toggle"','id="sort"','id="filters"','id="results-summary"','id="technique-hint"','id="forms-active-filters"','id="forms-learning-status"','id="forms-grid"']);
  // The eight links are in the fold-out, each once on the page's own part.
  const tools=formsPage.slice(formsPage.indexOf('<details class="fold-narrow'),formsPage.indexOf('</details>'));
- const TOOLS=['/learning.html','/start-here.html','/techniques.html','/companions.html','/school-forms.html','/compare.html','/videos.html','/history.html'];
+ const TOOLS=['/learning.html','/start-here.html','/techniques.html','/companions.html','/school-forms.html','/compare.html','/form-draw.html','/videos.html','/history.html'];
  assert.deepEqual([...tools.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m=>m[1]),TOOLS);
  for(const href of TOOLS.filter(t=>t!=='/school-forms.html'))assert.equal(formsPage.split(`href="${href}"`).length,2,`${href} is there once`);   // (the belt note also has the school's list)
  assert.match(tools,/<summary>Saved forms and more tools<\/summary>/);

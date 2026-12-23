@@ -23,6 +23,7 @@ options, SMTP, applied SQL) are owner records, kept in the dated sections at the
 | `js/load-check.js` | On the lessons, the referee page and the quiz: says so, and offers a reload, when the page’s own script did not arrive. On the lessons it also asks early for the large files the lesson is about to need (`data-early` on its script tag) |
 | `scripts/pack-avatar.mjs` | Packs the performer (`assets/animation/avatar-v2.*`) into the smaller files that visitors download (`avatar-v3.*`); `--check` says whether they are up to date |
 | `scoreboard.html`, `js/lib/scoreboard.js`, `js/pages/scoreboard.js` | Round timer and scoreboard: the rules and the clock without a page around them, and the page. The match stays in the tab |
+| `form-draw.html`, `data/form-draws.json`, `js/lib/form-draw.js` | “Draw a form”: the official lists with their sources, the draw and the address without a page around them. `form-draw.html` and `first-tournament.html` show the same lists as text; `tests/form-draw.test.mjs` compares them |
 | `js/config.js` | Public site + account-service configuration |
 | `data/move-quiz.json` | The moves that “Which move is this?” (`move-quiz.html`) can ask about, made from the lessons by `scripts/build-move-quiz.mjs` (part of `npm run sync`). Which names may be asked, and which must not stand side by side, is in `js/lib/move-quiz.js`: a new technique is not asked before its name is added there |
 | `js/lib/*.js` | Tested logic: catalogue, events, auth flows, validation, DOM helpers |

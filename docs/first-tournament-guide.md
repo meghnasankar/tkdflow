@@ -50,7 +50,7 @@ A public, static guide for a first USA Taekwondo (USAT/USATKD), AAU Taekwondo, A
 
 Not known, and said so on the page: how ATU scores forms, what ITF judges look at, and the schedule and fee of an ATA event (the school or host decides). The closing date for a regional ATA tournament is known: 8:00 a.m. Central Time on the Wednesday before (last chapter of the ATA rules, “Major Changes”).
 
-USA Taekwondo and AAU each have two lists of forms, and the page keeps them apart, because a form from the wrong list can mean disqualification: USA Taekwondo poomsae (drawn) and traditional poomsae (chosen); AAU sport poomsae (drawn) and combined forms (chosen).
+USA Taekwondo and AAU each have two lists of forms, and the page keeps them apart, because a form from the wrong list can mean disqualification: USA Taekwondo poomsae (drawn) and traditional poomsae (chosen); AAU sport poomsae (drawn) and combined forms (chosen). The drawn lists are also in `data/form-draws.json`, for “Draw a form” (`form-draw.html`), with the ages of adults; a test compares them with this page, so change both when a new edition of the rules comes out.
 
 USA Taekwondo's traditional list for 2027 prints Taegeuk 1 and 2 for green belts, where the 2026 list had 3 and 4. The page tells green belts to ask the organizer. Look at this again when a new edition appears.
 
