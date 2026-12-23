@@ -195,7 +195,7 @@ p  { color: var(--gray-600); }
 .navbar-logo .kr { font-size: 0.75rem; font-weight: 500; color: var(--gray-400); margin-left: 2px; }
 .nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-links a:not(.btn) {
-  display: block;
+  display: block; white-space: nowrap;   /* also while “Logging out…” needs a little more room than “Log out” */
   padding: 8px 14px; border-radius: var(--radius-sm);
   font-size: 0.9rem; font-weight: 500; color: var(--gray-600);
 }
@@ -471,7 +471,7 @@ p  { color: var(--gray-600); }
     max-height: calc(100vh - 68px); overflow-y: auto;
   }
   .nav-links.open { display: flex; }
-  .nav-links a:not(.btn) { padding: 12px 14px; font-size: 1rem; }
+  .nav-links a:not(.btn) { padding: 12px 14px; font-size: 1rem; white-space: normal; }
   .nav-account { margin: 8px 0 0; flex-wrap: wrap; }
   .nav-account .btn { flex: 1; min-height: 44px; }   /* comfortable touch targets in the mobile menu */
   .nav-logout-status { position: static; flex-basis: 100%; max-width: none; }
@@ -504,7 +504,7 @@ p  { color: var(--gray-600); }
       max-height: calc(100vh - 68px); overflow-y: auto;
     }
     .nav-links.open { display: flex; }
-    .nav-links a:not(.btn) { padding: 12px 14px; font-size: 1rem; }
+    .nav-links a:not(.btn) { padding: 12px 14px; font-size: 1rem; white-space: normal; }
     .nav-account { margin: 8px 0 0; flex-wrap: wrap; }
     .nav-account .btn { flex: 1; min-height: 44px; }
     .nav-logout-status { position: static; flex-basis: 100%; max-width: none; }

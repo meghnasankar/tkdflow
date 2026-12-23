@@ -69,7 +69,7 @@ const pageCards = () => [
   { id: 'referee', lines: ['Referee', 'practice'], note: 'Watch the exchange. Decide the points.',
     arena: arena('wt-head-kick', 1.5, 'side', 1), alt: 'Referee practice. Watch the exchange. Decide the points. A fighter in blue kicks to the head of a fighter in red in the 3D arena.' },
   { id: 'referee-guide', lines: ['Refereeing', 'sparring'], note: 'A guide: what scores, and who decides',
-    arena: arena('wt-trunk-kick', 1.5, 'referee', .93), alt: 'Refereeing sparring. A guide: what scores, and who decides. A fighter in blue kicks to the trunk of a fighter in red in the 3D arena.' },
+    arena: arena('wt-trunk-kick', 1.49, 'referee', .93), alt: 'Refereeing sparring. A guide: what scores, and who decides. A fighter in blue kicks to the trunk of a fighter in red in the 3D arena.' },
   { id: 'scoreboard', lines: ['Round timer', '& scoreboard'], note: 'For sparring practice beside the mat',
     arena: arena('wt-turning-trunk', 1.5, 'side', .94, { height: 800, swap: true }), prop: '<div class="board"><span class="blue"><i>Blue</i>4</span><span class="clock">1:24</span><span class="red"><i>Red</i>2</span></div>',
     alt: 'Round timer and scoreboard. For sparring practice beside the mat. A board with the points of Blue and Red and the round clock, above two fighters.' },

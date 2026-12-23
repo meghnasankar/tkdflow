@@ -1,4 +1,5 @@
 /* First tournament guide. Builds on content.css; prints only the chosen checklist context. */
+html { scroll-behavior: auto; }   /* the links to its parts go there at once: on a phone the page is very long */
 .ft-main { padding-top: 32px; }
 .ft-notice { margin-bottom: 24px; }
 .page-hero .section-label, .ft-main .section-label { overflow-wrap: anywhere; }   /* "Organizations" with letters at 200% on a small phone */

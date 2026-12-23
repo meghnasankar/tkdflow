@@ -2,6 +2,7 @@
    description), progress kept in this browser, all scenarios below, and an optional focus mode. The arena canvas
    is always 16:9, the shape the camera framing (js/referee/framing.js) fits both whole fighters into. */
 .rf-main { max-width: 1240px; }
+html { scroll-behavior: auto; }   /* the guide's links to its parts go there at once: on a phone the page is very long */
 /* The guide's first action, under its title: straight to the 3D practice arena. */
 .rg-hero-action { margin: 18px 0 0; }
 .page-hero .section-label { overflow-wrap: anywhere; }   /* "Competitions" with letters at 200% on a small phone */

@@ -123,8 +123,8 @@
   },
   "referee-guide": {
    "alt": "TKDflow: Refereeing sparring. A guide: what scores, and who decides. A fighter in blue kicks to the trunk of a fighter in red in the 3D arena.",
-   "inputsSha256": "ed13b040a022483cb3313ad9c8c174a9bb4fe75e1251c03ee30108ec4309dd3c",
-   "imageSha256": "75c29b2aeb17501790e07a4b9d5b0c9bfd1202755785144315a062d538169979"
+   "inputsSha256": "6abd9243aa7f9b8d7e6c8d060fd7473b33c570de341c8402d73b846645749c3c",
+   "imageSha256": "ca6b379c897133a42f1d333be624d3fb09ad8843be85c3c817104bd463231c2d"
   },
   "scoreboard": {
    "alt": "TKDflow: Round timer and scoreboard. For sparring practice beside the mat. A board with the points of Blue and Red and the round clock, above two fighters.",
