@@ -1,0 +1,32 @@
+# Once a day: does tkdflow.com still serve exactly what main says? Read only: the GET requests of `npm run check:live`, without
+# cookies or an account. A failed run shows in the Actions tab, and GitHub writes to the person who last changed the schedule
+# below, if that person has these emails switched on. It can also be started by hand (Actions > Live site > Run workflow).
+name: Live site
+
+on:
+  schedule:
+    - cron: "17 10 * * *"   # 10:17 UTC; the calendar update runs on Sunday evenings and is live long before
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-site
+
+jobs:
+  live:
+    # Copies of this repository have no site to check.
+    if: github.repository == 'meghnasankar/tkdflow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The same pinned versions as in check.yml.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      # A second try after five minutes: a release that is just going out, or one lost answer, is no alarm.
+      - run: npm run check:live || (sleep 300 && npm run check:live)

@@ -26,7 +26,8 @@ export function contextQuery({org,discipline}){
  const params=new URLSearchParams();
  if(org!=='all'&&Object.hasOwn(ORGS,org))params.set('org',org);
  if(discipline!=='both'&&Object.hasOwn(DISCIPLINES,discipline))params.set('discipline',discipline);
- return params.size?`?${params}`:'';
+ const asked=String(params);   // not their size: Safari has that only from version 17
+ return asked?`?${asked}`:'';
 }
 export const contextKey=({org,discipline})=>`${org}:${discipline}`;
 export function contextLabel({org,discipline}){return `${ORGS[org]?.label||ORGS.all.label} · ${DISCIPLINES[discipline]||DISCIPLINES.both}`;}

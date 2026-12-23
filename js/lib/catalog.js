@@ -45,9 +45,12 @@ export const STYLE_TERMS = Object.freeze({
 function haystack(form) {
   return [form.id, form.name, form.koreanName, ...(form.aliases || []), form.meaning, form.series, form.organization,
     ...(STYLE_TERMS[form.category] || []),
-    'forms', form.beltLabel, form.beltLabel.replace(/\bdan\b/i, 'degree'), `${form.belt} belt`, `${form.difficultyLabel}s`, form.description, form.thumbnail?.alt, ...(form.tags || [])]
+    'forms', form.beltLabel, `${form.belt} belt`, `${form.difficultyLabel}s`, form.description, form.thumbnail?.alt, ...(form.tags || [])]
     .map(normalize).join('|');
 }
+
+/** “1st degree”, as well as “1st Dan”. Kept apart, because “gree”, on the way to “green”, would find every black belt form in it. */
+const degree = (form) => normalize(form.beltLabel.replace(/\bdan\b/i, 'degree'));
 
 const CARDINALS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
@@ -122,14 +125,15 @@ function ownWords(form, telling) {
  *  all: the small words are left out only if every other word is a style, a belt, a grade, a level or a number, or belongs to the form itself. Any
  *  other word would decide by chance: “what is the highest black belt form” would be Taebaek, whose text tells of the highest mountain in Korea. */
 export function matchesQuery(form, q) {
-  const { all, telling } = termsOf(q), hay = haystack(form);
+  const { all, telling } = termsOf(q), hay = haystack(form), asDegree = degree(form);
   // A number word after “form” or “belt” is a number (“black belt form one”), and one before a grade is that grade: “4 gup” is not any text with a 4,
   // and “9th dan” is not Dan-Gun, a pattern for the 9th gup.
   // A style's short name is that style: “ata” is also in “Korea. Taebaek”.
   // “Poomsaes” and “poomsay” are in no text, and neither is “hyung”, the older word for a form: that one would make “yu” find them all.
+  const says = (text) => hay.includes(text) || (text.includes('deg') && asDegree.includes(text));
   const has = (t, i, terms) => (Object.hasOwn(STYLE_WORDS, t) ? form.category === STYLE_WORDS[t]
-    : /^\d{1,2}(?:st|nd|rd|th)?$/.test(t) && ['gup', 'dan', 'degree'].includes(terms[i + 1]) && terms[i + 2] !== 'gun' ? hay.includes(nth(parseInt(t, 10)) + terms[i + 1])
-    : hay.includes(CARDINALS.includes(t) && saysForm(terms[i - 1]) ? figure(t) : t) || STYLE_FORM_WORDS[t] === form.category || (t.length > 2 && 'hyungs'.startsWith(t)));
+    : /^\d{1,2}(?:st|nd|rd|th)?$/.test(t) && ['gup', 'dan', 'degree'].includes(terms[i + 1]) && terms[i + 2] !== 'gun' ? says(nth(parseInt(t, 10)) + terms[i + 1])
+    : says(CARDINALS.includes(t) && saysForm(terms[i - 1]) ? figure(t) : t) || STYLE_FORM_WORDS[t] === form.category || (t.length > 2 && 'hyungs'.startsWith(t)));
   if (all.every(has)) return true;
   if (telling.length === all.length || telling.every((t) => /^\d+$/.test(t))) return false;   // “1 to 3” says too little
   const own = ownWords(form, telling);

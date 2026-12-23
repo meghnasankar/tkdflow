@@ -309,6 +309,20 @@ test('CI workflow runs the release checks with read-only permissions', () => {
   assert.ok(existsSync(join(ROOT, 'package-lock.json')), 'npm ci needs a lockfile');
 });
 
+test('the live site is checked once a day, read only, and not from a copy of the repository', () => {
+  const yml = read('.github/workflows/live.yml'), check = read('.github/workflows/check.yml');
+  assert.match(yml, /^permissions:\n {2}contents: read$/m);
+  assert.doesNotMatch(yml, /:\s*write\b|secrets\.|pull_request|workflow_run/);
+  assert.match(yml, /^on:\n {2}schedule:\n {4}- cron: "\d+ \d+ \* \* \*"[^\n]*\n {2}workflow_dispatch:\n/m, 'once a day, and by hand');
+  assert.match(yml, /if: github\.repository == 'meghnasankar\/tkdflow'/);
+  assert.match(yml, /persist-credentials: false/); assert.match(yml, /timeout-minutes: \d+/);
+  const uses = (text) => [...text.matchAll(/uses: (\S+@[0-9a-f]{40} # v\S+)/g)].map((m) => m[1]);
+  assert.deepEqual(uses(yml), uses(check), 'the pinned versions of the release checks');
+  assert.equal(yml.match(/uses:/g).length, uses(yml).length, 'nothing else is run from outside');
+  assert.match(yml, /run: npm run check:live \|\| \(sleep \d+ && npm run check:live\)$/m, 'one lost answer is no alarm, and a second failure is');
+  assert.ok(JSON.parse(read('package.json')).scripts['check:live']);
+});
+
 test('release runbook exists, is linked, and invents no owners or contacts', () => {
   const runbook = read('docs/RELEASE.md');
   for (const heading of ['Release record', 'Local checks', 'Preview deployment and QA', 'First public release', 'Post-deploy checks',
