@@ -36,7 +36,7 @@ export const INDEX = 'companions.html';
 export const pageFile = (id) => `companions/${id}.html`;
 const STYLE = Object.fromEntries(ORGS.filter((o) => o.id !== 'all').map((o) => [o.id, o.label]));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-export const NOTE = 'Pose numbers count the lesson’s study poses; the count shows the movement or reference count the lesson labels.';
+export const NOTE = 'Pose numbers count the lesson’s study poses. “Movement” gives the number of the movement in the form.';
 const NOTE_SIDES = 'Left and right are the performer’s own.';
 const NOTE_LINK = 'Each pose links to the lesson, paused on that pose.';   // hidden while "Test yourself" is on, because then it is not so
 export const VOICE = 'Instructions are the text of the lesson’s spoken guidance.';
@@ -56,15 +56,9 @@ export const wayArrow = (facing) => ['↑', '↖', '←', '↙', '↓', '↘', '
 /** The turn wording the lesson's pose counter uses. */
 export const turnText = (turn) => (turn ? `${turn.side === 'left' ? '↶' : '↷'} Turn ${turn.side} ${turn.degrees}°` : '');
 
-/** "18 movements in the reference"; "30 reference counts" (already says reference). */
-export const countPhrase = ({ term, value }) => `${value} ${term}${/^reference/.test(term) ? '' : ' in the reference'}`;
-
-/** How the lesson page itself words and states its count ("Movements" / "Reference counts"). */
-export function lessonCount(form) {
-  const m = read(form.lessonUrl).match(/<dt>(Movements|Reference counts?)<\/dt><dd>(\d+)/);
-  if (!m) throw new Error(`${form.lessonUrl}: no Movements/Reference counts entry`);
-  return { term: m[1].toLowerCase(), value: Number(m[2]) };
-}
+/** The number of movements that the lesson page states. */
+export const lessonCount = (form) => ({ term: 'movements', value: form.moves });
+export const countPhrase = ({ term, value }) => `${value} ${term}`;
 
 /** Reference edition and links exactly as the lesson keeps them. */
 export function lessonReferences(form) {
@@ -229,7 +223,7 @@ function fill(html, marker, content, file) {
 
 export const FACTS = 'data/form-facts.json';
 /** Small public facts for the comparison page, from the same lesson data the
- *  companions use: study poses and the reference count each lesson states. */
+ *  companions use: study poses and the number of movements each lesson states. */
 export function renderFacts(list) {
   const forms = Object.fromEntries(list.map((f) => { const c = companion(f); return [f.id, { studyPoses: c.rows.length, referenceCounts: c.count.value }]; }));
   return JSON.stringify({ version: 1, forms }, null, 1) + '\n';

@@ -17,10 +17,10 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TKDflow: Taegeuk Pal Jang (태극 8장), Form 8, WT form, 27 reference counts. The lesson’s figure shows the pose “Right mountain block”.">
+<meta property="og:image:alt" content="TKDflow: Taegeuk Pal Jang (태극 8장), Form 8, WT form, 27 movements. The lesson’s figure shows the pose “Right mountain block”.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tkdflow.com/assets/social/taegeuk-8.jpg">
-<meta name="twitter:image:alt" content="TKDflow: Taegeuk Pal Jang (태극 8장), Form 8, WT form, 27 reference counts. The lesson’s figure shows the pose “Right mountain block”.">
+<meta name="twitter:image:alt" content="TKDflow: Taegeuk Pal Jang (태극 8장), Form 8, WT form, 27 movements. The lesson’s figure shows the pose “Right mountain block”.">
 <meta name="theme-color" content="#0D1B2A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -62,26 +62,15 @@
 <!-- /layout:header -->
 
 <main id="main" tabindex="-1">
-  <div class="page-hero">
+  <!-- layout:lesson-top -->
+  <div class="page-hero lesson-top">
     <div class="container">
       <a class="back-link" href="/forms.html">← Back to the forms library</a>
-      <div class="hero-badge-row">
-        <span class="badge badge-navy">Taegeuk 8</span>
-        <span class="badge badge-red">WT</span>
-        <span class="badge badge-gold">Advanced</span>
-        <span class="badge badge-navy">27 reference counts</span>
-
-      </div>
       <h1>Taegeuk Pal Jang <span class="kr-title" lang="ko">태극 8장</span></h1>
-      <!-- layout:lesson-belt -->
-      <p><strong>Typical belt:</strong> red (pre-dan, the last grade before black belt). Schools differ.</p>
-<!-- /layout:lesson-belt -->
-      <p class="hero-jump"><a class="btn btn-primary btn-sm" href="#player">Jump to the player</a></p>
-      <div class="hero-about">
-        <p>Earth and infinity — the final color belt form, gateway to the black belt curriculum. Study the source-based sequence with the full-body 3D character, a camera you can turn to any side, slow playback and frame controls. Combination counts are split into separate study poses.</p>
-      </div>
+      <p class="lesson-line">Taegeuk 8 · WT · usually red belt · 27 movements</p>
     </div>
   </div>
+<!-- /layout:lesson-top -->
 
   <div class="container">
     <div class="lesson-layout">
@@ -97,28 +86,9 @@
         </noscript>
         <div class="player-region" id="player-region" tabindex="0" role="group" aria-labelledby="player-title" aria-describedby="player-keys">
         <h2 class="sr-only" id="player-title">Animation player</h2>
-        <div class="lesson-view-toolbar">
-          <div><span class="lesson-render-label">3D study lesson</span><div class="lesson-actions"><button type="button" class="lesson-voice-toggle" id="voice-toggle" aria-pressed="true" aria-controls="lesson-audio" disabled>Voice on</button><button type="button" class="lesson-effects-toggle" id="effects-toggle" aria-pressed="true" aria-controls="lesson-effects" disabled>Effects on</button><button type="button" class="lesson-study-toggle" id="study-view" aria-pressed="false">Study view</button></div></div>
-          <div class="lesson-camera">
-            <div class="lesson-focus-switch" role="group" aria-label="Camera focus">
-              <button type="button" data-lesson-focus="whole" aria-pressed="true">Whole body</button>
-              <button type="button" data-lesson-focus="arms" aria-pressed="false">Armwork</button>
-              <button type="button" data-lesson-focus="feet" aria-pressed="false">Footwork</button>
-            </div>
-            <div class="lesson-camera-pad" role="group" aria-label="Move the camera">
-              <button type="button" data-camera="left" aria-label="Move camera left" title="Move camera left (A)"><svg class="camera-orbit" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19 15.5a7.5 7 0 0 0-13.6-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M2.2 9.6l6.4.6-3.6 5.1z" fill="currentColor"/></svg></button>
-              <button type="button" data-camera="right" aria-label="Move camera right" title="Move camera right (D)"><svg class="camera-orbit" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 24 0)"><path d="M19 15.5a7.5 7 0 0 0-13.6-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M2.2 9.6l6.4.6-3.6 5.1z" fill="currentColor"/></g></svg></button>
-              <button type="button" data-camera="up" aria-label="Raise camera" title="Raise camera (W)"><span aria-hidden="true">↑</span></button>
-              <button type="button" data-camera="down" aria-label="Lower camera" title="Lower camera (S)"><span aria-hidden="true">↓</span></button>
-              <button type="button" data-camera="out" aria-label="Zoom out" title="Zoom out (-)"><span aria-hidden="true">⊖</span></button>
-              <button type="button" data-camera="in" aria-label="Zoom in" title="Zoom in (+)"><span aria-hidden="true">⊕</span></button>
-              <button type="button" data-camera="reset" aria-label="Reset camera" title="Reset camera (0)">Reset</button>
-              <button type="button" data-camera="behind" aria-label="From behind the performer" title="From behind (B)">From behind</button>
-            </div>
-          </div>
-        </div>
         <div class="canvas-wrap">
           <canvas id="lesson-canvas" width="640" height="640" role="img" aria-label="3D character showing the selected pose"></canvas>
+          <button type="button" class="lesson-voice-toggle" id="voice-toggle" aria-pressed="true" aria-controls="lesson-audio" disabled>Voice on</button>
           <p class="character-loading" id="character-loading" role="status"><span data-load-failed="This lesson could not load.">Loading the 3D character…</span><span class="load-late"><span data-load-failed="">This can take a minute on a slow connection. Still nothing after that? </span><a href="">Reload the page</a></span></p>
           <p class="lesson-fallback" id="lesson-fallback" hidden>The 3D view could not load in this browser. The pose descriptions, movement list and pose links are still available.</p>
           <div class="lesson-over">
@@ -141,6 +111,15 @@
           <button type="button" class="lesson-ctrl" id="btn-prev" aria-label="Previous pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5.5h2.4v13H5zM19 5.5v13L8.6 12z" fill="currentColor"/></svg></button>
           <button type="button" class="lesson-ctrl lesson-play" id="btn-play" aria-label="Play" disabled><svg class="ctrl-sign sign-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg><svg class="ctrl-sign sign-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" fill="currentColor"/></svg><span id="play-label">Play</span></button>
           <button type="button" class="lesson-ctrl" id="btn-next" aria-label="Next pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M16.6 5.5H19v13h-2.4zM5 5.5v13L15.4 12z" fill="currentColor"/></svg></button>
+        </div>
+
+        <div class="move-info" id="move-info" aria-live="polite">
+          <p class="move-counter" id="move-counter">Ready position</p>
+          <h3 class="move-name" id="move-name">Ready stance</h3>
+          <p class="voice-caption" id="voice-instruction"></p>
+        </div>
+
+        <div class="lesson-more" role="group" aria-label="More playback">
           <button type="button" class="lesson-ctrl" id="btn-first" aria-label="First pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h2.2v13H3zM13.2 5.5v13L5.6 12zM21 5.5v13L13.4 12z" fill="currentColor"/></svg></button>
           <button type="button" class="lesson-ctrl" id="frame-prev" aria-label="Previous frame" title="Previous frame"><span aria-hidden="true">−</span></button>
           <button type="button" class="lesson-ctrl" id="frame-next" aria-label="Next frame" title="Next frame"><span aria-hidden="true">+</span></button>
@@ -168,15 +147,31 @@
           </div>
         </div>
 
-        <div class="move-info" id="move-info" aria-live="polite">
-          <p class="move-counter" id="move-counter">Ready position</p>
-          <h3 class="move-name" id="move-name">Ready stance</h3>
-          <p class="voice-caption" id="voice-instruction"></p>
-          <p class="move-korean" lang="ko" id="move-korean"></p>
-          <p class="move-desc" id="move-desc"></p>
+        <div class="lesson-view-toolbar">
+          <div class="lesson-actions"><button type="button" class="lesson-effects-toggle" id="effects-toggle" aria-pressed="true" aria-controls="lesson-effects" disabled>Effects on</button><button type="button" class="lesson-study-toggle" id="study-view" aria-pressed="false">Study view</button></div>
+          <div class="lesson-camera">
+            <div class="lesson-focus-switch" role="group" aria-label="Camera focus">
+              <button type="button" data-lesson-focus="whole" aria-pressed="true">Whole body</button>
+              <button type="button" data-lesson-focus="arms" aria-pressed="false">Armwork</button>
+              <button type="button" data-lesson-focus="feet" aria-pressed="false">Footwork</button>
+            </div>
+            <div class="lesson-camera-pad" role="group" aria-label="Move the camera">
+              <button type="button" data-camera="left" aria-label="Move camera left" title="Move camera left (A)"><svg class="camera-orbit" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19 15.5a7.5 7 0 0 0-13.6-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M2.2 9.6l6.4.6-3.6 5.1z" fill="currentColor"/></svg></button>
+              <button type="button" data-camera="right" aria-label="Move camera right" title="Move camera right (D)"><svg class="camera-orbit" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 24 0)"><path d="M19 15.5a7.5 7 0 0 0-13.6-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M2.2 9.6l6.4.6-3.6 5.1z" fill="currentColor"/></g></svg></button>
+              <button type="button" data-camera="up" aria-label="Raise camera" title="Raise camera (W)"><span aria-hidden="true">↑</span></button>
+              <button type="button" data-camera="down" aria-label="Lower camera" title="Lower camera (S)"><span aria-hidden="true">↓</span></button>
+              <button type="button" data-camera="out" aria-label="Zoom out" title="Zoom out (-)"><span aria-hidden="true">⊖</span></button>
+              <button type="button" data-camera="in" aria-label="Zoom in" title="Zoom in (+)"><span aria-hidden="true">⊕</span></button>
+              <button type="button" data-camera="reset" aria-label="Reset camera" title="Reset camera (0)">Reset</button>
+              <button type="button" data-camera="behind" aria-label="From behind the performer" title="From behind (B)">From behind</button>
+            </div>
+          </div>
         </div>
 
-        <p class="lesson-view-note">Drag the view, or use the camera buttons, to look from any side. The camera stays put when the performer turns. Directions use the performer’s left and right.</p>
+        <div class="lesson-view-note">
+          <p>New to this form? Choose “Stop after each move” or “Repeat this move”, slow it down, and look from behind. Study view is larger, and the <a href="/companions/taegeuk-8.html">text version</a> has every move in words.</p>
+          <p>Drag the picture to look from any side. The camera stays where you put it when the performer turns. Left and right are the performer’s own.</p>
+        </div>
         <p class="player-keys" id="player-keys">Keys (with the player selected): <kbd>←</kbd> <kbd>→</kbd> step one frame (Shift for a pose), <kbd>Home</kbd> <kbd>End</kbd> first/last pose, <kbd>Space</kbd> or <kbd>K</kbd> play/pause, <kbd>R</kbd> replay the current move once. Camera: <kbd>A</kbd> <kbd>D</kbd> move around (Shift for the next side), <kbd>W</kbd> <kbd>S</kbd> raise or lower, <kbd>+</kbd> <kbd>-</kbd> zoom, <kbd>0</kbd> reset, <kbd>B</kbd> from behind, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> whole body, armwork or footwork.</p>
         </div>
 
@@ -191,15 +186,22 @@
         <span class="sr-only" id="replay-status" role="status"></span>
         <span class="sr-only" id="camera-status" role="status"></span>
         <div class="pose-share">
-          <p class="pose-share-note">Pose numbers count the animation’s poses, not the form’s movements.</p>
           <div class="pose-share-actions">
             <a class="pose-link" id="pose-link" href="/taegeuk-8.html?pose=1#player">Link to pose 1</a>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-link">Copy pose link</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-share-pose" hidden>Share this pose</button>
           </div>
           <p class="pose-status" id="player-status" role="status"></p>
           <div class="pose-fallback" id="copy-fallback" hidden>
             <label for="pose-url">Pose link</label>
             <input type="text" id="pose-url" readonly>
+          </div>
+        </div>
+        <div class="move-details">
+          <h3>More about this pose</h3>
+          <div id="move-details" aria-live="polite">
+            <p class="move-korean" lang="ko" id="move-korean"></p>
+            <p class="move-desc" id="move-desc"></p>
           </div>
         </div>
       </section>
@@ -209,7 +211,7 @@
       <section class="move-panel" aria-labelledby="moves-title">
         <div class="move-panel-header">
           <h2 id="moves-title">All poses</h2>
-          <span>Reference count and study pose are shown separately</span>
+          <span>The lesson shows 40 poses for the 27 movements: a movement with more than one part has a pose for each part, and the ready position is there at the start and the end.</span>
         </div>
         <p class="move-panel-link"><a href="/companions/taegeuk-8.html#test">Test yourself: which move comes next?</a></p>
         <p class="move-panel-link"><a href="/move-quiz.html?form=taegeuk-8">Practice the names: which move is this?</a></p>
@@ -220,15 +222,20 @@
       </section>
 <!-- /layout:lesson-poses -->
 
-      <section class="info-section" aria-labelledby="details-title">
-        <h2 id="details-title">Lesson references</h2>
+      <section class="info-section" id="about-form" aria-labelledby="about-title">
+        <!-- layout:lesson-about -->
+        <h2 id="about-title">About this form</h2>
+        <p>Earth and infinity — the final color belt form, gateway to the black belt curriculum.</p>
+        <p><strong>Typical belt:</strong> red (pre-dan, the last grade before black belt). Schools differ.</p>
         <dl class="info-grid">
           <div><dt>Organization</dt><dd>WT</dd></div>
-          <div><dt>Reference counts</dt><dd>27 — combinations can contain several study poses</dd></div>
-          <div><dt>Reference edition</dt><dd>Lehigh Valley / Lehigh University Taekwondo: Taegeuk 8</dd></div>
+          <div><dt>Level</dt><dd>Advanced</dd></div>
+          <div><dt>Movements</dt><dd>27</dd></div>
           <div><dt>Created by</dt><dd>Meghna Sankar · training and research</dd></div>
         </dl>
+<!-- /layout:lesson-about -->
         <h3>Movement references</h3>
+        <p><strong>Reference edition:</strong> Lehigh Valley / Lehigh University Taekwondo: Taegeuk 8.</p>
         <p>Original 3D visualization of the referenced movement sequence. Source videos and illustrations have not been copied. Camera directions, such as front or left side, are measured from the starting stance.</p>
         <ul class="lesson-sources">
           <li><a href="https://lehightaekwondo.com/poomse/taegeuk_pal_jang/index.shtml" target="_blank" rel="noopener noreferrer">Lehigh Valley / Lehigh University Taekwondo: Taegeuk 8</a></li>
@@ -236,7 +243,6 @@
           <li><a href="https://www.sunbae.net/static/uploads/files/handbook-student-2025-02-wfkrbpnpljwb-wfecxcgavcrr.pdf" target="_blank" rel="noopener noreferrer">Sun Bae Taekwondo 2025 handbook, printed pages 32–33</a></li>
           <li><a href="https://www.msutaekwondo.org/uploads/6/1/3/7/61371437/poomse.pdf" target="_blank" rel="noopener noreferrer">Michigan State University Taekwondo published curriculum, Taegeuk 8</a></li>
         </ul>
-        <p>Turn the camera to any side and slow the playback to study stance, target height and movement paths.</p>
         <!-- layout:lesson-more -->
         <ul class="lesson-neighbors">
           <li><a rel="prev" href="/taegeuk-7.html"><span>Previous form:</span> Taegeuk Chil Jang</a></li>

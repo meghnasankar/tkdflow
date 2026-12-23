@@ -57,5 +57,5 @@ test('Korean words use the shared list of letters everywhere, so that the siteâ€
 
 test('the Korean name in a title is never broken inside a word, and a lessonâ€™s title stands on one line on a computer',()=>{
  for(const name of ['lesson','companion'])assert.match(read(`css/${name}.css`),/^(?:\.cp-hero )?\.kr-title \{[^}]*white-space: nowrap;/m,name);
- const wide=/@media \(min-width: 961px\) \{([^]*?)\n\}/.exec(read('css/lesson.css'))[1];assert.match(wide,/\.page-hero h1 \{[^}]*font-size: clamp\(2rem, 4\.5vw, 3\.3rem\);/);
+ assert.match(read('css/lesson.css'),/\n\.lesson-top \.container \{ display: grid; justify-items: start; \}\n/,'the name has the whole width: nothing stands beside it');
 });

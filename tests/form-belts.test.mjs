@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { applyState, stateFromParams, firstItfForm, DEFAULT_STATE } from '../js/lib/catalog.js';
-import { typicalBelt } from '../scripts/form-notes.mjs';
+import { typicalBelt, usualBelt } from '../scripts/form-notes.mjs';
 import { lessonDescription } from '../scripts/sync-layout.mjs';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
@@ -71,8 +71,12 @@ test('every lesson and its text version say the typical belt in one line, from t
   }
 });
 
-test('“Jump to the player” follows the belt line, before any longer text, so that it is on the first screen of a small phone', () => {
-  for (const f of forms) assert.match(read(f.lessonUrl), /<!-- \/layout:lesson-belt -->\s*<p class="hero-jump"><a [^>]*href="#player">/, f.id);
+test('the line under the name of a lesson says the usual belt in a few words, the same color as the longer line', () => {
+  assert.equal(usualBelt(byId('koryo')), '1st dan black belt'); assert.equal(usualBelt(byId('chon-ji')), 'white belt, yellow stripe'); assert.equal(usualBelt(byId('taegeuk-8')), 'red belt');
+  for (const f of forms) {
+    assert.ok(usualBelt(f).includes(f.belt) && usualBelt(f).length <= 26, f.id);
+    assert.ok(read(f.lessonUrl).includes(` · usually ${usualBelt(f)} · `), f.id);
+  }
 });
 
 test('the note under the belt filter tells where a belt with a stripe is, and Start here lists the sources of the ITF belts', () => {

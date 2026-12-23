@@ -12,6 +12,13 @@ export function typicalBelt(form) {
   return form.beltLabel.toLowerCase().replace(/ belt\b/, '').replace(/, (\w+) stripe/, ' with a $1 stripe');
 }
 
+/** The same in as few words as fit on one line of a phone, after “usually”: “1st dan black belt”, “white belt, yellow stripe”, “red belt”. */
+export function usualBelt(form) {
+  if (/ Dan\+$/.test(form.beltLabel)) return `${form.beltLabel.replace(' Dan+', ' dan')} ${form.belt} belt`;
+  if (form.beltLabel === 'Pre-Dan') return `${form.belt} belt`;
+  return form.beltLabel.toLowerCase().replace(/ \(.*\)$/, '');
+}
+
 /** Name and number of a pattern, after the library's sentence about its name; null for the forms without such a note. */
 export const aboutName = (form) => (notes[form.id] ? `${form.description} ${notes[form.id].text}` : null);
 export const nameSources = (form) => notes[form.id]?.sources || [];

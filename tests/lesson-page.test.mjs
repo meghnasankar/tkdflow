@@ -141,12 +141,11 @@ test('with letters at 200 % a form’s name in the player stays in whole words, 
 test('with large letters the player’s buttons keep their words whole, and none runs out of the card',()=>{
  // Looked at in the browser at 320, 390, 430 and 1024 px with letters at 200 %; here: the rules that do it. A button may shrink to its longest word, not further, and what no longer fits goes on to the next row.
  const rule=s=>css.split('\n').filter(l=>l.startsWith(s+' {')).join(' ');
- for(const row of ['.lesson-view-toolbar > div:first-child','.lesson-focus-switch'])assert.match(rule(row),/flex-wrap: wrap/,row);
- for(const word of ['.lesson-render-label','.lesson-actions button','.lesson-focus-switch button'])assert.match(rule(word),/min-width: min-content/,word);
- assert.match(rule('.lesson-actions'),/display: contents/,'the label and the buttons share one row');
+ for(const row of ['.lesson-actions','.lesson-focus-switch'])assert.match(rule(row),/flex-wrap: wrap/,row);
+ for(const word of ['.lesson-actions button','.lesson-focus-switch button'])assert.match(rule(word),/min-width: min-content/,word);
  assert.match(rule('.lesson-camera-pad'),/minmax\(min-content,1\.5fr\)/,'Reset');
  assert.match(rule('.lesson-camera-pad button'),/font-size: min\(1\.05rem, 22px\)/,'a sign does not outgrow its button');
- assert.match(rule('.lesson-study .lesson-actions'),/repeat\(3,minmax\(min-content,1fr\)\); gap: 6px/,'Study view');
+ assert.match(rule('.lesson-study .lesson-actions'),/repeat\(2,minmax\(min-content,1fr\)\)/,'Study view');
  // The time line: 54 px were left of it at 320 px. It keeps 7 rem, or the time goes below it; the time has room for “289.99 / 290.12 s” (13.54 ch as drawn) from the start, so that the line keeps its length while it plays.
  assert.match(rule('body:not(.lesson-study) .progress-wrap'),/flex-wrap: wrap/);assert.match(rule('body:not(.lesson-study) #lesson-progress'),/flex-basis: 7rem/);
  assert.ok(Number(/min-width: ([\d.]+)ch/.exec(rule('.lesson-clock'))?.[1])>=13.54);
@@ -199,8 +198,8 @@ test('a lesson whose own data was lost offers a reload as well',async()=>{
  try{
   const floor=()=>env.doc.getElementById('lesson-floor-map').textContent;assert.match(floor(),/^Loading the floor pattern…/);
   globalThis.fetch=async()=>{throw new TypeError('Failed to fetch');};await import(`../js/pages/form-lesson.js?page=${Math.random()}`);await settle(5);
-  const line=env.doc.getElementById('character-loading');assert.equal(line.textContent,'Part of this lesson did not download.Reload the page');assert.ok(line.classList.contains('load-failed'));
-  assert.equal(env.doc.getElementById('lesson-fallback').hidden,true);assert.equal(env.doc.getElementById('btn-play').disabled,true);
+  const line=env.doc.getElementById('character-loading');assert.equal(line.textContent,'Part of this lesson did not download.Reload the page');assert.ok(env.doc.getElementById('player-region').classList.contains('no-view'),'the box grows with the message');assert.ok(line.classList.contains('load-failed'));
+  assert.equal(env.doc.getElementById('lesson-fallback').hidden,true);assert.deepEqual(env.doc.querySelectorAll('.lesson-controls button, .lesson-more button, .lesson-more select').filter(e=>!e.disabled).map(e=>e.id),[],'every playback button is off');
   assert.equal(floor(),'The floor pattern did not load. See it in the text version');assert.equal(env.doc.querySelector('#lesson-floor-map a').getAttribute('href'),'/companions/koryo.html#cp-floor-title');
  }finally{globalThis.fetch=web;env.restore();}
 });

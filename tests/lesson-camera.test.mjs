@@ -353,7 +353,7 @@ test('all 23 lesson pages offer three focus buttons, eight labelled camera butto
   assert.match(html,/<span class="sr-only" id="camera-status" role="status"><\/span>/,url);
   const hint=html.match(/<p class="player-keys"[^]*?<\/p>/)[0];
   for(const k of ['A','D','W','S','+','-','0','B','1','2','3'])assert.match(hint,new RegExp(`<kbd>${k.replace('+','\\+')}</kbd>`),`${url} hint ${k}`);
-  assert.match(html,/Drag the view, or use the camera buttons, to look from any side\. The camera stays put when the performer turns\. Directions use the performer’s left and right\./);
+  assert.match(html,/Drag the picture to look from any side\. The camera stays where you put it when the performer turns\. Left and right are the performer’s own\./);
  }
 });
 

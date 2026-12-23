@@ -66,7 +66,7 @@ function fakeWindow(href) {
   };
   win.back = () => { at -= 1; win.dispatchEvent(new Event('popstate')); };
   win.forward = () => { at += 1; win.dispatchEvent(new Event('popstate')); };
-  /** Same-document fragment navigation (skip link, “Jump to the player”). */
+  /** Same-document fragment navigation (the skip link). */
   win.goToHash = (hash) => { win.history.pushState(null, '', hash); win.dispatchEvent(new Event('popstate')); };
   return win;
 }
@@ -181,7 +181,7 @@ describe('pose deep links', () => {
     assert.equal(win.history.length, 1, 'the existing URL does not gain a duplicate entry');
   });
 
-  test('fragment-only navigation (skip link / “Jump to the player”) never changes the pose', () => {
+  test('fragment-only navigation (the skip link) never changes the pose', () => {
     const { player } = makePlayer();
     const win = fakeWindow('http://localhost:8901/taegeuk-1.html?pose=7');
     createPoseHistory({ win, player, count: COUNT }).start();
@@ -423,9 +423,10 @@ describe('page wiring', () => {
     assert.equal(descs.size, COUNT, 'every pose has a distinct description');
   });
 
-  test('the jump link still targets the player directly', () => {
-    assert.match(html, /href="#player"[^>]*>Jump to the player</);
-    assert.match(html, /id="player"/);
+  test('a link to #player leads to the picture: nothing but the heading for screen readers stands above it in the player', () => {
+    const player = html.slice(html.indexOf('id="player"'), html.indexOf('<div class="canvas-wrap">')).replace(/<noscript>[^]*?<\/noscript>/, '');
+    assert.ok(player.length > 0 && !/<(?:button|select|input|a|p)\b/.test(player), player);
+    assert.match(player, /<h2 class="sr-only" id="player-title">/);
   });
 
   test('keyboard region is focusable, labelled and described by visible help', () => {
@@ -445,7 +446,7 @@ describe('page wiring', () => {
     assert.match(html, /id="player-status" role="status"/);
     assert.match(html, /<div class="pose-fallback" id="copy-fallback" hidden>/);
     assert.match(html, /<input type="text" id="pose-url" readonly>/);
-    assert.match(html, /not the form’s movements/);
+    assert.match(html, /shows 20 poses for the 18 movements/);
   });
 
   test('the lesson script uses no browser storage and starts no playback on load', () => {

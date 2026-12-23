@@ -60,10 +60,8 @@ test('Korean pose names appear only where the lesson has them (Taegeuk Il Jang)'
 test('the heading line states the lesson’s own count wording and value; sources are the lesson’s own, exactly',()=>{
  for(const f of forms){
   const html=main(page(f.id)),lesson=read(f.lessonUrl);
-  const [,term,value]=lesson.match(/<dt>(Movements|Reference counts?)<\/dt><dd>(\d+)/);
-  const phrase=term==='Movements'?`${value} movements in the reference`:`${value} ${term.toLowerCase()}`;
+  const [,value]=lesson.match(/<dt>Movements<\/dt><dd>(\d+)/),phrase=`${value} movements`;
   assert.ok(html.includes(` · ${posesOf(f).length} study poses · ${phrase}</p>`),`${f.id}: ${phrase}`);
-  assert.doesNotMatch(html,/reference counts? in the reference/,`${f.id}: no doubled “reference”`);
   const listed=[...html.slice(html.indexOf('cp-sources-title')).matchAll(/<li><a href="([^"]+)" rel="noopener">([^<]+)<\/a>( \(PDF pages (\d+)–(\d+)\))?<\/li>/g)]
    .map(m=>({url:unescape(m[1]),title:unescape(m[2]),pages:m[3]?[Number(m[4]),Number(m[5])]:null}));
   if(f.id==='taegeuk-1'){
@@ -143,7 +141,7 @@ test('“Test yourself” is hidden in the page as served, so without JavaScript
 test('the wording explains study poses vs counts and claims no review, endorsement or verification',()=>{
  for(const file of [INDEX,...forms.map(f=>`companions/${f.id}.html`)]){
   const text=main(read(file)).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-  assert.ok(text.includes('Pose numbers count the lesson’s study poses; the count shows the movement or reference count the lesson labels. Left and right are the performer’s own.'),file);
+  assert.ok(text.includes('Pose numbers count the lesson’s study poses. “Movement” gives the number of the movement in the form. Left and right are the performer’s own.'),file);
   assert.doesNotMatch(text,/instructor[- ]approved|instructor[- ]reviewed|verified|certified|endorsed|reviewed by|not been reviewed|unreviewed/i,file);
  }
 });

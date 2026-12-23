@@ -51,7 +51,7 @@ export function factRows(form, facts) {
     ['Typical belt / level', form.beltLabel],
   ];
   const f = facts?.[form.id];
-  if (f) rows.push(['Reference counts', String(f.referenceCounts)], ['Study poses', String(f.studyPoses)]);
+  if (f) rows.push(['Movements', String(f.referenceCounts)], ['Study poses', String(f.studyPoses)]);
   return rows;
 }
 

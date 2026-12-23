@@ -11,19 +11,20 @@
      <!-- layout:header -->…<!-- /layout:header -->
      <!-- layout:footer -->…<!-- /layout:footer -->
    and declares its navigation key with <body data-page="…">.
-   The 23 lesson pages also share the line with the typical belt, their player, the top of “All poses”, the help section and the links to the forms before and
-   after them (layout/lesson-*.html, in regions of the same names; the order is that of data/forms.json).
+   The 23 lesson pages also share the block on top, their player, the top of “All poses”, what is said about the form, the help section and the links
+   to the forms before and after them (layout/lesson-*.html, in regions of the same names; the order is that of data/forms.json).
    The forms library gets the plain list that is shown without JavaScript (“forms-plain”). */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { typicalBelt, aboutName, nameSources } from './form-notes.mjs';
+import { typicalBelt, usualBelt, aboutName, nameSources } from './form-notes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 
 export const manifest = JSON.parse(read('layout/pages.json'));
 const forms = JSON.parse(read('data/forms.json'));
+const facts = JSON.parse(read('data/form-facts.json')).forms;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -106,6 +107,19 @@ export function neighbors(form) {
   return { previous: style[i - 1] || null, next: style[i + 1] || null };
 }
 
+/** The one line under a lesson's name: “Taegeuk 3 · WT · usually green belt · 20 movements”. */
+export function lessonLine(form) {
+  const number = /^taegeuk-(\d)$/.exec(form.id)?.[1];
+  return [number && `Taegeuk ${number}`, form.organization, `usually ${usualBelt(form)}`, `${form.moves} movements`].filter(Boolean).join(' · ');
+}
+
+/** Why a lesson has more poses than the form has movements: said once, above the list of poses. */
+export function posesNote(form, page) {
+  const { studyPoses } = facts[form.id], ends = 'the ready position is there at the start and the end';
+  if (page.posesNote) return page.posesNote;
+  return `The lesson shows ${studyPoses} poses for the ${form.moves} movements: ${studyPoses > form.moves + 2 ? `a movement with more than one part has a pose for each part, and ${ends}` : ends}.`;
+}
+
 /** What the shared lesson parts say about one form. */
 function lessonValues(form, page) {
   const { previous, next } = neighbors(form), library = `/forms.html?org=${form.category}`, org = form.organization;
@@ -114,7 +128,13 @@ function lessonValues(form, page) {
     id: form.id,
     name: esc(form.name),
     org: esc(org),
-    posesNote: esc(page.posesNote || 'Reference count and study pose are shown separately'),
+    korean: esc(form.koreanName),
+    line: esc(lessonLine(form)),
+    meaning: esc(aboutName(form) || page.about || form.description),
+    belt: esc(typicalBelt(form)),
+    level: esc(form.difficultyLabel),
+    moves: String(form.moves),
+    posesNote: esc(posesNote(form, page)),
     moreForms: [link('prev', previous), link('next', next), `<li><a href="${library}">Choose another form</a></li>`].filter(Boolean).join('\n'),
     // Offered over the view when the lesson has played to its end.
     offerHref: next ? `/${next.lessonUrl}#player` : library,
@@ -130,12 +150,6 @@ export function renderLessonPart(part, form, page) {
     return space + values[key].replaceAll('\n', `\n${space}`);
   });
 }
-
-/** Under the lesson's title, before the button to the player. */
-export const renderLessonBelt = (form) => `      <p><strong>Typical belt:</strong> ${esc(typicalBelt(form))}. Schools differ.</p>`;
-
-/** What name and number of an ITF pattern stand for. After the button, like every longer text: it stays on a phone's first screen. */
-export const renderLessonName = (form) => `      <p>${esc(aboutName(form))}</p>`;
 
 export function renderNameSources(form) {
   const link = (s) => `          <li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`;
@@ -179,16 +193,12 @@ function replaceRegion(html, name, content, file) {
 export function renderPage(page, html) {
   const form = forms.find((f) => f.lessonUrl === page.file);
   let out = renderLang(html, page.file);
+  if (form) for (const part of ['top', 'player', 'poses', 'about', 'more', 'help']) out = replaceRegion(out, `lesson-${part}`, renderLessonPart(part, form, page), page.file);
   out = replaceRegion(out, 'head', renderHead(form ? { ...page, description: lessonDescription(form, page) } : page, out), page.file);
   out = replaceRegion(out, 'header', renderHeader(page), page.file);
   out = replaceRegion(out, 'footer', renderFooter(), page.file);
   if (page.file === 'forms.html') out = replaceRegion(out, 'forms-plain', renderPlainForms(), page.file);
-  if (form) out = replaceRegion(out, 'lesson-belt', renderLessonBelt(form), page.file);
-  if (form && aboutName(form)) {
-    out = replaceRegion(out, 'lesson-name', renderLessonName(form), page.file);
-    out = replaceRegion(out, 'lesson-name-sources', renderNameSources(form), page.file);
-  }
-  if (form) for (const part of ['player', 'poses', 'more', 'help']) out = replaceRegion(out, `lesson-${part}`, renderLessonPart(part, form, page), page.file);
+  if (form && aboutName(form)) out = replaceRegion(out, 'lesson-name-sources', renderNameSources(form), page.file);
   return out;
 }
 

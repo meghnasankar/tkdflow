@@ -2,7 +2,7 @@ import {mountLessonLearning} from '../lib/learning-ui.js';
 import {mountLessonHelp} from '../lib/lesson-help-ui.js';
 import {LessonTimeline,replayWindow} from '../animation/lesson-timeline.js';
 import {framingInSlices,directionName} from '../animation/camera-rig.js';
-import {officialLabel,poseDescription,poseUrl,poseLinkProblemText,handlePlayerKey,timelineKeyStep,createPoseHistory,createLifecyclePause,copyText,copyStatusText} from '../lib/lesson-nav.js';
+import {officialLabel,poseDescription,poseUrl,poseLinkProblemText,handlePlayerKey,timelineKeyStep,createPoseHistory,createLifecyclePause,copyText,copyStatusText,sharePose} from '../lib/lesson-nav.js';
 import {h,replaceChildren} from '../lib/dom.js';
 import {loadJSON} from '../lib/data.js';
 import {narratedMotion,narrationProblem} from '../animation/narrated-motion.js';
@@ -106,7 +106,7 @@ function performerReady(){$('character-loading').hidden=true;viewReady=true;play
 function noPerformer(reason){
  // Its files did not arrive: a reload helps, and the loading line says so. Anything else is a browser that can't show 3D.
  if(reason?.lost)sayLost($('character-loading'),'The performer did not download. You can still read every pose below.');else{$('character-loading').hidden=true;$('lesson-fallback').hidden=false;}
- playable(true);canvas.hidden=true;sayQuiet();cameraControls().forEach(control=>{control.disabled=true;});if(startButton)startButton.disabled=true;if(startOverlay)startOverlay.hidden=true;
+ playable(true);canvas.hidden=true;$('player-region').classList.add('no-view');sayQuiet();cameraControls().forEach(control=>{control.disabled=true;});if(startButton)startButton.disabled=true;if(startOverlay)startOverlay.hidden=true;
 }   // (clean-main port of the Play change to animation-unavailable.js: never offer "Play lesson" for an animation that can't play)
 /* ── camera: focus buttons, camera buttons and keys; announced once it settles ── */
 function cameraControls(){return document.querySelectorAll('[data-lesson-focus],[data-camera]');}
@@ -119,7 +119,8 @@ function cameraChanged(state,reason){
 }
 function cameraAction(action){const cam=view?.camera;if(!cam||!applyCameraAction(cam.rig,action))return false;cam.changed('action');return true;}
 let studyScroll=0;
-function setStudy(on){if(on)studyScroll=scrollY;document.body.classList.toggle('lesson-study',on);$('study-view').setAttribute('aria-pressed',String(on));$('study-view').textContent=on?'Exit study view':'Study view';if(!on)window.scrollTo({top:studyScroll,behavior:'instant'});requestFrame();}
+/* In Study view the voice button stands with the others: on the small picture of a phone it would lie over “Play lesson”. */
+function setStudy(on){if(on)studyScroll=scrollY;document.body.classList.toggle('lesson-study',on);if(on)effectsButton.before(voiceButton);else canvas.after(voiceButton);$('study-view').setAttribute('aria-pressed',String(on));$('study-view').textContent=on?'Exit study view':'Study view';if(!on)window.scrollTo({top:studyScroll,behavior:'instant'});requestFrame();}
 /* ── status line: deep-link problems and copy results ── */
 let status = { kind: null, pose: null };
 function setStatus(text, kind = null, pose = null) {
@@ -217,12 +218,12 @@ function render({index,playing,cause,time}) {
     $('btn-prev').disabled=$('btn-first').disabled=index===0;
     $('btn-next').disabled=$('btn-last').disabled=index===POSES.length-1;
     if(focused instanceof HTMLButtonElement&&focused.disabled)play.focus({preventScroll:true});
-    $('move-info').setAttribute('aria-live',playing?'off':'polite');
+    for(const id of ['move-info','move-details'])$(id).setAttribute('aria-live',playing?'off':'polite');
   }
   previousIndex=index;previousPlaying=playing;requestFrame();
 }
 
-/* On a phone the list is far below the view, so choosing a pose there seemed to do nothing. If most of the view is out of sight,
+/* On a phone the list is far below the view, so choosing a pose there seemed to do nothing; held sideways, so are the camera buttons. If most of the view is out of sight,
    the page goes back to it; the pose's name and instruction follow just below. While half of it can be seen, nothing moves.
    It waits a moment first: the second tap of a quick double tap would land on whatever had just come under the finger. */
 let returning = 0;
@@ -231,7 +232,7 @@ function showView() {
   returning = setTimeout(() => {
     const wrap = canvas.closest('.canvas-wrap'), box = wrap.getBoundingClientRect();
     const top = document.querySelector('.navbar')?.getBoundingClientRect().bottom || 0;
-    if (Math.min(box.bottom, window.innerHeight) - Math.max(box.top, top) < box.height / 2) wrap.scrollIntoView({ block: 'start' });
+    if (Math.min(box.bottom, window.innerHeight) - Math.max(box.top, top) < box.height / 2) wrap.parentNode.scrollIntoView({ block: 'start' });   // (its box: the picture itself moves along with the page)
   }, 350);
 }
 
@@ -328,6 +329,13 @@ async function onCopyClick() {
   }
 }
 
+/* The phone's own share sheet, where the browser has one: the lesson, the move and the link, for a message to a friend or a class. */
+async function onShareClick() {
+  const index = player.index;
+  const result = await sharePose({ title: lessonTitle(), pose: POSES[index], index, url: poseUrl(window.location.origin, index, lessonPath) }, navigator);
+  if (result === 'failed') onCopyClick();   // the link can still be copied
+}
+
 function init() {
   buildList();
 
@@ -351,8 +359,8 @@ function init() {
   $('player-region').addEventListener('keydown', onRegionKey);
   $('frame-prev').addEventListener('click',()=>player.step(-1));
   $('frame-next').addEventListener('click',()=>player.step(1));
-  document.querySelectorAll('[data-lesson-focus]').forEach(button=>button.addEventListener('click',()=>cameraAction({type:'focus',focus:button.dataset.lessonFocus})));
-  document.querySelectorAll('[data-camera]').forEach(button=>button.addEventListener('click',()=>cameraAction(BUTTON_ACTIONS[button.dataset.camera])));
+  document.querySelectorAll('[data-lesson-focus]').forEach(button=>button.addEventListener('click',()=>{cameraAction({type:'focus',focus:button.dataset.lessonFocus});showView();}));
+  document.querySelectorAll('[data-camera]').forEach(button=>button.addEventListener('click',()=>{cameraAction(BUTTON_ACTIONS[button.dataset.camera]);showView();}));
   floorBox.addEventListener('toggle',openFloor);openFloor();   // (it may have been opened before this script had arrived)
   $('study-view').addEventListener('click',()=>setStudy(!document.body.classList.contains('lesson-study')));
   effectsButton.addEventListener('click',()=>{setEffects(!effects.enabled);settings.keep('effects',effects.enabled);loadEffects();effects.update({time:player.time,playing:sounding(),rate:player.rate});requestFrame();});
@@ -362,6 +370,8 @@ function init() {
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('lesson-study')){setStudy(false);$('study-view').focus();}});
   $('pose-link').addEventListener('click', onPoseLinkClick);
   $('btn-copy-link').addEventListener('click', onCopyClick);
+  $('btn-share-pose').hidden = typeof navigator.share !== 'function';
+  $('btn-share-pose').addEventListener('click', onShareClick);
   render({ index:0,from:0,playing:false,cause:'init',time:0 });
   poseHistory.start(); // applies ?pose=N (paused) and listens for back/forward
   mountLessonLearning({id:LESSON.id,title:LESSON.title||document.querySelector('h1').textContent,count:POSES.length,player});
