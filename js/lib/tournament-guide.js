@@ -4,16 +4,17 @@
    No personal data, account client or network is involved. */
 
 export const ORGS=Object.freeze({
- all:{label:'All three organizations',short:'All organizations',events:null},
+ all:{label:'All four organizations',short:'All organizations',events:null},
  usatkd:{label:'USA Taekwondo',short:'USA Taekwondo',events:'USATKD'},
  aau:{label:'AAU Taekwondo',short:'AAU Taekwondo',events:'AAU'},
  atu:{label:'American Taekwondo United',short:'ATU',events:'ATU'},
+ ata:{label:'ATA Martial Arts',short:'ATA',events:'ATA'},
 });
 export const DISCIPLINES=Object.freeze({both:'Forms and sparring',forms:'Forms',sparring:'Sparring'});
 export const DEFAULT_CONTEXT=Object.freeze({org:'all',discipline:'both'});
 export const STORAGE_KEY='tkdflow.tournamentChecklist.v1';
 const ITEM_ID=/^[a-z0-9][a-z0-9-]{1,59}$/;
-const CONTEXT_KEY=/^(all|usatkd|aau|atu):(both|forms|sparring)$/;
+const CONTEXT_KEY=/^(all|usatkd|aau|atu|ata):(both|forms|sparring)$/;
 const MAX_ITEMS=200;
 
 export function parseContext(search=''){
