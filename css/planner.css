@@ -46,6 +46,9 @@
 
 /* The link to the list and its QR code. The code grows with the window, so that a class can read it from a screen, but always fits in it. */
 .sp-tools .btn, .sp-got .btn, .sp-main .status-panel .btn { min-height: 44px; }
+/* The browser's own “Choose file” is 18px high on an iPhone. */
+.sp-tools input[type="file"] { max-width: 100%; }
+.sp-tools input[type="file"]::file-selector-button { min-height: 44px; margin-right: 10px; padding: 8px 14px; border: 1px solid var(--gray-400); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font: inherit; font-weight: 600; cursor: pointer; }
 .sp-share { margin: 12px 0; padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50); }
 .sp-share h3 { font-size: 1.1rem; margin-bottom: 6px; }
 .sp-share label { font-weight: 700; font-size: .88rem; color: var(--navy); }

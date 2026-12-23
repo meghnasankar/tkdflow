@@ -5002,6 +5002,7 @@ Two people used the site for the first time, one as a ten-year-old white belt an
 - **Learning resources.** The list that the search page calls "all the guides and tools" had no word practice, no "Which move is this?" and no round timer. All three are in it now, and a test looks for every tool.
 - **Event pages of places.** A last day to register that has passed is told as past ("The last day to register was February 5, 2027."), by the visitor's own date.
 - **Kept in the browser.** The belt test plan, the tournament checklists and the school list say, as the saved events did, that Safari may delete what is kept if nobody visits for a week.
+- **School list on an iPhone.** Opening a sent list, keeping it, and sending one with the phone's own share sheet were tried in the simulator (iOS 26) and work. The browser's button for choosing a file to import was 18 pixels high there and is 44 now.
 - **Printed school list.** It no longer speaks to the instructor ("Your list", "Your entry") but to everybody who gets the sheet.
 - **Header.** On a touch tablet held sideways the links and buttons are 44 pixels high (39 before). The menu button on phones stands at the edge of the content (12 pixels off before). Without scripts, where the menu button could do nothing, the links stand there as a list.
 - **Privacy text.** It says now that lessons, lesson answers and the community pages ask the account service for what is published there, also for somebody without an account.

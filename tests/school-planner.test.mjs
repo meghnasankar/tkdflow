@@ -669,3 +669,7 @@ test('page: after a failed write and a failed read, another tab’s later save s
   assert.equal(p.shown(p.$('sp-conflict')),false);assert.deepEqual([...p.levels()].map(li=>li.querySelector('h3').textContent),['Red']);
  }finally{await p.done?.();}
 });
+
+test('the browser’s own button for choosing a file is as high as a finger needs (18 px on an iPhone without a rule)',()=>{
+ assert.match(read('css/planner.css'),/input\[type="file"\]::file-selector-button \{ min-height: 44px;/);
+});
