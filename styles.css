@@ -30,7 +30,7 @@
   --focus:      #1A56A0;   /* outer focus ring: ≥3:1 on light backgrounds */
   --focus-halo: #FFFFFF;   /* inner focus ring: ≥3:1 on navy/dark heroes */
   --font:      'Inter', 'Inter stand-in', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-kr:   'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-kr:   'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
   --radius:    12px;
   --radius-sm: 8px;
   --radius-lg: 20px;
@@ -207,6 +207,8 @@ p  { color: var(--gray-600); }
 .nav-links a.active { font-weight: 700; color: var(--red-dark); background: var(--red-light); }
 .nav-account { display: flex; gap: 8px; margin-left: 8px; }
 .nav-account { position: relative; }
+/* Until the script has put “Log in” and “Join free” in the place of “Account”, their room is kept: the menu does not move while a page loads. */
+.nav-account:not([data-nav-state]) { min-width: 10.86em; }
 .nav-logout[aria-disabled="true"] { opacity: .7; cursor: progress; }
 .nav-logout-status { position: absolute; top: calc(100% + 4px); right: 0; max-width: 260px; font-size: .8rem; font-weight: 600; color: var(--red-dark); background: var(--white); }
 .nav-logout-status:empty { display: none; }
@@ -486,6 +488,7 @@ p  { color: var(--gray-600); }
   .navbar-logo .kr { display: none; }
   .nav-links a:not(.btn) { padding: 8px 6px; white-space: nowrap; }
   .nav-account { margin-left: 2px; gap: 6px; }
+  .nav-account:not([data-nav-state]) { min-width: 9.23em; }
   .nav-account .btn { padding: 6px 10px; white-space: nowrap; }
 }
 /* The same two sets of rules for browsers without container queries (Safari 15, Chrome 104, Firefox 109). */
@@ -512,6 +515,7 @@ p  { color: var(--gray-600); }
     .navbar-logo .kr { display: none; }
     .nav-links a:not(.btn) { padding: 8px 6px; white-space: nowrap; }
     .nav-account { margin-left: 2px; gap: 6px; }
+    .nav-account:not([data-nav-state]) { min-width: 9.23em; }
     .nav-account .btn { padding: 6px 10px; white-space: nowrap; }
   }
 }

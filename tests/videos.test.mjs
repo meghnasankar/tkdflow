@@ -98,6 +98,7 @@ test('a thumbnail that fails leaves a play panel and the watch link still works'
 
 test('filters: forms or sparring and one tradition, accessible, and every card visible without the script', () => {
   assert.match(main, /<div class="vg-filters" id="vg-filters" hidden>/, 'hidden until the script runs');
+  assert.match(readFileSync(new URL('../css/videos.css', import.meta.url), 'utf8'), /@media \(scripting: enabled\) \{ \.vg-filters\[hidden\] \{ display: grid !important; visibility: hidden; \} \}/, 'their room is kept, so the videos do not move');
   for (const g of ['kind', 'tradition']) assert.match(main, new RegExp(`role="group" aria-labelledby="vg-${g}-label"`));
   const chips = [...main.matchAll(/<button type="button" class="vg-chip" data-filter="(\w+)" data-value="(\w+)" aria-pressed="(true|false)">([^<]+)<\/button>/g)];
   assert.deepEqual(chips.map(c => c[4]), ['All', 'Forms', 'Sparring', 'All', 'WT/Kukkiwon', 'ITF', 'ATA']);
