@@ -11,17 +11,19 @@ import { getAccountService, accountsConfigured, hasStoredSession, storedSessionS
 import { parseAuthLocation } from '../lib/profile-model.js';
 import { currentSession, bounded } from '../lib/account-ops.js';
 import {
-  signIn, register, completeProfile, requestReset, updatePassword, routeSignedIn, startGoogle, logout,
+  signIn, register, completeProfile, requestReset, updatePassword, routeSignedIn, startGoogle, logout, resendConfirmation,
 } from '../lib/auth-flows.js';
 import {
   sharedEligibilityStore, classifyAge, authEntryPanel, AGE_SCREEN_RETRY, ELIGIBLE, INELIGIBLE,
 } from '../lib/age-gate.js';
 import {
-  populateBelts, schoolPicker, readProfileForm, showFieldErrors, createStatus, withBusy,
+  populateBelts, schoolPicker, readProfileForm, showFieldErrors, focusField, createStatus, withBusy,
 } from '../lib/profile-form.js';
+import { readReturn, forgetReturn, answerOtherTabs, askOtherTabs } from '../lib/return-to.js';
 
 const $ = (id) => document.getElementById(id);
 const status = createStatus($('auth-msg'));
+const resendMsg = createStatus($('resend-msg'));
 const PANELS = ['status', 'age', 'age-guidance', 'login', 'register', 'check-email', 'complete', 'forgot', 'recovery'];
 const HERO = {
   status: ['Your TKDflow account', 'Member accounts'],
@@ -43,6 +45,8 @@ let routing = null;
 const eligibility = sharedEligibilityStore();   // 'eligible' | 'ineligible' | null — never the age itself; shared with the site header
 let enrollmentTicket=null, enrollmentExpires=0;
 let afterAge = null;                            // what to continue with once the screen is passed
+let otherTab = null;                            // set while another tab is asked for the page to go back to
+let leaving = false;                            // the next page is already loading
 
 function setReady(ready) {
   for (const id of SUBMITS) {
@@ -63,6 +67,7 @@ function showPanel(name, { keepStatus = false } = {}) {
   document.title = `${title} — TKDflow`;
   $('hero-sub').textContent = sub;
   if (!keepStatus) status.clear();
+  placeResend(name === 'check-email' ? $('check-text') : null);
   if (['login', 'register', 'forgot'].includes(name)) {
     const url = new URL(location.href);
     url.searchParams.set('mode', name);
@@ -88,6 +93,7 @@ function showRegister() {
 /* ── age screen ── */
 function showGuidance() {
   afterAge = null;
+  forgetReturn();
   showPanel('age-guidance');
   $('age-guidance-title').focus();
 }
@@ -149,23 +155,25 @@ function becomeIneligible(formId) {
 function showServiceState(kind, reason, onRetry) {
   showPanel('status', { keepStatus: true });
   $('status-title').textContent = {
+    leaving: 'You’re signed in',
     disabled: 'Account service unavailable',
     unavailable: 'The account service is unavailable',
     error: 'We couldn’t finish signing you in',
     loading: 'Signing you in…',
   }[kind];
   $('status-text').textContent = reason;
-  $('hero-sub').textContent = kind === 'loading' ? 'One moment' : 'Member accounts';
-  $('status-actions').hidden = kind === 'loading';
+  const wait = kind === 'loading' || kind === 'leaving';
+  $('hero-sub').textContent = wait ? 'One moment' : 'Member accounts';
+  $('status-actions').hidden = wait;
   const retry = $('status-retry');
   retry.hidden = !onRetry;
   retry.onclick = onRetry || null;
 }
 
 function applyFieldErrors(prefix, outcome) {
-  const first = showFieldErrors(prefix, outcome.fieldErrors || {});
-  status.show(outcome.message, 'error');
-  (first || (outcome.field && $(`${prefix}-${outcome.field}`)))?.focus();
+  const first = showFieldErrors(prefix, outcome.fieldErrors || (outcome.field ? { [outcome.field]: outcome.message } : {}));
+  status.show(outcome.message, 'error', { scroll: !first });
+  focusField(first);
 }
 
 /* ── static wiring (no network) ── */
@@ -194,6 +202,7 @@ function setup() {
   $('form-complete').addEventListener('submit', onComplete);
   $('form-forgot').addEventListener('submit', onForgot);
   $('form-recovery').addEventListener('submit', onRecovery);
+  $('btn-resend').addEventListener('click', onResend);
   document.querySelector('[data-action="google"]').addEventListener('click', onGoogle);
   setReady(false);
 }
@@ -204,12 +213,24 @@ async function loadSchools() {
 }
 
 /* ── signed-in routing ── */
+/** Signed in with a finished profile: back to the page the visitor came from, once, or on to
+ *  the profile. The new page takes the place of this one, so the Back button does not lead
+ *  here again. `leaving` keeps later sign-in events out: one may arrive while the browser
+ *  is still loading that page, and by then the address is used up. */
+async function leave() {
+  leaving = true;
+  const back = readReturn() || await otherTab;
+  forgetReturn();
+  showServiceState('leaving', back ? 'Taking you back to where you were…' : 'Taking you to your profile…');
+  location.replace(back || '/profile.html');
+}
+
 function route(session) {
   routing ||= (async () => {
     try {
       showServiceState('loading', 'Checking your profile…');
       const outcome = await routeSignedIn(client, session, { eligibility: eligibility.read() });
-      if (outcome.kind === 'profile') { location.assign('/profile.html'); return; }
+      if (outcome.kind === 'profile') { await leave(); return; }
       if (outcome.kind === 'ineligible' || outcome.kind === 'held') { becomeIneligible(); return; }
       if (outcome.kind === 'age-screen') { requireAge(() => showComplete(session, outcome)); return; }
       if (outcome.kind === 'error') {
@@ -241,11 +262,16 @@ function showComplete(session, outcome = {}) {
 async function onLogin(e) {
   e.preventDefault();
   status.clear();
+  placeResend(null);
   await withBusy($('btn-login'), 'Signing in…', async () => {
     flow = 'signing-in';
     const outcome = await signIn(client, { email: $('login-email').value.trim(), password: $('login-password').value });
     flow = null;
-    if (outcome.kind !== 'signed-in') { status.show(outcome.message, 'error'); return; }
+    if (outcome.kind !== 'signed-in') {
+      status.show(outcome.message, 'error');
+      if (outcome.unconfirmed) { resendTo = $('login-email').value.trim(); placeResend($('auth-msg')); }
+      return;
+    }
     await route(outcome.session);
   });
 }
@@ -270,8 +296,14 @@ async function onRegister(e) {
       if (outcome.kind === 'ineligible') { becomeIneligible('form-register'); return; }
       if (outcome.kind === 'age-screen') { requireAge(showRegister); return; }
       if (outcome.kind === 'invalid' || outcome.kind === 'error') { applyFieldErrors('reg', outcome); return; }
-      if (outcome.kind === 'check-email') { showPanel('check-email'); return; }
-      if (outcome.kind === 'profile') { location.assign('/profile.html'); return; }
+      if (outcome.kind === 'check-email') {
+        resendTo = $('reg-email').value.trim();
+        showPanel('check-email');
+        pauseResend();                                 // the first email has just been asked for
+        $('check-title').focus();                      // the long form is gone: do not leave the visitor at the footer
+        return;
+      }
+      if (outcome.kind === 'profile') { await leave(); return; }
       showComplete(outcome.session, outcome);          // account exists, profile needs a retry
     } finally {
       flow = null;
@@ -289,13 +321,56 @@ async function onComplete(e) {
       const outcome = await completeProfile(client, readProfileForm('cp'), { eligibility: eligibility.read() });
       if (outcome.kind === 'ineligible') { becomeIneligible('form-complete'); return; }
       if (outcome.kind === 'age-screen') { requireAge(() => { showPanel('complete'); $('cp-name').focus(); }); return; }
-      if (outcome.kind === 'profile') { status.show('Profile saved. Taking you to your profile…', 'success'); location.assign('/profile.html'); return; }
+      if (outcome.kind === 'profile') { status.show('Profile saved.', 'success'); await leave(); return; }
       if (outcome.kind === 'session-ended') { showPanel('login'); status.show(outcome.message, 'error'); return; }
       applyFieldErrors('cp', outcome);
     } finally {
       flow = null;
     }
   });
+}
+
+/* ── the confirmation email once more ──
+   One block of the page, shown in the "Check your email" panel and under the message that
+   an address is not confirmed yet. A minute has to pass between two tries (the service
+   refuses earlier ones too). The button stays focusable meanwhile, and the seconds are
+   not a live region, so a screen reader is not told every one of them. */
+const RESEND_PAUSE_MS = 60000;
+let resendTo = '', resendAfter = 0, resendTick = null, resending = false;
+
+/** Show the block after `place`, or hide it. */
+function placeResend(place) {
+  resendMsg.clear();
+  $('resend').hidden = !place;
+  if (place) place.after($('resend'));
+}
+
+const resendWait = () => Math.max(0, Math.ceil((resendAfter - Date.now()) / 1000));
+function showResendWait() {
+  clearTimeout(resendTick);
+  const left = resendWait();
+  if (left || resending) $('btn-resend').setAttribute('aria-disabled', 'true');
+  else $('btn-resend').removeAttribute('aria-disabled');
+  $('resend-wait').textContent = left ? `You can send it again in ${left} ${left === 1 ? 'second' : 'seconds'}.` : '';
+  if (left) resendTick = setTimeout(showResendWait, 1000);
+}
+function pauseResend() {
+  resendAfter = Date.now() + RESEND_PAUSE_MS;
+  showResendWait();
+}
+
+async function onResend() {
+  if (resending || resendWait()) return;
+  resending = true;
+  resendMsg.clear();
+  showResendWait();
+  $('btn-resend').textContent = 'Sending…';
+  const outcome = await resendConfirmation(client, resendTo, `${location.origin}/auth.html?mode=complete`);
+  resending = false;
+  $('btn-resend').textContent = 'Send the link again';
+  if (outcome.kind === 'offline' || outcome.kind === 'invalid') showResendWait();   // nothing went out: no need to wait
+  else pauseResend();
+  resendMsg.show(outcome.message, outcome.kind === 'asked' ? 'success' : 'error');
 }
 
 async function onForgot(e) {
@@ -383,6 +458,9 @@ async function main() {
   }
 
   const initial = mode === 'register' && !ACCOUNTS.signupEnabled ? 'login' : mode;
+  answerOtherTabs();
+  // The link in the confirmation email: the page to go back to may be known in the tab that asked for it.
+  if (/[#&]type=signup(?:&|$)/.test(location.hash) && !readReturn()) otherTab = askOtherTabs();
   if (initial === 'complete') showServiceState('loading', 'Checking your sign-in…');
   else if (initial === 'register') requireAge(showRegister);   // age screen before any account details
   else showPanel(initial);                       // requested mode visible immediately (#11)
@@ -399,7 +477,7 @@ async function main() {
   client.auth.onAuthStateChange((event, session) => {
     setTimeout(() => {
       if (event === 'PASSWORD_RECOVERY') { flow = 'recovering'; showPanel('recovery'); showRecoveryForm(); return; }
-      if (flow || routing) return;
+      if (flow || routing || leaving) return;
       if (event === 'SIGNED_IN' && session && initial !== 'recovery') route(session);
     }, 0);
   });
@@ -407,7 +485,7 @@ async function main() {
 
   if (initial === 'recovery') { await startRecovery(urlError); return; }
   if (urlError) {
-    status.show(urlError.expired ? 'That link has expired or was already used. Please sign in or request a new link.'
+    status.show(urlError.expired ? 'That link has expired or was already used. Try to sign in: if your email address still has to be confirmed, you can ask for a new link here.'
       : 'Sign-in could not be completed. Please try again.', 'error');
   }
   const { session } = await currentSession(client);

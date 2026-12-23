@@ -34,6 +34,8 @@ The owner approved staging checks and conditional production publication.
   - Nothing is emailed, and nothing is auto-published.
   - Loading, empty, offline and failed states are shown.
   - It is linked from every lesson, My learning, the profile page and the FAQ page.
+  - Under the list one line says how to have a question removed and whom to write to when a reply worries the member (`support@tkdflow.com`; tell an adult you trust). The line stands in the page itself, so it is there when the list cannot load.
+- **Sign in from the help box:** the sign-in page leads back to the box, with the pose that was showing (`js/lib/return-to.js`). The box is kept in view while the lesson above it is still loading.
 - **`/lesson-faq.html` (public, in the sitemap)** has search and a lesson filter, deep links (`?lesson=…`, `?q=…`, `#faq-<id>`), and plain-text answers. Each answer shows a link to its pose or form, an optional safe `https` reference and its contributor credit. The search and the filter appear with the first published answer. While nothing is published, the page says so and links to the lessons in words, the glossary, the discussion guides and how to ask.
   - It is read through a stateless public request carrying only the public key (`js/lib/public-faq.js`). No account client or session is involved.
   - No questions, answers or endorsements are seeded. The page starts empty until moderators publish.

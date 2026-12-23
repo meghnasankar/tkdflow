@@ -262,6 +262,12 @@ test('public-route copy does not overstate data collection', () => {
 
 test('only the delivery-tested public support alias is published', () => {
   assert.match(read('about.html'), /href="mailto:support@tkdflow\.com"/);
-  for (const file of ['auth.html', 'profile.html', 'founder.html']) assert.doesNotMatch(read(file), /mailto:/i, file);
+  // Since 2026-12-23 the address also stands where a member needs it: a missing email, a wrong age, a worrying reply.
+  for (const file of ['auth.html', 'profile.html', 'lesson-help.html', 'community.html']) {
+    const written = read(file).match(/mailto:[^"]*/gi) || [];
+    assert.ok(written.length > 0, `${file}: names the address`);
+    assert.deepEqual([...new Set(written)], ['mailto:support@tkdflow.com'], `${file}: this address only`);
+  }
+  assert.doesNotMatch(read('founder.html'), /mailto:/i);
   for (const file of ['docs/account-age-policy.md','docs/audit-tracker.md','docs/RELEASE.md']) assert.match(read(file), /Support forwarding delivery was confirmed/);
 });

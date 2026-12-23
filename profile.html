@@ -86,12 +86,11 @@
           <section class="pcard" aria-labelledby="edit-title">
             <div class="pcard-head"><h2 id="edit-title">Edit profile</h2></div>
             <div class="pcard-body">
-              <p id="pmsg" class="form-status" hidden></p>
               <form id="edit-form" novalidate>
                 <div class="form-row">
-                  <div class="form-group">
-                    <label for="p-name">Full name</label>
-                    <input type="text" id="p-name" required maxlength="80" autocomplete="name" aria-describedby="p-name-error">
+                  <div class="form-group form-group-wide">
+                    <label for="p-name">Name <span class="optional">(a first name or nickname is fine)</span></label>
+                    <input type="text" id="p-name" required maxlength="80" autocomplete="given-name" aria-describedby="p-name-error">
                     <p class="field-error" id="p-name-error" hidden></p>
                   </div>
                   <div class="form-group">
@@ -100,16 +99,15 @@
                     <p class="field-help" id="p-username-help">3–20 lowercase letters, numbers or _</p>
                     <p class="field-error" id="p-username-error" hidden></p>
                   </div>
-                </div>
-                <div class="form-row">
                   <div class="form-group">
                     <label for="p-belt">Belt level</label>
                     <select id="p-belt" required aria-describedby="p-belt-error"></select>
                     <p class="field-error" id="p-belt-error" hidden></p>
                   </div>
-                  <div class="form-group">
+                  <div class="form-group form-group-wide">
                     <label for="p-age">Age <span class="optional">(optional, private)</span></label>
-                    <input type="number" id="p-age" min="13" max="99" inputmode="numeric" aria-describedby="p-age-error">
+                    <input type="number" id="p-age" min="13" max="99" inputmode="numeric" aria-describedby="p-age-help p-age-error">
+                    <p class="field-help" id="p-age-help">Turned 18, or saved a wrong age? A new age here does not turn a teen account into an adult one. Write to <a href="mailto:support@tkdflow.com">support@tkdflow.com</a>.</p>
                     <p class="field-error" id="p-age-error" hidden></p>
                   </div>
                 </div>
@@ -130,6 +128,24 @@
                   <p class="field-help" id="p-email-help">Changing your email address is not available online yet.</p>
                 </div>
                 <p class="field-help" id="school-submission-status" role="status"></p>
+                <!-- An adult account is about to become a teen account: js/pages/profile.js asks first. -->
+                <div class="teen-confirm" id="teen-confirm" role="group" aria-labelledby="teen-title" aria-describedby="teen-text" hidden>
+                  <h3 class="panel-title" id="teen-title">Save this age?</h3>
+                  <div id="teen-text">
+                    <p>Your account becomes a teen account, for ages 13 to 17:</p>
+                    <ul>
+                      <li>All your discussions and replies are taken down, also those still waiting for review.</li>
+                      <li>You can no longer post any.</li>
+                      <li>A higher age later does not undo this.</li>
+                    </ul>
+                    <p>Your saved forms, progress and lesson questions stay.</p>
+                  </div>
+                  <div class="panel-actions">
+                    <button type="button" class="btn btn-primary" id="teen-no">Cancel</button>
+                    <button type="button" class="btn btn-secondary" id="teen-yes">Save this age</button>
+                  </div>
+                </div>
+                <p id="pmsg" class="form-status" hidden></p>
                 <button type="submit" class="btn btn-primary" id="btn-save">Save changes</button>
               </form>
             </div>

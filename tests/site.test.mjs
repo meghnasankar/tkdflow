@@ -161,7 +161,7 @@ test('no unsupported statistics or claims ship in pages or data', () => {
   const files = [...pages.map((p) => [p.file, p.html]), ...walk('data', ['.json']).map((f) => [f, read(f)])];
   for (const [file, text] of files) for (const re of banned) assert.doesNotMatch(text, re, `${file} contains ${re}`);
   for (const [file, text] of files) {
-    const guarded = file === 'about.html' ? text.replace(/support@tkdflow\.com/g, '') : text;
+    const guarded = ['about.html', 'auth.html', 'profile.html', 'lesson-help.html', 'community.html'].includes(file) ? text.replace(/support@tkdflow\.com/g, '') : text;
     assert.doesNotMatch(guarded, EMAIL_ADDRESS, file + ' contains an unapproved email address');
   }
 });

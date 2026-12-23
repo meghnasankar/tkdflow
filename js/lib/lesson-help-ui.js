@@ -131,6 +131,9 @@ export function mountLessonHelp({id,title,count=null,player=null,poseName=()=>''
  /* Repaint only when the pose changes; the player also reports every frame. */
  function follow(target){let last=null;target.subscribe(({index})=>{if(index!==last){last=index;state.form?.paint();}});}
  if(state.player)follow(state.player);
+ // Back from sign-in (#lesson-help): what loads above and in this box would push it away. Keep it where the link put it until the
+ // visitor touches the page, as learning-ui.js does for #player.
+ if(location.hash==='#lesson-help'&&typeof ResizeObserver==='function'){const keep=new ResizeObserver(()=>section.scrollIntoView({block:'start',behavior:'instant'})),free=()=>keep.disconnect();keep.observe(document.getElementById('main'));for(const e of ['wheel','touchstart','pointerdown','keydown'])addEventListener(e,free,{once:true,passive:true});setTimeout(free,6000);}
  window.addEventListener('online',()=>{loadAnswers();});
  onSignInElsewhere(()=>{if(!state.client)refreshAccess();});
  loadAnswers();refreshAccess();

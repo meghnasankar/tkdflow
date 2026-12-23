@@ -8,6 +8,7 @@ import { ACCOUNTS } from './config.js';
 import { accountsConfigured, hasStoredSession, sessionStorageKey, storedSessionState, logoutVerdict } from './lib/account-service.js';
 import { h, replaceChildren } from './lib/dom.js';
 import { sharedEligibilityStore, onEligibilityChange, INELIGIBLE } from './lib/age-gate.js';
+import { watchSignInLinks } from './lib/return-to.js';
 
 export function initNav(root = document) {
   const toggle = root.querySelector('.nav-toggle');
@@ -176,4 +177,5 @@ export function prefersReducedMotion() {
 initNav();
 renderAccountNav();
 watchAccountNav();
+watchSignInLinks();
 initYear();
