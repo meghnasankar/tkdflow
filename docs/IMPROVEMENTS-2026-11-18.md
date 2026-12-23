@@ -4451,7 +4451,7 @@ Two changes to the glossary were made at the same time: 33 names of techniques t
 - The finder’s groups Backfist, Palm block, Palm strike and Elbow strike have no link to the glossary yet (Deungjumeok, Batangson, Palgup). These words name a part of the body, and the line “Kukkiwon’s word for the hand” does not fit an elbow.
 - The facts and page numbers were taken over from the two changes and not read again in the sources.
 - The Kukkiwon's server refused automatic requests for its book. Someone should open one page link by hand.
-- Not checked: Safari, Firefox and a real screen reader.
+- A round of practice was played in Safari's engine on a Mac. Not checked: Firefox, a real iPhone and a real screen reader.
 - On a phone held sideways (844 x 390) the first word found starts at 388 px, just below the screen; the count is visible.
 - No source found for "Diamond ready", "Wrist turn" and "Target grab". ITF words are not explained yet.
 
@@ -4520,7 +4520,7 @@ Still open:
 - **Privacy.** The notice says that saved events stay in the browser and what is kept, dated 24 December 2026.
 - **Order of the tabs.** On phones, "Past events" is "Past", so that five tabs fit in the two rows that four had. With letters at 200 % a tab goes to the next row as a whole.
 
-Checked: tests for the storage, the page and the files (the files are read by a strict reader written for the tests: line ends, folding, escaping, one UID per entry, all-day dates, end after the last day); in a browser at 320, 360, 390, 430, 667 x 375, 768, 844 x 390, 1024 and 1280 px, with letters at 200 %, with the keyboard, and with storage refused. No event in the list is canceled or postponed now, so those cards were looked at in a copy of the list with such events, at 320, 390 and 1024 px.
+Checked: tests for the storage, the page and the files (the files are read by a strict reader written for the tests: line ends, folding, escaping, one UID per entry, all-day dates, end after the last day); in Safari's engine on a Mac (save, leave the page, Back, the Saved tab); in a browser at 320, 360, 390, 430, 667 x 375, 768, 844 x 390, 1024 and 1280 px, with letters at 200 %, with the keyboard, and with storage refused. No event in the list is canceled or postponed now, so those cards were looked at in a copy of the list with such events, at 320, 390 and 1024 px.
 
 Open:
 - After the release, check that `https://tkdflow.com/calendars/united-states.ics` answers with the type `text/calendar`. The host should give it by the ending of the file, and no header rule stands against it, but that could not be seen before the release. If not, the host's settings need a header rule for `/calendars/`.
@@ -4562,9 +4562,10 @@ Open:
 
 #### Still open
 
-- Checked in Chrome only. Safari, Firefox and a real screen reader were not tried.
+- Checked in Chrome, and in Safari's engine on a Mac at phone size: typing, following an answer, Back, and the box on "Page not found". Firefox, a real iPhone and a real screen reader were not tried.
 - The answer "Community guidelines" leads to the top of the Community page. The heading stands below a list that loads later and pushes it down, so a link to it would land in the wrong place.
 - While typing, the words stay in the browser. A shared link, a reload and the box on "Page not found" send the address with the words to the site's host; the privacy text on About says so.
-- Some searches find nothing, because the site has nothing about them: "karate", "stretching", "breaking boards", "axe kick", "belt test". They show what visitors may miss.
+- Some searches find nothing, because the site has nothing about them: "karate", "stretching", "hook kick", "dojang rules". They show what visitors may miss.
 - A tie "in black belt sparring" finds nothing as one search and offers the single words.
+- Words for things that a page offers but does not say ("practice sheet", "for teachers", "how long is a round", "breaking boards") were added after 50 searches in visitors' words.
 - The index has to be made again (`npm run sync`) after every change to the text of a page or to the glossary.
