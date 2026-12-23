@@ -32,14 +32,15 @@ const eligibility = sharedEligibilityStore();   // shared with the site header, 
 
 const publicLinks = () => [
   h('a', { class: 'btn btn-primary', href: '/forms.html' }, 'Browse the forms library'),
-  h('a', { class: 'btn btn-secondary', href: '/taegeuk-1.html' }, 'Open the Taegeuk Il Jang lesson'),
+  h('a', { class: 'btn btn-secondary', href: '/start-here.html' }, 'New here? Start here'),
+  h('a', { class: 'btn btn-secondary', href: '/learning.html' }, 'My learning'),
 ];
 
 const HELD_TITLE = 'This account is on hold';
 const HELD_TEXT =
   'TKDflow individual accounts are for ages 13 and over. The age recorded on this profile is under 13, so the profile '
   + 'can’t be viewed or edited here. Nothing has been deleted; the site owner will '
-  + 'review held accounts before member accounts reopen. The forms library and lessons work without signing in.';
+  + 'review held accounts. The forms library and lessons work without signing in.';
 
 function showHeld() {
   eligibility.record('under-13');

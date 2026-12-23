@@ -46,7 +46,7 @@ export const STYLE_TERMS = Object.freeze({
 function haystack(form) {
   return [form.id, form.name, form.koreanName, ...(form.aliases || []), form.meaning, form.series, form.organization,
     ...(STYLE_TERMS[form.category] || []),
-    form.beltLabel, `${form.belt} belt`, form.difficultyLabel, form.description, form.thumbnail?.alt, ...(form.tags || [])]
+    'forms', form.beltLabel, `${form.belt} belt`, form.difficultyLabel, form.description, form.thumbnail?.alt, ...(form.tags || [])]
     .map(normalize).join('|');
 }
 
@@ -99,6 +99,23 @@ function passes(form, state, skip, exact = null) {
   if (skip !== 'level' && state.level !== 'all' && String(form.difficulty) !== state.level) return false;
   if (skip !== 'lesson' && state.lesson && !form.lessonUrl) return false;
   return true;
+}
+
+/* "White belt" as people type it, or its grade. */
+const WHITE_BELT = /\b(?:white(?:[\s-]*belts?)?|10(?:th)?[\s-]*(?:gup|geup|kup))\b/i;
+export const asksForWhiteBelt = (q) => WHITE_BELT.test(q || '');
+
+/** The first WT form, when asking for white-belt forms leaves it out; else null. WT / Kukkiwon schools usually start with Taegeuk
+ *  Il Jang, but it is filed under yellow, so White (or a search such as "white belt poomsae") shows no WT form at all. The page
+ *  then says where it is. The other filters and words still count: nothing is said for ITF, or for "white belt kick". Words that no
+ *  form's text has ("tkd", "my", "test") do not tell which form is meant, except after "white" alone ("white crane"). */
+export function firstWtForm(forms, state) {
+  const asked = WHITE_BELT.exec(state.q || '')?.[0];
+  if (!(state.belt === 'white' || (asked && state.belt === 'all'))) return null;
+  const first = forms.find((f) => f.id === 'taegeuk-1');
+  const words = asked ? state.q.replace(asked, ' ').replace(/\b(?:tae[\s-]*kwon[\s-]*do|curriculum)\b/gi, ' ').split(/\s+/) : [state.q];
+  const others = { ...state, q: words.filter((w) => !asked || /^white$/i.test(asked) || forms.some((f) => matchesQuery(f, w))).join(' ') };
+  return first && first.belt !== 'white' && passes(first, others, 'belt', exactNameMatches(forms, others.q)) ? first : null;
 }
 
 export function sortForms(forms, sort) {

@@ -120,6 +120,8 @@ export class MiniElement extends MiniNode{
  }
  reset(){for(const el of this.querySelectorAll('input,textarea,select'))el._value=null;}
  scrollIntoView(options){documentRef.scrolls.push({element:this,options});}
+ /* No layout here: a test that needs an element's place on the screen sets `rect`. */
+ getBoundingClientRect(){return this.rect||{top:0,bottom:0,left:0,right:0,width:0,height:0};}
  matches(selector){return selector.split(',').some(part=>matchComplex(this,part.trim()));}
  closest(selector){for(let n=this;n instanceof MiniElement;n=n.parentNode)if(n.matches(selector))return n;return null;}
  querySelectorAll(selector){const out=[];const walk=n=>{for(const c of n.children){if(c.matches(selector))out.push(c);walk(c);}};walk(this);return out;}

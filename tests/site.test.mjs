@@ -345,3 +345,10 @@ test('public files carry no voluntary AI or tool credits; provenance stays in de
   assert.ok(ignored.has('docs'), 'docs/ is excluded from deployment');
   assert.doesNotMatch(read('scripts/build-companions.mjs'), CREDIT, 'the companion generator cannot add it back');
 });
+
+test('every page address inside a script exists', () => {
+  const scripts = (dir) => readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? scripts(`${dir}/${e.name}`) : e.name.endsWith('.js') ? [`${dir}/${e.name}`] : []));
+  let found = 0;
+  for (const file of scripts('js')) for (const [, page] of read(file).matchAll(/['"`]\/((?:[\w-]+\/)*[\w-]+\.html)(?=['"`?#])/g)) { found += 1; assert.ok(existsSync(join(ROOT, page)), `${file}: /${page}`); }
+  assert.ok(found > 30, `${found} addresses`);
+});

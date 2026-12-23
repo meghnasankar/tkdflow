@@ -77,6 +77,15 @@ test('lesson tools described are the controls the lesson player actually has',()
  assert.match(tools,/Press Escape/);
 });
 
+test('1× is called a teaching pace, here and beside Speed on every lesson page, never full speed',()=>{
+ assert.doesNotMatch(plain(html),/full speed/i);
+ assert.match(plain(html),/Watch it once at 1×, our teaching pace; a real performance is much faster\./);assert.match(plain(section('sh-tools')),/1× is a teaching pace[^.]*turn the voice off to shorten them\./);
+ for(const {lessonUrl} of JSON.parse(read('data/forms.json'))){
+  const page=read(lessonUrl);assert.match(page,/<select class="speed-select" id="speed" aria-describedby="speed-note">/,lessonUrl);
+  assert.match(page,/<\/label>\s*<p class="speed-note" id="speed-note">1× is a teaching pace\. Voice off shortens the pauses\.<\/p>\s*<\/div>/,lessonUrl);
+ }
+});
+
 test('directions are explained relative to the performer, never as a mirror that tracks turns',()=>{
  const reading=plain(section('sh-reading'));
  assert.match(reading,/performer’s own left and right/);

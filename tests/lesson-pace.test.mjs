@@ -18,7 +18,7 @@ const furthest=(p,q)=>{const a=joints(p);return Math.max(...joints(q).map((v,i)=
 test('with the voice off the clock passes over the waiting only: nothing on the performer moves in what it leaves out',()=>{
  let skips=0,saved=0;const moves={};
  for(const {id,motion:m} of lessons){
-  let most=0;moves[id]=0;
+  let most=0;moves[id]=0;const before=saved;
   for(let t=0;t<m.DURATION;){
    const on=m.skipWait(t);assert.ok(on>=t&&on<=m.DURATION,`${id} at ${t.toFixed(2)}: the clock never goes back`);
    if(on<=t+1e-9){t+=1/30;continue;}
@@ -26,6 +26,7 @@ test('with the voice off the clock passes over the waiting only: nothing on the 
    const still=m.poseAtTime(t);for(let k=1;k<=6;k++){most=Math.max(most,furthest(still,m.poseAtTime(t+(on-t)*k/6)));moves[id]=Math.max(moves[id],furthest(still,m.poseAtTime(t+(on+.35-t)*k/6)));}
    t=on+1e-6;
   }
+  assert.ok(saved-before>2,`${id}: only ${(saved-before).toFixed(1)} s shorter, and the line beside Speed says that the pauses are`);
   assert.ok(most<.005,`${id}: something moves ${(most*100).toFixed(2)} cm while the clock is moved on`);
  }
  assert.ok(skips>800&&saved>600,`${skips} waits, ${saved.toFixed(0)} s in all`);

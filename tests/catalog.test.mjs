@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import {
-  applyState, facetCounts, stateFromParams, stateToParams, DEFAULT_STATE, matchesQuery, destinationFor, formRecordProblem, normalize, matchRank,
+  applyState, facetCounts, stateFromParams, stateToParams, DEFAULT_STATE, matchesQuery, destinationFor, formRecordProblem, normalize, matchRank, firstWtForm,
 } from '../js/lib/catalog.js';
 
 const forms = JSON.parse(readFileSync(new URL('../data/forms.json', import.meta.url), 'utf8'));
@@ -158,9 +158,29 @@ test('a chosen sort, filters, exact names and the URL are unchanged by search ra
   assert.deepEqual(applyState(forms, S()).map((f) => f.id), forms.map((f) => f.id), 'no search keeps curriculum order');
 });
 
+test('asking for white-belt forms points to the first WT form, which is filed under yellow', () => {
+  const said = (over) => firstWtForm(forms, S(over))?.id ?? null, first = forms.find((f) => f.id === 'taegeuk-1');
+  assert.equal(first.belt, 'yellow', 'while it is, it needs pointing out'); assert.equal(first, forms.find((f) => f.category === 'wt'), 'the first WT form in the library');
+  for (const over of [{ belt: 'white' }, { belt: 'white', org: 'wt' }, { belt: 'white', q: 'taegeuk' }, { q: 'white belt' }, { q: ' White ' }, { q: 'white belts', org: 'wt' },
+    ...['white belt forms', 'white belt poomsae', 'poomsae for a white belt', 'taekwondo white belt', 'my white belt form', 'WT white belt', 'White-belt form', 'whitebelt', 'beginner white belt', 'tkd white belt', 'tae kwon do white belt', 'white belt curriculum', 'white belt test', 'kids white belt', 'white belt poomse', '10th gup', '10th geup', '10 kup'].map((q) => ({ q }))]) {
+    assert.equal(said(over), 'taegeuk-1', JSON.stringify(over));
+    assert.ok(!applyState(forms, S(over)).includes(first), 'and it is not among the results');
+  }
+  for (const over of [{}, { belt: 'yellow' }, { belt: 'white', org: 'itf' }, { belt: 'white', org: 'ata' }, { belt: 'white', level: '5' }, { belt: 'white', q: 'koryo' }, { belt: 'white', q: 'Taegeuk Ee Jang' }, { q: 'white belt', belt: 'yellow' },
+    ...['white belt itf', 'white belt patterns', 'Songahm white belt', 'white belt kick', 'whiteboard', '110 gup', '1 gup'].map((q) => ({ q })), { q: 'white crane' }]) {
+    assert.equal(said(over), null, JSON.stringify(over));
+  }
+  assert.equal(firstWtForm(forms.map((f) => (f.id === 'taegeuk-1' ? { ...f, belt: 'white' } : f)), S({ belt: 'white' })), null, 'filed under white, it would be among the results');
+  assert.equal(firstWtForm([], S({ belt: 'white' })), null);
+  const found = (q) => applyState(forms, S({ q })).map((f) => f.id);   // the plural finds what the singular does
+  assert.deepEqual(found('white belt forms'), ['chon-ji', 'songahm-1']);assert.deepEqual(found('itf white belt forms'), ['chon-ji']);
+  assert.deepEqual(found('koryo forms'), ['koryo']);assert.deepEqual(found('black belt forms'), found('black belt form'));
+});
+
 test('the belt filter says colours are typical, not a school rule, and links to the school list', () => {
   const html = readFileSync(new URL('../forms.html', import.meta.url), 'utf8');
   const group = html.slice(html.indexOf('<legend>Belt color</legend>') - 80, html.indexOf('id="level-options"'));
   assert.match(group, /<fieldset class="filter-group" aria-describedby="belt-note">/);
   assert.match(group, /<p class="filter-note" id="belt-note">[^<]*not a rule[^<]*<a href="\/school-forms\.html">/);
+  assert.match(group, /Taegeuk Il Jang, the first WT form, is under Yellow\./, 'with WT chosen, White is grayed out: the note says where to look');
 });

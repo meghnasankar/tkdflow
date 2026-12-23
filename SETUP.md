@@ -20,6 +20,7 @@ options, SMTP, applied SQL) are owner records, kept in the dated sections at the
 | `layout/pages.json` | Page titles, descriptions, canonical URLs, sitemap/noindex flags |
 | `styles.css`, `css/*.css` | Global and page styles (no inline styles — CSP forbids them) |
 | `js/site.js` | Navigation + account link, loaded on every page (works without Supabase) |
+| `js/load-check.js` | On the lessons and the referee page: says so, and offers a reload, when the page’s own script did not arrive |
 | `js/config.js` | Public site + account-service configuration |
 | `js/lib/*.js` | Tested logic: catalogue, events, auth flows, validation, DOM helpers |
 | `js/pages/*.js` | One controller per page |

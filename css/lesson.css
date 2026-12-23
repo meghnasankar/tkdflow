@@ -107,7 +107,7 @@
 .lesson-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
 .lesson-voice-toggle { min-width: 86px; }
 .lesson-voice-toggle[aria-pressed="true"], .lesson-effects-toggle[aria-pressed="true"] { background: var(--navy); color: white; }
-.lesson-voice-toggle:disabled, .lesson-effects-toggle:disabled { opacity: .6; }
+.lesson-voice-toggle:disabled, .lesson-effects-toggle:disabled, .lesson-study-toggle:disabled { opacity: .6; }
 .voice-caption { color: var(--navy); font-size: .84rem; line-height: 1.4; margin-top: 5px; }
 .voice-caption:empty { display: none; }
 #lesson-audio, #lesson-effects { display: none; }
@@ -127,10 +127,10 @@
 #lesson-canvas { touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
 #lesson-canvas[data-dragging="true"] { cursor: grabbing; }
 .lesson-study #lesson-canvas { touch-action: none; }
-.canvas-wrap { position: relative; display: block; padding: 0; height: min(48svh, 360px); min-height: 200px; aspect-ratio: auto; background: #e8edf1; overflow: hidden; }
+.canvas-wrap { scroll-margin-top: 84px; position: relative; display: block; padding: 0; height: min(48svh, 360px); min-height: 200px; aspect-ratio: auto; background: #e8edf1; overflow: hidden; }
 #lesson-canvas { display: block; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; border-radius: 0; }
 #lesson-canvas[hidden] { display: none; }
-.character-loading, .lesson-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--navy); background: #e8edf1; }
+.character-loading, .lesson-fallback { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; padding: 20px; text-align: center; color: var(--navy); background: #e8edf1; }
 .character-loading[hidden], .lesson-fallback[hidden] { display: none; }
 .progress-wrap { display: flex; align-items: center; gap: 10px; }
 #lesson-progress { min-width: 0; flex: 1; }
@@ -140,6 +140,8 @@
 .lesson-controls { padding: 8px 12px 14px; gap: 6px; }
 .lesson-controls .speed-label { margin-left: 0; }
 .lesson-controls .speed-select { min-width: 70px; }
+.speed-note { flex: 1 0 100%; font-size: .78rem; text-align: center; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* an iPhone held sideways would enlarge it */
+@media (max-width: 480px) { .speed-note { flex-basis: 150px; text-align: left; } }   /* beside Speed: the pose’s name stays where it was */
 /* The timeline and playback bar sit directly under the view; the current move's card follows them. */
 .move-info { border-top: 1px solid var(--gray-100); }
 /* One playback bar for the page and Study view. The primary row is Previous | Play/Pause (large, always
@@ -150,7 +152,13 @@
 .lesson-controls { row-gap: 4px; }
 .lesson-controls::after { content: ""; order: 1; flex-basis: 100%; height: 0; }
 .lesson-controls > #btn-first, .lesson-controls > #frame-prev, .lesson-controls > #frame-next,
-.lesson-controls > #btn-last, .lesson-controls > #btn-replay-move, .lesson-controls > .speed-label { order: 2; }
+.lesson-controls > #btn-last, .lesson-controls > #btn-replay-move, .lesson-controls > .speed-label, .lesson-controls > .speed-note { order: 2; }
+/* Phones from 360 to 389 px: Replay move still fits beside the step buttons, as at 390 px, so Speed and its line share the last row. */
+@media (max-width: 389px) {
+  body:not(.lesson-study) .lesson-controls { column-gap: 4px; }
+  body:not(.lesson-study) .lesson-replay { padding: 0 5px; gap: 4px; }
+  body:not(.lesson-study) .lesson-replay > [aria-hidden] { display: flex; justify-content: center; flex: 0 0 11px; min-width: 0; }   /* the arrow is wider in some phones' fonts, and 2 px are to spare */
+}
 /* First play: a large "Play lesson" button centered over the view until playback first starts. The layer
    itself takes no pointer events, so dragging anywhere around the button still turns the camera. */
 .lesson-start { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; pointer-events: none; }
@@ -189,7 +197,7 @@
 .lesson-study .move-counter { font-size: .65rem; }
 /* The whole spoken instruction is shown (no clamp); the canvas row absorbs it. */
 .lesson-study .voice-caption { font-size: .75rem; line-height: 1.3; margin-top: 3px; }
-.lesson-study .move-desc, .lesson-study .move-korean, .lesson-study .player-keys, .lesson-study .pose-share { display: none; }
+.lesson-study .move-desc, .lesson-study .move-korean, .lesson-study .player-keys, .lesson-study .pose-share, .lesson-study .speed-note { display: none; }
 .lesson-study .lesson-controls { padding: 4px 10px 8px; }
 .lesson-study .progress-wrap { padding: 2px 12px; }
 @media(max-width:760px){ .lesson-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "player" "list" "info"; } }

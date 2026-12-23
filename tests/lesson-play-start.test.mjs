@@ -221,7 +221,7 @@ test('Play and Replay move wait for the performer: nothing starts over an empty 
   const p=await page(id);
   try{
    for(const b of ['btn-play','btn-replay-move'])assert.equal(p.$(b).disabled,true,`${id}: ${b} while the performer loads`);
-   for(const go of [()=>p.press('k'),()=>p.press(' '),()=>p.click(p.$('btn-play'))]){go();assert.equal(p.playing(),false,id);}
+   for(const go of [()=>p.press('k'),()=>p.press(' '),()=>p.press('r'),()=>p.click(p.$('btn-play')),()=>p.click(p.$('btn-replay-move'))]){go();assert.equal(p.playing(),false,id);}
    p.load();for(const b of ['btn-play','btn-replay-move'])assert.equal(p.$(b).disabled,false,`${id}: ${b} once she is there`);
    p.press('k');assert.equal(p.playing(),true);
   }finally{await p.stop();}
@@ -271,6 +271,25 @@ test('sound on the page: the voice is the clock, a stop from outside stops the l
  }finally{await p.stop();}
 });
 
+test('choosing a pose in the list brings the view back when it is out of sight, and moves nothing when it can be seen',async()=>{
+ const p=await page('koryo',{ready:true}),{doc,win}=p.env;
+ try{
+  const wrap=doc.querySelector('.canvas-wrap'),bar=doc.createElement('nav');bar.className='navbar';bar.rect={top:0,bottom:69};doc.body.append(bar);win.innerHeight=844;
+  const later=ms=>new Promise(r=>setTimeout(r,ms)),tap=row=>{p.click(doc.querySelectorAll('.move-row')[row]);assert.equal(p.pose(),row+1,'the pose is chosen at once');};
+  const from=async(top,row)=>{wrap.rect={top,bottom:top+360,height:360};doc.scrolls.length=0;tap(row);await later(400);return doc.scrolls.map(s=>s.element===wrap&&s.options.block);};
+  assert.deepEqual(await from(-1029,9),['start'],'a phone: the view is far above the list');
+  assert.deepEqual(await from(-120,10),['start'],'only 171 of its 360 px show below the header');
+  assert.deepEqual(await from(-90,11),[],'more than half can be seen');
+  assert.deepEqual(await from(106,12),[],'a wide screen: the view is beside the list');
+  assert.deepEqual(await from(700,13),['start'],'below the screen');
+  // A quick double tap: the page is still where it was when the second tap comes, and moves once.
+  wrap.rect={top:-1029,bottom:-669,height:360};doc.scrolls.length=0;tap(14);await later(200);assert.equal(doc.scrolls.length,0);tap(14);await later(200);assert.equal(doc.scrolls.length,0,'the wait starts again');await later(250);assert.equal(doc.scrolls.length,1);
+  doc.scrolls.length=0;wrap.rect={top:-1029,bottom:-669,height:360};for(const id of ['btn-next','btn-prev','frame-next','btn-last'])p.click(p.$(id));await later(400);assert.equal(doc.scrolls.length,0,'the buttons beside the view leave the page where it is');
+ }finally{await p.stop();}
+ const header=parseFloat(read('styles.css').match(/\.navbar \.container \{ min-height: (\d+)px/)[1]);
+ assert.ok(parseFloat(css.match(/\n\.canvas-wrap \{ scroll-margin-top: (\d+)px/)[1])>header,'the view stops below the header');
+});
+
 /* ── markup and stylesheet ── */
 const PRIMARY=['btn-prev','btn-play','btn-next'],SECONDARY=['btn-first','frame-prev','frame-next','btn-last','btn-replay-move','speed'];
 const controlsOf=html=>html.match(/<div class="lesson-controls"[^]*?<\/div>/)[0];
@@ -287,14 +306,14 @@ test('all 23 lesson pages: start button over the view; timeline and bar follow t
   assert.doesNotMatch(html,/\bautoplay\b/,`${url}: nothing autoplays`);
   const ids=[...controlsOf(html).matchAll(/<(?:button|select) [^>]*id="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(ids,[...PRIMARY,...SECONDARY],`${url}: primary row first, then the secondary controls`);
-  assert.match(controlsOf(html),/id="btn-play" aria-label="Play"><span aria-hidden="true">▶<\/span><span id="play-label">Play<\/span>/,`${url}: Play keeps its visible label`);
+  assert.match(controlsOf(html),/id="btn-play" aria-label="Play" disabled><span aria-hidden="true">▶<\/span><span id="play-label">Play<\/span>/,`${url}: Play keeps its visible label, and is off until the performer is there`);
  }
  // Keyboard order on a real page: Tab reaches the start button, the time slider, then the bar in the order it is seen.
  const env=installDom({url:'https://tkdflow.com/koryo.html'}),html=read('koryo.html');
  try{
   parseInto(env.doc,env.doc.body,html.slice(html.indexOf('<main'),html.indexOf('</main>')+7));
   const region=env.doc.getElementById('player-region');
-  const tab=region.querySelectorAll('button,select,input,a').filter(e=>!e.closest('.lesson-view-toolbar')).map(e=>e.id);
+  const tab=region.querySelectorAll('button,select,input,a').filter(e=>!e.closest('.lesson-view-toolbar, #character-loading')).map(e=>e.id);   // (a reload link shows only while loading)
   assert.deepEqual(tab.slice(0,2+PRIMARY.length+SECONDARY.length),['btn-start','lesson-progress',...PRIMARY,...SECONDARY]);
  }finally{env.restore();}
 });
@@ -345,7 +364,7 @@ test('stylesheet: one shared two-tier bar; the rows fit a 320 px phone with 44 p
  assert.match(css,/\n\.lesson-controls::after \{ content: ""; order: 1; flex-basis: 100%; height: 0; \}/,'the row break, shared by page and Study view');
  // The secondary controls sit after the break (order 2) and the primary ones before it (default 0): exactly the markup's split.
  const ORDER=/(^|[;\s])order:/,second=RULES.find(r=>/(^|[;\s])order: 2/.test(r.body)&&!r.media);
- assert.deepEqual(second.selector.split(',').map(s=>s.trim().replace('.lesson-controls > ','')),['#btn-first','#frame-prev','#frame-next','#btn-last','#btn-replay-move','.speed-label']);
+ assert.deepEqual(second.selector.split(',').map(s=>s.trim().replace('.lesson-controls > ','')),['#btn-first','#frame-prev','#frame-next','#btn-last','#btn-replay-move','.speed-label','.speed-note']);
  assert.ok(!RULES.some(r=>ORDER.test(r.body)&&r!==second&&!/::after/.test(r.selector)),'no other reordering, so tab order is the seen order');
  const ctrl=44,play=132,primaryRow=ctrl+play+ctrl+2*gap;
  const pageWidth=320-2*phonePad-2-2*barPad;               // container padding, card border, bar padding
@@ -355,6 +374,19 @@ test('stylesheet: one shared two-tier bar; the rows fit a 320 px phone with 44 p
  assert.ok(4*ctrl+3*gap<=pageWidth,'First, frame steps and Last fit one secondary row');
  assert.match(css,/\.lesson-study \.player-card \{ inset: 8px;/);assert.match(css,/\.lesson-study \.lesson-controls \{ padding: 4px 10px 8px; \}/);
  assert.ok(!RULES.some(r=>r.selector.includes('.lesson-controls')&&/display: grid/.test(r.body)),'no fixed grid that would clip or squeeze controls');
+ // From 360 px on, Replay move fits beside the step buttons and Speed shares the next row with its line, so the pose's name stays where it was. “Replay move” is 81 px wide as drawn, with a border of 1.5 px, and the Speed control 123 px, 70 of them its list. The arrow is 13.2 px wide in Android's font: on narrow phones it has a width of its own, and from the next pixel on there is room for it.
+ const upTo=389,narrow=RULES.filter(r=>r.media===`@media (max-width: ${upTo}px)`),near=parseFloat(prop(narrow.find(r=>r.selector.endsWith(' .lesson-controls')),'column-gap')),replay=narrow.find(r=>r.selector.endsWith(' .lesson-replay')),pad=parseFloat(prop(replay,'padding').split(' ')[1]),arrow=/flex: 0 0 (\d+)px; min-width: 0;/.exec(narrow.find(r=>r.selector.endsWith(' .lesson-replay > [aria-hidden]')).body)[1];
+ const inside=360-2*phonePad-2-2*barPad,line=parseFloat(prop(RULES.find(r=>r.selector==='.speed-note'&&r.media),'flex-basis'));
+ assert.ok(4*ctrl+4*near+Number(arrow)+parseFloat(prop(replay,'gap'))+81+3+2*pad<=inside,`360 px: the step buttons and Replay move in ${inside} px`);
+ const usual=RULES.find(r=>r.selector==='.lesson-ctrl.lesson-replay'&&!r.media),wider=upTo+1-2*phonePad-2-2*barPad;
+ assert.ok(4*ctrl+4*gap+13.2+parseFloat(prop(usual,'gap'))+81+3+2*parseFloat(prop(usual,'padding').split(' ')[1])<=wider,`${upTo+1} px: the same row at its usual sizes in ${wider} px`);
+ assert.equal(prop(RULES.find(r=>r.selector==='.lesson-controls .speed-select'&&!r.media),'min-width'),'70px');
+ assert.ok(123+near+line<=inside,`360 px: Speed and its line in ${inside} px`);
+ assert.ok(narrow.every(r=>r.selector.startsWith('body:not(.lesson-study) ')),'Study view keeps its own sizes');
+ const note=RULES.filter(r=>/\.speed-note$/.test(r.selector)||r.selector.includes('.speed-note,'));assert.equal(prop(RULES.find(r=>r.selector==='.speed-note'&&!r.media),'flex'),'1 0 100%','a line of its own on wider screens');
+ assert.match(RULES.find(r=>r.selector==='.speed-note'&&!r.media).body,/-webkit-text-size-adjust: 100%; text-size-adjust: 100%;/,'an iPhone held sideways leaves its size alone');
+ assert.deepEqual(note.filter(r=>/display: none/.test(r.body)).map(r=>[r.media,/^\.lesson-study .*\.lesson-study \.speed-note$/s.test(r.selector)]),[['',true]],'the line is left out in Study view only');
+ assert.ok(RULES.some(r=>r.selector.split(/,\s*/).includes('.lesson-study-toggle:disabled')&&parseFloat(prop(r,'opacity'))<1),'a switched-off Study view button looks it');
  const phone=RULES.filter(r=>r.media===PHONE&&/lesson-play|lesson-ctrl|lesson-controls/.test(r.selector));
  assert.deepEqual(phone.map(r=>r.selector),['.lesson-study .lesson-play'],'phone Study only makes Play a little shorter');
  assert.equal(prop(phone[0],'height'),'48px');

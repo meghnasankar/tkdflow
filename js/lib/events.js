@@ -63,13 +63,44 @@ export function isCalendarDate(value) {
 
 export const DEFAULT_FILTERS = Object.freeze({ status: 'upcoming', style: 'all', level: 'all', country: 'all', type: 'all', month: '', q: '', year: 'all', region: 'all', organization: 'all', major: false, kind: 'all' });
 
-/** Search the visible event vocabulary, accepting accents, punctuation and any word order. */
+/* US and Canadian places end in two letters ("Allen, TX, United States"); people search for the full name. */
+const REGION_NAMES = {
+  US: {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',PR:'Puerto Rico',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'},
+  CA: {AB:'Alberta',BC:'British Columbia',MB:'Manitoba',NB:'New Brunswick',NL:'Newfoundland and Labrador',NS:'Nova Scotia',NT:'Northwest Territories',NU:'Nunavut',ON:'Ontario',PE:'Prince Edward Island',QC:'Quebec',SK:'Saskatchewan',YT:'Yukon'},
+};
+/** The state or province of a US or Canadian event, or ''. */
+export function regionName(ev) {
+  return REGION_NAMES[ev.countryCode]?.[/, ([A-Z]{2})(?:,|$)/.exec(ev.location || '')?.[1]] || '';
+}
+
+/** Who may enter, where the organizer limits it. ATA's tournament rules keep a Class C event to the students of one school owner, or of
+ *  owners who combine their schools for it; its event pages say "only school owner students can compete in this tournament". */
+export function entryNote(ev) {
+  return ev.organization === 'ATA' && ev.organiserClass === 'Class C'
+    ? 'Class C is an in-school tournament: students can compete only if their school’s owner is hosting or co-hosting it. Ask your school before planning.' : '';
+}
+/** An event's own notes, without the "ATA Class C." that the entry note already says. */
+export function otherNotes(ev) {
+  return entryNote(ev) ? String(ev.notes || '').replace(/^ATA Class C\.\s*/, '') : ev.notes || '';
+}
+
 const searchText = value => String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const REGIONS = Object.values(REGION_NAMES).flatMap(names => Object.values(names)).map(searchText).sort((a, b) => b.length - a.length);
+/** Words that say something of their own when they are not followed by the rest of a state's name: "India" is not Indiana, and "South
+ *  America" not South Dakota. */
+const NOT_A_STATE = ['india', 'mexico', 'south', 'british'], partOfState = term => term.length > 2 && !NOT_A_STATE.includes(term);
+/** Search the visible event vocabulary, accepting accents, punctuation and any word order. A full state or province name is looked up
+ *  as one name, longest first: "North Carolina" is not "Carolina" in "North America", "Virginia" is not West Virginia and "Kansas" not
+ *  Arkansas, even where an event's title has the longer name. A name that is still being typed ("calif", "south car") and part of one
+ *  ("carolina") count too. */
 export function matchesEventQuery(ev, query) {
   const aliases = {US:'USA United States America',GB:'UK Great Britain United Kingdom',KR:'Korea South Korea',AE:'UAE United Arab Emirates'};
   const text=searchText([ev.name,ev.location,ev.country,ev.countryCode,aliases[ev.countryCode],ev.organization,ev.region,ev.kind,ev.style,{wt:'Kukkiwon',ata:'Songahm',itf:'Chang Hon'}[ev.style],ev.level,ev.level==='local'?'regional':'',...(ev.eventTypes || []).map(type=>({poomsae:'poomsae forms',patterns:'patterns tul'}[type]||type))].join(' '));
-  const words=text.split(/\s+/);
-  return searchText(query).split(/\s+/).filter(Boolean).every(term=>term.length<=2?words.includes(term):text.includes(term));
+  const words=text.split(' '),region=searchText(regionName(ev)),q=searchText(query),named=REGIONS.find(name=>` ${q} `.includes(` ${name} `));
+  if(partOfState(q)&&region.startsWith(q))return true;
+  if(named&&region!==named&&!` ${text} `.split(` ${region} `).join(' ').includes(` ${named} `))return false;
+  return (named?` ${q} `.replace(` ${named} `,' '):q).split(' ').filter(Boolean).every(term=>term.length<=2||term==='india'?words.includes(term)
+    :text.includes(term)||(partOfState(term)&&region.split(' ').some(word=>word.startsWith(term))));
 }
 function matchesEvent(ev,f,status,skip) {
   if(skip!=='status') {

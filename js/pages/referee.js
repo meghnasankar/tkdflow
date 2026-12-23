@@ -106,13 +106,13 @@ function closeConfirm(message) {
 function init() {
   progress = createProgress(storage(), IDS);
   renderList();
+  $('rf-play').disabled = $('rf-replay').disabled = true;   // off in the page too, but Firefox turns them back on when it reloads a page that had them on
   try {
     arena = createArena($('rf-canvas'), {
-      onReady() { $('rf-status').textContent = ''; },   // the arena redraws itself; a scrub made while loading is kept
+      onReady() { $('rf-status').textContent = ''; $('rf-play').disabled = $('rf-replay').disabled = false; },   // the arena redraws itself; a scrub made while loading is kept
       onError() { $('rf-status').textContent = 'The 3D fighters could not load. The description below has everything needed to answer.'; $('rf-steps-box').open = true; },
       onFrame({time, playing}) { updateTime(time); $('rf-play').textContent = playing ? 'Pause' : 'Play'; }
     });
-    $('rf-status').textContent = 'Loading the fighters…';
   } catch {
     $('rf-status').textContent = 'This browser can’t show the 3D arena. The description below has everything needed to answer.';
     $('rf-steps-box').open = true;

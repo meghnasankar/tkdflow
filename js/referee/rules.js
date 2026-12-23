@@ -14,7 +14,7 @@ export const PROFILES = Object.freeze({
     headContact: 'light', turningHeadBonus: false
   },
   'aau-grassroot': {
-    id: 'aau-grassroot', name: 'AAU Taekwondo Grassroot Olympic-style sparring (no head contact), effective 1 November 2026', short: 'AAU Grassroot',
+    id: 'aau-grassroot', name: 'AAU Taekwondo Grassroot Olympic-style sparring, effective 1 November 2026', short: 'AAU Grassroot',
     source: {title: 'AAU Taekwondo Competition Rules & Regulations Handbook, effective 11-01-2026', url: 'https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing', publisherNote: 'linked from AAU Taekwondo’s Rules menu: https://aausports.org/taekwondo/'},
     headContact: 'none', turningHeadBonus: false
   }
