@@ -125,7 +125,9 @@ test('symlinks and files outside the checkout are refused, and refusal happens b
 
 test('a response larger than the local file is not read to the end, and favicon headers are checked',async()=>{
  const exp=headerExpectations(JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8')));
- assert.deepEqual(exp.map(e=>e.path),['/','/styles.css','/favicon.svg','/favicon.ico']);
+ assert.deepEqual(exp.map(e=>e.path),['/','/styles.css','/favicon.svg','/favicon.ico','/assets/fonts/Inter-OFL.txt']);
+ assert.ok(exp.at(-1).headers.some(h=>h.key==='Cache-Control'&&h.value==='public, max-age=31536000, immutable')&&exp.at(-1).headers.some(h=>h.key==='Content-Security-Policy'),'a folder rule is looked at on one of its files');
+ assert.throws(()=>headerExpectations({headers:[{source:'/a/(b|c)/(.*)',headers:[]}]}),/Unsupported header source/);
  const fav=exp.find(e=>e.path==='/favicon.svg').headers;
  assert.ok(fav.some(h=>h.key==='Cache-Control'&&h.value==='public, max-age=86400')&&fav.some(h=>h.key==='Content-Security-Policy'),'favicon gets its own cache rule and the global headers');
  let pulled=0;

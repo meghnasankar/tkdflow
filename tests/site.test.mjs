@@ -237,6 +237,18 @@ test('fonts load locally, preserve licensed files, and add no outside requests t
   for (const license of ['Inter-OFL.txt', 'Noto-Sans-KR-OFL.txt']) assert.match(read('assets/fonts/' + license), /SIL OPEN FONT LICENSE/);
 });
 
+test('browsers may keep the fonts for a year, because a name always stands for the same bytes', () => {
+  const rule = JSON.parse(read('vercel.json')).headers.find((h) => h.source === '/assets/fonts/(.*)');
+  assert.deepEqual(rule.headers, [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]);
+  const { files } = JSON.parse(read('assets/fonts/manifest.json')), sha = (data) => createHash('sha256').update(data).digest('hex');
+  const present = readdirSync(join(ROOT, 'assets/fonts')).filter((f) => f.endsWith('.woff2'));
+  assert.deepEqual(files.map((f) => f.file).sort(), present.sort());
+  for (const { file, source, sha256 } of files) {
+    assert.equal(file.replace(/^[a-z-]+-([0-9a-f]{16})\.woff2$/, '$1'), sha(source).slice(0, 16), `${file} is named after its versioned address`);
+    assert.equal(sha(readFileSync(join(ROOT, 'assets/fonts', file))), sha256, `${file}: changed bytes need a new name`);
+  }
+});
+
 test('until Inter has arrived a built-in font stands in for it at the same width, and only for its characters', () => {
   assert.match(read('styles.css'), /--font:\s*'Inter', 'Inter stand-in', system-ui/);
   const faces = [...read('css/fonts.css').matchAll(/@font-face \{([^}]+)\}/g)].map(([, body]) => Object.fromEntries([...body.matchAll(/([a-z-]+):\s*([^;]+);/g)].map(([, k, v]) => [k, v])));
