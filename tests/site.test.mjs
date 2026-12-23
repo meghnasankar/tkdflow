@@ -393,6 +393,27 @@ test('public files carry no voluntary AI or tool credits; provenance stays in de
   assert.doesNotMatch(read('scripts/build-companions.mjs'), CREDIT, 'the companion generator cannot add it back');
 });
 
+test('choice lists: an arrow of our own, because Safari’s own list ignores height and padding', () => {
+  const styles = read('styles.css');
+  const rule = /\nselect:not\(\[multiple\]\):not\(\[size\]\) \{([^}]*)\}/.exec(styles)?.[1] || '';
+  assert.match(rule, /(?:^|\s)appearance: none;/);
+  assert.match(rule, /-webkit-appearance: none;/);
+  assert.match(rule, /background-image: url\("data:image\/svg\+xml,/);
+  assert.match(rule, /text-overflow: ellipsis;/, 'a long choice ends in … instead of half a letter');
+  assert.match(styles, /@media \(forced-colors: active\) \{ select:not\(\[multiple\]\):not\(\[size\]\) \{ -webkit-appearance: auto; appearance: auto;/, 'in high contrast the browser draws the list');
+  // The rules of the pages must leave room for the arrow and must not take it away again.
+  for (const file of readdirSync(join(ROOT, 'css')).filter(f => f.endsWith('.css'))) {
+    for (const [, selector, body] of read(`css/${file}`).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const own = selector.split(',').filter(s => /(?:\bselect|-select|#practice|#speed)\s*$/.test(s.trim()));
+      const strong = own.some(s => (s.match(/[.#[]|:(?!:|not|where)/g) || []).length >= 3);   // stronger than the rule above
+      if (!strong) continue;
+      assert.doesNotMatch(body, /background: |appearance: |background-image: /, `${file}: ${selector.trim().slice(0, 80)}`);
+      const padding = /(?:^|\s)padding: ([^;]+);/.exec(body)?.[1];
+      if (padding) assert.match(padding, /(?:26px|2\.1em)/, `${file}: ${selector.trim().slice(0, 80)} leaves no room for the arrow`);
+    }
+  }
+});
+
 test('every page address inside a script exists', () => {
   const scripts = (dir) => readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? scripts(`${dir}/${e.name}`) : e.name.endsWith('.js') ? [`${dir}/${e.name}`] : []));
   let found = 0;

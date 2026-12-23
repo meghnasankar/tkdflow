@@ -323,7 +323,7 @@ body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
  .lesson-study .lesson-controls > #frame-next, .lesson-study .lesson-controls > #btn-last { width: 40px; height: 36px; }
  .lesson-study .lesson-controls > #btn-replay-move { height: 36px; padding: 0 10px; }
  .lesson-study .speed-label { font-size: .75rem; gap: 4px; }
- .lesson-study .lesson-controls .speed-select { min-height: 36px; min-width: 64px; padding: 4px 8px; }
+ .lesson-study .lesson-controls .speed-select { min-height: 36px; min-width: 64px; padding: 4px 26px 4px 8px; }
 }
 
 .lesson-view-note { padding: 12px 18px 14px; color: var(--gray-600); font-size: .8rem; line-height: 1.5; }
@@ -404,7 +404,7 @@ body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
  .lesson-study #play-label { font-size: max(1.05rem, calc(18*var(--u))); }
  .lesson-study .lesson-replay { width: auto; padding: 0 calc(12*var(--u)); gap: calc(6*var(--u)); font-size: max(.82rem, calc(13.5*var(--u))); }
  .lesson-study .speed-label, .lesson-study .lesson-controls .speed-select, .lesson-study .lesson-pace #practice { font-size: max(.82rem, calc(13.5*var(--u))); }
- .lesson-study .lesson-controls .speed-select { min-height: calc(44*var(--u)); min-width: calc(76*var(--u)); padding: calc(8*var(--u)) calc(10*var(--u)); }
+ .lesson-study .lesson-controls .speed-select { min-height: calc(44*var(--u)); min-width: calc(76*var(--u)); padding: calc(8*var(--u)) max(26px, 2.1em) calc(8*var(--u)) calc(10*var(--u)); background-position: right .75em center; background-size: .75em auto; }
  .lesson-study .player-region button svg { width: calc(20*var(--u)); height: calc(20*var(--u)); }
 
  .lesson-study .lesson-start-button { min-height: calc(60*var(--u)); padding: 0 calc(28*var(--u)) 0 calc(22*var(--u)); font-size: max(1.15rem, calc(18.4*var(--u))); }
