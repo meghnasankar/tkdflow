@@ -26,7 +26,7 @@
             { "color": "blue", "stripe": "red", "grade": "5th geup" }, { "color": "red", "grade": "4th geup" }, { "color": "red", "stripe": "black", "grade": "3rd geup" }, { "color": "red", "stripe": "black", "stripes": 2, "grade": "2nd geup" }, { "color": "red", "stripe": "black", "stripes": 3, "grade": "1st geup" }] },
         { "id": "germany", "name": "Germany", "source": "germany", "text": "The same order as above, but brown can take the place of red.",
           "belts": [{ "color": "blue", "stripe": "brown", "grade": "3rd geup" }, { "color": "brown", "grade": "2nd geup" }, { "color": "brown", "stripe": "black", "grade": "1st geup" }] },
-        { "id": "usa", "name": "USA Taekwondo, at its forms events", "source": "usatkd", "text": "Four colors, each for two grades.",
+        { "id": "usa", "name": "Forms events of USA Taekwondo", "source": "usatkd", "text": "Four colors, each for two grades.",
           "belts": [{ "color": "yellow", "grade": "8th and 7th geup" }, { "color": "green", "grade": "6th and 5th geup" }, { "color": "blue", "grade": "4th and 3rd geup" }, { "color": "red", "grade": "2nd and 1st geup" }] }
       ]
     },

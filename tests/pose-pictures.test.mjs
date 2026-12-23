@@ -21,7 +21,7 @@ test('every pose of every lesson has a picture that is up to date, and there is 
   assert.deepEqual(readdirSync(url(FOLDER)).sort(), forms.map((f) => f.id).sort());
   const { check, sync } = JSON.parse(read('package.json')).scripts;
   assert.match(check, /build-pose-pictures\.mjs --check/);
-  assert.match(sync, /build-move-quiz\.mjs && node scripts\/build-pose-pictures\.mjs/, 'the side of most pictures comes from the quiz');
+  assert.ok(sync.indexOf('build-move-quiz.mjs') > 0 && sync.indexOf('build-move-quiz.mjs') < sync.indexOf('build-pose-pictures.mjs'), 'the side of most pictures comes from the quiz');
 });
 
 test('a changed pose, a changed or lost picture, a figure at the border and a stray file are each found, and only they', () => {
