@@ -12,7 +12,12 @@
 .hero h1 { color: white; margin-bottom: 18px; max-width: 680px; }
 .hero h1 span { color: var(--red-on-dark); }
 .hero-sub { color: rgba(255,255,255,.82); font-size: 1.1rem; max-width: 600px; margin-bottom: 32px; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.continuing .hero-actions { visibility: hidden; }   /* for the moment in which js/home-early.js puts the saved place on the button */
+.hero-firsts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-bottom: 12px; color: rgba(255,255,255,.82); font-size: .98rem; }
+.hero-firsts p { color: inherit; }
+.hero-firsts ul { display: flex; flex-wrap: wrap; gap: 0 18px; list-style: none; }
+.hero-firsts a { display: inline-flex; align-items: center; min-height: 44px; color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .hero-stats { display: flex; flex-wrap: wrap; gap: 20px 40px; }
 .hero-stat { display: flex; flex-direction: column-reverse; }
 .hero-stat dd { font-size: 1.8rem; font-weight: 900; color: white; line-height: 1.1; }
@@ -69,5 +74,10 @@
 .founder-teaser p { font-size: 1.02rem; }
 
 /* Beginner hub link under the hero actions. */
-.hero-start { margin: -28px 0 40px; max-width: 600px; color: rgba(255,255,255,.82); font-size: .98rem; }
+.hero-start { margin: 0 0 40px; max-width: 600px; color: rgba(255,255,255,.82); font-size: .98rem; }
 .hero-start a { color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Cards of “Continue learning” that are still on their way (js/home-early.js): about as high as the real ones,
+   and the line above them has its room too. */
+.learning-card.is-coming { min-height: 460px; }
+#home-learning-status { min-height: 1.6em; }

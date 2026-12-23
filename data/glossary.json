@@ -50,6 +50,13 @@
       "name": "Kukkiwon test rules",
       "url": "https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=27&boardNo=966"
     },
+    "kukkiwon-forms": {
+      "title": "Poomsae: the meaning of each form",
+      "publisher": "Kukkiwon",
+      "edition": null,
+      "name": "Kukkiwon on this form",
+      "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&menuLevel=3&menuNo=72&boardNo="
+    },
     "kta": {
       "title": "Competition Rules, 2026",
       "publisher": "Korea Taekwondo Association",
@@ -93,6 +100,24 @@
         "pal",
         "gu",
         "sip"
+      ]
+    },
+    {
+      "id": "taegeuk-forms",
+      "short": "Taegeuk forms",
+      "title": "The eight Taegeuk forms",
+      "note": "WT schools teach these forms. Each name is Taegeuk, a number and Jang. Each form has a sign that stands for something in nature.",
+      "words": [
+        "taegeuk",
+        "jang",
+        "taegeuk-il",
+        "taegeuk-yi",
+        "taegeuk-sam",
+        "taegeuk-sa",
+        "taegeuk-oh",
+        "taegeuk-yuk",
+        "taegeuk-chil",
+        "taegeuk-pal"
       ]
     },
     {
@@ -473,7 +498,7 @@
       "term": "Il",
       "hangul": "일",
       "english": "One",
-      "plain": null,
+      "plain": "Said like “eel”.",
       "pages": [],
       "refs": [
         {
@@ -513,7 +538,7 @@
       "term": "Sam",
       "hangul": "삼",
       "english": "Three",
-      "plain": null,
+      "plain": "Said like “sahm”.",
       "pages": [],
       "refs": [
         {
@@ -531,7 +556,7 @@
       "term": "Sa",
       "hangul": "사",
       "english": "Four",
-      "plain": null,
+      "plain": "Said like “sah”.",
       "pages": [],
       "refs": [
         {
@@ -549,7 +574,7 @@
       "term": "O",
       "hangul": "오",
       "english": "Five",
-      "plain": null,
+      "plain": "Said like “oh”.",
       "pages": [],
       "refs": [
         {
@@ -570,7 +595,7 @@
       "term": "Yuk",
       "hangul": "육",
       "english": "Six",
-      "plain": null,
+      "plain": "Said like “yook”.",
       "pages": [],
       "refs": [
         {
@@ -591,7 +616,7 @@
       "term": "Chil",
       "hangul": "칠",
       "english": "Seven",
-      "plain": null,
+      "plain": "Said like “cheel”.",
       "pages": [],
       "refs": [
         {
@@ -612,7 +637,7 @@
       "term": "Pal",
       "hangul": "팔",
       "english": "Eight",
-      "plain": null,
+      "plain": "Said like “pahl”.",
       "pages": [],
       "refs": [
         {
@@ -665,6 +690,196 @@
         "shib"
       ],
       "example": null
+    },
+    {
+      "id": "taegeuk",
+      "term": "Taegeuk",
+      "hangul": "태극",
+      "english": "Source of all things",
+      "plain": "A word from old Chinese thought. Said like “teh-geuk”, with the second vowel as in “good”.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "stdict",
+          "word": "태극"
+        }
+      ],
+      "spellings": [
+        "Taeguk"
+      ],
+      "example": {
+        "href": "/forms.html?q=taegeuk",
+        "label": "The eight Taegeuk forms"
+      }
+    },
+    {
+      "id": "jang",
+      "term": "Jang",
+      "hangul": "장",
+      "english": "Chapter",
+      "plain": "Said like “jahng”. Taegeuk Il Jang is chapter one of the Taegeuk forms.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "krdict",
+          "entry": 73814
+        }
+      ],
+      "example": {
+        "href": "/taegeuk-1.html",
+        "label": "Taegeuk Il Jang"
+      }
+    },
+    {
+      "id": "taegeuk-il",
+      "term": "Taegeuk Il Jang",
+      "hangul": "태극 1장",
+      "english": "Taegeuk 1: heaven and light",
+      "plain": "Il is said like “eel”. Its sign, Keon (also written Geon), stands for heaven and light.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "kukkiwon-forms",
+          "entry": 1347
+        }
+      ],
+      "example": {
+        "href": "/taegeuk-1.html",
+        "label": "Open the lesson"
+      }
+    },
+    {
+      "id": "taegeuk-yi",
+      "term": "Taegeuk Yi Jang",
+      "hangul": "태극 2장",
+      "english": "Taegeuk 2: lake",
+      "plain": "Yi is said like “ee”. Its sign, Tae, stands for a pond with a calm surface.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "kukkiwon-forms",
+          "entry": 1349
+        }
+      ],
+      "spellings": [
+        "Taegeuk I Jang",
+        "Taegeuk Ee Jang"
+      ],
+      "example": {
+        "href": "/taegeuk-2.html",
+        "label": "Open the lesson"
+      }
+    },
+    {
+      "id": "taegeuk-sam",
+      "term": "Taegeuk Sam Jang",
+      "hangul": "태극 3장",
+      "english": "Taegeuk 3: fire",
+      "plain": "Sam is said like “sahm”. Its sign, Ri, stands for fire and clear light.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "kukkiwon-forms",
+          "entry": 1350
+        }
+      ],
+      "example": {
+        "href": "/taegeuk-3.html",
+        "label": "Open the lesson"
+      }
+    },
+    {
+      "id": "taegeuk-sa",
+      "term": "Taegeuk Sa Jang",
+      "hangul": "태극 4장",
+      "english": "Taegeuk 4: thunder",
+      "plain": "Sa is said like “sah”. Its sign, Jin, stands for thunder and lightning.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "kukkiwon-forms",
+          "entry": 1351
+        }
+      ],
+      "example": {
+        "href": "/taegeuk-4.html",
+        "label": "Open the lesson"
+      }
+    },
+    {
+      "id": "taegeuk-oh",
+      "term": "Taegeuk Oh Jang",
+      "hangul": "태극 5장",
+      "english": "Taegeuk 5: wind",
+      "plain": "Oh is said like “oh”. Its sign, Son, stands for the wind.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "kukkiwon-forms",
+          "entry": 1352
+        }
+      ],
+      "spellings": [
+        "Taegeuk O Jang"
+      ],
+      "example": {
+        "href": "/taegeuk-5.html",
+        "label": "Open the lesson"
+      }
+    },
+    {
+      "id": "taegeuk-yuk",
+      "term": "Taegeuk Yuk Jang",
+      "hangul": "태극 6장",
+      "english": "Taegeuk 6: water",
+      "plain": "Yuk is said like “yook”. Its sign, Gam, stands for flowing water.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "kukkiwon-forms",
+          "entry": 1353
+        }
+      ],
+      "example": {
+        "href": "/taegeuk-6.html",
+        "label": "Open the lesson"
+      }
+    },
+    {
+      "id": "taegeuk-chil",
+      "term": "Taegeuk Chil Jang",
+      "hangul": "태극 7장",
+      "english": "Taegeuk 7: mountain",
+      "plain": "Chil is said like “cheel”. Its sign, Gan, stands for a mountain.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "kukkiwon-forms",
+          "entry": 1354
+        }
+      ],
+      "example": {
+        "href": "/taegeuk-7.html",
+        "label": "Open the lesson"
+      }
+    },
+    {
+      "id": "taegeuk-pal",
+      "term": "Taegeuk Pal Jang",
+      "hangul": "태극 8장",
+      "english": "Taegeuk 8: earth",
+      "plain": "Pal is said like “pahl”. Its sign, Gon, stands for the earth.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "kukkiwon-forms",
+          "entry": 1355
+        }
+      ],
+      "example": {
+        "href": "/taegeuk-8.html",
+        "label": "Open the lesson"
+      }
     },
     {
       "id": "charyeot",

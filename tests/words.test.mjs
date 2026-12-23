@@ -162,6 +162,22 @@ test('page: where the lessons use another name, the question, the answers and th
  }finally{p.restore();}
 });
 
+test('page: a figure in the Hangul (“태극 4장”) does not give the answer away: it is there with the answer, not before',async()=>{
+ const g=groups.find(x=>x.id==='taegeuk-forms'),figured=g.terms.filter(t=>/\d/.test(t.hangul));assert.equal(figured.length,8);
+ const p=await page(),round=()=>p.$('wp-word').querySelector('.wp-term').textContent;
+ try{
+  p.start(g.id);
+  for(let i=0;i<g.terms.length;i++){
+   const said=round(),t=g.terms.find(x=>said===(figured.includes(x)?x.term:`${x.term} ${x.hangul}`));assert.ok(t,said);
+   p.choice(t.id).click();p.press(i<g.terms.length-1?'Next word':'Finish');
+  }
+  p.press('Choose other words');p.start(g.id,{way:'en'});
+  for(const b of p.$('wp-answers').querySelectorAll('.wp-choice'))assert.doesNotMatch(b.textContent,/\d/);
+  p.press('End practice');p.press('Choose other words');p.start(g.id,{way:'en',how:'card'});
+  const t=g.terms.find(x=>x.english===round());p.press('Show the answer');assert.ok(p.active().textContent.includes(t.hangul),'the answer has it');
+ }finally{p.restore();}
+});
+
 test('page: the second tap of a double tap never presses what has just appeared under it',async()=>{
  const p=await page({search:'?group=kicks'}),real=performance.now;let now=1000;
  const tap=el=>el.dispatchEvent(p.event('click',{bubbles:true,detail:1})),button=text=>p.doc.querySelectorAll('button').find(b=>b.textContent===text&&!b.closest('[hidden]'));

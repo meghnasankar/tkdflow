@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import {
-  applyState, facetCounts, stateFromParams, stateToParams, DEFAULT_STATE, matchesQuery, destinationFor, formRecordProblem, normalize, matchRank, firstWtForm,
+  applyState, facetCounts, stateFromParams, stateToParams, DEFAULT_STATE, matchesQuery, destinationFor, formRecordProblem, normalize, matchRank, firstWtForm, sortForms,
 } from '../js/lib/catalog.js';
 
 const forms = JSON.parse(readFileSync(new URL('../data/forms.json', import.meta.url), 'utf8'));
@@ -189,22 +189,22 @@ test('a chosen sort, filters, exact names and the URL are unchanged by search ra
   assert.deepEqual(applyState(forms, S()).map((f) => f.id), forms.map((f) => f.id), 'no search keeps curriculum order');
 });
 
-test('asking for white-belt forms points to the first WT form, which is filed under yellow', () => {
+test('asking for white-belt forms shows the first WT form, whose own color is yellow, and the page can say why', () => {
   const said = (over) => firstWtForm(forms, S(over))?.id ?? null, first = forms.find((f) => f.id === 'taegeuk-1');
-  assert.equal(first.belt, 'yellow', 'while it is, it needs pointing out'); assert.equal(first, forms.find((f) => f.category === 'wt'), 'the first WT form in the library');
-  for (const over of [{ belt: 'white' }, { belt: 'white', org: 'wt' }, { belt: 'white', q: 'taegeuk' }, { q: 'white belt' }, { q: ' White ' }, { q: 'white belts', org: 'wt' },
+  assert.equal(first.belt, 'yellow', 'while it is, it needs explaining'); assert.equal(first, forms.find((f) => f.category === 'wt'), 'the first WT form in the library');
+  for (const over of [{ belt: 'white' }, { belt: 'white', org: 'wt' }, { belt: 'white', q: 'taegeuk' }, { q: 'white belt' }, { q: ' White ' }, { q: 'white belts', org: 'wt' }, { q: 'white belt', belt: 'yellow' },
     ...['white belt forms', 'white belt poomsae', 'poomsae for a white belt', 'taekwondo white belt', 'my white belt form', 'WT white belt', 'White-belt form', 'whitebelt', 'beginner white belt', 'tkd white belt', 'tae kwon do white belt', 'white belt curriculum', 'white belt test', 'kids white belt', 'white belt poomse', '10th gup', '10th geup', '10 kup', 'tenth gup', 'World Taekwondo white belt', 'WTF white belt'].map((q) => ({ q }))]) {
     assert.equal(said(over), 'taegeuk-1', JSON.stringify(over));
-    assert.ok(!applyState(forms, S(over)).includes(first), 'and it is not among the results');
+    assert.ok(applyState(forms, S(over)).includes(first), `among the results: ${JSON.stringify(over)}`);
   }
-  for (const over of [{}, { belt: 'yellow' }, { belt: 'white', org: 'itf' }, { belt: 'white', org: 'ata' }, { belt: 'white', level: '5' }, { belt: 'white', q: 'koryo' }, { belt: 'white', q: 'Taegeuk Ee Jang' }, { q: 'white belt', belt: 'yellow' },
+  for (const over of [{}, { belt: 'yellow' }, { belt: 'white', org: 'itf' }, { belt: 'white', org: 'ata' }, { belt: 'white', level: '5' }, { belt: 'white', q: 'koryo' }, { belt: 'white', q: 'Taegeuk Ee Jang' },
     ...['white belt itf', 'white belt patterns', 'Songahm white belt', 'white belt kick', 'whiteboard', '110 gup', '1 gup', 'international taekwondo white belt', 'American Taekwondo Association white belt'].map((q) => ({ q })), { q: 'white crane' }]) {
     assert.equal(said(over), null, JSON.stringify(over));
   }
-  assert.equal(firstWtForm(forms.map((f) => (f.id === 'taegeuk-1' ? { ...f, belt: 'white' } : f)), S({ belt: 'white' })), null, 'filed under white, it would be among the results');
+  assert.equal(firstWtForm(forms.map((f) => (f.id === 'taegeuk-1' ? { ...f, belt: 'white' } : f)), S({ belt: 'white' })), null, 'filed under white, there is nothing to explain');
   assert.equal(firstWtForm([], S({ belt: 'white' })), null);
   const found = (q) => applyState(forms, S({ q })).map((f) => f.id);   // the plural finds what the singular does
-  assert.deepEqual(found('white belt forms'), ['chon-ji', 'songahm-1']);assert.deepEqual(found('itf white belt forms'), ['chon-ji']);
+  assert.deepEqual(found('white belt forms'), ['taegeuk-1', 'chon-ji', 'songahm-1']);assert.deepEqual(found('itf white belt forms'), ['chon-ji']);
   assert.deepEqual(found('koryo forms'), ['koryo']);assert.deepEqual(found('black belt forms'), found('black belt form'));
 });
 
@@ -213,5 +213,39 @@ test('the belt filter says colours are typical, not a school rule, and links to 
   const group = html.slice(html.indexOf('<legend>Belt color</legend>') - 80, html.indexOf('id="level-options"'));
   assert.match(group, /<fieldset class="filter-group" aria-describedby="belt-note">/);
   assert.match(group, /<p class="filter-note" id="belt-note">[^<]*not a rule[^<]*<a href="\/school-forms\.html">/);
-  assert.match(group, /Taegeuk Il Jang, the first WT form, is under Yellow\./, 'with WT chosen, White is grayed out: the note says where to look');
+  assert.match(group, /Taegeuk Il Jang, the first WT form, is under White and Yellow\./, 'one form under two colors: the note says so');
+});
+
+const FIRST = { wt: 'taegeuk-1', itf: 'chon-ji', ata: 'songahm-1' };
+test('each style has exactly one first form in the data, with a source; it is the first of its style', () => {
+  assert.deepEqual(Object.fromEntries(forms.filter((f) => f.first).map((f) => [f.category, f.id])), FIRST);
+  for (const [org, id] of Object.entries(FIRST)) assert.equal(sortForms(forms.filter((f) => f.category === org), 'curriculum')[0].id, id);
+  const form = forms.find((f) => f.id === 'taegeuk-1');
+  for (const patch of [{ title: '' }, { learned: null }, { belts: [] }, { belts: ['pink'] }, { belts: ['all'] }, { sources: [] }, { sources: [{ title: 'x', url: 'http://example.com' }] }]) {
+    assert.match(formRecordProblem({ ...form, first: { ...form.first, ...patch } }) || '', /first/, JSON.stringify(patch));
+  }
+});
+
+test('a beginner’s words show the first form of every style, before the others; with a style chosen, the one of that style', () => {
+  const all = Object.values(FIRST), found = (q, over = {}) => applyState(forms, S({ q, ...over })).map((f) => f.id);
+  for (const q of ['white belt', 'first form', 'my first form', '10th gup', 'first form white belt', 'what is the first form for a white belt']) {
+    assert.deepEqual(found(q), all, q);
+    for (const [org, id] of Object.entries(FIRST)) assert.deepEqual(found(q, { org }), [id], `${q}, ${org}`);
+  }
+  for (const q of ['beginner', 'beginners', 'beginner form']) {
+    assert.deepEqual(found(q).slice(0, 3), all, q); assert.ok(found(q).length > 3, `${q}: the other beginner forms follow`);
+    for (const [org, id] of Object.entries(FIRST)) assert.equal(found(q, { org })[0], id, `${q}, ${org}`);
+  }
+  for (const [q, ids] of [['white belt patterns', ['chon-ji']], ['ata white belt', ['songahm-1']], ['white crane', []], ['whiteboard', []], ['110 gup', []]]) assert.deepEqual(found(q), ids, q);
+  assert.ok(!found('white belt kick').includes('taegeuk-1'), 'a kick is another question'); assert.ok(!found('koryo white belt').includes('taegeuk-1'));
+});
+
+test('the filter White shows the first form of every style and never counts 0 for a style that has one', () => {
+  for (const [org, id] of Object.entries(FIRST)) {
+    assert.deepEqual(applyState(forms, S({ org, belt: 'white' })).map((f) => f.id), [id], org);
+    assert.equal(facetCounts(forms, S({ org }), 'belt').white, 1, org);
+    assert.equal(facetCounts(forms, S({ belt: 'white' }), 'org')[org], 1, org);
+  }
+  assert.ok(applyState(forms, S({ belt: 'yellow' })).some((f) => f.id === 'taegeuk-1'), 'it stays under its own color too');
+  for (const org of ['all', 'wt', 'itf', 'ata']) for (const [belt, n] of Object.entries(facetCounts(forms, S({ org }), 'belt'))) assert.equal(applyState(forms, S({ org, belt })).length, n, `${org} ${belt}`);
 });

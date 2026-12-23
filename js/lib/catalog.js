@@ -307,10 +307,13 @@ export function ranksBySearch(state) {
   return Boolean(String(state.q || '').trim()) && (state.sort || DEFAULT_STATE.sort) === 'curriculum';
 }
 
-function passes(form, state, skip, exact = null) {
-  if (skip !== 'q' && (exact ? !exact.has(form.id) : !matchesQuery(form, state.q))) return false;
+/** The colors a form is filed under. The first form of a style can have more than its own: schools teach Taegeuk Il Jang to white or to yellow belts. */
+const beltsOf = (form) => [form.belt, ...(form.first?.belts || []).filter((belt) => belt !== form.belt)];
+
+function passes(form, state, skip, { exact, starts }) {
+  if (skip !== 'q' && !starts?.has(form.id) && (exact ? !exact.has(form.id) : !matchesQuery(form, state.q))) return false;
   if (skip !== 'org' && state.org !== 'all' && form.category !== state.org) return false;
-  if (skip !== 'belt' && state.belt !== 'all' && form.belt !== state.belt) return false;
+  if (skip !== 'belt' && state.belt !== 'all' && !beltsOf(form).includes(state.belt)) return false;
   if (skip !== 'level' && state.level !== 'all' && String(form.difficulty) !== state.level) return false;
   if (skip !== 'lesson' && state.lesson && !form.lessonUrl) return false;
   return true;
@@ -322,27 +325,40 @@ const WHITE_BELT = new RegExp(`\\bwhite(?:[\\s-]*belts?)?\\b|${TENTH_GUP.source}
 /** The words that some form's text has. */
 const knownWords = (forms, text) => text.split(/\s+/).filter((w) => forms.some((f) => matchesQuery(f, w))).join(' ');
 
-/** The first WT form, when asking for white-belt forms leaves it out; else null. WT / Kukkiwon schools usually start with Taegeuk
- *  Il Jang, but it is filed under yellow, so White (or a search such as "white belt poomsae") shows no WT form at all. The page
- *  then says where it is. The other filters and words still count: nothing is said for ITF, or for "white belt kick". Words that no
- *  form's text has ("tkd", "my", "test") do not tell which form is meant, except after "white" alone ("white crane"). */
-export function firstWtForm(forms, state) {
-  const said = plain(state.q), asked = WHITE_BELT.exec(said)?.[0];
-  if (!(state.belt === 'white' || (asked && state.belt === 'all'))) return null;
-  const first = forms.find((f) => f.id === 'taegeuk-1');
-  const rest = asked ? said.replace(asked, ' ').replace(/\bcurriculum\b/gi, ' ').trim() : state.q;
-  const others = { ...state, q: !asked || /^white$/i.test(asked) ? rest : knownWords(forms, rest) };
-  return first && first.belt !== 'white' && passes(first, others, 'belt', exactNameMatches(forms, others.q)) ? first : null;
+/** Ids of the first forms that a search for white belts asks for, or null. The fact is in data/forms.json (“first”): the text of Taegeuk Il Jang says
+ *  yellow, and that of Chon-Ji the 9th gup. The other words still count: only the ITF one for “white belt patterns”, none for “white belt kick”. Words
+ *  that no form's text has ("tkd", "my", "test") do not tell which form is meant, except after "white" alone ("white crane"). */
+function startsFor(forms, q) {
+  const said = plain(q), asked = WHITE_BELT.exec(said)?.[0];
+  if (!asked) return null;
+  const others = said.replace(asked, ' ').replace(/\bcurriculum\b/gi, ' ').trim(), rest = /^white$/i.test(asked) ? others : knownWords(forms, others);
+  const exact = exactNameMatches(forms, rest);
+  return new Set(forms.filter((f) => f.first && (exact ? exact.has(f.id) : matchesQuery(f, rest))).map((f) => f.id));
+}
+const understood = (forms, q) => ({ exact: exactNameMatches(forms, q), starts: startsFor(forms, q) });
+/** The first forms stand before the others when somebody asks as a beginner. */
+const asksAsBeginner = (q) => /\bbegin/i.test(plain(q)) || WHITE_BELT.test(plain(q));
+
+/** The first form of each style, for a search by a beginner that finds them; else an empty list. */
+export const firstForms = (forms, q) => (asksAsBeginner(q) ? applyState(forms, { ...DEFAULT_STATE, q }).filter((f) => f.first) : []);
+
+/** What the results start with, in words, or ''. All three first forms may lead for any search (“first form”); one or two are named only to a beginner,
+ *  because for “taegeuk” the first one leads as the closest name. `results` are the forms as they are shown, with the chosen style and filters. */
+export function startingWith(forms, q, results) {
+  const next = results.findIndex((f) => !f.first), lead = next < 0 ? results : results.slice(0, next);
+  if (lead.length && lead.length === forms.filter((f) => f.first).length) return 'the first form of each style';
+  return asksAsBeginner(q) ? lead.map((f) => `the ${f.first.title.replace(/^F/, 'f')}`).join(' and ') : '';
 }
 
-/** The first ITF pattern, when a search for the 10th gup finds nothing; else null. In ITF that grade learns no pattern yet, and Chon-Ji is for the next one.
- *  As above, the other filters and words count: nothing is said for “taegeuk 10th gup” or “10th gup koryo”. */
+/** The first WT form, when it is shown to somebody who asks for white belts although its own color is yellow; else null. The page then says why. */
+export function firstWtForm(forms, state) {
+  if (state.belt !== 'white' && !WHITE_BELT.test(plain(state.q))) return null;
+  return applyState(forms, state).find((f) => f.first && f.category === 'wt' && f.belt !== 'white') || null;
+}
+
+/** The first ITF pattern, when a search for the 10th gup shows it; else null. In ITF that grade learns no pattern yet, and Chon-Ji is for the next one. */
 export function firstItfForm(forms, state) {
-  const said = plain(state.q), asked = TENTH_GUP.exec(said)?.[0];
-  if (!asked || applyState(forms, state).length) return null;
-  const others = { ...state, q: knownWords(forms, said.replace(asked, ' ')) }, exact = exactNameMatches(forms, others.q);
-  const itf = forms.filter((f) => f.category === 'itf');
-  return itf.some((f) => passes(f, others, 'belt', exact)) ? itf[0] : null;
+  return TENTH_GUP.test(plain(state.q)) ? applyState(forms, state).find((f) => f.first && f.category === 'itf') || null : null;
 }
 
 export function sortForms(forms, sort) {
@@ -360,22 +376,18 @@ export function sortForms(forms, sort) {
 
 /** Apply every filter, then sort. */
 export function applyState(forms, state) {
-  const exact = exactNameMatches(forms, state.q);
-  const results = forms.filter((f) => passes(f, state, null, exact));
-  if (exact || !ranksBySearch(state)) return sortForms(results, state.sort);                // each of them is what was asked for: “all 8 Taegeuk”
-  return results.map((f, i) => ({ f, i, r: matchRank(f, state.q) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.f);
+  const asked = understood(forms, state.q), results = forms.filter((f) => passes(f, state, null, asked));
+  if (asked.exact || !ranksBySearch(state)) return sortForms(results, state.sort);          // each of them is what was asked for: “all 8 Taegeuk”
+  const beginner = asksAsBeginner(state.q);
+  return results.map((f, i) => ({ f, i, r: beginner && f.first ? -1 : matchRank(f, state.q) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.f);
 }
 
 /** How many results each option of `facet` would give, keeping the other filters. */
 export function facetCounts(forms, state, facet) {
-  const exact = exactNameMatches(forms, state.q);
-  const base = forms.filter((f) => passes(f, state, facet, exact));
-  const key = { org: 'category', belt: 'belt', level: 'difficulty' }[facet];
+  const asked = understood(forms, state.q), base = forms.filter((f) => passes(f, state, facet, asked));
+  const keys = { org: (f) => [f.category], belt: beltsOf, level: (f) => [f.difficulty] }[facet];
   const counts = { all: base.length };
-  for (const f of base) {
-    const k = String(f[key]);
-    counts[k] = (counts[k] || 0) + 1;
-  }
+  for (const f of base) for (const k of keys(f)) counts[k] = (counts[k] || 0) + 1;
   return counts;
 }
 
@@ -420,6 +432,9 @@ export function formRecordProblem(f) {
   if (!Array.isArray(f.tags)) return `${f.id}: tags must be a list`;
   if (f.aliases != null && (!Array.isArray(f.aliases) || f.aliases.length > 8
       || f.aliases.some((a) => typeof a !== 'string' || !a.trim() || a.length > 40))) return `${f.id}: aliases must be up to 8 short spellings`;
+  if (f.first != null && !(['title', 'learned'].every((k) => typeof f.first[k] === 'string' && f.first[k]) && Array.isArray(f.first.belts) && f.first.belts.length
+      && f.first.belts.every((belt) => belt !== 'all' && BELTS.includes(belt)) && Array.isArray(f.first.sources) && f.first.sources.length
+      && f.first.sources.every((s) => s.title && /^https:\/\//.test(s.url)))) return `${f.id}: first needs title, belts, learned and sources`;
   if (f.lessonUrl != null && !/^[a-z0-9-]+\.html$/.test(f.lessonUrl)) return `${f.id}: lessonUrl must be a local page`;
   if (f.thumbnail != null && (f.thumbnail.src !== `/assets/forms/${f.id}.webp`
       || f.thumbnail.width !== 960 || f.thumbnail.height !== 540

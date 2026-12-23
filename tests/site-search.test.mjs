@@ -65,7 +65,8 @@ const FIRST={
 };
 test('what people type finds the right thing first: forms in all spellings, techniques, Korean words, and the common words of parents and children',()=>{
  for(const [q,want] of Object.entries(FIRST))assert.equal(first(q),want,q);
- for(const href of ['/chon-ji.html','/taegeuk-1.html'])assert.ok(group('white belt','lessons').items.some(i=>i.href===href),`white belt, ${href}`);
+ for(const q of ['white belt','first form','beginner'])assert.deepEqual(group(q,'lessons').items.slice(0,3).map(i=>i.href),['/taegeuk-1.html','/chon-ji.html','/songahm-1.html'],`${q}: the first form of each style`);
+ assert.match(group('white belt','lessons').items[0].note,/^First WT form · usually learned as a white or yellow belt/);
  assert.equal(group('koryo side kick','techniques').items[0].href,'/techniques.html?q=side+kick&form=koryo','a technique in one form leads to that form');
  for(const org of ['AAU','ATA','ATU','USA Taekwondo'])assert.ok(find(org).total,org);
 });
@@ -89,13 +90,13 @@ test('a form is found first by its name with the words its style uses, also whil
  assert.ok(!group('koryo side kick','lessons'),'the technique is asked for, not the form');
 });
 
-test('a grade in any spelling finds the pattern that the library finds; the 10th gup finds the first form of both styles',()=>{
+test('a grade in any spelling finds the pattern that the library finds; the 10th gup finds the first form of every style',()=>{
  const own=q=>applyState(index.forms,stateFromParams(new URLSearchParams({q}))).map(f=>f.id),shown=q=>(group(q,'lessons')?.items||[]).map(i=>i.form.id);
  for(const n of [9,8,7,6,5,4])for(const q of [`${n}th gup`,`${n}th kup`,`gup ${n}`,`${n}. kup`,`${n}gup`,`${['fourth','fifth','sixth','seventh','eighth','ninth'][n-4]} gup`,`itf ${n}th kup`]){
   const want=own(q);assert.equal(want.length>0,true,q);assert.deepEqual(want.filter(id=>!shown(q).includes(id)),[],q);
  }
  for(const q of ['10th gup','10. kup','gup 10']){
-  assert.deepEqual(shown(q).sort(),['chon-ji','taegeuk-1'],q);
+  assert.deepEqual(shown(q),['taegeuk-1','chon-ji','songahm-1'],q);
   assert.match(group(q,'lessons').items.find(i=>i.form.id==='chon-ji').note,/ITF white belts \(10th gup\) learn single exercises first\. This is the first pattern, for the 9th gup\./);
  }
 });

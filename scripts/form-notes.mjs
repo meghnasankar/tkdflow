@@ -12,6 +12,9 @@ export function typicalBelt(form) {
   return form.beltLabel.toLowerCase().replace(/ belt\b/, '').replace(/, (\w+) stripe/, ' with a $1 stripe');
 }
 
+/** The line about the belt: what it says, and the words. The first form of a style is named as that, so that a white belt sees “this one is mine”. */
+export const beltLine = (form) => (form.first ? [form.first.title, `usually learned as a ${form.first.learned}`] : ['Typical belt', typicalBelt(form)]);
+
 /** The same in as few words as fit on one line of a phone, after “usually”: “1st dan black belt”, “white belt, yellow stripe”, “red belt”. */
 export function usualBelt(form) {
   if (/ Dan\+$/.test(form.beltLabel)) return `${form.beltLabel.replace(' Dan+', ' dan')} ${form.belt} belt`;

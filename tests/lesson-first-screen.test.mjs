@@ -24,9 +24,11 @@ test('above the player stand only the way back, the name and one line with style
   const page=main(read(f.lessonUrl)),top=page.slice(page.indexOf('class="page-hero'),page.search(/<div class="lesson-layout[ "]/));
   assert.deepEqual([...top.matchAll(/<(a|h1|p|ul|dl|button)\b/g)].map(m=>m[1]),['a','h1','p'],f.id);
   const line=/<p class="lesson-line">([^<]+)<\/p>/.exec(top)[1].split(' · ');
-  assert.deepEqual([line.at(-3),line.at(-1)],[f.organization,`${f.moves} movements`],f.id);assert.match(line.at(-2),new RegExp(`^usually .*\\b${f.belt} (belt|with)`),f.id);
+  assert.equal(line.at(-1),`${f.moves} movements`,f.id);
+  if(f.first)assert.equal(line.at(-2).toLowerCase(),f.first.title.toLowerCase(),f.id);
+  else{assert.equal(line.at(-3),f.organization,f.id);assert.match(line.at(-2),new RegExp(`^usually .*\\b${f.belt} (belt|with)`),f.id);}
   const about=page.indexOf('id="about-form"');assert.ok(about>page.indexOf('id="player"'),`${f.id}: what the form means stands below the player`);
-  assert.equal(page.split('id="about-title"').length,2,f.id);assert.equal(plain(page).split('Typical belt:').length,2,`${f.id}: said once`);
+  assert.equal(page.split('id="about-title"').length,2,f.id);assert.equal(plain(page).split(f.first?`${f.first.title}:`:'Typical belt:').length,2,`${f.id}: said once`);
  }
 });
 

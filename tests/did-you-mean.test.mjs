@@ -120,6 +120,11 @@ test('a number that a style does not have: the library says how many it has',()=
  for(const q of ['the 6 itf patterns','all 8 taegeuk','3 songahm forms','all 5 forms','the 8 forms'])assert.equal(said(q),'',q);
 });
 
+test('a white belt who is shown the form that is meant is not asked about it; a form that is not shown or not here is still named',()=>{
+ for(const [q,id] of [['white belt taegeuk 1','taegeuk-1'],['white belt taegeuk','taegeuk-1'],['white belt wt','taegeuk-1'],['white belt itf pattern 1','chon-ji'],['white belt songahm','songahm-1']]){assert.deepEqual(find(q),[id],q);assert.equal(said(q),'',q);}
+ assert.equal(said('white belt koryo'),'Did you mean Koryo?');assert.equal(said('white belt taegeuk 2'),'Did you mean Taegeuk Yi Jang?');assert.equal(said('white belt palgwe'),'Palgwe is not in the library yet.');
+});
+
 test('several numbers at once find those forms: a first and a last one, or each that is named',()=>{
  const T=(...n)=>n.map(i=>`taegeuk-${i}`),S=(...n)=>n.map(i=>`songahm-${i}`),ITF=forms.filter(f=>f.category==='itf').map(f=>f.id),eight=T(1,2,3,4,5,6,7,8);
  for(const [q,ids] of [['Taegeuk 1-8',eight],['taegeuk 1 to 8',eight],['taegeuk il jang to pal jang',eight],['Taegeuk one and two',T(1,2)],['taegeuk 2 – 4',T(2,3,4)],['tae-geuk 1 and 3',T(1,3)],['poomsae 6 through 8',T(6,7,8)],['Songahm 1, 2, 3',S(1,2,3)],['songahm 1 to 5',S(1,2,3)],
@@ -142,7 +147,7 @@ test('several numbers at once find those forms: a first and a last one, or each 
 
 test('a grade or an age is not the number of a form',()=>{
  // With or without its ending, a grade is the one on the card, and not any text with that figure in it.
- for(const [q,ids] of [['8 gup',['dan-gun']],['8th gup',['dan-gun']],['what is the 8 kup form',['dan-gun']],['8th-gup',['dan-gun']],['5 gup',['yul-gok']],['4 kup',['joong-gun']],['10 gup',[]],['3 gup',[]],['what is the form for 1 gup',[]],['1 dan',['koryo']],['1st-dan',['koryo']],['first-dan',['koryo']],['what is the first-dan form',['koryo']],['2 degree black belt',['keumgang']],['8 degree black belt',[]],['5 dan',['sipjin']],['9 dan',[]],
+ for(const [q,ids] of [['8 gup',['dan-gun']],['8th gup',['dan-gun']],['what is the 8 kup form',['dan-gun']],['8th-gup',['dan-gun']],['5 gup',['yul-gok']],['4 kup',['joong-gun']],['10 gup',['taegeuk-1','chon-ji','songahm-1']],['3 gup',[]],['what is the form for 1 gup',[]],['1 dan',['koryo']],['1st-dan',['koryo']],['first-dan',['koryo']],['what is the first-dan form',['koryo']],['2 degree black belt',['keumgang']],['8 degree black belt',[]],['5 dan',['sipjin']],['9 dan',[]],
   ['pre-dan',['taegeuk-8']],['pre dan',['taegeuk-8']],['what is the pre dan form',['taegeuk-8']],['Pre-Dan forms',['taegeuk-8']],['bo-dan',[]],['8 dan gun',['dan-gun']],['8th dan gun',['dan-gun']],['8th dan',[]],['9th dan',[]],['ninth dan',[]],['what is the 9th dan form',[]]])assert.deepEqual(find(q),ids,q);
  for(const [q,answer] of [['taegeuk 8th gup','Taegeuk 1 to 8'],['Taegeuk 1st dan','Taegeuk 1 to 8'],['taegeuk 2nd poom','Taegeuk 1 to 8'],['taegeuk for my 7 year old','Taegeuk 1 to 8'],['taegeuk gup 8','Taegeuk 1 to 8'],['taegeuk for a 7yo','Taegeuk 1 to 8'],['taegeuk for 4-6 year olds','Taegeuk 1 to 8'],['taegeuk for ages 4 to 6','Taegeuk 1 to 8'],['taegeuk ages 7','Taegeuk 1 to 8'],['taegeuk 8-7 gup','Taegeuk 1 to 8'],['taegeuk 8th and 7th gup','Taegeuk 1 to 8'],['taegeuk grades 8 to 1','Taegeuk 1 to 8'],['songahm 1st degree black belt form','Songahm 1 to 3']]){assert.deepEqual(find(q),[],q);assert.equal(said(q),`Did you mean ${answer}?`,q);}
  assert.equal(said('taegeuk 1 dan gun'),'Did you mean Taegeuk Il Jang or Dan-Gun?','Dan-Gun is a form');

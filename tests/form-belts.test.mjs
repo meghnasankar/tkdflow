@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { applyState, stateFromParams, firstItfForm, DEFAULT_STATE } from '../js/lib/catalog.js';
-import { typicalBelt, usualBelt } from '../scripts/form-notes.mjs';
+import { typicalBelt, beltLine, usualBelt } from '../scripts/form-notes.mjs';
 import { lessonDescription } from '../scripts/sync-layout.mjs';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
@@ -50,33 +50,38 @@ test('a grade is found in every spelling, and brings no form that only has the f
   for (const [id, [gup]] of Object.entries(ITF)) for (const q of [`gup ${gup}`, `kup ${gup}`, `${gup}. kup`, `${gup}.kup`, `${gup}kup`, `${gup}gup`, `gup ${gup} form`]) assert.deepEqual(found(q), [id], q);
 });
 
-test('a search for the 10th gup says where the first ITF pattern is', () => {
+test('a search for the 10th gup shows the first ITF pattern, and the page can say that it comes one grade later', () => {
   const said = (over) => firstItfForm(forms, { ...DEFAULT_STATE, ...over })?.id ?? null;
-  for (const q of ['10th gup', '10 kup', 'tenth geup', '10th gup form', 'gup 10', 'kup 10', '10. kup', '10.kup', '10kup', '10th', '10th and 9th gup', '9th and 10th gup', 'itf 10th gup', 'what is the 10th gup pattern']) { assert.deepEqual(found(q), [], q); assert.equal(said({ q }), 'chon-ji', q); }
+  for (const q of ['10th gup', '10 kup', 'tenth geup', '10th gup form', 'gup 10', 'kup 10', '10. kup', '10.kup', '10kup', '10th', '10th and 9th gup', '9th and 10th gup', 'itf 10th gup', 'what is the 10th gup pattern']) { assert.ok(found(q).includes('chon-ji'), q); assert.equal(said({ q }), 'chon-ji', q); }
   assert.equal(said({ q: '10th gup', org: 'itf' }), 'chon-ji');
   for (const over of [{}, { q: '10th gup', org: 'wt' }, { q: '9th gup' }, { q: '110 gup' }, { q: '10th dan' }, { q: 'white belt' },
     // Another style, or a form of one, is another question.
     ...['taegeuk 10th gup', 'wt 10th gup', '10th gup poomsae', 'songahm 10th gup', 'ata 10th gup', '10th gup koryo', 'taegeuk gup 10'].map((q) => ({ q }))]) assert.equal(said(over), null, JSON.stringify(over));
 });
 
-test('every lesson and its text version say the typical belt in one line, from the library’s data and without JavaScript', () => {
+test('every lesson and its text version say the typical belt in one line, the first form of a style that it is the first, from the library’s data and without JavaScript', () => {
   assert.equal(typicalBelt(byId('taegeuk-1')), 'yellow'); assert.equal(typicalBelt(byId('songahm-2')), 'orange');
   assert.equal(typicalBelt(byId('koryo')), 'black (1st dan or higher)'); assert.equal(typicalBelt(byId('taegeuk-8')), 'red (pre-dan, the last grade before black belt)');
   for (const f of forms) {
     assert.match(typicalBelt(f), /^(?:white|orange|yellow|green|blue|red|black)(?: with a \w+ stripe)?(?: \([^()]+\))?$/, f.id);
     assert.ok(typicalBelt(f).startsWith(f.belt), `${f.id}: the filter and the line name one color`);
     for (const file of [f.lessonUrl, `companions/${f.id}.html`]) {
-      assert.equal(hero(file).split(`Typical belt: ${typicalBelt(f)}. Schools differ.`).length, 2, `${file}: once`);
+      assert.equal(hero(file).split(`${beltLine(f).join(': ')}. Schools differ.`).length, 2, `${file}: once`);
     }
+    if (!f.first) assert.deepEqual(beltLine(f), ['Typical belt', typicalBelt(f)]);
   }
+  assert.deepEqual(['taegeuk-1', 'chon-ji', 'songahm-1'].map((id) => beltLine(byId(id)).join(': ')), ['First WT form: usually learned as a white or yellow belt',
+    'First ITF pattern: usually learned as a white belt with a yellow stripe (9th gup)', 'First ATA form: usually learned as a white belt']);
 });
 
-test('the line under the name of a lesson says the usual belt in a few words, the same color as the longer line', () => {
+test('the line under the name of a lesson says the usual belt in a few words, the same color as the longer line, or that the form is the first one', () => {
   assert.equal(usualBelt(byId('koryo')), '1st dan black belt'); assert.equal(usualBelt(byId('chon-ji')), 'white belt, yellow stripe'); assert.equal(usualBelt(byId('taegeuk-8')), 'red belt');
+  const line = (f) => /<p class="lesson-line">([^<]+)<\/p>/.exec(read(f.lessonUrl))[1];
   for (const f of forms) {
     assert.ok(usualBelt(f).includes(f.belt) && usualBelt(f).length <= 26, f.id);
-    assert.ok(read(f.lessonUrl).includes(` · usually ${usualBelt(f)} · `), f.id);
+    if (!f.first) assert.ok(line(f).includes(` · usually ${usualBelt(f)} · `), f.id);
   }
+  assert.deepEqual(['taegeuk-1', 'chon-ji', 'songahm-1'].map((id) => line(byId(id))), ['Taegeuk 1 · first WT form · 18 movements', 'First ITF pattern · 19 movements', 'First ATA form · 18 movements']);
 });
 
 test('the note under the belt filter tells where a belt with a stripe is, and Start here lists the sources of the ITF belts', () => {

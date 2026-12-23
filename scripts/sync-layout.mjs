@@ -17,8 +17,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { typicalBelt, usualBelt, aboutName, nameSources } from './form-notes.mjs';
+import { typicalBelt, beltLine, usualBelt, aboutName, nameSources } from './form-notes.mjs';
 import { renderLessonVideo, renderFormVideos } from './form-videos.mjs';
+import { lessonPoses } from './build-technique-index.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -108,10 +109,13 @@ export function neighbors(form) {
   return { previous: style[i - 1] || null, next: style[i + 1] || null };
 }
 
-/** The one line under a lesson's name: “Taegeuk 3 · WT · usually green belt · 20 movements”. */
+/** The one line under a lesson's name: “Taegeuk 3 · WT · usually green belt · 20 movements”. For the first form of a style that is what a white belt
+ *  looks for, in the words of the home page: “Taegeuk 1 · first WT form · 18 movements”. Its belts stand under “About this form”. */
 export function lessonLine(form) {
   const number = /^taegeuk-(\d)$/.exec(form.id)?.[1];
-  return [number && `Taegeuk ${number}`, form.organization, `usually ${usualBelt(form)}`, `${form.moves} movements`].filter(Boolean).join(' · ');
+  const what = form.first ? [form.first.title] : [form.organization, `usually ${usualBelt(form)}`];
+  const line = [number && `Taegeuk ${number}`, ...what, `${form.moves} movements`].filter(Boolean).join(' · ');
+  return line.replace(' · First ', ' · first ');
 }
 
 /** Why a lesson has more poses than the form has movements: said once, above the list of poses. */
@@ -132,7 +136,8 @@ function lessonValues(form, page) {
     korean: esc(form.koreanName),
     line: esc(lessonLine(form)),
     meaning: esc(aboutName(form) || page.about || form.description),
-    belt: esc(typicalBelt(form)),
+    beltTitle: esc(beltLine(form)[0]),
+    belt: esc(beltLine(form)[1]),
     level: esc(form.difficultyLabel),
     moves: String(form.moves),
     posesNote: esc(posesNote(form, page)),
@@ -157,10 +162,21 @@ export function renderNameSources(form) {
   return `        <h3>Name, number and belt</h3>\n        <ul class="lesson-sources">\n${nameSources(form).map(link).join('\n')}\n        </ul>`;
 }
 
+/** What js/home-early.js has to know to say “Continue Won-Hyo, movement 7” before the page is drawn: the name of each form as people say it, and for each of
+ *  its movements how many poses the lesson has. (Taegeuk 1 has none for movements 6 and 12: they are shown together with the one before.) */
+export function renderHomeEarly() {
+  const list = forms.map((f) => {
+    const counts = Array(f.moves).fill(0);
+    for (const { pose } of lessonPoses(f)) if (pose.official) counts[pose.official[0] - 1]++;
+    return `${f.id}|${f.category === 'wt' ? f.name.replace(/^Taegeuk .*/, `Taegeuk ${f.id.slice(8)}`) : f.name}|${counts.join('')}`;
+  });
+  return `<script src="/js/home-early.js" data-forms="${esc(list.join(';'))}"></script>`;
+}
+
 /** The forms library without JavaScript: a plain list, inside <noscript>. It leads to the text versions, because a lesson needs scripts itself. */
 export function renderPlainForms() {
   const groups = [['wt', 'WT / Kukkiwon poomsae'], ['itf', 'ITF patterns'], ['ata', 'ATA Songahm forms']].map(([style, title]) => {
-    const items = forms.filter((f) => f.category === style).map((f) => `              <li><a href="/companions/${f.id}.html">${esc(f.name)}</a> Typical belt: ${esc(typicalBelt(f))}</li>`);
+    const items = forms.filter((f) => f.category === style).map((f) => `              <li><a href="/companions/${f.id}.html">${esc(f.name)}</a> ${esc(beltLine(f).join(': '))}</li>`);
     return `            <h3>${title}</h3>\n            <ul>\n${items.join('\n')}\n            </ul>`;
   });
   return `        <noscript>
@@ -199,6 +215,7 @@ export function renderPage(page, html) {
   out = replaceRegion(out, 'header', renderHeader(page), page.file);
   out = replaceRegion(out, 'footer', renderFooter(), page.file);
   if (page.file === 'forms.html') out = replaceRegion(out, 'forms-plain', renderPlainForms(), page.file);
+  if (page.file === 'index.html') out = replaceRegion(out, 'home-early', renderHomeEarly(), page.file);
   if (form) {
     // Without a video the row for its line would leave a gap below the player, so only a page that has one says so.
     const line = renderLessonVideo(form);

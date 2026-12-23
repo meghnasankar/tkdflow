@@ -6,7 +6,7 @@
      0 its name is exactly the words   1 its name begins with them   2 one name has them all   3 its names have them together (with its page's)
      4 its text has the words side by side   5 one paragraph has them all   6 its text has them all   7 as the beginning of longer words
    A group stands where its best answer stands. The events come later and always below. */
-import { normalize, plain, applyState, exactNameMatches, matchRank, firstWtForm, firstItfForm, nth, readQuery, saysStyle, SMALL_WORDS, STYLE_TERMS, DEFAULT_STATE, BELTS } from './catalog.js';
+import { normalize, plain, applyState, exactNameMatches, matchRank, firstForms, firstItfForm, nth, readQuery, saysStyle, SMALL_WORDS, STYLE_TERMS, DEFAULT_STATE, BELTS } from './catalog.js';
 import { answerFor, wording, techniqueFor, letterDistance, soundKey } from './did-you-mean.js';
 
 export const MAX_QUERY = 80;
@@ -190,7 +190,7 @@ function lessons(site, asked) {
   if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${form.name}: picture chart and text`, ko: form.koreanName, href: `/companions/${form.id}.html`,
     note: 'Every pose with its picture and its words, to read or print', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
   const q = asked.text, exact = exactNameMatches(forms, q), item = (form, rank) => ({ kind: 'lesson', form, rank, title: form.name, ko: form.koreanName, href: `/${form.lessonUrl || `forms.html?q=${encodeURIComponent(form.name)}`}`,
-    note: [form.organization, form.beltLabel, `${form.moves} movements`].join(' · '), more: form.lessonUrl ? { href: `/companions/${form.id}.html`, text: 'Read or print' } : null });
+    note: [...(form.first ? [form.first.title, `usually learned as a ${form.first.learned}`] : [form.organization, form.beltLabel]), `${form.moves} movements`].join(' · '), more: form.lessonUrl ? { href: `/companions/${form.id}.html`, text: 'Read or print' } : null });
   const said = wordsOf(plain(q));
   // A grade as the cards write it: “ninth kup” and “gup 9” are “9th gup”.
   const read = said.includes('gup') ? readAsked(plain(q).replace(/\b(\d{1,2})(?= gup\b)/g, (n) => nth(Number(n))), site.formNames) : asked;
@@ -205,12 +205,12 @@ function lessons(site, asked) {
     const whole = read.words.every((word) => own.some((said) => isWord(said, word)));   // “yell” is not “yellow”
     return [item(form, !whole ? 7 : asked.words.length > 1 && asked.telling.includes('belt') ? 1 : 5)];
   });
-  // White-belt forms leave out the first WT form, which is filed under yellow: the library says so, and so does this.
-  const first = firstWtForm(forms, { ...DEFAULT_STATE, q });
-  if (first && !found.some((i) => i.form === first)) found.push({ ...item(first, 1), note: `WT / Kukkiwon schools usually start with this form · ${first.beltLabel} here` });
-  // ITF has no pattern for the 10th gup, and the word is mostly theirs: the first one belongs here too.
-  const tul = firstItfForm(forms, { ...DEFAULT_STATE, q });
-  if (tul && !found.some((i) => i.form === tul)) found.push({ ...item(tul, 1), note: 'ITF white belts (10th gup) learn single exercises first. This is the first pattern, for the 9th gup.' });
+  // Who asks as a beginner gets the first form of each style, before the others.
+  const starts = firstForms(forms, q), tul = firstItfForm(forms, { ...DEFAULT_STATE, q });
+  if (starts.length) return group('lessons', 'Form lessons', [...starts.map((form) => ({ ...item(form, exact ? 0 : 1),
+    // ITF has no pattern for the 10th gup, and the word is mostly theirs.
+    ...(form === tul ? { note: 'ITF white belts (10th gup) learn single exercises first. This is the first pattern, for the 9th gup.' } : {}) })),
+  ...found.filter((i) => !starts.includes(i.form)).map((i) => ({ ...i, rank: Math.max(i.rank, 1) }))], { href: link('/forms.html', q), text: 'in the forms library' });
   return group('lessons', 'Form lessons', found, { href: link('/forms.html', q), text: 'in the forms library' });
 }
 

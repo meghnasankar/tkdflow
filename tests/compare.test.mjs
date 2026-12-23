@@ -41,6 +41,8 @@ test('each card shows only catalogue facts and the counts, and neutral shared li
  const koryo=byId.get('koryo');
  assert.deepEqual(factRows(koryo,facts.forms).map(r=>r[0]),['Style','Series','Typical belt / level','Movements','Study poses'],'no difficulty or review rows');
  assert.deepEqual(factRows(koryo,facts.forms).slice(2),[['Typical belt / level',koryo.beltLabel],['Movements','30'],['Study poses','52']]);
+ const belt=id=>factRows(byId.get(id),null)[2][1];
+ assert.equal(belt('taegeuk-1'),'White or Yellow Belt','the first WT form is under two colors in the library');for(const id of ids)if(id!=='taegeuk-1')assert.equal(belt(id),byId.get(id).beltLabel);
  assert.deepEqual(factRows(koryo,null).map(r=>r[0]),['Style','Series','Typical belt / level'],'without the counts file only catalogue facts');
  assert.deepEqual(sharedLines(byId.get('taegeuk-1'),byId.get('taegeuk-2')),['Both are in the Taegeuk Series (Color Belt).']);
  assert.deepEqual(sharedLines(byId.get('chon-ji'),byId.get('taegeuk-1')),[],'nothing is said about forms from different styles');

@@ -180,8 +180,8 @@ export function buildSearchIndex() {
   const shown = pages.filter((p) => !LEFT_OUT.includes(p.file) && !lessons.has(p.file) && !p.file.startsWith('companions/'));
   const index = {
     version: 1,
-    forms: forms.map(({ id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, moves, difficulty, difficultyLabel, tags, description, lessonUrl }) => (
-      { id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, moves, difficulty, difficultyLabel, tags, description, lessonUrl })),
+    forms: forms.map(({ id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first, moves, difficulty, difficultyLabel, tags, description, lessonUrl }) => (
+      { id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first: first && { title: first.title, belts: first.belts, learned: first.learned }, moves, difficulty, difficultyLabel, tags, description, lessonUrl })),
     techniques: buildTechniqueIndex(forms).groups.map((g) => [g.key, g.forms.reduce((n, f) => n + f.rows.length, 0), g.forms.map((f) => f.id).join(' ')]),
     stances: Object.entries(STANCES),
     words: json('data/glossary.json').terms.map((t) => ({ id: t.id, term: t.term, hangul: t.hangul || undefined, english: t.english, names: namesOf(t) })),

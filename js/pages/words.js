@@ -20,6 +20,8 @@ const korean = (t) => [t.term, t.hangul && [' ', h('span', { class: 'wp-ko', lan
 /** The source's name and, where the lessons use another one, that too: someone who knows only “High block” must see that “Upward block” is it. */
 const english = (t) => [t.english, t.lesson && [' ', h('span', { class: 'wp-lesson' }, `(in the lessons: ${t.lesson})`)]];
 const side = (t, isKorean) => (isKorean ? korean(t) : english(t));
+/** The same in a question and its answers. Hangul with a figure in it (“태극 4장”) would tell which “Taegeuk 4” is right, so it waits for the answer. */
+const asked = (t, isKorean) => side(isKorean && /\d/.test(t.hangul) ? { ...t, hangul: null } : t, isKorean);
 /** “Ap-chagi means “Front kick.”” and, where there is one, the sentence that explains it. */
 const meaning = (t) => `${t.term} means “${t.english}.”${t.lesson ? ` In the lessons: “${t.lesson}.”` : ''}${t.plain ? ` ${t.plain}` : ''}`;
 
@@ -52,12 +54,12 @@ function start(terms) {
 
 function ask() {
   const t = round.term, group = groups.find((g) => g.terms.includes(t));
-  replaceChildren($('wp-word'), h('span', { class: 'wp-place' }, `${round.place} · ${group.title}`), h('span', { class: 'sr-only' }, ': '), h('span', { class: 'wp-term' }, side(t, way === 'ko')));
+  replaceChildren($('wp-word'), h('span', { class: 'wp-place' }, `${round.place} · ${group.title}`), h('span', { class: 'sr-only' }, ': '), h('span', { class: 'wp-term' }, asked(t, way === 'ko')));
   $('wp-ask').textContent = way === 'ko' ? 'What does it mean?' : 'What is it in Korean?';
   replaceChildren($('wp-result'));
   replaceChildren($('wp-answers'), how === 'card' ? button('Show the answer', 'primary', turn)
     : h('div', { class: 'wp-choices', role: 'group', 'aria-labelledby': 'wp-ask' }, choicesFor(t, groups).map((c) => {
-      const b = h('button', { type: 'button', class: 'wp-choice', dataset: { word: c.id } }, h('span', {}, side(c, way === 'en')));
+      const b = h('button', { type: 'button', class: 'wp-choice', dataset: { word: c.id } }, h('span', {}, asked(c, way === 'en')));
       b.addEventListener('click', press(() => pick(b)));
       return b;
     })));

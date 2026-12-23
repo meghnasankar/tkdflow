@@ -132,7 +132,7 @@ test('organization facts are sourced, dated and official; guidance makes no endo
  assert.ok(external.length>=5);
  for(const url of external){
   assert.match(url,/^https:\/\//);
-  assert.match(new URL(url.replace(/&amp;/g,'&')).hostname,/(^|\.)(kukkiwon\.or\.kr|worldtaekwondo\.org|itf-d\.de|itf-tkd\.org|itftkd\.sport|tkddigitallibrary\.co\.nz|atamartialarts\.com)$/,url);
+  assert.match(new URL(url.replace(/&amp;/g,'&')).hostname,/(^|\.)(kukkiwon\.or\.kr|worldtaekwondo\.org|itf-d\.de|itf-tkd\.org|itftkd\.sport|tkddigitallibrary\.co\.nz|atamartialarts\.com|taekwondo\.dk)$|^assets\.contentstack\.io$/,url);   // national member federations: Denmark, and USA Taekwondo, which keeps its rule books there
   assert.ok(sources.includes(url),`${url} is listed under Sources`);
  }
  assert.doesNotMatch(text,/approved by|endorsed|certified|reviewed by|has not been reviewed|official TKDflow curriculum/i);
@@ -150,4 +150,11 @@ test('the guide is discoverable from home, library, community, footer, 404 and s
  assert.match(read('404.html'),/href="\/start-here\.html">Start here</);
  const entry=JSON.parse(read('data/community.json')).posts.find(p=>p.id==='start-here');
  assert.equal(entry.url,'start-here.html');assert.equal(entry.kind,'Beginner guide');
+});
+
+test('a new student who does not know the name of the form finds the first form of each style in the first step',()=>{
+ const step=html.slice(html.indexOf('id="sh-path-student"')).split('<li>')[1].split('</li>')[0];
+ for(const f of forms.filter(x=>x.first))assert.ok(step.includes(`<a href="/${f.lessonUrl}">`),f.id);
+ // ATA's rules ask for the patch on every white uniform but a white belt's, and the reader is one.
+ assert.match(step,/ATA patch\. A white belt’s uniform may not have the patch yet/);
 });

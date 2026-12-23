@@ -17,7 +17,8 @@ const data=JSON.parse(read('data/glossary.json'));
 
 test('entries use the sources’ spellings and Hangul, each with a page or an entry one can open',()=>{
  // Hangul as the named sources print it: the Kukkiwon’s terminology book (2011), World Taekwondo’s rules, the learners’ dictionary (_ is a space).
- const HANGUL=Object.fromEntries(`hana:하나 dul:둘 set:셋 net:넷 daseot:다섯 yeoseot:여섯 ilgop:일곱 yeodeol:여덟 ahop:아홉 yeol:열 il:일 i:이 sam:삼 sa:사 o:오 yuk:육 chil:칠 pal:팔 gu:구 sip:십 charyeot:차렷
+ const HANGUL=Object.fromEntries(`hana:하나 dul:둘 set:셋 net:넷 daseot:다섯 yeoseot:여섯 ilgop:일곱 yeodeol:여덟 ahop:아홉 yeol:열 il:일 i:이 sam:삼 sa:사 o:오 yuk:육 chil:칠 pal:팔 gu:구 sip:십 taegeuk:태극 jang:장 taegeuk-il:태극_1장 taegeuk-yi:태극_2장 taegeuk-sam:태극_3장 taegeuk-sa:태극_4장 taegeuk-oh:태극_5장 taegeuk-yuk:태극_6장 taegeuk-chil:태극_7장 taegeuk-pal:태극_8장
+  charyeot:차렷
   kyeong-rye:경례 joon-bi:준비 shi-jak:시작 ba-ro:바로 she-uh:쉬어 kal-yeo:갈려 kye-sok:계속 keu-man:그만 chung:청 hong:홍 gam-jeom:감점 dojang:도장 dobok:도복 tti:띠 sabeom:사범
   kihap:기합 geup:급 dan:단 poom:품 jjireugi:찌르기 moa-seogi:모아서기 narani-seogi:나란히서기 ap-seogi:앞서기 apgubi:앞굽이 dwitgubi:뒷굽이 juchum-seogi:주춤서기 beom-seogi:범서기
   naeryeo-makgi:내려막기 an-makgi:안막기 bakkat-makgi:바깥막기 ollyeo-makgi:올려막기 sonnal-bakkat-makgi:손날_바깥막기 hecheo-makgi:헤쳐막기 jumeok:주먹 deungjumeok:등주먹 sonnal:손날
@@ -303,4 +304,20 @@ test('a link to a source has a finger’s 24 px: its lines are that far apart, a
  const pad=/\n\.gl-meta a, \.gl-note-source a, \.gl-source a \{ padding-block: (\.\d+)em; \}/.exec(css);assert.ok(pad);
  // The letters of the page's font are 17 px high at .88rem (14.08 px).
  assert.ok(17+2*Number(pad[1])*.88*16>=24);
+});
+
+test('each of the eight Taegeuk forms has its name explained, with its number, its lesson and Kukkiwon’s page about it',()=>{
+ const group=data.groups.find(g=>g.id==='taegeuk-forms'),wt=JSON.parse(read('data/forms.json')).filter(f=>/^taegeuk-/.test(f.id)),pages=new Set();
+ for(const [i,f] of wt.entries()){
+  const t=data.terms.find(x=>x.term===f.name);assert.ok(t&&group.words.includes(t.id),f.name);
+  assert.equal(t.hangul,f.koreanName);assert.ok(t.english.startsWith(`Taegeuk ${i+1}: `),t.english);assert.equal(t.example.href,`/${f.lessonUrl}`);
+  // The number word is said the same way here and in its own entry.
+  const number=data.terms.find(x=>x.hangul==='일이삼사오육칠팔'[i]),sound=/“([^”]+)”/;assert.equal(sound.exec(t.plain)[1],sound.exec(number.plain)[1],t.id);
+  assert.equal(t.refs[0].source,'kukkiwon-forms');pages.add(t.refs[0].entry);
+ }
+ assert.equal(pages.size,8,'a page for each');
+ // Who comes from a lesson finds its spelling of the sign here too.
+ let signs=0;
+ for(const f of wt){const sign=/trigram ☰ (?:<em>)?(\w+)|the (\w+) trigram/.exec(read(f.lessonUrl));if(sign){signs++;assert.match(data.terms.find(x=>x.term===f.name).plain,new RegExp(`\\b${sign[1]||sign[2]}\\b`),f.name);}}
+ assert.ok(signs>=5);
 });

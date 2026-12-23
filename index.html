@@ -30,6 +30,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"TKDflow","url":"https://tkdflow.com/","publisher":{"@type":"Organization","name":"TKDflow","url":"https://tkdflow.com/","logo":"https://tkdflow.com/favicon.svg"}}</script>
 <!-- /layout:head -->
   <link rel="stylesheet" href="/css/home.css">
+<!-- layout:home-early -->
+<script src="/js/home-early.js" data-forms="taegeuk-1|Taegeuk 1|111110111110121211;taegeuk-2|Taegeuk 2|111111121211111222;taegeuk-3|Taegeuk 3|13131111111113132233;taegeuk-4|Taegeuk 4|11111212121212111133;taegeuk-5|Taegeuk 5|11112331111123121222;taegeuk-6|Taegeuk 6|1212132221122121122;taegeuk-7|Taegeuk 7|1212111111122121121121211;taegeuk-8|Taegeuk 8|115111111121211211511111111;koryo|Koryo|131113112332121113121131212221;keumgang|Keumgang|111111111111111111111111111;taebaek|Taebaek|13131222111122111221211313;pyongwon|Pyongwon|111113112112231121122;sipjin|Sipjin|1141211412114111111133311111;jitae|Jitae|1212112121221311111121211111;chon-ji|Chon-Ji|1111111111111111111;dan-gun|Dan-Gun|111111111111111111111;do-san|Do-San|111111111111111111111111;won-hyo|Won-Hyo|1111111111111111111111111111;yul-gok|Yul-Gok|11111111111111111111111111111111111111;joong-gun|Joong-Gun|11111111111111111111111111111111;songahm-1|Songahm 1|111111111111111111;songahm-2|Songahm 2|11111111111111111111111;songahm-3|Songahm 3|1111111111111111111111111111"></script>
+<!-- /layout:home-early -->
   <script type="module" src="/js/pages/home.js"></script>
 </head>
 <body data-page="home">
@@ -65,10 +68,20 @@
     <div class="container hero-content">
       <p class="hero-eyebrow">Free · No ads</p>
       <h1 id="hero-title">Learn the forms.<br><span>Step by step.</span></h1>
-      <p class="hero-sub">A free taekwondo forms catalog covering WT/Kukkiwon poomsae, ITF patterns and ATA Songahm forms — with interactive, movement-by-movement 3D study lessons. Choose a form, turn the camera to any side and slow down any technique.</p>
+      <p class="hero-sub">Free 3D lessons for taekwondo forms: WT / Kukkiwon poomsae, ITF patterns and ATA Songahm forms. Go through a form one movement at a time, slow it down and turn the camera to any side.</p>
       <div class="hero-actions">
-        <a href="/forms.html" class="btn btn-primary btn-lg">Explore the forms library</a>
-        <a href="/taegeuk-1.html" class="btn btn-lg btn-ghost-dark">Try the Taegeuk Il Jang lesson</a>
+        <a href="/taegeuk-1.html" class="btn btn-primary btn-lg" id="hero-main">Start with the first WT form: Taegeuk&nbsp;1</a>
+      </div>
+      <div class="hero-firsts">
+        <p id="hero-firsts-title">The first form in your style:</p>
+        <ul aria-labelledby="hero-firsts-title">
+          <li><a href="/taegeuk-1.html">WT: Taegeuk 1</a></li>
+          <li><a href="/chon-ji.html">ITF: Chon-Ji</a></li>
+          <li><a href="/songahm-1.html">ATA: Songahm 1</a></li>
+        </ul>
+      </div>
+      <div class="hero-actions">
+        <a href="/forms.html" class="btn btn-lg btn-ghost-dark">Explore the forms library</a>
       </div>
       <p class="hero-start">New to taekwondo forms? <a href="/start-here.html">Start here: styles, choosing a form and using the lessons →</a></p>
       <dl class="hero-stats" id="hero-stats" aria-live="polite">
@@ -135,9 +148,9 @@
         </li>
         <li class="feature-item">
           <span class="feature-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#clipboard"></use></svg></span>
-          <h3>Plan your study</h3>
-          <p>Save forms and resume where you stopped, or write down your own school’s levels and forms and print the list.</p>
-          <p class="feature-links"><a class="feature-link" href="/learning.html">Open my learning →</a> <a class="feature-link" href="/school-forms.html">My school’s forms →</a></p>
+          <h3>Save your place, make a plan</h3>
+          <p>My learning keeps the forms you saved and where you stopped. The belt test plan has steps to check off for any form. You can also write down your school’s own levels and forms, and print the list.</p>
+          <p class="feature-links"><a class="feature-link" href="/learning.html">Open my learning →</a> <a class="feature-link" href="/belt-test.html#bt-plan">Make a plan for a form →</a> <a class="feature-link" href="/school-forms.html">My school’s forms →</a></p>
         </li>
         <li class="feature-item">
           <span class="feature-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#community"></use></svg></span>

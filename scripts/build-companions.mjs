@@ -28,7 +28,7 @@ import { floorMap, drawing } from '../js/lib/floor-map.js';
 import { FLOOR_WORDS, readMap, BOOKS } from '../js/lib/floor-words.js';
 import { ORGS } from '../js/lib/catalog.js';
 import { LOOK, pictureFile } from './pose-picture-look.mjs';
-import { typicalBelt, aboutName, nameSources } from './form-notes.mjs';
+import { beltLine, aboutName, nameSources } from './form-notes.mjs';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (p) => readFileSync(new URL(p, ROOT), 'utf8');
@@ -124,7 +124,7 @@ export function companion(form) {
   return {
     id: form.id, name: form.name, korean: form.koreanName, category: form.category, floor: floorMap(floorPlan({ poses, plans })), style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
     count: lessonCount(form), references: lessonReferences(form),
-    belt: typicalBelt(form), about: aboutName(form), nameSources: nameSources(form), sideways: sideways(plans),
+    belt: beltLine(form).join(': '), about: aboutName(form), nameSources: nameSources(form), sideways: sideways(plans),
     rows: poses.map((pose, i) => ({
       n: i + 1, name: pose.name, korean: pose.korean || '',
       label: officialLabel(pose) || (i === 0 ? 'Ready position' : i === poses.length - 1 ? 'Return' : ''),
@@ -152,7 +152,7 @@ export function renderCompanion(c) {
 <p class="section-label on-dark">Read and print companion</p>
 <h1>${esc(c.name)} <span class="kr-title" lang="ko">${esc(c.korean)}</span></h1>
 <p class="cp-meta-line">${esc(c.style)} · ${c.rows.length} study poses · ${countPhrase(c.count)}</p>
-<p class="cp-meta-line">Typical belt: ${esc(c.belt)}. Schools differ.</p>
+<p class="cp-meta-line">${esc(c.belt)}. Schools differ.</p>
 <p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All companions</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this companion</button></p>
 <fieldset class="cp-paper" id="cp-paper" hidden><legend>On paper</legend>
 <label for="cp-paper-pictures"><input type="radio" id="cp-paper-pictures" name="cp-paper" value="pictures" checked> With pictures</label>

@@ -17,6 +17,16 @@
     "seriesBg": "",
     "belt": "yellow",
     "beltLabel": "Yellow Belt",
+    "first": {
+      "title": "First WT form",
+      "belts": ["white", "yellow"],
+      "learned": "white or yellow belt",
+      "sources": [
+        { "title": "Kukkiwon: Taegeuk 1 Jang, the first poomsae practice", "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1347&menuLevel=3&menuNo=72" },
+        { "title": "Danish Taekwondo Federation: what a test asks for, grade by grade (PDF, in Danish, page 5)", "url": "https://www.taekwondo.dk/files/Dokumenter/Statisk/Love_Politikker/Afsnit_8_regler_for_graduering_2012.pdf" },
+        { "title": "USA Taekwondo: Traditional Poomsae rules for 2027, forms for each belt (PDF, page 15)", "url": "https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltef58111bc05dfda6/6b229b5f81cc6bf75032c59a/USATKD_Traditional_Poomsae_Rules.pdf" }
+      ]
+    },
     "moves": 18,
     "difficulty": 1,
     "difficultyLabel": "Beginner",
@@ -637,6 +647,15 @@
     "seriesBg": "linear-gradient(135deg,#1a2a0d,#2a4a1a)",
     "belt": "white",
     "beltLabel": "White Belt, Yellow Stripe (9th Gup)",
+    "first": {
+      "title": "First ITF pattern",
+      "belts": ["white"],
+      "learned": "white belt with a yellow stripe (9th gup)",
+      "sources": [
+        { "title": "ITF: chapter on patterns (PDF, table on page 7)", "url": "https://itf-tkd.org/wp-content/uploads/2024/06/120023-patterns.pdf" },
+        { "title": "New Zealand ITF member: syllabus sheets (PDF)", "url": "https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Syllabus-Check-Sheets.pdf" }
+      ]
+    },
     "moves": 19,
     "difficulty": 1,
     "difficultyLabel": "Beginner",
@@ -897,6 +916,14 @@
     "seriesBg": "linear-gradient(135deg,#8a1a1a,#5a0d0d)",
     "belt": "white",
     "beltLabel": "White Belt",
+    "first": {
+      "title": "First ATA form",
+      "belts": ["white"],
+      "learned": "white belt",
+      "sources": [
+        { "title": "ATA: Songahm #1, 9th grade, white belt form (PDF)", "url": "https://media.atamartialarts.com/media/11789/9th-grade-white-belt-form-songahm-1final.pdf" }
+      ]
+    },
     "moves": 18,
     "difficulty": 1,
     "difficultyLabel": "Beginner",
