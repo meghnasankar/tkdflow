@@ -56,6 +56,9 @@ function namesOf(t, data) {
 /** What ITF schools call a word of both styles. Its other names are WT's: for a reader who chose ITF, “low block” is not the wedging block. */
 const namesInItf = (itf) => [itf.term, itf.hangul, itf.english, itf.lesson].filter(Boolean);
 
+/** The page that says how to do a word's technique, step by step (layout/basics.json). */
+const HOW_TO = new Map(JSON.parse(read('layout/basics.json')).techniques.map((t) => [t.glossary, ` · <a href="/techniques/${t.slug}.html">How to do a ${esc(t.name.toLowerCase())}</a>`]));
+
 /** “In ITF schools: Charyot 차렷 (Attention)”: only what the other style says in another way. */
 function otherName(t, other, label) {
   if (!other || (t.term === other.term && t.hangul === other.hangul && t.english === other.english)) return '';
@@ -74,7 +77,7 @@ function face(t, data, tag, other) {
   }${line('also', other)
   }${line('also', apart && `${esc(t.elsewhere.text)} <a href="#${esc(apart.id)}">${esc(apart.term)}</a>`)
   }${line('more', t.note && `${esc(t.note.text)} <span class="gl-note-source">Source: ${sourceLinks({ ...t, pages: [], refs: [t.note] }, data)}</span>`)}
-<p class="gl-meta">Source: ${sourceLinks(t, data)}${t.example ? ` · <a href="${esc(t.example.href)}">${esc(t.example.label)}</a>` : ''}</p>`;
+<p class="gl-meta">Source: ${sourceLinks(t, data)}${t.example ? ` · <a href="${esc(t.example.href)}">${esc(t.example.label)}</a>` : ''}${t.how || ''}</p>`;
 }
 
 /** A word of both styles has two faces: the page shows one, with the other style's name in a line of it, and changes them for a reader who chose ITF.
@@ -83,8 +86,9 @@ function entry(t, data) {
   const itf = t.itf && inStyle(t, 'itf'), tag = itf ? 'WT and ITF' : t.org === 'itf' ? 'ITF' : 'WT';
   // The names are kept apart (|), so that a search never matches the end of one with the start of the next.
   const open = `<article class="gl-entry" id="${esc(t.id)}" data-org="${t.org || (itf ? 'wt itf' : 'wt')}" data-names="${esc(namesOf(t, data).join('|'))}"${itf ? ` data-itf="${esc(namesInItf(itf).join('|'))}"` : ''}>\n`;
-  if (!itf) return `${open}${face(t, data, tag)}\n</article>`;
-  const both = { ...t, refs: [...(t.refs || []), itf.refs[0]] };   // one of ITF's sources is enough here, the other face has them all
+  const wt = { ...t, how: HOW_TO.get(t.id) };   // the figure of these pages shows the WT way: the ITF face has no link to them
+  if (!itf) return `${open}${face(wt, data, tag)}\n</article>`;
+  const both = { ...wt, refs: [...(t.refs || []), itf.refs[0]] };   // one of ITF's sources is enough here, the other face has them all
   return `${open}<div class="gl-face" data-face="wt">
 ${face(both, data, tag, otherName(t, itf, 'In ITF schools'))}
 </div>

@@ -305,7 +305,9 @@ export function searchSite(site, q, { accounts = true } = {}) {
   if (!asked.tells) groups = groups.filter((g) => g.id !== 'lessons');
   groups = groups.map((g) => { const items = g.items.filter(counts); return { ...g, items, total: items.length }; }).filter((g) => g.total);
   // A name comes before a text, and a technique's name before a page's: “kick” asks for the kicks. Groups that are equally good keep this order.
-  const place = (g) => (g.best === 0 || (g.id === 'techniques' && g.best < 3) ? 0 : g.best < 4 ? 1 : 2);
+  // Only “how to do a low block” asks for the page that says how.
+  const how = /^\s*how (?:to|do|can|should)\b/i.test(asked.text);
+  const place = (g) => (how && g.id === 'pages' && g.best === 0 ? -1 : g.best === 0 || (g.id === 'techniques' && g.best < 3) ? 0 : g.best < 4 ? 1 : 2);
   groups.sort((a, b) => place(a) - place(b));
   return { asked, groups, total: groups.reduce((n, g) => n + g.total, 0), note: answer && asked.tells ? wording(answer) : null, empty: !asked.tells && !groups.length };
 }

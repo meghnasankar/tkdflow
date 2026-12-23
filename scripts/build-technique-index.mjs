@@ -110,14 +110,20 @@ export function renderMeaning(group, terms, styleOf) {
   return `<p class="tf-word">${label}: ${[found.filter((t) => !t.hand), found.filter((t) => t.hand)].filter((part) => part.length).map((part) => either(part.map(link))).join(' with ')}</p>\n`;
 }
 
+/** The line that links a group to the pages that say how to do it, step by step (layout/basics.json), or nothing. */
+function renderHowTo(group, techniques) {
+  const found = techniques.filter((t) => t.technique === group.key);
+  return found.length ? `<p class="tf-word">Step by step: ${found.map((t) => `<a href="/techniques/${t.slug}.html">How to do a ${esc(t.name.toLowerCase())}</a>`).join(' · ')}</p>\n` : '';
+}
+
 export function renderGroups(index) {
-  const terms = JSON.parse(read('data/glossary.json')).terms;
+  const terms = JSON.parse(read('data/glossary.json')).terms, { techniques } = JSON.parse(read('layout/basics.json'));
   const forms = new Map(index.forms.map((f) => [f.id, f]));
   return index.groups.map((g) => {
     const poses = g.forms.reduce((n, f) => n + f.rows.length, 0);
     return `<details class="tf-group" id="t-${slug(g.key)}"><summary><span class="tf-name">${esc(sentence(g.key))}</span> `
       + `<span class="tf-count">${poses} pose${poses === 1 ? '' : 's'} · ${g.forms.length} form${g.forms.length === 1 ? '' : 's'}</span></summary>\n`
-      + renderMeaning(g, terms, (id) => forms.get(id).style)
+      + renderMeaning(g, terms, (id) => forms.get(id).style) + renderHowTo(g, techniques)
       + g.forms.map((f) => {
         const form = forms.get(f.id);
         return `<div class="tf-form" data-form="${f.id}"><p class="tf-form-name">${esc(form.name)} <span>${STYLE[form.style]}</span></p><ul aria-label="${esc(form.name)} poses">`

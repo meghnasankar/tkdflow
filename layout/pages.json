@@ -40,6 +40,105 @@
       "description": "Search the kicks, blocks and strikes of the taekwondo forms by name and see which form has them. Each result opens the 3D lesson at that exact pose."
     },
     {
+      "file": "techniques/walking-stance.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/walking-stance.html",
+      "sitemap": true,
+      "title": "How to do a walking stance in taekwondo — TKDflow",
+      "description": "Learn the taekwondo walking stance (Ap-seogi) step by step: how long the step is, where the feet point and what to check in a mirror. With a 3D figure."
+    },
+    {
+      "file": "techniques/front-stance.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/front-stance.html",
+      "sitemap": true,
+      "title": "How to do a front stance in taekwondo — TKDflow",
+      "description": "Learn the taekwondo front stance (Apgubi) step by step: how long it is, which knee bends, where the weight goes and what to check. With a 3D figure."
+    },
+    {
+      "file": "techniques/back-stance.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/back-stance.html",
+      "sitemap": true,
+      "title": "How to do a back stance in taekwondo — TKDflow",
+      "description": "Learn the taekwondo back stance (Dwitgubi) step by step: feet like the letter L, both knees bent, the weight on the back leg. With a 3D figure."
+    },
+    {
+      "file": "techniques/horse-stance.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/horse-stance.html",
+      "sitemap": true,
+      "title": "How to do a horse stance in taekwondo — TKDflow",
+      "description": "Learn the taekwondo horse stance (Juchum-seogi) step by step: feet side by side, knees over the toes, back straight. With a 3D figure to turn."
+    },
+    {
+      "file": "techniques/tiger-stance.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/tiger-stance.html",
+      "sitemap": true,
+      "title": "How to do a tiger stance in taekwondo — TKDflow",
+      "description": "Learn the taekwondo tiger stance or cat stance (Beom-seogi) step by step: weight on the back leg, front heel up, knees close. With a 3D figure."
+    },
+    {
+      "file": "techniques/low-block.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/low-block.html",
+      "sitemap": true,
+      "title": "How to do a low block in taekwondo — TKDflow",
+      "description": "Learn the taekwondo low block (Arae-makgi) step by step: where the arm starts, its way down and where the fist stops. With a 3D figure to turn."
+    },
+    {
+      "file": "techniques/inward-block.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/inward-block.html",
+      "sitemap": true,
+      "title": "How to do a middle inward block in taekwondo — TKDflow",
+      "description": "Learn the middle inward block in taekwondo (An-makgi, Momtong-makgi) step by step: where the arm starts and where it stops. With a 3D figure to turn."
+    },
+    {
+      "file": "techniques/palm-block.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/palm-block.html",
+      "sitemap": true,
+      "title": "How to do a palm block in taekwondo — TKDflow",
+      "description": "Learn the taekwondo palm block (Batangson-an-makgi) step by step: open hand, wrist bent back, from the side to the middle. With a 3D figure to turn."
+    },
+    {
+      "file": "techniques/middle-punch.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/middle-punch.html",
+      "sitemap": true,
+      "title": "How to do a middle punch in taekwondo — TKDflow",
+      "description": "Learn the taekwondo middle punch (Momtong-jireugi) step by step: from the hip, straight, with the fist turning on its way. With a 3D figure to turn."
+    },
+    {
+      "file": "techniques/knifehand-strike.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/knifehand-strike.html",
+      "sitemap": true,
+      "title": "How to do a knifehand strike in taekwondo — TKDflow",
+      "description": "Learn the taekwondo knifehand strike (Sonnal-an-chigi) step by step: from the outside to the inside, at neck height. With a 3D figure to turn."
+    },
+    {
+      "file": "techniques/target-kick.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/target-kick.html",
+      "sitemap": true,
+      "title": "How to do a target kick in taekwondo — TKDflow",
+      "description": "Learn the taekwondo target kick (Pyojeok-chagi, a crescent kick) step by step: the foot swings inward into your own open hand. With a 3D figure."
+    },
+    {
       "file": "companions.html",
       "key": "forms",
       "path": "/companions.html",

@@ -224,6 +224,17 @@
     "bottom": 546
    }
   },
+  "basics": {
+   "alt": "TKDflow: Basic techniques. Stances, blocks, punches: step by step. The figure of the lessons does a low block.",
+   "inputsSha256": "b6767bbc02a5aec54f23690b1ba6beaebd821441fc4e197044a3dcc3ae46c9ac",
+   "imageSha256": "07f1beb24aa8f341ad87a61258e35bde6c5ff753174774c8c431853739d7c40a",
+   "edges": {
+    "left": 827,
+    "top": 80,
+    "right": 1063,
+    "bottom": 545
+   }
+  },
   "start-here": {
    "alt": "TKDflow: Start here. New to taekwondo forms? First steps for students and parents. The figure of the lessons in ready stance.",
    "inputsSha256": "26db79ce2a11b024959d56762b590d57b6d543f3b039304ffc231b8fc9b4767b",

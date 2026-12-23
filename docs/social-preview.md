@@ -2,7 +2,7 @@
 
 ## A picture of its own for lessons and main pages
 
-Each of the 23 lessons has a 1200 × 630 JPEG in `assets/social/` with its name, Hangul, style, count and its figure from the forms library; the text version (`companions/`) uses the same one. Start here, the forms library, the glossary, the events calendar, the first tournament guide, the belt test page, the first class page, referee practice, the referee guide, the round timer, “Practice the words”, “Which move is this?” and “Draw a form” have one each. The pages of one place or organization (`events/`) use the picture of the events calendar. All other pages show the general picture described below.
+Each of the 23 lessons has a 1200 × 630 JPEG in `assets/social/` with its name, Hangul, style, count and its figure from the forms library; the text version (`companions/`) uses the same one. Start here, the forms library, the glossary, the events calendar, the first tournament guide, the belt test page, the first class page, referee practice, the referee guide, the round timer, “Practice the words”, “Which move is this?” and “Draw a form” have one each. The pages of one place or organization (`events/`) use the picture of the events calendar, and the pages of the basic techniques (`techniques/`) share one. All other pages show the general picture described below.
 
 `scripts/build-social-cards.mjs` makes them. Names, Hangul and styles come from `data/forms.json`, the counts from the lesson pages, the words from `data/glossary.json`, the colors from `styles.css`, the poses from the lessons and the referee scenarios. It needs Node 22 or later and an installed Chrome with WebGL.
 

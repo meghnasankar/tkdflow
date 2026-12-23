@@ -37,9 +37,12 @@ const LISTS = ['companions.html'];
 /** The pages with the events of one place: its name, and how people ask for it. The events themselves are searched in the list. */
 const places = new Map(json('layout/event-places.json').places.map((place) => [pageFile(place), { names: placeNames(place), organization: place.kind === 'organization' || undefined }]));
 
+/** The pages of one technique, and what people type for it (layout/basics.json). */
+const basics = new Map(json('layout/basics.json').techniques.map((t) => [`techniques/${t.slug}.html`, [`how to do a ${t.name.toLowerCase()}`, t.name.toLowerCase(), t.roman, t.roman.replaceAll('-', ' '), t.hangul, ...t.find]]));
+
 /** Parts that are no answer: their words are only the frame of what a script shows there, or a list of videos with the name of an organization above
  *  it. Who asks “what is ITF” wants the page that explains it. */
-const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title', 'competitions.html#by-place', ...['wt', 'itf', 'ata'].map((style) => `videos.html#whole-forms-${style}`)];
+const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title', 'competitions.html#by-place', 'techniques.html#tb-title', ...['wt', 'itf', 'ata'].map((style) => `videos.html#whole-forms-${style}`)];
 
 /** What people type for a page or a part of one that does not say it in these words. The key is the address without the first slash; an address that is
  *  gone stops the build. A word that stands only in the description of layout/pages.json belongs here too: that text is written for search engines. */
@@ -208,7 +211,7 @@ export function buildSearchIndex() {
         url: page.path,
         title: page.name || page.title.replace(/ [—|] TKDflow$/, ''),   // the title is for the lists of search engines, the name for this one
         account: ['auth', 'profile'].includes(page.key) || undefined,
-        parts: [{ at: '', title: '', also: [...(post ? [post.title] : []), ...(also(page.file) || [])], text },
+        parts: [{ at: '', title: '', also: [...(post ? [post.title] : []), ...(also(page.file) || basics.get(page.file) || [])], text },
           // Two headings may share an address (one of them has no id of its own): the words of this list belong to the first.
           ...parts.map((p) => ({ ...p, also: seen.has(p.at) ? undefined : (seen.add(p.at), also(`${page.file}#${p.at}`)) }))],
       };

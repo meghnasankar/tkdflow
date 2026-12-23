@@ -27,6 +27,7 @@ options, SMTP, applied SQL) are owner records, kept in the dated sections at the
 | `js/config.js` | Public site + account-service configuration |
 | `data/move-quiz.json` | The moves that “Which move is this?” (`move-quiz.html`) can ask about, made from the lessons by `scripts/build-move-quiz.mjs` (part of `npm run sync`). Which names may be asked, and which must not stand side by side, is in `js/lib/move-quiz.js`: a new technique is not asked before its name is added there |
 | `assets/poses/`, `layout/pose-pictures.json` | A picture of every pose of every lesson, for the text versions and the printed charts, and what each was made from. Drawn by `scripts/build-pose-pictures.mjs` (part of `npm run sync`; needs Chrome): `docs/pose-pictures.md` |
+| `layout/basics.json`, `techniques/*.html` | The pages of the basic techniques, step by step, made by `scripts/build-basics.mjs` (part of `npm run sync`). Their still pictures come from `scripts/render-basic-stills.mjs`. How to add one, and which are left out: `docs/basic-techniques.md` |
 | `js/lib/*.js` | Tested logic: catalogue, events, auth flows, validation, DOM helpers |
 | `js/pages/*.js` | One controller per page |
 | `data/*.json` | Content: forms catalogue, events, forum/community preview examples |

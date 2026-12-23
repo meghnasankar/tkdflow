@@ -1,0 +1,49 @@
+{
+ "note": "Written by scripts/render-basic-stills.mjs: do not edit. The pose each still picture of a basic technique was made from, and the picture itself.",
+ "pictures": {
+  "walking-stance": {
+   "inputs": "a7618669f923bd8b92beb48b94abf624914b0f6765039ac62df68c4f862ee1bf",
+   "picture": "41153b92a57af98d31cedc17ce62d8dbefc6ee3477c57f91c61a8ef6b7ca8069"
+  },
+  "front-stance": {
+   "inputs": "7201b11ef56aff280f9d341982c65a97ac77b960a7b18078adbf685f10aa8a3e",
+   "picture": "fbd9c33c938bf6d05804a87cfb488a80934d43e8fb0d42c094334e5910badd8d"
+  },
+  "back-stance": {
+   "inputs": "9a20835f9e77c526ca9f54de169acaae9101a6ac3321b387c557582eed31135a",
+   "picture": "1e33080ba2db6a00b11544d3c824daf95593ad8e2c1368b9ee3723b6c72c164c"
+  },
+  "horse-stance": {
+   "inputs": "2f713da360ff89bac6e7802903eb59183cf3b912742b2e916500b43f8c003da6",
+   "picture": "9a97ccf5e89376ce4069942fe0a33a3afbee490febe685a9f69fd7b9599c0dfe"
+  },
+  "tiger-stance": {
+   "inputs": "47357e4c3891ea2a8efe99a335bc1735cbfbe29578d9a0ec0228d1b5d948eab6",
+   "picture": "fee7aad59a56333fbb4e086e7f360abf34941f5107507b06dccb8fb9f201dd5e"
+  },
+  "low-block": {
+   "inputs": "379bbc57f6696fde3513e10a5762a2e0f775b4cd3906d1629a3f8133109be91b",
+   "picture": "df5a9090f160cf2fe423b939e2e0c2e0ad78f92fb08640f896d9e61edc2b105b"
+  },
+  "inward-block": {
+   "inputs": "bd65888aaa841443ea9c580207386c9eab0c0e0ebcb816dc7db43fb8a490b418",
+   "picture": "da0697847f30ef3fe6a945ff91373fd02889e25b402890542d736f3d2eb13352"
+  },
+  "palm-block": {
+   "inputs": "16a7d3a037f52aff94bc50f4ff94035a5158c216d742c040f460106d8f214e25",
+   "picture": "36c58c16d3d6d37f9372d4c3503c8034fcf1f8cce8e4dd5cfd51fca8e16a9af8"
+  },
+  "middle-punch": {
+   "inputs": "b8675e3bf09d85a8288a7f36b40701ea6c4c7087b3c4c8ecbe22d9671eed2931",
+   "picture": "fc3f9c81a70f277413a47972251240d44bf42bcd73492b86325b813e5383ffbc"
+  },
+  "knifehand-strike": {
+   "inputs": "4d4411dcf0157dda07e1cd8284bfb719fed799c3c3cc2a816043e6d7129e8ba3",
+   "picture": "24866ada39462e2e8400b99d131587ac395c3fd6baa719df8095c2179e2c6a43"
+  },
+  "target-kick": {
+   "inputs": "f6896aef77dbbc1523d8ce2d4bb006d114a51650ca78afb34aad785d09846708",
+   "picture": "fbed3c654dc1dceb4bdb703a2bfc5e71e2e6ce8eaf3a6182aec1fdb72f91b4b6"
+  }
+ }
+}

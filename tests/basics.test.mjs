@@ -1,0 +1,234 @@
+/* The pages of the basic techniques (techniques/*.html): they are in step with layout/basics.json, every sentence has a text behind it, what the
+   steps say is what the figure does, every linked pose shows the technique, and the figure comes, stops and stays away as on the quiz page. */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { register } from 'node:module';
+import { installDom } from './helpers/mini-dom.mjs';
+import { parseInto } from './helpers/mini-html.mjs';
+import { allSources, basics, motionOf, outputs, pageFile, posesOf, renderPage, saidOf, sourcesOf, stillFile } from '../scripts/build-basics.mjs';
+import { problems } from '../scripts/render-basic-stills.mjs';
+import { groupKey, lessonPoses } from '../scripts/build-technique-index.mjs';
+import { lessonMotion } from '../js/animation/move-clip.js';
+import { prepareSite, searchSite } from '../js/lib/site-search.js';
+
+register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s, c, next) {
+  if (!/animation\\/move-view\\.js$/.test(s)) return next(s, c);
+  return { url: 'data:text/javascript,' + encodeURIComponent('export const createMoveView = (...a) => globalThis.__view(...a);'), shortCircuit: true };
+}`));
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const data = basics(), { techniques } = data, bySlug = (slug) => techniques.find((t) => t.slug === slug);
+const region = (html) => html.slice(html.indexOf('<!-- basic -->'), html.indexOf('<!-- /basic -->'));
+const until = async (ok, what) => { for (let i = 0; i < 1000; i++) { if (ok()) return; await new Promise((done) => setTimeout(done, 5)); } assert.fail(`never happened: ${what}`); };
+
+test('the pages, their entries and the overview are what the data file says', () => {
+  for (const [file, text] of outputs(data)) assert.equal(read(file), text, `${file} is out of date (npm run sync)`);
+  assert.deepEqual(readdirSync(new URL('../techniques/', import.meta.url)).sort(), techniques.map((t) => `${t.slug}.html`).sort());
+  const { scripts } = JSON.parse(read('package.json')), order = scripts.sync.split(' && ');
+  assert.ok(order.indexOf('node scripts/build-basics.mjs') >= 0 && order.indexOf('node scripts/build-basics.mjs') < order.indexOf('node scripts/sync-layout.mjs'));
+  assert.ok(scripts.check.includes('node scripts/build-basics.mjs --check'));
+});
+
+test('every technique has its name three times, four to six steps, three or four points for the mirror, and its mistakes', () => {
+  for (const t of techniques) {
+    const html = region(read(pageFile(t)));
+    assert.match(t.hangul, /^[가-힣 ]+$/); assert.ok(html.includes(`<h1>${t.name}</h1>`) && html.includes(`<span lang="ko">${t.hangul}</span> · ${t.roman}`), t.slug);
+    assert.ok(t.steps.length >= 4 && t.steps.length <= 6 && t.check.length >= 3 && t.check.length <= 4 && t.mistakes.length, t.slug);
+    assert.ok(html.indexOf('Learn it with an instructor') < html.indexOf('id="bt-figure"') && html.indexOf('id="bt-figure"') < html.indexOf('Step by step'), 'care, figure, steps');
+    for (const { text } of saidOf(t)) assert.ok(html.replaceAll('&quot;', '"').includes(text), `${t.slug}: ${text}`);
+  }
+});
+
+test('every sentence has an official text with its page behind it, and the page links to all of them', () => {
+  for (const t of techniques) {
+    const html = read(pageFile(t));
+    for (const said of [t.use, ...t.steps, ...t.check, ...t.mistakes]) assert.ok(sourcesOf(said.from).length || said.from === 'figure', `${t.slug}: ${said.text}`);
+    for (const mistake of t.mistakes) assert.ok(sourcesOf(mistake.from).length, `a mistake that no text names: ${mistake.text}`);
+    // A step without a text may only say which foot steps; for the rest it has to say itself that it is the figure's way.
+    for (const step of t.steps) if (step.from === 'figure') assert.match(step.text, /figure|^Start with your|^Start in a|^Step forward with|^Stand (?:in|with)/, `${t.slug}: ${step.text}`);
+    for (const said of t.schools) if (!said.from) assert.match(said.text, /don’t say/);
+    const sources = allSources(t, data); assert.ok(sources.length >= 3, t.slug);
+    for (const s of sources) { assert.ok(s.pages.length && s.pages.every((n) => n > 0), s.id); for (const n of s.pages) assert.ok(html.includes(`<a href="${s.url}${s.printed ? '' : `#page=${n}`}" target="_blank" rel="noopener noreferrer">${n}</a>`), `${t.slug}: ${s.id} ${n}`); }
+  }
+  assert.throws(() => allSources({ ...techniques[0], use: { text: '', from: 'nobody 3' } }, data), /not in the list/);
+});
+
+/* ── what the steps say is what the figure does ── */
+const DEG = 180 / Math.PI, around = (value, want, by, what) => assert.ok(Math.abs(value - want) <= by, `${what}: ${value.toFixed(2)}, not about ${want}`);
+const angle = (a, b, c) => { const u = a.map((v, i) => v - b[i]), v = c.map((w, i) => w - b[i]); return Math.acos(u.reduce((sum, x, i) => sum + x * v[i], 0) / Math.hypot(...u) / Math.hypot(...v)) * DEG; };
+/** The figure of a page at a part (0 to 1) of its move: meters to its left, up and to the front of its hips; the turn of the feet to the front. */
+function figure(slug, part) {
+  const { form, pose, turn: _ } = bySlug(slug).figure, motion = motionOf(form), { start, duration } = motion.CHAPTERS[pose - 1], face = motion.referencePlans[pose - 1].after.facing;
+  const p = motion.movementSampler(pose - 1)(start + part * duration), a = face / DEG;
+  const seen = ([x, y, z]) => { const dx = x - p.pelvis[0], dz = z - p.pelvis[2]; return [dx * Math.cos(a) - dz * Math.sin(a), y, dx * Math.sin(a) + dz * Math.cos(a)]; };
+  const side = (s) => {
+    const arm = p.arms[s], leg = p.legs[s], wrist = seen(arm.wrist), elbow = seen(arm.elbow), long = Math.hypot(...wrist.map((v, i) => v - elbow[i]));
+    return { shoulder: seen(arm.shoulder), elbow, wrist, fist: wrist.map((v, i) => v + (v - elbow[i]) / long * 0.09), bend: angle(arm.shoulder, arm.elbow, arm.wrist),
+      foot: seen(leg.ankle), knee: 180 - angle(leg.hip, leg.knee, leg.ankle), out: ((leg.yaw - face + 540) % 360) - 180, heel: leg.pitch || 0 };
+  };
+  return { left: side('left'), right: side('right'), chest: p.chestYaw - face };
+}
+const FOOT = 0.26;
+test('a length in feet can’t be taken for the measure of 12 inches', () => {
+  for (const t of techniques) for (const { text } of saidOf(t)) assert.doesNotMatch(text, /\b(?:one|two|three|\d+) (?:feet|foot)\b/, `${t.slug}: ${text}`);
+  assert.match(bySlug('horse-stance').steps[1].text, /as long as two of your own feet/);
+});
+test('two pages don’t call the same bend by different names', () => {
+  const bend = (slug, side) => figure(slug, 1)[side].bend; around(bend('knifehand-strike', 'left'), bend('palm-block', 'right'), 5, 'the two elbows');
+  for (const { text } of saidOf(bySlug('knifehand-strike'))) assert.doesNotMatch(text, /little bent/);
+});
+test('the stances: length, width, feet and knees', () => {
+  const walk = figure('walking-stance', 1); assert.ok(walk.right.foot[2] > walk.left.foot[2]);
+  around((walk.right.foot[2] - walk.left.foot[2]) / FOOT, 2, 0.4, 'about one foot between the toes and the heel'); for (const s of ['left', 'right']) assert.ok(walk[s].knee < 12, 'straight');
+  around(walk.right.out, 0, 2, 'front foot'); assert.ok(Math.abs(walk.left.out) > 10 && Math.abs(walk.left.out) <= 31);
+  const front = figure('front-stance', 1), long = front.right.foot[2] - front.left.foot[2]; around(long / (walk.right.foot[2] - walk.left.foot[2]), 1.5, 0.15, 'one and a half steps');
+  assert.ok(front.right.knee > 30 && front.left.knee < 12); around(Math.abs(front.left.out), 30, 2, 'back foot'); around(front.left.heel, 0, 2, 'back heel');
+  const back = figure('back-stance', 1); assert.ok(back.left.foot[2] > back.right.foot[2]); around(back.left.out, 0, 2, 'front foot'); around(back.right.out, -90, 2, 'back foot to the right');
+  assert.ok(back.right.knee > back.left.knee && back.left.knee > 15); around(back.left.heel, 0, 2, 'front heel');
+  const horse = figure('horse-stance', 1); around((horse.left.foot[0] - horse.right.foot[0]) / FOOT, 2.2, 0.3, 'two feet between them'); for (const s of ['left', 'right']) { around(horse[s].out, 0, 2, 'straight ahead'); assert.ok(horse[s].knee > 45); }
+  const tiger = figure('tiger-stance', 1); assert.ok(tiger.left.foot[2] > tiger.right.foot[2] && tiger.left.heel > 40); around(tiger.right.out, -30, 2, 'back foot'); around(tiger.right.heel, 0, 2, 'back heel');
+});
+test('the hands: where they start, their way and where they stop', () => {
+  let from = figure('low-block', 0.5), to = figure('low-block', 1);
+  around(from.right.fist[0], from.left.shoulder[0], 0.12, 'at the other shoulder'); around(from.right.fist[1], from.left.shoulder[1], 0.1, 'as high as it'); assert.ok(from.left.fist[1] < from.left.elbow[1] && from.left.fist[2] > 0.3, 'the other arm in front of the belly');
+  assert.ok(to.right.bend > 150); around(to.right.fist[0], to.right.foot[0], 0.12, 'above the thigh'); assert.ok(to.left.fist[2] < 0.1, 'the other fist at the hip');
+  from = figure('inward-block', 0.5); to = figure('inward-block', 1);
+  assert.ok(from.left.fist[0] > from.left.shoulder[0] + 0.2 && from.left.fist[1] > from.left.shoulder[1] && from.left.elbow[1] < from.left.wrist[1]); around(from.left.bend, 85, 12, 'a corner');
+  around(to.left.wrist[0], 0, 0.06, 'the middle'); around(to.left.fist[1], to.left.shoulder[1], 0.06, 'as high as the shoulder'); around(to.left.bend, 105, 15, 'a corner or a little wider');
+  from = figure('palm-block', 0.5); to = figure('palm-block', 1);
+  assert.ok(from.right.fist[0] < -0.2 && from.right.fist[1] > from.right.shoulder[1], 'up and to the side'); assert.ok(figure('palm-block', 0).left.foot[2] > figure('palm-block', 0).right.foot[2] && to.left.foot[2] < to.right.foot[2], 'the left foot goes back');
+  around(to.right.wrist[0], 0, 0.08, 'the middle'); assert.ok(to.right.wrist[1] < to.right.shoulder[1] - 0.15 && to.right.wrist[1] > 1, 'below the breastbone'); around(to.right.bend, 105, 15.5, 'a corner or a little wider');
+  from = figure('middle-punch', 0.4); to = figure('middle-punch', 1);
+  assert.ok(from.left.fist[2] < 0.12 && from.left.fist[1] < 1.05, 'at the hip'); assert.ok(to.right.fist[2] < 0.15 && to.right.fist[1] < 1.05, 'the other fist at the hip');
+  for (const part of [0, 0.2, 0.4]) {   // the other arm is stretched out at the target until the punch begins
+    const { right } = figure('middle-punch', part); assert.ok(right.bend > 150 && right.fist[2] > 0.6, 'stretched out'); around(right.fist[0], 0, 0.05, 'in front of the middle'); around(right.fist[1], to.left.fist[1], 0.05, 'as high as the punch');
+  }
+  const [begin, end] = [0, 1].map((part) => figure('middle-punch', part)); for (const s of ['left', 'right']) around(begin[s].foot[2], end[s].foot[2], 0.03, 'no step'); assert.ok(end.right.foot[2] - end.left.foot[2] > 0.7 && end.right.knee > 30 && end.left.knee < 12, 'a front stance'); assert.ok(to.left.bend > 150); around(to.left.fist[0], 0, 0.05, 'the middle');
+  for (let part = 0.4; part <= 1; part += 0.05) {   // how far beside the shoulder, seen from the chest
+    const { left, chest } = figure('middle-punch', part), [x, , z] = left.elbow.map((v, i) => v - left.shoulder[i]), beside = x * Math.cos(chest / DEG) - z * Math.sin(chest / DEG);
+    assert.ok(beside < 0.14, `the elbow stays within a hand’s width of the side, also at ${part.toFixed(2)}: ${beside.toFixed(2)}`);
+  }
+  from = figure('knifehand-strike', 0.5); to = figure('knifehand-strike', 1);
+  assert.ok(from.left.fist[0] > 0.25 && from.left.fist[1] > from.left.shoulder[1] + 0.1, 'beside the head'); around(to.left.wrist[0], 0, 0.06, 'the middle'); assert.ok(to.left.fist[1] > to.left.shoulder[1] && to.left.fist[1] < to.left.shoulder[1] + 0.14, 'neck'); around(to.left.bend, 118, 15, 'still bent');
+});
+test('the kick: the hand waits far from the face, the knee comes first, the foot swings in and touches the hand', () => {
+  const to = figure('target-kick', 1), parts = [0.5, 0.6, 0.7, 0.8].map((part) => figure('target-kick', part));
+  for (const p of parts) assert.ok(p.left.bend > 145 && p.left.fist[2] > 0.4, 'the arm is almost straight');
+  // Whoever holds the hand close to the face kicks at the face.
+  assert.match(bySlug('target-kick').steps[0].text, /well away from it.*arm is almost straight/);
+  for (const p of parts) assert.ok(Math.hypot(...p.left.fist.map((v, i) => v - to.left.fist[i])) < 0.05, 'the target hand does not move');
+  assert.ok(parts[0].right.knee > 130, 'folded'); assert.ok(Math.min(...parts.map((p) => p.right.foot[0])) < to.right.foot[0] - 0.2, 'from the outside'); assert.ok(to.right.foot[1] > 1.4); around(to.left.heel, 0, 2, 'the standing heel');
+});
+
+test('a figure that moves otherwise is noticed by its still picture', () => {
+  assert.deepEqual(problems(), [], 'run: node scripts/render-basic-stills.mjs, look at the pictures and read the page again');
+  assert.deepEqual(problems([{ ...bySlug('low-block'), figure: { form: 'taegeuk-3', pose: 26, turn: 45 } }]), ['low-block']);
+  for (const t of techniques) assert.ok(readFileSync(new URL(`../${stillFile(t)}`, import.meta.url)).length < 40000, 'small');
+});
+
+/* ── the forms ── */
+test('every linked pose shows the technique, and none is left out by accident', () => {
+  const forms = JSON.parse(read('data/forms.json')), used = [];
+  for (const t of techniques) {
+    const links = [...region(read(pageFile(t))).matchAll(/href="\/([\w-]+)\.html\?pose=(\d+)#player"/g)].map(([, file, n]) => [forms.find((f) => f.lessonUrl === `${file}.html`), Number(n)]);
+    assert.ok(links.length, t.slug);
+    for (const [form, n] of links) {
+      assert.equal(form.category, 'wt'); assert.ok(!t.except?.[form.id]?.includes(n), `${t.slug}: ${form.id} ${n}`);
+      if (t.technique) assert.ok(lessonPoses(form)[n - 1].techniques.includes(groupKey(t.technique)), `${t.slug}: ${form.id} ${n}`);
+      else { const plan = motionOf(form.id).referencePlans[n - 1]; assert.equal(plan.after.stance, t.stance, `${form.id} ${n}`); assert.ok(!plan.kick, `${form.id} ${n} ends on one leg`); }
+    }
+    const all = posesOf(t); used.push(all.length);
+    assert.ok(all.some((f) => f.form.id === t.figure.form && f.poses.includes(t.figure.pose)), `${t.slug}: the figure's own pose is one of them`);
+    for (const [form, numbers] of Object.entries(t.except || {})) { const has = lessonPoses(forms.find((f) => f.id === form)); for (const n of numbers) assert.ok(has[n - 1].techniques.includes(t.technique), `${t.slug}: ${form} ${n} needs no exception`); }
+  }
+  assert.ok(Math.max(...used) > 8, 'the longest lists are cut short'); assert.match(read('techniques/middle-punch.html'), /and \d+ more<\/span>/); assert.match(read('techniques/middle-punch.html'), /more forms have it too/);
+});
+
+test('the ways to a page: the finder, the glossary, the overview and the search', () => {
+  const finder = read('techniques.html'), words = read('glossary.html'), site = prepareSite(JSON.parse(read('data/search-index.json')));
+  assert.match(finder, /<a href="#basics">/); const overview = finder.slice(finder.indexOf('<!-- basics -->'), finder.indexOf('<!-- /basics -->'));
+  for (const t of techniques) {
+    const link = `href="/${pageFile(t)}"`; assert.ok(overview.includes(link), t.slug);
+    const entry = words.slice(words.indexOf(`id="${t.glossary}"`)); assert.ok(entry.slice(0, entry.indexOf('</article>')).includes(link), `glossary: ${t.glossary}`);
+    assert.ok(read(pageFile(t)).includes(`/glossary.html#${t.glossary}`));
+    if (t.technique) { const group = finder.slice(finder.indexOf(`id="t-${t.technique.replaceAll(' ', '-')}"`)); assert.ok(group.slice(0, group.indexOf('</details>')).includes(link), t.technique); }
+  }
+  const first = (q) => searchSite(site, q).groups.find((g) => g.id === 'pages').items[0].href;
+  for (const [asked, slug] of [['low block', 'low-block'], ['how to do a low block', 'low-block'], ['arae makgi', 'low-block'], ['아래막기', 'low-block'], ['momtong makgi', 'inward-block'], ['cat stance', 'tiger-stance'], ['crescent kick', 'target-kick'], ['ap seogi', 'walking-stance']]) assert.equal(first(asked), `/techniques/${slug}.html`, asked);
+  for (const [asked, group] of [['how to do a low block', 'pages'], ['How do I do a front stance?', 'pages'], ['low block', 'techniques']]) assert.equal(searchSite(site, asked).groups[0].id, group, asked);
+  // The front kick has no page: the search leads to the lessons that show it.
+  assert.equal(searchSite(site, 'how to do a front kick').groups[0].items[0].href, '/techniques.html?q=front+kick');
+});
+
+/* ── the page ── */
+test('nothing comes from another host, and the figure is only asked for by the page of a technique', () => {
+  for (const t of techniques) {
+    const html = read(pageFile(t));
+    for (const [, tag, address] of html.replace(/<link rel="canonical"[^>]*>/, '').matchAll(/<(script|link|img|source|iframe|video|audio)\b[^>]*?(?:src|href)="([^"]+)"/g)) assert.match(address, /^\/(?!\/)/, `${t.slug}: ${tag}`);
+    const early = html.match(/data-early="([^"]+)"/)[1].split(' '), quiz = read('move-quiz.html').match(/data-early="([^"]+)"/)[1].split(' ');
+    assert.deepEqual(early.slice(1), quiz.filter((file) => file !== '/data/move-quiz.json'), 'the quiz’s files');
+    assert.equal(early[0], t.figure.form === 'taegeuk-1' ? '/js/animation/taegeuk-1-motion.js' : `/data/lessons/${t.figure.form}.json`);
+    for (const file of early) assert.ok(read(file.slice(1)).length, file);
+  }
+  assert.doesNotMatch(read('js/pages/basic.js'), /^import [^\n]*animation/m); assert.doesNotMatch(read('techniques.html'), /animation\/|pages\/basic\.js/);
+  assert.equal((read('techniques.html').match(/<img src="\/assets\/techniques\/[^>]* loading="lazy"/g) || []).length, techniques.length);
+});
+
+test('without JavaScript there are the picture, its description and all the text, and no button that does nothing', () => {
+  for (const t of techniques) {
+    const html = region(read(pageFile(t)));
+    assert.match(html, new RegExp(`<img class="bt-still"[^>]*src="/${stillFile(t)}"[^>]*alt="[^"]{40,}"`)); assert.doesNotMatch(html.match(/<img class="bt-still"[^>]*>/)[0], /hidden|lazy/);
+    for (const id of ['bt-canvas', 'bt-run', 'bt-views']) assert.match(html, new RegExp(`id="${id}"[^>]* hidden>`));
+    assert.match(html, /<noscript><link rel="stylesheet" href="\/css\/basic-noscript\.css"><p class="bt-wait load-failed">The moving figure needs JavaScript/);
+  }
+  assert.match(read('css/basic-noscript.css'), /#bt-wait \{ display: none; \}/);
+});
+
+/** Opens the page of the low block. `view`: 'ready', 'none' (no WebGL), 'lost' (a file of hers) or 'gone' (the lesson). */
+async function page(t, view = 'ready') {
+  for (const id of 'xyz') await lessonMotion(id, async () => ({}));   // the lesson kept from the page before makes room
+  const env = installDom({ url: 'https://tkdflow.com/techniques/low-block.html' }), { doc } = env, html = read('techniques/low-block.html'), $ = (id) => doc.getElementById(id), calls = [];
+  parseInto(doc, doc.body, html.slice(html.indexOf('<main'), html.indexOf('</main>') + 7));
+  const put = { fetch: async (file) => { if (view === 'gone') throw new TypeError('gone'); return { ok: true, status: 200, headers: new Headers(), text: async () => read(String(file).replace(/^https:\/\/tkdflow\.com/, '').slice(1)) }; },
+    IntersectionObserver: class { constructor(tell) { calls.scroll = (on) => tell([{ isIntersecting: on }]); } observe() {} },
+    __view(canvas, opts) {
+      if (view === 'none') throw new Error('no WebGL');
+      setTimeout(() => (view === 'lost' ? opts.onError({ lost: true }) : opts.onReady()), 0);
+      return { playing: true, show(clip) { calls.push(clip.id); opts.onTurn(''); }, look(name) { calls.push(name); opts.onTurn(name); }, play(on) { this.playing = on; opts.onPlay(on); }, slow(on) { calls.push(on ? 'slow' : 'fast'); }, rest(on) { calls.push(on ? 'rest' : 'draw'); } };
+    } };
+  const old = Object.keys(put).map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]);
+  for (const [name, value] of Object.entries(put)) Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
+  t.after(() => { env.restore(); for (const [name, d] of old) if (d) Object.defineProperty(globalThis, name, d); else delete globalThis[name]; });
+  await import(`../js/pages/basic.js?run=${Math.random()}`);
+  return { $, calls };
+}
+test('the figure takes the place of the picture; the buttons stop it, slow it down and turn it, and say which one is on', async (t) => {
+  const { $, calls } = await page(t); assert.ok(!$('bt-still').hidden && $('bt-run').hidden);
+  await until(() => !$('bt-run').hidden, 'the figure is there');
+  assert.ok($('bt-still').hidden && $('bt-wait').hidden && !$('bt-canvas').hidden && !$('bt-canvas').classList.contains('is-waiting')); assert.equal(calls[0], 'taegeuk-3:28');
+  const play = $('bt-play'), slow = $('bt-slow'), views = $('bt-views').querySelectorAll('button');
+  play.click(); assert.equal(play.textContent, 'Play'); play.click(); assert.equal(play.textContent, 'Pause');
+  slow.click(); assert.equal(calls.at(-1), 'slow'); assert.equal(slow.getAttribute('aria-pressed'), 'true'); slow.click(); assert.equal(calls.at(-1), 'fast'); assert.equal(slow.getAttribute('aria-pressed'), 'false');
+  for (const [i, name] of ['front', 'side', 'back'].entries()) { views[i].click(); assert.equal(calls.at(-1), name); assert.deepEqual(views.map((b) => b.getAttribute('aria-pressed')), [0, 1, 2].map((n) => String(n === i))); }
+  calls.scroll(false); assert.equal(calls.at(-1), 'rest', 'out of sight nothing is drawn'); calls.scroll(true); assert.equal(calls.at(-1), 'draw');
+});
+for (const [view, says] of [['none', /can’t show the moving figure/], ['lost', /did not arrive.*Reload the page/], ['gone', /did not arrive.*Reload the page/]]) test(`the figure can't come (${view}): the picture stays and the line says why`, async (t) => {
+  const { $ } = await page(t, view); await until(() => says.test($('bt-wait').textContent), 'a message');
+  assert.ok(!$('bt-still').hidden && $('bt-canvas').hidden && $('bt-run').hidden && $('bt-views').hidden && !$('bt-wait').hidden);
+});
+
+test('half as fast is the view’s own pace, and a lost script is said on the page', () => {
+  assert.match(read('js/animation/move-view.js'), /clock\+=step\*pace;/); assert.match(read('js/animation/move-view.js'), /slow\(value\)\{pace=value\?\.5:1;\}/);
+  assert.match(read('js/load-check.js'), /#bt-wait/); assert.match(renderPage(techniques[0], data), /data-load-failed="The moving figure could not load\."/);
+});
+
+test('on a phone held sideways the whole figure and its buttons fit below the header while the steps are read', () => {
+  const css = read('css/basic.css'), rule = css.slice(css.indexOf('@media (min-width: 640px) and (max-height: 430px)')).split('\n}\n')[0];
+  const top = /\.bt-stage \{[^}]*position: sticky; top: calc\((\d+)px \+ (\d+)px\)/.exec(rule).slice(1).reduce((sum, n) => sum + Number(n), 0);
+  const [least, header, room, most] = /\.bt-figure \{ aspect-ratio: auto; height: clamp\((\d+)px, calc\(var\(--window\) - (\d+)px - (\d+)px\), (\d+)px\)/.exec(rule).slice(1).map(Number);
+  for (const window of [292, 340, 390, 430]) assert.ok(top + Math.min(most, Math.max(least, window - header - room)) <= window, `${window}px high`);
+  assert.ok(least >= 3 * 44 + 2 * 4 + 2 * 6, 'three buttons on top of each other');
+});
+test('the figure is a square of the picture’s shape, and its buttons are a finger high', () => {
+  const css = read('css/basic.css'); assert.match(css, /\.bt-figure \{[^}]*aspect-ratio: 1;/); assert.match(css, /\.bt-tool \{[^}]*min-height: 44px;/); assert.match(css, /\.bt-poses a \{[^}]*padding: 9px 0;/);
+});
