@@ -247,9 +247,9 @@
    }
   },
   "basics": {
-   "alt": "TKDflow: Basic techniques. Stances, blocks, punches: step by step. The figure of the lessons does a low block.",
-   "inputsSha256": "b6767bbc02a5aec54f23690b1ba6beaebd821441fc4e197044a3dcc3ae46c9ac",
-   "imageSha256": "07f1beb24aa8f341ad87a61258e35bde6c5ff753174774c8c431853739d7c40a",
+   "alt": "TKDflow: Basic techniques, step by step: stances, blocks, punches and kicks. The figure of the lessons does a low block.",
+   "inputsSha256": "454e5458341e96739bb40432d32d6237270e3d25148ab16a09797b7d6ba11227",
+   "imageSha256": "45c0a13922855023802a875e487b2c9b0821321b8d26eb57ed6484d4920bfe94",
    "edges": {
     "left": 827,
     "top": 80,

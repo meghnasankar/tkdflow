@@ -51,6 +51,9 @@ test('the list has every form of the library, by style, and every link of every 
   const asked=readAddress(link.href.split('.html')[1],draws,ids);assert.ok(link.text.includes(f.name));
   if(BLACK_BELT_TEST[f.id])assert.equal(asked.list,BLACK_BELT_TEST[f.id]);else{assert.equal(asked.list,'own');assert.equal(asked.forms.at(-1),f.id);assert.ok(asked.forms.length>1&&asked.forms.every(id=>list.find(x=>x.id===id).org===f.org),f.id);}
  }
+ // A tournament has its own list of forms, so its plan never leads to the draw of a belt test.
+ for(const f of list.slice(1)){const link=planLink('draw',f,list,true);if(link){const asked=readAddress(link.href.split('.html')[1],draws,ids);assert.equal(asked.list,'own',f.id);assert.equal(asked.forms.at(-1),f.id);}}
+ assert.match(planLink('draw',list.find(f=>f.id==='koryo'),list,true).text,/one of your forms up to Koryo/);
  for(const f of forms.filter(x=>x.category==='itf'))assert.match(read(f.lessonUrl),/<section class="info-section" id="about-form"/,`${f.id}: the meaning stands in the lesson`);
 });
 

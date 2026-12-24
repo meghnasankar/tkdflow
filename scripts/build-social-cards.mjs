@@ -103,8 +103,8 @@ const pageCards = () => [
     figure: figure('taegeuk-1', 11, -30, 580), prop: wordCard({ hangul: '?', term: 'High block?' }).replace('>', ' style="top: 330px">'), alt: 'Which move is this? Name blocks, kicks and stances. The figure of the lessons blocks high, beside a card with a question mark and the name “High block?”.' },
   { id: 'form-draw', lines: ['Draw', 'a form'], note: 'Practice for tournaments and tests',
     figure: figure('koryo', 0, -25, 590), prop: wordCard({ hangul: forms.find((f) => f.id === 'koryo').koreanName, term: 'Koryo' }, 'stack'), alt: `Draw a form. Practice for tournaments and tests. The figure of the lessons in the ready stance of Koryo, beside a stack of cards with the name Koryo (${forms.find((f) => f.id === 'koryo').koreanName}).` },
-  { id: 'basics', lines: ['Basic', 'techniques'], note: 'Stances, blocks, punches: step by step',
-    figure: figure('taegeuk-3', 27, 45, 725), alt: 'Basic techniques. Stances, blocks, punches: step by step. The figure of the lessons does a low block.' },
+  { id: 'basics', lines: ['Basic', 'techniques'], note: 'Stances, blocks, punches, kicks',
+    figure: figure('taegeuk-3', 27, 45, 725), alt: 'Basic techniques, step by step: stances, blocks, punches and kicks. The figure of the lessons does a low block.' },
   { id: 'start-here', lines: ['Start here'], accent: 'New to taekwondo forms?', note: 'First steps for students and parents',
     figure: figure('taegeuk-1', 0, -20, 725), alt: 'Start here. New to taekwondo forms? First steps for students and parents. The figure of the lessons in ready stance.' },
 ].map((card) => ({ ...card, alt: `TKDflow: ${card.alt}` }));

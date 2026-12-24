@@ -243,7 +243,7 @@ ${groups.filter(([, has]) => places.some(has)).map(([title, has]) => `<h3>${titl
 /** The sentence on the home page. The number is a round one, because some events are over before the calendar is updated again. The page used to
     load the whole calendar only to count them. */
 export function renderTeaser(doc) {
-  const coming = doc.events.filter((ev) => isComing(ev, doc.lastReviewed)), countries = new Set(coming.map((ev) => ev.country)).size;
+  const coming = doc.events.filter((ev) => isComing(ev, doc.lastReviewed)), countries = new Set(coming.map((ev) => ev.country).filter((name) => !NOWHERE.includes(name))).size;
   const number = coming.length < 20 ? String(coming.length) : `About ${Math.floor(coming.length / 10) * 10}`;
   return `${number} coming events in ${countries} countries, each with the organizer’s official page. Look by state, by organization, and by what you want to enter.`;
 }

@@ -204,7 +204,7 @@ test('every linked pose shows the technique, and none is left out by accident', 
     assert.ok(all.some((f) => f.form.id === t.figure.form && f.poses.includes(t.figure.pose)), `${t.slug}: the figure's own pose is one of them`);
     for (const [form, numbers] of Object.entries(t.except || {})) { const has = lessonPoses(forms.find((f) => f.id === form)); for (const n of numbers) assert.ok(has[n - 1].techniques.includes(t.technique), `${t.slug}: ${form} ${n} needs no exception`); }
   }
-  assert.ok(Math.max(...used) > 8, 'the longest lists are cut short'); assert.match(read('techniques/middle-punch.html'), /and \d+ more<\/span>/); assert.match(read('techniques/middle-punch.html'), /more forms have it too/);
+  assert.ok(Math.max(...used) > 8, 'the longest lists are cut short'); assert.match(read('techniques/middle-punch.html'), /and \d+ more<\/span>/); assert.match(read('techniques/middle-punch.html'), /more WT forms have it too/);
 });
 
 test('the ways to a page: the finder, the glossary, the overview and the search', () => {

@@ -45,7 +45,7 @@ function render(){
  $('bt-for').textContent=form?`This plan is for ${form.name} (${STYLES[form.org]}).`:asked?`This plan is for any ${STYLES[asked]} form.`:'This plan is for any form.';
  $('bt-address').textContent=printedAddress(form?.id,tournament,asked);
  for(const {el,kind,href,text} of links){
-  const to=style()&&planLink(kind,form||{org:asked},forms);
+  const to=style()&&planLink(kind,form||{org:asked},forms,tournament);
   el.setAttribute('href',to?to.href:href);
   // The link inside the text for parents keeps its words, because the sentence goes on after it.
   if(el.classList.contains('ft-source'))el.textContent=to?to.text:text;

@@ -93,6 +93,9 @@ test('homepage Explore section offers each learner task once, including the newe
   assert.equal(teaser, renderTeaser(doc));
   const [, about, countries] = /^About (\d+) coming events in (\d+) countries, each with the organizer’s official page\./.exec(teaser).map(Number);
   assert.ok(about <= doc.events.length && about % 10 === 0 && countries <= new Set(doc.events.map((e) => e.country)).size);
+  // An event on the web, or without a place yet, is in no country.
+  const one = doc.events.find((e) => e.country === 'United States' && e.start > doc.lastReviewed), elsewhere = ['Online', 'To be announced'].map((country) => ({ ...one, country }));
+  assert.match(renderTeaser({ ...doc, events: [one, { ...one, country: 'Canada' }, ...elsewhere] }), /^4 coming events in 2 countries/);
   assert.match(renderTeaser({ ...doc, events: doc.events.filter((e) => e.start > doc.lastReviewed).slice(0, 7) }), /^7 coming events in \d countr/);
   assert.doesNotMatch(read('js/pages/home.js'), /competitions\.json|lib\/events\.js/);
 });
