@@ -265,14 +265,14 @@
     "Parallel stance",
     "Front stance",
     "High block",
-    "Middle punch",
+    "Reverse punch",
     "Front kick",
     "Low block",
+    "Punch",
     "Horse stance",
-    "Inner forearm outward block",
+    "Inner forearm block",
     "Side kick",
-    "Knifehand strike",
-    "High punch"
+    "Knifehand strike"
    ]
   },
   "songahm-2": {
@@ -280,11 +280,11 @@
    "referenceCounts": 23,
    "news": [
     "Back stance",
-    "Assisted block",
-    "Roundhouse kick",
+    "Double outer forearm block",
+    "Round kick",
     "Twin low block",
-    "Outside block",
-    "Backfist"
+    "Outer forearm block",
+    "Backfist strike"
    ]
   },
   "songahm-3": {
@@ -294,7 +294,7 @@
     "Double knifehand block",
     "Knifehand low block",
     "Knifehand high block",
-    "Spearhand",
+    "Vertical spearhand strike",
     "Jump front kick"
    ]
   }

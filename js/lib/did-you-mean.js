@@ -161,11 +161,12 @@ const named = (names, asked) => names.filter(({ words, strict }) => asked.every(
 const aside = (w) => SMALL_WORDS.has(normalize(w)) || saysStyle(normalize(w)) || /^(?:left|right)$/i.test(w);   // “which form has a left side kick”
 const HELD_WHOLE = new Set(HELD.map(({ words }) => words.join('')));
 const holds = (asked) => asked.some((w) => ['stance', 'sogi', '서기'].includes(w)) || asOne(asked, HELD_WHOLE).some((w) => HELD_WHOLE.has(w));   // “apgubi” says it by itself, and so does “ap gubi”
-/** The technique or stance a search asks for, as the technique finder should get it (without the side and the style, and “kicks” as “kick”), or ''.
+/** The technique or stance a search asks for, as the technique finder should get it (without the side and the style, and “kicks” as “kick”; “#2” stays, ATA's
+ *  number of a kick), or ''.
  *  Every other word must be in the name of one technique or, beside “stance” or “sogi”, of one stance, so the finder always has something to show. */
 export function techniqueIn(q) {
   const known = (word) => [word, word.replace(/s$/i, ''), word.replace(/es$/i, '')].find((w) => named([...KNOWN, ...HELD], [spelled(w)]).length);
-  const words = plain(q).replace(/(^|\s)(?:왼|오른)쪽?(?:\s+|(?=[가-힣]))/g, '$1').split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')).filter((w) => w && !aside(w)).map((w) => known(w) || w);
+  const words = plain(q).replace(/(^|\s)(?:왼|오른)쪽?(?:\s+|(?=[가-힣]))/g, '$1').split(/\s+/).map((w) => (/^#[1-9]$/.test(w) ? w : w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))).filter((w) => w && !aside(w)).map((w) => known(w) || w);
   const asked = words.map(spelled), all = asked.join('');
   return all.length > (/[가-힣]/.test(all) ? 1 : 2) && (named(KNOWN, asked).length || (holds(asked) && named(HELD, asked).length)) ? words.join(' ') : '';
 }

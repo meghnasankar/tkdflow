@@ -34,10 +34,13 @@
 
 .cp-poses { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .cp-poses li { padding: 12px 14px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); overflow-wrap: anywhere; scroll-margin-top: 90px; }
-/* Where a part of the form begins: a line above its first pose. While the test is on it is away, like the other links to the lesson. */
+/* Where a part of the form or a segment of ATA's form sheet begins: a line above its first pose. While the test is on it is away: it would give away
+   where a new line of the form begins. */
 .cp-part { margin: -4px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--gray-200); font-size: .9rem; font-weight: 700; color: var(--navy); }
 .cp-part a { display: inline-block; padding: 2px 0; color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; }
+.cp-segment { white-space: nowrap; }   /* on a narrow phone “Segment 3” moves down as a whole */
 .is-test .cp-part { display: none; }
+.is-test .cp-sheet-note { display: none; }   /* it speaks of names */
 /* The picture of the pose, beside its words. The words are boxes of their own: next to the picture as long as they have room there (very large
    letters: below it), and never wrapped around it. */
 .cp-fig { float: left; position: relative; width: 96px; margin: 0 14px 0 0; }
@@ -49,6 +52,7 @@
 .cp-head { font-weight: 700; color: var(--navy); }
 .cp-head a { color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; margin-right: 4px; }
 .cp-ko { display: block; margin-top: 1px; font-size: .92em; font-weight: 500; color: var(--gray-600); word-break: keep-all; }
+.cp-also { font-size: .92em; font-weight: 500; color: var(--gray-600); }
 .cp-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: .86rem; color: var(--gray-600); margin-top: 2px; }
 .cp-kihap { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--red-dark); }
 .cp-say { margin-top: 6px; line-height: 1.6; }
@@ -147,6 +151,7 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main h2 { break-after: avoid; page-break-after: avoid; }
   .cp-to-poses { display: none; }   /* paper has no links */
   .cp-news, .cp-screen { display: none; }   /* some forms would need one more sheet for them */
+  .cp-sheet-note { margin-bottom: 6pt; font-size: .75rem; line-height: 1.35; }   /* as long as a pose: in full size it would cost some forms a sheet */
   .cp-ko { display: inline; margin: 0 0 0 3pt; }   /* a line of its own for each name would be one sheet more */
   .cp-part { float: right; margin: 0 0 0 8pt; padding: 0; border: 0; font-size: .833rem; }   /* at the end of the first line: lines of their own would cost some forms a sheet */
   .cp-sources, .cp-floor p { break-inside: avoid; page-break-inside: avoid; }   /* no single line of them on a last sheet */
@@ -167,7 +172,7 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .is-test .cp-poses li[id]::after { content: ''; flex: 1 1 0; order: 1; min-width: 50%; height: 9mm; border-bottom: 1px solid #000; }
   .cp-pose-btn { width: auto; min-height: 0; padding: 0 10pt 0 0; font-size: .917rem; }
   .is-test .cp-meta, .is-test .cp-say { order: 2; flex: 0 0 100%; padding: 2pt 0; }
-  .cp-main, .cp-main h2, .cp-main p, .cp-head, .cp-name, .cp-say, .cp-meta, .cp-count, .cp-turn, .cp-ko, .cp-kihap,
+  .cp-main, .cp-main h2, .cp-main p, .cp-head, .cp-name, .cp-say, .cp-meta, .cp-count, .cp-turn, .cp-ko, .cp-also, .cp-kihap,
   .cp-sources, .cp-sources li, .cp-note, .cp-index li, .cp-index-meta, .cp-floor-words p + p { color: #000; }
   .cp-pose-btn, .cp-pose-n { color: #000; }
 
@@ -199,6 +204,10 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main.prints-chart:not(.is-test) .cp-poses li[id] { position: relative; }
   .cp-main.prints-chart:not(.is-test) .cp-part { float: none; position: absolute; z-index: 1; top: .5mm; left: 1mm; margin: 0; font-size: 8pt; line-height: 1; }
   .cp-main.prints-chart:not(.is-test) .cp-part-moves { display: none; }
+  .cp-main.prints-chart:not(.is-test) .cp-segment { font-size: 7pt; }
+  .cp-main.prints-chart:not(.is-test) .cp-sheet-note { font-size: inherit; line-height: inherit; }
+  .cp-main.prints-chart:not(.is-test) .cp-sheet-more { display: none; }
+  .cp-main.prints-chart:not(.is-test) .cp-part.is-right { left: auto; right: 2.2mm; }
   .cp-main.prints-chart:not(.is-test) .cp-meta[data-form]::after { content: attr(data-form); flex: 0 0 100%; font-style: italic; }   /* a second sheet says which form it belongs to */
 
   /* Large print, for a reader who holds the sheet at arm's length: three in a row and three rows on a sheet at most. The script gives each sheet
@@ -215,5 +224,8 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main.prints-large:not(.is-test) .cp-fig span { position: absolute; top: 0; left: 39.6mm; float: none; padding: 0; font-size: 30pt; }   /* at the edge of its own picture, away from the next one */
   .cp-main.prints-large:not(.is-test) .cp-kihap { letter-spacing: 0; }   /* below its picture with the other words, never between two pictures */
   .cp-main.prints-large:not(.is-test) .cp-part { font-size: 12pt; }
+  .cp-main.prints-large:not(.is-test) .cp-segment { font-size: 11pt; }
+  .cp-main.prints-large:not(.is-test) .cp-part.is-right { right: 20.5mm; }   /* at the edge of the picture: beside it is the arrow */
+  .cp-main.prints-large:not(.is-test) .cp-sheet-note { font-size: 12pt; }
   .cp-main.prints-large:not(.is-test) .cp-meta[data-form]::after { display: none; }
 }

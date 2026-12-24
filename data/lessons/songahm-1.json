@@ -9,6 +9,8 @@
   ],
   "ready": "parallel",
   "headingConvention": "0 is initial ready facing; positive turns left. lead is the FRONT foot, including L-stance. Action heading overrides body facing when technique goes sideways.",
+  "sheet": "The sheetName of a movement and the segments are from the table on the last page of the form sheet in sources, read December 24, 2026. A sheetName stands only where the sheet names the movement in other words than its action type does; it leaves out the side and the section (its “punch” is our “middle punch” or “high punch”). segments has the first movement of each segment.",
+  "segments": [1, 3, 5, 7, 10, 12, 14, 16],
   "sequence": [
     {
       "n": 1,
@@ -29,6 +31,7 @@
     },
     {
       "n": 2,
+      "sheetName": "reverse punch",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "front",
@@ -46,6 +49,7 @@
     },
     {
       "n": 3,
+      "sheetName": "#2 front kick",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "front",
@@ -81,6 +85,7 @@
     },
     {
       "n": 5,
+      "sheetName": "punch",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "front",
@@ -98,6 +103,7 @@
     },
     {
       "n": 6,
+      "sheetName": "inner forearm block",
       "heading": -90.0,
       "turn": -90.0,
       "stance": "horse",
@@ -116,6 +122,7 @@
     },
     {
       "n": 7,
+      "sheetName": "#3 side kick",
       "heading": -90.0,
       "turn": 0.0,
       "stance": "horse",
@@ -155,6 +162,7 @@
     },
     {
       "n": 9,
+      "sheetName": "punch",
       "heading": 180.0,
       "turn": -90.0,
       "stance": "front",
@@ -189,6 +197,7 @@
     },
     {
       "n": 11,
+      "sheetName": "reverse punch",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "front",
@@ -206,6 +215,7 @@
     },
     {
       "n": 12,
+      "sheetName": "#2 front kick",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "front",
@@ -241,6 +251,7 @@
     },
     {
       "n": 14,
+      "sheetName": "punch",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "front",
@@ -258,6 +269,7 @@
     },
     {
       "n": 15,
+      "sheetName": "inner forearm block",
       "heading": -90.0,
       "turn": 90.0,
       "stance": "horse",
@@ -276,6 +288,7 @@
     },
     {
       "n": 16,
+      "sheetName": "#3 side kick",
       "heading": -90.0,
       "turn": 0.0,
       "stance": "horse",
@@ -315,6 +328,7 @@
     },
     {
       "n": 18,
+      "sheetName": "punch",
       "heading": 0.0,
       "turn": 90.0,
       "stance": "front",

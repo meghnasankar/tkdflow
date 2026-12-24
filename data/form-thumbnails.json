@@ -710,7 +710,7 @@
       "height": 540,
       "poseIndex": 7,
       "poseNumber": 8,
-      "poseName": "Right side kick",
+      "poseName": "Right #3 side kick",
       "referenceCounts": [
         7
       ],
@@ -745,7 +745,7 @@
       "height": 540,
       "poseIndex": 4,
       "poseNumber": 5,
-      "poseName": "Right roundhouse kick",
+      "poseName": "Right #2 round kick",
       "referenceCounts": [
         4
       ],
@@ -780,7 +780,7 @@
       "height": 540,
       "poseIndex": 9,
       "poseNumber": 10,
-      "poseName": "Right spearhand",
+      "poseName": "Right vertical spearhand strike",
       "referenceCounts": [
         9
       ],

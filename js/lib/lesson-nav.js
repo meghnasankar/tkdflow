@@ -225,9 +225,12 @@ export function officialLabel(pose) {
   return pose.subpose ? `${base} (${pose.subpose})` : base;
 }
 
+/** The name of a pose in one line of text: in the ATA lessons the sheet's word, and ours in parentheses where it is another one. */
+export const fullName = (pose) => pose.name + (pose.also ? ` (${pose.also})` : '');
+
 /** Accessible description for the canvas: identifies the selected pose. */
 export function poseDescription(pose, index, count) {
   const label = officialLabel(pose);
-  return `3D character, pose ${index + 1} of ${count}: ${pose.name}${pose.kihap ? ', kihap' : ''}`
+  return `3D character, pose ${index + 1} of ${count}: ${fullName(pose)}${pose.kihap ? ', kihap' : ''}`
     + (label ? `. ${label}.` : '.');
 }

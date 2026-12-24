@@ -72,3 +72,16 @@ export function namesNote(form) {
     sources: Object.entries(names.sources).filter(([key]) => used.some((source) => source.includes(key))).map(([, source]) => source),
   };
 }
+
+/** Whose names the movements of an ATA form have: said once above its poses. The first sentences also stand on the picture chart; null for the
+ *  other styles. ATA's sheets and its kids manual use the numbers of the kicks and do not explain them. The voice mostly says what to do (“Block with your left forearm”); only
+ *  where it says a name that the sheet has not does the note tell which one is meant. */
+export function sheetNote(form) {
+  if (form.category !== 'ata') return null;
+  const voice = readFileSync(new URL(`../data/narration/${form.id}.json`, import.meta.url), 'utf8');
+  const other = [['roundhouse kick', 'round kick'], ['horse stance', 'middle stance']].filter(([ours]) => voice.includes(ours)).map(([ours, sheet]) => `“${ours}” for the ${sheet}`);
+  return {
+    names: 'The names of the movements and the segments are from ATA’s form sheet. A name in parentheses is our usual one for the same movement.',
+    more: `The voice tells you what to do and often leaves out the name. It says ${other.join(' and ')}. We found no ATA text that explains the numbers of the kicks, like “#2”. Ask your instructor.`,
+  };
+}

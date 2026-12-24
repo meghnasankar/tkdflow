@@ -30,7 +30,7 @@ import { floorMap, drawing } from '../js/lib/floor-map.js';
 import { FLOOR_WORDS, readMap, BOOKS } from '../js/lib/floor-words.js';
 import { ORGS } from '../js/lib/catalog.js';
 import { LOOK, pictureFile } from './pose-picture-look.mjs';
-import { beltLine, aboutName, nameSources, nameTitle, signOf, floorLine, lineSign, seriesWord, moveNames, namesNote, glossaryTerm } from './form-notes.mjs';
+import { beltLine, aboutName, nameSources, nameTitle, signOf, floorLine, lineSign, seriesWord, moveNames, namesNote, glossaryTerm, sheetNote } from './form-notes.mjs';
 import { newIn, newsLine } from './form-news.mjs';
 import { withNames, nameLine } from '../js/lib/move-names.js';
 import { renderCompanionJudged } from './form-judging.mjs';
@@ -156,9 +156,9 @@ export function companion(form) {
     id: form.id, name: form.name, korean: form.koreanName, category: form.category, floor: floorMap(floorPlan({ poses, plans })), style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
     count: lessonCount(form), references: lessonReferences(form),
     belt: beltLine(form).join(': '), about: aboutName(form), nameSources: nameSources(form), nameTitle: nameTitle(form), sign: signOf(form), line: floorLine(form), word: seriesWord(form), news: newsLine(form), sideways: sideways(plans), judged: renderCompanionJudged(form),
-    namesNote: namesNote(form), words: glossaryWords(form, poses),
+    namesNote: namesNote(form), sheetNote: sheetNote(form), words: glossaryWords(form, poses),
     rows: poses.map((pose, i) => ({
-      n: i + 1, part: parts.find((part) => part.poses[0] === i) || null, name: pose.name, names: nameLine(pose),
+      n: i + 1, part: parts.find((part) => part.poses[0] === i) || null, segment: pose.segment || 0, name: pose.name, also: pose.also || '', kick: Boolean(plans[i].kick), names: nameLine(pose),
       label: label(pose, i), no: paperNumber(label(pose, i)),
       turn: turnText(cues[i].turn), kihap: !!pose.kihap, say: cues[i].text,
       picture: `/${pictureFile(form.id, i + 1)}`, way: wayArrow(plans[i].after.facing),
@@ -170,15 +170,26 @@ export const lessons = () => JSON.parse(read('data/forms.json')).filter((f) => f
 
 /* The words beside the picture say all that it shows, so a screen reader passes over it. \uFE0E: an iPhone draws some of these arrows as blue pictures. */
 const figure = ({ picture, way }) => `<p class="cp-fig" aria-hidden="true"><img src="${picture}" width="${LOOK.width}" height="${LOOK.height}" loading="lazy" alt=""><span>${way}\uFE0E</span></p>`;
-/** Above the first pose of a part (js/lib/form-parts.js): its name, and the way to the lesson that repeats it. On the chart it stands on the picture. */
-const partLine = (c, part) => `<p class="cp-part"><a href="${c.lessonUrl}${partQuery(part)}#player">Part ${part.n}</a><span class="cp-part-moves">: ${part.words}</span></p>`;
+/** Above the first pose of a part (js/lib/form-parts.js): its name, and the way to the lesson that repeats it. Where a segment of ATA's sheet begins,
+ *  the same line says it, so that a pose never has two. On the chart it stands on the picture: in a kick with the left leg she stands at the left
+ *  there, so the words go to the right of her head. */
+const partLine = (c, { part, segment, kick, name }) => (part || segment ? `<p class="cp-part${kick && name.startsWith('Left ') ? ' is-right' : ''}">${[
+  part && `<a href="${c.lessonUrl}${partQuery(part)}#player">Part ${part.n}</a><span class="cp-part-moves">: ${part.words}</span>`,
+  segment && `<span class="cp-segment">Segment ${segment}</span>`].filter(Boolean).join('<span class="cp-part-dot"> · </span>')}</p>` : '');
 /* On paper six poses stand in a row and five rows on the first sheet. From the sixth row on the first pose says which form it is: a second sheet has
    no title, and not every browser can print one there. */
 const PAPER_ROW = 6;
 const pages = (s) => (s.pdfPages ? ` (PDF pages ${s.pdfPages[0]}–${s.pdfPages.at(-1)})` : '');
 
+/** Where the Korean names are from. An ATA form has none: the note above its poses says so, because a part of its own would be one more sheet of paper. */
+const renderNames = ({ namesNote: { text, sources }, words }) => `<section class="cp-sources" aria-labelledby="cp-names-title">
+<h2 id="cp-names-title">Korean names of the movements</h2>
+<p>${esc(text)}</p>
+${sources.length ? `<ul>\n${sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('\n')}\n</ul>\n` : ''}${words.length ? `<p class="cp-words">In the glossary: ${words.map(([name, id]) => `<a href="/glossary.html#${id}">${esc(name)}</a>`).join(', ')}</p>\n` : ''}</section>
+`;
+
 export function renderCompanion(c) {
-  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${r.part ? partLine(c, r.part) : ''}${figure(r)}<p class="cp-head"><b class="cp-no">${esc(r.no)}</b> <a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>`
+  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${partLine(c, r)}${figure(r)}<p class="cp-head"><b class="cp-no">${esc(r.no)}</b> <a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>${r.also ? ` <span class="cp-also">(${esc(r.also)})</span>` : ''}`
     + (r.names.length ? ` <span class="cp-ko">${r.names.map(({ text, lang }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : esc(text))).join('')}</span>` : '') + '</p>'
     + `<p class="cp-meta"${r.n > 5 * PAPER_ROW && r.n % PAPER_ROW === 1 ? ` data-form="${esc(c.name)}"` : ''}><span class="cp-count">${esc(r.label)}</span>${r.turn ? ` <span class="cp-turn">${esc(r.turn)}</span>` : ''}${r.kihap ? ' <span class="cp-kihap">Kihap</span>' : ''}</p>`
     + `<p class="cp-say">${esc(r.say)}</p></li>`).join('\n');
@@ -209,7 +220,7 @@ export function renderCompanion(c) {
 <p class="cp-to-poses"><a href="#cp-poses-title">Go to the poses</a></p>
 ${renderFloor(c)}
 ${testHead(c.id)}
-<p class="cp-note cp-fig-note">${esc(pictureNote(c.sideways))}</p>
+${c.sheetNote ? `<p class="cp-note cp-sheet-note">${esc(c.sheetNote.names)} <span class="cp-sheet-more">${esc(`${c.sheetNote.more} ${c.namesNote.text}`)}</span></p>\n` : ''}<p class="cp-note cp-fig-note">${esc(pictureNote(c.sideways))}</p>
 <ol class="cp-poses" role="list" aria-labelledby="cp-poses-title">
 ${rows}
 </ol>
@@ -229,11 +240,7 @@ ${sources}
 </ul>
 <p>${esc(VOICE)}</p>
 </section>
-<section class="cp-sources" aria-labelledby="cp-names-title">
-<h2 id="cp-names-title">Korean names of the movements</h2>
-<p>${esc(c.namesNote.text)}</p>
-${c.namesNote.sources.length ? `<ul>\n${c.namesNote.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('\n')}\n</ul>\n` : ''}${c.words.length ? `<p class="cp-words">In the glossary: ${c.words.map(([name, id]) => `<a href="/glossary.html#${id}">${esc(name)}</a>`).join(', ')}</p>\n` : ''}</section>
-</div>`;
+${c.sheetNote ? '' : renderNames(c)}</div>`;
 }
 
 export function renderIndexList(list) {

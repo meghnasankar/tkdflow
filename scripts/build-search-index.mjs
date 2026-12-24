@@ -7,8 +7,10 @@
    The file has
      forms       data/forms.json, without what only a card shows; `line` is what its line on the floor is, `news` what comes for the first time in it,
                  each with its pose
-     techniques  the groups of the technique finder: [name, number of poses, ids of the lessons]
-     stances     the stances of the poses, by the lessons' own words: [name, ids of the lessons]
+     techniques  the groups of the technique finder: [name, number of poses, ids of the lessons]; then what ATA's form sheets call some of them, with
+                 our word as a fourth part
+     stances     the stances of the poses, by the lessons' own words: [name, ids of the lessons]; then what ATA's sheets call one of them,
+                 with our word as a third part
      words       the glossary: { id, term, hangul, english, org, itf, names }; org is “ITF” or “WT” for a word that only
                    one style has, itf is ITF's spelling of a word of both, and names are other spellings and the lessons' own names
      pages       { url, title, parts, place, organization }; `place` has the names of a page with the events of one place or organization: it is
@@ -19,7 +21,7 @@
    The events are not in it: they change every week, and the search page reads data/competitions.json itself when it needs them. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { buildTechniqueIndex } from './build-technique-index.mjs';
+import { buildTechniqueIndex, groupKey } from './build-technique-index.mjs';
 import { floorLine } from './form-notes.mjs';
 import { newIn } from './form-news.mjs';
 import { pageFile, placeNames } from './build-event-pages.mjs';
@@ -222,18 +224,35 @@ export function namesOf(term) {
   return [...new Set(fields.flatMap((f) => flat(term[f])).filter((n) => typeof n === 'string' && n && !main.includes(n)))];
 }
 
+/** The names of ATA's sheets that are not the name of a group: with the number of a kick, and without it. A plain “punch” is left out: who types
+ *  that asks for every punch, and not for these six. */
+export function sheetNames(index) {
+  const found = new Map(), ata = new Set(index.forms.filter((f) => f.style === 'ata').map((f) => f.id)), groups = new Set(index.groups.map((g) => g.key));
+  for (const g of index.groups) for (const f of g.forms) if (ata.has(f.id)) for (const row of f.rows) {
+    const name = groupKey(row.name);
+    for (const one of new Set([name.replace(/^#\d /, ''), name])) {
+      if (groups.has(one) || g.key.endsWith(` ${one}`)) continue;
+      const at = found.get(one) || found.set(one, { poses: 0, lessons: new Set(), ours: new Set() }).get(one);
+      at.poses++; at.lessons.add(f.id); at.ours.add(g.key);
+    }
+  }
+  return [...found].map(([name, { poses, lessons, ours }]) => [name, poses, index.forms.map((f) => f.id).filter((id) => lessons.has(id)).join(' '), [...ours].sort().reverse().join('” or “')]);
+}
+
 export function buildSearchIndex() {
   const forms = json('data/forms.json'), posts = json('data/community.json').posts, { pages } = json('layout/pages.json');
   const lessons = new Set(forms.map((f) => f.lessonUrl)), used = new Set();
   const also = (address) => { used.add(address); return ALSO_ASKED[address]; };
   const shown = pages.filter((p) => !LEFT_OUT.includes(p.file) && !lessons.has(p.file) && !p.file.startsWith('companions/'));
+  const finder = buildTechniqueIndex(forms);
   const index = {
     version: 1,
     forms: forms.map(({ id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first, moves, difficulty, difficultyLabel, tags, description, lessonUrl }) => (
       { id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first: first && { title: first.title, belts: first.belts, learned: first.learned }, moves, difficulty, difficultyLabel, tags, description, lessonUrl }))
       .map((form) => ({ ...form, line: floorLine(form) && `${floorLine(form).sign}, ${floorLine(form).text}`, news: newIn(form).map(({ name, pose }) => [name, pose]) })),
-    techniques: buildTechniqueIndex(forms).groups.map((g) => [g.key, g.forms.reduce((n, f) => n + f.rows.length, 0), g.forms.map((f) => f.id).join(' ')]),
-    stances: Object.entries(STANCES).filter(([name]) => Object.values(STANCE_NAMES).some((style) => Object.values(style).some(([ours]) => ours === name))),
+    techniques: [...finder.groups.map((g) => [g.key, g.forms.reduce((n, f) => n + f.rows.length, 0), g.forms.map((f) => f.id).join(' ')]), ...sheetNames(finder)],
+    stances: [...Object.entries(STANCES).filter(([name]) => Object.values(STANCE_NAMES).some((style) => Object.values(style).some(([ours]) => ours === name))),
+      ...Object.values(STANCE_NAMES.ata).flatMap(([ours, ...sheet]) => sheet.map((name) => [name.toLowerCase(), STANCES[name.toLowerCase()], ours]))],
     words: json('data/glossary.json').terms.map((t) => ({ id: t.id, term: t.term, hangul: t.hangul || undefined, english: t.english, org: t.org === 'itf' ? 'ITF' : t.itf ? undefined : 'WT', itf: t.itf?.term !== t.term ? t.itf?.term : undefined, names: namesOf(t) })),
     pages: shown.map((page) => {
       const post = posts.find((p) => p.url === page.file), events = places.get(page.file), names = events?.names;

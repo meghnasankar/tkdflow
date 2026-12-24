@@ -27,6 +27,13 @@ test('the parts of all 23 forms hold every pose once and in order, three to eigh
  }
 });
 
+test('in the ATA forms a part begins where a segment of ATA’s sheet begins, so no segment is torn apart',()=>{
+ for(const {id,parts} of all.filter(f=>f.id.startsWith('songahm'))){
+  const {segments}=JSON.parse(read(`data/lessons/${id}.json`));assert.equal(segments.length,8,id);
+  for(const p of parts)assert.ok(segments.includes(p.first),`${id} part ${p.n} begins at movement ${p.first}, inside a segment`);
+ }
+});
+
 test('links name a part or some movements, and nothing else',()=>{
  for(const {poses,parts} of all)for(const p of parts)assert.equal(linkedPart(partQuery(p),{parts,poses}).part,p);
  const {poses,parts,moves}=all.find(f=>f.id==='won-hyo');
@@ -46,7 +53,7 @@ test('every lesson has the same parts in Practice, in the plan and in its text v
   assert.deepEqual([...lesson.matchAll(/<option value="part-(\d+)">([^<]+)</g)].map(m=>m[2]),parts.map(p=>`${p.name}: ${p.first} to ${p.last}`),id);
   assert.equal((lesson.match(/id="day-\d+"/g)||[]).length,parts.length+1,`${id}: a day for each part, and one for the whole form`);
   for(const p of parts)assert.ok(lesson.includes(`data-practice="part-${p.n}"`),id);
-  const lines=[...text.matchAll(/<li id="pose-(\d+)"><p class="cp-part"><a href="([^"]+)">(Part \d+)<\/a><span class="cp-part-moves">: ([^<]+)<\/span><\/p>/g)].map(m=>m.slice(1));
+  const lines=[...text.matchAll(/<li id="pose-(\d+)"><p class="cp-part[^"]*"><a href="([^"]+)">(Part \d+)<\/a><span class="cp-part-moves">: ([^<]+)<\/span>(?:<span class="cp-part-dot"> · <\/span><span class="cp-segment">Segment \d<\/span>)?<\/p>/g)].map(m=>m.slice(1));
   assert.deepEqual(lines,parts.map(p=>[String(p.poses[0]+1),`/${id}.html?part=${p.n}#player`,p.name,p.words]),id);
  }
  const css=read('css/companion.css');assert.match(css,/\.prints-chart:not\(\.is-test\) \.cp-part \{ float: none; position: absolute;/,'on the chart it takes no height');assert.match(css,/\.is-test \.cp-part \{ display: none; \}/);

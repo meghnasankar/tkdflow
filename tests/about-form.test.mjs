@@ -80,9 +80,9 @@ test('what is new is worked out from the lessons: nothing twice in a style, and 
 });
 
 test('ATA’s own sheets name the same new blocks, strikes, kicks and stances',()=>{
- // The sheets of 2024: “New blocks”, “New strike”, “New kicks”, “New stance”. Our names stand here; the sheet of Songahm 1 has no high punch in its list.
- const SHEETS={'songahm-1':['High block','Low block','Inner forearm outward block','Middle punch','Knifehand strike','Front kick','Side kick','Front stance','Horse stance','Parallel stance','High punch'],
-  'songahm-2':['Assisted block','Twin low block','Outside block','Backfist','Roundhouse kick','Back stance'],'songahm-3':['Double knifehand block','Knifehand low block','Knifehand high block','Spearhand','Jump front kick']};
+ // The sheets of 2024: “New blocks”, “New strike”, “New kicks”, “New stance”, in the words of their tables. The stances have our names (ATA's middle stance is our horse stance).
+ const SHEETS={'songahm-1':['High block','Low block','Inner forearm block','Reverse punch','Punch','Knifehand strike','Front kick','Side kick','Front stance','Horse stance','Parallel stance'],
+  'songahm-2':['Double outer forearm block','Twin low block','Outer forearm block','Backfist strike','Round kick','Back stance'],'songahm-3':['Double knifehand block','Knifehand low block','Knifehand high block','Vertical spearhand strike','Jump front kick']};
  for(const [id,list] of Object.entries(SHEETS))assert.deepEqual(newIn(by(id)).map(i=>i.name).sort(),list.sort(),id);
 });
 

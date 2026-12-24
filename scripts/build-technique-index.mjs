@@ -43,10 +43,11 @@ const sentence = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const groupKey = (text) => String(text).trim().toLowerCase().replace(/^(left|right)\s+/, '').replace(/\s+/g, ' ');
 export const slug = (key) => key.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** What the page calls a stance, and each other name of it in a style: the ITF's own English word, the Korean one and its Hangul. */
+/** What the page calls a stance, and each other name of it in a style: the ITF's own English word, the Korean one and its Hangul, or the word on
+ *  ATA's form sheets (their column “Stance”). */
 const OURS = { crane: 'one-leg stance' };
 const STANCE_NAMES = Object.fromEntries(Object.keys(STYLE).map((style) => {
-  const list = Object.entries(moveNames({ category: style })?.stances ?? { front: {}, back: {}, horse: {} });
+  const list = Object.entries(moveNames({ category: style })?.stances ?? { front: {}, back: {}, horse: { also: ['Middle stance'] } });
   return [style, Object.fromEntries(list.map(([key, { ko, name, also = [] }]) => [key, [OURS[key] || `${key} stance`, ...also, name, ko].filter(Boolean).map((word) => word.replace(/ ?A$/, ''))]))];
 }));
 

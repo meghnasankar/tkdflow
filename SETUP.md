@@ -126,6 +126,8 @@ accounts rollout, and database recovery that never restores the old public polic
 - Lessons record their review status in their lesson data (`data/lessons/*.json`,
   and `js/lessons/taegeuk-1-data.js` for Taegeuk Il Jang); do not mark one reviewed
   without a named reviewer.
+- In the ATA lessons `sheetName` is the name of a movement on ATA's form sheet, where it differs from ours, and `segments` has the first movement of
+  each segment of the sheet. `tests/ata-names.test.mjs` holds the tables of the sheets and compares every movement.
 
 ## Pinning the Supabase SDK
 

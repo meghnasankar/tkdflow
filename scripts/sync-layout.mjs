@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { partsOf } from '../js/lib/form-parts.js';
-import { typicalBelt, beltLine, usualBelt, aboutName, nameSources, nameTitle, namesNote, floorLine, lineSign, signOf, seriesWord } from './form-notes.mjs';
+import { typicalBelt, beltLine, usualBelt, aboutName, nameSources, nameTitle, namesNote, floorLine, lineSign, signOf, seriesWord, sheetNote } from './form-notes.mjs';
 import { newByKind, newsTitle, newsIntro } from './form-news.mjs';
 import { lessonReferences } from './build-companions.mjs';
 import { renderLessonVideo, renderFormVideos } from './form-videos.mjs';
@@ -168,6 +168,7 @@ function lessonValues(form, page) {
     moves: String(form.moves),
     hasNames: namesFile(form.category) ? ' has-names' : '',   // the player keeps room for the line with the Korean name
     posesNote: esc(posesNote(form, page)),
+    sheetNote: sheetNote(form) ? `<p class="move-panel-note">${esc(Object.values(sheetNote(form)).join(' '))}</p>\n` : '',
     moreForms: [link('prev', previous), link('next', next), `<li><a href="${library}">Choose another form</a></li>`].filter(Boolean).join('\n'),
     partOptions: parts.map((part) => `<option value="part-${part.n}">${part.name}: ${part.words.replace(/^movements? /, '')}</option>`).join('\n'),
     dayCount: String(parts.length + 1),

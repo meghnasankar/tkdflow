@@ -92,12 +92,23 @@ export const TECHNIQUES = Object.freeze({
   'wrist release': 'taebaek joong-gun',
   'wrist turn': 'sipjin',
   'x rising block': 'joong-gun',
+  '#2 front kick': 'songahm-1',
+  '#2 round kick': 'songahm-2 songahm-3',
+  '#3 front kick': 'songahm-2',
+  '#3 jump front kick': 'songahm-3',
+  '#3 side kick': 'songahm-1',
+  '#4 front kick': 'songahm-3',
+  'backfist strike': 'songahm-2 songahm-3',
+  'double outer forearm block': 'songahm-2',
   'knifehand high block knifehand strike': 'taebaek',
   'low assisted block': 'taegeuk-8',
   'low block middle punch': 'taegeuk-1',
+  'outer forearm block': 'songahm-2',
   'palm block spearhand': 'taebaek',
+  'reverse punch': 'songahm-1 songahm-2 songahm-3',
   'rising elbow strike': 'pyongwon',
   'side kick hammerfist': 'taebaek',
+  'vertical spearhand strike': 'songahm-3',
   'fingertip thrust': 'do-san won-hyo yul-gok',
   'guarding block': 'dan-gun do-san won-hyo joong-gun',
   'high side block': 'do-san yul-gok',
@@ -378,6 +389,7 @@ export const STANCES = Object.freeze({
   'l-stance': 'chon-ji dan-gun do-san won-hyo yul-gok joong-gun',
   'left stance': 'taegeuk-5',
   'low stance': 'joong-gun',
+  'middle stance': 'songahm-1 songahm-2 songahm-3',
   'moa sogi': 'joong-gun',
   'moa-seogi': 'taegeuk-7 koryo taebaek',
   'nachuo sogi': 'joong-gun',
@@ -414,4 +426,4 @@ export const STANCES = Object.freeze({
   '학다리서기': 'keumgang taebaek pyongwon jitae',
 });
 /** What a style calls the stances of its poses, for the technique finder: the lessons' own word first. */
-export const STANCE_NAMES = Object.freeze({"wt":{"front":["front stance","Forward stance","Apgubi","앞굽이"],"back":["back stance","Dwitgubi","뒷굽이"],"walking":["walking stance","Ap-seogi","앞서기"],"horse":["horse stance","Horseback riding stance","Horse riding stance","Juchum-seogi","주춤서기"],"cat":["cat stance","Tiger stance","Beom-seogi","범서기"],"cross":["cross stance","Kkoa-seogi","꼬아서기"],"crane":["one-leg stance","Crane stance","Hakdari-seogi","학다리서기"],"closed":["closed stance","Moa-seogi","모아서기"],"parallel":["parallel stance","Narani-seogi","나란히서기"],"left":["left stance","Wen-seogi","왼 서기"],"right":["right stance","Oreun-seogi","오른 서기"]},"itf":{"walking":["walking stance","Gunnun Sogi","걷는서기"],"back":["back stance","L-stance","Niunja Sogi","ㄴ자서기"],"horse":["horse stance","Sitting stance","Annun Sogi","앉는서기"],"fixed":["fixed stance","Gojung Sogi","고정서기"],"cross":["cross stance","X-stance","Kyocha Sogi","교차서기"],"crane":["one-leg stance","Bending ready stance","Guburyo Junbi Sogi","구부려준비서기"],"rear-foot":["rear-foot stance","Dwitbal Sogi","뒷발서기"],"low":["low stance","Nachuo Sogi","낮춰서기"],"closed":["closed stance","Close stance","Moa Sogi","모아서기"]},"ata":{"front":["front stance"],"back":["back stance"],"horse":["horse stance"]}});
+export const STANCE_NAMES = Object.freeze({"wt":{"front":["front stance","Forward stance","Apgubi","앞굽이"],"back":["back stance","Dwitgubi","뒷굽이"],"walking":["walking stance","Ap-seogi","앞서기"],"horse":["horse stance","Horseback riding stance","Horse riding stance","Juchum-seogi","주춤서기"],"cat":["cat stance","Tiger stance","Beom-seogi","범서기"],"cross":["cross stance","Kkoa-seogi","꼬아서기"],"crane":["one-leg stance","Crane stance","Hakdari-seogi","학다리서기"],"closed":["closed stance","Moa-seogi","모아서기"],"parallel":["parallel stance","Narani-seogi","나란히서기"],"left":["left stance","Wen-seogi","왼 서기"],"right":["right stance","Oreun-seogi","오른 서기"]},"itf":{"walking":["walking stance","Gunnun Sogi","걷는서기"],"back":["back stance","L-stance","Niunja Sogi","ㄴ자서기"],"horse":["horse stance","Sitting stance","Annun Sogi","앉는서기"],"fixed":["fixed stance","Gojung Sogi","고정서기"],"cross":["cross stance","X-stance","Kyocha Sogi","교차서기"],"crane":["one-leg stance","Bending ready stance","Guburyo Junbi Sogi","구부려준비서기"],"rear-foot":["rear-foot stance","Dwitbal Sogi","뒷발서기"],"low":["low stance","Nachuo Sogi","낮춰서기"],"closed":["closed stance","Close stance","Moa Sogi","모아서기"]},"ata":{"front":["front stance"],"back":["back stance"],"horse":["horse stance","Middle stance"]}});

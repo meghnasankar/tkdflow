@@ -61,9 +61,11 @@ test('all 23 lessons are covered: every mid-form pose appears, only the opening 
 });
 
 test('groups use the lessons’ own wording; combined poses sit in each of their groups but count once',()=>{
+ // An ATA pose has the name of ATA's sheet; its group is then the name that stands beside it (tests/ata-names.test.mjs).
+ const ours=(id,n)=>id.startsWith('songahm-')?createFormMotion(JSON.parse(read(`data/lessons/${id}.json`))).POSES[n-1].also:undefined;
  for(const g of index.groups){
   assert.equal(g.key,g.key.toLowerCase().trim());assert.doesNotMatch(g.key,/^(left|right) /,'only the side is removed');
-  for(const f of g.forms)for(const r of f.rows)assert.ok(r.name.toLowerCase().includes(g.key),`${f.id} pose ${r.n} “${r.name}” is worded as “${g.key}”`);
+  for(const f of g.forms)for(const r of f.rows)assert.ok(r.name.toLowerCase().includes(g.key)||ours(f.id,r.n)===g.key,`${f.id} pose ${r.n} “${r.name}” is worded as “${g.key}”`);
  }
  const t1=key=>index.groups.find(g=>g.key===key).forms.find(f=>f.id==='taegeuk-1').rows;
  const combined=t1('low block').find(r=>r.n===6);
@@ -110,6 +112,12 @@ test('a stance finds the poses in it, by our word, the Korean one or the ITF’s
  const blocks=rows('back stance block');assert.ok(blocks.length>20&&blocks.every(r=>r.stance==='back'&&/block/i.test(r.name+r.itf)),'a technique in a stance');
  assert.ok(rows('front punch').every(r=>!r.held),'“front” alone is no stance');assert.ok(rows('bending ready stance').every(r=>!r.held),'nothing to say where the name says it');
  assert.ok(rows('koryo stance').length>20&&rows('koryo stance').every(r=>r.id==='koryo'&&r.held));
+ // “Low” is a stance beside “stance”, in both orders, and a height beside another stance or before a technique.
+ const poses=q=>rows(q).map(r=>`${r.id}:${r.n}`).sort(),low=index.groups.flatMap(g=>g.forms.flatMap(f=>f.rows.filter(r=>r.stance==='low').map(r=>`${f.id}:${r.n}`))).sort();
+ assert.ok(low.length);
+ for(const q of ['low stance','stance low','low sogi','sogi low','stance low itf','joong-gun stance low','stance low joong-gun','stance low pressing block','pressing block stance low','low nachuo sogi','nachuo sogi low'])assert.deepEqual(poses(q),low,q);
+ for(const [q,stance,technique] of [['front stance low block','front',/low/i],['front low stance','front',/low/i],['walking stance low','walking',/low/i],['horse stance middle punch','horse',/middle punch/i],['horse middle stance','horse',/middle/i]]){const found=view(q).groups.flatMap(g=>g.forms.flatMap(f=>f.rows.map(r=>({name:`${g.key} ${r.name}`,stance:r.stance}))));assert.ok(found.length>4&&found.every(r=>r.stance===stance&&technique.test(r.name)),q);}
+ for(const q of ['stance low block','low block stance'])assert.ok(poses(q).length>60&&!poses(q).some(id=>low.includes(id)),`${q}: low blocks`);
  // The stance is the one of the lesson's drawing; a kick has none, and neither has any row a stance its instruction denies.
  const cues=JSON.parse(read('data/technique-cues.json')).cues;let checked=0;
  for(const g of index.groups)for(const f of g.forms)for(const r of f.rows){const told=/\ban? ([a-z-]+) stance\b/.exec(cues[`${f.id}:${r.n}`])?.[1];if(told&&r.stance){checked++;assert.equal(r.stance==='crane'?'one-leg':r.stance,told,`${f.id} pose ${r.n}`);}}

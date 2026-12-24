@@ -9,6 +9,8 @@
   ],
   "ready": "parallel",
   "headingConvention": "0 is initial ready facing; positive turns left. lead is the FRONT foot, including L-stance. Action heading overrides body facing when technique goes sideways.",
+  "sheet": "The sheetName of a movement and the segments are from the table on the last page of the form sheet in sources, read December 24, 2026. A sheetName stands only where the sheet names the movement in other words than its action type does; it leaves out the side and the section (its “punch” is our “middle punch” or “high punch”). “vertical spearhand strike” is from the first page; the table has “vertical spearhand”. segments has the first movement of each segment.",
+  "segments": [1, 3, 7, 11, 15, 19, 23, 25],
   "sequence": [
     {
       "n": 1,
@@ -47,6 +49,7 @@
     },
     {
       "n": 3,
+      "sheetName": "#4 front kick",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "front",
@@ -65,6 +68,7 @@
     },
     {
       "n": 4,
+      "sheetName": "#2 round kick",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "front",
@@ -117,6 +121,7 @@
     },
     {
       "n": 7,
+      "sheetName": "punch",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "horse",
@@ -135,6 +140,7 @@
     },
     {
       "n": 8,
+      "sheetName": "punch",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "horse",
@@ -153,6 +159,7 @@
     },
     {
       "n": 9,
+      "sheetName": "vertical spearhand strike",
       "heading": 180.0,
       "turn": 180,
       "stance": "horse",
@@ -171,6 +178,7 @@
     },
     {
       "n": 10,
+      "sheetName": "vertical spearhand strike",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "horse",
@@ -206,6 +214,7 @@
     },
     {
       "n": 12,
+      "sheetName": "reverse punch",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "front",
@@ -223,6 +232,7 @@
     },
     {
       "n": 13,
+      "sheetName": "#3 jump front kick",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "front",
@@ -241,6 +251,7 @@
     },
     {
       "n": 14,
+      "sheetName": "reverse punch",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "front",
@@ -275,6 +286,7 @@
     },
     {
       "n": 16,
+      "sheetName": "reverse punch",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "front",
@@ -292,6 +304,7 @@
     },
     {
       "n": 17,
+      "sheetName": "#3 jump front kick",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "front",
@@ -311,6 +324,7 @@
     },
     {
       "n": 18,
+      "sheetName": "reverse punch",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "front",
@@ -347,6 +361,7 @@
     },
     {
       "n": 20,
+      "sheetName": "backfist strike",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "horse",
@@ -384,6 +399,7 @@
     },
     {
       "n": 22,
+      "sheetName": "backfist strike",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "horse",
@@ -437,6 +453,7 @@
     },
     {
       "n": 25,
+      "sheetName": "#4 front kick",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "front",
@@ -455,6 +472,7 @@
     },
     {
       "n": 26,
+      "sheetName": "#2 round kick",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "front",

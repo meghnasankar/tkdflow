@@ -53,6 +53,7 @@ main :is(a, button, input, select, textarea, summary, [tabindex]) { scroll-margi
 .move-info { padding: 10px 18px; }
 .move-counter { font-size: .78rem; font-weight: 700; color: var(--gray-600); text-transform: uppercase; letter-spacing: .05em; }
 .move-name { font-size: 1.05rem; color: var(--navy); margin: 2px 0; }
+.also-name { display: inline-block; font-size: .86em; font-weight: 500; color: var(--gray-600); }   /* our word, after the one on ATA's sheet; it moves to the next line as a whole */
 /* The Korean name, and in our letters beside it. Hangul breaks between words only. */
 .move-korean { font-size: .84rem; line-height: 1.35; color: var(--gray-600); word-break: keep-all; }
 .move-korean:empty { display: none; }
@@ -105,6 +106,9 @@ main :is(a, button, input, select, textarea, summary, [tabindex]) { scroll-margi
 .move-panel-header { padding: 14px 18px; background: var(--navy); color: white; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; }
 .move-panel-header h2 { color: white; font-size: 1rem; }
 .move-panel-header span { font-size: .8rem; color: rgba(255,255,255,.78); }
+.move-panel-note { padding: 10px 18px 0; font-size: .82rem; line-height: 1.5; color: var(--gray-600); }
+/* Where a segment of ATA's form sheet begins: a line and its number. */
+.move-segment { padding: 8px 16px 2px; border-top: 2px solid var(--gray-300); font-size: .78rem; font-weight: 700; color: var(--navy); }
 .move-list { max-height: 620px; overflow-y: auto; list-style: none; position: relative; }
 .move-list:empty { height: 620px; }   /* the poses come with the script: what stands below them keeps its place */
 .move-row {

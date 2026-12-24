@@ -2,7 +2,7 @@ import {mountLessonLearning} from '../lib/learning-ui.js';
 import {mountLessonHelp} from '../lib/lesson-help-ui.js';
 import {LessonTimeline,replayWindow} from '../animation/lesson-timeline.js';
 import {framingInSlices,directionName} from '../animation/camera-rig.js';
-import {officialLabel,poseDescription,poseUrl,poseLinkProblemText,handlePlayerKey,timelineKeyStep,createPoseHistory,createLifecyclePause,copyText,copyStatusText,sharePose} from '../lib/lesson-nav.js';
+import {officialLabel,fullName,poseDescription,poseUrl,poseLinkProblemText,handlePlayerKey,timelineKeyStep,createPoseHistory,createLifecyclePause,copyText,copyStatusText,sharePose} from '../lib/lesson-nav.js';
 import {h,replaceChildren} from '../lib/dom.js';
 import {loadJSON} from '../lib/data.js';
 import {narratedMotion,narrationProblem} from '../animation/narrated-motion.js';
@@ -153,6 +153,12 @@ function openFloor(){
 const screenLock=createScreenLock();   // the phone's screen stays on while a lesson plays
 /* The words of a pose are a live region while the lesson stands still: writing the same words again would have them read out again. */
 function put(id,text){const el=$(id);if(el.textContent!==text)el.textContent=text;}
+/** Our own word for a movement that the ATA sheet calls something else: smaller, after the sheet's. */
+const alsoName=pose=>pose.also?[' ',h('span',{class:'also-name'},`(${pose.also})`)]:null;
+function putName(pose){
+ const el=$('move-name'),kihap=pose.kihap?' — kihap':'';
+ if(el.textContent!==fullName(pose)+kihap)replaceChildren(el,pose.name,alsoName(pose),kihap||null);
+}
 /** The Korean name of a pose, and the ITF's word for it: the same in the player and in the list. */
 const namesOf=pose=>nameLine(pose).map(({text,lang})=>h('span',{lang},text));
 /* ── practice: the whole form, a part of it (js/lib/form-parts.js), some movements or one of them again and again (js/lib/practice.js) ──
@@ -250,7 +256,7 @@ function go(way){
 /* ── what the link below the player leads to: the pose, or the part that is practiced ── */
 function place(){
  const some=area(),index=player.index;
- return some?{words:some.n?practiced():some.words,say:inFull(),url:poseUrl(window.location.origin,index,lessonPath,partQuery(some)),some}:{words:`pose ${index+1}`,say:`pose ${index+1}: ${POSES[index].name}`,url:poseUrl(window.location.origin,index,lessonPath)};
+ return some?{words:some.n?practiced():some.words,say:inFull(),url:poseUrl(window.location.origin,index,lessonPath,partQuery(some)),some}:{words:`pose ${index+1}`,say:`pose ${index+1}: ${fullName(POSES[index])}`,url:poseUrl(window.location.origin,index,lessonPath)};
 }
 function sayPlace(){
  const {words,url,some}=place(),link=$('pose-link'),kind=some?some.n?'part':'':'pose';
@@ -286,7 +292,7 @@ function render({index,playing,cause,time}) {
     if(status.kind==='problem'&&MANUAL_CAUSES.has(cause))setStatus('');
     if((status.kind==='copy'||status.kind==='copy-failed')&&status.pose!==place().url)setStatus('');
     put('move-counter',`Pose ${index+1} of ${POSES.length}${label?` · ${label}`:''}${turn?` · ${turn.side==='left'?'↶':'↷'} Turn ${turn.side} ${turn.degrees}°`:''}${slowNote(pose.desc)}`);
-    put('move-name',pose.name+(pose.kihap?' — kihap':''));
+    putName(pose);
     if(changed){const names=namesOf(pose),said=nodes=>nodes.map(n=>n.textContent??n).join('');if(said(names)!==said([...$('move-korean').childNodes]))replaceChildren($('move-korean'),...names);}   // the same name twice (Koryo 3 and 4) is said once
     put('move-desc',pose.desc);
     put('voice-instruction',narration?.cues[index]?.text||'');
@@ -323,14 +329,15 @@ function showView(controls = false, wait = 350) {
 
 function buildList() {
   replaceChildren($('move-list'), ...POSES.map((pose, i) => {
-    const label = officialLabel(pose), part = parts.find((p) => p.poses[0] === i);
+    const label = officialLabel(pose), part = parts.find((p) => p.poses[0] === i), segment = pose.segment && `Segment\u00a0${pose.segment}`;   // (on a narrow phone the number does not stand alone on a line)
     return h('li', {},
-      part ? h('div', { class: 'part-head' }, h('h3', {}, `${part.name}: ${part.words}`),
-        h('button', { type: 'button', class: 'part-play', 'aria-label': `Practice part ${part.n}`, on: { click: () => practiceNow(`part-${part.n}`) } }, 'Practice this part')) : null,
+      part ? h('div', { class: 'part-head' }, h('h3', {}, `${part.name}: ${part.words}${segment ? ` · ${segment}` : ''}`),
+        h('button', { type: 'button', class: 'part-play', 'aria-label': `Practice part ${part.n}`, on: { click: () => practiceNow(`part-${part.n}`) } }, 'Practice this part'))
+        : segment ? h('p', { class: 'move-segment' }, segment) : null,
       h('button', { type: 'button', class: 'move-row', on: { click: () => { choose(() => player.select(i)); showView(); } } },
         h('span', { class: 'move-num', 'aria-hidden': 'true' }, pose.official ? pose.official.join('–') : (i === 0 ? 'R' : 'E')),
         h('span', { class: 'move-row-body' },
-          h('span', { class: 'move-row-name' }, pose.name, pose.kihap ? h('span', { class: 'kihap-badge' }, h('span', { lang: 'ko' }, '기합'), ' kihap') : null,
+          h('span', { class: 'move-row-name' }, pose.name, alsoName(pose), pose.kihap ? h('span', { class: 'kihap-badge' }, h('span', { lang: 'ko' }, '기합'), ' kihap') : null,
             h('span', { class: 'sr-only' }, label ? `, ${label}` : '')),
           h('span', { class: 'move-row-kr' }, namesOf(pose))),
         h('span', { class: 'move-row-dir', 'aria-hidden': 'true' }, pose.dir+'\uFE0E')));   // (as text: an iPhone draws some of these arrows as blue pictures)

@@ -154,8 +154,8 @@ export function prepareSite(index) {
     forms: index.forms,
     formNames: new Set(index.forms.map((f) => nameOf(f.name).whole)),
     names: new Map(index.forms.map((f) => [f.id, f.name])),
-    techniques: index.techniques.map(([key, poses, ids]) => ({ key, poses, lessons: ids.split(' '), names: [nameOf(key)] })),
-    stances: index.stances.map(([key, ids]) => ({ key, lessons: ids.split(' '), names: [nameOf(key)] })),
+    techniques: index.techniques.map(([key, poses, ids, ours]) => ({ key, poses, ours, lessons: ids.split(' '), names: [nameOf(key)] })),
+    stances: index.stances.map(([key, ids, ours]) => ({ key, ours, lessons: ids.split(' '), names: [nameOf(key)] })),
     words: index.words.map((w) => ({ ...w, names: [w.term, w.hangul, w.english, ...w.names].filter(Boolean).map(nameOf) })),
     pages,
     guides: index.guides.map((g) => ({ ...g, parts: [{ ...part(g, g.title), at: '', around: wordsOf(g.title) }] })),
@@ -281,13 +281,14 @@ function techniques(site, asked) {
   const own = site.words.some((w) => nameRank(w.names, asked) === 0), told = own && techniqueFor(site.forms, asked.text)?.place ? null : techniqueFor(site.forms, asked.text), words = told ? readAsked(told.words) : asked, found = [];
   if (told?.place) found.push({ rank: 0, weight: 1e6, title: sentence(told.words) + told.place, href: told.href, note: 'Every pose with it, each opens the lesson at that pose' });
   for (const t of site.techniques) {
+    if (t.key.startsWith('#') && !words.telling.some((word) => t.key[1] === word)) continue;   // “front kick” asks for all of them, not for each of ATA's numbers
     const rank = nameRank(t.names, words);
-    if (rank < 4) found.push({ rank, weight: t.poses, title: sentence(t.key), href: link('/techniques.html', t.key), note: `${t.poses} pose${t.poses === 1 ? '' : 's'} in ${someLessons(site, t.lessons)}` });
+    if (rank < 4) found.push({ rank, weight: t.poses, title: sentence(t.key), href: link('/techniques.html', t.key), note: `${t.poses} pose${t.poses === 1 ? '' : 's'} in ${someLessons(site, t.lessons)}${t.ours && !t.key.includes(t.ours) ? `. ATA’s name for our “${t.ours}”` : ''}` });
   }
   const held = [];
   for (const s of site.stances) {
     const rank = nameRank(s.names, words);
-    if (rank < 4) held.push({ rank, weight: s.lessons.length, title: sentence(s.key), href: link('/techniques.html', s.key), note: `Every pose in it, in ${someLessons(site, s.lessons)}` });
+    if (rank < 4) held.push({ rank, weight: s.lessons.length, title: sentence(s.key), href: link('/techniques.html', s.key), note: `Every pose in it, in ${someLessons(site, s.lessons)}${s.ours ? `. ATA’s name for our “${s.ours}”` : ''}` });
   }
   // “Ap chagi”, “아래막기” or “sitting stance”: the finder knows more names than the index has. A word or page with that name comes first.
   if (told && !found.length && !held.length) return group('techniques', 'Techniques', [{ rank: 3.5, title: sentence(told.words), href: told.href, note: 'Every pose with it, each opens the lesson at that pose' }]);

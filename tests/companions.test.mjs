@@ -20,7 +20,7 @@ const main=html=>html.slice(html.indexOf('<main'),html.indexOf('</main>'));
 const namesOf=f=>namesFile(f.category)&&JSON.parse(read(namesFile(f.category).slice(1)));
 const posesOf=f=>withNames(f.id==='taegeuk-1'?T1:createFormMotion(JSON.parse(read(`data/lessons/${f.id}.json`))).POSES,namesOf(f),f.id);
 const cuesOf=f=>JSON.parse(read(`data/narration/${f.id}.json`)).cues;
-const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)">(?:<p class="cp-part">.*?<\/p>)?<p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><b class="cp-no">([^<]+)<\/b> <a href="([^"]+)">Pose (\d+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-ko">(.*?)<\/span>(?=<\/p>))?<\/p><p class="cp-meta"(?: data-form="[^"]*")?><span class="cp-count">([^<]*)<\/span>(?: <span class="cp-turn">([^<]*)<\/span>)?( <span class="cp-kihap">Kihap<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
+const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)">(?:<p class="cp-part[^"]*">.*?<\/p>)?<p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><b class="cp-no">([^<]+)<\/b> <a href="([^"]+)">Pose (\d+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-also">\([^<]*\)<\/span>)?(?: <span class="cp-ko">(.*?)<\/span>(?=<\/p>))?<\/p><p class="cp-meta"(?: data-form="[^"]*")?><span class="cp-count">([^<]*)<\/span>(?: <span class="cp-turn">([^<]*)<\/span>)?( <span class="cp-kihap">Kihap<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
  .map(m=>({id:Number(m[1]),no:m[2],href:m[3],n:Number(m[4]),name:unescape(m[5]),korean:m[6]?unescape(m[6]):'',label:unescape(m[7]),turn:m[8]?unescape(m[8]):'',kihap:Boolean(m[9]),say:unescape(m[10])}));
 
 test('every companion and the index are exactly what the generator builds; npm run check enforces it',()=>{
@@ -63,13 +63,16 @@ test('every pose has the names its lesson has: Hangul marked as Korean, our lett
 test('the text version says where the Korean names are from, as the lesson does, and leads to the glossary',()=>{
  const terms=JSON.parse(read('data/glossary.json')).terms;
  for(const f of forms){
-  const part=main(page(f.id)).match(/<h2 id="cp-names-title">[^]*?<\/section>/)[0],lesson=read(f.lessonUrl).match(/<!-- layout:lesson-move-names -->([^]*?)<!-- \/layout/)[1];
+  const found=main(page(f.id)).match(/<h2 id="cp-names-title">[^]*?<\/section>/),lesson=read(f.lessonUrl).match(/<!-- layout:lesson-move-names -->([^]*?)<!-- \/layout/)[1];
   const say=html=>html.match(/<p>([^]*?)<\/p>/)[1],links=html=>[...html.matchAll(/<li><a href="([^"]+)"[^>]*>([^<]+)</g)].map(m=>[m[1],m[2]]);
+  // An ATA form has no Korean names: one sentence at the end of the note above its poses says so.
+  if(f.category==='ata'){const note=main(page(f.id)).match(/<p class="cp-note cp-sheet-note">([^]*?)<\/p>/)[1].replace(/<[^>]+>/g,'');
+   assert.equal(found,null,f.id);assert.match(say(lesson),/no Korean names here/);assert.ok(note.endsWith(` ${say(lesson)}`),`${f.id}: ${note}`);assert.equal(links(lesson).length,0);continue;}
+  const part=found[0];
   assert.equal(say(part),say(lesson),f.id);assert.deepEqual(links(part),links(lesson),f.id);
-  assert.equal(links(part).length>0,f.category!=='ata',f.id);
-  if(f.category==='ata')assert.match(say(part),/no Korean names here/);else assert.match(say(part),/Your school may use other words\./);
+  assert.ok(links(part).length>0,f.id);assert.match(say(part),/Your school may use other words\./);
   assert.doesNotMatch(part,/\b(?:checked|verified|approved|confirmed by)\b/i);
-  const words=[...part.matchAll(/href="\/glossary\.html#([^"]+)">([^<]+)</g)];assert.equal(words.length>1,f.category!=='ata',f.id);
+  const words=[...part.matchAll(/href="\/glossary\.html#([^"]+)">([^<]+)</g)];assert.ok(words.length>1,f.id);
   assert.equal(new Set(words.map(m=>m[1])).size,words.length,`${f.id}: each once`);
   for(const [,id] of words){const t=terms.find(t=>t.id===id);assert.ok(t,`${f.id}: ${id}`);assert.equal(t.org==='itf',f.category==='itf',`${f.id}: ${id} is a word of its style`);}
  }

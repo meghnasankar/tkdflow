@@ -1,7 +1,7 @@
 /* What comes for the first time in a form, in the series of its style: worked out from the lessons, for the lesson page, the text version,
    the comparison and the search. A WT technique is told by its official Korean name (data/names-wt.json), because our English names put some
-   different ones together (“Elbow strike”); one that has no name in any source is only a step of our lesson and is left out. ITF patterns and
-   Songahm forms go by the groups of the technique finder. The stance counts by itself: a known block in a new stance is a new stance only. */
+   different ones together (“Elbow strike”); one that has no name in any source is only a step of our lesson and is left out. ITF patterns go by
+   the groups of the technique finder, Songahm forms by the names of ATA's own sheets. The stance counts by itself: a known block in a new stance is a new stance only. */
 import { readFileSync } from 'node:fs';
 import { lessonPoses } from './build-technique-index.mjs';
 import { glossaryTerm } from './form-notes.mjs';
@@ -42,6 +42,9 @@ function movesOf({ pose, techniques }, style, i) {
   }
   // “Annun Sogi” alone: the ITF names only the stance there. A bending ready stance is a stance, and counts as that.
   if (i === 0 || (style === 'itf' && /\bSogi\b/.test(pose.roman))) return [];
+  // The lessons use the names of ATA's form sheets. “Reverse punch” and “punch” are two techniques there, at whatever height; the number of a kick
+  // does not make it another kick.
+  if (style === 'ata') { const name = sentence(bare(pose.name).replace(/^#\d /, '')); return [{ key: name, name, korean: '', itf: '' }]; }
   return techniques.map((key) => ({ key, name: sentence(techniques.length > 1 ? key : bare(pose.name)), korean: pose.roman, itf: pose.itf.split(', ')[0].replace(/^L-stance$/, '') }));
 }
 function stanceOf({ pose, stance }, style, i) {
