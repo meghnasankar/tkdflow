@@ -10,6 +10,7 @@ import {selectView,parseFinderState,finderQuery,createFinderController,shouldRep
 import {createFormMotion} from '../js/animation/form-motion.js';
 import {POSES as T1} from '../js/lessons/taegeuk-1-data.js';
 import {officialLabel} from '../js/lib/lesson-nav.js';
+import {withNames,nameLine,namesFile} from '../js/lib/move-names.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const html=read('techniques.html');
@@ -21,9 +22,10 @@ const model={forms:index.forms,groups:index.groups.map(g=>({key:g.key,forms:g.fo
 const view=(q,style='',form='',opts)=>selectView(model,{q,style,form},opts);
 const decode=s=>s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"');
 /* The poses each lesson page really plays (independent of the generator). */
-const actual=new Map(lessons.map(f=>[f.id,f.id==='taegeuk-1'?T1:createFormMotion(JSON.parse(read(`data/lessons/${f.id}.json`))).POSES]));
-const links=[...main.matchAll(/<li><a href="\/([a-z0-9-]+)\.html\?pose=(\d+)#player">Pose (\d+) · ([^<]+)<\/a>( <span class="tf-ref">([^<]+)<\/span>)?( <span class="tf-ko" lang="ko">([^<]+)<\/span>)?/g)]
- .map(m=>({form:m[1],n:Number(m[2]),shown:Number(m[3]),name:decode(m[4]),ref:m[6]?decode(m[6]):null,korean:m[8]||''}));
+const namesOf=f=>namesFile(f.category)&&JSON.parse(read(namesFile(f.category).slice(1)));
+const actual=new Map(lessons.map(f=>[f.id,withNames(f.id==='taegeuk-1'?T1:createFormMotion(JSON.parse(read(`data/lessons/${f.id}.json`))).POSES,namesOf(f),f.id)]));
+const links=[...main.matchAll(/<li(?: data-stance="[a-z-]+")?><a href="\/([a-z0-9-]+)\.html\?pose=(\d+)#player">Pose (\d+) · ([^<]+)<\/a>( <span class="tf-ref">([^<]+)<\/span>)?( <span class="tf-ko">(.*?)<\/span>(?= <span|<\/li>))?/g)]
+ .map(m=>({form:m[1],n:Number(m[2]),shown:Number(m[3]),name:decode(m[4]),ref:m[6]?decode(m[6]):null,korean:m[8]?decode(m[8].replace(/<[^>]+>/g,'')):''}));
 
 test('the committed index is exactly what the generator builds from today’s lesson data',()=>{
  assert.equal(renderPage(html),html,'techniques.html is stale: run npm run sync');
@@ -39,7 +41,7 @@ test('every link opens a real pose and shows that pose’s own name, count label
   const pose=poses[l.n-1];
   assert.equal(l.name,pose.name,`${l.form} pose ${l.n} name`);
   assert.equal(l.ref,officialLabel(pose),`${l.form} pose ${l.n} count label`);
-  assert.equal(l.korean,pose.korean||'',`${l.form} pose ${l.n} Korean`);
+  assert.equal(l.korean,nameLine(pose).map(p=>p.text).join(''),`${l.form} pose ${l.n} Korean`);
  }
 });
 
@@ -70,7 +72,7 @@ test('groups use the lessons’ own wording; combined poses sit in each of their
  assert.equal(t1('front kick').find(r=>r.n===13).label,'Movement 14 (kick)');
  const v=view('아래막기');
  const rows=v.groups.reduce((n,g)=>n+g.poses,0);
- assert.equal(v.poses,5);assert.ok(rows>v.poses,'a pose listed in two groups is counted once');
+ assert.equal(v.poses,30);assert.ok(rows>v.poses,'a pose listed in two groups is counted once');
 });
 
 test('search keeps related techniques visible, exact wording first, without merging them',()=>{
@@ -83,11 +85,35 @@ test('search keeps related techniques visible, exact wording first, without merg
  assert.deepEqual(view('side kick','','koryo').groups.map(g=>g.key),['side kick']);
 });
 
-test('Korean pose names find Taegeuk Il Jang only, as the page says',()=>{
- const v=view('아래막기');
- assert.deepEqual([...new Set(v.groups.flatMap(g=>g.forms.map(f=>f.id)))],['taegeuk-1']);
- assert.ok(index.groups.every(g=>g.forms.every(f=>f.id==='taegeuk-1'||f.rows.every(r=>!r.korean))),'no Korean is invented for other lessons');
- assert.match(main.replace(/<[^>]+>/g,''),/Korean pose names are currently available for Taegeuk Il Jang only\./);
+test('a Korean name finds the technique in every lesson that has it, in Hangul and in our letters, however it is spelled',()=>{
+ const found=(q,style='')=>[...new Set(view(q,style).groups.flatMap(g=>g.forms.flatMap(f=>f.rows.map(r=>`${f.id}:${r.n}`))))].sort();
+ const low=found('아래막기');assert.ok(new Set(low.map(p=>p.split(':')[0])).size>5);
+ for(const q of ['왼 아래막기','오른 아래막기'])assert.ok(found(q).length>0&&found(q).every(p=>low.includes(p)),q);
+ for(const q of ['arae makgi','Arae-makgi','araemakgi','arae makki'])assert.ok(low.every(p=>found(q).includes(p)),q);
+ assert.deepEqual(found('najunde makgi'),['chon-ji:2','chon-ji:4','chon-ji:6','chon-ji:8','dan-gun:14','dan-gun:6'].sort(),'ITF');
+ const rising=found('chukyo makgi');assert.ok(rising.length>4&&rising.every(p=>/^(chon-ji|dan-gun|do-san|won-hyo|yul-gok|joong-gun):/.test(p)));
+ assert.deepEqual(found('Chookyo Makgi'),rising);assert.deepEqual(found('rising block','itf').filter(p=>rising.includes(p)),rising,'the ITF’s own English word');
+ assert.ok(view('palm').groups.every(g=>g.forms.every(f=>f.rows.every(r=>/palm/i.test(r.name+r.itf)))),'“palm” is not Palmok, the forearm');
+ assert.ok(index.groups.every(g=>g.forms.every(f=>!f.id.startsWith('songahm')||f.rows.every(r=>!r.korean&&!r.roman&&!r.itf))),'no Korean is invented for the Songahm forms');
+ assert.match(main.replace(/<[^>]+>/g,''),/The ATA Songahm forms have no Korean names here\./);
+});
+
+test('a stance finds the poses in it, by our word, the Korean one or the ITF’s, and the page says so beside each',()=>{
+ const rows=(q,style='')=>view(q,style).groups.flatMap(g=>g.forms.flatMap(f=>f.rows.map(r=>({...r,id:f.id}))));
+ for(const [q,style,key,said] of [['back stance','','back',['back stance']],['front stance','','front',['front stance']],['Horse Stances','','horse',['horse stance']],['L-stance','itf','back',['back stance','L-stance']],['l stance','itf','back',['back stance','L-stance']],
+  ['sitting stance','itf','horse',['horse stance','Sitting stance']],['뒷굽이','wt','back',['back stance','뒷굽이']],['dwitgubi','wt','back',['back stance','Dwitgubi']],['dwit gubi','wt','back',['back stance','Dwitgubi']],['ap gubi','wt','front',['front stance','Apgubi']],['apkubi','wt','front',['front stance','Apgubi']],['앞 굽이','wt','front',['front stance','앞굽이']],['앞 서기','wt','walking',['walking stance','앞서기']],
+  ['itf back stance','itf','back',['back stance']],['ata front stance','ata','front',['front stance']],['ap seogi','wt','walking',['walking stance','Ap-seogi']],['Gunnun Sogi','itf','walking',['walking stance','Gunnun Sogi']]]){
+  const found=rows(q);assert.ok(found.length>4,q);
+  const there=index.groups.flatMap(g=>g.forms.filter(f=>!style||forms.find(x=>x.id===f.id).category===style).flatMap(f=>f.rows.filter(r=>r.stance===key).map(r=>`${f.id}:${r.n}`)));
+  assert.deepEqual(new Set(found.map(r=>`${r.id}:${r.n}`)),new Set(there),`${q}: all of them and no other`);assert.ok(found.every(r=>r.held.join()===said.join()),q);
+ }
+ const blocks=rows('back stance block');assert.ok(blocks.length>20&&blocks.every(r=>r.stance==='back'&&/block/i.test(r.name+r.itf)),'a technique in a stance');
+ assert.ok(rows('front punch').every(r=>!r.held),'“front” alone is no stance');assert.ok(rows('bending ready stance').every(r=>!r.held),'nothing to say where the name says it');
+ assert.ok(rows('koryo stance').length>20&&rows('koryo stance').every(r=>r.id==='koryo'&&r.held));
+ // The stance is the one of the lesson's drawing; a kick has none, and neither has any row a stance its instruction denies.
+ const cues=JSON.parse(read('data/technique-cues.json')).cues;let checked=0;
+ for(const g of index.groups)for(const f of g.forms)for(const r of f.rows){const told=/\ban? ([a-z-]+) stance\b/.exec(cues[`${f.id}:${r.n}`])?.[1];if(told&&r.stance){checked++;assert.equal(r.stance==='crane'?'one-leg':r.stance,told,`${f.id} pose ${r.n}`);}}
+ assert.ok(checked>300);
 });
 
 test('a whole form name or listed spelling selects that form; form descriptions never match poses',()=>{
@@ -151,7 +177,7 @@ test('the finder needs no account, storage or new service; its only request is t
   const src=read(file);
   assert.doesNotMatch(src,/fetch\(|localStorage|sessionStorage|account-service|createClient|supabase|XMLHttpRequest|sendBeacon|innerHTML|https?:\/\//,file);
  }
- assert.deepEqual([...read('js/pages/techniques.js').matchAll(/from '([^']+)'/g)].map(m=>m[1]).sort(),['../lib/data.js','../lib/dom.js','../lib/focus-keep.js','../lib/search-view.js','../lib/technique-finder.js']);
+ assert.deepEqual([...read('js/pages/techniques.js').matchAll(/from '([^']+)'/g)].map(m=>m[1]).sort(),['../lib/data.js','../lib/dom.js','../lib/focus-keep.js','../lib/move-names.js','../lib/search-view.js','../lib/technique-finder.js']);
  const page=read('js/pages/techniques.js');
  assert.equal((page.match(/loadJSON\(/g)||[]).length,1,'one loader call');
  assert.match(page,/loadJSON\(CUES_URL, \{ validate: cuesProblem, timeoutMs: \d+, maxLength: CUES_MAX_LENGTH \}\)/,'bounded and shape-checked');
@@ -286,14 +312,14 @@ test('the search box is rewritten only when the restored query really differs',(
  assert.match(read('js/pages/techniques.js'),/fillBox\(input, shouldReplaceInput\(input\.value, state\.q\) \? state\.q : input\.value\);/,'the page uses this rule');
 });
 
-test('copy promises only what the index covers: named techniques, not stances',()=>{
+test('copy promises only what the index covers: named techniques and stances, not turns',()=>{
  assert.ok(!index.groups.some(g=>/\bstance\b/.test(g.key)),'no stance groups exist');
  const page=JSON.parse(read('layout/pages.json')).pages.find(p=>p.file==='techniques.html');
  const hero=main.slice(0,main.indexOf('</div></div>')).replace(/<[^>]+>/g,' ');
- for(const [where,text] of [['meta description',page.description],['hero',hero],
+ for(const [where,text] of [['meta description',page.description],
   ['community resource',JSON.parse(read('data/community.json')).posts.find(p=>p.id==='techniques').body]])
   assert.doesNotMatch(text,/stance/i,`${where} does not offer stances`);
- assert.match(main,/stances and turns are not indexed/,'the intro says what is not covered');
+ assert.match(hero,/Look up a stance, or a block, strike or kick/);assert.match(main,/turns are not indexed/,'the intro says what is not covered');assert.match(main,/A kick has no stance here\./);
  const hub=read('start-here.html');
  for(const m of hub.matchAll(/[^.]*href="\/techniques\.html"[^.]*\./g))assert.doesNotMatch(m[0],/stance/i);
 });
@@ -324,7 +350,7 @@ test('the search comes first, then a short note and a collapsed “About this in
  assert.ok(note.length<220,'the always-visible note stays short');
  const panel=main.slice(about,main.indexOf('</details>',about));
  assert.match(panel,/^<details class="tf-about">\s*<summary>About this index<\/summary>/,'collapsed by default, native summary');
- for(const t of [/Study poses, not official counts\./,/The ready poses at the beginning and the end of a lesson are not in the list\./,/stances and turns are not indexed/,/not claimed to be the same/,/Taegeuk Il Jang only/])assert.match(panel,t);
+ for(const t of [/Study poses, not official counts\./,/The ready poses at the beginning and the end of a lesson are not in the list\./,/turns are not indexed/,/not claimed to be the same/,/Each lesson page says where they are from\./])assert.match(panel,t);
  assert.equal((main.match(/<h1[ >]/g)||[]).length,1);
  assert.deepEqual([...main.matchAll(/<h([1-6])[ >]/g)].map(m=>Number(m[1])),[1,2,2,3,3,3,3],'one h1, the results h2, then the overview of the basic techniques with its groups: no skipped levels');
 });

@@ -137,9 +137,9 @@ test('every example leads to real matching poses; terms without a supported exam
   if(u.pathname==='/techniques.html'){
    const q=u.searchParams.get('q'),view=selectView(model,{q,style:'',form:''}),words=q.split(/\s+/).map(normalize);
    assert.ok(view.poses>0,`${t.id}: "${q}" returns poses`);
-   // Every pose the link shows really is one: its group or its own name contains the words.
+   // Every pose the link shows really is one: its group, its own name or the ITF's name for it contains the words.
    for(const g of view.groups)for(const f of g.forms)for(const r of f.rows)
-    assert.ok(words.every(w=>normalize(`${g.key} ${r.name}`).includes(w)),`${t.id}: ${f.id} pose ${r.n} "${r.name}" matches "${q}"`);
+    assert.ok(words.every(w=>normalize(`${g.key} ${r.name} ${r.itf}`).includes(w)),`${t.id}: ${f.id} pose ${r.n} "${r.name}" matches "${q}"`);
   }else if(u.searchParams.has('pose')){
    const id=u.pathname.replace(/^\/|\.html$/g,''),n=u.searchParams.get('pose');
    const name=read(`companions/${id}.html`).match(new RegExp(`<li id="pose-${n}">[^]*?<span class="cp-name">([^<]+)`))?.[1];
@@ -148,10 +148,12 @@ test('every example leads to real matching poses; terms without a supported exam
   }
  }
  // No example where the lessons have none: a kick or block without one is not in the technique index either, under any of its names.
+ // (“Naeryo” alone is the first word of a block too, so a part of a name is looked for in the English names, and the whole Korean name in the Korean ones.)
+ const english={...model,groups:model.groups.map(g=>({...g,forms:g.forms.map(f=>({...f,rows:f.rows.map(r=>({...r,roman:''}))}))}))};
  const none=new Set(data.terms.filter(t=>!t.example).map(t=>t.id));
  for(const id of ['gyeokpa','gyeorugi','seogi'])assert.ok(none.has(id),id);
  for(const g of data.groups.filter(x=>/blocks$|^kicks$/.test(x.id)))for(const t of data.terms.filter(x=>g.words.includes(x.id)&&!x.example))
-  for(const q of [t.english,t.lesson,...(t.spellings||[]),...(t.find||[])].filter(Boolean))assert.equal(selectView(model,{q,style:t.org==='itf'?'itf':'',form:''}).poses,0,`${t.id}: the lessons have “${q}”, so it needs its example`);
+  for(const q of [t.term,t.english,t.lesson,...(t.spellings||[]),...(t.find||[])].filter(Boolean))assert.equal(selectView(q.includes(t.term)?model:english,{q,style:t.org==='itf'?'itf':'',form:''}).poses,0,`${t.id}: the lessons have “${q}”, so it needs its example`);
  // “In the lessons: …” names a real technique or stance of the lessons, or a pose that the entry leads to.
  const named=data.terms.filter(t=>t.lesson);assert.ok(named.length>20);
  for(const t of named){

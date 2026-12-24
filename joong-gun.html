@@ -31,7 +31,7 @@
 <!-- /layout:head -->
   <link rel="stylesheet" href="/css/lesson.css">
 <link rel="stylesheet" href="/css/help.css">
-  <script defer src="/js/load-check.js" data-early="/data/lessons/joong-gun.json /data/narration/joong-gun.json /assets/animation/avatar-v3.json /assets/animation/avatar-v3.bin /js/animation/lesson-view.js /js/animation/avatar.js /js/animation/avatar-core.js /js/animation/avatar-geometry.js /vendor/three/three.module.js /vendor/three/three.core.js"></script>
+  <script defer src="/js/load-check.js" data-early="/data/lessons/joong-gun.json /data/names-itf.json /data/narration/joong-gun.json /assets/animation/avatar-v3.json /assets/animation/avatar-v3.bin /js/animation/lesson-view.js /js/animation/avatar.js /js/animation/avatar-core.js /js/animation/avatar-geometry.js /vendor/three/three.module.js /vendor/three/three.core.js"></script>
   <script type="module" src="/js/pages/form-lesson.js"></script>
 </head>
 <body data-page="forms" data-form-id="joong-gun">
@@ -113,9 +113,10 @@
           <button type="button" class="lesson-ctrl" id="btn-next" aria-label="Next pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M16.6 5.5H19v13h-2.4zM5 5.5v13L15.4 12z" fill="currentColor"/></svg></button>
         </div>
 
-        <div class="move-info" id="move-info" aria-live="polite">
+        <div class="move-info has-names" id="move-info" aria-live="polite">
           <p class="move-counter" id="move-counter">Ready position</p>
           <h3 class="move-name" id="move-name">Ready stance</h3>
+          <p class="move-korean" id="move-korean"></p>
           <p class="voice-caption" id="voice-instruction"></p>
         </div>
 
@@ -200,7 +201,6 @@
         <div class="move-details">
           <h3>More about this pose</h3>
           <div id="move-details" aria-live="polite">
-            <p class="move-korean" lang="ko" id="move-korean"></p>
             <p class="move-desc" id="move-desc"></p>
           </div>
         </div>
@@ -256,6 +256,16 @@
           <li><a href="https://www.koreatimes.co.kr/www/nation/2023/06/113_353840.html" target="_blank" rel="noopener noreferrer">The Korea Times: how the traditional Korean count of age works</a></li>
         </ul>
 <!-- /layout:lesson-name-sources -->
+        <!-- layout:lesson-move-names -->
+        <h3>Korean names of the movements</h3>
+        <p>The Korean names follow the booklet of ITF Germany for this pattern, some of them shortened; the Korean letters are those of ITF Japan, where it prints the same name. The backfists (movements 14 and 17) and the wrist releases (15 and 18) have the names of ITF New Zealand’s dictionary; the booklet calls them “bakuro taerigi” and “pulgi tungja”. “ITF:” marks the ITF’s own English word where ours is another one. Your school may use other words.</p>
+        <ul class="lesson-sources">
+          <li><a href="https://www.itf-d.de/files/itf-d/downloads/taekwondo/deutsch/Tul%20Hefte/06%20Joong-Gun%20Tul%20Heft.pdf" target="_blank" rel="noopener noreferrer">ITF Germany: Joong-Gun booklet, 2013 (PDF, in German)</a></li>
+          <li><a href="https://members.itkd.co.nz/reference/essays/7-patterns-guide.pdf" target="_blank" rel="noopener noreferrer">ITF New Zealand: guide to the patterns (PDF)</a></li>
+          <li><a href="https://itf-taekwondo.jp/rule/rule8" target="_blank" rel="noopener noreferrer">ITF Japan: names of the basic movements (in Japanese and Korean)</a></li>
+          <li><a href="https://members.itkd.co.nz/reference/essays/6-korean-dictionary.php" target="_blank" rel="noopener noreferrer">ITF New Zealand: Korean dictionary, with the names of the movements</a></li>
+        </ul>
+<!-- /layout:lesson-move-names -->
         <!-- layout:lesson-more -->
         <ul class="lesson-neighbors">
           <li><a rel="prev" href="/yul-gok.html"><span>Previous form:</span> Yul-Gok</a></li>

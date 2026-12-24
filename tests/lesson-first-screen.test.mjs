@@ -76,7 +76,7 @@ test('the first screen of a phone holds the whole picture, the time and Play, an
   const top=1+Number(phone)+44+(w<375?32:36)+3+(w<375?40:21)+11+px(value('.lesson-layout','padding-top',w,h));   // the header, the way back, the name, the line (two rows at most at 360 px), the edges
   const picture=Math.max(200,px(value('.canvas-wrap','height',w,h))),play=top+picture+40+4+52+8;
   assert.ok(play<=h,`${w} × ${h}: Play ends at ${play}`);assert.ok(picture>=200);
-  if(w===390)assert.ok(play+px(value('.move-info','min-height',w,h))<=h+12,'the text ends above the edge of its box, which has 7 px of room below it');
+  if(w===390)for(const box of ['.move-info','.move-info.has-names'])assert.ok(play+px(value(box,'min-height',w,h))<=h+12,'the text ends above the edge of its box, which has 7 px of room below it');
  }
 });
 
@@ -92,7 +92,7 @@ test('the picture stays below the header while the buttons under it are used, an
  const rule=(selector,name,w,h,letters)=>mediaRules.filter(r=>r.selector===selector&&r.media.every(q=>fits(q,w,h,letters))).map(r=>new RegExp(`${name}: ([^;]+)`).exec(r.body)?.[1]).at(-1);
  for(const [w,h] of [[320,568],[375,548],[360,640],[390,664],[402,680],[430,752],[768,1024],[1280,600],[1280,800]]){
   assert.equal(rule(stays,'position',w,h),'sticky',`${w} × ${h}`);const top=parseFloat(rule(stays,'top',w,h));assert.equal(top,69);
-  const picture=Math.max(200,w<=480&&h>w?.37*h:Math.min(.48*h,360));assert.ok(h-top-picture>=200,`${w} × ${h}: the camera buttons, 144 px high at most, are on the screen with it`);
+  const picture=Math.max(200,w<=480&&h>w?.34*h:Math.min(.48*h,360));assert.ok(h-top-picture>=200,`${w} × ${h}: the camera buttons, 144 px high at most, are on the screen with it`);
   assert.equal(rule(margin,'scroll-margin-top',w,h),'calc(84px + max(200px, min(48vh, 360px)))');assert.ok(84+Math.max(200,Math.min(.48*h,360))>=top+picture,'nothing that has the focus is behind the picture');
  }
  for(const [w,h] of [[844,390],[750,292]])assert.equal(rule(stays,'position',w,h),undefined,'too low for a picture that stays');

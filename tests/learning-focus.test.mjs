@@ -508,7 +508,7 @@ test('Library search: a form that is not here, a number no style has, and a tech
   const p=await library({search}),$=id=>p.doc.getElementById(id);
   try{
    assert.equal($('results-summary').textContent.replace(/^.*?”\./,''),answer,search);assert.deepEqual($('forms-grid').querySelectorAll('button,a').map(b=>b.textContent.trim()),buttons,search);
-   assert.equal($('forms-grid').querySelector('a')?.getAttribute('href')??null,{'?q=kicks':'/techniques.html?q=kick','?q=back+stance':'/techniques.html?q=back+stance&cues=1','?q=taegeuk+front+kick':'/techniques.html?q=Taegeuk+front+kick','?q=which+itf+pattern+has+a+roundhouse+kick':'/techniques.html?q=roundhouse+kick'}[search]??null,search);
+   assert.equal($('forms-grid').querySelector('a')?.getAttribute('href')??null,{'?q=kicks':'/techniques.html?q=kick','?q=back+stance':'/techniques.html?q=back+stance','?q=taegeuk+front+kick':'/techniques.html?q=Taegeuk+front+kick','?q=which+itf+pattern+has+a+roundhouse+kick':'/techniques.html?q=roundhouse+kick'}[search]??null,search);
    assert.equal($('technique-hint').hidden,true,`${search}: the finder is offered once, in the empty list`);
   }finally{await done(p);}
  }

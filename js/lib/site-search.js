@@ -229,11 +229,12 @@ function techniques(site, asked) {
   const held = [];
   for (const s of site.stances) {
     const rank = nameRank(s.names, words);
-    if (rank < 4) held.push({ rank, weight: s.lessons.length, title: sentence(s.key), href: link('/techniques.html', s.key, { cues: '1' }), note: `Named in the spoken instructions of ${someLessons(site, s.lessons)}` });
+    if (rank < 4) held.push({ rank, weight: s.lessons.length, title: sentence(s.key), href: link('/techniques.html', s.key), note: `Every pose in it, in ${someLessons(site, s.lessons)}` });
   }
+  // “Ap chagi”, “아래막기” or “sitting stance”: the finder knows more names than the index has. A word that is exactly that comes first.
+  if (told && !found.length && !held.length) return group('techniques', 'Techniques', [{ rank: 3, title: sentence(told.words), href: told.href, note: 'Every pose with it, each opens the lesson at that pose' }]);
   const typed = words.telling.map((w, i) => (site.techniques.some((t) => nameHas(t.names[0], { ...words.words[i], one: w, same: [] })) ? w : words.words[i].one)).join(' ');
-  // The finder finds a stance only in the spoken instructions, so its own search has to look there too.
-  return group('techniques', 'Techniques', [...found, ...held], { href: told?.href || link('/techniques.html', typed, found.length ? {} : { cues: '1' }), text: 'in the technique finder' });
+  return group('techniques', 'Techniques', [...found, ...held], { href: told?.href || link('/techniques.html', typed), text: 'in the technique finder' });
 }
 
 function words(site, asked) {

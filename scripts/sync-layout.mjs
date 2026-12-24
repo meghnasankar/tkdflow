@@ -17,9 +17,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { typicalBelt, beltLine, usualBelt, aboutName, nameSources } from './form-notes.mjs';
+import { typicalBelt, beltLine, usualBelt, aboutName, nameSources, namesNote } from './form-notes.mjs';
 import { renderLessonVideo, renderFormVideos } from './form-videos.mjs';
 import { lessonPoses } from './build-technique-index.mjs';
+import { namesFile } from '../js/lib/move-names.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -140,6 +141,7 @@ function lessonValues(form, page) {
     belt: esc(beltLine(form)[1]),
     level: esc(form.difficultyLabel),
     moves: String(form.moves),
+    hasNames: namesFile(form.category) ? ' has-names' : '',   // the player keeps room for the line with the Korean name
     posesNote: esc(posesNote(form, page)),
     moreForms: [link('prev', previous), link('next', next), `<li><a href="${library}">Choose another form</a></li>`].filter(Boolean).join('\n'),
     // Offered over the view when the lesson has played to its end.
@@ -160,6 +162,13 @@ export function renderLessonPart(part, form, page) {
 export function renderNameSources(form) {
   const link = (s) => `          <li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`;
   return `        <h3>Name, number and belt</h3>\n        <ul class="lesson-sources">\n${nameSources(form).map(link).join('\n')}\n        </ul>`;
+}
+
+/** Where the Korean names of the movements are from. */
+export function renderMoveNames(form) {
+  const { text, sources } = namesNote(form), link = (s) => `          <li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`;
+  const list = sources.length ? `\n        <ul class="lesson-sources">\n${sources.map(link).join('\n')}\n        </ul>` : '';
+  return `        <h3>Korean names of the movements</h3>\n        <p>${esc(text)}</p>${list}`;
 }
 
 /** What js/home-early.js has to know to say “Continue Won-Hyo, movement 7” before the page is drawn: the name of each form as people say it, and for each of
@@ -222,6 +231,7 @@ export function renderPage(page, html) {
     out = replaceRegion(out, 'lesson-video', line, page.file).replace(/<div class="lesson-layout(?: has-video)?">/, `<div class="lesson-layout${line && ' has-video'}">`);
   }
   if (page.file === 'videos.html') out = replaceRegion(out, 'form-videos', renderFormVideos(forms), page.file);
+  if (form) out = replaceRegion(out, 'lesson-move-names', renderMoveNames(form), page.file);
   if (form && aboutName(form)) out = replaceRegion(out, 'lesson-name-sources', renderNameSources(form), page.file);
   return out;
 }

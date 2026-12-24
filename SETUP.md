@@ -31,6 +31,7 @@ options, SMTP, applied SQL) are owner records, kept in the dated sections at the
 | `layout/basics.json`, `techniques/*.html` | The pages of the basic techniques, step by step, made by `scripts/build-basics.mjs` (part of `npm run sync`). Their still pictures come from `scripts/render-basic-stills.mjs`. How to add one, and which are left out: `docs/basic-techniques.md` |
 | `js/lib/*.js` | Tested logic: catalogue, events, auth flows, validation, DOM helpers |
 | `js/pages/*.js` | One controller per page |
+| `data/names-wt.json`, `data/names-itf.json` | The Korean names of the movements with their sources, read by the lessons, the text versions and the technique finder (`js/lib/move-names.js`). WT names are counted by pose, ITF names by movement. A pose without a sure name is left out. After a change, run `npm run sync`; `tests/move-names.test.mjs` compares |
 | `data/*.json` | Content: forms catalogue, events, forum/community preview examples |
 | `supabase-setup.sql` | Hardened base schema + policies (fresh install or upgrade) |
 | `supabase/*.sql` | Additive SQL on top of the base: `community`, `discussion-guides`, `discussion-report-review`, `enrollment`, `learning`, `lesson-help`, `school-directory` (+ seed); `preflight.sql` is read-only. Owner-applied, staging first |

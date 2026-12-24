@@ -31,7 +31,7 @@
 <!-- /layout:head -->
   <link rel="stylesheet" href="/css/lesson.css">
 <link rel="stylesheet" href="/css/help.css">
-  <script defer src="/js/load-check.js" data-early="/data/lessons/dan-gun.json /data/narration/dan-gun.json /assets/animation/avatar-v3.json /assets/animation/avatar-v3.bin /js/animation/lesson-view.js /js/animation/avatar.js /js/animation/avatar-core.js /js/animation/avatar-geometry.js /vendor/three/three.module.js /vendor/three/three.core.js"></script>
+  <script defer src="/js/load-check.js" data-early="/data/lessons/dan-gun.json /data/names-itf.json /data/narration/dan-gun.json /assets/animation/avatar-v3.json /assets/animation/avatar-v3.bin /js/animation/lesson-view.js /js/animation/avatar.js /js/animation/avatar-core.js /js/animation/avatar-geometry.js /vendor/three/three.module.js /vendor/three/three.core.js"></script>
   <script type="module" src="/js/pages/form-lesson.js"></script>
 </head>
 <body data-page="forms" data-form-id="dan-gun">
@@ -113,9 +113,10 @@
           <button type="button" class="lesson-ctrl" id="btn-next" aria-label="Next pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M16.6 5.5H19v13h-2.4zM5 5.5v13L15.4 12z" fill="currentColor"/></svg></button>
         </div>
 
-        <div class="move-info" id="move-info" aria-live="polite">
+        <div class="move-info has-names" id="move-info" aria-live="polite">
           <p class="move-counter" id="move-counter">Ready position</p>
           <h3 class="move-name" id="move-name">Ready stance</h3>
+          <p class="move-korean" id="move-korean"></p>
           <p class="voice-caption" id="voice-instruction"></p>
         </div>
 
@@ -200,7 +201,6 @@
         <div class="move-details">
           <h3>More about this pose</h3>
           <div id="move-details" aria-live="polite">
-            <p class="move-korean" lang="ko" id="move-korean"></p>
             <p class="move-desc" id="move-desc"></p>
           </div>
         </div>
@@ -255,6 +255,15 @@
           <li><a href="https://modu.museum.go.kr/explore/video/20575" target="_blank" rel="noopener noreferrer">National Museum of Korea: the Dangun founding myth of Gojoseon (video)</a></li>
         </ul>
 <!-- /layout:lesson-name-sources -->
+        <!-- layout:lesson-move-names -->
+        <h3>Korean names of the movements</h3>
+        <p>The Korean names follow the booklet of ITF Germany for this pattern, some of them shortened; the Korean letters are those of ITF Japan, where it prints the same name. “ITF:” marks the ITF’s own English word where ours is another one. Your school may use other words.</p>
+        <ul class="lesson-sources">
+          <li><a href="https://itf-d.de/files/itf-d/downloads/taekwondo/english/Tul/02%20Dan-Gun%20Tul%20booklet.pdf" target="_blank" rel="noopener noreferrer">ITF Germany: Dan-Gun booklet, 2013 (PDF)</a></li>
+          <li><a href="https://members.itkd.co.nz/reference/essays/7-patterns-guide.pdf" target="_blank" rel="noopener noreferrer">ITF New Zealand: guide to the patterns (PDF)</a></li>
+          <li><a href="https://itf-taekwondo.jp/rule/rule8" target="_blank" rel="noopener noreferrer">ITF Japan: names of the basic movements (in Japanese and Korean)</a></li>
+        </ul>
+<!-- /layout:lesson-move-names -->
         <!-- layout:lesson-more -->
         <ul class="lesson-neighbors">
           <li><a rel="prev" href="/chon-ji.html"><span>Previous form:</span> Chon-Ji</a></li>

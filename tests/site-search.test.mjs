@@ -54,7 +54,7 @@ test('the parts of a page: text goes with the heading above it; controls, hidden
 const FIRST={
  'taegeuk 1':'lessons /taegeuk-1.html','Taegeuk Il Jang':'lessons /taegeuk-1.html','taeguk il jang':'lessons /taegeuk-1.html','tae geuk 1':'lessons /taegeuk-1.html','태극 1장':'lessons /taegeuk-1.html',
  koryo:'lessons /koryo.html','koryŏ':'lessons /koryo.html',keumgang:'lessons /keumgang.html',taebek:'lessons /taebaek.html','chon ji':'lessons /chon-ji.html',chonji:'lessons /chon-ji.html','dan-gun':'lessons /dan-gun.html',dosan:'lessons /do-san.html',
- 'front kick':'techniques /techniques.html?q=front+kick',kick:'techniques /techniques.html?q=front+kick','back stance':'techniques /techniques.html?q=back+stance&cues=1',chagi:'words /glossary.html#chagi',
+ 'front kick':'techniques /techniques.html?q=front+kick',kick:'techniques /techniques.html?q=front+kick','back stance':'techniques /techniques.html?q=back+stance',chagi:'words /glossary.html#chagi',
  timer:'pages /scoreboard.html',scoreboard:'pages /scoreboard.html',referee:'pages /referee-guide.html',tournaments:'pages /competitions.html',videos:'pages /videos.html',print:'pages /companions.html',beginner:'pages /start-here.html',glossary:'pages /glossary.html',
  ages:'pages /about.html#age-policy','how old':'pages /about.html#age-policy',privacy:'pages /about.html#privacy',contact:'pages /about.html#contact','delete my account':'pages /about.html#delete-account',password:'pages /auth.html','sign up':'pages /auth.html',account:'pages /auth.html',
  'breaking boards':'words /glossary.html#gyeokpa','practice sheet':'pages /companions.html','for teachers':'pages /school-forms.html','how long is a round':'pages /scoreboard.html','slow motion':'pages /start-here.html#sh-tools',
@@ -180,6 +180,16 @@ test('small words and one letter say nothing yet; a long or odd text does no har
  for(const q of ['','  ','k','the','how to','?!'])assert.equal(find(q).empty,true,JSON.stringify(q));
  for(const q of ['(','\\','.*','[a','“kick”','a'.repeat(500),'<b>kick</b>'])assert.doesNotThrow(()=>find(q),q);
  assert.ok(MAX_QUERY<=80);
+});
+
+test('a name that only the technique finder knows leads there: Korean names, the ITF’s words, stances',()=>{
+ const model=buildTechniqueIndex(json('data/forms.json'));
+ for(const q of ['ap chagi','아래막기','arae makgi','najunde makgi','sitting stance','apgubi','ap gubi','L-stance']){
+  const g=group(q,'techniques');assert.equal(g?.items.length,1,q);const [item]=g.items;assert.match(item.href,/^\/techniques\.html\?q=/,q);
+  assert.ok(selectView(model,parseFinderState(new URL(item.href,'https://x.org').search,model.forms)).poses>4,`${q}: ${item.href}`);
+ }
+ assert.equal(first('makgi'),'words /glossary.html#makgi','a word of the glossary comes first');
+ for(const q of ['zzzz','timer','koryo'])assert.ok(!group(q,'techniques'),q);
 });
 
 test('a link to all answers of a group opens a search that has them',()=>{

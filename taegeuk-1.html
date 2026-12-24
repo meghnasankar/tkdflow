@@ -31,7 +31,7 @@
 <!-- /layout:head -->
   <link rel="stylesheet" href="/css/lesson.css">
 <link rel="stylesheet" href="/css/help.css">
-  <script defer src="/js/load-check.js" data-early="/data/narration/taegeuk-1.json /assets/animation/avatar-v3.json /assets/animation/avatar-v3.bin /js/animation/lesson-view.js /js/animation/avatar.js /js/animation/avatar-core.js /js/animation/avatar-geometry.js /vendor/three/three.module.js /vendor/three/three.core.js"></script>
+  <script defer src="/js/load-check.js" data-early="/data/names-wt.json /data/narration/taegeuk-1.json /assets/animation/avatar-v3.json /assets/animation/avatar-v3.bin /js/animation/lesson-view.js /js/animation/avatar.js /js/animation/avatar-core.js /js/animation/avatar-geometry.js /vendor/three/three.module.js /vendor/three/three.core.js"></script>
   <script type="module" src="/js/pages/lesson-taegeuk-1.js"></script>
 </head>
 <body data-page="forms">
@@ -113,9 +113,10 @@
           <button type="button" class="lesson-ctrl" id="btn-next" aria-label="Next pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M16.6 5.5H19v13h-2.4zM5 5.5v13L15.4 12z" fill="currentColor"/></svg></button>
         </div>
 
-        <div class="move-info" id="move-info" aria-live="polite">
+        <div class="move-info has-names" id="move-info" aria-live="polite">
           <p class="move-counter" id="move-counter">Ready position</p>
           <h3 class="move-name" id="move-name">Ready stance</h3>
+          <p class="move-korean" id="move-korean"></p>
           <p class="voice-caption" id="voice-instruction"></p>
         </div>
 
@@ -200,7 +201,6 @@
         <div class="move-details">
           <h3>More about this pose</h3>
           <div id="move-details" aria-live="polite">
-            <p class="move-korean" lang="ko" id="move-korean"></p>
             <p class="move-desc" id="move-desc"></p>
           </div>
         </div>
@@ -244,6 +244,16 @@
           <div><dt>Kihap (as animated)</dt><dd id="kihap-list">Movement 18</dd></div>
         </dl>
         <p class="lesson-source">Sequence and kihap reference: <a href="https://lehightaekwondo.com/poomse/taegeuk_il_jang/index.shtml" target="_blank" rel="noopener">Lehigh Valley Taekwondo’s Taegeuk Il Jang curriculum</a>.</p>
+        <!-- layout:lesson-move-names -->
+        <h3>Korean names of the movements</h3>
+        <p>The Korean names and their spelling are those of Kukkiwon’s book of technical terms, or of the other texts below. Your school may use other words.</p>
+        <ul class="lesson-sources">
+          <li><a href="https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf" target="_blank" rel="noopener noreferrer">Kukkiwon: Taekwondo Technical Terminology, 2011 (PDF, a copy at wientaekwondo.com)</a></li>
+          <li><a href="https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf" target="_blank" rel="noopener noreferrer">Korea Taekwondo Association: poomsae competition rules, 2026 (PDF, in Korean)</a></li>
+          <li><a href="https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf" target="_blank" rel="noopener noreferrer">Danish Taekwondo Federation: official Taegeuk book, 1999 (PDF, in Danish)</a></li>
+          <li><a href="https://d17nlwiklbtu7t.cloudfront.net/983/document/Poomsae_scoring_guidelines.pdf" target="_blank" rel="noopener noreferrer">World Taekwondo Federation: Poomsae Scoring Guidelines for International Referees (PDF)</a></li>
+        </ul>
+<!-- /layout:lesson-move-names -->
         <!-- layout:lesson-more -->
         <ul class="lesson-neighbors">
           <li><a rel="next" href="/taegeuk-2.html"><span>Next form:</span> Taegeuk Yi Jang</a></li>

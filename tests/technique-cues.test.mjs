@@ -76,7 +76,7 @@ test('cuesProblem rejects malformed, oversized or hostile files',()=>{
 
 /* ---------- matching ---------- */
 
-const CORPUS=['','low block','block','knifehand','side kick','chamber','knee','guard','fist','turn left','hip','pivot','kihap','아래막기','Koryo','Koryeo','songahm 1','koryo chamber','middle punch','x','  low   block ','elbow','jump','palm','spear','double','turn','stance','ready','high'];
+const CORPUS=['','low block','block','knifehand','side kick','chamber','knee','guard','fist','with your','hip','pivot','kihap','아래막기','Koryo','Koryeo','songahm 1','koryo chamber','middle punch','x','  low   block ','elbow','jump','palm','spear','double','turn','stance','ready','high'];
 
 test('with the option off, or on while loading or failed, matching is exactly the named-technique search',()=>{
  for(const q of CORPUS)for(const over of [{},{style:'itf'},{form:'koryo'}]){
@@ -111,7 +111,7 @@ test('each word may match the name or the instruction; filters, row caps and exa
  for(const r of mixed){assert.equal(r.form,'koryo');if(r.cue)assert.match(normalize(r.cue),/chamber/);}
  const itf=view('chamber',{cues:true,style:'itf'},{cues});
  assert.ok(itf.poses>0&&rowsOf(itf).every(r=>index.forms.find(f=>f.id===r.form).style==='itf'));
- const one=view('turn left',{cues:true,form:'do-san'},{cues});
+ const one=view('with your',{cues:true,form:'do-san'},{cues});
  assert.ok(rowsOf(one).every(r=>r.form==='do-san'));
  for(const g of view('fist',{cues:true},{cues}).groups)for(const f of g.forms)assert.ok(f.shown.length<=10&&f.shown.length+f.hidden===f.rows.length);
  for(const q of ['Koryo','Koryeo','songahm 1'])assert.deepEqual(view(q,{cues:true},{cues}),view(q),`exact form “${q}” lists that form only`);
@@ -136,7 +136,7 @@ test('cues=1 round-trips; any other value is ignored; links without it are uncha
  for(const v of ['0','true','yes','','1x'])assert.equal(parseFinderState(`?q=a&cues=${v}`,f).cues,false,v);
  assert.equal(finderQuery(st('chamber',{cues:true,style:'wt'})),'?q=chamber&style=wt&cues=1');
  assert.equal(finderQuery(st('chamber')),'?q=chamber','no cues parameter by default');
- for(const s of [st('turn left',{cues:true}),st('',{cues:true}),st('x',{style:'ata',cues:true})])assert.deepEqual(parseFinderState(finderQuery(s),f),s);
+ for(const s of [st('with your',{cues:true}),st('',{cues:true}),st('x',{style:'ata',cues:true})])assert.deepEqual(parseFinderState(finderQuery(s),f),s);
 });
 
 test('ticking the option right after typing keeps the typed words in one history entry; Back removes it',()=>{
@@ -204,6 +204,17 @@ async function page(search=''){
 }
 const expectedRows=(q,over={})=>{const v=view(q,{cues:true,...over},{cues});return new Set(v.groups.flatMap(g=>g.forms.flatMap(f=>f.shown.map(r=>`${g.key}|${f.id}:${r.n}`))));};
 const namesOnly=q=>{const v=view(q);return summaryText(v,st(q),{});};
+
+test('page: a search finds the same rows on the page as in the index: “palm” is not Palmok, and “itf” is a style',async()=>{
+ for(const q of ['palm','itf back stance','itf side kick','itf knifehand block','rising block','palmok','ap gubi']){
+  const p=await page(`?q=${encodeURIComponent(q)}`);
+  try{
+   assert.equal(p.summary(),namesOnly(q),q);assert.ok(p.visibleRows().length>3,q);
+   if(q==='palm')for(const li of p.visibleRows())assert.match(li.textContent,/palm(?!ok)/i);
+   if(q.startsWith('itf'))for(const li of p.visibleRows())assert.equal(index.forms.find(f=>f.id===p.keyOf(li).split(':')[0]).style,'itf',q);
+  }finally{await p.done();}
+ }
+});
 
 test('page: by default nothing is requested and the page behaves as before',async()=>{
  const p=await page('?q=chamber');
@@ -311,15 +322,26 @@ test('page: retrying a search with no named match (Koryo “throat”) updates s
  }finally{await p.done();}
 });
 
-test('page: words that only the instructions have (“back stance”): the empty result offers to search there, with one press',async()=>{
+test('page: a stance shows beside each pose that it is in it, with the asked word if that is another, and goes with the search',async()=>{
+ const p=await page('?q=L-stance');
+ try{
+  const held=()=>p.doc.querySelectorAll('.tf-held').filter(s=>!s.hidden&&!s.closest('[hidden]'));
+  assert.ok(held().length>20&&held().every(s=>s.textContent==='in a back stance (L-stance)'));assert.equal(p.shown(p.$('tf-empty')),false);assert.equal(p.srv.calls.length,0,'nothing to load for it');
+  p.submit('뒷굽이');assert.ok(held().length>20&&held().every(s=>s.textContent==='in a back stance (뒷굽이)'&&s.querySelector('[lang]').getAttribute('lang')==='ko'));
+  p.submit('back stance');assert.ok(held().every(s=>s.textContent==='in a back stance'&&!s.querySelector('[lang]')));
+  p.submit('rising block');assert.ok(p.shown(p.$('t-high-block'))&&!held().length);p.submit('najunde makgi');assert.ok(p.shown(p.$('t-low-block'))&&!held().length);
+ }finally{await p.done();}
+});
+
+test('page: words that only the instructions have (“with your”): the empty result offers to search there, with one press',async()=>{
  const p=await page('');
  try{
-  p.submit('back stance');
+  p.submit('with your');
   const more=p.$('tf-empty-cues');
-  assert.equal(view('back stance').groups.length,0,'stances are not in the technique names');
+  assert.equal(view('with your').groups.length,0,'these words are not in the technique names');
   assert.equal(p.shown(p.$('tf-empty')),true);assert.equal(more.hidden,false);assert.equal(p.$('tf-empty-more').hidden,false);
   more.focus();more.click();
-  assert.equal(p.location.search,'?q=back+stance&cues=1','a choice like the box in the filters');assert.equal(p.$('tf-cues').checked,true);
+  assert.equal(p.location.search,'?q=with+your&cues=1','a choice like the box in the filters');assert.equal(p.$('tf-cues').checked,true);
   assert.ok(p.doc.activeElement===p.$('tf-summary'),'the button is gone, so the focus is on the count');
   assert.equal(more.hidden,true,'nothing more to offer');
   await p.srv.reply('ok');

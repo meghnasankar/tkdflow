@@ -10,6 +10,7 @@ import { createFormMotion } from '../js/animation/form-motion.js';
 import { framingPoints, framingInSlices, fitDistance } from '../js/animation/camera-rig.js';
 import { MEDIA } from '../js/animation/media.js';
 import { loadJSON, earlyFetch } from '../js/lib/data.js';
+import { namesFile } from '../js/lib/move-names.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const LESSONS = JSON.parse(read('data/forms.json')).map((f) => f.lessonUrl), VIEW = 'js/animation/lesson-view.js';
@@ -29,7 +30,8 @@ test('each of the 23 lessons names what it is going to load, and nothing else', 
   for (const file of LESSONS) {
     const id = file.replace('.html', ''), html = read(file), names = early(html).map((n) => n.slice(1)), own = needs(html.match(/<script type="module" src="\/(js\/pages\/[^"]+)"/)[1]);
     for (const name of names) assert.ok(existsSync(new URL(`../${name}`, import.meta.url)), `${file}: ${name}`);
-    const data = [...(id === 'taegeuk-1' ? [] : [`data/lessons/${id}.json`]), `data/narration/${id}.json`, MEDIA.avatar.json.slice(1), MEDIA.avatar.bin.slice(1)];
+    const koreanNames = namesFile(JSON.parse(read('data/forms.json')).find((f) => f.id === id).category);
+    const data = [...(id === 'taegeuk-1' ? [] : [`data/lessons/${id}.json`]), ...(koreanNames ? [koreanNames.slice(1)] : []), `data/narration/${id}.json`, MEDIA.avatar.json.slice(1), MEDIA.avatar.bin.slice(1)];
     assert.deepEqual(names.filter((n) => !n.endsWith('.js')), data, file);
     const modules = names.filter((n) => n.endsWith('.js'));
     for (const name of modules) assert.ok(library.has(name) && !own.has(name), `${file}: ${name} belongs to the view alone`);

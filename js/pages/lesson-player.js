@@ -8,6 +8,7 @@ import {loadJSON} from '../lib/data.js';
 import {narratedMotion,narrationProblem} from '../animation/narrated-motion.js';
 import {turnFact} from '../lib/technique-facts.js';
 import {createLessonAudio,tickClock} from '../lib/lesson-audio.js';
+import {nameLine} from '../lib/move-names.js';
 import {createScreenLock} from '../lib/screen-lock.js';
 import {movesOf,moveAt,moveName,moveWindow,moveDone,practicePart} from '../lib/practice.js';
 import {createPlayerSettings} from '../lib/player-settings.js';
@@ -150,6 +151,8 @@ function openFloor(){
 const screenLock=createScreenLock();   // the phone's screen stays on while a lesson plays
 /* The words of a pose are a live region while the lesson stands still: writing the same words again would have them read out again. */
 function put(id,text){const el=$(id);if(el.textContent!==text)el.textContent=text;}
+/** The Korean name of a pose, and the ITF's word for it: the same in the player and in the list. */
+const namesOf=pose=>nameLine(pose).map(({text,lang})=>h('span',{lang},text));
 /* ── practice: play on, stop after each move, or repeat the move (js/lib/practice.js) ──
    The choice holds for this visit only: a player that repeats without being asked would look broken. */
 const moves=movesOf(POSES),sounds={cues:narration?.cues||[],effects:narration?.effects||[]};
@@ -208,7 +211,8 @@ function render({index,playing,cause,time}) {
     if((status.kind==='copy'||status.kind==='copy-failed')&&status.pose!==index)setStatus('');
     put('move-counter',`Pose ${index+1} of ${POSES.length}${label?` · ${label}`:''}${turn?` · ${turn.side==='left'?'↶':'↷'} Turn ${turn.side} ${turn.degrees}°`:''}${slowNote(pose.desc)}`);
     put('move-name',pose.name+(pose.kihap?' — kihap':''));
-    put('move-korean',pose.korean);put('move-desc',pose.desc);
+    if(changed)replaceChildren($('move-korean'),...namesOf(pose));
+    put('move-desc',pose.desc);
     put('voice-instruction',narration?.cues[index]?.text||'');
     document.querySelectorAll('.move-row').forEach((row,i)=>{if(i===index)row.setAttribute('aria-current','step');else row.removeAttribute('aria-current');});
     const list=$('move-list'),active=list.children[index];
@@ -245,7 +249,7 @@ function buildList() {
         h('span', { class: 'move-row-body' },
           h('span', { class: 'move-row-name' }, pose.name, pose.kihap ? h('span', { class: 'kihap-badge' }, h('span', { lang: 'ko' }, '기합'), ' kihap') : null,
             h('span', { class: 'sr-only' }, label ? `, ${label}` : '')),
-          h('span', { class: 'move-row-kr', lang: 'ko' }, pose.korean)),
+          h('span', { class: 'move-row-kr' }, namesOf(pose))),
         h('span', { class: 'move-row-dir', 'aria-hidden': 'true' }, pose.dir+'\uFE0E')));   // (as text: an iPhone draws some of these arrows as blue pictures)
   }));
 }

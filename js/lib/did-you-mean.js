@@ -12,7 +12,8 @@
    A search for a technique or a stance gets a link to the technique finder
    instead, and only when a lesson has one of that name. */
 import { normalize, plain, SMALL_WORDS, saysStyle, readQuery, countedForms, exactNameMatches, matchesQuery, matchRank, firstForms } from './catalog.js';
-import { TECHNIQUES, STANCES } from './technique-names.js';
+import { TECHNIQUES, KOREAN_NAMES, STANCES } from './technique-names.js';
+import { spelled, asOne } from './move-names.js';
 
 /** Real forms that are not in the library, so that a search for one is not answered with a form that merely sounds alike
  *  (So-San is one letter from Do-San), and other common spellings. A form that is added to the library must leave this list; a test checks that. */
@@ -150,27 +151,26 @@ export function wording(told) {
   return ['Did you mean ', ...parts.flatMap((part, i) => [...(i ? [i === parts.length - 1 ? ' or ' : ', '] : []), part]), '?'];
 }
 
-const inWords = (names) => Object.entries(names).map(([name, lessons]) => ({ words: name.split(/[\s-]+/).map(normalize), lessons: lessons.split(' ') }));
-const KNOWN = inWords(TECHNIQUES), HELD = inWords(STANCES);
+const inWords = (names) => Object.entries(names).map(([name, lessons]) => ({ words: name.split(/[\s-]+/).map(spelled), lessons: lessons.split(' ') }));
+// A Korean name in our letters has to be typed in whole words: “do son” is Do-San, and not the beginning of Sonkal.
+const KNOWN = [...inWords(TECHNIQUES), ...inWords(KOREAN_NAMES).map((name) => ({ ...name, strict: true }))], HELD = inWords(STANCES);
 /** The names that have every asked word: as a word, its beginning or a longer part (“hand” in “knifehand”), or as whole words written together
  *  (“frontkick”). “Gup” is not in “pulling uppercut”, and one letter is no beginning (“l stance”). */
 const has = (word, w) => (w.length > 1 ? word.startsWith(w) : word === w) || ((w.length > 3 || !/^[a-z]+$/.test(w)) && word.includes(w));
-const named = (names, asked) => names.filter(({ words }) => asked.every((w) => words.some((word, i) => has(word, w) || words.slice(i).some((_, j) => words.slice(i, i + j + 1).join('') === w))));
+const named = (names, asked) => names.filter(({ words, strict }) => asked.every((w) => words.some((word, i) => (strict ? word === w : has(word, w)) || words.slice(i).some((_, j) => words.slice(i, i + j + 1).join('') === w))));
 const aside = (w) => SMALL_WORDS.has(normalize(w)) || saysStyle(normalize(w)) || /^(?:left|right)$/i.test(w);   // “which form has a left side kick”
+const HELD_WHOLE = new Set(HELD.map(({ words }) => words.join('')));
+const holds = (asked) => asked.some((w) => ['stance', 'sogi', '서기'].includes(w)) || asOne(asked, HELD_WHOLE).some((w) => HELD_WHOLE.has(w));   // “apgubi” says it by itself, and so does “ap gubi”
 /** The technique or stance a search asks for, as the technique finder should get it (without the side and the style, and “kicks” as “kick”), or ''.
- *  Every other word must be in the name of one technique or, beside “stance”, of one stance, so the finder always has something to show. */
+ *  Every other word must be in the name of one technique or, beside “stance” or “sogi”, of one stance, so the finder always has something to show. */
 export function techniqueIn(q) {
-  const known = (word) => [word, word.replace(/s$/i, ''), word.replace(/es$/i, '')].find((w) => named([...KNOWN, ...HELD], [normalize(w)]).length);
+  const known = (word) => [word, word.replace(/s$/i, ''), word.replace(/es$/i, '')].find((w) => named([...KNOWN, ...HELD], [spelled(w)]).length);
   const words = plain(q).replace(/(^|\s)(?:왼|오른)쪽?(?:\s+|(?=[가-힣]))/g, '$1').split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')).filter((w) => w && !aside(w)).map((w) => known(w) || w);
-  const asked = words.map(normalize), all = asked.join('');
-  return all.length > (/[가-힣]/.test(all) ? 1 : 2) && (named(KNOWN, asked).length || (asked.includes('stance') && named(HELD, asked).length)) ? words.join(' ') : '';
+  const asked = words.map(spelled), all = asked.join('');
+  return all.length > (/[가-힣]/.test(all) ? 1 : 2) && (named(KNOWN, asked).length || (holds(asked) && named(HELD, asked).length)) ? words.join(' ') : '';
 }
-/** The technique finder, opened for those words, in one form, style or series if that is given. The poses hardly ever name a stance, so for
- *  one the spoken instructions have to be searched too. */
-export function finderFor(words, { series, ...where } = {}) {
-  const cues = named(KNOWN, words.split(' ').map(normalize)).length ? {} : { cues: '1' };
-  return `/techniques.html?${new URLSearchParams({ q: series ? `${series} ${words}` : words, ...where, ...cues })}`;
-}
+/** The technique finder, opened for those words, in one form, style or series if that is given. */
+export const finderFor = (words, { series, ...where } = {}) => `/techniques.html?${new URLSearchParams({ q: series ? `${series} ${words}` : words, ...where })}`;
 /** The link for a search that asks for a technique, or null: “side kick”, “which Taegeuk has a side kick”, “koryo side kick”. It opens the finder for
  *  the form or the style that is named, if the technique is in its lessons, and else for all of them; `place` says which. */
 export function techniqueFor(forms, q) {
@@ -182,7 +182,7 @@ export function techniqueFor(forms, q) {
   }
   const words = techniqueIn(parts.join(' ')), { series, style } = readQuery(parts.join(' '));
   if (!words) return null;
-  const typed = words.split(' ').map(normalize), names = named(KNOWN, typed), lessons = new Set((names.length ? names : named(HELD, typed)).flatMap((name) => name.lessons));
+  const typed = words.split(' ').map(spelled), lessons = new Set([...named(KNOWN, typed), ...(holds(typed) ? named(HELD, typed) : [])].flatMap((name) => name.lessons));
   const among = asked.length ? asked : series ? countedForms(forms, series) : forms.filter((f) => f.category === style);
   if (asked.length > 1 || !among.some((f) => lessons.has(f.id))) return { words, place: '', href: finderFor(words) };
   if (asked.length) return { words, place: ` in ${asked[0].name}`, href: finderFor(words, { form: asked[0].id }) };

@@ -7,12 +7,19 @@
    that is exactly a form's name, id, Korean name or listed spelling selects
    that form, so "Koryeo" or "Songahm #1" do not match unrelated poses.
 
+   A search for a stance ("back stance", "L-stance", "뒷굽이") finds the poses in
+   that stance, whatever they are called; the page says so beside each of them.
+   "Back stance block" finds the blocks in it. The short name of a style ("itf
+   side kick") is a word of each of its poses.
+
    Spoken instructions are opt-in (?cues=1). When the visitor ticks the box and
    the lesson's own cue text has loaded, a pose also matches if each search
    word is found in its name OR in its spoken instruction; a pose found only
    through its instruction is marked so the page can show that exact text.
    Without the data (loading, failed) results stay named-technique only. */
 import { normalize } from './catalog.js';
+import { spelled, inLetters, asOne } from './move-names.js';
+import { STANCE_NAMES } from './technique-names.js';
 
 export const STYLES = Object.freeze(['wt', 'itf', 'ata']);
 export const DEFAULT_FINDER = Object.freeze({ q: '', style: '', form: '', cues: false });
@@ -73,25 +80,55 @@ export function cuesProblem(data) {
 
 /** Validated cue data → Map("<form>:<n>" → { text, hay }), normalised once. */
 export function prepareCues(data) {
-  return new Map(Object.entries(data.cues).map(([key, text]) => [key, { text, hay: normalize(text) }]));
+  return new Map(Object.entries(data.cues).map(([key, text]) => [key, { text, hay: spelled(text) }]));
+}
+
+/* A stance's names in each style, as words to compare: { back: [{ name: 'L-stance', words: ['l', 'stance'], whole: 'lstance' }, …] } */
+const HELD = Object.fromEntries(Object.entries(STANCE_NAMES).map(([style, stances]) => [style, Object.fromEntries(Object.entries(stances).map(([key, names]) => [key,
+  names.map((name) => { const words = name.split(/[\s-]+/).map(spelled); return { name, words, whole: words.join('') }; })]))]));
+const ALL_HELD = Object.values(HELD).flatMap((stances) => Object.values(stances).flat());
+const ONE_WORD = new Set(ALL_HELD.filter(({ words }) => words.length === 1).map(({ whole }) => whole));   // Apgubi, 뒷굽이
+const isStanceWord = (word) => ['stance', 'stances', 'sogi', '서기'].includes(word);
+/** “Horse” or “ho” is in “horse stance”. A name without “stance” in it counts only as a whole: “ap” is not Apgubi. */
+const begins = ({ words }, w) => words.some(isStanceWord) && words.some((word) => !isStanceWord(word) && (w.length > 1 ? word.startsWith(w) : word === w));
+
+/** Whether a search asks for a stance: its words, or null. “Front punch” does not; “front stance”, “apgubi”, “ap gubi” and “stance” do. */
+export function askedStance(q) {
+  const [words, typed] = [/[\s-]+/, /\s+/].map((between) => asOne(q.trim().split(between).map(spelled).filter(Boolean), ONE_WORD));
+  if (words.some(isStanceWord)) return words;
+  return typed.some((w) => ALL_HELD.some(({ whole }) => whole === w)) ? typed : null;
+}
+
+/** For one of its poses: { name, left }, the name of its stance that has the most of the asked words, and the words that are left for the technique;
+ *  null if the search asks for another stance. */
+function sayStance(asked, names = []) {
+  let best = null;
+  for (const item of names) {
+    const left = asked.filter((w) => w !== item.whole && !isStanceWord(w) && !begins(item, w));
+    const said = asked.some((w) => w === item.whole || begins(item, w));
+    if (said && (!best || left.length < best.left.length)) best = { name: item.name, left };
+  }
+  const other = asked.some((w) => ALL_HELD.some((item) => w === item.whole || begins(item, w)));
+  return best || (names.length && !other ? { name: names[0].name, left: asked.filter((w) => !isStanceWord(w)) } : null);   // “koryo stance”: any
 }
 
 /**
- * model: { forms: [{ id, name, style, terms[] }], groups: [{ key, forms: [{ id, rows: [{ n, name, korean }] }] }] }
+ * model: { forms: [{ id, name, style, terms[] }], groups: [{ key, forms: [{ id, rows: [{ n, name, korean, roman, itf, stance }] }] }] }
  * expanded: Set of `${groupKey}|${formId}` whose rows are all shown.
  * cues: prepared spoken instructions (prepareCues), used only when state.cues
  *   is on; a row found only through its instruction is returned as a copy
- *   with `cue` set to the exact instruction text.
+ *   with `cue` set to the exact instruction text. A row found by its stance is
+ *   a copy with `held`: [our word for the stance, the asked one if it is another].
  * Returns the groups to show (exact group-name match first), per form the
  * matching rows and how many are held back, and counts that count each
  * (form, pose) once even when a combined pose sits in two groups.
  */
 export function selectView(model, state, { expanded = new Set(), cues = null } = {}) {
   const styleOf = new Map(model.forms.map((f) => [f.id, f.style]));
-  const formTerms = new Map(model.forms.map((f) => [f.id, f.terms.map(normalize).join('|')]));
+  const formTerms = new Map(model.forms.map((f) => [f.id, f.terms.map(spelled).join('|')]));
   const whole = normalize(state.q);
   const exact = exactForms(model, state.q);
-  const words = exact.length ? [] : state.q.trim().split(/\s+/).map(normalize).filter(Boolean);
+  const words = exact.length ? [] : state.q.trim().split(/\s+/).map(spelled).filter(Boolean), stance = words.length ? askedStance(state.q) : null;
   const useCues = Boolean(state.cues && cues && words.length);
   const formOk = (id) => (!state.style || styleOf.get(id) === state.style)
     && (!state.form || id === state.form) && (!exact.length || exact.includes(id));
@@ -101,10 +138,16 @@ export function selectView(model, state, { expanded = new Set(), cues = null } =
     for (const f of g.forms) {
       if (!formOk(f.id)) continue;
       const rows = words.length ? f.rows.flatMap((r) => {
-        const hay = `${key}|${normalize(r.name)}|${normalize(r.korean)}|${formTerms.get(f.id)}`;
-        if (words.every((w) => hay.includes(w))) { named.add(`${f.id}:${r.n}`); return [r]; }
+        const hay = `${spelled(g.key)}|${spelled(r.name)}|${spelled(r.korean)}|${spelled(r.itf)}|${formTerms.get(f.id)}`, has = (w) => hay.includes(w) || inLetters(r.roman, w) || w === styleOf.get(f.id);
+        const names = HELD[styleOf.get(f.id)]?.[r.stance], held = stance && names && sayStance(stance, names);
+        if (held && held.left.every(has)) {
+          named.add(`${f.id}:${r.n}`);
+          return [normalize(r.name).includes(normalize(held.name)) ? r : { ...r, held: [...new Set([names[0].name, held.name])] }];
+        }
+        if (stance && names) return [];   // it is in another stance, whatever words its names share with the asked one
+        if (words.every(has)) { named.add(`${f.id}:${r.n}`); return [r]; }
         const cue = useCues ? cues.get(`${f.id}:${r.n}`) : null;
-        return cue && words.every((w) => hay.includes(w) || cue.hay.includes(w)) ? [{ ...r, cue: cue.text }] : [];
+        return cue && words.every((w) => has(w) || cue.hay.includes(w)) ? [{ ...r, cue: cue.text }] : [];
       }) : f.rows;
       if (!rows.length) continue;
       const all = expanded.has(`${g.key}|${f.id}`) || rows.length <= ROW_LIMIT;

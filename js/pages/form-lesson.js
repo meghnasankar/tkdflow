@@ -2,6 +2,7 @@
 import {loadJSON,DataError} from '../lib/data.js';
 import {sayLost,sayNoFloor} from '../lib/lost-files.js';
 import {createFormMotion} from '../animation/form-motion.js';
+import {loadNames,withNames} from '../lib/move-names.js';
 import {mountLesson} from './lesson-player.js';
 import {mountLessonHelp} from '../lib/lesson-help-ui.js';
 const id=document.body.dataset.formId;
@@ -9,8 +10,8 @@ async function start(){
  try{
   if(!/^[a-z0-9-]+$/.test(id))throw new Error('Invalid lesson');
   const form=await loadJSON(`/data/lessons/${id}.json`,{validate:f=>f?.id===id&&Array.isArray(f.sequence)&&f.sequence.length&&Array.isArray(f.sources)&&f.sources.length?null:'Missing movement reference'});
-  const MOTION=createFormMotion(form);
-  await mountLesson({POSES:MOTION.POSES,LESSON:MOTION.LESSON,MOTION});
+  const names=loadNames(form.tradition||'wt'),MOTION=createFormMotion(form);
+  await mountLesson({POSES:withNames(MOTION.POSES,await names,id),LESSON:MOTION.LESSON,MOTION});
  }catch(error){
   const loading=document.getElementById('character-loading');
   document.getElementById('lesson-canvas').hidden=true;document.getElementById('player-region').classList.add('no-view');

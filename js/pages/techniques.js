@@ -7,6 +7,7 @@
    visitor asks to also search spoken instructions; until it is in, results and
    the summary say they are named techniques only. */
 import { createFinderController, selectView, summaryText, shouldReplaceInput, cuesProblem, prepareCues, DEFAULT_FINDER, CUES_URL, CUES_MAX_LENGTH } from '../lib/technique-finder.js';
+import { readNameLine } from '../lib/move-names.js';
 import { h } from '../lib/dom.js';
 import { loadJSON } from '../lib/data.js';
 import { focusTarget, setHidden } from '../lib/focus-keep.js';
@@ -35,9 +36,9 @@ for (const details of container.querySelectorAll('details.tf-group')) {
     for (const li of block.querySelectorAll('li')) {
       const a = li.querySelector('a');
       const n = Number(new URL(a.getAttribute('href'), location.origin).searchParams.get('pose'));
-      rows.push({ n, name: a.textContent.replace(/^Pose \d+ · /, ''), korean: li.querySelector('.tf-ko')?.textContent || '' });
+      rows.push({ n, name: a.textContent.replace(/^Pose \d+ · /, ''), ...readNameLine(li.querySelector('.tf-ko')), stance: li.dataset.stance || '' });
       rowEls.set(`${key}|${id}|${n}`, li);
-      items.push({ li, n, cueEl: null });
+      items.push({ li, n, cueEl: null, heldEl: null });
     }
     formEls.set(`${key}|${id}`, { block, items, button: null });
     group.forms.push({ id, rows });
@@ -90,6 +91,15 @@ function showCue(item, text) {
   item.cueEl.hidden = false;
 }
 
+/** What a pose found by its stance has in common with the search: “in a back stance (L-stance)”. */
+function showStance(item, names) {
+  if (item.heldEl) item.heldEl.hidden = !names;
+  if (!names) return;
+  if (!item.heldEl) { item.heldEl = h('span', { class: 'tf-held' }); item.li.append(item.heldEl); }
+  const [ours, asked] = names, korean = /[가-힣]/.test(asked || '') ? { lang: 'ko' } : {};
+  item.heldEl.replaceChildren(`in a ${ours}`, ...(asked ? [' (', h('span', korean, asked), ')'] : []));
+}
+
 function fillForms() {
   const keep = formOptions.some((f) => f.id === state.form && (!state.style || f.style === state.style)) ? state.form : '';
   formSelect.replaceChildren(h('option', { value: '' }, 'All forms'),
@@ -135,6 +145,7 @@ function apply() {
         const row = shownRows.get(item.n);
         item.li.hidden = !row;
         showCue(item, row?.cue);
+        showStance(item, row?.held);
       }
       if (f && f.hidden) {
         const name = formOptions.find((x) => x.id === f.id)?.name || f.id;

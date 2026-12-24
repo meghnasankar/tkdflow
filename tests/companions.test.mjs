@@ -10,15 +10,17 @@ import {outputs,INDEX} from '../scripts/build-companions.mjs';
 import {createFormMotion} from '../js/animation/form-motion.js';
 import {POSES as T1} from '../js/lessons/taegeuk-1-data.js';
 import {officialLabel,parsePoseParam,playerKeyAction} from '../js/lib/lesson-nav.js';
+import {withNames,nameLine,namesFile} from '../js/lib/move-names.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const forms=JSON.parse(read('data/forms.json')).filter(f=>f.lessonUrl);
 const unescape=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&');
 const page=id=>read(`companions/${id}.html`);
 const main=html=>html.slice(html.indexOf('<main'),html.indexOf('</main>'));
-const posesOf=f=>f.id==='taegeuk-1'?T1:createFormMotion(JSON.parse(read(`data/lessons/${f.id}.json`))).POSES;
+const namesOf=f=>namesFile(f.category)&&JSON.parse(read(namesFile(f.category).slice(1)));
+const posesOf=f=>withNames(f.id==='taegeuk-1'?T1:createFormMotion(JSON.parse(read(`data/lessons/${f.id}.json`))).POSES,namesOf(f),f.id);
 const cuesOf=f=>JSON.parse(read(`data/narration/${f.id}.json`)).cues;
-const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)"><p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><a href="([^"]+)">Pose (\d+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-ko" lang="ko">([^<]*)<\/span>)?<\/p><p class="cp-meta"(?: data-form="[^"]*")?><span class="cp-count">([^<]*)<\/span>(?: <span class="cp-turn">([^<]*)<\/span>)?( <span class="cp-kihap">Kihap<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
+const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)"><p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><a href="([^"]+)">Pose (\d+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-ko">(.*?)<\/span>(?=<\/p>))?<\/p><p class="cp-meta"(?: data-form="[^"]*")?><span class="cp-count">([^<]*)<\/span>(?: <span class="cp-turn">([^<]*)<\/span>)?( <span class="cp-kihap">Kihap<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
  .map(m=>({id:Number(m[1]),href:m[2],n:Number(m[3]),name:unescape(m[4]),korean:m[5]?unescape(m[5]):'',label:unescape(m[6]),turn:m[7]?unescape(m[7]):'',kihap:Boolean(m[8]),say:unescape(m[9])}));
 
 test('every companion and the index are exactly what the generator builds; npm run check enforces it',()=>{
@@ -48,13 +50,28 @@ test('every row matches its lesson: pose link, name, count label, turn, kihap an
  assert.equal(total,748,'all 748 study poses');
 });
 
-test('Korean pose names appear only where the lesson has them (Taegeuk Il Jang)',()=>{
+test('every pose has the names its lesson has: Hangul marked as Korean, our letters and the ITF’s word not; the Songahm forms have none',()=>{
  for(const f of forms){
   const rows=rowsOf(page(f.id)),poses=posesOf(f);
-  rows.forEach((r,i)=>assert.equal(r.korean,poses[i].korean||'',`${f.id} pose ${i+1}`));
-  if(f.id!=='taegeuk-1')assert.ok(rows.every(r=>!r.korean),`${f.id}: no Korean pose names are invented`);
+  rows.forEach((r,i)=>assert.equal(r.korean,nameLine(poses[i]).map(({text,lang})=>lang?`<span lang="${lang}">${text}</span>`:text).join(''),`${f.id} pose ${i+1}`));
+  if(f.category==='ata')assert.ok(rows.every(r=>!r.korean),`${f.id}: no Korean names are invented`);
+  else assert.ok(rows.filter(r=>r.korean).length>=rows.length-7,`${f.id} shows its Korean names`);
  }
- assert.ok(rowsOf(page('taegeuk-1')).every(r=>r.korean),'Taegeuk Il Jang shows its Korean pose names');
+});
+
+test('the text version says where the Korean names are from, as the lesson does, and leads to the glossary',()=>{
+ const terms=JSON.parse(read('data/glossary.json')).terms;
+ for(const f of forms){
+  const part=main(page(f.id)).match(/<h2 id="cp-names-title">[^]*?<\/section>/)[0],lesson=read(f.lessonUrl).match(/<!-- layout:lesson-move-names -->([^]*?)<!-- \/layout/)[1];
+  const say=html=>html.match(/<p>([^]*?)<\/p>/)[1],links=html=>[...html.matchAll(/<li><a href="([^"]+)"[^>]*>([^<]+)</g)].map(m=>[m[1],m[2]]);
+  assert.equal(say(part),say(lesson),f.id);assert.deepEqual(links(part),links(lesson),f.id);
+  assert.equal(links(part).length>0,f.category!=='ata',f.id);
+  if(f.category==='ata')assert.match(say(part),/no Korean names here/);else assert.match(say(part),/Your school may use other words\./);
+  assert.doesNotMatch(part,/\b(?:checked|verified|approved|confirmed by)\b/i);
+  const words=[...part.matchAll(/href="\/glossary\.html#([^"]+)">([^<]+)</g)];assert.equal(words.length>1,f.category!=='ata',f.id);
+  assert.equal(new Set(words.map(m=>m[1])).size,words.length,`${f.id}: each once`);
+  for(const [,id] of words){const t=terms.find(t=>t.id===id);assert.ok(t,`${f.id}: ${id}`);assert.equal(t.org==='itf',f.category==='itf',`${f.id}: ${id} is a word of its style`);}
+ }
 });
 
 test('the heading line states the lesson’s own count wording and value; sources are the lesson’s own, exactly',()=>{
@@ -62,7 +79,7 @@ test('the heading line states the lesson’s own count wording and value; source
   const html=main(page(f.id)),lesson=read(f.lessonUrl);
   const [,value]=lesson.match(/<dt>Movements<\/dt><dd>(\d+)/),phrase=`${value} movements`;
   assert.ok(html.includes(` · ${posesOf(f).length} study poses · ${phrase}</p>`),`${f.id}: ${phrase}`);
-  const listed=[...html.slice(html.indexOf('cp-sources-title')).matchAll(/<li><a href="([^"]+)" rel="noopener">([^<]+)<\/a>( \(PDF pages (\d+)–(\d+)\))?<\/li>/g)]
+  const listed=[...html.slice(html.indexOf('cp-sources-title'),html.indexOf('cp-names-title')).matchAll(/<li><a href="([^"]+)" rel="noopener">([^<]+)<\/a>( \(PDF pages (\d+)–(\d+)\))?<\/li>/g)]
    .map(m=>({url:unescape(m[1]),title:unescape(m[2]),pages:m[3]?[Number(m[4]),Number(m[5])]:null}));
   if(f.id==='taegeuk-1'){
    const [,url,title]=lesson.match(/Sequence and kihap reference: <a href="([^"]+)"[^>]*>([^<]+)<\/a>/);
@@ -99,7 +116,7 @@ test('pages work without JavaScript; the Print button is hidden until the script
   assert.doesNotMatch(html,/<script(?![^>]*\bsrc=)(?! type="application\/ld\+json">)|\son[a-z]+=|\sstyle=/,`${file}: no inline script, handler or style`);
   const scripts=[...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]).filter(s=>s!=='/js/site.js');
   assert.deepEqual(scripts,file===INDEX?[]:['/js/pages/companion.js']);
-  assert.ok(Buffer.byteLength(html)<45000,`${file}: compact page (${Buffer.byteLength(html)} bytes)`);
+  assert.ok(Buffer.byteLength(html)<48000,`${file}: compact page (${Buffer.byteLength(html)} bytes)`);
   if(file!==INDEX)assert.match(html,/<button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this companion<\/button>/);
  }
  const button={hidden:true,listeners:{},addEventListener(t,f){this.listeners[t]=f;}};

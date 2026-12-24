@@ -47,8 +47,10 @@ test('Study view in a low window: the longest name and instruction fit between t
 
 test('Study view on phones and tablets keeps its own rules: nothing of the wide layout reaches them',()=>{
  for(const q of ['@media(min-width:560px) and (max-height:560px)','@media(min-width:800px) and (min-height:386px) and (max-height:560px)'])assert.ok(css.includes(q),q);
- // (three blocks are for wide screens: the layout, its low window, and the floor pattern beside it)
- const others=[wide,block('@media(min-width:1200px) and (min-height:561px) and (max-height:679px)'),block('@media (min-width: 1200px) and (min-height: 561px)')].reduce((rest,part)=>rest.replace(part,''),css);
+ // (the blocks for wide screens: the layout, its low window, and those with a space after the colon: the floor pattern beside it, the Korean name)
+ const others=[wide,block('@media(min-width:1200px) and (min-height:561px) and (max-height:679px)')].reduce((rest,part)=>rest.replace(part,''),css).split('@media (min-width: 1200px) and (min-height: 561px)').map((part,i)=>{
+  if(!i)return part;let depth=0,at=part.indexOf('{');do{depth+=part[at]==='{'?1:part[at]==='}'?-1:0;at+=1;}while(depth&&at<part.length);return part.slice(at);
+ }).join('');
  assert.ok(!/--u/.test(others),'the sizes that grow with the screen are used on wide screens only');
 });
 

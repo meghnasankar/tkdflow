@@ -7,7 +7,7 @@
    The file has
      forms       data/forms.json, without what only a card shows
      techniques  the groups of the technique finder: [name, number of poses, ids of the lessons]
-     stances     the stances that the spoken instructions name: [name, ids of the lessons]
+     stances     the stances of the poses, by the lessons' own words: [name, ids of the lessons]
      words       the glossary: { id, term, hangul, english, org, itf, names }; org is “ITF” or “WT” for a word that only
                    one style has, itf is ITF's spelling of a word of both, and names are other spellings and the lessons' own names
      pages       { url, title, parts, place, organization }; `place` has the names of a page with the events of one place or organization: it is
@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { buildTechniqueIndex } from './build-technique-index.mjs';
 import { pageFile, placeNames } from './build-event-pages.mjs';
 import { askedFor } from './form-videos.mjs';
-import { STANCES } from '../js/lib/technique-names.js';
+import { STANCES, STANCE_NAMES } from '../js/lib/technique-names.js';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
@@ -216,7 +216,7 @@ export function buildSearchIndex() {
     forms: forms.map(({ id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first, moves, difficulty, difficultyLabel, tags, description, lessonUrl }) => (
       { id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first: first && { title: first.title, belts: first.belts, learned: first.learned }, moves, difficulty, difficultyLabel, tags, description, lessonUrl })),
     techniques: buildTechniqueIndex(forms).groups.map((g) => [g.key, g.forms.reduce((n, f) => n + f.rows.length, 0), g.forms.map((f) => f.id).join(' ')]),
-    stances: Object.entries(STANCES),
+    stances: Object.entries(STANCES).filter(([name]) => Object.values(STANCE_NAMES).some((style) => Object.values(style).some(([ours]) => ours === name))),
     words: json('data/glossary.json').terms.map((t) => ({ id: t.id, term: t.term, hangul: t.hangul || undefined, english: t.english, org: t.org === 'itf' ? 'ITF' : t.itf ? undefined : 'WT', itf: t.itf?.term !== t.term ? t.itf?.term : undefined, names: namesOf(t) })),
     pages: shown.map((page) => {
       const post = posts.find((p) => p.url === page.file), events = places.get(page.file), names = events?.names;

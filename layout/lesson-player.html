@@ -36,9 +36,10 @@
           <button type="button" class="lesson-ctrl" id="btn-next" aria-label="Next pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M16.6 5.5H19v13h-2.4zM5 5.5v13L15.4 12z" fill="currentColor"/></svg></button>
         </div>
 
-        <div class="move-info" id="move-info" aria-live="polite">
+        <div class="move-info{{hasNames}}" id="move-info" aria-live="polite">
           <p class="move-counter" id="move-counter">Ready position</p>
           <h3 class="move-name" id="move-name">Ready stance</h3>
+          <p class="move-korean" id="move-korean"></p>
           <p class="voice-caption" id="voice-instruction"></p>
         </div>
 
@@ -123,7 +124,6 @@
         <div class="move-details">
           <h3>More about this pose</h3>
           <div id="move-details" aria-live="polite">
-            <p class="move-korean" lang="ko" id="move-korean"></p>
             <p class="move-desc" id="move-desc"></p>
           </div>
         </div>
