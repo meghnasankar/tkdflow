@@ -514,7 +514,7 @@ p  { color: var(--gray-600); }
 /* A finger needs 44px in the full header too (a tablet held sideways). */
 @media (pointer: coarse) {
   .navbar-logo { min-height: 44px; }
-  .nav-links a:not(.btn) { display: flex; align-items: center; min-height: 44px; }
+  .nav-links a:not(.btn) { display: flex; align-items: center; gap: 0 .3em; min-height: 44px; }
   .nav-account .btn { min-height: 44px; }
 }
 /* Without scripts nothing can open the menu, so the links stand there, and the header does not stay on the screen with them. */
