@@ -38,8 +38,8 @@
   },
   "taegeuk-8": {
    "alt": "TKDflow: Taegeuk Pal Jang (태극 8장), Form 8, WT form, 27 movements. The lesson’s figure shows the pose “Right mountain block”.",
-   "inputsSha256": "d8b5e95e7044aa51d69386612baf7878cc6c47ad6dfa08bcf8eb343bd1688509",
-   "imageSha256": "8347e065d15fad8eeb8f0b4344968504e13a08b0514cbfcf97a7235537567ee1"
+   "inputsSha256": "e23c45d349cdee22a0cb25b2a3d3204c4f5fee56429b129e68eced9ac1380dc4",
+   "imageSha256": "61eb9a109c91399bca032218f92d1fc575238463d26119a7ba2b0c7ea7de3228"
   },
   "koryo": {
    "alt": "TKDflow: Koryo (고려), WT form, 30 movements. The lesson’s figure shows the pose “Right side kick”.",
@@ -102,17 +102,17 @@
    "imageSha256": "9ab1d424aac77f97d97e544b35b14304d179fcd93dadc6ffbdb484607f884dd6"
   },
   "songahm-1": {
-   "alt": "TKDflow: Songahm 1 (송암 1), ATA form, 18 movements. The lesson’s figure shows the pose “Right side kick”.",
+   "alt": "TKDflow: Songahm 1 (송암 1), ATA form, 18 movements. The lesson’s figure shows the pose “Right #3 side kick”.",
    "inputsSha256": "2cbfeeaf29c047a0d4c89055697691d0334388713e5255e0de3f4bd152694d6f",
    "imageSha256": "0070124361482c0a5d5442825a7a5194d6afcbf0b8da0655984cfbc44bb0695a"
   },
   "songahm-2": {
-   "alt": "TKDflow: Songahm 2 (송암 2), ATA form, 23 movements. The lesson’s figure shows the pose “Right roundhouse kick”.",
+   "alt": "TKDflow: Songahm 2 (송암 2), ATA form, 23 movements. The lesson’s figure shows the pose “Right #2 round kick”.",
    "inputsSha256": "aa4c9df7fc406f2f48ca6a20308041f1e45ad3490be6cadaaffbdfeff5b5d137",
    "imageSha256": "702b81a7d6ae1bcfe8d2576f456da9b62dcb5cf97089df6b67355199ec766f45"
   },
   "songahm-3": {
-   "alt": "TKDflow: Songahm 3 (송암 3), ATA form, 28 movements. The lesson’s figure shows the pose “Right spearhand”.",
+   "alt": "TKDflow: Songahm 3 (송암 3), ATA form, 28 movements. The lesson’s figure shows the pose “Right vertical spearhand strike”.",
    "inputsSha256": "6e5fdd030973aeec2f9813a7d9fe33b152251c2daaf45ff0647d1d1630e63b4d",
    "imageSha256": "f43c90da05b95d5c48f3fe1d272bf2af5ec33e0c8bb881b54369875228c81ee5"
   },
@@ -162,6 +162,17 @@
     "top": 80,
     "right": 883,
     "bottom": 553
+   }
+  },
+  "practice-plan": {
+   "alt": "TKDflow: Practice plan. For a test or tournament, day by day. The figure of the lessons punches, beside a calendar page with one day marked.",
+   "inputsSha256": "bf89e1369e6d36c173fc5b9d62d978cac90d875bdd637c0a055062670807b838",
+   "imageSha256": "7410b57c6574578c8c1fbe3abb7eff089bdec285a3f30e750f568faf50c86a81",
+   "edges": {
+    "left": 732,
+    "top": 81,
+    "right": 871,
+    "bottom": 558
    }
   },
   "belts": {

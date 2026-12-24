@@ -7,7 +7,7 @@ import { alsoCalled, choicesFor, groupWords, shuffle, tooClose } from './word-pr
 export const ROUND = 10;
 /** What is asked, in the order of a grading sheet. The page doesn't show these; the tests use them to see that each comes up. */
 export const KINDS = Object.freeze({
-  wt: ['count', 'sign', 'sign-of', 'sign-name', 'meaning', 'test', 'first', 'last', 'kihap', 'word', 'counting', 'history'],
+  wt: ['count', 'sign', 'sign-of', 'sign-name', 'meaning', 'line', 'test', 'first', 'last', 'kihap', 'word', 'counting', 'history'],
   itf: ['count', 'number', 'meaning', 'person', 'belt', 'first', 'last', 'word', 'counting', 'tenets', 'tenet', 'oath', 'colors', 'history'],
 });
 
@@ -27,6 +27,8 @@ const english = (t) => ({ text: t.lesson ? `${t.english} (in the lessons: ${t.le
 /* A figure in the Hangul (3보맞서기 for “Sambo Matsogi”) tells which “three” is right, so it waits for the answer, as on the word page. */
 const figured = (t) => /\d/.test(t.hangul || ''), hangul = (t) => (figured(t) ? undefined : t.hangul || undefined);
 const korean = (t) => ({ text: t.term, ko: hangul(t) });
+/** `say` of a question: the Korean words that can be heard with its answer. */
+const spoken = (t) => ({ name: t.term, ko: t.hangul });
 /** “Naeryeo-makgi, or Arae-makgi (in the lessons)”: both are right. Among four answers to choose from, each has one name. */
 const names = (t) => ({ ...korean(t), or: t.alias && { text: t.alias.term, ko: t.alias.hangul, note: t.alias.lessons ? ' (in the lessons)' : '' } });
 /** What a style calls a technique of its lessons, as a word of the list. In ITF the word that has the lessons' name beside its own comes first: what the
@@ -45,7 +47,7 @@ function ofForm(form, all, called) {
   const add = (kind, topic, q) => out.push({ id: `${form.id}:${kind}`, kind, topic: `${form.id}:${topic}`, form: form.id, ...q });
 
   add('count', 'count', { ask: `How many movements does ${name} have?`, answer: text(String(form.moves)), why: `${form.name} has ${form.moves} movements.`, link: lesson,
-    wrong: (random) => three([...new Set(others.map((f) => f.moves))].filter((n) => n !== form.moves), random).map((n) => text(String(n))) });
+    wrong: (random) => three([...new Set(others.map((f) => f.moves))].filter((n) => n !== form.moves && n !== ALSO_COUNTED[form.id]), random).map((n) => text(String(n))) });
   if (form.sign) {
     const { sign } = form, why = sign.why.replace('Its sign', `The sign of ${form.name}`), link = { href: `/glossary.html?org=wt#${sign.at}`, text: 'Read it in the word list' };
     const apart = others.filter((f) => f.sign && !SIGNS_ALIKE.some((pair) => pair.includes(f.id) && pair.includes(form.id)));
@@ -65,6 +67,8 @@ function ofForm(form, all, called) {
       choose: { ask: `In which pattern does the number of movements stand for ${numberOf}?`, answer: text(form.name) },
       wrong: (random) => three(named.filter((f) => !(LIVES.includes(f.id) && LIVES.includes(form.id))), random).map((f) => text(f.name)) });
   }
+  // The name of Keumgang is that of a mountain, and so is its line: one gives the other away.
+  if (form.line) add('line', 'meaning', { ask: `What does the line on the floor of ${name} look like?`, answer: text(form.line.is), why: form.line.why, link: about, wrong: (random) => three(others.filter((f) => f.line), random).map((f) => text(f.line.is)) });
   // The first pattern is learned as a white belt or with the first stripe, so it isn't asked. The belt right beside the usual one is never a wrong answer: schools differ by one.
   if (form.belt && place) add('belt', 'belt', { ask: `What is the typical belt for ${name}?`, answer: text(form.belt), why: `${form.name} is usually learned with this belt: ${lower(form.belt)}. Schools can differ.`, link: lesson,
     wrong: (random) => three(others.filter((f) => Math.abs(all.indexOf(f) - place) > 1), random).map((f) => text(f.belt)) });
@@ -84,6 +88,8 @@ function ofForm(form, all, called) {
   }
   return out;
 }
+/** Whoever counts every technique of this form comes to another number (the lesson tells it), so that is never a wrong answer. */
+const ALSO_COUNTED = { 'taegeuk-1': 20 };
 /* The signs of these forms stand for things too close to each other (light, water), or their names are written almost the same (Geon and Gon). */
 const SIGNS_ALIKE = [['taegeuk-1', 'taegeuk-3'], ['taegeuk-2', 'taegeuk-6'], ['taegeuk-1', 'taegeuk-8']];
 const PEOPLE = ['dan-gun', 'won-hyo'], LIVES = ['do-san', 'joong-gun'];
@@ -111,7 +117,7 @@ function ofWords(groups, every, org, levels) {
   const beside = (g) => (enough(g.terms) ? g.terms : enough(words(g.id)) ? words(g.id) : [...words(g.id), ...words(NEAREST[g.id])]);
   for (const group of groups) for (const t of group.terms) {
     const near = [{ terms: beside(group) }, ...groups.filter((g) => g !== group)];
-    const link = { href: `/glossary.html?org=${org}#${t.id}`, text: 'Read it in the word list' }, q = { kind: 'word', topic: `word:${t.id}`, level: levels[t.id], link, late: figured(t) ? t.hangul : undefined };
+    const link = { href: `/glossary.html?org=${org}#${t.id}`, text: 'Read it in the word list' }, q = { kind: 'word', say: [t, t.alias].filter((x) => x?.hangul).map(spoken), topic: `word:${t.id}`, level: levels[t.id], link, late: figured(t) ? t.hangul : undefined };
     const why = `${t.term} means “${t.english}.”${t.lesson ? ` In the lessons: “${t.lesson}.”` : ''}${t.plain ? ` ${t.plain}` : ''}${noted(t)}`, whole = [why, alsoCalled(t)].filter(Boolean).join(' '), others = (show) => (random) => choicesFor(t, near, random).filter((c) => c !== t).map(show);
     out.push({ ...q, id: `word:${t.id}:en`, ask: group.id === 'commands' ? `What does the command “${t.term}” mean?` : `What does “${t.term}” mean?`, ko: hangul(t), answer: english(t), why: whole, wrong: others(english) });
     // “One” is both Hana and Il: from English to Korean such a word would have two right answers. So would ITF's “Outside block”: the lessons give that name to its side block.
@@ -123,8 +129,8 @@ const NEAREST = { 'form-blocks': 'blocks', 'taegeuk-forms': 'training' };
 function ofCounting(groups, org) {
   const words = groups.find((g) => g.id === 'counting').terms, link = { href: `/glossary.html?org=${org}#g-counting`, text: 'See the numbers in the word list' }, why = `You count: ${words.map((t) => t.term.toLowerCase()).join(', ')}.`;
   const base = { kind: 'counting', topic: 'counting', why, link };
-  return [{ ...base, id: 'counting:all', ask: 'Count from 1 to 10 in Korean.', list: words.map(korean), lines: 3 },
-    ...words.slice(1).map((t, i) => ({ ...base, id: `counting:${t.id}`, ask: `You count in Korean. What comes after “${words[i].term}”?`, answer: korean(t), wrong: (random) => three(words.filter((w) => w !== t && w !== words[i]), random).map(korean) }))];
+  return [{ ...base, id: 'counting:all', ask: 'Count from 1 to 10 in Korean.', say: [{ name: 'all ten', ko: words.map((t) => t.hangul) }], list: words.map(korean), lines: 3 },
+    ...words.slice(1).map((t, i) => ({ ...base, id: `counting:${t.id}`, say: [spoken(t)], ask: `You count in Korean. What comes after “${words[i].term}”?`, answer: korean(t), wrong: (random) => three(words.filter((w) => w !== t && w !== words[i]), random).map(korean) }))];
 }
 function ofItf(data, groups) {
   const tenets = groups.find((g) => g.id === 'tenets').terms, link = { href: '/glossary.html?org=itf#g-tenets', text: 'Read about the five tenets' }, colors = { href: '/belt-test.html#bt-itf-colors', text: 'Read about the belt colors' }, theory = { href: '/belt-test.html#bt-itf-theory', text: 'Read about the student oath' };
@@ -132,7 +138,7 @@ function ofItf(data, groups) {
   return [
     { id: 'tenets:all', kind: 'tenets', topic: 'tenets', ask: 'Name the five tenets of Taekwon-Do.', list: tenets.map((t) => text(t.english)), lines: 3, why: 'Tenets are the rules for how to behave.', link },
     ...tenets.map((t) => ({ id: `tenets:${t.id}`, kind: 'tenets', topic: 'tenets', ways: ['choose'], ask: 'Which of these is one of the five tenets?', answer: text(t.english), why: five, link, wrong: (random) => three(data.notTenets, random).map(text) })),
-    ...tenets.map((t) => ({ id: `tenet:${t.id}`, kind: 'tenet', topic: 'tenets', ask: `What does the tenet “${t.english.toLowerCase()}” ask of you?`, answer: text(t.plain), why: `In Korean this tenet is called ${t.term}.`, link,
+    ...tenets.map((t) => ({ id: `tenet:${t.id}`, say: [spoken(t)], kind: 'tenet', topic: 'tenets', ask: `What does the tenet “${t.english.toLowerCase()}” ask of you?`, answer: text(t.plain), why: `In Korean this tenet is called ${t.term}.`, link,
       choose: { ask: `Which tenet asks this of you? ${t.plain}`, answer: text(t.english) }, wrong: (random) => three(tenets.filter((o) => o !== t), random).map((o) => text(o.english)) })),
     { id: 'oath:all', kind: 'oath', topic: 'oath', ask: 'What do students promise in the student oath?', list: data.oath.map(text), lines: 5, why: 'These are not the exact words. Learn those from your school.', link: theory },
     ...data.oath.map((promise, i) => ({ id: `oath:${i}`, kind: 'oath', topic: 'oath', ways: ['choose'], ask: 'Which of these do students promise in the student oath?', answer: text(promise), why: `Students promise ${listed(data.oath.map(lower))}.`, link: theory, wrong: (random) => three(data.notInOath, random).map(text) })),

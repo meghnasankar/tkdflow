@@ -1,4 +1,4 @@
-/* Home page: counts and featured forms come from the real data files. */
+/* Home page: the featured forms come from the real data file. */
 import { ACCOUNTS } from '../config.js';
 import { accountsConfigured } from '../lib/account-service.js';
 import { loadJSON } from '../lib/data.js';
@@ -19,10 +19,6 @@ async function forms() {
   const list = $('featured-forms');
   try {
     const data = await loadJSON('/data/forms.json', { validate: validateForms });
-    const set = (k, v) => { document.querySelector(`[data-stat="${k}"]`).textContent = String(v); };
-    set('forms', data.length);
-    set('styles', new Set(data.map((f) => f.category)).size);
-    set('lessons', data.filter((f) => f.lessonUrl).length);
     const picks = FEATURED.map((id) => data.find((f) => f.id === id)).filter(Boolean);
     const learning=getLearningService();
     // The form that the first button goes on with (js/home-early.js) is not named again. While the records are on their way, its empty cards stay.
@@ -52,5 +48,17 @@ function cta() {
   }, () => ({ configured: accountsConfigured(), signupEnabled: ACCOUNTS.signupEnabled })));
 }
 
+/** Whoever keeps a practice plan reads here what comes next. The line itself is there from the beginning (js/home-early.js), so nothing moves. */
+async function plan() {
+  if (!document.documentElement.classList.contains('has-plan')) return;
+  try {
+    const [{ createPlanStore, localDay, nextWords }, data] = await Promise.all([import('../lib/practice-plan.js'), loadJSON('/data/forms.json', { validate: validateForms })]);
+    const kept = createPlanStore().load();
+    if (kept) $('hero-plan').textContent = nextWords(kept, data.filter((f) => f.lessonUrl), localDay());
+    else document.documentElement.classList.remove('has-plan');   // it cannot be read
+  } catch { /* “Open my practice plan” is right too */ }
+}
+
 forms();
 cta();
+plan();

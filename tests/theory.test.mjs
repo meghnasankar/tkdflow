@@ -48,7 +48,7 @@ test('a wrong answer is clearly wrong: counted again from the lessons, the forms
   each((form, questions) => {
     for (const q of questions.filter((x) => x.ways.includes('choose'))) for (let n = 0; n < 12; n++) {
       const { options, right } = askAs(q, 'choose', random), wrong = options.filter((_, i) => i !== right).map((o) => o.text), good = options[right].text, own = by.get(q.form);
-      if (q.kind === 'count') { assert.equal(Number(good), library.find((f) => f.id === q.form).moves); assert.ok(!wrong.includes(good)); }
+      if (q.kind === 'count') { assert.equal(Number(good), library.find((f) => f.id === q.form).moves); assert.ok(!wrong.includes(good)); if (q.form === 'taegeuk-1') assert.ok(!wrong.includes('20'), 'whoever counts every technique comes to 20'); }
       if (q.kind === 'kihap') {
         const true_ = rowsOf.get(q.form).filter((r) => r.kihap).map((r) => number(r.label)[0]); assert.deepEqual(number(good), true_, q.id);
         for (const w of wrong) { assert.equal(number(w).length, true_.length); assert.ok(number(w).every((m) => m > 1 && m <= own.moves && true_.every((k) => Math.abs(k - m) > 1)), `${q.id}: ${w}`); }
@@ -137,6 +137,7 @@ test('some answers in full, as a grading sheet has them', () => {
   is('wt', 'koryo', 'koryo:kihap', 'On which movements of Koryo do you shout the kihap?', 'Movements 11 and 30');
   is('wt', 'koryo', 'koryo:test', 'Which form is always part of the Kukkiwon’s test for the 2nd poom or dan?', 'Koryo');
   is('wt', 'koryo', 'koryo:meaning', 'What does the name Koryo stand for?', 'The Goryeo Kingdom');
+  is('wt', 'keumgang', 'keumgang:line', 'What does the line on the floor of Keumgang look like?', 'The character for “mountain”');
   is('itf', 'do-san', 'do-san:first', 'What is the first technique of Do-San?', 'Side block (in the lessons: Outside block)');
   is('itf', 'dan-gun', 'dan-gun:first', 'What is the first technique of Dan-Gun?', 'Guarding block (in the lessons: Knifehand block)');
   is('itf', 'yul-gok', 'yul-gok:last', 'What is the last technique of Yul-Gok?', 'Double forearm block (in the lessons: Assisted block)');
@@ -174,10 +175,11 @@ test('the facts are made from the site: a corrected one corrects the question', 
 
 test('the short answers about names and numbers say the same as the longer texts', () => {
   const notes = JSON.parse(read('data/form-notes.json')).forms;
-  for (const f of library.filter((x) => x.category === 'itf' && x.lessonUrl)) {
+  for (const f of library.filter((x) => x.lessonUrl && notes[x.id].asked)) {
     const { asked, text } = notes[f.id], long = `${f.description} ${text}`; assert.ok(asked.stands, f.id);
     if (asked.who) assert.ok(long.includes(asked.who), f.id);
     assert.equal(!!asked.number, /movements stand for/.test(text), `${f.id}: a meaning of the number only where the text has one`); assert.equal(!!asked.number, !!asked.numberOf);
+    if (asked.line) assert.ok(asked.line.match(/[a-z]{4,}/gi).filter((w) => !['character'].includes(w)).every((w) => notes[f.id].line.text.includes(w)), `${f.id}: ${asked.line}`);
     const words = asked.stands.toLowerCase().match(/[a-z]{5,}|\d{4}/g).filter((w) => !['worked'].includes(w)); for (const w of words) assert.ok(long.toLowerCase().includes(w), `${f.id}: “${w}” is in the text`);
   }
 });

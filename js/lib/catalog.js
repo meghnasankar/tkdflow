@@ -42,6 +42,12 @@ export const STYLE_TERMS = Object.freeze({
   itf: ['tul', 'patterns', 'Chang Hon', 'Chang Hun'],
   ata: ['Songahm'],
 });
+/** What people call the sign of a Taegeuk form, and the names of the eight signs. The library's texts say only “sign”, and “ri” is in every “Series”:
+ *  beside one of these words a name means the form that has that sign (“ri trigram”). */
+export const SIGN_WORDS = Object.freeze(['trigram', 'trigrams', 'gwae', 'sign', 'signs']);
+export const SIGN_NAMES = Object.freeze(['keon', 'tae', 'ri', 'jin', 'son', 'gam', 'gan', 'gon']);
+/** The sign of a form, as the library's sentence about it names it: “jin”, or '' for a form without one. */
+export const signName = (form) => normalize(/\bIts sign, (\p{L}+),/u.exec(form.description ?? '')?.[1]);
 /** The color of a stripe stands apart from the belt's own: “yellow belt” is not Chon-Ji, for a white belt with a yellow stripe, and “yellow stripe”
  *  is not Do-San, for a yellow belt with a green one. */
 const STRIPE = /, (\w+ Stripe)\b/;
@@ -57,7 +63,7 @@ function haystack(form) {
 /** “1st degree”, as well as “1st Dan”. Kept apart, because “gree”, on the way to “green”, would find every black belt form in it. */
 const degree = (form) => normalize(form.beltLabel.replace(/\bdan\b/i, 'degree'));
 
-const CARDINALS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+export const CARDINALS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
 /** A grade as the cards write it: 1st, 2nd, 8th. */
 export const nth = (n) => `${n}${['st', 'nd', 'rd'][n - 1] || 'th'}`;
@@ -72,6 +78,7 @@ const SAID_SO = [
   [/\bkatas?\b/gi, 'hyung'],
   [/\b(taegeuk|taeguk|taegook|songahm|songham|songam)s\b/gi, '$1 forms'],          // “the 8 taegeuks”
   [new RegExp(`\\b(${BELTS.slice(1).join('|')})[\\s-]+(str(?:i(?:pe?)?)?)[sd]?\\b`, 'gi'), '$1$2'], [/\bstripe[sd]\b/gi, 'stripe'],   // one word, also while it is typed: “yellow str”
+  [/\b(?:8|eight)\s+(?=trigrams\b)/gi, ''],                                       // all of them, and not the one of Taegeuk 8
   [/\bpre\s+dan\b/gi, 'pre-dan'],                                                 // as on a card
   [/-(?=(?:belts?|gup|kup|geup|keup|gub|kub)\b)/gi, ' '], [/(\d|st|nd|rd|th)-(?=(?:dan|degree)\b)/gi, '$1 '],   // “the yellow-belt form”, “8th-gup”, “1st-dan”
   [/\b([a-z]*)belts\b|\b([a-z]+)belt\b/gi, (_, many = '', one = '') => `${many}${one} belt`],   // “yellow belts”, “blackbelt”
@@ -114,7 +121,7 @@ function isSmall(words, i) {
   const word = words[i], next = words[i + 1];
   if (word === 'one') return ['which', 'this', 'that', 'any', 'every', 'each', ...WHOSE].includes(words[words[i - 1] === 'belt' ? i - 3 : i - 1]);   // “the green belt one”
   if (word === 'do' || word === 'to') return words.length > 2 && (!/^s[aou]?[a-z]?$/.test(next) || words[i + 2] === 'jang');
-  if (FAMILY.has(word)) return WHOSE.includes(words[i - 1]);
+  if (FAMILY.has(word)) return WHOSE.includes(words[i - 1]) && !SIGN_WORDS.includes(next);   // “the son trigram”
   if (word === 'u') return ['can', 'could', 'do', 'did', 'will', 'would', 'have'].includes(words[i - 1]);   // “can u show me”, but “u shape block”
   if (word === 'begin' || word === 'start') return words.some((other) => KINDS.has(other));   // “what form should a yellow belt begin with”; else it is the level
   if (isNumber(word)) return isCount(words, i);
@@ -149,13 +156,14 @@ function finds(form, q) {
   // A style's short name is that style: “ata” is also in “Korea. Taebaek”.
   // “Poomsaes” and “poomsay” are in no text, and neither is “hyung”, the older word for a form: that one would make “yu” find them all.
   const says = (text) => hay.includes(text) || ((text === 'de' || text.includes('deg')) && asDegree.includes(text));
-  const has = (t, i, terms) => (Object.hasOwn(STYLE_WORDS, t) ? form.category === STYLE_WORDS[t] : STRIPE_COLOR.test(t) ? stripe(form).startsWith(t)
+  const sign = signName(form), asksSign = all.some((t) => SIGN_WORDS.includes(t)), isSign = (t, next) => asksSign && SIGN_NAMES.includes(t) && !/^g[eu]+k$/.test(next);   // not “tae geuk”
+  const has = (t, i, terms) => (isSign(t, terms[i + 1]) ? sign === t : Object.hasOwn(STYLE_WORDS, t) ? form.category === STYLE_WORDS[t] : STRIPE_COLOR.test(t) ? stripe(form).startsWith(t)
     : /^\d{1,2}(?:st|nd|rd|th)?$/.test(t) && ['gup', 'dan', 'degree'].includes(terms[i + 1]) && terms[i + 2] !== 'gun' ? says(nth(parseInt(t, 10)) + terms[i + 1])
-    : says(CARDINALS.includes(t) && saysForm(terms[i - 1]) ? figure(t) : t) || STYLE_FORM_WORDS[t] === form.category || (t.length > 2 && 'hyungs'.startsWith(t)));
+    : says(CARDINALS.includes(t) && saysForm(terms[i - 1]) ? figure(t) : t) || STYLE_FORM_WORDS[t] === form.category || (t.length > 2 && ('hyungs'.startsWith(t) || (sign && SIGN_WORDS.some((word) => word.startsWith(t))))));
   if (all.every(has)) return true;
   if (telling.length === all.length || telling.every((t) => /^\d+$/.test(t))) return false;   // “1 to 3” says too little
   const own = ownWords(form, telling);
-  return telling.every((t, i, terms) => (isFact(t, i === terms.length - 1) ? has(t, i, terms) : own.includes(t)));
+  return telling.every((t, i, terms) => (isSign(t, terms[i + 1]) || isFact(t, i === terms.length - 1) ? has(t, i, terms) : own.includes(t)));
 }
 
 /* Numbers as people say them: “Taegeuk one”, “first form”, “Songahm #2”, “Taeguk Il Jang”, “태극 일장”. */
@@ -181,7 +189,7 @@ const GRADE_OR_AGE = new Set(['gup', 'dan', 'poom', 'degree', 'grade', 'year', '
 const saysForm = (word) => word === 'belt' || SAYS_FORM.has(word) || Object.hasOwn(STYLE_FORM_WORDS, word);
 /** What can be asked of every form: its style, belt, grade, level and number. Three letters are enough (“yel”), and one for the last word, which
  *  is still being typed: without that, “what is the yellow b” would find nothing for a moment. */
-const FACTS = [...Object.keys(STYLE_WORDS), ...Object.keys(STYLE_FORM_WORDS), ...SAYS_FORM, ...BELTS.slice(1), 'belt', 'stripe', 'color', 'series', 'dan', 'gup', 'degree', 'predan',
+const FACTS = [...Object.keys(STYLE_WORDS), ...Object.keys(STYLE_FORM_WORDS), ...SAYS_FORM, ...BELTS.slice(1), 'belt', 'stripe', 'color', 'series', 'dan', 'gup', 'degree', 'predan', ...SIGN_WORDS,
   ...LEVELS.slice(1).map((level) => `${normalize(level.label)}s`), ...CARDINALS, ...ORDINALS];
 const isFact = (word, last) => /^\d+(?:st|nd|rd|th)?$/.test(word) || STRIPE_COLOR.test(word) || FACTS.some((fact) => fact === word || ((last || word.length > 2) && fact.startsWith(word)));
 /** Whether a word names a style, or is a word for a form. */

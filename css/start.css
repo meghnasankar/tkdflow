@@ -3,6 +3,7 @@
 .sh-toc a { display: inline-block; padding: 7px 14px; border-radius: 20px; border: 1px solid var(--gray-300); color: var(--navy); font-weight: 600; font-size: .88rem; }
 .sh-toc a:hover, .sh-toc a:focus-visible { border-color: var(--red); color: var(--red-dark); }
 
+#sh-form { margin: 22px 0 6px; }
 .sh-paths, .sh-styles { display: grid; gap: 16px; margin-top: 16px; }
 .sh-path, .sh-style { padding: 20px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); overflow-wrap: anywhere; }
 .sh-path { border-top: 4px solid var(--red); }
@@ -26,6 +27,7 @@
 
 .sh-tools, .sh-glossary { display: grid; gap: 12px; margin-top: 12px; }
 .sh-tools div, .sh-glossary div { padding: 14px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); min-width: 0; }
+.sh-tools div[id] { scroll-margin-top: 84px; }   /* the paths lead to these: clear of the header */
 .sh-tools dt, .sh-glossary dt { font-weight: 800; color: var(--navy); }
 .sh-tools dd, .sh-glossary dd { margin: 4px 0 0; color: var(--gray-600); line-height: 1.6; overflow-wrap: anywhere; }
 .sh-glossary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -34,9 +36,12 @@
 .sh-sources { display: grid; gap: 8px; margin: 12px 0 0; padding-left: 1.2em; color: var(--gray-600); line-height: 1.6; overflow-wrap: anywhere; }
 
 @media (min-width: 900px) {
-  .sh-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sh-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   .sh-glossary { grid-template-columns: minmax(0, 1fr); }
   .sh-path, .sh-style { padding: 16px; }
+  .sh-firsts { gap: 8px; }
+  .sh-firsts li { flex: 1 1 100%; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 0 14px; }
+  .sh-firsts a { display: flex; align-items: center; min-height: 44px; }
 }

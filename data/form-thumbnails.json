@@ -265,11 +265,11 @@
       "series": "TAEGEUK",
       "number": 8,
       "trigram": "000",
-      "meaning": "Earth & Infinity",
+      "meaning": "Earth & Life",
       "name": "Taegeuk Pal Jang",
       "alt": "Taegeuk Pal Jang: the lesson character performing right mountain block.",
-      "bytes": 17096,
-      "assetSha256": "269e91dbb29552d21b56518587ce590357b1e0c189a4f02441989861929e855f",
+      "bytes": 17366,
+      "assetSha256": "19e7a4c81873d0dc58882f185f30ee9c19dbbe9bdd8f259dc0aa1b2746c1be52",
       "renderProof": {
         "alphaBounds": {
           "bottom": 927,
@@ -710,7 +710,7 @@
       "height": 540,
       "poseIndex": 7,
       "poseNumber": 8,
-      "poseName": "Right side kick",
+      "poseName": "Right #3 side kick",
       "referenceCounts": [
         7
       ],
@@ -745,7 +745,7 @@
       "height": 540,
       "poseIndex": 4,
       "poseNumber": 5,
-      "poseName": "Right roundhouse kick",
+      "poseName": "Right #2 round kick",
       "referenceCounts": [
         4
       ],
@@ -780,7 +780,7 @@
       "height": 540,
       "poseIndex": 9,
       "poseNumber": 10,
-      "poseName": "Right spearhand",
+      "poseName": "Right vertical spearhand strike",
       "referenceCounts": [
         9
       ],

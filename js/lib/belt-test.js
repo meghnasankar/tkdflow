@@ -53,6 +53,8 @@ export function planLink(kind,form,forms=[],tournament=false){
  const general={
   guide:{href:guide,text:'first tournament guide'},
   ring:{href:`${guide}#ft-ring${org==='itf'?'-itf':''}`,text:'What you do in the ring'},
+  // The days until a tournament or a test, for several forms.
+  weeks:{href:`/practice-plan.html${[tournament&&'for=tournament',id&&`new=${id}`].filter(Boolean).map((part,i)=>(i?'&':'?')+part).join('')}`,text:id?`Practice plan with ${name}`:'Make a practice plan'},
  }[kind];
  if(general||!id)return general||null;
  if(kind==='draw')return drawLink(form,forms,tournament);

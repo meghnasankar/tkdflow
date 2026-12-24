@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { register } from 'node:module';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
-import { movesOf, questionsOf } from '../js/lib/move-quiz.js';
+import { movesOf, namesFor, questionsOf } from '../js/lib/move-quiz.js';
 import { lessonMotion } from '../js/animation/move-clip.js';
 
 register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s, c, next) {
@@ -236,4 +236,17 @@ test('the figure’s files are asked for early, and all of them exist', () => {
   for (const path of early) assert.ok(readFileSync(new URL(`..${path}`, import.meta.url)).length > 0, path);
   const needs = (path, found = new Set()) => { if (!found.has(path)) { found.add(path); for (const [, from] of read(path.slice(1)).matchAll(/^import [^;]*? from\s*['"](\.[^'"]+)['"]/gm)) needs(new URL(from, `https://x${path}`).pathname, found); } return found; };
   for (const path of [...needs('/js/animation/move-clip.js'), ...needs('/js/animation/move-view.js')]) if (!path.startsWith('/js/lib/')) assert.ok(early.includes(path), `${path} would only be asked for when the file before it has come`);
+});
+
+test('an answer about an ATA form has the word of the ATA sheet, and ours after it; the other styles have only ours', async (t) => {
+  let both = 0;
+  for (const form of ['songahm-2', 'koryo']) for (let i = 0; i < 2; i++) {
+    const p = await page(t, { url: `/move-quiz.html?form=${form}` }); p.start(); await until(() => p.buttons().length === 4, 'four answers');
+    for (const button of p.buttons()) {
+      const { name, also } = namesFor(button.dataset.name, form === 'songahm-2' ? 'ata' : 'wt'), text = button.querySelector('.mq-name').textContent;
+      assert.equal(text.toLowerCase(), (name + (also ? ` (${also})` : '')).toLowerCase()); both += Boolean(also);
+      if (form === 'koryo') assert.equal(button.querySelector('.mq-also'), null);
+    }
+  }
+  assert.ok(both > 0);
 });

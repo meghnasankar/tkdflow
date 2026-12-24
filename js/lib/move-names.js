@@ -61,3 +61,6 @@ export function asOne(words, ones) {
   }
   return out;
 }
+
+/** One word for all kicks or all blocks asks for the list of them, not for the page about one (“punch” is also a name of the middle punch). */
+export const ALL_OF_A_KIND = new Set(['kick', 'punch', 'block', 'strike', 'stance', 'chagi', 'makgi', 'jireugi', 'chigi', 'seogi', 'sogi', 'move', 'technique']);

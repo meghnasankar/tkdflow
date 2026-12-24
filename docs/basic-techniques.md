@@ -51,3 +51,23 @@ The middle punch shows the second of two punches (Taegeuk 3, pose 5), without a 
 | Assisted block | No text was found that gives its steps | |
 
 The high punch follows the texts now (the elbow brushes the side; Korea Taekwondo Association, page 44, German cards, page 4) and could have a page. `tests/arm-ways.test.mjs` measures the ways of the hands in all WT lessons.
+
+## The links in the lessons
+
+Below the instruction of a pose, a lesson links to its technique and its stance. `explains` in `scripts/form-news.mjs` finds them in the data, the same way as the links of "New in this form":
+
+- A WT pose links to a page of this folder if the pose has the technique and is not in its `except`; otherwise to the word in the word list.
+- An ITF pose links only to ITF words. These pages show the WT way. The word is found in the ITF's name of the pose: the longest one with the same end whose other parts stand there in the same order ("Gunnun So Ap Palkup Bandae Taerigi" is an "Ap Palkup Taerigi"). "Taerigi" (strike) and "Tulgi" (thrust) alone say too little, so nothing links to them.
+- The link reads "meaning" if the word list explains the word, and "ITF name" if it only gives the name.
+- Koryo's "Grasp chamber" has no link: the hands are still at the punch there, and the small hinge comes with the side kick.
+- An ATA pose has no link: there is no page and no word for it yet.
+
+A new page needs nothing more than `npm run sync`: the poses then link to it by themselves. `tests/pose-more.test.mjs` checks every link.
+
+## "More about this pose"
+
+`scripts/pose-more.mjs` writes this part. It keeps only the sentences of a description that say something the name and the spoken instruction do not. With nothing left, the part is not shown.
+
+`data/pose-notes.json` has our own text for a pose, mostly what the hands do while the voice only names the step. `poses` are the pose numbers of the lesson, `from` the texts behind it with their pages, as in `data/form-judging.json`. An empty text means that the description only repeats what is said. Write only what the figure does too.
+
+The word "chamber" is explained on every pose where the voice says it.

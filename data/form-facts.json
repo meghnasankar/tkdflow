@@ -3,95 +3,300 @@
  "forms": {
   "taegeuk-1": {
    "studyPoses": 20,
-   "referenceCounts": 18
+   "referenceCounts": 18,
+   "news": [
+    "Parallel stance",
+    "Walking stance",
+    "Low block",
+    "Middle punch",
+    "Front stance",
+    "Inside block",
+    "High block",
+    "Front kick"
+   ]
   },
   "taegeuk-2": {
    "studyPoses": 25,
-   "referenceCounts": 18
+   "referenceCounts": 18,
+   "news": [
+    "High punch"
+   ]
   },
   "taegeuk-3": {
    "studyPoses": 36,
-   "referenceCounts": 20
+   "referenceCounts": 20,
+   "news": [
+    "Inward knifehand strike",
+    "Back stance",
+    "Knifehand block"
+   ]
   },
   "taegeuk-4": {
    "studyPoses": 31,
-   "referenceCounts": 20
+   "referenceCounts": 20,
+   "news": [
+    "Double knifehand block",
+    "Spearhand",
+    "Swallow strike",
+    "Side kick",
+    "Outside block",
+    "Backfist"
+   ]
   },
   "taegeuk-5": {
    "studyPoses": 34,
-   "referenceCounts": 20
+   "referenceCounts": 20,
+   "news": [
+    "Left stance",
+    "Hammerfist",
+    "Right stance",
+    "Elbow strike",
+    "Elbow strike into the palm",
+    "Cross stance"
+   ]
   },
   "taegeuk-6": {
    "studyPoses": 33,
-   "referenceCounts": 19
+   "referenceCounts": 19,
+   "news": [
+    "Twisting knifehand high block",
+    "Roundhouse kick",
+    "Outside high block",
+    "Low opening block",
+    "Palm block"
+   ]
   },
   "taegeuk-7": {
    "studyPoses": 35,
-   "referenceCounts": 25
+   "referenceCounts": 25,
+   "news": [
+    "Cat stance",
+    "Double knifehand low block",
+    "Assisted palm block",
+    "Closed stance",
+    "Covered ready",
+    "Scissor block",
+    "Opening block",
+    "Knee strike",
+    "Double uppercut",
+    "Cross low block",
+    "Outward backfist",
+    "Crescent kick",
+    "Horse stance",
+    "Knifehand side block",
+    "Side punch"
+   ]
   },
   "taegeuk-8": {
    "studyPoses": 40,
-   "referenceCounts": 27
+   "referenceCounts": 27,
+   "news": [
+    "Assisted block",
+    "Double jump front kick",
+    "Single mountain block",
+    "Pulling uppercut",
+    "Low assisted block",
+    "Jump front kick"
+   ]
   },
   "koryo": {
    "studyPoses": 52,
-   "referenceCounts": 30
+   "referenceCounts": 30,
+   "news": [
+    "Tongmilgi ready stance",
+    "Two side kicks in a row",
+    "Outward knifehand strike",
+    "Knifehand low block",
+    "Arc hand strike",
+    "Knee break",
+    "Inner forearm opening block",
+    "Target punch",
+    "Low upturned spearhand",
+    "Pressing palm block",
+    "Elbow strike to the side",
+    "Target hammerfist"
+   ]
   },
   "keumgang": {
    "studyPoses": 29,
-   "referenceCounts": 27
+   "referenceCounts": 27,
+   "news": [
+    "Palm strike",
+    "Inside knifehand block",
+    "One-leg stance",
+    "Diamond block",
+    "Large hinge",
+    "Mountain block"
+   ]
   },
   "taebaek": {
    "studyPoses": 44,
-   "referenceCounts": 26
+   "referenceCounts": 26,
+   "news": [
+    "Knifehand low opening block",
+    "Knifehand turnover grab",
+    "Diamond middle block",
+    "Small hinge",
+    "Wrist release"
+   ]
   },
   "pyongwon": {
    "studyPoses": 33,
-   "referenceCounts": 21
+   "referenceCounts": 21,
+   "news": [
+    "Ready stance with overlapped hands",
+    "Rising elbow strike",
+    "Turning side kick",
+    "Assisted high side block",
+    "Pulling backfist",
+    "Double side elbow",
+    "Opening mountain block"
+   ]
   },
   "sipjin": {
    "studyPoses": 47,
-   "referenceCounts": 28
+   "referenceCounts": 28,
+   "news": [
+    "Bull block",
+    "Palm assisted outside block",
+    "Palm-down spearhand",
+    "Rock pushing",
+    "Ridgehand opening block",
+    "Lifting block",
+    "Fork punch",
+    "Assisted backfist",
+    "Knifehand cross low block",
+    "Ridgehand guard"
+   ]
   },
   "jitae": {
    "studyPoses": 40,
-   "referenceCounts": 28
+   "referenceCounts": 28,
+   "news": [
+    "Upward knifehand high block",
+    "Diamond front punch",
+    "Assisted inside block",
+    "Low side block",
+    "Target hammerfist to the side"
+   ]
   },
   "chon-ji": {
    "studyPoses": 21,
-   "referenceCounts": 19
+   "referenceCounts": 19,
+   "news": [
+    "Parallel ready stance",
+    "Walking stance",
+    "Low block",
+    "Middle punch",
+    "Back stance",
+    "Inner forearm outward block"
+   ]
   },
   "dan-gun": {
    "studyPoses": 23,
-   "referenceCounts": 21
+   "referenceCounts": 21,
+   "news": [
+    "Knifehand block",
+    "High punch",
+    "Twin forearm block",
+    "High block",
+    "Knifehand strike"
+   ]
   },
   "do-san": {
    "studyPoses": 26,
-   "referenceCounts": 24
+   "referenceCounts": 24,
+   "news": [
+    "Outside block",
+    "Spearhand",
+    "Backfist",
+    "Wedging block",
+    "Front kick",
+    "Horse stance"
+   ]
   },
   "won-hyo": {
    "studyPoses": 30,
-   "referenceCounts": 28
+   "referenceCounts": 28,
+   "news": [
+    "Closed ready stance A",
+    "Knifehand inward strike",
+    "Fixed stance",
+    "Bending ready stance",
+    "Side kick",
+    "Circular block",
+    "Forearm guarding block"
+   ]
   },
   "yul-gok": {
    "studyPoses": 40,
-   "referenceCounts": 38
+   "referenceCounts": 38,
+   "news": [
+    "Hooking block",
+    "Elbow strike",
+    "Twin knifehand block",
+    "Cross stance",
+    "Assisted block"
+   ]
   },
   "joong-gun": {
    "studyPoses": 34,
-   "referenceCounts": 32
+   "referenceCounts": 32,
+   "news": [
+    "Closed ready stance B",
+    "Reverse knifehand block",
+    "Rear-foot stance",
+    "Upward palm block",
+    "Upward elbow",
+    "Twin vertical punch",
+    "Double uppercut",
+    "X rising block",
+    "Wrist release",
+    "Low stance",
+    "Pressing block",
+    "Angle punch",
+    "U shape block"
+   ]
   },
   "songahm-1": {
    "studyPoses": 20,
-   "referenceCounts": 18
+   "referenceCounts": 18,
+   "news": [
+    "Parallel stance",
+    "Front stance",
+    "High block",
+    "Reverse punch",
+    "Front kick",
+    "Low block",
+    "Punch",
+    "Horse stance",
+    "Inner forearm block",
+    "Side kick",
+    "Knifehand strike"
+   ]
   },
   "songahm-2": {
    "studyPoses": 25,
-   "referenceCounts": 23
+   "referenceCounts": 23,
+   "news": [
+    "Back stance",
+    "Double outer forearm block",
+    "Round kick",
+    "Twin low block",
+    "Outer forearm block",
+    "Backfist strike"
+   ]
   },
   "songahm-3": {
    "studyPoses": 30,
-   "referenceCounts": 28
+   "referenceCounts": 28,
+   "news": [
+    "Double knifehand block",
+    "Knifehand low block",
+    "Knifehand high block",
+    "Vertical spearhand strike",
+    "Jump front kick"
+   ]
   }
  }
 }

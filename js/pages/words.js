@@ -3,6 +3,7 @@
    After each press the focus goes to the text that is new, so a screen reader reads it once and no live region is needed. */
 import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
+import { hearButton, hush, onKoreanVoice } from '../lib/say-korean.js';
 import { STYLES, alsoCalled, choicesFor, createList, createRound, groupWords, saveStyle, savedStyle } from '../lib/word-practice.js';
 
 const $ = (id) => document.getElementById(id);
@@ -10,7 +11,7 @@ const storage = () => { try { return window.localStorage; } catch { return null;
 const validate = (d) => (Array.isArray(d?.terms) && Array.isArray(d?.groups) && d.terms.length ? null : 'no words');
 const count = (n) => `${n} ${n === 1 ? 'word' : 'words'}`;
 
-let data = null, org = '', groups = [], all = [], list = null, round = null, way = 'ko', how = 'pick', changed = -Infinity;
+let data = null, org = '', groups = [], all = [], list = null, round = null, way = 'ko', how = 'pick', voice = false, changed = -Infinity;
 
 /** New text brings new buttons to where the last one was. The second tap of a double tap must not press them: it could end the
     practice or answer a word nobody has read. Keys (detail 0) never land on a button by accident. */
@@ -22,11 +23,14 @@ const english = (t) => [t.english, t.lesson && [' ', h('span', { class: 'wp-less
 const side = (t, isKorean) => (isKorean ? korean(t) : english(t));
 /** The same in a question and its answers. Hangul with a figure in it (“태극 4장”) would tell which “Taegeuk 4” is right, so it waits for the answer. */
 const asked = (t, isKorean) => side(isKorean && /\d/.test(t.hangul) ? { ...t, hangul: null } : t, isKorean);
-/** “Ap-chagi means “Front kick.”” and, where there is one, the sentence that explains it. */
-const meaning = (t) => [`${t.term} means “${t.english}.”`, t.lesson && `In the lessons: “${t.lesson}.”`, t.plain, alsoCalled(t)].filter(Boolean).join(' ');
+/** The sign with a loudspeaker, if this device has a Korean voice. */
+const hear = (t, text) => (voice && t.hangul ? hearButton(t.hangul, { name: t.term, text }) : null);
+/** What follows the name: “means “Front kick.”” and, where there is one, the sentence that explains it. */
+const meaning = (t) => [`means “${t.english}.”`, t.lesson && `In the lessons: “${t.lesson}.”`, t.plain, alsoCalled(t)].filter(Boolean).join(' ');
 
 /** Show one of the three parts and put the focus on its new text, with the part's top in view. */
 function show(part, target) {
+  hush();
   for (const id of ['wp-setup', 'wp-round', 'wp-done']) $(id).hidden = id !== part;
   changed = performance.now();
   target.focus({ preventScroll: true });
@@ -39,14 +43,16 @@ function show(part, target) {
 function reveal(target) {
   changed = performance.now(); target.focus({ preventScroll: true });
   const result = $('wp-result'), header = document.querySelector('.navbar')?.offsetHeight || 0;
-  result.style.scrollMarginTop = `${header + 12}px`;
-  result.scrollIntoView({ block: result.offsetHeight + header + 28 > window.innerHeight ? 'start' : 'nearest' });
+  const above = Math.max(0, result.getBoundingClientRect().top - target.getBoundingClientRect().top);   // the answer on a card stands above the buttons
+  const tall = above + result.offsetHeight + header + 28 > window.innerHeight, first = tall && above ? target : result;
+  first.style.scrollMarginTop = `${header + 12}px`;
+  first.scrollIntoView({ block: tall ? 'start' : 'nearest' });
 }
 
 const button = (text, kind, click) => h('button', { type: 'button', class: `btn btn-${kind}`, on: { click: press(click) } }, text);
 
 function start(terms) {
-  way = $('wp-way-en').checked ? 'en' : 'ko';
+  way = $('wp-way-en').checked ? 'en' : voice && $('wp-way-hear').checked ? 'hear' : 'ko';
   how = $('wp-how-card').checked ? 'card' : 'pick';
   round = createRound(terms);
   ask();
@@ -54,8 +60,9 @@ function start(terms) {
 
 function ask() {
   const t = round.term, group = groups.find((g) => g.terms.includes(t));
-  replaceChildren($('wp-word'), h('span', { class: 'wp-place' }, `${round.place} · ${group.title}`), h('span', { class: 'sr-only' }, ': '), h('span', { class: 'wp-term' }, asked(t, way === 'ko')));
-  $('wp-ask').textContent = way === 'ko' ? 'What does it mean?' : 'What is it in Korean?';
+  replaceChildren($('wp-word'), h('span', { class: 'wp-place' }, `${round.place} · ${group.title}`), h('span', { class: 'sr-only' }, ': '), h('span', { class: 'wp-term' }, way === 'hear' ? 'Listen to the word' : asked(t, way === 'ko')));
+  replaceChildren($('wp-listen'), way === 'hear' && hear(t, 'Hear the word'));
+  $('wp-ask').textContent = way === 'en' ? 'What is it in Korean?' : 'What does it mean?';
   replaceChildren($('wp-result'));
   replaceChildren($('wp-answers'), how === 'card' ? button('Show the answer', 'primary', turn)
     : h('div', { class: 'wp-choices', role: 'group', 'aria-labelledby': 'wp-ask' }, choicesFor(t, groups).map((c) => {
@@ -63,12 +70,17 @@ function ask() {
       b.addEventListener('click', press(() => pick(b)));
       return b;
     })));
-  show('wp-round', $('wp-word'));
+  noteVoice(); show('wp-round', $('wp-word'));
 }
 
 /** Only the first time a word comes decides whether it is on the list of words to look at again. */
 function record(knew) { const t = round.term; if (round.answer(knew)) list.mark(t.id, knew); }
 function next() { if (round.next()) ask(); else finish(); }
+
+/** With its answer, a word that was only heard is written out too, and its button goes: the one beside “Next word” is in view on a phone, this one is not. */
+function told(t) { hush(); if (way === 'hear') { replaceChildren($('wp-word').querySelector('.wp-term'), korean(t)); replaceChildren($('wp-listen')); } }
+/** The line about the voice stands there only while there is a button to press. */
+function noteVoice() { $('wp-hear-note').hidden = !$('wp-round').querySelector('.hear'); }
 
 function pick(pressed) {
   const t = round.term, right = pressed.dataset.word === t.id;
@@ -80,17 +92,19 @@ function pick(pressed) {
     b.classList.add(isRight ? 'is-correct' : 'is-wrong');
     b.append(h('span', { class: 'wp-mark', 'aria-hidden': 'true' }, isRight ? '✓' : '✗'), h('span', { class: 'sr-only' }, isRight ? ' (correct answer)' : ' (your answer)'));
   }
-  const verdict = h('p', { class: 'wp-verdict', tabindex: '-1' }, h('strong', {}, right ? 'Correct.' : 'Not this one.'), ` ${meaning(t)}${right ? '' : ' It comes again.'}`);
-  replaceChildren($('wp-result'), verdict, h('p', { class: 'wp-actions' }, button(round.more ? 'Next word' : 'Finish', 'primary', next)));
-  reveal(verdict);
+  told(t);
+  const verdict = h('p', { class: 'wp-verdict', tabindex: '-1' }, h('strong', {}, right ? 'Correct.' : 'Not this one.'), ' ', way === 'hear' ? korean(t) : t.term, ` ${meaning(t)}${right ? '' : ' It comes again.'}`);
+  replaceChildren($('wp-result'), verdict, h('p', { class: 'wp-actions' }, hear(t), button(round.more ? 'Next word' : 'Finish', 'primary', next)));
+  noteVoice(); reveal(verdict);
 }
 
 function turn() {
-  const t = round.term, answer = h('div', { class: 'wp-back-side', tabindex: '-1' }, h('p', { class: 'wp-term' }, side(t, way === 'en')), t.plain ? h('p', {}, t.plain) : null, t.alias ? h('p', {}, alsoCalled(t)) : null);
+  const t = round.term; told(t);
+  const answer = h('div', { class: 'wp-back-side', tabindex: '-1' }, h('p', { class: 'wp-term' }, side(t, way === 'en')), way === 'hear' && h('p', {}, korean(t)), t.plain ? h('p', {}, t.plain) : null, t.alias ? h('p', {}, alsoCalled(t)) : null);
   replaceChildren($('wp-answers'), answer);
   const say = (knew) => () => { record(knew); next(); };
-  replaceChildren($('wp-result'), h('p', { class: 'wp-actions' }, button('I knew it', 'primary', say(true)), button('Not yet', 'secondary', say(false))));
-  reveal(answer);
+  replaceChildren($('wp-result'), h('p', { class: 'wp-actions' }, hear(t), button('I knew it', 'primary', say(true)), button('Not yet', 'secondary', say(false))));
+  noteVoice(); reveal(answer);
 }
 
 function finish() {
@@ -159,6 +173,8 @@ async function init() {
   $('wp-saved-only').addEventListener('click', press(() => start(saved())));
   $('wp-saved-clear').addEventListener('click', press(() => { list.clear(all.map((t) => t.id)); setup(); $('wp-cleared').hidden = false; $('wp-cleared').focus(); }));
   $('wp-end').addEventListener('click', press(finish));
+  // The choice “Hear it” stands there from the start where the voice is found in time, so that nothing moves; a late one still brings it.
+  await Promise.race([new Promise((known) => { onKoreanVoice((found) => { voice = found; $('wp-hear').hidden = !found; known(); }); }), new Promise((go) => { setTimeout(go, 500); })]);
   $('wp-app').hidden = false;
 }
 init();

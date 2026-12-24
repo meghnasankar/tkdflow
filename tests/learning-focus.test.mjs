@@ -900,3 +900,21 @@ test('the line about the study position keeps its room when Play makes it shorte
  assert.match(css,/@media \(max-width:700px\) \{ \.lesson-learning > \.learning-card-actions \+ p \{ min-height:3\.2em; \} \}/,'two rows on a phone');
  assert.match(css,/@media \(max-width:340px\) \{ \.lesson-learning > \.learning-card-actions \+ p \{ min-height:4\.8em; \} \}/,'three on the narrowest');
 });
+
+test('My learning shows today’s practice from the plan of this browser, and nothing without a plan or after its day',async()=>{
+ const {newPlan,setDone,addDays,localDay,planOf}=await import('../js/lib/practice-plan.js'),today=localDay();
+ const plan=(from,more={})=>newPlan({forms:{koryo:'new','taegeuk-1':'known'},aim:'test',date:addDays(today,20),days:[0,1,2,3,4,5,6].filter(d=>d!==new Date(`${addDays(today,1)}T12:00:00`).getDay()),minutes:20,from,...more});
+ const show=async value=>{
+  const env=installDom({url:'https://tkdflow.com/learning.html',fetch:fetchJson});const {doc,el}=env;
+  doc.body.append(el('main',{id:'main'},el('p',{id:'learning-status'}),el('button',{type:'button',id:'learning-refresh'}),el('button',{type:'button',id:'learning-retry'}),el('a',{id:'learning-sign-in',href:'/auth.html'}),el('div',{id:'learning-import'},el('button',{type:'button',id:'learning-import-button'})),
+   el('div',{id:'learning-tools',hidden:''},el('section',{id:'learning-plan',hidden:''}),el('section',{id:'learning-next',hidden:''}),el('p',{id:'learning-summary'}),el('div',{id:'learning-tabs'}),el('div',{id:'learning-order-field',hidden:''},el('select',{id:'learning-order'}))),el('div',{id:'learning-cards'})));
+  const svc=await service({mode:'browser'});if(value)localStorage.setItem('tkdflow.practicePlan.v1',value);
+  await import(`../js/pages/learning.js?run=${++run}`);await settle(10);
+  const box=doc.getElementById('learning-plan'),seen={hidden:Boolean(box.hidden),text:box.textContent,link:box.querySelector('a')?.getAttribute('href')};await done({...env,...svc});return seen;
+ };
+ const text=value=>JSON.stringify({version:1,...value}),now=await show(text(plan(today)));
+ assert.equal(now.hidden,false);assert.match(now.text,/^Today’s practiceAbout \d+ minutes:.*Koryo, part 1/);assert.equal(now.link,'/practice-plan.html');
+ assert.match((await show(text(setDone(plan(today),today,true)))).text,/Done for today/);
+ for(const value of [null,'{',text({...plan(addDays(today,-9)),choice:{...plan(addDays(today,-9)).choice,date:today}})])assert.equal((await show(value)).hidden,true);
+ assert.ok(planOf(plan(today),forms).sessions[0].day===today);
+});

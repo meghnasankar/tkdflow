@@ -30,7 +30,8 @@ import { floorMap, drawing } from '../js/lib/floor-map.js';
 import { FLOOR_WORDS, readMap, BOOKS } from '../js/lib/floor-words.js';
 import { ORGS } from '../js/lib/catalog.js';
 import { LOOK, pictureFile } from './pose-picture-look.mjs';
-import { beltLine, aboutName, nameSources, moveNames, namesNote } from './form-notes.mjs';
+import { beltLine, aboutName, nameSources, nameTitle, signOf, floorLine, lineSign, seriesWord, moveNames, namesNote, glossaryTerm, sheetNote } from './form-notes.mjs';
+import { newIn, newsLine } from './form-news.mjs';
 import { withNames, nameLine } from '../js/lib/move-names.js';
 import { renderCompanionJudged } from './form-judging.mjs';
 
@@ -53,23 +54,32 @@ const sideways = (plans) => plans.flatMap(({ after }, i) => (Math.cos((after.yaw
 export const pictureNote = (kicks) => PICTURE_NOTE + (kicks.length
   ? ` In the side kick${kicks.length > 1 ? 's' : ''} (pose${kicks.length > 1 ? 's' : ''} ${kicks.join(', ').replace(/, (\d+)$/, ' and $1')}) the body is turned away: there the arrow is the way the kick goes.` : '');
 /* Only on paper, when the browser's own print command came before the pictures (js/lib/print-chart.js). */
-const LACKS = 'Not all pictures were loaded, so here are only the words. For the picture chart, press the button “Print this companion” on the page. It gets the pictures first.';
+const LACKS = 'Not all pictures were loaded, so here are only the words. For the sheet with pictures, press the button “Print this sheet” on the page. It gets the pictures first.';
+/** The bold number before each name on paper: the movement’s number, as on every other sheet of the form. The poses of the lesson are not counted there. */
+const paperNumber = (label) => ({ 'Ready position': 'Start', Return: 'End' })[label] || label.replace(/^Movements? /, '');
+/** What stands above the poses on paper instead of the notes of the page, whose numbers are those of the poses. */
+function paperNotes(rows, kicks) {
+  const part = rows.map((r) => r.no).find((no) => /\(1\)$/.test(no));
+  return {
+    all: `The bold number is the number of the movement.${part ? ` “${part}” is the first part of movement ${parseInt(part, 10)}.` : ''} Left and right are the performer’s own.`,
+    pictures: `Each picture shows the end of a move. The arrow is the way your stance faces: ↑ is the way you face at the start, and ← is to your left.${kicks.length ? ' In most side kicks the arrow is the way the kick goes.' : ''}`,
+  };
+}
 /** The way the stance faces after a pose, as on the floor pattern: the top is the way faced at the start. */
 export const wayArrow = (facing) => ['↑', '↖', '←', '↙', '↓', '↘', '→', '↗'][((Math.round(facing / 45) % 8) + 8) % 8];
 
 /** The turn wording the lesson's pose counter uses. */
-export const turnText = (turn) => (turn ? `${turn.side === 'left' ? '↶' : '↷'} Turn ${turn.side} ${turn.degrees}°` : '');
+export const turnText = (turn) => (turn ? `Turn ${turn.side} ${turn.degrees}°` : '');
 
 /** The number of movements that the lesson page states. */
 export const lessonCount = (form) => ({ term: 'movements', value: form.moves });
 export const countPhrase = ({ term, value }) => `${value} ${term}`;
 
-/** Reference edition and links exactly as the lesson keeps them. */
+/** Reference edition and links of a lesson. Taegeuk 1 has no file in data/lessons, so its own stand in layout/pages.json. */
 export function lessonReferences(form) {
   if (form.id === 'taegeuk-1') {
-    const m = read(form.lessonUrl).match(/Sequence and kihap reference: <a href="(https:[^"]+)"[^>]*>([^<]+)<\/a>/);
-    if (!m) throw new Error('taegeuk-1.html: reference link not found');
-    return { label: 'Sequence and kihap reference', sources: [{ url: m[1], title: m[2] }] };
+    const { label, url, title } = JSON.parse(read('layout/pages.json')).pages.find((p) => p.file === form.lessonUrl).reference;
+    return { label, sources: [{ url, title }] };
   }
   const data = JSON.parse(read(`data/lessons/${form.id}.json`));
   return { label: data.referenceLabel, sources: data.sources.map((s) => ({ url: s.url, title: s.title, pdfPages: s.pdfPages || null })) };
@@ -123,13 +133,13 @@ const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" c
 /** The words of the glossary that name whole techniques of this form, as the form spells them: [name, id of the word]. */
 const GLOSSARY = JSON.parse(read('data/glossary.json')).terms;
 export function glossaryWords(form, poses) {
-  const itf = form.category === 'itf', found = new Map(), bare = (s) => s.replace(/\s/g, '');
+  const itf = form.category === 'itf', found = new Map();
   for (const { korean, roman } of poses) for (const [i, part] of roman.split(' · ').entries()) {
-    const name = part.replace(/^(?:Wen|Oreun)-/, ''), hangul = bare((korean.split(' · ')[i] ?? '').replace(/^(?:왼|오른) /, ''));
+    const name = part.replace(/^(?:Wen|Oreun)-/, ''), hangul = (korean.split(' · ')[i] ?? '').replace(/^(?:왼|오른) /, '');
     // An ITF name says stance (“Gunnun So”), tool and height too. The technique is its end: the longest word that the glossary has.
     const terms = itf
-      ? [GLOSSARY.find((t) => t.org === 'itf' && t.term === `${part.split(' So ')[0]} Sogi`), GLOSSARY.filter((t) => t.org === 'itf' && part.endsWith(t.term)).sort((a, b) => b.term.length - a.term.length)[0]]
-      : [hangul && GLOSSARY.find((t) => t.org !== 'itf' && [t.hangul, t.alias?.hangul].some((word) => word && bare(word) === hangul))];
+      ? [GLOSSARY.find((t) => t.org === 'itf' && t.term === `${part.split(' So ')[0]} Sogi`), glossaryTerm('itf', '', part)]
+      : [glossaryTerm('wt', hangul)];
     for (const term of terms) if (term && !found.has(term.id)) found.set(term.id, itf ? term.term : name[0].toUpperCase() + name.slice(1));
   }
   return [...found].map(([id, name]) => [name, id]);
@@ -141,14 +151,15 @@ export function companion(form) {
   const cues = JSON.parse(read(`data/narration/${form.id}.json`)).cues;
   if (cues.length !== poses.length) throw new Error(`${form.id}: ${cues.length} cues for ${poses.length} poses`);
   const parts = partsOf(form.id, poses);
+  const label = (pose, i) => officialLabel(pose) || (i === 0 ? 'Ready position' : i === poses.length - 1 ? 'Return' : '');
   return {
     id: form.id, name: form.name, korean: form.koreanName, category: form.category, floor: floorMap(floorPlan({ poses, plans })), style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
     count: lessonCount(form), references: lessonReferences(form),
-    belt: beltLine(form).join(': '), about: aboutName(form), nameSources: nameSources(form), sideways: sideways(plans), judged: renderCompanionJudged(form),
-    namesNote: namesNote(form), words: glossaryWords(form, poses),
+    belt: beltLine(form).join(': '), about: aboutName(form), nameSources: nameSources(form), nameTitle: nameTitle(form), sign: signOf(form), line: floorLine(form), word: seriesWord(form), news: newsLine(form), sideways: sideways(plans), judged: renderCompanionJudged(form),
+    namesNote: namesNote(form), sheetNote: sheetNote(form), words: glossaryWords(form, poses),
     rows: poses.map((pose, i) => ({
-      n: i + 1, part: parts.find((part) => part.poses[0] === i) || null, name: pose.name, names: nameLine(pose),
-      label: officialLabel(pose) || (i === 0 ? 'Ready position' : i === poses.length - 1 ? 'Return' : ''),
+      n: i + 1, part: parts.find((part) => part.poses[0] === i) || null, segment: pose.segment || 0, name: pose.name, also: pose.also || '', kick: Boolean(plans[i].kick), names: nameLine(pose),
+      label: label(pose, i), no: paperNumber(label(pose, i)),
       turn: turnText(cues[i].turn), kihap: !!pose.kihap, say: cues[i].text,
       picture: `/${pictureFile(form.id, i + 1)}`, way: wayArrow(plans[i].after.facing),
     })),
@@ -159,49 +170,69 @@ export const lessons = () => JSON.parse(read('data/forms.json')).filter((f) => f
 
 /* The words beside the picture say all that it shows, so a screen reader passes over it. \uFE0E: an iPhone draws some of these arrows as blue pictures. */
 const figure = ({ picture, way }) => `<p class="cp-fig" aria-hidden="true"><img src="${picture}" width="${LOOK.width}" height="${LOOK.height}" loading="lazy" alt=""><span>${way}\uFE0E</span></p>`;
-/** Above the first pose of a part (js/lib/form-parts.js): its name, and the way to the lesson that repeats it. On the chart it stands on the picture. */
-const partLine = (c, part) => `<p class="cp-part"><a href="${c.lessonUrl}${partQuery(part)}#player">Part ${part.n}</a><span class="cp-part-moves">: ${part.words}</span></p>`;
+/** Above the first pose of a part (js/lib/form-parts.js): its name, and the way to the lesson that repeats it. Where a segment of ATA's sheet begins,
+ *  the same line says it, so that a pose never has two. On the chart it stands on the picture: in a kick with the left leg she stands at the left
+ *  there, so the words go to the right of her head. */
+const partLine = (c, { part, segment, kick, name }) => (part || segment ? `<p class="cp-part${kick && name.startsWith('Left ') ? ' is-right' : ''}">${[
+  part && `<a href="${c.lessonUrl}${partQuery(part)}#player">Part ${part.n}</a><span class="cp-part-moves">: ${part.words}</span>`,
+  segment && `<span class="cp-segment">Segment ${segment}</span>`].filter(Boolean).join('<span class="cp-part-dot"> · </span>')}</p>` : '');
 /* On paper six poses stand in a row and five rows on the first sheet. From the sixth row on the first pose says which form it is: a second sheet has
    no title, and not every browser can print one there. */
 const PAPER_ROW = 6;
 const pages = (s) => (s.pdfPages ? ` (PDF pages ${s.pdfPages[0]}–${s.pdfPages.at(-1)})` : '');
 
+/** Where the Korean names are from. An ATA form has none: the note above its poses says so, because a part of its own would be one more sheet of paper. */
+const renderNames = ({ namesNote: { text, sources }, words }) => `<section class="cp-sources" aria-labelledby="cp-names-title">
+<h2 id="cp-names-title">Korean names of the movements</h2>
+<p>${esc(text)}</p>
+${sources.length ? `<ul>\n${sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('\n')}\n</ul>\n` : ''}${words.length ? `<p class="cp-words">In the glossary: ${words.map(([name, id]) => `<a href="/glossary.html#${id}">${esc(name)}</a>`).join(', ')}</p>\n` : ''}</section>
+`;
+
 export function renderCompanion(c) {
-  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${r.part ? partLine(c, r.part) : ''}${figure(r)}<p class="cp-head"><a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>`
+  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${partLine(c, r)}${figure(r)}<p class="cp-head"><b class="cp-no">${esc(r.no)}</b> <a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>${r.also ? ` <span class="cp-also">(${esc(r.also)})</span>` : ''}`
     + (r.names.length ? ` <span class="cp-ko">${r.names.map(({ text, lang }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : esc(text))).join('')}</span>` : '') + '</p>'
     + `<p class="cp-meta"${r.n > 5 * PAPER_ROW && r.n % PAPER_ROW === 1 ? ` data-form="${esc(c.name)}"` : ''}><span class="cp-count">${esc(r.label)}</span>${r.turn ? ` <span class="cp-turn">${esc(r.turn)}</span>` : ''}${r.kihap ? ' <span class="cp-kihap">Kihap</span>' : ''}</p>`
     + `<p class="cp-say">${esc(r.say)}</p></li>`).join('\n');
+  // With these a form or two would need one sheet of paper more. The ITF patterns had the text about the name before, and have the room for it.
+  const screen = c.category === 'itf' ? '' : ' cp-screen';
+  // The Danish book is a reference for the movements too: it stands in one list only.
+  const nameList = c.nameSources.filter((s) => !c.references.sources.some(({ url }) => url === s.url));
+  const paper = paperNotes(c.rows, c.sideways);
   const sources = c.references.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>${pages(s)}</li>`).join('\n');
-  return `<div class="page-hero cp-hero"><div class="container">
-<p class="section-label on-dark">Read and print companion</p>
+  return `<div class="page-hero cp-hero prints-chart" id="large"><div class="container">
+<p class="section-label on-dark">Read or print</p>
 <h1>${esc(c.name)} <span class="kr-title" lang="ko">${esc(c.korean)}</span></h1>
 <p class="cp-meta-line">${esc(c.style)} · ${c.rows.length} study poses · ${countPhrase(c.count)}</p>
 <p class="cp-meta-line">${esc(c.belt)}. Schools differ.</p>
-<p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All companions</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this companion</button></p>
 <fieldset class="cp-paper" id="cp-paper" hidden><legend>On paper</legend>
 <label for="cp-paper-pictures"><input type="radio" id="cp-paper-pictures" name="cp-paper" value="pictures" checked> With pictures</label>
+<label for="cp-paper-large"><input type="radio" id="cp-paper-large" name="cp-paper" value="large"> Large print</label>
 <label for="cp-paper-words"><input type="radio" id="cp-paper-words" name="cp-paper" value="words"> Words only</label></fieldset>
+<p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All sheets</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this sheet</button></p>
 </div></div>
 <div class="container cp-main prints-chart">
-<p class="cp-note"><span class="cp-note-counts">${esc(NOTE)}</span> ${esc(NOTE_SIDES)} <span id="cp-note-link">${esc(NOTE_LINK)}</span></p>
+<p class="cp-note cp-page-note"><span class="cp-note-counts">${esc(NOTE)}</span> ${esc(NOTE_SIDES)} <span id="cp-note-link">${esc(NOTE_LINK)}</span></p>
+<p class="cp-note cp-paper-note">${esc(paper.all)} <span class="cp-paper-pictures">${esc(paper.pictures)}</span></p>
 <p class="cp-print-url">Lesson: https://tkdflow.com${c.lessonUrl}</p>
 <p class="cp-lacks">${esc(LACKS)}</p>
-${c.about ? `<p class="cp-about">${esc(c.about)}</p>\n` : ''}<p class="cp-to-poses"><a href="#cp-poses-title">Go to the poses</a></p>
+<p class="cp-about${screen}">${[esc(c.about), c.word && esc(`${c.word.term} ${c.word.text}`), c.sign && `Sign: ${esc(c.sign)}.`, c.line && `Line on the floor: ${lineSign(c.line)}, ${esc(c.line.text)}`].filter(Boolean).join(' ')}</p>
+<p class="cp-news">${esc(c.news)}</p>
+<p class="cp-to-poses"><a href="#cp-poses-title">Go to the poses</a></p>
 ${renderFloor(c)}
 ${testHead(c.id)}
-<p class="cp-note cp-fig-note">${esc(pictureNote(c.sideways))}</p>
+${c.sheetNote ? `<p class="cp-note cp-sheet-note">${esc(c.sheetNote.names)} <span class="cp-sheet-more">${esc(`${c.sheetNote.more} ${c.namesNote.text}`)}</span></p>\n` : ''}<p class="cp-note cp-fig-note">${esc(pictureNote(c.sideways))}</p>
 <ol class="cp-poses" role="list" aria-labelledby="cp-poses-title">
 ${rows}
 </ol>
 ${TEST_END}
 ${c.judged}
-${c.nameSources.length ? `<section class="cp-sources" aria-labelledby="cp-name-title">
-<h2 id="cp-name-title">Name, number and belt</h2>
+<section class="cp-sources${screen}" aria-labelledby="cp-name-title">
+<h2 id="cp-name-title">${c.nameTitle}</h2>
 <ul>
-${c.nameSources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('\n')}
+${nameList.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('\n')}
 </ul>
 </section>
-` : ''}<section class="cp-sources" aria-labelledby="cp-sources-title">
+<section class="cp-sources" aria-labelledby="cp-sources-title">
 <h2 id="cp-sources-title">Sources</h2>
 <p>${esc(c.references.label)}:</p>
 <ul>
@@ -209,18 +240,14 @@ ${sources}
 </ul>
 <p>${esc(VOICE)}</p>
 </section>
-<section class="cp-sources" aria-labelledby="cp-names-title">
-<h2 id="cp-names-title">Korean names of the movements</h2>
-<p>${esc(c.namesNote.text)}</p>
-${c.namesNote.sources.length ? `<ul>\n${c.namesNote.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('\n')}\n</ul>\n` : ''}${c.words.length ? `<p class="cp-words">In the glossary: ${c.words.map(([name, id]) => `<a href="/glossary.html#${id}">${esc(name)}</a>`).join(', ')}</p>\n` : ''}</section>
-</div>`;
+${c.sheetNote ? '' : renderNames(c)}</div>`;
 }
 
 export function renderIndexList(list) {
   return ['wt', 'itf', 'ata'].map((style) => {
     const items = list.filter((c) => c.category === style).map((f) => {
       const c = companion(f);
-      return `<li><a href="/${pageFile(c.id)}">${esc(c.name)}</a> <span lang="ko">${esc(c.korean)}</span> <span class="cp-index-meta">${c.rows.length} study poses · <a href="${c.lessonUrl}">lesson</a></span></li>`;
+      return `<li><a href="/${pageFile(c.id)}">${esc(c.name)}</a> <span lang="ko">${esc(c.korean)}</span> <span class="cp-index-meta">${c.rows.length} study poses · <a href="${c.lessonUrl}">lesson</a> · <a href="/${pageFile(c.id)}#large">large print</a></span></li>`;
     }).join('\n');
     return `<section class="cp-index-group" aria-labelledby="cp-${style}"><h2 id="cp-${style}">${esc(STYLE[style])}</h2>\n<ul class="cp-index" role="list">\n${items}\n</ul></section>`;
   }).join('\n');
@@ -232,7 +259,7 @@ const skeleton = (marker) => `<!DOCTYPE html>
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/companion.css">
 <script type="module" src="/js/pages/companion.js"></script>
-</head><body data-page="forms">
+</head><body data-page="forms" data-paper="own">
 <!-- layout:header -->
 <!-- /layout:header -->
 <main id="main" tabindex="-1">
@@ -252,9 +279,9 @@ function fill(html, marker, content, file) {
 
 export const FACTS = 'data/form-facts.json';
 /** Small public facts for the comparison page, from the same lesson data the
- *  companions use: study poses and the number of movements each lesson states. */
+ *  companions use: study poses, the number of movements each lesson states, and the names of what is new in the form. */
 export function renderFacts(list) {
-  const forms = Object.fromEntries(list.map((f) => { const c = companion(f); return [f.id, { studyPoses: c.rows.length, referenceCounts: c.count.value }]; }));
+  const forms = Object.fromEntries(list.map((f) => { const c = companion(f); return [f.id, { studyPoses: c.rows.length, referenceCounts: c.count.value, news: newIn(f).map((item) => item.name) }]; }));
   return JSON.stringify({ version: 1, forms }, null, 1) + '\n';
 }
 

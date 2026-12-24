@@ -38,6 +38,8 @@ function books(points, pageLinks) {
     return `${name}${s.note ? ` (${esc(s.note)})` : ''}, ${numbers.length > 1 ? 'pages' : 'page'} ${numbers.map((n) => (pageLinks ? `<a href="${esc(s.url)}#page=${n}">${n}</a>` : n)).join(', ')}`;
   });
 }
+/** The books behind one sentence, in one line. */
+export const sourceLine = (from) => books([{ from }], true).join('; ');
 const bookList = (points, cls, pageLinks = true) => `<ul class="${cls}">${books(points, pageLinks).map((b) => `<li>${b}</li>`).join('')}</ul>`;
 
 /** “Poses 3 and 9”, each number a link. */
@@ -45,7 +47,10 @@ function poseLinks(poses, href) {
   const links = poses.map((n, i) => (i ? `<a href="${href(n)}" aria-label="Pose ${n}">${n}</a>` : `<a href="${href(n)}">Pose${poses.length > 1 ? 's' : ''} ${n}</a>`));
   return `<strong>${links.length > 1 ? `${links.slice(0, -1).join(', ')} and ${links.at(-1)}` : links[0]}:</strong> `;
 }
-const pointList = (points, cls, href) => `<ul class="${cls}">\n${points.map((p) => `<li>${p.poses ? poseLinks(p.poses, href) : ''}${esc(p.do)}${p.miss ? ` <span class="judged-miss"><b>Mistake:</b> ${esc(p.miss)}</span>` : ''}</li>`).join('\n')}\n</ul>`;
+/** Where the point about a pose stands in its lesson: “judged-7”, by the first pose that it names. A pose with more than one point leads to the first. */
+export const judgedPlace = (points, pose) => { const point = points.find((p) => p.poses?.includes(pose)); return point && `judged-${point.poses[0]}`; };
+/** `places`: each point can be linked to. (Two points that begin with the same pose stand one below the other: the link leads to the first.) */
+const pointList = (points, cls, href, places) => `<ul class="${cls}">\n${points.map((p, i) => `<li${places && p.poses && points.findIndex((q) => q.poses?.[0] === p.poses[0]) === i ? ` id="judged-${p.poses[0]}"` : ''}>${p.poses ? poseLinks(p.poses, href) : ''}${esc(p.do)}${p.miss ? ` <span class="judged-miss"><b>Mistake:</b> ${esc(p.miss)}</span>` : ''}</li>`).join('\n')}\n</ul>`;
 
 /* Whose rules, and that they are not everybody's. A belt test is not a tournament, and a reader who has one soon must see that here. */
 const WHO = {
@@ -61,7 +66,7 @@ const MORE = { wt: ['ft-judged-wt', 'What judges look at in every World Taekwond
 function body(form, cls, href, pageLinks) {
   const points = judgedPoints(form), [id, more] = MORE[form.category];
   return `<p>${WHO[form.category](form, points)} ${LIMITS}</p>
-${pointList(points, `${cls}-points`, href)}
+${pointList(points, `${cls}-points`, href, pageLinks !== false)}
 <p class="${cls}-more"><a href="${GUIDE}#${id}">${more}</a></p>
 <p class="${cls}-from">Where this is written:</p>
 ${bookList(points, `${cls}-books`, pageLinks)}`;

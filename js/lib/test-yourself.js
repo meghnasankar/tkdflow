@@ -57,7 +57,7 @@ export function setUpTest(toggle) {
   const hint = $('cp-hint'), paper = $('cp-paper');
   const heroPrint = document.querySelector('.cp-actions [data-print]'), printLabel = heroPrint.textContent;
   const key = `tkdflow.test-yourself.${toggle.dataset.testYourself}`;
-  const rows = [...list.querySelectorAll('li')];
+  const rows = [...list.querySelectorAll('li[id]')];
   const count = rows.length, choices = panel.querySelectorAll('input');
 
   let text = null;

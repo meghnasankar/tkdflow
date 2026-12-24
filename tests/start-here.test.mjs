@@ -80,9 +80,11 @@ test('lesson tools described are the controls the lesson player actually has',()
  assert.deepEqual(pad,['Move camera left','Move camera right','Raise camera','Lower camera','Zoom out','Zoom in','Reset camera','From behind the performer']);
  assert.match(tools,/move left or right \(each press goes to the next side\), raise or lower, and zoom out or in\. From behind shows [^.]*, and Reset goes back to the front\./);
  const ways=[...lesson.match(/<select [^>]*id="practice"[^]*?<\/select>/)[0].matchAll(/<option [^>]*>([^<]+)</g)].map(m=>m[1]);
- assert.deepEqual(ways,['The whole form','Part 1: 1 to 6','Part 2: 7 to 12','Part 3: 13 to 18','Repeat this move','From … to …']);for(const w of ['The whole form','Part 1, Part 2','Repeat this move','From … to …'])assert.ok(tools.includes(w),`${w} is explained`);
- for(const w of ['One move at a time','Practice this part','Small step back','Small step forward','First pose','Last pose','Replay move','Full screen','Leave full screen','Learn it part by part'])assert.ok(tools.includes(w)&&(lesson.includes(w)||read('js/pages/lesson-player.js').includes(w)),w);
- assert.match(tools,/The player opens the next lesson with the speed, the voice, the effects, One move at a time and the side you used last\. This browser keeps them/);
+ assert.deepEqual(ways,['The whole form','Repeat the whole form','Part 1: 1 to 6','Part 2: 7 to 12','Part 3: 13 to 18','Repeat this move','From … to …']);for(const w of ['The whole form','Repeat the whole form','Part 1, Part 2','Repeat this move','From … to …'])assert.ok(tools.includes(w),`${w} is explained`);
+ for(const w of ['One move at a time','Practice this part','Small step back','Small step forward','First pose','Last pose','Replay move','Full screen','Leave full screen','Learn it part by part','Next move','After each move','Count 3-2-1 first','Show all controls'])assert.ok(tools.includes(w)&&(lesson.includes(w)||lesson.replace(/<\/?span[^>]*>/g,'').includes(w)||read('js/pages/lesson-player.js').includes(w)||read('js/lib/hands-free.js').includes(w)),w);
+ assert.match(tools,/One move at a time With this switch on, the player waits in the finished move until you press “Next move,”[^.]*\. If you chose 2, 4 or 8 seconds under “After each move,” it goes on by itself \(see Hands-free\)\./);
+ assert.match(tools,/set “After each move” to 2, 4 or 8 seconds, then press Play\./,'the large view opens with Play');
+ assert.match(tools,/The player opens the next lesson with the speed, the voice, the effects, One move at a time, the pause after a move, the countdown and the side you used last\. This browser keeps them/);
  assert.match(tools,/“Test yourself: which move comes next\?” above each lesson’s pose list/);assert.match(lesson,/>Test yourself: which move comes next\?<\/a>/);
  const keys=[...lesson.match(/<p class="player-keys"[^]*?<\/p>/)[0].matchAll(/<kbd>([^<]+)<\/kbd>/g)].map(m=>m[1]);
  for(const k of keys)assert.ok(tools.includes(k),`key ${k} is explained`);

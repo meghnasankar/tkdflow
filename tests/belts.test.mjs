@@ -69,6 +69,12 @@ test('least times and ages for black belts are those of the papers',()=>{
  assert.deepEqual(whole('ata'),['2nd, recommended|1 year|see below','3rd|2 years|see below','4th|3 years|18','5th|4 years|22','6th|5 years|27','7th|6 years|33','8th|7 years|40','9th|8 years|48']);
 });
 
+test('the time from belt to belt names the year before the black belt, and does not promise four months where a step may be skipped',()=>{
+ const text=read('belts.html').split('id="bo-between"')[1].split('<h3')[0].replace(/<[^>]+>/g,'');
+ assert.match(text,/six months for the last step between color belts\. From there to the black belt it is at least one more year/);
+ assert.match(text,/in the WT rules it takes at least four months to get it\. The ITF rules let a student skip the first step/);
+});
+
 test('the small belts of other federations have their names and grades too',()=>{
  const small=id=>{const at=main.indexOf(`id="bo-wt-${id}"`);assert.ok(at>0,id);return [...main.slice(at,main.indexOf('</ul>',at)).matchAll(/<li><svg.*?<\/svg>(.*?)<\/li>/g)].map(m=>plain(m[1]));};
  assert.deepEqual(small('denmark'),['White with a yellow stripe','Yellow','Orange','Green','Blue','Blue with a red stripe','Red','Red with a black stripe','Red with 2 black stripes','Red with 3 black stripes'].map((name,i)=>`${name} ${nth(10-i)} geup`));
@@ -184,7 +190,7 @@ test('the ways to the page: Start here, first class, belt test, library, footer,
  for(const page of ['start-here.html','first-class.html','belt-test.html','forms.html']){const body=read(page);assert.match(body.slice(body.indexOf('<main'),body.indexOf('</main>')),/href="\/belts\.html"/,page);}
  assert.match(read('layout/footer.html'),/<li><a href="\/belts\.html">Belts in order<\/a><\/li>/);assert.match(read('sitemap.xml'),/belts\.html/);
  const site=prepareSite(JSON.parse(read('data/search-index.json')));
- for(const [q,want] of [['belt order',''],['belts in order',''],['belt ranks',''],['what comes after green belt','#bo-after-green'],['what comes after white belt','#bo-after-white'],['what comes after yellow belt','#bo-after-yellow'],['what comes after blue belt','#bo-after-blue'],['what is after red belt','#bo-after-red'],['next belt after yellow','#bo-after-yellow'],['next belt after orange','#bo-ata'],['what comes after camo belt','#bo-ata'],['yellow belt with green stripe','#bo-stripe'],['yellow belt green stripe','#bo-stripe'],['camo belt','#bo-camo'],['purple belt','#bo-purple'],['brown belt','#bo-purple'],['gup','#bo-itf'],['how long does it take to get a black belt','#bo-time']]){
+ for(const [q,want] of [['belt order',''],['belts in order',''],['belt ranks',''],['what comes after green belt','#bo-after-green'],['what comes after white belt','#bo-after-white'],['what comes after yellow belt','#bo-after-yellow'],['what comes after blue belt','#bo-after-blue'],['what is after red belt','#bo-after-red'],['next belt after yellow','#bo-after-yellow'],['next belt after orange','#bo-ata'],['what comes after camo belt','#bo-ata'],['yellow belt with green stripe','#bo-stripe'],['yellow belt green stripe','#bo-stripe'],['camo belt','#bo-camo'],['purple belt','#bo-purple'],['brown belt','#bo-purple'],['gup','#bo-words'],['how long does it take to get a black belt','#bo-time']]){
   const pages=searchSite(site,q).groups.find(g=>g.id==='pages');assert.equal(pages?.items[0].href,`/belts.html${want}`,q);
  }
 });

@@ -7,6 +7,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {installDom,settle} from './helpers/mini-dom.mjs';
 import {parseInto} from './helpers/mini-html.mjs';
 import {parseCompare,compareQuery,factRows,sharedLines,factsProblem} from '../js/lib/form-compare.js';
+import {newIn} from '../scripts/form-news.mjs';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const forms=JSON.parse(read('data/forms.json')),facts=JSON.parse(read('data/form-facts.json'));
@@ -31,7 +32,7 @@ test('the generated counts match what each published companion states',()=>{
  for(const id of ids){
   const m=read(`companions/${id}.html`).match(/(\d+) study poses · (\d+) /);
   assert.ok(m,`${id} companion states its counts`);
-  assert.deepEqual(facts.forms[id],{studyPoses:Number(m[1]),referenceCounts:Number(m[2])},id);
+  const {news,...counts}=facts.forms[id];assert.deepEqual(counts,{studyPoses:Number(m[1]),referenceCounts:Number(m[2])},id);assert.deepEqual(news,newIn(byId.get(id)).map(i=>i.name),id);
  }
  assert.ok(factsProblem({version:1,forms:{nope:{studyPoses:1,referenceCounts:1}}},ids));
  assert.ok(factsProblem({version:1,forms:{koryo:{studyPoses:0,referenceCounts:1}}},ids));
@@ -39,8 +40,11 @@ test('the generated counts match what each published companion states',()=>{
 
 test('each card shows only catalogue facts and the counts, and neutral shared lines',()=>{
  const koryo=byId.get('koryo');
- assert.deepEqual(factRows(koryo,facts.forms).map(r=>r[0]),['Style','Series','Typical belt / level','Movements','Study poses'],'no difficulty or review rows');
- assert.deepEqual(factRows(koryo,facts.forms).slice(2),[['Typical belt / level',koryo.beltLabel],['Movements','30'],['Study poses','52']]);
+ assert.deepEqual(factRows(koryo,facts.forms).map(r=>r[0]),['Style','Series','Typical belt / level','Movements','Study poses','New in it'],'no difficulty or review rows');
+ assert.deepEqual(factRows(koryo,facts.forms).slice(2),[['Typical belt / level',koryo.beltLabel],['Movements','30'],['Study poses','52'],['New in it',`Tongmilgi ready stance; Two side kicks in a row; and ${newIn(koryo).length-2} more`]]);
+ assert.equal(factRows(byId.get('chon-ji'),facts.forms).at(-1)[0],'Techniques in it','in the first form of a style everything is new');
+ assert.equal(factRows(byId.get('taegeuk-2'),facts.forms).at(-1)[1],'High punch');
+ assert.ok(factsProblem({version:1,forms:{koryo:{studyPoses:1,referenceCounts:1}}},ids),'without the list');
  const belt=id=>factRows(byId.get(id),null)[2][1];
  assert.equal(belt('taegeuk-1'),'White or Yellow Belt','the first WT form is under two colors in the library');for(const id of ids)if(id!=='taegeuk-1')assert.equal(belt(id),byId.get(id).beltLabel);
  assert.deepEqual(factRows(koryo,null).map(r=>r[0]),['Style','Series','Typical belt / level'],'without the counts file only catalogue facts');
@@ -71,7 +75,7 @@ test('page: a shared address shows the pair with correct facts, links and the sc
   assert.equal(p.$('cf-nojs').hidden,true);assert.equal(p.$('cf-app').hidden,false);
   const [a,b]=p.cards();
   assert.equal(a.querySelector('h2').textContent,'Koryo');assert.equal(b.querySelector('h2').textContent,'Taegeuk Il Jang');
-  assert.deepEqual(p.facts(a),[['Style','WT / Kukkiwon'],['Series',byId.get('koryo').series],['Typical belt / level',byId.get('koryo').beltLabel],['Movements','30'],['Study poses','52']]);
+  assert.deepEqual(p.facts(a),[['Style','WT / Kukkiwon'],['Series',byId.get('koryo').series],['Typical belt / level',byId.get('koryo').beltLabel],['Movements','30'],['Study poses','52'],factRows(byId.get('koryo'),facts.forms).at(-1)]);
   const img=a.querySelector('img');assert.equal(img.getAttribute('src'),byId.get('koryo').thumbnail.src);assert.equal(img.getAttribute('alt'),byId.get('koryo').thumbnail.alt);
   for(const link of a.querySelectorAll('a')){const href=link.getAttribute('href'),file=href.split('?')[0].replace(/^\//,'');assert.ok(existsSync(new URL('../'+file,import.meta.url)),href);}
   assert.deepEqual(a.querySelectorAll('a').map(l=>l.getAttribute('href')),['/koryo.html','/companions/koryo.html','/forms.html?q=Koryo']);

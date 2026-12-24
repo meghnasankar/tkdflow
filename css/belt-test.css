@@ -14,7 +14,7 @@
 
 @media print {
   @page { margin: 12mm; }
-  #main .ft-main > :not(#bt-plan), #bt-plan > .section-label, #bt-choose, .bt-early, #bt-tools > .field-help, .ft-items .ft-source { display: none !important; }
+  #main .ft-main > :not(#bt-plan), #bt-plan > .section-label, #bt-choose, .bt-weeks, .bt-early, #bt-tools > .field-help, .ft-items .ft-source { display: none !important; }
   /* One page: smaller letters, and no boxes around the steps. */
   #bt-plan { margin: 0; font-size: 10.5pt; }
   #bt-plan h2 { margin: 0 0 4pt; font-size: 17pt; }

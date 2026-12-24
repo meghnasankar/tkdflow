@@ -28,3 +28,27 @@ test('the names in the header stay on one line; in the menu of a phone long ones
   assert.match(css, /\.nav-links a:not\(\.btn\) \{\s*display: block; white-space: nowrap;/);
   assert.equal(css.match(/\.nav-links a:not\(\.btn\) \{ padding: 12px 14px; font-size: 1rem; white-space: normal; \}/g)?.length, 2, 'with and without container queries');
 });
+
+/** What a rule for exactly this selector sets, among the rules in `css`; the last one wins, as in a browser. */
+const last = (css, selector, property) => [...css.matchAll(/(?:^|[}\n])\s*([^{}@]+?)\s*\{([^{}]*)\}/g)].filter((m) => m[1] === selector)
+  .map((m) => new RegExp(`(?:^|[;\\s])${property}: ([^;]+);`).exec(m[2])?.[1]).filter(Boolean).at(-1);
+/** The rules inside `head { … }`, whose closing brace stands at the depth of its first line. */
+const inside = (css, head) => { const at = css.indexOf(`\n${head} {`), indent = /^ */.exec(head)[0]; assert.ok(at >= 0, head); return css.slice(at + head.length + 3, css.indexOf(`\n${indent}}`, at)); };
+
+test('“Home” and the words beside “Practice” are in the folded menu only, with and without container queries; very large letters leave the words out', () => {
+  const css = read('styles.css').replace(/\/\*[^]*?\*\//g, ''), home = '.nav-links > li:first-child';
+  assert.match(read('layout/header.html'), /<ul class="nav-links" id="site-nav">\s*<li><a href="\/" data-nav="home">Home<\/a>/, 'the first entry is Home');
+  const always = css.slice(css.indexOf('\n.navbar {'), css.indexOf('@container')), older = inside(css, '@supports not (container-type: inline-size)');
+  assert.equal(last(always, home, 'display'), 'none', 'a wide header has no room for it');
+  assert.equal(last(always, '.nav-note', 'display'), 'none');
+  const kinds = [[css, (width) => `@container header (${width})`], [`\n${older}`, (width) => `  @media (${width})`]];
+  for (const [sheet, head] of kinds) {
+    const folded = inside(sheet, head('max-width: 59.75em')), large = inside(sheet, head('max-width: 16em'));
+    assert.equal(last(folded, home, 'display'), 'block', head('max-width: 59.75em'));
+    assert.equal(last(folded, '.nav-note', 'display'), 'inline');
+    // 16em: a phone of 390 px from letters of 25 px on, one of 320 px from 20 px on.
+    assert.equal(last(large, '.nav-note', 'display'), 'none', head('max-width: 16em'));
+    assert.ok(sheet.indexOf(head('max-width: 16em')) > sheet.indexOf(head('max-width: 59.75em')), 'after the rules it changes');
+    assert.equal(last(large, home, 'display'), undefined, 'Home stays');
+  }
+});

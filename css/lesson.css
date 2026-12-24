@@ -1,13 +1,24 @@
 /* The block on top is low, so that the whole performer and "Play lesson" stand on a phone's first screen. What the form means is
-   further down, under "About this form". */
+   further down, under "About this form"; the link to it stands beside the way back and takes no height. */
 .page-hero.lesson-top { padding: 0 0 11px; }
 .lesson-top .container { display: grid; justify-items: start; }
 .page-hero.lesson-top .back-link { align-items: center; min-height: 44px; margin: 0; }
+/* The way back, the meaning and the sheet to print stand in one row, so that the player stays where it is. “This form” goes to a second line, which
+   is not seen, where the row has no room for it (narrow phones, large letters); a screen reader says all of it. */
+.page-hero.lesson-top .lesson-ways { display: flex; flex-wrap: wrap; column-gap: 24px; width: 100%; max-width: none; margin: 0; }
+.page-hero.lesson-top .lesson-ways .lesson-print {
+  display: flex; flex: 1 1 2.6em; flex-wrap: wrap; justify-content: flex-end; gap: 0; min-width: 44px; min-width: max(44px, 2.4em); max-width: 8em; height: 44px; height: max(44px, 1.6em);
+  line-height: 44px; line-height: max(44px, 1.6em); overflow: hidden;
+}
+.lesson-print-what { white-space: pre; }
+.lesson-ways .back-link + .back-link { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 34em) { .page-hero.lesson-top .lesson-ways .lesson-print { flex: 0 0 auto; max-width: none; } }   /* em: with large letters there is less room */
 .page-hero.lesson-top h1 { margin: 0; line-height: 1.15; }
 .page-hero.lesson-top .lesson-line { margin: 3px 0 0; font-size: .87rem; line-height: 1.45; text-wrap: balance; }
 /* From 360 px on, “Taegeuk Sam Jang 태극 3장” and the line below it stay on one line each. */
 @media (max-width: 374px) {
   .page-hero.lesson-top h1 { font-size: 1.7rem; }
+  .page-hero.lesson-top .lesson-ways { column-gap: 8px; }
   .page-hero.lesson-top .lesson-line { font-size: .84rem; }
 }
 @media (min-width: 961px) {
@@ -42,6 +53,7 @@ main :is(a, button, input, select, textarea, summary, [tabindex]) { scroll-margi
 .move-info { padding: 10px 18px; }
 .move-counter { font-size: .78rem; font-weight: 700; color: var(--gray-600); text-transform: uppercase; letter-spacing: .05em; }
 .move-name { font-size: 1.05rem; color: var(--navy); margin: 2px 0; }
+.also-name { display: inline-block; font-size: .86em; font-weight: 500; color: var(--gray-600); }   /* our word, after the one on ATA's sheet; it moves to the next line as a whole */
 /* The Korean name, and in our letters beside it. Hangul breaks between words only. */
 .move-korean { font-size: .84rem; line-height: 1.35; color: var(--gray-600); word-break: keep-all; }
 .move-korean:empty { display: none; }
@@ -94,6 +106,9 @@ main :is(a, button, input, select, textarea, summary, [tabindex]) { scroll-margi
 .move-panel-header { padding: 14px 18px; background: var(--navy); color: white; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; }
 .move-panel-header h2 { color: white; font-size: 1rem; }
 .move-panel-header span { font-size: .8rem; color: rgba(255,255,255,.78); }
+.move-panel-note { padding: 10px 18px 0; font-size: .82rem; line-height: 1.5; color: var(--gray-600); }
+/* Where a segment of ATA's form sheet begins: a line and its number. */
+.move-segment { padding: 8px 16px 2px; border-top: 2px solid var(--gray-300); font-size: .78rem; font-weight: 700; color: var(--navy); }
 .move-list { max-height: 620px; overflow-y: auto; list-style: none; position: relative; }
 .move-list:empty { height: 620px; }   /* the poses come with the script: what stands below them keeps its place */
 .move-row {
@@ -269,6 +284,14 @@ body:not(.lesson-study) .progress-line { flex-basis: 7rem; }
 }
 .lesson-ctrl.lesson-tool { width: auto; height: auto; min-height: 44px; padding: 4px 8px; justify-content: flex-start; gap: 6px; font-size: .82rem; font-weight: 600; line-height: 1.2; text-align: left; }
 .lesson-tool > [aria-hidden] { flex: 0 0 20px; text-align: center; }
+/* What comes after a move, and the countdown: the first two in “More”. */
+.lesson-more .lesson-next { flex-direction: column; align-items: stretch; justify-content: center; gap: 2px; font-size: .74rem; line-height: 1.2; }
+.lesson-more .lesson-next .speed-select { width: 100%; min-width: 0; }
+.lesson-count[aria-checked="true"] .step-track { background: var(--navy); border-color: var(--navy); }
+.lesson-tools-box .lesson-count[aria-checked="true"] > .step-track::before { left: 18px; background: var(--white); }
+.lesson-tools-box .lesson-count.lesson-tool > .step-track { flex: none; width: 36px; height: 20px; border-radius: 12px; }
+.lesson-tools-box .lesson-count > .step-track::before { top: 2px; left: 2px; width: 12px; height: 12px; }
+#btn-count span span { white-space: nowrap; }   /* 3-2-1 stays in one piece */
 /* Speed and Practice, and below them one line that says what the chosen way of practicing does. */
 .lesson-pace { flex: 1 0 100%; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; }
 .lesson-pace > .speed-label { flex-wrap: wrap; max-width: 100%; }
@@ -303,10 +326,11 @@ body:not(.lesson-study) .progress-line { flex-basis: 7rem; }
 }
 @media (max-width: 345px) { .move-info { min-height: 9.4rem; } }
 @media (max-width: 389px) { .lesson-controls { column-gap: 4px; } }   /* 360 px: the switch still fits beside Play */
-/* First play: a large "Play lesson" button centered over the view until playback first starts. The layer
-   itself takes no pointer events, so dragging anywhere around the button still turns the camera. The line about a voice that is off
-   stands at its foot; where the view is too low for both, the button moves up. */
-.lesson-over { position: absolute; inset: 0; display: grid; grid-template: minmax(0,1fr) auto minmax(min-content,1fr) / minmax(0,1fr); justify-items: center; padding: 8px; pointer-events: none; }
+/* First play: a large "Play lesson" button over the lower part of the view until playback first starts: over the legs, because the ready
+   stance is a pose to look at and its hands are at the belt or higher. The layer itself takes no pointer events, so dragging anywhere
+   around the button still turns the camera. The line about a voice that is off stands in the corner beside
+   her head, like the link to the next form. */
+.lesson-over { position: absolute; inset: 0; display: grid; grid-template: minmax(0,1fr) auto / minmax(0,1fr); justify-items: center; padding: 8px; pointer-events: none; }
 .lesson-start { grid-row: 2; }
 .lesson-waiting[hidden] { display: none; }
 /* She is back where the part begins: the picture comes up again instead of jumping there. */
@@ -314,8 +338,10 @@ body:not(.lesson-study) .progress-line { flex-basis: 7rem; }
   #lesson-canvas.is-back { animation: back-again .7s ease-out; }
   @keyframes back-again { from { opacity: 0; } to { opacity: 1; } }
 }
-.lesson-over > .lesson-waiting { grid-row: 3; align-self: end; position: static; max-width: 100%; margin: 4px 0 0; flex-wrap: nowrap; font-size: min(.88rem, 19px); }   /* enlarged letters stop at 19px, as in .lesson-offer: any larger and it fills the view */
-.lesson-over > .lesson-waiting button { flex: none; font-size: min(.83rem, 18px); }
+.lesson-over > .lesson-waiting { top: 8px; right: 8px; bottom: auto; left: auto; max-width: calc(50% - 38px); margin: 0; justify-content: flex-start; font-size: min(.88rem, 19px); line-height: 1.3; }   /* enlarged letters stop at 19px, as in .lesson-offer: any larger and it fills the view */
+.lesson-over > .lesson-waiting { padding: 6px 8px 0 12px; }
+.lesson-over > .lesson-waiting button { flex: none; padding: 0; font-size: min(.83rem, 18px); }
+@media (max-width: 345px) { .lesson-over > .lesson-waiting { font-size: min(.8rem, 16px); line-height: 1.2; } }
 .lesson-start[hidden] { display: none; }
 .lesson-start-button {
   pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -332,6 +358,40 @@ body:not(.lesson-study) .progress-line { flex-basis: 7rem; }
   .lesson-start-button { transition: background-color .15s ease, transform .15s ease; }
   .lesson-start-button:hover { transform: scale(1.03); }
 }
+/* Below the instruction: what explains this pose, and on a narrow screen, where the list is far below, the way to it. The line keeps its height from pose
+   to pose, as the instruction above it does. The words share its width as they need it; only letters that somebody has enlarged take more rows. */
+.pose-line { display: flex; flex-wrap: wrap; gap: 0 16px; min-height: 3.4rem; padding: 0 18px 6px; font-size: .84rem; line-height: 1.3; }
+.pose-words { flex: 1 1 10rem; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 16px; }
+.pose-line a { display: flex; flex-direction: column; justify-content: center; min-width: 44px; min-height: 44px; color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pose-line a:hover { color: var(--navy); }
+.pose-words a > span { font-size: .75rem; font-weight: 400; }
+.pose-words a { flex: 1 1 3rem; min-width: min-content; max-width: max-content; }
+.pose-words > span { flex: 1 1 5.6rem; align-self: center; max-width: 22rem; color: var(--gray-600); }
+.pose-line > .pose-all { flex: none; margin-left: auto; }
+.move-list { scroll-margin-top: 84px; }
+@media (min-width: 961px) { .pose-line > .pose-all { display: none; } }
+@media (max-width: 600px) { .pose-line { min-height: 4.4rem; } .pose-words > span { font-size: .78rem; } }
+@media (max-width: 480px) { .pose-line { gap: 0 12px; padding: 0 14px 4px; font-size: .8rem; } .pose-words { gap: 0 12px; } }
+@media (max-width: 345px) { .pose-line { min-height: 5.4rem; } }
+/* On its side a phone shows the line above the second row of buttons, where Tab reaches it: one row of words, no higher than a finger needs. */
+@media (min-width: 560px) and (max-height: 33.74em) {
+  .pose-line { min-height: 44px; padding-bottom: 0; }
+  .pose-line a { flex-direction: row; align-items: center; justify-content: flex-start; gap: 5px; }
+  /* The rows move together, so that the name of the pose is still seen with Play right below the header. */
+  body:not(.lesson-study) .pose-line { margin-top: -8px; }
+  body:not(.lesson-study) .lesson-more { padding-block: 2px 4px; }
+  body:not(.lesson-study) .move-info { padding-top: 4px; }
+}
+.lesson-study .pose-line { display: none; }
+.move-details.is-empty { padding-block: 0; border: 0; }   /* nothing more to say; its height while the lesson plays: js/lib/pose-more.js */
+.move-details.is-empty > * { display: none; }
+#move-details p { font-size: .88rem; color: var(--gray-600); line-height: 1.5; }
+#move-details p + p, #move-details div + div { margin-top: 6px; }
+#move-details .move-from { font-size: .8rem; }
+#move-details a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.move-korean:not(:empty)::before { content: "Korean: "; }
+.lesson-study .move-korean.move-korean::before { content: none; }   /* every line there goes from the picture */
+@media (max-width: 480px) { .move-korean.has-two::before { content: none; } }   /* two names fill the lines that a phone has for them */
 /* While the voice is still loading: a line at the foot of the view. Only its button takes pointer events, as with "Play lesson". */
 .lesson-waiting {
   position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0 auto; width: fit-content; max-width: calc(100% - 16px); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px;
@@ -376,7 +436,17 @@ body:not(.lesson-study) .progress-line { flex-basis: 7rem; }
 .lesson-study .lesson-controls { padding: 4px 10px; }
 .lesson-study .lesson-more { padding: 4px 10px 3px; border: 0; }
 .lesson-study .progress-wrap { padding: 2px 12px; }
-@media (min-width: 560px) { .lesson-study .lesson-tools-box { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 36rem; } }   /* two rows end above the edge of the screen */
+@media (min-width: 560px) { .lesson-study .lesson-tools-box { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 36rem; } }
+@media (min-width: 560px) { .lesson-study .lesson-next { grid-column: span 2; } }
+/* Full screen has more room above the box than below it, but for the phones held sideways. */
+.lesson-study .lesson-tools-box { top: auto; bottom: calc(100% - 6px); }
+@media (min-width: 560px) and (max-width: 799px) and (max-height: 560px) {
+  .lesson-study .lesson-tools-box { top: calc(100% - 6px); bottom: auto; }
+  .lesson-study .lesson-count { flex-direction: column; justify-content: center; gap: 1px; text-align: center; }
+}
+@media (min-width: 700px) and (max-width: 799px) and (max-height: 360px) {
+  .lesson-study .lesson-tools-box { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 4px; }
+}
 @media(max-width:960px){ .lesson-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "player" "list" "info"; } }
 @media(max-width:400px){
  .lesson-study .player-card { inset: 8px; width: calc(100% - 16px); height: calc(100svh - 16px); max-height: calc(100dvh - 16px); }
@@ -422,6 +492,18 @@ body:not(.lesson-study) .progress-line { flex-basis: 7rem; }
 .lesson-view-note a { color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 480px) { .lesson-view-note { padding: 10px 14px; } }
 
+/* What comes for the first time: by kind, one technique to a line, and two kinds side by side where there is room. */
+.form-news { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 10px 20px; }
+.form-news dt { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--gray-600); font-weight: 700; }
+.form-news ul { list-style: none; padding: 0; }
+.form-news li { line-height: 1.45; }
+.form-news a { display: inline-block; padding: 4px 0; }
+.form-news-also { margin-top: 10px; }
+.form-news .form-news-more { margin-left: 8px; font-size: .85rem; font-weight: 400; color: var(--gray-600); }
+
+.lesson-all-sources { margin-top: 18px; border-top: 1px solid var(--gray-200); }
+.lesson-all-sources > summary { padding: 10px 0; min-height: 44px; font-weight: 600; color: var(--navy); cursor: pointer; }
+.lesson-all-sources { scroll-margin-top: 84px; }
 .lesson-sources { padding-left: 1.25rem; overflow-wrap: anywhere; }
 .lesson-sources li { margin-block: .65rem; }
 
@@ -560,6 +642,8 @@ body:not(.lesson-study) .progress-line { flex-basis: 7rem; }
 /* Link from a lesson's pose list to the cross-lesson technique finder. */
 .move-panel-link { margin: 6px 16px; font-size: .88rem; }
 .move-panel-link a { display: inline-block; padding: 4px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.lesson-test-ways { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; margin: 6px 16px; font-size: .88rem; }
+.lesson-test-ways a { padding: 4px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 
 /* The plan for some days (js/lib/form-days.js), closed at first. */
 .lesson-days { scroll-margin-top: 84px; }
@@ -680,5 +764,41 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
 .judged-from { margin-top: 14px; }
 .judged-from, .judged-books { color: var(--gray-600); font-size: .9rem; overflow-wrap: anywhere; }
 .judged-books { margin-top: 4px; padding-left: 1.2em; list-style: disc; }
+/* A pose links to its own point: that one is marked, because the list has many. */
+.judged-points li { scroll-margin-top: 96px; }
+.judged-points li:target { background: var(--gold-light); box-shadow: 0 0 0 8px var(--gold-light); }
 .lesson-study .lesson-judged { display: none; }
-@media print { .lesson-judged:not([open]) { display: none; } }
+
+/* ── Hands-free practice (js/lib/hands-free.js) ──
+   The number of the countdown lies over the picture in every view. The large view, for somebody who stands two meters away, is full screen with
+   all controls away but a few: the picture, a line for the pause, and the number and name of the movement as large as they fit. */
+.count-in { position: absolute; z-index: 1; top: 50%; left: 50%; display: grid; place-items: center; width: 1.3em; height: 1.3em; border-radius: 50%; background: var(--navy); color: var(--white); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; transform: translate(-50%, -50%); pointer-events: none; }
+.count-in[hidden], .mat-line, .mat-words, .mat-close { display: none; }
+.lesson-mat .player-card { inset: 0; width: 100%; height: 100vh; height: 100svh; max-width: none; max-height: none; border: 0; border-radius: 0; overflow: hidden; background: var(--navy); }
+.lesson-mat .player-region { grid-template: minmax(0,1.1fr) auto minmax(0,1fr) auto / minmax(0,1fr); touch-action: manipulation; }
+.lesson-mat .player-region > *, .lesson-mat .player-card > .lesson-floor, .lesson-mat .lesson-controls > .lesson-step, .lesson-mat .canvas-wrap > .lesson-voice-toggle { display: none; }
+.lesson-mat .player-region > .canvas-wrap { display: block; grid-area: 1 / 1; position: relative; height: auto; min-height: 0; cursor: pointer; }
+.lesson-mat .player-region > .mat-line { display: block; grid-area: 2 / 1; height: 14px; background: var(--gray-600); }
+.page-line { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 6px; background: var(--gray-300); pointer-events: none; }
+.page-line[hidden] { display: none; }
+:is(.mat-line, .page-line) > span { display: block; height: 100%; background: var(--white); transform: scaleX(0); transform-origin: left; }
+.page-line > span { background: var(--navy); }   /* on the light picture the dark part is what is left */
+.lesson-mat .player-region > .mat-words { display: grid; grid-area: 3 / 1; align-content: center; min-width: 0; min-height: 0; margin: 8px 12px; overflow: hidden; color: var(--white); cursor: pointer; }
+.mat-name { color: var(--white); font-weight: 800; line-height: 1.08; text-align: center; overflow-wrap: normal; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.mat-number { display: inline-block; min-width: 1.15em; padding: 0 .22em; border-radius: .2em; background: var(--white); color: var(--navy); }
+.lesson-mat .player-region > .lesson-controls { display: flex; grid-area: 4 / 1; flex-wrap: nowrap; padding: 4px 10px 8px; }
+.lesson-mat .lesson-controls > .lesson-ctrl { flex: none; }
+.lesson-mat .mat-close { display: block; min-width: min-content; min-height: 48px; margin-left: 2px; padding: 3px 8px; border: 1.5px solid var(--gray-300); border-radius: 10px; background: var(--navy); color: var(--white); font-size: min(.8rem, 18px); font-weight: 700; line-height: 1.15; }
+.lesson-mat .lesson-waiting { font-size: max(1rem, min(1.7vw, 3.4vh)); }
+.lesson-waiting.mat-paused { padding: 6px 14px; font-weight: 700; text-align: center; }
+.lesson-mat .lesson-waiting[hidden], .lesson-mat .lesson-waiting.lesson-rest { display: none; }
+.lesson-mat.lesson-study .player-card:has(> .lesson-floor[open]) { display: block; }   /* no room for the open floor pattern beside it */
+@media (forced-colors: active) { :is(.mat-line, .page-line) { forced-color-adjust: none; } }
+/* A phone held sideways, a laptop, a TV: the picture on the left, the words beside it. */
+@media (min-aspect-ratio: 1/1) {
+  .lesson-mat .player-region { grid-template: minmax(0,1fr) auto auto / minmax(0,1fr) minmax(0,1.25fr); }
+  .lesson-mat .player-region > .canvas-wrap { grid-area: 1 / 1 / 3 / 2; }
+  .lesson-mat .player-region > .mat-words { grid-area: 1 / 2; }
+  .lesson-mat .player-region > .lesson-controls { grid-area: 2 / 2; }
+  .lesson-mat .player-region > .mat-line { grid-area: 3 / 1 / 4 / 3; height: max(12px, 2vh); }
+}

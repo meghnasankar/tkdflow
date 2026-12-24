@@ -14,8 +14,9 @@ const TOLD={
  'tkdflow.savedEvents.v1':/Events that you save on the events page stay in this browser/,
  'tkdflow.beltTestPlan.v1':/Checkmarks in the belt test plan and in the first tournament checklists stay in this browser/,
  'tkdflow.tournamentChecklist.v1':/Checkmarks in the belt test plan and in the first tournament checklists stay in this browser/,
+ 'tkdflow.practicePlan.v1':/The practice plan keeps your forms, how well you know them, the date, your practice days and what you checked off in this browser/,
  'tkdflow.schoolForms.v1':/My school’s forms keeps your list in this browser/,
- 'tkdflow.player.v1':/The lesson player keeps your speed, whether the voice, the effects and “One move at a time” are on, and the side you look from in this browser/,
+ 'tkdflow.player.v1':/The lesson player keeps your speed, whether the voice, the effects and “One move at a time” are on, the pause after each move, whether it counts 3-2-1 first, and the side you look from in this browser/,
  'tkdflow.formDays.v1':/Days that you check off under “Learn it part by part” in a lesson stay in this browser/,
  'tkdflow.scoreboard.v1':/the scoreboard keeps the match and any names you type, in this browser tab until you close it/,
  'tkdflow.test-yourself.':/“Test yourself” on a form’s text version keeps your place and the poses you were not sure about/,
@@ -24,7 +25,7 @@ const TOLD={
  'tkdflow.returnTo.v1':/this tab also keeps the address of that page/,
 };
 /** Names of files, events and channels: nothing is kept under them. */
-const OTHER=new Set(['tkdflow-','tkdflow-avatar-v2','tkdflow-saved-events.ics','tkdflow-school-forms','tkdflow-school-forms.json','tkdflow.returnTo','tkdflow:session']);
+const OTHER=new Set(['tkdflow-','tkdflow-avatar-v2','tkdflow-practice-plan.ics','tkdflow-saved-events.ics','tkdflow-school-forms','tkdflow-school-forms.json','tkdflow.returnTo','tkdflow:session']);
 
 test('everything the site keeps in the browser is told in the privacy text on About',()=>{
  const files=readdirSync(new URL('../js/',import.meta.url),{recursive:true}).filter(f=>String(f).endsWith('.js')),found=new Set();
@@ -34,8 +35,8 @@ test('everything the site keeps in the browser is told in the privacy text on Ab
 });
 
 test('what somebody collects here over weeks comes with a word about Safari, which forgets it after a week without a visit',()=>{
- for(const page of ['belt-test.html','first-tournament.html','school-forms.html','js/pages/events.js','koryo.html'])assert.match(read(page),/only in this browser|in this browser only/,page);
- for(const page of ['belt-test.html','first-tournament.html','school-forms.html','js/pages/events.js','koryo.html'])assert.match(read(page),/Safari may delete (?:them|it) if you do not visit TKDflow for a week/,page);
+ for(const page of ['belt-test.html','first-tournament.html','school-forms.html','js/pages/events.js','koryo.html','js/pages/practice-plan.js'])assert.match(read(page),/only in this browser|in this browser only/,page);
+ for(const page of ['belt-test.html','first-tournament.html','school-forms.html','js/pages/events.js','koryo.html','js/pages/practice-plan.js'])assert.match(read(page),/Safari may delete (?:them|it) if you do not visit TKDflow for a week/,page);
 });
 
 test('the privacy text tells that a lesson asks the account service, also for somebody without an account',()=>{

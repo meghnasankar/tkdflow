@@ -20,8 +20,8 @@ const main=html=>html.slice(html.indexOf('<main'),html.indexOf('</main>'));
 const namesOf=f=>namesFile(f.category)&&JSON.parse(read(namesFile(f.category).slice(1)));
 const posesOf=f=>withNames(f.id==='taegeuk-1'?T1:createFormMotion(JSON.parse(read(`data/lessons/${f.id}.json`))).POSES,namesOf(f),f.id);
 const cuesOf=f=>JSON.parse(read(`data/narration/${f.id}.json`)).cues;
-const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)">(?:<p class="cp-part">.*?<\/p>)?<p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><a href="([^"]+)">Pose (\d+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-ko">(.*?)<\/span>(?=<\/p>))?<\/p><p class="cp-meta"(?: data-form="[^"]*")?><span class="cp-count">([^<]*)<\/span>(?: <span class="cp-turn">([^<]*)<\/span>)?( <span class="cp-kihap">Kihap<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
- .map(m=>({id:Number(m[1]),href:m[2],n:Number(m[3]),name:unescape(m[4]),korean:m[5]?unescape(m[5]):'',label:unescape(m[6]),turn:m[7]?unescape(m[7]):'',kihap:Boolean(m[8]),say:unescape(m[9])}));
+const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)">(?:<p class="cp-part[^"]*">.*?<\/p>)?<p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><b class="cp-no">([^<]+)<\/b> <a href="([^"]+)">Pose (\d+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-also">\([^<]*\)<\/span>)?(?: <span class="cp-ko">(.*?)<\/span>(?=<\/p>))?<\/p><p class="cp-meta"(?: data-form="[^"]*")?><span class="cp-count">([^<]*)<\/span>(?: <span class="cp-turn">([^<]*)<\/span>)?( <span class="cp-kihap">Kihap<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
+ .map(m=>({id:Number(m[1]),no:m[2],href:m[3],n:Number(m[4]),name:unescape(m[5]),korean:m[6]?unescape(m[6]):'',label:unescape(m[7]),turn:m[8]?unescape(m[8]):'',kihap:Boolean(m[9]),say:unescape(m[10])}));
 
 test('every companion and the index are exactly what the generator builds; npm run check enforces it',()=>{
  for(const [file,content] of outputs())assert.ok(read(file)===content,`${file} is stale: run npm run sync`);
@@ -41,8 +41,9 @@ test('every row matches its lesson: pose link, name, count label, turn, kihap an
    assert.deepEqual(parsePoseParam(new URL(r.href,'https://tkdflow.com').search,poses.length),{index:i,problem:null},`${where}: the lesson accepts the link and opens pose ${n}`);
    assert.equal(r.name,pose.name,`${where}: name`);
    assert.equal(r.label,officialLabel(pose)??(i===0?'Ready position':'Return'),`${where}: count label`);
+   assert.equal(r.no,/^Movements? /.test(r.label)?r.label.replace(/^Movements? /,''):i===0?'Start':'End',`${where}: the number that stands first on paper`);
    assert.equal(r.kihap,Boolean(pose.kihap),`${where}: kihap`);
-   assert.equal(r.turn,cue.turn?`${cue.turn.side==='left'?'↶':'↷'} Turn ${cue.turn.side} ${cue.turn.degrees}°`:'',`${where}: turn`);
+   assert.equal(r.turn,cue.turn?`Turn ${cue.turn.side} ${cue.turn.degrees}°`:'',`${where}: turn`);
    assert.equal(r.say,cue.text,`${where}: spoken text, verbatim`);
   });
   total+=rows.length;
@@ -62,13 +63,16 @@ test('every pose has the names its lesson has: Hangul marked as Korean, our lett
 test('the text version says where the Korean names are from, as the lesson does, and leads to the glossary',()=>{
  const terms=JSON.parse(read('data/glossary.json')).terms;
  for(const f of forms){
-  const part=main(page(f.id)).match(/<h2 id="cp-names-title">[^]*?<\/section>/)[0],lesson=read(f.lessonUrl).match(/<!-- layout:lesson-move-names -->([^]*?)<!-- \/layout/)[1];
+  const found=main(page(f.id)).match(/<h2 id="cp-names-title">[^]*?<\/section>/),lesson=read(f.lessonUrl).match(/<!-- layout:lesson-move-names -->([^]*?)<!-- \/layout/)[1];
   const say=html=>html.match(/<p>([^]*?)<\/p>/)[1],links=html=>[...html.matchAll(/<li><a href="([^"]+)"[^>]*>([^<]+)</g)].map(m=>[m[1],m[2]]);
+  // An ATA form has no Korean names: one sentence at the end of the note above its poses says so.
+  if(f.category==='ata'){const note=main(page(f.id)).match(/<p class="cp-note cp-sheet-note">([^]*?)<\/p>/)[1].replace(/<[^>]+>/g,'');
+   assert.equal(found,null,f.id);assert.match(say(lesson),/no Korean names here/);assert.ok(note.endsWith(` ${say(lesson)}`),`${f.id}: ${note}`);assert.equal(links(lesson).length,0);continue;}
+  const part=found[0];
   assert.equal(say(part),say(lesson),f.id);assert.deepEqual(links(part),links(lesson),f.id);
-  assert.equal(links(part).length>0,f.category!=='ata',f.id);
-  if(f.category==='ata')assert.match(say(part),/no Korean names here/);else assert.match(say(part),/Your school may use other words\./);
+  assert.ok(links(part).length>0,f.id);assert.match(say(part),/Your school may use other words\./);
   assert.doesNotMatch(part,/\b(?:checked|verified|approved|confirmed by)\b/i);
-  const words=[...part.matchAll(/href="\/glossary\.html#([^"]+)">([^<]+)</g)];assert.equal(words.length>1,f.category!=='ata',f.id);
+  const words=[...part.matchAll(/href="\/glossary\.html#([^"]+)">([^<]+)</g)];assert.ok(words.length>1,f.id);
   assert.equal(new Set(words.map(m=>m[1])).size,words.length,`${f.id}: each once`);
   for(const [,id] of words){const t=terms.find(t=>t.id===id);assert.ok(t,`${f.id}: ${id}`);assert.equal(t.org==='itf',f.category==='itf',`${f.id}: ${id} is a word of its style`);}
  }
@@ -82,7 +86,7 @@ test('the heading line states the lesson’s own count wording and value; source
   const listed=[...html.slice(html.indexOf('cp-sources-title'),html.indexOf('cp-names-title')).matchAll(/<li><a href="([^"]+)" rel="noopener">([^<]+)<\/a>( \(PDF pages (\d+)–(\d+)\))?<\/li>/g)]
    .map(m=>({url:unescape(m[1]),title:unescape(m[2]),pages:m[3]?[Number(m[4]),Number(m[5])]:null}));
   if(f.id==='taegeuk-1'){
-   const [,url,title]=lesson.match(/Sequence and kihap reference: <a href="([^"]+)"[^>]*>([^<]+)<\/a>/);
+   const [,url,title]=lesson.match(/<h3 id="movement-references">[^]*?<li><a href="([^"]+)"[^>]*>([^<]+)<\/a>/);
    assert.deepEqual(listed,[{url,title,pages:null}]);
   }else{
    const data=JSON.parse(read(`data/lessons/${f.id}.json`));
@@ -116,8 +120,8 @@ test('pages work without JavaScript; the Print button is hidden until the script
   assert.doesNotMatch(html,/<script(?![^>]*\bsrc=)(?! type="application\/ld\+json">)|\son[a-z]+=|\sstyle=/,`${file}: no inline script, handler or style`);
   const scripts=[...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]).filter(s=>s!=='/js/site.js');
   assert.deepEqual(scripts,file===INDEX?[]:['/js/pages/companion.js']);
-  assert.ok(Buffer.byteLength(html)<54000,`${file}: compact page (${Buffer.byteLength(html)} bytes)`);   // Koryo with 52 poses, their Korean names and what judges look at; about 10 KB on the line
-  if(file!==INDEX)assert.match(html,/<button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this companion<\/button>/);
+  assert.ok(Buffer.byteLength(html)<56000,`${file}: compact page (${Buffer.byteLength(html)} bytes)`);   // Koryo with 52 poses, their Korean names and what judges look at; about 10 KB on the line
+  if(file!==INDEX)assert.match(html,/<button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this sheet<\/button>/);
  }
  const button={hidden:true,listeners:{},addEventListener(t,f){this.listeners[t]=f;}};
  let printed=0;
@@ -173,11 +177,11 @@ test('every lesson links its own companion and the reading guide; the keyboard h
  assert.equal(playerKeyAction({key:'Home',target:null}),'first');assert.equal(playerKeyAction({key:'End',target:null}),'last');
  assert.match(read('js/lib/lesson-player.js'),/first\(\) \{ this\.select\(0, 'first'\); \}/,'Home selects the first pose');
  assert.match(read('js/lib/lesson-player.js'),/last\(\) \{ this\.select\(this\.count - 1, 'last'\); \}/,'End selects the last pose');
- assert.ok(read('forms.html').includes('<li><a href="/companions.html">Text and print companions</a></li>'),'the library’s tool row links the companions');
+ assert.ok(read('forms.html').includes('<li><a href="/companions.html">Print a form</a></li>'),'the library’s tool row links the sheets');
  const hub=read('start-here.html');
- assert.ok(hub.includes('<a href="/companions.html">Read and print companions</a>'));
+ assert.ok(hub.includes('<a href="/companions.html">Print a form</a>'));
  assert.ok(hub.includes('Home and End to jump to the first and last pose'));
- assert.ok(read('layout/footer.html').includes('<li><a href="/companions.html">Read and print companions</a></li>'));
+ assert.ok(read('layout/footer.html').includes('<li><a href="/companions.html">Print a form</a></li>'));
  assert.equal(JSON.parse(read('data/community.json')).posts.find(p=>p.id==='companions').url,'companions.html');
 });
 

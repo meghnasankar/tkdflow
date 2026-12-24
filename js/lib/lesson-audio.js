@@ -36,7 +36,13 @@ export function createLessonAudio(audio,{onFail=()=>{},onInterrupt=()=>{},onOuts
   else{waitingSince??=now();if(now()-waitingSince>timeoutMs){fail();return true;}}
   return ready;
  }
- return {get enabled(){return enabled&&!failed;},get time(){return audio&&!failed&&enabled&&audio.readyState>=3&&!audio.paused&&!audio.seeking?audio.currentTime:null;},get available(){return !failed;},get waiting(){return waitingSince!==null;},setEnabled(on){enabled=!!on&&!failed;if(!enabled)stop();},stop,update};
+ /* Safari lets a sound start by itself only after a press has started it once. Where the lesson counts down first, that press is over when the
+    voice begins: so the sound is started and stopped at once, before anything of it can be heard. */
+ function allow(){
+  if(!audio||failed||!enabled||pending||!audio.paused)return;
+  pending=true;try{Promise.resolve(audio.play()).catch(()=>{});audio.pause();}catch{/* it is tried again when it is needed */}pending=false;
+ }
+ return {allow,get enabled(){return enabled&&!failed;},get time(){return audio&&!failed&&enabled&&audio.readyState>=3&&!audio.paused&&!audio.seeking?audio.currentTime:null;},get available(){return !failed;},get waiting(){return waitingSince!==null;},setEnabled(on){enabled=!!on&&!failed;if(!enabled)stop();},stop,update};
 }
 /* One lesson frame. When the voice is playing, its own playback position is the clock, so frame hitches and
    effects stalls never push the voice out of step (which used to force a seek and a muted gap). Effects follow

@@ -110,7 +110,7 @@ export function renderPage(t, data, index = buildTechniqueIndex()) {
 <p class="bt-shows">${esc(t.shows)}</p>
 </div>
 <div class="bt-text">
-${section('use', 'What it is', `<p>${esc(t.use.text)}</p>`)}${
+${section('use', 'What it is', `<p>${esc(t.use.text)}</p>\n<p class="hear-note" id="bt-hear-note" hidden>Your device reads the Korean name. Press again to hear it more slowly. Your instructor may say it a little differently.</p>`)}${
   section('steps', 'Step by step', `${list(t.steps.map((s) => `<strong>${esc(s.name)}.</strong> ${esc(s.text)}`), 'ol')}\n<p>Then practice it on the other side too. This is how WT (Kukkiwon) schools do it. Other styles can do it differently: ask your instructor.</p>`)}${
   t.part ? section(t.part.id, esc(t.part.name), `${list(t.part.steps.map((s) => esc(s.text)), 'ol')}\n<p>${esc(t.part.check.text)}</p>`) : ''}${
   section('check', 'Check yourself', `<p>${t.group === 'kicks' ? 'Do it slowly' : 'Stand still at the end'} and look in a mirror.</p>\n${list(t.check.map((c) => esc(c.text)))}`)}${
@@ -124,7 +124,8 @@ ${section('use', 'What it is', `<p>${esc(t.use.text)}</p>`)}${
 
 /** The overview in techniques.html. */
 export function renderOverview(data) {
-  const card = (t) => `<li><a href="/${pageFile(t)}"><img src="/${stillFile(t)}" width="96" height="96" loading="lazy" alt=""><span><strong>${esc(t.name)}</strong> <span class="tb-names">${names(t)}</span></span></a></li>`;
+  // data-names: with one of these typed in the finder, the link to the page stands above the results.
+  const card = (t) => `<li><a href="/${pageFile(t)}" data-names="${esc([t.name, t.roman, t.hangul, ...t.find].join('|'))}"><img src="/${stillFile(t)}" width="96" height="96" loading="lazy" alt=""><span><strong>${esc(t.name)}</strong> <span class="tb-names">${names(t)}</span></span></a></li>`;
   return `<p>Each page shows one technique again and again, says how to do it step by step, and lists what to check in a mirror. For the other techniques, use the list above: it leads to the lessons that show them.</p>
 <nav aria-label="Basic techniques">
 ${data.groups.map((g) => `<h3>${esc(g.name)}</h3>\n<ul class="tb-list" role="list">\n${data.techniques.filter((t) => t.group === g.id).map(card).join('\n')}\n</ul>`).join('\n')}
@@ -146,10 +147,11 @@ const skeleton = () => `<!DOCTYPE html>
 <!-- layout:head -->
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/basic.css">
+<link rel="stylesheet" href="/css/basic-print.css" media="print">
 <!-- basic-script -->
 <!-- /basic-script -->
 <script type="module" src="/js/pages/basic.js"></script>
-</head><body data-page="forms">
+</head><body data-page="forms" data-paper="own">
 <!-- layout:header -->
 <!-- /layout:header -->
 <main id="main" tabindex="-1">

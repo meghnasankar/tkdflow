@@ -107,7 +107,7 @@ test('the photos are the licensed files, sized for the page, with the credits th
 test('the page is self-contained: same-origin images, no embeds or scripts of its own, external links only to sources', () => {
   assert.doesNotMatch(main, /<iframe|<script|<video|<audio/);
   for (const [, src] of main.matchAll(/<img [^>]*src="([^"]+)"/g)) assert.match(src, /^\/assets\/history\//);
-  const allowed = /^https:\/\/(itftkd\.sport|itf-tkd\.org|www\.itf-administration\.com|atamartialarts\.com|www\.kukkiwon\.or\.kr|m\.kukkiwon\.or\.kr|www\.worldtaekwondo\.org|stillmed\.olympics\.com|www\.paralympic\.org|commons\.wikimedia\.org|creativecommons\.org|www\.youtube\.com)\//;
+  const allowed = /^https:\/\/(itftkd\.sport|itf-tkd\.org|www\.itf-administration\.com|atamartialarts\.com|www\.kukkiwon\.or\.kr|m\.kukkiwon\.or\.kr|www\.worldtaekwondo\.org|stillmed\.olympics\.com|www\.paralympic\.org|commons\.wikimedia\.org|creativecommons\.org|www\.youtube\.com|www\.nippon\.com)\//;
   for (const [, href] of main.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, allowed, href);
   for (const [, tag] of main.matchAll(/(<a [^>]*href="https:[^"]+"[^>]*>)/g)) assert.match(tag, /rel="noopener/);
   assert.match(main, /not affiliated with any of these organizations/);

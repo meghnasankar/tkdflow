@@ -110,6 +110,18 @@ export const title = (name) => name.charAt(0).toUpperCase() + name.slice(1);
 const spoken = (name) => name.replace(/^[ux](?= )/, (letter) => letter.toUpperCase());   // "U shape block", "X rising block"
 /** "a low block", "an outside block", "an X rising block" */
 export const withArticle = (name) => `${/^(?:[aei]|o(?!ne)|up|x )/.test(name) ? 'an' : 'a'} ${spoken(name)}`;
+/* What ATA's form sheets call these (sheetName in data/lessons/songahm-*.json; the stance: their column “Stance”). A number before a kick is left
+   out, because the figure of one move alone does not show it. A punch is a reverse punch in one movement and not in the next. */
+export const SHEET = Object.freeze({ 'assisted block': 'double outer forearm block', 'outside block': 'outer forearm block', 'inner forearm outward block': 'inner forearm block',
+  'roundhouse kick': 'round kick', backfist: 'backfist strike', spearhand: 'vertical spearhand strike', 'horse stance': 'middle stance' });
+const TWO_WORDS = Object.freeze({ 'middle punch': 'punch or reverse punch', 'high punch': 'punch or reverse punch' });
+/** A name as a student of this style reads it: the word of the ATA sheet first, then ours in parentheses where it says something else. */
+export function namesFor(name, style) {
+  const sheet = style === 'ata' && Object.hasOwn(SHEET, name) ? SHEET[name] : '';
+  return { name: sheet || name, also: sheet ? (sheet.includes(name) ? '' : name) : style === 'ata' && Object.hasOwn(TWO_WORDS, name) ? TWO_WORDS[name] : '' };
+}
+/** The same in one line: “double outer forearm block (assisted block)”. */
+export const inOneLine = (name, style) => { const { name: first, also } = namesFor(name, style); return first + (also ? ` (${also})` : ''); };
 export const kindOf = (name) => TECHNIQUES[name] || (name.endsWith(' stance') ? 'stance' : 'kick');
 
 /** The data file as one flat list of movements, in the order of the lessons. */

@@ -46,6 +46,9 @@ export const styleLabel = (form) => ORGS.find((o) => o.id === form.category)?.la
 /** The belt as the library gives it. A first form that is under two colors there has both here: “White or Yellow Belt”. */
 const beltOf = (form) => (form.first?.belts.length > 1 ? `${form.first.belts.map((belt) => belt.replace(/^./, (c) => c.toUpperCase())).join(' or ')} Belt` : form.beltLabel);
 
+/** What comes for the first time in the form, as one short line: the card has a link to the lesson with all of it. */
+const newsOf = (names, most = 2) => (names.length > most + 1 ? `${names.slice(0, most).join('; ')}; and ${names.length - most} more` : names.join('; '));
+
 /** The facts shown for one form, in display order. Difficulty and review notes are deliberately not shown. */
 export function factRows(form, facts) {
   const rows = [
@@ -55,6 +58,7 @@ export function factRows(form, facts) {
   ];
   const f = facts?.[form.id];
   if (f) rows.push(['Movements', String(f.referenceCounts)], ['Study poses', String(f.studyPoses)]);
+  if (f?.news) rows.push([form.first ? 'Techniques in it' : 'New in it', newsOf(f.news)]);
   return rows;
 }
 
@@ -81,6 +85,7 @@ export function factsProblem(data, ids) {
   for (const [id, f] of Object.entries(data.forms)) {
     if (!ids.includes(id)) return `unknown form ${id}`;
     if (![f?.studyPoses, f?.referenceCounts].every((n) => Number.isInteger(n) && n > 0 && n < 1000)) return `bad counts for ${id}`;
+    if (!Array.isArray(f.news) || !f.news.every((name) => typeof name === 'string' && name)) return `bad techniques for ${id}`;
   }
   return null;
 }

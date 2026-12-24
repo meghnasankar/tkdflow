@@ -18,10 +18,13 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { partsOf } from '../js/lib/form-parts.js';
-import { typicalBelt, beltLine, usualBelt, aboutName, nameSources, namesNote } from './form-notes.mjs';
+import { typicalBelt, beltLine, usualBelt, aboutName, nameSources, nameTitle, namesNote, floorLine, lineSign, signOf, seriesWord, sheetNote } from './form-notes.mjs';
+import { newByKind, newNumbers, newsTitle, newsIntro } from './form-news.mjs';
+import { lessonReferences } from './build-companions.mjs';
 import { renderLessonVideo, renderFormVideos } from './form-videos.mjs';
 import { renderLessonJudged, renderGuideJudged } from './form-judging.mjs';
 import { lessonPoses } from './build-technique-index.mjs';
+import { renderPoseMore } from './pose-more.mjs';
 import { namesFile } from '../js/lib/move-names.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,13 +51,13 @@ export function socialCard(page) {
 /* What search engines read about a page as data (docs/search-engines.md): the way to it from its section of the site, and on the start page the
    site's name and publisher. The policy against inline scripts does not concern this block: a browser never runs a script element of this type. */
 const PUBLISHER = { '@type': 'Organization', name: 'TKDflow', url: `${manifest.origin}/`, logo: `${manifest.origin}/favicon.svg` };
-const COMPANIONS = { name: 'Read and print companions', path: '/companions.html' };
+const COMPANIONS = { name: 'Print a form', path: '/companions.html' };
 
 /** The section a page belongs to, with the name and the address it has in the header; "About" is only in the footer. */
 function section(page) {
   if (page.key === 'about') return { name: 'About', path: '/about.html' };
-  const link = read('layout/header.html').match(new RegExp(`<li><a href="([^"]+)" data-nav="${page.key}">([^<]+)</a>`));
-  return link && page.key !== 'home' ? { name: link[2], path: link[1] } : null;
+  const link = read('layout/header.html').match(new RegExp(`<li><a href="([^"]+)" data-nav="${page.key}">([^<]+)<`));
+  return link && page.key !== 'home' ? { name: link[2].trim(), path: link[1] } : null;
 }
 
 export function structuredData(page, html) {
@@ -95,7 +98,8 @@ export function renderHeader(page) {
   return read('layout/header.html').trimEnd().replace(/<a ([^>]*?)data-nav="([a-z0-9-]+)"([^>]*)>/g, (m, pre, key, post) => {
     if (key !== page.key) return m;
     const isLogo = /navbar-logo/.test(pre + post);
-    if (isLogo) return m; // the logo is not a nav item
+    // On the home page the name says so: in a wide header it stands for the entry “Home”. It does not look like a marked entry.
+    if (isLogo) return `<a ${pre}data-nav="${key}"${post} aria-current="page">`;
     return `<a ${pre}data-nav="${key}"${post} class="active" aria-current="page">`;
   });
 }
@@ -135,6 +139,26 @@ function renderDays(parts) {
     ...(part.n > 1 ? [[`moves-1-${part.last}`, `Parts 1 ${part.n === 2 ? 'and' : 'to'} ${part.n} together`]] : [])])),
   day(parts.length + 1, 'The whole form', [['on', 'Play the whole form']])].join('\n');
 }
+/** What the name means, the word that eight forms share, how the movements are counted where that needs a word, the sign, and the line on the floor. */
+function renderMeaning(form, page) {
+  const line = floorLine(form), word = seriesWord(form);
+  return [`<p>${esc(aboutName(form))}</p>`, word && `<p><a href="${word.href}">${word.term}</a> ${esc(word.text)}</p>`, page.about && `<p>${esc(page.about)}</p>`, signOf(form) && `<p><strong>Sign (gwae):</strong> ${esc(signOf(form))}</p>`,
+    line && `<p><strong>Line on the floor:</strong> ${lineSign(line)}, ${esc(line.text)}</p>`].filter(Boolean).join('\n');
+}
+/** Each new technique leads to its pose in this lesson, and to the page or the word that explains it. */
+function renderNews(form) {
+  const item = ({ name, also, href, more }) => `<li><a href="${href}">${esc(name)}</a>${also ? ` <span>(${esc(also)})</span>` : ''}${more ? ` <a class="form-news-more" href="${more.href}" aria-label="${esc(name)}: ${more.text}">${more.text}</a>` : ''}</li>`;
+  const kinds = newByKind(form).map(([kind, items]) => `  <div><dt>${kind}</dt><dd><ul>\n${items.map((i) => `    ${item(i)}`).join('\n')}\n  </ul></dd></div>`);
+  const numbers = newNumbers(form), also = numbers && `\n<p class="form-news-also">${numbers[0]}${numbers[1].map(({ name, href }) => `<a href="${href}">${esc(name)}</a>`).join(' and the ')}${numbers[2]}</p>`;
+  return `<h3 id="new-in-form">${newsTitle(form)}</h3>\n<p>${newsIntro(form)}</p>\n<dl class="form-news">\n${kinds.join('\n')}\n</dl>${also || ''}`;
+}
+
+/** From a lesson to what a belt test asks besides the form. ATA has no word list and no theory questions here, so its lessons lead to the plan only. */
+export function renderTestWays(form) {
+  const words = form.category === 'ata' ? [] : [[`/words.html?org=${form.category}`, 'Korean words'], [`/theory.html?form=${form.id}`, 'theory']];
+  const ways = [[`/belt-test.html?form=${form.id}#bt-plan`, 'plan'], ...words].map(([href, text]) => `<a href="${href}">${text}</a>`);
+  return `<p class="lesson-test-ways">Belt test: ${ways.join(' ')}</p>`;
+}
 
 /** What the shared lesson parts say about one form. */
 function lessonValues(form, page) {
@@ -146,13 +170,18 @@ function lessonValues(form, page) {
     org: esc(org),
     korean: esc(form.koreanName),
     line: esc(lessonLine(form)),
-    meaning: esc(aboutName(form) || page.about || form.description),
+    meaning: renderMeaning(form, page),
+    news: renderNews(form),
+    testWays: renderTestWays(form),
     beltTitle: esc(beltLine(form)[0]),
     belt: esc(beltLine(form)[1]),
     level: esc(form.difficultyLabel),
     moves: String(form.moves),
     hasNames: namesFile(form.category) ? ' has-names' : '',   // the player keeps room for the line with the Korean name
     posesNote: esc(posesNote(form, page)),
+    sheetNote: sheetNote(form) ? `<p class="move-panel-note">${esc(Object.values(sheetNote(form)).join(' '))}</p>\n` : '',
+    poseCount: String(facts[form.id].studyPoses),
+    poseMore: renderPoseMore(form),
     moreForms: [link('prev', previous), link('next', next), `<li><a href="${library}">Choose another form</a></li>`].filter(Boolean).join('\n'),
     partOptions: parts.map((part) => `<option value="part-${part.n}">${part.name}: ${part.words.replace(/^movements? /, '')}</option>`).join('\n'),
     dayCount: String(parts.length + 1),
@@ -172,16 +201,20 @@ export function renderLessonPart(part, form, page) {
   });
 }
 
-export function renderNameSources(form) {
-  const link = (s) => `          <li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`;
-  return `        <h3>Name, number and belt</h3>\n        <ul class="lesson-sources">\n${nameSources(form).map(link).join('\n')}\n        </ul>`;
-}
-
-/** Where the Korean names of the movements are from. */
-export function renderMoveNames(form) {
-  const { text, sources } = namesNote(form), link = (s) => `          <li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`;
-  const list = sources.length ? `\n        <ul class="lesson-sources">\n${sources.map(link).join('\n')}\n        </ul>` : '';
-  return `        <h3>Korean names of the movements</h3>\n        <p>${esc(text)}</p>${list}`;
+const sourceList = (sources) => `        <ul class="lesson-sources">\n${sources.map((s) => `          <li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('\n')}\n        </ul>`;
+const region = (name, content) => `        <!-- layout:${name} -->\n${content}\n<!-- /layout:${name} -->`;
+/** All sources of a lesson in one line that opens. Each part has an address: js/lib/linked-place.js opens the line for a link that leads into it. */
+export function renderSources(form) {
+  const { label, sources } = lessonReferences(form), names = namesNote(form);
+  return `        <details class="lesson-all-sources" id="lesson-sources">
+        <summary>Sources for this lesson</summary>
+        <h3 id="movement-references">Movement references</h3>
+        <p><strong>Reference edition:</strong> ${esc(label)}.</p>
+        <p>Original 3D visualization of the referenced movement sequence. Source videos and illustrations have not been copied. Camera directions, such as front or left side, are measured from the starting stance.</p>
+${sourceList(sources)}
+${region('lesson-name-sources', `        <h3 id="name-sources">${nameTitle(form)}</h3>\n${sourceList(nameSources(form))}`)}
+${region('lesson-move-names', `        <h3 id="move-names-sources">Korean names of the movements</h3>\n        <p>${esc(names.text)}</p>${names.sources.length ? `\n${sourceList(names.sources)}` : ''}`)}
+        </details>`;
 }
 
 /** What js/home-early.js has to know to say “Continue Won-Hyo, movement 7” before the page is drawn: the name of each form as people say it, and for each of
@@ -246,8 +279,7 @@ export function renderPage(page, html) {
   if (form) out = replaceRegion(out, 'lesson-judged', renderLessonJudged(form), page.file);
   if (page.file === 'first-tournament.html') out = replaceRegion(out, 'form-judging', renderGuideJudged(forms), page.file);
   if (page.file === 'videos.html') out = replaceRegion(out, 'form-videos', renderFormVideos(forms), page.file);
-  if (form) out = replaceRegion(out, 'lesson-move-names', renderMoveNames(form), page.file);
-  if (form && aboutName(form)) out = replaceRegion(out, 'lesson-name-sources', renderNameSources(form), page.file);
+  if (form) out = replaceRegion(out, 'lesson-sources', renderSources(form), page.file);
   return out;
 }
 

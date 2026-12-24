@@ -248,7 +248,7 @@ test('with no voice data the line over the view still names every turn, as the v
   p.load();
   general.POSES.forEach((pose,i)=>{
    p.click(p.env.doc.querySelectorAll('.move-row')[i]);const line=p.$('move-counter').textContent,{turn}=cues[i];if(turn)turns++;
-   assert.equal(/ · ([↶↷] Turn (?:left|right) \d+°)/.exec(line)?.[1],turn?`${turn.side==='left'?'↶':'↷'} Turn ${turn.side} ${turn.degrees}°`:undefined,`pose ${i+1}: ${line}`);
+   assert.equal(/ · (Turn (?:left|right) \d+°)/.exec(line)?.[1],turn?`Turn ${turn.side} ${turn.degrees}°`:undefined,`pose ${i+1}: ${line}`);
   });
   assert.equal(p.$('voice-instruction').textContent,'','the voice data did not load');assert.ok(turns>10,`${turns} turns`);
  }finally{await p.stop();}
@@ -304,7 +304,7 @@ test('choosing a pose in the list brings the view back when it is out of sight, 
 });
 
 /* ── markup and stylesheet ── */
-const PRIMARY=['btn-prev','btn-play','btn-next','btn-step'],SECONDARY=['practice','range-from','range-to','speed','btn-first','btn-last','frame-prev','frame-next','btn-replay-move'];
+const PRIMARY=['btn-prev','btn-play','btn-next','btn-step'],SECONDARY=['practice','range-from','range-to','speed','next-move','btn-count','btn-first','btn-last','frame-prev','frame-next','btn-replay-move'];
 const groupOf=(html,name)=>html.match(new RegExp(`<div class="lesson-${name}"[^]*?\\n {8}</div>`))[0];
 test('all 23 lesson pages: start button over the view; time and Play follow the view, then the current move, then the tools; DOM order is the visual order',async()=>{
  assert.equal(forms.length,23);
@@ -327,7 +327,7 @@ test('all 23 lesson pages: start button over the view; time and Play follow the 
  try{
   parseInto(env.doc,env.doc.body,html.slice(html.indexOf('<main'),html.indexOf('</main>')+7));
   const region=env.doc.getElementById('player-region');
-  const tab=region.querySelectorAll('button,select,input,a').filter(e=>!e.closest('.lesson-view-toolbar, #character-loading, #voice-waiting, #voice-off, #lesson-offer')).map(e=>e.id);   // (From and To only show with “From … to …”, the five of “More” when it is open; a reload link shows only while loading, and the other three only while the voice loads, while it is off from the last visit, and at the end)
+  const tab=region.querySelectorAll('button,select,input,a').filter(e=>!e.closest('.lesson-view-toolbar, #character-loading, #voice-waiting, #voice-off, #lesson-offer, .pose-line')).map(e=>e.id);   // (From and To only show with “From … to …”, the seven of “More” when it is open; a reload link shows only while loading, and the other three only while the voice loads, while it is off from the last visit, and at the end)
   assert.deepEqual(tab.slice(0,3+PRIMARY.length+SECONDARY.length),['voice-toggle','btn-start','lesson-progress',...PRIMARY,...SECONDARY]);
  }finally{env.restore();}
 });
@@ -419,14 +419,16 @@ test('stylesheet: two groups of buttons; their rows fit a 320 px phone with 44 p
  assert.match(low('.lesson-study #lesson-progress'),/min-height: 26px;/);assert.ok(RULES.findIndex(r=>r.media===LOW)>RULES.findLastIndex(r=>/max-width:799px/.test(r.media)),'after the rules for the narrower phones, which it changes');
 });
 
-test('“Play lesson” and the line about a voice that is off share the view: the button has its own row and moves up where there is no room for both',()=>{
+test('“Play lesson” and the line about a voice that is off share the view: the button lies at its foot, over the legs, the line in the corner beside her head',()=>{
  for(const {lessonUrl} of forms){
   const html=read(lessonUrl),box=html.slice(html.indexOf('<div class="lesson-over">'),html.indexOf('id="lesson-offer"'));
   assert.ok(html.includes('<div class="lesson-over">')&&box.indexOf('id="lesson-start"')>0&&box.indexOf('id="voice-off"')>box.indexOf('id="lesson-start"'),lessonUrl);
  }
  const at=s=>RULES.find(r=>r.selector===s&&!r.media);
- assert.match(at('.lesson-over').body,/grid-template: minmax\(0,1fr\) auto minmax\(min-content,1fr\) \//,'in the middle, unless the line below needs more than its half');
- assert.equal(prop(at('.lesson-start'),'grid-row'),'2');assert.equal(prop(at('.lesson-over > .lesson-waiting'),'grid-row'),'3');assert.equal(prop(at('.lesson-over > .lesson-waiting'),'position'),'static');
+ assert.match(at('.lesson-over').body,/grid-template: minmax\(0,1fr\) auto \//);assert.equal(prop(at('.lesson-start'),'grid-row'),'2');
+ const line=at('.lesson-over > .lesson-waiting'),offer=at('.lesson-offer');
+ for(const name of ['top','right','max-width'])assert.equal(prop(line,name),prop(offer,name),`${name}: where the link to the next form stands at the end, so she is not covered`);
+ assert.equal(prop(line,'bottom'),'auto');assert.equal(prop(line,'left'),'auto');
  assert.match(prop(at('.lesson-over > .lesson-waiting'),'font-size'),/^min\(.+, 19px\)$/,'with letters at 200 % both still fit the lowest view');
 });
 
@@ -460,6 +462,6 @@ test('stylesheet: only the start button takes pointer events, the target is larg
 test('Study view: its six rows give the view, the first of them, all the room that is left',()=>{
  assert.match(css,/\.lesson-study \.player-region \{[^}]*grid-template-rows: minmax\(min\(140px, 25svh\), 1fr\) repeat\(5,auto\);/);
  const html=read('koryo.html'),region=html.slice(html.indexOf('id="player-region"'),html.indexOf('<audio'));
- const children=[...region.matchAll(/\n {8}<(div|p|h2) class="([^"]+)"/g)].map(m=>m[2].split(' ')[0]).filter(c=>!/sr-only|player-keys|lesson-view-note/.test(c));   // (the last two are not shown there)
+ const children=[...region.matchAll(/\n {8}<(div|p|h2) class="([^"]+)"/g)].map(m=>m[2].split(' ')[0]).filter(c=>!/sr-only|player-keys|lesson-view-note|pose-line/.test(c));   // (the last three are not shown there)
  assert.deepEqual(children,['canvas-wrap','progress-wrap','lesson-controls','move-info','lesson-more','lesson-view-toolbar'],'the view is the first (flexible) row');
 });

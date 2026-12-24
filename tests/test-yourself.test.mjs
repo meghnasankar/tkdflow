@@ -33,7 +33,7 @@ async function open(id = 'koryo', { session = {}, type = 'navigate', referrer = 
   if (location.hash) { env.doc.scrolls.push({ element: env.doc.querySelector(location.hash), options: 'fragment' }); env.doc.activeElement = env.doc.body; }
   const $ = (sel) => env.doc.querySelector(sel);
   return {
-    env, main, before, scrolls, toggle, $, count: env.doc.querySelectorAll('.cp-poses li').length,
+    env, main, before, scrolls, toggle, $, count: env.doc.querySelectorAll('.cp-poses li[id]').length,
     row: (n) => $(`#pose-${n}`), button: (n) => $(`#pose-${n} .cp-pose-btn`), mark: (n) => $(`#pose-${n} .cp-mark`),
     sees: (n) => ['.cp-name', '.cp-say', '.cp-turn', '.cp-kihap'].filter((s) => $(`#pose-${n} ${s}`) && visible($(`#pose-${n} ${s}`))),
     choose(value) { const c = $(`#cp-test input[value="${value}"]`); c.checked = true; c.dispatchEvent(env.event('change', { bubbles: true })); },
@@ -41,8 +41,8 @@ async function open(id = 'koryo', { session = {}, type = 'navigate', referrer = 
   };
 }
 /** What a reader of the pose list gets: the text and links that are not hidden. */
-function snapshot(main) {
-  const out = [], walk = (n) => { if (n.hidden) return; if (n.tagName === 'A') out.push(n.getAttribute('href')); if (n.data !== undefined) out.push(n.data); (n.childNodes || []).forEach(walk); };
+function snapshot(main) {   // (the first line of a printed sheet stands on paper only)
+  const out = [], walk = (n) => { if (n.hidden || n.classList?.contains('cp-sheet-line')) return; if (n.tagName === 'A') out.push(n.getAttribute('href')); if (n.data !== undefined) out.push(n.data); (n.childNodes || []).forEach(walk); };
   walk(main.querySelector('.cp-poses'));
   return out.join('|');
 }
@@ -335,7 +335,7 @@ test('the test sheet prints the numbers and an empty line, also for poses alread
   const css = read('css/companion.css'), print = css.slice(css.indexOf('@media print'));
   const gone = [...print.matchAll(/([^{}]+)\{ display: none !important; \}/g)].flatMap((m) => m[1].split(',').map((s) => s.replace(/\/\*[\s\S]*?\*\//g, '').trim()));
   for (const s of ['.is-test .cp-head', '.is-test.hides-all .cp-meta', '.is-test.hides-all .cp-say', '.is-test .cp-row-actions', '.is-test .cp-sources', '.cp-test', '.cp-bar', '.cp-result', '.cp-poses-head .btn']) assert.ok(gone.includes(s), s);
-  assert.match(print, /\.is-test \.cp-poses li::after \{[^}]*border-bottom: 1px solid #000/);
+  assert.match(print, /\.is-test \.cp-poses li\[id\]::after \{[^}]*border-bottom: 1px solid #000/);
   for (const id of lessons) assert.match(read(`companions/${id}.html`), /data-print hidden>Print the test sheet<\/button> <span>While the test is on, the page prints as a sheet to fill in/, `${id}: said next to the button`);
 });
 

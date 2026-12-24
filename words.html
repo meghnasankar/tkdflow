@@ -26,19 +26,19 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <script type="module" src="/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Forms Library","item":"https://tkdflow.com/forms.html"},{"@type":"ListItem","position":2,"name":"Practice the words","item":"https://tkdflow.com/words.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Practice","item":"https://tkdflow.com/practice.html"},{"@type":"ListItem","position":2,"name":"Practice the words","item":"https://tkdflow.com/words.html"}]}</script>
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/content.css">
 <link rel="stylesheet" href="/css/words.css">
 <script type="module" src="/js/pages/words.js"></script>
-</head><body data-page="forms">
+</head><body data-page="practice">
 <!-- layout:header -->
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="navbar">
   <div class="container">
     <a href="/" class="navbar-logo" data-nav="home">
       <span class="logo-icon" aria-hidden="true">道</span>
-      <span>TKDflow</span><span class="kr" lang="ko">태권도 플로우</span>
+      <span>TKDflow</span><span class="kr" lang="ko">태권도 플로우</span><span class="sr-only">, home</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="sr-only">Open menu</span><span class="nav-toggle-bars" aria-hidden="true"></span>
@@ -46,7 +46,8 @@
     <nav class="site-nav" aria-label="Main">
       <ul class="nav-links" id="site-nav">
         <li><a href="/" data-nav="home">Home</a></li>
-        <li><a href="/forms.html" data-nav="forms" class="active" aria-current="page">Forms Library</a></li>
+        <li><a href="/forms.html" data-nav="forms">Forms Library</a></li>
+        <li><a href="/practice.html" data-nav="practice" class="active" aria-current="page">Practice <span class="nav-note">Words, belts, tests, class tools</span></a></li>
         <li><a href="/community.html" data-nav="community">Community</a></li>
         <li><a href="/competitions.html" data-nav="events">Events</a></li>
         <li><a href="/referee-guide.html" data-nav="referee">Referee training</a></li>
@@ -58,7 +59,7 @@
 </header>
 <!-- /layout:header -->
 <main id="main" tabindex="-1">
- <div class="page-hero list-hero wp-hero"><div class="container"><p class="section-label on-dark">Forms library</p><h1>Practice the words</h1><p>Korean taekwondo words, one at a time. No time limit and no score.</p><p class="wp-which" id="wp-which">WT / Kukkiwon words and ITF words.</p></div></div>
+ <div class="page-hero list-hero wp-hero"><div class="container"><p class="section-label on-dark">Practice</p><h1>Practice the words</h1><p>Korean taekwondo words, one at a time. No time limit and no score.</p><p class="wp-which" id="wp-which">WT / Kukkiwon words and ITF words.</p></div></div>
 
  <div class="container content-narrow wp-main">
   <p class="wp-back"><a href="/glossary.html">Read all the words, with their sources</a></p>
@@ -72,7 +73,7 @@
      <label class="wp-radio" for="wp-org-wt"><input type="radio" name="wp-org" id="wp-org-wt" value="wt"> WT / Kukkiwon</label>
      <label class="wp-radio" for="wp-org-itf"><input type="radio" name="wp-org" id="wp-org-itf" value="itf"> ITF</label>
     </fieldset>
-    <p class="wp-note wp-ata">There is no ATA list here: we found none that is open to everyone. ATA students get their words from their school.</p>
+    <p class="wp-note wp-ata">There is no ATA list here: we found none that is open to everyone. The commands and numbers are ordinary Korean words, so you may hear the same ones in an ATA class, perhaps spelled differently. Ask your school.</p>
     <div id="wp-rest" hidden>
     <div class="wp-saved" id="wp-saved" hidden>
      <h2>Words you didn’t know</h2>
@@ -85,6 +86,7 @@
     <fieldset class="wp-field"><legend>Direction</legend>
      <label class="wp-radio" for="wp-way-ko"><input type="radio" name="wp-way" id="wp-way-ko" value="ko" checked> Korean to English</label>
      <label class="wp-radio" for="wp-way-en"><input type="radio" name="wp-way" id="wp-way-en" value="en"> English to Korean</label>
+     <label class="wp-radio" for="wp-way-hear" id="wp-hear" hidden><input type="radio" name="wp-way" id="wp-way-hear" value="hear"> Hear it in Korean</label>
     </fieldset>
     <fieldset class="wp-field"><legend>How to answer</legend>
      <label class="wp-radio" for="wp-how-pick"><input type="radio" name="wp-how" id="wp-how-pick" value="pick" checked> Pick from four answers</label>
@@ -97,10 +99,12 @@
 
    <section class="wp-round" id="wp-round" hidden>
     <h2 id="wp-word" tabindex="-1"></h2>
+    <div id="wp-listen"></div>
     <p class="wp-ask" id="wp-ask"></p>
     <div id="wp-answers"></div>
     <div class="wp-result" id="wp-result"></div>
     <p class="wp-end"><button type="button" class="btn btn-secondary" id="wp-end">End practice</button></p>
+    <p class="wp-note" id="wp-hear-note" hidden>Your device reads the word. Press again to hear it more slowly. Your instructor may say it a little differently.</p>
    </section>
 
    <section class="wp-done" id="wp-done" hidden></section>
@@ -120,30 +124,45 @@
         <ul>
           <li><a href="/start-here.html">Start here</a></li>
           <li><a href="/first-class.html">Your first class</a></li>
-          <li><a href="/history.html">History of taekwondo</a></li>
-          <li><a href="/videos.html">Video gallery</a></li>
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
-          <li><a href="/companions.html">Read and print companions</a></li>
-          <li><a href="/belts.html">Belts in order</a></li>
-          <li><a href="/belt-test.html">Belt test plan</a></li>
-          <li><a href="/theory.html">Theory questions</a></li>
-          <li><a href="/form-draw.html">Draw a form</a></li>
-          <li><a href="/school-forms.html">My school’s forms</a></li>
-          <li><a href="/learning.html">Saved forms &amp; progress</a></li>
-          <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>
-          <li><a href="/taegeuk-1.html">Taegeuk Il Jang lesson</a></li>
+          <li><a href="/techniques.html#basics">Basic moves, step by step</a></li>
+          <li><a href="/companions.html">Print a form</a></li>
+          <li><a href="/history.html">History of taekwondo</a></li>
+          <li><a href="/videos.html">Video gallery</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h2>Community</h2>
+        <h2>Practice</h2>
         <ul>
-          <li><a href="/community.html">Discussions</a></li>
-          <li><a href="/community.html?view=resources">Learning resources</a></li>
+          <li><a href="/practice.html">All practice pages</a></li>
+          <li><a href="/learning.html">My learning</a></li>
+          <li><a href="/glossary.html">Korean words</a></li>
+          <li><a href="/words.html">Practice the words</a></li>
+          <li><a href="/move-quiz.html">Which move is this?</a></li>
+          <li><a href="/belts.html">Belts in order</a></li>
+          <li><a href="/belt-test.html">Belt test plan</a></li>
+          <li><a href="/practice-plan.html">Practice plan</a></li>
+          <li><a href="/theory.html">Theory questions</a></li>
+          <li><a href="/form-draw.html">Draw a form</a></li>
+          <li><a href="/compare.html">Compare two forms</a></li>
+          <li><a href="/school-forms.html">My school’s forms</a></li>
+          <li><a href="/scoreboard.html">Round timer and scoreboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Events</h2>
+        <ul>
           <li><a href="/competitions.html">Events</a></li>
           <li><a href="/first-tournament.html">First tournament guide</a></li>
           <li><a href="/referee-guide.html">Referee guide</a></li>
           <li><a href="/referee.html">Referee practice</a></li>
+        </ul>
+        <h2>Community</h2>
+        <ul>
+          <li><a href="/community.html">Discussions</a></li>
+          <li><a href="/community.html?view=resources">Learning resources</a></li>
+          <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>
         </ul>
       </div>
       <div class="footer-col">

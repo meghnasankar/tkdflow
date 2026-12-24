@@ -621,7 +621,11 @@ function buildMotion(form){
    // A scissor block has the name of the arm that blocks outward, as its spoken instruction does.
    const sideOfName=a=>a.type==='scissor-block'&&a.middleSide?a.middleSide:a.side;
    const names=actions.map(a=>a.label||sentence(`${a.side&&a.side!=='both'?sideOfName(a)+' ':''}${a.type==='elbow-strike'&&a.mode==='rising'?'rising elbow strike':a.type==='assisted-block'&&(a.height==='low'||a.level==='low')?'low assisted block':techniqueWords(a.type)}`)),note=noteOf(entry,g);
-   POSES.push({name:entry.label&&groups.length===1?entry.label:names.join(' + '),korean:entry.korean||'',desc:(note||`${kick?/jump/.test(kick.type)?'Both feet off the floor':`Standing on the ${support} leg`:`${sentence(techniqueWords(entry.stance||'front'))} stance${stepsBack(plans.at(-1))?', stepping back':''}`}. ${names.join(' and ')}.`)+paceNote(entry,duration),official:[entry.n],subpose:groups.length>1?String(g+1):null,dir:['↑','↖','←','↙','↓','↘','→','↗'][((Math.round(yaw/45)%8)+8)%8],kihap:actions.some(a=>a.kihap)||!!entry.kihap&&g===groups.length-1});
+   // The word on the form's own sheet comes first (ATA: “reverse punch”), because students look for it. Ours stays beside it (`also`) where the
+   // sheet's has not all of its words: “middle punch”, but not “front kick” beside “#2 front kick”.
+   const sheet=entry.sheetName,side=['left','right'].includes(sideOfName(actions[0]))?sideOfName(actions[0])+' ':'',own=techniqueWords(actions[0].type);
+   const segment=g===0&&form.segments?form.segments.indexOf(entry.n)+1:0;   // which segment of the sheet begins here
+   POSES.push({name:sheet?sentence(side+sheet):entry.label&&groups.length===1?entry.label:names.join(' + '),...(sheet&&!sheet.includes(own)?{also:own}:{}),...(segment?{segment}:{}),korean:entry.korean||'',desc:(note||`${kick?/jump/.test(kick.type)?'Both feet off the floor':`Standing on the ${support} leg`:`${sentence(techniqueWords(entry.stance||'front'))} stance${stepsBack(plans.at(-1))?', stepping back':''}`}. ${names.join(' and ')}.`)+paceNote(entry,duration),official:[entry.n],subpose:groups.length>1?String(g+1):null,dir:['↑','↖','←','↙','↓','↘','→','↗'][((Math.round(yaw/45)%8)+8)%8],kihap:actions.some(a=>a.kihap)||!!entry.kihap&&g===groups.length-1});
    before=after;time=at;
   }
  }

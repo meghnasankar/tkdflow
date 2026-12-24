@@ -1,0 +1,22 @@
+/* A step-by-step page on paper (/techniques/…): one sheet, with the still picture beside the words. The list of all techniques (/techniques.html) prints like every other page. */
+@media print {
+  @page { margin: 12mm; }
+  header, footer, .skip-link, .bt-back, .bt-tools, .bt-canvas, .bt-wait, .bt-shows, .bt-text section:is([aria-labelledby="bt-where-title"], [aria-labelledby="bt-sources-title"]) { display: none !important; }
+  .page-hero.bt-hero { padding: 0 0 3mm; background: none; }
+  .bt-hero .container, .bt-main { max-width: none; padding: 0; }
+  .bt-hero :is(h1, p) { max-width: none; color: #000 !important; }
+  .bt-hero h1 { font-size: 24pt; }
+  .bt-main { display: block; color: #000; font-size: 10.3pt; line-height: 1.33; }
+  .bt-side { position: static; float: right; width: 62mm; margin: 0 0 4mm 7mm; }
+  .bt-figure { height: auto; aspect-ratio: 1; }
+  .bt-still, .bt-still[hidden] { display: block !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bt-text h2 { margin: 3.5mm 0 1.2mm; color: #000; font-size: 13pt; break-after: avoid; }
+  .bt-text > section:first-of-type h2 { margin-top: 0; }
+  .bt-text :is(ol, ul) { gap: .8mm; margin-bottom: 1.5mm; }
+  .bt-text :is(p, li, strong) { color: #000; }
+  .bt-text li { break-inside: avoid; }
+  /* What to check and the usual mistakes, side by side: short lines, and the whole page stays on one sheet. */
+  .bt-text section:is([aria-labelledby="bt-check-title"], [aria-labelledby="bt-mistakes-title"]) { display: inline-block; width: 48%; margin-right: 1.5%; vertical-align: top; }
+  .bt-text a { color: #000; font-weight: inherit; text-decoration: none; }
+  .bt-address { display: block; margin-top: 3.5mm; font-weight: 700; }
+}

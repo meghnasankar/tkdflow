@@ -4,10 +4,12 @@ import assert from 'node:assert/strict';
 import {gzipSync} from 'node:zlib';
 import {readFileSync} from 'node:fs';
 import {FILE,expected,namesOf,partsOf} from '../scripts/build-search-index.mjs';
-import {MAX_QUERY,betterSpelling,indexProblem,prepareSite,searchEvents,searchSite,singleWords} from '../js/lib/site-search.js';
+import {MAX_QUERY,betterSpelling,indexProblem,koreanFor,prepareSite,searchEvents,searchSite,singleWords} from '../js/lib/site-search.js';
 import {applyState,stateFromParams} from '../js/lib/catalog.js';
 import {parseFinderState,selectView} from '../js/lib/technique-finder.js';
 import {buildTechniqueIndex} from '../scripts/build-technique-index.mjs';
+import {linkedPart} from '../js/lib/form-parts.js';
+import {createFormMotion} from '../js/animation/form-motion.js';
 import * as events from '../js/lib/events.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8'),json=p=>JSON.parse(read(p));
@@ -19,7 +21,7 @@ const noted=q=>(find(q).note||[]).map(p=>p.text||p).join('');
 
 test('the index is made from the site as it is now, is small, and is what the page accepts',()=>{
  assert.equal(read(FILE),expected(),'run: npm run sync');
- const size=gzipSync(read(FILE),{level:9}).length;assert.ok(size<88*1024,`${size} bytes compressed`);   // Only the search page loads it, once; Vercel sends it about a sixth smaller (Brotli).
+ const size=gzipSync(read(FILE),{level:9}).length;assert.ok(size<96*1024,`${size} bytes compressed`);   // Only the search page loads it, once; Vercel sends it about a sixth smaller (Brotli).
  assert.equal(indexProblem(index),null);assert.ok(indexProblem({})&&indexProblem(null)&&indexProblem({...index,pages:null}),'something else is refused');
  assert.doesNotMatch(read(FILE),/[\w.+-]+@[\w-]+\.\w/,'no mail address for collectors');
 });
@@ -54,7 +56,7 @@ test('the parts of a page: text goes with the heading above it; controls, hidden
 const FIRST={
  'taegeuk 1':'lessons /taegeuk-1.html','Taegeuk Il Jang':'lessons /taegeuk-1.html','taeguk il jang':'lessons /taegeuk-1.html','tae geuk 1':'lessons /taegeuk-1.html','태극 1장':'lessons /taegeuk-1.html',
  koryo:'lessons /koryo.html','koryŏ':'lessons /koryo.html',keumgang:'lessons /keumgang.html',taebek:'lessons /taebaek.html','chon ji':'lessons /chon-ji.html',chonji:'lessons /chon-ji.html','dan-gun':'lessons /dan-gun.html',dosan:'lessons /do-san.html',
- 'front kick':'techniques /techniques.html?q=front+kick',kick:'techniques /techniques.html?q=front+kick','back stance':'techniques /techniques.html?q=back+stance',chagi:'words /glossary.html#chagi',
+ 'front kick':'pages /techniques/front-kick.html',kick:'techniques /techniques.html?q=front+kick','back stance':'pages /techniques/back-stance.html',chagi:'words /glossary.html#chagi',
  timer:'pages /scoreboard.html',scoreboard:'pages /scoreboard.html',referee:'pages /referee-guide.html',tournaments:'pages /competitions.html',videos:'pages /videos.html',print:'pages /companions.html',beginner:'pages /start-here.html',glossary:'pages /glossary.html',
  ages:'pages /about.html#age-policy','how old':'pages /about.html#age-policy',privacy:'pages /about.html#privacy',contact:'pages /about.html#contact','delete my account':'pages /about.html#delete-account',password:'pages /auth.html','sign up':'pages /auth.html',account:'pages /auth.html',
  'breaking boards':'words /glossary.html#gyeokpa','practice sheet':'pages /companions.html','for teachers':'pages /school-forms.html','how long is a round':'pages /scoreboard.html','slow motion':'pages /start-here.html#sh-tools',
@@ -163,6 +165,120 @@ test('“Did you mean” offers names, not any word that looks alike; short word
  for(const [q,want] of Object.entries({yelling:'yell','side kik':'side kick','front kik':'front kick',tornament:'tournament',refree:'referee',unifrom:'uniform',privasy:'privacy','knifhand strike':'knifehand strike',penaltes:'penalties'}))assert.equal(better(q),want,q);
 });
 
+/** What beginners and parents ask, and the place with the answer: always the first one shown. */
+const ASKED={
+ // the Korean of a technique, a word or a form
+ 'low block in korean':'/glossary.html#naeryeo-makgi','front kick in korean':'/glossary.html#ap-chagi','palm block korean':'/techniques/palm-block.html','middle punch in korean':'/techniques/middle-punch.html','low block korean':'/glossary.html#naeryeo-makgi','What is the Korean word for bow?':'/glossary.html#kyeong-rye',
+ 'korean name for front stance':'/glossary.html#apgubi','how do you say front kick in Korean':'/glossary.html#ap-chagi','how to pronounce poomsae':'/glossary.html#poomsae','turn around in korean':'/glossary.html#dwiro-dora',
+ 'taegeuk 4 korean names':'/taegeuk-4.html#moves-title','koryo korean names':'/koryo.html#moves-title','koryo movements in korean':'/koryo.html#moves-title','chon-ji in korean':'/chon-ji.html#moves-title','songahm 1 korean names':'/songahm-1.html',
+ '10 in korean':'/glossary.html#yeol','number 5 in korean':'/glossary.html#daseot','how do you say 3 in korean':'/glossary.html#set','how to say 1 to 10 in korean':'/glossary.html#g-counting','20 in korean':'/glossary.html#g-counting',
+ 'commands in korean':'/referee-guide.html#rg-commands','moves in korean':'/glossary.html#g-form-moves','taekwondo words in korean':'/glossary.html','techniques in korean':'/glossary.html','korean words for kicks and punches':'/glossary.html','test korean words':'/words.html',
+ 'teacher in korean':'/glossary.html#sabeom','korean word for teacher':'/glossary.html#sabeom','school in korean':'/glossary.html#dojang','gym in korean':'/glossary.html#dojang','begin in korean':'/glossary.html#shi-jak',
+ pronunciation:'/glossary.html','how to say':'/glossary.html','how to pronounce':'/glossary.html','korean words pronunciation':'/glossary.html','thank you in korean':'/glossary.html',
+ // who founded what
+ 'founder of taekwondo':'/history.html#hi-founder','who founded taekwondo':'/history.html#hi-founder','when was taekwondo founded':'/history.html#hi-founder','who invented tae kwon do':'/history.html#hi-founder','itf founder':'/history.html#hi-founder','who founded the itf':'/history.html#hi-founder','when was the itf founded':'/history.html#hi-founded','itf founded':'/history.html#hi-founded','when was kukkiwon founded':'/history.html#hi-founded',
+ kwan:'/history.html#hi-origins',kwans:'/history.html#hi-origins','who started taekwondo':'/history.html#hi-founder','how did taekwondo get started':'/history.html#hi-founder',
+ founder:'/founder.html','founder of tkdflow':'/founder.html',Meghna:'/founder.html','who made this site':'/founder.html','who created this website':'/founder.html',
+ // step by step first
+ 'front stance':'/techniques/front-stance.html','low block':'/techniques/low-block.html','roundhouse kick':'/techniques/roundhouse-kick.html','ap gubi':'/techniques/front-stance.html',apgubi:'/techniques/front-stance.html','arae makgi':'/techniques/low-block.html','아래막기':'/techniques/low-block.html','walking stance':'/techniques/walking-stance.html','inward block':'/techniques/inward-block.html','an makgi':'/techniques/inward-block.html','an chagi':'/techniques/target-kick.html','crescent kick':'/techniques/target-kick.html','how to kick':'/techniques/front-kick.html',
+ 'belt order':'/belts.html','belt colors in order':'/belts.html',belts:'/belts.html',
+ // parents and beginners
+ 'how to get started in taekwondo':'/start-here.html','how do i get started with taekwondo':'/start-here.html','getting started':'/start-here.html',
+ 'practice at home':'/belt-test.html#bt-parents-often','how often should I practice':'/belt-test.html#bt-parents-often','help my child practice':'/belt-test.html#bt-parents-help','how to help at home':'/belt-test.html#bt-parents-help','white belt practice':'/belt-test.html#bt-parents-what',
+ 'how long until yellow belt':'/belts.html#bo-between','how long between belts':'/belts.html#bo-between','how long to black belt':'/belts.html#bo-time','belt meaning':'/belt-test.html#bt-itf-colors',
+ 'what is a form':'/start-here.html#sh-form','what is a poomsae':'/start-here.html#sh-form','what is a pattern':'/start-here.html#sh-form',chamber:'/start-here.html#sh-chamber','what is chambering':'/start-here.html#sh-chamber',
+ 'taekwondo for girls':'/first-class.html#fc-women','taekwondo for women':'/first-class.html#fc-women','how to wash a dobok':'/first-class.html#fc-wash','wash belt':'/first-class.html#fc-wash',
+ 'difference between taekwondo and karate':'/history.html#hi-karate','what does kihap mean':'/glossary.html#kihap','what does poomsae mean':'/glossary.html#poomsae','what is taekwondo':'/history.html',
+ 'tenth form':'/keumgang.html','form 10':'/keumgang.html','9th form':'/koryo.html','how many movements does koryo have':'/koryo.html','kihap koryo':'/koryo.html','kihap taegeuk 5':'/taegeuk-5.html',
+ // a test, a class, the price, somebody older
+ 'for parents':'/start-here.html','yellow belt test':'/belt-test.html','green belt test':'/belt-test.html','color belt test':'/belt-test.html','class plan':'/practice-plan.html','lesson plan':'/practice-plan.html','8 week plan':'/practice-plan.html',
+ 'how much is a belt test':'/first-class.html#fc-cost','how much is a uniform':'/first-class.html#fc-cost',seniors:'/first-class.html#fc-late','bad knees':'/first-class.html#fc-late','what is a gup':'/glossary.html#geup','up chagi':'/glossary.html#ap-chagi',
+ // by ear, and British spelling
+ 'kyong nay':'/glossary.html#kyeong-rye',sabumnim:'/glossary.html#sabeom',sabeomnim:'/glossary.html#sabeom','sah bum nim':'/glossary.html#sabeom',kwanjangnim:'/first-class.html#fc-call','kwan jang nim':'/first-class.html#fc-call','colour belt meaning':'/belt-test.html#bt-itf-colors','belt colours in order':'/belts.html',
+ 'turn around':'/glossary.html#dwiro-dora','class commands':'/glossary.html#g-commands',
+};
+test('what beginners and parents ask leads to the place with the answer, first of all',()=>{
+ for(const [q,want] of Object.entries(ASKED)){const g=find(q).groups[0];assert.equal(g?.items[0].href,want,q);}
+});
+
+test('a wish for the Korean word shows the word of WT and of ITF with their style, and says it when there is none',()=>{
+ for(const q of ['low block in korean','low block korean']){
+  const g=find(q).groups[0];assert.equal(g.id,'words',q);assert.deepEqual(g.items.slice(0,2).map(i=>[i.title,i.note]),[['Naeryeo-makgi','Downward block. WT: Naeryeo-makgi, also Arae-makgi. ITF: Naeryo Makgi.'],['Najunde Makgi','Low block (ITF)']],q);
+ }
+ assert.deepEqual(['title','ko','note'].map(k=>find('palm block in korean').groups[0].items[0][k]),['Batangson-an-makgi','바탕손 안막기','Palm block (WT), shown step by step'],'the glossary has only the hand of it');
+ assert.equal(noted('thank you in korean'),'We found no entry for “thank you” in the glossary. You can look through all its words.');assert.equal(noted('low blok in korean'),'Did you mean low block in Korean?');
+ assert.match(find('koryo korean names').groups[0].items[0].note,/^The list “All poses” has the Korean name of each move, as WT schools say it\.$/);
+ assert.match(find('chon-ji korean names').groups[0].items[0].note,/as ITF schools say it/);assert.match(find('songahm 2 in korean').groups[0].items[0].note,/we found no source for Korean ones/);
+ assert.deepEqual(koreanFor('what is the korean word for bow?'),{words:'bow',sure:true});assert.deepEqual(koreanFor('korean low block'),{words:'low block',sure:false});
+ for(const q of ['korean','in korean','front kick','korea open','south korea'])assert.equal(koreanFor(q),null,q);
+ // These have a place of their own, or ask for a tournament.
+ for(const [q,want] of Object.entries({korean:'/glossary.html','korean words':'/glossary.html','korean stances':'/glossary.html#g-stances','korean kicks':'/glossary.html#g-kicks','numbers in korean':'/glossary.html#g-counting','korean commands':'/referee-guide.html#rg-commands'}))assert.ok(find(q).groups[0].items.some(i=>i.href===want),q);
+ for(const q of ['korean open','korea open'])assert.ok(!find(q).known,`${q}: the events are looked up too`);
+});
+
+test('nothing is called missing that the glossary has, that is a list, or that is still being typed',()=>{
+ for(const n of ['1','3','5','9','10','ten'])assert.equal(find(`${n} in korean`).note,null,n);
+ assert.equal(noted('11 in korean'),'The glossary has the Korean numbers from one to ten.');assert.equal(noted('how to say 1 to 10 in korean'),'');
+ for(const q of ['commands in korean','moves in korean','words in korean','techniques in korean','korean names of techniques','korean words for kicks and punches','numbers in korean'])assert.equal(noted(q),'',q);
+ // Letter by letter: no false claim on the way, and the word stays once it is there.
+ const whole='how to say front kick in korean';for(let i='how to say f'.length;i<=whole.length;i++)assert.equal(noted(whole.slice(0,i)),'',whole.slice(0,i));
+ for(let i=whole.indexOf(' in');i<=whole.length;i++)assert.equal(find(whole.slice(0,i)).groups[0].items[0].href,'/glossary.html#ap-chagi',whole.slice(0,i));
+ assert.match(noted('f in korean'),/no entry for “f”/,'here the word is finished');assert.match(noted('how to say thank you'),/no entry for “thank you”/);
+ // The other names count only for a wish: these words by themselves ask for something else.
+ assert.equal(first('school'),'pages /school-forms.html');assert.match(first('begin'),/^lessons /);assert.equal(first('l stance'),'words /glossary.html#dwitgubi');
+});
+
+test('the answer to a question about the founding of an organization shows its day, and the place for a title has the word',()=>{
+ const said=q=>find(q).groups[0].items[0].excerpt.map(p=>p.text).join('');
+ assert.match(said('when was the itf founded'),/ITF was founded on March 22, 1966/);
+ assert.match(json(FILE).pages.find(p=>p.url==='/first-class.html').parts.find(p=>p.at==='fc-call').text,/Kwanjangnim/);
+});
+
+test('a question about the moves of a form leads to them: the list beside the player, one movement or one pose',()=>{
+ const said=q=>{const r=find(q);assert.equal(r.total,1,q);assert.equal(r.note,null,q);return r.groups[0].items[0];};
+ for(const q of ['moves of taegeuk 4','names of the moves in taegeuk 4','taegeuk 4 steps','taegeuk 4 step by step','all moves of taegeuk 4','taegeuk 4 techniques in order','list of the movements of taegeuk 4','how to do taegeuk 4 step by step']){
+  const item=said(q);assert.equal(item.href,'/taegeuk-4.html#moves-title',q);assert.equal(item.title,'Taegeuk Sa Jang: all 20 movements in order',q);assert.match(item.note,/English and Korean name$/);
+ }
+ for(const form of index.forms.filter(f=>f.lessonUrl))assert.equal(find(`moves of ${form.name}`).groups[0].items[0].note.includes('Korean'),form.category!=='ata',form.name);   // no source for the Korean names of ATA's moves
+ for(const [q,at,title] of [['koryo movement 5','?moves=5-5','movement 5'],['5th move of koryo','?moves=5-5','movement 5'],['the first move of koryo','?moves=1-1','movement 1'],['what is the last move of koryo','?moves=30-30','movement 30, the last one'],['koryo pose 20','?pose=20','pose 20'],['pose #20 of koryo','?pose=20','pose 20']])
+  assert.deepEqual([said(q).href,said(q).title],[`/koryo.html${at}#player`,`Koryo: ${title}`],q);
+ // Such a link opens the lesson at the movement: the player knows it.
+ const {POSES}=createFormMotion(json('data/lessons/koryo.json'));for(const n of [1,5,30])assert.ok(linkedPart(`?moves=${n}-${n}`,{parts:[],poses:POSES}).range,`movement ${n}`);
+ assert.equal(said('koryo movement 45').title,'Koryo: 30 movements','there is no such movement');
+ assert.equal(first('learn koryo step by step'),'lessons /koryo.html#learn-days');assert.equal(first('new moves in taegeuk 5'),'lessons /taegeuk-5.html#new-in-form');assert.equal(first('moves in korean'),'pages /glossary.html#g-form-moves');
+});
+
+test('a fact about one form stands beside its name: the movements and the kihap, as the lesson has them',()=>{
+ const said=q=>{const r=find(q);assert.equal(r.total,1,q);assert.equal(r.note,null,q);return r.groups[0].items[0];};
+ for(const form of index.forms){
+  assert.equal(said(`how many movements does ${form.name} have`).title,`${form.name}: ${form.moves} movements`);
+  const note=said(`kihap ${form.name}`).note;for(const [n,name] of form.kihap||[])assert.ok(note.includes(`movement ${n} (${name})`),form.name);
+  if(!form.kihap)assert.match(note,/The lesson marks no kihap/,form.name);
+ }
+ const theory=new Map(json('data/theory.json').forms.map(f=>[f.id,(f.kihap||[]).map(k=>k.movement)]));
+ for(const form of index.forms.filter(f=>theory.has(f.id)))assert.deepEqual((form.kihap||[]).map(([n])=>n),theory.get(form.id),form.id);
+ assert.equal(index.forms.filter(f=>f.category!=='itf'&&!f.kihap).length,0);
+ assert.equal(said('form 10').note,'Only Taegeuk 1 to 8 have a number. Counted on, Keumgang is the 10th WT form.');
+ // Questions with a style, a number that forms have, or only the word are as before.
+ assert.match(noted('taegeuk 9'),/The library has Taegeuk 1 to 8/);assert.match(noted('itf pattern 9'),/the first 6 ITF patterns/);assert.equal(find('form 3').groups[0].items.length,3);assert.equal(first('kihap'),'words /glossary.html#kihap');
+});
+
+test('the page of a technique comes first only for its name: one word, one form or a word that only ITF has still find the list, the lesson or the word',()=>{
+ for(const q of ['kick','kicks','punch','block','stance','strike'])assert.equal(find(q).groups[0].id,'techniques',q);
+ assert.equal(first('front stance koryo'),'techniques /techniques.html?q=front+stance&form=koryo');assert.equal(first('koryo'),'lessons /koryo.html');assert.equal(first('white belt'),'lessons /taegeuk-1.html');
+ assert.equal(first('niunja sogi'),'words /glossary.html#niunja-sogi');assert.equal(first('uniform'),'words /glossary.html#dobok');assert.equal(first('sparring'),'words /glossary.html#gyeorugi');
+ // What else the pages say stands below the techniques and words, and no answer is there twice.
+ const groups=find('low block').groups,ids=groups.map(g=>g.id);assert.deepEqual(ids.slice(0,3),['pages','techniques','words']);assert.ok(ids.indexOf('more')>2);assert.equal(groups[0].total,1);
+ for(const q of [...Object.keys(ASKED),...Object.keys(FIRST)]){const all=find(q).groups.filter(g=>g.id!=='community').flatMap(g=>g.items.map(i=>i.href));assert.equal(new Set(all).size,all.length,q);const seen=find(q).groups.map(g=>g.id);assert.equal(new Set(seen).size,seen.length,q);}
+});
+
+test('British spelling gives the same answers at once, and the name of an event keeps its own',()=>{
+ const all=q=>find(q).groups.map(g=>[g.id,g.items.map(i=>i.href)]);
+ for(const [british,ours] of [['belt colours','belt colors'],['colour','color'],['practise at home','practice at home'],['self defence','self defense'],['colour belt meaning','color belt meaning'],['practising','practicing']]){assert.deepEqual(all(british),all(ours),british);assert.ok(find(ours).total,ours);}
+ const hall={id:'x',name:'Cup at the Sports Centre',year:2027,dateStatus:'confirmed',status:'scheduled',start:'2027-04-03',end:'2027-04-03',timezone:'Europe/London',location:'Leeds, United Kingdom',country:'United Kingdom',region:'Europe',organization:'Other',style:'wt',kind:'Tournament',eventTypes:['sparring']};
+ for(const q of ['sports centre','Sports Centre'])assert.equal(searchEvents(events,[hall],find(q).asked,NOW)?.total,1,q);
+});
+
 test('a tie in a match is not the tying of a belt; the Korean numbers are missed only as long as the glossary has none',()=>{
  for(const q of ['how to tie','how do I tie my belt','tying a black belt','belt knot']){assert.equal(noted(q),'',q);assert.equal(first(q),'pages /first-class.html#fc-belt',q);}
  for(const q of ['tie','how is a tie decided','how is a tie broken','how do you break a tie in sparring','how to win a tie','what happens in a tie']){
@@ -221,4 +337,8 @@ test('a tab with a known under-13 result is not led to the pages for accounts',(
  const urls=q=>find(q,{accounts:false}).groups.flatMap(g=>g.items.map(i=>i.href));
  assert.ok(find('account').groups.some(g=>g.items.some(i=>i.href==='/auth.html')));
  for(const q of ['account','password','sign up'])assert.ok(!urls(q).some(u=>/auth|profile/.test(u)),q);
+});
+
+test('who looks for practice without touching the phone finds the lesson tools on Start here first',()=>{
+ for(const q of ['hands free','hands-free','practice without touching','practice without touching the phone','pause between moves','pause after each move','countdown'])assert.equal(first(q)?.split(' ').at(-1),'/start-here.html#sh-tools',q);
 });

@@ -62,11 +62,14 @@ export function poseUrl(origin, index, path = LESSON_PATH, search = `?${POSE_PAR
  * - Fragment-only navigation (the skip link) leaves the pose alone.
  * - Every applied link selects its pose PAUSED (player.select always pauses).
  * - push(index, url): selects the pose paused and records its link, or the one given, without reloading.
+ * - keep(url): the link of what is on the screen takes the place of the address, for the way back from another page. The link of a part does
+ *   not say which of its poses that was, so the pose goes with it in history.state.
  * - elsewhere(search): asked when the address names no pose; gives the pose to stand at (0-based), or null.
  */
 export function createPoseHistory({ win, player, count, path = LESSON_PATH, onProblem = () => {}, elsewhere = () => null }) {
   let started = false;
   let lastSearch = null;
+  const keptPose = () => { const pose = win.history?.state?.pose; return Number.isInteger(pose) && pose >= 0 && pose < count ? pose : null; };
   const apply = () => {
     const search = win.location.search;
     if (search === lastSearch) return; // hash-only change
@@ -75,7 +78,7 @@ export function createPoseHistory({ win, player, count, path = LESSON_PATH, onPr
     onProblem(problem);
     const other = index === null && !problem ? elsewhere(search) : null;
     if (index !== null) player.select(index, 'link');
-    else if (other !== null) player.select(other, 'part-link');
+    else if (other !== null) player.select(keptPose() ?? other, 'part-link');
     else if (problem || player.index !== 0) player.select(0, 'link');
   };
   const onPop = () => apply();
@@ -96,6 +99,10 @@ export function createPoseHistory({ win, player, count, path = LESSON_PATH, onPr
       lastSearch = win.location.search;
       onProblem(null);
       return url;
+    },
+    keep(url) {
+      win.history.replaceState({ pose: player.index }, '', url);
+      lastSearch = win.location.search;   // else the next jump to a heading looked like a new link, and went back to this pose
     },
     destroy() {
       if (!started) return;
@@ -225,9 +232,12 @@ export function officialLabel(pose) {
   return pose.subpose ? `${base} (${pose.subpose})` : base;
 }
 
+/** The name of a pose in one line of text: in the ATA lessons the sheet's word, and ours in parentheses where it is another one. */
+export const fullName = (pose) => pose.name + (pose.also ? ` (${pose.also})` : '');
+
 /** Accessible description for the canvas: identifies the selected pose. */
 export function poseDescription(pose, index, count) {
   const label = officialLabel(pose);
-  return `3D character, pose ${index + 1} of ${count}: ${pose.name}${pose.kihap ? ', kihap' : ''}`
+  return `3D character, pose ${index + 1} of ${count}: ${fullName(pose)}${pose.kihap ? ', kihap' : ''}`
     + (label ? `. ${label}.` : '.');
 }

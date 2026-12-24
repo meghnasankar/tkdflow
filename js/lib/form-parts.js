@@ -1,6 +1,7 @@
 /* The parts a form is learned in: three to eight movements each, written down once for the lessons, the plan for some days and the text
    versions. A part is a line of the floor pattern, with the steps that lead away from it where those alone would be too few. It begins in a
-   stance one can stand in and ends in one, never on a kick or in the middle of a combination.
+   stance one can stand in and ends in one, never on a kick or in the middle of a combination. In the ATA forms it also begins where a segment
+   of ATA's own form sheet begins (“segments” in data/lessons/songahm-*.json), so that no segment is torn apart.
    Each number is the first movement of a part; the part goes on to the movement before the next one. */
 import { movesOf, moveAt } from './practice.js';
 
@@ -25,7 +26,7 @@ export const PART_STARTS = {
   'won-hyo': [1, 7, 13, 19, 25],
   'yul-gok': [1, 7, 15, 22, 28, 32],
   'joong-gun': [1, 7, 14, 20, 27],
-  'songahm-1': [1, 6, 9, 15],
+  'songahm-1': [1, 5, 10, 14],
   'songahm-2': [1, 6, 10, 17],
   'songahm-3': [1, 7, 11, 19, 23],
 };

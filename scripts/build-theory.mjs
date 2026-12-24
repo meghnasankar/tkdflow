@@ -45,7 +45,8 @@ function formFacts(form, { terms, moves, notes, draws, facts }) {
     id: form.id, name: form.name, org: form.category, url: `/${form.lessonUrl}`, moves: form.moves,
     usual: form.first ? form.first.learned.replace(/ \(.*\)$/, '') : usualBelt(form),
     ...(itf ? { belt: upper(typicalBelt(form)) } : { test: testOf(form.id, draws) }),
-    ...(sign ? { sign } : { stands: { ...(asked || { stands: facts.names[form.id]?.stands || form.meaning.replace(' & ', ' and ') }), why: form.description, more: facts.names[form.id]?.text } }),
+    ...(sign ? { sign } : { stands: { ...asked, line: undefined, why: form.description, more: itf ? undefined : notes[form.id].text } }),
+    ...(asked?.line ? { line: { is: asked.line, why: `It is ${notes[form.id].line.sign}, ${notes[form.id].line.text}` } } : {}),
     first: endOf(form, 2, moves), last: endOf(form, rows.length - 1, moves), kihap: kihap.length ? kihap : undefined,
   };
 }

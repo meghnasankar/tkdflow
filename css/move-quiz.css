@@ -69,6 +69,7 @@
   border: 2px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); line-height: 1.2; text-align: center; touch-action: manipulation;
 }
 .mq-name { align-self: end; font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; hyphens: manual; }
+.mq-also { font-size: .84em; font-weight: 500; color: var(--gray-600); }   /* our word, after the one on ATA's sheet */
 .mq-mark { font-size: .78rem; font-weight: 700; line-height: 1.1rem; }
 .mq-key { display: none; }
 .mq-answer[data-mark="right"] { border-color: #1E7B3A; background: #E7F6EC; color: #14532D; }

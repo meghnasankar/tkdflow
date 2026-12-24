@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "forms": {
+  "taegeuk-1": [
+   {"poses": [1], "text": "Feet shoulder-width apart, fists in front of the lower belly."},
+   {"poses": [3, 10, 19], "text": "Step forward with the right foot."},
+   {"poses": [5, 8], "text": "Step forward with the left foot."},
+   {"poses": [7], "text": ""},
+   {"poses": [12, 13, 14, 15, 16, 17], "text": ""},
+   {"poses": [18], "text": "You face back toward the start."}
+  ],
+  "taegeuk-4": [
+   {"poses": [6, 18], "text": "Both hands move at once: the open left hand blocks high, and the right knifehand strikes to the neck."},
+   {"poses": [9], "text": "The body is turned side-on. The foot comes down ahead, ready for the next kick."},
+   {"poses": [10], "text": "Set the left foot down ahead, then kick in the same direction."}
+  ],
+  "taegeuk-5": [
+   {"poses": [25], "text": "The right fist reaches out over the leg."},
+   {"poses": [28], "text": "The left fist reaches out over the leg."}
+  ],
+  "taegeuk-6": [
+   {"poses": [9, 20], "text": "The kick goes toward the front of the starting position, before any turn."}
+  ],
+  "taegeuk-8": [
+   {"poses": [4, 27], "text": "You take off from this kick for the jump."},
+   {"poses": [16], "text": "The kicking foot goes back behind."}
+  ],
+  "koryo": [
+   {"poses": [1], "text": "This ready stance is called tongmilgi, “log pushing.” Both open hands push slowly forward. The palms face each other, and the fingertips end as high as your upper lip. The lesson begins when the hands are already there.", "from": "kta 38, dtu 14"},
+   {"poses": [30], "text": "Keep your hands where the punch ended, the right fist at the left palm, while the right foot crosses in front of the left. Both hands come back to the hip together with the side kick that follows.", "from": "kta 55, dtu 14"},
+   {"poses": [38], "text": "Keep your hands where the punch ended, the left fist at the right palm, while the left foot crosses in front of the right. Both hands come back to the hip together with the side kick that follows.", "from": "kta 55, dtu 14"},
+   {"poses": [45], "text": "The strike goes outward to the neck. The hand comes from the right shoulder and ends palm down."},
+   {"poses": [47, 49], "text": "The strike goes inward to the neck. The hand comes from beside the head to the middle line and ends palm up."}
+  ],
+  "taebaek": [
+   {"poses": [34], "text": ""}
+  ],
+  "sipjin": [
+   {"poses": [30], "text": "This is a wide parallel stance."},
+   {"poses": [33], "text": "Pull both fists to your left side, the right one above the left. The lesson shows this as a pose of its own, so that you can see it. The Korean rules and the German cards want it together with the front kick, not before it.", "from": "kta 63, dtu 23"},
+   {"poses": [36], "text": "Pull both fists to your right side, the left one above the right. The lesson shows this as a pose of its own, so that you can see it. The Korean rules and the German cards want it together with the front kick, not before it.", "from": "kta 63, dtu 23"},
+   {"poses": [39], "text": "Pull both fists to your left side, the right one above the left. The lesson shows this as a pose of its own, so that you can see it. At the two front kicks before this one, the Korean rules and the German cards want it together with the kick.", "from": "kta 63, dtu 23"}
+  ],
+  "jitae": [
+   {"poses": [17], "text": "The right foot steps forward into a front stance."}
+  ],
+  "do-san": [
+   {"poses": [24], "text": "You face the starting direction."}
+  ],
+  "won-hyo": [
+   {"poses": [20], "text": ""}
+  ],
+  "joong-gun": [
+   {"poses": [3, 6], "text": "The front foot kicks straight out while the body stays half turned. The hands stay where the block left them."},
+   {"poses": [4, 7], "text": ""}
+  ]
+ }
+}

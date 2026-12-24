@@ -24,9 +24,26 @@ html { scroll-behavior: auto; }   /* a link to a word goes there at once: on a p
 .script-on .gl-summary:empty::before { content: "\00a0"; }   /* the same for the line with the count */
 .gl-intro { color: var(--gray-600); margin-bottom: 12px; }
 .gl-practice { margin: 0 0 16px; }
+/* About the voice: one of two lines. Which one is known a moment later, so the place is as high as the longer one. */
+.gl-hear { display: grid; font-size: .92rem; color: var(--gray-600); }
+.script-on .gl-hear[hidden] { display: grid !important; visibility: hidden; }
+.gl-hear p { grid-area: 1 / 1; margin: 0 0 16px; }
+.gl-hear p[hidden] { display: block !important; visibility: hidden; }
+/* The button to hear a word stands in the corner of its card and makes no card higher. Its place is free from the start. */
+.gl-entry .hear { position: absolute; top: 3px; right: 0; }
+.script-on .gl-entry h3 { padding-right: 19px; }
+.gl-also .hear { position: static; margin: -12px -8px -12px -4px; vertical-align: middle; }   /* another name in a line of text, which stays as high as it is */
+.gl-list-short .gl-entry { padding-left: 10px; }   /* so that “Hana” and its button still fit in half of a small phone */
+@media (min-width: 861px) { .gl-list-short { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); } }
+.gl-entry.is-said { border-color: var(--navy); background: var(--off-white); box-shadow: 0 0 0 2px var(--navy); }
+@media (forced-colors: active) { .gl-entry.is-said { outline: 3px solid CanvasText; } }
+/* “Hear all ten” stands beside the heading and makes its line no higher: it reaches up, where nothing stands, and not down onto the links. */
+.gl-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 8px; }
+.gl-heading .hear { gap: 6px; margin: -14px 0 -4px; padding: 4px 12px 4px 10px; }
+.searching .gl-heading .hear { display: none; }
 @media (min-width: 861px) {   /* a laptop: the button beside the two paragraphs, so that the groups stand on the first screen */
   #gl-about { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; align-items: start; }
-  #gl-about .gl-intro { grid-column: 1; }
+  #gl-about .gl-intro, .gl-hear { grid-column: 1; }
   #gl-about .gl-practice { grid-area: 1 / 2 / span 2; }
 }
 /* With a search in the address, the whole list would be drawn first and then replaced by the words found. It waits for the script, but not for
@@ -44,7 +61,7 @@ html { scroll-behavior: auto; }   /* a link to a word goes there at once: on a p
 .gl-note { margin: 4px 0 12px; color: var(--gray-600); }
 .gl-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 12px; }
 .gl-list-short { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); }   /* numbers: a word and its meaning, no more */
-.gl-entry { padding: 14px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); overflow-wrap: anywhere; }
+.gl-entry { position: relative; padding: 13px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); overflow-wrap: anywhere; }
 .gl-entry h3 { font-size: 1.15rem; margin: 0; }
 /* Korean in the device's own letters: the words of this list would need ten more font files, which was half of the page's download. */
 .gl-main [lang="ko"] { font-family: var(--font-kr); }

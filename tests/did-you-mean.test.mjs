@@ -6,8 +6,8 @@ import {readFileSync} from 'node:fs';
 import {applyState,DEFAULT_STATE,exactNameMatches,matchesQuery,normalize,readQuery,matchRank} from '../js/lib/catalog.js';
 import {answerFor,wording,techniqueIn,techniqueFor,finderFor,letterDistance,soundKey,NOT_HERE} from '../js/lib/did-you-mean.js';
 import {buildTechniqueIndex,renderNames,NAMES} from '../scripts/build-technique-index.mjs';
-import {selectView,parseFinderState,prepareCues} from '../js/lib/technique-finder.js';
-import {TECHNIQUES,KOREAN_NAMES,STANCES} from '../js/lib/technique-names.js';
+import {selectView,findView,parseFinderState,prepareCues} from '../js/lib/technique-finder.js';
+import {TECHNIQUES,KOREAN_NAMES,STANCES,OTHER_NAMES} from '../js/lib/technique-names.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const forms=JSON.parse(read('data/forms.json'));
@@ -56,10 +56,11 @@ test('common spellings find the form itself',()=>{
 });
 
 test('a misspelled name is answered with the form that was meant, as a link that finds it',()=>{
+ assert.deepEqual(find('con ji'),['chon-ji'],'found at once, so there is nothing to ask');
  // c for k, d for t, two wrong letters in a long name, and a number, which leaves Taebaek out.
  for(const [q,answer] of [['corio','Koryo'],['gee day','Jitae'],['pyangwan','Pyongwon'],['taegek sam jang','Taegeuk Sam Jang']])assert.equal(said(q),`Did you mean ${answer}?`,q);
  for(const [q,answer] of [['korio','Did you mean Koryo?'],['coryo','Did you mean Koryo?'],['고려품새','Did you mean Koryo?'],['taebak','Did you mean Taebaek?'],['sipchin','Did you mean Sipjin?'],['gee tay','Did you mean Jitae?'],['pyongwan','Did you mean Pyongwon?'],
-  ['con ji','Did you mean Chon-Ji?'],['dough san','Did you mean Do-San?'],['do son','Did you mean Do-San?'],['do dan','Did you mean Do-San?'],['do dan form','Did you mean Do-San?'],['wonhio','Did you mean Won-Hyo?'],['yulgock','Did you mean Yul-Gok?'],['jung goon','Did you mean Joong-Gun?'],
+  ['dough san','Did you mean Do-San?'],['do son','Did you mean Do-San?'],['do dan','Did you mean Do-San?'],['do dan form','Did you mean Do-San?'],['wonhio','Did you mean Won-Hyo?'],['yulgock','Did you mean Yul-Gok?'],['jung goon','Did you mean Joong-Gun?'],
   ['tagook','Did you mean Taegeuk 1 to 8?'],['taekook 4','Did you mean Taegeuk Sa Jang?'],['tegook sam jang','Did you mean Taegeuk Sam Jang?'],['yee jang','Did you mean Taegeuk Yi Jang?'],['koryo tutorial','Did you mean Koryo?'],['koryo and keumgang','Did you mean Koryo or Keumgang?']]){
   assert.equal(said(q),answer,q);
   for(const link of parts(q).filter(p=>p.text)){
@@ -178,7 +179,7 @@ test('a whole question finds what its telling words find',()=>{
  assert.equal(said('what is choong'),'','the beginning of a name');assert.equal(find('taegeuk am jang')[0],'taegeuk-3','before “jang” a small word is a number that lacks a letter');
  // A technique: the forms whose picture shows it, or that have all the words, as in a plain search.
  assert.deepEqual(find('which forms have a side kick'),find('side kick'));assert.deepEqual(find('forms with a low block'),['taegeuk-1','chon-ji'],'and not those that only have “low” in “yellow”');
- for(const q of ['the','what','all'])assert.deepEqual(find(q),forms.filter(f=>matchesQuery(f,q)).map(f=>f.id));assert.deepEqual(find('all'),['jitae'],'alone, a small word is an ordinary one');
+ for(const q of ['the','what','all'])assert.deepEqual(find(q),forms.filter(f=>matchesQuery(f,q)).map(f=>f.id));assert.deepEqual(find('all'),['pyongwon'],'alone, a small word is an ordinary one');
  // A number word after “form” or “belt” is a number too.
  for(const [q,ids] of [['black belt form one',['koryo']],['black belt one',['koryo']],['yellow belt one',['taegeuk-1']],['yellow belt form one',['taegeuk-1']],['black belt poomsae two',['keumgang']],['yellow belt form number one',['taegeuk-1']],['what is the yellow belt form one',['taegeuk-1']]]){assert.deepEqual(find(q),ids,q);assert.deepEqual(find(q.replace('one','1').replace('two','2')),ids,q);}
  assert.deepEqual(find('ten'),['sipjin'],'ten is a word: only one to eight are numbers of their own');
@@ -292,6 +293,20 @@ test('a technique with a style or a form beside it: the link opens the finder th
  for(const q of ['taegeuk front kick','itf front kick','koryo front kick','which itf pattern has a side kick'])assert.equal(said(q),'',q);
  assert.equal(said('hwa rang side kick'),'Hwa-Rang is not in the library yet.');
  for(const q of ['','koryo','taegeuk 1','itf patterns','which form','koryo zzzz','the','song'])assert.equal(techniqueFor(forms,q),null,q);
+});
+
+test('another name of a technique leads to it too: “target kick” is “crescent kick” in the lessons',()=>{
+ const index=buildTechniqueIndex(),model={forms:index.forms,groups:index.groups.map(g=>({key:g.key,forms:g.forms.map(f=>({id:f.id,rows:f.rows}))}))};
+ const opened=({href})=>findView(model,parseFinderState(href.replace('/techniques.html',''),model.forms)),in_=view=>[...new Set(view.groups.flatMap(g=>g.forms.map(f=>f.id)))];
+ for(const [name,ours] of Object.entries(OTHER_NAMES)){
+  const lessons=TECHNIQUES[ours]||STANCES[ours];assert.ok(lessons,`${name}: ${ours}`);assert.ok(!TECHNIQUES[name]&&!STANCES[name]&&!KOREAN_NAMES[name],`${name} is a name of its own`);
+  assert.ok(opened(techniqueFor(forms,name)).groups.length,name);
+  // Beside a form, the finder shows this form and says the lessons' word where it needed it.
+  const id=lessons.split(' ')[0],form=forms.find(f=>f.id===id),link=techniqueFor(forms,`${form.name} ${name}`),view=opened(link);
+  assert.equal(link.place,` in ${form.name}`,`${form.name} ${name}`);assert.deepEqual(in_(view),[id],`${form.name} ${name}`);if(!selectView(model,{q:name,style:'',form:id,cues:false}).groups.length)assert.equal(view.meant,ours,name);
+ }
+ assert.deepEqual(in_(opened(techniqueFor(forms,'taegeuk 7 target kick'))),['taegeuk-7']);assert.equal(techniqueIn('chop'),'','a part of another name says too little');
+ assert.equal(OTHER_NAMES['short stance'],undefined,'WT’s walking stance is short, the ITF’s is long');
 });
 
 test('search terms stay in the catalogue’s own order of closeness',()=>{

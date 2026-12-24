@@ -104,7 +104,7 @@ ${face({ ...itf, elsewhere: undefined }, data, tag, otherName(itf, t, 'In WT sch
 function note(g, data) {
   const itf = data.groups.find((x) => x.id === g.id)?.itf?.note;
   const text = itf ? `<span class="gl-face" data-face="wt">${esc(g.note)}</span><span class="gl-face" data-face="itf" hidden>${esc(itf)}</span> ` : g.note ? `${esc(g.note)} ` : '';
-  return `<p class="gl-note">${text}${practice(g, data)}<a href="#gl-groups">All groups</a></p>`;
+  return `<p class="gl-note">${text}<span class="on-screen">${practice(g, data)}<a href="#gl-groups">All groups</a></span></p>`;
 }
 
 /** One link for each style that has words in this group. */

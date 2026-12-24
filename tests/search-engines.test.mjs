@@ -86,7 +86,7 @@ test('data for search engines: the site’s name on the start page, the way to e
     for (const s of steps.slice(0, -1)) { const link = [...p.html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]*)/g)].filter((m) => origin + m[1] === s.item).map((m) => plain(m[2]).toLowerCase()); assert.ok(link.some((t) => t.startsWith(s.name.toLowerCase())), `${p.file}: ${s.name}`); }
   }
   assert.equal(dataOf(at('index.html')).length, 1);
-  assert.deepEqual(dataOf(at('companions/koryo.html'))[0].itemListElement.map((s) => s.name), ['Forms Library', 'Read and print companions', 'Koryo']);
+  assert.deepEqual(dataOf(at('companions/koryo.html'))[0].itemListElement.map((s) => s.name), ['Forms Library', 'Print a form', 'Koryo']);
   for (const f of forms) assert.equal(dataOf(at(f.lessonUrl))[0].itemListElement.length, 2, f.id);
 });
 

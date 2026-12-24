@@ -205,7 +205,7 @@ p  { color: var(--gray-600); }
 .nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-links a:not(.btn) {
   display: block; white-space: nowrap;   /* also while “Logging out…” needs a little more room than “Log out” */
-  padding: 8px 14px; border-radius: var(--radius-sm);
+  padding: 8px 12px; border-radius: var(--radius-sm);
   font-size: 0.9rem; font-weight: 500; color: var(--gray-600);
 }
 /* The header asks for its own width (see "The header menu" below). While a page loads, Chrome draws what is inside such an element once
@@ -213,6 +213,8 @@ p  { color: var(--gray-600); }
    only what is pointed at or pressed does. */
 .nav-links a:not(.btn):hover { background: var(--gray-100); color: var(--navy); transition: var(--transition); }
 .navbar .btn:not(:hover):not(:active) { transition: none; }
+.nav-note { display: none; }   /* only in the menu of a phone, where there is room to say what is behind the word */
+.nav-links > li:first-child { display: none; }   /* “Home” too: in a wide header the logo right beside it leads there, and seven names need its room */
 .nav-links a.active { font-weight: 700; color: var(--red-dark); background: var(--red-light); }
 .nav-account { display: flex; gap: 8px; margin-left: 8px; }
 .nav-account { position: relative; }
@@ -251,8 +253,8 @@ p  { color: var(--gray-600); }
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1.4fr 1fr 1.15fr 1.15fr .9fr;
+  gap: 32px;
   padding-bottom: 40px;
   border-bottom: 1px solid rgba(255,255,255,0.12);
   margin-bottom: 28px;
@@ -262,6 +264,7 @@ p  { color: var(--gray-600); }
 .footer-brand .logo span { color: var(--red-on-dark); }
 .footer-brand p { font-size: 0.9rem; line-height: 1.7; color: rgba(255,255,255,0.78); }
 .footer-col h2 { color: white; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+.footer-col ul + h2 { margin-top: 28px; }
 .footer-col ul li { margin-bottom: 10px; }
 .footer-col ul li a { font-size: 0.9rem; color: rgba(255,255,255,0.78); transition: var(--transition); }
 .footer-col ul li a:hover { color: white; text-decoration: underline; }
@@ -471,13 +474,21 @@ p  { color: var(--gray-600); }
   .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section { padding: 56px 0; }
-  .footer-grid { grid-template-columns: 1fr; }
+  /* Two links beside each other (one with very large letters), each as high as a finger needs: the list of all pages is no longer than one column was. */
+  .footer { padding-top: 40px; }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 20px; margin-bottom: 20px; }
+  .footer-brand .logo { margin-bottom: 4px; }
+  .footer-col h2 { margin-bottom: 2px; }
+  .footer-col ul + h2 { margin-top: 20px; }
+  .footer-col ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5em), 1fr)); gap: 0 16px; }
+  .footer-col ul li { display: flex; margin-bottom: 0; }
+  .footer-col ul li a { flex: 1; display: flex; align-items: center; min-height: 44px; line-height: 1.3; }
 }
-/* The header menu: at 940px (58.75em) and below the links fold into the menu button (js/site.js closes it above that width).
-   Six links and two account buttons need up to 900px on one line, so the fold sits above that. The widths are in em of
+/* The header menu: at 956px (59.75em) and below the links fold into the menu button (js/site.js closes it above that width).
+   Six links (without “Home”) and two account buttons need up to 915px on one line, so the fold sits above that. The widths are in em of
    the header's own letters: larger letters need more room, and the menu then folds in a wider window. */
 .navbar { container: header / inline-size; }
-@container header (max-width: 58.75em) {
+@container header (max-width: 59.75em) {
   .nav-toggle { display: inline-flex; margin-left: auto; }
   .site-nav { position: static; width: 0; margin-left: -12px; }   /* no room for the gap before an empty box */
   .nav-links {
@@ -489,14 +500,21 @@ p  { color: var(--gray-600); }
   }
   .nav-links.open { display: flex; }
   .nav-links a:not(.btn) { padding: 12px 14px; font-size: 1rem; white-space: normal; }
+  .nav-links > li:first-child { display: block; }
+  .nav-note { display: inline; margin-left: .4em; font-size: .85rem; font-weight: 500; }
   .nav-account { margin: 8px 0 0; flex-wrap: wrap; }
   .nav-account .btn { flex: 1; min-height: 44px; }   /* comfortable touch targets in the mobile menu */
   .nav-logout-status { position: static; flex-basis: 100%; max-width: none; }
 }
+/* With very large letters the words beside “Practice” would take three lines or more: without them the whole menu stays on the screen. */
+@container header (max-width: 16em) {
+  .nav-note { display: none; }
+  .nav-links a:not(.btn) { padding: 6px 14px; }
+}
 /* A finger needs 44px in the full header too (a tablet held sideways). */
 @media (pointer: coarse) {
   .navbar-logo { min-height: 44px; }
-  .nav-links a:not(.btn) { display: flex; align-items: center; min-height: 44px; }
+  .nav-links a:not(.btn) { display: flex; align-items: center; gap: 0 .3em; min-height: 44px; }
   .nav-account .btn { min-height: 44px; }
 }
 /* Without scripts nothing can open the menu, so the links stand there, and the header does not stay on the screen with them. */
@@ -505,13 +523,14 @@ p  { color: var(--gray-600); }
   .navbar .container { flex-wrap: wrap; }
   .nav-toggle { display: none !important; }
   .navbar .site-nav { width: auto; margin-left: 0; }
+  .navbar .nav-note { display: none; }
   .navbar .nav-links { display: flex; flex-flow: row wrap; position: static; max-height: none; padding: 0 0 10px; border: 0; box-shadow: none; }
 }
 /* Narrow desktop (941–1160px, or wider with larger letters): the full header is shown but space is tight.
    Hide the decorative Korean logotype and trim padding so nav labels and
    account buttons stay on one line. The menu (≤940px) is unaffected. */
-@container header (min-width: 58.76em) and (max-width: 72.5em) {
-  /* Signed-in members have eight items (six links, My profile, Log out): about
+@container header (min-width: 59.76em) and (max-width: 72.5em) {
+  /* Signed-in members have eight items (six links without “Home”, My profile, Log out): about
      900px with these sizes, measured, so the row fits from 941px with room for
      fallback fonts before the web fonts load. Labels stay visible. */
   .navbar-logo { font-size: 1.25rem; gap: 8px; }
@@ -522,9 +541,9 @@ p  { color: var(--gray-600); }
   .nav-account:not([data-nav-state]) { min-width: 9.23em; }
   .nav-account .btn { padding: 6px 10px; white-space: nowrap; }
 }
-/* The same two sets of rules for browsers without container queries (Safari 15, Chrome 104, Firefox 109). */
+/* The same three sets of rules for browsers without container queries (Safari 15, Chrome 104, Firefox 109). */
 @supports not (container-type: inline-size) {
-  @media (max-width: 58.75em) {
+  @media (max-width: 59.75em) {
     .nav-toggle { display: inline-flex; margin-left: auto; }
     .site-nav { position: static; width: 0; margin-left: -12px; }   /* no room for the gap before an empty box */
     .nav-links {
@@ -536,11 +555,17 @@ p  { color: var(--gray-600); }
     }
     .nav-links.open { display: flex; }
     .nav-links a:not(.btn) { padding: 12px 14px; font-size: 1rem; white-space: normal; }
+    .nav-links > li:first-child { display: block; }
+    .nav-note { display: inline; margin-left: .4em; font-size: .85rem; font-weight: 500; }
     .nav-account { margin: 8px 0 0; flex-wrap: wrap; }
     .nav-account .btn { flex: 1; min-height: 44px; }
     .nav-logout-status { position: static; flex-basis: 100%; max-width: none; }
   }
-  @media (min-width: 58.76em) and (max-width: 72.5em) {
+  @media (max-width: 16em) {
+    .nav-note { display: none; }
+    .nav-links a:not(.btn) { padding: 6px 14px; }
+  }
+  @media (min-width: 59.76em) and (max-width: 72.5em) {
     .navbar-logo { font-size: 1.25rem; gap: 8px; }
     .navbar-logo .logo-icon { width: 34px; height: 34px; }
     .navbar-logo .kr { display: none; }
@@ -628,6 +653,7 @@ p  { color: var(--gray-600); }
 .learning-next { padding:16px 20px; border:1px solid var(--gray-200); border-radius:var(--radius); margin:18px 0; background:var(--white); }
 .learning-next h2 { font-size:1.1rem; }
 .learning-next p { margin:6px 0 12px; }
+.learning-next ul { display:grid; gap:4px; margin:0 0 12px; padding-left:20px; list-style:disc; }
 .save-form { display:inline-flex; align-items:center; justify-content:center; gap:5px; }
 .save-form.is-saved .icon { fill:var(--red-light); }
 .form-card-footer { flex-wrap:wrap; gap:8px; }
@@ -659,6 +685,16 @@ p  { color: var(--gray-600); }
 .floor-map .floor-box { fill: var(--white); stroke-width: 1.4; }
 .floor-map .floor-word { fill: var(--white); font-size: 11.5px; }
 
+/* A button that lets the device read a Korean word (js/lib/say-korean.js), and the line about it. */
+.hear { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; border-radius: 22px; color: var(--red-dark); font-size: 1rem; font-weight: 600; line-height: 1.3; text-align: left; touch-action: manipulation; }
+.hear .icon { width: 22px; height: 22px; }
+.hear-text { padding: 4px 16px 4px 12px; border: 1px solid var(--gray-300); background: var(--white); color: var(--navy); }
+.hear.is-saying { --disc: var(--navy); background: radial-gradient(circle, var(--disc) 14px, transparent 14.5px); color: var(--white); }   /* smaller than the place to press, which can reach over the end of the word */
+.hear-text.is-saying { background: var(--navy); }
+.hear-failed { display: block; font-size: .92rem; font-weight: 600; color: var(--red-dark); }
+.hear-note { margin: 12px 0 0; font-size: .9rem; color: var(--gray-600); }
+@media (scripting: enabled) { .hear-note[hidden]:not(.is-gone) { display: block !important; visibility: hidden; } }   /* the voice is found a moment later: nothing moves then */
+
 /* High-contrast colors (Windows contrast themes): the visitor's own colors replace ours, and backgrounds and shadows go. What was
    said only by them gets another sign here: what is chosen, the bars of the menu button, the focus of a search box. */
 @media (forced-colors: active) {
@@ -671,6 +707,7 @@ p  { color: var(--gray-600); }
   :focus-visible { outline-color: CanvasText !important; }
   .search-bar:focus-within { outline: 3px solid CanvasText; outline-offset: 3px; }
   .btn-primary, .btn-gold, .btn-dark { border: 1px solid; }
+  .hear.is-saying { outline: 3px solid CanvasText; }
   .badge, .difficulty .dot { border: 1px solid; }
   .difficulty .dot.filled { background: CanvasText; }
   .belt-stripe, .belt-dot, .swatch { forced-color-adjust: none; }   /* the color itself is what they say */
@@ -680,3 +717,48 @@ p  { color: var(--gray-600); }
   .floor-map text { forced-color-adjust: none; fill: CanvasText; }
   .floor-map .floor-word { fill: Canvas; }
 }
+
+/* ============================================
+   ON PAPER
+   For every page that has no print styles of its own. A page that has them says so with <body data-paper="own">, and nothing here touches it.
+   The text of the page and its lists; what can only be pressed stays away.
+   ============================================ */
+@media print {
+  body:not([data-paper]) { background: #fff; }
+  body:not([data-paper]) :is(.skip-link, .navbar, .footer, .btn, button:not(.move-row), select, input, textarea, label, fieldset, .search-bar, .cta-banner, .on-screen, .gl-groups, .lesson-test-ways, details:not([open]):not(.tf-group)) { display: none !important; }   /* a closed part would be a heading with nothing under it; in the finder those headings are the list of techniques */
+  body:not([data-paper]) main, body:not([data-paper]) main * { background: none !important; color: #000 !important; box-shadow: none !important; }
+  body:not([data-paper]) .page-hero { padding: 0 0 12pt; }
+  body:not([data-paper]) :is(.section, .section-sm) { padding-top: 10pt; padding-bottom: 10pt; }   /* the wide spaces of the screen would fill sheets */
+  body:not([data-paper]) .content-section { margin-bottom: 18pt; }
+  body:not([data-paper]) :is(main, main > :last-child, main > :last-child > :last-child) { margin-bottom: 0 !important; padding-bottom: 0 !important; }   /* nor make an empty last one */
+  body:not([data-paper]) :is(li, table, tr, figure, article, .card, .info-section, dl > div, .pair-card, .gl-entry, .founder-teaser, .content-note, .notice, .status-panel, .pcard, .section-header, h1, h2, h3, h4, details:not([open])) { break-inside: avoid; page-break-inside: avoid; }
+  body:not([data-paper]) :is(h1, h2, h3, h4, summary, .section-label, .section-header, .section-top, .style-header) { break-after: avoid; page-break-after: avoid; }
+  body:not([data-paper]) .gl-note { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+  body:not([data-paper]) .pr-main li a { min-height: 0; padding: 2pt 0; }
+  body:not([data-paper]) .section-label { display: block; padding: 0; margin-bottom: 4pt; }   /* the small line above a heading: a box within a line may be parted from it */
+  /* Safari cuts the cells of a grid and of a flex box wherever a sheet ends, but keeps blocks whole, and boxes that stand in a line like words. So
+     the lists of cards are blocks on paper, and cards that stand side by side are such boxes. */
+  body:not([data-paper]) :is(.grid-3, .forms-layout, .forms-grid, .form-scroll, .gl-list, .tb-list, .pair-cards, .route-cards, .sh-paths, .sh-path ol, .sh-styles, .sh-steps, .sh-tools, .sh-list, .sh-glossary, .sh-sources, .ep-events, .ss-list, .tf-notes, .tf-groups, .mq-list, .sb-list, .bt-main, .bt-text ol, .bt-text ul, .help-main, .preview-layout) { display: block; overflow: visible; }
+  body:not([data-paper]) :is(.grid-3, .pair-cards, .route-cards, .sh-paths, .sh-path ol, .sh-styles, .sh-steps, .sh-tools, .sh-list, .sh-sources, .ep-events, .ss-list, .tf-notes, .tf-groups, .mq-list, .sb-list, .bt-text ol, .bt-text ul, .help-main) > * { margin-bottom: 7pt; }
+  body:not([data-paper]) main { orphans: 2; widows: 2; }
+  body:not([data-paper]) :is(.forms-grid, .form-scroll, .gl-list, .tb-list, .sh-glossary) { orphans: 1; widows: 1; }   /* a row of them counts as one line of text */
+  body:not([data-paper]) :is(.forms-grid, .form-scroll, .gl-list, .tb-list, .sh-glossary) > * { display: inline-block; vertical-align: top; width: 48%; margin: 0 .8% 9pt 0; }
+  body:not([data-paper]) :is(.forms-grid, .form-scroll) > * { width: 32%; }
+  body:not([data-paper]) .gl-list-short > * { width: 23.5%; }
+  body:not([data-paper]) .hero { min-height: 0; }
+  body:not([data-paper]) :is(.page-hero .section-label, [aria-labelledby="cta-title"], .filter-and-sort, .preview-layout > aside, .bt-canvas, .bt-wait) { display: none !important; }   /* the headings of what can only be pressed, and the moving figure: its picture is printed */
+  body:not([data-paper]) .bt-still[hidden] { display: block !important; }
+  body:not([data-paper]) .bt-figure { width: 70mm; height: 70mm; }
+  /* A lesson: what the form is and its whole list of poses, also from Study view. The moving figure has its own sheets (companions/). */
+  .lesson-ways, .player-card, .lesson-learning, .lesson-video, .move-panel-link, .lesson-neighbors, .lesson-help, .lesson-end, .lesson-judged:not([open]) { display: none !important; }
+  .lesson-layout, .lesson-top, .move-panel, .info-section { display: block !important; }
+  .lesson-study, .move-panel, .move-list { max-height: none !important; overflow: visible !important; }
+  .move-list { columns: 2; column-gap: 8mm; }
+  .move-panel { margin-bottom: 12pt; }
+}
+
+/* On every page, also on one with a print style of its own: a word cannot be heard on paper. */
+@media print { .hear, .hear-failed, .hear-note, .gl-hear { display: none !important; } }
+/* Where a sheet is from (js/site.js), and the official page of an event: on paper the name of a link says nothing. */
+.paper-address { display: none; }
+@media print { .paper-address { display: block; margin-top: 10pt; font-size: 9pt; color: #000; } .ep-event h4 a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; font-size: 8.5pt; overflow-wrap: anywhere; } }

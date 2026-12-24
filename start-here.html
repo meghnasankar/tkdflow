@@ -36,7 +36,7 @@
   <div class="container">
     <a href="/" class="navbar-logo" data-nav="home">
       <span class="logo-icon" aria-hidden="true">道</span>
-      <span>TKDflow</span><span class="kr" lang="ko">태권도 플로우</span>
+      <span>TKDflow</span><span class="kr" lang="ko">태권도 플로우</span><span class="sr-only">, home</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="sr-only">Open menu</span><span class="nav-toggle-bars" aria-hidden="true"></span>
@@ -45,6 +45,7 @@
       <ul class="nav-links" id="site-nav">
         <li><a href="/" data-nav="home">Home</a></li>
         <li><a href="/forms.html" data-nav="forms">Forms Library</a></li>
+        <li><a href="/practice.html" data-nav="practice">Practice <span class="nav-note">Words, belts, tests, class tools</span></a></li>
         <li><a href="/community.html" data-nav="community">Community</a></li>
         <li><a href="/competitions.html" data-nav="events">Events</a></li>
         <li><a href="/referee-guide.html" data-nav="referee">Referee training</a></li>
@@ -56,7 +57,7 @@
 </header>
 <!-- /layout:header -->
 <main id="main" tabindex="-1">
- <div class="page-hero"><div class="container"><p class="section-label on-dark">Start here</p><h1>New to taekwondo forms? Start here</h1><p>Practical first steps for new students, parents and guardians, and returning learners. Learn how the styles differ, find the right form, read a lesson’s poses and directions, and know where to go next. Browse this guide and study all lessons without an account.</p></div></div>
+ <div class="page-hero"><div class="container"><p class="section-label on-dark">Start here</p><h1>New to taekwondo forms? Start here</h1><p>Practical first steps for new students, parents, instructors and returning learners. Browse this guide and study all lessons without an account.</p></div></div>
 
  <div class="container content-narrow sh-main">
   <nav class="sh-toc" aria-label="On this page">
@@ -75,7 +76,6 @@
   </nav>
 
   <section class="content-section" id="sh-paths" aria-labelledby="sh-paths-title">
-   <p class="section-label">Three ways in</p>
    <h2 id="sh-paths-title">Choose your path</h2>
    <div class="sh-paths">
     <article class="sh-path" aria-labelledby="sh-path-student">
@@ -85,7 +85,7 @@
        <p>You do not know the name? The first form is usually <a href="/taegeuk-1.html">Taegeuk 1</a> (WT schools), <a href="/chon-ji.html">Chon-Ji</a> (ITF) or <a href="/songahm-1.html">Songahm 1</a> (ATA).</p>
        <p>You do not know the style? The official ITF uniform has the ITF emblem on the chest, and the official ATA uniform has an ATA patch. A white belt’s uniform may not have the patch yet, so look at the uniform of a higher belt. A black belt certificate from the Kukkiwon belongs to the WT style.</p></li>
       <li><a href="#sh-choose">Find that form</a> in the library and open its lesson.</li>
-      <li>Watch it once at 1×, our teaching pace; a real performance is much faster. Then play it at 0.25×, or turn on <a href="#sh-tools">One move at a time</a>, and learn it <a href="#sh-tools">part by part</a>. To follow along facing the same way, <a href="#sh-reading">look at the performer from behind</a>.</li>
+      <li>Watch it once at 1×, our teaching pace; a real performance is much faster. Then play it at 0.25×, or turn on <a href="#sh-tool-one">One move at a time</a>, and learn it <a href="#sh-tool-parts">part by part</a>. To follow along facing the same way, <a href="#sh-reading">look at the performer from behind</a>.</li>
       <li>Save the form so you can pick up at your last pose next time. <a href="#sh-save">How saving works</a></li>
       <li>Is your first class still ahead, or are you looking for a school? <a href="/first-class.html">Read about your first class</a></li>
       <li>Is a belt test coming up? <a href="/belt-test.html">Make a plan for your form</a></li>
@@ -94,19 +94,31 @@
     <article class="sh-path" aria-labelledby="sh-path-parent">
      <h3 id="sh-path-parent">I’m a parent or guardian</h3>
      <ol>
-      <li>Find out which style and which form your child is working on. Belt colors do not tell you this on their own. <a href="#sh-styles">Styles and belts</a>, or <a href="/belts.html">all belts in order</a></li>
-      <li>Watch the lesson together at a slower speed and let the player repeat the part that is giving trouble. <a href="#sh-tools">Lesson tools</a></li>
+      <li>Ask the teacher which form your child is learning. Does the school say World Taekwondo or Kukkiwon? Use the lessons marked WT. ATA or Songahm? Use ATA. ITF? Use ITF. Then find the form by its belt: <a href="/belts.html">all belts in order</a></li>
+      <li>Watch the lesson together, slowly, and let the player repeat the hard part. <a href="/belt-test.html#bt-parents-help">How to help at home</a></li>
       <li>No account is needed to study. Accounts are for ages 13 and over. <a href="#sh-community">Ages and accounts</a></li>
       <li>Is a belt test coming up? See <a href="/belt-test.html#bt-parents">what to expect and what to ask</a>.</li>
-      <li>Thinking about a competition? Read the <a href="/first-tournament.html">first tournament guide</a> with your child’s instructor.</li>
+      <li>Thinking about a competition? Read the <a href="/first-tournament.html">first tournament guide</a>.</li>
+     </ol>
+    </article>
+    <article class="sh-path" aria-labelledby="sh-path-teacher">
+     <h3 id="sh-path-teacher">I teach a class</h3>
+     <ol>
+      <li>Get a class ready for a belt test: a <a href="/practice-plan.html">practice plan</a> to print or send, <a href="/theory.html">theory questions</a> with answers, and the <a href="/belts.html">belts in order</a></li>
+      <li>Send families their forms as a link: <a href="/school-forms.html">My school’s forms</a></li>
+      <li>Show a lesson on a TV or projector: <a href="/forms.html">open a lesson</a>, then press “Full screen” below the figure. <a href="#sh-tool-full">How it works</a></li>
+      <li>Name the moves together: <a href="/move-quiz.html">Which move is this?</a></li>
+      <li>Print a picture chart or a sheet to test yourself: <a href="/companions.html">Print a form</a></li>
+      <li>Time a sparring round: <a href="/scoreboard.html">Round timer and scoreboard</a></li>
+      <li>Find a tournament near you: <a href="/competitions.html">Events</a></li>
      </ol>
     </article>
     <article class="sh-path" aria-labelledby="sh-path-returning">
      <h3 id="sh-path-returning">I’m coming back to training</h3>
      <ol>
       <li>Check with your school whether its curriculum or form names have changed since you last trained.</li>
-      <li>Use the library’s style and belt filters with <em>Curriculum order</em> to see what comes next. <a href="/forms.html">Open the library</a></li>
-      <li>Use pose links and the keyboard to jump to the sections you have forgotten. <a href="#sh-tools">Lesson tools</a></li>
+      <li>See which form comes next: <a href="/belts.html">belts in order</a></li>
+      <li>Practice only the parts you have forgotten. <a href="#sh-tools">Lesson tools</a></li>
      </ol>
     </article>
    </div>
@@ -138,6 +150,8 @@
    </div>
    <p class="content-note">Belt colors do not line up between styles, or even between schools in one style. A yellow belt at one school may be learning a different form from a yellow belt elsewhere. The library’s belt labels show a typical placement, not a rule. See <a href="/belts.html">all belts in order</a> and <a href="/belts.html#bo-time">how long a black belt takes</a>.</p>
    <p>For how these organizations came about, read the <a href="/history.html">short history of taekwondo</a>. To see each style performed, open the <a href="/videos.html">video gallery</a>.</p>
+   <h3 id="sh-form">What is a form?</h3>
+   <p>A form is a fixed series of blocks, punches, kicks and stances that you learn by heart. You do it alone, against opponents that you imagine. WT schools call a form <strong>poomsae</strong>, ITF schools call it a <strong>pattern</strong> or <strong>tul</strong>, and some schools use older words such as hyung.</p>
   </section>
 
   <section class="content-section" id="sh-choose" aria-labelledby="sh-choose-title">
@@ -172,6 +186,10 @@
      <h3 id="sh-reading-sides">Left and right are the performer’s</h3>
      <p>“Left” and “right” always mean the performer’s own left and right, never the sides of your screen. You can move the camera to any side, and it stays where you put it. At the ready position, a camera behind the performer shows the form facing the way you would (the button From behind goes there); from the front, their left appears on your right. After a turn, keep using the performer’s own left and right: the camera does not mirror or follow the way they face.</p>
     </div>
+    <div class="pair-card">
+     <h3 id="sh-chamber">What does “chamber” mean?</h3>
+     <p>To chamber is to get the arm or leg ready for a move. For most kicks you lift the bent knee first, and then the foot goes out. For a punch, the fist waits at your side. “Chamber your right knee” means: lift your right knee, with the leg bent.</p>
+    </div>
    </div>
    <p>Your school or an organization’s form sheet may describe directions differently, for example as compass points or lines on a diagram. When they disagree with the animation, follow your instructor.</p>
      <p class="content-note">Hearing Korean words such as Chagi or Makgi? <a href="/glossary.html">Taekwondo words explained</a> gives short meanings, with lesson examples where there are some.</p>
@@ -183,17 +201,18 @@
    <dl class="sh-tools">
     <div><dt>Play and pause</dt><dd>Play the form, or use the arrow buttons beside Play to go back or on by one pose. “More” has the rest: First pose, Last pose, Small step back and Small step forward, which move the figure a little at a time, and Replay move. With the player selected, use ← and → to go back or on by one picture, Shift with ← or → to go by a pose, Home and End to jump to the first and last pose, Space or K to play and pause, and R to replay the current move once. Replay move plays the current move once, with its voice and effects, then pauses on its pose.</dd></div>
     <div><dt>Speed</dt><dd>Choose 0.25×, 0.5×, 1×, 1.5× or 2× for playback. 1× is a teaching pace, with pauses while the voice explains the next move; turn the voice off to shorten them. Slow playback helps you see foot placement and the path of a block; to stop on a detail, pause and take small steps.</dd></div>
-    <div><dt>One move at a time</dt><dd>With this switch on, the player waits in the finished move until you press Play, Space or K, and then goes on with the next one. Moves that count as one movement stay together. The switch stays as you left it.</dd></div>
-    <div><dt>Practice</dt><dd>The whole form plays from start to end. Each form is also cut into parts of a few movements. Part 1, Part 2 and so on play one part again and again, with a pause in which you go back to where it starts, until you stop it. The bar below the time line shows where the part is. “From … to …” does the same for movements you choose, and Repeat this move for a single one. In the list of poses, “Practice this part” starts a part. Each lesson opens with the whole form.</dd></div>
-    <div><dt>Part by part</dt><dd>“Learn it part by part” below the player is a plan for some days: one new part a day, then all the parts so far, and on the last day the whole form. Check off a day when you are done. The checkmarks stay in this browser.</dd></div>
+    <div id="sh-tool-one"><dt>One move at a time</dt><dd>With this switch on, the player waits in the finished move until you press “Next move,” Space or K, and then goes on with the next one. If you chose 2, 4 or 8 seconds under “After each move,” it goes on by itself (see Hands-free). Moves that count as one movement stay together. The switch stays as you left it.</dd></div>
+    <div><dt>Hands-free</dt><dd>On the mat you cannot press a button after each move. Under “More”, set “After each move” to 2, 4 or 8 seconds, then press Play. The figure then stands still for that long, so that you can do the move, and goes on by itself. The number and the name of the move fill the screen, large enough to read from the mat, and a line shows how much of the pause is left. Press the picture to pause, and press it again to go on. Show all controls brings the other buttons back. Before it starts, it counts 3-2-1, so that you can get into place. Count 3-2-1 first, also under “More”, turns that off, or on for playing without pauses.</dd></div>
+    <div><dt>Practice</dt><dd>The whole form plays from start to end. Repeat the whole form begins again after a pause, until you stop it. Each form is also cut into parts of a few movements. Part 1, Part 2 and so on play one part again and again, with a pause in which you go back to where it starts, until you stop it. The bar below the time line shows where the part is. “From … to …” does the same for movements you choose, and Repeat this move for a single one. In the list of poses, “Practice this part” starts a part. Each lesson opens with the whole form.</dd></div>
+    <div id="sh-tool-parts"><dt>Part by part</dt><dd>“Learn it part by part” below the player is a plan for some days: one new part a day, then all the parts so far, and on the last day the whole form. Check off a day when you are done. The checkmarks stay in this browser.</dd></div>
     <div><dt>Camera</dt><dd>Drag the 3D view to move the camera around the performer, or use the camera buttons: move left or right (each press goes to the next side), raise or lower, and zoom out or in. From behind shows the performer’s back, so that you face the same way, and Reset goes back to the front. Whole body keeps every limb in frame. Armwork moves in on the head and arms. Footwork follows both knees and feet: it moves in for stances and steps and eases back out before a kick, so the kicking foot stays in view. With the player selected, use A and D to move around (Shift for the next side), W and S to raise or lower, + and - to zoom, 0 to reset, B to look from behind, and 1, 2 or 3 for Whole body, Armwork or Footwork. On a phone, drag sideways and pinch to zoom; vertical swipes still scroll the page, and in full screen you can drag in any direction. The camera stays where you put it when the performer turns.</dd></div>
     <div><dt>Voice and effects</dt><dd>Spoken move instructions and short sound effects such as the kihap follow the animation. Switch either off with its button.</dd></div>
-    <div><dt>Your settings</dt><dd>The player opens the next lesson with the speed, the voice, the effects, One move at a time and the side you used last. This browser keeps them, without an account.</dd></div>
-    <div><dt>Full screen</dt><dd>Enlarges the player and hides the rest of the page while you practice. On a laptop, a TV or a projector the performer takes the full height, with the name of the move and the instruction in large letters beside her for a class. Press Escape or select Leave full screen to return.</dd></div>
+    <div><dt>Your settings</dt><dd>The player opens the next lesson with the speed, the voice, the effects, One move at a time, the pause after a move, the countdown and the side you used last. This browser keeps them, without an account.</dd></div>
+    <div id="sh-tool-full"><dt>Full screen</dt><dd>Enlarges the player and hides the rest of the page while you practice. On a laptop, a TV or a projector the performer takes the full height, with the name of the move and the instruction in large letters beside her for a class. To show it on a TV or projector, connect your device with a cable or use its screen mirroring. Press Escape or select Leave full screen to return. <a href="/forms.html">Choose a form to open its lesson</a></dd></div>
     <div><dt>Links to a pose or a part</dt><dd>Copy a link to the pose on screen, or to the part you practice, to share it or come back to it later.</dd></div>
     <div><dt>Find a technique</dt><dd>Search every lesson for a block, strike or kick and open the lesson paused on each pose that uses it. <a href="/techniques.html">Find a technique</a></dd></div>
-    <div><dt>Read and print</dt><dd>Every lesson also has a companion page listing each pose with its picture, count, turn, kihap and spoken instruction, for reading on a phone or printing for class as a picture chart or in words. <a href="/companions.html">Read and print companions</a></dd></div>
-    <div><dt>Test yourself</dt><dd>“Test yourself: which move comes next?” above each lesson’s pose list opens the companion with every pose covered. Say or do the next move, then show it to check. There is no score.</dd></div>
+    <div><dt>Read or print</dt><dd>Every lesson also has a sheet that lists each pose with its picture, count, turn, kihap and spoken instruction. Read it on a phone, or print it: with pictures, in large print or in words only. <a href="/companions.html">Print a form</a></dd></div>
+    <div><dt>Test yourself</dt><dd>“Test yourself: which move comes next?” above each lesson’s pose list opens the sheet with every pose covered. Say or do the next move, then show it to check. There is no score.</dd></div>
     <div><dt>All poses</dt><dd>A written list of every pose with Korean terms where the lesson has them. It stays available if the 3D view cannot load.</dd></div>
    </dl>
   </section>
@@ -291,30 +310,45 @@
         <ul>
           <li><a href="/start-here.html">Start here</a></li>
           <li><a href="/first-class.html">Your first class</a></li>
-          <li><a href="/history.html">History of taekwondo</a></li>
-          <li><a href="/videos.html">Video gallery</a></li>
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
-          <li><a href="/companions.html">Read and print companions</a></li>
-          <li><a href="/belts.html">Belts in order</a></li>
-          <li><a href="/belt-test.html">Belt test plan</a></li>
-          <li><a href="/theory.html">Theory questions</a></li>
-          <li><a href="/form-draw.html">Draw a form</a></li>
-          <li><a href="/school-forms.html">My school’s forms</a></li>
-          <li><a href="/learning.html">Saved forms &amp; progress</a></li>
-          <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>
-          <li><a href="/taegeuk-1.html">Taegeuk Il Jang lesson</a></li>
+          <li><a href="/techniques.html#basics">Basic moves, step by step</a></li>
+          <li><a href="/companions.html">Print a form</a></li>
+          <li><a href="/history.html">History of taekwondo</a></li>
+          <li><a href="/videos.html">Video gallery</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h2>Community</h2>
+        <h2>Practice</h2>
         <ul>
-          <li><a href="/community.html">Discussions</a></li>
-          <li><a href="/community.html?view=resources">Learning resources</a></li>
+          <li><a href="/practice.html">All practice pages</a></li>
+          <li><a href="/learning.html">My learning</a></li>
+          <li><a href="/glossary.html">Korean words</a></li>
+          <li><a href="/words.html">Practice the words</a></li>
+          <li><a href="/move-quiz.html">Which move is this?</a></li>
+          <li><a href="/belts.html">Belts in order</a></li>
+          <li><a href="/belt-test.html">Belt test plan</a></li>
+          <li><a href="/practice-plan.html">Practice plan</a></li>
+          <li><a href="/theory.html">Theory questions</a></li>
+          <li><a href="/form-draw.html">Draw a form</a></li>
+          <li><a href="/compare.html">Compare two forms</a></li>
+          <li><a href="/school-forms.html">My school’s forms</a></li>
+          <li><a href="/scoreboard.html">Round timer and scoreboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Events</h2>
+        <ul>
           <li><a href="/competitions.html">Events</a></li>
           <li><a href="/first-tournament.html">First tournament guide</a></li>
           <li><a href="/referee-guide.html">Referee guide</a></li>
           <li><a href="/referee.html">Referee practice</a></li>
+        </ul>
+        <h2>Community</h2>
+        <ul>
+          <li><a href="/community.html">Discussions</a></li>
+          <li><a href="/community.html?view=resources">Learning resources</a></li>
+          <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>
         </ul>
       </div>
       <div class="footer-col">

@@ -9,9 +9,12 @@
   ],
   "ready": "parallel",
   "headingConvention": "0 is initial ready facing; positive turns left. lead is the FRONT foot, including L-stance. Action heading overrides body facing when technique goes sideways.",
+  "sheet": "The sheetName of a movement and the segments are from the table on the last page of the form sheet in sources, read December 24, 2026. A sheetName stands only where the sheet names the movement in other words than its action type does; it leaves out the side and the section (its “punch” is our “middle punch” or “high punch”). segments has the first movement of each segment.",
+  "segments": [1, 4, 6, 10, 13, 15, 17, 21],
   "sequence": [
     {
       "n": 1,
+      "sheetName": "double outer forearm block",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "back",
@@ -30,6 +33,7 @@
     },
     {
       "n": 2,
+      "sheetName": "#3 front kick",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "back",
@@ -48,6 +52,7 @@
     },
     {
       "n": 3,
+      "sheetName": "reverse punch",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "front",
@@ -65,6 +70,7 @@
     },
     {
       "n": 4,
+      "sheetName": "#2 round kick",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "front",
@@ -101,6 +107,7 @@
     },
     {
       "n": 6,
+      "sheetName": "outer forearm block",
       "heading": 90.0,
       "turn": 0.0,
       "stance": "front",
@@ -118,6 +125,7 @@
     },
     {
       "n": 7,
+      "sheetName": "reverse punch",
       "heading": 90.0,
       "turn": 0.0,
       "stance": "front",
@@ -135,6 +143,7 @@
     },
     {
       "n": 8,
+      "sheetName": "outer forearm block",
       "heading": 90.0,
       "turn": 0.0,
       "stance": "front",
@@ -152,6 +161,7 @@
     },
     {
       "n": 9,
+      "sheetName": "reverse punch",
       "heading": 90.0,
       "turn": 0.0,
       "stance": "front",
@@ -188,6 +198,7 @@
     },
     {
       "n": 11,
+      "sheetName": "#2 round kick",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "back",
@@ -206,6 +217,7 @@
     },
     {
       "n": 12,
+      "sheetName": "double outer forearm block",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "back",
@@ -224,6 +236,7 @@
     },
     {
       "n": 13,
+      "sheetName": "#3 front kick",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "back",
@@ -242,6 +255,7 @@
     },
     {
       "n": 14,
+      "sheetName": "reverse punch",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "front",
@@ -259,6 +273,7 @@
     },
     {
       "n": 15,
+      "sheetName": "#2 round kick",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "front",
@@ -313,6 +328,7 @@
     },
     {
       "n": 18,
+      "sheetName": "backfist strike",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "horse",
@@ -349,6 +365,7 @@
     },
     {
       "n": 20,
+      "sheetName": "backfist strike",
       "heading": 180.0,
       "turn": 0.0,
       "stance": "horse",
@@ -386,6 +403,7 @@
     },
     {
       "n": 22,
+      "sheetName": "#2 round kick",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "back",
@@ -404,6 +422,7 @@
     },
     {
       "n": 23,
+      "sheetName": "double outer forearm block",
       "heading": 0.0,
       "turn": 0.0,
       "stance": "back",

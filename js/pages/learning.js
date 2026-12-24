@@ -5,6 +5,7 @@ import {learningCard,studiedTime,openLabel,savingBusy,readyToSave} from '../lib/
 import {learningUrl,studiedDate,sortLearning,formToRevisit} from '../lib/learning-model.js';
 import {h} from '../lib/dom.js';
 import {keepFocus,findKey,setHidden,setDisabled} from '../lib/focus-keep.js';
+import {createPlanStore,localDay,dayWords,linesOf,plainWords,planOf,whereNow} from '../lib/practice-plan.js';
 const $=id=>document.getElementById(id),service=getLearningService();
 const VIEWS={all:'All learning',saved:'Saved forms',progress:'In progress',practised:'Practiced'};
 const ORDERS={recent:'Last studied first',longest:'Longest ago first'};
@@ -19,6 +20,16 @@ function renderNext(records){
   h('p',{},'Of your saved and practiced forms, this is the one you studied longest ago: ',studiedTime(studiedDate(record)),'.'),
   h('a',{class:'btn btn-primary btn-sm','data-fk':'next','aria-label':`${openLabel(record)}: ${form.name}`,href:learningUrl(form.id,record)},openLabel(record))]:[])),{fallback:()=>$('learning-summary')});
  box.hidden=!form;
+}
+/** What the practice plan of this browser says for today, if there is one and its day is still to come. The page only reads it. */
+function renderPlan(){
+ const box=$('learning-plan'),today=localDay(),plan=createPlanStore().load();if(!box)return;
+ const ahead=plan&&!(plan.choice.date&&plan.choice.date<=today),now=ahead?whereNow(planOf(plan,forms),today):{},session=now.today||now.next;
+ const words=session&&(session===now.today?session.done?'Done for today.':`About ${session.minutes} minutes:`:`No practice today. Next: ${dayWords(session.day)}.`);
+ box.replaceChildren(...(session?[h('h2',{id:'learning-plan-title'},'Today’s practice'),h('p',{},words),
+  session===now.today&&!session.done?h('ul',{},linesOf(session.tasks,forms,plan.choice.aim).map(line=>h('li',{},plainWords(line)))):'',
+  h('a',{class:'btn btn-primary btn-sm',href:'/practice-plan.html'},'Open my plan')]:[]));
+ box.hidden=!session;
 }
 function render(){
  const state=snapshot,records=new Map(state.records.map(row=>[row.form_id,row])),all=forms.filter(form=>records.has(form.id));
@@ -63,4 +74,4 @@ $('learning-import-button').addEventListener('click',()=>{if(readyToSave(service
 $('learning-order').append(...Object.entries(ORDERS).map(([value,label])=>h('option',{value},label)));
 $('learning-order').addEventListener('change',e=>{order=e.target.value;writeAddress();render();});
 window.addEventListener('popstate',()=>{readAddress();render();});
-loadInto($('learning-cards'),'/data/forms.json',{title:'Your form catalog could not load.',validate:validateForms,onData:data=>{forms=data;loaded=true;render();}});
+loadInto($('learning-cards'),'/data/forms.json',{title:'Your form catalog could not load.',validate:validateForms,onData:data=>{forms=data;loaded=true;renderPlan();render();}});

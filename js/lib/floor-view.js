@@ -3,7 +3,7 @@
 import { floorPlan } from './floor-plan.js';
 import { floorMap, drawing, stroke } from './floor-map.js';
 import { FLOOR_WORDS, readMap } from './floor-words.js';
-import { officialLabel } from './lesson-nav.js';
+import { officialLabel, fullName } from './lesson-nav.js';
 import { h, append } from './dom.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -60,7 +60,7 @@ export function createFloorView({ poses, plans, id, name, onPick }) {
     way.setAttribute('d', at < 0 ? '' : stroke(map.ways[at]));
     wordEls.forEach((word, i) => word.setAttribute('class', `floor-word${index === (i ? last : 0) || (map.home && index === last) ? ' is-now' : ''}`));
     if (here.length && !targets.some((t) => t.el === document.activeElement)) focusOn(here[0]);
-    now.textContent = `${officialLabel(poses[index]) || (index ? 'End' : 'Start')}: ${poses[index].name}`;
+    now.textContent = `${officialLabel(poses[index]) || (index ? 'End' : 'Start')}: ${fullName(poses[index])}`;
   }
   return { mark, nodes: [el, now, h('p', { id: 'floor-walk' }, FLOOR_WORDS[id]), h('p', {}, `${readMap(map)} Press a number to go to its pose.`)] };
 }

@@ -43,9 +43,9 @@ test('the search page calls this list “all the guides and tools”: none is mi
  assert.match(read('search.html'),/All the guides and tools on TKDflow/);
  const listed=new Set(posts.map(p=>p.url.split(/[?#]/)[0]));
  for(const page of ['start-here','forms','techniques','companions','compare','glossary','words','move-quiz','belt-test','school-forms','competitions','first-tournament','referee-guide','referee','scoreboard'])assert.ok(listed.has(`${page}.html`),page);
- // What the footer lists for learners stands here too, except what is one's own (My learning), one form, and the answers under the lessons.
- const footer=read('layout/footer.html').split('<h2').slice(1).filter(part=>/>(Learn|Community)</.test(part)).join('');
- const pages=[...footer.matchAll(/href="\/([a-z0-9-]+\.html)/g)].map(m=>m[1]).filter(p=>!['learning.html','lesson-faq.html','taegeuk-1.html'].includes(p));
+ // What the footer lists for learners stands here too, except what is one's own (My learning), the page that only lists the others, and the answers under the lessons.
+ const footer=read('layout/footer.html').split('<h2').slice(1).filter(part=>/>(Learn|Practice|Events|Community)</.test(part)).join('');
+ const pages=[...footer.matchAll(/href="\/([a-z0-9-]+\.html)/g)].map(m=>m[1]).filter(p=>!['learning.html','lesson-faq.html','practice.html'].includes(p));
  assert.ok(pages.length>=18);for(const page of pages)assert.ok(listed.has(page),`${page} is in the footer and not among the resources`);
 });
 

@@ -37,7 +37,7 @@ export function initNav(root = document) {
   root.querySelector('.navbar')?.addEventListener('focusout', (e) => {
     if (e.relatedTarget && toggle.getAttribute('aria-expanded') === 'true' && !e.relatedTarget.closest('.navbar')) setOpen(false);
   });
-  const wide = window.matchMedia('(min-width: 58.76em)');   // 941px, or more with larger letters: the header menu folds below it (styles.css)
+  const wide = window.matchMedia('(min-width: 59.76em)');   // 957px, or more with larger letters: the header menu folds below it (styles.css)
   wide.addEventListener?.('change', (e) => { if (e.matches) setOpen(false); });
   return { setOpen };
 }
@@ -172,6 +172,11 @@ export function watchAccountNav(win = window, render = renderAccountNav, cfg = A
   return () => { win.removeEventListener('storage', onStorage); win.removeEventListener('pageshow', onShow); win.removeEventListener(SESSION_EVENT, onSession); stopAge(); };
 }
 
+/** On paper: where the sheet is from. A page with a print style of its own says it itself. */
+function initPaperAddress() {
+  if (!document.body.dataset.paper) document.body.append?.(h('p', { class: 'container paper-address' }, `https://tkdflow.com${window.location?.pathname || '/'}`));
+}
+
 function initYear() {
   const year = String(new Date().getFullYear());
   document.querySelectorAll('[data-current-year]').forEach((el) => { el.textContent = year; });
@@ -191,8 +196,10 @@ openLinkedPart();
 window.addEventListener('hashchange', openLinkedPart);
 // Only a link to a heading needs this file (see there).
 if (window.location?.hash) import('./lib/linked-place.js').then((m) => m.holdLinkedPlace()).catch(() => {});
+window.addEventListener('hashchange', () => { if (window.location.hash) import('./lib/linked-place.js').then((m) => m.followLinkedPart()).catch(() => {}); });
 initNav();
 renderAccountNav();
 watchAccountNav();
 watchSignInLinks();
 initYear();
+initPaperAddress();

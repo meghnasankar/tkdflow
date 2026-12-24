@@ -18,11 +18,12 @@ const main=html=>html.slice(html.indexOf('<main'),html.indexOf('</main>')+7);
 const plain=html=>html.replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 const posesOf=id=>id==='taegeuk-1'?T1_POSES:createFormMotion(JSON.parse(read(`data/lessons/${id}.json`))).POSES;
 
-test('above the player stand only the way back, the name and one line with style, belt and number of movements',()=>{
+test('above the player stand only the way back with the link to the meaning beside it, the name and one line with style, belt and number of movements',()=>{
  assert.equal(forms.length,23);
  for(const f of forms){
   const page=main(read(f.lessonUrl)),top=page.slice(page.indexOf('class="page-hero'),page.search(/<div class="lesson-layout[ "]/));
-  assert.deepEqual([...top.matchAll(/<(a|h1|p|ul|dl|button)\b/g)].map(m=>m[1]),['a','h1','p'],f.id);
+  assert.deepEqual([...top.matchAll(/<(a|h1|p|ul|dl|button)\b/g)].map(m=>m[1]),['a','a','a','h1','p'],f.id);
+  assert.match(top,/<div class="lesson-ways"><a [^>]*href="\/forms\.html">[^<]+<\/a> <a [^>]*href="#about-form">What it means<\/a> <a [^>]*href="\/companions\/[a-z0-9-]+\.html">Print<span [^>]*> this form<\/span><\/a><\/div>/,`${f.id}: all three on one line, so the player stays where it is`);
   const line=/<p class="lesson-line">([^<]+)<\/p>/.exec(top)[1].split(' · ');
   assert.equal(line.at(-1),`${f.moves} movements`,f.id);
   if(f.first)assert.equal(line.at(-2).toLowerCase(),f.first.title.toLowerCase(),f.id);
@@ -56,8 +57,8 @@ test('the tips for beginners are the same in every lesson and name things that a
  const tips=new Set();
  for(const f of forms){
   const page=read(f.lessonUrl),note=/<div class="lesson-view-note">[^]*?<\/div>/.exec(page)[0];tips.add(note.replaceAll(f.id,'ID'));
-  const words=plain(note),quoted=[...words.matchAll(/“([^”]+)”/g)].map(m=>m[1]);assert.deepEqual(quoted,['One move at a time','Practice','Full screen'],f.id);
-  for(const q of quoted)assert.ok(page.includes(`>${q}</span></button>`)||page.includes(`for="practice">${q}`),q);
+  const words=plain(note),quoted=[...words.matchAll(/“([^”]+)”/g)].map(m=>m[1]);assert.deepEqual(quoted,['One move at a time','Practice','Full screen','More'],f.id);
+  for(const q of quoted)assert.ok(page.includes(`>${q}</span></button>`)||page.includes(`for="practice">${q}`)||page.includes(`<summary>${q}</summary>`),q);
   assert.match(note,new RegExp(`href="/companions/${f.id}\\.html"`));assert.ok(page.includes('>Full screen</span></button>')&&page.includes('data-camera="behind"'));
   assert.doesNotMatch(plain(main(page)),/source-based|3D study lesson/,f.id);
  }
@@ -138,14 +139,14 @@ register('data:text/javascript,'+encodeURIComponent(`export async function resol
  if(/lib\\/(learning-ui|lesson-help-ui)\\.js$/.test(s))return fake('export function mountLessonLearning(){} export function mountLessonHelp(){}');
  return next(s,c);}`));
 const until=async ok=>{const end=Date.now()+3000;while(!ok()){if(Date.now()>end)return false;await new Promise(r=>setTimeout(r,5));}return true;};
-async function lesson(navigator){
- const env=installDom({url:'https://tkdflow.com/koryo.html'}),old=Object.getOwnPropertyDescriptor(globalThis,'navigator');parseInto(env.doc,env.doc.body,main(read('koryo.html')));
+async function lesson(navigator,id='koryo'){
+ const env=installDom({url:`https://tkdflow.com/${id}.html`}),old=Object.getOwnPropertyDescriptor(globalThis,'navigator');parseInto(env.doc,env.doc.body,main(read(`${id}.html`)));
  Object.defineProperty(globalThis,'navigator',{configurable:true,value:navigator});
  Object.assign(globalThis,{requestAnimationFrame:fn=>setTimeout(()=>fn(performance.now()),4),cancelAnimationFrame:clearTimeout,HTMLButtonElement:globalThis.HTMLElement,scrollY:0,scrollTo(){}});env.win.scrollTo=()=>{};
- const t=globalThis.__firstTest={},m=createFormMotion(JSON.parse(read('data/lessons/koryo.json'))),{mountLesson}=await import(`../js/pages/lesson-player.js?first=${Math.random()}`);
+ const t=globalThis.__firstTest={},m=createFormMotion(JSON.parse(read(`data/lessons/${id}.json`))),{mountLesson}=await import(`../js/pages/lesson-player.js?first=${Math.random()}`);
  await mountLesson({POSES:m.POSES,LESSON:m.LESSON,MOTION:m});assert.ok(await until(()=>t.opts));
  const $=id=>env.doc.getElementById(id),click=id=>$(id).dispatchEvent(env.event('click',{bubbles:true}));
- return {$,click,async stop(){if($('lesson-canvas').dataset.playing==='true')click('btn-play');await new Promise(r=>setTimeout(r,400));await settle(2);env.restore();if(old)Object.defineProperty(globalThis,'navigator',old);}};
+ return {$,click,env,POSES:m.POSES,async stop(){if($('lesson-canvas').dataset.playing==='true')click('btn-play');await new Promise(r=>setTimeout(r,400));await settle(2);env.restore();if(old)Object.defineProperty(globalThis,'navigator',old);}};
 }
 test('the button is there only where the browser can share, and sends the pose that is on the screen',async()=>{
  let p=await lesson({clipboard:{writeText:async()=>{}}});
@@ -189,6 +190,14 @@ test('a low window, a phone on its side: the second row of buttons stands below 
  for(const id of ['btn-replay-move','btn-first','btn-last','frame-prev','frame-next'])assert.match(script,new RegExp(`\\$\\('${id}'\\)\\??\\.addEventListener\\('click',[^\\n]*showView\\(`),id);
 });
 
+test('on its side a phone shows the name of the pose together with Play, also with the links between them',()=>{
+ const inPage='body:not(.lesson-study)',px=(s,name,w,h)=>(value(s,name,w,h)||'0').split(' ').map(parseFloat),[w,h]=[750,292];
+ const links=px('.pose-line','min-height',w,h)[0]+px(`${inPage} .pose-line`,'margin-top',w,h)[0],[top,bottom]=px(`${inPage} .lesson-more`,'padding-block',w,h);
+ // Play (52) and the 8 px below it, the links, the lists (44) with their note (4 + 20), the two lines over the box and the one with the number (2 + 20 + 2), the name (20).
+ const foot=69+52+8+links+top+44+4+20+bottom+2+px(`${inPage} .move-info`,'padding-top',w,h)[0]+20+2+20;
+ assert.ok(foot<=h,`the name ends ${foot} px down`);assert.ok(px('.pose-line a','min-height',w,h)[0]>=44,'and a finger still finds each link');
+});
+
 test('without the 3D view the box grows with its message, which begins below the voice button and does not stay on the screen',async()=>{
  for(const reason of [Error('no WebGL'),{lost:true}]){
   const p=await lesson({});try{assert.ok(!p.$('player-region').classList.contains('no-view'));globalThis.__firstTest.opts.onError(reason);assert.ok(p.$('player-region').classList.contains('no-view'));}finally{await p.stop();}
@@ -198,4 +207,23 @@ test('without the 3D view the box grows with its message, which begins below the
   for(const s of ['.no-view .lesson-fallback','.no-view .character-loading']){assert.equal(value(s,'position',w,h),'static');assert.ok(parseFloat(value(s,'padding-top',w,h))>=8+44);}
  }
  assert.match(value('.lesson-study .no-view','grid-template-rows',390,664),/^minmax\(min-content,1fr\)/,'in Study view too');
+});
+
+test('an ATA lesson names a movement as ATA’s sheet does, with our word smaller after it, in the player and in the list',async()=>{
+ const p=await lesson({},'songahm-2');try{
+  const name=p.$('move-name'),rows=p.env.doc.querySelectorAll('.move-row'),list=p.$('move-list');
+  p.click('btn-next');assert.equal(name.textContent,'Left double outer forearm block (assisted block)');assert.equal(name.querySelector('.also-name').textContent,'(assisted block)');
+  p.click('btn-next');assert.equal(name.textContent,'Left #3 front kick');assert.equal(name.querySelector('.also-name'),null,'nothing to add');
+  rows[10].dispatchEvent(p.env.event('click',{bubbles:true}));assert.equal(name.textContent,'Left knifehand strike — kihap');
+  assert.match(rows[7].querySelector('.move-row-name').textContent,/^Right reverse punch \(high punch\)/);
+  assert.equal(list.children.length,p.POSES.length,'one entry for each pose: the player counts them');
+  // One line above a pose, never two: where a part begins, its line says the segment too.
+  assert.deepEqual([...list.children].flatMap((li,i)=>[...li.querySelectorAll('.part-head h3, .move-segment')].map(line=>`${i}: ${line.textContent}`)),['0: Part 1: movements 1 to 5','1: Segment\u00a01','4: Segment\u00a02',
+   '6: Part 2: movements 6 to 9 · Segment\u00a03','10: Part 3: movements 10 to 16 · Segment\u00a04','13: Segment\u00a05','15: Segment\u00a06','17: Part 4: movements 17 to 23 · Segment\u00a07','21: Segment\u00a08']);
+ }finally{await p.stop();}
+});
+
+test('both names of an ATA movement have room on a phone: each fits into one line, and the second moves down as a whole',()=>{
+ for(const id of ['songahm-1','songahm-2','songahm-3'])for(const {name,also=''} of posesOf(id))assert.ok(name.length<=34&&also.length<=32,`${id}: ${name} (${also})`);
+ assert.match(css,/\.also-name \{ display: inline-block;/);
 });

@@ -18,9 +18,7 @@ test('lesson copy describes the turnable camera, not fixed camera views', () => 
   }
   assert.doesNotMatch(read('data/community.json'), /camera views/);
   for (const f of lessons) assert.match(read(f), /a camera you can turn to any side/, `${f} description`);
-  const dataDriven = lessons.filter(f => /Camera directions/.test(read(f)));
-  assert.equal(dataDriven.length, 22, 'the 22 data-driven lessons carry the camera note');
-  for (const f of dataDriven) {
+  for (const f of lessons) {
     const m = mainOf(f);
     assert.match(m, /Camera directions, such as front or left side, are measured from the starting stance\./, f);
     assert.match(m, /Drag the picture to look from any side\./, f);
@@ -50,6 +48,6 @@ test('the newer learning pages are linked from the hub pages, not only the foote
   assert.match(tour, /read the <a href="\/referee-guide\.html">referee guide<\/a> and try the <a href="\/referee\.html">3D referee practice<\/a>/);
   assert.match(read('forms.html'), /<ul class="hero-tools" aria-label="More forms tools">[\s\S]*?<li><a href="\/videos\.html">Video gallery<\/a><\/li>\s*<li><a href="\/history\.html">History of taekwondo<\/a><\/li>\s*<\/ul>/);
   assert.match(read('competitions.html'), /<div class="notice notice-info events-notice" id="events-notice">\s*<p id="events-overview">[^<]*<\/p>\s*<p>[^\n]*? Read the <a href="\/referee-guide\.html">referee guide<\/a> or try the <a href="\/referee\.html">3D referee practice<\/a>\.<\/p>/);
-  assert.match(mainOf('index.html'), /<a class="feature-link" href="\/videos\.html">Watch the video gallery →<\/a>/);
-  assert.match(mainOf('index.html'), /<a class="feature-link" href="\/referee\.html">Referee practice →<\/a>/);
+  assert.match(mainOf('index.html'), /<a class="feature-link" href="\/videos\.html">Watch the video gallery&nbsp;→<\/a>/);
+  assert.match(mainOf('index.html'), /<a class="feature-link" href="\/referee\.html">Referee practice&nbsp;→<\/a>/);
 });

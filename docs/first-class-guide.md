@@ -21,7 +21,7 @@ We found no instructions for tying the belt from the Kukkiwon, World Taekwondo, 
 
 - **The date in the yellow box** is the day on which all sources were read. Change it only after reading them again.
 - **Changes soonest:** the USA Taekwondo membership price ($60 on December 24, 2026), the phone number of the U.S. Center for SafeSport, the rules for background checks, the Kukkiwon app, which is to be made usable outside Korea, and the member lookup of the ITF.
-- **The ten words** are compared with `data/glossary.json` by the test.
+- **The ten words** are compared with `data/glossary.json` by the test. The buttons to hear them come from `js/lib/say-korean.js`, only on a device with a Korean voice.
 - **The search** used to answer “TKDflow has no page about tying a belt”. That sentence is gone from `js/lib/site-search.js`; the words for this page are in `scripts/build-search-index.mjs`.
 
 ## Not found

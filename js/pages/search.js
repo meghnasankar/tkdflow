@@ -85,7 +85,7 @@ function countText(events) {
 function help() {
   const better = betterSpelling(site, found.asked, options());
   if (better) return ['Did you mean ', searchLink(better), '?'];
-  const alone = new Set(singleWords(site, found.asked, options())), dated = (word) => calendarState === 'ready' && word.length > 2 && searchEvents(calendar.lib, calendar.events, readAsked(word, site.formNames))?.total;
+  const alone = new Set(singleWords(site, found.asked, options())), dated = (word) => calendarState === 'ready' && word.length > 2 && searchEvents(calendar.lib, calendar.events, readAsked(word, site.spokenNames))?.total;
   const single = [...new Set(found.asked.telling)].filter((word) => alone.has(word) || (found.asked.telling.length > 1 && dated(word)));   // a place has events, though no page tells of it
   if (single.length) return ['No page has all of these words together. Search for one of them: ', ...single.flatMap((word, i) => [i ? ', ' : '', searchLink(word)]), '.'];
   return ['Try fewer words or another spelling, or look in one place below.'];

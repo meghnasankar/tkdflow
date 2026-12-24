@@ -2,6 +2,7 @@
    picture of the finished move stands in the place of the figure until she arrives. If she can't come, it stays and the line below it says why.
    The figure is the quiz's: js/animation/move-view.js. */
 import { sayLost } from '../lib/lost-files.js';
+import { hearButton, onKoreanVoice } from '../lib/say-korean.js';
 
 const $ = (id) => document.getElementById(id);
 const box = $('bt-figure'), canvas = $('bt-canvas'), wait = $('bt-wait');
@@ -43,3 +44,11 @@ $('bt-views').addEventListener('click', (event) => { const button = event.target
 // Nobody sees her while the text below is read on a phone: then nothing is drawn.
 new IntersectionObserver((entries) => { seen = entries.at(-1).isIntersecting; view?.rest(!seen); }).observe(box);
 start();
+// A device with a Korean voice reads the Korean name.
+onKoreanVoice((found) => {
+  const note = $('bt-hear-note');
+  note.classList.toggle('is-gone', !found && note.getBoundingClientRect().top > window.innerHeight);   // its place is kept free: a gap nobody has seen yet can go
+  if (!found) return;
+  const names = document.querySelector('.bt-names'), korean = names.querySelector('[lang="ko"]').textContent;
+  names.append(' ', hearButton(korean, { name: names.textContent.split(' · ')[1] })); note.hidden = false;
+});

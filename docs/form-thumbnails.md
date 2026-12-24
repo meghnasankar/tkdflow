@@ -6,6 +6,8 @@ The 23 static 960 × 540 WebPs in `assets/forms/` are rendered from the same app
 
 The library uses ordinary lazy-loaded image elements with intrinsic dimensions and descriptive alternative text. No WebGL, video, audio or animation runs in library cards. Lesson review labels and source movement files remain unchanged.
 
+The words on a picture are the form's `meaning` in `data/forms.json`. A changed meaning needs a changed picture: on Taegeuk 8 only the line of text was painted again, on the same background (24 December 2026).
+
 ## Reproduction
 
 1. Run `node scripts/prepare-form-thumbnails.mjs` to select the documented real endpoints. This resets the manifest's render metadata, which must be repopulated after rendering.

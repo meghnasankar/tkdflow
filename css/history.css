@@ -16,6 +16,11 @@
 .hi-source { margin-top: 6px; font-size: .88rem; }
 .hi-source a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 .hi-sources ul { overflow-wrap: anywhere; display: grid; gap: 8px; padding-left: 1.2em; color: var(--gray-600); line-height: 1.6; }
+#hi-questions h3 { margin: 22px 0 6px; }
 .hi-checked { margin-top: 16px; font-size: .9rem; }
 @media (max-width: 600px) { .hi-timeline { padding-left: 16px; } .hi-timeline li::before { left: -26px; } }
-@media print { .hi-toc, .hi-figure { display: none; } .hi-timeline { border-left-color: #999; } }
+@media print {
+  .hi-toc, .hi-figure, .navbar, .footer, .skip-link { display: none !important; } .hi-timeline { border-left-color: #999; }
+  .page-hero { padding: 0 0 10pt; background: none !important; } .page-hero .section-label { display: none; } main * { color: #000 !important; }
+  main { font-size: 10.5pt; line-height: 1.4; } main :is(h2, h3, .hi-date) { break-after: avoid; } .hi-timeline > li { break-inside: avoid; }
+}

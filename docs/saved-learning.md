@@ -16,6 +16,8 @@ Cards, the box above the player and the suggestion on My learning read `studied_
 
 My learning sorts by the study date, or by the last change for a form that was only saved; forms without a usable date come last in both orders. The choice is in the address as `sort=longest`, next to `view`. The suggestion needs two forms with a study date, takes the saved or practiced form that was left longest, and stays away when that one was studied today. It is a suggestion only: no streaks, counts of days or goals.
 
+Above it, “Today’s practice” shows what the practice plan of this browser says for today (`docs/practice-plan.md`). The page only reads that plan. Without a plan, or once its day has come, the box stays away.
+
 Bookmark, pose and practice updates are independent patches. Concurrent pending changes are coalesced while retaining newer intentions; owner identity is checked by each write. Failed saves remain visibly unsynced until retried. Account-to-account conflicts use the last successful server write for that field; this is not a real-time shared editing system.
 
 Browser saves are not automatically uploaded at sign-in. An explicit My learning action copies saved choices and missing progress into the account, preserving existing account study positions. Browser-only records remain separate.
@@ -25,6 +27,8 @@ Browser saves are not automatically uploaded at sign-in. An explicit My learning
 `js/lib/form-parts.js` holds the parts of all 23 forms, once: the first movement of each part. The choices under Practice, the headings in the list of poses, the plan under the player ("Learn it part by part") and the lines in the text versions are all made from it (`npm run sync` after a change). A link can hold a part (`?part=2#player`) or chosen movements (`?moves=17-20#player`).
 
 Days that are checked off in the plan are kept only in this browser, under `tkdflow.formDays.v1`, a list of day numbers for each form. They are not part of the account and are not study records. The switch "One move at a time" is kept with the other player settings under `tkdflow.player.v1`; the chosen part is not kept.
+
+Hands-free practice keeps two more of these settings: `pause`, the seconds after which the next move comes by itself (0, 2, 4 or 8; 0 means that it waits for Play), and `count`, whether it counts 3-2-1 first. Without a kept `count`, it counts when there is a pause. The rules are in `js/lib/practice.js`, the clock is in `js/animation/lesson-timeline.js`, and the large view is in `js/lib/hands-free.js`.
 
 ## Deployment
 

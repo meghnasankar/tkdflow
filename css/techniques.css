@@ -50,6 +50,7 @@
 
 /* What the technique's name means, in the glossary. */
 .tf-word { padding: 10px 16px 6px; font-size: .92rem; color: var(--gray-600); }
+.tf-word.tf-how { margin-bottom: 14px; padding: 0; font-size: 1rem; }
 .tf-word a, .tf-links a { color: var(--red-dark); text-decoration: underline; }
 
 .tf-form { padding: 10px 16px 12px; }

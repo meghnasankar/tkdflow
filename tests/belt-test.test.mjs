@@ -43,6 +43,8 @@ test('the list has every form of the library, by style, and every link of every 
   if(kind==='lesson')assert.match(read(file),/id="player"/);
  }
  assert.equal(planLink('other',forms[0]),null);
+ // The practice plan for several forms opens for the same day: a test or a tournament.
+ for(const [form,tournament,href] of [[{},false,''],[{},true,'?for=tournament'],[forms[0],false,`?new=${forms[0].id}`],[forms[0],true,`?for=tournament&new=${forms[0].id}`]])assert.equal(planLink('weeks',form,[],tournament).href,`/practice-plan.html${href}`);
  // "Draw a form" opens with the black belt test that always has the form, else with the visitor's forms up to this one; with one form there is nothing to draw.
  const draws=JSON.parse(read('data/form-draws.json')),tests=draws.groups.find(g=>g.id==='kukkiwon').lists,list=forms.map(f=>({id:f.id,name:f.name,org:f.category}));
  assert.deepEqual(BLACK_BELT_TEST,Object.fromEntries(tests.filter(l=>l.always&&l.always!=='taegeuk-8'&&ids.includes(l.always)).map(l=>[l.always,l.id])));
@@ -261,7 +263,7 @@ test('?for=tournament: the same plan with the steps for the ring, without the ot
   assert.equal(p.$('bt-title').textContent,'Get your form ready for a tournament');assert.equal(p.doc.title,'Get your form ready for a tournament — TKDflow');
   for(const id of ['bt-parts','bt-day','bt-styles','bt-parents','bt-sources'])assert.ok(p.$(id).hidden,`${id} is about belt tests`);
   const plan=words(p.$('bt-plan'));assert.match(plan,/Start a few weeks before the tournament if you can/);assert.match(plan,/The tournament day/);assert.match(plan.replace('Is it a belt test? Open the plan for a belt test',''),/^(?:(?!belt test|the test\b|test day|you will pass).)*$/i,'no word about a belt test');
-  assert.deepEqual(p.shown().filter(id=>!usual.includes(id)),['ask-choice','ask-ring','whole-way','commands']);assert.deepEqual(usual.filter(id=>!p.shown().includes(id)),['ask-parts','words','others']);
+  assert.deepEqual(p.shown().filter(id=>!usual.includes(id)),['ask-choice','ask-ring','whole-way','commands']);assert.deepEqual(usual.filter(id=>!p.shown().includes(id)),['ask-parts','meaning-wt','words','others']);
   assert.deepEqual(p.links().test,['/companions/koryo.html#test','Test yourself on Koryo']);assert.deepEqual(p.links().ring,['/first-tournament.html#ft-ring','What you do in the ring']);assert.match(plan,/Practice the draw/);
   p.choose('songahm-1');assert.equal(p.location.search,'?for=tournament&form=songahm-1');assert.equal(p.links().ring[0],'/first-tournament.html?org=ata#ft-ring','to the steps of ATA');assert.ok(!p.shown().includes('ask-choice')&&!p.shown().includes('words-list'));
   assert.equal(p.$('bt-address').textContent,'https://tkdflow.com/belt-test.html?for=tournament&form=songahm-1','on paper too');

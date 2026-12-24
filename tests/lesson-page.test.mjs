@@ -303,3 +303,10 @@ test('focus stops below the sticky header, a tablet held upright has one column,
  assert.match(at(961),/1\.5fr/);
  const side=(rule)=>plain.match(rule)[1];assert.equal(side(/\.move-panel-link \{ margin: \d+px (\d+)px;/),side(/\.move-row \{[^}]*padding: \d+px (\d+)px;/));
 });
+
+test('“New in this form” chooses its pose on the page; a click for a new tab stays the browser’s',async()=>{
+ const p=await lesson(),link=[...p.env.doc.querySelectorAll('.form-news a')].find(a=>/pose=15#player$/.test(a.href));assert.ok(link);
+ const press=init=>{const e=p.env.event('click',{bubbles:true,cancelable:true,button:0,...init});link.dispatchEvent(e);return e.defaultPrevented;};
+ assert.equal(press({metaKey:true}),false);assert.equal(p.time(),0);
+ assert.equal(press({}),true);assert.ok(p.time()>0);assert.match(String(p.env.win.location.search),/pose=15/);
+});

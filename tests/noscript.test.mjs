@@ -26,5 +26,5 @@ test('all of it is inside <noscript>, and what waits for a script is hidden ther
   assert.doesNotMatch(read(page).replace(/<noscript>[^]*?<\/noscript>/g,''),/noscript\.css|plain-note|plain-forms/,page);
  }
  const gone=read('css/noscript.css').match(/\n(\.org-tabs[^{]+)\{ display: none; \}/)[1];
- for(const [page,name] of [['forms.html','org-tabs'],['forms.html','toolbar'],['forms.html','filters-toggle'],['forms.html','filter-and-sort'],['index.html','hero-stats'],['index.html','featured-forms'],['lesson-faq.html','faq-status']]){assert.match(gone,new RegExp(`[#.]${name}\\b`));assert.match(read(page),new RegExp(`(?:id|class)="[^"]*\\b${name}\\b`),name);}
+ for(const [page,name] of [['forms.html','org-tabs'],['forms.html','toolbar'],['forms.html','filters-toggle'],['forms.html','filter-and-sort'],['index.html','featured-forms'],['lesson-faq.html','faq-status']]){assert.match(gone,new RegExp(`[#.]${name}\\b`));assert.match(read(page),new RegExp(`(?:id|class)="[^"]*\\b${name}\\b`),name);}
 });

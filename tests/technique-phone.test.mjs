@@ -107,3 +107,15 @@ test('spoken instructions that could not load say so beside the folded fields; w
   assert.equal(p.$('tf-cues-status').hidden,true);assert.equal(p.doc.activeElement.id,'tf-summary');
  }finally{p.done();}
 });
+
+test('a stance or technique with its own page: the link to it stands above the results, once, and goes with the words',async()=>{
+ const p=await page('?q=front+stance'),how=()=>p.$('tf-how').hidden?null:p.$('tf-how').querySelector('a').getAttribute('href');
+ try{
+  assert.equal(how(),'/techniques/front-stance.html');assert.equal(p.$('tf-how').textContent,'Step by step: How to do a front stance');
+  for(const [q,want] of [['ap gubi','front-stance'],['뒷굽이','back-stance'],['how to do a horse stance','horse-stance'],['walking stances','walking-stance']]){await p.type(q);assert.equal(how(),`/techniques/${want}.html`,q);}
+  // A technique has the link in its own group, which is the first one.
+  await p.type('low block');assert.equal(how(),null);assert.ok(p.$('tf-groups').children[0].querySelector('.tf-word a[href="/techniques/low-block.html"]'));
+  for(const q of ['stance','front','front stance koryo','punch','kick','']){await p.type(q);assert.equal(how(),null,q);}
+ }finally{p.done();}
+ assert.ok(html.indexOf('id="tf-summary"')<html.indexOf('id="tf-how" hidden')&&html.indexOf('id="tf-how"')<html.indexOf('id="tf-groups"'));
+});

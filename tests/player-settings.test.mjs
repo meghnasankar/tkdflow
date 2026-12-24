@@ -90,10 +90,19 @@ test('each choice is kept when it is made: speed, voice, effects, One move at a 
 
 test('One move at a time holds in the next lesson too: the switch is on, and Play stops after a move',async()=>{
  const p=await open({step:true});try{
-  assert.equal(p.$('btn-step').getAttribute('aria-checked'),'true');assert.equal(p.$('practice-note').textContent,'Stops after each move. Play goes on with the next one.');
+  assert.equal(p.$('btn-step').getAttribute('aria-checked'),'true');assert.equal(p.$('practice-note').textContent,'Stops after each move. “Next move” plays the next one.');
   p.click('btn-play');p.player.advance(1e3);assert.equal(p.player.playing,false);assert.ok(p.player.time<koryo.CHAPTERS[2].at*2);assert.equal(p.$('play-label').textContent,'Next move');
   p.click('btn-step');assert.equal(p.kept().step,false);assert.equal(p.$('play-label').textContent,'Play');
  }finally{await p.stop();}
+});
+
+test('the pause after a move and the countdown hold in the next lesson too; anything else that stands there is left out',async()=>{
+ let p=await open();const next=v=>{p.$('next-move').value=v;p.$('next-move').dispatchEvent(p.env.event('change',{bubbles:true}));};try{
+  assert.equal(p.$('next-move').value,'on');next('4');assert.deepEqual(p.kept(),{step:true,pause:4});assert.equal(p.$('btn-count').getAttribute('aria-checked'),'true','with a pause it counts, unless somebody turns that off');
+  p.click('btn-count');assert.equal(p.kept().count,false);next('on');assert.deepEqual(p.kept(),{step:false,pause:4,count:false},'the switch beside Play brings the same pause back');
+ }finally{await p.stop();}
+ p=await open({step:true,pause:8,count:false});try{assert.deepEqual([p.$('next-move').value,p.$('btn-step').textContent.trim(),p.$('btn-count').getAttribute('aria-checked')],['8','One move, 8 s pause','false']);}finally{await p.stop();}
+ p=await open({step:true,pause:3,count:'yes'});try{assert.deepEqual([p.$('next-move').value,p.$('btn-step').textContent.trim(),p.$('btn-count').getAttribute('aria-checked')],['0','One move at a time','false']);}finally{await p.stop();}
 });
 
 test('“Go on without it” is about a slow connection today, not a wish for the next lesson',async()=>{
@@ -124,6 +133,6 @@ test('a voice that is off and cannot load is not offered',async()=>{
 
 test('About tells what the player keeps in the browser',()=>{
  const about=read('about.html'),privacy=about.slice(about.indexOf('id="privacy"'));
- assert.match(privacy,/The lesson player keeps your speed, whether the voice, the effects and “One move at a time” are on, and the side you look from in this browser, so that the next lesson opens the same way\./);
+ assert.match(privacy,/The lesson player keeps your speed, whether the voice, the effects and “One move at a time” are on, the pause after each move, whether it counts 3-2-1 first, and the side you look from in this browser, so that the next lesson opens the same way\./);
  assert.match(privacy,/These also stay in this browser and are not uploaded:/);assert.match(about,/<p>Last updated: December 24, 2026\.<\/p>/);
 });

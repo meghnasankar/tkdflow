@@ -12,7 +12,9 @@ import * as T1 from '../js/animation/taegeuk-1-motion.js';
 import {POSES,LESSON} from '../js/lessons/taegeuk-1-data.js';
 import {LessonTimeline,REST} from '../js/animation/lesson-timeline.js';
 import {tickClock} from '../js/lib/lesson-audio.js';
-import {movesOf,moveAt,moveName,moveWindow,moveDone,practicePart,smallStep,PART_REST} from '../js/lib/practice.js';
+import {movesOf,moveAt,moveName,moveWindow,moveDone,practicePart,smallStep,PART_REST,PAUSES,COUNT} from '../js/lib/practice.js';
+import {createHandsFree,largest} from '../js/lib/hands-free.js';
+import {createLessonAudio} from '../js/lib/lesson-audio.js';
 import {partsOf} from '../js/lib/form-parts.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
@@ -152,7 +154,7 @@ test('all 23 lesson pages: the choice stands beside Speed, starts with the whole
  for(const {lessonUrl} of forms){
   const html=read(lessonUrl),box=html.match(/<div class="lesson-pace">([^]*?)<\/div>/)[1];
   assert.match(box,/<label class="speed-label practice-label" for="practice">Practice\s*<select class="speed-select" id="practice" aria-describedby="practice-note" autocomplete="off">[^]*<label class="speed-label" for="speed">Speed/,lessonUrl);
-  assert.deepEqual([...box.match(/id="practice"[^]*?<\/select>/)[0].matchAll(/<option value="([a-z]+)"( selected)?>([^<]+)</g)].map(m=>[m[1],!!m[2],m[3]]),[['on',true,'The whole form'],['repeat',false,'Repeat this move'],['range',false,'From … to …']],lessonUrl);
+  assert.deepEqual([...box.match(/id="practice"[^]*?<\/select>/)[0].matchAll(/<option value="([a-z]+)"( selected)?>([^<]+)</g)].map(m=>[m[1],!!m[2],m[3]]),[['on',true,'The whole form'],['all',false,'Repeat the whole form'],['repeat',false,'Repeat this move'],['range',false,'From … to …']],lessonUrl);
   assert.match(html,/id="btn-next"[^]*?<\/button>\s*<button type="button" class="lesson-step" id="btn-step" role="switch" aria-checked="false"[^>]*>[^]*?One move at a time<\/span><\/button>/,lessonUrl);
  }
 });
@@ -160,7 +162,7 @@ test('all 23 lesson pages: the choice stands beside Speed, starts with the whole
 test('One move at a time: shown and spoken to its end, a combination stays together, and Play, Space and K go on with the next',async()=>{
  const p=await page();try{
   assert.equal(p.note(),null);p.click('btn-step');
-  assert.equal(p.note(),'Stops after each move. Play goes on with the next one.');assert.equal(p.$('speed-note').hidden,true,'one line at a time');assert.equal(p.playing(),false,'choosing starts nothing');
+  assert.equal(p.note(),'Stops after each move. “Next move” plays the next one.');assert.equal(p.$('speed-note').hidden,true,'one line at a time');assert.equal(p.playing(),false,'choosing starts nothing');
   assert.equal(p.label(),'Play');p.click('btn-start');assert.equal(p.label(),'Pause');
   await p.run(()=>!p.playing());near(p.time(),p.win(0).stop,'after the words of the ready position');assert.equal(p.label(),'Next move');assert.equal(p.$('btn-play').getAttribute('aria-label'),'Play the next move');
   const ways=[()=>p.click('btn-play'),()=>p.key(' '),()=>p.key('k')];
@@ -170,7 +172,7 @@ test('One move at a time: shown and spoken to its end, a combination stays toget
   }
   assert.equal(p.pose(),6,'movement 2 took poses 3 to 5');
   const {poses}=lesson('koryo');
-  assert.deepEqual(p.said,[0,1,2,3].map(n=>`Stopped after ${moveName(poses,p.moves[n])}: ${poses[p.moves[n].last].name}. Play goes on with the next move.`),'a screen reader hears each stop once');
+  assert.deepEqual(p.said,[0,1,2,3].map(n=>`Stopped after ${moveName(poses,p.moves[n])}: ${poses[p.moves[n].last].name}. “Next move” plays the next one.`),'a screen reader hears each stop once');
  }finally{await p.stop();}
 });
 
@@ -394,4 +396,203 @@ test('a small step can be seen: it passes over stillness and never leaves the le
   while(way>0?t<motion.DURATION:t>0){const next=smallStep(motion,t,way);assert.ok(way>0?next>t:next<t,`${id} at ${t}`);t=next;assert.ok(++n<3000,id);}
   assert.equal(smallStep(motion,t,way),t,`${id}: the end is the end`);
  }
+});
+
+/* ── hands-free: a countdown, a pause after each movement, and a view for the mat ── */
+test('hands-free, all 23 lessons: one pause after each movement, never inside a combination, as long at every speed, and the form ends by itself',()=>{
+ for(const {id,poses,motion,sounds} of lessons)for(const [rate,wait] of [[1,4],[.5,2],[2,8]]){
+  const moves=movesOf(poses),p=new LessonTimeline(motion);p.setRate(rate);const seen=[];p.subscribe(e=>seen.push(e.cause));
+  p.playPart(practicePart({mode:'wait',wait,moves,motion,sounds,index:0,time:0}));
+  const stops=[];let rest=0;
+  for(let i=0;p.playing;i++){assert.ok(i<2e5,id);const before=p.resting,at=p.time;p.advance(.05);if(before){rest+=.05;assert.equal(p.playing,true);if(!p.resting){assert.ok(Math.abs(rest-wait)<.06,`${id} ${rate}×: ${rest} s`);rest=0;}}else if(p.resting)stops.push(p.time);assert.ok(p.time>=at,`${id}: nothing jumps back`);}
+  assert.deepEqual(stops,moves.slice(0,-1).map(m=>moveWindow(motion,m,sounds).stop),`${id}: after the words and the sounds of each movement`);
+  assert.equal(seen.at(-1),'ended');assert.ok(p.atEnd);
+ }
+});
+
+test('hands-free with a part: after its last movement the pause comes first and then the way back, round after round',()=>{
+ const {poses,motion,sounds}=lesson('won-hyo'),moves=movesOf(poses),scope=partsOf('won-hyo',poses)[1],win=n=>moveWindow(motion,moves[n],sounds),p=new LessonTimeline(motion);
+ p.playPart(practicePart({mode:'wait',wait:4,scope,moves,motion,sounds,index:0,time:0}));near(p.time,win(scope.from).start,'begins with the part');
+ for(let round=0;round<2;round++){
+  for(let n=scope.from;n<=scope.to;n++){
+   while(!p.resting)p.advance(.05);assert.equal(p.time,win(n).stop);assert.equal(p.restingAt,'wait');assert.equal(p.restLeft,1);
+   const said=[];let s=0;while(p.resting){said.push(p.restingAt);p.advance(.05);s+=.05;}
+   near(s,n===scope.to?4+PART_REST:4,`movement ${n}`);assert.deepEqual([...new Set(said)],n===scope.to?['wait','end','start']:['wait']);
+  }
+  near(p.time,win(scope.from).start,'from the start again');
+ }
+ const one=practicePart({mode:'wait',wait:2,scope:{from:3,to:3},moves,motion,sounds,index:0,time:0});assert.deepEqual([one.wait,one.rest,one.again],[2,REST,win(3).start],'one movement again and again');
+});
+
+test('largest() finds the largest size that fits, and the smallest where none does',()=>{
+ for(const [low,high,most,want] of [[16,200,77.5,77],[16,200,1e3,200],[16,200,3,16],[16,16,0,16]])assert.equal(largest(low,high,n=>n<=most),want);
+});
+
+test('the name in the large view is fitted again when its room changes, not only when the window does',()=>{
+ const env=installDom(),before=globalThis.ResizeObserver;let seen=null;globalThis.ResizeObserver=class{constructor(fn){this.fn=fn;seen=this;}observe(el){this.el=el;}disconnect(){}};
+ try{
+  const make=()=>env.doc.createElement('div'),region=make(),picture=make(),controls=make();env.doc.body.append(region);region.append(picture,controls);
+  const mat=createHandsFree({region,picture,controls,onPress(){},onClose(){}}),words=region.querySelector('.mat-words'),name=region.querySelector('.mat-name');
+  let room=200;const set=(el,key,get)=>Object.defineProperty(el,key,{configurable:true,get});
+  set(words,'clientHeight',()=>room);set(words,'clientWidth',()=>300);set(name,'offsetHeight',()=>parseFloat(name.style.fontSize)*2);set(name,'scrollWidth',()=>100);
+  mat.show(true);mat.say('16','Right twin forearm block');assert.equal(name.style.fontSize,'100px');
+  assert.equal(seen?.el,words,'it watches the room for the words');room=120;seen.fn();assert.equal(name.style.fontSize,'60px');
+ }finally{if(before)globalThis.ResizeObserver=before;else delete globalThis.ResizeObserver;env.restore();}
+});
+
+test('a sound that begins after the countdown is started once in the press itself, unheard; that reports nothing to the lesson',async()=>{
+ const log=[],heard={},audio={paused:true,readyState:4,currentTime:0,playbackRate:1,addEventListener(n,f){heard[n]=f;},play(){log.push('play');this.paused=false;heard.play();return Promise.reject(Object.assign(new Error(),{name:'AbortError'}));},pause(){log.push('pause');this.paused=true;heard.pause();}};
+ const told=[],sound=createLessonAudio(audio,{onFail:()=>told.push('fail'),onInterrupt:()=>told.push('interrupt'),onOutsidePlay:()=>told.push('outside')});
+ sound.allow();assert.deepEqual(log,['play','pause'],'at once, not in a promise: only the press itself counts');await settle(2);assert.deepEqual(told,[]);assert.equal(sound.enabled,true);
+ sound.setEnabled(false);sound.allow();assert.equal(log.length,2,'a voice that is off stays off');
+});
+
+const hands=(o={},id='taegeuk-1',more={})=>page(id,{...more,before:env=>{localStorage.setItem('tkdflow.player.v1',JSON.stringify({step:true,pause:4,...o}));more.before?.(env);}});
+const matOn=p=>p.env.doc.body.classList.contains('lesson-mat'),paused=p=>p.$('player-region').querySelector('.mat-paused'),counted=p=>{const c=p.$('player-region').querySelector('.count-in');return c.hidden?null:c.textContent;};
+const press=(p,el=p.$('lesson-canvas'),move=0)=>{el.dispatchEvent(p.env.event('pointerdown',{bubbles:true,clientX:50,clientY:50}));el.dispatchEvent(p.env.event('click',{bubbles:true,clientX:50+move,clientY:50}));};
+const frames=(p,n)=>p.run((k=>()=>k--<=0)(n));
+
+test('hands-free: Play counts 3, 2, 1 in silence, shows each move and its number large, waits, and goes on by itself to the end',async()=>{
+ const beeps=[],node=()=>({frequency:{},gain:{setValueAtTime(){},linearRampToValueAtTime(){}},connect(){},start(){beeps.push(1);},stop(){}});
+ globalThis.AudioContext=class{currentTime=0;resume(){return Promise.resolve();}createOscillator=node;createGain=node;};
+ for(const voice of [true,false]){
+  beeps.length=0;const p=await hands({voice}),name=()=>p.$('player-region').querySelector('.mat-name').textContent;try{
+   assert.equal(p.note(),'Waits 4 seconds after each move, then goes on by itself.');assert.equal(p.$('btn-step').textContent.trim(),'One move, 4 s pause');assert.equal(matOn(p),false);
+   p.click('btn-start');assert.ok(matOn(p),'the large view');assert.equal(p.label(),'Pause');const start=p.time(),numbers=[];let t=0;
+   while(p.player.restingAt==='lead'){await frames(p,1);if(counted(p)&&counted(p)!==numbers.at(-1))numbers.push(counted(p));if(p.player.restingAt)assert.ok(!p.audible());t+=.05;}
+   assert.deepEqual(numbers,['3','2','1']);near(t,COUNT,'the countdown');assert.equal(beeps.length,voice?3:0,'a beep for each number, with the voice on');await frames(p,1);assert.equal(counted(p),null);assert.ok(p.time()-start<.2);
+   for(let n=voice?0:1;n<4;n++){
+    await p.run(()=>p.player.resting);near(p.time(),p.win(n).stop,`movement ${n}`);const what=name();let s=0;
+    while(p.player.resting){await frames(p,1);s+=.05;if(!p.player.resting)break;assert.ok(!p.audible(),'silent');assert.equal(name(),what,'the name of the move that is to be done stays');}
+    near(s,4,`the pause after movement ${n}`);assert.equal(what,n?`Movement ${n} ${lesson('taegeuk-1').poses[p.moves[n].last].name}`:lesson('taegeuk-1').poses[0].name);
+    await frames(p,1);assert.ok(p.playing());near(p.time(),p.win(n+1).start,'and on');
+   }
+   p.player.seek(p.win(p.moves.length-2).start+.1);p.click('btn-play');await p.run(()=>!p.playing(),90);
+   near(p.time(),lesson('taegeuk-1').motion.DURATION,'the end');assert.equal(p.$('lesson-offer').hidden,false);assert.equal(paused(p).textContent,'The end. Press the picture to begin again.');
+   if(voice){beeps.length=0;p.click('voice-toggle');press(p);assert.equal(p.player.restingAt,'lead');await p.run(()=>!p.player.resting);assert.equal(beeps.length,0,'without the voice it counts without a sound');}
+  }finally{await p.stop();}
+ }
+ delete globalThis.AudioContext;
+});
+
+test('hands-free: a press on the picture or the words pauses in every state, another one goes on; turning the camera does neither; a hidden page pauses',async()=>{
+ const p=await hands();try{
+  p.click('btn-play');await frames(p,10);press(p);assert.equal(p.playing(),false,'in the countdown');await frames(p,1);assert.equal(counted(p),null);assert.equal(paused(p).hidden,false);assert.equal(paused(p).textContent,'Paused. Press the picture to go on.');
+  press(p);assert.ok(p.playing());assert.equal(p.player.lead,COUNT,'it counts again: the learner has to walk back');assert.equal(paused(p).hidden,false);await frames(p,1);assert.equal(paused(p).hidden,true);
+  await p.run(()=>p.time()>p.win(1).start+.5);press(p,p.$('lesson-canvas'),40);assert.ok(p.playing(),'a drag turns the camera');
+  press(p,p.$('player-region').querySelector('.mat-name'));assert.equal(p.playing(),false,'in a move');const at=p.time();press(p);await p.run(()=>!p.player.resting);near(p.time(),at,'on from there');
+  await p.run(()=>p.player.restingAt==='wait');const n=moveAt(p.moves,p.pose()-1);await frames(p,20);press(p);assert.equal(p.playing(),false,'in the pause');assert.ok(!p.audible());
+  press(p);near(p.time(),p.win(n+1).start,'the move was done: the next one');await p.run(()=>p.player.restingAt==='wait');near(p.time(),p.win(n+1).stop,'and its pause');
+  p.env.doc.visibilityState='hidden';p.env.doc.dispatchEvent(p.env.event('visibilitychange'));assert.equal(p.playing(),false);const held=p.time();await frames(p,100);assert.equal(p.time(),held,'nothing goes on unseen');assert.ok(!p.audible());p.env.doc.visibilityState='visible';
+  p.click('btn-prev');press(p,p.$('btn-play'));assert.equal(p.playing(),true,'a press on a button counts once');
+ }finally{await p.stop();}
+});
+
+test('hands-free: Previous, Next and a pose go on with that move, without counting; changing the pause while it runs jumps nowhere',async()=>{
+ const p=await hands({count:false});try{
+  p.click('btn-play');assert.equal(p.player.restingAt,null,'the countdown can be turned off');await p.run(()=>p.time()>p.win(3).start+.3,90);
+  p.click('btn-prev');assert.ok(p.playing());near(p.time(),p.win(2).start,'Previous');await p.run(()=>p.player.resting);p.click('btn-prev');near(p.time(),p.win(1).start,'Previous in the pause');
+  await p.run(()=>p.player.resting);near(p.time(),p.win(1).stop,'and its pause');p.click('btn-next');near(p.time(),p.win(2).start,'Next');p.tap(5);assert.ok(p.playing());
+  await p.run(()=>p.time()>p.win(4).start+.4);let at=p.time();p.change('next-move','2');assert.ok(p.playing());near(p.time(),at,'another pause');await p.run(()=>p.player.resting);let s=0;while(p.player.resting){await frames(p,1);s+=.05;}near(s,2,'holds at once');
+  await p.run(()=>p.player.resting);at=p.time();p.change('next-move','0');assert.equal(p.playing(),false,'with Play from now on: the move is over');assert.equal(p.time(),at);assert.equal(p.label(),'Next move');
+  p.change('next-move','8');p.click('btn-play');await p.run(()=>p.player.resting);p.change('next-move','on');assert.ok(p.playing()&&!p.player.resting,'without a stop');assert.equal(p.$('btn-step').getAttribute('aria-checked'),'false');
+ }finally{await p.stop();}
+});
+
+test('“Repeat the whole form” begins again after a longer pause, with and without hands-free; the page keeps its link to the pose',async()=>{
+ for(const pause of [0,2]){
+  const p=await page('taegeuk-1',{before:()=>localStorage.setItem('tkdflow.player.v1',JSON.stringify({step:!!pause,pause,count:false}))}),end=lesson('taegeuk-1').motion.DURATION;try{
+   p.change('practice','all');assert.equal(p.$('part-bar').hidden,true);assert.equal(p.$('pose-link').textContent,'Link to pose 1');
+   assert.equal(p.note(),pause?'Waits 2 seconds after each move, then goes on by itself. Repeats the whole form until you stop it.':'Repeats the whole form until you stop it.');
+   p.tap(p.moves.length);p.click('btn-play');await p.run(()=>p.player.resting&&p.time()===end,120);let s=0;const words=new Set();
+   while(p.player.resting){words.add(p.$('part-rest').textContent);if(!p.$('part-rest').hidden)assert.equal(p.$('player-region').querySelector('.mat-name').textContent,p.$('part-rest').textContent,'in the large view too');await frames(p,1);s+=.05;}
+   near(s,pause+PART_REST,'the pause');assert.deepEqual([...words].filter(Boolean),['End. Go back to where it starts.','Once more, from the ready position.']);assert.equal(words.has(''),pause>0,'first the last move, then the way back');
+   assert.ok(p.playing()&&p.time()<.2);assert.equal(p.$('practice').value,'all');assert.equal(p.$('lesson-offer').hidden,true);
+  }finally{await p.stop();}
+ }
+});
+
+test('the countdown alone: for Play, not for “Replay move”; the press starts the voice once so that it may speak later',async()=>{
+ const p=await page('taegeuk-1',{late:true});try{
+  p.click('btn-count');let plays=0;p.$('lesson-audio').addEventListener('play',()=>plays++);const own=p.$('lesson-audio').play;let calls=0;p.$('lesson-audio').play=()=>{calls++;return own();};
+  p.click('btn-play');assert.equal(calls,1,'in the press');assert.ok(!p.audible());assert.equal(p.player.restingAt,'lead');assert.equal(matOn(p),false,'the usual view');assert.equal(p.said.at(-1),'Starts in 3 seconds.');
+  await p.run(()=>!p.player.resting);await p.run(()=>p.time()>1);assert.ok(p.playing()&&p.audible());p.click('btn-play');
+  p.click('btn-replay-move');assert.equal(p.player.restingAt,null);p.click('btn-play');p.click('btn-play');assert.equal(p.player.restingAt,null,'a replay goes on to its end');await p.run(()=>!p.playing());
+ }finally{await p.stop();}
+});
+
+test('the large view goes back to what was there before: the page or full screen; with Escape too, and the keyboard goes on at Play',async()=>{
+ const p=await hands(),full=()=>p.env.doc.body.classList.contains('lesson-study'),close=()=>p.$('player-region').querySelector('.mat-close'),esc=()=>p.env.doc.body.dispatchEvent(p.env.event('keydown',{key:'Escape',bubbles:true}));try{
+  p.click('btn-play');assert.ok(matOn(p)&&full());close().focus();close().click();assert.ok(!matOn(p)&&!full());assert.ok(p.playing(),'it only shows the controls');assert.equal(p.env.doc.activeElement,p.$('btn-play'));
+  p.click('btn-play');p.click('study-view');p.click('btn-play');assert.ok(matOn(p));esc();assert.ok(!matOn(p)&&full(),'back to full screen');esc();assert.equal(full(),false);
+ }finally{await p.stop();}
+});
+
+test('hands-free from “Practice this part”, far below the player: the keyboard stays with Play, and closing the large view brings the player into sight',async()=>{
+ const p=await hands(),{doc,win}=p.env,later=ms=>new Promise(r=>setTimeout(r,ms)),wrap=doc.querySelector('.canvas-wrap'),play=p.$('btn-play'),close=p.$('player-region').querySelector('.mat-close');try{
+  win.innerHeight=664;wrap.rect={top:0,bottom:300,height:300};play.rect={top:600,bottom:650};
+  const start=doc.querySelectorAll('.part-play')[1];start.focus();start.click();assert.ok(matOn(p)&&p.playing());assert.equal(doc.activeElement,play,'the button in the list is behind the large view');assert.deepEqual(play.focusCalls.at(-1),{preventScroll:true});
+  await later(400);assert.equal(doc.scrolls.length,0,'nothing scrolls in the large view');
+  wrap.rect={top:-871,bottom:-645,height:226};play.rect={top:-1447,bottom:-1395};close.click();await later(20);assert.deepEqual(doc.scrolls.map(s=>s.element===wrap.parentNode&&s.options.block),['start']);assert.equal(doc.activeElement,play);assert.ok(p.playing());
+  p.click('btn-play');p.click('btn-play');assert.ok(matOn(p));doc.scrolls.length=0;wrap.rect={top:190,bottom:416,height:226};play.rect={top:457,bottom:509};close.click();await later(20);assert.equal(doc.scrolls.length,0,'a player that can be seen stays where it is');
+ }finally{await p.stop();}
+});
+
+test('the name in the large view is read out when somebody goes on by hand, and not while the lesson plays',async()=>{
+ const p=await hands({count:false}),name=()=>p.$('player-region').querySelector('.mat-name'),live=()=>name().getAttribute('aria-live');try{
+  p.click('btn-play');assert.equal(live(),'off');press(p);assert.equal(live(),'polite');p.click('btn-next');assert.match(name().textContent,/^Movement 1 /);assert.equal(live(),'polite');press(p);assert.equal(live(),'off');
+ }finally{await p.stop();}
+});
+
+test('the line about a voice that is off waits until the countdown is over, and is told once',async()=>{
+ const p=await page('taegeuk-1',{before:()=>localStorage.setItem('tkdflow.player.v1',JSON.stringify({voice:false,count:true}))}),note=p.$('voice-off'),status=p.$('voice-status');let told=0;try{
+  assert.equal(note.hidden,false,'before Play');const text=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(Object.getPrototypeOf(status)),'textContent');
+  Object.defineProperty(status,'textContent',{configurable:true,get:()=>text.get.call(status),set(v){if(v)told++;text.set.call(status,v);}});
+  p.click('btn-play');while(p.player.resting){assert.equal(note.hidden,true,'the number has the picture for itself');await frames(p,1);}
+  await frames(p,2);assert.equal(note.hidden,false);assert.equal(told,0);await p.run(()=>p.pose()>2);assert.equal(note.hidden,true,'until the next pose');
+ }finally{await p.stop();}
+});
+
+test('the number of the countdown gets another size when the picture does',()=>{
+ const env=installDom(),before=globalThis.ResizeObserver,seen=[];globalThis.ResizeObserver=class{constructor(fn){this.fn=fn;}observe(el){seen.push([el,this.fn]);}};
+ try{
+  const make=()=>env.doc.createElement('div'),region=make(),picture=make(),controls=make();env.doc.body.append(region);region.append(picture,controls);let high=300;
+  Object.defineProperty(picture,'clientWidth',{get:()=>400});Object.defineProperty(picture,'clientHeight',{get:()=>high});
+  const mat=createHandsFree({region,picture,controls,onPress(){},onClose(){}}),count=region.querySelector('.count-in');
+  assert.equal(mat.count(3),true);assert.equal(count.style.fontSize,'180px');high=200;for(const [el,fn] of seen)if(el===picture)fn();assert.equal(count.style.fontSize,'120px');
+ }finally{if(before)globalThis.ResizeObserver=before;else delete globalThis.ResizeObserver;env.restore();}
+});
+
+test('a finger that scrolls the page from the time line: the lesson goes on where it was, without counting, without the large view, with the same movements',async()=>{
+ const swipe=(p,to)=>{const line=p.$('lesson-progress'),touch=type=>line.dispatchEvent(Object.assign(p.env.event(type,{bubbles:true}),{pointerType:'touch'}));touch('pointerdown');p.slide(to);assert.equal(p.playing(),false);touch('pointercancel');};
+ let p=await page('taegeuk-1',{before:()=>localStorage.setItem('tkdflow.player.v1',JSON.stringify({count:true}))});try{
+  p.click('btn-play');await frames(p,20);const lead=p.player.lead;swipe(p,60);near(p.player.lead,lead,'in the countdown it counts on');await p.run(()=>!p.player.resting);await p.run(()=>p.time()>2);
+  const at=p.time();swipe(p,60);assert.ok(p.playing());assert.equal(p.time(),at);assert.equal(p.player.restingAt,null);await frames(p,2);assert.equal(counted(p),null);assert.ok(p.time()>at);
+ }finally{await p.stop();}
+ p=await hands();try{
+  p.change('practice','range');p.change('range-from','3');p.change('range-to','5');p.click('btn-play');p.$('player-region').querySelector('.mat-close').click();await p.run(()=>p.player.restingAt===null&&p.time()>p.win(3).start+.3);
+  const at=p.time();swipe(p,90);assert.ok(p.playing());assert.equal(p.time(),at);assert.equal(p.player.restingAt,null);assert.equal(matOn(p),false);assert.equal(p.$('practice').value,'range');
+  await p.run(()=>p.player.restingAt==='wait');near(p.time(),p.win(3).stop,'and the pause comes');swipe(p,90);assert.equal(p.player.restingAt,'wait','a pause stays a pause');near(p.time(),p.win(3).stop,'after the same move');
+ }finally{await p.stop();}
+});
+
+test('a pause that is chosen while the lesson plays: the usual view shows how much of it is left, too',async()=>{
+ const p=await page('taegeuk-1'),line=()=>p.$('player-region').querySelector('.page-line'),share=()=>Number(/scaleX\(([\d.]+)\)/.exec(line().children[0].style.transform)[1]);try{
+  p.click('btn-play');await frames(p,10);assert.equal(line().hidden,true);p.change('next-move','4');assert.equal(matOn(p),false);
+  await p.run(()=>p.player.restingAt==='wait');await frames(p,1);assert.equal(line().hidden,false);const full=share();await frames(p,40);near(full-share(),.5,'two of four seconds');
+  await p.run(()=>!p.player.resting);await frames(p,1);assert.equal(line().hidden,true);p.click('btn-play');p.click('btn-play');await p.run(()=>p.player.restingAt==='wait');await frames(p,1);assert.ok(matOn(p));assert.equal(line().hidden,true,'the large view has its own');
+ }finally{await p.stop();}
+});
+
+test('the screen stays on through the countdown and the pauses',async()=>{
+ const log=[],own=Object.getOwnPropertyDescriptor(globalThis,'navigator');Object.defineProperty(globalThis,'navigator',{configurable:true,value:{wakeLock:{request:async()=>{log.push('on');return {addEventListener(){},release:async()=>{log.push('off');}};}}}});
+ try{const p=await hands();try{p.click('btn-play');await p.run(()=>p.player.restingAt==='wait');await frames(p,40);assert.deepEqual(log,['on']);p.click('btn-play');await settle(2);assert.deepEqual(log,['on','off']);}finally{await p.stop();}}
+ finally{if(own)Object.defineProperty(globalThis,'navigator',own);else delete globalThis.navigator;}
+});
+
+test('hands-free is offered under “More” on all 23 pages, off until the lesson is ready, and with the pauses the player knows',()=>{
+ for(const {lessonUrl} of forms){const html=read(lessonUrl),box=html.slice(html.indexOf('<details class="lesson-tools"'),html.indexOf('</details>',html.indexOf('<details class="lesson-tools"')));
+  assert.deepEqual([...box.matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]),['on','0',...PAUSES.map(String)],lessonUrl);assert.match(box,/id="next-move" [^>]*disabled>/);assert.match(box,/id="btn-count" role="switch" aria-checked="false" disabled>/);
+  assert.match(box,/<span>Count <span>3-2-1<\/span> first<\/span><\/button>/,lessonUrl);}
+ assert.match(read('css/lesson.css'),/#btn-count span span \{ white-space: nowrap; \}/,'3-2-1 is not broken in two');
 });

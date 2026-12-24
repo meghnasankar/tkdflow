@@ -4,13 +4,14 @@
 import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
 import { sayLost } from '../lib/lost-files.js';
+import { hearButton, hush, onKoreanVoice } from '../lib/say-korean.js';
 import { STYLES, saveStyle, savedStyle } from '../lib/word-practice.js';
 import { answerText, answered, askAs, isDone, keptRound, makeSheet, mark, missedOf, placeOf, questionsFor, sheetNumber, shortName, startRound, scrollFor } from '../lib/theory.js';
 
 const $ = (id) => document.getElementById(id);
 const storage = () => { try { return window.localStorage; } catch { return null; } };
 const root = document.documentElement;
-let data = null, glossary = null, org = '', questions = [];   // the questions of the chosen style and form
+let voice = false, data = null, glossary = null, org = '', questions = [];   // the questions of the chosen style and form
 let round = null, number = 0, changed = -Infinity;
 
 /** New text brings new buttons to where the last one was. The second tap of a double tap must not press them. Keys (detail 0) never land there by accident. */
@@ -47,7 +48,7 @@ function show(part, target) {
   root.classList.toggle('th-open', part !== 'setup'); root.classList.toggle('th-paper', part === 'setup' && !!org);   // the browser's own print command: the sheet, or the end of a round
   $('th-room').hidden = $('th-about').hidden = part !== 'setup'; $('th-round').hidden = part !== 'round'; $('th-done').hidden = part !== 'done';
   history.scrollRestoration = part === 'setup' ? 'auto' : 'manual';   // back from a source, or after a reload: the question stands in the window, not where the page was before
-  changed = performance.now(); scrollTo(0, 0); target?.focus({ preventScroll: true });
+  hush(); changed = performance.now(); scrollTo(0, 0); target?.focus({ preventScroll: true });
 }
 /** The text after an answer: its end comes into view, and the answer stays there. If that is more than the window holds (very large letters), it begins with the answer. */
 function reveal(target, block) {
@@ -72,7 +73,7 @@ function ask() {
   const q = questionNow(), asked = askAs(q, round.way), here = current();
   $('th-place').textContent = placeOf(round);
   replaceChildren($('th-question'), h('span', { class: 'sr-only' }, `${placeOf(round)}. `), written({ text: asked.ask, ko: asked.ko }));
-  replaceChildren($('th-after'));
+  replaceChildren($('th-after')); noteVoice();
   if (round.way === 'say') replaceChildren($('th-answers'), button('Show the answer', 'primary btn-lg', turn));
   else replaceChildren($('th-answers'), h('ol', { class: 'th-choices', role: 'list' }, here.options.map((option, i) => {
     const b = h('button', { type: 'button', class: 'th-choice' }, h('span', { class: 'th-number' }, String(i + 1)), h('span', { class: 'th-text' }, written(option)), h('span', { class: 'th-mark', 'aria-hidden': 'true' }));
@@ -83,6 +84,10 @@ function ask() {
   show('round', $('th-question'));
 }
 const place = (q) => h('p', { class: 'th-link' }, h('a', { href: q.link.href }, q.link.text));
+/** The Korean words of a question, to hear with its answer if this device has a Korean voice. */
+const hear = (q) => voice && q.say && h('p', { class: 'th-hear' }, q.say.map(({ name, ko }) => hearButton(ko, { name, text: `Hear ${name}` })));
+/** The line about the voice stands there only while there is a button to press. */
+const noteVoice = () => { $('th-hear-note').hidden = !$('th-after').querySelector('.hear'); };
 const nextLabel = () => (round.at + 1 < round.items.length ? 'Next question' : 'See the end');
 function next() { round.at += 1; keep(); if (isDone(round)) finish(); else ask(); }
 
@@ -92,8 +97,8 @@ function turn() {
   const answer = h('div', { class: 'th-answer', tabindex: '-1' }, h('span', { class: 'sr-only' }, 'Answer: '), many ? h('ul', {}, answers.map((a) => h('li', {}, written(a)))) : h('p', {}, written(answers[0])));
   replaceChildren($('th-answers'), answer);
   const say = (known) => () => { mark(round, q, known); next(); };
-  replaceChildren($('th-after'), h('p', { class: 'th-why' }, explained(q)), place(q), h('p', { class: 'th-buttons' }, button('I knew it', 'primary btn-lg', say(true)), button('Not yet', 'secondary btn-lg', say(false))));
-  reveal(answer, $('th-after'));
+  replaceChildren($('th-after'), h('p', { class: 'th-why' }, explained(q)), hear(q), place(q), h('p', { class: 'th-buttons' }, button('I knew it', 'primary btn-lg', say(true)), button('Not yet', 'secondary btn-lg', say(false))));
+  noteVoice(); reveal(answer, $('th-after'));
 }
 /** Choose: the right one is marked at once, by a sign and not only by color. */
 function pick(i) {
@@ -108,8 +113,8 @@ function pick(i) {
   /* The answer is named once. “Outside block” in the explanation does not name “Side block.” */
   const full = askAs(q, 'choose'), answer = here.options[here.right].text, why = full.why.toLowerCase(), found = why.indexOf(answer.toLowerCase()), said = found >= 0 && !/[a-z\d]/.test(why.charAt(found - 1));
   const verdict = h('p', { class: 'th-verdict', tabindex: '-1' }, h('strong', { class: good ? 'is-right' : 'is-wrong' }, good ? 'Right.' : 'Not this one.'), good || said ? '' : ` The answer is “${answer}.”`, ' ', explained(full), good ? '' : ' This question comes again.');
-  replaceChildren($('th-after'), verdict, place(q), h('p', { class: 'th-buttons' }, button(nextLabel(), 'primary btn-lg', next)));
-  reveal(verdict, $('th-after'));
+  replaceChildren($('th-after'), verdict, hear(q), place(q), h('p', { class: 'th-buttons' }, button(nextLabel(), 'primary btn-lg', next)));
+  noteVoice(); reveal(verdict, $('th-after'));
 }
 
 function finish() {
@@ -156,7 +161,7 @@ function listen() {
   addEventListener('popstate', () => { if (!restore()) { if (org) share(); show('setup', $(org ? 'th-form' : 'th-org-wt')); } });
   document.addEventListener('keydown', (e) => {
     if ($('th-round').hidden || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-    const at = /^[1-4]$/.test(e.key) ? e.key - 1 : -1, buttons = [...$('th-after').querySelectorAll('button')], open = [...$('th-answers').querySelectorAll('button')].filter((b) => !b.disabled);
+    const at = /^[1-4]$/.test(e.key) ? e.key - 1 : -1, buttons = [...$('th-after').querySelectorAll('.th-buttons button')], open = [...$('th-answers').querySelectorAll('button')].filter((b) => !b.disabled);
     if (at >= 0) (round.way === 'choose' ? open[at] : buttons[at])?.click();
     else if (e.key === 'Enter' && !e.target.closest?.('a, button')) { const go = round.way === 'choose' ? buttons[0] : open[0]; if (go) { e.preventDefault(); go.click(); } }
   });
@@ -176,6 +181,7 @@ async function init() {
   try { [data, glossary] = await Promise.all([loadJSON('/data/theory.json', { validate: isTheory }), loadJSON('/data/glossary.json', { validate: isWords })]); } catch { sayLost($('th-wait'), 'The questions did not arrive.'); return; }
   $('th-wait').hidden = true; $('th-setup').hidden = $('th-sheet').hidden = false;
   listen();
+  onKoreanVoice((found) => { voice = found; });
   if (!restore()) { fromAddress(); root.classList.toggle('th-paper', !!org); }
 }
 init();

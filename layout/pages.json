@@ -21,6 +21,15 @@
       "description": "New to taekwondo forms? First steps for new students, parents and returning learners: how WT, ITF and ATA differ, and how to find and study your form."
     },
     {
+      "file": "practice.html",
+      "key": "practice",
+      "path": "/practice.html",
+      "sitemap": true,
+      "name": "Practice and guides",
+      "title": "Taekwondo practice: words, belts and belt tests — TKDflow",
+      "description": "Taekwondo practice besides the forms: Korean words, basic moves, belts in order, a belt test plan, theory questions, and tools for a class."
+    },
+    {
       "file": "forms.html",
       "card": "forms",
       "key": "forms",
@@ -233,13 +242,13 @@
       "key": "forms",
       "path": "/companions.html",
       "sitemap": true,
-      "name": "Read and print companions for every lesson",
+      "name": "Print a form, or read it",
       "title": "Printable taekwondo forms: picture charts and text — TKDflow",
-      "description": "Read or print every form as a picture chart or as text: each pose with its count, turn and kihap. For WT poomsae, ITF patterns and ATA forms."
+      "description": "Print or read every form: a chart with pictures, large print or the words only, with each count, turn and kihap. WT poomsae, ITF patterns, ATA forms."
     },
     {
       "file": "school-forms.html",
-      "key": "forms",
+      "key": "practice",
       "path": "/school-forms.html",
       "sitemap": true,
       "name": "My school’s forms",
@@ -249,12 +258,22 @@
     {
       "file": "form-draw.html",
       "card": "form-draw",
-      "key": "forms",
+      "key": "practice",
       "path": "/form-draw.html",
       "sitemap": true,
       "name": "Draw a form",
       "title": "Draw a taekwondo form: random poomsae — TKDflow",
       "description": "Let the page draw one or two forms from the official poomsae list for your belt, age or black belt test, as at a tournament, or from your own list."
+    },
+    {
+      "file": "practice-plan.html",
+      "card": "practice-plan",
+      "key": "practice",
+      "path": "/practice-plan.html",
+      "sitemap": true,
+      "name": "Practice plan for a test or tournament",
+      "title": "Taekwondo practice plan for a test or tournament — TKDflow",
+      "description": "Choose your taekwondo forms and the day of your belt test or tournament. Get a day-by-day practice plan to check off, print or add to a calendar."
     },
     {
       "file": "compare.html",
@@ -268,7 +287,7 @@
     {
       "file": "glossary.html",
       "card": "glossary",
-      "key": "forms",
+      "key": "practice",
       "path": "/glossary.html",
       "sitemap": true,
       "name": "Taekwondo words explained",
@@ -278,7 +297,7 @@
     {
       "file": "words.html",
       "card": "words",
-      "key": "forms",
+      "key": "practice",
       "path": "/words.html",
       "sitemap": true,
       "name": "Practice the words",
@@ -493,7 +512,12 @@
       "sitemap": true,
       "title": "Taegeuk 1 (Il Jang) poomsae, white & yellow belts — TKDflow",
       "description": "Taegeuk Il Jang (Taegeuk 1) step by step: a free 3D lesson with spoken instructions and a camera you can turn to any side.",
-      "about": "The first of the eight Taegeuk forms, built on the trigram ☰ Geon (heaven and light). It is usually counted as 18 movements. Count every technique, and there are 20.",
+      "about": "It is usually counted as 18 movements. Count every technique, and there are 20.",
+      "reference": {
+        "label": "Lehigh Valley Taekwondo, for sequence and kihap",
+        "url": "https://lehightaekwondo.com/poomse/taegeuk_il_jang/index.shtml",
+        "title": "Lehigh Valley Taekwondo’s Taegeuk Il Jang curriculum"
+      },
       "posesNote": "The lesson shows 20 poses for the 18 movements: a front kick and the punch after it have a pose each, two blocks share a pose with the punch that follows, and the ready position is there at the start and the end."
     },
     {
@@ -870,7 +894,7 @@
     {
       "file": "first-class.html",
       "card": "first-class",
-      "key": "forms",
+      "key": "practice",
       "path": "/first-class.html",
       "sitemap": true,
       "title": "Your first taekwondo class and choosing a school — TKDflow",
@@ -879,7 +903,7 @@
     {
       "file": "belts.html",
       "card": "belts",
-      "key": "forms",
+      "key": "practice",
       "path": "/belts.html",
       "sitemap": true,
       "name": "Taekwondo belts in order",
@@ -889,7 +913,7 @@
     {
       "file": "belt-test.html",
       "card": "belt-test",
-      "key": "forms",
+      "key": "practice",
       "path": "/belt-test.html",
       "sitemap": true,
       "title": "Get ready for a taekwondo belt test — TKDflow",
@@ -898,7 +922,7 @@
     {
       "file": "theory.html",
       "card": "theory",
-      "key": "forms",
+      "key": "practice",
       "path": "/theory.html",
       "sitemap": true,
       "name": "Theory questions for your belt test",
@@ -938,7 +962,7 @@
     {
       "file": "move-quiz.html",
       "card": "move-quiz",
-      "key": "move-quiz",
+      "key": "practice",
       "path": "/move-quiz.html",
       "sitemap": true,
       "title": "Which taekwondo move is this? A quiz in 3D — TKDflow",
@@ -947,7 +971,7 @@
     {
       "file": "scoreboard.html",
       "card": "scoreboard",
-      "key": "scoreboard",
+      "key": "practice",
       "path": "/scoreboard.html",
       "sitemap": true,
       "name": "Round timer and scoreboard for taekwondo sparring",
@@ -1186,7 +1210,7 @@
     },
     {
       "file": "learning.html",
-      "key": "forms",
+      "key": "practice",
       "path": "/learning.html",
       "sitemap": false,
       "noindex": true,

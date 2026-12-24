@@ -40,7 +40,7 @@
       "badge-navy",
       "badge-red"
     ],
-    "description": "The first of the eight Taegeuk forms, representing the trigram of heaven and light. Introduces basic stances and blocks.",
+    "description": "The first of the eight Taegeuk forms. Its sign, Keon, stands for heaven and light.",
     "lessonUrl": "taegeuk-1.html",
     "review": {
       "status": "pending",
@@ -86,7 +86,7 @@
       "badge-navy",
       "badge-red"
     ],
-    "description": "The second Taegeuk form, representing the lake and joy. Builds on foundational techniques from Il Jang.",
+    "description": "The second Taegeuk form. Its sign, Tae, stands for a lake.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
@@ -130,7 +130,7 @@
       "badge-navy",
       "badge-red"
     ],
-    "description": "The third Taegeuk form, based on the Ri trigram — fire and sun.",
+    "description": "The third Taegeuk form. Its sign, Ri, stands for fire and clear light, like the sun.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
@@ -174,7 +174,7 @@
       "badge-navy",
       "badge-red"
     ],
-    "description": "The fourth Taegeuk form, based on the Jin trigram — thunder.",
+    "description": "The fourth Taegeuk form. Its sign, Jin, stands for thunder and lightning.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
@@ -218,7 +218,7 @@
       "badge-navy",
       "badge-red"
     ],
-    "description": "Wind and gentleness — introduces the hammerfist and elbow strikes.",
+    "description": "The fifth Taegeuk form. Its sign, Son, stands for the wind.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
@@ -262,7 +262,7 @@
       "badge-navy",
       "badge-red"
     ],
-    "description": "The sixth Taegeuk form, based on the Gam trigram — water.",
+    "description": "The sixth Taegeuk form. Its sign, Gam, stands for flowing water.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
@@ -306,7 +306,7 @@
       "badge-navy",
       "badge-red"
     ],
-    "description": "The seventh Taegeuk form, based on the Gan trigram — mountain and stillness.",
+    "description": "The seventh Taegeuk form. Its sign, Gan, stands for a mountain.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
@@ -327,7 +327,7 @@
       "Taeguk 8",
       "Taeguk Pal Jang"
     ],
-    "meaning": "Earth & Infinity",
+    "meaning": "Earth & Life",
     "organization": "WT",
     "category": "wt",
     "series": "Taegeuk Series (Color Belt)",
@@ -350,7 +350,7 @@
       "badge-navy",
       "badge-red"
     ],
-    "description": "Earth and infinity — the final color belt form, gateway to the black belt curriculum.",
+    "description": "The eighth and last Taegeuk form. Its sign, Gon, stands for the earth.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
@@ -394,7 +394,7 @@
       "badge-navy",
       "badge-dark"
     ],
-    "description": "Named after the Goryeo Kingdom, Koryo is the first black belt form of the Kukkiwon curriculum.",
+    "description": "The first black belt form. It has the name of the old Korean kingdom Goryeo.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
@@ -440,7 +440,7 @@
       "badge-navy",
       "badge-dark"
     ],
-    "description": "Named after the Diamond Mountain, Keumgang embodies the hardness of the diamond and the solidity of the mountain.",
+    "description": "Keumgang means “diamond”: so hard that nothing breaks it.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
@@ -483,7 +483,7 @@
       "badge-navy",
       "badge-dark"
     ],
-    "description": "Named after Baekdu Mountain, the highest mountain in Korea. Taebaek is known for its lightness and precision.",
+    "description": "Taebaek means “bright mountain.” Here it is Mount Baekdu.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
@@ -528,7 +528,7 @@
       "badge-navy",
       "badge-dark"
     ],
-    "description": "Represents the vast plain and the dominance and grace found in open space.",
+    "description": "Pyongwon means a wide plain: large, open land on all sides.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
@@ -573,7 +573,7 @@
       "badge-navy",
       "badge-dark"
     ],
-    "description": "Represents the concept of ten, symbolizing eternal development and longevity.",
+    "description": "Sipjin stands for ten things that live long.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."
@@ -616,7 +616,7 @@
       "badge-navy",
       "badge-dark"
     ],
-    "description": "Represents all living things that come from and return to the earth.",
+    "description": "Jitae stands for a person with both feet on the ground who looks up to the sky.",
     "review": {
       "status": "pending",
       "note": "Not yet reviewed by a qualified instructor."

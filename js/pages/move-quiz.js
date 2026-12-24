@@ -4,7 +4,7 @@
 import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
 import { sayLost } from '../lib/lost-files.js';
-import { KINDS, STYLES, clash, inWordsInstead, lessonLink, makeRound, moveShowing, movesOf, optionsFor, questionsOf, title, withArticle } from '../lib/move-quiz.js';
+import { KINDS, STYLES, clash, inOneLine, inWordsInstead, lessonLink, makeRound, moveShowing, movesOf, namesFor, optionsFor, questionsOf, title, withArticle } from '../lib/move-quiz.js';
 
 const $ = (id) => document.getElementById(id);
 const STORE = 'tkdflow.move-quiz.v1', FIRST = ['taegeuk-1', 'taegeuk-2', 'taegeuk-3'];
@@ -108,6 +108,11 @@ function fitWords() {
 }
 
 /* ── A question ── */
+/** An answer to choose: in an ATA question the word of ATA's sheet, and ours after it. */
+function nameOf(choice, style) {
+  const { name, also } = namesFor(choice, style);
+  return h('span', { class: 'mq-name' }, title(name), also ? [' ', h('span', { class: 'mq-also' }, `(${also})`)] : null);
+}
 const answerOf = (item) => questions.get(item.id).answer;
 const right = () => round.items.filter((item) => item.picked === answerOf(item)).length;
 function ask({ focus = false } = {}) {
@@ -122,7 +127,7 @@ function ask({ focus = false } = {}) {
   $('mq-loading').textContent = said ? `The figure is on its way. In words: ${said}` : 'The figure is on its way…';
   $('mq-swap').textContent = round.words ? 'Show the figure' : 'Read it instead'; $('mq-swap').hidden = round.words && wordsOnly();
   replaceChildren($('mq-answers'), item.options.map((name, i) => h('button', { type: 'button', class: 'mq-answer', dataset: { name }, on: { click: () => answer(name) } },
-    h('span', { class: 'mq-key', 'aria-hidden': 'true' }, String(i + 1)), h('span', { class: 'mq-name' }, title(name)), h('span', { class: 'mq-mark' }))));
+    h('span', { class: 'mq-key', 'aria-hidden': 'true' }, String(i + 1)), nameOf(name, move.style), h('span', { class: 'mq-mark' }))));
   told(); drawFigure();
   if (focus) { scrollTo(0, 0); $('mq-question').focus({ preventScroll: true }); }   // with large letters the page was scrolled to Next
 }
@@ -130,7 +135,7 @@ function ask({ focus = false } = {}) {
 function told() {
   const item = round.items[round.at], q = questions.get(item.id), done = !!item.picked, good = item.picked === q.answer;
   $('mq-quiz').classList.toggle('is-answered', done); $('mq-told').hidden = !done; $('mq-hint').hidden = done;
-  $('mq-verdict').textContent = done ? `${good ? 'Right' : 'No'}, it’s ${withArticle(q.answer)}.` : '';
+  $('mq-verdict').textContent = done ? `${good ? 'Right' : 'No'}, it’s ${withArticle(inOneLine(q.answer, q.move.style))}.` : '';
   $('mq-verdict').classList.toggle('is-right', good);
   for (const button of $('mq-answers').children) {
     const { name } = button.dataset, mark = !done ? '' : name === q.answer ? 'right' : name === item.picked ? 'wrong' : 'other';
@@ -145,7 +150,7 @@ function told() {
 /** One line about a wrong answer: where the move of that name can be seen. */
 function chosen(item, q) {
   const other = moveShowing(item.picked, q, moves);
-  return h('p', {}, other ? h('a', { href: lessonLink(other) }, `See ${withArticle(item.picked)}`) : `The ${q.move.style.toUpperCase()} lessons here have no ${item.picked}.`);
+  return h('p', {}, other ? h('a', { href: lessonLink(other) }, `See ${withArticle(inOneLine(item.picked, q.move.style))}`) : `The ${q.move.style.toUpperCase()} lessons here have no ${item.picked}.`);
 }
 function answer(name) {
   const item = round.items[round.at]; if (item.picked) return;
@@ -166,7 +171,7 @@ function drawResult() {
   const wrong = missed(), total = round.items.length;
   $('mq-result-title').textContent = `${right()} of ${total} right`;
   $('mq-result-text').textContent = wrong.length ? 'Look at these again:' : 'You named every one.';
-  replaceChildren($('mq-missed'), wrong.map((item) => { const q = questions.get(item.id); return h('li', {}, h('a', { href: lessonLink(q.move) }, `${title(q.answer)}, in ${q.move.formName}`), h('span', {}, `You chose ${withArticle(item.picked)}.`)); }));
+  replaceChildren($('mq-missed'), wrong.map((item) => { const q = questions.get(item.id); return h('li', {}, h('a', { href: lessonLink(q.move) }, `${title(inOneLine(q.answer, q.move.style))}, in ${q.move.formName}`), h('span', {}, `You chose ${withArticle(inOneLine(item.picked, q.move.style))}.`)); }));
   $('mq-missed').hidden = $('mq-retry').hidden = !wrong.length;
   $('mq-new').className = `btn btn-lg ${wrong.length ? 'btn-secondary' : 'btn-primary'}`;
 }

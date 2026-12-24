@@ -16,14 +16,16 @@ options, SMTP, applied SQL) are owner records, kept in the dated sections at the
 
 | Path | What it is |
 |---|---|
-| `*.html` | Pages. Shared head/header/footer are stamped in from `layout/`, and the 23 lesson pages also get their player, pose list, help section and links to other forms from `layout/lesson-*.html`, and the line with the typical belt from `data/forms.json`. What the names and numbers of the ITF patterns stand for, with the sources, is in `data/form-notes.json`. The line with a video of a person comes from `data/form-videos.json` (`docs/form-videos.md`) |
-| `layout/pages.json` | Page titles, descriptions, canonical URLs, sitemap/noindex flags (rules: `docs/search-engines.md`) |
-| `styles.css`, `css/*.css` | Global and page styles (no inline styles — CSP forbids them) |
+| `*.html` | Pages. Shared head/header/footer are stamped in from `layout/`, and the 23 lesson pages also get their player, pose list, help section and links to other forms from `layout/lesson-*.html`, and the line with the typical belt from `data/forms.json`. What the name of a form means, its sign, the line on the floor and the number of an ITF pattern, with the sources, stand in `data/form-notes.json`, after the `description` in `data/forms.json`. “New in this form” is worked out by `scripts/form-news.mjs` from the lessons and the Korean names: do not write it by hand. The line with a video of a person comes from `data/form-videos.json` (`docs/form-videos.md`) |
+| `data/pose-notes.json` | What a lesson says about a pose under "More about this pose" where the voice does not say it, with its sources (rules: `docs/basic-techniques.md`) |
+| `layout/pages.json` | Page titles, descriptions, canonical URLs, sitemap/noindex flags (rules: `docs/search-engines.md`; where a new page gets its links: `docs/site-map.md`) |
+| `styles.css`, `css/*.css` | Global and page styles (no inline styles — CSP forbids them). The block “On paper” in `styles.css` prints every page; a page whose own styles have an `@media print` part carries `<body data-paper="own">` and is left alone by it (`tests/print.test.mjs`) |
 | `js/site.js` | Navigation + account link, loaded on every page (works without Supabase) |
 | `js/load-check.js` | On the lessons, the referee page and the quiz: says so, and offers a reload, when the page’s own script did not arrive. On the lessons it also asks early for the large files the lesson is about to need (`data-early` on its script tag) |
 | `scripts/pack-avatar.mjs` | Packs the performer (`assets/animation/avatar-v2.*`) into the smaller files that visitors download (`avatar-v3.*`); `--check` says whether they are up to date |
 | `scoreboard.html`, `js/lib/scoreboard.js`, `js/pages/scoreboard.js` | Round timer and scoreboard: the rules and the clock without a page around them, and the page. The match stays in the tab |
 | `form-draw.html`, `data/form-draws.json`, `js/lib/form-draw.js` | “Draw a form”: the official lists with their sources, the draw and the address without a page around them. `form-draw.html` and `first-tournament.html` show the same lists as text; `tests/form-draw.test.mjs` compares them |
+| `practice-plan.html`, `js/lib/practice-plan.js`, `js/lib/practice-calendar.js` | “Practice plan for a test or tournament”: which form comes on which day, the address and what the browser keeps, without a page around them; and the calendar file. The parts of a form come from `js/lib/form-parts.js`. More: `docs/practice-plan.md` |
 | `js/config.js` | Public site + account-service configuration |
 | `data/move-quiz.json` | The moves that “Which move is this?” (`move-quiz.html`) can ask about, made from the lessons by `scripts/build-move-quiz.mjs` (part of `npm run sync`). Which names may be asked, and which must not stand side by side, is in `js/lib/move-quiz.js`: a new technique is not asked before its name is added there |
 | `data/theory.json`, `data/theory-facts.json`, `js/lib/theory.js` | “Theory questions for your belt test” (`theory.html`). `scripts/build-theory.mjs` (part of `npm run sync`) takes the facts from the forms, the lessons, the word list, `belt-test.html` and `history.html`, so correct a fact there and not in `data/theory.json`. `data/theory-facts.json` has only what no other file has: clearly wrong answers, the wording of the history questions, and the lists that show what is asked in tests. The short answers about names and numbers are in `data/form-notes.json` (`asked`) |
@@ -67,7 +69,7 @@ npm run check
 ```
 
 This verifies that the generated files are current (stamped layout and sitemap,
-read and print companions, technique index, quiz moves, pictures of the poses; each has a `--check` drift mode)
+the sheets to read and print (`companions/`), technique index, quiz moves, pictures of the poses; each has a `--check` drift mode)
 and runs every test:
 script syntax, no inline scripts/handlers/styles or raw HTML injection, no
 `href="#"` or dead local links, labels/accessible names, metadata,
@@ -125,6 +127,8 @@ accounts rollout, and database recovery that never restores the old public polic
 - Lessons record their review status in their lesson data (`data/lessons/*.json`,
   and `js/lessons/taegeuk-1-data.js` for Taegeuk Il Jang); do not mark one reviewed
   without a named reviewer.
+- In the ATA lessons `sheetName` is the name of a movement on ATA's form sheet, where it differs from ours, and `segments` has the first movement of
+  each segment of the sheet. `tests/ata-names.test.mjs` holds the tables of the sheets and compares every movement.
 
 ## Pinning the Supabase SDK
 

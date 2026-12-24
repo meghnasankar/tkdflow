@@ -18,11 +18,15 @@
 .fc-flow { display: grid; gap: 8px; margin: 14px 0; padding-left: 22px; }
 .fc-ask { margin: 28px 0 8px; }
 .fc-keep { white-space: nowrap; }
-.fc-words dt span { font-family: var(--font-kr); font-weight: 400; }
+.fc-words dt span[lang] { font-family: var(--font-kr); font-weight: 400; word-break: keep-all; }
+/* The button stands at the edge of its row and makes no row higher; its place is free from the start. */
+.fc-words div { position: relative; padding-right: 52px; }
+.fc-words .hear { position: absolute; top: 0; right: 2px; bottom: 0; margin: auto 0; }
 @media screen and (max-width: 640px) {
   .fc-words { gap: 8px; }
-  .fc-words div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; align-items: center; padding: 8px 14px; }   /* word and meaning side by side: ten short rows */
-  .fc-words dd { margin: 0; }
+  .fc-words div { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; padding: 8px 40px 8px 12px; }   /* word and meaning side by side: ten short rows. With very large letters the meaning goes below */
+  .fc-words dt { flex: 0 0 min(7.9rem, 100%); }
+  .fc-words dd { flex: 1 1 5.4rem; min-width: 0; margin: 0; line-height: 1.45; }
 }
 /* The words are taps of their own, close to each other on a phone. */
 .fc-words dt a { display: inline-block; padding: 4px 0; }
@@ -61,7 +65,7 @@
   .ft-main a { color: #000 !important; font-weight: inherit !important; text-decoration: none !important; }
   .ft-notice { display: block; margin: 0 0 3pt; padding: 2pt 6pt; font-size: inherit; }
   .fc-address { display: block; margin-bottom: 5pt; }
-  .content-section { margin: 0 0 4pt; }
+  .content-section { margin: 0 0 2pt; }
   #fc-class { break-before: page; }
   .content-section h2 { margin: 0 0 2pt; font-size: 13pt; break-after: avoid; }
   .fc-asks { display: block; columns: 2; column-gap: 7mm; margin-top: 3pt; }
@@ -76,9 +80,9 @@
   .fc-words div { padding: 0; border: 0; }
   .fc-words dt a { padding: 0; }
   .fc-words dd { margin: 0; }
-  .fc-knot { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4pt 5mm; margin: 4pt 0; }
-  .fc-knot li { display: grid; grid-template-columns: 27mm minmax(0, 1fr); gap: 2mm; padding: 0; border: 0; break-inside: avoid; }
+  .fc-knot { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2pt 5mm; margin: 2pt 0; }   /* two sheets, also on Letter: see docs/first-class-guide.md before anything is added */
+  .fc-knot li { display: grid; grid-template-columns: 22mm minmax(0, 1fr); gap: 2mm; padding: 0; border: 0; break-inside: avoid; }
   .fc-knot li::before { top: 0; left: 0; min-width: 14pt; height: 14pt; border: 1px solid #000; background: #fff; color: #000; }
   .fc-knot img { margin: 0; }
-  .fc-done { grid-template-columns: 27mm minmax(0, 1fr); gap: 2mm; padding: 0; border: 0; background: none; break-inside: avoid; }
+  .fc-done { grid-template-columns: 22mm minmax(0, 1fr); gap: 2mm; padding: 0; border: 0; background: none; break-inside: avoid; }
 }
