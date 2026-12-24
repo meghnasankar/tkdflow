@@ -131,7 +131,7 @@ export function helpErrorMessage(error,fallback='That did not work. Please try a
  if(/https:\/\//.test(msg))return 'Use a full https:// reference link without spaces or sign-in details.';
  if(/Moderator only/i.test(msg))return 'Only community moderators can do this.';
  if(/Confirm your email|Complete your profile|aged 13 and over/i.test(msg))return msg;
- if(/Use \d+ to \d+ characters|unsupported characters|Unknown lesson|Invalid pose/i.test(msg))return 'Check the text and pose, then try again.';
+ if(/Use \d+ to \d+ characters|unsupported characters|Unknown lesson|Invalid pose/i.test(msg))return 'Check the text and the movement, then try again.';
  if(/failed to fetch|network|load failed/i.test(msg))return 'The service could not be reached. Check your connection; your text is kept here.';
  return fallback;
 }

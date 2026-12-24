@@ -190,7 +190,7 @@ test('a lesson whose performer was lost says so and offers a reload; a browser w
   try{
    p.t.opts.onError(reason);const line=p.$('character-loading'),fallback=p.$('lesson-fallback');
    assert.equal(p.$('lesson-canvas').hidden,true);assert.equal(p.$('btn-play').disabled,false,'the captions still play');assert.equal(p.$('lesson-start').hidden,true);
-   if(what==='lost'){assert.equal(line.hidden,false);assert.equal(line.textContent,'The performer did not download. You can still read every pose below.Reload the page');assert.ok(line.classList.contains('load-failed'),'which shows the link');assert.equal(line.getAttribute('role'),'status');assert.equal(fallback.hidden,true);}
+   if(what==='lost'){assert.equal(line.hidden,false);assert.equal(line.textContent,'The performer did not download. You can still read every movement below.Reload the page');assert.ok(line.classList.contains('load-failed'),'which shows the link');assert.equal(line.getAttribute('role'),'status');assert.equal(fallback.hidden,true);}
    else{assert.equal(line.hidden,true);assert.equal(fallback.hidden,false);assert.equal(fallback.textContent,'The 3D view could not load in this browser. The descriptions, the list of movements and their links are still available.');}
   }finally{await p.stop();}
  }

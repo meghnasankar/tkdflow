@@ -262,7 +262,7 @@ test('a name, not a full name; and every place that needs it names the support a
 
 test('what an account is for stands above both forms, and the age rule only behind the age question',()=>{
  const auth=read('auth.html'),panel=id=>auth.slice(auth.indexOf(`id="panel-${id}"`),auth.indexOf('</form>',auth.indexOf(`id="panel-${id}"`))).replace(/<[^>]*>/g,' ');
- for(const id of ['login','register'])assert.match(panel(id),/With an account, the forms you save while signed in are on all your devices, and you can ask the moderators a private question about a pose\. Lessons need no account\./,id);
+ for(const id of ['login','register'])assert.match(panel(id),/With an account, the forms you save while signed in are on all your devices, and you can ask the moderators a private question about a movement\. Lessons need no account\./,id);
  assert.match(panel('register'),/Accounts are for ages 13 and over\./);
  assert.doesNotMatch(panel('login')+panel('age'),/\b13\b/,'nobody is told before the question which answer is wanted');
 });

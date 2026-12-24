@@ -84,5 +84,5 @@ test('the link to the part about movements in Start here has the same words on e
   const links = pages.flatMap((file) => [...read(file).matchAll(/<a href="\/start-here\.html#sh-reading">([^<]+)<\/a>/g)].map((m) => [file, m[1]]));
   assert.ok(links.length >= forms.length + 2);
   assert.deepEqual(links.filter(([, label]) => label !== 'How to read movements and directions'), []);
-  assert.match(read('about.html'), /a 3D figure shows every form in the library, one pose at a time/); assert.ok(forms.every((f) => f.lessonUrl));
+  assert.match(read('about.html'), /a 3D figure shows every form in the library, one movement at a time/); assert.ok(forms.every((f) => f.lessonUrl));
 });

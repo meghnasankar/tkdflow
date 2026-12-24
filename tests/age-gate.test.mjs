@@ -123,7 +123,7 @@ test('auth page: neutral age screen comes before any account details', () => {
   assert.match(guidance, /href="\/forms\.html"/);
   for (const page of ['start-here', 'learning']) assert.match(guidance, new RegExp(`href="/${page}\\.html"`));
   assert.match(guidance, /Every lesson, the forms library and referee practice are free/, 'not one lesson only');
-  assert.match(guidance, /My learning keeps the forms you save, and your last pose, in this browser\./);
+  assert.match(guidance, /My learning keeps the forms you save, and your last place, in this browser\./);
   assert.doesNotMatch(read('js/pages/profile.js'), /before member accounts reopen/, 'accounts are open');
   assert.match(guidance, /not available yet/);
   // order: the age panel is in the page before the registration form, and the controller gates register/Google/complete

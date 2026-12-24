@@ -115,7 +115,7 @@ async function showPerformer(){
 function performerReady(){$('character-loading').hidden=true;viewReady=true;playable(true);offerStart();sayQuiet();}
 function noPerformer(reason){
  // Its files did not arrive: a reload helps, and the loading line says so. Anything else is a browser that can't show 3D.
- if(reason?.lost)sayLost($('character-loading'),'The performer did not download. You can still read every pose below.');else{$('character-loading').hidden=true;$('lesson-fallback').hidden=false;}
+ if(reason?.lost)sayLost($('character-loading'),'The performer did not download. You can still read every movement below.');else{$('character-loading').hidden=true;$('lesson-fallback').hidden=false;}
  playable(true);canvas.hidden=true;$('player-region').classList.add('no-view');sayQuiet();cameraControls().forEach(control=>{control.disabled=true;});if(startButton)startButton.disabled=true;if(startOverlay)startOverlay.hidden=true;
 }   // (clean-main port of the Play change to animation-unavailable.js: never offer "Play lesson" for an animation that can't play)
 /* ── camera: focus buttons, camera buttons and keys; announced once it settles ── */

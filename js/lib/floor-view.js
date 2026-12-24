@@ -62,5 +62,5 @@ export function createFloorView({ poses, plans, id, name, onPick }) {
     if (here.length && !targets.some((t) => t.el === document.activeElement)) focusOn(here[0]);
     now.textContent = `${officialLabel(poses[index]) || (index ? 'End' : 'Start')}: ${fullName(poses[index])}`;
   }
-  return { mark, nodes: [el, now, h('p', { id: 'floor-walk' }, FLOOR_WORDS[id]), h('p', {}, `${readMap(map)} Press a number to go to its pose.`)] };
+  return { mark, nodes: [el, now, h('p', { id: 'floor-walk' }, FLOOR_WORDS[id]), h('p', {}, `${readMap(map)} Press a number to go to that movement.`)] };
 }

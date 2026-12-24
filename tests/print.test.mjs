@@ -266,5 +266,5 @@ test('a sheet of a page without a print style of its own says at its end where i
   assert.match(site, /if \(!document\.body\.dataset\.paper\) document\.body\.append\?\.\(h\('p', \{ class: 'container paper-address' \}, `https:\/\/tkdflow\.com\$\{window\.location\?\.pathname \|\| '\/'\}`\)\);/);
   assert.match(css, /\n\.paper-address \{ display: none; \}\n@media print \{ \.paper-address \{ display: block;[^}]*\} \.ep-event h4 a\[href\^="http"\]::after \{ content: " \(" attr\(href\) "\)";/, 'not on the screen');
   for (const words of ['.on-screen', '.gl-groups', '.lesson-test-ways', 'details:not([open]):not(.tf-group)']) assert.ok(general.includes(words), `${words} stays off the paper`);
-  assert.match(read('koryo.html'), /<span class="on-screen">Each name opens its pose in this lesson\.<\/span>/);
+  assert.match(read('koryo.html'), /<span class="on-screen">Each name opens that movement in this lesson\.<\/span>/);
 });

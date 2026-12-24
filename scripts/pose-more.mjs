@@ -1,5 +1,5 @@
 /* What a lesson says about a pose besides its name and the spoken instruction: which page or word explains its technique and its stance, what to
-   “chamber” means where the voice says it, and what stands under “More about this pose”. It is worked out here, once, and written into the lesson
+   “chamber” means where the voice says it, and what stands under “More about this movement”. It is worked out here, once, and written into the lesson
    page (scripts/sync-layout.mjs); js/lib/pose-more.js shows what belongs to the pose on the screen. */
 import { readFileSync } from 'node:fs';
 import { lessonPoses } from './build-technique-index.mjs';
@@ -24,7 +24,7 @@ export function newSentences(desc, name, spoken) {
     && [...new Set(words(sentence))].filter((w) => !known.has(w)).reduce((n, w) => n + (w === 'foot' ? 2 : 1), 0) >= 2);
 }
 
-/** What “More about this pose” says, or null: { text, from }. A text of data/pose-notes.json stands in place of the description, an empty one says that it only repeats. */
+/** What “More about this movement” says, or null: { text, from }. A text of data/pose-notes.json stands in place of the description, an empty one says that it only repeats. */
 export function moreAbout(form, { pose }, index) {
   const own = notes[form.id]?.find((n) => n.poses.includes(index + 1));
   if (own) return own.text ? own : null;
