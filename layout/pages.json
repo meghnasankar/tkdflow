@@ -1077,6 +1077,15 @@
       "description": "Learn a taekwondo form by heart: see one move and pick the next from three pictures. Part by part or mixed, for 23 poomsae, ITF patterns and ATA forms."
     },
     {
+      "file": "drill.html",
+      "key": "practice",
+      "path": "/drill.html",
+      "sitemap": true,
+      "name": "Call the moves: taekwondo practice drill",
+      "title": "Call the moves: a taekwondo practice drill — TKDflow",
+      "description": "Put your phone down and practice: the page calls blocks, punches and kicks in English or Korean, shows each move and leaves you time to do it."
+    },
+    {
       "file": "scoreboard.html",
       "card": "scoreboard",
       "key": "practice",

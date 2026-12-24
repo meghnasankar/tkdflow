@@ -133,6 +133,18 @@
       ]
     },
     {
+      "id": "drill",
+      "category": "Forms & curriculum",
+      "kind": "Practice",
+      "title": "Call the moves",
+      "body": "Put your phone down and practice: a voice calls blocks, punches and kicks in English or Korean, with a picture and time to do each one.",
+      "url": "drill.html",
+      "tags": [
+        "All lessons",
+        "Drill"
+      ]
+    },
+    {
       "id": "form-draw",
       "category": "Forms & curriculum",
       "kind": "Practice",

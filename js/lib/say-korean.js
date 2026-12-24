@@ -1,7 +1,8 @@
 /* Lets the visitor's own device read a Korean word aloud. TKDflow has no recordings of the words, but most phones and computers have a Korean
    voice, and a page can ask it to read. Only a voice that the browser lists as part of the device is used: with the others the browser sends
    the words to a company. Without such a voice there are no buttons.
-   A page asks onKoreanVoice() and then puts hearButton() beside its words. */
+   A page asks onKoreanVoice() and then puts hearButton() beside its words. “Call the moves” (js/pages/drill.js) has English words read too, by the
+   same rule: only by a voice of the device. */
 import { h } from './dom.js';
 import { icon } from './icons.js';
 
@@ -27,16 +28,26 @@ function rank(voice) {
 export function koreanVoice(voices) {
   return [...(voices || [])].filter((v) => v.localService === true && isKorean(v)).sort((a, b) => rank(b) - rank(a))[0] || null;
 }
+/** Apple lists its joke voices among the English ones: bells, bubbles, a robot. */
+const JOKES = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|princess|ralph|superstar|trinoids|whisper|wobble|zarvox)\b/i;
+const rankEnglish = (voice) => rank(voice) + (JOKES.test(voice.name) ? -20 : 0) + (/^en[-_]US/i.test(voice.lang) ? 2 : 0) + (/samantha/i.test(voice.name) ? 1 : 0);
+/** The best English voice that lives on the device, or null. */
+export function englishVoice(voices) {
+  return [...(voices || [])].filter((v) => v.localService === true && /^en([-_]|$)/i.test(v.lang || '')).sort((a, b) => rankEnglish(b) - rankEnglish(a))[0] || null;
+}
+const VOICES = { ko: koreanVoice, en: englishVoice };
+/** Whether the device can read this language (“ko”, “en”) right now. */
+export const hasVoice = (lang) => Boolean(VOICES[lang](voices()));
 function voices(from = synth()) { try { return [...(from?.getVoices() || [])]; } catch { return []; } }
 
 const LOOKS = [0, 100, 300, 700, 1500, 3000];
-/** Tells whether there is a Korean voice, as soon as that is known, and once more if one turns up later. Browsers list their voices late, some
-    without saying so: the page looks a few times. */
-export function onKoreanVoice(tell) {
+/** Tells whether there is a Korean voice (or one for another language of VOICES), as soon as that is known, and once more if one turns up later.
+    Browsers list their voices late, some without saying so: the page looks a few times. */
+export function onKoreanVoice(tell, lang = 'ko') {
   const speaker = synth();
   let told;
   const look = (last) => {
-    const all = voices(speaker), found = Boolean(koreanVoice(all));
+    const all = voices(speaker), found = Boolean(VOICES[lang](all));
     if (told === true || told === found || (!all.length && !last)) return;
     told = found; tell(found);
   };
@@ -58,28 +69,33 @@ function finish(run, how) {
   if (now !== run) return;
   now = null; clearTimeout(run.timer);
   removeEventListener('pagehide', hush); document.removeEventListener('visibilitychange', leaving);
-  quiet(); run.onEnd(how);
+  quiet(); run.onEnd(how, run.at);
 }
 /** Stops the voice. */
 export function hush() { if (now) finish(now, 'stopped'); }
 
-/** Reads the words one after the other. onWord gets the place of each as it begins, onEnd “done”, “stopped” or “failed”. */
+/** Reads the words one after the other: Hangul, or { text, lang: 'en', rate } for an English one. onWord gets the place of each as it begins, onEnd “done”, “stopped” or “failed”, and the place of the last word that was asked for. */
 export function say(words, { rate, onWord, onEnd }) {
   const cut = Boolean(now);
   hush();
-  const run = { onEnd, timer: 0, utterance: null };
+  const run = { onEnd, timer: 0, utterance: null, at: 0 };
   now = run;
   addEventListener('pagehide', hush); document.addEventListener('visibilitychange', leaving);
   const read = (i, again) => {
-    const voice = koreanVoice(voices()), text = reading(words[i]);
+    run.at = i;
+    const word = typeof words[i] === 'string' ? { text: reading(words[i]), lang: 'ko' } : words[i], text = word.text, voice = VOICES[word.lang](voices());
     if (!voice) { finish(run, 'failed'); return; }   // never without one: the browser would choose, and could choose one that is not on the device
     const utterance = new globalThis.SpeechSynthesisUtterance(text), mine = () => now === run && run.utterance === utterance;
     let begun = false;
     const wait = (ms, then) => { clearTimeout(run.timer); run.timer = setTimeout(() => { if (mine()) then(); }, ms); };
     const next = () => { run.utterance = null; if (i + 1 < words.length) begin(i + 1); else finish(run, 'done'); };
-    utterance.voice = voice; utterance.lang = 'ko-KR'; utterance.rate = rate;
+    utterance.voice = voice; utterance.lang = word.lang === 'ko' ? 'ko-KR' : voice.lang.replace('_', '-'); utterance.rate = word.rate || rate;
     // Some browsers never say that a word has ended. It can't take longer than this.
-    utterance.onstart = () => { if (mine()) { begun = true; wait((1500 + 400 * text.length) / rate, () => { run.utterance = null; quiet(); next(); }); onWord?.(i); } };
+    // A word that was stopped before it began can begin all the same. It is not wanted any more.
+    utterance.onstart = () => {
+      if (!mine()) { if (!now) quiet(); return; }
+      begun = true; wait((1500 + 400 * text.length) / rate, () => { run.utterance = null; quiet(); next(); }); onWord?.(i);
+    };
     // A word that “ends” without a start was not read. It is asked for once more.
     utterance.onend = () => { if (!mine()) return; if (begun) next(); else if (again) finish(run, 'failed'); else begin(i, true); };
     utterance.onerror = () => { if (mine()) finish(run, 'failed'); };

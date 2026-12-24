@@ -33,7 +33,7 @@ const sentence = (s) => s.charAt(0).toUpperCase() + s.slice(1), bare = (s) => s.
 
 const itfWord = (word) => (word ? `ITF: ${word}` : '');
 /** The techniques of one pose: [what tells them apart, our name, the Korean name, the ITF’s word]. */
-function movesOf({ pose, techniques }, style, i) {
+export function movesOf({ pose, techniques }, style, i) {
   if (style === 'wt') {
     const names = pose.name.split(' + '), korean = pose.korean.split(' · ').filter(Boolean).map(bare);
     return korean.filter((ko) => !(i === 0 && READY[ko]?.[0] === 'parallel' && ko !== '통밀기준비')).map((ko, n) => {

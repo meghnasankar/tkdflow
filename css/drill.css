@@ -1,0 +1,109 @@
+/* Call the moves. First the page with the choice, then the drill, which has the whole window: it is read from three meters away. */
+.page-hero.dr-hero { padding: 28px 0 24px; }
+.dr-page { padding-top: 24px; }
+.dr-page p a, .dr-called a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.dr-page kbd { display: inline-block; padding: 1px 6px; border: 1px solid var(--gray-300); border-radius: 6px; background: var(--gray-50); color: var(--navy); font: 700 .85rem var(--font); }
+/* Room for the choice, which the script shows, so that the text below does not jump down. Without scripts nothing comes. */
+.dr-room { min-height: 880px; margin-bottom: 40px; }
+.dr-note { margin-bottom: 20px; padding: 14px 16px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); }
+.dr-setup { display: grid; gap: 18px; padding: 20px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50); scroll-margin-top: 84px; }
+.dr-setup > * { min-width: 0; }
+.dr-setup fieldset { min-width: 0; border: 0; }
+.dr-setup legend, .dr-field label { display: block; margin-bottom: 6px; color: var(--navy); font-weight: 700; }
+.dr-field select { width: 100%; min-height: 48px; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font-size: 1rem; }
+/* As many columns as the longest word leaves room for: with very large letters one below the other. */
+.dr-sets, .dr-row, .dr-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(56px + 5.6em, 30%)), 1fr)); gap: 8px; }
+.dr-two, .dr-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(56px + 6em, 40%)), 1fr)); }
+.dr-setup :is(.dr-sets, .dr-row) legend { grid-column: 1 / -1; }
+.dr-choice, .dr-check { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+.dr-choice { padding: 0 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); }
+.dr-choice:focus-within { border-color: var(--focus); }
+.dr-choice input, .dr-check input { flex: none; width: 22px; height: 22px; accent-color: var(--navy); }
+.dr-choice label, .dr-check label { flex: 1; min-width: 0; padding: 8px 0; color: var(--navy); line-height: 1.3; cursor: pointer; overflow-wrap: break-word; }
+.dr-choice label span, .dr-check .dr-small { display: block; }
+.dr-choice label span, .dr-small { color: var(--gray-600); font-size: .88rem; }
+.dr-check em { padding: 1px 6px; border-radius: 6px; background: var(--gold-light); color: var(--gold-dark); font-size: .82rem; font-style: normal; font-weight: 700; }
+.dr-moves { border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); }
+.dr-moves summary { display: list-item; min-height: 48px; padding: 12px 14px; color: var(--navy); font-weight: 600; line-height: 1.4; cursor: pointer; }
+.dr-moves > div { padding: 0 14px 12px; }
+.dr-more { margin: 8px -14px 0; border-top: 1px solid var(--gray-200); }
+.dr-more .dr-group { padding: 0 14px; }
+.dr-group { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr)); gap: 0 16px; margin-top: 10px; }
+.dr-setup .dr-group legend { grid-column: 1 / -1; margin-bottom: 0; }
+.dr-field .dr-small { margin-top: 6px; } .dr-field .dr-small:empty { display: none; }
+.dr-voice { font-size: .95rem; } .dr-voice:empty { display: none; }
+.dr-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: 0 16px; }
+.dr-safe { padding: 12px 16px; border-left: 3px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--gold-light); color: #713F12; }
+.dr-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+#dr-start { flex: 1 1 200px; max-width: 360px; }
+.dr-few { min-height: 1.6em; font-size: .95rem; overflow-wrap: anywhere; }
+.dr-end { margin-bottom: 28px; padding: 20px; border: 2px solid var(--navy); border-radius: var(--radius); }
+.dr-end h2 { color: var(--navy); scroll-margin-top: 104px; } .dr-end h3 { margin-top: 20px; color: var(--navy); }
+.dr-end .dr-buttons { margin-top: 14px; }
+.dr-called { display: grid; gap: 2px; margin-top: 8px; padding-left: 26px; color: var(--gray-600); }
+.dr-called a { display: inline-block; padding: 10px 0; }
+.dr-list { display: grid; gap: 10px; margin: 16px 0; padding-left: 20px; color: var(--gray-600); line-height: 1.6; list-style: disc; }
+@media (max-width: 560px) { .dr-sets { grid-template-columns: minmax(0, 1fr); } .dr-row:not(.dr-two) .dr-choice:first-of-type { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .page-hero.dr-hero { padding: 18px 0 16px; } .dr-hero .section-label { display: none; } .dr-page { padding-top: 14px; } .dr-setup { gap: 16px; padding: 14px 12px; } }
+@media (max-width: 760px) { .dr-room { min-height: 950px; } }
+@media (max-width: 560px) { .dr-room { min-height: 1196px; } }
+@media (max-width: 374px) { .dr-room { min-height: 1330px; } }
+@media (max-width: 340px) { .dr-room { min-height: 1432px; } }
+@media (scripting: none) { .dr-room { min-height: 0; } .dr-wait { display: none; } }
+
+/* ── The drill ── */
+.dr-open, .dr-open body { background: var(--navy); overscroll-behavior: contain; }
+.dr-light, .dr-light body { background: var(--white); }
+.dr-open :is(.skip-link, .navbar, .footer, .dr-hero) { display: none; }
+.dr-board {
+  --h: 100vh; --ink: var(--white); --ground: var(--navy); --soft: var(--gray-300); --track: var(--gray-600); --button: var(--navy-mid);
+  display: grid; gap: 8px; height: var(--h); min-height: 260px; padding: 8px; background: var(--ground); color: var(--ink);
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-auto-rows: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+@supports (height: 100dvh) { .dr-board { --h: 100dvh; } }
+.dr-board[data-screen="light"] { --ink: var(--navy); --ground: var(--white); --soft: var(--gray-600); --track: var(--gray-300); --button: var(--gray-100); }
+.dr-board[hidden] { display: none; }
+.dr-board p { color: inherit; line-height: 1.25; }
+.dr-see { position: relative; display: grid; grid-template: minmax(0, 1.15fr) minmax(0, 1fr) / minmax(0, 1fr); gap: 8px; min-height: 0; cursor: pointer; touch-action: manipulation; }
+.dr-pictures { grid-area: 1 / 1; display: flex; justify-content: center; gap: 8px; min-width: 0; min-height: 0; }
+.dr-pictures img { flex: 0 1 auto; min-width: 0; height: 100%; max-width: 100%; border-radius: var(--radius-sm); object-fit: contain; }
+/* Two or three in a row are only as high as they are wide enough for; what is left makes the words larger. */
+.dr-see:not([data-many="1"]) { grid-template-rows: auto minmax(0, 1fr); }
+.dr-see:not([data-many="1"]) img { flex: 0 1 34vh; width: 0; height: auto; max-height: 100%; aspect-ratio: 4 / 5; }
+.dr-pictures .dr-mirrored { transform: scaleX(-1); }   /* there is one picture of each move */
+.dr-words { display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 0; overflow: hidden; text-align: center; }
+.dr-names { overflow-wrap: normal; word-break: normal; }   /* words stay whole: the longest one sets the size */
+/* For less motion styles.css gives everything a transition of 0.01 ms. The script would measure the letters before they have their new size. */
+.dr-names, .dr-names * { transition: none !important; }
+.dr-names ol { list-style: none; }
+.dr-names li + li { margin-top: .22em; }
+.dr-names strong { display: block; font-weight: 800; line-height: 1.08; }
+.dr-names :is(.dr-second, .dr-also) { font-size: .56em; font-weight: 600; line-height: 1.2; }
+.dr-names .dr-second { display: block; color: var(--soft); }
+.dr-names [lang="ko"] { font-family: var(--font-kr); word-break: keep-all; }
+.dr-steps .dr-second { font-size: .5em; }
+.dr-count { grid-area: 1 / 1; place-self: center; z-index: 1; display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; background: var(--navy); color: var(--white); font-size: min(16vh, 26vw); font-weight: 800; }
+.dr-count[hidden] { display: none; }
+.dr-mute { color: var(--soft); font-size: min(max(1rem, 2.2vh), 5vw); text-align: center; }
+.dr-coming { font-size: max(1rem, 2.6vh); font-weight: 600; text-align: center; }
+.dr-line { height: 14px; overflow: hidden; border-radius: 7px; background: var(--track); }
+.dr-line span { display: block; height: 100%; border-radius: 7px; background: var(--ink); transform-origin: left; }
+.dr-state { padding: 2px 8px; border-radius: var(--radius-sm); font-size: min(max(1rem, 2.6vh), 5vw); font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.dr-board[data-phase="paused"] .dr-state { background: var(--gold); color: var(--navy); }
+.dr-tools { display: grid; grid-template-columns: 1fr 1.6fr 1fr 1fr; gap: 8px; }
+.dr-tools button { min-width: 0; min-height: 52px; padding: 6px 2px; border: 1px solid var(--soft); border-radius: var(--radius-sm); background: var(--button); color: var(--ink); font-size: min(max(1rem, 2.2vh), 4.6vw); font-weight: 700; touch-action: manipulation; }
+.dr-tools .dr-main { border-color: var(--ink); background: var(--ink); color: var(--ground); }
+.dr-board button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: none; }
+/* A phone held sideways, a laptop, a TV: the picture on the left, the words beside it. */
+@media (min-aspect-ratio: 1/1) {
+  .dr-see, .dr-see:not([data-many="1"]) { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; }
+  .dr-pictures { align-items: center; }
+  .dr-see:not([data-many="1"]) img { flex: 1 1 0; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 420px) { .dr-board { gap: 6px; padding: 6px; } .dr-line { height: 8px; } .dr-tools button { min-height: 44px; } }
+@media (min-width: 960px) and (min-height: 600px) { .dr-board { gap: 14px; padding: 16px 20px; } .dr-line { height: max(16px, 2vh); border-radius: 1vh; } }
+@media (forced-colors: active) {
+  .dr-line { border: 1px solid CanvasText; background: Canvas; }
+  .dr-line span { forced-color-adjust: none; background: CanvasText; }   /* the theme would take its color away */
+  .dr-board[data-phase="paused"] .dr-state { border: 2px solid; } }

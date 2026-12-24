@@ -19,7 +19,7 @@ test('the footer leads to every page that is to be found; only pages that belong
 
 test('the page Practice names every page of its section, and the menu marks Practice on each of them',()=>{
  const here=new Set(practice.map(l=>l.file)),mine=pages.filter(p=>p.key==='practice').map(p=>p.file);
- for(const f of ['words','glossary','move-quiz','belts','belt-test','practice-plan','theory','form-draw','learning','school-forms','scoreboard','first-class'])assert.ok(mine.includes(`${f}.html`),f);
+ for(const f of ['words','glossary','move-quiz','drill','belts','belt-test','practice-plan','theory','form-draw','learning','school-forms','scoreboard','first-class'])assert.ok(mine.includes(`${f}.html`),f);
  for(const f of mine.filter(f=>f!=='practice.html'))assert.ok(here.has(f),`${f} is not on practice.html`);
  for(const f of mine)assert.match(read(f),/<a href="\/practice\.html" data-nav="practice" class="active"/,f);
  // An anchor in one of these lines, or in the ways of the home page, is really on the page it names.
@@ -34,7 +34,7 @@ test('the first screen of the home page has the first lesson, then one way for e
 
 test('Start here has a path for the one who teaches: a class before its belt test, list, a lesson for all to see, names, sheets, clock and events',()=>{
  const path=read('start-here.html').match(/<h3 id="sh-path-teacher"[^]*?<\/ol>/)[0];
- assert.deepEqual(links(path.replaceAll('href="#','href="/start-here.html#')).map(l=>l.href),['practice-plan.html','theory.html','belts.html','school-forms.html','forms.html','start-here.html#sh-tool-full','move-quiz.html','companions.html','scoreboard.html','competitions.html']);
+ assert.deepEqual(links(path.replaceAll('href="#','href="/start-here.html#')).map(l=>l.href),['practice-plan.html','theory.html','belts.html','school-forms.html','forms.html','start-here.html#sh-tool-full','move-quiz.html','drill.html','companions.html','scoreboard.html','competitions.html']);
 });
 
 test('on Start here a link that names a lesson tool leads to that tool, clear of the header, not to the top of the long list',()=>{
