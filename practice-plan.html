@@ -30,6 +30,7 @@
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/content.css">
 <link rel="stylesheet" href="/css/practice-plan.css">
+<script src="/js/plan-early.js"></script>
 <script type="module" src="/js/pages/practice-plan.js"></script>
 </head><body data-page="forms" data-paper="own">
 <!-- layout:header -->
@@ -71,6 +72,7 @@
    <div class="pp-plans" id="pp-plans" hidden>
     <h2 id="pp-plans-title" tabindex="-1">Your plans</h2>
     <ul class="pp-plans-list" id="pp-plans-list" role="list"></ul>
+    <p class="pp-actions" id="pp-plans-more"><button type="button" class="btn btn-secondary" id="pp-another-list">Make another plan</button></p>
     <p class="pp-small" id="pp-plans-full" hidden>This browser keeps six plans at most. To make another one, delete one first.</p>
    </div>
    <div class="pp-code" id="pp-code"></div>
@@ -80,20 +82,23 @@
    <p class="pp-paper" id="pp-paper">https://tkdflow.com/practice-plan.html</p>
    <div class="pp-got" id="pp-got" hidden>
     <p id="pp-got-text"></p>
-    <p class="pp-actions"><button type="button" class="btn btn-primary" id="pp-got-use">Use this plan</button> <button type="button" class="btn btn-secondary" id="pp-got-began" hidden>Show it from its first day</button> <button type="button" class="btn btn-secondary" id="pp-got-own">Go to my own plan</button></p>
+    <p class="pp-actions"><button type="button" class="btn btn-primary" id="pp-got-use">Use this plan</button> <button type="button" class="btn btn-secondary" id="pp-got-began" hidden>Start it today instead</button> <button type="button" class="btn btn-secondary" id="pp-got-own">Go to my own plan</button></p>
    </div>
-   <div class="pp-today" id="pp-today"></div>
    <p class="pp-said" id="pp-said" role="status"></p>
+   <div class="pp-today" id="pp-today"></div>
+   <div class="pp-actions pp-tools" id="pp-tools"><button type="button" class="btn btn-secondary" id="pp-print">Print the plan</button> <button type="button" class="btn btn-secondary" id="pp-copy">Copy link</button> <button type="button" class="btn btn-secondary" id="pp-calendar">Calendar file</button> <button type="button" class="btn btn-secondary" id="pp-change">Change the plan</button> <button type="button" class="btn btn-secondary" id="pp-another">Make another plan</button> <button type="button" class="btn btn-secondary" id="pp-delete">Delete the plan</button></div>
+   <div class="pp-link" id="pp-link">
+    <p class="pp-small" id="pp-copied" role="status"></p>
+    <p class="pp-copy-box" id="pp-copy-box" hidden><label for="pp-url">Link to this plan</label><input type="text" id="pp-url" readonly></p>
+   </div>
    <div class="pp-fit" id="pp-fit" hidden></div>
    <div id="pp-weeks"></div>
-   <div class="pp-actions pp-tools"><button type="button" class="btn btn-secondary" id="pp-print">Print the plan</button> <button type="button" class="btn btn-secondary" id="pp-copy">Copy link to this plan</button> <button type="button" class="btn btn-secondary" id="pp-calendar">Calendar file</button> <button type="button" class="btn btn-secondary" id="pp-change">Change the plan</button> <button type="button" class="btn btn-secondary" id="pp-another">Make another plan</button> <button type="button" class="btn btn-secondary" id="pp-delete">Delete the plan</button></div>
-   <p class="pp-small" id="pp-copied" role="status"></p>
-   <p class="pp-copy-box" id="pp-copy-box" hidden><label for="pp-url">Link to this plan</label><input type="text" id="pp-url" readonly></p>
    <p class="pp-small" id="pp-kept"></p>
   </section>
 
   <form class="pp-setup" id="pp-setup" action="/practice-plan.html" autocomplete="off" novalidate hidden>
    <h2 id="pp-setup-title" tabindex="-1">Make a plan</h2>
+   <p class="pp-small" id="pp-elsewhere">Did you make a plan on another device? It stays in the browser there. Open it there and copy its link, or scan the code on the printed plan.</p>
    <p class="pp-over" id="pp-over" hidden></p>
    <p class="pp-actions" id="pp-separate-row" hidden><button type="button" class="btn btn-secondary" id="pp-separate">Make a separate plan</button></p>
    <section class="pp-step" aria-labelledby="pp-s1"><h3 id="pp-s1">1. Which forms?</h3>
@@ -143,7 +148,8 @@
     <p class="pp-small" id="pp-nodate" hidden>Then the plan is four weeks long.</p>
    </section>
    <section class="pp-step" aria-labelledby="pp-s3"><h3 id="pp-s3">3. When do you practice?</h3>
-    <p class="pp-field" id="pp-from-field"><label for="pp-from">Start on</label><input type="date" id="pp-from"></p>
+    <p class="pp-field" id="pp-from-field"><label for="pp-from">Start on</label><input type="date" id="pp-from" aria-describedby="pp-from-hint"></p>
+    <p class="pp-small" id="pp-from-hint" hidden></p>
     <fieldset class="pp-row pp-days" id="pp-days"><legend>Choose 2 to 6 days a week</legend><label class="pp-pick" for="pp-day-0"><input type="checkbox" id="pp-day-0" value="0" autocomplete="off"><span>Sun<span class="sr-only">day</span></span></label><label class="pp-pick" for="pp-day-1"><input type="checkbox" id="pp-day-1" value="1" autocomplete="off"><span>Mon<span class="sr-only">day</span></span></label><label class="pp-pick" for="pp-day-2"><input type="checkbox" id="pp-day-2" value="2" autocomplete="off"><span>Tue<span class="sr-only">sday</span></span></label><label class="pp-pick" for="pp-day-3"><input type="checkbox" id="pp-day-3" value="3" autocomplete="off"><span>Wed<span class="sr-only">nesday</span></span></label><label class="pp-pick" for="pp-day-4"><input type="checkbox" id="pp-day-4" value="4" autocomplete="off"><span>Thu<span class="sr-only">rsday</span></span></label><label class="pp-pick" for="pp-day-5"><input type="checkbox" id="pp-day-5" value="5" autocomplete="off"><span>Fri<span class="sr-only">day</span></span></label><label class="pp-pick" for="pp-day-6"><input type="checkbox" id="pp-day-6" value="6" autocomplete="off"><span>Sat<span class="sr-only">urday</span></span></label></fieldset>
     <p class="pp-small" id="pp-days-said" role="status"></p>
     <fieldset class="pp-row" id="pp-minutes"><legend>Up to how many minutes a day?</legend><label class="pp-pick" for="pp-minutes-10"><input type="radio" name="pp-minutes" id="pp-minutes-10" value="10" autocomplete="off"><span>10</span></label><label class="pp-pick" for="pp-minutes-20"><input type="radio" name="pp-minutes" id="pp-minutes-20" value="20" autocomplete="off"><span>20</span></label><label class="pp-pick" for="pp-minutes-30"><input type="radio" name="pp-minutes" id="pp-minutes-30" value="30" autocomplete="off"><span>30</span></label></fieldset>
@@ -152,6 +158,7 @@
     <p class="pp-field"><label for="pp-name">Name or group (for the paper)</label><input type="text" id="pp-name" maxlength="40" autocomplete="off" aria-describedby="pp-name-hint"></p>
     <p class="pp-small" id="pp-name-hint">You can leave this empty. For example: Yellow belts. For a child, a first name is enough. The name is kept only in this browser and in the link to the plan. Everyone who has the link can read it.</p>
    </section>
+   <p class="pp-again" id="pp-again" hidden></p>
    <p class="pp-problem" id="pp-problem" role="alert"></p>
    <p class="pp-actions"><button type="submit" class="btn btn-primary" id="pp-make">Make my plan</button> <button type="button" class="btn btn-secondary" id="pp-back" hidden>Back to the plan</button></p>
   </form>
@@ -212,7 +219,7 @@
           <li><a href="/glossary.html">Korean words</a></li>
           <li><a href="/words.html">Practice the words</a></li>
           <li><a href="/belts.html">Belts in order</a></li>
-          <li><a href="/belt-test.html">Belt test plan</a></li>
+          <li><a href="/belt-test.html">Belt test checklist</a></li>
           <li><a href="/practice-plan.html">Practice plan</a></li>
           <li><a href="/theory.html">Theory questions</a></li>
           <li><a href="/form-draw.html">Draw a form</a></li>

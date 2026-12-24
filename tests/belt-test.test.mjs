@@ -75,7 +75,7 @@ test('without JavaScript the whole plan is there, in general words',()=>{
  for(const i of all)assert.equal(i.hidden,i.only==='tournament',`${i.id}: only the steps for a tournament wait for the script`);
  assert.match(main,/<form class="ft-context" id="bt-choose"[^>]* hidden>/,'a list that does nothing is not shown');assert.match(main,/id="bt-tools" hidden>/);
  assert.match(main,/<noscript>[^]*?Turn on JavaScript to choose your form/);
- assert.match(main,/id="bt-for">This plan is for any form\./);
+ assert.match(main,/id="bt-for">This checklist is for any form\./);
  for(const [,href] of main.matchAll(/href="\/([a-z0-9-]+\.html)[^"]*"/g))assert.ok(existsSync(new URL('../'+href,import.meta.url)),href);
  for(const [,page,id] of main.matchAll(/href="\/([a-z0-9-]+\.html)#([^"]+)"/g))assert.match(read(page),new RegExp(`id="${id}"`),`${page}#${id}`);
  for(const [,group] of main.matchAll(/words\.html\?group=([a-z-]+)/g))assert.ok(JSON.parse(read('data/glossary.json')).groups.some(g=>g.id===group),group);
@@ -85,7 +85,7 @@ test('a chosen form: its name, its links, and only the steps for its style',asyn
  const p=await open('?form=yul-gok');
  try{
   assert.equal(p.$('bt-choose').hidden,false);assert.equal(p.$('bt-form').value,'yul-gok');
-  assert.equal(p.$('bt-for').textContent,'This plan is for Yul-Gok (ITF).');
+  assert.equal(p.$('bt-for').textContent,'This checklist is for Yul-Gok (ITF).');
   assert.deepEqual(p.links(),{lesson:['/yul-gok.html#player','Yul-Gok lesson'],ring:['/first-tournament.html#ft-ring-itf','What you do in the ring'],parts:['/yul-gok.html#learn-days','Yul-Gok part by part'],text:['/companions/yul-gok.html','Yul-Gok as text'],meaning:['/yul-gok.html#about-form','What Yul-Gok means'],test:['/companions/yul-gok.html#test','Test yourself on Yul-Gok'],theory:['/theory.html?form=yul-gok','Theory questions for Yul-Gok'],draw:['/form-draw.html?list=own&forms=chon-ji.dan-gun.do-san.won-hyo.yul-gok','Let the page draw one of your forms up to Yul-Gok']});
   assert.ok(p.shown().includes('meaning')&&p.shown().includes('words-itf')&&!p.shown().includes('words')&&!p.shown().includes('words-list'));
   p.choose('koryo');assert.deepEqual(p.links().draw,['/form-draw.html?list=kukkiwon-2','Draw the forms of a test with Koryo']);
@@ -128,7 +128,7 @@ test('back without the link: the page leads to the plan that has checkmarks, the
   assert.match(p.$('bt-progress').textContent,/^2 of .*Koryo$/);assert.ok(p.$('bt-elsewhere').hidden);assert.equal(globalThis.location.search,'?form=koryo');
   assert.ok(p.$('bt-form')===globalThis.document.activeElement,'the button is gone: the focus stands on the choice of the form');
   p.$('bt-reset').click();assert.equal(p.$('bt-elsewhere-text').textContent,'You have checkmarks for Taegeuk 3 (Sam Jang).');
-  p.choose('');p.check('watch');p.choose('taegeuk-8');assert.equal(p.$('bt-elsewhere-text').textContent,'You have checkmarks in the plan for any form.');
+  p.choose('');p.check('watch');p.choose('taegeuk-8');assert.equal(p.$('bt-elsewhere-text').textContent,'You have checkmarks in the checklist for any form.');
  }finally{p.done();}
 });
 
@@ -148,7 +148,7 @@ test('the copied link opens the plan for the chosen form; when copying is refuse
  const copied=[],clipboard={writeText:async t=>{copied.push(t);}};
  let p=await open('?form=koryo',{clipboard});
  try{
-  p.$('bt-copy').click();await settle(2);assert.match(p.$('bt-copy-status').textContent,/^Link copied\. It opens the plan for Koryo;/);
+  p.$('bt-copy').click();await settle(2);assert.match(p.$('bt-copy-status').textContent,/^Link copied\. It opens the checklist for Koryo;/);
   p.choose('yul-gok');assert.equal(p.$('bt-copy-status').textContent,'','the note about the other form is gone');
   p.$('bt-copy').click();await settle(2);p.choose('');p.$('bt-copy').click();await settle(2);
   assert.deepEqual(copied,['?form=koryo','?form=yul-gok',''].map(q=>`https://tkdflow.com/belt-test.html${q}#bt-plan`));
@@ -177,7 +177,7 @@ test('no account, no network, no text field',()=>{
  for(const f of ['js/pages/belt-test.js','js/lib/belt-test.js'])assert.doesNotMatch(read(f),/account-service|supabase|fetch\(|XMLHttpRequest|sendBeacon|innerHTML|sessionStorage/,f);
  assert.doesNotMatch(main,/<input(?![^>]*type="checkbox")|<textarea/);
  assert.match(main,/Checkmarks are saved only in this browser, separately for each form\./);
- assert.match(read('about.html'),/<section id="privacy"[^]*Checkmarks in the <a href="\/belt-test\.html">belt test plan<\/a>[^]*?stay in this browser/,'the privacy notes say it too');
+ assert.match(read('about.html'),/<section id="privacy"[^]*Checkmarks in the <a href="\/belt-test\.html">belt test checklist<\/a>[^]*?stay in this browser/,'the privacy notes say it too');
 });
 
 test('on paper only the plan remains',()=>{
@@ -263,7 +263,7 @@ test('?for=tournament: the same plan with the steps for the ring, without the ot
  try{
   assert.equal(p.$('bt-title').textContent,'Get your form ready for a tournament');assert.equal(p.doc.title,'Get your form ready for a tournament — TKDflow');
   for(const id of ['bt-parts','bt-day','bt-styles','bt-parents','bt-sources'])assert.ok(p.$(id).hidden,`${id} is about belt tests`);
-  const plan=words(p.$('bt-plan'));assert.match(plan,/Start a few weeks before the tournament if you can/);assert.match(plan,/The tournament day/);assert.match(plan.replace('Is it a belt test? Open the plan for a belt test',''),/^(?:(?!belt test|the test\b|test day|you will pass).)*$/i,'no word about a belt test');
+  const plan=words(p.$('bt-plan'));assert.match(plan,/Start a few weeks before the tournament if you can/);assert.match(plan,/The tournament day/);assert.match(plan.replace('Is it a belt test? Open the checklist for a belt test',''),/^(?:(?!belt test|the test\b|test day|you will pass).)*$/i,'no word about a belt test');
   assert.deepEqual(p.shown().filter(id=>!usual.includes(id)),['ask-choice','ask-ring','whole-way','commands']);assert.deepEqual(usual.filter(id=>!p.shown().includes(id)),['ask-parts','meaning-wt','words','others']);
   assert.deepEqual(p.links().test,['/companions/koryo.html#test','Test yourself on Koryo']);assert.deepEqual(p.links().ring,['/first-tournament.html#ft-ring','What you do in the ring']);assert.match(plan,/Practice the draw/);
   p.choose('songahm-1');assert.equal(p.location.search,'?for=tournament&form=songahm-1');assert.equal(p.links().ring[0],'/first-tournament.html?org=ata#ft-ring','to the steps of ATA');assert.ok(!p.shown().includes('ask-choice')&&!p.shown().includes('words-list'));
@@ -298,7 +298,7 @@ test('?for=tournament&org=ata, from the tournament guide: only the steps for eve
  try{
   for(const id of ['ask-choice','commands','meaning'])assert.ok(!p.shown().includes(id),id);assert.ok(p.shown().includes('ask-ring')&&p.shown().includes('watch'));
   assert.deepEqual(groups(),['ATA / Songahm','WT / Kukkiwon','ITF']);assert.equal(p.$('bt-form').querySelector('option').getAttribute('value'),'','no form is still the first line');
-  assert.equal(p.$('bt-for').textContent,'This plan is for any ATA / Songahm form.');assert.equal(p.$('bt-address').textContent,'https://tkdflow.com/belt-test.html?for=tournament&org=ata');
+  assert.equal(p.$('bt-for').textContent,'This checklist is for any ATA / Songahm form.');assert.equal(p.$('bt-address').textContent,'https://tkdflow.com/belt-test.html?for=tournament&org=ata');
   assert.equal(guide().getAttribute('href'),'/first-tournament.html?org=ata');assert.equal(p.links().ring[0],'/first-tournament.html?org=ata#ft-ring');assert.equal(p.links().lesson[0],'/forms.html','no form, so the general way');
   p.check('watch');p.check('ask-ring');assert.deepEqual(JSON.parse(storage.data.get(STORAGE_KEY)).contexts,{'tournament:any':['ask-ring','commands']},'a checkmark of a hidden step stays');
   p.choose('songahm-2');assert.equal(p.location.search,'?for=tournament&form=songahm-2');assert.equal(guide().getAttribute('href'),'/first-tournament.html?org=ata');assert.equal(guide().textContent,'first tournament guide');

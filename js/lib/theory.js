@@ -21,7 +21,8 @@ const text = (answer) => ({ text: answer });
 const three = (list, random) => shuffle(list, random).slice(0, 3);
 
 /** An English name as the word pages show it: with the lessons' own name where that is another one. */
-const english = (t) => ({ text: t.lesson ? `${t.english} (in the lessons: ${t.lesson})` : t.english });
+/** The lessons’ name in parentheses. Where it is the name of another word too (a flying kick is a “front kick” there), `means` says what this one is. */
+const english = (t) => ({ text: t.means ? `${t.english} (${t.means})` : t.lesson ? `${t.english} (in the lessons: ${t.lesson})` : t.english });
 /* A figure in the Hangul (3보맞서기 for “Sambo Matsogi”) tells which “three” is right, so it waits for the answer, as on the word page. */
 const figured = (t) => /\d/.test(t.hangul || ''), hangul = (t) => (figured(t) ? undefined : t.hangul || undefined);
 const korean = (t) => ({ text: t.term, ko: hangul(t) });
@@ -116,13 +117,17 @@ function ofWords(groups, every, org, levels) {
   for (const group of groups) for (const t of group.terms) {
     const near = [{ terms: beside(group) }, ...groups.filter((g) => g !== group)];
     const link = { href: `/glossary.html?org=${org}#${t.id}`, text: 'Read it in the word list' }, q = { kind: 'word', heading: group.title, say: [t, t.alias].filter((x) => x?.hangul).map(spoken), topic: `word:${t.id}`, level: levels[t.id], link, late: figured(t) ? t.hangul : undefined };
+    // “Chung” is a word that the referee says in a match, and no command: nobody does anything at it.
+    const command = group.id === 'commands' && !NO_COMMAND.includes(t.id), match = NO_COMMAND.includes(t.id);
     const why = `${t.term} means “${t.english}.”${t.lesson ? ` In the lessons: “${t.lesson}.”` : ''}${t.plain ? ` ${t.plain}` : ''}${noted(t)}`, whole = [why, alsoCalled(t)].filter(Boolean).join(' '), others = (show) => (random) => choicesFor(t, near, random).filter((c) => c !== t).map(show);
-    out.push({ ...q, id: `word:${t.id}:en`, ask: group.id === 'commands' ? `What does the command “${t.term}” mean?` : `What does “${t.term}” mean?`, ko: hangul(t), answer: english(t), why: whole, wrong: others(english) });
+    out.push({ ...q, id: `word:${t.id}:en`, ask: match ? `In a match, what does “${t.term}” mean?` : command ? `What does the command “${t.term}” mean?` : `What does “${t.term}” mean?`, ko: hangul(t), answer: english(t), why: whole, wrong: others(english) });
     // “One” is both Hana and Il: from English to Korean such a word would have two right answers. So would ITF's “Outside block”: the lessons give that name to its side block.
-    if (times.get(t.english) === 1 && !(org === 'itf' && again.has(t.english))) out.push({ ...q, id: `word:${t.id}:ko`, ask: group.id === 'commands' ? `Which command means “${t.english}”?` : `What is “${t.english}” in Korean?`, answer: names(t), why, choose: { answer: korean(t), full: names(t), why: whole }, wrong: others(korean) });
+    if (times.get(t.english) === 1 && !(org === 'itf' && again.has(t.english))) out.push({ ...q, id: `word:${t.id}:ko`, ask: match ? `In a match, which word means “${t.english}”?` : command ? `Which command means “${t.english}”?` : `What is “${t.english}” in Korean?`, answer: names(t), why, choose: { answer: korean(t), full: names(t), why: whole }, wrong: others(korean) });
   }
   return out;
 }
+/** Words of the group of commands that are none: the two sides, and the penalty. */
+const NO_COMMAND = ['chung', 'hong', 'gam-jeom'];
 const NEAREST = { 'form-blocks': 'blocks', 'taegeuk-forms': 'training' };
 function ofCounting(groups, org) {
   const words = groups.find((g) => g.id === 'counting').terms, link = { href: `/glossary.html?org=${org}#g-counting`, text: 'See the numbers in the word list' }, why = `You count: ${words.map((t) => t.term.toLowerCase()).join(', ')}.`;

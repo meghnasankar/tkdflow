@@ -33,6 +33,9 @@
 .sh-glossary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .sh-list { display: grid; gap: 10px; margin: 0; padding-left: 1.2em; color: var(--gray-600); line-height: 1.65; }
+#sh-tv { margin-top: 28px; scroll-margin-top: 100px; }
+#sh-tv ~ p { margin-top: 8px; }
+#sh-tv ~ .sh-list { margin: 10px 0; }
 .sh-sources { display: grid; gap: 8px; margin: 12px 0 0; padding-left: 1.2em; color: var(--gray-600); line-height: 1.6; overflow-wrap: anywhere; }
 
 @media (min-width: 900px) {

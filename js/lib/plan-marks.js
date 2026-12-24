@@ -13,7 +13,7 @@ const later = (named, them) => (named ? ` The plan names ${them} when this form 
  */
 export function offerPlan(form, { panel, result }) {
   let text = null, now = null, draw = () => {};
-  try { text = localStorage.getItem('tkdflow.practicePlan.v1'); } catch { /* no storage, no plan */ }
+  try { text = ['tkdflow.practicePlan.v1', 'tkdflow.practicePlan.more.v1'].map((name) => localStorage.getItem(name)).join(); } catch { /* no storage, no plan */ }
   if (!text?.includes(`"${form}"`)) return () => {};
   Promise.all([import('./practice-plan.js'), loadJSON('/data/forms.json', { validate: validateForms }).catch(() => null)]).then(([{ createPlanStore, isOver, localDay, namesMarks, numbersInWords, setMarks }, forms]) => {
     // A plan whose day has come names nothing any more: on a phone with two children it must not take the marks from the one that is running.

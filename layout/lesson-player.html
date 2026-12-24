@@ -12,13 +12,14 @@
         <div class="canvas-wrap">
           <canvas id="lesson-canvas" width="640" height="640" role="img" aria-label="3D character showing the selected pose"></canvas>
           <button type="button" class="lesson-voice-toggle" id="voice-toggle" aria-pressed="true" aria-controls="lesson-audio" disabled><svg class="sound-sign" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path class="sound-waves" d="M16 8.5a5 5 0 0 1 0 7M18.6 5.6a9 9 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="sound-cross" d="M16.5 9l6 6M22.5 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="voice-word">Voice: on</span></button>
+          <button type="button" class="lesson-study-toggle" id="study-view"><svg class="full-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="sign-full" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path class="sign-close" d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span id="study-word">Full screen</span></button>
           <p class="character-loading" id="character-loading" role="status"><span data-load-failed="This lesson could not load.">Loading the 3D character…</span><span class="load-late"><span data-load-failed="">This can take a minute on a slow connection. Still nothing after that? </span><a href="">Reload the page</a></span></p>
           <p class="lesson-fallback" id="lesson-fallback" hidden>The 3D view could not load in this browser. The descriptions, the list of movements and their links are still available.</p>
           <div class="lesson-over">
             <div class="lesson-start" id="lesson-start" hidden>
               <button type="button" class="lesson-start-button" id="btn-start" aria-label="Play lesson"><svg class="lesson-start-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg><span class="lesson-start-label">Play lesson</span></button>
             </div>
-            <div class="lesson-waiting" id="voice-off" hidden><span>The voice is off, as last time.</span> <button type="button" id="btn-voice-on">Turn it on</button></div>
+            <div class="lesson-waiting" id="voice-off" hidden><span>The voice is off<span class="voice-off-when">, as last time</span>.</span> <button type="button" id="btn-voice-on">Turn it on</button></div>
           </div>
           <div class="lesson-waiting" id="voice-waiting" hidden><span>Loading the voice…</span> <button type="button" id="btn-without-voice">Go on without it</button></div>
           <p class="lesson-waiting lesson-rest" id="part-rest" hidden></p>
@@ -92,15 +93,16 @@
                 <button type="button" class="lesson-ctrl lesson-tool" id="frame-prev"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15.5 5.5v13L8 12z" fill="currentColor"/></svg>Small step back</button>
                 <button type="button" class="lesson-ctrl lesson-tool" id="frame-next"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13L16 12z" fill="currentColor"/></svg>Small step forward</button>
                 <button type="button" class="lesson-ctrl lesson-tool lesson-replay" id="btn-replay-move" disabled><span aria-hidden="true">↺</span><span class="replay-label">Replay move</span></button>
+                <button type="button" class="lesson-effects-toggle" id="effects-toggle" aria-pressed="true" aria-controls="lesson-effects" disabled>Effects: on</button>
+                <p class="speed-note" id="speed-note">1× is a teaching pace. Without the voice the pauses are shorter.</p>
               </div>
             </details>
-            <p class="speed-note" id="speed-note">1× is a teaching pace. Without the voice the pauses are shorter.</p>
             <p class="speed-note" id="practice-note" hidden></p>
           </div>
         </div>
 
         <div class="lesson-view-toolbar">
-          <div class="lesson-actions"><button type="button" class="lesson-effects-toggle" id="effects-toggle" aria-pressed="true" aria-controls="lesson-effects" disabled>Effects: on</button><button type="button" class="lesson-study-toggle" id="study-view" aria-pressed="false"><svg class="full-sign" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="study-word">Full screen</span></button></div>
+          <div class="lesson-actions" id="study-sound"></div>
           <div class="lesson-camera">
             <div class="lesson-focus-switch" role="group" aria-label="Camera focus">
               <button type="button" data-lesson-focus="whole" aria-pressed="true">Whole body</button>
@@ -160,7 +162,7 @@
           </div>
         </div>
         <div class="move-details">
-          <h3>More about this pose</h3>
+          <h3>More about this movement</h3>
           <div id="move-details" aria-live="polite">
             <p class="move-desc" id="move-desc"></p>
           </div>

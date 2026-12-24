@@ -139,5 +139,5 @@ export const newsLine = (form) => {
   return `${newsTitle(form)}: ${line}.${numbers ? ` ${numbers[0]}${numbers[1].map(({ name }) => name).join(' and the ')}${numbers[2]}` : ''}`;
 };
 const ORG = { wt: 'WT', itf: 'ITF', ata: 'Songahm' };
-export const newsIntro = (form) => (form.first ? `It is the first ${ORG[form.category]} form, so everything in it is new. <span class="on-screen">Each name opens its pose in this lesson.</span>`
-  : `These come here for the first time in the ${ORG[form.category]} forms. <span class="on-screen">Each name opens its pose in this lesson.</span>`);
+export const newsIntro = (form) => (form.first ? `It is the first ${ORG[form.category]} form, so everything in it is new. <span class="on-screen">Each name opens that movement in this lesson.</span>`
+  : `These come here for the first time in the ${ORG[form.category]} forms. <span class="on-screen">Each name opens that movement in this lesson.</span>`);

@@ -977,8 +977,8 @@ test('the guide behind “Referee training” sends those who look for the judgi
 test('the guide says before the points what holds for young people and beginners, explains the sensors where they first stand, and calls the gear by one name',()=>{
  const page=readFileSync(new URL('../referee-guide.html',import.meta.url),'utf8'),main=page.slice(page.indexOf('<main'),page.indexOf('</main>'));
  const line=main.slice(0,main.indexOf('<caption>Valid points')).split('<p ').at(-1);
- assert.match(line,/Under 12, or a teen with a color belt\?<\/strong>[^<]*light only or not allowed, depending on the event\. <a href="\/first-tournament\.html#ft-parents-head">/,'the last line above the table');
- assert.match(line,/With light contact at USA Taekwondo and AAU, a turning kick to the head gives 3 points, not 6\. <span class="rg-ref">.*Art\. 3\.3\.2, p\. 4; AAU Art\. 22\.4\.1–22\.4\.2, p\. 60/,'the 6 in the table is not for them');
+ assert.match(line,/Under 12, or a teen with a color belt\?<\/strong>[^<]*light only or not allowed, depending on the event\. At USA Taekwondo it is light only from age 33 on, too, for every belt\. <a href="\/first-tournament\.html#ft-parents-head">/,'the last line above the table');
+ assert.match(line,/With light contact at USA Taekwondo and AAU, a turning kick to the head gives 3 points, not 6\. <span class="rg-ref">.*Art\. 3\.1 and 3\.3\.2, p\. 4; AAU Art\. 22\.4\.1–22\.4\.2, p\. 60/,'the 6 in the table is not for them');
  assert.match(readFileSync(new URL('../first-tournament.html',import.meta.url),'utf8'),/ id="ft-parents-head"/);
  const text=main.replace(/<[^>]+>/g,'');
  assert.ok(text.indexOf('Sensors (PSS) in the chest protector (hogu), the socks and the head protector')===text.indexOf('PSS')-'Sensors ('.length,'where PSS first stands');
@@ -1008,4 +1008,11 @@ test('the referee’s words: each with its Korean letters and what it means, and
    buttons[14].click();await new Promise(done=>setTimeout(done,150));assert.deepEqual(said.slice(1),'하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열'.split(' '));
   }finally{for(const [k,d] of was)if(d)Object.defineProperty(globalThis,k,d);else delete globalThis[k];env.restore();}
  }
+});
+
+test('somebody who only watches finds three ways on the first screen of the guide: what scores, the words, who wins',()=>{
+ const html=readFileSync(new URL('../referee-guide.html',import.meta.url),'utf8'),hero=html.slice(html.indexOf('<div class="page-hero">'),html.indexOf('</div></div>',html.indexOf('<div class="page-hero">')));
+ const line=hero.match(/<\/h1><p class="rg-forms">[^]*?<\/p><p class="rg-watch">([^]*?)<\/p>/)[1];assert.equal(line.replace(/<[^>]+>/g,''),'Is it your first match as a spectator? Read these three: what scores, the referee’s words, who wins.');
+ const title=id=>html.match(new RegExp(`<h2 id="${id}-title">([^<]+)<`))[1];
+ assert.deepEqual([...line.matchAll(/<a href="#([^"]+)">([^<]+)</g)].map(m=>[m[2],title(m[1])]),[['what scores','What scores'],['the referee’s words','Commands'],['who wins','How a round and a match are won']]);
 });

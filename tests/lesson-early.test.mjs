@@ -145,7 +145,7 @@ test('without the 3D library the page says so, and the voice and the captions st
   const p = await lesson();
   try {
     p.lose(new Error('Failed to fetch dynamically imported module')); assert.equal(await p.wait(() => !p.$('btn-play').disabled), true);
-    assert.match(p.$('character-loading').textContent, /The performer did not download\. You can still read every pose below\./); assert.match(p.$('character-loading').textContent, /Reload the page/);
+    assert.match(p.$('character-loading').textContent, /The performer did not download\. You can still read every movement below\./); assert.match(p.$('character-loading').textContent, /Reload the page/);
     assert.equal(p.$('lesson-canvas').hidden, true); assert.deepEqual(p.loads, ['lesson-audio']); assert.equal(p.$('lesson-start').hidden, true);
   } finally { await p.stop(); }
 });

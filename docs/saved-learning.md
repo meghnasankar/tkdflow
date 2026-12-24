@@ -16,7 +16,9 @@ Cards, the box above the player and the suggestion on My learning read `studied_
 
 My learning sorts by the study date, or by the last change for a form that was only saved; forms without a usable date come last in both orders. The choice is in the address as `sort=longest`, next to `view`. The suggestion needs two forms with a study date, takes the saved or practiced form that was left longest, and stays away when that one was studied today. It is a suggestion only: no streaks, counts of days or goals.
 
-Above it, “Today’s practice” shows what the practice plans of this browser say for today (`docs/practice-plan.md`). With several plans each has its name, and the next day comes first. The page only reads them. Without a plan, or once its day has come, the box stays away.
+The saved and begun forms stand right under the heading of the page. Today’s practice, the suggestion, the filters, the order and the line about where the forms are kept follow below. A press on a filter brings the forms into view again. The heading above them then says what is shown (“Saved forms (3)”) and gets the focus, and “Choose another list” beside it leads back to the filters. Another order also brings the forms into view, but not when it was chosen with the keyboard: arrow keys may change it step by step. If something went wrong, or if the browser keeps nothing, the message stands above the forms.
+
+Above the suggestion, “Today’s practice” shows what the practice plans of this browser say for today (`docs/practice-plan.md`). With several plans each has its name, and the next day comes first. The page only reads them. Without a plan, or once its day has come, the box stays away.
 
 Bookmark, pose and practice updates are independent patches. Concurrent pending changes are coalesced while retaining newer intentions; owner identity is checked by each write. Failed saves remain visibly unsynced until retried. Account-to-account conflicts use the last successful server write for that field; this is not a real-time shared editing system.
 

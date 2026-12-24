@@ -10,7 +10,7 @@ const pages = JSON.parse(read('layout/pages.json')).pages.map((p) => p.file), fo
 
 const OLD = ['(?:study|animation) (?:pose|position|mark)s?', 'reference (?:count|edition|performance)s?', 'official (?:movement )?counts?', 'counted movements?', 'movement (?:reference|sequence)s?',
   '(?:lesson )?companions?', 'catalog(?:s|ed|ue|ues|ued)?', 'curriculum order', '3D visuali[sz]ations?', 'step-through', 'study aids?', 'cross-?checks?', 'laterality', 'corroboration',
-  'technique groups?', 'editorial guidance', 'study space', 'explore', 'comprehensive', 'taekwondo journey'];
+  'technique groups?', 'editorial guidance', 'study space', 'explore', 'comprehensive', 'taekwondo journey', 'belt test plans?'];
 const OLD_WORDS = new RegExp(`\\b(?:${OLD.join('|')})\\b`, 'gi');
 
 /* Places that keep a word, each with its reason. */
@@ -84,5 +84,5 @@ test('the link to the part about movements in Start here has the same words on e
   const links = pages.flatMap((file) => [...read(file).matchAll(/<a href="\/start-here\.html#sh-reading">([^<]+)<\/a>/g)].map((m) => [file, m[1]]));
   assert.ok(links.length >= forms.length + 2);
   assert.deepEqual(links.filter(([, label]) => label !== 'How to read movements and directions'), []);
-  assert.match(read('about.html'), /a 3D figure shows every form in the library, one pose at a time/); assert.ok(forms.every((f) => f.lessonUrl));
+  assert.match(read('about.html'), /a 3D figure shows every form in the library, one movement at a time/); assert.ok(forms.every((f) => f.lessonUrl));
 });

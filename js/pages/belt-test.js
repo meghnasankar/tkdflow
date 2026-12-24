@@ -38,11 +38,11 @@ function updateElsewhere(){
  const other=store.last,show=Boolean(other)&&other!==key()&&!store.get(key()).size;
  $('bt-elsewhere').hidden=!show;if(!show)return;
  const plan=planOf(other),where=plan.tournament===tournament?'':plan.tournament?', for a tournament':', for a belt test';
- $('bt-elsewhere-text').textContent=plan.id?`You have checkmarks for ${chosen(plan.id).name}${where}.`:`You have checkmarks in the plan for any form${where}.`;
+ $('bt-elsewhere-text').textContent=plan.id?`You have checkmarks for ${chosen(plan.id).name}${where}.`:`You have checkmarks in the checklist for any form${where}.`;
 }
 function render(){
  $('bt-form').value=form?form.id:'';
- $('bt-for').textContent=form?`This plan is for ${form.name} (${STYLES[form.org]}).`:asked?`This plan is for any ${STYLES[asked]} form.`:'This plan is for any form.';
+ $('bt-for').textContent=form?`This checklist is for ${form.name} (${STYLES[form.org]}).`:asked?`This checklist is for any ${STYLES[asked]} form.`:'This checklist is for any form.';
  $('bt-address').textContent=printedAddress(form?.id,tournament,asked);
  for(const {el,kind,href,text} of links){
   const to=(style()||kind==='weeks')&&planLink(kind,form||{org:asked},forms,tournament);   // the practice plan opens for the same purpose, whatever the form
@@ -85,7 +85,7 @@ $('bt-reset').addEventListener('click',()=>{
 $('bt-print').addEventListener('click',()=>window.print());
 $('bt-copy').addEventListener('click',async()=>{
  const url=`${location.origin}${location.pathname}${formQuery(form?.id,tournament,asked)}#bt-plan`;
- try{await navigator.clipboard.writeText(url);$('bt-copy-status').textContent=`Link copied. It opens the plan for ${label()}; checkmarks are not shared.`;}
+ try{await navigator.clipboard.writeText(url);$('bt-copy-status').textContent=`Link copied. It opens the checklist for ${label()}; checkmarks are not shared.`;}
  catch{$('bt-copy-status').textContent=`Copy this link: ${url}`;}
 });
 window.addEventListener('popstate',()=>{form=chosen(formFromSearch(location.search,ids));render();});

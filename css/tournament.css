@@ -13,7 +13,7 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 .ft-levels dd, .ft-glossary dd { margin: 4px 0 0; color: var(--gray-600); line-height: 1.6; }
 .ft-glossary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-.ft-context { margin: 16px 0; padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50); }
+.ft-context { margin: 0 0 24px; padding: 16px; scroll-margin-top: 90px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50); }
 .ft-context-title { font-size: 1rem; margin-bottom: 10px; }
 .ft-context-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .ft-context p { margin-top: 8px; }
@@ -75,6 +75,7 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 #ft-match a { padding-block: 3px; color: var(--red-dark); font-weight: 600; text-decoration: underline; }   /* 24 px for a finger */
 #ft-parents-head { scroll-margin-top: 90px; }   /* links lead to the table itself: clear of the header */
 .ft-gear .field-help { margin-bottom: 6px; }
+.ft-gear .field-help a { padding-block: 3px; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 
 /* How forms are judged: one part per organization, small tables that fit a 320 px phone. */
 .ft-judge { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--gray-200); }

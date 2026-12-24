@@ -57,7 +57,7 @@ export function mountLessonHelp({id,title,count=null,player=null,poseName=()=>''
    const index=currentIndex(),p=composer.pose;
    attached.textContent=p?`Attached: ${poseLabel(id,p.pose_index)}${state.poseName(p.pose_index)?` · ${state.poseName(p.pose_index)}`:''}.`:'Attached: the whole form, not a single movement.';
    useNow.hidden=!(poseChoice.checked&&index!==null&&p&&p.pose_index!==index);
-   useNow.textContent=index===null?'':`Use the pose now showing (${poseLabel(id,index)})`;
+   useNow.textContent=index===null?'':`Use the movement now showing (${poseLabel(id,index)})`;
    counter.textContent=`${text.value.trim().length.toLocaleString('en-US')} / ${QUESTION_MAX.toLocaleString('en-US')} characters`;
    const sending=composer.status==='sending';
    for(const control of [send,text,poseChoice,wholeChoice,useNow])control.disabled=sending||(control===poseChoice&&!state.player);
@@ -80,7 +80,7 @@ export function mountLessonHelp({id,title,count=null,player=null,poseName=()=>''
   }}},
    h('h3',{class:'lesson-help-subtitle'},'Ask a private question'),
    h('fieldset',{class:'help-scope'},h('legend',{},'What is your question about?'),
-    h('label',{for:'help-scope-pose'},poseChoice,state.player?' The pose showing in the player':' A single pose (unavailable while the animation is not loaded)'),
+    h('label',{for:'help-scope-pose'},poseChoice,state.player?' The movement showing in the player':' A single movement (unavailable while the animation is not loaded)'),
     h('label',{for:'help-scope-form'},wholeChoice,' The whole form')),
    attached,useNow,
    h('label',{for:'help-question'},'Your question'),text,counter,

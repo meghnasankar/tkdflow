@@ -185,12 +185,34 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-poses-head { display: block; min-height: 0; margin: 8px 0 10px; break-after: avoid; page-break-after: avoid; }
   /* While the test is on: a sheet to fill in, also for the poses already shown. */
   .is-test .cp-note, .is-test .cp-about, .is-test .cp-news, .is-test .cp-sources, .is-test .cp-head, .is-test .cp-row-actions, .is-test.hides-all .cp-meta, .is-test.hides-all .cp-say, .cp-pose-btn::after { display: none !important; }
-  .is-test .cp-sheet { display: block; margin-bottom: 6pt; }
+  .cp-main.is-test { min-width: 181.5mm; }   /* for Safari, as with the chart below */
+  .is-test .cp-poses-head { display: none; }
+  .is-test .cp-sheet { display: block; margin-bottom: 4pt; }
+  .is-test .cp-sheet-who, .cp-sheet-who span { display: flex; align-items: flex-end; }
+  .is-test .cp-sheet-who { gap: 8mm; height: 9mm; margin-bottom: 8pt; }
+  .cp-sheet-who span { flex: 3 1 0; gap: 2mm; }
+  .cp-sheet-who span + span { flex-grow: 1; }
+  .cp-sheet-who span::after { content: ''; flex: 1 1 0; border-bottom: 1px solid #000; }
   .is-test .cp-poses .is-next { box-shadow: none; }
-  .is-test .cp-poses li[id] { display: flex; flex-wrap: wrap; align-items: flex-end; border: 0; }
-  .is-test .cp-poses li[id]::after { content: ''; flex: 1 1 0; order: 1; min-width: 50%; height: 9mm; border-bottom: 1px solid #000; }
-  .cp-pose-btn { width: auto; min-height: 0; padding: 0 10pt 0 0; font-size: .917rem; }
-  .is-test .cp-meta, .is-test .cp-say { order: 2; flex: 0 0 100%; padding: 2pt 0; }
+  .is-test .cp-poses li[id] { display: flex; flex-wrap: wrap; align-items: flex-end; margin: 0; padding: 0; border: 0; }
+  .is-test .cp-poses li[id]::after { content: ''; flex: 1 1 0; order: 1; min-width: 50%; height: 7mm; border-bottom: 1px solid #000; }
+  .cp-pose-btn { width: 50mm; min-height: 0; padding: 0 4pt 0 0; gap: 0 8pt; font-size: .833rem; line-height: 1.2; }
+  /* Every form on one sheet: 212 mm are left below the head, and the script says for how many lines (--lines, js/lib/test-yourself.js: testSheet). A long form
+     gets two columns, with what is asked for in two small lines. A grid, because Safari prints the columns of a text below each other. */
+  .is-test.hides-all .cp-poses li[id]::after { height: min(10mm, calc(212mm / var(--lines, 26))); }
+  .is-test.hides-all .cp-poses.is-long { display: grid; grid-template-rows: repeat(var(--lines), auto); grid-auto-flow: column; grid-template-columns: 1fr 1fr; gap: 0 9mm; }
+  .hides-all .is-long .cp-pose-btn { display: block; width: 27mm; font-size: .667rem; line-height: 1.15; }
+  .hides-all .is-long .cp-pose-btn span { display: block; }
+  /* Letters that a reader has enlarged: one column (testSheet again), and room for the label on one line. */
+  .cp-poses.is-large .cp-pose-btn { width: 13em; }
+  .is-test .cp-poses.is-large li[id]::after { min-width: 40%; }
+  /* Only the names are asked for: turn and kihap at the end of the line, the instruction below it. The script shares the poses out among the sheets. */
+  .is-test:not(.hides-all) .cp-sheet:not(.cp-sheet-who) { display: none; }
+  .is-test:not(.hides-all) .cp-sheet-who { height: 8mm; margin-bottom: 3pt; }
+  .is-test:not(.hides-all) .cp-poses .begins-sheet { break-before: page; page-break-before: always; }
+  .is-test .cp-meta, .is-test .cp-say { order: 2; margin: 0; padding: 1pt 0 0; font-size: .708rem; line-height: 1.1; }
+  .is-test .cp-meta { flex: 0 0 auto; padding: 0 0 0 6pt; }
+  .is-test .cp-say { flex: 0 0 100%; margin-bottom: .4mm; }
   .cp-main, .cp-main h2, .cp-main p, .cp-head, .cp-name, .cp-say, .cp-meta, .cp-count, .cp-turn, .cp-ko, .cp-also, .cp-kihap,
   .cp-sources, .cp-sources li, .cp-note, .cp-index li, .cp-index-meta, .cp-floor-words p + p { color: #000; }
   .cp-pose-btn, .cp-pose-n { color: #000; }
@@ -204,6 +226,7 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main.prints-chart:not(.is-test) .cp-fig { display: block !important; }
   .cp-main.prints-chart:not(.is-test) > :not(.cp-note):not(.cp-print-url):not(.cp-poses) { display: none; }
   .cp-main.prints-chart:not(.is-test) .cp-say { display: none; }
+  .cp-main:is(.prints-chart, .prints-names):not(.is-test) .cp-no-word { display: none; }   /* “8 (kick)”: the name beside it says it, and a second line of text would push a row to the next sheet */
   /* The Korean names would need a second sheet for some forms: they are on the printout with the words. */
   .cp-main.prints-chart:not(.is-test) .cp-ko { display: none; }
   /* Safari prints everything 7 % larger as long as nothing is wider than the paper: then the last picture of a row had no room. A row says how wide it is. */
@@ -227,26 +250,25 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main.prints-chart:not(.is-test) .cp-sheet-note { font-size: inherit; line-height: inherit; }
   .cp-main.prints-chart:not(.is-test) .cp-sheet-more { display: none; }
   .cp-main.prints-chart:not(.is-test) .cp-part.is-right { left: auto; right: 2.2mm; }
-  .cp-main.prints-chart:not(.is-test) .cp-meta[data-form]::after { content: attr(data-form); flex: 0 0 100%; font-style: italic; }   /* a second sheet says which form it belongs to */
 
   /* Large print, for a reader who holds the sheet at arm's length: three in a row and three rows on a sheet at most. The script gives each sheet
-     its first line (js/lib/print-chart.js), and a sheet begins there. The fullest sheet of all forms is 241 mm high; Letter has 259. */
+     its first line (js/lib/print-chart.js), and a sheet begins there. The fullest sheet of all forms is 249 mm high; Letter has 259. */
   .cp-hero.prints-large .cp-meta-line { display: none; }
   .cp-hero.prints-large .cp-on-large { display: block; margin-left: auto; }
   .cp-hero.prints-large h1 { font-size: 22pt; }
   .cp-hero.prints-large .cp-sheet-no, .cp-main.prints-large:not(.is-test) .cp-sheet-line { font-size: 14pt; font-weight: 700; }
-  .cp-main.prints-large:not(.is-test) .cp-paper-note, .cp-main.prints-large:not(.is-test) .cp-print-url { font-size: 12pt; }
-  .cp-main.prints-large:not(.is-test) .cp-poses { margin-top: 6pt; font-size: 16pt; line-height: 1.15; }
-  .cp-main.prints-large:not(.is-test) .cp-poses li[id] { width: 58mm; margin: 0 .6mm 3mm; }
+  .cp-main.prints-large:not(.is-test) .cp-paper-note, .cp-main.prints-large:not(.is-test) .cp-print-url { font-size: 14pt; line-height: 1.15; }
+  .cp-main.prints-large:not(.is-test) .cp-poses { margin-top: 4pt; font-size: 18pt; line-height: 1.1; }
+  .cp-main.prints-large:not(.is-test) .cp-poses li[id] { width: 54mm; margin: 0 4.8mm 1.8mm 0; }   /* 6.5 mm between two columns, so that no line is read on into the next */
   .cp-main.prints-large:not(.is-test) .cp-poses .cp-on-large { display: block; margin: 0 0 4mm; padding: 0; border: 0; break-before: page; page-break-before: always; }
-  .cp-main.prints-large:not(.is-test) .cp-fig img { width: 38.8mm; height: 46.5mm; }
-  .cp-main.prints-large:not(.is-test) .cp-fig span { position: absolute; top: 0; left: 39.6mm; float: none; padding: 0; font-size: 30pt; }   /* at the edge of its own picture, away from the next one */
+  .cp-main.prints-large:not(.is-test) .cp-fig img { width: 37.6mm; height: 45.1mm; }
+  .cp-main.prints-large:not(.is-test) .cp-fig span { position: absolute; top: 0; left: 38.4mm; float: none; padding: 0; font-size: 30pt; }   /* at the edge of its own picture, away from the next one */
   .cp-main.prints-large:not(.is-test) .cp-kihap { letter-spacing: 0; }   /* below its picture with the other words, never between two pictures */
-  .cp-main.prints-large:not(.is-test) .cp-part { font-size: 12pt; }
-  .cp-main.prints-large:not(.is-test) .cp-segment { font-size: 11pt; }
-  .cp-main.prints-large:not(.is-test) .cp-part.is-right { right: 20.5mm; }   /* at the edge of the picture: beside it is the arrow */
-  .cp-main.prints-large:not(.is-test) .cp-sheet-note { font-size: 12pt; }
-  .cp-main.prints-large:not(.is-test) .cp-meta[data-form]::after { display: none; }
+  /* Where a part or a segment begins: a line of its own below the picture. On the picture letters of this size would run over her head and the arrow. */
+  .cp-main.prints-large:not(.is-test) .cp-part, .cp-main.prints-large:not(.is-test) .cp-part.is-right { top: 45.7mm; left: 0; right: auto; font-size: 14pt; }
+  .cp-main.prints-large:not(.is-test) .cp-segment { font-size: 14pt; }
+  .cp-main.prints-large:not(.is-test) .cp-part ~ .cp-head { margin-top: 5.4mm; }
+  .cp-main.prints-large:not(.is-test) .cp-sheet-note { font-size: 14pt; }
 
   /* Names only, for the wall or the mat: number, English name and Korean name in three columns. The script finds the largest letters with which
      the form fits on one sheet (namesSheets in js/lib/print-chart.js reckons with these heights and widths). */
@@ -262,7 +284,6 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main.prints-names:not(.is-test) .cp-poses li[id] { margin: 0; padding: calc(.03em + var(--names-air, 0mm)) 0; border-bottom: .2mm solid #777; }
   .cp-main.prints-names:not(.is-test) .cp-head { display: flex; min-width: 0; font-weight: 400; }
   .cp-main.prints-names:not(.is-test) .cp-no { flex: 0 0 var(--names-number, 6em); margin: 0; font-size: inherit; }
-  .cp-main.prints-names:not(.is-test) .cp-no-word { display: none; }   /* the name beside it says “kick” or “punch” */
   .cp-main.prints-names:not(.is-test) .cp-name { flex: 0 0 var(--names-column, 18em); font-weight: 700; }
   .cp-main.prints-names:not(.is-test) :is(.cp-ko, .cp-also) { flex: 1 1 0; margin: 0; font-size: inherit; font-weight: 400; }
   .cp-main.prints-names:not(.is-test) .cp-ko [lang] { line-height: 0; }   /* the Korean font sits lower than the other: without this it makes each row higher */

@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
 import { addDays, localDay } from '../js/lib/practice-plan.js';
-import { nextHidden, parseSaved, scrollNeeded, lineUp } from '../js/lib/test-yourself.js';
+import { nextHidden, parseSaved, scrollNeeded, lineUp, testSheet } from '../js/lib/test-yourself.js';
 import { testLabels } from '../js/lib/place-words.js';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
@@ -357,6 +357,45 @@ test('the test sheet prints the numbers and an empty line, also for poses alread
   for (const id of lessons) assert.match(read(`companions/${id}.html`), /data-print hidden>Print the test sheet<\/button> <span>While the test is on, the page prints as a sheet to fill in/, `${id}: said next to the button`);
 });
 
+test('the test sheet has a line for name and date, and every form fits on one sheet with 7 mm or more for each move', () => {
+  const css = read('css/companion.css'), print = css.slice(css.indexOf('@media print')), one = (s) => { const at = print.indexOf(`  ${s} {`); assert.ok(at > 0, s); return print.slice(at, print.indexOf('}', at)); };
+  const [, most, room] = /height: min\((\d+)mm, calc\((\d+)mm \/ var\(--lines, 26\)\)\)/.exec(one('.is-test.hides-all .cp-poses li[id]::after')).map(Number);
+  assert.ok(room <= 259 - 40, 'the head of the sheet needs up to 40 of the 259 mm that Letter has');
+  for (const id of lessons) {
+    const html = read(`companions/${id}.html`), count = html.match(/<li id="pose-\d+"/g).length, { long, lines, perSheet } = testSheet(count);
+    assert.match(html, /<p class="cp-sheet cp-sheet-who"><span>Name<\/span> <span>Date<\/span><\/p>\n<p class="cp-sheet">Write down each move\./, id);
+    assert.ok(Math.min(most, room / lines) >= 7, `${id}: ${room / lines} mm`); assert.ok(lines * (long ? 2 : 1) >= count, id); assert.equal(long, count > 25, id);
+    // Only the names asked for: 20 poses fit on a sheet, and none is left with a few of them.
+    const sheets = Math.ceil(count / perSheet), last = count - (sheets - 1) * perSheet; assert.ok(perSheet <= 20 && sheets === Math.ceil(count / 20) && last >= perSheet - 2, `${id}: ${sheets} sheets, ${last} on the last`);
+  }
+  assert.match(one('.is-test.hides-all .cp-poses.is-long'), /display: grid; grid-template-rows: repeat\(var\(--lines\), auto\); grid-auto-flow: column; grid-template-columns: 1fr 1fr; gap: 0 9mm;/);
+  assert.doesNotMatch(print, /(^|[ {;])columns: \d/, 'Safari prints the columns of a text below each other');
+  assert.match(one('.is-test .cp-poses li[id]::after'), /height: 7mm/); assert.match(one('.is-test:not(.hides-all) .cp-poses .begins-sheet'), /break-before: page/);
+  assert.match(one('.cp-main.is-test'), /min-width: 181\.5mm/, 'Safari prints larger otherwise');
+});
+
+test('the page tells the sheet how many lines it has and where a new one begins', async () => {
+  for (const id of ['koryo', 'taegeuk-1']) {
+    const t = await open(id); const list = t.$('.cp-poses'), rows = [...t.env.doc.querySelectorAll('.cp-poses li[id]')], want = testSheet(rows.length);
+    assert.equal(list.classList.contains('is-long'), want.long, id); assert.equal(list.style['--lines'], String(want.lines), id);
+    assert.deepEqual(rows.flatMap((li, i) => (li.classList.contains('begins-sheet') ? [i] : [])), rows.map((_, i) => i).filter((i) => i && i % want.perSheet === 0), id);
+  }
+});
+
+test('letters that a reader has enlarged stay large on the test sheet: one column in the order of the form, and no sheet that ends early', async () => {
+  const t = await open('koryo'), list = t.$('.cp-poses'), had = globalThis.getComputedStyle, seen = () => ['is-long', 'is-large'].map((c) => list.classList.contains(c));
+  try {
+    assert.deepEqual(seen(), [true, false]);
+    for (const [size, want] of [['18px', [true, false]], ['20px', [false, true]], ['32px', [false, true]], ['16px', [true, false]]]) {
+      globalThis.getComputedStyle = () => ({ fontSize: size });
+      t.$('[data-test-yourself]').click();
+      assert.deepEqual(seen(), want, size); assert.equal(Boolean(t.env.doc.querySelector('.begins-sheet')), !want[1], size);
+    }
+  } finally { globalThis.getComputedStyle = had; }
+  const css = read('css/companion.css');   // the longest label, “Pose 32 Movement 18 (3)”, stays on one line in 13 em
+  assert.match(css, /\.cp-poses\.is-large \.cp-pose-btn \{ width: 13em; \}/); assert.match(css, /\.cp-poses\.is-large li\[id\]::after \{ min-width: 40%; \}/);
+});
+
 test('the link in each lesson opens the text version ready for the test: every pose hidden, from the heading on', async () => {
   for (const id of lessons) {
     const html = read(`${id}.html`);
@@ -399,22 +438,22 @@ test('the link goes on with a test that is not finished, starts a finished one a
 });
 
 /* ---------- the practice plan ---------- */
-const PLAN = 'tkdflow.practicePlan.v1', plan = (forms, name) => ({ choice: { forms, aim: 'none', date: '', days: [1, 3], minutes: 20, from: '2026-12-24', ...(name && { name }) }, start: '2026-12-24', kept: [], done: [] });
+const PLAN = 'tkdflow.practicePlan.v1', MORE = 'tkdflow.practicePlan.more.v1', plan = (forms, name) => ({ choice: { forms, aim: 'none', date: '', days: [1, 3], minutes: 20, from: '2026-12-24', ...(name && { name }) }, start: '2026-12-24', kept: [], done: [] });
 async function withPlan(text, work, storage = {}, lists = true) {
-  const data = { [PLAN]: text }, before = globalThis.fetch, local = { getItem: (k) => data[k] ?? null, setItem: (k, v) => { data[k] = v; }, removeItem: (k) => { delete data[k]; }, ...storage };
+  const data = Array.isArray(text) ? { [PLAN]: text[0], [MORE]: text[1] } : { [PLAN]: text }, before = globalThis.fetch, local = { getItem: (k) => data[k] ?? null, setItem: (k, v) => { data[k] = v; }, removeItem: (k) => { delete data[k]; }, ...storage };
   globalThis.fetch = async (url) => (lists ? new Response(read(String(url).slice(1))) : new Response('', { status: 503 }));
   const p = await open('koryo', { local }); for (let i = 0; i < 20; i++) await new Promise((done) => setTimeout(done, 5));   // the plan's file is loaded only now
-  try { await work(p, () => JSON.parse(data[PLAN])); } finally { globalThis.fetch = before; }
+  try { await work(p, () => JSON.parse(data[PLAN]), () => JSON.parse(data[MORE]).more); } finally { globalThis.fetch = before; }
 }
 const keep = (p) => p.$('button.cp-to-plan');
 
 test('a plan with this form: the marked movements can be kept for it, and there is a way back; the other plans stay as they are', async () => {
   const green = plan({ 'taegeuk-1': 'new' }), mine = plan({ koryo: 'gaps' }, 'Mia');
-  await withPlan(JSON.stringify({ version: 1, id: 1, ...green, more: [{ id: 2, ...mine }] }), (p, kept) => {
+  await withPlan([JSON.stringify({ version: 1, id: 1, ...green }), JSON.stringify({ version: 1, more: [{ id: 2, ...mine }] })], (p, kept, others) => {
     p.toggle.click(); assert.equal(keep(p).hidden, true, 'nothing is marked yet'); for (const place of ['#cp-test', '#cp-result']) assert.ok([...p.$(place).querySelectorAll('a')].some((a) => a.getAttribute('href') === '/practice-plan.html?plan=2'), place);
     for (const n of [1, 2, 3]) { p.button(n).click(); p.mark(n).click(); }
     const numbers = [...new Set([1, 2, 3].map((n) => Number(/\d+/.exec(p.$(`#pose-${n} .cp-head a`).textContent)?.[0])).filter(Boolean))];
-    assert.equal(keep(p).hidden, false); keep(p).click(); assert.equal(kept().id, 2); assert.deepEqual(kept().marks, { koryo: numbers }, 'numbers of movements, not of poses'); assert.deepEqual(kept().more, [{ id: 1, ...green }]);
+    assert.equal(keep(p).hidden, false); keep(p).click(); assert.equal(kept().id, 2); assert.deepEqual(kept().marks, { koryo: numbers }, 'numbers of movements, not of poses'); assert.deepEqual(others(), [{ id: 1, ...green }]);
     const said = p.$('#cp-result [role="status"]'); assert.match(said.textContent, /^Kept in your practice plan for Mia: movement/); p.mark(2).click(); assert.equal(said.textContent, '', 'the marks are others now');
   });
   // Everything known the next time: the old marks can go.
@@ -432,9 +471,9 @@ test('a plan whose day has come takes no marks, and the page promises only what 
   const from = (n) => addDays(localDay(), n), dated = (n, name, more = {}) => ({ ...plan({ koryo: 'known' }, name), ...more, start: from(-20), choice: { ...plan({ koryo: 'known' }, name).choice, aim: 'test', date: from(n), days: [0, 1, 2, 3, 4, 5], from: from(-20) } });
   const mark = (p) => { p.toggle.click(); p.button(2).click(); p.mark(2).click(); keep(p).click(); return p.$('#cp-result [role="status"]').textContent; };
   // Two children on one phone: Ben's plan was open last, but his test was four days ago. The list of forms may not arrive.
-  for (const lists of [true, false]) await withPlan(JSON.stringify({ version: 1, id: 1, ...dated(-4, 'Ben'), more: [{ id: 2, ...dated(30, 'Mia') }] }), (p, kept) => {
+  for (const lists of [true, false]) await withPlan([JSON.stringify({ version: 1, id: 1, ...dated(-4, 'Ben') }), JSON.stringify({ version: 1, more: [{ id: 2, ...dated(30, 'Mia') }] })], (p, kept, others) => {
     const said = mark(p); assert.match(said, /^Kept in your practice plan for Mia: movement/); assert.equal(/The plan names/.test(said), lists, 'without the list nobody knows what comes');
-    assert.equal(kept().id, 2); assert.ok(kept().marks.koryo.length); assert.ok(!('marks' in kept().more[0])); assert.ok([...p.$('#cp-result').querySelectorAll('a')].some((a) => a.getAttribute('href') === '/practice-plan.html?plan=2'));
+    assert.equal(kept().id, 2); assert.ok(kept().marks.koryo.length); assert.ok(!('marks' in others()[0])); assert.ok([...p.$('#cp-result').querySelectorAll('a')].some((a) => a.getAttribute('href') === '/practice-plan.html?plan=2'));
   }, {}, lists);
   await withPlan(JSON.stringify({ version: 1, ...dated(-4, 'Ben') }), (p) => { p.toggle.click(); assert.ok(!keep(p), 'nothing to keep them for'); });
   // The test is tomorrow: only the short, easy day is left.

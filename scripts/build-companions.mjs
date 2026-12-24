@@ -67,9 +67,8 @@ const numberMarkup = (no) => esc(no).replace(/ \([^)]*\)$/, '<span class="cp-no-
 const paperNumber = (label) => ({ 'Ready position': 'Start', Return: 'End' })[label] || shortLabel(label);
 /** What stands above the pictures on paper instead of the notes of the page. */
 function paperNotes(rows, kicks) {
-  const part = partOf(rows)?.no;
   return {
-    all: `The bold number is the number of the movement.${part ? ` “${part}” is one picture of movement ${parseInt(part, 10)}.` : ''} Left and right are the performer’s own.`,
+    all: `The bold number is the number of the movement.${partOf(rows) ? ' A movement with more than one technique has its number more than once.' : ''} Left and right are the performer’s own.`,
     pictures: `Each picture shows the end of a move. The arrow is the way your stance faces: ↑ is the way you face at the start, and ← is to your left.${kicks.length ? ' In most side kicks the arrow is the way the kick goes.' : ''}`,
   };
 }
@@ -92,6 +91,9 @@ export const turnText = (turn) => (turn ? `Turn ${turn.side} ${turn.degrees}°` 
 /** The number of movements that the lesson page states. */
 export const lessonCount = (form) => ({ term: 'movements', value: form.moves });
 export const countPhrase = ({ term, value }) => `${value} ${term}`;
+
+/** The line above the sources names the text that the lesson follows. Where the first source has the same words, it would only stand there twice. */
+const sameText = ({ label, sources: [first] }) => label.match(/[\p{L}\d]{4,}/gu).every((word) => first.title.includes(word));
 
 /** Reference edition and links of a lesson. Taegeuk 1 has no file in data/lessons, so its own stand in layout/pages.json. */
 export function lessonReferences(form) {
@@ -136,9 +138,10 @@ const testHead = (id) => `<div class="cp-poses-head" id="test"><h2 id="cp-poses-
 <label for="cp-hide-all"><input type="radio" id="cp-hide-all" name="cp-hide" value="all" checked> Everything: picture, name, instruction, turn and kihap</label>
 <label for="cp-hide-names"><input type="radio" id="cp-hide-names" name="cp-hide" value="names"> Only the names</label></fieldset>
 <p class="cp-test-print"><button type="button" class="btn btn-secondary" data-print hidden>Print the test sheet</button> <span>While the test is on, the page prints as a sheet to fill in: the name of the form, and an empty line for each picture. An instructor can hand it out to a class.</span></p>
-<p class="cp-test-plan">Is a belt test coming up? <a href="/belt-test.html?form=${id}#bt-plan">Open the plan for this form</a></p>
+<p class="cp-test-plan">Is a belt test coming up? <a href="/belt-test.html?form=${id}#bt-plan">Open the checklist for this form</a></p>
 <p class="cp-test-plan">Would you like answers to choose from? <a href="/next-move.html?form=${id}">What comes next?</a></p>
 </div>
+<p class="cp-sheet cp-sheet-who"><span>Name</span> <span>Date</span></p>
 <p class="cp-sheet">Write down each move. Then check it with the lesson.</p>
 <p class="sr-only" id="cp-status" role="status"></p>`;
 const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" class="btn btn-primary" id="cp-next">Show the start</button> <button type="button" class="btn btn-secondary" id="cp-hint" aria-pressed="false">Picture</button> <button type="button" class="btn btn-secondary" id="cp-to-list" disabled>Your list: 0</button></div>
@@ -195,9 +198,6 @@ const figure = ({ picture, way }) => `<p class="cp-fig" aria-hidden="true"><img 
 const partLine = (c, { part, segment, kick, name }) => (part || segment ? `<p class="cp-part${kick && name.startsWith('Left ') ? ' is-right' : ''}">${[
   part && `<a href="${c.lessonUrl}${partQuery(part)}#player">Part ${part.n}</a><span class="cp-part-moves">: ${part.words}</span>`,
   segment && `<span class="cp-segment">Segment ${segment}</span>`].filter(Boolean).join('<span class="cp-part-dot"> · </span>')}</p>` : '');
-/* On paper six poses stand in a row and five rows on the first sheet. From the sixth row on the first pose says which form it is: a second sheet has
-   no title, and not every browser can print one there. */
-const PAPER_ROW = 6;
 const pages = (s) => (s.pdfPages ? ` (PDF pages ${s.pdfPages[0]}–${s.pdfPages.at(-1)})` : '');
 
 /** Where the Korean names are from. An ATA form has none: the note above its poses says so, because a part of its own would be one more sheet of paper. */
@@ -211,7 +211,7 @@ export function renderCompanion(c) {
   const firstKihap = c.rows.find((r) => r.kihap);
   const rows = c.rows.map((r) => `<li id="pose-${r.n}">${partLine(c, r)}${figure(r)}<p class="cp-head"><b class="cp-no">${numberMarkup(r.no)}</b> <a href="${c.lessonUrl}?pose=${r.n}#player">${esc(r.label)}</a> <span class="cp-name">${esc(r.name)}</span>${r.also ? ` <span class="cp-also">(${esc(r.also)})</span>` : ''}`
     + (r.names.length ? ` <span class="cp-ko">${r.names.map(({ text, lang }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : esc(text))).join('')}</span>` : '') + '</p>'
-    + `<p class="cp-meta"${r.n > 5 * PAPER_ROW && r.n % PAPER_ROW === 1 ? ` data-form="${esc(c.name)}"` : ''}>${[r.turn && `<span class="cp-turn">${esc(r.turn)}</span>`, r.kihap && '<span class="cp-kihap">Kihap</span>', r === firstKihap && `<span class="cp-meaning">${KIHAP}</span>`].filter(Boolean).join(' ')}</p>`
+    + `<p class="cp-meta">${[r.turn && `<span class="cp-turn">${esc(r.turn)}</span>`, r.kihap && '<span class="cp-kihap">Kihap</span>', r === firstKihap && `<span class="cp-meaning">${KIHAP}</span>`].filter(Boolean).join(' ')}</p>`
     + `<p class="cp-say">${esc(r.say)}</p></li>`).join('\n');
   // With these a form or two would need one sheet of paper more. The ITF patterns had the text about the name before, and have the room for it.
   const screen = c.category === 'itf' ? '' : ' cp-screen';
@@ -226,7 +226,7 @@ export function renderCompanion(c) {
 <p class="cp-meta-line">${esc(c.belt)}. Schools differ.</p>
 <fieldset class="cp-paper" id="cp-paper" hidden><legend>On paper</legend>
 <label for="cp-paper-pictures"><input type="radio" id="cp-paper-pictures" name="cp-paper" value="pictures" checked> With pictures</label>
-<label for="cp-paper-large"><input type="radio" id="cp-paper-large" name="cp-paper" value="large"> Large print</label>
+<label for="cp-paper-large"><input type="radio" id="cp-paper-large" name="cp-paper" value="large"> Large print, with pictures</label>
 <label for="cp-paper-words"><input type="radio" id="cp-paper-words" name="cp-paper" value="words"> Words only</label>
 <label for="cp-paper-names"><input type="radio" id="cp-paper-names" name="cp-paper" value="names"> Names only</label></fieldset>
 <p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All sheets</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this sheet</button></p>
@@ -255,8 +255,7 @@ ${nameList.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)
 </section>
 <section class="cp-sources" aria-labelledby="cp-sources-title">
 <h2 id="cp-sources-title">Sources</h2>
-<p>${esc(c.references.label)}:</p>
-<ul>
+${sameText(c.references) ? '' : `<p>${esc(c.references.label)}:</p>\n`}<ul>
 ${sources}
 </ul>
 <p>${esc(VOICE)}</p>

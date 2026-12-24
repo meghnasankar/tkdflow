@@ -40,6 +40,15 @@ export function lineUp(before, pose, room) {
   return ['pose', pose.bottom - pose.top <= room ? 'end' : 'start'];
 }
 
+/** The sheet to fill in (css/companion.css): how many lines stand below each other, and in how many columns; and, where only the names are asked for
+ *  and each pose has its instruction too, how many poses go on a sheet, so that none is left with a few of them. Letters that a reader has
+ *  enlarged stay large on paper: then all poses stand below each other, with whole words, on as many sheets as they need. */
+export function testSheet(count, letters = 16) {
+  if (letters >= 19) return { large: true, long: false, lines: 20, perSheet: Infinity };
+  const long = count > 25;
+  return { large: false, long, lines: long ? Math.ceil(count / 2) : count, perSheet: Math.ceil(count / Math.ceil(count / 20)) };
+}
+
 const $ = (id) => document.getElementById(id);
 
 export function setUpTest(toggle) {
@@ -105,8 +114,17 @@ export function setUpTest(toggle) {
     part(n, 'mark').setAttribute('aria-pressed', String(state.unsure.has(n)));
   }
 
+  function layOutSheet() {
+    const sheet = testSheet(count, parseFloat(globalThis.getComputedStyle?.(document.documentElement).fontSize) || 16);
+    list.classList.toggle('is-long', sheet.long);
+    list.classList.toggle('is-large', sheet.large);
+    list.style.setProperty('--lines', String(sheet.lines));
+    rows.forEach((li, i) => li.classList.toggle('begins-sheet', i > 0 && i % sheet.perSheet === 0));
+  }
+
   function paint() {
     save();
+    layOutSheet();
     const { on, unsure } = state, n = nextHidden(count, state.shown, state.last), marked = [...unsure].sort((a, b) => a - b);
     if (hinted !== n) hinted = 0;
     if (on && !part(1, 'pose-btn')) rows.forEach((_, i) => addControls(i + 1));
@@ -243,6 +261,7 @@ export function setUpTest(toggle) {
   });
 
   toggle.hidden = false;
+  layOutSheet();
   if (state.on || state.unsure.size) paint();
   // The browser goes to #test only after this script, and would take the page and the focus away from the place chosen here.
   if (asked) history.replaceState(history.state, '', location.pathname + location.search);

@@ -197,6 +197,11 @@ const ASKED={
  'how much is a belt test':'/first-class.html#fc-cost','how much is a uniform':'/first-class.html#fc-cost',seniors:'/first-class.html#fc-late','bad knees':'/first-class.html#fc-late','what is a gup':'/glossary.html#geup','up chagi':'/glossary.html#ap-chagi',
  // by ear, and British spelling
  'kyong nay':'/glossary.html#kyeong-rye',sabumnim:'/glossary.html#sabeom',sabeomnim:'/glossary.html#sabeom','sah bum nim':'/glossary.html#sabeom',kwanjangnim:'/first-class.html#fc-call','kwan jang nim':'/first-class.html#fc-call','colour belt meaning':'/belt-test.html#bt-itf-colors','belt colours in order':'/belts.html',
+ // before a first match
+ 'how long does a match last':'/first-tournament.html#ft-match-olympic-win','match length':'/first-tournament.html#ft-match-olympic-win','how many rounds':'/first-tournament.html#ft-match-olympic-win','how long is a sparring match':'/first-tournament.html#ft-match-olympic-win','number of rounds':'/first-tournament.html#ft-match-olympic-win',
+ 'electronic scoring':'/referee-guide.html#rg-scoring','electronic protector':'/referee-guide.html#rg-scoring','how are points counted':'/referee-guide.html#rg-scoring','referee words':'/referee-guide.html#rg-commands',
+ 'what does the referee say':'/referee-guide.html#rg-commands','referee commands':'/referee-guide.html#rg-commands','referee calls':'/referee-guide.html#rg-commands','what does the referee shout':'/referee-guide.html#rg-commands',
+ scared:'/first-tournament.html#ft-match-nervous',nervous:'/first-tournament.html#ft-match-nervous',afraid:'/first-tournament.html#ft-match-nervous','my child is scared':'/first-tournament.html#ft-match-nervous',cup:'/first-tournament.html#ft-s4-gear',
  'turn around':'/glossary.html#dwiro-dora','class commands':'/glossary.html#g-commands',
 };
 test('what beginners and parents ask leads to the place with the answer, first of all',()=>{
@@ -351,4 +356,8 @@ test('a tab with a known under-13 result is not led to the pages for accounts',(
 
 test('who looks for practice without touching the phone finds the lesson tools on Start here first',()=>{
  for(const q of ['hands free','hands-free','practice without touching','practice without touching the phone','pause between moves','pause after each move','countdown'])assert.equal(first(q)?.split(' ').at(-1),'/start-here.html#sh-tools',q);
+});
+
+test('who asks how long a match is gets the short answer, and the table of the official rounds with it',()=>{
+ for(const q of ['how long does a match last','match length','how many rounds'])assert.deepEqual(group(q,'pages').items.slice(0,2).map(i=>i.href),['/first-tournament.html#ft-match-olympic-win','/scoreboard.html#sb-rules'],q);
 });
