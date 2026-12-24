@@ -169,7 +169,7 @@ test('searches of adults and about the three styles lead to the answer',()=>{
 
 test('an adult’s age in the question changes nothing, whatever the number is; a question about children leads to question 8',()=>{
  const site=prepareSite(JSON.parse(read('data/search-index.json'))),first=q=>searchSite(site,q).groups[0]?.items[0].href;
- for(const q of ['am i too old at 42','is 42 too old','too old at 50','start at 40','start taekwondo at 50','starting at 50','beginning at age 35','too late at 61'])assert.equal(first(q),'/first-class.html#fc-late',q);
+ for(const q of ['am i too old at 42','is 42 too old','too old at 50','start at 40','start taekwondo at 50','starting at 50','beginning at age 35','too late at 61','i am 45 can i start taekwondo','I’m 38, can I begin?','can a 60 year old start taekwondo','can a 55-year-old learn taekwondo'])assert.equal(first(q),'/first-class.html#fc-late',q);
  for(const q of ['what age can kids start','how old do you have to be','how old do you have to be to start taekwondo','minimum age'])assert.equal(first(q),'/first-class.html#fc-size',q);
  assert.match(searchSite(site,'too old').groups[0].items[0].excerpt.map(p=>p.text).join(''),/people of 66 and older/,'the sentence shown is part of the answer, not “old injuries”');
  assert.equal(searchSite(site,'is 42 too old').asked.text,'is 42 too old','the page and the calendar go on with what was typed');

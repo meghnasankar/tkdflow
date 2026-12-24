@@ -42,7 +42,7 @@ run('without words the box has the focus and the separate searches are listed; t
 
 run('a shared link opens with the answers, and nothing takes the focus','?q=front+kick',{},async p=>{
  assert.equal(p.$('ss-q').value,'front kick');assert.notEqual(p.doc.activeElement.id,'ss-q');
- assert.equal(p.links('ss-results')[0],'/techniques.html?q=front+kick');assert.match(p.$('ss-summary').textContent,/answers? .*for “front kick”\.$/);
+ assert.equal(p.links('ss-results')[0],'/techniques/front-kick.html');assert.equal(p.links('ss-results')[1],'/techniques.html?q=front+kick');assert.match(p.$('ss-summary').textContent,/answers? .*for “front kick”\.$/);
  assert.equal(p.$('ss-places').hidden,true);
 });
 

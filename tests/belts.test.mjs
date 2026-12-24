@@ -69,6 +69,12 @@ test('least times and ages for black belts are those of the papers',()=>{
  assert.deepEqual(whole('ata'),['2nd, recommended|1 year|see below','3rd|2 years|see below','4th|3 years|18','5th|4 years|22','6th|5 years|27','7th|6 years|33','8th|7 years|40','9th|8 years|48']);
 });
 
+test('the time from belt to belt names the year before the black belt, and does not promise four months where a step may be skipped',()=>{
+ const text=read('belts.html').split('id="bo-between"')[1].split('<h3')[0].replace(/<[^>]+>/g,'');
+ assert.match(text,/six months for the last step between color belts\. From there to the black belt it is at least one more year/);
+ assert.match(text,/in the WT rules it takes at least four months to get it\. The ITF rules let a student skip the first step/);
+});
+
 test('the small belts of other federations have their names and grades too',()=>{
  const small=id=>{const at=main.indexOf(`id="bo-wt-${id}"`);assert.ok(at>0,id);return [...main.slice(at,main.indexOf('</ul>',at)).matchAll(/<li><svg.*?<\/svg>(.*?)<\/li>/g)].map(m=>plain(m[1]));};
  assert.deepEqual(small('denmark'),['White with a yellow stripe','Yellow','Orange','Green','Blue','Blue with a red stripe','Red','Red with a black stripe','Red with 2 black stripes','Red with 3 black stripes'].map((name,i)=>`${name} ${nth(10-i)} geup`));

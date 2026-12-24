@@ -63,7 +63,7 @@ function haystack(form) {
 /** “1st degree”, as well as “1st Dan”. Kept apart, because “gree”, on the way to “green”, would find every black belt form in it. */
 const degree = (form) => normalize(form.beltLabel.replace(/\bdan\b/i, 'degree'));
 
-const CARDINALS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+export const CARDINALS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
 /** A grade as the cards write it: 1st, 2nd, 8th. */
 export const nth = (n) => `${n}${['st', 'nd', 'rd'][n - 1] || 'th'}`;

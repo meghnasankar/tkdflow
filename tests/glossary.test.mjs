@@ -21,7 +21,7 @@ test('entries use the sources’ spellings and Hangul, each with a page or an en
  // ITF: the lists of the Czech federation and of the ITF association of Japan.
  const HANGUL=Object.fromEntries(`hana:하나 dul:둘 set:셋 net:넷 daseot:다섯 yeoseot:여섯 ilgop:일곱 yeodeol:여덟 ahop:아홉 yeol:열 il:일 i:이 sam:삼 sa:사 o:오 yuk:육 chil:칠 pal:팔 gu:구 sip:십 taegeuk:태극 jang:장 taegeuk-il:태극_1장 taegeuk-yi:태극_2장 taegeuk-sam:태극_3장 taegeuk-sa:태극_4장 taegeuk-oh:태극_5장 taegeuk-yuk:태극_6장 taegeuk-chil:태극_7장 taegeuk-pal:태극_8장
   charyeot:차렷
-  kyeong-rye:경례 joon-bi:준비 shi-jak:시작 ba-ro:바로 she-uh:쉬어 kal-yeo:갈려 kye-sok:계속 keu-man:그만 chung:청 hong:홍 gam-jeom:감점 dojang:도장 dobok:도복 tti:띠 sabeom:사범
+  kyeong-rye:경례 joon-bi:준비 shi-jak:시작 ba-ro:바로 she-uh:쉬어 dwiro-dora:뒤로돌아 kal-yeo:갈려 kye-sok:계속 keu-man:그만 chung:청 hong:홍 gam-jeom:감점 dojang:도장 dobok:도복 tti:띠 sabeom:사범
   kihap:기합 geup:급 dan:단 poom:품 jjireugi:찌르기 moa-seogi:모아서기 narani-seogi:나란히서기 ap-seogi:앞서기 apgubi:앞굽이 dwitgubi:뒷굽이 juchum-seogi:주춤서기 beom-seogi:범서기
   naeryeo-makgi:내려막기 an-makgi:안막기 bakkat-makgi:바깥막기 ollyeo-makgi:올려막기 sonnal-bakkat-makgi:손날_바깥막기 hecheo-makgi:헤쳐막기 jumeok:주먹 deungjumeok:등주먹 sonnal:손날
   batangson:바탕손 palgup:팔굽 yeop-jireugi:옆지르기 sonnal-an-chigi:손날_안치기 dwi-chagi:뒤차기 naeryeo-chagi:내려차기 an-chagi:안차기 bakkat-chagi:바깥차기 eolgul:얼굴 momtong:몸통
@@ -318,6 +318,10 @@ test('typing brings a count that is out of sight onto the screen, and moves noth
   }finally{if(kept)Object.defineProperty(globalThis,'innerHeight',kept);else delete globalThis.innerHeight;env.restore();}
  }
  assert.match(read('css/glossary.css'),/^\.gl-search \{ scroll-margin-top: 80px; \}/m);
+});
+
+test('a command that is no word of WT or Kukkiwon alone says so',()=>{
+ assert.match(data.terms.find(t=>t.id==='dwiro-dora').plain,/general Korean command/);
 });
 
 test('the page and the Community card say where the spellings and words really come from',()=>{

@@ -43,6 +43,13 @@
       "name": "Korean dictionary",
       "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?searchKeyword="
     },
+    "en-ko": {
+      "title": "English-Korean Dictionary",
+      "publisher": "WordReference",
+      "edition": null,
+      "name": "English-Korean dictionary",
+      "url": "https://www.wordreference.com/enko/"
+    },
     "kukkiwon-tests": {
       "title": "Taekwondo Promotion Test Regulations",
       "publisher": "Kukkiwon",
@@ -220,6 +227,7 @@
         "shi-jak",
         "ba-ro",
         "she-uh",
+        "dwiro-dora",
         "kal-yeo",
         "kye-sok",
         "keu-man",
@@ -1437,7 +1445,11 @@
         "kyongye",
         "kyungye",
         "kyungnae",
-        "kyong rye"
+        "kyong rye",
+        "kyong nay",
+        "kyung nay",
+        "kyong nae",
+        "kyung ne"
       ],
       "itf": {
         "term": "Kyong Ye",
@@ -1640,6 +1652,34 @@
           }
         ]
       },
+      "example": null
+    },
+    {
+      "id": "dwiro-dora",
+      "term": "Dwiro-dora",
+      "hangul": "뒤로돌아",
+      "english": "Turn around",
+      "plain": "Turn half a circle to the right. A general Korean command, also used in military drill.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "stdict",
+          "word": "뒤로돌아"
+        },
+        {
+          "source": "en-ko",
+          "word": "about-face"
+        }
+      ],
+      "find": [
+        "dwee ro tora",
+        "dwiro tora",
+        "dwi dora",
+        "dwilo dora",
+        "tui tora",
+        "about face",
+        "turn round"
+      ],
       "example": null
     },
     {
@@ -2015,7 +2055,11 @@
       ],
       "find": [
         "sahbum",
-        "sabom"
+        "sabom",
+        "sabumnim",
+        "sabeomnim",
+        "sahbumnim",
+        "sabomnim"
       ],
       "itf": {
         "term": "Sabum",

@@ -124,7 +124,8 @@ ${section('use', 'What it is', `<p>${esc(t.use.text)}</p>`)}${
 
 /** The overview in techniques.html. */
 export function renderOverview(data) {
-  const card = (t) => `<li><a href="/${pageFile(t)}"><img src="/${stillFile(t)}" width="96" height="96" loading="lazy" alt=""><span><strong>${esc(t.name)}</strong> <span class="tb-names">${names(t)}</span></span></a></li>`;
+  // data-names: with one of these typed in the finder, the link to the page stands above the results.
+  const card = (t) => `<li><a href="/${pageFile(t)}" data-names="${esc([t.name, t.roman, t.hangul, ...t.find].join('|'))}"><img src="/${stillFile(t)}" width="96" height="96" loading="lazy" alt=""><span><strong>${esc(t.name)}</strong> <span class="tb-names">${names(t)}</span></span></a></li>`;
   return `<p>Each page shows one technique again and again, says how to do it step by step, and lists what to check in a mirror. For the other techniques, use the list above: it leads to the lessons that show them.</p>
 <nav aria-label="Basic techniques">
 ${data.groups.map((g) => `<h3>${esc(g.name)}</h3>\n<ul class="tb-list" role="list">\n${data.techniques.filter((t) => t.group === g.id).map(card).join('\n')}\n</ul>`).join('\n')}

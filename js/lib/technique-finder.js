@@ -18,7 +18,7 @@
    through its instruction is marked so the page can show that exact text.
    Without the data (loading, failed) results stay named-technique only. */
 import { normalize } from './catalog.js';
-import { spelled, inLetters, asOne } from './move-names.js';
+import { spelled, inLetters, asOne, ALL_OF_A_KIND } from './move-names.js';
 import { STANCE_NAMES } from './technique-names.js';
 
 export const STYLES = Object.freeze(['wt', 'itf', 'ata']);
@@ -208,6 +208,13 @@ export function selectView(model, state, { expanded = new Set(), cues = null, tu
   ordered.forEach((g, i) => { g.open = filtered && i < OPEN_LIMIT; });
   const cueOnly = useCues ? [...poses].filter((p) => !named.has(p)).length : 0;
   return { groups: ordered, poses: poses.size, forms: forms.size, filtered, exactForms: exact, cueOnly };
+}
+
+/** The page that shows the searched technique or stance step by step, or null. pages: [{ names: [] }]. Only a whole name counts: “front stance” and
+ *  “ap gubi”, but not “front”, and not “stance”, which asks for all of them. */
+export function pageFor(pages, q) {
+  const asked = normalize(q.replace(/^\s*how (?:to|do (?:you|i)) (?:do )?(?:an? |the )?/i, '').replace(/\b(?:in )?taekwondo\b/i, '')), one = asked.replace(/([^s])s$/, '$1');
+  return !asked || ALL_OF_A_KIND.has(one) ? null : pages.find(({ names }) => names.some((name) => [asked, one].includes(normalize(name)))) || null;
 }
 
 /** Polite live summary. `cueStatus` ('idle' | 'loading' | 'ready' | 'error')

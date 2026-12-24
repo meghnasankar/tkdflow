@@ -235,7 +235,7 @@ test('a link to that part still leads there when the cards have arrived above it
 });
 
 test('the site search answers with a place’s page when the place is named, and only then',()=>{
- const site=prepareSite(json('data/search-index.json')),pages=q=>(searchSite(site,q).groups.find(g=>g.id==='pages')?.items||[]).map(i=>i.href);
+ const site=prepareSite(json('data/search-index.json')),pages=q=>searchSite(site,q).groups.filter(g=>g.id==='pages'||g.id==='more').flatMap(g=>g.items).map(i=>i.href);
  for(const [q,want] of Object.entries({'events in Texas':'texas',texas:'texas','taekwondo tournaments in texas':'texas','north carolina tournaments':'north-carolina',india:'india','tournaments in the UK':'united-kingdom','ATA tournaments':'ata','USA Taekwondo tournaments':'usa-taekwondo'}))assert.equal(pages(q)[0],`/events/${want}.html`,q);
  for(const q of ['tournaments','taekwondo events','events','what to bring','new','south'])assert.ok(!pages(q).some(href=>href.startsWith('/events/')),q);
  assert.equal(pages('events by state')[0],'/competitions.html');

@@ -6,7 +6,7 @@
    data/technique-cues.json, fetched once (bounded and shape-checked) when the
    visitor asks to also search spoken instructions; until it is in, results and
    the summary say they are named techniques only. */
-import { createFinderController, selectView, summaryText, shouldReplaceInput, cuesProblem, prepareCues, DEFAULT_FINDER, CUES_URL, CUES_MAX_LENGTH } from '../lib/technique-finder.js';
+import { createFinderController, selectView, summaryText, pageFor, shouldReplaceInput, cuesProblem, prepareCues, DEFAULT_FINDER, CUES_URL, CUES_MAX_LENGTH } from '../lib/technique-finder.js';
 import { readNameLine } from '../lib/move-names.js';
 import { h } from '../lib/dom.js';
 import { loadJSON } from '../lib/data.js';
@@ -17,7 +17,9 @@ const $ = (id) => document.getElementById(id);
 const controls = $('tf-controls'), input = $('tf-q'), styleSelect = $('tf-style'), formSelect = $('tf-form');
 const container = $('tf-groups'), summary = $('tf-summary'), empty = $('tf-empty');
 const cuesBox = $('tf-cues'), cuesStatus = $('tf-cues-status'), cuesMessage = $('tf-cues-message'), cuesRetry = $('tf-cues-retry');
-const filtersToggle = $('tf-filters-toggle');
+const filtersToggle = $('tf-filters-toggle'), howTo = $('tf-how');
+/* The pages that show one technique step by step: the list at the end of this page has them with all their names. */
+const howPages = [...document.querySelectorAll('#basics a[data-names]')].map((a) => ({ href: a.getAttribute('href'), names: a.dataset.names.split('|') }));
 
 /* Read the static index once into a model plus element references. */
 const formOptions = [...formSelect.options].filter((o) => o.value).map((o) => ({
@@ -164,6 +166,11 @@ function apply() {
       } else if (ref.button) ref.button.hidden = true;
     }
   }
+  // “Front stance” is in many techniques and in the name of none: its page stands above them. A technique has the link in its own group, which comes first.
+  const page = pageFor(howPages, state.q), firstGroup = view.groups[0] && groupEls.get(view.groups[0].key).details;
+  const how = page && !firstGroup?.querySelector(`.tf-word a[href="${page.href}"]`) ? page : null;
+  if (how) howTo.replaceChildren('Step by step: ', h('a', { href: how.href }, `How to do a ${how.names[0].toLowerCase()}`));
+  setHidden(howTo, !how, summary);
   if (!view.filtered) openedByFilter = new Set();
   document.documentElement.classList.toggle('searching', view.filtered);
   empty.hidden = !(view.filtered && !view.groups.length);

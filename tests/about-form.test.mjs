@@ -130,10 +130,16 @@ test('questions about a form lead to its part of the lesson',()=>{
  const site=prepareSite(json('data/search-index.json')),first=q=>searchSite(site,q).groups[0]?.items[0]?.href;
  for(const [q,href] of [['what does koryo mean','/koryo.html#about-form'],['meaning of taegeuk 4','/taegeuk-4.html#about-form'],['koryo floor line','/koryo.html#about-form'],['what is new in taegeuk 5','/taegeuk-5.html#new-in-form'],
   ['new techniques in do-san','/do-san.html#new-in-form'],['who is yul-gok named after','/yul-gok.html#about-form'],['which form has the first knifehand block','/taegeuk-3.html?pose=12#player']])assert.equal(first(q),href,q);
+ // How to learn it: the plan of the lesson, whatever the time is that somebody has. The name alone, or “how to do” it, is the lesson.
+ for(const [q,href] of [['how to learn koryo','/koryo.html#learn-days'],['how to memorize taegeuk 5','/taegeuk-5.html#learn-days'],['learn taegeuk 1 in 20 days','/taegeuk-1.html#learn-days'],['a 20 minute plan to learn taegeuk 1','/taegeuk-1.html#learn-days'],
+  ['how long does it take to learn do-san','/do-san.html#learn-days'],['koryo part 2','/koryo.html#learn-days'],['how to do taegeuk 1','/taegeuk-1.html'],['taegeuk 3','/taegeuk-3.html']])assert.equal(first(q),href,q);
+ for(const f of forms)assert.ok(read(f.lessonUrl).includes('id="learn-days"'),f.id);
+ assert.equal(first('how to block'),'/techniques.html#basics');
  const answers=searchSite(site,'which form has the first knifehand block');assert.equal(answers.note,null);
  assert.deepEqual(answers.groups[0].items.map(i=>i.form.category),['wt','itf','ata'],'one form of each style');
  assert.equal(first('koryo'),'/koryo.html','the name alone is the lesson');assert.equal(first('first form'),'/taegeuk-1.html');
- assert.ok(searchSite(site,'taegeuk meaning').groups[0].items.every(i=>i.kind==='lesson'),'eight forms: no single answer');
+ const eight=searchSite(site,'taegeuk meaning').groups;assert.equal(eight[0].items[0].href,'/glossary.html#taegeuk','the word has an entry of its own');
+ assert.ok(eight.find(g=>g.id==='lessons').items.every(i=>i.kind==='lesson'),'eight forms: no single answer');
 });
 
 test('“trigram” and “gwae” find the eight Taegeuk forms in both searches, and with the name of a sign its form',()=>{

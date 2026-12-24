@@ -3,6 +3,7 @@
 .sh-toc a { display: inline-block; padding: 7px 14px; border-radius: 20px; border: 1px solid var(--gray-300); color: var(--navy); font-weight: 600; font-size: .88rem; }
 .sh-toc a:hover, .sh-toc a:focus-visible { border-color: var(--red); color: var(--red-dark); }
 
+#sh-form { margin: 22px 0 6px; }
 .sh-paths, .sh-styles { display: grid; gap: 16px; margin-top: 16px; }
 .sh-path, .sh-style { padding: 20px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); overflow-wrap: anywhere; }
 .sh-path { border-top: 4px solid var(--red); }
