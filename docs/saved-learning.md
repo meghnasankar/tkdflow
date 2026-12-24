@@ -28,6 +28,8 @@ Browser saves are not automatically uploaded at sign-in. An explicit My learning
 
 Days that are checked off in the plan are kept only in this browser, under `tkdflow.formDays.v1`, a list of day numbers for each form. They are not part of the account and are not study records. The switch "One move at a time" is kept with the other player settings under `tkdflow.player.v1`; the chosen part is not kept.
 
+Hands-free practice keeps two more of these settings: `pause`, the seconds after which the next move comes by itself (0, 2, 4 or 8; 0 means that it waits for Play), and `count`, whether it counts 3-2-1 first. Without a kept `count`, it counts when there is a pause. The rules are in `js/lib/practice.js`, the clock is in `js/animation/lesson-timeline.js`, and the large view is in `js/lib/hands-free.js`.
+
 ## Deployment
 
 Apply `supabase/learning.sql` to staging before publishing the frontend. It adds one private table and narrow functions, preserving existing profiles, discussions, roles and eligibility. There is no public learning feed or new moderator role. The table has RLS and no direct client-table grants; function calls require the signed-in user's matching account ID, confirmed email and valid profile. Only the 23 published lesson IDs and bounded pose indexes are accepted. Auth-user deletion cascades study records.

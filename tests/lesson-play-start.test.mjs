@@ -304,7 +304,7 @@ test('choosing a pose in the list brings the view back when it is out of sight, 
 });
 
 /* ── markup and stylesheet ── */
-const PRIMARY=['btn-prev','btn-play','btn-next','btn-step'],SECONDARY=['practice','range-from','range-to','speed','btn-first','btn-last','frame-prev','frame-next','btn-replay-move'];
+const PRIMARY=['btn-prev','btn-play','btn-next','btn-step'],SECONDARY=['practice','range-from','range-to','speed','next-move','btn-count','btn-first','btn-last','frame-prev','frame-next','btn-replay-move'];
 const groupOf=(html,name)=>html.match(new RegExp(`<div class="lesson-${name}"[^]*?\\n {8}</div>`))[0];
 test('all 23 lesson pages: start button over the view; time and Play follow the view, then the current move, then the tools; DOM order is the visual order',async()=>{
  assert.equal(forms.length,23);
@@ -327,7 +327,7 @@ test('all 23 lesson pages: start button over the view; time and Play follow the 
  try{
   parseInto(env.doc,env.doc.body,html.slice(html.indexOf('<main'),html.indexOf('</main>')+7));
   const region=env.doc.getElementById('player-region');
-  const tab=region.querySelectorAll('button,select,input,a').filter(e=>!e.closest('.lesson-view-toolbar, #character-loading, #voice-waiting, #voice-off, #lesson-offer, .pose-line')).map(e=>e.id);   // (From and To only show with “From … to …”, the five of “More” when it is open; a reload link shows only while loading, and the other three only while the voice loads, while it is off from the last visit, and at the end; the links of the pose have a test of their own, tests/pose-more.test.mjs)
+  const tab=region.querySelectorAll('button,select,input,a').filter(e=>!e.closest('.lesson-view-toolbar, #character-loading, #voice-waiting, #voice-off, #lesson-offer, .pose-line')).map(e=>e.id);   // (From and To only show with “From … to …”, the seven of “More” when it is open; a reload link shows only while loading, and the other three only while the voice loads, while it is off from the last visit, and at the end)
   assert.deepEqual(tab.slice(0,3+PRIMARY.length+SECONDARY.length),['voice-toggle','btn-start','lesson-progress',...PRIMARY,...SECONDARY]);
  }finally{env.restore();}
 });

@@ -319,3 +319,7 @@ test('a tab with a known under-13 result is not led to the pages for accounts',(
  assert.ok(find('account').groups.some(g=>g.items.some(i=>i.href==='/auth.html')));
  for(const q of ['account','password','sign up'])assert.ok(!urls(q).some(u=>/auth|profile/.test(u)),q);
 });
+
+test('who looks for practice without touching the phone finds the lesson tools on Start here first',()=>{
+ for(const q of ['hands free','hands-free','practice without touching','practice without touching the phone','pause between moves','pause after each move','countdown'])assert.equal(first(q)?.split(' ').at(-1),'/start-here.html#sh-tools',q);
+});

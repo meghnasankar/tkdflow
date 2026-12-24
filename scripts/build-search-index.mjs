@@ -68,7 +68,7 @@ const ALSO_ASKED = {
   'techniques.html': ['techniques', 'kicks', 'blocks', 'strikes', 'punches', 'moves'],
   'techniques.html#basics': ['how to block', 'step by step', 'basic techniques', 'basics', 'basic moves', 'how to do the basic techniques', 'techniques step by step', 'learn the basics'],
   'techniques/middle-punch.html#bt-fist-title': ['how to make a fist', 'make a fist', 'how to hold a fist', 'where does the thumb go', 'clench a fist'],
-  'start-here.html#sh-tools': ['slow motion', 'turn the camera', 'lesson controls', 'full screen', 'big screen', 'study view', 'repeat a part', 'loop', 'part by part', 'one move at a time', 'step by step', 'learn a form in a week'],
+  'start-here.html#sh-tools': ['slow motion', 'turn the camera', 'lesson controls', 'full screen', 'big screen', 'study view', 'repeat a part', 'loop', 'part by part', 'one move at a time', 'hands free', 'practice without touching the phone', 'pause between moves', 'pause after each move', 'countdown', 'step by step', 'learn a form in a week'],
   'glossary.html': ['glossary', 'dictionary', 'korean words', 'korean terms', 'terminology', 'vocabulary', 'itf words', 'itf terminology', 'pronunciation', 'how to say it in korean', 'hear korean words', 'pronounce', 'how to say', 'how to pronounce', 'korean pronunciation', 'korean words pronunciation', 'how to say korean words', 'how to pronounce korean words', 'how to pronounce taekwondo words'],
   'glossary.html#g-tenets': ['tenets', 'tenets of taekwondo', 'five tenets', 'itf tenets'],
   'glossary.html#g-counting': ['korean numbers', 'numbers in korean', 'count to ten', 'count to 10'],

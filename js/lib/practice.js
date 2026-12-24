@@ -1,7 +1,8 @@
-/* Practicing with the lesson player: which poses make up one movement, and what Play does when the player stops after each movement or
+/* Practicing with the lesson player: which poses make up one movement, and what Play does when the player stops or waits after each movement,
    repeats one, or repeats a part of the form (js/lib/form-parts.js). Pure functions; the clock that carries it out is LessonTimeline (js/animation/lesson-timeline.js). */
+import { REST } from '../animation/lesson-timeline.js';
 
-export const PRACTICE = ['on', 'step', 'repeat'];
+export const PRACTICE = ['on', 'step', 'wait', 'repeat'];
 
 /**
  * The form's movements as runs of poses. The poses of a combination (two kicks and a strike, say) carry the same movement number and stay
@@ -44,32 +45,41 @@ export function moveDone({ moves, motion, sounds, index, time, chosen }) {
 
 /* Seconds between two rounds of a part: enough to walk back to where it begins, a few steps away. */
 export const PART_REST = 6;
+/* Hands-free practice: the seconds the player can wait after each movement, until the learner has done it, and the seconds it counts down before it starts. */
+export const PAUSES = [2, 4, 8];
+export const COUNT = 3;
 
 /**
- * What to play for “One move at a time” (mode step), for a movement or a part that repeats (mode repeat), or for the whole form (mode on), from
+ * What to play for “One move at a time” (mode step, or mode wait: it goes on by itself after `wait` seconds), for a movement or a part that repeats (mode repeat), or for the whole form (mode on), from
  * this moment of the lesson.
  *   scope:  {from, to}, places in the list of movements: only these, and after the last one the first again. Without it, mode step goes through
  *           the whole form and mode repeat stays with one movement.
  *   chosen: the pose was picked, not played to, so its movement is shown from the beginning.
  *   going:  the lesson is playing already and just goes on under the new rule.
  *   silent: no voice, so there is nothing to hear in the ready position and Play begins with the first movement.
- * @returns {{start: number, stop: number|null, again: number|null, rest?: number}} for LessonTimeline.playPart(); no stop means the end of the form
+ * @returns {{start: number, stop: number|null, again: number|null, rest?: number, wait?: number, then?: function}} for LessonTimeline.playPart(); no stop means the end of the form
  */
-export function practicePart({ mode, scope = null, moves, motion, sounds, index, time, chosen = false, going = false, silent = false }) {
+export function practicePart({ mode, scope = null, moves, motion, sounds, index, time, chosen = false, going = false, silent = false, wait = 0 }) {
   const span = (n) => moveWindow(motion, moves[n], sounds);
-  const done = !going && moveDone({ moves, motion, sounds, index, time, chosen });
+  const done = !going && moveDone({ moves, motion, sounds, index, time, chosen }), stops = mode === 'step' || mode === 'wait';
+  // One movement of hands-free practice, and what follows it. After the last one the learner also needs the time to go back.
+  const leg = (n) => {
+    if (n === (scope ? scope.to : moves.length - 1)) return scope ? { stop: span(n).stop, again: span(scope.from).start, wait, rest: scope.from === n ? REST : PART_REST, then: () => leg(scope.from) } : { stop: null, again: null };
+    return { stop: span(n).stop, again: span(n + 1).start, wait, rest: 0, then: () => leg(n + 1) };
+  };
   let n = moveAt(moves, index), fresh = !going && chosen;
   if (scope) {
     if (n < scope.from || n > scope.to || (done && n === scope.to)) { n = scope.from; fresh = true; }
-    else if (done && mode === 'step') { n += 1; fresh = true; }
+    else if (done && stops) { n += 1; fresh = true; }
     const start = fresh ? span(n).start : time;
+    if (mode === 'wait') return { start, ...leg(n) };
     if (mode === 'step') return { start, stop: span(n).stop, again: null };
     return { start, stop: span(scope.to).stop, again: span(scope.from).start, rest: PART_REST };
   }
   if (mode === 'on') return { start: chosen ? span(n).start : time, stop: null, again: null };
   if (done) {
     fresh = true;
-    if (mode === 'step') n = time >= motion.DURATION ? 0 : n + 1;
+    if (stops) n = time >= motion.DURATION ? 0 : n + 1;
   }
   if (mode === 'repeat') {
     // In the ready position nothing moves: the first movement is what there is to repeat.
@@ -78,6 +88,7 @@ export function practicePart({ mode, scope = null, moves, motion, sounds, index,
     return { start: fresh ? start : time, stop, again: start };
   }
   if (n === 0 && silent && !going) { n = 1; fresh = true; }
+  if (mode === 'wait') return { start: fresh ? span(n).start : time, ...leg(n) };
   const { start, stop } = span(n);
   return { start: fresh ? start : time, stop: n === moves.length - 1 ? null : stop, again: null };
 }

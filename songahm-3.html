@@ -129,6 +129,7 @@
             <label class="speed-label practice-label" for="practice">Practice
               <select class="speed-select" id="practice" aria-describedby="practice-note" autocomplete="off">
                 <option value="on" selected>The whole form</option>
+                <option value="all">Repeat the whole form</option>
                 <optgroup label="Repeat a part: movements">
                   <option value="part-1">Part 1: 1 to 6</option>
                   <option value="part-2">Part 2: 7 to 10</option>
@@ -158,6 +159,16 @@
             <details class="lesson-tools" id="lesson-tools">
               <summary>More</summary>
               <div class="lesson-tools-box" role="group" aria-label="More playback">
+                <label class="speed-label lesson-next" for="next-move">After each move
+                  <select class="speed-select" id="next-move" autocomplete="off" disabled>
+                    <option value="on" selected>Go on</option>
+                    <option value="0">Wait for me</option>
+                    <option value="2">Wait 2 seconds</option>
+                    <option value="4">Wait 4 seconds</option>
+                    <option value="8">Wait 8 seconds</option>
+                  </select>
+                </label>
+                <button type="button" class="lesson-ctrl lesson-tool lesson-count" id="btn-count" role="switch" aria-checked="false" disabled><span class="step-track" aria-hidden="true"></span><span>Count <span>3-2-1</span> first</span></button>
                 <button type="button" class="lesson-ctrl lesson-tool" id="btn-first"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h2.2v13H3zM13.2 5.5v13L5.6 12zM21 5.5v13L13.4 12z" fill="currentColor"/></svg>First pose</button>
                 <button type="button" class="lesson-ctrl lesson-tool" id="btn-last"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M18.8 5.5H21v13h-2.2zM10.8 5.5v13l7.6-6.5zM3 5.5v13l7.6-6.5z" fill="currentColor"/></svg>Last pose</button>
                 <button type="button" class="lesson-ctrl lesson-tool" id="frame-prev"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15.5 5.5v13L8 12z" fill="currentColor"/></svg>Small step back</button>
@@ -192,7 +203,7 @@
         </div>
 
         <div class="lesson-view-note">
-          <p>New to this form? Turn on “One move at a time”, slow it down, and look from behind. Then choose a part under “Practice”: it repeats until you stop it. “Full screen” shows only the figure and its buttons, and the <a href="/companions/songahm-3.html">text version</a> has every move in words.</p>
+          <p>New to this form? Turn on “One move at a time”, slow it down, and look from behind. Then choose a part under “Practice”: it repeats until you stop it. “Full screen” shows only the figure and its buttons, and the <a href="/companions/songahm-3.html">text version</a> has every move in words. Do you practice away from the screen? Under “More”, choose after how many seconds the next move comes by itself.</p>
           <p>Drag the picture to look from any side. The camera stays where you put it when the performer turns. Left and right are the performer’s own.</p>
         </div>
         <p class="player-keys" id="player-keys">Keys (with the player selected): <kbd>←</kbd> <kbd>→</kbd> go back or on by one picture (Shift for a pose), <kbd>Home</kbd> <kbd>End</kbd> first/last pose, <kbd>Space</kbd> or <kbd>K</kbd> play/pause, <kbd>R</kbd> replay the current move once. Camera: <kbd>A</kbd> <kbd>D</kbd> move around (Shift for the next side), <kbd>W</kbd> <kbd>S</kbd> raise or lower, <kbd>+</kbd> <kbd>-</kbd> zoom, <kbd>0</kbd> reset, <kbd>B</kbd> from behind, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> whole body, armwork or footwork.</p>
