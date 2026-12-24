@@ -306,15 +306,18 @@ function render({index,playing,cause,time}) {
 /* On a phone the list is far below the view, so choosing a pose there seemed to do nothing; held sideways, so are the camera buttons. If most of the view is out of sight,
    the page goes back to it; the pose's name and instruction follow just below. While half of it can be seen, nothing moves.
    It waits a moment first: the second tap of a quick double tap would land on whatever had just come under the finger.
-   A part that starts to play goes on and on, so there (`controls`) Pause has to be in sight too. */
+   A part that starts to play goes on and on, so there (`controls`) Pause has to be in sight too, and not behind the picture, which stays at the top while the page goes by. */
 let returning = 0;
 function showView(controls = false, wait = 350) {
   clearTimeout(returning);
   returning = setTimeout(() => {
-    const wrap = canvas.closest('.canvas-wrap'), box = wrap.getBoundingClientRect();
+    const wrap = canvas.closest('.canvas-wrap'), region = wrap.parentNode, box = wrap.getBoundingClientRect();
     const top = document.querySelector('.navbar')?.getBoundingClientRect().bottom || 0;
-    const play = $('btn-play').getBoundingClientRect(), away = controls && (play.top < top || play.bottom > window.innerHeight);
-    if (away || Math.min(box.bottom, window.innerHeight) - Math.max(box.top, top) < box.height / 2) wrap.parentNode.scrollIntoView({ block: 'start' });   // (its box: the picture itself moves along with the page)
+    const play = $('btn-play').getBoundingClientRect(), away = controls && (play.top < Math.max(top, box.bottom) || play.bottom > window.innerHeight);
+    if (!away && Math.min(box.bottom, window.innerHeight) - Math.max(box.top, top) >= box.height / 2) return;
+    // On a phone held sideways the picture and Pause are higher than the window: there Pause comes to the lower edge, with as much of the picture as fits above it.
+    if (controls && top + play.bottom - region.getBoundingClientRect().top > window.innerHeight) $('btn-play').scrollIntoView({ block: 'end' });
+    else region.scrollIntoView({ block: 'start' });   // (its box: the picture itself moves along with the page)
   }, wait);
 }
 
@@ -350,7 +353,7 @@ const lifecycle = createLifecyclePause({ doc: document, win: window, player, onH
    movement it is the whole movement, as everywhere in that mode, and while repeating it starts the movement over. */
 function replayMove(){
   if($('btn-replay-move')?.disabled)return;
-  if(mode()==='on')player.playMove(player.index,replayWindow(MOTION,player.index,sounds));
+  if(mode()==='on'||(mode()==='repeat'&&area()))player.playMove(player.index,replayWindow(MOTION,player.index,sounds));   // also while a part is chosen: the button says “once”
   else if(step)player.playMove(player.index,moveWindow(MOTION,moves[moveAt(moves,player.index)],sounds));
   else{chosen=true;player.playPart(partFrom(false));}
 }

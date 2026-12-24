@@ -125,7 +125,7 @@ export function lessonLine(form) {
 export function posesNote(form, page) {
   const { studyPoses } = facts[form.id], ends = 'the ready position is there at the start and the end';
   if (page.posesNote) return page.posesNote;
-  return `The lesson shows ${studyPoses} poses for the ${form.moves} movements: ${studyPoses > form.moves + 2 ? `a movement with more than one part has a pose for each part, and ${ends}` : ends}.`;
+  return `The lesson shows ${studyPoses} poses for the ${form.moves} movements: ${studyPoses > form.moves + 2 ? `a movement made of several moves has a pose for each move, and ${ends}` : ends}.`;
 }
 
 /** The plan under the player: a part a day, each time with the parts before it, and the whole form on the last day. */

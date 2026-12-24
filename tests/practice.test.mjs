@@ -353,6 +353,29 @@ test('a link opens the part or the movements it names, paused; the page offers t
  const p=await page('won-hyo',{search:'?pose=7'});try{assert.equal(p.pose(),7,'old links lead where they did');assert.equal(p.$('pose-link').textContent,'Link to pose 7');}finally{await p.stop();}
 });
 
+test('Replay move plays the movement once and stops, also while a part is chosen; then Play goes on with the part',async()=>{
+ const p=await page('taegeuk-1');try{
+  p.tap(9);p.click('btn-replay-move');await p.run(()=>!p.playing());const end=p.time();   // the whole form
+  p.change('practice','part-2');p.tap(9);
+  for(const again of [()=>p.click('btn-replay-move'),()=>p.key('r')]){
+   again();assert.ok(p.playing());await p.run(()=>!p.playing());assert.equal(p.pose(),9,'it stops on its own pose');near(p.time(),end,'as with the whole form');assert.equal(p.$('practice').value,'part-2','the part stays chosen');
+  }
+  p.click('btn-play');assert.ok(p.playing());await p.run(()=>p.pose()===10);await p.run(()=>p.player.resting,200);near(p.time(),p.win(partsOf('taegeuk-1',lesson('taegeuk-1').poses)[1].to).stop,'to the end of the part');
+ }finally{await p.stop();}
+});
+
+test('a part that starts from the list brings Pause into sight: not under the header, not behind the picture, not below a low window',async()=>{
+ const p=await page('taegeuk-1'),wrap=p.$('lesson-canvas').closest('.canvas-wrap'),region=wrap.parentNode,at=(el,top,bottom)=>{el.getBoundingClientRect=()=>({top,bottom,height:bottom-top});},play=p.$('btn-play');
+ const go=async(high,picture,button,from)=>{env.win.innerHeight=high;at(wrap,...picture);at(region,from,from+900);at(play,...button);env.doc.scrolls.length=0;p.$('move-list').querySelector('.part-play').dispatchEvent(env.event('click',{bubbles:true}));await new Promise(r=>setTimeout(r,420));const [last]=env.doc.scrolls.slice(-1);return last?[last.element.id||'player',last.options.block]:null;},{env}=p;
+ at(p.env.doc.querySelector('.navbar')??play,0,69);
+ try{
+  assert.equal(await go(720,[84,429],[481,533],84),null,'both can be seen: nothing moves');
+  assert.deepEqual(await go(720,[69,415],[290,342],-107),[region.id||'player','start'],'Pause is behind the picture, which stays at the top');
+  assert.deepEqual(await go(720,[264,609],[700,752],264),[region.id||'player','start'],'Pause is below the window');
+  assert.deepEqual(await go(292,[84,284],[336,388],84),['btn-play','end'],'a phone held sideways: both do not fit, and Pause comes first');
+ }finally{await p.stop();}
+});
+
 test('“Practice this part” in the list and the plan start the part; days that are checked off stay, for this form only',async()=>{
  const p=await page('taegeuk-1');try{
   const plays=p.$('move-list').querySelectorAll('.part-play');assert.equal(plays.length,3);plays[1].dispatchEvent(p.env.event('click',{bubbles:true}));
