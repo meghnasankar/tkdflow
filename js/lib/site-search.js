@@ -12,6 +12,7 @@ import { normalize, plain, applyState, exactNameMatches, matchRank, firstForms, 
 import { answerFor, wording, techniqueFor, letterDistance, soundKey } from './did-you-mean.js';
 import { ALL_OF_A_KIND } from './move-names.js';
 import { titleOf } from './form-name.js';
+import { placeText } from './saved-place.js';
 
 export const MAX_QUERY = 80;
 export const INDEX_URL = '/data/search-index.json';
@@ -266,7 +267,7 @@ function firstWith({ forms }, asked) {
     if (rank < 3 && !(so?.rank <= rank)) best.set(form.category, { rank, form, name, pose });
   }
   return [...best.values()].map(({ form, name, pose }) => ({ kind: 'about', form, rank: 0, title: `${titleOf(form)}: ${name.toLowerCase()}`, ko: form.koreanName, href: `/${form.lessonUrl}?pose=${pose}#player`,
-    note: `For the first time in the ${form.organization} forms here, at pose ${pose}` }));
+    note: `For the first time in the ${form.organization} forms here, at ${placeText(form.id, pose - 1)}` }));
 }
 const lessonItem = (form, rank) => ({ kind: 'lesson', form, rank, title: titleOf(form), ko: form.koreanName, href: `/${form.lessonUrl || `forms.html?q=${encodeURIComponent(form.name)}`}`,
   note: [...(form.first ? [form.first.title, `usually learned as a ${form.first.learned}`] : [form.organization, form.beltLabel]), `${form.moves} movements`].join(' · '), more: form.lessonUrl ? { href: `/companions/${form.id}.html`, text: 'Read or print' } : null });
@@ -279,7 +280,7 @@ function lessons(site, asked) {
   if (named) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: named, rank: 0, title: `${titleOf(named)}: names only`, ko: named.koreanName, href: `/companions/${named.id}.html#names`,
     note: `The name of every move in order${named.category === 'ata' ? '' : ', in English and Korean'}, to print`, more: { href: `/${named.lessonUrl}`, text: 'Open the lesson' } }]);
   if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${titleOf(form)}: ${large ? 'large print' : 'picture chart and text'}`, ko: form.koreanName, href: `/companions/${form.id}.html${large ? '#large' : ''}`,
-    note: large ? 'Big letters and pictures, to print' : 'Every pose with its picture and its words, to read or print, also in large print', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
+    note: large ? 'Big letters and pictures, to print' : 'Every movement with its picture and its words, to read or print, also in large print', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
   const fact = formFact(site, asked, (form) => lessonItem(form, 0)) || countedOn(site, asked, (form) => lessonItem(form, 0));
   if (fact) return { ...group('lessons', 'Form lessons', fact), told: true };
   const told = [...aboutForm(site, asked), ...firstWith(site, asked)], only = told.length === 1 ? new Set([told[0].form.id]) : null;
@@ -316,19 +317,19 @@ const asksHow = (asked) => /^\s*how (?:to|do|can|should)\b/i.test(asked.text);
 function techniques(site, asked) {
   // Geumgang-makgi is the name of a block, not “makgi in Keumgang.”
   const own = site.words.some((w) => nameRank(w.names, asked) === 0), told = own && techniqueFor(site.forms, asked.text)?.place ? null : techniqueFor(site.forms, asked.text), words = told ? readAsked(told.words) : asked, found = [];
-  if (told?.place) found.push({ rank: 0, weight: 1e6, title: sentence(told.words) + told.place, href: told.href, note: 'Every pose with it, each opens the lesson at that pose' });
+  if (told?.place) found.push({ rank: 0, weight: 1e6, title: sentence(told.words) + told.place, href: told.href, note: 'Every movement with it. Each link opens the lesson there.' });
   for (const t of site.techniques) {
     if (t.key.startsWith('#') && !words.telling.some((word) => t.key[1] === word)) continue;   // “front kick” asks for all of them, not for each of ATA's numbers
     const rank = nameRank(t.names, words);
-    if (rank < 4) found.push({ rank, weight: t.poses, title: sentence(t.key), href: link('/techniques.html', t.key), note: `${t.poses} pose${t.poses === 1 ? '' : 's'} in ${someLessons(site, t.lessons)}${t.ours && !t.key.includes(t.ours) ? `. ATA’s name for our “${t.ours}”` : ''}` });
+    if (rank < 4) found.push({ rank, weight: t.poses, title: sentence(t.key), href: link('/techniques.html', t.key), note: `${t.poses === 1 ? 'Once' : `${t.poses} times`} in ${someLessons(site, t.lessons)}${t.ours && !t.key.includes(t.ours) ? `. ATA’s name for our “${t.ours}”` : ''}` });
   }
   const held = [];
   for (const s of site.stances) {
     const rank = nameRank(s.names, words);
-    if (rank < 4) held.push({ rank, weight: s.lessons.length, title: sentence(s.key), href: link('/techniques.html', s.key), note: `Every pose in it, in ${someLessons(site, s.lessons)}${s.ours ? `. ATA’s name for our “${s.ours}”` : ''}` });
+    if (rank < 4) held.push({ rank, weight: s.lessons.length, title: sentence(s.key), href: link('/techniques.html', s.key), note: `Every movement in it, in ${someLessons(site, s.lessons)}${s.ours ? `. ATA’s name for our “${s.ours}”` : ''}` });
   }
   // “Ap chagi”, “아래막기” or “sitting stance”: the finder knows more names than the index has. A word that is exactly that comes first.
-  if (told && !found.length && !held.length) return group('techniques', 'Techniques', [{ rank: 3, last: true, title: sentence(told.words), href: told.href, note: 'Every pose with it, each opens the lesson at that pose' }]);
+  if (told && !found.length && !held.length) return group('techniques', 'Techniques', [{ rank: 3, last: true, title: sentence(told.words), href: told.href, note: 'Every movement with it. Each link opens the lesson there.' }]);
   // The finder knows a stance by its whole name: “horse” alone finds nothing there.
   const typed = !found.length && held.length ? held[0].title.toLowerCase() : words.telling.map((w, i) => (site.techniques.some((t) => nameHas(t.names[0], { ...words.words[i], one: w, same: [] })) ? w : words.words[i].one)).join(' ');
   return group('techniques', 'Techniques', [...found, ...held], { href: told?.href || link('/techniques.html', typed), text: 'in the technique finder' });
@@ -443,8 +444,9 @@ function movesOf(site, { text }, lesson) {
   const form = oneForm(site, said ? text.replace(said, ' ') : text, AROUND_ALL);
   if (!form) return null;
   const item = lesson(form), last = /^last$/i.test(word), n = last ? form.moves : Number(digits || counted) || ORDINALS.indexOf(word?.toLowerCase()) + 1;
-  if (said && (before || after) && !last) return [{ ...item, title: `${titleOf(form)}: pose ${n}`, href: `${item.href}?pose=${n}#player`, note: 'The lesson opens at this pose' }];
-  if (said && n > 0 && n <= form.moves) return [{ ...item, title: `${titleOf(form)}: movement ${n}${last ? ', the last one' : ''}`, href: `${item.href}?moves=${n}-${n}#player`, note: 'The lesson opens at this movement, and Play repeats it' }];
+  const pose = said && (before || after) && !last, place = pose ? placeText(form.id, n - 1) : '';
+  if (place) return [{ ...item, title: `${titleOf(form)}: ${place}`, href: `${item.href}?pose=${n}#player`, note: `Pose ${n} of the lesson. It opens there.` }];
+  if (said && !pose && n > 0 && n <= form.moves) return [{ ...item, title: `${titleOf(form)}: movement ${n}${last ? ', the last one' : ''}`, href: `${item.href}?moves=${n}-${n}#player`, note: 'The lesson opens at this movement, and Play repeats it' }];
   return [{ ...item, title: `${titleOf(form)}: ${said ? '' : 'all '}${form.moves} movements${said ? '' : ' in order'}`, href: `${item.href}#moves-title`,
     note: `The list beside the player has each one with its English${form.category === 'ata' ? '' : ' and Korean'} name`, more: said ? item.more : { href: `/companions/${form.id}.html#names`, text: 'Print the names' } }];
 }
@@ -535,7 +537,7 @@ function inKorean(site, { words: said, sure }, asked, options) {
   if (one) return answer([group('words', 'Taekwondo words', lookUp(site, one, options).groups.find((g) => g.id === 'words').items.filter((item) => item.rank === 0)), page('count to ten', 'g-counting')]);
   const meant = lookUp(site, ALSO_SAID[single(wordsOf(said).join(' '))] || said, options), spoken = inBothStyles(meant.groups.find((g) => g.id === 'words'), meant.groups);
   if (form) {
-    const named = form.category === 'ata' ? 'The moves of the ATA’s forms have English names here: we found no source for Korean ones.' : `The list “All poses” has the Korean name of each move, as ${form.category === 'itf' ? 'ITF' : 'WT'} schools say it.`;
+    const named = form.category === 'ata' ? 'The moves of the ATA’s forms have English names here: we found no source for Korean ones.' : `The list “All movements” has the Korean name of each move, as ${form.category === 'itf' ? 'ITF' : 'WT'} schools say it.`;
     const lesson = { ...lessonItem(form, 0), href: `/${form.lessonUrl}${form.category === 'ata' ? '' : '#moves-title'}`, note: named };
     return answer([group('lessons', 'Form lessons', [lesson]), spoken?.best < 2 ? spoken : null].filter(Boolean));
   }

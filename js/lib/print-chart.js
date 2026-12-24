@@ -81,7 +81,7 @@ export function namesSheets(rows) {
 }
 function markNames(chart) {
   const list = chart.querySelector('.cp-poses'), said = (li, name) => li.querySelector(name)?.textContent || '';
-  const { size, number, column, air, first } = namesSheets([...list.querySelectorAll('li[id]')].map((li) => ({ no: said(li, '.cp-no'), name: said(li, '.cp-name'), korean: said(li, '.cp-ko') || said(li, '.cp-also'), starts: !!li.querySelector('.cp-part') })));
+  const { size, number, column, air, first } = namesSheets([...list.querySelectorAll('li[id]')].map((li) => ({ no: said(li, '.cp-no').replace(/ \(.*$/, ''), name: said(li, '.cp-name'), korean: said(li, '.cp-ko') || said(li, '.cp-also'), starts: !!li.querySelector('.cp-part') })));
   for (const [name, value] of [['size', `${size}pt`], ['number', `${number.toFixed(1)}em`], ['column', `${column.toFixed(1)}em`], ['air', `${(air / 2).toFixed(2)}mm`]]) list.style.setProperty(`--names-${name}`, value);
   if (first.length > 1) markSheets(chart, 'names', first);
 }

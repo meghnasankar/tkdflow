@@ -351,8 +351,8 @@ test('a link opens the part or the movements it names, paused; the page offers t
    assert.equal(p.$('pose-link').textContent,words);assert.ok(p.$('pose-link').getAttribute('href').endsWith(`/won-hyo.html${search}#player`),p.$('pose-link').getAttribute('href'));
   }finally{await p.stop();}
  }
- for(const search of ['?part=9','?part=x','?moves=20-17','?moves=3-99']){const p=await page('won-hyo',{search});try{assert.equal(p.$('practice').value,'on',search);assert.equal(p.pose(),1);assert.match(p.$('player-status').textContent,/The lesson starts at pose 1\./,search);}finally{await p.stop();}}
- const p=await page('won-hyo',{search:'?pose=7'});try{assert.equal(p.pose(),7,'old links lead where they did');assert.equal(p.$('pose-link').textContent,'Link to pose 7');}finally{await p.stop();}
+ for(const search of ['?part=9','?part=x','?moves=20-17','?moves=3-99']){const p=await page('won-hyo',{search});try{assert.equal(p.$('practice').value,'on',search);assert.equal(p.pose(),1);assert.match(p.$('player-status').textContent,/The lesson starts at the beginning\./,search);}finally{await p.stop();}}
+ const p=await page('won-hyo',{search:'?pose=7'});try{assert.equal(p.pose(),7,'old links lead where they did');assert.equal(p.$('pose-link').textContent,'Link to movement 6');}finally{await p.stop();}
 });
 
 test('Replay move plays the movement once and stops, also while a part is chosen; then Play goes on with the part',async()=>{
@@ -502,7 +502,7 @@ test('hands-free: Previous, Next and a pose go on with that move, without counti
 test('“Repeat the whole form” begins again after a longer pause, with and without hands-free; the page keeps its link to the pose',async()=>{
  for(const pause of [0,2]){
   const p=await page('taegeuk-1',{before:()=>localStorage.setItem('tkdflow.player.v1',JSON.stringify({step:!!pause,pause,count:false}))}),end=lesson('taegeuk-1').motion.DURATION;try{
-   p.change('practice','all');assert.equal(p.$('part-bar').hidden,true);assert.equal(p.$('pose-link').textContent,'Link to pose 1');
+   p.change('practice','all');assert.equal(p.$('part-bar').hidden,true);assert.equal(p.$('pose-link').textContent,'Link to the ready position');
    assert.equal(p.note(),pause?'Waits 2 seconds after each move, then goes on by itself. Repeats the whole form until you stop it.':'Repeats the whole form until you stop it.');
    p.tap(p.moves.length);p.click('btn-play');await p.run(()=>p.player.resting&&p.time()===end,120);let s=0;const words=new Set();
    while(p.player.resting){words.add(p.$('part-rest').textContent);if(!p.$('part-rest').hidden)assert.equal(p.$('player-region').querySelector('.mat-name').textContent,p.$('part-rest').textContent,'in the large view too');await frames(p,1);s+=.05;}

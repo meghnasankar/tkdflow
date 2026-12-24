@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { withArticle } from '../js/lib/move-quiz.js';
+import { placeText } from '../js/lib/saved-place.js';
 import { STYLES, groupWords, inStyle } from '../js/lib/word-practice.js';
 import { wordLevels } from './build-theory.mjs';
 
@@ -69,11 +70,13 @@ function otherName(t, other, label) {
   return `${label}: ${esc(other.term)}${other.hangul === t.hangul ? '' : ` <span lang="ko">${esc(other.hangul)}</span>`}${other.english === t.english ? '' : ` (${esc(other.english)})`}`;
 }
 
+/** “Taegeuk Sam Jang, movement 7: Left knifehand block”. The data name the pose, as the address does; people count movements. */
+const exampleWords = ({ href, label }) => label.replace(/pose (\d+)(?=: )/, (_, n) => placeText(href.match(/^\/([\w-]+)/)[1], n - 1));
 /** What an entry says in one style. `other` is the line about the other one. */
 function face(t, data, tag, other) {
   const line = (kind, content) => (content ? `\n<p class="gl-${kind}">${content}</p>` : '');
   const apart = t.elsewhere && data.terms.find((x) => x.id === t.elsewhere.word);
-  const see = [t.example && `<a href="${esc(t.example.href)}">${esc(t.example.label)}</a>`, ...(t.how || [])].filter(Boolean).join(' · ');
+  const see = [t.example && `<a href="${esc(t.example.href)}">${esc(exampleWords(t.example))}</a>`, ...(t.how || [])].filter(Boolean).join(' · ');
   return `<h3><span class="gl-term">${esc(t.term)}</span>${t.hangul ? ` <span class="gl-ko" lang="ko">${esc(t.hangul)}</span>` : ''}</h3>
 <p class="gl-en">${esc(t.english)} <span class="gl-org">${tag}</span></p>${line('also', t.lesson && `In the lessons: ${esc(t.lesson)}`)
   }${line('plain', t.plain && esc(t.plain).replace(/[\u3131-\u318E\uAC00-\uD7A3]+/g, '<span lang="ko">$&</span>'))

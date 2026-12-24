@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
 import { addDays, localDay } from '../js/lib/practice-plan.js';
-import { nextHidden, parseSaved, scrollNeeded, lineUp, testCounts } from '../js/lib/test-yourself.js';
+import { nextHidden, parseSaved, scrollNeeded, lineUp, testLabels } from '../js/lib/test-yourself.js';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const lessons = JSON.parse(read('data/forms.json')).filter((f) => f.lessonUrl).map((f) => f.id);
@@ -49,7 +49,7 @@ function snapshot(main) {   // (the first line of a printed sheet stands on pape
   return out.join('|');
 }
 
-test('each lesson: starting the test hides name, instruction, turn and kihap of every pose and leaves number and count; stopping gives all back', async () => {
+test('each lesson: starting the test hides name, instruction, turn and kihap of every pose and leaves only the number of the movement; stopping gives all back', async () => {
   for (const id of lessons) {
     const p = await open(id);
     assert.ok(visible(p.toggle), `${id}: the button appears`);
@@ -58,9 +58,10 @@ test('each lesson: starting the test hides name, instruction, turn and kihap of 
       assert.deepEqual(p.sees(n), [], `${id} pose ${n}: nothing of the answer is there`);
       assert.ok(!visible(p.$(`#pose-${n} .cp-head`)), `${id} pose ${n}: no Korean name either`);
       assert.ok(!visible(p.$(`#pose-${n} .cp-fig`)), `${id} pose ${n}: the picture would tell the move, and its arrow the turn`);
-      const count = p.$(`#pose-${n} .cp-count`).textContent, said = p.button(n).textContent;
-      if (/\([a-z]+\)/.test(count)) assert.match(said, /^Pose \d+ Movement \d+ \(\d\)$/, `${id} pose ${n}: “${count}” does not tell the kick or the punch`);
-      else assert.equal(said, `Pose ${n} ${count}`, `${id} pose ${n}`);
+      const label = p.$(`#pose-${n} .cp-head a`).textContent, said = p.button(n).textContent;
+      if (label.includes('(')) assert.match(said, /^Movement \d+ \(picture \d of \d\)$/, `${id} pose ${n}: “${label}” does not tell the kick or the punch`);
+      else assert.equal(said, label, `${id} pose ${n}`);
+      assert.doesNotMatch(p.mark(n).getAttribute('aria-label'), /kick|punch|block|strike/, `${id} pose ${n}: nor does the name of its other button`);
       assert.equal(p.button(n).getAttribute('aria-expanded'), 'false');
       assert.ok(visible(p.button(n)) && !visible(p.mark(n)), `${id} pose ${n}: no mark before it is shown`);
     }
@@ -84,12 +85,12 @@ test('a tap or key on a row shows the pose, says it once and leaves the focus; t
   assert.deepEqual(p.sees(3), [], 'only this one');
   assert.equal(p.button(2).getAttribute('aria-expanded'), 'true');
   assert.equal(status.getAttribute('role'), 'status');
-  assert.equal(status.textContent, 'Pose 2: Double knifehand block. Turn left 90°. Turn left into a back stance. Extend the front knifehand while the other hand guards your body.');
+  assert.equal(status.textContent, 'Movement 1: Double knifehand block. Turn left 90°. Turn left into a back stance. Extend the front knifehand while the other hand guards your body.');
   assert.equal(said, 1, 'one message');
   p.button(2).click();
   assert.deepEqual(p.sees(2), []);
   assert.equal(status.textContent, '', 'no old answer left to read');
-  assert.equal(p.$('#cp-next').textContent, 'Show pose 2', 'it is the next one again');
+  assert.equal(p.$('#cp-next').textContent, 'Show movement 1', 'it is the next one again');
   p.env.restore();
 });
 
@@ -100,7 +101,7 @@ test('only the names: the rest stays readable, a tap anywhere on the row shows t
   assert.deepEqual(p.sees(2), ['.cp-say', '.cp-turn']);
   p.$('#pose-2 .cp-say').click();
   assert.deepEqual(p.sees(2), ['.cp-name', '.cp-say', '.cp-turn']);
-  assert.equal(p.$('#cp-status').textContent, 'Pose 2: Double knifehand block.');
+  assert.equal(p.$('#cp-status').textContent, 'Movement 1: Double knifehand block.');
   p.$('#pose-2 .cp-say').click();
   assert.deepEqual(p.sees(2), ['.cp-name', '.cp-say', '.cp-turn'], 'a tap on the text of a shown pose does not take it away');
   p.choose('all');
@@ -119,7 +120,7 @@ test('the picture alone is a hint for the next pose: a second press takes it awa
   assert.ok(picture(2) && !picture(3), 'only the pose that is asked for');
   assert.deepEqual(p.sees(2), [], 'its words stay hidden');
   assert.equal(hint.getAttribute('aria-pressed'), 'true');
-  assert.equal(p.$('#cp-status').textContent, 'The picture of pose 2 is shown.');
+  assert.equal(p.$('#cp-status').textContent, 'The picture is shown: movement 1.');
   assert.equal(p.button(2).getAttribute('aria-expanded'), 'false', 'the pose still counts as hidden');
   same(p.env.doc.activeElement, hint, 'focus stays on the button');
   hint.click();
@@ -137,13 +138,17 @@ test('the picture alone is a hint for the next pose: a second press takes it awa
 
 /* Widths measured in the site's font, in em: the bar has to hold them in one row, whatever the numbers are, or “Not sure” moves under the thumb. */
 test('the bar keeps room for the longest labels from the start, and its three buttons stand in one row from 320 px on', () => {
-  const css = readFileSync(new URL('../css/companion.css', import.meta.url), 'utf8'), LABEL = { next: 6.85, hint: 3.7, 'to-list': 6.2 };
-  const room = Object.fromEntries(['next', 'to-list'].map((id) => [id, Number(new RegExp(`#cp-${id} \\{ min-width: calc\\(([\\d.]+)em \\+ 2 \\* var\\(--side\\)\\)`).exec(css)?.[1])]));
-  for (const [id, em] of Object.entries(room)) assert.ok(em >= LABEL[id], id);
-  const [, narrow, less] = /@media \(max-width: ([\d.]+)em\) \{ \.cp-bar \{ --side: (\d+)px; \} \}/.exec(css).map(Number), [, small, rem] = /@media \(max-width: ([\d.]+)em\) \{ \.cp-bar \.btn \{ font-size: ([\d.]+)rem; \} \}/.exec(css).map(Number);
-  for (const width of [320, 340, 343, 344, 360, 375, 384, 385, 390, 402]) {
-    const side = width <= narrow * 16 ? less : 12, font = 16 * (width <= small * 16 ? rem : 0.95);
-    const needs = (room.next + LABEL.hint + room['to-list']) * font + 6 * side + 16;
+  // Widths of the longest labels in em, with their borders, measured in a browser: “Show 24 (3 of 3)”, with “movement” on a wider screen, “Picture”, “Your list: 52”.
+  const css = readFileSync(new URL('../css/companion.css', import.meta.url), 'utf8'), LABEL = { next: 8.1, wide: 13.7, hint: 3.75, 'to-list': 6.1 };
+  const reserved = (id) => [...css.matchAll(new RegExp(`#cp-${id} \\{ min-width: calc\\(([\\d.]+)em \\+ 2 \\* var\\(--side\\)\\)`, 'g'))].map((m) => Number(m[1])), [wide, next] = reserved('next'), [list] = reserved('to-list');
+  assert.ok(wide >= LABEL.wide && next >= LABEL.next && list >= LABEL['to-list'], `${wide} ${next} ${list}`);
+  const word = Number(/@media \(max-width: ([\d.]+)em\) \{ #cp-next \{[^}]*\} \.cp-word \{ position: absolute; width: 1px; height: 1px; overflow: hidden;/.exec(css)[1]) * 16;
+  const sides = [...css.matchAll(/@media \(max-width: ([\d.]+)em\) \{ \.cp-bar \{ --side: (\d+)px; \}/g)].map((m) => [m[1] * 16, Number(m[2])]), fonts = [...css.matchAll(/@media \(max-width: ([\d.]+)em\) \{[^@]*?\.cp-bar \.btn \{ font-size: ([\d.]+)rem; \}/g)].map((m) => [m[1] * 16, Number(m[2])]);
+  assert.deepEqual([sides.length, fonts.length], [2, 2]);
+  const at = (rules, width, usual) => rules.filter(([max]) => width <= max).at(-1)?.[1] ?? usual;
+  for (const width of [320, 340, 352, 353, 360, 375, 384, 385, 390, 402, 412, 416, 417, 430, 480, 512, 513, 600]) {
+    const side = at(sides, width, 12), font = 16 * at(fonts, width, .95);
+    const needs = ((width <= word ? next : wide) + LABEL.hint + list) * font + 6 * side + 16;
     assert.ok(needs <= width - 32, `${width}: ${needs}`);
   }
 });
@@ -163,8 +168,9 @@ test('the lower button goes through all hidden poses and keeps the focus; at the
   p.button(10).click();
   for (let i = 1; i < p.count; i++) {
     const n = i + 10 <= p.count ? i + 10 : i + 10 - p.count;
-    if (n === 1) { assert.equal(next.textContent, 'Go to pose 1', 'from the end back to the front'); next.click(); }
-    assert.equal(next.textContent, `Show pose ${n}`);
+    if (n === 1) { assert.equal(next.textContent, 'Go to the start', 'from the end back to the front'); next.click(); }
+    const asked = p.button(n).textContent;
+    assert.equal(next.textContent, `Show ${n === 1 ? 'the start' : n === p.count ? 'the end' : asked.replace('Movement', 'movement').replace('(picture ', '(')}`);
     assert.ok(p.row(n).classList.contains('is-next'));
     next.click();
     assert.ok(p.sees(n).includes('.cp-name'), `pose ${n}`);
@@ -173,7 +179,7 @@ test('the lower button goes through all hidden poses and keeps the focus; at the
   assert.equal(next.textContent, 'Finish');
   next.click();
   same(p.env.doc.activeElement, p.$('#cp-result-title'), 'the list at the end');
-  assert.match(p.$('#cp-result-text').textContent, /^You have seen every pose\. You have not marked a pose/);
+  assert.match(p.$('#cp-result-text').textContent, /^You have seen every movement\. You have not marked a movement/);
   assert.doesNotMatch(p.main.textContent, /\d\s*%|well done|great|score/i, 'no score and no praise');
   p.env.restore();
 });
@@ -187,16 +193,16 @@ test('marked poses are listed with the lesson link, can be gone through alone, a
   assert.equal(p.$('#cp-to-list').textContent, 'Your list: 2');
   assert.equal(p.$('#cp-to-list').disabled, false);
   const items = () => p.$('#cp-unsure').children.map((li) => [li.querySelector('a').getAttribute('href'), li.textContent]);
-  assert.deepEqual(items(), [['/koryo.html?pose=3#player', 'Pose 3 Movement 2 (1) · Right side kick'], ['/koryo.html?pose=5#player', 'Pose 5 Movement 2 (3) · Right knifehand strike']]);
+  assert.deepEqual(items(), [['/koryo.html?pose=3#player', 'Movement 2 (kick 1 of 2) · Right side kick'], ['/koryo.html?pose=5#player', 'Movement 2 (strike) · Right knifehand strike']]);
   p.$('#cp-again').click();
   same(p.env.doc.activeElement, p.button(3), 'at the first of them');
-  assert.deepEqual(items().map((i) => i[1]), ['Pose 3 Movement 2 (1)', 'Pose 5 Movement 2 (3)']);
+  assert.deepEqual(items().map((i) => i[1]), ['Movement 2 (picture 1 of 3)', 'Movement 2 (picture 3 of 3)']);
   assert.ok(p.sees(4).includes('.cp-name') && !p.sees(3).length && !p.sees(5).length, 'only these are hidden');
-  next.click(); assert.equal(next.textContent, 'Go to pose 5');
-  next.click(); assert.equal(next.textContent, 'Show pose 5');
+  next.click(); assert.equal(next.textContent, 'Go to movement 2 (3 of 3)');
+  next.click(); assert.equal(next.textContent, 'Show movement 2 (3 of 3)');
   next.click(); assert.equal(next.textContent, 'See your list');
   p.mark(3).click();
-  assert.deepEqual(items().map((i) => i[1]), ['Pose 5 Movement 2 (3) · Right knifehand strike'], 'the mark can be taken away');
+  assert.deepEqual(items().map((i) => i[1]), ['Movement 2 (strike) · Right knifehand strike'], 'the mark can be taken away');
   p.$('#cp-stop').click();
   assert.ok(visible(p.$('#cp-unsure')), 'the list stays after the test');
   same(p.env.doc.activeElement, p.toggle, 'focus at the start button');
@@ -210,18 +216,18 @@ test('marked poses that are not neighbors: the button first goes to the next one
   const p = await open('koryo', { session: { [KEY]: JSON.stringify({ unsure: [9, 18, 19] }) } }), next = p.$('#cp-next');
   p.$('#cp-bar').rect = { top: 600, bottom: 660, height: 60 };
   p.$('#cp-again').click();
-  assert.equal(next.textContent, 'Show pose 9', 'the first one is in sight already');
+  assert.equal(next.textContent, 'Show movement 6 (1 of 3)', 'the first one is in sight already');
   next.focus();
   next.click();
-  assert.equal(next.textContent, 'Go to pose 18');
+  assert.equal(next.textContent, 'Go to movement 10 (3 of 3)');
   p.row(17).rect = { top: 1880, bottom: 2053 }; p.row(18).rect = { top: 2061, bottom: 2111 };
   p.env.doc.scrolls.length = 0;
   next.click();
   assert.deepEqual(p.sees(18), [], 'the answer is not given yet');
   assert.deepEqual(p.env.doc.scrolls.map((s) => [s.element.id, s.options.block]), [['pose-17', 'start']], 'pose 17 is at the top, pose 18 after it');
-  assert.equal(p.$('#cp-status').textContent, `Next is pose 18, ${p.$('#pose-18 .cp-count').textContent}. Before it: ${p.$('#pose-17 .cp-name').textContent}.`);
+  assert.equal(p.$('#cp-status').textContent, `Next is movement 10 (picture 3 of 3). Before it: ${p.$('#pose-17 .cp-name').textContent}.`);
   same(p.env.doc.activeElement, next, 'focus stays on the button');
-  assert.equal(next.textContent, 'Show pose 18');
+  assert.equal(next.textContent, 'Show movement 10 (3 of 3)');
   p.row(17).rect = { top: 80, bottom: 578 };
   p.row(18).rect = { top: 586, bottom: 694 };
   p.env.doc.scrolls.length = 0;
@@ -231,14 +237,14 @@ test('marked poses that are not neighbors: the button first goes to the next one
   assert.equal(p.row(18).style.scrollMarginBottom, '68px', 'above the bar, however high it is');
   next.click();
   assert.ok(p.sees(18).includes('.cp-name'));
-  assert.equal(next.textContent, 'Show pose 19', 'the row right after is in sight: no extra tap');
+  assert.equal(next.textContent, 'Show movement 11 (1 of 3)', 'the row right after is in sight: no extra tap');
   p.env.restore();
 });
 
 test('the lesson’s own link back to the text goes on with the test at the same place; a page opened from elsewhere does not', async () => {
   const session = () => ({ [KEY]: JSON.stringify({ on: true, hide: 'all', shown: Array.from({ length: 20 }, (_, i) => i + 1), unsure: [20], last: 20 }) });
   let p = await open('koryo', { session: session(), referrer: 'https://tkdflow.com/koryo.html?pose=20#player' });
-  assert.equal(p.$('#cp-next').textContent, 'Show pose 21');
+  assert.equal(p.$('#cp-next').textContent, 'Show movement 11 (3 of 3)');
   assert.deepEqual(p.sees(21), []);
   same(p.env.doc.activeElement, p.button(21), 'at the place where the student left');
   assert.deepEqual(p.env.doc.scrolls.map((s) => s.element.id), ['pose-20'], 'with the pose before it');
@@ -250,7 +256,7 @@ test('the lesson’s own link back to the text goes on with the test at the same
   assert.equal(snapshot(p.main), p.before, 'a test that was stopped stays stopped');
   p.env.restore();
   p = await open('koryo', { session: session(), type: 'reload', referrer: 'https://tkdflow.com/koryo.html' });
-  assert.deepEqual([p.$('#cp-next').textContent, p.env.doc.scrolls.length], ['Show pose 21', 0], 'a reload leaves the place to the browser');
+  assert.deepEqual([p.$('#cp-next').textContent, p.env.doc.scrolls.length], ['Show movement 11 (3 of 3)', 0], 'a reload leaves the place to the browser');
   p.env.restore();
   for (const referrer of ['https://tkdflow.com/companions.html', 'https://tkdflow.com/taegeuk-1.html', 'https://example.com/koryo.html']) {
     p = await open('koryo', { session: session(), referrer });
@@ -259,9 +265,9 @@ test('the lesson’s own link back to the text goes on with the test at the same
   }
 });
 
-test('the note does not promise a link in each pose while the test is on', async () => {
+test('the note does not promise a link in each number while the test is on', async () => {
   const p = await open(), says = () => visible(p.$('#cp-note-link'));
-  assert.match(p.$('.cp-note').textContent, /own\. Each pose links to the lesson\.$/);
+  assert.match(p.$('.cp-note').textContent, /own\. Each number links to the lesson, paused at that movement\.$/);
   assert.ok(says());
   p.toggle.click();
   assert.ok(!says());
@@ -273,7 +279,7 @@ test('the note does not promise a link in each pose while the test is on', async
 test('back from the lesson the test goes on; opened anew the page is readable and keeps the marks; without storage it works too', async () => {
   const session = { [KEY]: JSON.stringify({ on: true, hide: 'names', shown: [1, 2], unsure: [2], last: 2 }) };
   let p = await open('koryo', { session, type: 'back_forward' });
-  assert.equal(p.$('#cp-next').textContent, 'Show pose 3');
+  assert.equal(p.$('#cp-next').textContent, 'Show movement 2 (1 of 3)');
   assert.deepEqual(p.sees(3), ['.cp-say']);
   p.env.restore();
   p = await open('koryo', { session });
@@ -324,9 +330,18 @@ test('going to a pose: the one before it on top; in a low window the asked pose 
   assert.deepEqual(lineUp({ top: 1000 }, { top: 1300, bottom: 1900 }, 240), ['pose', 'start']);
 });
 
-test('a word in the count that tells the answer becomes a number', () => {
-  assert.deepEqual(testCounts(['Ready position', 'Movement 1', 'Movement 14 (kick)', 'Movement 14 (punch)', 'Movement 2 (1)', 'Movement 16 (kick)', 'Movements 3–4', 'Return']),
-    ['Ready position', 'Movement 1', 'Movement 14 (1)', 'Movement 14 (2)', 'Movement 2 (1)', 'Movement 16 (1)', 'Movements 3–4', 'Return']);
+test('a word that tells the answer becomes “picture 1 of 2”, counted over all pictures of the movement', () => {
+  assert.deepEqual(testLabels(['Ready position', 'Movement 1', 'Movement 14 (kick)', 'Movement 14 (punch 1 of 2)', 'Movement 14 (punch 2 of 2)', 'Movement 16 (kick)', 'Movement 16 (punch)', 'Movements 3–4', 'Return']),
+    ['Ready position', 'Movement 1', 'Movement 14 (picture 1 of 3)', 'Movement 14 (picture 2 of 3)', 'Movement 14 (picture 3 of 3)', 'Movement 16 (picture 1 of 2)', 'Movement 16 (picture 2 of 2)', 'Movements 3–4', 'Return']);
+});
+
+test('“movement” stands in a part of its own in the button, which a phone only reads out; the words keep a space between them', async () => {
+  const p = await open('koryo'), next = p.$('#cp-next');
+  p.toggle.click(); p.button(2).click();
+  assert.equal(next.textContent, 'Show movement 2 (1 of 3)');
+  assert.equal(next.querySelector('.cp-word').textContent, 'movement ');
+  assert.match(read('css/companion.css'), /\.cp-bar \.btn-primary \{[^}]*gap: \.3em;/);
+  p.env.restore();
 });
 
 test('the focus frame of a row stays inside it, so that it does not cover the name that appears below', () => {
@@ -350,12 +365,12 @@ test('the link in each lesson opens the text version ready for the test: every p
     assert.equal(test?.text, 'Test yourself: which move comes next?', id);
     assert.equal(text?.text, 'Picture chart and text, to read or print', id);
     assert.ok(test.at < text.at && text.at < list, `${id}: above the poses, practice first`);
-    assert.match(read(`companions/${id}.html`), /<div class="cp-poses-head" id="test"><h2 id="cp-poses-title">Poses<\/h2>/, `${id}: without JavaScript the link leads to the poses`);
+    assert.match(read(`companions/${id}.html`), /<div class="cp-poses-head" id="test"><h2 id="cp-poses-title">Movements<\/h2>/, `${id}: without JavaScript the link leads to the poses`);
   }
   const p = await open('koryo', { hash: '#test', referrer: 'https://tkdflow.com/koryo.html' });
   assert.ok(visible(p.$('#cp-test')) && visible(p.$('#cp-bar')));
   for (let n = 1; n <= p.count; n++) assert.deepEqual(p.sees(n), [], `pose ${n}`);
-  assert.equal(p.$('#cp-next').textContent, 'Show pose 1');
+  assert.equal(p.$('#cp-next').textContent, 'Show the start');
   assert.equal(p.toggle.textContent, 'Stop the test');
   same(p.env.doc.activeElement, p.toggle, 'the keyboard starts at the heading of the poses');
   p.env.restore();
@@ -364,16 +379,16 @@ test('the link in each lesson opens the text version ready for the test: every p
 test('the link goes on with a test that is not finished, starts a finished one again and keeps the marks; after a reload a stopped test stays stopped', async () => {
   const saved = (o) => ({ [KEY]: JSON.stringify({ on: true, hide: 'all', shown: [1, 2], unsure: [2], last: 2, ...o }) }), link = { hash: '#test' };
   let p = await open('koryo', { ...link, session: saved({}) });
-  assert.equal(p.$('#cp-next').textContent, 'Show pose 3');
+  assert.equal(p.$('#cp-next').textContent, 'Show movement 2 (1 of 3)');
   assert.ok(p.sees(2).length, 'what was shown is still there');
   same(p.env.doc.activeElement, p.button(3), 'at the question');
   assert.deepEqual(p.env.doc.scrolls.map((s) => s.element.id), ['pose-2'], 'with the pose before it, and the browser does not jump back up to the heading');
   p.env.restore();
   p = await open('koryo', { ...link, session: saved({ shown: Array.from({ length: 52 }, (_, i) => i + 1), last: 52 }) });
-  assert.deepEqual([p.$('#cp-next').textContent, p.$('#cp-to-list').textContent], ['Show pose 1', 'Your list: 1']);
+  assert.deepEqual([p.$('#cp-next').textContent, p.$('#cp-to-list').textContent], ['Show the start', 'Your list: 1']);
   p.env.restore();
   p = await open('koryo', { ...link, session: saved({ on: false }) });
-  assert.equal(p.$('#cp-next').textContent, 'Show pose 1', 'after an earlier test was stopped');
+  assert.equal(p.$('#cp-next').textContent, 'Show the start', 'after an earlier test was stopped');
   p.env.restore();
   for (const type of ['reload', 'back_forward']) {
     p = await open('koryo', { ...link, type, session: saved({ on: false }) });
@@ -397,7 +412,7 @@ test('a plan with this form: the marked movements can be kept for it, and there 
   await withPlan(JSON.stringify({ version: 1, id: 1, ...green, more: [{ id: 2, ...mine }] }), (p, kept) => {
     p.toggle.click(); assert.equal(keep(p).hidden, true, 'nothing is marked yet'); for (const place of ['#cp-test', '#cp-result']) assert.ok([...p.$(place).querySelectorAll('a')].some((a) => a.getAttribute('href') === '/practice-plan.html?plan=2'), place);
     for (const n of [1, 2, 3]) { p.button(n).click(); p.mark(n).click(); }
-    const numbers = [...new Set([1, 2, 3].map((n) => Number(/\d+/.exec(p.$(`#pose-${n} .cp-count`).textContent)?.[0])).filter(Boolean))];
+    const numbers = [...new Set([1, 2, 3].map((n) => Number(/\d+/.exec(p.$(`#pose-${n} .cp-head a`).textContent)?.[0])).filter(Boolean))];
     assert.equal(keep(p).hidden, false); keep(p).click(); assert.equal(kept().id, 2); assert.deepEqual(kept().marks, { koryo: numbers }, 'numbers of movements, not of poses'); assert.deepEqual(kept().more, [{ id: 1, ...green }]);
     const said = p.$('#cp-result [role="status"]'); assert.match(said.textContent, /^Kept in your practice plan for Mia: movement/); p.mark(2).click(); assert.equal(said.textContent, '', 'the marks are others now');
   });

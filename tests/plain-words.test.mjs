@@ -19,9 +19,8 @@ const KEPT = [
   ['about.html', 'study positions', 'the notice about data: its words stay exact'],
   ['learning.html', 'study space', 'the heading of the account pages'],
   ['lesson-help.html', 'study space', 'the heading of the account pages'],
-  ['lesson-help.html', 'animation pose', 'the form of the moderators'],
-  ['lesson-help.html', 'official movement counts', 'the form of the moderators'],
   ['js/lib/lesson-help-model.js', 'animation pose', 'the list of the moderators'],
+  ['js/lib/discussions.js', 'study pose', 'the old words of a guide that is stored so: they are replaced'],
 ];
 const kept = (file, word) => KEPT.some(([f, w]) => f === file && w === word.toLowerCase());
 
@@ -81,9 +80,9 @@ test('kihap is explained once, where it comes first', () => {
   assert.match(read('js/pages/techniques.js'), /\(a short shout\)/);
 });
 
-test('the link to the part about poses in Start here has the same words on every page, and About promises only the forms that are here', () => {
+test('the link to the part about movements in Start here has the same words on every page, and About promises only the forms that are here', () => {
   const links = pages.flatMap((file) => [...read(file).matchAll(/<a href="\/start-here\.html#sh-reading">([^<]+)<\/a>/g)].map((m) => [file, m[1]]));
   assert.ok(links.length >= forms.length + 2);
-  assert.deepEqual(links.filter(([, label]) => label !== 'How to read poses and directions'), []);
+  assert.deepEqual(links.filter(([, label]) => label !== 'How to read movements and directions'), []);
   assert.match(read('about.html'), /a 3D figure shows every form in the library, one pose at a time/); assert.ok(forms.every((f) => f.lessonUrl));
 });

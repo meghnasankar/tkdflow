@@ -406,3 +406,9 @@ test('on a phone held sideways the whole figure and its buttons fit below the he
 test('the figure is a square of the picture’s shape, and its buttons are a finger high', () => {
   const css = read('css/basic.css'); assert.match(css, /\.bt-figure \{[^}]*aspect-ratio: 1;/); assert.match(css, /\.bt-tool \{[^}]*min-height: 44px;/); assert.match(css, /\.bt-poses a \{[^}]*padding: 9px 0;/);
 });
+
+test('the links into the lessons say the movement, with the word of its picture; a screen reader hears the form too',()=>{
+ const html=readFileSync(new URL('../techniques/front-kick.html',import.meta.url),'utf8'),line=html.split('\n').find(l=>l.includes('<span class="bt-form">Taegeuk 2 (Yi Jang)</span>'));
+ const links=[...line.matchAll(/<a href="([^"]+)" aria-label="([^"]+)">([^<]+)<\/a>/g)].map(m=>m.slice(1));
+ assert.deepEqual(links.slice(0,2),[['/taegeuk-2.html?pose=9#player','Taegeuk 2 (Yi Jang), movement 8 (kick)','Movements 8 (kick)'],['/taegeuk-2.html?pose=12#player','Taegeuk 2 (Yi Jang), movement 10 (kick)','10 (kick)']]);
+});

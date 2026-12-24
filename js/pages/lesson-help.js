@@ -12,6 +12,7 @@ import {currentSession} from '../lib/account-ops.js';
 import {SessionGuard} from '../lib/auth-flows.js';
 import {createEligibilityStore,INELIGIBLE} from '../lib/age-gate.js';
 import {FORM_IDS} from '../lib/learning-model.js';
+import {placeText} from '../lib/saved-place.js';
 import {helpAccess,myQuestions,helpQueue,setQuestionStatus,replyQuestion,groupQuestion,saveFaq,setFaqPublished,faqAdmin} from '../lib/lesson-help-service.js';
 import {STATUS_LABELS,FAQ_STATUS_LABELS,NEXT_STATUSES,STATUS_ACTIONS,POSE_COUNTS,RequestIds,questionRecord,faqRecord,poseHref,poseLabel,accessMessage,helpErrorMessage,replyProblem,faqDraftProblems,groupSummary,isLesson} from '../lib/lesson-help-model.js';
 
@@ -86,10 +87,10 @@ async function connect(){
 function questionCard(q,{review=false}={}){
  const headingId=`${review?'review':'mine'}-q-${q.id}`;
  const card=h('article',{class:'help-card','aria-labelledby':headingId,'aria-busy':String(review&&pendingWrites.has(q.id))},
-  h('h3',{id:headingId},`${lessonName(q.lesson_id)} · ${poseLabel(q.pose_index,q.pose_count)}`),
+  h('h3',{id:headingId},`${lessonName(q.lesson_id)} · ${poseLabel(q.lesson_id,q.pose_index)}`),
   h('div',{class:'help-card-meta'},badge(q.status),review&&q.member?h('span',{},q.member):null,h('span',{},`Asked ${fmt(q.created_at)}`),
    q.topic_key?h('span',{},`Group: ${q.topic_key}`):null,
-   h('a',{href:poseHref(q.lesson_id,q.pose_index),class:'text-link',...(review?{target:'_blank',rel:'noopener noreferrer'}:{})},q.pose_index===null?'Open the lesson':`Open pose ${q.pose_index+1}`,review?h('span',{class:'sr-only'},' (opens in a new tab)'):null)),
+   h('a',{href:poseHref(q.lesson_id,q.pose_index),class:'text-link',...(review?{target:'_blank',rel:'noopener noreferrer'}:{})},q.pose_index===null?'Open the lesson':`Open ${poseLabel(q.lesson_id,q.pose_index)}`,review?h('span',{class:'sr-only'},' (opens in a new tab)'):null)),
   h('p',{class:'help-card-body'},q.body),
   ...q.replies.map(r=>h('div',{class:'help-reply'},h('p',{class:'help-reply-meta'},`Reply from TKDflow moderators · ${fmt(r.created_at)}`),h('p',{class:'help-card-body'},r.body))));
  if(!review&&!q.replies.length)card.append(h('p',{class:'field-help'},q.status==='closed'?'This question was closed without a reply.':'No reply yet.'));
@@ -171,7 +172,7 @@ function setFaqBusy(on){
  for(const button of $('faq-admin-list').querySelectorAll('button'))button.disabled=on;
 }
 function resetFaqForm(){
- setFaqBusy(false);editing=null;$('faq-form-title').textContent='New answer';$('faq-form-save').textContent='Save draft';
+ setFaqBusy(false);editing=null;sayPlace();$('faq-form-title').textContent='New answer';$('faq-form-save').textContent='Save draft';
  $('faq-form-cancel').hidden=true;$('faq-form-live-row').hidden=true;$('faq-form-live').checked=false;
  $('faq-credit-keep-row').hidden=true;$('faq-credit-team').checked=true;
 }
@@ -183,7 +184,7 @@ function faqFields(){
 function edit(entry){
  if(faqBusy)return;
  editing=entry;$('faq-form-title').textContent=`Edit answer (version ${entry.version})`;
- $('faq-form-lesson').value=entry.lesson_id;$('faq-form-pose').value=entry.pose_index===null?'':String(entry.pose_index+1);
+ $('faq-form-lesson').value=entry.lesson_id;$('faq-form-pose').value=entry.pose_index===null?'':String(entry.pose_index+1);sayPlace();
  $('faq-form-question').value=entry.question;$('faq-form-answer').value=entry.answer;$('faq-form-url').value=entry.source_url||'';$('faq-form-label').value=entry.source_label||'';
  // Edits keep the existing public credit unless the editor explicitly changes it.
  $('faq-credit-keep-label').textContent=` Keep the current credit (${entry.credit})`;$('faq-credit-keep-row').hidden=false;$('faq-credit-keep').checked=true;
@@ -231,7 +232,7 @@ async function loadFaqAdmin(){
   }}},entry.status==='published'?'Unpublish':'Publish');
   return h('article',{class:'help-card'},
    h('h4',{},entry.question),
-   h('div',{class:'help-card-meta'},h('span',{class:'help-status help-status-reviewed'},FAQ_STATUS_LABELS[entry.status]),h('span',{},`${lessonName(entry.lesson_id)} · ${poseLabel(entry.pose_index,entry.pose_count)}`),h('span',{},`Version ${entry.version} · ${entry.credit}`)),
+   h('div',{class:'help-card-meta'},h('span',{class:'help-status help-status-reviewed'},FAQ_STATUS_LABELS[entry.status]),h('span',{},`${lessonName(entry.lesson_id)} · ${poseLabel(entry.lesson_id,entry.pose_index)}`),h('span',{},`Version ${entry.version} · ${entry.credit}`)),
    h('p',{class:'help-card-body'},entry.answer),
    entry.source_url?h('p',{class:'faq-source'},'Reference: ',h('a',{href:entry.source_url,target:'_blank',rel:'noopener noreferrer'},entry.source_label||entry.source_url)):null,
    h('p',{class:'help-revisions'},'History: ',(entry.revisions||[]).map(r=>`v${r.version} ${r.action}${r.by_you?' by you':''} ${fmt(r.created_at)}`).join(' · ')||'none'),
@@ -251,5 +252,9 @@ window.addEventListener('online',()=>{if(account)connect();});
 try{const forms=await loadJSON('/data/forms.json',{validate:validateForms,timeoutMs:6000});for(const f of forms)names[f.id]=titleOf(f);}catch{/* lesson IDs stay readable */}
 for(const select of [$('review-lesson'),$('faq-form-lesson')])select.append(...FORM_IDS.map(id=>h('option',{value:id},lessonName(id))));
 $('faq-form-lesson').addEventListener('change',()=>{const count=POSE_COUNTS[$('faq-form-lesson').value];$('faq-form-pose').max=count?String(count):'';});
+/* The form takes the number of a picture, as addresses do. Everybody reads the movement, so the line below says which one that is. */
+const poseHelp=$('faq-form-pose-help'),poseRule=poseHelp.textContent;
+function sayPlace(){const lesson=$('faq-form-lesson').value,place=placeText(lesson,Number($('faq-form-pose').value)-1);poseHelp.textContent=place?`${poseRule} Picture ${$('faq-form-pose').value} is ${place}.`:poseRule;}
+for(const id of ['faq-form-lesson','faq-form-pose'])$(id).addEventListener('input',sayPlace);
 if(!isLesson($('review-lesson').value))$('review-lesson').value='';
 connect();

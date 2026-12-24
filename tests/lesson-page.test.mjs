@@ -51,7 +51,7 @@ test('the player, the pose list’s top, the help section and the links to other
  for(const f of forms){
   const page=manifest.pages.find(p=>p.file===f.lessonUrl),html=read(f.lessonUrl);
   assert.equal(renderPage(page,html),html,`${f.lessonUrl} is in sync`);
-  for(const [part,text] of [['player','Zoom in'],['poses','All poses'],['more','Choose another form'],['help','Help with this lesson']]){
+  for(const [part,text] of [['player','Zoom in'],['poses','All movements'],['more','Choose another form'],['help','Help with this lesson']]){
    const from=html.indexOf(`<!-- layout:lesson-${part} -->`),to=html.indexOf(`<!-- /layout:lesson-${part} -->`);assert.ok(from>0&&to>from,`${f.lessonUrl}: ${part}`);
    const old=html.slice(0,from)+html.slice(from,to).replace(text,'Old text')+html.slice(to);
    assert.notEqual(old,html);assert.equal(renderPage(page,old),html,`${f.lessonUrl}: an old ${part} is replaced`);
@@ -68,8 +68,8 @@ test('the floor pattern is drawn when it is opened, follows the lesson, and a pr
  l.click(l.$('btn-next'));await settle(4);assert.equal(map(),null,'nothing is drawn for a visitor who does not open it');
  box.open=true;box.dispatchEvent(l.env.event('toggle'));assert.ok(await until(()=>map()));assert.deepEqual(now(),['Movement 1'],'at the pose the lesson is on');
  l.click(l.$('btn-last'));assert.deepEqual(now(),[]);
- l.click([...map().querySelectorAll('[role="button"]')].find(g=>g.getAttribute('aria-label')==='Movement 15'));assert.match(l.$('move-counter').textContent,/^Movement 15 · Pose \d+ of 52$/);assert.deepEqual(now(),['Movement 15']);
- for(const part of [.3,.55,.8]){l.seek(Number(l.$('lesson-progress').max)*part);assert.ok(now().length);assert.match(l.$('move-counter').textContent,new RegExp(`^${now()[0]}\\b.* · Pose \\d+ of `),'also when the time moves');}
+ l.click([...map().querySelectorAll('[role="button"]')].find(g=>g.getAttribute('aria-label')==='Movement 15'));assert.match(l.$('move-counter').textContent,/^Movement 15 of 30\b/);assert.deepEqual(now(),['Movement 15']);
+ for(const part of [.3,.55,.8]){l.seek(Number(l.$('lesson-progress').max)*part);assert.ok(now().length);assert.match(l.$('move-counter').textContent,new RegExp(`^${now()[0]} of 30\\b`),'also when the time moves');}
  await l.stop();
 });
 
@@ -191,7 +191,7 @@ test('a lesson whose performer was lost says so and offers a reload; a browser w
    p.t.opts.onError(reason);const line=p.$('character-loading'),fallback=p.$('lesson-fallback');
    assert.equal(p.$('lesson-canvas').hidden,true);assert.equal(p.$('btn-play').disabled,false,'the captions still play');assert.equal(p.$('lesson-start').hidden,true);
    if(what==='lost'){assert.equal(line.hidden,false);assert.equal(line.textContent,'The performer did not download. You can still read every pose below.Reload the page');assert.ok(line.classList.contains('load-failed'),'which shows the link');assert.equal(line.getAttribute('role'),'status');assert.equal(fallback.hidden,true);}
-   else{assert.equal(line.hidden,true);assert.equal(fallback.hidden,false);assert.equal(fallback.textContent,'The 3D view could not load in this browser. The pose descriptions, movement list and pose links are still available.');}
+   else{assert.equal(line.hidden,true);assert.equal(fallback.hidden,false);assert.equal(fallback.textContent,'The 3D view could not load in this browser. The descriptions, the list of movements and their links are still available.');}
   }finally{await p.stop();}
  }
 });

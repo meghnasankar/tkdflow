@@ -81,7 +81,7 @@
           <link rel="stylesheet" href="/css/lesson-noscript.css">
           <div class="lesson-noscript">
             <p>The moving figure and its voice need JavaScript, and JavaScript is off in this browser.</p>
-            <p>The text version works without it. It lists every pose in order, with the words the voice says.</p>
+            <p>The text version works without it. It lists every movement in order, with the words the voice says.</p>
             <p><a class="btn btn-primary btn-sm" href="/companions/joong-gun.html">Read Joong-Gun as text</a></p>
           </div>
         </noscript>
@@ -91,7 +91,7 @@
           <canvas id="lesson-canvas" width="640" height="640" role="img" aria-label="3D character showing the selected pose"></canvas>
           <button type="button" class="lesson-voice-toggle" id="voice-toggle" aria-pressed="true" aria-controls="lesson-audio" disabled><svg class="sound-sign" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path class="sound-waves" d="M16 8.5a5 5 0 0 1 0 7M18.6 5.6a9 9 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="sound-cross" d="M16.5 9l6 6M22.5 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="voice-word">Voice: on</span></button>
           <p class="character-loading" id="character-loading" role="status"><span data-load-failed="This lesson could not load.">Loading the 3D character…</span><span class="load-late"><span data-load-failed="">This can take a minute on a slow connection. Still nothing after that? </span><a href="">Reload the page</a></span></p>
-          <p class="lesson-fallback" id="lesson-fallback" hidden>The 3D view could not load in this browser. The pose descriptions, movement list and pose links are still available.</p>
+          <p class="lesson-fallback" id="lesson-fallback" hidden>The 3D view could not load in this browser. The descriptions, the list of movements and their links are still available.</p>
           <div class="lesson-over">
             <div class="lesson-start" id="lesson-start" hidden>
               <button type="button" class="lesson-start-button" id="btn-start" aria-label="Play lesson"><svg class="lesson-start-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg><span class="lesson-start-label">Play lesson</span></button>
@@ -117,12 +117,12 @@
         </div>
 
         <div class="move-info has-names" id="move-info" aria-live="polite">
-          <p class="move-counter" id="move-counter">Ready position</p>
+          <p class="move-counter" id="move-counter">Ready</p>
           <h3 class="move-name" id="move-name">Ready stance</h3>
           <p class="move-korean" id="move-korean"></p>
           <p class="voice-caption" id="voice-instruction"></p>
         </div>
-        <div class="pose-line"><div class="pose-words" id="pose-words"></div><a class="pose-all" href="#move-list">All 34 poses</a></div>
+        <div class="pose-line"><div class="pose-words" id="pose-words"></div><a class="pose-all" href="#move-list">All 32 movements</a></div>
 
         <div class="lesson-more" role="group" aria-label="What to practice and how fast">
           <div class="lesson-pace">
@@ -206,7 +206,7 @@
           <p>New to this form? Turn on “One move at a time”, slow it down, and look from behind. Then choose a part under “Practice”: it repeats until you stop it. “Full screen” shows only the figure and its buttons, and the <a href="/companions/joong-gun.html">text version</a> has every move in words. Do you practice away from the screen? Under “More”, choose after how many seconds the next move comes by itself.</p>
           <p>Drag the picture to look from any side. The camera stays where you put it when the performer turns. Left and right are the performer’s own.</p>
         </div>
-        <p class="player-keys" id="player-keys">Keys (with the player selected): <kbd>←</kbd> <kbd>→</kbd> go back or on by one picture (Shift for a pose), <kbd>Home</kbd> <kbd>End</kbd> first/last pose, <kbd>Space</kbd> or <kbd>K</kbd> play/pause, <kbd>R</kbd> replay the current move once. Camera: <kbd>A</kbd> <kbd>D</kbd> move around (Shift for the next side), <kbd>W</kbd> <kbd>S</kbd> raise or lower, <kbd>+</kbd> <kbd>-</kbd> zoom, <kbd>0</kbd> reset, <kbd>B</kbd> from behind, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> whole body, armwork or footwork.</p>
+        <p class="player-keys" id="player-keys">Keys (with the player selected): <kbd>←</kbd> <kbd>→</kbd> go back or on by a tiny step (Shift for a pose), <kbd>Home</kbd> <kbd>End</kbd> first/last pose, <kbd>Space</kbd> or <kbd>K</kbd> play/pause, <kbd>R</kbd> replay the current move once. Camera: <kbd>A</kbd> <kbd>D</kbd> move around (Shift for the next side), <kbd>W</kbd> <kbd>S</kbd> raise or lower, <kbd>+</kbd> <kbd>-</kbd> zoom, <kbd>0</kbd> reset, <kbd>B</kbd> from behind, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> whole body, armwork or footwork.</p>
         </div>
 
         <details class="lesson-days" id="learn-days">
@@ -252,13 +252,13 @@
         <span class="sr-only" id="camera-status" role="status"></span>
         <div class="pose-share">
           <div class="pose-share-actions">
-            <a class="pose-link" id="pose-link" href="/joong-gun.html?pose=1#player">Link to pose 1</a>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-link">Copy pose link</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-share-pose" hidden>Share this pose</button>
+            <a class="pose-link" id="pose-link" href="/joong-gun.html?pose=1#player">Link to the ready position</a>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-link">Copy link</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-share-pose" hidden>Share this position</button>
           </div>
           <p class="pose-status" id="player-status" role="status"></p>
           <div class="pose-fallback" id="copy-fallback" hidden>
-            <label for="pose-url">Pose link</label>
+            <label for="pose-url">Link</label>
             <input type="text" id="pose-url" readonly>
           </div>
         </div>
@@ -305,15 +305,15 @@
       <!-- layout:lesson-poses -->
       <section class="move-panel" aria-labelledby="moves-title">
         <div class="move-panel-header">
-          <h2 id="moves-title">All poses</h2>
-          <span>The lesson shows 34 poses for the 32 movements: the ready position is there at the start and the end.</span>
+          <h2 id="moves-title">All movements</h2>
+          <span>32 movements in 34 pictures: the ready position is there at the start and the end.</span>
         </div>
         <p class="move-panel-link"><a href="/companions/joong-gun.html#test">Test yourself: which move comes next?</a></p>
         <p class="move-panel-link"><a href="/move-quiz.html?form=joong-gun">Practice the names: which move is this?</a></p>
         <p class="lesson-test-ways">Belt test: <a href="/belt-test.html?form=joong-gun#bt-plan">plan</a> <a href="/words.html?org=itf">Korean words</a> <a href="/theory.html?form=joong-gun">theory</a></p>
         <p class="move-panel-link"><a href="/companions/joong-gun.html">Picture chart and text, to read or print</a></p>
         <ol class="move-list" id="move-list"></ol>
-        <p class="move-panel-link"><a href="/start-here.html#sh-reading">How to read poses and directions</a></p>
+        <p class="move-panel-link"><a href="/start-here.html#sh-reading">How to read movements and directions</a></p>
         <p class="move-panel-link"><a href="/techniques.html">Find a technique across all form lessons</a></p>
       </section>
 <!-- /layout:lesson-poses -->

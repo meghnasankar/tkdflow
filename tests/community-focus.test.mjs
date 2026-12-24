@@ -357,11 +357,12 @@ const search=(env,q)=>{env.$('forum-q').value=q;env.$('forum-q').dispatchEvent(n
 const TRANSITION='How to study a difficult transition with TKDflow',PACKET='A checklist for reading an event information packet',QUESTION='What information makes a technique question useful?',RULES='Keep rules discussions specific to the event';
 const set=list=>[...list].sort();
 test('Community search matches every word regardless of order, hyphens, spacing, case or accents',async()=>{
- const env=await community({topics:guides()});
+ const more={[TRANSITION]:' Share a pose-link.',[QUESTION]:' Add a pose link.'};   // the same word written in two ways
+ const env=await community({topics:guides().map(t=>({...t,body:t.body+(more[t.title]||'')}))});
  try{
   assert.equal(titles(env).length,forumData.topics.length);
-  // Observed on the real guides: before, “pose link” found only QUESTION (which says “pose link”);
-  // TRANSITION says “pose-link”, and now both match, with or without the space.
+  // Before, “pose link” found only QUESTION, which writes it so. TRANSITION writes “pose-link”,
+  // and now both match, with or without the space.
   assert.deepEqual(set(search(env,'pose link')),set([TRANSITION,QUESTION]));
   assert.deepEqual(set(search(env,'poselink')),set([TRANSITION,QUESTION]));
   assert.deepEqual(search(env,'playback slow'),[TRANSITION],'word order does not matter');

@@ -46,7 +46,7 @@
       "sitemap": true,
       "name": "Find a technique in the form lessons",
       "title": "Taekwondo kicks, blocks and strikes in each form — TKDflow",
-      "description": "Search the kicks, blocks and strikes of the taekwondo forms by name and see which form has them. Each result opens the 3D lesson at that exact pose."
+      "description": "Search the kicks, blocks and strikes of the taekwondo forms by name and see which form has them. Each result opens the 3D lesson at that movement."
     },
     {
       "file": "techniques/walking-stance.html",
@@ -381,7 +381,7 @@
       "sitemap": true,
       "name": "Compare two forms",
       "title": "Compare two taekwondo forms side by side — TKDflow",
-      "description": "Choose two taekwondo forms and see style, typical belt and number of poses side by side, with links to each 3D lesson and its printable text."
+      "description": "Choose two taekwondo forms and see style, typical belt and number of movements side by side, with links to each 3D lesson and its printable text."
     },
     {
       "file": "glossary.html",
@@ -426,7 +426,7 @@
       "path": "/companions/taegeuk-1.html",
       "sitemap": true,
       "title": "Taegeuk 1 (Il Jang): picture chart and text — TKDflow",
-      "description": "Printable picture chart of Taegeuk 1 (Il Jang), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Taegeuk 1 (Il Jang), a WT poomsae: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taegeuk-2.html",
@@ -434,7 +434,7 @@
       "path": "/companions/taegeuk-2.html",
       "sitemap": true,
       "title": "Taegeuk 2 (Yi Jang): picture chart and text — TKDflow",
-      "description": "Printable picture chart of Taegeuk 2 (Yi Jang), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Taegeuk 2 (Yi Jang), a WT poomsae: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taegeuk-3.html",
@@ -442,7 +442,7 @@
       "path": "/companions/taegeuk-3.html",
       "sitemap": true,
       "title": "Taegeuk 3 (Sam Jang): picture chart and text — TKDflow",
-      "description": "Printable picture chart of Taegeuk 3 (Sam Jang), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Taegeuk 3 (Sam Jang), a WT poomsae: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taegeuk-4.html",
@@ -450,7 +450,7 @@
       "path": "/companions/taegeuk-4.html",
       "sitemap": true,
       "title": "Taegeuk 4 (Sa Jang): picture chart and text — TKDflow",
-      "description": "Printable picture chart of Taegeuk 4 (Sa Jang), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Taegeuk 4 (Sa Jang), a WT poomsae: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taegeuk-5.html",
@@ -458,7 +458,7 @@
       "path": "/companions/taegeuk-5.html",
       "sitemap": true,
       "title": "Taegeuk 5 (Oh Jang): picture chart and text — TKDflow",
-      "description": "Printable picture chart of Taegeuk 5 (Oh Jang), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Taegeuk 5 (Oh Jang), a WT poomsae: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taegeuk-6.html",
@@ -466,7 +466,7 @@
       "path": "/companions/taegeuk-6.html",
       "sitemap": true,
       "title": "Taegeuk 6 (Yuk Jang): picture chart and text — TKDflow",
-      "description": "Printable picture chart of Taegeuk 6 (Yuk Jang), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Taegeuk 6 (Yuk Jang), a WT poomsae: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taegeuk-7.html",
@@ -474,7 +474,7 @@
       "path": "/companions/taegeuk-7.html",
       "sitemap": true,
       "title": "Taegeuk 7 (Chil Jang): picture chart and text — TKDflow",
-      "description": "Printable picture chart of Taegeuk 7 (Chil Jang), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Taegeuk 7 (Chil Jang), a WT poomsae: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taegeuk-8.html",
@@ -482,7 +482,7 @@
       "path": "/companions/taegeuk-8.html",
       "sitemap": true,
       "title": "Taegeuk 8 (Pal Jang): picture chart and text — TKDflow",
-      "description": "Printable picture chart of Taegeuk 8 (Pal Jang), a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Taegeuk 8 (Pal Jang), a WT poomsae: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/koryo.html",
@@ -490,7 +490,7 @@
       "path": "/companions/koryo.html",
       "sitemap": true,
       "title": "Koryo poomsae: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Koryo, a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Koryo, a WT poomsae: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/keumgang.html",
@@ -498,7 +498,7 @@
       "path": "/companions/keumgang.html",
       "sitemap": true,
       "title": "Keumgang poomsae: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Keumgang, a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Keumgang, a WT poomsae: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/taebaek.html",
@@ -506,7 +506,7 @@
       "path": "/companions/taebaek.html",
       "sitemap": true,
       "title": "Taebaek poomsae: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Taebaek, a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Taebaek, a WT poomsae: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/pyongwon.html",
@@ -514,7 +514,7 @@
       "path": "/companions/pyongwon.html",
       "sitemap": true,
       "title": "Pyongwon poomsae: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Pyongwon, a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Pyongwon, a WT poomsae: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/sipjin.html",
@@ -522,7 +522,7 @@
       "path": "/companions/sipjin.html",
       "sitemap": true,
       "title": "Sipjin poomsae: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Sipjin, a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Sipjin, a WT poomsae: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/jitae.html",
@@ -530,7 +530,7 @@
       "path": "/companions/jitae.html",
       "sitemap": true,
       "title": "Jitae poomsae: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Jitae, a WT poomsae: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Jitae, a WT poomsae: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/chon-ji.html",
@@ -538,7 +538,7 @@
       "path": "/companions/chon-ji.html",
       "sitemap": true,
       "title": "Chon-Ji ITF pattern: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Chon-Ji, an ITF pattern: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Chon-Ji, an ITF pattern: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/dan-gun.html",
@@ -546,7 +546,7 @@
       "path": "/companions/dan-gun.html",
       "sitemap": true,
       "title": "Dan-Gun ITF pattern: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Dan-Gun, an ITF pattern: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Dan-Gun, an ITF pattern: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/do-san.html",
@@ -554,7 +554,7 @@
       "path": "/companions/do-san.html",
       "sitemap": true,
       "title": "Do-San ITF pattern: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Do-San, an ITF pattern: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Do-San, an ITF pattern: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/won-hyo.html",
@@ -562,7 +562,7 @@
       "path": "/companions/won-hyo.html",
       "sitemap": true,
       "title": "Won-Hyo ITF pattern: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Won-Hyo, an ITF pattern: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Won-Hyo, an ITF pattern: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/yul-gok.html",
@@ -570,7 +570,7 @@
       "path": "/companions/yul-gok.html",
       "sitemap": true,
       "title": "Yul-Gok ITF pattern: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Yul-Gok, an ITF pattern: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Yul-Gok, an ITF pattern: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/joong-gun.html",
@@ -578,7 +578,7 @@
       "path": "/companions/joong-gun.html",
       "sitemap": true,
       "title": "Joong-Gun ITF pattern: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Joong-Gun, an ITF pattern: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Joong-Gun, an ITF pattern: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/songahm-1.html",
@@ -586,7 +586,7 @@
       "path": "/companions/songahm-1.html",
       "sitemap": true,
       "title": "Songahm 1 ATA form: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Songahm 1, an ATA form: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Songahm 1, an ATA form: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/songahm-2.html",
@@ -594,7 +594,7 @@
       "path": "/companions/songahm-2.html",
       "sitemap": true,
       "title": "Songahm 2 ATA form: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Songahm 2, an ATA form: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Songahm 2, an ATA form: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "companions/songahm-3.html",
@@ -602,7 +602,7 @@
       "path": "/companions/songahm-3.html",
       "sitemap": true,
       "title": "Songahm 3 ATA form: picture chart and text — TKDflow",
-      "description": "Printable picture chart of Songahm 3, an ATA form: every pose with its count, turn, kihap and instruction, linked to the 3D lesson."
+      "description": "Printable picture chart of Songahm 3, an ATA form: every movement with its turn, kihap and instruction, linked to the 3D lesson."
     },
     {
       "file": "taegeuk-1.html",
@@ -617,7 +617,7 @@
         "url": "https://lehightaekwondo.com/poomse/taegeuk_il_jang/index.shtml",
         "title": "Lehigh Valley Taekwondo’s Taegeuk 1 (Il Jang) curriculum"
       },
-      "posesNote": "The lesson shows 20 poses for the 18 movements: a front kick and the punch after it have a pose each, two blocks share a pose with the punch that follows, and the ready position is there at the start and the end."
+      "posesNote": "18 movements in 20 pictures: a front kick and the punch after it have a picture each, two blocks share a picture with the punch that follows, and the ready position is there at the start and the end."
     },
     {
       "file": "community.html",

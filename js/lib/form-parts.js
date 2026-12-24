@@ -67,11 +67,11 @@ export function linkedPart(search, { parts, poses }) {
   if (part === null && range === null) return null;
   if (part !== null) {
     const found = parts[Number(PART_RE.exec(part)?.[1]) - 1];
-    return found ? { part: found } : { problem: `This form has ${parts.length} parts, and the link does not name one of them. The lesson starts at pose 1.` };
+    return found ? { part: found } : { problem: `This form has ${parts.length} parts, and the link does not name one of them. The lesson starts at the beginning.` };
   }
   const moves = movesOf(poses), place = (number) => moves.findIndex((move) => numbersOf(poses, move)?.includes(number));
   const [from, to] = (MOVES_RE.exec(range)?.slice(1) || []).map((number) => place(Number(number)));
-  return from > 0 && to >= from ? { range: { from, to } } : { problem: 'This form does not have the movements that the link names. The lesson starts at pose 1.' };
+  return from > 0 && to >= from ? { range: { from, to } } : { problem: 'This form does not have the movements that the link names. The lesson starts at the beginning.' };
 }
 
 /** The movements that somebody who chooses his own most likely means: from the present one, four of them. Where the fourth is a kick, it goes on

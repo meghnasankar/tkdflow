@@ -11,7 +11,7 @@
      <!-- layout:header -->…<!-- /layout:header -->
      <!-- layout:footer -->…<!-- /layout:footer -->
    and declares its navigation key with <body data-page="…">.
-   The 23 lesson pages also share the block on top, their player, the line with a video of a person (scripts/form-videos.mjs), the top of “All poses”, what is said about the form, the help section and the links
+   The 23 lesson pages also share the block on top, their player, the line with a video of a person (scripts/form-videos.mjs), the top of “All movements”, what is said about the form, the help section and the links
    to the forms before and after them (layout/lesson-*.html, in regions of the same names; the order is that of data/forms.json).
    The forms library gets the plain list that is shown without JavaScript (“forms-plain”). */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -124,11 +124,11 @@ export function lessonLine(form) {
   return [...what, `${form.moves} movements`].join(' · ');
 }
 
-/** Why a lesson has more poses than the form has movements: said once, above the list of poses. */
+/** Why a lesson has more pictures than the form has movements: said once, above the list of them. */
 export function posesNote(form, page) {
   const { studyPoses } = facts[form.id], ends = 'the ready position is there at the start and the end';
   if (page.posesNote) return page.posesNote;
-  return `The lesson shows ${studyPoses} poses for the ${form.moves} movements: ${studyPoses > form.moves + 2 ? `a movement made of several moves has a pose for each move, and ${ends}` : ends}.`;
+  return `${form.moves} movements in ${studyPoses} pictures: ${studyPoses > form.moves + 2 ? `a movement made of several moves has a picture for each move, and ${ends}` : ends}.`;
 }
 
 /** The plan under the player: a part a day, each time with the parts before it, and the whole form on the last day. */
@@ -179,7 +179,6 @@ function lessonValues(form, page) {
     hasNames: namesFile(form.category) ? ' has-names' : '',   // the player keeps room for the line with the Korean name
     posesNote: esc(posesNote(form, page)),
     sheetNote: sheetNote(form) ? `<p class="move-panel-note">${esc(Object.values(sheetNote(form)).join(' '))}</p>\n` : '',
-    poseCount: String(facts[form.id].studyPoses),
     poseMore: renderPoseMore(form),
     moreForms: [link('prev', previous), link('next', next), `<li><a href="${library}">Choose another form</a></li>`].filter(Boolean).join('\n'),
     partOptions: parts.map((part) => `<option value="part-${part.n}">${part.name}: ${part.words.replace(/^movements? /, '')}</option>`).join('\n'),
@@ -236,7 +235,7 @@ export function renderPlainForms() {
   return `        <noscript>
           <link rel="stylesheet" href="/css/noscript.css">
           <div class="plain-forms">
-            <p class="plain-note">Searching the library and the moving figures need JavaScript, which is off in this browser. These text versions work without it. They list every pose in order, with the words the voice says. Schools differ in which belt learns a form.</p>
+            <p class="plain-note">Searching the library and the moving figures need JavaScript, which is off in this browser. These text versions work without it. They list every movement in order, with the words the voice says. Schools differ in which belt learns a form.</p>
 ${groups.join('\n')}
           </div>
         </noscript>`;

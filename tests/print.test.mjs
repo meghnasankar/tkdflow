@@ -92,7 +92,7 @@ test('the names on paper say why a Korean name is missing, where one is, and not
     if (f.category === 'ata') { assert.equal(note, '', f.id); continue; }
     assert.equal(/Korean name (?:is missing|or)/.test(note), empty, `${f.id}: ${note}`); assert.equal(/Korean letters are missing/.test(note), letters, `${f.id}: ${note}`);
   }
-  assert.match(read('companions/koryo.html'), /cp-paper-gaps/); assert.match(read('companions/taebaek.html'), /cp-paper-gaps">“13 \(1\)” and “18 \(1\)”: the Korean name is that of the kick alone\./);
+  assert.match(read('companions/koryo.html'), /cp-paper-gaps/); assert.match(read('companions/taebaek.html'), /cp-paper-gaps">“13 \(kick\)” and “18 \(kick\)”: the Korean name is that of the kick alone\./);
   assert.match(print, /\.cp-main:not\(\.prints-names\) \.cp-paper-gaps \{ display: none; \}/);
 });
 

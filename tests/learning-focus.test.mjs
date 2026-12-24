@@ -434,12 +434,12 @@ test('Library search: cards render in the ranked order, across series, with no s
 test('Library: White, or a search for “white belt”, says why the first WT form is among them; a technique search keeps its own hint',async()=>{
  const START='WT / Kukkiwon schools usually start with Taegeuk 1 (Il Jang). Some teach it to white belts, others to yellow belts, so it is under both colors here.';
  assert.match(readFileSync(new URL('../forms.html',import.meta.url),'utf8'),/<p class="technique-hint" id="technique-hint" hidden><\/p>/,'the line is on the page');
- const TECHNIQUE='Looking for a technique? See every lesson pose for “block”.',WT='taegeuk-1.html',FINDER='/techniques.html?q=block';
+ const TECHNIQUE='Looking for a technique? See every movement for “block”.',WT='taegeuk-1.html',FINDER='/techniques.html?q=block';
  const ITF='ITF white belts (10th gup) learn single exercises first. The first pattern, Chon-Ji, comes at the 9th gup.';
  for(const [search,text,links] of [['?belt=white',START,[WT]],['?belt=white&org=wt',START,[WT]],['?q=white+belt',START,[WT]],['?q=white+belt+forms',START,[WT]],['?q=show+me+the+white+belt+form',START,[WT]],['?q=show+me+the+white+belt+poomsae',START,[WT]],['?belt=white&org=itf','',[]],['?q=white+belt&org=itf','',[]],['','',[]],['?q=koryo+forms','',[]],['?q=black+belt+form','',[]],['?q=pal','',[]],
   ['?q=10th+gup',START+' '+ITF,[WT,'chon-ji.html']],['?q=10th+gup&org=itf',ITF,['chon-ji.html']],['?q=gup+10',START+' '+ITF,[WT,'chon-ji.html']],['?q=wt+10th+gup',START,[WT]],['?q=9th+gup','',[]],
   ['?q=block',TECHNIQUE,[FINDER]],['?belt=white&q=block',START+' '+TECHNIQUE,[WT,FINDER]],
-  ['?q=which+taegeuk+has+a+side+kick','Looking for a technique? See every lesson pose for “side kick” in the Taegeuk forms.',['/techniques.html?q=Taegeuk+side+kick']],['?q=koryo+side+kick','Looking for a technique? See every lesson pose for “side kick” in Koryo.',['/techniques.html?q=side+kick&form=koryo']]]){
+  ['?q=which+taegeuk+has+a+side+kick','Looking for a technique? See every movement for “side kick” in the Taegeuk forms.',['/techniques.html?q=Taegeuk+side+kick']],['?q=koryo+side+kick','Looking for a technique? See every movement for “side kick” in Koryo.',['/techniques.html?q=side+kick&form=koryo']]]){
   const p=await library({search});
   try{
    // Where nothing is found, the words are a part of the count, which is announced; beside results they are a note under it. Never both.
@@ -503,9 +503,9 @@ test('Library: clearing on a phone with the filters unfolded keeps the page wher
 });
 
 test('Library search: a form that is not here, a number no style has, and a technique each get their own answer',async()=>{
- for(const [search,answer,buttons] of [['?q=toi+gye',' Toi-Gye is not in the library yet.',['Clear search and filters']],['?q=Taegeuk+9',' The library has Taegeuk 1 to 8.',['Clear search and filters']],['?q=kicks','',['Clear search and filters','See every lesson pose for “kick”']],
-  ['?q=back+stance','',['Clear search and filters','See every lesson pose for “back stance”']],
-  ['?q=taegeuk+front+kick','',['Clear search and filters','See every lesson pose for “front kick” in the Taegeuk forms']],['?q=which+itf+pattern+has+a+roundhouse+kick','',['Clear search and filters','See every lesson pose for “roundhouse kick”']],['?q=tong+il',' Tong-Il is not in the library yet.',['Clear search and filters']],['?q=you+shin',' Did you mean Yoo-Sin? It is not in the library yet.',['Clear search and filters']],['?q=zzzz','',['Clear search and filters']]]){
+ for(const [search,answer,buttons] of [['?q=toi+gye',' Toi-Gye is not in the library yet.',['Clear search and filters']],['?q=Taegeuk+9',' The library has Taegeuk 1 to 8.',['Clear search and filters']],['?q=kicks','',['Clear search and filters','See every movement for “kick”']],
+  ['?q=back+stance','',['Clear search and filters','See every movement for “back stance”']],
+  ['?q=taegeuk+front+kick','',['Clear search and filters','See every movement for “front kick” in the Taegeuk forms']],['?q=which+itf+pattern+has+a+roundhouse+kick','',['Clear search and filters','See every movement for “roundhouse kick”']],['?q=tong+il',' Tong-Il is not in the library yet.',['Clear search and filters']],['?q=you+shin',' Did you mean Yoo-Sin? It is not in the library yet.',['Clear search and filters']],['?q=zzzz','',['Clear search and filters']]]){
   const p=await library({search}),$=id=>p.doc.getElementById(id);
   try{
    assert.equal($('results-summary').textContent.replace(/^.*?”\./,''),answer,search);assert.deepEqual($('forms-grid').querySelectorAll('button,a').map(b=>b.textContent.trim()),buttons,search);
@@ -672,11 +672,11 @@ test('My learning: a card says when the form was last studied, with the exact da
   studied('do-san',0,{studied_at:'2001-01-01T00:00:00Z'}),row('dan-gun',{saved:false,practised:true})]},'all');
  try{
   const card=id=>env.cards().find(c=>c.dataset.form===id),line=id=>card(id).querySelectorAll('p')[1].textContent;
-  assert.equal(line('koryo'),'Last studied 3 days ago: pose 4 of 52');
+  assert.equal(line('koryo'),'Last studied 3 days ago: movement 2 of 30 (kick 2 of 2)');
   const time=card('koryo').querySelector('time');assert.equal(time.getAttribute('datetime'),daysBack(3));assert.match(time.getAttribute('title'),/^[A-Z][a-z]+ \d+, \d{4}$/);
   assert.equal(line('taegeuk-1'),'Last studied 2 days ago','a practiced form without a pose is not called “Saved for later”');
   assert.equal(line('chon-ji'),'Saved for later');assert.equal(line('dan-gun'),'Marked as practiced');
-  assert.equal(line('do-san'),'Last studied: pose 4 of 52','a date that cannot be true is left out');assert.equal(card('do-san').querySelector('time'),null);
+  assert.equal(line('do-san'),'Last studied: movement 3 of 24','a date that cannot be true is left out');assert.equal(card('do-san').querySelector('time'),null);
  }finally{await done(env);}
 });
 
@@ -752,10 +752,10 @@ test('lesson box: a form practiced on an earlier day can be dated again without 
  const listeners=[],player={subscribe:fn=>listeners.push(fn),select(){},index:0};
  const env=await lessonWidget({mode:'browser',rows:[studied('koryo',15,{practised:true})]},'koryo',player);
  try{
-  assert.equal(boxLines(env)[0],'Last studied 2 weeks ago: pose 4 of 52.');assert.ok(env.key('practised-again'));
+  assert.equal(boxLines(env)[0],'Last studied 2 weeks ago: movement 2 of 30 (kick 2 of 2).');assert.ok(env.key('practised-again'));
   assert.equal(env.s.get('koryo').studied_at,daysBack(15),'opening a lesson is not studying it');
   for(const fn of listeners)fn({index:5,cause:'play'});
-  assert.equal(boxLines(env)[0],'Last studied today: pose 6 of 52.','using the player moves the date');
+  assert.equal(boxLines(env)[0],'Last studied today: movement 3 of 30.','using the player moves the date');
   assert.equal(env.s.get('koryo').practised,true);assert.ok(env.key('practised-again'),'nothing above the player goes away on Play');
   env.key('practised-again').focus();env.key('practised-again').click();
   assert.equal(env.s.get('koryo').practised,true);assert.equal(boxLines(env)[2],'Today’s date is noted. Your practiced mark stays.');
@@ -772,13 +772,13 @@ test('lesson box: a removed mark leaves the date alone in the browser; in an acc
  const browser=await lessonWidget({mode:'browser',rows:[studied('koryo',15,{practised:true})]});
  try{
   browser.key('practised').click();
-  assert.deepEqual([boxLines(browser)[0],boxLines(browser)[2]],['Last studied 2 weeks ago: pose 4 of 52.','Practiced mark removed.']);
+  assert.deepEqual([boxLines(browser)[0],boxLines(browser)[2]],['Last studied 2 weeks ago: movement 2 of 30 (kick 2 of 2).','Practiced mark removed.']);
  }finally{await done(browser);}
  for(const [days,said] of [[15,'Practiced mark removed. The “last studied” date is now today.'],[0,'Practiced mark removed.']]){
   const env=await lessonWidget({rows:[studied('koryo',days,{practised:true})],serverNow:new Date().toISOString()});
   try{
    env.key('practised').click();await env.srv.release();await settle(5);
-   assert.deepEqual([boxLines(env)[0],boxLines(env)[2]],['Last studied today: pose 4 of 52.',said]);
+   assert.deepEqual([boxLines(env)[0],boxLines(env)[2]],['Last studied today: movement 2 of 30 (kick 2 of 2).',said]);
   }finally{await done(env);}
  }
 });
@@ -797,7 +797,7 @@ test('lesson box: a tab looked at again the next day no longer says that today�
   setDays(1);env.key('practised-again').click();
   assert.equal(new Date(env.s.get('koryo').studied_at).toDateString(),new Date().toDateString(),'a press on the next day counts, also before the page was drawn again');
   setDays(2);env.s.emit();
-  assert.equal(boxLines(env)[0],'Last studied yesterday: pose 4 of 52.');assert.equal(boxLines(env)[2],'');
+  assert.equal(boxLines(env)[0],'Last studied yesterday: movement 2 of 30 (kick 2 of 2).');assert.equal(boxLines(env)[2],'');
  }finally{await done(env);}
 }));
 
@@ -806,9 +806,9 @@ test('lesson box: a lesson left open until the next day is dated again by the pl
  let writes=0;const update=env.s.update;env.s.update=function(...a){writes++;return update.apply(this,a);};
  const replay=()=>{for(const fn of listeners)fn({index:4,cause:'play'});};
  try{
-  replay();replay();assert.equal(writes,1);assert.equal(boxLines(env)[0],'Last studied today: pose 5 of 52.');
-  setDays(1);env.s.emit();assert.equal(boxLines(env)[0],'Last studied yesterday: pose 5 of 52.');
-  replay();replay();assert.equal(writes,2);assert.equal(boxLines(env)[0],'Last studied today: pose 5 of 52.');
+  replay();replay();assert.equal(writes,1);assert.equal(boxLines(env)[0],'Last studied today: movement 2 of 30 (strike).');
+  setDays(1);env.s.emit();assert.equal(boxLines(env)[0],'Last studied yesterday: movement 2 of 30 (strike).');
+  replay();replay();assert.equal(writes,2);assert.equal(boxLines(env)[0],'Last studied today: movement 2 of 30 (strike).');
  }finally{await done(env);}
 }));
 

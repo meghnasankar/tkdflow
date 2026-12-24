@@ -172,13 +172,13 @@ function renderResults() {
     const named = !results.length || results.some((f) => matchRank(f, q) < 3);
     replaceChildren(hint,
       ...(results.length ? why : []),
-      ...(technique && !named ? [`${why.length ? ' ' : ''}Looking for a technique? `, h('a', { href: technique.href }, `See every lesson pose for “${technique.words}”${technique.place}`), '.'] : []));
+      ...(technique && !named ? [`${why.length ? ' ' : ''}Looking for a technique? `, h('a', { href: technique.href }, `See every movement for “${technique.words}”${technique.place}`), '.'] : []));
     hint.hidden = !hint.textContent;
   }
   if (!results.length) {
     showEmpty(grid, `No forms match these filters.${!q && RANGE[state.org] ? ` ${RANGE[state.org]}` : ''}`,
       h('button', { type: 'button', class: 'btn btn-secondary btn-sm', on: { click: clearAll } }, 'Clear search and filters'),
-      technique ? h('a', { class: 'btn btn-secondary btn-sm', href: technique.href }, `See every lesson pose for “${technique.words}”${technique.place}`) : null);
+      technique ? h('a', { class: 'btn btn-secondary btn-sm', href: technique.href }, `See every movement for “${technique.words}”${technique.place}`) : null);
     return;
   }
   // Series groups only for the plain curriculum view: a ranked search or a chosen

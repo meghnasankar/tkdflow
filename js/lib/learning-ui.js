@@ -2,6 +2,7 @@ import {h} from './dom.js';
 import {icon} from './icons.js';
 import {getLearningService,learningMessage} from './learning-service.js';
 import {learningUrl,resumePose,studiedDate,daysAgo,isEarlierDay} from './learning-model.js';
+import {placeOfTotal} from './saved-place.js';
 import {keepFocus,setHidden} from './focus-keep.js';
 import {titleOf} from './form-name.js';
 
@@ -23,10 +24,10 @@ export function saveFormButton(form,record,state,service) {
 }
 /** The day in plain words; the exact date is in the element for software and as a tooltip. */
 export const studiedTime=(date,now=new Date())=>h('time',{datetime:date.toISOString(),title:date.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})},daysAgo(date,now));
-/** "Last studied 3 days ago: pose 5 of 20", with only the parts that are known. */
+/** "Last studied 3 days ago: movement 5 of 18", with only the parts that are known. */
 function lastStudied(record){
- const date=studiedDate(record),pose=record?.last_pose!=null?`: pose ${record.last_pose+1} of ${record.pose_count}`:'';
- return date?['Last studied ',studiedTime(date),pose]:pose?[`Last studied${pose}`]:null;
+ const date=studiedDate(record),words=record?.last_pose!=null?placeOfTotal(record.form_id,record.last_pose):'',place=words&&`: ${words}`;
+ return date?['Last studied ',studiedTime(date),place]:place?[`Last studied${place}`]:null;
 }
 export const openLabel=record=>record.last_pose!==null?'Resume lesson':'Open lesson';
 export function learningCard(form,record,state,service) {

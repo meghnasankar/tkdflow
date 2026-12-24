@@ -209,7 +209,7 @@ test('a wish for the Korean word shows the word of WT and of ITF with their styl
  }
  assert.deepEqual(['title','ko','note'].map(k=>find('palm block in korean').groups[0].items[0][k]),['Batangson-an-makgi','바탕손 안막기','Palm block (WT), shown step by step'],'the glossary has only the hand of it');
  assert.equal(noted('thank you in korean'),'We found no entry for “thank you” in the glossary. You can look through all its words.');assert.equal(noted('low blok in korean'),'Did you mean low block in Korean?');
- assert.match(find('koryo korean names').groups[0].items[0].note,/^The list “All poses” has the Korean name of each move, as WT schools say it\.$/);
+ assert.match(find('koryo korean names').groups[0].items[0].note,/^The list “All movements” has the Korean name of each move, as WT schools say it\.$/);
  assert.match(find('chon-ji korean names').groups[0].items[0].note,/as ITF schools say it/);assert.match(find('songahm 2 in korean').groups[0].items[0].note,/we found no source for Korean ones/);
  assert.deepEqual(koreanFor('what is the korean word for bow?'),{words:'bow',sure:true});assert.deepEqual(koreanFor('korean low block'),{words:'low block',sure:false});
  for(const q of ['korean','in korean','front kick','korea open','south korea'])assert.equal(koreanFor(q),null,q);
@@ -236,14 +236,22 @@ test('the answer to a question about the founding of an organization shows its d
  assert.match(json(FILE).pages.find(p=>p.url==='/first-class.html').parts.find(p=>p.at==='fc-call').text,/Kwanjangnim/);
 });
 
+test('an answer names a place in a form by its movement, never by the number of a pose',()=>{
+ assert.deepEqual(find('which form has the first side kick').groups[0].items.map(i=>[i.href.replace(/#.*/,''),i.note]),[['/taegeuk-4.html?pose=9','For the first time in the WT forms here, at movement 7'],['/won-hyo.html?pose=9','For the first time in the ITF forms here, at movement 8'],['/songahm-1.html?pose=8','For the first time in the ATA forms here, at movement 7']]);
+ for(const q of ['which form has the first front kick','which form has the first side kick','front kick','koryo pose 20'])for(const item of find(q).groups.flatMap(g=>g.items))assert.doesNotMatch(`${item.title} ${q.includes('pose')?'':item.note||''}`,/\bposes? \d|\d poses/i,`${q}: ${item.title}`);
+});
+
 test('a question about the moves of a form leads to them: the list beside the player, one movement or one pose',()=>{
  const said=q=>{const r=find(q);assert.equal(r.total,1,q);assert.equal(r.note,null,q);return r.groups[0].items[0];};
  for(const q of ['moves of taegeuk 4','names of the moves in taegeuk 4','taegeuk 4 steps','taegeuk 4 step by step','all moves of taegeuk 4','taegeuk 4 techniques in order','list of the movements of taegeuk 4','how to do taegeuk 4 step by step']){
   const item=said(q);assert.equal(item.href,'/taegeuk-4.html#moves-title',q);assert.equal(item.title,'Taegeuk 4 (Sa Jang): all 20 movements in order',q);assert.match(item.note,/English and Korean name$/);
  }
  for(const form of index.forms.filter(f=>f.lessonUrl))assert.equal(find(`moves of ${form.name}`).groups[0].items[0].note.includes('Korean'),form.category!=='ata',form.name);   // no source for the Korean names of ATA's moves
- for(const [q,at,title] of [['koryo movement 5','?moves=5-5','movement 5'],['5th move of koryo','?moves=5-5','movement 5'],['the first move of koryo','?moves=1-1','movement 1'],['what is the last move of koryo','?moves=30-30','movement 30, the last one'],['koryo pose 20','?pose=20','pose 20'],['pose #20 of koryo','?pose=20','pose 20']])
+ for(const [q,at,title] of [['koryo movement 5','?moves=5-5','movement 5'],['5th move of koryo','?moves=5-5','movement 5'],['the first move of koryo','?moves=1-1','movement 1'],['what is the last move of koryo','?moves=30-30','movement 30, the last one'],['koryo pose 20','?pose=20','movement 11 (block)'],['pose #20 of koryo','?pose=20','movement 11 (block)']])
   assert.deepEqual([said(q).href,said(q).title],[`/koryo.html${at}#player`,`Koryo: ${title}`],q);
+ // The lesson has 25 pictures: a place that it does not have is not offered, but the list of its movements is.
+ assert.deepEqual([said('taegeuk 2 pose 25').href,said('taegeuk 2 pose 25').title],['/taegeuk-2.html?pose=25#player','Taegeuk 2 (Yi Jang): the return to ready']);
+ for(const q of ['taegeuk 2 pose 26','taegeuk 2 pose 30','taegeuk 2 pose 0','taegeuk 2 pose 99'])assert.deepEqual([said(q).href,said(q).title],['/taegeuk-2.html#moves-title','Taegeuk 2 (Yi Jang): 18 movements'],q);
  // Such a link opens the lesson at the movement: the player knows it.
  const {POSES}=createFormMotion(json('data/lessons/koryo.json'));for(const n of [1,5,30])assert.ok(linkedPart(`?moves=${n}-${n}`,{parts:[],poses:POSES}).range,`movement ${n}`);
  assert.equal(said('koryo movement 45').title,'Koryo: 30 movements','there is no such movement');

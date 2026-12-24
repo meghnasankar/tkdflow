@@ -37,19 +37,19 @@ test('one number of movements for a form, wherever it is given, and nobody has t
  for(const f of forms){
   assert.equal(facts[f.id].referenceCounts,f.moves,f.id);
   assert.match(main(read(f.lessonUrl)),new RegExp(`<dt>Movements</dt><dd>${f.moves}\\b`),f.id);
-  assert.match(plain(main(read(`companions/${f.id}.html`))),new RegExp(` · ${f.moves} movements in \\d+ poses `),f.id);
+  assert.match(plain(main(read(`companions/${f.id}.html`))),new RegExp(` · ${f.moves} movements in ${facts[f.id].studyPoses} pictures\\b`),f.id);
  }
  const seen=['','companions/'].flatMap(dir=>readdirSync(new URL('../'+(dir||'.'),import.meta.url)).filter(n=>n.endsWith('.html')).map(n=>dir+n));assert.ok(seen.length>60);
  for(const file of [...seen,'js/lib/form-compare.js','layout/social-cards.json','data/search-index.json'])assert.doesNotMatch(read(file).replace(/\s+/g,' '),/reference counts?\b|counted separately|shown separately/i,file);
  const about=plain(main(read('taegeuk-1.html')));assert.match(about,/18 movements[^]*Count every technique, and there are 20\./,'Taegeuk 1 keeps both ways to count');
 });
 
-test('the sentence above the poses says truly why a lesson has more poses than movements',()=>{
+test('the sentence above the poses says truly why a lesson has more pictures than movements',()=>{
  for(const f of forms){
-  const note=plain(/<div class="move-panel-head[^]*?<\/div>/.exec(read(f.lessonUrl))?.[0]??read(f.lessonUrl).match(/The lesson shows [^<]+/)[0]),poses=posesOf(f.id);
-  assert.ok(note.includes(`The lesson shows ${poses.length} poses for the ${f.moves} movements: `),`${f.id}: ${note}`);assert.equal(facts[f.id].studyPoses,poses.length,f.id);
+  const note=plain(/<div class="move-panel-head[^]*?<\/div>/.exec(read(f.lessonUrl))?.[0]??read(f.lessonUrl).match(/\d+ movements in \d+ pictures[^<]+/)[0]),poses=posesOf(f.id);
+  assert.ok(note.includes(`${f.moves} movements in ${poses.length} pictures: `),`${f.id}: ${note}`);assert.equal(facts[f.id].studyPoses,poses.length,f.id);
   assert.match(note,/the ready position is there at the start and the end\./,f.id);
-  assert.equal(note.includes('a movement made of several moves has a pose for each move'),f.id!=='taegeuk-1'&&poses.length>f.moves+2,f.id);
+  assert.equal(note.includes('a movement made of several moves has a picture for each move'),f.id!=='taegeuk-1'&&poses.length>f.moves+2,f.id);
  }
 });
 

@@ -58,7 +58,7 @@ async function page(id='taegeuk-1',{search='',ready=false,sound=false,kept=null}
  const playing=()=>$('lesson-canvas').dataset.playing==='true';
  const offered=()=>!$('lesson-start').hidden;
  const time=()=>Number($('lesson-progress').value);
- const pose=()=>Number($('move-counter').textContent.match(/(?:^| · )Pose (\d+) of /)?.[1]);
+ const pose=()=>env.doc.querySelectorAll('.move-row').findIndex(row=>row.getAttribute('aria-current')==='step')+1;
  const camera=()=>({...t.view.camera.rig.state});
  const stop=async()=>{if(playing())click($('btn-play'));await new Promise(r=>setTimeout(r,400));await settle(2);globalThis.fetch=web;env.restore();};   // (lets the camera announcement settle)
  return {env,t,$,region,press,click,load,playing,offered,time,pose,camera,stop};
@@ -253,13 +253,13 @@ test('Play and Replay move wait for the performer: nothing starts over an empty 
  try{q.t.opts.onError();assert.equal(q.$('btn-play').disabled,false);q.click(q.$('btn-play'));assert.equal(q.playing(),true,'without the 3D view');}finally{await q.stop();}
 });
 
-test('the line over the view names the movement first and then the pose, as the text version and Find a technique do',async()=>{
+test('the line over the view gives one number, that of the movement, as the text version and Find a technique do',async()=>{
  const p=await page('koryo');
  try{
-  p.load();const last=general.POSES.length;
+  p.load();
   const line=n=>{p.click(p.env.doc.querySelectorAll('.move-row')[n-1]);return p.$('move-counter').textContent;};
-  assert.match(line(21),new RegExp(`^Movement 11 \\(3\\) · Pose 21 of ${last}\\b`));
-  assert.match(line(1),new RegExp(`^Pose 1 of ${last}\\b`),'the ready position has no movement');
+  assert.match(line(21),/^Movement 11 of 30 \(strike\)/);
+  assert.match(line(1),/^Ready\b/,'the ready position has no number');
  }finally{await p.stop();}
 });
 

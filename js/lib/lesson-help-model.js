@@ -1,8 +1,9 @@
 /* Lesson help: private member questions, moderator review and a curated public
-   FAQ. Pure logic only (tested in Node). Pose numbers are animation poses, never
-   official movement counts. Private question text is never published by code:
+   FAQ. Pure logic only (tested in Node). A question is stored with the number of
+   a pose; people read the movement it belongs to. Private question text is never published by code:
    public FAQ entries are written separately by moderators. */
 import {FORM_IDS} from './learning-model.js';
+import {placeText} from './saved-place.js';
 
 export const QUESTION_MIN=10,QUESTION_MAX=1000,REPLY_MIN=2,REPLY_MAX=2000;
 export const FAQ_LIMITS=Object.freeze({question:[10,300],answer:[20,4000],label:[2,120],url:500});
@@ -12,7 +13,6 @@ export const FAQ_STATUS_LABELS=Object.freeze({draft:'Draft · not public',publis
 /** Allowed moderator moves; mirrors set_lesson_question_status. */
 export const NEXT_STATUSES=Object.freeze({submitted:['reviewed','resolved','closed'],reviewed:['resolved','closed'],resolved:['reviewed','closed'],closed:['reviewed']});
 export const STATUS_ACTIONS=Object.freeze({reviewed:'Mark reviewed',resolved:'Mark resolved',closed:'Close',reopen:'Reopen'});
-export const POSE_NOTE='Pose numbers are those of the lesson, not the numbers of the movements.';
 const CONTROL=/[\u0001-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -34,8 +34,8 @@ export function poseContext(index,count){
  if(!Number.isInteger(index)||!Number.isInteger(count)||count<1||count>200||index<0||index>=count)return null;
  return {pose_index:index,pose_count:count};
 }
-export function poseLabel(index,count){
- return Number.isInteger(index)&&Number.isInteger(count)?`Pose ${index+1} of ${count}`:'The whole form';
+export function poseLabel(lesson,index){
+ return Number.isInteger(index)&&placeText(lesson,index)||'the whole form';
 }
 /** Link back to the exact pose. ?pose= is an explicit link, so it outranks resume. */
 export function poseHref(lesson,index){
@@ -94,7 +94,7 @@ export function faqDraftProblems({lesson,pose:poseNumber,count,question,answer,u
  const errors={};
  if(!isLesson(lesson))errors.lesson='Choose a lesson.';
  if(poseNumber!==''&&poseNumber!==null&&poseNumber!==undefined){
-  const n=Number(poseNumber);if(!Number.isInteger(n)||n<1||(Number.isInteger(count)&&n>count))errors.pose=`Use a pose from 1 to ${count||'the last pose'}, or leave it empty for the whole form.`;
+  const n=Number(poseNumber);if(!Number.isInteger(n)||n<1||(Number.isInteger(count)&&n>count))errors.pose=`Use a picture number from 1 to ${count||'the last one'}, or leave it empty for the whole form.`;
  }
  const q=textProblem(question,...FAQ_LIMITS.question,'public question');if(q)errors.question=q;
  const a=textProblem(answer,...FAQ_LIMITS.answer,'answer');if(a)errors.answer=a;
@@ -185,7 +185,7 @@ export class QuestionComposer{
 export function groupSummary(groups,names={}){
  return (Array.isArray(groups)?groups:[]).filter(g=>isLesson(g?.lesson_id)&&typeof g.key==='string'&&Number(g.count)>1).map(g=>({
   lesson_id:g.lesson_id,key:g.key,count:Number(g.count),pose_index:Number.isInteger(g.pose_index)?g.pose_index:null,
-  label:`${Number(g.count)} open questions · ${names[g.lesson_id]||g.lesson_id} · ${/^pose-\d+$/.test(g.key)?`animation pose ${g.key.slice(5)}`:/^pose-all$/.test(g.key)?'whole form':`group “${g.key}”`}`,
+  label:`${Number(g.count)} open questions · ${names[g.lesson_id]||g.lesson_id} · ${/^pose-\d+$/.test(g.key)?poseLabel(g.lesson_id,Number(g.key.slice(5))-1):/^pose-all$/.test(g.key)?'whole form':`group “${g.key}”`}`,
  }));
 }
 

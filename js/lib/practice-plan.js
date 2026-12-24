@@ -441,7 +441,7 @@ export function taskWords({ k, f, p, w }, forms, aim = 'test', marks = null) {
     case 'first': return ['First time the whole form, with the lesson and then without it: ', ...links(lesson)];
     case 'whole': return ['Whole form from memory', { text: ', then look up only what you forgot' }, ': ', ...links(lesson), ...notSure('. ')];
     case 'self': return ['“Test yourself” with the text version: ', ...links(text)];
-    case 'check': return ['Find the gaps with “Test yourself”', { text: '. Mark every pose you are not sure about, and write down its movement number' + (marks ? ', or press “Keep for my practice plan” below the poses' : '') }, ': ', ...links(text)];
+    case 'check': return ['Find the gaps with “Test yourself”', { text: '. Mark every movement you are not sure about, and write down its number' + (marks ? ', or press “Keep for my practice plan” below the list' : '') }, ': ', ...links(text)];
     case 'mend': return f.length === 1 && unsure(f[0]).length ? ['Practice what you were not sure about: ', ...markedParts(form, unsure(f[0]))] : ['Practice the parts that had gaps', { text: '. Find them by the numbers you wrote down, under “Practice” in the lesson' }, ': ', ...links((id) => `/${id}.html#player`)];
     case 'detail': return ['Slowly, with clean stances: ', { href: `/${form.id}.html?part=${p}#player`, text: `${name}, part ${p}` }];
     case 'theory': return ['Answer the ', { href: `/theory.html?org=${form.category}&form=${form.id}`, text: `theory questions for ${name}` }];

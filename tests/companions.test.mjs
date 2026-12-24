@@ -20,8 +20,8 @@ const main=html=>html.slice(html.indexOf('<main'),html.indexOf('</main>'));
 const namesOf=f=>namesFile(f.category)&&JSON.parse(read(namesFile(f.category).slice(1)));
 const posesOf=f=>withNames(f.id==='taegeuk-1'?T1:createFormMotion(JSON.parse(read(`data/lessons/${f.id}.json`))).POSES,namesOf(f),f.id);
 const cuesOf=f=>JSON.parse(read(`data/narration/${f.id}.json`)).cues;
-const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)">(?:<p class="cp-part[^"]*">.*?<\/p>)?<p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><b class="cp-no">([^<]+)<\/b> <span class="cp-count">([^<]*)<\/span> <a href="([^"]+)">Pose (\d+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-also">\([^<]*\)<\/span>)?(?: <span class="cp-ko">(.*?)<\/span>(?=<\/p>))?<\/p><p class="cp-meta"(?: data-form="[^"]*")?>(?:<span class="cp-turn">([^<]*)<\/span>)?( ?<span class="cp-kihap">Kihap<\/span>)?( <span class="cp-meaning">\(a short shout\)<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
- .map(m=>({id:Number(m[1]),no:m[2],label:unescape(m[3]),href:m[4],n:Number(m[5]),name:unescape(m[6]),korean:m[7]?unescape(m[7]):'',turn:m[8]?unescape(m[8]):'',kihap:Boolean(m[9]),explained:Boolean(m[10]),say:unescape(m[11])}));
+const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)">(?:<p class="cp-part[^"]*">.*?<\/p>)?<p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><b class="cp-no">(.*?)<\/b> <a href="([^"]+)">([^<]+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-also">\([^<]*\)<\/span>)?(?: <span class="cp-ko">(.*?)<\/span>(?=<\/p>))?<\/p><p class="cp-meta"(?: data-form="[^"]*")?>(?:<span class="cp-turn">([^<]*)<\/span>)?( ?<span class="cp-kihap">Kihap<\/span>)?( <span class="cp-meaning">\(a short shout\)<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
+ .map(m=>({id:Number(m[1]),no:m[2].replace(/<[^>]+>/g,''),href:m[3],label:unescape(m[4]),name:unescape(m[5]),korean:m[6]?unescape(m[6]):'',turn:m[7]?unescape(m[7]):'',kihap:Boolean(m[8]),explained:Boolean(m[9]),say:unescape(m[10])}));
 
 test('every companion and the index are exactly what the generator builds; npm run check enforces it',()=>{
  for(const [file,content] of outputs())assert.ok(read(file)===content,`${file} is stale: run npm run sync`);
@@ -36,7 +36,7 @@ test('every row matches its lesson: pose link, name, count label, turn, kihap an
   assert.equal(rows.length,poses.length,`${f.id}: one row per pose, endpoints included`);
   rows.forEach((r,i)=>{
    const pose=poses[i],cue=cues[i],n=i+1,where=`${f.id} pose ${n}`;
-   assert.equal(r.n,n,where);assert.equal(r.id,n,where);
+   assert.equal(r.id,n,where);
    assert.equal(r.href,`/${f.lessonUrl}?pose=${n}#player`,`${where}: link`);
    assert.deepEqual(parsePoseParam(new URL(r.href,'https://tkdflow.com').search,poses.length),{index:i,problem:null},`${where}: the lesson accepts the link and opens pose ${n}`);
    assert.equal(r.name,pose.name,`${where}: name`);
@@ -83,7 +83,7 @@ test('the heading line states the lesson’s own count wording and value; source
  for(const f of forms){
   const html=main(page(f.id)),lesson=read(f.lessonUrl);
   const [,value]=lesson.match(/<dt>Movements<\/dt><dd>(\d+)/),phrase=`${value} movements`;
-  assert.ok(html.includes(` · ${phrase} in ${posesOf(f).length} poses</p>`),`${f.id}: ${phrase}`);
+  assert.ok(html.includes(` · ${phrase} in ${posesOf(f).length} pictures</p>`),`${f.id}: ${phrase}`);
   const listed=[...html.slice(html.indexOf('cp-sources-title'),html.indexOf('cp-names-title')).matchAll(/<li><a href="([^"]+)" rel="noopener">([^<]+)<\/a>( \(PDF pages (\d+)–(\d+)\))?<\/li>/g)]
    .map(m=>({url:unescape(m[1]),title:unescape(m[2]),pages:m[3]?[Number(m[4]),Number(m[5])]:null}));
   if(f.id==='taegeuk-1'){
@@ -104,7 +104,7 @@ test('the index lists every lesson by style in curriculum order with its number 
   const group=html.slice(html.indexOf(`id="cp-${style}"`),html.indexOf('</section>',html.indexOf(`id="cp-${style}"`)));
   const ids=[...group.matchAll(/<li><a href="\/companions\/([a-z0-9-]+)\.html">/g)].map(m=>m[1]);
   assert.deepEqual(ids,forms.filter(f=>f.category===style).map(f=>f.id),style);
-  for(const id of ids)assert.match(group,new RegExp(`/companions/${id}\\.html">[^<]+</a> <span lang="ko">[^<]+</span> <span class="cp-index-meta">${forms.find(f=>f.id===id).moves} movements`));
+  for(const id of ids)assert.match(group,new RegExp(`/companions/${id}\\.html">[^<]+</a> <span lang="ko">[^<]+</span> <span class="cp-index-meta">${forms.find(f=>f.id===id).moves} movements · `));
  }
  const manifest=JSON.parse(read('layout/pages.json')).pages,sitemap=read('sitemap.xml');
  for(const file of [INDEX,...forms.map(f=>`companions/${f.id}.html`)]){
@@ -168,10 +168,12 @@ test('“Test yourself” is hidden in the page as served, so without JavaScript
  assert.ok(main(read(INDEX)).includes('You can also use the pages to test yourself.'));
 });
 
-test('the wording explains why there are more poses than movements and claims no review, endorsement or verification',()=>{
+test('the wording explains what “(kick)” means, where a form has it, and claims no review, endorsement or verification',()=>{
  for(const file of [INDEX,...forms.map(f=>`companions/${f.id}.html`)]){
   const text=main(read(file)).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-  assert.ok(text.includes('A movement can have several poses, and the ready position has two: one at the start and one at the end. Left and right are the performer’s own.'),file);
+  const id=file.slice(11,-5),labels=file===INDEX?['Movement 8 (kick)']:rowsOf(read(file)).map(r=>r.label),said=text.match(/A movement can have more than one picture: “([^”]+)” says which one it is\./)?.[1];
+  assert.equal(Boolean(said),labels.some(l=>l.includes('(')),`${file}: only where a movement has several pictures`);if(said)assert.ok(labels.includes(said),`${id}: “${said}” is in the list`);
+  assert.ok(text.includes('Left and right are the performer’s own.'),file);assert.doesNotMatch(text,/\bPose \d|study pose/i,`${file}: no second number`);
   assert.doesNotMatch(text,/instructor[- ]approved|instructor[- ]reviewed|verified|certified|endorsed|reviewed by|not been reviewed|unreviewed/i,file);
  }
 });
@@ -180,7 +182,7 @@ test('every lesson links its own companion and the reading guide; the keyboard h
  for(const f of forms){
   const html=read(f.lessonUrl);
   assert.ok(html.includes(`<p class="move-panel-link"><a href="/companions/${f.id}.html">Picture chart and text, to read or print</a></p>`),f.lessonUrl);
-  assert.ok(html.includes('<p class="move-panel-link"><a href="/start-here.html#sh-reading">How to read poses and directions</a></p>'),f.lessonUrl);
+  assert.ok(html.includes('<p class="move-panel-link"><a href="/start-here.html#sh-reading">How to read movements and directions</a></p>'),f.lessonUrl);
   assert.ok(html.includes('<kbd>Home</kbd> <kbd>End</kbd> first/last pose,'),`${f.lessonUrl}: Home/End hint names poses`);
  }
  assert.equal(playerKeyAction({key:'Home',target:null}),'first');assert.equal(playerKeyAction({key:'End',target:null}),'last');
@@ -202,7 +204,7 @@ test('companion lists keep list semantics without duplicate visible numbering; p
  }
  assert.equal((main(read(INDEX)).match(/<ul class="cp-index" role="list">/g)||[]).length,3,'each style group is a list');
  const css=read('css/companion.css');
- assert.match(css,/\.cp-poses \{ list-style: none;/,'markers hidden: “Pose N” already numbers each item');
+ assert.match(css,/\.cp-poses \{ list-style: none;/,'markers hidden: “Movement N” already numbers each item');
  const print=css.slice(css.indexOf('@media print'));
  const blackRule=(print.match(/([^{}]+)\{ color: #000; \}/)||[])[1]||'';
  const blackSel=blackRule.split(',').map(x=>x.trim());

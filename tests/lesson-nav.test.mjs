@@ -5,7 +5,7 @@ import { LessonPlayer } from '../js/lib/lesson-player.js';
 import { POSES } from '../js/lessons/taegeuk-1-data.js';
 import {
   parsePoseParam, poseLinkProblemText, poseUrl, createPoseHistory, playerKeyAction, timelineKeyStep, handlePlayerKey,
-  createLifecyclePause, copyText, copyStatusText, poseDescription,
+  createLifecyclePause, copyText, copyStatusText, poseDescription, officialLabel,
 } from '../js/lib/lesson-nav.js';
 
 const COUNT = POSES.length; // 20 animation poses
@@ -92,9 +92,9 @@ describe('pose deep links', () => {
     assert.deepEqual(parsePoseParam('?pose=3&pose=3', COUNT), { index: null, problem: 'duplicate' });
     assert.deepEqual(parsePoseParam('?pose=3&pose=9', COUNT), { index: null, problem: 'duplicate' });
     for (const p of ['malformed', 'out-of-range', 'duplicate']) {
-      assert.match(poseLinkProblemText(p, COUNT), /starts at pose 1\.$/);
+      assert.match(poseLinkProblemText(p), /starts at the beginning\.$/);
     }
-    assert.equal(poseLinkProblemText(null, COUNT), '');
+    assert.equal(poseLinkProblemText(null), '');
   });
 
   test('links keep the current http(s) origin and copy nothing else from the URL', () => {
@@ -412,14 +412,13 @@ describe('copy pose link', () => {
 describe('page wiring', () => {
   const html = readFileSync(new URL('../taegeuk-1.html', import.meta.url), 'utf8');
 
-  test('canvas description identifies the selected pose and keeps pose and movement numbers apart', () => {
+  test('canvas description identifies the selected pose by its movement, with no second number', () => {
     POSES.forEach((pose, i) => {
-      const d = poseDescription(pose, i, COUNT);
-      assert.ok(d.startsWith(`3D character, pose ${i + 1} of ${COUNT}: ${pose.name}`), d);
-      if (pose.official) assert.match(d, /Movements? \d+.*\.$/);
-      else assert.doesNotMatch(d, /Movement/);
+      const d = poseDescription(pose, i), label = officialLabel(pose);
+      assert.ok(d.startsWith(`3D character, ${label ? label.replace('Movement', 'movement') : i ? 'the return to ready' : 'the ready position'}: ${pose.name}`), d);
+      assert.doesNotMatch(d, /pose \d/, 'no number of a pose beside the movement');
     });
-    const descs = new Set(POSES.map((p, i) => poseDescription(p, i, COUNT)));
+    const descs = new Set(POSES.map((p, i) => poseDescription(p, i)));
     assert.equal(descs.size, COUNT, 'every pose has a distinct description');
   });
 
@@ -441,12 +440,12 @@ describe('page wiring', () => {
   });
 
   test('pose link and copy control are present with a status region and a labelled manual-copy field', () => {
-    assert.match(html, /<a class="pose-link" id="pose-link" href="\/taegeuk-1\.html\?pose=1#player">Link to pose 1<\/a>/);
-    assert.match(html, /id="btn-copy-link">Copy pose link</);
+    assert.match(html, /<a class="pose-link" id="pose-link" href="\/taegeuk-1\.html\?pose=1#player">Link to the ready position<\/a>/);
+    assert.match(html, /id="btn-copy-link">Copy link</);
     assert.match(html, /id="player-status" role="status"/);
     assert.match(html, /<div class="pose-fallback" id="copy-fallback" hidden>/);
     assert.match(html, /<input type="text" id="pose-url" readonly>/);
-    assert.match(html, /shows 20 poses for the 18 movements/);
+    assert.match(html, /18 movements in 20 pictures/);
   });
 
   test('the lesson script uses no browser storage and starts no playback on load', () => {

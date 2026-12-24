@@ -107,12 +107,15 @@
 
 .cp-bar { position: sticky; bottom: 0; z-index: 5; --side: 12px; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding: 8px 0; background: var(--white); border-top: 1px solid var(--gray-200); }
 .cp-bar .btn { flex: 1 1 auto; padding: 12px var(--side); touch-action: manipulation; }   /* quick taps are taps, not a zoom */
-.cp-bar .btn-primary { flex-grow: 3; box-shadow: none; }
-/* Room for “Show pose 52” and “Not sure: 52” from the start: the bar must not get a second row on the way, or the next tap hits another button. */
-#cp-next { min-width: calc(7em + 2 * var(--side)); }
+.cp-bar .btn-primary { flex-grow: 3; gap: .3em; box-shadow: none; }
+/* Room for “Show movement 24 (3 of 3)” and “Your list: 52” from the start: the bar must not get a second row on the way, or the next tap hits another button. */
+#cp-next { min-width: calc(13.8em + 2 * var(--side)); }
 #cp-to-list { min-width: calc(6.4em + 2 * var(--side)); }
-@media (max-width: 24em) { .cp-bar { --side: 6px; } }
-@media (max-width: 22em) { .cp-bar .btn { font-size: .85rem; } }   /* one row at 320px too */
+@media (max-width: 26em) { .cp-bar { --side: 6px; } }
+@media (max-width: 24em) { .cp-bar .btn { font-size: .85rem; } }
+@media (max-width: 22em) { .cp-bar { --side: 4px; } .cp-bar .btn { font-size: .8rem; } }   /* one row at 320px too */
+/* On a phone the word “movement” is only heard: “Show 24 (3 of 3)”. */
+@media (max-width: 32em) { #cp-next { min-width: calc(8.2em + 2 * var(--side)); } .cp-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .cp-bar [aria-pressed="true"] { background: var(--gold-light); border-color: var(--gold-dark); color: var(--gold-dark); }
 @media (max-height: 20em) { .cp-bar { position: static; } }   /* very large letters or a very low window: the bar would cover the poses */
 .cp-result { margin-top: 28px; line-height: 1.6; }
@@ -259,6 +262,7 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main.prints-names:not(.is-test) .cp-poses li[id] { margin: 0; padding: calc(.03em + var(--names-air, 0mm)) 0; border-bottom: .2mm solid #777; }
   .cp-main.prints-names:not(.is-test) .cp-head { display: flex; min-width: 0; font-weight: 400; }
   .cp-main.prints-names:not(.is-test) .cp-no { flex: 0 0 var(--names-number, 6em); margin: 0; font-size: inherit; }
+  .cp-main.prints-names:not(.is-test) .cp-no-word { display: none; }   /* the name beside it says “kick” or “punch” */
   .cp-main.prints-names:not(.is-test) .cp-name { flex: 0 0 var(--names-column, 18em); font-weight: 700; }
   .cp-main.prints-names:not(.is-test) :is(.cp-ko, .cp-also) { flex: 1 1 0; margin: 0; font-size: inherit; font-weight: 400; }
   .cp-main.prints-names:not(.is-test) .cp-ko [lang] { line-height: 0; }   /* the Korean font sits lower than the other: without this it makes each row higher */

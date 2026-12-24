@@ -182,13 +182,15 @@ test('the guard itself catches British forms and lets proper names and keys thro
   assert.deepEqual(scriptStrings("const a = 'one', b = `t ${x ? 'in' : \"q\"} z`; // 'comment'\n/* 'no' */ const r = /'[a-z]/g, c = d / 2 / e;"), ['one', 'in', 'q', 't   z']);
 });
 
-test('the two stored editorial guides read in US spelling on every display path; member posts and other guides are untouched', () => {
+test('the stored editorial guides read in today’s words on every display path; member posts and other guides are untouched', () => {
   const guides = JSON.parse(read('data/forum.json')).topics, seed = read('supabase/discussion-guides.sql');
   const pick = ({ id, category, title, body, author_handle, editorial, status, created_at }) => ({ id, category, title, body, author_handle, editorial, status, created_at });
   for (const [id, fixes] of Object.entries(GUIDE_WORDING)) {
     const bundled = guides.find((t) => t.id === id);
     assert.ok(bundled?.editorial, `${id} is a bundled editorial guide`);
-    for (const [from, to] of fixes) assert.ok(bundled.body.includes(to) && seed.includes(to) && !seed.includes(from), `${id}: bundled copy and seed say “${to}”`);
+    // The seed got the US spelling too. The two guides that spoke of poses are stored with their old words, in the seed as in the database.
+    const [has, not] = ['8ed923a0-5c90-5103-a9a8-c8a069e58b4e', 'f498178a-cd12-5c69-a816-fcf45a18bfb4'].includes(id) ? [0, 1] : [1, 0];
+    for (const fix of fixes) assert.ok(bundled.body.includes(fix[1]) && !bundled.body.includes(fix[0]) && seed.includes(fix[has]) && !seed.includes(fix[not]), `${id}: “${fix[1]}”`);
     // The row as an existing database still stores it: the same guide with the old phrases.
     const stored = pick({ ...bundled, body: fixes.reduce((text, [from, to]) => text.replaceAll(to, from), bundled.body) });
     assert.notEqual(stored.body, bundled.body);
@@ -196,11 +198,11 @@ test('the two stored editorial guides read in US spelling on every display path;
     assert.equal(mergePublishedTopics(guides, [stored])[0].body, bundled.body, 'forum feed, later pages and topic detail');
     assert.equal(publicTopicRow(stored).body, bundled.body, 'public reads, including the Community starter guides');
     const shown = guideWording(stored);
-    assert.equal(guideWording(shown), shown, 'text already in US spelling is returned as is');
+    assert.equal(guideWording(shown), shown, 'text already in today’s words is returned as is');
     // The same old phrases anywhere else are someone's own words, or another guide's: unchanged.
     const member = { ...stored, id: '0b7c9a52-3f1e-4d6a-9c2b-5e8f7a6d4c31', editorial: false, author_handle: 'member-1' };
     const sameIdNotEditorial = { ...stored, editorial: false };
-    const otherGuide = { ...stored, id: 'f498178a-cd12-5c69-a816-fcf45a18bfb4' };
+    const otherGuide = { ...stored, id: 'f66fc141-9688-5e3b-9474-ed94863ea5a7' };
     for (const row of [member, sameIdNotEditorial, otherGuide]) {
       assert.equal(guideWording(row), row);
       assert.equal(publicTopicRow(row).body, stored.body);

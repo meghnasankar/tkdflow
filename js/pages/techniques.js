@@ -6,7 +6,7 @@
    data/technique-cues.json, fetched once (bounded and shape-checked) when the
    visitor asks to also search spoken instructions; until it is in, results and
    the summary say they are named techniques only. */
-import { createFinderController, findView, summaryText, pageFor, shouldReplaceInput, cuesProblem, prepareCues, DEFAULT_FINDER, CUES_URL, CUES_MAX_LENGTH } from '../lib/technique-finder.js';
+import { createFinderController, findView, summaryText, timesWords, pageFor, shouldReplaceInput, cuesProblem, prepareCues, DEFAULT_FINDER, CUES_URL, CUES_MAX_LENGTH } from '../lib/technique-finder.js';
 import { readNameLine } from '../lib/move-names.js';
 import { h } from '../lib/dom.js';
 import { loadJSON } from '../lib/data.js';
@@ -47,7 +47,7 @@ for (const details of container.querySelectorAll('details.tf-group')) {
   }
   model.groups.push(group);
 }
-const totals = { poses: new Set([...rowEls.keys()].map((k) => k.split('|').slice(1).join(':'))).size, forms: formOptions.length, groups: model.groups.length };
+const totals = { forms: formOptions.length, groups: model.groups.length };
 const staticOrder = [...groupEls.values()].map((g) => g.details);
 
 let state = { ...DEFAULT_FINDER }, previous = null;
@@ -141,7 +141,7 @@ function apply() {
     const g = view.groups.find((x) => x.key === key);
     details.hidden = !g;
     if (!g) continue;
-    countEl.textContent = view.filtered ? `${g.poses} matching pose${g.poses === 1 ? '' : 's'} · ${g.forms.length} form${g.forms.length === 1 ? '' : 's'}` : original;
+    countEl.textContent = view.filtered ? `${timesWords(g.poses)} · ${g.forms.length} form${g.forms.length === 1 ? '' : 's'}` : original;
     if (view.filtered) {
       if (g.open && !details.open) { details.open = true; openedByFilter.add(key); }
     } else if (openedByFilter.has(key)) { details.open = false; }
@@ -158,7 +158,7 @@ function apply() {
       }
       if (f && f.hidden) {
         const name = formOptions.find((x) => x.id === f.id)?.name || f.id;
-        const label = `Show all ${f.rows.length} poses in ${name}`;
+        const label = `Show all ${f.rows.length} in ${name}`;
         if (!ref.button) {
           ref.button = h('button', { type: 'button', class: 'link-btn tf-show-all', on: { click: () => {
             expanded.add(`${key}|${f.id}`);

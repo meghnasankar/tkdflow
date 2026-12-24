@@ -7,8 +7,8 @@ import {readFileSync} from 'node:fs';
 import {applyState,DEFAULT_STATE,sortForms} from '../js/lib/catalog.js';
 import {AGE_POLICY} from '../js/lib/age-gate.js';
 import {numberName,titleOf} from '../js/lib/form-name.js';
-import {createFormMotion} from '../js/animation/form-motion.js';
-import {officialLabel} from '../js/lib/lesson-nav.js';
+import {PLACES} from '../js/lib/form-places.js';
+import {POSES} from '../js/lessons/taegeuk-1-data.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const html=read('start-here.html');
@@ -63,13 +63,12 @@ test('the spellings the guide promises are found by the real library search',()=
  }
 });
 
-test('the pose-vs-count example matches the catalogue and the lesson data',()=>{
- const t2=forms.find(f=>f.id==='taegeuk-2'),{POSES}=createFormMotion(JSON.parse(read('data/lessons/taegeuk-2.json')));
- assert.ok(text.includes(`Taegeuk 2 has ${t2.moves} movements; its lesson has ${POSES.length} poses. The ready position has a pose at the start and one at the end, and five of the movements have two poses: one for the kick and one for the punch after it.`));
- assert.match(POSES[0].name,/Junbi|Ready/);assert.match(POSES.at(-1).name,/Baro|Return/,'ready and return are poses, as the guide says');
- // Who counts along finds the sum: the movements, the two ready poses, and one more for each kick with its punch.
- const two=POSES.filter((p,i)=>officialLabel(p)?.endsWith('(2)')&&/punch/.test(p.name)&&officialLabel(POSES[i-1]).endsWith('(1)')&&/kick/.test(POSES[i-1].name));
- assert.equal(two.length,5);assert.equal(t2.moves+2+two.length,POSES.length);
+test('the guide says what a movement is; its example of movements and pictures is a form of the library, as its lesson has it',()=>{
+ const t1=forms.find(f=>f.id==='taegeuk-1');
+ assert.match(text,/What is a movement\? A movement is one numbered step of a form\. It can have more than one technique/);
+ const [,moves,pictures]=text.match(/a form of (\d+) movements can have (\d+) pictures/),t2=forms.find(f=>f.id==='taegeuk-2'),places=PLACES['taegeuk-2'].split('|');
+ assert.deepEqual([Number(moves),Number(pictures)],[t2.moves,places.length]);for(const word of ['8 (kick)','8 (punch)'])assert.ok(places.includes(word)&&text.includes(`“Movement ${word}”`),word);
+ assert.notEqual(t1.moves,POSES.length);assert.doesNotMatch(text,/official count|study pose/i);
 });
 
 test('lesson tools described are the controls the lesson player actually has',()=>{
@@ -89,7 +88,7 @@ test('lesson tools described are the controls the lesson player actually has',()
  assert.match(tools,/One move at a time With this switch on, the player waits in the finished move until you press “Next move,”[^.]*\. If you chose 2, 4 or 8 seconds under “After each move,” it goes on by itself \(see Hands-free\)\./);
  assert.match(tools,/set “After each move” to 2, 4 or 8 seconds, then press Play\./,'the large view opens with Play');
  assert.match(tools,/The player opens the next lesson with the speed, the voice, the effects, One move at a time, the pause after a move, the countdown and the side you used last\. This browser keeps them/);
- assert.match(tools,/“Test yourself: which move comes next\?” above each lesson’s pose list/);assert.match(lesson,/>Test yourself: which move comes next\?<\/a>/);
+ assert.match(tools,/“Test yourself: which move comes next\?” above each lesson’s list of movements/);assert.match(lesson,/>Test yourself: which move comes next\?<\/a>/);
  const keys=[...lesson.match(/<p class="player-keys"[^]*?<\/p>/)[0].matchAll(/<kbd>([^<]+)<\/kbd>/g)].map(m=>m[1]);
  for(const k of keys)assert.ok(tools.includes(k),`key ${k} is explained`);
  for(const id of ['voice-toggle','effects-toggle','study-view','btn-copy-link','move-list'])assert.ok(lesson.includes(`id="${id}"`),`lesson control ${id}`);

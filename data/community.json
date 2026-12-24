@@ -5,7 +5,7 @@
       "category": "Forms & curriculum",
       "kind": "Beginner guide",
       "title": "New to taekwondo forms? Start here",
-      "body": "How WT/Kukkiwon, ITF and ATA forms differ, how to find your school’s form, what the animation’s poses and left/right mean, and how to use the lessons.",
+      "body": "How WT/Kukkiwon, ITF and ATA forms differ, how to find your school’s form, what a movement is, what left and right mean, and how to use the lessons.",
       "url": "start-here.html",
       "tags": [
         "Beginners",
@@ -41,11 +41,11 @@
       "category": "Forms & curriculum",
       "kind": "Technique finder",
       "title": "Find a technique in every lesson",
-      "body": "Search blocks, strikes and kicks across all form lessons and open each lesson paused on that pose.",
+      "body": "Search blocks, strikes and kicks across all form lessons and open the lesson paused at each movement that uses it.",
       "url": "techniques.html",
       "tags": [
         "All lessons",
-        "Poses"
+        "Movements"
       ]
     },
     {
@@ -65,7 +65,7 @@
       "category": "Forms & curriculum",
       "kind": "Print or read",
       "title": "Print a form, or read it",
-      "body": "Every form lesson as a picture chart and as text: each pose with its count, turn, kihap and spoken instruction, linked to the lesson paused on it.",
+      "body": "Every form lesson as a picture chart and as text: each movement with its picture, turn, kihap and spoken instruction, and a link to that place in the lesson.",
       "url": "companions.html",
       "tags": [
         "All lessons",
@@ -293,7 +293,7 @@
       "category": "Learning together",
       "kind": "Discussion guide",
       "title": "Ask one clear question at a time",
-      "body": "Use a specific form name, organization and pose link so others can understand what you mean.",
+      "body": "Name the form and the organization, and add a link to the movement, so others can understand which movement or curriculum you mean.",
       "url": "community.html?category=technique-qa",
       "tags": [
         "Questions",

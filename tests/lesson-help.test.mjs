@@ -29,14 +29,14 @@ test('client pose counts match every lesson animation and the SQL table',()=>{
  assert.deepEqual(Object.keys(POSE_COUNTS).sort(),[...FORM_IDS].sort());
 });
 
-test('question text, pose context and links are validated and labelled as poses of the lesson',()=>{
+test('question text, pose context and links are validated and labelled with the movement',()=>{
  assert.equal(questionProblem('too short'),'Use 10–1,000 characters for the question.');
  assert.equal(questionProblem('x'.repeat(1001)),'Use 10–1,000 characters for the question.');
  assert.match(questionProblem('A bell \u0007 character inside'),/unsupported characters/);
  assert.equal(questionProblem('  A long enough question?  '),null);
  assert.deepEqual(poseContext(4,25),{pose_index:4,pose_count:25});
  for(const [i,c] of [[25,25],[-1,25],[1.5,25],[0,0],[0,201],[3,undefined]])assert.equal(poseContext(i,c),null);
- assert.equal(poseLabel(4,25),'Pose 5 of 25');assert.equal(poseLabel(null,null),'The whole form');
+ assert.equal(poseLabel('taegeuk-2',4),'movement 4');assert.equal(poseLabel('taegeuk-2',8),'movement 8 (kick)');assert.equal(poseLabel('taegeuk-2',0),'the ready position');assert.equal(poseLabel('taegeuk-2',null),'the whole form');assert.equal(poseLabel('taegeuk-2',25),'the whole form','a place that the form does not have');
  assert.equal(poseHref('taegeuk-2',4),'/taegeuk-2.html?pose=5#player','explicit ?pose= link (1-based) outranks resume');
  assert.equal(poseHref('taegeuk-2',null),'/taegeuk-2.html#player');
  assert.equal(poseHref('../evil',2),'/forms.html');
@@ -203,7 +203,7 @@ test('error and access messages are specific and never expose internals',()=>{
  for(const reason of ['sign-in','confirm-email','complete-profile','under-13','age-unconfirmed','ineligible','unavailable'])assert.ok(accessMessage(reason).length>20,reason);
  assert.match(accessMessage('under-13'),/stay open to everyone/);
  assert.deepEqual(NEXT_STATUSES.closed,['reviewed']);
- assert.deepEqual(groupSummary([{lesson_id:'koryo',key:'pose-3',count:'2',pose_index:2},{lesson_id:'bad',key:'x',count:5}],{koryo:'Koryo'}).map(g=>g.label),['2 open questions · Koryo · animation pose 3']);
+ assert.deepEqual(groupSummary([{lesson_id:'koryo',key:'pose-3',count:'2',pose_index:2},{lesson_id:'bad',key:'x',count:5}],{koryo:'Koryo'}).map(g=>g.label),['2 open questions · Koryo · movement 2 (kick 1 of 2)']);
 });
 
 test('all 23 lessons have an accessible help section linked to their own answers',()=>{

@@ -3,6 +3,7 @@ import {mountLessonHelp} from '../lib/lesson-help-ui.js';
 import {LessonTimeline,replayWindow} from '../animation/lesson-timeline.js';
 import {framingInSlices,directionName} from '../animation/camera-rig.js';
 import {officialLabel,fullName,poseDescription,poseUrl,poseLinkProblemText,handlePlayerKey,timelineKeyStep,createPoseHistory,createLifecyclePause,copyText,copyStatusText,sharePose} from '../lib/lesson-nav.js';
+import {ofTotal,placeName} from '../lib/place-words.js';
 import {h,replaceChildren} from '../lib/dom.js';
 import {loadJSON} from '../lib/data.js';
 import {narratedMotion,narrationProblem} from '../animation/narrated-motion.js';
@@ -20,6 +21,8 @@ import {createPoseMore} from '../lib/pose-more.js';
 import {sayLost,sayNoFloor} from '../lib/lost-files.js';
 import {cameraKeyAction,applyCameraAction,BUTTON_ACTIONS} from '../animation/camera-input.js';
 export async function mountLesson({POSES,LESSON,MOTION}){
+/** What a pose is called in a sentence: “movement 10 (kick)”, “the ready position”. */
+const TOTAL=Math.max(...POSES.flatMap(pose=>pose.official||[])),placeOf=index=>placeName(officialLabel(POSES[index]),index);
 let narration=null;
 try{narration=await loadJSON(`/data/narration/${LESSON.id}.json`,{timeoutMs:6000,validate:data=>narrationProblem(data,MOTION,LESSON.id)});MOTION=narratedMotion(MOTION,narration,LESSON.id);}catch{/* The visual study aid remains usable when recorded voice is unavailable. */}
 const {DURATION}=MOTION,lessonPath=`/${LESSON.id}.html`;
@@ -290,11 +293,11 @@ function go(way){
 /* ── what the link below the player leads to: the pose, or the part that is practiced ── */
 function place(){
  const index=player.index,some=area()?.whole?null:area();
- return some?{words:some.n?practiced():some.words,say:inFull(),url:poseUrl(window.location.origin,index,lessonPath,partQuery(some)),some}:{words:`pose ${index+1}`,say:`pose ${index+1}: ${fullName(POSES[index])}`,url:poseUrl(window.location.origin,index,lessonPath)};
+ return some?{words:some.n?practiced():some.words,say:inFull(),url:poseUrl(window.location.origin,index,lessonPath,partQuery(some)),some}:{words:placeOf(index),say:`${placeOf(index)}: ${fullName(POSES[index])}`,url:poseUrl(window.location.origin,index,lessonPath)};
 }
 function sayPlace(){
- const {words,url,some}=place(),link=$('pose-link'),kind=some?some.n?'part':'':'pose';
- link.href=url;put('pose-link',`Link to ${words}`);put('btn-copy-link',`Copy ${kind} link`.replace('  ',' '));put('btn-share-pose',`Share this ${kind||'choice'}`);
+ const {words,url,some}=place(),link=$('pose-link'),kind=some?some.n?'part':'':POSES[player.index].official?'movement':'';
+ link.href=url;put('pose-link',`Link to ${words}`);put('btn-copy-link',`Copy ${kind} link`.replace('  ',' '));put('btn-share-pose',`Share this ${kind||(some?'choice':'position')}`);
 }
 /* “More” lies over the buttons below it, so it closes when somebody goes on to something else: with Tab, with a press outside it, or with Escape.
    (Safari gives a pressed button no focus: a focus that goes nowhere says nothing.) */
@@ -318,15 +321,15 @@ function render({index,playing,cause,time}) {
   loadEffects();voice.update({time,playing:sounding(),rate:player.rate});effects.update({time,playing:sounding(),rate:player.rate});
   if(index!==previousIndex)floor?.mark(index);
   const pose=POSES[index],label=officialLabel(pose),turn=narration?.cues[index]?.turn||turnFact(MOTION.referencePlans?.[index],MOTION.referencePlans?.[index-1]),changed=index!==previousIndex;
-  canvas.setAttribute('aria-label',poseDescription(pose,index,POSES.length));
+  canvas.setAttribute('aria-label',poseDescription(pose,index));
   canvas.dataset.playing=String(playing);
   $('lesson-progress').value=String(time);
-  $('lesson-progress').setAttribute('aria-valuetext',`${time.toFixed(2)} of ${DURATION.toFixed(2)} seconds, pose ${index+1}: ${pose.name}`);
+  $('lesson-progress').setAttribute('aria-valuetext',`${time.toFixed(2)} of ${DURATION.toFixed(2)} seconds, ${placeOf(index)}: ${pose.name}`);
   $('lesson-clock').textContent=`${time.toFixed(2)} / ${DURATION.toFixed(2)} s`;
   if (changed || previousPlaying!==playing || (cause!=='tick'&&cause!=='rate')) {
     if(status.kind==='problem'&&MANUAL_CAUSES.has(cause))setStatus('');
     if((status.kind==='copy'||status.kind==='copy-failed')&&status.pose!==place().url)setStatus('');
-    put('move-counter',`${label?`${label} · `:''}Pose ${index+1} of ${POSES.length}${turn?` · Turn ${turn.side} ${turn.degrees}°`:''}${slowNote(pose.desc)}`);
+    put('move-counter',`${label?ofTotal(label,TOTAL):index?'End':'Ready'}${turn?` · Turn ${turn.side} ${turn.degrees}°`:''}${slowNote(pose.desc)}`);
     putName(pose);
     if(changed){const names=namesOf(pose),said=nodes=>nodes.map(n=>n.textContent??n).join('');if(said(names)!==said([...$('move-korean').childNodes]))replaceChildren($('move-korean'),...names);$('move-korean').classList.toggle('has-two',(pose.korean||'').includes(' · '));}   // the same name twice (Koryo 3 and 4) is said once
     if(changed)poseMore.show(index);poseMore.hold(playing);
@@ -386,7 +389,7 @@ const poseHistory = createPoseHistory({
   player,
   count: POSES.length,
   onProblem: (problem) => {
-    if (problem) setStatus(poseLinkProblemText(problem, POSES.length), 'problem');
+    if (problem) setStatus(poseLinkProblemText(problem), 'problem');
     else if (status.kind === 'problem') setStatus('');
   },
   elsewhere: partOfLink,
@@ -405,8 +408,8 @@ function slowNote(desc){const s=/Slow: (about \d+ seconds)/.exec(desc||'');retur
 function replayStatus(cause,index){
   const el=$('replay-status');if(!el)return;
   const move=()=>moveName(POSES,moves[moveAt(moves,index)]);
-  if(cause==='move-replay')el.textContent=step?`Replaying ${move()}.`:`Replaying pose ${index+1}: ${POSES[index].name}.`;
-  else if(cause==='move-ended')el.textContent=step?`Stopped after ${move()}: ${POSES[index].name}. ${scope()&&moveAt(moves,index)===scope().to?`Play begins ${practiced()} again.`:'“Next move” plays the next one.'}`:`Paused on pose ${index+1}: ${POSES[index].name}.`;
+  if(cause==='move-replay')el.textContent=step?`Replaying ${move()}.`:`Replaying ${placeOf(index)}: ${POSES[index].name}.`;
+  else if(cause==='move-ended')el.textContent=step?`Stopped after ${move()}: ${POSES[index].name}. ${scope()&&moveAt(moves,index)===scope().to?`Play begins ${practiced()} again.`:'“Next move” plays the next one.'}`:`Paused on ${placeOf(index)}: ${POSES[index].name}.`;
   else if(cause==='play'&&(flows()||player.lead))el.textContent=[mode()==='repeat'||(flows()&&scope())?`Repeating ${inFull()}.`:'',mode()==='wait'?`Waits ${pause} seconds after each move.`:'',player.lead?`Starts in ${COUNT} seconds.`:''].filter(Boolean).join(' ');
   else if(cause==='ended'){
     const [note='',name='']=[...$('lesson-offer').children].map(part=>part.textContent);   // “Next form”, “Taegeuk Yi Jang”, or “Last WT form here”, “All WT forms”

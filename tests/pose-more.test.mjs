@@ -111,8 +111,8 @@ test('a pose with a point of the judges leads to that very point; one without do
  assert.ok(parseFloat(/\.judged-points li \{ scroll-margin-top: (\d+)px/.exec(css)[1])>69,'not under the header');assert.match(css,/\.judged-points li:target \{ background: /,'and one sees which');
 });
 
-test('below the instruction one press leads to the list of poses, with their number, where the list is not beside the player',()=>{
- for(const {f,page,poses} of LESSONS){assert.ok(page.includes(`<a class="pose-all" href="#move-list">All ${poses.length} poses</a>`),f.id);assert.ok(page.indexOf('class="pose-all"')>page.indexOf('id="voice-instruction"')&&page.indexOf('class="pose-all"')<page.indexOf('id="practice"'),f.id);assert.equal(page.split('id="move-list"').length,2);}
+test('below the instruction one press leads to the list of poses, with the number of movements, where the list is not beside the player',()=>{
+ for(const {f,page,poses} of LESSONS){assert.ok(page.includes(`<a class="pose-all" href="#move-list">All ${f.moves} movements</a>`),f.id);assert.ok(page.indexOf('class="pose-all"')>page.indexOf('id="voice-instruction"')&&page.indexOf('class="pose-all"')<page.indexOf('id="practice"'),f.id);assert.equal(page.split('id="move-list"').length,2);}
  assert.match(css,/@media \(min-width: 961px\) \{ \.pose-line > \.pose-all \{ display: none; \} \}/);assert.match(css,/@media\(max-width:960px\)\{ \.lesson-layout \{ grid-template-columns: minmax\(0,1fr\)/);
  assert.ok(parseFloat(/\.move-list \{ scroll-margin-top: (\d+)px/.exec(css)[1])>69,'and not under the header');
 });

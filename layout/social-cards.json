@@ -23,8 +23,8 @@
   },
   "taegeuk-5": {
    "alt": "TKDflow: Taegeuk 5 (Oh Jang), 태극 5장, WT form, 20 movements. The lesson’s figure shows the pose “Right elbow strike”.",
-   "inputsSha256": "2beaea0a982f2922c89ae3c1a26ff27d3ff85a5ff197e9f4291898e7dcc80771",
-   "imageSha256": "bde5d5e99707f5016d6bd6e917fd5efdc7edb40f8ffbec8c7772298c3f8a36d0"
+   "inputsSha256": "534eefa96a36497f666be83997c2cc56f5a73f6677dde587ae49b9f812b458a5",
+   "imageSha256": "b18e2c05196e39e046995228612b74293bfa17a8f55891b130d34010434d5054"
   },
   "taegeuk-6": {
    "alt": "TKDflow: Taegeuk 6 (Yuk Jang), 태극 6장, WT form, 19 movements. The lesson’s figure shows the pose “Left roundhouse kick”.",
@@ -43,13 +43,13 @@
   },
   "koryo": {
    "alt": "TKDflow: Koryo, 고려, WT form, 30 movements. The lesson’s figure shows the pose “Right side kick”.",
-   "inputsSha256": "6b74a8b835a2e3fd35b6a009c0813a7035c0a7625de3c3e7aa48cb737dd66931",
-   "imageSha256": "33db8c88eb4ffc9fbc3bfaa1547880b1b596e81da312831e045aaecd8c097fa4"
+   "inputsSha256": "9e784b097449293fd0afcbc06485f2d6b34c685eed0e215b3f0ce918e49e3b1c",
+   "imageSha256": "80cda999cfb6ac0e5056b189df74008effe9607abd811322169d98c10c37f854"
   },
   "keumgang": {
    "alt": "TKDflow: Keumgang, 금강, WT form, 27 movements. The lesson’s figure shows the pose “Left diamond block”.",
-   "inputsSha256": "25e3c0e44398f000da18d0e00ea2b092154406fec70ca1665fb1b29d95578885",
-   "imageSha256": "8a7ba9bb1676d9ccd6e323cb274e8b39a65f975505185fccd8e50ed20a449892"
+   "inputsSha256": "386024475376424b9663be34d43d857a58627fd6a726784d14632a8f90f469dc",
+   "imageSha256": "ec1094cf3d5359f829b63c193f7987dde4d95c56a043251d58292e0cea65568c"
   },
   "taebaek": {
    "alt": "TKDflow: Taebaek, 태백, WT form, 26 movements. The lesson’s figure shows the pose “Left knifehand high block + Right knifehand strike”.",
@@ -63,8 +63,8 @@
   },
   "sipjin": {
    "alt": "TKDflow: Sipjin, 십진, WT form, 28 movements. The lesson’s figure shows the pose “Rock pushing”.",
-   "inputsSha256": "bd9928531ef4f99096decb64bdffcfd9d120c77349fa7c0b33d644878a92a40f",
-   "imageSha256": "0096d2d1fd756b9a443188bdfabc0ac4ab5e7d4cbac376bbf32b8727d634422c"
+   "inputsSha256": "dd2e6b3deefc57d3467a962e9c3b2be06c4ece98ba731c9ea45f4e22c59dd68b",
+   "imageSha256": "6977730efb79e87732749ecff7e0e621b4667139a8f5b77e0113b337f48f014e"
   },
   "jitae": {
    "alt": "TKDflow: Jitae, 지태, WT form, 28 movements. The lesson’s figure shows the pose “Diamond front punch”.",

@@ -94,7 +94,7 @@ test('one line of text has both names: for a screen reader and for a shared pose
   assert.match(poseDescription(pose, 1, 25), /Left double outer forearm block \(assisted block\)/);
   let sent; await sharePose({ title: 'Songahm 2', words: 'pose 2', say: `pose 2: ${fullName(pose)}`, url: 'https://tkdflow.com/songahm-2.html?pose=2' }, { share: async (data) => { sent = data; } });
   assert.equal(sent.text, 'Songahm 2, pose 2: Left double outer forearm block (assisted block)');
-  assert.match(read('js/pages/lesson-player.js'), /say:`pose \$\{index\+1\}: \$\{fullName\(POSES\[index\]\)\}`/, 'the lesson shares both names');
+  assert.match(read('js/pages/lesson-player.js'), /say:`\$\{placeOf\(index\)\}: \$\{fullName\(POSES\[index\]\)\}`/, 'the lesson shares both names');
 });
 
 test('the text version and both sheets show the two names, the segments and one note; the other styles have none of it', () => {
