@@ -12,7 +12,10 @@
       if (tab.dataset.style === style) tab.setAttribute('aria-current', 'true'); else tab.removeAttribute('aria-current');
     }
   };
+  /** A style that comes from the place in the address (“#bo-itf”) is written into the address too: the next link on the page takes that place away. */
+  const keep = (style) => history.replaceState(history.state, '', `${location.pathname}?org=${style}${location.hash}`);
   show(ofPlace() || asked() || 'wt');
+  if (ofPlace()) keep(ofPlace());
 
   document.addEventListener('DOMContentLoaded', () => {
     show(root.dataset.belts);
@@ -34,7 +37,7 @@
   window.addEventListener('hashchange', () => {
     const style = ofPlace();
     if (!style || style === root.dataset.belts) return;
-    show(style);
+    show(style); keep(style);
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
   });
 })();

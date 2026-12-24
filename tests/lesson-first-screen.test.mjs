@@ -49,7 +49,7 @@ test('the sentence above the poses says truly why a lesson has more poses than m
   const note=plain(/<div class="move-panel-head[^]*?<\/div>/.exec(read(f.lessonUrl))?.[0]??read(f.lessonUrl).match(/The lesson shows [^<]+/)[0]),poses=posesOf(f.id);
   assert.ok(note.includes(`The lesson shows ${poses.length} poses for the ${f.moves} movements: `),`${f.id}: ${note}`);assert.equal(facts[f.id].studyPoses,poses.length,f.id);
   assert.match(note,/the ready position is there at the start and the end\./,f.id);
-  assert.equal(note.includes('a movement with more than one part has a pose for each part'),f.id!=='taegeuk-1'&&poses.length>f.moves+2,f.id);
+  assert.equal(note.includes('a movement made of several moves has a pose for each move'),f.id!=='taegeuk-1'&&poses.length>f.moves+2,f.id);
  }
 });
 

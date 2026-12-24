@@ -15,7 +15,7 @@ const CX = 210;
 
 const RAW = [
   // 0: Junbi
-  { name:'Junbi — Ready stance', icon:'🙏', kihap:false, dir:'↕',
+  { name:'Junbi — Ready stance', icon:'🙏', kihap:false, dir:'↑',
     desc:'Parallel stance, feet shoulder-width. Arms cross at waist in ready guard. Face forward.',
     p:{ head:[CX,72], neck:[CX,97], ls:[CX-30,110], rs:[CX+30,110],
         le:[CX-36,155], re:[CX+36,155], lh:[CX-8,192], rh:[CX+8,192],
@@ -148,7 +148,7 @@ const RAW = [
         lhi:[CX-18,205], rhi:[CX+18,205], lk:[CX-32,290], rk:[CX+8,258],
         lf:[CX-50,360], rf:[CX+12,338] } },
   // 17: Baro — Return to Ready
-  { name:'Baro — Return to ready', icon:'🙏', kihap:false, dir:'↕',
+  { name:'Baro — Return to ready', icon:'🙏', kihap:false, dir:'↑',
     desc:'Return to starting position. Bow (인사 — Insa). End of Taegeuk Il Jang. 감사합니다!',
     p:{ head:[CX,72], neck:[CX,97], ls:[CX-30,110], rs:[CX+30,110],
         le:[CX-36,155], re:[CX+36,155], lh:[CX-8,192], rh:[CX+8,192],

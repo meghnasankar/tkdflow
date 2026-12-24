@@ -57,9 +57,10 @@ export function choicesFor(term, groups, random = Math.random) {
   const own = groups.find((g) => g.terms.includes(term)), others = groups.filter((g) => g !== own).flatMap((g) => g.terms), wrong = [];
   // “Geumgang block” is Geumgang-makgi: a Korean word that the English name has too would tell the answer. Other words with it come first.
   const told = (term.term || '').toLowerCase().split(/[\s-]+/).filter((part) => part.length > 3 && term.english.toLowerCase().includes(part)), same = (t) => told.some((part) => (t.term || '').toLowerCase().includes(part));
-  for (const t of [...shuffle(own.terms, random).sort((a, b) => same(b) - same(a)), ...shuffle(others, random)]) {
+  const mine = shuffle(own.terms, random), rest = shuffle(others, random);
+  for (const t of [...mine.filter(same), ...rest.filter(same), ...mine, ...rest]) {
     if (wrong.length === 3) break;
-    if (t !== term && !tooClose(t, term) && !wrong.some((w) => w.english === t.english)) wrong.push(t);
+    if (t !== term && !wrong.includes(t) && !tooClose(t, term) && !wrong.some((w) => w.english === t.english)) wrong.push(t);
   }
   return shuffle([term, ...wrong], random);
 }
