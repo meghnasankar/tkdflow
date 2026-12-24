@@ -35,17 +35,22 @@ export const signOf = (form) => notes[form.id].sign;
 /** The character on the floor in its own language, for a screen reader. */
 export const lineSign = ({ sign }) => `<span lang="${/\p{Script=Hangul}/u.test(sign) ? 'ko' : 'zh-Hant'}">${sign}</span>`;
 
-/** The word of the glossary for a technique, by its Korean name in Hangul (WT) or in our letters (ITF), without its side. An ITF name says stance and
- *  height too; the technique is its end, so the longest word counts that it ends with. */
 const GLOSSARY = json('/data/glossary.json').terms;
 /** What the word “Taegeuk” means, from the glossary, for the eight forms that have it in their name: { text, href }. */
 export function seriesWord(form) {
   const term = GLOSSARY.find((t) => t.id === 'taegeuk');
   return signOf(form) ? { term: term.term, text: `means “${term.english[0].toLowerCase()}${term.english.slice(1)}.”`, href: `/glossary.html#${term.id}` } : undefined;
 }
+/** The word of the glossary for a technique, by its Korean name in Hangul (WT) or in our letters (ITF), without its side. An ITF name says stance,
+ *  height and direction too: “Gunnun So Ap Palkup Bandae Taerigi” is an Ap Palkup Taerigi. So the longest word counts that has the same end
+ *  and whose other parts stand in the name in the same order. */
 export function glossaryTerm(style, hangul, roman) {
   const joined = (s) => s.replace(/\s/g, '');
-  if (style === 'itf') return GLOSSARY.filter((t) => t.org === 'itf' && roman?.endsWith(t.term)).sort((a, b) => b.term.length - a.term.length)[0];
+  if (style === 'itf') {
+    const name = (roman || '').split(' ');
+    const fits = (term) => { const parts = term.split(' '); let n = 0; for (const word of name) if (word === parts[n]) n += 1; return n === parts.length && parts.at(-1) === name.at(-1); };
+    return GLOSSARY.filter((t) => t.org === 'itf' && fits(t.term)).sort((a, b) => b.term.length - a.term.length)[0];
+  }
   return style === 'wt' && hangul ? GLOSSARY.find((t) => t.org !== 'itf' && [t.hangul, t.alias?.hangul].some((word) => word && joined(word) === joined(hangul))) : undefined;
 }
 

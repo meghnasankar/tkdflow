@@ -190,6 +190,14 @@ test('a low window, a phone on its side: the second row of buttons stands below 
  for(const id of ['btn-replay-move','btn-first','btn-last','frame-prev','frame-next'])assert.match(script,new RegExp(`\\$\\('${id}'\\)\\??\\.addEventListener\\('click',[^\\n]*showView\\(`),id);
 });
 
+test('on its side a phone shows the name of the pose together with Play, also with the links between them',()=>{
+ const inPage='body:not(.lesson-study)',px=(s,name,w,h)=>(value(s,name,w,h)||'0').split(' ').map(parseFloat),[w,h]=[750,292];
+ const links=px('.pose-line','min-height',w,h)[0]+px(`${inPage} .pose-line`,'margin-top',w,h)[0],[top,bottom]=px(`${inPage} .lesson-more`,'padding-block',w,h);
+ // Play (52) and the 8 px below it, the links, the lists (44) with their note (4 + 20), the two lines over the box and the one with the number (2 + 20 + 2), the name (20).
+ const foot=69+52+8+links+top+44+4+20+bottom+2+px(`${inPage} .move-info`,'padding-top',w,h)[0]+20+2+20;
+ assert.ok(foot<=h,`the name ends ${foot} px down`);assert.ok(px('.pose-line a','min-height',w,h)[0]>=44,'and a finger still finds each link');
+});
+
 test('without the 3D view the box grows with its message, which begins below the voice button and does not stay on the screen',async()=>{
  for(const reason of [Error('no WebGL'),{lost:true}]){
   const p=await lesson({});try{assert.ok(!p.$('player-region').classList.contains('no-view'));globalThis.__firstTest.opts.onError(reason);assert.ok(p.$('player-region').classList.contains('no-view'));}finally{await p.stop();}

@@ -90,7 +90,7 @@ test('each choice is kept when it is made: speed, voice, effects, One move at a 
 
 test('One move at a time holds in the next lesson too: the switch is on, and Play stops after a move',async()=>{
  const p=await open({step:true});try{
-  assert.equal(p.$('btn-step').getAttribute('aria-checked'),'true');assert.equal(p.$('practice-note').textContent,'Stops after each move. Play goes on with the next one.');
+  assert.equal(p.$('btn-step').getAttribute('aria-checked'),'true');assert.equal(p.$('practice-note').textContent,'Stops after each move. “Next move” plays the next one.');
   p.click('btn-play');p.player.advance(1e3);assert.equal(p.player.playing,false);assert.ok(p.player.time<koryo.CHAPTERS[2].at*2);assert.equal(p.$('play-label').textContent,'Next move');
   p.click('btn-step');assert.equal(p.kept().step,false);assert.equal(p.$('play-label').textContent,'Play');
  }finally{await p.stop();}

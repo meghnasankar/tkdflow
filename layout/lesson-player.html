@@ -44,6 +44,7 @@
           <p class="move-korean" id="move-korean"></p>
           <p class="voice-caption" id="voice-instruction"></p>
         </div>
+        <div class="pose-line"><div class="pose-words" id="pose-words"></div><a class="pose-all" href="#move-list">All {{poseCount}} poses</a></div>
 
         <div class="lesson-more" role="group" aria-label="What to practice and how fast">
           <div class="lesson-pace">
@@ -153,4 +154,7 @@
             <p class="move-desc" id="move-desc"></p>
           </div>
         </div>
+        <template id="pose-more">
+          {{poseMore}}
+        </template>
       </section>

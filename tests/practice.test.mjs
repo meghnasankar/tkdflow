@@ -160,7 +160,7 @@ test('all 23 lesson pages: the choice stands beside Speed, starts with the whole
 test('One move at a time: shown and spoken to its end, a combination stays together, and Play, Space and K go on with the next',async()=>{
  const p=await page();try{
   assert.equal(p.note(),null);p.click('btn-step');
-  assert.equal(p.note(),'Stops after each move. Play goes on with the next one.');assert.equal(p.$('speed-note').hidden,true,'one line at a time');assert.equal(p.playing(),false,'choosing starts nothing');
+  assert.equal(p.note(),'Stops after each move. “Next move” plays the next one.');assert.equal(p.$('speed-note').hidden,true,'one line at a time');assert.equal(p.playing(),false,'choosing starts nothing');
   assert.equal(p.label(),'Play');p.click('btn-start');assert.equal(p.label(),'Pause');
   await p.run(()=>!p.playing());near(p.time(),p.win(0).stop,'after the words of the ready position');assert.equal(p.label(),'Next move');assert.equal(p.$('btn-play').getAttribute('aria-label'),'Play the next move');
   const ways=[()=>p.click('btn-play'),()=>p.key(' '),()=>p.key('k')];
@@ -170,7 +170,7 @@ test('One move at a time: shown and spoken to its end, a combination stays toget
   }
   assert.equal(p.pose(),6,'movement 2 took poses 3 to 5');
   const {poses}=lesson('koryo');
-  assert.deepEqual(p.said,[0,1,2,3].map(n=>`Stopped after ${moveName(poses,p.moves[n])}: ${poses[p.moves[n].last].name}. Play goes on with the next move.`),'a screen reader hears each stop once');
+  assert.deepEqual(p.said,[0,1,2,3].map(n=>`Stopped after ${moveName(poses,p.moves[n])}: ${poses[p.moves[n].last].name}. “Next move” plays the next one.`),'a screen reader hears each stop once');
  }finally{await p.stop();}
 });
 

@@ -122,6 +122,7 @@
           <p class="move-korean" id="move-korean"></p>
           <p class="voice-caption" id="voice-instruction"></p>
         </div>
+        <div class="pose-line"><div class="pose-words" id="pose-words"></div><a class="pose-all" href="#move-list">All 20 poses</a></div>
 
         <div class="lesson-more" role="group" aria-label="What to practice and how fast">
           <div class="lesson-pace">
@@ -246,6 +247,28 @@
             <p class="move-desc" id="move-desc"></p>
           </div>
         </div>
+        <template id="pose-more">
+          <a href="/techniques/low-block.html" data-poses="2 4 6 11 18">Low block <span>step by step</span></a>
+          <a href="/techniques/middle-punch.html" data-poses="3 5 6 8 10 11 14 17 19">Middle punch <span>step by step</span></a>
+          <a href="/techniques/inward-block.html" data-poses="7 9">Inside block <span>step by step</span></a>
+          <a href="/glossary.html#ollyeo-makgi" data-poses="12 15">High block <span>meaning</span></a>
+          <a href="/techniques/front-kick.html" data-poses="13 16">Front kick <span>step by step</span></a>
+          <a href="/glossary.html#narani-seogi" data-poses="1">Parallel stance <span>meaning</span></a>
+          <a href="/techniques/walking-stance.html" data-poses="2 3 4 5 7 8 9 10 12 14 15 17">Walking stance <span>step by step</span></a>
+          <a href="/techniques/front-stance.html" data-poses="6 11 18 19">Front stance <span>step by step</span></a>
+          <span data-poses="13 16"><b>Chamber:</b> lift the bent knee before you kick</span>
+          <div data-poses="1"><p>Feet shoulder-width apart, fists in front of the lower belly.</p></div>
+          <div data-poses="3 10 19"><p>Step forward with the right foot.</p></div>
+          <div data-poses="5 8"><p>Step forward with the left foot.</p></div>
+          <div data-poses="18"><p>You face back toward the start.</p></div>
+          <div data-poses="20"><p>Turn left on the ball of your right foot, bring the left foot in, and return to the ready position. The bow (경례, kyeongnye) that follows in class is not shown.</p></div>
+          <div data-poses="2 4"><p><a href="#judged-2">What judges look at here</a></p></div>
+          <div data-poses="3 5"><p><a href="#judged-3">What judges look at here</a></p></div>
+          <div data-poses="6 11"><p><a href="#judged-6">What judges look at here</a></p></div>
+          <div data-poses="7 9"><p><a href="#judged-7">What judges look at here</a></p></div>
+          <div data-poses="12 15"><p><a href="#judged-12">What judges look at here</a></p></div>
+          <div data-poses="13 16"><p><a href="#judged-13">What judges look at here</a></p></div>
+        </template>
       </section>
 <!-- /layout:lesson-player -->
 
@@ -347,12 +370,12 @@
 <div class="judged-body">
 <p>These points are from <a href="https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf">the tournament rules of the Korea Taekwondo Association (2026)</a> and <a href="https://www.dtu.de/fileadmin/user_upload/Poomsae_Cards_2025.pdf">the Poomsae Cards of the German Taekwondo Union (2025)</a>. Neither has a page for this form, so we took the points from the general pages. The words are ours. Another organization or your school may look at other things. A belt test is not a tournament: ask your instructor what counts there.</p>
 <ul class="judged-points">
-<li><strong><a href="/taegeuk-1.html?pose=2#player">Poses 2</a> and <a href="/taegeuk-1.html?pose=4#player" aria-label="Pose 4">4</a>:</strong> The low block stops about two upright fists above the front thigh. <span class="judged-miss"><b>Mistake:</b> The arm stops beside the thigh, or the elbow lifts.</span></li>
-<li><strong><a href="/taegeuk-1.html?pose=3#player">Poses 3</a> and <a href="/taegeuk-1.html?pose=5#player" aria-label="Pose 5">5</a>:</strong> The walking stance is as long as one normal step, with both knees straight. <span class="judged-miss"><b>Mistake:</b> The step is too long or too short, or the body leans.</span></li>
-<li><strong><a href="/taegeuk-1.html?pose=6#player">Poses 6</a> and <a href="/taegeuk-1.html?pose=11#player" aria-label="Pose 11">11</a>:</strong> In the front stance the back leg is straight and its heel stays on the floor. <span class="judged-miss"><b>Mistake:</b> The back knee bends, or the heel lifts.</span></li>
-<li><strong><a href="/taegeuk-1.html?pose=7#player">Poses 7</a> and <a href="/taegeuk-1.html?pose=9#player" aria-label="Pose 9">9</a>:</strong> The inside block stops with the wrist in front of the middle of your body. <span class="judged-miss"><b>Mistake:</b> The fist stops before the middle, or the elbow lifts.</span></li>
-<li><strong><a href="/taegeuk-1.html?pose=12#player">Poses 12</a> and <a href="/taegeuk-1.html?pose=15#player" aria-label="Pose 15">15</a>:</strong> Raise the arm higher than your eyes. The block stops one fist in front of the forehead, not over the top of the head. The wrist is on the middle line of the face. <span class="judged-miss"><b>Mistake:</b> The wrist goes past the face to the side, or back over the forehead.</span></li>
-<li><strong><a href="/taegeuk-1.html?pose=13#player">Poses 13</a> and <a href="/taegeuk-1.html?pose=16#player" aria-label="Pose 16">16</a>:</strong> Lift the knee first, then kick forward with the ball of the foot. <span class="judged-miss"><b>Mistake:</b> The leg goes straight up, or your head goes far back.</span></li>
+<li id="judged-2"><strong><a href="/taegeuk-1.html?pose=2#player">Poses 2</a> and <a href="/taegeuk-1.html?pose=4#player" aria-label="Pose 4">4</a>:</strong> The low block stops about two upright fists above the front thigh. <span class="judged-miss"><b>Mistake:</b> The arm stops beside the thigh, or the elbow lifts.</span></li>
+<li id="judged-3"><strong><a href="/taegeuk-1.html?pose=3#player">Poses 3</a> and <a href="/taegeuk-1.html?pose=5#player" aria-label="Pose 5">5</a>:</strong> The walking stance is as long as one normal step, with both knees straight. <span class="judged-miss"><b>Mistake:</b> The step is too long or too short, or the body leans.</span></li>
+<li id="judged-6"><strong><a href="/taegeuk-1.html?pose=6#player">Poses 6</a> and <a href="/taegeuk-1.html?pose=11#player" aria-label="Pose 11">11</a>:</strong> In the front stance the back leg is straight and its heel stays on the floor. <span class="judged-miss"><b>Mistake:</b> The back knee bends, or the heel lifts.</span></li>
+<li id="judged-7"><strong><a href="/taegeuk-1.html?pose=7#player">Poses 7</a> and <a href="/taegeuk-1.html?pose=9#player" aria-label="Pose 9">9</a>:</strong> The inside block stops with the wrist in front of the middle of your body. <span class="judged-miss"><b>Mistake:</b> The fist stops before the middle, or the elbow lifts.</span></li>
+<li id="judged-12"><strong><a href="/taegeuk-1.html?pose=12#player">Poses 12</a> and <a href="/taegeuk-1.html?pose=15#player" aria-label="Pose 15">15</a>:</strong> Raise the arm higher than your eyes. The block stops one fist in front of the forehead, not over the top of the head. The wrist is on the middle line of the face. <span class="judged-miss"><b>Mistake:</b> The wrist goes past the face to the side, or back over the forehead.</span></li>
+<li id="judged-13"><strong><a href="/taegeuk-1.html?pose=13#player">Poses 13</a> and <a href="/taegeuk-1.html?pose=16#player" aria-label="Pose 16">16</a>:</strong> Lift the knee first, then kick forward with the ball of the foot. <span class="judged-miss"><b>Mistake:</b> The leg goes straight up, or your head goes far back.</span></li>
 </ul>
 <p class="judged-more"><a href="/first-tournament.html#ft-judged-wt">What judges look at in every World Taekwondo form</a></p>
 <p class="judged-from">Where this is written:</p>

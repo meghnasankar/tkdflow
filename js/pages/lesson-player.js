@@ -14,6 +14,7 @@ import {movesOf,moveAt,moveName,moveWindow,moveDone,practicePart,smallStep} from
 import {partsOf,partAt,stretch,partQuery,linkedPart,fromHere} from '../lib/form-parts.js';
 import {mountFormDays} from '../lib/form-days.js';
 import {createPlayerSettings} from '../lib/player-settings.js';
+import {createPoseMore} from '../lib/pose-more.js';
 import {sayLost,sayNoFloor} from '../lib/lost-files.js';
 import {cameraKeyAction,applyCameraAction,BUTTON_ACTIONS} from '../animation/camera-input.js';
 export async function mountLesson({POSES,LESSON,MOTION}){
@@ -233,7 +234,7 @@ function sayPractice(){
  put('play-label',player.playing?'Pause':one?'Repeat':again?'Again':next?'Next move':'Play');
  $('btn-play').setAttribute('aria-label',player.playing?'Pause':one?'Repeat this move':again?`Play ${practiced()} again`:next?'Play the next move':some?`Play ${practiced()}`:player.atEnd&&!(step&&chosen)?'Replay from the start':'Play');   // (a last pose that was chosen is played first)
  if(startButton){const words=some?`Play ${practiced()}`:one?'Repeat this move':'Play lesson';startButton.setAttribute('aria-label',words);startButton.querySelector('.lesson-start-label').textContent=words;}
- put('practice-note',repeat?`Repeats ${inFull()}${area()?.n?',':''} until you stop it.`:!step?'':practice==='repeat'||(some&&some.from===some.to)?`Plays ${practiced()} once and stops.`:some?`Stops after each move of ${practiced()}, then begins again.`:'Stops after each move. Play goes on with the next one.');
+ put('practice-note',repeat?`Repeats ${inFull()}${area()?.n?',':''} until you stop it.`:!step?'':practice==='repeat'||(some&&some.from===some.to)?`Plays ${practiced()} once and stops.`:some?`Stops after each move of ${practiced()}, then begins again.`:'Stops after each move. “Next move” plays the next one.');
  $('practice-note').hidden=mode()==='on';$('speed-note').hidden=mode()!=='on';
  $('btn-step').setAttribute('aria-checked',String(step));
  for(const [id,way] of [['btn-prev','Previous'],['btn-next','Next']])$(id).setAttribute('aria-label',`${way} ${repeat?'move':'pose'}`);
@@ -268,6 +269,7 @@ const tools=$('lesson-tools');
 function closeTools(){if(!tools.open)return false;const inside=tools.contains(document.activeElement);tools.open=false;if(inside)tools.querySelector('summary').focus({preventScroll:true});return true;}
 /* ── one render function for every state change ── */
 let previousIndex=-1,previousPlaying=null;
+const poseMore=createPoseMore(document,{onLeave:()=>poseHistory.keep(place().url)});
 function render({index,playing,cause,time}) {
   if(playing||INSPECT_CAUSES.has(cause)||(cause==='link'&&index>0))dismissStart();
   if(cause==='play'||cause==='move-replay')lastNow=0;   // a (re)started replay never uses an old frame's delta
@@ -291,10 +293,10 @@ function render({index,playing,cause,time}) {
   if (changed || previousPlaying!==playing || (cause!=='tick'&&cause!=='rate')) {
     if(status.kind==='problem'&&MANUAL_CAUSES.has(cause))setStatus('');
     if((status.kind==='copy'||status.kind==='copy-failed')&&status.pose!==place().url)setStatus('');
-    put('move-counter',`Pose ${index+1} of ${POSES.length}${label?` · ${label}`:''}${turn?` · ${turn.side==='left'?'↶':'↷'} Turn ${turn.side} ${turn.degrees}°`:''}${slowNote(pose.desc)}`);
+    put('move-counter',`Pose ${index+1} of ${POSES.length}${label?` · ${label}`:''}${turn?` · Turn ${turn.side} ${turn.degrees}°`:''}${slowNote(pose.desc)}`);
     putName(pose);
-    if(changed){const names=namesOf(pose),said=nodes=>nodes.map(n=>n.textContent??n).join('');if(said(names)!==said([...$('move-korean').childNodes]))replaceChildren($('move-korean'),...names);}   // the same name twice (Koryo 3 and 4) is said once
-    put('move-desc',pose.desc);
+    if(changed){const names=namesOf(pose),said=nodes=>nodes.map(n=>n.textContent??n).join('');if(said(names)!==said([...$('move-korean').childNodes]))replaceChildren($('move-korean'),...names);$('move-korean').classList.toggle('has-two',(pose.korean||'').includes(' · '));}   // the same name twice (Koryo 3 and 4) is said once
+    if(changed)poseMore.show(index);poseMore.hold(playing);
     put('voice-instruction',narration?.cues[index]?.text||'');
     document.querySelectorAll('.move-row').forEach((row,i)=>{if(i===index)row.setAttribute('aria-current','step');else row.removeAttribute('aria-current');});
     const list=$('move-list'),active=list.children[index];
@@ -370,7 +372,7 @@ function replayStatus(cause,index){
   const el=$('replay-status');if(!el)return;
   const move=()=>moveName(POSES,moves[moveAt(moves,index)]);
   if(cause==='move-replay')el.textContent=step?`Replaying ${move()}.`:`Replaying pose ${index+1}: ${POSES[index].name}.`;
-  else if(cause==='move-ended')el.textContent=step?`Stopped after ${move()}: ${POSES[index].name}. ${scope()&&moveAt(moves,index)===scope().to?`Play begins ${practiced()} again.`:'Play goes on with the next move.'}`:`Paused on pose ${index+1}: ${POSES[index].name}.`;
+  else if(cause==='move-ended')el.textContent=step?`Stopped after ${move()}: ${POSES[index].name}. ${scope()&&moveAt(moves,index)===scope().to?`Play begins ${practiced()} again.`:'“Next move” plays the next one.'}`:`Paused on pose ${index+1}: ${POSES[index].name}.`;
   else if(cause==='play'&&mode()==='repeat')el.textContent=`Repeating ${inFull()}.`;
   else if(cause==='ended'){
     const [note='',name='']=[...$('lesson-offer').children].map(part=>part.textContent);   // “Next form”, “Taegeuk Yi Jang”, or “Last WT form here”, “All WT forms”

@@ -122,6 +122,7 @@
           <p class="move-korean" id="move-korean"></p>
           <p class="voice-caption" id="voice-instruction"></p>
         </div>
+        <div class="pose-line"><div class="pose-words" id="pose-words"></div><a class="pose-all" href="#move-list">All 33 poses</a></div>
 
         <div class="lesson-more" role="group" aria-label="What to practice and how fast">
           <div class="lesson-pace">
@@ -251,6 +252,31 @@
             <p class="move-desc" id="move-desc"></p>
           </div>
         </div>
+        <template id="pose-more">
+          <a href="/techniques/low-block.html" data-poses="2 5 21 24">Low block <span>step by step</span></a>
+          <a href="/techniques/front-kick.html" data-poses="3 6 12 16 22 25">Front kick <span>step by step</span></a>
+          <a href="/techniques/outward-block.html" data-poses="4 7 23 26">Outside block <span>step by step</span></a>
+          <a href="/techniques/roundhouse-kick.html" data-poses="9 20">Roundhouse kick <span>step by step</span></a>
+          <a href="/techniques/middle-punch.html" data-poses="11 13 15 17 30 32">Middle punch <span>step by step</span></a>
+          <a href="/glossary.html#hecheo-makgi" data-poses="18">Low opening block <span>meaning</span></a>
+          <a href="/techniques/double-knifehand-block.html" data-poses="27 28">Double knifehand block <span>step by step</span></a>
+          <a href="/techniques/palm-block.html" data-poses="29 31">Palm block <span>step by step</span></a>
+          <a href="/glossary.html#narani-seogi" data-poses="1 18">Parallel stance <span>meaning</span></a>
+          <a href="/techniques/front-stance.html" data-poses="2 5 8 10 11 13 14 15 17 19 21 24 29 30 31 32">Front stance <span>step by step</span></a>
+          <a href="/techniques/back-stance.html" data-poses="4 7 23 26 27 28">Back stance <span>step by step</span></a>
+          <span data-poses="3 6 9 12 16 20 22 25"><b>Chamber:</b> lift the bent knee before you kick</span>
+          <div data-poses="9 20"><p>The kick goes toward the front of the starting position, before any turn.</p></div>
+          <div data-poses="10"><p>Set the foot down, turn left into a front stance, and block high and outward with the left forearm.</p></div>
+          <div data-poses="18"><p>Both arms move together and finish low, in front of the thighs.</p></div>
+          <div data-poses="21"><p>Set the left foot down ahead, turn right three quarters of the way round on it, and block low with the right arm in a front stance.</p></div>
+          <div data-poses="33"><p>The way back to the ready stance is only an example here. Do it as your school does.</p></div>
+          <div data-poses="4 7"><p><a href="#judged-4">What judges look at here</a></p></div>
+          <div data-poses="8 19"><p><a href="#judged-8">What judges look at here</a></p></div>
+          <div data-poses="9"><p><a href="#judged-9">What judges look at here</a></p></div>
+          <div data-poses="10 14"><p><a href="#judged-10">What judges look at here</a></p></div>
+          <div data-poses="18"><p><a href="#judged-18">What judges look at here</a></p></div>
+          <div data-poses="29 31"><p><a href="#judged-29">What judges look at here</a></p></div>
+        </template>
       </section>
 <!-- /layout:lesson-player -->
 
@@ -347,12 +373,12 @@
 <div class="judged-body">
 <p>These points are from <a href="https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf">the tournament rules of the Korea Taekwondo Association (2026)</a> and <a href="https://www.dtu.de/fileadmin/user_upload/Poomsae_Cards_2025.pdf">the Poomsae Cards of the German Taekwondo Union (2025)</a>. The words are ours. Another organization or your school may look at other things. A belt test is not a tournament: ask your instructor what counts there.</p>
 <ul class="judged-points">
-<li><strong><a href="/taegeuk-6.html?pose=4#player">Poses 4</a> and <a href="/taegeuk-6.html?pose=7#player" aria-label="Pose 7">7</a>:</strong> After the kick, the foot and the outside block arrive at the same moment. <span class="judged-miss"><b>Mistake:</b> The foot is down before the block is finished.</span></li>
-<li><strong><a href="/taegeuk-6.html?pose=8#player">Poses 8</a> and <a href="/taegeuk-6.html?pose=19#player" aria-label="Pose 19">19</a>:</strong> Cross your arms, turn your body and stop the edge of the hand at face height. <span class="judged-miss"><b>Mistake:</b> Only one arm moves, or the hand goes past the side of the body.</span></li>
-<li><strong><a href="/taegeuk-6.html?pose=9#player">Pose 9</a>:</strong> After the roundhouse kick the foot comes down in front, in the direction of the next move. <span class="judged-miss"><b>Mistake:</b> The feet come together after the kick.</span></li>
-<li><strong><a href="/taegeuk-6.html?pose=10#player">Poses 10</a> and <a href="/taegeuk-6.html?pose=14#player" aria-label="Pose 14">14</a>:</strong> The high outside block stops at the edge of the body, and the punch follows at once. <span class="judged-miss"><b>Mistake:</b> The block goes past the edge of the body.</span></li>
-<li><strong><a href="/taegeuk-6.html?pose=18#player">Pose 18</a>:</strong> This block is slow, about five seconds. The left arm is outside when the arms cross, and both hands pass the lower belly. <span class="judged-miss"><b>Mistake:</b> The move is much too fast or too slow.</span></li>
-<li><strong><a href="/taegeuk-6.html?pose=29#player">Poses 29</a> and <a href="/taegeuk-6.html?pose=31#player" aria-label="Pose 31">31</a>:</strong> The palm block comes from the side, as high as the solar plexus, with the hand bent back. <span class="judged-miss"><b>Mistake:</b> The palm presses down, the wrist is straight, or the elbow opens too far.</span></li>
+<li id="judged-4"><strong><a href="/taegeuk-6.html?pose=4#player">Poses 4</a> and <a href="/taegeuk-6.html?pose=7#player" aria-label="Pose 7">7</a>:</strong> After the kick, the foot and the outside block arrive at the same moment. <span class="judged-miss"><b>Mistake:</b> The foot is down before the block is finished.</span></li>
+<li id="judged-8"><strong><a href="/taegeuk-6.html?pose=8#player">Poses 8</a> and <a href="/taegeuk-6.html?pose=19#player" aria-label="Pose 19">19</a>:</strong> Cross your arms, turn your body and stop the edge of the hand at face height. <span class="judged-miss"><b>Mistake:</b> Only one arm moves, or the hand goes past the side of the body.</span></li>
+<li id="judged-9"><strong><a href="/taegeuk-6.html?pose=9#player">Pose 9</a>:</strong> After the roundhouse kick the foot comes down in front, in the direction of the next move. <span class="judged-miss"><b>Mistake:</b> The feet come together after the kick.</span></li>
+<li id="judged-10"><strong><a href="/taegeuk-6.html?pose=10#player">Poses 10</a> and <a href="/taegeuk-6.html?pose=14#player" aria-label="Pose 14">14</a>:</strong> The high outside block stops at the edge of the body, and the punch follows at once. <span class="judged-miss"><b>Mistake:</b> The block goes past the edge of the body.</span></li>
+<li id="judged-18"><strong><a href="/taegeuk-6.html?pose=18#player">Pose 18</a>:</strong> This block is slow, about five seconds. The left arm is outside when the arms cross, and both hands pass the lower belly. <span class="judged-miss"><b>Mistake:</b> The move is much too fast or too slow.</span></li>
+<li id="judged-29"><strong><a href="/taegeuk-6.html?pose=29#player">Poses 29</a> and <a href="/taegeuk-6.html?pose=31#player" aria-label="Pose 31">31</a>:</strong> The palm block comes from the side, as high as the solar plexus, with the hand bent back. <span class="judged-miss"><b>Mistake:</b> The palm presses down, the wrist is straight, or the elbow opens too far.</span></li>
 </ul>
 <p class="judged-more"><a href="/first-tournament.html#ft-judged-wt">What judges look at in every World Taekwondo form</a></p>
 <p class="judged-from">Where this is written:</p>

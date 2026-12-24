@@ -69,7 +69,7 @@ function paperNotes(rows, kicks) {
 export const wayArrow = (facing) => ['↑', '↖', '←', '↙', '↓', '↘', '→', '↗'][((Math.round(facing / 45) % 8) + 8) % 8];
 
 /** The turn wording the lesson's pose counter uses. */
-export const turnText = (turn) => (turn ? `${turn.side === 'left' ? '↶' : '↷'} Turn ${turn.side} ${turn.degrees}°` : '');
+export const turnText = (turn) => (turn ? `Turn ${turn.side} ${turn.degrees}°` : '');
 
 /** The number of movements that the lesson page states. */
 export const lessonCount = (form) => ({ term: 'movements', value: form.moves });

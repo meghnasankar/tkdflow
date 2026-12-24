@@ -43,7 +43,7 @@ test('every row matches its lesson: pose link, name, count label, turn, kihap an
    assert.equal(r.label,officialLabel(pose)??(i===0?'Ready position':'Return'),`${where}: count label`);
    assert.equal(r.no,/^Movements? /.test(r.label)?r.label.replace(/^Movements? /,''):i===0?'Start':'End',`${where}: the number that stands first on paper`);
    assert.equal(r.kihap,Boolean(pose.kihap),`${where}: kihap`);
-   assert.equal(r.turn,cue.turn?`${cue.turn.side==='left'?'↶':'↷'} Turn ${cue.turn.side} ${cue.turn.degrees}°`:'',`${where}: turn`);
+   assert.equal(r.turn,cue.turn?`Turn ${cue.turn.side} ${cue.turn.degrees}°`:'',`${where}: turn`);
    assert.equal(r.say,cue.text,`${where}: spoken text, verbatim`);
   });
   total+=rows.length;

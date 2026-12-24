@@ -122,6 +122,7 @@
           <p class="move-korean" id="move-korean"></p>
           <p class="voice-caption" id="voice-instruction"></p>
         </div>
+        <div class="pose-line"><div class="pose-words" id="pose-words"></div><a class="pose-all" href="#move-list">All 36 poses</a></div>
 
         <div class="lesson-more" role="group" aria-label="What to practice and how fast">
           <div class="lesson-pace">
@@ -251,6 +252,27 @@
             <p class="move-desc" id="move-desc"></p>
           </div>
         </div>
+        <template id="pose-more">
+          <a href="/techniques/low-block.html" data-poses="2 6 18 22 26 28 31 34">Low block <span>step by step</span></a>
+          <a href="/techniques/front-kick.html" data-poses="3 7 19 23 30 33">Front kick <span>step by step</span></a>
+          <a href="/techniques/middle-punch.html" data-poses="4 5 8 9 13 15 20 21 24 25 27 29 32 35">Middle punch <span>step by step</span></a>
+          <a href="/techniques/knifehand-strike.html" data-poses="10 11">Knifehand strike <span>step by step</span></a>
+          <a href="/techniques/knifehand-block.html" data-poses="12 14">Knifehand block <span>step by step</span></a>
+          <a href="/techniques/inward-block.html" data-poses="16 17">Inside block <span>step by step</span></a>
+          <a href="/glossary.html#narani-seogi" data-poses="1">Parallel stance <span>meaning</span></a>
+          <a href="/techniques/walking-stance.html" data-poses="2 6 10 11 16 17 18 22 26 27 28 29 31 32 34 35">Walking stance <span>step by step</span></a>
+          <a href="/techniques/front-stance.html" data-poses="4 5 8 9 13 15 20 21 24 25">Front stance <span>step by step</span></a>
+          <a href="/techniques/back-stance.html" data-poses="12 14">Back stance <span>step by step</span></a>
+          <span data-poses="3 7 19 23 30 33"><b>Chamber:</b> lift the bent knee before you kick</span>
+          <div data-poses="13"><p>The left foot slides forward from the back stance into a front stance.</p></div>
+          <div data-poses="15"><p>The right foot slides forward from the back stance into a front stance.</p></div>
+          <div data-poses="36"><p>The way back to the ready stance is only an example here. Do it as your school does.</p></div>
+          <div data-poses="3 7"><p><a href="#judged-3">What judges look at here</a></p></div>
+          <div data-poses="10 11"><p><a href="#judged-10">What judges look at here</a></p></div>
+          <div data-poses="12 14"><p><a href="#judged-12">What judges look at here</a></p></div>
+          <div data-poses="13 15"><p><a href="#judged-13">What judges look at here</a></p></div>
+          <div data-poses="30 33"><p><a href="#judged-30">What judges look at here</a></p></div>
+        </template>
       </section>
 <!-- /layout:lesson-player -->
 
@@ -347,11 +369,11 @@
 <div class="judged-body">
 <p>These points are from <a href="https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf">the tournament rules of the Korea Taekwondo Association (2026)</a>. The words are ours. Another organization or your school may look at other things. A belt test is not a tournament: ask your instructor what counts there.</p>
 <ul class="judged-points">
-<li><strong><a href="/taegeuk-3.html?pose=3#player">Poses 3</a> and <a href="/taegeuk-3.html?pose=7#player" aria-label="Pose 7">7</a>:</strong> The front kick snaps, and the two punches follow it without a stop.</li>
-<li><strong><a href="/taegeuk-3.html?pose=10#player">Poses 10</a> and <a href="/taegeuk-3.html?pose=11#player" aria-label="Pose 11">11</a>:</strong> Swing the edge of the hand to the height of the neck. <span class="judged-miss"><b>Mistake:</b> The hand pushes or stabs forward.</span></li>
-<li><strong><a href="/taegeuk-3.html?pose=12#player">Poses 12</a> and <a href="/taegeuk-3.html?pose=14#player" aria-label="Pose 14">14</a>:</strong> Block, then punch at once. The fingertips of the blocking hand are as high as your shoulder. <span class="judged-miss"><b>Mistake:</b> The blocking arm straightens while you punch.</span></li>
-<li><strong><a href="/taegeuk-3.html?pose=13#player">Poses 13</a> and <a href="/taegeuk-3.html?pose=15#player" aria-label="Pose 15">15</a>:</strong> For the punch, your front foot and your weight go forward together, and the back leg straightens. <span class="judged-miss"><b>Mistake:</b> The front foot stays in place or goes to the side, or the weight follows late.</span></li>
-<li><strong><a href="/taegeuk-3.html?pose=30#player">Poses 30</a> and <a href="/taegeuk-3.html?pose=33#player" aria-label="Pose 33">33</a>:</strong> The kick, the low block and the punch are one flow. <span class="judged-miss"><b>Mistake:</b> Both hands hang below the chest in the kick.</span></li>
+<li id="judged-3"><strong><a href="/taegeuk-3.html?pose=3#player">Poses 3</a> and <a href="/taegeuk-3.html?pose=7#player" aria-label="Pose 7">7</a>:</strong> The front kick snaps, and the two punches follow it without a stop.</li>
+<li id="judged-10"><strong><a href="/taegeuk-3.html?pose=10#player">Poses 10</a> and <a href="/taegeuk-3.html?pose=11#player" aria-label="Pose 11">11</a>:</strong> Swing the edge of the hand to the height of the neck. <span class="judged-miss"><b>Mistake:</b> The hand pushes or stabs forward.</span></li>
+<li id="judged-12"><strong><a href="/taegeuk-3.html?pose=12#player">Poses 12</a> and <a href="/taegeuk-3.html?pose=14#player" aria-label="Pose 14">14</a>:</strong> Block, then punch at once. The fingertips of the blocking hand are as high as your shoulder. <span class="judged-miss"><b>Mistake:</b> The blocking arm straightens while you punch.</span></li>
+<li id="judged-13"><strong><a href="/taegeuk-3.html?pose=13#player">Poses 13</a> and <a href="/taegeuk-3.html?pose=15#player" aria-label="Pose 15">15</a>:</strong> For the punch, your front foot and your weight go forward together, and the back leg straightens. <span class="judged-miss"><b>Mistake:</b> The front foot stays in place or goes to the side, or the weight follows late.</span></li>
+<li id="judged-30"><strong><a href="/taegeuk-3.html?pose=30#player">Poses 30</a> and <a href="/taegeuk-3.html?pose=33#player" aria-label="Pose 33">33</a>:</strong> The kick, the low block and the punch are one flow. <span class="judged-miss"><b>Mistake:</b> Both hands hang below the chest in the kick.</span></li>
 </ul>
 <p class="judged-more"><a href="/first-tournament.html#ft-judged-wt">What judges look at in every World Taekwondo form</a></p>
 <p class="judged-from">Where this is written:</p>

@@ -24,6 +24,7 @@ import { lessonReferences } from './build-companions.mjs';
 import { renderLessonVideo, renderFormVideos } from './form-videos.mjs';
 import { renderLessonJudged, renderGuideJudged } from './form-judging.mjs';
 import { lessonPoses } from './build-technique-index.mjs';
+import { renderPoseMore } from './pose-more.mjs';
 import { namesFile } from '../js/lib/move-names.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -178,6 +179,8 @@ function lessonValues(form, page) {
     hasNames: namesFile(form.category) ? ' has-names' : '',   // the player keeps room for the line with the Korean name
     posesNote: esc(posesNote(form, page)),
     sheetNote: sheetNote(form) ? `<p class="move-panel-note">${esc(Object.values(sheetNote(form)).join(' '))}</p>\n` : '',
+    poseCount: String(facts[form.id].studyPoses),
+    poseMore: renderPoseMore(form),
     moreForms: [link('prev', previous), link('next', next), `<li><a href="${library}">Choose another form</a></li>`].filter(Boolean).join('\n'),
     partOptions: parts.map((part) => `<option value="part-${part.n}">${part.name}: ${part.words.replace(/^movements? /, '')}</option>`).join('\n'),
     dayCount: String(parts.length + 1),

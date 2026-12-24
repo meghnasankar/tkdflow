@@ -8,7 +8,7 @@ import { glossaryTerm } from './form-notes.mjs';
 import { STANCE_NAMES } from '../js/lib/technique-names.js';
 
 const json = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
-const forms = json('data/forms.json').filter((f) => f.lessonUrl), basics = json('layout/basics.json').techniques;
+const forms = json('data/forms.json').filter((f) => f.lessonUrl), basics = json('layout/basics.json').techniques, glossary = json('data/glossary.json').terms;
 
 /** Two official names of one technique: which fist or which edge of the forearm it is, or that it stands in a ready stance. */
 const SAME = { '몸통 반대지르기': '몸통 지르기', '몸통 바로지르기': '몸통 지르기', '몸통 안막기': '안막기', '안팔목 바깥막기': '바깥막기', '통밀기준비': '통밀기' };
@@ -57,13 +57,46 @@ function stanceOf({ pose, stance }, style, i) {
   return [{ key: `stance:${key}`, name: sentence(words || ours), stance: key, itf: other || '' }, ...(words && key !== 'parallel' ? [{ key: words, name: words, stance: key, itf: '' }] : [])];
 }
 
+/** The link to a word. Some ITF words of the glossary have no explanation: such an entry gives the ITF's name of the technique, and one that is only
+ *  “strike” or “thrust” does not even say which, so it is no answer. */
+const wordLink = (term) => (term?.plain || term?.term.includes(' ') ? { href: `/glossary.html#${term.id}`, text: term.plain ? 'meaning' : 'ITF name' } : null);
 /** Where to read how it is done, or what the word means; the pages in techniques/ describe the WT way. */
 function moreOf(move, style) {
   const page = style === 'wt' && basics.find((t) => (move.stance ? t.stance === move.stance : bare(t.hangul) === move.key));
   if (page) return { href: `/techniques/${page.slug}.html`, text: 'step by step' };
   const names = STANCE_NAMES[style][move.stance];
-  const term = names ? glossaryTerm(style, names.at(-1), names.at(-2)) : glossaryTerm(style, move.korean, move.korean);
-  return term ? { href: `/glossary.html#${term.id}`, text: 'meaning' } : null;
+  const term = names ? glossaryTerm(style, names.at(-1), names.at(-2)) : glossaryTerm(style, move.korean, move.korean) || glossaryTerm(style, move.key, null);
+  return wordLink(term);
+}
+
+/** The word of the glossary for a WT technique whose full name is not in it: “Low opening block” is an opening block. Only where one word fits. */
+function groupTerm(techniques) {
+  const terms = glossary.filter((t) => t.org !== 'itf' && !t.hand && t.plain && t.techniques?.some((name) => techniques.includes(name)));
+  return terms.length === 1 ? wordLink(terms[0]) : null;
+}
+/** Koryo's step before the side kick: the hands stay at the punch, and the small hinge, which the glossary explains with it, comes with the kick. */
+const NOT_YET = 'grasp chamber';
+/** What explains one pose of a lesson (`poses`: lessonPoses(form)), its techniques first and its stance last: [{ name, href, text }]. The page of a technique counts only for the
+ *  poses that show it (layout/basics.json: a strike with the same English name can be another movement). */
+export function explains(form, poses, index) {
+  const style = form.category, shown = poses[index], { pose, techniques } = shown;
+  if (index === poses.length - 1 || techniques.includes(NOT_YET)) return [];   // back to the ready stance
+  const own = sentence(bare(pose.name.split(' + ')[0])), named = movesOf(shown, style, index);
+  // As the lesson names it above the instruction: “Opening block”, not “Inner forearm opening block”. (“Grasp chamber” has no Korean name.)
+  const moves = index === 0 || named.length > 1 ? named : [{ ...named[0], name: own }];
+  const shows = (page) => techniques.includes(page.technique) && !page.except?.[form.id]?.includes(index + 1);
+  const word = (move) => {
+    const more = move.key ? moreOf(move, style) : null, page = basics.find((t) => more?.href === `/techniques/${t.slug}.html`);
+    if (page) return shows(page) ? more : null;
+    if (more || style !== 'wt') return more;
+    const same = moves.length === 1 && basics.find(shows);   // “Two side kicks in a row” are side kicks
+    return same ? { href: `/techniques/${same.slug}.html`, text: 'step by step' } : groupTerm(moves.length > 1 ? [move.name.toLowerCase()] : techniques);
+  };
+  const stances = stanceOf(shown, style, index).slice(0, 1).map((stance) => {
+    const ready = index === 0 && style === 'itf' && glossaryTerm(style, null, pose.roman.replace(/ [A-Z]$/, ''));   // in the ITF each ready stance has a name of its own
+    return [stance, ready ? wordLink(ready) : moreOf(stance, style)];
+  });
+  return [...moves.map((move) => [move, word(move)]), ...stances].filter(([, more]) => more).map(([{ name }, more]) => ({ name, ...more }));
 }
 
 const all = new Map();

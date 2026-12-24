@@ -122,6 +122,7 @@
           <p class="move-korean" id="move-korean"></p>
           <p class="voice-caption" id="voice-instruction"></p>
         </div>
+        <div class="pose-line"><div class="pose-words" id="pose-words"></div><a class="pose-all" href="#move-list">All 40 poses</a></div>
 
         <div class="lesson-more" role="group" aria-label="What to practice and how fast">
           <div class="lesson-pace">
@@ -261,6 +262,35 @@
             <p class="move-desc" id="move-desc"></p>
           </div>
         </div>
+        <template id="pose-more">
+          <a href="/glossary.html#ollyeo-makgi" data-poses="3 6 15">High block <span>meaning</span></a>
+          <a href="/techniques/middle-punch.html" data-poses="4 7 22 23 34 35">Middle punch <span>step by step</span></a>
+          <a href="/techniques/low-block.html" data-poses="8">Low block <span>step by step</span></a>
+          <a href="/techniques/front-kick.html" data-poses="10 13 21">Front kick <span>step by step</span></a>
+          <a href="/techniques/outward-block.html" data-poses="12">Outside block <span>step by step</span></a>
+          <a href="/glossary.html#geumgang-ap-jireugi" data-poses="17">Diamond front punch <span>meaning</span></a>
+          <a href="/techniques/inward-block.html" data-poses="18">Inside block <span>step by step</span></a>
+          <a href="/glossary.html#geodeureo-makgi" data-poses="19">Assisted inside block <span>meaning</span></a>
+          <a href="/glossary.html#hwangso-makgi" data-poses="24">Bull block <span>meaning</span></a>
+          <a href="/glossary.html#jageun-doljjeogwi" data-poses="29 32">Small hinge <span>meaning</span></a>
+          <a href="/techniques/side-kick.html" data-poses="30 33">Side kick <span>step by step</span></a>
+          <a href="/techniques/double-knifehand-block.html" data-poses="37 39">Double knifehand block <span>step by step</span></a>
+          <a href="/glossary.html#narani-seogi" data-poses="1">Parallel stance <span>meaning</span></a>
+          <a href="/techniques/back-stance.html" data-poses="2 5 9 11 12 14 20 36 37 38 39">Back stance <span>step by step</span></a>
+          <a href="/techniques/front-stance.html" data-poses="3 4 6 7 8 15 16 17 18 19 22 23 34 35">Front stance <span>step by step</span></a>
+          <a href="/techniques/horse-stance.html" data-poses="24 25 26 27">Horse stance <span>step by step</span></a>
+          <span data-poses="10 13 21 30 33"><b>Chamber:</b> lift the bent knee before you kick</span>
+          <div data-poses="16"><p>The left fist comes in front of the solar plexus, palm up, and the right fist to the hip. The feet stay.</p></div>
+          <div data-poses="17"><p>The right foot steps forward into a front stance.</p></div>
+          <div data-poses="22"><p>The right foot goes back behind, into a front stance with the left foot in front.</p></div>
+          <div data-poses="40"><p>The way back to the ready stance is only an example here. Do it as your school does.</p></div>
+          <div data-poses="4 7"><p><a href="#judged-4">What judges look at here</a></p></div>
+          <div data-poses="9"><p><a href="#judged-9">What judges look at here</a></p></div>
+          <div data-poses="12 15"><p><a href="#judged-12">What judges look at here</a></p></div>
+          <div data-poses="19"><p><a href="#judged-19">What judges look at here</a></p></div>
+          <div data-poses="25 28 31"><p><a href="#judged-25">What judges look at here</a></p></div>
+          <div data-poses="27"><p><a href="#judged-27">What judges look at here</a></p></div>
+        </template>
       </section>
 <!-- /layout:lesson-player -->
 
@@ -355,13 +385,13 @@
 <div class="judged-body">
 <p>These points are from <a href="https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf">the tournament rules of the Korea Taekwondo Association (2026)</a> and <a href="https://www.dtu.de/fileadmin/user_upload/Poomsae_Cards_2025.pdf">the Poomsae Cards of the German Taekwondo Union (2025)</a>. The words are ours. Another organization or your school may look at other things. A belt test is not a tournament: ask your instructor what counts there.</p>
 <ul class="judged-points">
-<li><strong><a href="/jitae.html?pose=4#player">Poses 4</a> and <a href="/jitae.html?pose=7#player" aria-label="Pose 7">7</a>:</strong> The high block and this punch are slow, and both hands finish together. Let the elbow sink by itself after the block. <span class="judged-miss"><b>Mistake:</b> You pull the elbow straight down on purpose.</span></li>
-<li><strong><a href="/jitae.html?pose=9#player">Pose 9</a>:</strong> Change quickly from the low block to this high block, with a clear back stance. <span class="judged-miss"><b>Mistake:</b> The change of stance cannot be seen.</span></li>
-<li><strong><a href="/jitae.html?pose=12#player">Poses 12</a> and <a href="/jitae.html?pose=15#player" aria-label="Pose 15">15</a>:</strong> Cross your arms in front of the chest and turn your hips. Both hands start together and end together, slowly.</li>
-<li><strong><a href="/jitae.html?pose=19#player">Pose 19</a>:</strong> This block follows the inside block at once.</li>
-<li><strong><a href="/jitae.html?pose=25#player">Poses 25</a>, <a href="/jitae.html?pose=28#player" aria-label="Pose 28">28</a> and <a href="/jitae.html?pose=31#player" aria-label="Pose 31">31</a>:</strong> The low side block starts on the inside. <span class="judged-miss"><b>Mistake:</b> The arm starts on the outside.</span></li>
-<li><strong><a href="/jitae.html?pose=27#player">Pose 27</a>:</strong> The fist hits the palm as high as the upper lip, and it can be heard.</li>
-<li><strong><a href="/jitae.html?pose=31#player">Pose 31</a>:</strong> After the side kick both feet change place at the same moment. <span class="judged-miss"><b>Mistake:</b> One foot moves first and the other follows.</span></li>
+<li id="judged-4"><strong><a href="/jitae.html?pose=4#player">Poses 4</a> and <a href="/jitae.html?pose=7#player" aria-label="Pose 7">7</a>:</strong> The high block and this punch are slow, and both hands finish together. Let the elbow sink by itself after the block. <span class="judged-miss"><b>Mistake:</b> You pull the elbow straight down on purpose.</span></li>
+<li id="judged-9"><strong><a href="/jitae.html?pose=9#player">Pose 9</a>:</strong> Change quickly from the low block to this high block, with a clear back stance. <span class="judged-miss"><b>Mistake:</b> The change of stance cannot be seen.</span></li>
+<li id="judged-12"><strong><a href="/jitae.html?pose=12#player">Poses 12</a> and <a href="/jitae.html?pose=15#player" aria-label="Pose 15">15</a>:</strong> Cross your arms in front of the chest and turn your hips. Both hands start together and end together, slowly.</li>
+<li id="judged-19"><strong><a href="/jitae.html?pose=19#player">Pose 19</a>:</strong> This block follows the inside block at once.</li>
+<li id="judged-25"><strong><a href="/jitae.html?pose=25#player">Poses 25</a>, <a href="/jitae.html?pose=28#player" aria-label="Pose 28">28</a> and <a href="/jitae.html?pose=31#player" aria-label="Pose 31">31</a>:</strong> The low side block starts on the inside. <span class="judged-miss"><b>Mistake:</b> The arm starts on the outside.</span></li>
+<li id="judged-27"><strong><a href="/jitae.html?pose=27#player">Pose 27</a>:</strong> The fist hits the palm as high as the upper lip, and it can be heard.</li>
+<li id="judged-31"><strong><a href="/jitae.html?pose=31#player">Pose 31</a>:</strong> After the side kick both feet change place at the same moment. <span class="judged-miss"><b>Mistake:</b> One foot moves first and the other follows.</span></li>
 </ul>
 <p class="judged-more"><a href="/first-tournament.html#ft-judged-wt">What judges look at in every World Taekwondo form</a></p>
 <p class="judged-from">Where this is written:</p>
