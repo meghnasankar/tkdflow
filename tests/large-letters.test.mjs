@@ -13,6 +13,9 @@ test('page titles and labels grow with the letters only as far as their longest 
  assert.ok(5.8*cap(shared,'h1',1.9)<=288);assert.ok(8.8*cap(shared,'\\.page-hero \\.section-label',1.05)<=260);assert.ok(9.5*cap(content,'\\.content-section > \\.section-label',1.02)<=260);
  assert.match(read('start-here.html'),/WT\/<wbr>Kukkiwon, ITF and ATA<\/h2>/);
 });
+test('the label above a page title keeps its distance: it is a paragraph too, and the rule for the text under the title would put it right onto the title',()=>{
+ const css=read('styles.css');assert.match(css,/\n\.page-hero p \{[^}]*margin: 10px 0 0;/);assert.match(css,/\n\.page-hero \.section-label \{ margin: 0 0 10px; \}/);
+});
 test('tables of three columns become wider than the page instead of breaking their words, and move sideways in a frame of their own',()=>{
  for(const [page,tables] of [['referee-guide.html',/<table class="rg-table"/g],['first-tournament.html',/<table class="ft-table ft-(?:traditional|ages)"/g]]){
   const html=read(page),all=html.match(tables);assert.ok(all.length>1);

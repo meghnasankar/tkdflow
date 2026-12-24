@@ -56,15 +56,13 @@
 .cp-head { font-weight: 700; color: var(--navy); }
 .cp-head a { color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; margin-right: 4px; }
 /* The numbers stand on a small line of their own, so that the name below them stays in one piece. In a test they are on the button of the row. */
-.cp-count { font-size: .86rem; font-weight: 500; color: var(--gray-600); }
-.cp-count::after { content: ' ·'; }
 @media screen {
   .cp-head { line-height: 1.4; }
   .cp-head a { font-size: .86rem; padding: 5px 0; }
   .cp-name::before { content: '\A'; white-space: pre; }
   .is-test .cp-name::before { content: none; }
 }
-@media screen and (max-width: 340px) { .cp-fig { width: 80px; margin-right: 10px; } .cp-count, .cp-head a { font-size: .8rem; } }   /* “Movement 10 (2) · Pose 13” has room beside the picture */
+@media screen and (max-width: 340px) { .cp-fig { width: 80px; margin-right: 10px; } .cp-head a { font-size: .8rem; } }   /* “Movement 10 (punch 1 of 2)” has room beside the picture */
 .cp-ko { display: block; margin-top: 1px; font-size: .92em; font-weight: 500; color: var(--gray-600); word-break: keep-all; }
 .cp-also { font-size: .92em; font-weight: 500; color: var(--gray-600); }
 .cp-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: .86rem; color: var(--gray-600); margin-top: 2px; }
@@ -164,7 +162,7 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-poses li { margin-bottom: 4pt; border: 0; border-bottom: 1px solid #999; border-radius: 0; padding: 4pt 0; break-inside: avoid; page-break-inside: avoid; }
   /* The number of the movement comes first, as on every other sheet of the form. The poses of the lesson are not counted here. */
   .cp-no { display: inline; margin-right: 3pt; font-size: 1.15em; }
-  .cp-head a, .cp-count, .cp-page-note, .cp-meaning { display: none; }
+  .cp-head a, .cp-page-note, .cp-meaning { display: none; }
   .cp-paper-note { display: block; margin-bottom: 6pt; }
   .cp-main:not(.prints-chart) .cp-paper-pictures, .cp-main:not(.prints-names) .cp-paper-gaps { display: none; }
   .cp-main h2 { break-after: avoid; page-break-after: avoid; }
@@ -213,7 +211,7 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .is-test .cp-meta, .is-test .cp-say { order: 2; margin: 0; padding: 1pt 0 0; font-size: .708rem; line-height: 1.1; }
   .is-test .cp-meta { flex: 0 0 auto; padding: 0 0 0 6pt; }
   .is-test .cp-say { flex: 0 0 100%; margin-bottom: .4mm; }
-  .cp-main, .cp-main h2, .cp-main p, .cp-head, .cp-name, .cp-say, .cp-meta, .cp-count, .cp-turn, .cp-ko, .cp-also, .cp-kihap,
+  .cp-main, .cp-main h2, .cp-main p, .cp-head, .cp-name, .cp-say, .cp-meta, .cp-turn, .cp-ko, .cp-also, .cp-kihap,
   .cp-sources, .cp-sources li, .cp-note, .cp-index li, .cp-index-meta, .cp-floor-words p + p { color: #000; }
   .cp-pose-btn, .cp-pose-n { color: #000; }
 

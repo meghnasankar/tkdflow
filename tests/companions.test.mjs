@@ -208,6 +208,6 @@ test('companion lists keep list semantics without duplicate visible numbering; p
  const print=css.slice(css.indexOf('@media print'));
  const blackRule=(print.match(/([^{}]+)\{ color: #000; \}/)||[])[1]||'';
  const blackSel=blackRule.split(',').map(x=>x.trim());
- for(const sel of ['.cp-main p','.cp-main h2','.cp-head','.cp-name','.cp-say','.cp-meta','.cp-count','.cp-turn','.cp-ko','.cp-kihap','.cp-sources','.cp-sources li','.cp-note','.cp-index li','.cp-index-meta'])
+ for(const sel of ['.cp-main p','.cp-main h2','.cp-head','.cp-name','.cp-say','.cp-meta','.cp-turn','.cp-ko','.cp-kihap','.cp-sources','.cp-sources li','.cp-note','.cp-index li','.cp-index-meta'])
   assert.ok(blackSel.includes(sel),`${sel} prints black (global p and heading colours would otherwise show navy/grey)`);
 });

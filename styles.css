@@ -293,6 +293,7 @@ p  { color: var(--gray-600); }
 }
 .page-hero h1 { color: white; }
 .page-hero p { color: rgba(255,255,255,.78); max-width: 620px; margin: 10px 0 0; font-size: 1.05rem; }
+.page-hero .section-label { margin: 0 0 10px; }   /* a paragraph too: without this the rule above puts it right onto the title */
 .page-hero .hero-jump + p { margin-top: 18px; }
 /* Pages with a list to look through (events, forms, techniques): on a laptop the list begins on the first screen. */
 @media (min-width: 861px) {
