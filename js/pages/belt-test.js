@@ -2,7 +2,8 @@
    lead to its lesson, and the ticks stay in this browser, separately for each form. With ?for=tournament it is the plan for a form before
    a tournament, with checkmarks of its own. ?org=ata, from the tournament guide, leaves out the steps of the other styles. No account and no network request. */
 import {parseScope,applies,storageMessage} from '../lib/tournament-guide.js';
-import {STORAGE_KEY,createPlanStore,forTournament,formFromSearch,formQuery,planKey,planLink,planOf,printedAddress,styleFromSearch} from '../lib/belt-test.js';
+import {h} from '../lib/dom.js';
+import {STORAGE_KEY,createPlanStore,forTournament,formFromSearch,formQuery,ownForms,planKey,planLink,planOf,printedAddress,readOwn,styleFromSearch} from '../lib/belt-test.js';
 
 const $=id=>document.getElementById(id);
 const tournament=forTournament(location.search),occasion=tournament?'tournament':'test';
@@ -21,6 +22,7 @@ let form=chosen(formFromSearch(location.search,ids));
 const asked=styleFromSearch(location.search);   // it stays when the form is taken back
 if(asked)$('bt-form').querySelector('option').after(...[...$('bt-form').querySelectorAll('optgroup')].filter(group=>group.querySelector(`option[data-org="${asked}"]`)));
 const style=()=>form?form.org:asked;
+const mine=ownForms(readOwn(),asked?forms.filter(f=>f.org===asked).map(f=>f.id):ids,tournament);
 
 function chosen(id){return forms.find(f=>f.id===id)||null;}
 const key=()=>planKey(form?.id,tournament);
@@ -40,6 +42,14 @@ function updateElsewhere(){
  const plan=planOf(other),where=plan.tournament===tournament?'':plan.tournament?', for a tournament':', for a belt test';
  $('bt-elsewhere-text').textContent=plan.id?`You have checkmarks for ${chosen(plan.id).name}${where}.`:`You have checkmarks in the checklist for any form${where}.`;
 }
+/** Without a chosen form, the forms that this browser knows from a practice plan or a lesson are one press away. Nothing is chosen for the visitor: more than one person may use the browser. */
+function updateMine(){
+ const own=form?null:mine;$('bt-mine').hidden=!own;if(!own||$('bt-mine').childNodes.length)return;
+ $('bt-mine').append(own.from,...own.forms.flatMap(id=>{
+  const button=h('button',{type:'button',class:'btn btn-secondary btn-sm'},chosen(id).name);
+  // The button goes away when it is pressed, so the list that it has set takes the focus.
+  button.addEventListener('click',()=>{choose(id);$('bt-form').focus();});return [' ',button];}));
+}
 function render(){
  $('bt-form').value=form?form.id:'';
  $('bt-for').textContent=form?`This checklist is for ${form.name}${form.name.endsWith(')')?`, ${STYLES[form.org]}`:` (${STYLES[form.org]})`}.`:asked?`This checklist is for any ${STYLES[asked]} form.`:'This checklist is for any form.';
@@ -55,7 +65,7 @@ function render(){
   li.hidden=!applies({orgs:parseScope(li.dataset.org)},{org:style()||'all',discipline:'both'});
   box(li).checked=!li.hidden&&ticks.has(li.dataset.item);
  }
- updateProgress();updateElsewhere();
+ updateMine();updateProgress();updateElsewhere();
 }
 function choose(id){
  form=chosen(id);

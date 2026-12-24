@@ -7,7 +7,10 @@
 .bt-noscript { margin: 12px 0; }
 /* A step can have several links, one under the other: each a tap of its own. */
 #bt-plan .ft-source { padding: 4px 0; }
-#bt-choose { max-width: 460px; }
+#bt-choose { max-width: 460px; margin-top: 12px; }
+#bt-choose .bt-mine { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 14px; font-weight: 600; color: var(--navy); }
+#bt-choose .bt-mine[hidden] { display: none; }
+.bt-mine .btn { min-height: 44px; }
 #bt-choose .field-help { margin-top: 8px; }
 /* Only on paper, where the links are gone. */
 .bt-address { display: none; }

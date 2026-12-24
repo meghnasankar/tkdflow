@@ -381,9 +381,10 @@ function asksForForms(q) {
 }
 
 /** What TKDflow has no page about, though people ask for it and single words of the question stand somewhere. The
- *  second says nothing any more once the glossary has that word. */
+ *  second says nothing any more once the glossary has that word. The fourth is a question that TKDflow can answer
+ *  instead: where to look for a school. */
 const NO_PAGE = [
-  [/\b(?:class|classes|schools?|dojangs?|dojos?|gyms?|clubs?)\b.*\b(?:near|nearby|close to)\b/i, 'TKDflow has no list of schools or classes near you.'],
+  [/\b(?:class|classes|schools?|dojangs?|dojos?|gyms?|clubs?)\b.*\b(?:near|nearby|close to)\b/i, 'TKDflow has no list of schools or classes near you.', '', 'find a school'],
   [/\bcount(?:ing)?\b.*\bkorean\b|\bkorean\b.*\b(?:numbers?|count(?:ing)?)\b|\bnumbers?\b.*\bkorean\b/i, 'TKDflow has no page with the Korean numbers.', 'hana'],
 ];
 
@@ -633,7 +634,7 @@ function lookUp(site, q, { accounts = true } = {}) {
   const next = nextAfter(site, asked, { accounts });
   if (next) return { ...next, asked };
   const none = NO_PAGE.find(([pattern, , word]) => pattern.test(asked.text) && !(word && site.words.some((w) => w.names.some((name) => name.whole === word))));
-  if (none) return { asked, groups: [], total: 0, note: [none[1]], known: true };
+  if (none) return { ...(none[3] ? lookUp(site, none[3], { accounts }) : { groups: [], total: 0 }), asked, note: [none[1]], known: true };
   // “Tournaments” asks for the calendar, not for the page of each state: those answer only when their place is named.
   const names = (page) => page.place.some((name) => wordsOf(name).every((word) => word === 'taekwondo' || asked.words.some((a) => isWord(word, a, true))));
   const pages = site.pages.filter((page) => (accounts || !page.account) && (!page.place || names(page)));

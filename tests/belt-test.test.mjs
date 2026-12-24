@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {installDom,settle} from './helpers/mini-dom.mjs';
 import {parseInto} from './helpers/mini-html.mjs';
-import {ANY,BLACK_BELT_TEST,STORAGE_KEY,createPlanStore,forTournament,formFromSearch,formQuery,planKey,planLink,planOf,printedAddress,styleFromSearch} from '../js/lib/belt-test.js';
+import {ANY,BLACK_BELT_TEST,STORAGE_KEY,createPlanStore,forTournament,formFromSearch,formQuery,ownForms,planKey,planLink,planOf,printedAddress,readOwn,styleFromSearch} from '../js/lib/belt-test.js';
 import {readAddress} from '../js/lib/form-draw.js';
 import {STORAGE_KEY as TOURNAMENT_KEY} from '../js/lib/tournament-guide.js';
 import {prepareSite,searchSite} from '../js/lib/site-search.js';
@@ -37,7 +37,7 @@ async function open(query='',{storage=memory(),confirm=()=>true,clipboard}={}){
 test('the list has every form of the library, by style, and every link of every plan exists',()=>{
  const options=[...main.matchAll(/<option value="([^"]+)" data-org="([^"]+)">([^<]+)<\/option>/g)].map(m=>[m[1],m[2],m[3]]);
  assert.deepEqual(options,forms.map(f=>[f.id,f.category,titleOf(f)]),'as in data/forms.json');
- for(const f of forms)for(const kind of ['lesson','text','meaning','test','theory']){
+ for(const f of forms)for(const kind of ['lesson','text','meaning','mistakes','test','theory']){
   const {href,text:words}=planLink(kind,{...f,name:titleOf(f)}),[file,place]=href.slice(1).split(/\?[^#]*|#/);
   if(place)assert.ok(existsSync(new URL('../'+file,import.meta.url))&&read(file).includes(`id="${place}"`),href);
   assert.ok(existsSync(new URL('../'+file,import.meta.url)),href);assert.ok(words.includes(titleOf(f)),words);
@@ -86,7 +86,7 @@ test('a chosen form: its name, its links, and only the steps for its style',asyn
  try{
   assert.equal(p.$('bt-choose').hidden,false);assert.equal(p.$('bt-form').value,'yul-gok');
   assert.equal(p.$('bt-for').textContent,'This checklist is for Yul-Gok (ITF).');
-  assert.deepEqual(p.links(),{lesson:['/yul-gok.html#player','Yul-Gok lesson'],ring:['/first-tournament.html#ft-ring-itf','What you do in the ring'],parts:['/yul-gok.html#learn-days','Yul-Gok part by part'],text:['/companions/yul-gok.html','Yul-Gok as text'],meaning:['/yul-gok.html#about-form','What Yul-Gok means'],test:['/companions/yul-gok.html#test','Test yourself on Yul-Gok'],theory:['/theory.html?form=yul-gok','Theory questions for Yul-Gok'],draw:['/form-draw.html?list=own&forms=chon-ji.dan-gun.do-san.won-hyo.yul-gok','Let the page draw one of your forms up to Yul-Gok']});
+  assert.deepEqual(p.links(),{lesson:['/yul-gok.html#player','Yul-Gok lesson'],ring:['/first-tournament.html#ft-ring-itf','What you do in the ring'],parts:['/yul-gok.html#learn-days','Yul-Gok part by part'],text:['/companions/yul-gok.html','Yul-Gok as text'],meaning:['/yul-gok.html#about-form','What Yul-Gok means'],mistakes:['/yul-gok.html#judged','Mistakes to look for in Yul-Gok'],test:['/companions/yul-gok.html#test','Test yourself on Yul-Gok'],theory:['/theory.html?form=yul-gok','Theory questions for Yul-Gok'],draw:['/form-draw.html?list=own&forms=chon-ji.dan-gun.do-san.won-hyo.yul-gok','Let the page draw one of your forms up to Yul-Gok']});
   assert.ok(p.shown().includes('meaning')&&p.shown().includes('words-itf')&&!p.shown().includes('words')&&!p.shown().includes('words-list'));
   p.choose('koryo');assert.deepEqual(p.links().draw,['/form-draw.html?list=kukkiwon-2','Draw the forms of a test with Koryo']);
   assert.equal(p.location.search,'?form=koryo');assert.ok(!p.shown().includes('meaning')&&p.shown().includes('words')&&!p.shown().includes('words-itf'));
@@ -308,4 +308,40 @@ test('?for=tournament&org=ata, from the tournament guide: only the steps for eve
  const any=await open('?for=tournament');
  try{assert.equal(any.doc.querySelector('a[data-to="guide"]').getAttribute('href'),'/first-tournament.html');assert.deepEqual(any.$('bt-form').querySelectorAll('optgroup').map(g=>g.getAttribute('label')),['WT / Kukkiwon','ITF','ATA / Songahm']);assert.ok(any.shown().includes('commands'));}finally{any.done();}
  for(const q of ['','?org=','?org=wt','?org=usatkd','?org=constructor'])assert.equal(styleFromSearch(q),'',q);assert.equal(formQuery('koryo',true,'ata'),'?for=tournament&form=koryo','a form says its style itself');
+});
+
+/* ── the form that this browser knows already ───────────────────────── */
+const PLAN='tkdflow.practicePlan.v1',LESSONS='tkdflow.learning.browser.v1';
+const planFor=(list,aim='test',date='2099-01-14',name)=>({choice:{forms:list,aim,date:aim==='none'?'':date,days:[1,3,5],minutes:20,from:'2026-12-24',...(name&&{name})},start:'2026-12-24',kept:[],done:[]});
+const kept=(...plans)=>{const [first,...more]=plans.map((p,i)=>({id:i+1,...p}));return {plan:JSON.stringify({version:1,...first}),more:more.length?JSON.stringify({version:1,more}):null};};
+const lessons=(...records)=>JSON.stringify({version:1,records:records.map(([form_id,studied_at,practised=false])=>({form_id,last_pose:4,pose_count:30,practised,studied_at}))});
+
+test('the forms offered: the plan for the same occasion, the hardest first and at most three; without a plan the lesson started last',()=>{
+ const own=(what,tournament)=>ownForms(what,ids,tournament,'2026-12-24');
+ assert.deepEqual(own(kept(planFor({'taegeuk-2':'known','taegeuk-3':'new'}))),{from:'From your practice plan:',forms:['taegeuk-3','taegeuk-2']});
+ assert.deepEqual(own(kept(planFor({'taegeuk-1':'known','taegeuk-2':'known','taegeuk-3':'gaps','taegeuk-4':'new'}))).forms,['taegeuk-4','taegeuk-3','taegeuk-2']);
+ const two=kept(planFor({koryo:'new'},'tournament'),planFor({'taegeuk-3':'new'},'test','2099-01-14','Mia'));
+ assert.deepEqual(own(two),{from:'From your practice plan “Mia”:',forms:['taegeuk-3']});assert.deepEqual(own(two,true).forms,['koryo']);
+ assert.deepEqual(own(kept(planFor({koryo:'new'},'none'))).forms,['koryo'],'a plan without a date counts too');
+ const past={...kept(planFor({koryo:'new'},'test','2026-12-23')),lessons:lessons(['do-san','2026-12-20'],['won-hyo','2026-12-22'],['yul-gok','2026-12-23',true])};
+ assert.deepEqual(own(past),{from:'From the lesson that you started:',forms:['won-hyo']},'a test that is over is no reason, and neither is a form that is done');
+ for(const nothing of [{},{plan:'{',lessons:'{'},{lessons:'{"version":1}'},{lessons:lessons(['constructor','2026-12-20'])}])assert.equal(own(nothing),null);
+});
+
+test('the offer on the page: nothing is chosen until it is pressed, then the list has the form and the focus; a form in the address needs no offer',async()=>{
+ const storage=memory({[PLAN]:kept(planFor({'taegeuk-2':'known','taegeuk-3':'new'})).plan});let p=await open('',{storage});
+ try{
+  const line=p.$('bt-mine');assert.equal(line.hidden,false);assert.match(line.textContent,/^From your practice plan: Taegeuk 3 \(Sam Jang\) Taegeuk 2/);assert.equal(p.$('bt-form').value,'');assert.equal(p.location.search,'');
+  line.querySelector('button').click();
+  assert.equal(p.$('bt-form').value,'taegeuk-3');assert.equal(line.hidden,true);assert.equal(p.doc.activeElement,p.$('bt-form'));assert.equal(p.location.search,'?form=taegeuk-3');assert.equal(p.links().mistakes[0],'/taegeuk-3.html#judged');
+  p.choose('');assert.equal(line.hidden,false);assert.equal(line.querySelectorAll('button').length,2,'once, not twice');
+ }finally{p.done();}
+ for(const [query,options] of [['?form=koryo',{storage}],['',{}],['',{storage:null}],['?for=tournament&org=ata',{storage}]]){p=await open(query,options);try{assert.equal(p.$('bt-mine').hidden,true,query);}finally{p.done();}}
+ assert.match(main,/<p class="bt-mine" id="bt-mine" hidden><\/p>/);
+});
+
+test('with an account the lessons in this browser can be somebody else’s, so only the plan is read; a refused storage gives nothing',()=>{
+ const box=(extra)=>Object.assign(Object.create({getItem(k){return Object.hasOwn(this,k)?this[k]:null;}}),{[LESSONS]:'x',[PLAN]:'y',...extra});
+ assert.deepEqual(readOwn(()=>box({})),{plan:'y',more:null,lessons:'x'});assert.equal(readOwn(()=>box({'sb-abc-auth-token':'1'})).lessons,null);
+ assert.deepEqual(readOwn(()=>{throw new Error('refused');}),{});
 });

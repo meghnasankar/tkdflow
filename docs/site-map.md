@@ -10,7 +10,9 @@ A short map for whoever adds or renames a page. `tests/ways.test.mjs` checks the
 | Student before a belt test | “My belt test” | the plan, theory questions, words |
 | Parent | “I’m a parent” (`/start-here.html#sh-path-parent`) | help at home, belt test, first tournament guide |
 | Teacher | “I teach a class” (`/start-here.html#sh-path-teacher`) | My school’s forms, large view, move quiz, text versions, round timer, events |
-| Someone who comes back | the same red button says “Continue …” | the lesson at the saved move |
+| Someone with a lesson begun | the same red button says “Continue …” | the lesson at the saved move |
+| Someone who comes back after years | “Back after years?” (`/start-here.html#sh-path-returning`) | the first form, Practice now, where to look for a school, forms with few kicks |
+| Someone without a school | “Not in a school yet?” | `first-class.html`: where to look, ten questions |
 
 ## The lists
 

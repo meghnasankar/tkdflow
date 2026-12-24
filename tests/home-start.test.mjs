@@ -137,3 +137,10 @@ test('with several plans the line names the one that is still open and leads to 
  }finally{globalThis.fetch=web;p.restore();}
  const css=read('css/home.css');assert.match(css,/\.hero-plan a \{[^}]*white-space: pre;/);assert.match(css,/\.hero-plan-name \{[^}]*text-overflow: ellipsis;/);assert.match(css,/\.hero-plan \{ width: 0; min-width: 100%; \}/);
 });
+
+test('one line says what WT is, before the other ways in; who comes back and who asks about sparring have a way',()=>{
+ const at=s=>{const i=MAIN.indexOf(s);assert.ok(i>0,s);return i;};
+ assert.ok(at('id="hero-main"')<at('class="hero-wt"')&&at('class="hero-wt"')<at('class="hero-ways"')&&at('class="hero-ways"')<at('/start-here.html#sh-path-returning'));
+ assert.match(MAIN,/class="hero-wt">WT has Olympic sparring\. Not sure\? Ask your teacher\.</);
+ assert.ok(MAIN.slice(at('id="explore"')).includes('href="/first-tournament.html#ft-match-olympic-points"'));assert.match(read('first-tournament.html'),/id="ft-match-olympic-points">What gives points</);
+});

@@ -1,4 +1,10 @@
 /* Start here: beginner hub. Static content, readable without JavaScript. */
+/* The four kinds of people the page speaks to: their cards are far apart on a phone. */
+.sh-who { margin: 0 0 20px; padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--off-white); }
+.sh-who p { margin-bottom: 10px; font-weight: 800; color: var(--navy); }
+.sh-who ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.4em), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sh-who a { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--red-dark); font-weight: 700; text-align: center; }
+.sh-who a:hover { border-color: var(--red); }
 .sh-toc ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; padding: 0; list-style: none; }
 .sh-toc a { display: inline-block; padding: 7px 14px; border-radius: 20px; border: 1px solid var(--gray-300); color: var(--navy); font-weight: 600; font-size: .88rem; }
 .sh-toc a:hover, .sh-toc a:focus-visible { border-color: var(--red); color: var(--red-dark); }

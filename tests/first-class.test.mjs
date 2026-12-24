@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {installDom} from './helpers/mini-dom.mjs';
 import {parseInto} from './helpers/mini-html.mjs';
+import {lessonPoses,kindOfGroup} from '../scripts/build-technique-index.mjs';
 import {prepareSite,searchSite} from '../js/lib/site-search.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
@@ -174,4 +175,25 @@ test('an adult’s age in the question changes nothing, whatever the number is; 
  assert.match(searchSite(site,'too old').groups[0].items[0].excerpt.map(p=>p.text).join(''),/people of 66 and older/,'the sentence shown is part of the answer, not “old injuries”');
  assert.equal(searchSite(site,'is 42 too old').asked.text,'is 42 too old','the page and the calendar go on with what was typed');
  for(const q of ['events starting February 27','start at move 22','taegeuk 8'])assert.notEqual(first(q),'/first-class.html#fc-late',q);
+});
+
+test('where to look for a school: official lists only, with what each one shows, and nobody has checked the schools',()=>{
+ const part=section('fc-find'),links=[...part.matchAll(/href="https:\/\/([^/"]+)/g)].map(m=>m[1]);
+ assert.deepEqual(links,['usataekwondo.sport80.com','atamartialarts.com','itftkd.sport','www.itf-administration.com','www.britishtaekwondo.org.uk','austkd.com.au']);
+ assert.match(plain(part),/TKDflow has not checked these schools\./);assert.match(plain(part),/community center/);
+ assert.ok(main.slice(main.indexOf('<nav class="fc-who"'),main.indexOf('</nav>')).includes('href="#fc-find"'));assert.match(css.slice(css.indexOf('@media print')),/#fc-find[^{]*\{ display: none/,'the two sheets stay two');
+ const site=prepareSite(JSON.parse(read('data/search-index.json')));for(const q of ['find a school','school near me','taekwondo near me'])assert.equal(searchSite(site,q).groups[0]?.items[0].href,'/first-class.html#fc-find',q);
+});
+
+test('careful knees: what is said about kicks, jumps and stances is what the lessons have',()=>{
+ const part=main.slice(main.indexOf('id="fc-knees"'),main.indexOf('</details>',main.indexOf('id="fc-knees"'))),row=word=>[...part.match(new RegExp(`<li><strong>${word}[^]*?</li>`))[0].matchAll(/href="\/([a-z0-9-]+)\.html"/g)].map(m=>m[1]).sort();
+ const forms=JSON.parse(read('data/forms.json')).filter(f=>f.lessonUrl),poses=new Map(forms.map(f=>[f.id,lessonPoses(f).slice(1,-1)]));
+ const kicks=new Map([...poses].map(([id,list])=>[id,list.flatMap(p=>p.techniques.filter(t=>kindOfGroup(t)==='kicks'))])),having=n=>[...kicks].filter(([,k])=>k.length===n).map(([id])=>id).sort();
+ assert.ok(plain(part).includes(`our ${forms.length} lessons`));assert.deepEqual(row('No kick'),having(0));assert.deepEqual(row('Two kicks'),having(2));
+ for(const id of having(2))assert.ok(kicks.get(id).every(k=>k==='front kick'),id);
+ assert.deepEqual([...kicks.get('songahm-1')].sort(),['front kick','front kick','side kick','side kick']);
+ const jumps=forms.filter(f=>/\bjump/i.test(JSON.stringify(f.id==='taegeuk-1'?poses.get(f.id).map(p=>p.pose.desc):JSON.parse(read(`data/lessons/${f.id}.json`))))).map(f=>f.id).sort();assert.deepEqual(row('Jump kicks'),jumps);
+ const stands=(id,s)=>poses.get(id).filter(p=>p.stance===s).length;
+ assert.ok(stands('keumgang','horse')>=10&&stands('keumgang','crane')>0);assert.ok(stands('taegeuk-1','walking')>poses.get('taegeuk-1').length/2,'mostly walking stance');
+ assert.match(plain(part),/not from a source/);
 });

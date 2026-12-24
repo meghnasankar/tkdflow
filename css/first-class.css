@@ -1,4 +1,5 @@
 /* First class page. Builds on content.css and tournament.css; on paper it is two sheets: what to ask and bring before the class, and the class with the belt. */
+#fc-find .ft-list { margin: 12px 0; }
 .fc-who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
 .fc-who .pair-card { padding: 18px; }
 .fc-who .fc-who-title { font-weight: 800; font-size: 1.1rem; color: var(--navy); }
@@ -34,6 +35,7 @@
 
 .fc-fold p, .fc-fold li, #fc-late > p { color: var(--gray-600); line-height: 1.65; }
 #fc-late > p + p { margin-top: 10px; }
+.fc-fold > p + p { margin-top: 10px; }
 .fc-fold > ul { margin: 6px 0 12px; }
 
 /* The number stands on the picture, so that a step stays together in one, two or three columns. */
@@ -59,7 +61,7 @@
 .fc-address { display: none; }
 @media print {
   @page { margin: 10mm; }
-  .fc-who, .fc-print, #fc-next, #fc-sources, .ft-main .section-label, .fc-practice, .fc-styles, #fc-late, .fc-fold, #fc-belt > .content-note { display: none !important; }
+  .fc-who, .fc-print, #fc-next, #fc-sources, .ft-main .section-label, .fc-practice, .fc-styles, #fc-find, #fc-late, .fc-fold, #fc-belt > .content-note { display: none !important; }
   .ft-main { font-size: 8.3pt; line-height: 1.27; }
   .ft-main p, .ft-main li, .ft-main dd, .ft-main dt { font-size: inherit !important; line-height: inherit !important; color: #000; }
   .ft-main a { color: #000 !important; font-weight: inherit !important; text-decoration: none !important; }
