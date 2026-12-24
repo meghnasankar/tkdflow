@@ -159,7 +159,7 @@ function ownName(name, key) {
 /** The ITF's own word for a technique, without the stance that can stand beside it, and its name for a punch: with the arm of the leg that is
  *  bent more (Baro) or the other one (Bandae), as data/glossary.json has them. The WT's Baro is the other way round: the fist on the side of the back foot. */
 export const itfWord = (itf) => (itf || '').split(', ').find((word) => !/stance\b/i.test(word)) || '';
-const punchName = (roman, key) => (!key.includes('punch') ? '' : /\bBaro Jirugi\b/.test(roman) ? 'obverse punch' : /\bBandae Jirugi\b|\bbaro-jireugi\b/.test(roman) ? 'reverse punch' : '');
+export const punchName = (roman, key) => (!key.includes('punch') ? '' : /\bBaro Jirugi\b/.test(roman) ? 'obverse punch' : /\bBandae Jirugi\b|\bbaro-jireugi\b/.test(roman) ? 'reverse punch' : '');
 /** Two moves in one picture: “low punch” is not in “Low block + middle punch”. Only who names one of them wholly can mean both. */
 function nameToSearch(name, key, words) {
   const parts = name.split(' + ');

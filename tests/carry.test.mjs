@@ -95,6 +95,20 @@ test('plans: the same one is there once, one that went on is brought up to date,
  const later=plan({start:'2026-12-20',kept:[{d:'2026-12-14',t:[{k:'whole',f:['taegeuk-1'],m:3}]},{d:'2026-12-16',t:[{k:'whole',f:['taegeuk-1'],m:3}]}],done:['2026-12-21']});
  [plans,count]=merged([plan()],later);assert.equal(plans.length,1);assert.equal(plans[0].start,'2026-12-20');assert.equal(count.updated,1);
  [plans,count]=merged([later],plan());assert.equal(plans.length,1);assert.equal(plans[0].start,'2026-12-20');assert.equal(count.same,1);
+ // Spread again without a day more: the later start tells which state is the later one, whichever way it is taken.
+ const again=plan({start:'2026-12-20',kept:later.kept,done:[]});
+ [plans,count]=merged([plan()],again);assert.equal(plans.length,1,'and not the same plan twice under one name');assert.equal(plans[0].start,'2026-12-20');assert.equal(count.updated,1);
+ [plans,count]=merged([again],plan());assert.equal(plans.length,1);assert.equal(plans[0].start,'2026-12-20');assert.equal(count.same,1);
+ // Spread again here, one more day done there: both went on, so both are kept.
+ [plans,count]=merged([again],plan({done:['2026-12-14','2026-12-16','2026-12-18']}));assert.equal(plans.length,2);assert.equal(count.added,1);
+ // Only the name is another one: the same plan, under the name that is brought. No name takes none away.
+ [plans,count]=merged([plan({},{name:'Ben'})],plan({},{name:'Benny'}));assert.equal(plans.length,1);assert.equal(plans[0].choice.name,'Benny');assert.equal(count.updated,1);
+ [plans,count]=merged([plan({},{name:'Ben'})],plan());assert.equal(plans.length,1);assert.equal(plans[0].choice.name,'Ben');assert.equal(count.same,1);
+ // Marked movements that were practiced already come with the day on which that was. Marks that are others here keep what they had.
+ const marked=(numbers,looked)=>plan({marks:{'taegeuk-1':numbers},...(looked&&{looked:{'taegeuk-1':looked}})});
+ [plans,count]=merged([marked([4,5])],marked([4,5],'2026-12-16'));assert.deepEqual(plans[0].looked,{'taegeuk-1':'2026-12-16'});assert.equal(count.updated,1);
+ [plans,count]=merged([marked([4,5],'2026-12-16')],marked([4,5]));assert.deepEqual(plans[0].looked,{'taegeuk-1':'2026-12-16'});assert.equal(count.same,1);
+ [plans]=merged([marked([7])],marked([4,5],'2026-12-16'));assert.deepEqual([plans[0].marks,plans[0].looked],[{'taegeuk-1':[7]},undefined],'movement 7 has not been practiced');
  // Another date in one, more days done in neither: nobody can say which one counts.
  const moved=plan({},{date:'2027-03-06'});
  [plans,count]=merged([plan()],moved);assert.equal(plans.length,2);assert.notEqual(plans[0].code,plans[1].code);

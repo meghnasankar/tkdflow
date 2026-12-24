@@ -43,6 +43,7 @@ function open(at) {
 function draw() {
   $('pt-make').hidden = Boolean(practice); $('pt-open').hidden = !practice; section.classList.remove('has-open');
   $('pt-plan').hidden = Boolean(practice) || !planned;
+  section.classList.toggle('is-choice', !practice && !planned);   // on paper there is nothing to choose
   if (!practice) return;
   const { steps } = practice, at = goOnAt(practice), over = at < 0, begun = steps.some((step) => step.done) || practice.at > 0;
   $('pt-about').textContent = over ? 'All steps are done. That was your practice for today.' : `${together(practice.about)}: ${steps.length} steps, ${practice.minutes} minutes.${begun ? ` ${steps.filter((step) => step.done).length} of ${steps.length} done.` : ''}`;

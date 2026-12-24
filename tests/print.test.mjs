@@ -246,6 +246,17 @@ test('a printed lesson has its whole list of poses, also from Study view', () =>
   assert.match(screen, /\.move-list[^{}]*\{[^}]*(max-height|overflow)/, 'on the screen the list scrolls in its own box');
   assert.doesNotMatch(/\.player-card,[^{]*/.exec(general)[0], /\.move-(panel|list|row)[ ,]/);
   for (const f of forms) assert.match(read(f.lessonUrl), /id="move-list"/, f.id);
+  // A sheet is as narrow as a small screen. The fade that shows on such a screen that the list goes on lay over the last movements on paper, white on white.
+  const media = /@media ([^{]+)\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g;
+  assert.deepEqual([...screen.matchAll(media)].filter(([, , rules]) => /\.move-list-all \{ display: block/.test(rules)).map(([, query]) => query.trim()), ['screen and (max-width: 960px)']);
+  assert.match(screen.replace(media, ''), /\.move-list-all \{ display: none; \}/);
+});
+
+test('on paper nothing is left of a choice that can only be made on a screen: “Practice now” without a practice, and the kinds of techniques', () => {
+  const rule = /body:not\(\[data-paper\]\) :is\((\.nm-setup[^{]*)\) \{ display: none !important; \}/.exec(general)[1].split(', ');
+  for (const s of ['.pt-make', '.pt.is-choice', '.tf-kinds', '.tf-all']) assert.ok(rule.includes(s), s);
+  assert.match(read('practice.html'), /<section class="container pt" id="pr-today"/); assert.match(read('practice.html'), /class="pt-make"/);
+  assert.match(read('techniques.html'), /class="tf-kinds"/); assert.match(read('techniques.html'), /class="tf-all"/);
 });
 
 test('the first lines of the sheets of one print never show in another: only a pose is laid out as a picture in a row', () => {

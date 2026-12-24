@@ -154,11 +154,11 @@ test('the technique finder finds the words of the sheet, and a # number is the n
   const index = buildTechniqueIndex(), view = (q) => selectView(index, { q, style: '', form: '', cues: false });
   const found = (q) => view(q).groups.flatMap((g) => g.forms.flatMap((f) => f.rows.map((r) => `${f.id}:${r.n}`)));
   for (const [q, first, poses] of [['double outer forearm block', 'assisted block', 3], ['outer forearm block', 'outside block', 5], ['round kick', 'roundhouse kick', 8], ['twin low block', 'twin low block', 2],
-    ['knifehand low block', 'knifehand low block', 24], ['double knifehand block', 'double knifehand block', 24], ['vertical spearhand strike', 'spearhand', 2], ['reverse punch', 'high punch', 26]]) {
+    ['knifehand low block', 'knifehand low block', 24], ['double knifehand block', 'double knifehand block', 24], ['vertical spearhand strike', 'spearhand', 2], ['reverse punch', 'high punch', 30]]) {
     const v = view(q); assert.equal(v.groups[0].key, first, q); assert.equal(v.poses, poses, q); assert.equal(v.groups[0].exact, true, q);
   }
-  // 10 on the sheets of ATA, and 16 that the ITF patterns call Bandae Jirugi.
-  for (const [style, poses] of [['ata', 10], ['itf', 16], ['wt', 0]]) assert.equal(selectView(index, { q: 'reverse punch', style, form: '', cues: false }).poses, poses, style);
+  // 10 on the sheets of ATA, 16 that the ITF patterns call Bandae Jirugi, and 4 in Taegeuk 1, where the sources say baro-jireugi.
+  for (const [style, poses] of [['ata', 10], ['itf', 16], ['wt', 4]]) assert.equal(selectView(index, { q: 'reverse punch', style, form: '', cues: false }).poses, poses, style);
   assert.deepEqual(found('#2 front kick').sort(), ['songahm-1:13', 'songahm-1:4']);
   assert.deepEqual(found('side kick #3').sort(), ['songahm-1:17', 'songahm-1:8']);
   assert.deepEqual(found('#2 round kick').length, 6);

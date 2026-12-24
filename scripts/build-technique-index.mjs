@@ -28,7 +28,7 @@ import { withNames, nameLine, spelled } from '../js/lib/move-names.js';
 import { moveNames } from './form-notes.mjs';
 import { titleOf } from '../js/lib/form-name.js';
 import { officialLabel } from '../js/lib/place-words.js';
-import { timesWords } from '../js/lib/technique-finder.js';
+import { timesWords, punchName } from '../js/lib/technique-finder.js';
 import { ORGS } from '../js/lib/catalog.js';
 import { withArticle } from '../js/lib/move-quiz.js';
 
@@ -213,7 +213,7 @@ export function buildTechniqueCues(index = buildTechniqueIndex()) {
 export const renderCues = (index) => `${JSON.stringify(buildTechniqueCues(index), null, 1)}\n`;
 
 /** Every technique's name, once, with the ids of the lessons it is in: the group names, the names of poses that have a word their group lacks
- *  (“rising elbow strike”), the ITF's English ones and the Korean ones without their side. By themselves the Korean ones in our letters, which are
+ *  (“rising elbow strike”) or that only their Korean name tells (“reverse punch”), the ITF's English ones and the Korean ones without their side. By themselves the Korean ones in our letters, which are
  *  compared more strictly. And the stances. */
 export function renderNames(index) {
   const rows = index.groups.flatMap((g) => g.forms.flatMap((f) => f.rows.map((r) => ({ id: f.id, key: g.key, korean: r.korean, roman: r.roman, itf: r.itf, stance: r.stance, name: r.name.toLowerCase().replace(/\b(?:left|right) |\+ /g, '') }))));
@@ -221,7 +221,7 @@ export function renderNames(index) {
   /** name → the lessons it is in, from pairs of a name and a lesson. */
   const collect = (pairs) => { const found = new Map(); for (const [name, id] of pairs) if (name) found.set(name, (found.get(name) || new Set()).add(id)); return found; };
   const sorted = (found) => [...found].sort(([a], [b]) => (a < b ? -1 : 1));
-  const poses = sorted(collect(rows.map((r) => [r.name, r.id]))), korean = sorted(collect(rows.flatMap((r) => r.korean.split(' · ').map((name) => [name.replace(/^(?:왼|오른)\s+/, ''), r.id]))));
+  const poses = sorted(collect(rows.flatMap((r) => [[r.name, r.id], [punchName(r.roman, r.key), r.id]]))), korean = sorted(collect(rows.flatMap((r) => r.korean.split(' · ').map((name) => [name.replace(/^(?:왼|오른)\s+/, ''), r.id]))));
   // “ITF: high side block, sitting stance” is a technique and a stance; the stance is in the other list.
   const theirs = sorted(collect(rows.map((r) => [r.itf.split(', ')[0].toLowerCase(), r.id]))).filter(([name]) => !groups.includes(name) && !/stance\b/.test(name));
   const letters = sorted(collect(rows.flatMap((r) => r.roman.split(' · ').map((name) => [name.replace(/^(?:Wen|Oreun)-/, '').toLowerCase(), r.id]))));

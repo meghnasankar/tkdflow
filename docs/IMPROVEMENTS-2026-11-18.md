@@ -8325,3 +8325,20 @@ Still open: nobody has scanned the code with a real phone, or tried the link, th
 - `js/lib/plan-marks.js`: `offerPlan(form, { result, add: true })` for rounds that ask only a part of a form.
 - `scripts/build-companions.mjs` no longer writes an empty `cp-meta` line. That made room under the 56,000 bytes of tests/companions.test.mjs for the new choices.
 - `js/pages/lesson-player.js`: one hunk in `showChoice()` (area mat's file).
+
+### Repaired after the reviews
+
+Four reviews (code, facts, screens, paper) and three walks through the site (a family, instructors with a class, and somebody who comes back after years).
+
+- **Practice now in two tabs:** two open steps of one practice wrote to each other without end, and "Next" and "Leave" could not be pressed. Now only a page that is opened, or comes back, writes which step it is. The browser's Back button finds the right one of two steps with the same address. A damaged entry is thrown away instead of stopping the page.
+- **A printed lesson** lost the last lines of its list of movements: the fade that shows on a narrow screen that the list goes on lay over them, white on white. The new ITF names no longer cost a sheet more. Two technique pages, the kinds of techniques and the practice page no longer print a second sheet with only an address on it, and no choices that only a screen can take.
+- **The large view of a lesson** had a tiny name of the move on a tablet held upright and with enlarged letters. The name fills its place again. When the view was opened from the page, its button is called "End" and pauses the lesson; the space bar works right after "Do it with me".
+- **The camera buttons** break no word on a small phone or with enlarged letters.
+- **Facts:** the axe kick page says what comes from one source only (which part of the foot lands first) and no longer asks for a flat foot. Links into a rule book open its page by the page of the file and name the page that is printed. "Reverse punch" is found in Taegeuk 1 too, where the sources name the fist; the other WT lessons only say "middle punch", and the page says so. Four sentences of the tournament guide are more careful (some of it may not apply to your event).
+- **Plans on another phone:** a plan that was spread again or got another name is no longer there twice, and movements that were practiced already do not come back at the top.
+- **The search** finds "Practice now" for "20 minutes" and "half an hour", and answers for people who stand beside the ring.
+
+#### Wishes for later
+
+- A remote and a pause until a key is pressed for a whole class, "From behind" in the large view, and the Korean name there.
+- Tried on real phones, tablets, a TV and with a real remote; read by an instructor (order and minutes of "Practice now", back kick and axe kick, the 17 ITF names in Korean letters).

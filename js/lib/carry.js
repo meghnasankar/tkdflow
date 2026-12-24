@@ -232,22 +232,27 @@ export function mergeRecord(mine, theirs) {
   return Object.keys(next).every((key) => next[key] === mine[key]) ? mine : { ...next, updated_at: time(theirs.updated_at) > time(mine.updated_at) ? theirs.updated_at : mine.updated_at };
 }
 
-const marksOf = (a, b) => { const marks = { ...a.marks, ...b.marks, ...a.marks }; return Object.keys(marks).length ? { marks } : {}; };
+/** The marked movements of both, and on which day they were practiced: from the side whose marks these are. */
+const marksOf = (a, b) => {
+  const marks = { ...a.marks, ...b.marks, ...a.marks }, days = Object.keys(marks).map((id) => [id, [a, b].map((one) => String(one.marks?.[id]) === String(marks[id]) && one.looked?.[id]).find(Boolean)]).filter(([, day]) => day);
+  return { ...(Object.keys(marks).length && { marks }), ...(days.length && { looked: Object.fromEntries(days) }) };
+};
 const history = (plan) => new Set([...plan.kept.map((s) => s.d), ...plan.done]);
-const daysOf = ({ choice, start, kept, apart }) => JSON.stringify([linkOf({ choice, start, kept }), choice.name || '', choice.from, start, kept, Boolean(apart)]);
+/** Whether `a` is `b`, gone on with: it has the days of `b` and more, or the same days and was spread again on a later day. */
+const later = (a, b) => { const [now, before] = [history(a), history(b)]; return a.start >= b.start && [...before].every((day) => now.has(day)) && (now.size > before.size || a.start > b.start); };
+const daysOf = ({ choice, start, kept, apart }, name = choice.name) => JSON.stringify([linkOf({ choice: { ...choice, name }, start, kept }), name || '', choice.from, start, kept, Boolean(apart)]);
 /**
- * Plans from the other side among those that are here. The same days: the checkmarks of both. The same plan, gone on with on one side only: the later state.
+ * Plans from the other side among those that are here. The same days: the checkmarks of both, and the name that is brought. The same plan, gone on with on one side only: the later state.
  * Gone on with differently on both sides, or another plan: one more plan, as long as there is room.
  */
 export function mergePlans(mine, theirs) {
   const plans = mine.map((one) => ({ ...one })), count = { added: 0, updated: 0, same: 0, full: 0 };
   for (const plan of theirs) {
-    const twin = plans.find((one) => daysOf(one.plan) === daysOf(plan)), old = twin || plans.find((one) => planCode(one.plan) === planCode(plan));
-    const [here, there] = [old ? history(old.plan) : null, history(plan)];
+    const same = plans.filter((one) => planCode(one.plan) === planCode(plan)), twin = plans.find((one) => daysOf(one.plan) === daysOf(plan)) || same.find((one) => daysOf(one.plan, '') === daysOf(plan, '')), old = twin || same[0];
     let next = null;
-    if (twin) next = { ...twin.plan, done: once([...twin.plan.done, ...plan.done]).sort(), ...marksOf(twin.plan, plan) };
-    else if (old && there.size > here.size && [...here].every((day) => there.has(day))) next = { ...plan, ...marksOf(plan, { marks: Object.fromEntries(Object.entries(old.plan.marks || {}).filter(([id]) => plan.choice.forms[id])) }) };
-    else if (old && here.size > there.size && [...there].every((day) => here.has(day))) next = old.plan;
+    if (twin) next = { ...twin.plan, ...(plan.choice.name && { choice: { ...twin.plan.choice, name: plan.choice.name } }), done: once([...twin.plan.done, ...plan.done]).sort(), ...marksOf(twin.plan, plan) };
+    else if (old && later(plan, old.plan)) next = { ...plan, ...marksOf(plan, { marks: Object.fromEntries(Object.entries(old.plan.marks || {}).filter(([id]) => plan.choice.forms[id])), looked: old.plan.looked }) };
+    else if (old && later(old.plan, plan)) next = old.plan;
     if (next) {
       count[JSON.stringify(next) === JSON.stringify(old.plan) ? 'same' : 'updated']++;
       old.plan = next;

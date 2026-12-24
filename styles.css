@@ -762,9 +762,10 @@ p  { color: var(--gray-600); }
   /* A lesson: what the form is and its whole list of poses, also from Study view. The moving figure has its own sheets (companions/). */
   .lesson-ways, .player-card, .lesson-learning, .lesson-video, .move-panel-link, .lesson-neighbors, .lesson-help, .lesson-end, .lesson-judged:not([open]) { display: none !important; }
   .lesson-layout, .lesson-top, .move-panel, .info-section { display: block !important; }
+  .lesson-layout { padding-bottom: 0 !important; }   /* the address follows, on the same sheet */
   .lesson-study, .move-panel, .move-list { max-height: none !important; overflow: visible !important; }
   .move-list { columns: 2; column-gap: 8mm; }
-  body:not([data-paper]) :is(.nm-setup, .dr-setup, .fm-setup, .mq-setup, .nm-wait, .dr-wait, .fm-wait, .fm-ways) { display: none !important; }   /* a choice that only a screen can take */
+  body:not([data-paper]) :is(.nm-setup, .dr-setup, .fm-setup, .mq-setup, .nm-wait, .dr-wait, .fm-wait, .fm-ways, .pt-make, .pt.is-choice, .tf-kinds, .tf-all) { display: none !important; }   /* a choice that only a screen can take */
   body:not([data-paper]) :is(.nm-room, .dr-room, .fm-room, .mq-room) { min-height: 0; margin: 0; }
   body:not([data-paper]) .fm-list { display: block; }
   body:not([data-paper]) .fm-list li { display: inline-block; vertical-align: top; width: 48%; margin: 0 .8% 8pt 0; padding-top: 4pt; break-inside: avoid; page-break-inside: avoid; }
