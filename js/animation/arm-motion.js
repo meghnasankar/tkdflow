@@ -40,9 +40,12 @@ function swing(a,b,u){
 function swingOf(side,a,b,u){if(dot(a,b)>-.72)return swing(a,b,u);const m=EASY[side].a;return swing(swing(a,m,u),swing(m,b,u),u);}
 /* An upper arm swung further by `by` (toward out, up, forward: radians where that is square to the arm). */
 function swungBy(a,by){const across=sub(by,scale(a,dot(by,a))),l=Math.hypot(...across);return l<1e-6?a:add(scale(a,Math.cos(l)),scale(across,Math.sin(l)/l));}
-/** One arm's joints part way (u) between two poses; `way` is its extra [out, up, forward, turn, bend] at the middle. */
-export function jointsBetween(side,A,B,u,way){
- let a=swingOf(side,A.a,B.a,u),turn=mix(A.turn,B.turn,u),flex=mix(A.flex,B.flex,u);
+/* A phase that reaches its half later than half way (`late`: 0 to .95, see `lateOf`), and starts and ends as before. */
+export const delayed=(u,late)=>late?u-late*u*(1-u):u;
+/** One arm's joints part way (u) between two poses; `way` is its extra [out, up, forward, turn, bend] at the middle, which it passes later than half
+    way when `late` says so. */
+export function jointsBetween(side,A,B,u,way,late=0){
+ u=delayed(u,late);let a=swingOf(side,A.a,B.a,u),turn=mix(A.turn,B.turn,u),flex=mix(A.flex,B.flex,u);
  if(way){const w=bow(u);a=swungBy(a,[sign(side)*way[0]*w,way[1]*w,way[2]*w]);turn+=sign(side)*way[3]*w;flex=clamp(flex+way[4]*w,.35,2.62);}
  return {a,turn,flex};
 }
@@ -141,11 +144,22 @@ export function clearWay(a,b,openA,openB,time=1.7,legs=null,round=null){
  }
  const {way}=found;return way.left===NONE&&way.right===NONE&&!round?null:way;
 }
+/** How `late` (see `delayed`) the arms on a way pass its middle, for `sides` that go through a place their technique names: so that the wrist takes as long
+    for each half as its path there is long. A place soon after which the arm is at its end would else be reached in half the time, and the hand would creep
+    where a strike or block is fastest. Only as late as the arms stay as clear of each other as without it (7 mm: sleeves that brush). */
+export function lateOf(a,b,openA,openB,way,through){
+ const full=Object.fromEntries(through.map(s=>{
+  const at=u=>armPlaces(s,jointsBetween(s,a[s],b[s],u,way[s])).wrist,far=(from,to)=>{let l=0;for(let k=0;k<8;k++)l+=Math.hypot(...sub(at(from+(to-from)*(k+1)/8),at(from+(to-from)*k/8)));return l;};
+  const first=far(0,.5),share=clamp(first/Math.max(1e-6,first+far(.5,1)),.5,LATEST);return [s,(share-.5)/(share*(1-share))];}));
+ const arms=k=>AT.map(u=>sides.map(s=>drawnArm(s,jointsBetween(s,a[s],b[s],u,way[s],(full[s]||0)*k),mix(openA[s],openB[s],u)))),meet=k=>Math.sqrt(arms(k).reduce((c,[l,r])=>c+armsMeet(l,r),0)),free=meet(0)+.007;
+ const part=[1,.75,.5,.25].find(k=>meet(k)<=free)||0;return Object.fromEntries(through.map(s=>[s,full[s]*part]));
+}
+const LATEST=.66;
 /** How hard the wrists and elbows are driven on a way that takes `time` seconds, against a comfortable 11.5 m/s² and 2.3 m/s: the
     time it should take is this many times longer. */
 export function strain(a,b,way,time){
  let hard=0,fast=0;const dt=time/STEPS;
- for(const s of sides){const P=AT.map(u=>armPlaces(s,jointsBetween(s,a[s],b[s],u,way?.[s])));
+ for(const s of sides){const P=AT.map(u=>armPlaces(s,jointsBetween(s,a[s],b[s],u,way?.[s],way?.late?.[s])));
   for(const j of ['elbow','wrist'])for(let k=1;k<=STEPS;k++){const v=sub(P[k][j],P[k-1][j]);fast=Math.max(fast,Math.hypot(...v)/dt);if(k<STEPS)hard=Math.max(hard,Math.hypot(...sub(sub(P[k+1][j],P[k][j]),v))/dt/dt);}}
  return Math.max(Math.sqrt(hard/11.5),fast/2.3);
 }

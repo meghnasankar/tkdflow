@@ -2,7 +2,7 @@
    Geometry and timing are illustrative; source counts remain separate from poses. */
 import {BODY,clamp,add,sub,scale,norm,rotY,rotX,rotZ,footAxes,footTurn,solveTwoBone,minimumJerk} from './motion-math.js';
 import {IMPACT,isDeliberate,driveStart,stepsBack} from './technique-timing.js';
-import {STEPS,armJoints,armPlaces,clearWay,jointsBetween,shoulderOf,strain,wayThrough} from './arm-motion.js';
+import {STEPS,armJoints,armPlaces,clearWay,delayed,jointsBetween,lateOf,shoulderOf,strain,wayThrough} from './arm-motion.js';
 import {TECHNIQUES,blankArms,bodyHand,chestTurn,coilOf,holdArms,putHand,windArms} from './techniques.js';
 import {SOLE_TIP,hipSink,legReach,passingPelvis,sinkShape,stancePelvis,stanceShape,tipHeel,withinReach} from './stances.js';
 const GROUNDED=.075;   // an ankle this low has its foot flat on the floor (ankle height is 0.07)
@@ -221,13 +221,14 @@ function jointsOf(pose){let j=JOINTS.get(pose);if(!j)JOINTS.set(pose,j=Object.fr
    a circle (`round`) the hands close only from shoulder height, half way round. */
 const wayBetween=(a,b,time,legs)=>{
  const A=jointsOf(a),B=jointsOf(b),round=a.round?{left:a.round,right:a.round}:a.via&&Object.fromEntries(Object.entries(a.via).map(([s,h])=>[s,wayThrough(s,A[s],B[s],armJoints(s,h.pos,h.aim))]));
- const way=clearWay(A,B,a.open,b.open,time,legs,round);return a.round?{...way,closing:.5}:way;
+ const way=clearWay(A,B,a.open,b.open,time,legs,round);if(!a.via)return a.round?{...way,closing:.5}:way;
+ return {...way,late:lateOf(A,B,a.open,b.open,way,Object.keys(round))};
 };
 function mixArms(a,b,u,way){const A=jointsOf(a),B=jointsOf(b);return {
- joints:Object.fromEntries(sides.map(s=>[s,jointsBetween(s,A[s],B[s],u,way?.[s])])),
+ joints:Object.fromEntries(sides.map(s=>[s,jointsBetween(s,A[s],B[s],u,way?.[s],way?.late?.[s])])),
  open:Object.fromEntries(sides.map(s=>[s,mix(a.open[s],b.open[s],way?.closing?clamp((u-way.closing)/(1-way.closing),0,1):u)])),
  ...shapeBlend(a,b,u),
- roll:Object.fromEntries(sides.map(s=>[s,mix(a.roll[s],b.roll[s],u)])),
+ roll:Object.fromEntries(sides.map(s=>[s,mix(a.roll[s],b.roll[s],delayed(u,way?.late?.[s]))])),
  bend:Object.fromEntries(sides.map(s=>[s,mix(a.bend?.[s]||0,b.bend?.[s]||0,u)])),
 };}
 /* How each kick ends, in degrees from the kick's own direction, away from the kicking side: how far the hips and the chest turn
@@ -715,7 +716,7 @@ function buildMotion(form){
     // A kick straight after another: the first foot comes down before the other leaves the floor (both used to hang in the
     // air for two seconds). In a jump the two overlap, so the performer is clear of the floor in between.
     const jump=p.touch&&/jump/.test(`${p.entry?.travel||''} ${p.kick?.type||''}`),touchDown=p.touch?drive*(jump?.72:.55):0,lift0=p.touch?drive*(jump?.34:.50):supportStep?drive*SUPPORT_STEP:p.kick&&a.feet[p.moving].pos[1]<RAISED?drive*.18:0;
-    const open=p.opens?phase(u,mix(lift0,drive,.5),impact):0;if(p.opens)state.yaw+=p.opens*(open-hq);   // the hips are square to the kick while the knee comes up, and open as the leg goes out
+    const open=p.opens?phase(u,mix(lift0,drive,.9),impact):0;if(p.opens)state.yaw+=p.opens*(open-hq);   // the hips are square to the kick while the knee comes up, and open as the leg goes out: turning before that is a mistake (KTA, p. 45)
     const staged=p.footStages?stagePlan(p):null,opened=plans[index-1].opens||0;let shut=q;
     if(staged?.turnFrom){   // land first, then turn: the body's turn starts once the landing stage is done
      const x=clamp(u/impact,0,1)*staged.n,yq=x<=staged.turnFrom?0:phase((x-staged.turnFrom)/(staged.n-staged.turnFrom));shut=phase(x/staged.turnFrom);   // (hips that opened in a kick close as its foot comes down)
