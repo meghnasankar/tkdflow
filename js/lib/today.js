@@ -29,7 +29,7 @@ export function nextPart(id, { record = null, days = [] } = {}) {
 
 const WARM = { short: { name: 'Warm up', minutes: 3, href: '/warm-up.html?length=short', how: 'Six easy steps with a clock.' }, full: { name: 'Warm up', minutes: 6, href: '/warm-up.html?length=full', how: 'Ten easy steps with a clock.' } };
 const cool = (minutes) => ({ name: 'Cool down', minutes, href: '/warm-up.html#wu-after', how: minutes > 1 ? 'Walk slowly until you breathe calmly, then stretch.' : 'Walk slowly until you breathe calmly.' });
-const FIRST = { stance: ['Stances', 'A voice calls the stances of WT, and a picture shows each one.'], block: ['Blocks', 'The same with the blocks. Slowly and cleanly is better than fast.'], kick: ['Kicks', 'The same with the kicks. Kick only as high as you can stand well.'] };
+const FIRST = { stance: ['Stances', 'A voice calls the stances of WT, and a picture shows each one.'], block: ['Blocks', 'The same with the blocks. Slow and clean is better than fast.'], kick: ['Kicks', 'The same with the kicks. Kick only as high as you can stand well.'] };
 const first = (part, minutes) => ({ name: FIRST[part][0], minutes, href: `/drill.html?set=first&part=${part}&minutes=${minutes}`, how: FIRST[part][1] });
 
 /** The steps for somebody without a form: stances, blocks and kicks. */
@@ -63,7 +63,7 @@ export function createTodayStore(source = () => globalThis.localStorage) {
     load(day) {
       try {
         const kept = JSON.parse(source().getItem(TODAY_KEY));
-        if (kept?.v === 1 && kept.day === day && Array.isArray(kept.steps) && kept.steps.length && kept.steps.every(usable)) return kept;
+        if (kept?.v === 1 && kept.day === day && typeof kept.about === 'string' && [kept.minutes, kept.at].every(Number.isInteger) && Array.isArray(kept.steps) && kept.steps.length && kept.steps.every(usable)) return kept;
         if (kept) source().removeItem(TODAY_KEY);
       } catch { /* refused or not readable: there is none */ }
       return null;

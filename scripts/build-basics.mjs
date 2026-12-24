@@ -83,8 +83,8 @@ export function allSources(t, data) {
 }
 export const sourceLine = (s) => s.web ? `${esc(s.publisher)}, <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><cite>${esc(s.title)}</cite></a>${s.note ? ` (${esc(s.note)})` : ''}`   // a web page has no page numbers
   : `${esc(s.publisher)}, <cite>${esc(s.title)}</cite>${s.note ? ` (${esc(s.note)})` : ''}, ${s.pages.length > 1 ? 'pages' : 'page'} ${s.pages.map((n) => (
-  // A booklet counts its pages without the cover: there the link opens the file at its start.
-  `<a href="${esc(s.url)}${s.printed ? '' : `#page=${n}`}" target="_blank" rel="noopener noreferrer">${n}</a>`)).join(', ')}`;
+  // A booklet counts its pages without the cover: there the link opens the file at its start. `before`: so many pages of the file stand before its page 1.
+  `<a href="${esc(s.url)}${s.printed ? '' : `#page=${n}`}" target="_blank" rel="noopener noreferrer">${n - (s.before || 0)}</a>`)).join(', ')}`;
 
 /** A form often has a technique ten times. The first few say enough, and the finder has all of them. */
 const FEW = { forms: 8, poses: 4 };

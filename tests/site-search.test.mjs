@@ -217,7 +217,7 @@ const ASKED={
  'video review':'/first-tournament.html#ft-parents-ring','local tournament rules':'/first-tournament.html#ft-levels-local','small tournament':'/first-tournament.html#ft-levels-local','taegeuk 4 12':'/taegeuk-4.html?moves=12-12#player',
  'what comes after movement 12 in koryo':'/koryo.html?moves=12-13#player','what comes before movement 5 in taegeuk 2':'/taegeuk-2.html?moves=4-5#player','second half of koryo':'/koryo.html?moves=16-30#player','last part of koryo':'/koryo.html?part=6#player',
  'end of taegeuk 3':'/taegeuk-3.html?part=4#player','beginning of taegeuk 5':'/taegeuk-5.html?part=1#player','my son is nervous':'/first-tournament.html#ft-match-nervous','what comes after low block in taegeuk 1':'/taegeuk-1.html#moves-title',
- 'how long is a round for kids':'/scoreboard.html#sb-rules','half an hour':'/practice-plan.html','large print with words':'/companions.html','koryo 40':'/koryo.html',
+ 'how long is a round for kids':'/scoreboard.html#sb-rules','half an hour':'/practice.html#pr-today','practice now':'/practice.html#pr-today','20 minutes':'/practice.html#pr-today','hana dul set':'/glossary.html#g-counting','beside the mat':'/first-tournament.html#ft-parents-ring','large print with words':'/companions.html','koryo 40':'/koryo.html',
  'koryo move 12 to 15':'/koryo.html?moves=12-15#player','koryo 12-15':'/koryo.html?moves=12-15#player','last move of koryo':'/koryo.html?moves=30-30#player','chon-ji 3':'/chon-ji.html?moves=3-3#player',
  'taegeuk 1 to 8':'/taegeuk-1.html','songahm 2':'/songahm-2.html','movement 12':'/forms.html','nervous before a belt test':'/belt-test.html',
  'middle of a form':'/start-here.html#sh-tools',

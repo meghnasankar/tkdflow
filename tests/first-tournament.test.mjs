@@ -518,7 +518,7 @@ test('for parents: six answers at the top, each with its chip; the examples have
 
 test('beside the ring: who sits in the coach’s chair and who asks for a review, each from the rules of its organization',()=>{
  const ring=main.slice(main.indexOf('id="ft-parents-ring"'),main.indexOf('id="ft-parents-beginner"')),rows=[...ring.matchAll(/<li data-(?:org|chosen)[^]*?<\/li>/g)].map(m=>m[0]);assert.equal(rows.length,6);
- for(const [i,words] of [[0,/one coach goes to the ring[^]*Only the coach can ask the referee to look at a video[^]*Arts\. 10 and 21, pp\. 29 and 63–64/],[1,/16 or older[^]*does not say anything about parents/],[2,/without a coach, but then nobody can protest[^]*pp\. 14 and 20/],[3,/nobody may coach from the side[^]*includes parents/],[4,/quiet words or hand signs[^]*Only coaches can ask for a video review[^]*Arts\. 5\.2 and 13\.2/],[5,/18 or older[^]*Only the coach may hand in a protest[^]*T14 and T52/]])assert.match(plain(rows[i]),words);
+ for(const [i,words] of [[0,/one coach goes to the ring[^]*Only the coach can ask the referee to look at a video[^]*Arts\. 10 and 21, pp\. 29 and 63–64/],[1,/16 or older[^]*does not say anything about parents/],[2,/without a coach, but then nobody can protest[^]*pp\. 14 and 20/],[3,/nobody may coach from the side[^]*includes parents/],[4,/quiet words or hand signs[^]*Only coaches can ask for a video review[^]*Arts\. 5\.2 and 13\.2/],[5,/18 or older[^]*Only the coach may file a protest[^]*T14 and T52/]])assert.match(plain(rows[i]),words);
  for(const i of [1,2,4,5])assert.match(rows[i],/href="https:\/\/(?:www\.usatkd\.org|drive\.google\.com|itf-tkd\.org|itftkd\.sport)\//,`row ${i}`);
  assert.match(plain(ring),/At a small tournament the organizer decides/);
 });

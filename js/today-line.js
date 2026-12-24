@@ -21,13 +21,15 @@
   }
   const save = (all) => { try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* it stays as it was */ } };
 
-  /** The step that this page is. Two steps can have the same page: then the one that was opened counts, or the first that is not done. */
+  /** The step that this page is; it stays that, whatever another tab opens. Two steps can have the same page: then the open one counts, or the one next to it,
+      because “Back” and “Forward” of the browser go one step each. */
+  let mine = -1, address = '';
   function stepHere({ steps, at }) {
-    const full = location.pathname + location.search + location.hash, file = (href) => href.split(/[?#]/)[0];
+    if (steps[mine]?.href === address) return mine;
+    const full = location.pathname + location.search + location.hash, file = (href) => href.split(/[?#]/)[0], far = (i) => Math.abs(i - (Number.isInteger(at) ? at : 0));
     for (const fits of [(step) => step.href === full, (step) => file(step.href) === location.pathname]) {
-      if (steps[at] && fits(steps[at])) return at;
-      const open = steps.findIndex((step) => fits(step) && !step.done), any = steps.findIndex(fits);
-      if (any >= 0) return open >= 0 ? open : any;
+      const some = steps.map((step, i) => i).filter((i) => fits(steps[i])).sort((a, b) => far(a) - far(b) || steps[a].done - steps[b].done || a - b);
+      if (some.length) { [mine] = some; address = steps[mine].href; return mine; }
     }
     return -1;
   }
@@ -52,11 +54,12 @@
   }
 
   let line = null, end = null;
-  function draw() {
+  /** Only a page that is opened says so in what is kept. In answer to a change nothing is written: two tabs would wake each other without end. */
+  function draw(opened = false) {
     const all = read(), here = all ? stepHere(all) : -1;
     line?.remove(); line = null;
     if (here < 0) return;
-    if (all.at !== here) { all.at = here; save(all); }
+    if (opened && all.at !== here) { all.at = here; save(all); }
     const { name, minutes } = all.steps[here], next = make('a', 'today-go'), to = lead(next, all, here), last = to === 'Finish', leave = make('button', 'today-leave', 'Leave');
     next.append(last ? to : make('span', '', 'Next'), last ? '' : make('span', 'sr-only', ` step: ${to}`));
     leave.type = 'button'; leave.append(make('span', 'sr-only', ' the practice'));
@@ -100,10 +103,10 @@
     for (const el of document.querySelectorAll('[data-today="end"], #wu-over, #lesson-offer')) end.observe(el);
   }
 
-  draw();
+  draw(true);
   // The page has been read, and its other scripts have not run yet: they find the links as they are to be.
   if (document.readyState === 'loading') document.addEventListener('readystatechange', () => fill(), { once: true }); else fill();
   // Back to a page that the browser kept, or the practice was changed in another tab.
-  addEventListener('pageshow', (event) => { if (event.persisted) { draw(); fill(); } });
+  addEventListener('pageshow', (event) => { if (event.persisted) { draw(true); fill(); } });
   addEventListener('storage', (event) => { if (event.key === KEY || event.key === null) { draw(); fill(); } });
 })();

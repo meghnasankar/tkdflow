@@ -49,7 +49,7 @@ test('every sentence has an official text with its page behind it, and the page 
     for (const step of t.steps) if (step.from === 'figure') assert.match(step.text, /figure|^Start with your|^Start in a|^Step forward with|^Stand (?:in|with)/, `${t.slug}: ${step.text}`);
     for (const said of t.schools) if (!said.from) assert.match(said.text, /don’t say/);
     const sources = allSources(t, data); assert.ok(sources.length >= 3, t.slug);
-    for (const s of sources) if (s.web) assert.ok(html.includes(`<a href="${s.url}" target="_blank" rel="noopener noreferrer"><cite>${s.title}</cite></a>`), `${t.slug}: ${s.id}`); else { assert.ok(s.pages.length && s.pages.every((n) => n > 0), s.id); for (const n of s.pages) assert.ok(html.includes(`<a href="${s.url}${s.printed ? '' : `#page=${n}`}" target="_blank" rel="noopener noreferrer">${n}</a>`), `${t.slug}: ${s.id} ${n}`); }
+    for (const s of sources) if (s.web) assert.ok(html.includes(`<a href="${s.url}" target="_blank" rel="noopener noreferrer"><cite>${s.title}</cite></a>`), `${t.slug}: ${s.id}`); else { assert.ok(s.pages.length && s.pages.every((n) => n > 0), s.id); for (const n of s.pages) assert.ok(html.includes(`<a href="${s.url}${s.printed ? '' : `#page=${n}`}" target="_blank" rel="noopener noreferrer">${n - (s.before || 0)}</a>`), `${t.slug}: ${s.id} ${n}`); }
   }
   assert.throws(() => allSources({ ...techniques[0], use: { text: '', from: 'nobody 3' } }, data), /not in the list/);
 });

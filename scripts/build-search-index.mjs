@@ -38,6 +38,12 @@ export const FILE = 'data/search-index.json';
 /** Pages that are no answer: the start page and the list of all practice pages only lead to the others, and the lessons and their text versions are found as forms. */
 const LEFT_OUT = ['index.html', 'practice.html', '404.html', 'forum.html', 'search.html'];
 
+/** The one part of that list that is an answer itself. */
+const PRACTICE_NOW = { url: '/practice.html#pr-today', title: 'Practice now: 10, 20 or 30 minutes', parts: [{ at: '', title: '',
+  also: ['practice now', 'practice', 'practice today', 'short practice', 'quick practice', 'what should i practice today', 'what to practice today', 'what should i do today', 'training', 'workout', 'home workout', 'train at home',
+    ...['5', 'five', '10', 'ten', '15', 'fifteen', '20', 'twenty', '30', 'thirty'].flatMap((n) => [`${n} minutes`, `${n} minute practice`]), 'half an hour', 'no time', 'i am bored'],
+  text: 'Choose 10, 20 or 30 minutes, and get four to six steps, one after the other: warm up, your form or your first moves, and cool down.' }] };
+
 /** Lists of the lessons: every form's name stands there, and the answer is the lesson itself. Only what comes before the list counts. */
 const LISTS = ['companions.html'];
 
@@ -74,7 +80,7 @@ const ALSO_ASKED = {
   'start-here.html#sh-tv': ['phone to tv', 'cast from android', 'android', 'watch on a big tv', 'television', 'smart tv', 'airplay', 'chromecast', 'google cast', 'cast', 'cast to tv', 'screen mirroring', 'show on tv', 'show on a tv', 'watch on tv', 'connect to tv', 'tv', 'projector', 'beamer', 'show a lesson in class'],
   'glossary.html': ['glossary', 'dictionary', 'korean words', 'korean terms', 'terminology', 'vocabulary', 'itf words', 'itf terminology', 'pronunciation', 'how to say it in korean', 'hear korean words', 'pronounce', 'how to say', 'how to pronounce', 'korean pronunciation', 'korean words pronunciation', 'how to say korean words', 'how to pronounce korean words', 'how to pronounce taekwondo words'],
   'glossary.html#g-tenets': ['tenets', 'tenets of taekwondo', 'five tenets', 'itf tenets'],
-  'glossary.html#g-counting': ['korean numbers', 'numbers in korean', 'count to ten', 'count to 10'],
+  'glossary.html#g-counting': ['hana dul set', 'hana dul', 'hana dul set net', 'one to ten', 'numbers from one to ten', 'korean numbers', 'numbers in korean', 'count to ten', 'count to 10'],
   'move-quiz.html': ['names of the moves', 'name the move', 'which move is this', 'move quiz', 'technique quiz', 'quiz', 'test yourself', 'practice names', 'learn the names of moves', 'game'],
   'next-move.html': ['order of the moves', 'what order', 'what comes next', 'next move', 'order of moves', 'learn the order', 'memorize a form', 'order quiz', 'guess the next move', 'guessing game', 'remember the order', 'game for a class', 'games for kids', 'class game'],
   'drill.html': ['practice without a partner', 'practice alone', 'drill', 'call out moves', 'kicking drill', 'drill at home', 'random moves', 'short practice', 'practice kicks at home', 'just kicks'],
@@ -137,7 +143,7 @@ const ALSO_ASKED = {
   'first-class.html#fc-women': ['taekwondo for girls', 'taekwondo for women', 'can girls do taekwondo', 'girls', 'women', 'is taekwondo good for girls', 'female', 'ladies'],
   'first-class.html#fc-belt': ['how to tie a taekwondo belt', 'how to tie', 'tie a belt', 'tie my belt', 'tie a black belt', 'belt knot', 'tying a belt'],
   'first-tournament.html': ['tournament guide', 'competition guide', 'how to compete'],
-  'first-tournament.html#ft-parents-ring': ['coach chair', 'who can sit in the coach chair', 'can i coach my child', 'can parents sit at the ring', 'video review', 'video replay', 'who can ask for a video review', 'protest'],
+  'first-tournament.html#ft-parents-ring': ['beside the mat', 'next to the mat', 'beside the ring', 'coach from the side', 'shout from the side', 'cheer', 'coach chair', 'who can sit in the coach chair', 'can i coach my child', 'can parents sit at the ring', 'video review', 'video replay', 'who can ask for a video review', 'protest'],
   'first-tournament.html#ft-levels-local': ['local tournament', 'small tournament', 'local tournament rules', 'in-house tournament'],
   'start-here.html#sh-path-returning': ['back after a break', 'back after 20 years', 'starting again', 'start again after years', 'coming back to taekwondo'],
   'first-tournament.html#ft-ring': ['in the ring', 'enter the ring', 'what do i say to the judges', 'what happens in the ring', 'what happens when they call me', 'what if i forget my form', 'forget my form', 'forgot my form at a tournament'],
@@ -306,7 +312,7 @@ export function buildSearchIndex() {
           // Two headings may share an address (one of them has no id of its own): the words of this list belong to the first.
           ...parts.map((p) => ({ ...p, also: seen.has(p.at) ? undefined : (seen.add(p.at), also(`${page.file}#${p.at}`)) }))],
       };
-    }),
+    }).concat(PRACTICE_NOW),
     guides: [...json('data/forum.json').topics.filter((t) => t.editorial).map((t) => ({ url: `/community.html?topic=${t.id}`, title: t.title, text: t.body.replace(/\n+/g, '\n') })),
       ...posts.filter((p) => !pages.some((page) => page.file === p.url)).map((p) => ({ url: `/${p.url}`, title: p.title, text: p.body }))],
   };

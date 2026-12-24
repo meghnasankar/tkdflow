@@ -117,6 +117,12 @@ test('a name inside an entry is shown as what was found, with the name under whi
  await p.type('middle punch');assert.equal(entry.querySelector('.tf-name').textContent,'Middle punch');assert.equal(entry.querySelector('.tf-under').hidden,true);
 });
 
+test('a reverse punch is also found in WT: there it is called Baro, the name that ITF has for the other one',()=>{
+ const wt=find('reverse punch',{style:'wt'}),rows=wt.groups.flatMap(g=>g.forms.flatMap(f=>f.rows));assert.ok(wt.poses>=4&&rows.every(r=>/baro-jireugi/.test(r.roman)));assert.equal(find('obverse punch',{style:'wt'}).poses,0);
+ const says=style=>summaryText(find('reverse punch',{style}),state({q:'reverse punch',style}),{groups:0,forms:0});
+ assert.match(says('wt'),/Most WT lessons just say “middle punch\.”$/);assert.match(says(''),/Most WT lessons/);assert.doesNotMatch(says('itf'),/WT/);
+});
+
 test('the ITF’s two punches: the arm on the side of the leg that is bent more, or the other one, as its Korean names say',()=>{
  for(const [q,word] of [['obverse punch',/\bBaro Jirugi\b/],['reverse punch',/\bBandae Jirugi\b/]]){
   const got=selectView(index,state({q,style:'itf'})).groups.flatMap(g=>g.forms.flatMap(f=>f.rows));assert.ok(got.length>4,q);assert.ok(got.every(r=>word.test(r.roman)),q);

@@ -49,7 +49,7 @@ test('the practice is kept for its day only; what is broken or refused does not 
   const source = memory(), store = createTodayStore(() => source), practice = makePractice({ minutes: 10 }, DAY);
   assert.ok(store.save(practice)); assert.deepEqual(store.load(DAY), practice);
   assert.equal(store.load('2026-12-25'), null); assert.equal(source.getItem(TODAY_KEY), null, 'thrown away on the next day');
-  for (const bad of ['{', '{"v":1}', JSON.stringify({ ...practice, steps: [{ ...practice.steps[0], href: 'https://example.com/' }] }), JSON.stringify({ ...practice, steps: [{ ...practice.steps[0], href: '//example.com/a.html' }] })]) { source.setItem(TODAY_KEY, bad); assert.equal(store.load(DAY), null, bad); }
+  for (const bad of ['{', '{"v":1}', JSON.stringify({ ...practice, about: undefined }), JSON.stringify({ ...practice, at: 'x' }), JSON.stringify({ ...practice, steps: [{ ...practice.steps[0], href: 'https://example.com/' }] }), JSON.stringify({ ...practice, steps: [{ ...practice.steps[0], href: '//example.com/a.html' }] })]) { source.setItem(TODAY_KEY, bad); assert.equal(store.load(DAY), null, bad); }
   const refused = createTodayStore(() => { throw new Error('refused'); }); assert.equal(refused.load(DAY), null); assert.equal(refused.save(practice), false); refused.clear();
 });
 test('go on: the step that is open, else the next one that is not done, else none', () => {
@@ -139,6 +139,23 @@ test('the warm-up page is two steps: the address and the open step say which', a
   try { assert.match(words(p.line()), /^Step 1 of 5/); assert.equal(words(p.$('wu-to-practice')), 'Next step: Taegeuk 2, part 1'); assert.equal(p.$('wu-to-practice').getAttribute('href'), '/taegeuk-2.html?part=1'); assert.equal(p.doc.querySelector('[data-today]').hidden, true); } finally { p.done(); }
   p = await page('/warm-up.html#wu-after', practiceIn(TWO, { at: 4 }));
   try { assert.match(words(p.line()), /^Step 5 of 5: Cool down, 3 minutes\. This is the last step\. ?Finish/); assert.equal(words(p.doc.querySelector('[data-today]')), 'Finish the practice'); assert.equal(p.doc.querySelector('[data-today]').querySelector('a').getAttribute('href'), '/practice.html#pr-today'); } finally { p.done(); }
+});
+test('two tabs with different steps leave each other alone: in answer to a change nothing is written, and the line stays the one of its page', async () => {
+  const storage = practiceIn(TWO, { at: 0 }), p = await page('/warm-up.html?length=full', storage), other = (more) => { storage.setItem(TODAY_KEY, JSON.stringify({ ...p.kept(), ...more })); };
+  try {
+    other({ at: 2 }); let writes = 0; const { setItem } = storage; storage.setItem = (k, v) => { writes += 1; setItem(k, v); };
+    for (let i = 0; i < 5; i++) p.win.dispatchEvent(p.event('storage', { key: TODAY_KEY }));
+    assert.equal(writes, 0); assert.equal(p.kept().at, 2); assert.match(words(p.line()), /^Step 1 of 5/);
+    p.line().querySelector('a').onclick(); assert.deepEqual([writes, p.kept().at, p.kept().steps.map((step) => step.done)], [1, 1, [true, false, false, false, false]]);
+    storage.setItem = setItem; other({ left: true }); p.win.dispatchEvent(p.event('storage', { key: TODAY_KEY })); assert.equal(p.line(), null, 'left in the other tab');
+  } finally { p.done(); }
+});
+test('two steps with the same address: the browser’s Back opens the one before, Forward the one after', async () => {
+  const LONG = { minutes: 30, form: { id: 'taegeuk-1', name: 'Taegeuk 1' }, part: 1 }, steps = makePractice(LONG, DAY).steps; assert.equal(steps[1].href, steps[4].href);
+  for (const [at, done, says, next] of [[2, 2, /^Step 2 of 6: Taegeuk 1, part 1, 8 minutes\. Next: Call the moves/, 2], [3, 4, /^Step 5 of 6: Taegeuk 1, part 1, once more, 5 minutes\. Next: Cool down/, 5], [5, 5, /^Step 5 of 6/, 5]]) {
+    const p = await page('/taegeuk-1.html?part=1', practiceIn(LONG, { at, steps: steps.map((step, i) => ({ ...step, done: i < done })) }));
+    try { assert.match(words(p.line()), says); assert.equal(p.line().querySelector('a').getAttribute('href'), steps[next].href); } finally { p.done(); }
+  }
 });
 test('at the end of an exercise stands the way to the next step, and who sees that end has done the step', async () => {
   for (const [url, at, next] of [['/drill.html?set=form&form=taegeuk-2&minutes=2', 2, 'What comes next?'], ['/next-move.html?form=taegeuk-2&part=1', 3, 'Cool down']]) {

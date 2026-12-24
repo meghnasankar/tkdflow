@@ -135,9 +135,13 @@ test('with large letters the words of the move still follow Play, and the figure
  for(const screen of [[844,390,32],[667,375],[750,292]]){assert.equal(value(STAYS,'position',screen),undefined,'a phone on its side is too low for it');assert.equal(value(`${PAGE} > .move-info`,'order',screen),'1');}
 });
 test('in full screen with large letters the picture stays at the top of a phone while the rest goes by',()=>{
- for(const [w,h] of [[390,664],[360,640],[320,568]]){const screen=[w,h,32],s='.lesson-study .player-region:not(.no-view)';
+ for(const [w,h] of [[390,664],[360,640],[320,568]]){const screen=[w,h,32],s='.lesson-study:not(.lesson-mat) .player-region:not(.no-view)';
   assert.equal(value(s,'display',screen),'block');assert.equal(value(`${s} .canvas-wrap`,'position',screen),'sticky');assert.equal(value(`${s} .canvas-wrap`,'height',screen),'30svh');
   assert.equal(value(s,'display',[w,h,16]),undefined,'with the usual letters everything fits');}
+});
+test('the large view gives the name of the move its whole part of the screen, also on an upright tablet, where full screen centers its rows',()=>{
+ for(const screen of [[768,1024],[820,1180],[1024,1366]]){assert.equal(value('.lesson-study .player-region','align-items',screen),'center');assert.equal(value('.lesson-mat .player-region','align-items',screen),'stretch');}
+ const css=read('css/lesson.css');assert.ok(css.lastIndexOf('.lesson-mat .player-region {')>css.lastIndexOf('.lesson-study .player-region { grid-template-columns: minmax(0,1fr) 10rem 15rem;'),'of two equal rules the later one counts');
 });
 test('the line about the pace is the last thing under “More”, with the sound effects, so that nothing stands between the figure and its words',()=>{
  for(const {lessonUrl} of forms){

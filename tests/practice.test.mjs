@@ -546,8 +546,9 @@ test('the countdown alone: for Play, not for “Replay move”; the press starts
 
 test('the large view goes back to what was there before: the page or full screen; with Escape too, and the keyboard goes on at Play',async()=>{
  const p=await hands(),full=()=>p.env.doc.body.classList.contains('lesson-study'),close=()=>p.$('player-region').querySelector('.mat-close'),esc=()=>p.env.doc.body.dispatchEvent(p.env.event('keydown',{key:'Escape',bubbles:true}));try{
-  p.click('btn-play');assert.ok(matOn(p)&&full());close().focus();close().click();assert.ok(!matOn(p)&&!full());assert.ok(p.playing(),'it only shows the controls');assert.equal(p.env.doc.activeElement,p.$('btn-play'));
-  p.click('btn-play');p.click('study-view');p.click('btn-play');assert.ok(matOn(p));esc();assert.ok(!matOn(p)&&full(),'back to full screen');esc();assert.equal(full(),false);
+  p.click('btn-play');assert.ok(matOn(p)&&full());assert.equal(close().textContent,'End');close().focus();close().click();assert.ok(!matOn(p)&&!full());assert.equal(p.playing(),false,'End is the end, as in the warm-up');assert.equal(p.env.doc.activeElement,p.$('btn-play'));
+  p.click('study-view');p.click('btn-play');assert.ok(matOn(p));assert.equal(close().textContent,'Show all controls');close().click();assert.ok(!matOn(p)&&full()&&p.playing(),'here it only shows the controls');
+  p.click('btn-play');p.click('btn-play');assert.ok(matOn(p));esc();assert.ok(!matOn(p)&&full(),'back to full screen');esc();assert.equal(full(),false);
  }finally{await p.stop();}
 });
 
@@ -556,8 +557,8 @@ test('hands-free from “Practice this part”, far below the player: the keyboa
   win.innerHeight=664;wrap.rect={top:0,bottom:300,height:300};play.rect={top:600,bottom:650};
   const start=doc.querySelectorAll('.part-play')[1];start.focus();start.click();assert.ok(matOn(p)&&p.playing());assert.equal(doc.activeElement,play,'the button in the list is behind the large view');assert.deepEqual(play.focusCalls.at(-1),{preventScroll:true});
   await later(400);assert.equal(doc.scrolls.length,0,'nothing scrolls in the large view');
-  wrap.rect={top:-871,bottom:-645,height:226};play.rect={top:-1447,bottom:-1395};close.click();await later(20);assert.deepEqual(doc.scrolls.map(s=>s.element===wrap.parentNode&&s.options.block),['start']);assert.equal(doc.activeElement,play);assert.ok(p.playing());
-  p.click('btn-play');p.click('btn-play');assert.ok(matOn(p));doc.scrolls.length=0;wrap.rect={top:190,bottom:416,height:226};play.rect={top:457,bottom:509};close.click();await later(20);assert.equal(doc.scrolls.length,0,'a player that can be seen stays where it is');
+  wrap.rect={top:-871,bottom:-645,height:226};play.rect={top:-1447,bottom:-1395};close.click();await later(20);assert.deepEqual(doc.scrolls.map(s=>s.element===wrap.parentNode&&s.options.block),['start']);assert.equal(doc.activeElement,play);assert.equal(p.playing(),false);
+  p.click('btn-play');assert.ok(matOn(p));doc.scrolls.length=0;wrap.rect={top:190,bottom:416,height:226};play.rect={top:457,bottom:509};close.click();await later(20);assert.equal(doc.scrolls.length,0,'a player that can be seen stays where it is');
  }finally{await p.stop();}
 });
 
@@ -593,7 +594,7 @@ test('a finger that scrolls the page from the time line: the lesson goes on wher
   const at=p.time();swipe(p,60);assert.ok(p.playing());assert.equal(p.time(),at);assert.equal(p.player.restingAt,null);await frames(p,2);assert.equal(counted(p),null);assert.ok(p.time()>at);
  }finally{await p.stop();}
  p=await hands();try{
-  p.change('practice','range');p.change('range-from','3');p.change('range-to','5');p.click('btn-play');p.$('player-region').querySelector('.mat-close').click();await p.run(()=>p.player.restingAt===null&&p.time()>p.win(3).start+.3);
+  p.change('practice','range');p.change('range-from','3');p.change('range-to','5');p.click('study-view');p.click('btn-play');p.$('player-region').querySelector('.mat-close').click();await p.run(()=>p.player.restingAt===null&&p.time()>p.win(3).start+.3);
   const at=p.time();swipe(p,90);assert.ok(p.playing());assert.equal(p.time(),at);assert.equal(p.player.restingAt,null);assert.equal(matOn(p),false);assert.equal(p.$('practice').value,'range');
   await p.run(()=>p.player.restingAt==='wait');near(p.time(),p.win(3).stop,'and the pause comes');swipe(p,90);assert.equal(p.player.restingAt,'wait','a pause stays a pause');near(p.time(),p.win(3).stop,'after the same move');
  }finally{await p.stop();}

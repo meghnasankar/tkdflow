@@ -157,9 +157,9 @@ function ownName(name, key) {
   return (mine.length ? mine : parts).join(' + ');
 }
 /** The ITF's own word for a technique, without the stance that can stand beside it, and its name for a punch: with the arm of the leg that is
- *  bent more (Baro) or the other one (Bandae), as data/glossary.json has them. */
+ *  bent more (Baro) or the other one (Bandae), as data/glossary.json has them. The WT's Baro is the other way round: the fist on the side of the back foot. */
 export const itfWord = (itf) => (itf || '').split(', ').find((word) => !/stance\b/i.test(word)) || '';
-const itfPunch = (roman) => (/\bBaro Jirugi\b/.test(roman) ? 'obverse punch' : /\bBandae Jirugi\b/.test(roman) ? 'reverse punch' : '');
+const punchName = (roman, key) => (!key.includes('punch') ? '' : /\bBaro Jirugi\b/.test(roman) ? 'obverse punch' : /\bBandae Jirugi\b|\bbaro-jireugi\b/.test(roman) ? 'reverse punch' : '');
 /** Two moves in one picture: “low punch” is not in “Low block + middle punch”. Only who names one of them wholly can mean both. */
 function nameToSearch(name, key, words) {
   const parts = name.split(' + ');
@@ -172,7 +172,7 @@ function foundName(key, rows, words) {
   const asked = words.join(''), own = spelled(key), within = words.every((word) => own.includes(word));
   if (!words.length || asked === own) return '';
   const names = new Map();
-  for (const r of rows) for (const name of new Set([ownName(r.name, key), itfWord(r.itf), itfPunch(r.roman)].filter(Boolean).map((one) => one.toLowerCase()))) {
+  for (const r of rows) for (const name of new Set([ownName(r.name, key), itfWord(r.itf), punchName(r.roman, key)].filter(Boolean).map((one) => one.toLowerCase()))) {
     // “Round” is also in “Roundhouse kick”: there only a name that is exactly the search says more. “Punch” alone is no name of one technique.
     const exactly = spelled(name) === asked && !ALL_OF_A_KIND.has(name);
     if (exactly || (!within && words.every((word) => spelled(name).includes(word)))) names.set(name, (names.get(name) || 0) + 1 + (exactly ? rows.length : 0));
@@ -225,7 +225,7 @@ export function selectView(model, state, { expanded = new Set(), cues = null, tu
       if (!formOk(f.id)) continue;
       const rows = words.length || numbers.length ? f.rows.flatMap((r) => {
         if (!numbers.every((n) => r.name.includes(n))) return [];
-        const hay = `${spelled(g.key)}|${spelled(nameToSearch(r.name, g.key, words))}|${spelled(r.korean)}|${spelled(r.itf)}|${itfPunch(r.roman) && spelled(itfPunch(r.roman))}|${formTerms.get(f.id)}`, has = (w) => hay.includes(w) || inLetters(r.roman, w) || w === styleOf.get(f.id);
+        const hay = `${spelled(g.key)}|${spelled(nameToSearch(r.name, g.key, words))}|${spelled(r.korean)}|${spelled(r.itf)}|${spelled(punchName(r.roman, g.key))}|${formTerms.get(f.id)}`, has = (w) => hay.includes(w) || inLetters(r.roman, w) || w === styleOf.get(f.id);
         const names = HELD[styleOf.get(f.id)]?.[r.stance], stands = stance && names && sayStance(stance, names);
         if (stands && stands.left.every(has)) {
           named.add(`${f.id}:${r.n}`);
@@ -242,7 +242,7 @@ export function selectView(model, state, { expanded = new Set(), cues = null, tu
       for (const r of rows) { poses.add(`${f.id}:${r.n}`); forms.add(f.id); }
     }
     if (shownForms.length) {
-      groups.push({ key: g.key, exact: whole !== '' && (key === whole || (bare !== '' && shownForms.some((f) => f.rows.some((r) => called(r.name) || spelled(itfPunch(r.roman)) === bare)))), forms: shownForms,
+      groups.push({ key: g.key, exact: whole !== '' && (key === whole || (bare !== '' && shownForms.some((f) => f.rows.some((r) => called(r.name) || spelled(punchName(r.roman, g.key)) === bare)))), forms: shownForms,
         found: stance ? '' : foundName(g.key, shownForms.flatMap((f) => f.rows.filter((r) => !r.cue)), said),
         poses: shownForms.reduce((n, f) => n + f.rows.length, 0) });
     }
@@ -353,7 +353,8 @@ export function summaryText(view, state, totals, cueStatus = 'idle') {
   // ATA's sheets have a name of their own for one stance (the column “Stance”).
   const [ours, sheet] = Object.values(STANCE_NAMES.ata).find(([, name]) => name && askedStance(state.q)?.includes(spelled(name))) || [];
   const stance = (sheet ? ` “${sheet}” is ATA’s name for our “${ours}”.` : '') + (view.meant ? ` The lessons call it “${view.meant}”.` : '')
-    + (!state.style && !state.form && view.groups.some((g) => g.forms.some((f) => f.rows.some((r) => r.held?.[0] === 'walking stance'))) ? ' WT’s walking stance is short, and ITF’s is long.' : '');
+    + (!state.style && !state.form && view.groups.some((g) => g.forms.some((f) => f.rows.some((r) => r.held?.[0] === 'walking stance'))) ? ' WT’s walking stance is short, and ITF’s is long.' : '')
+    + (/^(?:wt)?$/.test(state.style) && !state.form && view.groups.some((g) => g.found === 'reverse punch') ? ' Most WT lessons just say “middle punch.”' : '');   // only the sources of Taegeuk 1 name the fist
   const inKind = view.elsewhere ? `Not among the ${KINDS[view.elsewhere][1]}. ` : '', among = state.kind && !view.elsewhere ? ` among the ${KINDS[state.kind][1]}` : '';
   const namesOnly = searching && cueStatus !== 'ready'
     ? (cueStatus === 'error' ? ' Named techniques only: spoken instructions could not load.' : ' Named techniques only for now: spoken instructions are loading.')

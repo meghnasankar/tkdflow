@@ -257,12 +257,13 @@ function begin(part){
    shows it. It holds for this visit: whoever tried it once finds “Play lesson” as it was in the next lesson. */
 const USUAL_PAUSE=4;
 function doItWithMe(){
- if(mode()==='wait'&&player.playing){openMat();return;}
- player.pause();pause||=USUAL_PAUSE;setStep(true,false);begin(partFrom(false));
+ if(mode()==='wait'&&player.playing)openMat();
+ else{player.pause();pause||=USUAL_PAUSE;setStep(true,false);begin(partFrom(false));}
+ if(mat.on)$('btn-play').focus({preventScroll:true});   // the large view hides the button that was pressed: without this the space bar would do nothing
 }
 let fromPage=false;   // the large view was opened from the page, not from full screen
-function openMat(){if(mat.on)return;fromPage=!inStudy();if(fromPage)setStudy(true);mat.show(true);}
-function closeMat(){const inside=$('player-region').contains(document.activeElement);mat.show(false);if(fromPage){setStudy(false);showView(true,0);}sayHandsFree();requestFrame();if(inside)$('btn-play').focus({preventScroll:true});}   // (it may have been opened from the list of poses, far below the player)
+function openMat(){if(mat.on)return;fromPage=!inStudy();if(fromPage)setStudy(true);mat.show(true,fromPage);}
+function closeMat(){const inside=$('player-region').contains(document.activeElement);mat.show(false);if(fromPage){player.pause();setStudy(false);showView(true,0);}sayHandsFree();requestFrame();if(inside)$('btn-play').focus({preventScroll:true});}   // (it may have been opened from the list of poses, far below the player)
 /** On every frame: the number of the countdown, with its beep, and how much of the pause is left. */
 function sayHandsFree(){
  const at=player.playing?player.restingAt:null;

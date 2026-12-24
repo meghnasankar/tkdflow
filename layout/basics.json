@@ -64,7 +64,8 @@
   "wtr": {
    "publisher": "World Taekwondo",
    "title": "Competition Rules and Interpretation, November 2026",
-   "url": "https://www.taekwondobond.nl/wp-content/uploads/WT-Competition-Rules-and-Interpretation-November-1-2026.pdf"
+   "url": "https://www.taekwondobond.nl/wp-content/uploads/WT-Competition-Rules-and-Interpretation-November-1-2026.pdf",
+   "before": 3
   },
   "pougin": {
    "publisher": "Michel Pougin, Taekwondo Koblenz",
@@ -3787,7 +3788,7 @@
     },
     {
      "name": "Stand",
-     "text": "Your left foot points out a little and stays flat. Its knee is slightly bent.",
+     "text": "Your left foot points out a little. Its knee is slightly bent.",
      "from": "tkpa"
     },
     {
@@ -3797,7 +3798,7 @@
     },
     {
      "name": "Land",
-     "text": "Slow down before the floor. Put the ball of the foot down softly in front of you, not the heel.",
+     "text": "Slow down before the floor, and put the foot down softly in front of you. One of our texts says: the ball first, not the heel.",
      "from": "tutor"
     }
    ],
@@ -3833,7 +3834,7 @@
      "from": "kkw 20, jssm"
     },
     {
-     "text": "The foot lands softly, with the ball first.",
+     "text": "The foot lands softly in front of you.",
      "from": "tutor"
     }
    ],

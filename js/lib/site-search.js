@@ -525,7 +525,7 @@ function nextAfter(site, { text }, options) {
   const example = numbered ? (Number(n) < 30 ? `Koryo after movement ${n}` : 'Koryo after movement 12') : `What comes after ${told.words} in Taegeuk 1`;
   return { ...lookUp(site, 'what comes next', options), note: ['Every form has its own order. Write the name of the form too, for example ', { text: example, q: example }, '.'] };
 }
-/** “20 minutes”, “I only have half an hour”: somebody has this much time, and the practice plan asks for it. */
+/** “20 minutes”, “I only have half an hour”: somebody has this much time. “Practice now” and the practice plan ask for it. */
 const TIME_ONLY = /^(?:(?:i|we|have|['’]?ve|got|only|just|a|for|in|with|practice|training|what|can|do|to) ?)*(?:[5-9]|\d\d|five|ten|fifteen|twenty|thirty|half an|an)[ -]?(?:min|mins|minutes?|hours?)(?: (?:a|per|day|every|practice|training|session|only|free|long|plan|of|time))*[?.]*$/i;
 
 /* ── the order of the groups ── */
@@ -626,7 +626,7 @@ function lookUp(site, q, { accounts = true } = {}) {
   const asked = readAsked(q, site.spokenNames);
   if (asked.wholes.every((whole) => whole.length < (/^[a-z0-9]/.test(whole) ? 2 : 1))) return { asked, groups: [], total: 0, note: null, empty: true };
   if (ADULT_AGE.test(asked.text)) return { ...lookUp(site, 'too old', { accounts }), asked };
-  if (TIME_ONLY.test(asked.text)) return { ...lookUp(site, 'practice plan', { accounts }), asked };
+  if (TIME_ONLY.test(asked.text)) return { ...lookUp(site, 'what should i practice today', { accounts }), asked };
   // “Movement 12” of which form?
   const alone = /^(?:the )?(?:movement|move|step) #?(\d{1,2})$/i.exec(asked.text)?.[1], one = alone && `Koryo ${Number(alone) <= 30 ? Number(alone) : 12}`;
   if (alone) return { ...lookUp(site, 'all forms', { accounts }), note: ['Every form has its own numbers. Write the name of the form too, for example ', { text: one, q: one }, '.'], asked };

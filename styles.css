@@ -785,7 +785,7 @@ p  { color: var(--gray-600); }
 .today-words span:first-child { font-weight: 700; }
 .today-go, .today-leave { flex: none; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; border: 0; background: none; color: var(--red-dark); font: 700 .95rem var(--font); text-decoration: underline; cursor: pointer; }
 .today-leave { font-weight: 500; }
-.today-line :focus-visible { outline-offset: -3px; }   /* the parts above and below would cover a ring outside */
+.today-line :focus-visible { outline-offset: -1px; border-radius: 4px; }   /* the parts above and below would cover a ring outside */
 .today-end { margin: 14px 0; }
 .today-end[data-today="player"] { margin: 10px 16px; }
 .today-end[hidden] { display: none; }
