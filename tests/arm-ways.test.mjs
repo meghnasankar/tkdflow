@@ -11,10 +11,12 @@
    The poses are written down one by one from the lessons, apart from the rules in js/animation/techniques.js. */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {motions} from './helpers/detailed-avatar.mjs';
 import {handsInSleeves} from './helpers/hand-in-sleeve.mjs';
 import {add, norm, rotY, scale, sub} from '../js/animation/motion-math.js';
 import {HAND_CLEAR, torsoRadius} from '../js/animation/torso.js';
+import {narratedMotion} from '../js/animation/narrated-motion.js';
 
 const FIST = .10, HALF = .05, LIP = .655, CHIN = .585;   // m: how wide a fist is, half of it, and where the figure's upper lip and chin are above the hips
 const other = side => side === 'left' ? 'right' : 'left', cm = v => (v * 100).toFixed(0);
@@ -58,6 +60,20 @@ test('an outward block passes in a slight curve as high as the upper lip', () =>
     assert.ok(top - end > .15, `${key}: from there it comes down only ${cm(top - end)} cm`);
     assert.ok(middle.tip[1] > .5 && middle.way[1] > .3, `${key}: before the middle of the body the hand points up (${middle.way[1].toFixed(2)})`);
   });
+});
+
+/* Most of an outward block's way lies before its highest place. Passed at half time, the hand was fast too early and crept (0.7 to 1 m/s) while its swish
+   was heard, which is loudest just before the impact. */
+test('an outward block is still moving fast when its swish is heard', () => {
+  for (const [id, list] of Object.entries({'taegeuk-3': [12, 14], 'taegeuk-4': [2, 4, 11, 12, 15], 'taegeuk-5': [15, 17], 'taegeuk-6': [4, 7, 23, 26, 27, 28], 'taegeuk-8': [14, 18, 22, 32, 36], koryo: [2, 8], taebaek: [31], pyongwon: [9, 22], jitae: [2, 5, 37, 39]})) {
+    const m = narratedMotion(motions[id], JSON.parse(readFileSync(new URL(`../data/narration/${id}.json`, import.meta.url), 'utf8')), id);
+    for (const n of list) {
+      const last = m.referencePlans[n - 1].actions.at(-1), side = last.side === 'both' ? last.leadSide : last.side, {impact} = m.narration.effects.find(e => e.pose === n - 1 && e.type !== 'kihap');
+      const fist = t => { const a = m.poseAtTime(t).arms[side]; return add(a.wrist, scale(norm(sub(a.wrist, a.elbow)), .09)); };
+      const speed = Math.hypot(...sub(fist(impact - .09), fist(impact - .11))) / .02;
+      assert.ok(speed > (id === 'jitae' && n < 9 ? .8 : 1.15), `${id} ${n}: the fist moves at ${speed.toFixed(2)} m/s`);   // (Jitae 2 and 5 take longer: a slow step into the back stance)
+    }
+  }
 });
 
 test('before a punch with a step the other arm is stretched out toward the target, and is pulled back from there', () => {

@@ -21,7 +21,7 @@
 .bt-wait.load-failed, .bt-stage noscript { grid-area: 2 / 1; margin-top: 6px; border-radius: var(--radius-sm); }
 .bt-tools { position: absolute; bottom: 6px; display: grid; gap: 4px; }
 .bt-run { left: 6px; } .bt-views { right: 6px; }
-.bt-tool { min-width: 60px; min-height: 44px; padding: 4px 8px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font-size: .82rem; font-weight: 600; line-height: 1.2; touch-action: manipulation; }
+.bt-tool { min-width: 60px; min-height: 44px; padding: 4px 8px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font-size: min(.82rem, 18px); font-weight: 600; line-height: 1.2; touch-action: manipulation; }
 .bt-tool[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: var(--white); }
 .bt-canvas[hidden], .bt-wait[hidden], .bt-tools[hidden], .bt-still[hidden] { display: none; }
 .bt-shows { margin-top: 8px; color: var(--gray-600); font-size: .95rem; line-height: 1.45; }

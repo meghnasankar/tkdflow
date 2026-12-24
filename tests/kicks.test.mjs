@@ -30,6 +30,16 @@ test('Kukkiwon front kick: the standing foot turns 45 to 90 degrees out, on its 
   assert.ok(kicks.filter(k => { const {before, after} = standing(k); return after - before > 20; }).length > 40, 'most of them turn during the kick');
 });
 
+/* Heel turned in advance is a mistake (KTA, p. 45), and the step-by-step page says it as its fourth step: the foot turns while the lower leg goes out. */
+test('Kukkiwon front kick: the standing foot waits until the knee is up', () => {
+  const kicks = all('wt', p => front(p) && p.entry?.actions.filter(a => /kick/.test(a.type)).length === 1); assert.ok(kicks.length > 45);   // two kicks in one movement: the standing foot has just come down
+  for (const k of kicks) {
+    const S = other[k.plan.moving], poses = line(k), leg = i => poses[i].legs[k.plan.moving], yaw = i => poses[i].legs[S].yaw, lift = poses.findIndex((p, i) => i > 4 && leg(i).ankle[1] > .25);
+    const folded = poses.reduce((c, p, i) => i > lift && bend(leg(i)) > bend(leg(c)) ? i : c, lift);
+    assert.ok(Math.abs(turn(yaw(lift), yaw(folded))) < 4, `${k.where}: it has turned ${Math.abs(turn(yaw(lift), yaw(folded))).toFixed(0)}° while the knee is still coming up`);
+  }
+});
+
 test('ITF and ATA front kick: the standing foot does not turn out', () => {
   const kicks = all('own', front); assert.equal(kicks.length, 16);
   for (const k of kicks) { const {before, after} = standing(k); assert.ok(after - before < 1, `${k.where}: it turns ${(after - before).toFixed(0)}° out`); }
