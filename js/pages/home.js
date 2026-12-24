@@ -3,8 +3,7 @@ import { ACCOUNTS } from '../config.js';
 import { accountsConfigured } from '../lib/account-service.js';
 import { loadJSON } from '../lib/data.js';
 import { destinationFor } from '../lib/catalog.js';
-import { filterEvents } from '../lib/events.js';
-import { validateForms, validateEvents } from '../lib/validators.js';
+import { validateForms } from '../lib/validators.js';
 import {getLearningService,learningMessage} from '../lib/learning-service.js';
 import {learningCard} from '../lib/learning-ui.js';
 import {icon} from '../lib/icons.js';
@@ -42,18 +41,6 @@ async function forms() {
   }
 }
 
-async function events() {
-  try {
-    const doc = await loadJSON('/data/competitions.json', { validate: validateEvents });
-    const upcoming = filterEvents(doc.events, { status: 'upcoming' }).filter((e) => e.source);
-    if (upcoming.length) {
-      $('events-state').textContent = 'Available';
-      $('events-state').className = 'feature-state available';
-      $('events-teaser').textContent = `${upcoming.length} upcoming or announced event${upcoming.length === 1 ? '' : 's'} listed, each with the organizer’s official page.`;
-    }
-  } catch { /* the static teaser text stays accurate */ }
-}
-
 /* Closing banner follows the shared learning service, which already tracks
    sign-in, sign-out, token expiry, other tabs and the age screen through the
    one account client. Loading shows the neutral library banner immediately. */
@@ -66,5 +53,4 @@ function cta() {
 }
 
 forms();
-events();
 cta();

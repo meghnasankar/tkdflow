@@ -1,5 +1,5 @@
 /* Builds the pages with the events of one place or organization (events/*.html) from data/competitions.json, their entries in layout/pages.json
-   and the list of them at the end of competitions.html.
+   and the list of them at the end of competitions.html, and the sentence about the calendar on the home page.
 
    A US state, a Canadian province, another country or an organization gets its page once the list has three events of it that are still to
    come. From then on it stands in layout/event-places.json and keeps its page, also when nothing is left: people have links to it. This
@@ -8,7 +8,7 @@
    The files depend only on the list, never on the day or the machine: "today" is the list's lastReviewed. What is over by the visitor's own
    date is moved to the past events by js/pages/event-place.js.
 
-   Only the region between the <!-- event-place --> markers is made here (in competitions.html: <!-- event-places -->). Head, header and footer
+   Only the region between the <!-- event-place --> markers is made here (in competitions.html: <!-- event-places -->, in index.html: <!-- events-teaser -->). Head, header and footer
    are filled in by scripts/sync-layout.mjs, which has to run after this script (npm run sync does).
 
    Usage: node scripts/build-event-pages.mjs           write the files
@@ -21,7 +21,7 @@ import { calendarFeeds } from '../js/lib/event-calendar.js';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
-export const PLACES = 'layout/event-places.json', PAGES = 'layout/pages.json', LIST = 'competitions.html';
+export const PLACES = 'layout/event-places.json', PAGES = 'layout/pages.json', LIST = 'competitions.html', HOME = 'index.html';
 export const pageFile = (place) => `events/${place.slug}.html`;
 const ENOUGH = 3;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -238,6 +238,14 @@ export function renderIndex(places, doc) {
 ${groups.filter(([, has]) => places.some(has)).map(([title, has]) => `<h3>${title}</h3>\n${placeLinks(places.filter(has).map(link))}`).join('\n')}`;
 }
 
+/** The sentence on the home page. The number is a round one, because some events are over before the calendar is updated again. The page used to
+    load the whole calendar only to count them. */
+export function renderTeaser(doc) {
+  const coming = doc.events.filter((ev) => isComing(ev, doc.lastReviewed)), countries = new Set(coming.map((ev) => ev.country)).size;
+  const number = coming.length < 20 ? String(coming.length) : `About ${Math.floor(coming.length / 10) * 10}`;
+  return `${number} coming events in ${countries} countries, each with the organizer’s official page. Look by state, by organization, and by what you want to enter.`;
+}
+
 /* ── files ── */
 
 const SKELETON = `<!DOCTYPE html>
@@ -273,6 +281,7 @@ export function outputs(doc = JSON.parse(read('data/competitions.json')), publis
     [PLACES, `${JSON.stringify({ note: 'Places and organizations with a page in events/. scripts/build-event-pages.mjs adds new ones. Never remove one: people have links to its page.', places }, null, 1)}\n`],
     [PAGES, `${JSON.stringify({ ...layout, pages: others }, null, 2)}\n`],
     [LIST, fill(read(LIST), 'event-places', renderIndex(places, doc), LIST)],
+    [HOME, fill(read(HOME), 'events-teaser', renderTeaser(doc), HOME)],
     ...places.map((place) => { const file = pageFile(place); return [file, fill(existsSync(new URL(file, ROOT)) ? read(file) : SKELETON, 'event-place', renderPlace(place, places, doc), file)]; }),
   ]);
 }
