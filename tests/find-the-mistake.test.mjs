@@ -136,7 +136,7 @@ test('before the answer: two pictures of one pair, a question without a hint, an
   const p = await page(t); assert.ok(p.$('fm-wait').hidden && !p.$('fm-setup').hidden && p.$('fm-quiz').hidden && !p.$('fm-show-line').hidden);
   assert.deepEqual(p.asked, []); assert.ok(p.picks.every((b) => !b.querySelector('img').getAttribute('src')), 'no picture before Start');
   p.start(); const { pair } = p.now();
-  assert.ok(p.$('fm-page').hidden && !p.$('fm-quiz').hidden); assert.equal(p.$('fm-count').textContent, 'Pair 1 of 8'); assert.equal(p.doc.activeElement, p.$('fm-question'));
+  assert.ok(p.$('fm-page').hidden && !p.$('fm-quiz').hidden); assert.equal(p.$('fm-count').textContent, 'Pair 1 of 8 · WT rules'); assert.equal(p.doc.activeElement, p.$('fm-question'));
   assert.ok(p.$('fm-question').textContent.endsWith(`${pair.ask}. Which one is right?`));
   assert.deepEqual(p.picks.map((b) => b.querySelector('img').getAttribute('src').replace(/.*-(\w+)\.webp/, '$1')).sort(), ['right', 'wrong']);
   p.picks.forEach((b, i) => { assert.equal(b.querySelector('img').getAttribute('alt'), `Picture ${i + 1}. What is different is told after the answer.`); assert.equal(b.querySelector('.fm-mark').textContent, ''); });

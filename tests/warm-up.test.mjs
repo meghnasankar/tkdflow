@@ -64,7 +64,11 @@ test('who hears or reads only the sentence for the mat is told to change sides, 
 test('after practice: three calm stretches of 20 seconds without bouncing; before them stands when to stop and when to ask', () => {
   const after = section('wu-after'); assert.equal(after.match(/<li>/g).length, 3); assert.match(plain(after), /about 20 seconds, on both sides\. .*never pain\. Do not bounce/);
   const care = plain(/<p class="wu-care">([^]*?)<\/p>/.exec(main)[1]);
-  assert.match(care, /Stop if something hurts, or if you feel dizzy or unwell/); assert.match(care, /injured or ill, .*long time since you did any sport\? Then ask your doctor first/);
+  // The NHS, the British Heart Foundation and Harvard Health, all linked on the page, name these people and these signs.
+  assert.match(care, /Stop if something hurts, if your chest hurts, if you can’t catch your breath, or if you feel dizzy or unwell/);
+  assert.match(care, /pregnant, .*heart problem, asthma or another health problem\? Were you injured or ill, .*long time since you did any sport\? Then ask your doctor first/);
+  assert.match(plain(section('wu-sources')), /ourselves, from the pages below\. None of them has exactly this routine, and no doctor or physical therapist has checked it\./, 'who made it');
+  assert.match(plain(main), /Make room around you\. Put your phone where you can see it and will not step on it/);
   assert.ok(main.indexOf('wu-care') < main.indexOf('id="wu-start"'));
   assert.doesNotMatch(plain(main), /prevents? injur|protects? you|safe for everyone|!/i, 'no medical promise');
 });
@@ -147,6 +151,7 @@ test('Start leads through all ten steps, says each one once, sounds at each chan
   assert.deepEqual(p.said, [...steps.map((s, i) => `Step ${i + 1} of 10: ${s.name}. ${s.says}`), 'Done. Start your practice now. Go slowly at first.']);
   assert.equal(p.notes.length, 10 * 2 + 3); assert.equal(p.$('wu-over').hidden, false); assert.equal(p.$('wu-tools').hidden, true); assert.equal(p.doc.activeElement.id, 'wu-close'); assert.equal(p.held(), 0);
   assert.equal((main.match(/role="status"|aria-live/g) || []).length, 1, 'only one place speaks by itself'); assert.match(main, /id="wu-stage" aria-hidden="true"/);
+  assert.deepEqual([...p.$('wu-over').querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')]), [['What to practice now', '/practice.html#pr-now'], ['For after practice', '#wu-after']]);
   p.$('wu-close').click(); assert.equal(p.dialog.open, false); p.$('wu-start').click(); assert.equal(p.text('wu-name'), 'March in place'); assert.equal(p.$('wu-over').hidden, true);
 });
 test('a press on Pause or anywhere on the view stops clock and screen lock; Next, Back and End work; after a sleep the right step is there', async (t) => {

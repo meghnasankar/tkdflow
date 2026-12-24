@@ -8,7 +8,7 @@ const text = (el, selector) => el.querySelector(selector).textContent;
 const pairs = [...$('fm-every').querySelectorAll('[data-pair]')].map((el) => {
   const [page, lesson] = [...el.querySelector('.fm-ways').querySelectorAll('a')].map((a) => ({ href: a.getAttribute('href'), name: a.textContent }));
   const one = (which) => ({ src: el.querySelector(`.mp-${which}`).querySelector('img').getAttribute('src'), says: text(el.querySelector(`.mp-${which}`), '.mp-text') });
-  return { id: el.dataset.pair, group: el.dataset.group, ask: text(el, 'h4'), right: one('right'), wrong: one('wrong'), why: text(el, '.fm-why'), page, lesson };
+  return { id: el.dataset.pair, group: el.dataset.group, ask: text(el, 'h4'), right: one('right'), wrong: one('wrong'), why: text(el, '.fm-why'), elsewhere: el.querySelector('.fm-elsewhere')?.textContent || '', page, lesson };
 });
 const pairOf = (item) => pairs.find((p) => p.id === item.id), picks = [...$('fm-picks').querySelectorAll('button')];
 let round = null, changed = -Infinity;
@@ -27,7 +27,7 @@ function saved() { try { const { v, round: old } = JSON.parse(sessionStorage.get
 const good = (item) => item.picked === item.right;
 const sideOf = (item, place) => (place === item.right ? 'right' : 'wrong');
 function ask({ focus = false } = {}) {
-  const item = round.items[round.at], pair = pairOf(item), count = `Pair ${round.at + 1} of ${round.items.length}`;
+  const item = round.items[round.at], pair = pairOf(item), count = `Pair ${round.at + 1} of ${round.items.length} · WT rules`;   // a student of another style reads it in every question
   $('fm-count').textContent = count;
   replaceChildren($('fm-question'), h('span', { class: 'sr-only' }, `${count}. `), `${pair.ask}. Which one is right?`);
   $('fm-lost').hidden = true;
@@ -49,7 +49,7 @@ function told() {
   $('fm-hint').hidden = done; $('fm-told').hidden = !done;
   replaceChildren($('fm-said'), done && [
     h('p', { class: `fm-verdict${good(item) ? ' is-right' : ''}` }, good(item) ? 'Yes, that one is right.' : 'No, it’s the other one.'),
-    h('p', {}, h('strong', {}, 'The mistake: '), pair.wrong.says), h('p', {}, h('strong', {}, 'Right: '), `${pair.right.says} ${pair.why}`)]);
+    h('p', {}, h('strong', {}, 'The mistake: '), pair.wrong.says), h('p', {}, h('strong', {}, 'Right: '), `${pair.right.says} ${pair.why}`), pair.elsewhere && h('p', {}, pair.elsewhere)]);
   if (!done) return;
   replaceChildren($('fm-links'), [pair.page, pair.lesson].map(({ href, name }) => h('a', { href }, name)));
   $('fm-next').textContent = round.at + 1 < round.items.length ? 'Next' : 'Finish';

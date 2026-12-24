@@ -60,7 +60,7 @@ function tick(session, key, words) {
 let early = '';
 function renderToday(view, plan) {
   const { choice } = view, now = whereNow(plan, today), parts = [];
-  const block = (title, session, ticked) => [h('h3', {}, title), h('p', { class: 'pp-small' }, minutes(session), !session.done && '. Warm up first, and stop if something hurts.'), tasksOf(session, choice.aim), ticked && !got && tick(session, 'today', 'Done')];
+  const block = (title, session, ticked) => [h('h3', {}, title), h('p', { class: 'pp-small' }, minutes(session), !session.done && ['. ', h('a', { href: '/warm-up.html' }, 'Warm up'), ' first, and stop if something hurts.']), tasksOf(session, choice.aim), ticked && !got && tick(session, 'today', 'Done')];
   if (choice.date === today) parts.push(h('h3', {}, `Today is your ${AIMS[choice.aim].toLowerCase()}`), h('p', {}, 'Do your form once if you like. If you slip later, go on with the next move.'));
   else if (choice.date && choice.date < today) parts.push(h('h3', {}, 'The day has passed'), h('p', {}, 'Make a new plan when you know what comes next. It takes the place of this one.'));
   else {
@@ -424,7 +424,7 @@ async function copyLink(plan, name = '', row = null) {
   const turn = copies;
   const { ok } = await copyText(url, { clipboard: navigator.clipboard });
   if (turn !== copies) return;
-  $('pp-copied').textContent = ok ? `${name ? `Link to “${name}” copied` : 'Link copied'}. It opens this plan without your checkmarks.` : 'The link could not be copied by itself. Copy it from the box.';
+  $('pp-copied').textContent = ok ? `${name ? `Link to “${name}” copied` : 'Link copied'}. It opens this plan without your checkmarks${Object.keys(plan.marks || {}).length ? ' and without the movements you marked' : ''}.` : 'The link could not be copied by itself. Copy it from the box.';
   $('pp-copy-box').hidden = ok;
   if (ok) $('pp-copied').scrollIntoView?.({ block: 'nearest', behavior: 'instant' });   // on a phone it can stand just below the screen
   if (!ok) { $('pp-url').value = url; $('pp-url').focus(); $('pp-url').select?.(); }

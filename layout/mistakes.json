@@ -1,5 +1,5 @@
 {
- "note": "The pairs of “Find the mistake” (docs/find-the-mistake.md). right and wrong under “say” are what the page tells after the answer; “wrong” is how the pose is changed for the picture; “from” names pages of the sources in layout/basics.json.",
+ "note": "The pairs of “Find the mistake” (docs/find-the-mistake.md). right and wrong under “say” are what the page tells after the answer; “elsewhere” is what another style means by the same name; “wrong” is how the pose is changed for the picture; “from” names pages of the sources in layout/basics.json.",
  "groups": [{ "id": "stances", "name": "Stances" }, { "id": "hands", "name": "Hands" }, { "id": "kicks", "name": "Kicks" }],
  "pairs": [
   { "id": "front-knee",
@@ -58,8 +58,8 @@
   { "id": "walk-long",
     "group": "stances",
     "technique": "walking-stance",
-    "ask": "Walking stance",
-    "say": {"right": "The feet are one normal walking step apart.", "wrong": "The step is too long.", "why": "From a short, upright stance you can step on at once, as in walking."},
+    "ask": "Walking stance (WT)",
+    "say": {"right": "The feet are one normal walking step apart.", "wrong": "The step is too long.", "why": "From a short, upright stance you can step on at once, as in walking.", "elsewhere": "In ITF, walking stance is another, longer stance: Gunnun Sogi."},
     "from": "kta 38, wtf 5",
     "mistake": "The step is too long or too short.",
     "page": true,
@@ -93,7 +93,7 @@
     "group": "stances",
     "technique": "horse-stance",
     "ask": "Horse stance",
-    "say": {"right": "Both feet point straight ahead.", "wrong": "The feet turn out to the sides.", "why": "Straight feet belong to this stance, and in a form contest the judges look at them."},
+    "say": {"right": "Both feet point straight ahead.", "wrong": "The feet turn out to the sides, and the knees go with them.", "why": "Straight feet belong to this stance, and in a form contest the judges look at them."},
     "from": "kta 38, wtf 6, dtu 3",
     "mistake": "The knees or toes turn out or in.",
     "form": "sipjin",

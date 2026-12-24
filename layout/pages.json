@@ -26,8 +26,8 @@
       "path": "/practice.html",
       "sitemap": true,
       "name": "Practice and guides",
-      "title": "Taekwondo practice: words, belts and belt tests — TKDflow",
-      "description": "Taekwondo practice besides the forms: Korean words, basic moves, belts in order, a belt test checklist, theory questions, and tools for a class."
+      "title": "Practice taekwondo at home: warm-up, moves, words — TKDflow",
+      "description": "Practice taekwondo at home: a warm-up, exercises for the order and the names of moves, Korean words, belts in order, belt tests, and tools for a class."
     },
     {
       "file": "forms.html",
@@ -1103,7 +1103,7 @@
       "path": "/find-the-mistake.html",
       "sitemap": true,
       "title": "Find the mistake: taekwondo stances and kicks — TKDflow",
-      "description": "Two pictures of one taekwondo move: one is right, one has a common beginner mistake. Train your eye on WT stances, blocks, punches and kicks."
+      "description": "Two pictures of one taekwondo move: one is right, one has a mistake. Train your eye on WT (Kukkiwon) stances, blocks, punches and kicks."
     },
     {
       "file": "scoreboard.html",

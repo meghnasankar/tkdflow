@@ -69,7 +69,7 @@ test('a screen reader is put on the question, which names the move before it; ea
 
 test('right: one word, the move, and Next; the page waits for the visitor', async (t) => {
   const p = await begin(t, { url: '/next-move.html?form=taegeuk-1&part=1' }); p.answer();
-  assert.match(p.text('nm-verdict'), /^Right: Left low block, Turn left 90°\.$/); assert.equal(p.text('nm-more'), ''); assert.equal(p.doc.activeElement, p.$('nm-verdict')); assert.ok(p.$('nm-ask').hidden);
+  assert.match(p.text('nm-verdict'), /^Yes: Left low block, Turn left 90°\.$/); assert.equal(p.text('nm-more'), ''); assert.equal(p.doc.activeElement, p.$('nm-verdict')); assert.ok(p.$('nm-ask').hidden);
   await new Promise((done) => setTimeout(done, 1800)); assert.equal(p.round().at, 0); p.press('nm-next'); assert.equal(p.round().at, 1); assert.equal(p.doc.activeElement, p.$('nm-question'));
 });
 
@@ -152,7 +152,9 @@ test('a round stays in the tab: after a reload it goes on, by the button if the 
   let p = await begin(t, { url: '/next-move.html?form=do-san&part=1' }); p.answer(); p.press('nm-next'); const session = { [KEY]: globalThis.sessionStorage.getItem(KEY) };
   p = await page(t, { session, state: { next: true } }); await until(() => !p.$('nm-round').hidden, 'the round goes on'); assert.equal(p.text('nm-count'), 'Question 2 of 4');
   p = await page(t, { session }); await ready(p); assert.match(p.text('nm-resume-text'), /Do-San, question 2 of 4/); p.press('nm-back'); assert.ok(!p.$('nm-round').hidden);
+  let seen = null; p.$('nm-resume').scrollIntoView = (o) => { seen = o; };
   p.press('nm-stop'); assert.ok(!p.$('nm-page').hidden && p.$('nm-round').hidden); assert.equal(p.doc.activeElement, p.$('nm-form'));
+  await new Promise((r) => setTimeout(r, 90)); assert.deepEqual(seen, { block: 'center', behavior: 'instant' }, 'the browser goes back to where Start was pressed: “Go on with it” stands above that');
 });
 
 test('without storage a round works; without the file the page says so; without JavaScript it leads to the text versions', async (t) => {

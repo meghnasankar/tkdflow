@@ -48,7 +48,7 @@ function ask() {
 function tell() {
   const { n, picked } = item(), move = moveAt(form(), n), good = picked === n;
   replaceChildren($('nm-told-picture'), image(n));
-  replaceChildren($('nm-verdict'), h('span', { class: `nm-sign ${good ? 'is-right' : 'is-wrong'}` }, good ? 'Right' : 'No, this comes next'), h('span', { class: 'sr-only' }, ': '),
+  replaceChildren($('nm-verdict'), h('span', { class: `nm-sign ${good ? 'is-right' : 'is-wrong'}` }, good ? 'Yes' : 'No, this comes next'), h('span', { class: 'sr-only' }, ': '),
     h('span', { class: 'nm-move' }, nameLines(move)), move.kihap && [h('span', { class: 'sr-only' }, ', '), h('span', { class: 'nm-kihap' }, 'Kihap')], h('span', { class: 'sr-only' }, '.'));
   replaceChildren($('nm-more'), !good && [h('p', {}, move.say), h('p', { class: 'nm-chosen' }, `You chose: ${inWords(moveAt(form(), picked))}. This question comes again.`),
     h('p', {}, h('a', { href: poseLink(form(), n) }, `See it in ${form().name}`))]);
@@ -133,7 +133,12 @@ function listen() {
     const { form: id, part, way } = round.choice;
     begin(part < form().parts.length ? { form: id, part: part + 1, way } : { form: id, part: 0, way: 'mixed' });
   }));
-  addEventListener('popstate', () => { if (history.state?.next && round) showRound(false); else show('setup', true); });
+  addEventListener('popstate', () => {
+    if (history.state?.next && round) { showRound(false); return; }
+    show('setup', true);
+    // The browser goes back to where Start was pressed. The way back into the round stands above that.
+    const back = $('nm-resume'); if (!back.hidden) setTimeout(() => back.scrollIntoView?.({ block: 'center', behavior: 'instant' }), 60);
+  });
   document.addEventListener('keydown', (event) => {
     if ($('nm-round').hidden || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     if (/^[1-3]$/.test(event.key) && !item().picked) choose(item().options[event.key - 1]);

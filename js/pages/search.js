@@ -177,7 +177,7 @@ form.addEventListener('submit', (e) => {
   go(box.value);
   if (!q.trim()) return;
   showCount(summary, form);
-  if (document.activeElement === summary) lastSaid = summary.textContent;   // read out with the focus
+  if (document.activeElement === summary) { lastSaid = summary.textContent; said.textContent = ''; }   // read out with the focus; what was said before is no longer true
 });
 window.addEventListener('popstate', () => go(asked(), { write: false }));
 onEligibilityChange(() => render());

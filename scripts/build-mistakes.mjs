@@ -26,7 +26,7 @@ export function render({ groups, pairs } = mistakes(), data = basics()) {
 <h4>${esc(pair.ask)}</h4>
 ${twoPictures(pair)}
 <p class="fm-why">${esc(pair.say.why)}</p>
-<p class="fm-ways"><a href="/${pageFile(technique)}">${esc(technique.name)}, step by step</a> <a href="/${form.id}.html?pose=${pair.pose}#player">See it in ${esc(titleOf(form))}</a></p>
+${pair.say.elsewhere ? `<p class="fm-elsewhere">${esc(pair.say.elsewhere)}</p>\n` : ''}<p class="fm-ways"><a href="/${pageFile(technique)}">${esc(technique.name)}, step by step</a> <a href="/${form.id}.html?pose=${pair.pose}#player">See it in ${esc(titleOf(form))}</a></p>
 <p class="fm-from">Source: ${from(pair)}.</p>
 </li>`;
   };
