@@ -150,7 +150,7 @@ test('large print: pictures at least 4.5 cm high, three in a row, number, name a
 });
 
 test('the number of the movement comes first and bold on all three sheets, and the number of the pose, which is another one, is not printed', () => {
-  assert.match(ruleIn(print, '.cp-no'), /display: inline/); assert.match(ruleIn(print, '.cp-head a, .cp-count, .cp-page-note, .cp-meaning'), /display: none/);
+  assert.match(ruleIn(print, '.cp-no'), /display: inline/); assert.match(ruleIn(print, '.cp-head a, .cp-page-note, .cp-meaning'), /display: none/);
   for (const f of forms) assert.match(read(`companions/${f.id}.html`), /<p class="cp-note cp-paper-note">The bold number is the number of the movement\./, f.id);
   assert.doesNotMatch(print, /\.cp-no(?![\w-])[^{}]*\{[^}]*(display: none|font-weight)/);
 });
