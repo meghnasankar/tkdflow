@@ -28,8 +28,9 @@ export const printedAddress=(id,tournament,style)=>`https://tkdflow.com/belt-tes
 export const BLACK_BELT_TEST={koryo:'kukkiwon-2',keumgang:'kukkiwon-3',taebaek:'kukkiwon-4',pyongwon:'kukkiwon-5',jitae:'kukkiwon-6'};
 
 /** Where "Draw a form" opens for one form: the test that has it, else the visitor's own forms, from the first of the style up to this one. With one form there is nothing to draw. */
-function drawLink({id,name,org},forms){
- if(BLACK_BELT_TEST[id])return {href:`/form-draw.html?list=${BLACK_BELT_TEST[id]}`,text:`Draw the forms of a test with ${name}`};
+/** For a belt test the draw of that test; for a tournament the visitor's own forms, because each event draws from its own list. */
+function drawLink({id,name,org},forms,tournament){
+ if(!tournament&&BLACK_BELT_TEST[id])return {href:`/form-draw.html?list=${BLACK_BELT_TEST[id]}`,text:`Draw the forms of a test with ${name}`};
  const own=forms.filter(f=>f.org===org).map(f=>f.id),upTo=own.slice(0,own.indexOf(id)+1);
  return upTo.length>1?{href:`/form-draw.html?list=own&forms=${upTo.join('.')}`,text:`Let the page draw one of your forms up to ${name}`}:null;
 }
@@ -45,7 +46,7 @@ export function planOf(key){
 
 /** Address and words of a link in the plan for one form, or for a style without a form ({org}); null for a kind that is not known or needs a form.
     The other forms are only needed for the kind "draw". */
-export function planLink(kind,form,forms=[]){
+export function planLink(kind,form,forms=[],tournament=false){
  const {id,name,org}=form;
  // Of the three styles only ATA is also one organization of the tournament guide.
  const guide=`/first-tournament.html${org==='ata'?'?org=ata':''}`;
@@ -54,7 +55,7 @@ export function planLink(kind,form,forms=[]){
   ring:{href:`${guide}#ft-ring${org==='itf'?'-itf':''}`,text:'What you do in the ring'},
  }[kind];
  if(general||!id)return general||null;
- if(kind==='draw')return drawLink(form,forms);
+ if(kind==='draw')return drawLink(form,forms,tournament);
  return {
   lesson:{href:`/${id}.html#player`,text:`${name} lesson`},
   parts:{href:`/${id}.html#learn-days`,text:`${name} part by part`},

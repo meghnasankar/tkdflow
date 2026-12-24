@@ -46,6 +46,11 @@ export function jointsBetween(side,A,B,u,way){
  if(way){const w=bow(u);a=swungBy(a,[sign(side)*way[0]*w,way[1]*w,way[2]*w]);turn+=sign(side)*way[3]*w;flex=clamp(flex+way[4]*w,.35,2.62);}
  return {a,turn,flex};
 }
+/** The extra [out, up, forward, turn, bend] that takes an arm through the joints `M` half way from A to B. */
+export function wayThrough(side,A,B,M){
+ const H=jointsBetween(side,A,B,.5),k=sign(side),off=sub(M.a,scale(H.a,dot(M.a,H.a))),by=scale(norm(off),Math.acos(clamp(dot(H.a,M.a),-1,1))),turn=M.turn-H.turn;
+ return [k*by[0],by[1],by[2],k*Math.atan2(Math.sin(turn),Math.cos(turn)),M.flex-H.flex];
+}
 /* ── the drawn arms ── Sleeves, hands and head as capsules of about their drawn size (a fist is thicker than an open hand). */
 export const SLEEVE=.058,UPPER=.066,FIST=.050,OPEN_HAND=.040,SKULL=.115,HEAD_AT=[0,.70,.045];
 export function gapOf(p0,p1,q0,q1){   // between two segments
@@ -113,26 +118,26 @@ function inLegs(P,legs){
 /** The way both arms take from pose a to pose b ({left, right} joints, `open` hands) in `time` seconds: null where they are
     clear of each other, the head and the trunk by themselves, else each arm's extra swing, turn and bend. What touches at
     either end is the techniques' own contact, so the ends count for little. `legs`: where the thighs and shins are at each of STEPS+1
-    even moments on the way, for the hands to keep out of. `round`: an extra swing both arms are meant to make (Koryo's large circle),
-    which the search starts from. */
+    even moments on the way, for the hands to keep out of. `round`: the extra swing an arm is meant to make ({left, right}: Koryo's large circle, or
+    a place its technique says it passes), which the search starts from. */
 export function clearWay(a,b,openA,openB,time=1.7,legs=null,round=null){
  const at=(s,way)=>AT.map(u=>drawnArm(s,jointsBetween(s,a[s],b[s],u,way),mix(openA[s],openB[s],u)));
- const alone=P=>P.reduce((c,p,k)=>c+(EASE[k]?(inTrunk(p)+(legs?inLegs(p,legs[k]):0))*EASE[k]:0),0)+whip(P,time),meet=(L,R)=>MEET*L.reduce((c,p,k)=>c+(EASE[k]?armsMeet(p,R[k])*EASE[k]:0),0),size=w=>.0035*w.reduce((c,v,i)=>c+((v-(round?.[i]||0))/SIZE[i])**2,0);
+ const alone=P=>P.reduce((c,p,k)=>c+(EASE[k]?(inTrunk(p)+(legs?inLegs(p,legs[k]):0))*EASE[k]:0),0)+whip(P,time),meet=(L,R)=>MEET*L.reduce((c,p,k)=>c+(EASE[k]?armsMeet(p,R[k])*EASE[k]:0),0),size=(w,s)=>.0035*w.reduce((c,v,i)=>c+((v-(round?.[s]?.[i]||0))/SIZE[i])**2,0);
  const from=(left,right,through)=>{   // the best way near one to start from; going through each other costs `through` a time
   const way={left,right},drawn={left:at('left',left),right:at('right',right)},own={left:alone(drawn.left),right:alone(drawn.right)};
-  let best=own.left+own.right+meet(drawn.left,drawn.right)+size(left)+size(right)+through*passes(drawn.left,drawn.right);if(best<.0012)return {way,drawn,best};
+  let best=own.left+own.right+meet(drawn.left,drawn.right)+size(left,'left')+size(right,'right')+through*passes(drawn.left,drawn.right);if(best<.0012)return {way,drawn,best};
   for(const step of [1,1,.5,.5])for(const s of sides){
    const o=s==='left'?'right':'left';
    for(let d=0;d<5;d++)for(const sg of [1,-1]){
-    const w=[...way[s]];w[d]=clamp(w[d]+sg*step*SIZE[d],-MOST[d],MOST[d]);const D=at(s,w),c=alone(D),two=s==='left'?[D,drawn[o]]:[drawn[o],D],cost=c+own[o]+meet(...two)+size(w)+size(way[o]);
+    const w=[...way[s]];const most=Math.max(MOST[d],Math.abs(round?.[s]?.[d]||0));w[d]=clamp(w[d]+sg*step*SIZE[d],-most,most);const D=at(s,w),c=alone(D),two=s==='left'?[D,drawn[o]]:[drawn[o],D],cost=c+own[o]+meet(...two)+size(w,s)+size(way[o],o);
     if(cost<best-1e-5){const all=cost+(through&&through*passes(...two));if(all<best-1e-5){best=all;way[s]=w;drawn[s]=D;own[s]=c;}}
    }
   }
   return {way,drawn,best};
  };
- let found=from(round||NONE,round||NONE,0);
+ const start=sides.map(s=>round?.[s]||NONE);let found=from(...start,0);
  if(passes(found.drawn.left,found.drawn.right)){   // through each other (it hardly shows in the cost near the ends): look again, also from arms swung apart
-  found=from(round||NONE,round||NONE,THROUGH);if(found.best>THROUGH)for(const l of APART)for(const r of APART){const next=from(l,r,THROUGH);if(next.best<found.best-1e-5)found=next;}
+  found=from(...start,THROUGH);if(found.best>THROUGH)for(const l of APART)for(const r of APART){const next=from(l,r,THROUGH);if(next.best<found.best-1e-5)found=next;}
  }
  const {way}=found;return way.left===NONE&&way.right===NONE&&!round?null:way;
 }

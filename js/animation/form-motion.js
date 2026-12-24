@@ -2,7 +2,7 @@
    Geometry and timing are illustrative; source counts remain separate from poses. */
 import {BODY,clamp,add,sub,scale,norm,rotY,rotX,rotZ,footAxes,footTurn,solveTwoBone,minimumJerk} from './motion-math.js';
 import {IMPACT,isDeliberate,driveStart,stepsBack} from './technique-timing.js';
-import {STEPS,armJoints,armPlaces,clearWay,jointsBetween,shoulderOf,strain} from './arm-motion.js';
+import {STEPS,armJoints,armPlaces,clearWay,jointsBetween,shoulderOf,strain,wayThrough} from './arm-motion.js';
 import {TECHNIQUES,blankArms,bodyHand,chestTurn,coilOf,holdArms,putHand,windArms} from './techniques.js';
 import {SOLE_TIP,hipSink,legReach,passingPelvis,sinkShape,stancePelvis,stanceShape,tipHeel,withinReach} from './stances.js';
 const GROUNDED=.075;   // an ankle this low has its foot flat on the floor (ankle height is 0.07)
@@ -217,8 +217,12 @@ function shapeBlend(a,b,u){
 /* An arm pose's joints (arm-motion.js), worked out once for each pose. */
 const JOINTS=new WeakMap();
 function jointsOf(pose){let j=JOINTS.get(pose);if(!j)JOINTS.set(pose,j=Object.fromEntries(sides.map(s=>[s,armJoints(s,pose.hands[s],(pose.elbow?.[s]??{d:defaultAim(pose.hands[s],sign(s))}).d)])));return j;}
-/* The way from one arm pose to the next; out of a wind-up that asks for a circle (`round`) the hands close only from shoulder height, half way round. */
-const wayBetween=(a,b,time,legs)=>{const way=clearWay(jointsOf(a),jointsOf(b),a.open,b.open,time,legs,a.round);return a.round?{...way,closing:.5}:way;};
+/* The way from one arm pose to the next. Out of a wind-up it goes through the places its technique passes on the way (`via`); where that asks for
+   a circle (`round`) the hands close only from shoulder height, half way round. */
+const wayBetween=(a,b,time,legs)=>{
+ const A=jointsOf(a),B=jointsOf(b),round=a.round?{left:a.round,right:a.round}:a.via&&Object.fromEntries(Object.entries(a.via).map(([s,h])=>[s,wayThrough(s,A[s],B[s],armJoints(s,h.pos,h.aim))]));
+ const way=clearWay(A,B,a.open,b.open,time,legs,round);return a.round?{...way,closing:.5}:way;
+};
 function mixArms(a,b,u,way){const A=jointsOf(a),B=jointsOf(b);return {
  joints:Object.fromEntries(sides.map(s=>[s,jointsBetween(s,A[s],B[s],u,way?.[s])])),
  open:Object.fromEntries(sides.map(s=>[s,mix(a.open[s],b.open[s],way?.closing?clamp((u-way.closing)/(1-way.closing),0,1):u)])),
@@ -631,7 +635,9 @@ function buildMotion(form){
  const CHAPTERS=plans.map(({index,start,at,duration=0})=>({index,start,at,duration})),DURATION=at+.8;
  function indexAtTime(t){for(let i=1;i<plans.length;i++){if(t<plans[i].start)return i-1;if(t<=plans[i].at)return i;}return plans.length-1;}
  // Where a movement's hands draw back to on the way is fixed for the movement: built once, not every frame.
- const chambers=new WeakMap(),chamberOf=p=>{let c=chambers.get(p);if(!c)chambers.set(p,c=p.entry?.spin?p.before:p.first?windArms(p.first.actions,{...p.first.arms,steps:p.step},p.before,p.first.held):windArms(p.actions,{...p.arms,steps:p.step},p.before,p.after));return c;};
+ const chambers=new WeakMap(),chamberOf=p=>{let c=chambers.get(p);if(!c){const now={steps:p.step,slides:p.entry?.travel==='shift',windYaw:()=>windYawOf(p)};chambers.set(p,c=p.entry?.spin?p.before:p.first?windArms(p.first.actions,{...p.first.arms,...now},p.before,p.first.held):windArms(p.actions,{...p.arms,...now},p.before,p.after));}return c;};
+ // The way the chest faces at the wind-up, for a hand that is stretched toward the target there.
+ const windYawOf=p=>{const impact=p.first?COMBO_AT:isDeliberate(p)?1:IMPACT,s=stateAtTime(p.start+(isDeliberate(p)?.4:driveStart(p.duration,1,!!p.kick,impact,STRIKE))*p.duration,1,false,undefined,true);return s.chestYaw??s.yaw;};
  // The punch after the block of a two-technique movement: its own wind-up, on the spot.
  const second=p=>p.first.wind??=windArms(p.actions.slice(1),{...p.arms,steps:false},p.first.held,p.after);
  /* The legs as the hands meet them, in the chest's frame, at even moments of a movement's wind-up (part 0 to 1) and strike (1 to 2). After a
@@ -653,8 +659,8 @@ function buildMotion(form){
  }
  const ways=new WeakMap(),waysOf=p=>{let w=ways.get(p);if(!w){const m=p.returning?null:chamberOf(p);ways.set(p,w=p.returning?{whole:wayBetween(p.before,p.after)}:p.first?{in:wayBetween(p.before,m),out:wayBetween(m,p.first.held,STRIKE),in2:wayBetween(p.first.held,second(p)),out2:wayBetween(second(p),p.after,STRIKE)}:{in:wayBetween(p.before,m,undefined,legsIn(p,0,1)),out:wayBetween(m,p.after,STRIKE,legsIn(p,1,2))});}return w;};
  const STRIKE=form.strike??.8;
- // A strike or block takes .8 s from its wind-up (STRIKE); one whose hands have further to go, or that rides on a double step, a little longer, so that they are not flung.
- const strikeOf=p=>{const w=waysOf(p);return w.strike??=STRIKE*clamp(strain(jointsOf(chamberOf(p)),jointsOf(p.first?.held??p.after),w.out,STRIKE)+(/^close-then-step/.test(p.entry?.footAction||'')?.22:0),1,1.35);};
+ // A strike or block takes .8 s from its wind-up (STRIKE); one whose hands have further to go, curve through a place on the way (`via`), or that rides on a double step, a little longer, so that they are not flung.
+ const strikeOf=p=>{const w=waysOf(p),m=chamberOf(p);return w.strike??=STRIKE*clamp(strain(jointsOf(m),jointsOf(p.first?.held??p.after),w.out,STRIKE)+(/^close-then-step/.test(p.entry?.footAction||'')?.22:0)+(m.via?.05:0),1,1.35);};
  // How far the hips sink on the way through each movement (stances.js), worked out once per movement and pace.
  const sinks=new Map();
  function sinkOf(p,durationScale,impact){

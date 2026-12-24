@@ -684,6 +684,112 @@
    "still": "The end of the block: the right arm is straight above the right thigh and the left fist is at the hip."
   },
   {
+   "slug": "high-block",
+   "group": "blocks",
+   "name": "High block",
+   "hangul": "올려막기",
+   "roman": "Ollyeo-makgi",
+   "glossary": "ollyeo-makgi",
+   "technique": "high block",
+   "figure": {
+    "form": "taegeuk-2",
+    "pose": 15,
+    "turn": 45
+   },
+   "shows": "The figure steps forward with the right foot and blocks with the right arm.",
+   "description": "Learn the taekwondo high block (Ollyeo-makgi, Eolgul-makgi) step by step: the way up in front of the body and the end. With a 3D figure to turn.",
+   "find": [
+    "face block",
+    "rising block",
+    "upward block",
+    "eolgul makgi",
+    "eolgul maki",
+    "olgul makgi",
+    "olgul maki",
+    "eolgol makgi",
+    "olyo makgi"
+   ],
+   "use": {
+    "text": "This block goes up and stops an attack to the face, such as a high punch.",
+    "from": "kkw 51 52, dtaf 24"
+   },
+   "steps": [
+    {
+     "name": "Step",
+     "text": "Start with your left foot in front. Step forward with the right foot while your arms get ready.",
+     "from": "figure"
+    },
+    {
+     "name": "Blocking arm",
+     "text": "Bring your right fist across to the left, in front of your belt. The palm side looks up.",
+     "from": "wtf 17, kta 42"
+    },
+    {
+     "name": "Other arm",
+     "text": "Hold your left arm in front of your chest, about as high as your shoulders, with the palm side down.",
+     "from": "wtf 17, kta 42"
+    },
+    {
+     "name": "Way",
+     "text": "Move the right fist up, close to your body and then close to your face. The fist goes first and the elbow follows. The forearm turns on the way. The left fist goes back to your hip.",
+     "from": "kta 42, wtf 17"
+    },
+    {
+     "name": "Finish",
+     "text": "Stop when the wrist is in front of the middle of your forehead. One fist would fit between them.",
+     "from": "wtf 17, kta 42"
+    },
+    {
+     "name": "Together",
+     "text": "Your foot and your arm arrive at the same time. The left fist is at your hip.",
+     "from": "dtu 2, kta 29 42"
+    }
+   ],
+   "check": [
+    {
+     "text": "The wrist is in front of the middle of your forehead, not beside it.",
+     "from": "kta 42, wtf 17"
+    },
+    {
+     "text": "One fist would fit between your wrist and your forehead.",
+     "from": "wtf 17, kta 42"
+    },
+    {
+     "text": "The wrist is straight.",
+     "from": "kta 29"
+    },
+    {
+     "text": "The other fist is at your hip.",
+     "from": "kta 42, wtf 17"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The elbow goes up before the fist.",
+     "from": "kta 42"
+    },
+    {
+     "text": "On the way up, the fist is more than one fist away from the body or the face.",
+     "from": "kta 42"
+    },
+    {
+     "text": "The wrist stops beside the middle of the face, or it goes back over the head.",
+     "from": "kta 42"
+    },
+    {
+     "text": "The blocking arm starts as low as the hip bone on the other side.",
+     "from": "kta 42"
+    }
+   ],
+   "schools": [
+    {
+     "text": "The texts differ a little on the start. In World Taekwondo’s guidelines the fist is in front of the belt. In the Korean rules it is just below the other elbow and a little outside it. Ask your instructor which one your school uses.",
+     "from": "wtf 17, kta 42"
+    }
+   ],
+   "still": "The end of the block: the right forearm is in front of the forehead, with the elbow a little lower, and the left fist is at the hip."
+  },
+  {
    "slug": "inward-block",
    "group": "blocks",
    "name": "Middle inward block",
@@ -784,6 +890,322 @@
     }
    ],
    "still": "The end of the block: the left forearm is upright in front of the middle of the body, the elbow is bent and the right fist is at the hip."
+  },
+  {
+   "slug": "outward-block",
+   "group": "blocks",
+   "name": "Middle outward block",
+   "hangul": "바깥막기",
+   "roman": "Bakkat-makgi",
+   "glossary": "bakkat-makgi",
+   "technique": "outside block",
+   "lesson": "outside block",
+   "except": {
+    "jitae": [
+     2,
+     5
+    ]
+   },
+   "figure": {
+    "form": "jitae",
+    "pose": 12,
+    "turn": 45
+   },
+   "shows": "The figure stands in a back stance with the right foot in front and blocks with the right arm.",
+   "description": "Learn the middle outward block in taekwondo (Bakkat-makgi) step by step: where the fist starts, its curve and where it stops. With a 3D figure to turn.",
+   "find": [
+    "outside block",
+    "outward block",
+    "middle outside block",
+    "bakkat makgi",
+    "bakat makgi",
+    "momtong bakkat makgi",
+    "outer forearm block"
+   ],
+   "use": {
+    "text": "This block goes from the inside to the outside and stops an attack to your chest, such as a punch.",
+    "from": "kkw 45, dtaf 69"
+   },
+   "steps": [
+    {
+     "name": "Start",
+     "text": "Stand in a back stance with your right foot in front. The feet stay where they are.",
+     "from": "figure"
+    },
+    {
+     "name": "Blocking arm",
+     "text": "Bring your right fist across your body, near your left elbow. The palm side looks up.",
+     "from": "wtf 19, kta 41"
+    },
+    {
+     "name": "Other arm",
+     "text": "Hold your left arm in front of your chest, about as high as your shoulders, with the back of the hand up.",
+     "from": "wtf 19, kta 41"
+    },
+    {
+     "name": "Way",
+     "text": "Swing the right fist outward in a slight curve. Halfway, the fist points up and is as high as your upper lip. The left fist goes back to your hip.",
+     "from": "kta 41"
+    },
+    {
+     "name": "Finish",
+     "text": "Stop when the top of the fist is as high as your shoulder. The back of the hand looks toward you.",
+     "from": "wtf 19, kta 41"
+    },
+    {
+     "name": "Elbow",
+     "text": "It points down and is bent at a right angle or a little wider.",
+     "from": "wtf 19, kta 41"
+    }
+   ],
+   "check": [
+    {
+     "text": "The fist is as high as your shoulder.",
+     "from": "kta 41, wtf 19"
+    },
+    {
+     "text": "The other fist is at your hip.",
+     "from": "wtf 19"
+    },
+    {
+     "text": "The elbow points down.",
+     "from": "wtf 19, kta 41"
+    },
+    {
+     "text": "The wrist is straight.",
+     "from": "wtf 19, kta 29"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The elbow lifts.",
+     "from": "kta 41"
+    },
+    {
+     "text": "The fist starts down at the hip bone.",
+     "from": "kta 41"
+    },
+    {
+     "text": "The wrist is bent.",
+     "from": "wtf 19"
+    }
+   ],
+   "schools": [
+    {
+     "text": "The texts differ a little on the start. In World Taekwondo’s guidelines the fist is near the other elbow. In the Korean rules it is about one fist below it. Ask your instructor which one your school uses.",
+     "from": "wtf 19, kta 41"
+    }
+   ],
+   "still": "The end of the block: the right forearm points forward and up, with the fist in front of the right shoulder and the elbow bent, and the left fist is at the hip."
+  },
+  {
+   "slug": "knifehand-block",
+   "group": "blocks",
+   "name": "Knifehand block",
+   "hangul": "손날 바깥막기",
+   "roman": "Sonnal-bakkat-makgi",
+   "glossary": "sonnal-bakkat-makgi",
+   "technique": "knifehand block",
+   "figure": {
+    "form": "taegeuk-3",
+    "pose": 12,
+    "turn": -45
+   },
+   "shows": "The figure turns to its left, steps into a back stance with the left foot and blocks with the left hand.",
+   "description": "Learn the taekwondo knifehand block (Sonnal-bakkat-makgi) step by step: open hand, slight curve, fingertips at shoulder height. With a 3D figure to turn.",
+   "find": [
+    "knife hand block",
+    "single knifehand block",
+    "one hand knifehand block",
+    "sonnal makgi",
+    "sonnal bakkat makgi",
+    "hansonnal makgi",
+    "hansonnal momtong makgi",
+    "hansonnal momtong yeop makgi"
+   ],
+   "use": {
+    "text": "This block goes from the inside to the outside with the edge of the open hand, on the side of the little finger.",
+    "from": "kkw 46 74"
+   },
+   "steps": [
+    {
+     "name": "Step",
+     "text": "Start with your right foot in front. Turn to the left and step into a back stance with the left foot while your arms get ready.",
+     "from": "figure"
+    },
+    {
+     "name": "Blocking hand",
+     "text": "Open your left hand, with the fingers together, and bring it near your right elbow. The palm looks up.",
+     "from": "wtf 20, kta 41 29"
+    },
+    {
+     "name": "Other arm",
+     "text": "Hold your right arm in front of your chest, about as high as your shoulders. This hand is a fist, with the back of the hand up.",
+     "from": "wtf 20, kta 41"
+    },
+    {
+     "name": "Way",
+     "text": "Swing the left hand outward in a slight curve. Halfway, the fingertips point up and are as high as your upper lip. The right fist goes back to your hip.",
+     "from": "kta 41"
+    },
+    {
+     "name": "Finish",
+     "text": "Stop when the fingertips are as high as your shoulder. The elbow points down and is bent at a right angle or a little wider.",
+     "from": "wtf 20, kta 46 41"
+    },
+    {
+     "name": "Together",
+     "text": "Your foot and your hand arrive at the same time.",
+     "from": "dtu 2, kta 29"
+    }
+   ],
+   "check": [
+    {
+     "text": "The fingertips are as high as your shoulder.",
+     "from": "kta 46, wtf 20"
+    },
+    {
+     "text": "The fingers are together and the wrist is straight.",
+     "from": "kta 29"
+    },
+    {
+     "text": "The elbow points down.",
+     "from": "kta 41"
+    },
+    {
+     "text": "The other fist is at your hip.",
+     "from": "wtf 20"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The elbow lifts.",
+     "from": "kta 41"
+    },
+    {
+     "text": "The hand starts down at the hip bone.",
+     "from": "kta 41"
+    },
+    {
+     "text": "The wrist is bent.",
+     "from": "kta 29"
+    },
+    {
+     "text": "The fingers are spread.",
+     "from": "kta 29"
+    }
+   ],
+   "schools": [
+    {
+     "text": "The texts differ a little on the start. In World Taekwondo’s guidelines the open hand is near the other elbow. In the Korean rules it is about one fist below it. Ask your instructor which one your school uses.",
+     "from": "wtf 20, kta 41"
+    }
+   ],
+   "still": "The end of the block: the open left hand is in front of the left shoulder with the elbow bent, and the right fist is at the hip."
+  },
+  {
+   "slug": "double-knifehand-block",
+   "group": "blocks",
+   "name": "Double knifehand block",
+   "hangul": "손날 거들어 바깥막기",
+   "roman": "Sonnal-geodeureo-bakkat-makgi",
+   "glossary": "geodeureo-makgi",
+   "technique": "double knifehand block",
+   "figure": {
+    "form": "jitae",
+    "pose": 37,
+    "turn": 45
+   },
+   "shows": "The figure steps forward with the right foot and blocks with the right hand. The left hand helps.",
+   "description": "Learn the taekwondo double knifehand block step by step: where both open hands start, the slight curve and where they stop. With a 3D figure to turn.",
+   "find": [
+    "double knife hand block",
+    "knife hand guarding block",
+    "knifehand guarding block",
+    "supported knifehand block",
+    "sonnal momtong makgi",
+    "sonnal geodeureo makgi",
+    "two hand knifehand block"
+   ],
+   "use": {
+    "text": "This block stops an attack to your chest with the edge of one open hand. The other hand helps.",
+    "from": "kkw 45, dtaf 67"
+   },
+   "steps": [
+    {
+     "name": "Step",
+     "text": "Start with your left foot in front. Step forward with the right foot into a back stance while your arms get ready.",
+     "from": "figure"
+    },
+    {
+     "name": "Blocking hand",
+     "text": "Open both hands, with the fingers together. Bring the right hand across, in front of your belt, with the palm up.",
+     "from": "wtf 21, kta 42 29"
+    },
+    {
+     "name": "Helping hand",
+     "text": "Lift the left hand on the other side until it is as high as your shoulder. The elbow is bent.",
+     "from": "wtf 21"
+    },
+    {
+     "name": "Way",
+     "text": "Swing the right hand outward in a slight curve. Halfway, the fingertips point up and are as high as your upper lip. The left hand comes in front of your body at the same time.",
+     "from": "kta 42 41"
+    },
+    {
+     "name": "Finish",
+     "text": "The right fingertips stop as high as your shoulder. The elbow is bent at a right angle or a little wider. The left hand stops in front of the middle of your body, near the soft spot just below your breastbone. It doesn’t touch you.",
+     "from": "wtf 21, kta 42"
+    },
+    {
+     "name": "Together",
+     "text": "Your foot and your hands arrive at the same time.",
+     "from": "dtu 2, kta 29"
+    }
+   ],
+   "check": [
+    {
+     "text": "The fingertips of the blocking hand are as high as your shoulder.",
+     "from": "wtf 21, kta 42"
+    },
+    {
+     "text": "The other wrist is in front of the middle of your body.",
+     "from": "wtf 21, kta 42"
+    },
+    {
+     "text": "The other hand doesn’t touch your body.",
+     "from": "kta 42"
+    },
+    {
+     "text": "Both wrists are straight.",
+     "from": "kta 42"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The hand goes straight to the end, without the curve.",
+     "from": "kta 42"
+    },
+    {
+     "text": "The hand drops below the hips on the way.",
+     "from": "kta 42"
+    },
+    {
+     "text": "The hand turns right at the start, or only at the very end.",
+     "from": "kta 42"
+    },
+    {
+     "text": "The wrist is bent.",
+     "from": "kta 42"
+    }
+   ],
+   "schools": [
+    {
+     "text": "The texts differ a little on the helping hand. In the Korean rules the wrist is in front of the soft spot below the breastbone. In World Taekwondo’s guidelines the hand is one fist lower.",
+     "from": "kta 42, wtf 21"
+    }
+   ],
+   "still": "The end of the block: the open right hand is in front of the right shoulder with the elbow bent, and the open left hand is in front of the middle of the body with the palm up."
   },
   {
    "slug": "palm-block",
@@ -1034,6 +1456,110 @@
    "still": "The end of the punch: the left arm is straight in front of the body and the right fist is at the hip."
   },
   {
+   "slug": "spearhand-thrust",
+   "group": "hands",
+   "name": "Spearhand thrust",
+   "hangul": "편손끝 세워찌르기",
+   "roman": "Pyeonsonkkeut-sewo-jjireugi",
+   "glossary": "pyeonsonkkeut",
+   "technique": "spearhand",
+   "lesson": "spearhand",
+   "except": {
+    "sipjin": [
+     5,
+     14,
+     23
+    ]
+   },
+   "figure": {
+    "form": "taegeuk-4",
+    "pose": 3,
+    "turn": 45
+   },
+   "shows": "The figure steps forward with the right foot, presses down with the left hand and thrusts with the right hand.",
+   "description": "Learn the taekwondo spearhand thrust (Pyeonsonkkeut-sewo-jjireugi) step by step: one hand presses while the other thrusts. With a 3D figure to turn.",
+   "find": [
+    "spear hand",
+    "spearhand strike",
+    "spear hand thrust",
+    "fingertip thrust",
+    "vertical spearhand",
+    "pyeonsonkkeut jjireugi",
+    "pyonsonkut sewo tzireugi",
+    "sewo jjireugi"
+   ],
+   "use": {
+    "text": "One hand presses an attack down. The other goes straight forward with the fingertips, at the height of the soft spot just below the breastbone.",
+    "from": "kkw 38, dtaf 67, kta 44"
+   },
+   "steps": [
+    {
+     "name": "Step",
+     "text": "Start with your left foot in front. Step forward with the right foot while your arms get ready.",
+     "from": "figure"
+    },
+    {
+     "name": "Thrusting hand",
+     "text": "Hold your right hand open at your hip. The fingers are straight and together.",
+     "from": "kta 44 47 29"
+    },
+    {
+     "name": "Pressing hand",
+     "text": "Hold your left hand open in front of your chest, with the palm down.",
+     "from": "dtu 7, kta 44"
+    },
+    {
+     "name": "Way",
+     "text": "Press down with the left palm and thrust the right hand forward at the same time.",
+     "from": "kta 44 47, dtu 7"
+    },
+    {
+     "name": "Finish",
+     "text": "The right hand stops as high as the soft spot just below your breastbone, with the thumb on top. The right elbow is on the back of the left hand.",
+     "from": "kta 44 47, dtu 7, kkw 38"
+    },
+    {
+     "name": "Together",
+     "text": "Your foot and your hands arrive at the same time.",
+     "from": "dtu 2, kta 29"
+    }
+   ],
+   "check": [
+    {
+     "text": "The fingers are straight and together.",
+     "from": "kta 44 29"
+    },
+    {
+     "text": "The thumb side is on top.",
+     "from": "kkw 38, kta 47"
+    },
+    {
+     "text": "The elbow is on the back of the other hand.",
+     "from": "kta 44, dtu 7"
+    },
+    {
+     "text": "The fingertips are as high as the soft spot below your breastbone.",
+     "from": "kta 44, kkw 38"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The two hands don’t move at the same time.",
+     "from": "kta 44"
+    },
+    {
+     "text": "The pressing hand isn’t under the elbow.",
+     "from": "kta 44"
+    },
+    {
+     "text": "The elbow is above the fingers of the pressing hand and not above its back.",
+     "from": "kta 44"
+    }
+   ],
+   "schools": [],
+   "still": "The end of the thrust: the right hand points forward with the thumb on top, and the open left hand is under the right elbow with the palm down."
+  },
+  {
    "slug": "knifehand-strike",
    "group": "hands",
    "name": "Knifehand strike",
@@ -1151,6 +1677,237 @@
     }
    ],
    "still": "The end of the strike: the open left hand is in front of the body at neck height, with the palm up, and the right fist is at the hip."
+  },
+  {
+   "slug": "backfist",
+   "group": "hands",
+   "name": "Backfist",
+   "hangul": "등주먹 앞치기",
+   "roman": "Deungjumeok-ap-chigi",
+   "glossary": "deungjumeok",
+   "technique": "backfist",
+   "except": {
+    "taegeuk-7": [
+     11,
+     13,
+     27,
+     30
+    ],
+    "taebaek": [
+     34
+    ]
+   },
+   "figure": {
+    "form": "taegeuk-5",
+    "pose": 14,
+    "turn": 45
+   },
+   "shows": "The figure steps forward with the right foot and strikes with the right fist.",
+   "description": "Learn the taekwondo backfist to the front (Deungjumeok-ap-chigi) step by step: under the other arm, up on the inside and out. With a 3D figure to turn.",
+   "find": [
+    "back fist",
+    "backfist strike",
+    "back fist strike",
+    "front backfist",
+    "deungjumeok chigi",
+    "deungjumeok ap chigi",
+    "deung joomuk",
+    "dung joomuk",
+    "eolgul ap chigi"
+   ],
+   "use": {
+    "text": "This strike goes forward to the face with the back of the fist, at the first two knuckles.",
+    "from": "kkw 24, wtf 28"
+   },
+   "steps": [
+    {
+     "name": "Step",
+     "text": "Start with your left foot in front. Step forward with the right foot while your arms get ready.",
+     "from": "figure"
+    },
+    {
+     "name": "Striking arm",
+     "text": "Bring your right fist under your left armpit.",
+     "from": "wtf 28"
+    },
+    {
+     "name": "Other arm",
+     "text": "Fold your left arm in front of your chest, above the right one, with the palm side down.",
+     "from": "wtf 28"
+    },
+    {
+     "name": "Way",
+     "text": "Move the right fist up and forward on the inside of the left arm, between that arm and your body. The fist turns on the way. The left fist goes back to your hip.",
+     "from": "kta 44 47, wtf 28"
+    },
+    {
+     "name": "Finish",
+     "text": "The back of the fist stops in front of the middle of your body, as high as your upper lip. The elbow is still bent, a little wider than a right angle.",
+     "from": "dtu 7, wtf 28"
+    },
+    {
+     "name": "Together",
+     "text": "Your foot and your fist arrive at the same time. The left fist is at your hip, palm side up.",
+     "from": "dtu 2, kta 29, wtf 28"
+    }
+   ],
+   "check": [
+    {
+     "text": "The back of the fist is as high as your upper lip.",
+     "from": "dtu 7, wtf 28"
+    },
+    {
+     "text": "It is in front of the middle of your body.",
+     "from": "dtu 7"
+    },
+    {
+     "text": "The wrist is straight.",
+     "from": "kta 47 29"
+    },
+    {
+     "text": "The other fist is at your hip.",
+     "from": "wtf 28"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The striking arm goes around the outside of the other arm.",
+     "from": "kta 44"
+    },
+    {
+     "text": "The wrist is bent.",
+     "from": "kta 47"
+    }
+   ],
+   "schools": [],
+   "still": "The end of the strike: the right fist is in front of the face with its back to the front and the elbow bent, and the left fist is at the hip."
+  },
+  {
+   "slug": "elbow-strike",
+   "group": "hands",
+   "name": "Elbow strike",
+   "hangul": "팔굽 돌려치기",
+   "roman": "Palgup-dollyeo-chigi",
+   "glossary": "palgup",
+   "technique": "elbow strike",
+   "except": {
+    "taegeuk-5": [
+     26,
+     29
+    ],
+    "taegeuk-7": [
+     29,
+     32
+    ],
+    "koryo": [
+     35,
+     43
+    ],
+    "taebaek": [
+     22,
+     29
+    ],
+    "pyongwon": [
+     6,
+     19,
+     32
+    ]
+   },
+   "figure": {
+    "form": "taegeuk-5",
+    "pose": 16,
+    "turn": 45
+   },
+   "shows": "The figure steps forward with the right foot and strikes with the right elbow.",
+   "description": "Learn the taekwondo elbow strike (Palgup-dollyeo-chigi) step by step: from the hip around to the front, at jaw height. With a 3D figure to turn.",
+   "find": [
+    "elbow turning strike",
+    "elbow hook",
+    "roundhouse elbow",
+    "palgup chigi",
+    "palkup chigi",
+    "palgup dollyeo chigi",
+    "palkoop dollyo chigi"
+   ],
+   "use": {
+    "text": "This strike swings the bent elbow around to the front, to the height of the jaw.",
+    "from": "kkw 25, wtf 30"
+   },
+   "steps": [
+    {
+     "name": "Step",
+     "text": "Start with your left foot in front. Step forward with the right foot while your arms get ready.",
+     "from": "figure"
+    },
+    {
+     "name": "Striking arm",
+     "text": "Keep your right fist at your hip until you strike.",
+     "from": "wtf 30, kta 48"
+    },
+    {
+     "name": "Other arm",
+     "text": "Hold your left arm bent in front of your chest. The figure opens this hand.",
+     "from": "wtf 30, kta 48"
+    },
+    {
+     "name": "Way",
+     "text": "Swing the right elbow around to the front. Your waist and your upper body turn with it. The fist stays close to your body.",
+     "from": "kta 48, wtf 30, dtu 8"
+    },
+    {
+     "name": "Finish",
+     "text": "The elbow stops in front of the middle of your body, as high as your jaw. The palm side of the fist looks down.",
+     "from": "dtu 13 8, wtf 30"
+    },
+    {
+     "name": "Hands",
+     "text": "The right fist rests lightly against the left palm. Your foot and your elbow arrive at the same time.",
+     "from": "kta 48 29, dtaf 79, dtu 2"
+    }
+   ],
+   "check": [
+    {
+     "text": "The elbow is as high as your jaw.",
+     "from": "dtu 8 13, wtf 30, kta 48"
+    },
+    {
+     "text": "The elbow is in front of the middle of your body.",
+     "from": "dtu 13"
+    },
+    {
+     "text": "The fist is close to your body.",
+     "from": "dtu 8, kta 48"
+    },
+    {
+     "text": "The shoulder isn’t pulled up.",
+     "from": "kta 48"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The elbow strikes from below upward.",
+     "from": "kta 48"
+    },
+    {
+     "text": "The shoulder lifts.",
+     "from": "kta 48"
+    },
+    {
+     "text": "The fist goes up before the strike starts.",
+     "from": "kta 48"
+    }
+   ],
+   "schools": [
+    {
+     "text": "In Taegeuk 8 the other hand doesn’t help. Its fist goes back to the hip.",
+     "from": "wtf 30"
+    },
+    {
+     "text": "The Danish book has the elbow as high as the shoulder. The other texts say the jaw.",
+     "from": "dtaf 79, dtu 8"
+    }
+   ],
+   "still": "The end of the strike: the right elbow points forward at the height of the jaw, and the right fist rests against the open left hand."
   },
   {
    "slug": "front-kick",

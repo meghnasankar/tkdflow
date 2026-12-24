@@ -1,5 +1,5 @@
 /* Builds the pages that show one basic technique step by step (techniques/*.html) from layout/basics.json, their entries in layout/pages.json
-   and the overview of them in techniques.html. The poses under “Where it comes in the forms” are read from the lessons.
+   and the overview of them in techniques.html. The poses under “Where it comes in the WT forms” are read from the lessons.
 
    A technique has a page only if its figure does what the official texts say: docs/basic-techniques.md says how to add one.
 
@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { buildTechniqueIndex } from './build-technique-index.mjs';
 import { createFormMotion } from '../js/animation/form-motion.js';
 import * as taegeuk1 from '../js/animation/taegeuk-1-motion.js';
+import { withArticle } from '../js/lib/move-quiz.js';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
@@ -79,7 +80,7 @@ function whereItComes(t, index) {
 <ul class="bt-poses" role="list">
 ${found.slice(0, FEW.forms).map(row).join('\n')}
 </ul>
-<p>${more > 0 ? `${more} more ${more === 1 ? 'form has' : 'forms have'} it too. ` : ''}<a href="/${LIST}?${search}">Search all lessons for “${esc(t.stance ? `${t.stance} stance` : t.technique)}”</a></p>`;
+<p>${more > 0 ? `${more} more WT ${more === 1 ? 'form has' : 'forms have'} it too. ` : ''}<a href="/${LIST}?${search}">Search all lessons for “${esc(t.stance ? `${t.stance} stance` : t.technique)}”</a></p>`;
 }
 
 export function renderPage(t, data, index = buildTechniqueIndex()) {
@@ -115,7 +116,7 @@ ${section('use', 'What it is', `<p>${esc(t.use.text)}</p>`)}${
   section('check', 'Check yourself', `<p>${t.group === 'kicks' ? 'Do it slowly' : 'Stand still at the end'} and look in a mirror.</p>\n${list(t.check.map((c) => esc(c.text)))}`)}${
   section('mistakes', 'Common mistakes', list(t.mistakes.map((m) => esc(m.text))))}${
   t.schools.length ? section('schools', 'Names and differences', t.schools.map((s) => `<p>${esc(s.text)}</p>`).join('\n')) : ''}${
-  section('where', 'Where it comes in the forms', whereItComes(t, index))}${
+  section('where', 'Where it comes in the WT forms', whereItComes(t, index))}${
   section('sources', 'Sources', `<p>The steps are in our own words, from these texts. Which foot steps, and which side it starts with, is what the figure does. What the Korean name means is in the <a href="/glossary.html#${t.glossary}">Korean glossary</a>.</p>\n${list(allSources(t, data).map(sourceLine)).replace('<ul>', '<ul class="bt-sources">')}`)}<p class="bt-address">https://tkdflow.com/${pageFile(t)}</p>
 </div>
 </div>`;
@@ -133,7 +134,7 @@ ${data.groups.map((g) => `<h3>${esc(g.name)}</h3>\n<ul class="tb-list" role="lis
 /* ── files ── */
 
 /** The entry of a page in layout/pages.json. */
-export const pageEntry = (t) => ({ file: pageFile(t), card: 'basics', key: 'forms', path: `/${pageFile(t)}`, sitemap: true, title: `How to do a ${small(t.name)} in taekwondo — TKDflow`, description: t.description });
+export const pageEntry = (t) => ({ file: pageFile(t), card: 'basics', key: 'forms', path: `/${pageFile(t)}`, sitemap: true, title: `How to do ${withArticle(small(t.name))} in taekwondo — TKDflow`, description: t.description });
 
 /** The figure is the quiz's, so its files are named once, there. Instead of the list of questions, this page reads one lesson. */
 function early(t) {

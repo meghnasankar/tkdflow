@@ -24,6 +24,7 @@ import { floorLine } from './form-notes.mjs';
 import { newIn } from './form-news.mjs';
 import { pageFile, placeNames } from './build-event-pages.mjs';
 import { askedFor } from './form-videos.mjs';
+import { withArticle } from '../js/lib/move-quiz.js';
 import { STANCES, STANCE_NAMES } from '../js/lib/technique-names.js';
 
 const ROOT = new URL('..', import.meta.url);
@@ -41,11 +42,13 @@ const LISTS = ['companions.html'];
 const places = new Map(json('layout/event-places.json').places.map((place) => [pageFile(place), { names: placeNames(place), organization: place.kind === 'organization' || undefined }]));
 
 /** The pages of one technique, and what people type for it (layout/basics.json). */
-const basics = new Map(json('layout/basics.json').techniques.map((t) => [`techniques/${t.slug}.html`, [`how to do a ${t.name.toLowerCase()}`, t.name.toLowerCase(), t.roman, t.roman.replaceAll('-', ' '), t.hangul, ...t.find]]));
+const basics = new Map(json('layout/basics.json').techniques.map((t) => [`techniques/${t.slug}.html`, [`how to do ${withArticle(t.name.toLowerCase())}`, t.name.toLowerCase(), t.roman, t.roman.replaceAll('-', ' '), t.hangul, ...t.find]]));
 
 /** Parts that are no answer: their words are only the frame of what a script shows there, or a list of videos with the name of an organization above
  *  it. Who asks “what is ITF” wants the page that explains it. */
-const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title', 'competitions.html#by-place', 'techniques.html#tb-title', ...['wt', 'itf', 'ata'].map((style) => `videos.html#whole-forms-${style}`)];
+const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title', 'competitions.html#by-place', 'techniques.html#tb-title', ...['wt', 'itf', 'ata'].map((style) => `videos.html#whole-forms-${style}`),
+  // The list of poses and the list of texts of every technique's page: the finder has the poses, and the texts are nearly the same ones each time.
+  ...[...basics.keys()].flatMap((file) => [`${file}#bt-where-title`, `${file}#bt-sources-title`])];
 
 /** “What comes after yellow belt”, for each color. */
 const askedNext = (color) => [`what comes after ${color} belt`, `after ${color} belt`, `belt after ${color}`, `next belt after ${color}`];

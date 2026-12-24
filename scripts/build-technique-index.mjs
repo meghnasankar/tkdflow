@@ -28,6 +28,7 @@ import { withNames, nameLine } from '../js/lib/move-names.js';
 import { moveNames } from './form-notes.mjs';
 import { officialLabel } from '../js/lib/lesson-nav.js';
 import { ORGS } from '../js/lib/catalog.js';
+import { withArticle } from '../js/lib/move-quiz.js';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (p) => readFileSync(new URL(p, ROOT), 'utf8');
@@ -126,7 +127,7 @@ export function renderMeaning(group, terms, styleOf) {
 /** The line that links a group to the pages that say how to do it, step by step (layout/basics.json), or nothing. */
 function renderHowTo(group, techniques) {
   const found = techniques.filter((t) => t.technique === group.key);
-  return found.length ? `<p class="tf-word">Step by step: ${found.map((t) => `<a href="/techniques/${t.slug}.html">How to do a ${esc(t.name.toLowerCase())}</a>`).join(' · ')}</p>\n` : '';
+  return found.length ? `<p class="tf-word">Step by step: ${found.map((t) => `<a href="/techniques/${t.slug}.html">How to do ${esc(withArticle(t.name.toLowerCase()))}</a>`).join(' · ')}</p>\n` : '';
 }
 
 export function renderGroups(index) {
