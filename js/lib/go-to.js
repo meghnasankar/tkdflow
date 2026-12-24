@@ -14,15 +14,21 @@ export function createGoTo({ entries, onPick, current, doc = document }) {
     h('div', { class: 'goto-box' },
       h('div', { class: 'goto-head' }, h('h2', { id: 'goto-title' }, 'Go to a movement'), h('button', { type: 'button', class: 'goto-close', on: { click: () => close() } }, 'Close')),
       h('ol', { class: 'goto-list' }, ...rows.map((row) => h('li', {}, row)))));
-  function close() { if (!dialog.open) return; if (dialog.close) dialog.close(); else dialog.open = false; }
-  function open() {
+  let from = null;   // the button that opened the list
+  function close() { if (!dialog.open) return; if (dialog.close) dialog.close(); else dialog.open = false; back(); }
+  /** The focus goes back to that button. The browser sees to it only if the button had the focus, and Safari gives a pressed button none: the whole player got it
+   *  instead, and showed its card about the keys over the picture. */
+  function back() { const to = from; from = null; if (to && doc.activeElement !== to) to.focus({ preventScroll: true }); }
+  function open(event) {
     if (dialog.open) return;
-    const here = current();
+    from = event.currentTarget;
+    const here = current(), byKeys = event.detail === 0;   // a finger needs no ring around the row
     rows.forEach((row, n) => { if (n === here) row.setAttribute('aria-current', 'step'); else row.removeAttribute('aria-current'); });
     if (dialog.showModal) dialog.showModal(); else dialog.open = true;
     rows[here]?.scrollIntoView({ block: 'center' });
-    rows[here]?.focus({ preventScroll: true });
+    rows[here]?.focus({ preventScroll: true, focusVisible: byKeys });
   }
+  dialog.addEventListener('close', back);   // the Back button of a phone closes it too
   // A press beside the list: the box fills the dialog, so only the dark part around it is the dialog itself.
   dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
   // The list is long: the arrow keys go through it too.
