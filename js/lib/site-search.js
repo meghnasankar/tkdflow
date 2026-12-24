@@ -11,8 +11,8 @@
 import { normalize, plain, applyState, exactNameMatches, matchRank, firstForms, firstItfForm, nth, readQuery, saysStyle, SMALL_WORDS, STYLE_TERMS, SIGN_WORDS, signName, DEFAULT_STATE, BELTS, CARDINALS } from './catalog.js';
 import { answerFor, wording, techniqueFor, letterDistance, soundKey } from './did-you-mean.js';
 import { ALL_OF_A_KIND } from './move-names.js';
-import { titleOf } from './form-name.js';
-import { placeText } from './saved-place.js';
+import { numberName, titleOf } from './form-name.js';
+import { pictureWords, placeIndex, placeText } from './saved-place.js';
 
 export const MAX_QUERY = 80;
 export const INDEX_URL = '/data/search-index.json';
@@ -310,7 +310,7 @@ function lessons(site, asked) {
 }
 
 const someLessons = (site, ids) => {
-  const names = ids.map((id) => site.names.get(id)), shown = names.length > 4 ? names.slice(0, 3) : names;
+  const names = ids.map((id) => numberName(id) || site.names.get(id)), shown = names.length > 4 ? names.slice(0, 3) : names;
   return `${names.length} lesson${names.length === 1 ? '' : 's'}: ${shown.join(', ')}${names.length > shown.length ? ` and ${names.length - shown.length} more` : ''}`;
 };
 const asksHow = (asked) => /^\s*how (?:to|do|can|should)\b/i.test(asked.text);
@@ -438,14 +438,20 @@ function formFact(site, asked, lesson) {
   return at.length ? [{ ...item, note: `Kihap at ${listed(at)}` }] : [{ ...item, note: `${item.note}. The lesson marks no kihap: ask your instructor where your school has one.` }];
 }
 /** One movement or pose of a form, or all its movements in order. */
-function movesOf(site, { text }, lesson) {
-  const [said, before, ...rest] = ONE_MOVE.exec(text) || [], [digits, counted, word, after] = rest;
+/** “movement 10 (kick)”, “move 18 of 23, punch 2 of 2”: the words that the lessons put behind the number. */
+const PICTURE = new RegExp(`^(?: of \\d{1,2})?,? ?\\(?((?:${pictureWords().join('|')})(?: \\d(?= of \\d))?)(?: of \\d)?\\)?(?![a-z])`, 'i');
+function movesOf(site, { text: typed }, lesson) {
+  const [said, before, ...rest] = ONE_MOVE.exec(typed) || [], [digits, counted, word, after] = rest;
+  const behind = said ? typed.indexOf(said) + said.length : 0, [named, picture] = (said && PICTURE.exec(typed.slice(behind))) || ['', ''];
+  const text = named ? typed.slice(0, behind) + typed.slice(behind + named.length) : typed;
   if (!said && (!ALL_MOVES.test(text) || /\b(?:learn|memori|remember|practic)/i.test(text))) return null;   // “learn Koryo step by step” asks for the plan
   const form = oneForm(site, said ? text.replace(said, ' ') : text, AROUND_ALL);
   if (!form) return null;
   const item = lesson(form), last = /^last$/i.test(word), n = last ? form.moves : Number(digits || counted) || ORDINALS.indexOf(word?.toLowerCase()) + 1;
   const pose = said && (before || after) && !last, place = pose ? placeText(form.id, n - 1) : '';
-  if (place) return [{ ...item, title: `${titleOf(form)}: ${place}`, href: `${item.href}?pose=${n}#player`, note: `Pose ${n} of the lesson. It opens there.` }];
+  const shown = picture && !pose ? placeIndex(form.id, n, picture.toLowerCase()) : -1;
+  if (shown > 0) return [{ ...item, title: `${titleOf(form)}: ${placeText(form.id, shown)}`, href: `${item.href}?pose=${shown + 1}#player`, note: 'The lesson opens there.' }];
+  if (place) return [{ ...item, title: `${titleOf(form)}: ${place}`, href: `${item.href}?pose=${n}#player`, note: 'The lesson opens there.' }];
   if (said && !pose && n > 0 && n <= form.moves) return [{ ...item, title: `${titleOf(form)}: movement ${n}${last ? ', the last one' : ''}`, href: `${item.href}?moves=${n}-${n}#player`, note: 'The lesson opens at this movement, and Play repeats it' }];
   return [{ ...item, title: `${titleOf(form)}: ${said ? '' : 'all '}${form.moves} movements${said ? '' : ' in order'}`, href: `${item.href}#moves-title`,
     note: `The list beside the player has each one with its English${form.category === 'ata' ? '' : ' and Korean'} name`, more: said ? item.more : { href: `/companions/${form.id}.html#names`, text: 'Print the names' } }];

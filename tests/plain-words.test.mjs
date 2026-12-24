@@ -17,8 +17,6 @@ const OLD_WORDS = new RegExp(`\\b(?:${OLD.join('|')})\\b`, 'gi');
 const KEPT = [
   ['about.html', 'animation pose', 'the notice about data: its words stay exact'],
   ['about.html', 'study positions', 'the notice about data: its words stay exact'],
-  ['learning.html', 'study space', 'the heading of the account pages'],
-  ['lesson-help.html', 'study space', 'the heading of the account pages'],
   ['js/lib/lesson-help-model.js', 'animation pose', 'the list of the moderators'],
   ['js/lib/discussions.js', 'study pose', 'the old words of a guide that is stored so: they are replaced'],
 ];
@@ -46,6 +44,12 @@ test('nor has a text that a script or a data file puts on a page', () => {
   assert.ok(scripts.length > 60);
   assert.deepEqual(scripts.flatMap((file) => found(file, strings(read(file)))), []);
   assert.deepEqual(found('data/community.json', JSON.parse(read('data/community.json')).posts.flatMap((p) => [p.kind, p.title, p.body, ...p.tags]).join(' | ')), []);
+});
+
+test('a link to the belt test checklist does not call it a plan: the plan is the page that plans the days', () => {
+  let links = 0;
+  for (const file of pages) for (const [, text] of read(file).matchAll(/<a\b[^>]*href="\/?belt-test\.html[^"]*"[^>]*>([^]*?)<\/a>/g)) { links++; assert.doesNotMatch(text, /\bplan\b/i, file); }
+  assert.ok(links > 100);
 });
 
 test('the test itself finds the old words, and does not take an address or a comment for a text', () => {

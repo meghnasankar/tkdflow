@@ -146,7 +146,7 @@ test('every example leads to real matching poses; terms without a supported exam
     assert.ok(words.every(w=>normalize(`${g.key} ${r.name} ${r.itf}`).includes(w)),`${t.id}: ${f.id} pose ${r.n} "${r.name}" matches "${q}"`);
   }else if(u.searchParams.has('pose')){
    const id=u.pathname.replace(/^\/|\.html$/g,''),n=u.searchParams.get('pose');
-   const name=read(`companions/${id}.html`).match(new RegExp(`<li id="pose-${n}">[^]*?<span class="cp-name">([^<]+)`))?.[1];
+   const name=read(`companions/${id}.html`).match(new RegExp(`<li id="pose-${n}">[^]*?<span class="cp-name"[^>]*>([^<]+)`))?.[1];
    assert.ok(name,`${t.id}: ${id} has pose ${n}`);
    assert.ok(t.example.label.endsWith(`pose ${n}: ${name.trim()}`),`${t.id}: the label names the real pose (${name})`);
   }

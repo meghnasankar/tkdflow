@@ -40,10 +40,10 @@ export function lineUp(before, pose, room) {
   return ['pose', pose.bottom - pose.top <= room ? 'end' : 'start'];
 }
 
-/** The labels as the test shows them: “Movement 14 (kick)” would tell the answer, so it becomes “Movement 14 (picture 1 of 2)”. */
+/** The labels as the test shows them: “Movement 14 (kick)” would tell the answer, so it becomes “Movement 14 (1 of 2)”. */
 export function testLabels(labels) {
   const bases = labels.map((text) => text.replace(/ \([^)]+\)$/, ''));
-  return labels.map((text, i) => (bases[i] === text ? text : `${bases[i]} (picture ${i - bases.indexOf(bases[i]) + 1} of ${bases.filter((base) => base === bases[i]).length})`));
+  return labels.map((text, i) => (bases[i] === text ? text : `${bases[i]} (${i - bases.indexOf(bases[i]) + 1} of ${bases.filter((base) => base === bases[i]).length})`));
 }
 
 /** The sheet to fill in (css/companion.css): how many lines stand below each other, and in how many columns; and, where only the names are asked for
@@ -93,7 +93,7 @@ export function setUpTest(toggle) {
   const labels = rows.map((li) => li.querySelector('.cp-head a').textContent), hidden = testLabels(labels);
   /** What the student reads of a pose: its real label only once it is shown. */
   const label = (n) => (!state.on || state.shown.has(n) ? labels : hidden)[n - 1];
-  /** The same in a sentence, while the pose is still hidden: “movement 14 (picture 1 of 2)”, “the ready position”. */
+  /** The same in a sentence, while the pose is still hidden: “movement 14 (1 of 2)”, “the ready position”. */
   const spoken = (n) => placeName(/^Movement/.test(hidden[n - 1]) ? hidden[n - 1] : null, n - 1);
 
   /* The button of a row stays in place when its pose is shown, so the focus stays too. */
@@ -125,7 +125,12 @@ export function setUpTest(toggle) {
     list.classList.toggle('is-long', sheet.long);
     list.classList.toggle('is-large', sheet.large);
     list.style.setProperty('--lines', String(sheet.lines));
-    rows.forEach((li, i) => li.classList.toggle('begins-sheet', i > 0 && i % sheet.perSheet === 0));
+    const name = document.querySelector('.cp-hero h1').childNodes[0].textContent.trim(), sheets = Math.ceil(count / sheet.perSheet);
+    rows.forEach((li, i) => {
+      const begins = i > 0 && i % sheet.perSheet === 0;
+      li.classList.toggle('begins-sheet', begins);
+      if (begins) li.dataset.sheet = `${name} · Sheet ${i / sheet.perSheet + 1} of ${sheets}`; else delete li.dataset.sheet;
+    });
   }
 
   function paint() {
@@ -146,7 +151,7 @@ export function setUpTest(toggle) {
     // A pose that does not follow the last one is out of sight: the button first goes there, so that the student sees the question before the answer.
     if (n) {
       // On a narrow phone three buttons share one row: there the word “movement” is only heard (css/companion.css).
-      const [, movement, rest] = /^(movements? )?(.*)$/.exec(n === 1 ? 'the start' : n === count ? 'the end' : spoken(n).replace('(picture ', '('));
+      const [, movement, rest] = /^(movements? )?(.*)$/.exec(n === 1 ? 'the start' : n === count ? 'the end' : spoken(n));
       next.replaceChildren(`${n === state.last + 1 ? 'Show' : 'Go to'} `, movement ? h('span', { class: 'cp-word', text: movement }) : '', rest);
     } else next.textContent = unsure.size ? 'See your list' : 'Finish';
     // With only the names hidden every picture is there already.

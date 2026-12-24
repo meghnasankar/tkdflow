@@ -152,10 +152,10 @@ function renderNews(form) {
   return `<h3 id="new-in-form">${newsTitle(form)}</h3>\n<p>${newsIntro(form)}</p>\n<dl class="form-news">\n${kinds.join('\n')}\n</dl>${also || ''}`;
 }
 
-/** From a lesson to what a belt test asks besides the form. ATA has no word list and no theory questions here, so its lessons lead to the plan only. */
+/** From a lesson to what a belt test asks besides the form. ATA has no word list and no theory questions here, so its lessons lead to the checklist only. */
 export function renderTestWays(form) {
   const words = form.category === 'ata' ? [] : [[`/words.html?org=${form.category}`, 'Korean words'], [`/theory.html?form=${form.id}`, 'theory']];
-  const ways = [[`/belt-test.html?form=${form.id}#bt-plan`, 'plan'], ...words].map(([href, text]) => `<a href="${href}">${text}</a>`);
+  const ways = [[`/belt-test.html?form=${form.id}#bt-plan`, 'checklist'], ...words].map(([href, text]) => `<a href="${href}">${text}</a>`);
   return `<p class="lesson-test-ways">Belt test: ${ways.join(' ')}</p>`;
 }
 

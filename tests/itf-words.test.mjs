@@ -54,7 +54,7 @@ test('a word that ITF lists have too is not said to be WT’s alone, and an ITF 
  for(const [id,other] of [['naeryeo-makgi','Najunde Makgi'],['ollyeo-makgi','Chukyo Makgi']]){const t=inStyle(byId.get(id),'itf');assert.equal(t.lesson,null,id);assert.ok(t.plain.includes(other),id);assert.equal(byId.get(byId.get(id).elsewhere.word).term,other);}
  for(const [id,word] of [['an-makgi','anuro'],['bakkat-makgi','yop-makgi']])assert.equal(byId.get(id).elsewhere?.word,word,id);
  for(const t of WT.filter(x=>x.itf?.example)){
-  const [,form,n]=t.itf.example.href.match(/^\/((?:chon-ji|dan-gun|do-san|won-hyo|yul-gok|joong-gun))\.html\?pose=(\d+)$/),name=read(`companions/${form}.html`).match(new RegExp(`<li id="pose-${n}">[^]*?<span class="cp-name">([^<]+)`))[1];
+  const [,form,n]=t.itf.example.href.match(/^\/((?:chon-ji|dan-gun|do-san|won-hyo|yul-gok|joong-gun))\.html\?pose=(\d+)$/),name=read(`companions/${form}.html`).match(new RegExp(`<li id="pose-${n}">[^]*?<span class="cp-name"[^>]*>([^<]+)`))[1];
   assert.ok(t.itf.example.label.endsWith(`pose ${n}: ${name.trim()}`),`${t.id}: ${name}`);
  }
 });

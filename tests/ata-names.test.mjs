@@ -121,7 +121,7 @@ test('the text version and both sheets show the two names, the segments and one 
   } finally { env.restore?.(); }
   // In a kick with the left leg she stands at the left of the picture: there the line has to go to the right of her head on the chart, in every form.
   const right = [], leftKicks = [];
-  for (const f of forms) for (const [, n, part, name] of read(`companions/${f.id}.html`).matchAll(/<li id="pose-(\d+)"><p class="(cp-part[^"]*)">.*?<span class="cp-name">([^<]+)</g)) {
+  for (const f of forms) for (const [, n, part, name] of read(`companions/${f.id}.html`).matchAll(/<li id="pose-(\d+)"><p class="(cp-part[^"]*)">.*?<span class="cp-name"[^>]*>([^<]+)</g)) {
     if (part.split(' ').includes('is-right')) right.push(`${f.id} ${n}`);
     if (/^Left .*kick/i.test(name)) leftKicks.push(`${f.id} ${n}`);
   }

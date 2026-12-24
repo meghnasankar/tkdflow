@@ -77,7 +77,7 @@ test('every source is a text with a title and a link, and nobody is said to have
   if(f.category==='ata'){assert.match(part,/<p>The movements have no Korean names here, because we found no source for them\.<\/p>/);assert.equal(links.length,0);continue;}
   assert.match(part,/Your school may use other words\./,f.id);
   if(f.category==='itf')assert.equal(links[0],ITF.sources.booklets[f.id].url,`${f.id}: its own booklet`);else assert.ok(links.includes(WT.sources['Kukkiwon 2011'].url));
-  assert.equal(part.includes('A pose without one'),without.some(([id])=>id===f.id),`${f.id} says so where a name is missing`);
+  assert.equal(part.includes('Where a movement has no Korean name here'),without.some(([id])=>id===f.id),`${f.id} says so where a name is missing`);
  }
 });
 

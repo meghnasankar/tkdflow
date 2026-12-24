@@ -415,7 +415,7 @@ describe('page wiring', () => {
   test('canvas description identifies the selected pose by its movement, with no second number', () => {
     POSES.forEach((pose, i) => {
       const d = poseDescription(pose, i), label = officialLabel(pose);
-      assert.ok(d.startsWith(`3D character, ${label ? label.replace('Movement', 'movement') : i ? 'the return to ready' : 'the ready position'}: ${pose.name}`), d);
+      assert.ok(d.startsWith(`3D character${label ? `, ${label.replace('Movement', 'movement')}` : ''}: ${pose.name}`), d);   // the ready position has no number, and its name says it
       assert.doesNotMatch(d, /pose \d/, 'no number of a pose beside the movement');
     });
     const descs = new Set(POSES.map((p, i) => poseDescription(p, i)));
