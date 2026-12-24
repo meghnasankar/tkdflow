@@ -8,6 +8,9 @@ const $=id=>document.getElementById(id);
 const items=[...document.querySelectorAll('#ft-checklist li[data-item]')];
 const scoped=[...document.querySelectorAll('#main [data-org]:not(li[data-item]),#main [data-discipline]:not(li[data-item])')];
 const scopeOf=el=>({orgs:parseScope(el.dataset.org),disciplines:parseScope(el.dataset.discipline)});
+// Words for one organization that stand beside words for all: hidden until it is chosen (data-chosen in the page).
+const chosen=[...document.querySelectorAll('#main [data-chosen]')];
+const plans=[...document.querySelectorAll('#main a[data-to="plan"]')];
 const known=new Set(items.map(li=>li.dataset.item));
 let store=createChecklistStore(undefined,{known});
 let ctx=parseContext(location.search);
@@ -28,6 +31,9 @@ function updateElsewhere(){
 function render(){
  $('ft-org').value=ctx.org;$('ft-discipline').value=ctx.discipline;
  for(const el of scoped)el.hidden=!applies(scopeOf(el),ctx);
+ for(const el of chosen)el.hidden=el.dataset.chosen!==ctx.org;
+ $('ft-parents-choice').hidden=ctx.org==='all';$('ft-parents-choice-text').textContent=`Here the facts about ${ORGS[ctx.org].label} come first.`;
+ for(const link of plans)link.setAttribute('href',`/belt-test.html?for=tournament${ctx.org==='ata'?'&org=ata':''}#bt-plan`);   // the plan knows ATA too; the other organizations are not one style there
  const ticks=store.get(contextKey(ctx));
  for(const li of items){
   li.hidden=!applies(scopeOf(li),ctx);
@@ -35,7 +41,7 @@ function render(){
  }
  $('ft-print-context').textContent=`Showing guidance for ${contextLabel(ctx)}.`;
  $('ft-choice').hidden=contextKey(ctx)===contextKey(DEFAULT_CONTEXT);$('ft-choice-text').textContent=`Shown: ${contextLabel(ctx)}.`;
- updateProgress();updateElsewhere();
+ openRing();updateProgress();updateElsewhere();
 }
 /** A link into a fold, or to a part whose text is folded, opens it: the reader asked for just that. */
 function unfold(){
@@ -47,17 +53,27 @@ function unfold(){
  const closed=folds.filter(fold=>!fold.open);for(const fold of closed)fold.open=true;
  if(closed.length)target.scrollIntoView();   // the page has grown while the browser was on its way, or it found nothing in a closed fold
 }
-function setContext(next){
+/** What happens in the ring at the chosen organization is open: it is one list then, and no longer a choice of five. */
+let ringOf='all';
+function openRing(){
+ if(ctx.org===ringOf)return;   // a fold that the reader has closed stays closed
+ ringOf=ctx.org;
+ for(const fold of document.querySelectorAll('#ft-ring .ft-fold'))fold.open=ctx.org!=='all'&&parseScope(fold.dataset.org).includes(ctx.org);
+}
+/** The part for parents above the lists grows and shrinks with the choice. Safari does not follow, so the list that was used is put back to its place. */
+function setContext(next,used=null){
+ const before=used&&used.getBoundingClientRect().top;
  ctx={...ctx,...next};
  history.replaceState(null,'',`${location.pathname}${contextQuery(ctx)}${location.hash}`);
  $('ft-copy-status').textContent='';
  render();
+ const moved=used?used.getBoundingClientRect().top-before:0;if(moved)window.scrollBy({top:moved,behavior:'instant'});
 }
 
 $('ft-context').hidden=false;$('ft-tools').hidden=false;
 $('ft-context').addEventListener('submit',e=>e.preventDefault());
-$('ft-org').addEventListener('change',e=>setContext({org:Object.hasOwn(ORGS,e.target.value)?e.target.value:'all'}));
-$('ft-discipline').addEventListener('change',e=>setContext({discipline:Object.hasOwn(DISCIPLINES,e.target.value)?e.target.value:'both'}));
+$('ft-org').addEventListener('change',e=>setContext({org:Object.hasOwn(ORGS,e.target.value)?e.target.value:'all'},e.target));
+$('ft-discipline').addEventListener('change',e=>setContext({discipline:Object.hasOwn(DISCIPLINES,e.target.value)?e.target.value:'both'},e.target));
 for(const li of items)li.querySelector('input').addEventListener('change',()=>{
  store.set(contextKey(ctx),visibleItems().filter(x=>x.querySelector('input').checked).map(x=>x.dataset.item));
  updateProgress();updateElsewhere();

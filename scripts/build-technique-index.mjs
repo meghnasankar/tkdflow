@@ -3,7 +3,7 @@
    other lesson, the same createFormMotion() POSES the lesson page plays.
    Nothing is invented: group names are the lesson's own technique wording with
    only a leading Left/Right removed, rows use each pose's own name, official
-   label and Korean text (Taegeuk Il Jang only), and every link is the lesson's
+   label and Korean name (js/lib/move-names.js), and every link is the lesson's
    real 1-based ?pose=N link. The first (ready) and last (return) poses of each
    lesson are not techniques and are left out; mid-form ready positions stay.
 
@@ -12,10 +12,10 @@
    copied verbatim. The page loads it only when a visitor opts in to "Also
    search spoken instructions"; it is never embedded in the HTML.
 
-   And js/lib/technique-names.js: the group names (and Taegeuk Il Jang's Korean
-   ones) and the stances the instructions name, each with the lessons it is in,
-   so that the forms library can tell a technique from a form's name and link
-   to it.
+   And js/lib/technique-names.js: the group names, the Korean ones and the
+   stances, each with the lessons it is in, so that the forms library can tell a
+   technique from a form's name and link to it, and what each style calls a
+   stance, for the finder.
 
    Usage: node scripts/build-technique-index.mjs           rewrite the three files
           node scripts/build-technique-index.mjs --check   fail if one is stale */
@@ -23,8 +23,12 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createFormMotion } from '../js/animation/form-motion.js';
 import { POSES as TAEGEUK_1 } from '../js/lessons/taegeuk-1-data.js';
+import * as TAEGEUK_1_MOTION from '../js/animation/taegeuk-1-motion.js';
+import { withNames, nameLine } from '../js/lib/move-names.js';
+import { moveNames } from './form-notes.mjs';
 import { officialLabel } from '../js/lib/lesson-nav.js';
 import { ORGS } from '../js/lib/catalog.js';
+import { withArticle } from '../js/lib/move-quiz.js';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (p) => readFileSync(new URL(p, ROOT), 'utf8');
@@ -39,14 +43,23 @@ const sentence = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const groupKey = (text) => String(text).trim().toLowerCase().replace(/^(left|right)\s+/, '').replace(/\s+/g, ' ');
 export const slug = (key) => key.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** The poses a lesson page actually shows, with the technique words of each. */
+/** What the page calls a stance, and each other name of it in a style: the ITF's own English word, the Korean one and its Hangul. */
+const OURS = { crane: 'one-leg stance' };
+const STANCE_NAMES = Object.fromEntries(Object.keys(STYLE).map((style) => {
+  const list = Object.entries(moveNames({ category: style })?.stances ?? { front: {}, back: {}, horse: {} });
+  return [style, Object.fromEntries(list.map(([key, { ko, name, also = [] }]) => [key, [OURS[key] || `${key} stance`, ...also, name, ko].filter(Boolean).map((word) => word.replace(/ ?A$/, ''))]))];
+}));
+
+/** The poses a lesson page actually shows, with the technique words and the stance of each. A kick is no stance: the plan has the one after it. */
 export function lessonPoses(form) {
+  const stance = (plan) => (!plan?.kick && STANCE_NAMES[form.category][plan?.after?.stance] ? plan.after.stance : '');
   if (form.id === 'taegeuk-1') {
-    return TAEGEUK_1.map((pose) => ({ pose, techniques: pose.name.split(' + ').map(groupKey) }));
+    return withNames(TAEGEUK_1, moveNames(form), form.id).map((pose, i) => ({ pose, stance: stance(TAEGEUK_1_MOTION.referencePlans[i]), techniques: pose.name.split(' + ').map(groupKey) }));
   }
   const motion = createFormMotion(JSON.parse(read(`data/lessons/${form.id}.json`)));
-  return motion.POSES.map((pose, i) => ({
+  return withNames(motion.POSES, moveNames(form), form.id).map((pose, i) => ({
     pose,
+    stance: stance(motion.referencePlans[i]),
     techniques: (motion.referencePlans[i]?.actions || []).map((a) => groupKey(a.type.replaceAll('-', ' '))),
   }));
 }
@@ -59,14 +72,14 @@ export function buildTechniqueIndex(forms = JSON.parse(read('data/forms.json')))
   for (const form of lessons) {
     const poses = lessonPoses(form);
     lessonsOut.push({ id: form.id, poseCount: poses.length });
-    poses.forEach(({ pose, techniques }, i) => {
+    poses.forEach(({ pose, stance, techniques }, i) => {
       if (i === 0 || i === poses.length - 1) return; // starting ready and closing return
       for (const key of new Set(techniques)) {
         if (!groups.has(key)) groups.set(key, new Map());
         const byForm = groups.get(key);
         if (!byForm.has(form.id)) byForm.set(form.id, []);
         byForm.get(form.id).push({
-          n: i + 1, name: pose.name, label: officialLabel(pose), korean: pose.korean || '', kihap: !!pose.kihap,
+          n: i + 1, name: pose.name, label: officialLabel(pose), korean: pose.korean, roman: pose.roman, itf: pose.itf, stance, kihap: !!pose.kihap,
         });
       }
     });
@@ -92,9 +105,10 @@ export function indexStats(index) {
 }
 
 function renderRow(form, row) {
-  return `<li><a href="${form.href}?pose=${row.n}#player">Pose ${row.n} · ${esc(row.name)}</a>`
+  const names = nameLine(row).map(({ text, lang }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : esc(text))).join('');
+  return `<li${row.stance ? ` data-stance="${row.stance}"` : ''}><a href="${form.href}?pose=${row.n}#player">Pose ${row.n} · ${esc(row.name)}</a>`
     + (row.label ? ` <span class="tf-ref">${esc(row.label)}</span>` : '')
-    + (row.korean ? ` <span class="tf-ko" lang="ko">${esc(row.korean)}</span>` : '')
+    + (names ? ` <span class="tf-ko">${names}</span>` : '')
     + (row.kihap ? ' <span class="tf-kihap">kihap</span>' : '')
     + '</li>';
 }
@@ -110,14 +124,20 @@ export function renderMeaning(group, terms, styleOf) {
   return `<p class="tf-word">${label}: ${[found.filter((t) => !t.hand), found.filter((t) => t.hand)].filter((part) => part.length).map((part) => either(part.map(link))).join(' with ')}</p>\n`;
 }
 
+/** The line that links a group to the pages that say how to do it, step by step (layout/basics.json), or nothing. */
+function renderHowTo(group, techniques) {
+  const found = techniques.filter((t) => t.technique === group.key);
+  return found.length ? `<p class="tf-word">Step by step: ${found.map((t) => `<a href="/techniques/${t.slug}.html">How to do ${esc(withArticle(t.name.toLowerCase()))}</a>`).join(' · ')}</p>\n` : '';
+}
+
 export function renderGroups(index) {
-  const terms = JSON.parse(read('data/glossary.json')).terms;
+  const terms = JSON.parse(read('data/glossary.json')).terms, { techniques } = JSON.parse(read('layout/basics.json'));
   const forms = new Map(index.forms.map((f) => [f.id, f]));
   return index.groups.map((g) => {
     const poses = g.forms.reduce((n, f) => n + f.rows.length, 0);
     return `<details class="tf-group" id="t-${slug(g.key)}"><summary><span class="tf-name">${esc(sentence(g.key))}</span> `
       + `<span class="tf-count">${poses} pose${poses === 1 ? '' : 's'} · ${g.forms.length} form${g.forms.length === 1 ? '' : 's'}</span></summary>\n`
-      + renderMeaning(g, terms, (id) => forms.get(id).style)
+      + renderMeaning(g, terms, (id) => forms.get(id).style) + renderHowTo(g, techniques)
       + g.forms.map((f) => {
         const form = forms.get(f.id);
         return `<div class="tf-form" data-form="${f.id}"><p class="tf-form-name">${esc(form.name)} <span>${STYLE[form.style]}</span></p><ul aria-label="${esc(form.name)} poses">`
@@ -137,7 +157,7 @@ export function renderStyleOptions() {
 
 export function renderStats(index) {
   const s = indexStats(index);
-  return `<p class="tf-stats">${s.poses} technique poses from all ${index.lessons.length} lessons, in ${s.groups} technique groups (each lesson’s opening and closing ready poses aren’t counted).</p>`;
+  return `<p class="tf-summary" id="tf-summary" role="status">${s.groups} techniques in ${s.poses} study poses, from all ${index.lessons.length} lessons.</p>`;
 }
 
 /** The indexed poses' own spoken instructions, keyed "<lesson id>:<1-based pose>"
@@ -164,23 +184,28 @@ export function buildTechniqueCues(index = buildTechniqueIndex()) {
 export const renderCues = (index) => `${JSON.stringify(buildTechniqueCues(index), null, 1)}\n`;
 
 /** Every technique's name, once, with the ids of the lessons it is in: the group names, the names of poses that have a word their group lacks
- *  (“rising elbow strike”), then the Korean ones without their side. And the stances, which the spoken instructions name and the poses hardly
- *  ever (“Right bending ready stance”). */
+ *  (“rising elbow strike”), the ITF's English ones and the Korean ones without their side. By themselves the Korean ones in our letters, which are
+ *  compared more strictly. And the stances. */
 export function renderNames(index) {
-  const rows = index.groups.flatMap((g) => g.forms.flatMap((f) => f.rows.map((r) => ({ id: f.id, key: g.key, korean: r.korean, name: r.name.toLowerCase().replace(/\b(?:left|right) |\+ /g, '') }))));
+  const rows = index.groups.flatMap((g) => g.forms.flatMap((f) => f.rows.map((r) => ({ id: f.id, key: g.key, korean: r.korean, roman: r.roman, itf: r.itf, stance: r.stance, name: r.name.toLowerCase().replace(/\b(?:left|right) |\+ /g, '') }))));
   const groups = index.groups.map((g) => g.key), within = (name) => groups.some((group) => name.split(' ').every((word) => group.includes(word)));
   /** name → the lessons it is in, from pairs of a name and a lesson. */
   const collect = (pairs) => { const found = new Map(); for (const [name, id] of pairs) if (name) found.set(name, (found.get(name) || new Set()).add(id)); return found; };
   const sorted = (found) => [...found].sort(([a], [b]) => (a < b ? -1 : 1));
   const poses = sorted(collect(rows.map((r) => [r.name, r.id]))), korean = sorted(collect(rows.flatMap((r) => r.korean.split(' · ').map((name) => [name.replace(/^(?:왼|오른)\s+/, ''), r.id]))));
-  const spoken = Object.entries(buildTechniqueCues(index).cues).flatMap(([pose, text]) => (text.toLowerCase().match(/[a-z-]+ stance\b/g) || []).map((name) => [name, pose.split(':')[0]]));
-  const names = [...collect(rows.map((r) => [r.key, r.id])), ...poses.filter(([name]) => !within(name) && !name.endsWith(' stance')), ...korean];
-  const stances = sorted(collect([...spoken, ...rows.filter((r) => r.name.endsWith(' stance')).map((r) => [r.name, r.id])]));
+  // “ITF: high side block, sitting stance” is a technique and a stance; the stance is in the other list.
+  const theirs = sorted(collect(rows.map((r) => [r.itf.split(', ')[0].toLowerCase(), r.id]))).filter(([name]) => !groups.includes(name) && !/stance\b/.test(name));
+  const letters = sorted(collect(rows.flatMap((r) => r.roman.split(' · ').map((name) => [name.replace(/^(?:Wen|Oreun)-/, '').toLowerCase(), r.id]))));
+  const styleOf = new Map(index.forms.map((f) => [f.id, f.style])), held = rows.filter((r) => r.stance).flatMap((r) => STANCE_NAMES[styleOf.get(r.id)][r.stance].map((name) => [name.toLowerCase(), r.id]));
+  const names = [...collect(rows.map((r) => [r.key, r.id])), ...poses.filter(([name]) => !within(name) && !name.endsWith(' stance')), ...theirs, ...korean];
+  const stances = sorted(collect(held));
   const order = index.forms.map((f) => f.id), ids = (where) => order.filter((id) => where.has(id)).join(' ');
   const list = (found) => found.map(([name, where]) => `  '${name.replace(/['\\]/g, '\\$&')}': '${ids(where)}',`).join('\n');
   return `/* Generated by scripts/build-technique-index.mjs from the lessons (run: npm run sync). Do not edit.
    Each technique, and each stance, with the lessons it is in. */\nexport const TECHNIQUES = Object.freeze({\n${
-    list(names)}\n});\nexport const STANCES = Object.freeze({\n${list(stances)}\n});\n`;
+    list(names)}\n});\nexport const KOREAN_NAMES = Object.freeze({\n${list(letters)}\n});\nexport const STANCES = Object.freeze({\n${list(stances)}\n});
+/** What a style calls the stances of its poses, for the technique finder: the lessons' own word first. */
+export const STANCE_NAMES = Object.freeze(${JSON.stringify(STANCE_NAMES)});\n`;
 }
 
 const BLOCKS = {

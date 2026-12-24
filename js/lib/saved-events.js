@@ -47,7 +47,7 @@ export function createSavedStore(source=()=>globalThis.localStorage){
 
 /** "March 5 – 7, 2027" as everywhere on the site. */
 export function datesInWords({start,end,year}){
- if(!start)return `${year?`${year}, `:''}dates to be announced`;
+ if(!start)return `${year?`${year}, `:''}no date yet`;
  const day=iso=>new Date(`${iso}T00:00:00Z`);
  return new Intl.DateTimeFormat('en-US',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).formatRange(day(start),day(end));
 }

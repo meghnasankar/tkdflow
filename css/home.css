@@ -50,10 +50,6 @@
 .feature-link:hover { text-decoration: underline; }
 .feature-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; }
 .feature-links .feature-link { margin-top: 0; padding: 4px 0; }
-.feature-state { display: inline-block; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 3px 10px; border-radius: 12px; }
-.feature-state.available { background: #D1FAE5; color: #065F46; }
-.feature-state.progress { background: var(--gold-light); color: var(--gold-dark); }
-.feature-state.preview { background: #E6EAF0; color: var(--navy); }
 
 .cta-banner { background: linear-gradient(135deg, var(--navy), #1a2a3a); border-radius: var(--radius-lg); padding: 48px 56px; display: flex; justify-content: space-between; align-items: center; gap: 32px; }
 .cta-banner h2 { color: white; margin-bottom: 10px; }
@@ -65,8 +61,18 @@
   .cta-banner-actions { flex-direction: row; flex-wrap: wrap; }
 }
 @media (max-width: 480px) {
-  .hero-content { padding: 48px 16px; }
+  .hero-content { padding: 32px 16px 48px; }
   .hero-actions .btn { width: 100%; }
+}
+/* Large letters on a phone (150 % of the usual size, or Safari's own zoom): the first button comes before the sentence, so that the first
+   screen has one. The sentence has no link, so the order of the Tab key stays the one that is seen. */
+@media (max-width: 19em) {
+  .hero-content { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding-top: 16px; }
+  .hero-content > * { order: 2; max-width: 100%; }
+  .hero-eyebrow, .hero h1, .hero-sub + .hero-actions { order: 1; }
+  .hero-eyebrow, .hero h1 { margin-bottom: 12px; }
+  .hero-actions { width: 100%; }
+  .hero-actions .btn { padding: 12px 16px; }
 }
 
 .founder-teaser { border-left: 4px solid var(--red); padding: 8px 0 8px 24px; max-width: 760px; }

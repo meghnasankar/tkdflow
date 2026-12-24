@@ -20,6 +20,12 @@ Bookmark, pose and practice updates are independent patches. Concurrent pending 
 
 Browser saves are not automatically uploaded at sign-in. An explicit My learning action copies saved choices and missing progress into the account, preserving existing account study positions. Browser-only records remain separate.
 
+## Parts of a form and the plan for some days
+
+`js/lib/form-parts.js` holds the parts of all 23 forms, once: the first movement of each part. The choices under Practice, the headings in the list of poses, the plan under the player ("Learn it part by part") and the lines in the text versions are all made from it (`npm run sync` after a change). A link can hold a part (`?part=2#player`) or chosen movements (`?moves=17-20#player`).
+
+Days that are checked off in the plan are kept only in this browser, under `tkdflow.formDays.v1`, a list of day numbers for each form. They are not part of the account and are not study records. The switch "One move at a time" is kept with the other player settings under `tkdflow.player.v1`; the chosen part is not kept.
+
 ## Deployment
 
 Apply `supabase/learning.sql` to staging before publishing the frontend. It adds one private table and narrow functions, preserving existing profiles, discussions, roles and eligibility. There is no public learning feed or new moderator role. The table has RLS and no direct client-table grants; function calls require the signed-in user's matching account ID, confirmed email and valid profile. Only the 23 published lesson IDs and bounded pose indexes are accepted. Auth-user deletion cascades study records.

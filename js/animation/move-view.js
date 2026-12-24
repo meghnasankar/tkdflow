@@ -1,4 +1,4 @@
-/* The figure of "Which move is this?" (move-quiz.html): one renderer and one figure for the whole visit; only the movement changes.
+/* The figure of "Which move is this?" (move-quiz.html) and of the pages of one technique (techniques/): one renderer and one figure for the whole visit; only the movement changes.
    The look is the lessons' (lesson-view.js). */
 import * as THREE from '../../vendor/three/three.module.js';
 import {createAvatar} from './avatar.js';
@@ -16,12 +16,12 @@ export function createMoveView(canvas,{onReady=()=>{},onError=()=>{},onPlay=()=>
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(FOV,1,.1,40);scene.background=new THREE.Color(0xe8edf1);scene.fog=new THREE.Fog(0xe8edf1,8,16);
  const actor=createAvatar({onReady(){onReady();begin();},onError}),contacts=createContactShadows(),lights=createLights(scene);
  scene.add(createStage({size:10}),contacts.root,actor.root);
- let clip=null,rig=null,clock=0,last=0,playing=false,paused=false,frame=0,on=true;
+ let clip=null,rig=null,clock=0,last=0,pace=1,playing=false,paused=false,frame=0,on=true;
  const request=()=>{if(!frame&&on&&clip&&actor.ready)frame=requestAnimationFrame(draw);};
  function draw(now){
   frame=0;const step=last?Math.min(.1,(now-last)/1000):0;last=playing?now:0;
   if(playing){
-   clock+=step;
+   clock+=step*pace;
    if(clock>=clip.time.length){if(calm()){clock=clip.time.length;set(false);}else clock=0;}   // with reduced motion it runs once, when asked
   }
   const time=clip.time.at(clock),pose=clip.sample(time);actor.applyPose(pose);contacts.update(pose);lights.follow(pose.pelvis);
@@ -54,6 +54,8 @@ export function createMoveView(canvas,{onReady=()=>{},onError=()=>{},onPlay=()=>
    rig.drag(start-rig.state.azimuth,ELEVATION-rig.state.elevation);onTurn(start===front?'front':'');begin();
   },
   play(value){paused=!value;if(value&&clip&&clock>=clip.time.length)clock=0;set(value);},
+  /** Half as fast, for the pages of one technique (js/pages/basic.js). */
+  slow(value){pace=value?.5:1;},
   look(name){if(!rig)return;rig.turn(wrap(anglesOf(clip)[name]-rig.state.azimuth));rig.tilt(ELEVATION-rig.state.elevation);onTurn(name);request();},
   /** Nothing is drawn while the figure isn't on the page. */
   rest(value){on=!value;last=0;if(value){cancelAnimationFrame(frame);frame=0;}else{size();request();}},

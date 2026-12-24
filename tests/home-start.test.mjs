@@ -96,3 +96,13 @@ test('what the script knows about each lesson is what the lesson has: every pose
   try{assert.equal(/movement (\d+)$/.exec(p.button()[0])?.[1],pose.official?String(pose.official[0]):undefined,`${f.id}, pose ${i+1}`);}finally{p.restore();}
  });
 });
+
+test('the first sentence says what a form is; with large letters on a phone the first button stands before it, at the usual size after it',()=>{
+ const hero=HOME.slice(HOME.indexOf('class="hero-sub"'),HOME.indexOf('id="hero-main"'));assert.match(hero,/^class="hero-sub">A form is a set order of [^.]*alone\./);
+ const css=read('css/home.css'),[,em,rules]=/@media \(max-width: ([\d.]+)em\) \{([^]*?)\n\}/.exec(css);
+ // In a query 1em is the size of the letters that the visitor chose: 16 px, or 24 px at 150 %.
+ assert.ok(em*16<320,'a small phone with the usual letters keeps the usual order');assert.ok(em*24>=430,'every phone at 150 % has the other one');
+ const order=s=>Number(new RegExp(`${s}[^{}]*\\{[^}]*order: (\\d)`).exec(rules)?.[1]);
+ assert.match(rules,/\.hero-content \{ display: flex; flex-direction: column;/);assert.equal(order('\\.hero-sub \\+ \\.hero-actions'),1);assert.equal(order('\\.hero-content > \\*'),2);
+ assert.match(HOME,/<p class="hero-sub">[^\n]*<\/p>\s*<div class="hero-actions">\s*<a [^>]*id="hero-main"/,'the button is the one right after the sentence');
+});

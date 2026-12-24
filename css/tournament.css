@@ -52,6 +52,18 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 .ft-choice { margin-top: 12px; }
 .ft-to-parents a { padding-block: 3px; }   /* 24 px for a finger */
 
+/* In the ring: numbered steps. */
+.ft-steps { display: grid; gap: 8px; margin: 8px 0; padding-left: 24px; list-style: decimal; line-height: 1.6; color: var(--gray-600); }
+.ft-steps li::marker { font-weight: 700; color: var(--navy); }
+.ft-steps strong, #ft-ring .ft-list strong { color: var(--gray-800); }
+#ft-ring .ft-fold h3 { margin: 18px 0 6px; font-size: 1.05rem; scroll-margin-top: 90px; }
+#ft-ring .ft-fold p { color: var(--gray-600); line-height: 1.6; }
+#ft-ring .ft-fold > * + p { margin-top: 10px; }
+#ft-ring .ft-list { gap: 8px; line-height: 1.6; }
+#ft-ring .ft-fold .ft-ref { margin-top: 8px; color: var(--gray-500); font-size: .85rem; line-height: 1.5; }
+#ft-ring .ft-fold + p { margin-top: 12px; }
+#ft-ring a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+
 /* How forms are judged: one part per organization, small tables that fit a 320 px phone. */
 .ft-judge { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--gray-200); }
 .ft-judge h3, #ft-judged-practice { font-size: 1.2rem; margin-bottom: 8px; scroll-margin-top: 90px; }
@@ -74,6 +86,7 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 .content-section > .ft-chips { margin-top: 14px; }
 .ft-chips a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 4px 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); }
 .ft-chips a:hover { border-color: var(--red); }
+.ft-judged-forms { margin-top: 12px; }
 
 .ft-tools { margin: 12px 0 18px; padding: 14px 16px; border-left: 3px solid var(--navy); background: var(--gray-50); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; display: grid; gap: 6px; }
 .ft-actions .btn-sm, .ft-elsewhere .btn-sm { min-height: 44px; }
@@ -116,9 +129,10 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 /* Print: the chosen context's checklist with its context line and source links. */
 @media print {
   header, footer, .skip-link, .page-hero, .ft-toc, .ft-context, .ft-actions, .ft-elsewhere, #ft-storage, #ft-copy-status,
-  #ft-parents, .ft-to-parents, #ft-choice, #ft-levels, #ft-disciplines, #ft-judged, #ft-questions, #ft-glossary, .ft-notice + .ft-toc { display: none !important; }
+  #ft-parents, .ft-to-parents, #ft-choice, #ft-levels, #ft-ring, #ft-disciplines, #ft-judged, #ft-questions, #ft-glossary, .ft-notice + .ft-toc { display: none !important; }
   body { background: #fff; color: #000; }
   .ft-main { padding: 0; max-width: none; }
+  .ft-read-here { display: none !important; }   /* sources of parts that are not printed */
   .ft-notice { border: 1px solid #000; background: none; color: #000; }
   .ft-items li { break-inside: avoid; border-color: #999; }
   .ft-items input { accent-color: #000; }

@@ -42,13 +42,13 @@ export function poseLinkProblemText(problem, count) {
 }
 
 /**
- * Build a link to a pose. Uses the page's own origin (so preview and local
+ * Build a link to a pose, or to what `search` names instead (a part: partQuery() in form-parts.js). Uses the page's own origin (so preview and local
  * links stay on the same host) and a fixed path; nothing from the current
  * URL other than the origin is copied. Non-http(s) origins get a relative link.
  */
-export function poseUrl(origin, index, path = LESSON_PATH) {
+export function poseUrl(origin, index, path = LESSON_PATH, search = `?${POSE_PARAM}=${Math.trunc(index) + 1}`) {
   const safePath = /^\/[a-z0-9-]+\.html$/.test(path) ? path : LESSON_PATH;
-  const query = `?${POSE_PARAM}=${Math.trunc(index) + 1}${PLAYER_HASH}`;
+  const query = `${search}${PLAYER_HASH}`;
   let base;
   try { base = new URL(String(origin)); } catch { base = null; }
   if (!base || (base.protocol !== 'http:' && base.protocol !== 'https:')) return `${safePath}${query}`;
@@ -61,9 +61,10 @@ export function poseUrl(origin, index, path = LESSON_PATH) {
  *   (calling start() again does nothing).
  * - Fragment-only navigation (the skip link) leaves the pose alone.
  * - Every applied link selects its pose PAUSED (player.select always pauses).
- * - push(index): selects the pose paused and records its link without reloading.
+ * - push(index, url): selects the pose paused and records its link, or the one given, without reloading.
+ * - elsewhere(search): asked when the address names no pose; gives the pose to stand at (0-based), or null.
  */
-export function createPoseHistory({ win, player, count, path = LESSON_PATH, onProblem = () => {} }) {
+export function createPoseHistory({ win, player, count, path = LESSON_PATH, onProblem = () => {}, elsewhere = () => null }) {
   let started = false;
   let lastSearch = null;
   const apply = () => {
@@ -72,7 +73,9 @@ export function createPoseHistory({ win, player, count, path = LESSON_PATH, onPr
     lastSearch = search;
     const { index, problem } = parsePoseParam(search, count);
     onProblem(problem);
+    const other = index === null && !problem ? elsewhere(search) : null;
     if (index !== null) player.select(index, 'link');
+    else if (other !== null) player.select(other, 'part-link');
     else if (problem || player.index !== 0) player.select(0, 'link');
   };
   const onPop = () => apply();
@@ -83,9 +86,9 @@ export function createPoseHistory({ win, player, count, path = LESSON_PATH, onPr
       apply();
       win.addEventListener('popstate', onPop);
     },
-    push(index) {
+    push(index, link = null) {
       player.select(index, 'link');
-      const url = poseUrl(win.location.origin, player.index, path);
+      const url = link ?? poseUrl(win.location.origin, player.index, path);
       const target = new URL(url, win.location.href);
       if (target.search + target.hash !== win.location.search + win.location.hash) {
         win.history.pushState(null, '', url);
@@ -195,18 +198,19 @@ export async function copyText(text, { clipboard, timeoutMs = 3000, schedule = s
   try { return await Promise.race([attempt, deadline]); } finally { cancel(timer); }
 }
 
-export function copyStatusText(result, poseNumber) {
-  if (result.ok) return `Link to pose ${poseNumber} copied.`;
-  return `Could not copy automatically. The link to pose ${poseNumber} is selected below; copy it with your keyboard or menu.`;
+/** `what` the link leads to, in words: “pose 7”, “part 2”. */
+export function copyStatusText(result, what) {
+  if (result.ok) return `Link to ${what} copied.`;
+  return `Could not copy automatically. The link to ${what} is selected below; copy it with your keyboard or menu.`;
 }
 
 /**
- * Hand a pose to the browser's share sheet.
+ * Hand a pose or a part to the browser's share sheet: `words` name it (“pose 5”), `say` tells more (“pose 5: Left low block”).
  * @returns {Promise<'shared'|'closed'|'failed'>} 'closed' when the visitor shut the sheet or it is still open: nothing to report.
  */
-export async function sharePose({ title, pose, index, url }, nav) {
+export async function sharePose({ title, words, say, url }, nav) {
   try {
-    await nav.share({ title: `${title}, pose ${index + 1}`, text: `${title}, pose ${index + 1}: ${pose.name}`, url });
+    await nav.share({ title: `${title}, ${words}`, text: `${title}, ${say}`, url });
     return 'shared';
   } catch (error) {
     return ['AbortError', 'InvalidStateError'].includes(error?.name) ? 'closed' : 'failed';

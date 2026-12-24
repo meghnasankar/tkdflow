@@ -1,0 +1,22 @@
+{
+ "about": "What scripts/build-theory.mjs cannot take from another file of the site for the theory questions (theory.html): the wording of the questions about history, the clearly wrong answers for the tenets and the student oath, and what the Kukkiwon says of Koryo (“stands” is the short answer, “text” the sentence below it). The dates themselves come from the timeline in history.html (“event”).",
+ "checked": "2026-12-24",
+ "listed": [
+  { "title": "International Taekwon-Do New Zealand: syllabus sheets for the color belts", "where": "each sheet has a theory part, with Korean words, the history of the pattern, belt colors, tenets, the oath and the founder", "url": "https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Syllabus-Check-Sheets.pdf" },
+  { "title": "Theory tests for the color belts, by a New Zealand club, in the TKD Digital Library", "where": "the dates of the name and of the ITF (page 1), the number of movements and counting to ten (page 8), the founder and the tenets (page 9)", "url": "https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Coloured-Belt-Theory-Tests-1.pdf" },
+  { "title": "Oxford University Taekwondo Club: syllabus for the 10th kup", "where": "the founder, the white belt, the tenets, and the dates of the name and of the ITF", "url": "https://users.ox.ac.uk/~outkd/10kup.html" },
+  { "title": "Danish Taekwondo Federation: rules for gradings, 2012 (PDF, in Danish)", "where": "words for each grade, history for the 3rd kup, and a written test on techniques, forms and federations for black belts", "url": "https://www.taekwondo.dk/files/Dokumenter/Statisk/Love_Politikker/Afsnit_8_regler_for_graduering_2012.pdf" }
+ ],
+ "history": [
+  { "id": "founder", "org": "itf", "from": "chon-ji", "event": "itf-founded", "ask": "Who does the ITF name as its founder?", "answer": "General Choi Hong Hi", "wrong": ["Ahn Chang-Ho", "Ahn Joong-Gun", "Yi I", "Dan-Gun"] },
+  { "id": "name", "org": "itf", "from": "chon-ji", "event": "itf-name", "ask": "Which date does the ITF give for the name “Taekwon-Do”?" },
+  { "id": "itf", "org": "itf", "from": "chon-ji", "event": "itf-founded", "ask": "When was the International Taekwon-Do Federation (ITF) founded?" },
+  { "id": "kukkiwon", "org": "wt", "from": "taegeuk-7", "event": "kukkiwon-founded", "ask": "When was the Kukkiwon founded?" },
+  { "id": "wt", "org": "wt", "from": "taegeuk-7", "event": "wt-founded", "ask": "When was World Taekwondo (WT) founded?" }
+ ],
+ "notTenets": ["Speed", "Victory", "Flexibility", "Luck"],
+ "notInOath": ["To win every match", "To earn a black belt in three years", "To learn a new pattern every month", "To break a board at every test"],
+ "names": {
+  "koryo": { "stands": "The Goryeo Kingdom", "text": "The Kukkiwon says that the form stands for the seonbae: people who were strong in martial arts, upright and learned.", "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1356&menuLevel=3&menuNo=72" }
+ }
+}

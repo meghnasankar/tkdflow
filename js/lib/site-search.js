@@ -146,7 +146,10 @@ export function excerpt(line, asked) {
 /** The index with everything prepared that each search needs. */
 export function prepareSite(index) {
   const part = (p, title, also = []) => ({ ...p, names: [title, ...also].filter(Boolean).map(nameOf), raw: p.text.split('\n'), lines: p.text.split('\n').map(wordsOf) });
-  const pages = index.pages.map((page) => ({ ...page, parts: page.parts.map((p, i) => ({ ...part(p, i ? p.title : page.title, p.also), around: wordsOf(`${page.title} ${p.above || ''} ${p.title}`) })) }));
+  // “Common mistakes” stands on every technique page: such a heading alone does not say which page is meant.
+  const onPages = {};
+  for (const page of index.pages) for (const title of new Set(page.parts.slice(1).map((p) => p.title))) onPages[title] = (onPages[title] || 0) + 1;
+  const pages = index.pages.map((page) => ({ ...page, parts: page.parts.map((p, i) => ({ ...part(p, i ? p.title : page.title, p.also), repeated: i > 0 && onPages[p.title] > 4, around: wordsOf(`${page.title} ${p.above || ''} ${p.title}`) })) }));
   return {
     forms: index.forms,
     formNames: new Set(index.forms.map((f) => nameOf(f.name).whole)),
@@ -186,8 +189,22 @@ function onPaper(site, text) {
   const forms = ids ? site.forms.filter((form) => ids.has(form.id) && form.lessonUrl) : [];
   return forms.length && forms.length < 9 ? forms : null;   // “printable forms” and “poomsae pdf” ask for the page that has them all
 }
+/** What a judge or an examiner sees: every lesson has a part about it. */
+const JUDGED = /\b(?:mistakes?|errors?|judg(?:es?|ed|ing)|examiners?|deductions?|differences?|criteria|scor(?:es?|ed|ing))\b/gi;
+const AROUND_JUDGED = /\b(?:common|typical|usual|frequent|what|do|does|are|is|the|in|on|at|of|for|to|with|how|looks?|looking|points?|poomsae|form|pattern)\b|\?/gi;
+/** The form that “koryo mistakes” or “what do judges look for in taegeuk 4” asks about, or null. */
+function judgedForm(site, text) {
+  const rest = text.replace(JUDGED, ' ');
+  if (rest === text) return null;
+  const bare = rest.replace(AROUND_JUDGED, ' ').replace(/\s+/g, ' ').trim(), ids = bare ? exactNameMatches(site.forms, bare) : null;
+  const forms = ids ? site.forms.filter((form) => ids.has(form.id) && form.lessonUrl) : [];
+  return forms.length === 1 ? forms[0] : null;
+}
 function lessons(site, asked) {
   const { forms } = site, printed = onPaper(site, asked.text);
+  const judged = judgedForm(site, asked.text);
+  if (judged) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: judged, rank: 0, title: `${judged.name}: what judges look at`, ko: judged.koreanName, href: `/${judged.lessonUrl}#judged`,
+    note: 'What counts at a tournament, and the usual mistakes', more: { href: `/${judged.lessonUrl}`, text: 'Open the lesson' } }]);
   if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${form.name}: picture chart and text`, ko: form.koreanName, href: `/companions/${form.id}.html`,
     note: 'Every pose with its picture and its words, to read or print', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
   const q = asked.text, exact = exactNameMatches(forms, q), item = (form, rank) => ({ kind: 'lesson', form, rank, title: form.name, ko: form.koreanName, href: `/${form.lessonUrl || `forms.html?q=${encodeURIComponent(form.name)}`}`,
@@ -219,8 +236,10 @@ const someLessons = (site, ids) => {
   const names = ids.map((id) => site.names.get(id)), shown = names.length > 4 ? names.slice(0, 3) : names;
   return `${names.length} lesson${names.length === 1 ? '' : 's'}: ${shown.join(', ')}${names.length > shown.length ? ` and ${names.length - shown.length} more` : ''}`;
 };
+const asksHow = (asked) => /^\s*how (?:to|do|can|should)\b/i.test(asked.text);
 function techniques(site, asked) {
-  const told = techniqueFor(site.forms, asked.text), words = told ? readAsked(told.words) : asked, found = [];
+  // Geumgang-makgi is the name of a block, not “makgi in Keumgang.”
+  const own = site.words.some((w) => nameRank(w.names, asked) === 0), told = own && techniqueFor(site.forms, asked.text)?.place ? null : techniqueFor(site.forms, asked.text), words = told ? readAsked(told.words) : asked, found = [];
   if (told?.place) found.push({ rank: 0, weight: 1e6, title: sentence(told.words) + told.place, href: told.href, note: 'Every pose with it, each opens the lesson at that pose' });
   for (const t of site.techniques) {
     const rank = nameRank(t.names, words);
@@ -229,11 +248,13 @@ function techniques(site, asked) {
   const held = [];
   for (const s of site.stances) {
     const rank = nameRank(s.names, words);
-    if (rank < 4) held.push({ rank, weight: s.lessons.length, title: sentence(s.key), href: link('/techniques.html', s.key, { cues: '1' }), note: `Named in the spoken instructions of ${someLessons(site, s.lessons)}` });
+    if (rank < 4) held.push({ rank, weight: s.lessons.length, title: sentence(s.key), href: link('/techniques.html', s.key), note: `Every pose in it, in ${someLessons(site, s.lessons)}` });
   }
-  const typed = words.telling.map((w, i) => (site.techniques.some((t) => nameHas(t.names[0], { ...words.words[i], one: w, same: [] })) ? w : words.words[i].one)).join(' ');
-  // The finder finds a stance only in the spoken instructions, so its own search has to look there too.
-  return group('techniques', 'Techniques', [...found, ...held], { href: told?.href || link('/techniques.html', typed, found.length ? {} : { cues: '1' }), text: 'in the technique finder' });
+  // “Ap chagi”, “아래막기” or “sitting stance”: the finder knows more names than the index has. A word or page with that name comes first.
+  if (told && !found.length && !held.length) return group('techniques', 'Techniques', [{ rank: 3.5, title: sentence(told.words), href: told.href, note: 'Every pose with it, each opens the lesson at that pose' }]);
+  // The finder knows a stance by its whole name: “horse” alone finds nothing there.
+  const typed = !found.length && held.length ? held[0].title.toLowerCase() : words.telling.map((w, i) => (site.techniques.some((t) => nameHas(t.names[0], { ...words.words[i], one: w, same: [] })) ? w : words.words[i].one)).join(' ');
+  return group('techniques', 'Techniques', [...found, ...held], { href: told?.href || link('/techniques.html', typed), text: 'in the technique finder' });
 }
 
 function words(site, asked) {
@@ -247,7 +268,7 @@ function words(site, asked) {
 const SOURCES = /^(?:Sources|Credits)\b/;   // a list of links has every word, and answers nothing
 /** The rank of a part by its names: also “referee guide penalties”, where the page's name has the other words. */
 function partRank(page, part, asked) {
-  const own = nameRank(part.names, asked);
+  const named = nameRank(part.names, asked), own = named + (part.repeated && named < 3 ? 1 : 0);   // one behind a part with a name of its own
   if (own < 4 || !asked.words.some((word) => part.names.some((name) => nameHas(name, word)))) return own;
   return nameRank([...part.names, ...page.parts[0].names], asked);
 }
@@ -262,7 +283,7 @@ function places(list, asked) {
       const { rank, line } = named < 4 ? { rank: named, line: text.line >= 0 ? text.line : nearestLine(part.lines, asked) } : text;
       if (rank === Infinity) return [];
       const main = at === 0, demoted = SOURCES.test(part.title) ? 4 : 0, least = page.organization && !forEvents ? 3 : 0;
-      return [{ rank: Math.max(rank + demoted, least), weight: main ? 1 : 0, title: main ? page.title : [part.above, part.title].filter(Boolean).join(': '), page: main ? '' : page.title, href: page.url + (part.at ? `#${part.at}` : ''), excerpt: excerpt(part.raw[line] || '', asked) }];
+      return [{ rank: Math.max(rank + demoted, least), weight: main ? (asksHow(asked) && page.url.startsWith('/techniques/') ? 2 : 1) : 0, title: main ? page.title : [part.above, part.title].filter(Boolean).join(': '), page: main ? '' : page.title, href: page.url + (part.at ? `#${part.at}` : ''), excerpt: excerpt(part.raw[line] || '', asked) }];
     });
     return parts.sort((a, b) => a.rank - b.rank).filter((p, i, all) => all.findIndex((o) => o.href === p.href) === i).slice(0, PER_PAGE);
   });
@@ -283,11 +304,15 @@ const NO_PAGE = [
   [/\bcount(?:ing)?\b.*\bkorean\b|\bkorean\b.*\b(?:numbers?|count(?:ing)?)\b|\bnumbers?\b.*\bkorean\b/i, 'TKDflow has no page with the Korean numbers.', 'hana'],
 ];
 
+/** “Am I too old at 42”, “start taekwondo at 50”: no page has the number, and all of them ask the same. */
+const ADULT_AGE = /\btoo (?:old|late)\b.*\b[2-9]\d\b|\b[2-9]\d\b.*\btoo (?:old|late)\b|\b(?:start|begin|learn)(?:n?ing)?\b.*\bat (?:age |the age of )?[2-9]\d\b/i;
+
 /** Everything but the events. `groups` in the order they are shown; `note` is a line of texts and { text, q } links about a form's name that is
  *  misspelled or not here, or null. */
 export function searchSite(site, q, { accounts = true } = {}) {
   const asked = readAsked(q, site.formNames);
   if (asked.wholes.every((whole) => whole.length < (/^[a-z0-9]/.test(whole) ? 2 : 1))) return { asked, groups: [], total: 0, note: null, empty: true };
+  if (ADULT_AGE.test(asked.text)) return { ...searchSite(site, 'too old', { accounts }), asked };
   const none = NO_PAGE.find(([pattern, , word]) => pattern.test(asked.text) && !(word && site.words.some((w) => w.names.some((name) => name.whole === word))));
   if (none) return { asked, groups: [], total: 0, note: [none[1]], known: true };
   // “Tournaments” asks for the calendar, not for the page of each state: those answer only when their place is named.
@@ -297,7 +322,7 @@ export function searchSite(site, q, { accounts = true } = {}) {
     lessons(site, asked), techniques(site, asked), words(site, asked), group('pages', 'Pages and guides', places(pages, asked)),
     group('community', 'Discussion guides', places(site.guides, asked), { href: link('/community.html', asked.telling.join(' ')), text: 'in the discussions' }),
   ].filter(Boolean);
-  const said = onPaper(site, asked.text) ? null : answerFor(site.forms, asked.text), told = (said?.range || (said?.series && groups.length && readQuery(asked.text).series)) && !asksForForms(asked.text) ? null : said;
+  const said = onPaper(site, asked.text) || judgedForm(site, asked.text) ? null : answerFor(site.forms, asked.text), told = (said?.range || (said?.series && groups.length && readQuery(asked.text).series)) && !asksForForms(asked.text) ? null : said;
   const answer = told?.sure || !groups.some((g) => g.best < 2 && g.id !== 'lessons') ? told : null;
   // Beside a good answer, words that only happen to stand in the same text say nothing: “stances … back out” for “back stance”. And the name of a
   // form that is not here is no beginning of another word: “In Wha” is not “What scores”.
@@ -306,7 +331,8 @@ export function searchSite(site, q, { accounts = true } = {}) {
   if (!asked.tells) groups = groups.filter((g) => g.id !== 'lessons');
   groups = groups.map((g) => { const items = g.items.filter(counts); return { ...g, items, total: items.length }; }).filter((g) => g.total);
   // A name comes before a text, and a technique's name before a page's: “kick” asks for the kicks. Groups that are equally good keep this order.
-  const place = (g) => (g.best === 0 || (g.id === 'techniques' && g.best < 3) ? 0 : g.best < 4 ? 1 : 2);
+  // Only “how to do a low block” asks for the page that says how.
+  const place = (g) => (asksHow(asked) && g.id === 'pages' && g.best === 0 ? -1 : g.best === 0 || (g.id === 'techniques' && g.best < 3) ? 0 : g.best <= 3 ? 1 : g.best < 4 ? 1.5 : 2);
   groups.sort((a, b) => place(a) - place(b));
   return { asked, groups, total: groups.reduce((n, g) => n + g.total, 0), note: answer && asked.tells ? wording(answer) : null, empty: !asked.tells && !groups.length };
 }

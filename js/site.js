@@ -182,6 +182,13 @@ export function prefersReducedMotion() {
 }
 
 window.addEventListener('load', () => document.documentElement.classList.add('page-loaded'));   // see styles.css
+/** A link to “What judges look at” or to the plan part by part in a lesson opens it: the reader asked for just that. */
+function openLinkedPart() {
+  const part = document.getElementById((window.location?.hash || '').slice(1));
+  if (part?.matches?.('.lesson-judged, .lesson-days')) part.open = true;
+}
+openLinkedPart();
+window.addEventListener('hashchange', openLinkedPart);
 // Only a link to a heading needs this file (see there).
 if (window.location?.hash) import('./lib/linked-place.js').then((m) => m.holdLinkedPlace()).catch(() => {});
 initNav();

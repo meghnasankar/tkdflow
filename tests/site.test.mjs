@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { join, extname } from 'node:path';
 import { manifest, renderPage, renderSitemap } from '../scripts/sync-layout.mjs';
+import { renderTeaser } from '../scripts/build-event-pages.mjs';
 import { ACCOUNTS } from '../js/config.js';
 import { validateForms, validateForum, validateCommunity, validateEvents } from '../js/lib/validators.js';
 import { publicKeyProblem, findPrivilegedKeys } from '../js/lib/key-check.js';
@@ -87,11 +88,16 @@ test('homepage Explore section offers each learner task once, including the newe
   for (const card of cards) assert.match(card, /<use href="\/assets\/icons\.svg#[a-z]+"><\/use>/, 'each card has a sprite icon');
   const events = cards.filter((c) => c.includes('href="/competitions.html"'));
   assert.equal(events.length, 1);
-  for (const id of ['events-state', 'events-teaser']) {
-    assert.equal(html.split(`id="${id}"`).length, 2, `#${id} exists once`);
-    assert.ok(events[0].includes(`id="${id}"`), `#${id} stays on the Events card`);
-    assert.match(read('js/pages/home.js'), new RegExp(`\\$\\('${id}'\\)`), `home.js still updates #${id}`);
-  }
+  // The sentence about the calendar is written when the calendar is updated: the home page does not load 670 KB to count events.
+  const [, teaser] = /<!-- events-teaser -->\n([^<]*)\n<!-- \/events-teaser -->/.exec(events[0]), doc = JSON.parse(read('data/competitions.json'));
+  assert.equal(teaser, renderTeaser(doc));
+  const [, about, countries] = /^About (\d+) coming events in (\d+) countries, each with the organizer’s official page\./.exec(teaser).map(Number);
+  assert.ok(about <= doc.events.length && about % 10 === 0 && countries <= new Set(doc.events.map((e) => e.country)).size);
+  // An event on the web, or without a place yet, is in no country.
+  const one = doc.events.find((e) => e.country === 'United States' && e.start > doc.lastReviewed), elsewhere = ['Online', 'To be announced'].map((country) => ({ ...one, country }));
+  assert.match(renderTeaser({ ...doc, events: [one, { ...one, country: 'Canada' }, ...elsewhere] }), /^4 coming events in 2 countries/);
+  assert.match(renderTeaser({ ...doc, events: doc.events.filter((e) => e.start > doc.lastReviewed).slice(0, 7) }), /^7 coming events in \d countr/);
+  assert.doesNotMatch(read('js/pages/home.js'), /competitions\.json|lib\/events\.js/);
 });
 
 test('every page has language, title, description, canonical/robots and landmarks', () => {

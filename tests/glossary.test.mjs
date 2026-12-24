@@ -52,7 +52,10 @@ test('entries use the sources’ spellings and Hangul, each with a page or an en
   // The spelling in English letters and the Hangul name the same kind of technique.
   for(const [end,ko] of Object.entries({chagi:'차기',makgi:'막기',seogi:'서기',jireugi:'지르기',chigi:'치기',sogi:'서기',jirugi:'찌르기',taerigi:'때리기',tulgi:'뚫기',matsogi:'맞서기'}))if(t.id.endsWith(`-${end}`))assert.ok(t.hangul.endsWith(ko),t.id);
  }
- assert.deepEqual(data.terms.filter(t=>t.alias).map(t=>[t.id,t.alias.term,t.alias.hangul,t.alias.english]),[['naeryeo-makgi','Arae-makgi','아래막기','low block'],['an-makgi','Momtong-makgi','몸통막기','trunk block'],['ollyeo-makgi','Eolgul-makgi','얼굴막기','face block']],'the other names the source gives');
+ assert.deepEqual(data.terms.filter(t=>t.alias).map(t=>[t.id,t.alias.term,t.alias.hangul,t.alias.english]),[['naeryeo-makgi','Arae-makgi','아래막기','low block'],['an-makgi','Momtong-makgi','몸통막기','trunk block'],['ollyeo-makgi','Eolgul-makgi','얼굴막기','face block'],['ageumson-ap-chigi','Kaljaebi','칼재비',undefined]],'the other names the source gives');
+ // `lessons`: the lessons have this name and not the entry's own (data/names-wt.json).
+ const inLessons=new Set(Object.values(JSON.parse(read('data/names-wt.json')).poses).flatMap(poses=>Object.values(poses)).flatMap(([ko])=>ko.split(' · ').map(name=>name.replace(/^(?:왼|오른) /,''))));
+ for(const t of data.terms.filter(x=>x.alias))assert.equal(t.alias.lessons===true,inLessons.has(t.alias.hangul)&&!inLessons.has(t.hangul),`${t.id}: ${t.alias.term} in the lessons`);
  assert.match(data.source.edition,/2011/);assert.doesNotMatch(JSON.stringify(data.source),/latest/i,'labelled by its vintage');
  assert.equal(new URL(data.source.url).hostname,'research.kukkiwon.or.kr');
  for(const s of Object.values(data.sources))assert.equal(new URL(s.url).protocol,'https:');
@@ -75,7 +78,7 @@ test('one glossary: no word stands there twice, each is in one group, and each f
  // “also” was the lessons' name in one version and a list of spellings in the other, and “groups” of a word were the technique finder's.
  const text=x=>typeof x==='string'&&x.trim()===x&&x!=='',list=x=>Array.isArray(x)&&x.length>0&&x.every(text)&&new Set(x).size===x.length,ids=new Set(data.terms.map(t=>t.id));
  const other=x=>Object.entries(x).every(([name,value])=>/^(?:term|hangul|english|refs)$/.test(name)?FIELDS[name](value):name==='lesson'||name==='plain'||name==='example'?value===null||FIELDS[name](value):false);
- const FIELDS={org:x=>x==='itf',itf:x=>other(x)&&x.refs.length>0,elsewhere:x=>text(x.text)&&ids.has(x.word),id:text,term:text,hangul:text,english:text,lesson:text,plain:x=>x===null||text(x),pages:Array.isArray,refs:Array.isArray,note:x=>text(x.text)&&!!data.sources[x.source]&&x.page>0,alias:x=>text(x.term)&&text(x.hangul)&&text(x.english),
+ const FIELDS={org:x=>x==='itf',itf:x=>other(x)&&x.refs.length>0,elsewhere:x=>text(x.text)&&ids.has(x.word),id:text,term:text,hangul:text,english:text,lesson:text,plain:x=>x===null||text(x),pages:Array.isArray,refs:Array.isArray,note:x=>text(x.text)&&!!data.sources[x.source]&&x.page>0,alias:x=>text(x.term)&&text(x.hangul)&&(x.english===undefined||text(x.english))&&(x.lessons===undefined||x.lessons===true),
   spellings:list,find:list,near:x=>list(x)&&x.every(id=>ids.has(id)),hand:x=>x===true,techniques:list,example:x=>x===null||(text(x.href)&&text(x.label))};
  const guide=read('scripts/build-glossary.mjs').split('*/').find(part=>part.includes('The fields of data/glossary.json'));
  for(const name of Object.keys(FIELDS))if(name!=='id')assert.ok(guide.includes(`  ${name}  `)||guide.includes('`'+name+'`'),`${name} is described`);
@@ -137,9 +140,9 @@ test('every example leads to real matching poses; terms without a supported exam
   if(u.pathname==='/techniques.html'){
    const q=u.searchParams.get('q'),view=selectView(model,{q,style:'',form:''}),words=q.split(/\s+/).map(normalize);
    assert.ok(view.poses>0,`${t.id}: "${q}" returns poses`);
-   // Every pose the link shows really is one: its group or its own name contains the words.
+   // Every pose the link shows really is one: its group, its own name or the ITF's name for it contains the words.
    for(const g of view.groups)for(const f of g.forms)for(const r of f.rows)
-    assert.ok(words.every(w=>normalize(`${g.key} ${r.name}`).includes(w)),`${t.id}: ${f.id} pose ${r.n} "${r.name}" matches "${q}"`);
+    assert.ok(words.every(w=>normalize(`${g.key} ${r.name} ${r.itf}`).includes(w)),`${t.id}: ${f.id} pose ${r.n} "${r.name}" matches "${q}"`);
   }else if(u.searchParams.has('pose')){
    const id=u.pathname.replace(/^\/|\.html$/g,''),n=u.searchParams.get('pose');
    const name=read(`companions/${id}.html`).match(new RegExp(`<li id="pose-${n}">[^]*?<span class="cp-name">([^<]+)`))?.[1];
@@ -148,10 +151,12 @@ test('every example leads to real matching poses; terms without a supported exam
   }
  }
  // No example where the lessons have none: a kick or block without one is not in the technique index either, under any of its names.
+ // (“Naeryo” alone is the first word of a block too, so a part of a name is looked for in the English names, and the whole Korean name in the Korean ones.)
+ const english={...model,groups:model.groups.map(g=>({...g,forms:g.forms.map(f=>({...f,rows:f.rows.map(r=>({...r,roman:''}))}))}))};
  const none=new Set(data.terms.filter(t=>!t.example).map(t=>t.id));
  for(const id of ['gyeokpa','gyeorugi','seogi'])assert.ok(none.has(id),id);
  for(const g of data.groups.filter(x=>/blocks$|^kicks$/.test(x.id)))for(const t of data.terms.filter(x=>g.words.includes(x.id)&&!x.example))
-  for(const q of [t.english,t.lesson,...(t.spellings||[]),...(t.find||[])].filter(Boolean))assert.equal(selectView(model,{q,style:t.org==='itf'?'itf':'',form:''}).poses,0,`${t.id}: the lessons have “${q}”, so it needs its example`);
+  for(const q of [t.term,t.english,t.lesson,...(t.spellings||[]),...(t.find||[])].filter(Boolean))assert.equal(selectView(q.includes(t.term)?model:english,{q,style:t.org==='itf'?'itf':'',form:''}).poses,0,`${t.id}: the lessons have “${q}”, so it needs its example`);
  // “In the lessons: …” names a real technique or stance of the lessons, or a pose that the entry leads to.
  const named=data.terms.filter(t=>t.lesson);assert.ok(named.length>20);
  for(const t of named){
@@ -179,7 +184,7 @@ test('the page is generated from the data, complete without JavaScript',()=>{
  const html=renderGlossary(data);
  // Search results and shared links show the description: it names no number of words, which would soon be wrong.
  assert.doesNotMatch(JSON.parse(read('layout/pages.json')).pages.find(p=>p.file==='glossary.html').description,/\d/);
- assert.match(html,/Also called: Arae-makgi <span lang="ko">아래막기<\/span> \(low block\)/);
+ assert.match(html,/Also called: Arae-makgi <span lang="ko">아래막기<\/span> \(low block\), the name in the lessons<\/p>/);assert.match(html,/Also called: Kaljaebi <span lang="ko">칼재비<\/span>, the name in the lessons<\/p>/);
  assert.match(read('css/glossary.css'),/\.gl-ko \{[^}]*word-break: keep-all;/,'a Korean word is not split at the end of a line');
  for(const t of data.terms){
   assert.match(html,new RegExp(`<article class="gl-entry" id="${t.id}"`));
@@ -255,6 +260,25 @@ test('page: search by Korean, romanized or English words, shared in the address'
  }finally{b.restore();}
 });
 
+test('the sources stand in the page for everybody; with the script they are folded, shown on request and with a word that a link leads to',async()=>{
+ const html=read('glossary.html'),css=read('css/glossary.css');
+ // Without the script nothing is hidden: the rule needs the class of js/search-early.js.
+ assert.match(css,/\n\.script-on:not\(\.show-sources\) \.gl-entry:not\(:target\) :is\(\.gl-meta, \.gl-note-source\) \{ display: none; \}/);
+ assert.match(read('js/search-early.js'),/classList\.add\('script-on'\)/);
+ for(const t of data.terms)assert.match(new RegExp(`id="${t.id}"[^]*?</article>`).exec(html)[0],/<p class="gl-meta">Source: /,`${t.id}: its source is in the page`);
+ // The way to a lesson or to a page that shows the move is not a source: it stays.
+ for(const m of html.matchAll(/<p class="gl-meta">([^]*?)<\/p>/g))assert.doesNotMatch(m[1],/href="\//,m[1]);
+ assert.match(html,/<p class="gl-see"><a href="\/techniques\.html[^"]*">/);
+ const p=installDom({url:'https://tkdflow.com/glossary.html'}),$=id=>p.doc.getElementById(id);
+ try{
+  parseInto(p.doc,p.doc.body,html.slice(html.indexOf('<main'),html.indexOf('</main>')+7));await import('../js/pages/glossary.js?run=sources');await settle(2);
+  const box=$('gl-show-sources'),root=p.doc.documentElement;assert.equal($('gl-from').hidden,false);
+  assert.equal(root.classList.contains('show-sources'),false);
+  box.checked=true;box.dispatchEvent(p.event('change',{bubbles:true}));assert.equal(root.classList.contains('show-sources'),true);
+  box.checked=false;box.dispatchEvent(p.event('change',{bubbles:true}));assert.equal(root.classList.contains('show-sources'),false);
+ }finally{p.restore();}
+});
+
 test('a page opened with a search does not draw the whole list first, and shows it if the script does not come',async()=>{
  const html=read('glossary.html'),main=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7),css=read('css/glossary.css'),early=read('js/search-early.js');
  const env=installDom({url:'https://tkdflow.com/glossary.html?q=kick'});
@@ -316,8 +340,8 @@ test('the glossary is reachable from Start here and Community, not the header',(
 
 test('a link to a source has a finger’s 24 px: its lines are that far apart, and it fills its line',()=>{
  const css=read('css/glossary.css');
- assert.match(css,/\n\.gl-meta, \.gl-note-source, \.gl-source \{ line-height: max\(24px, 1\.7em\); \}/);
- const pad=/\n\.gl-meta a, \.gl-note-source a, \.gl-source a \{ padding-block: (\.\d+)em; \}/.exec(css);assert.ok(pad);
+ assert.match(css,/\n\.gl-see, \.gl-meta, \.gl-note-source, \.gl-source \{ line-height: max\(24px, 1\.7em\); \}/);
+ const pad=/\n\.gl-see a, \.gl-meta a, \.gl-note-source a, \.gl-source a \{ padding-block: (\.\d+)em; \}/.exec(css);assert.ok(pad);
  // The letters of the page's font are 17 px high at .88rem (14.08 px).
  assert.ok(17+2*Number(pad[1])*.88*16>=24);
 });

@@ -17,7 +17,7 @@ The owner approved staging checks and conditional production publication.
 
 ## What members and visitors see
 
-- **Every lesson (all 23)** has a **Help with this lesson** section below the player. It is hidden in Study view, so the fitted player is never covered.
+- **Every lesson (all 23)** has a **Help with this lesson** section below the player. It is hidden in full screen, so the fitted player is never covered.
   - It shows up to five published answers for that lesson and links to all of them.
   - Eligible members can ask a private question from the same section.
 - **Composing a question:**
@@ -135,7 +135,7 @@ The owner approved staging checks and conditional production publication.
   - composer races: retry reuses the exact request ID and pose, the pose is locked while sending, newer edits survive, and an account switch discards an in-flight result;
   - the stateless public read: headers, timeout, configuration and no account client;
   - RPC parameters, including `account_id` on moderator calls;
-  - wiring on all 23 lessons and the Study view rule;
+  - wiring on all 23 lessons and the full screen rule;
   - the moderator page guards: latest-request, permission epoch, locked editor and cards, and distinct IDs;
   - navigation, page registration and no seeded content.
 - **Browser QA** uses an untracked local fixture with synthetic accounts:

@@ -141,6 +141,13 @@
       "edition": "May 2013, in German",
       "name": "ITF Germany, Joong-Gun booklet",
       "url": "https://www.itf-d.de/files/itf-d/downloads/taekwondo/deutsch/Tul%20Hefte/06%20Joong-Gun%20Tul%20Heft.pdf"
+    },
+    "dtaf-taegeuk": {
+      "title": "Official Taegeuk book, 1999",
+      "publisher": "Danish Taekwondo Federation",
+      "edition": "in Danish",
+      "name": "Danish Taekwondo Federation, Taegeuk book",
+      "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf"
     }
   },
   "groups": [
@@ -3180,7 +3187,8 @@
       "alias": {
         "term": "Arae-makgi",
         "hangul": "아래막기",
-        "english": "low block"
+        "english": "low block",
+        "lessons": true
       },
       "find": [
         "naeryo",
@@ -3335,7 +3343,8 @@
       "alias": {
         "term": "Eolgul-makgi",
         "hangul": "얼굴막기",
-        "english": "face block"
+        "english": "face block",
+        "lessons": true
       },
       "find": [
         "olyo",
@@ -4321,6 +4330,11 @@
       "find": [
         "barro jirugi"
       ],
+      "note": {
+        "text": "In WT schools baro-jireugi is the other punch: with the fist on the side of the back foot.",
+        "source": "dtaf-taegeuk",
+        "page": 16
+      },
       "example": null
     },
     {
@@ -4352,6 +4366,11 @@
       "find": [
         "reverse punching"
       ],
+      "note": {
+        "text": "In WT schools bandae-jireugi is the other punch: with the fist on the side of the front foot.",
+        "source": "dtaf-taegeuk",
+        "page": 16
+      },
       "example": null
     },
     {
@@ -4732,6 +4751,11 @@
         24,
         69
       ],
+      "alias": {
+        "term": "Kaljaebi",
+        "hangul": "칼재비",
+        "lessons": true
+      },
       "techniques": [
         "arc hand strike"
       ],
@@ -5230,8 +5254,15 @@
         12
       ],
       "find": [
-        "ahn chagi"
+        "ahn chagi",
+        "pyojeok chagi",
+        "target kick"
       ],
+      "note": {
+        "text": "Into your own open hand, as in Taegeuk 7, it is called Pyojeok-chagi (표적차기). Pyojeok means “target.”",
+        "source": "kta",
+        "page": 52
+      },
       "techniques": [
         "crescent kick"
       ],
@@ -6091,6 +6122,11 @@
           "word": "10kup.html"
         }
       ],
+      "note": {
+        "text": "In WT schools it is the other fist, the one on the side of the front foot.",
+        "source": "dtaf-taegeuk",
+        "page": 16
+      },
       "example": null
     },
     {

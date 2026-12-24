@@ -4,6 +4,7 @@
      node scripts/build-glossary.mjs --check   fail if glossary.html is stale */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { withArticle } from '../js/lib/move-quiz.js';
 import { STYLES, groupWords, inStyle } from '../js/lib/word-practice.js';
 
 const ROOT = new URL('..', import.meta.url);
@@ -21,7 +22,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
        english     what the source calls it in English
        lesson      what the lessons call it, where that is another name (“High block” for the source's “Upward block”)
        plain       one or two sentences that explain it, or null
-       alias       another Korean name for the same technique, from the same pages: term, hangul, english
+       alias       another Korean name for the same technique, from the same pages: term, hangul, english; `lessons` if it is the one the lessons have
        spellings   other ways to write `term` in English letters, shown on the page
        find        spellings and names that only the search knows
        note        one more fact, with a source and page of its own
@@ -56,6 +57,9 @@ function namesOf(t, data) {
 /** What ITF schools call a word of both styles. Its other names are WT's: for a reader who chose ITF, “low block” is not the wedging block. */
 const namesInItf = (itf) => [itf.term, itf.hangul, itf.english, itf.lesson].filter(Boolean);
 
+/** The page that says how to do a word's technique, step by step (layout/basics.json). */
+const HOW_TO = new Map(JSON.parse(read('layout/basics.json')).techniques.map((t) => [t.glossary, `<a href="/techniques/${t.slug}.html">How to do ${esc(withArticle(t.name.toLowerCase()))}</a>`]));
+
 /** “In ITF schools: Charyot 차렷 (Attention)”: only what the other style says in another way. */
 function otherName(t, other, label) {
   if (!other || (t.term === other.term && t.hangul === other.hangul && t.english === other.english)) return '';
@@ -66,15 +70,16 @@ function otherName(t, other, label) {
 function face(t, data, tag, other) {
   const line = (kind, content) => (content ? `\n<p class="gl-${kind}">${content}</p>` : '');
   const apart = t.elsewhere && data.terms.find((x) => x.id === t.elsewhere.word);
+  const see = [t.example && `<a href="${esc(t.example.href)}">${esc(t.example.label)}</a>`, t.how].filter(Boolean).join(' · ');
   return `<h3><span class="gl-term">${esc(t.term)}</span>${t.hangul ? ` <span class="gl-ko" lang="ko">${esc(t.hangul)}</span>` : ''}</h3>
 <p class="gl-en">${esc(t.english)} <span class="gl-org">${tag}</span></p>${line('also', t.lesson && `In the lessons: ${esc(t.lesson)}`)
   }${line('plain', t.plain && esc(t.plain).replace(/[\u3131-\u318E\uAC00-\uD7A3]+/g, '<span lang="ko">$&</span>'))
-  }${line('also', t.alias && `Also called: ${esc(t.alias.term)} <span lang="ko">${esc(t.alias.hangul)}</span> (${esc(t.alias.english)})`)
+  }${line('also', t.alias && `Also called: ${esc(t.alias.term)} <span lang="ko">${esc(t.alias.hangul)}</span>${t.alias.english ? ` (${esc(t.alias.english)})` : ''}${t.alias.lessons ? ', the name in the lessons' : ''}`)
   }${line('also', t.spellings && `Also spelled: ${esc(t.spellings.join(', '))}`)
   }${line('also', other)
   }${line('also', apart && `${esc(t.elsewhere.text)} <a href="#${esc(apart.id)}">${esc(apart.term)}</a>`)
-  }${line('more', t.note && `${esc(t.note.text)} <span class="gl-note-source">Source: ${sourceLinks({ ...t, pages: [], refs: [t.note] }, data)}</span>`)}
-<p class="gl-meta">Source: ${sourceLinks(t, data)}${t.example ? ` · <a href="${esc(t.example.href)}">${esc(t.example.label)}</a>` : ''}</p>`;
+  }${line('more', t.note && `${esc(t.note.text)} <span class="gl-note-source">Source: ${sourceLinks({ ...t, pages: [], refs: [t.note] }, data)}</span>`)}${line('see', see)}
+<p class="gl-meta">Source: ${sourceLinks(t, data)}</p>`;
 }
 
 /** A word of both styles has two faces: the page shows one, with the other style's name in a line of it, and changes them for a reader who chose ITF.
@@ -83,8 +88,9 @@ function entry(t, data) {
   const itf = t.itf && inStyle(t, 'itf'), tag = itf ? 'WT and ITF' : t.org === 'itf' ? 'ITF' : 'WT';
   // The names are kept apart (|), so that a search never matches the end of one with the start of the next.
   const open = `<article class="gl-entry" id="${esc(t.id)}" data-org="${t.org || (itf ? 'wt itf' : 'wt')}" data-names="${esc(namesOf(t, data).join('|'))}"${itf ? ` data-itf="${esc(namesInItf(itf).join('|'))}"` : ''}>\n`;
-  if (!itf) return `${open}${face(t, data, tag)}\n</article>`;
-  const both = { ...t, refs: [...(t.refs || []), itf.refs[0]] };   // one of ITF's sources is enough here, the other face has them all
+  const wt = { ...t, how: HOW_TO.get(t.id) };   // the figure of these pages shows the WT way: the ITF face has no link to them
+  if (!itf) return `${open}${face(wt, data, tag)}\n</article>`;
+  const both = { ...wt, refs: [...(t.refs || []), itf.refs[0]] };   // one of ITF's sources is enough here, the other face has them all
   return `${open}<div class="gl-face" data-face="wt">
 ${face(both, data, tag, otherName(t, itf, 'In ITF schools'))}
 </div>

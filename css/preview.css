@@ -45,6 +45,7 @@
 
 /* events */
 .event-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; align-items: end; }
+.event-filters .search-bar { padding-block: 0; }   /* as tall as the menus and buttons beside it */
 .event-fields { display: contents; }   /* the fields are cells of the same grid as the search box */
 .place-fields { display: contents; }
 .filter-field { min-width: 0; }
@@ -66,6 +67,16 @@
   .category-nav { flex-direction: row; flex-wrap: wrap; }
   .category-btn { width: auto; }
   .event-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 861px) {   /* laptops: the first event stands on the first screen */
+  .events-hero .container { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-items: baseline; }
+  .events-hero .events-lead { grid-row: 2; grid-column: 1 / -1; }
+  .events-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin: 8px 0 18px; border-bottom: 2px solid var(--gray-200); }
+  .events-bar .tabs { margin-bottom: -2px; border-bottom: 0; }
+  .events-bar .major-shortcuts { margin: 4px 0; }
+  .events-bar .tab-btn { padding-inline: 12px; }
+  .event-filters .search-bar input { min-height: 40px; }
+  .event-advanced:not([open]) { grid-column: auto; }   /* one row with "Major championships only" and the two buttons */
 }
 @media (min-width: 1200px) {   /* State beside Country, in the same row */
   .event-filters.with-state { grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr)); }
@@ -89,7 +100,6 @@
   .events-section .tab-btn { padding-inline: 10px; }   /* five in one row from 640 px on */
   .event-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .event-filters > .filter-field { flex: 1 1 10rem; }   /* with enlarged text the button goes under the box */
-  .event-filters .search-bar { padding-block: 0; }   /* as tall as the button */
   .event-fields { display: grid; flex: 0 0 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }
   .event-fields > :nth-child(3), .event-fields > :nth-child(5) { grid-column: 1 / -1; }   /* Country; Major championships only */
   .place-fields { display: flex; flex-wrap: wrap; gap: 12px; }   /* State beside Country, or under it where the two are too narrow */
@@ -136,7 +146,7 @@
 .feed-status { min-height:1.6em; margin-top:8px; }
 .event-body h3 a { color:inherit; text-decoration:none; }
 .event-body h3 a:hover { text-decoration:underline; }
-.filter-field .major-filter { display:flex; gap:8px; align-items:center; min-height:44px; }
+.filter-field .major-filter { display:flex; gap:8px; align-items:center; min-height:44px; margin-bottom:0; }
 .major-filter input { width:18px; min-height:18px; }
 
 .discussion-card,.topic-detail { background:white;border:1px solid var(--gray-200);border-radius:var(--radius);padding:22px;margin-bottom:18px; }
@@ -183,26 +193,22 @@
 .event-advanced { grid-column:1 / -1; }
 .event-advanced summary,.calendar-coverage summary { cursor:pointer; padding:8px 0;font-size:.88rem;font-weight:600; }
 .advanced-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px 0; }
-.major-shortcuts { display:flex;flex-wrap:wrap;gap:10px;margin:18px 0; }
-.major-shortcuts a { color:var(--navy);font-weight:700;font-size:.84rem;border:1px solid #d4b77b;border-radius:20px;padding:8px 14px;background:#fff8e7; }
+/* "Majors: USATKD, AAU, ATU, ATA" fits on one row in any font, so the page does not jump when the site's own font arrives; the full names are read out. */
+.major-shortcuts { display:flex;flex-wrap:wrap;align-items:center;gap:8px; }
+.major-shortcuts .lead { font-size:.84rem;font-weight:700; }
+.major-shortcuts a { color:var(--navy);font-weight:700;font-size:.84rem;border:1px solid #d4b77b;border-radius:20px;padding:8px 12px;background:#fff8e7; }
+.major-shortcuts .rest { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+@media(max-width:340px){.major-shortcuts{gap:8px 6px;}.major-shortcuts a{padding:8px 6px;}}
 .calendar-coverage p { font-size:.84rem; }
 #ev-unstated { margin: -4px 0 16px; }
 .more-said { display: block; margin-top: 4px; }
-@media(max-width:860px){.events-hero{padding:16px 0 12px;}.major-shortcuts{gap:8px;margin:12px 0 4px;}}
+@media(max-width:860px){.events-hero{padding:16px 0 12px;}.major-shortcuts{margin:12px 0 8px;}}
 @media(max-width:860px){.advanced-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,18.5rem),1fr));}}   /* wide enough for “Patterns / traditional forms (112)” */
-.major-shortcuts .lead { display:none; }
 @media(max-width:560px){
-  /* "Majors: USATKD, AAU, ATU" fits on one row in any font, so the page does not jump when the site's own font arrives; the full names are still read out. */
-  .major-shortcuts { align-items:center; }
-  .major-shortcuts a { padding:8px 12px; }
-  .major-shortcuts .icon { display:none; }
-  .major-shortcuts .lead { display:inline;font-size:.84rem;font-weight:700; }
   .event-fields > :nth-child(-n+5) { grid-column: 1 / -1; }   /* "All organizations (273)" needs the whole width; the two buttons stay side by side */
-  .major-shortcuts .rest { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
 }
 
 .empty-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
-.major-shortcuts a { display:inline-flex; align-items:center; gap:6px; }
 /* Keyboard continuity: focused cards, results and the opened discussion stay
    clear of the sticky header when the browser scrolls them into view. */
 .event-card,.discussion-card,#events-summary,#forum-summary,.topic-detail h2 { scroll-margin-top:90px; }

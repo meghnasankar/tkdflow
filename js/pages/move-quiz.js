@@ -189,6 +189,7 @@ function showPart(part, { focus = false } = {}) {
     const running = round && round.at < round.items.length;
     $('mq-resume').hidden = !running; if (running) $('mq-resume-text').textContent = `You have a round open, at question ${round.at + 1} of ${round.items.length}.`;
     if (round) { shown = ''; ahead = { id: '', clip: null }; plan(); }
+    if (focus) $('mq-forms').focus({ preventScroll: true });   // the first choice, which is on the screen; without it the next Tab goes to the end of the page
   }
   scrollTo(0, 0);
 }
@@ -217,7 +218,7 @@ function listen() {
   $('mq-swap').addEventListener('click', () => { useWords(!round.words); $('mq-swap').focus({ preventScroll: true }); });
   $('mq-play').addEventListener('click', () => view?.play(!view.playing));
   $('mq-views').addEventListener('click', (event) => { const button = event.target.closest('button'); if (button) view?.look(button.dataset.view); });
-  addEventListener('popstate', () => { if (history.state?.quiz && round) showRound(); else showPart('setup'); });
+  addEventListener('popstate', () => { if (history.state?.quiz && round) showRound(); else showPart('setup', { focus: true }); });
   document.addEventListener('keydown', (event) => {
     if ($('mq-quiz').hidden || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     const item = round.items[round.at], name = /^[1-4]$/.test(event.key) && item.options[event.key - 1];

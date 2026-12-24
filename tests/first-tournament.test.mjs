@@ -15,7 +15,7 @@ const main=html.slice(html.indexOf('<main'),html.indexOf('</main>'));
 const items=[...main.matchAll(/<li data-item="([^"]+)"([^>]*)>([\s\S]*?)<\/li>/g)].map(([,id,attrs,body])=>({
  id,orgs:parseScope(attrs.match(/data-org="([^"]*)"/)?.[1]),disciplines:parseScope(attrs.match(/data-discipline="([^"]*)"/)?.[1]),body}));
 const CONTEXTS=Object.keys(ORGS).flatMap(org=>Object.keys(DISCIPLINES).map(discipline=>({org,discipline})));
-const OFFICIAL=/^https:\/\/(www\.usatkd\.org|aausports\.org|application\.aausports\.org|drive\.google\.com\/file\/d\/1POLryUPZUwdIX03Texak8eYgY9vKfxx2\/|assets\.contentstack\.io\/v3\/assets\/blteb7d012fc7ebef7f\/|atamartialarts\.com\/events\/|www\.ataezsignup\.com\/|www\.aautkdaz\.com|americantaekwondounited\.com|www\.joinatu\.com|joinatu\.online|storage\.googleapis\.com\/mailerlite-uploads-prod\/1358458\/|image\.aausports\.org\/dnn\/tkd\/|www\.cdc\.gov\/heads-up\/)/;   // the flyers of AAU events, and the CDC for the signs of a concussion
+const OFFICIAL=/^https:\/\/(www\.usatkd\.org|aausports\.org|application\.aausports\.org|drive\.google\.com\/file\/d\/1POLryUPZUwdIX03Texak8eYgY9vKfxx2\/|assets\.contentstack\.io\/v3\/assets\/blteb7d012fc7ebef7f\/|atamartialarts\.com\/events\/|atamartialarts\.com\/media\/|www\.ataezsignup\.com\/|www\.aautkdaz\.com|americantaekwondounited\.com|www\.joinatu\.com|joinatu\.online|storage\.googleapis\.com\/mailerlite-uploads-prod\/1358458\/|image\.aausports\.org\/dnn\/tkd\/|www\.cdc\.gov\/heads-up\/|www\.worldtaekwondo\.org\/att_file\/|www\.koreataekwondo\.co\.kr\/ebook\/|www\.dtu\.de\/fileadmin\/|itftkd\.sport\/wp-content\/|itf-tkd\.org\/wp-content\/)/;   // the rule books behind “what judges look at”, the flyers of AAU and ATA events, and the CDC for the signs of a concussion
 
 function memoryStorage(initial=null){
  const data=new Map(initial===null?[]:[[STORAGE_KEY,initial]]);
@@ -137,7 +137,7 @@ test('organizer-rule badges and external links point to dated official sources',
  const RULES={usatkd:/<a class="ft-source" href="https:\/\/www\.usatkd\.org\//,aau:/<a class="ft-source" href="https:\/\/drive\.google\.com\/file\/d\/1POLryUPZUwdIX03Texak8eYgY9vKfxx2\//,ata:/<a class="ft-source" href="https:\/\/atamartialarts\.com\/events\/tournament-rules\//};
  for(const i of items.filter(i=>/Organizer rule/.test(i.body))){assert.equal(i.orgs.length,1,i.id);assert.match(i.body,RULES[i.orgs[0]],`${i.id} cites its own organization's rules`);}
  for(const i of items.filter(i=>/ft-source/.test(i.body))){const href=i.body.match(/href="([^"]+)"/)[1];assert.match(href,OFFICIAL,`${i.id}: ${href}`);}
- const external=[...main.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1]);
+ const external=[...main.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1].replace(/#page=\d+$/,''));   // a link may open the page that is meant
  for(const href of external){assert.match(href,/^https:/,href);assert.match(href,OFFICIAL,`only official organizer sources: ${href}`);}
  const sources=main.slice(main.indexOf('id="ft-sources"'));
  for(const href of new Set(external))assert.ok(sources.includes(`href="${href}"`),`listed in Sources: ${href}`);
@@ -215,7 +215,9 @@ test('how forms are judged: points, deductions, time limit and restart, each wit
  assert.match(plain(part('id="ft-judged-practice"','</ul>')),/In USA Taekwondo poomsae and AAU sport poomsae, a small slip costs 0\.1 and a new start costs 0\.6/);
  assert.match(atu,/found no page where ATU explains how forms are scored, so ask the organizer/);assert.match(atu,/packet, p\. 6/);
  assert.match(ata,/Each judge gives 1 to 9 points by comparing you with the others in your ring/);assert.match(ata,/You get one try/);assert.match(ata,/four or more moves in a row/);
- assert.match(plain(part('id="ft-judged"','id="ft-checklist"')),/ITF events have rules of their own for patterns\. We have not read them/);
+ // The rules of two ITF organizations were read on December 24, 2026; which of them an event uses, only its organizer knows.
+ const itf=plain(part('aria-labelledby="ft-judged-itf"','</section>'));
+ assert.match(itf,/There is more than one ITF, and each has its own rules\. These points are from the tournament rules of two of them: the ITF at itftkd\.sport \(2026\) and the ITF at itf-tkd\.org \(2026\)\. The words are ours\. Ask the organizer whose rules your event uses/);assert.match(itf,/Version 2026-1, page 66/);assert.match(itf,/ITF Tournament Rules \(2026\), pages 36, 37, 38, 39/);
 });
 
 test('the forms for each belt are USA Taekwondo’s list, and every number opens that lesson',()=>{
@@ -501,9 +503,9 @@ test('for parents: five answers at the top, each with its chip; the examples hav
  assert.deepEqual(chips,[...parents.matchAll(/<h3 id="([^"]+)">([^<]+)<\/h3>/g)].map(m=>[m[1],m[2]]),'chips and headings have the same names, in the same order');assert.equal(chips.length,5);
  const prices=parents.slice(parents.indexOf('id="ft-parents-prices"'),parents.indexOf('id="ft-parents-bring"'));
  assert.match(prices,/We read them on December 24, 2026/);
- const events=[...prices.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m=>m[1]);assert.equal(events.length,4);
+ const events=[...prices.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m=>m[1]);assert.equal(events.length,5);
  for(const e of events){assert.match(e,/<a href="https:/);assert.match(plain(e),/202[67]/);assert.match(e,/\$\d/);}
- assert.match(text,/four examples below, read in December 2026/);assert.match(text,/start at yellow belt, so ask about white belts\. Florida packet, p\. 6; head contact rules, p\. 10; traditional poomsae rules, p\. 12/,'the pages where the lists stand');
+ assert.match(text,/five examples below, read in December 2026, one entry costs \$55 to \$225, and a ticket for an adult \$10 to \$25/);assert.match(text,/start at yellow belt, so ask about white belts\. Florida packet, p\. 6; head contact rules, p\. 10; traditional poomsae rules, p\. 12/,'the pages where the lists stand');
  assert.match(plain(prices),/The two USA Taekwondo events and the ATU Nationals give no refunds/);assert.match(text,/AAU Georgia:[^:]*8:45 a\.m\./,'the day starts with its first part');
  assert.doesNotMatch(text,/you (?:are|will be) safe|completely safe|perfectly safe|!/i);
  assert.match(text,/Forms have no contact/);assert.match(text,/ATA: only for ATA members who train at an ATA school and whose instructor agrees/);
@@ -514,7 +516,7 @@ test('for parents: five answers at the top, each with its chip; the examples hav
 });
 
 test('for parents: what AAU allows to the head is what the referee practice uses, and the referee guide explains it',()=>{
- const table=part('id="ft-parents-head"','</table>'),rows=Object.fromEntries([...table.matchAll(/<tr><th scope="row">([^<]+)<\/th>([\s\S]*?)<\/tr>/g)].map(m=>[m[1],[...m[2].matchAll(/<td[^>]*>([^<]*)</g)].map(c=>c[1])]));
+ const table=part('id="ft-parents-head"','</table>'),rows=Object.fromEntries([...table.matchAll(/<tr data-org="\w+"><th scope="row">([^<]+)<\/th>([\s\S]*?)<\/tr>/g)].map(m=>[m[1],[...m[2].matchAll(/<td[^>]*>([^<]*)</g)].map(c=>c[1])]));
  const said={light:'Light only',none:'Not allowed'};
  assert.match(rows['AAU point sparring'][0],/headgear covers the head, light only, with hands and feet/,'a kind of sparring where the hands score at the head too');assert.match(plain(part('id="ft-parents-safe"','id="ft-parents-day"')),/the kind of sparring, the age and the belt[\s\S]*continuous point sparring, anywhere on the head[\s\S]*full head contact starts at 12 for some black belts, and at 17 for color belts who enter the Senior division/);
  assert.match(PROFILES['aau-youth'].name,/all belts 5–11, color belts 12–17/,'the ages of the two columns');
@@ -525,6 +527,8 @@ test('for parents: what AAU allows to the head is what the referee practice uses
 
 async function opened(address,then){
  const mainHtml=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7),env=installDom({url:`https://tkdflow.com/first-tournament.html${address}`});
+ const find=env.doc.querySelectorAll.bind(env.doc);   // the test DOM has no :not()
+ env.doc.querySelectorAll=query=>query.split(',').flatMap(one=>{const [want,not]=one.split(':not(');return find(want).filter(el=>!not||!el.matches(not.slice(0,-1)));});
  try{parseInto(env.doc,env.doc.body,mainHtml);await import(`../js/pages/first-tournament.js?run=${encodeURIComponent(address)}-${Date.now()}`);await settle(4);return await then(env,id=>env.doc.getElementById(id));}finally{env.restore();}
 }
 test('page: the choice stands where the checklists begin, takes the address of an event card, and the organizations below say what is shown',async()=>{
@@ -560,4 +564,114 @@ test('without a script, a closed fold keeps its line on paper; the table about t
 test('start-here names all four organizations that the guide has checklists for',()=>{
  const sentence=read('start-here.html').match(/The first tournament guide has step-by-step checklists for [^.]*\./)[0];
  for(const name of ['USA Taekwondo','AAU Taekwondo','American Taekwondo United','ATA'])assert.ok(sentence.includes(name),name);
+});
+
+/* ── with an organization chosen, its facts come first ──────────────── */
+const words=el=>el.hidden?'':el.childNodes.map(n=>n.childNodes?.length?words(n):n.textContent||'').join('').replace(/\s+/g,' ');
+/** What a reader sees of the part from one heading to the next, without the text in closed folds. */
+function seen(env,id){
+ const out=[];for(let el=env.doc.getElementById(id).nextElementSibling;el&&el.tagName!=='H3';el=el.nextElementSibling)if(el.tagName!=='DETAILS')out.push(words(el));
+ return out.join(' ');
+}
+test('page: costs, the day, the bag and the first tip begin with the chosen organization, and no number of another one stands before the folds',async()=>{
+ const FIRST={
+  ata:{cost:/At ATA, the school or host of each tournament sets the price\..*\$55 for traditional forms and sparring together/,day:/At the four ATA regional tournaments/,tip:/Go on after a slip\. ATA gives you one try, and in a Champion division the center judge gives 0 if you stop and do not go on\./,not:/USA Taekwondo|AAU|American Open|Florida|Georgia|\bATU\b/},
+  usatkd:{cost:/At USA Taekwondo, one division costs \$160/,day:/the American Open posts the final times the night before/,tip:/a new start costs 0\.6/,not:/\bATA\b|AAU|\bATU\b/},
+  aau:{cost:/At AAU, one event costs \$109 to \$149/,day:/At the two AAU events below/,tip:/a new start costs 0\.6/,not:/\bATA\b|USA Taekwondo|Florida|American Open|\bATU\b/},
+  atu:{cost:/At the ATU Nationals in May 2026, forms or sparring cost \$120/,day:/At the ATU Nationals in 2026/,tip:/Go on after a slip\.\s*$/,not:/\bATA\b|AAU|USA Taekwondo|Florida|American Open/},
+ };
+ for(const [org,want] of Object.entries(FIRST))await opened(`?org=${org}`,(env,$)=>{
+  const cost=seen(env,'ft-parents-cost'),day=seen(env,'ft-parents-day'),bring=seen(env,'ft-parents-bring'),safe=words($('ft-parents-head')),may=seen(env,'ft-parents-beginner');
+  assert.match(cost,want.cost,org);assert.match(day,want.day,org);
+  for(const [name,text] of Object.entries({cost,day,bring,may}))assert.doesNotMatch(text,want.not,`${org}: ${name}`);
+  assert.equal($('ft-parents-head').querySelectorAll('tbody tr').filter(r=>!r.hidden).length,org==='aau'?3:1,safe);
+  const tip=words(env.doc.querySelector('.ft-tips').querySelector('li'));assert.match(tip,org==='atu'?/Go on after a slip\./:want.tip,org);if(org==='ata')assert.doesNotMatch(tip,/0\.[16]/);
+  assert.ok(!$('ft-parents-choice').hidden);assert.equal($('ft-parents-choice-text').textContent,`Here the facts about ${ORGS[org].label} come first.`);
+ });
+ // Without a choice the part speaks of all, and none of the words for one of them is there.
+ await opened('',(env,$)=>{
+  assert.match(seen(env,'ft-parents-cost'),/In the five examples below/);assert.doesNotMatch(seen(env,'ft-parents-cost'),/At ATA,|At AAU,|At the ATU/);assert.ok($('ft-parents-choice').hidden);
+  $('ft-org').value='ata';$('ft-org').dispatchEvent(env.event('change',{bubbles:true}));assert.match(seen(env,'ft-parents-cost'),/^\s*At ATA,/,'at once, when somebody chooses');
+ });
+});
+
+test('without a script the words for one organization stay away, and the folds have the same facts',()=>{
+ const chosen=[...main.matchAll(/<(\w+)[^>]* data-chosen="([^"]+)"( hidden)?>/g)];assert.ok(chosen.length>=12);
+ for(const [all,,org,hidden] of chosen){assert.ok(Object.hasOwn(ORGS,org),all);assert.equal(Boolean(hidden),org!=='all',all);}
+ const prices=plain(part('id="ft-parents-prices"','</details>'));assert.match(prices,/ATA The Forge 9, a regional tournament in Tennessee, February 2026, already over: \$55/);
+ assert.match(plain(part('<summary>Four real plans','</details>')),/ATA Kentucky, January 23, 2027:[^]*8 and under first[^]*staging/);
+ assert.doesNotMatch(main,/We found no prices for ATA/,'one price list is public');
+});
+
+/* ── what a child does in the ring ──────────────────────────────────── */
+test('in the ring: numbered steps for ATA, USA Taekwondo, AAU and ITF, each with its rule and what happens when the form is forgotten',()=>{
+ const ring=part('id="ft-ring"','  </section>'),folds=[...ring.matchAll(/<details class="ft-fold" id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
+ assert.deepEqual(folds.map(f=>f[1]),['ft-ring-ata','ft-ring-usatkd','ft-ring-aau','ft-ring-itf'],'ATA first');
+ for(const [,id,body] of folds){assert.match(body,/<ol class="ft-steps">/,id);assert.ok((body.match(/<ol class="ft-steps">[\s\S]*?<\/ol>/)[0].match(/<li>/g)).length>=7,id);assert.match(body,/If you forget a move/,id);assert.match(body,/<p class="ft-ref"><a href="https:/,id);}
+ assert.match(plain(ring),/Before and after your form: if you are not sure what to do, stand still and wait for the judge\. During your form: do not stop\. Go on with the next move you know\./,'waiting is right around the form, and costs points in it');
+ const [ata,usat,aau,itf]=folds.map(f=>plain(f[2]));
+ const order=(text,...steps)=>{let at=-1;for(const step of steps){const next=text.indexOf(step,at+1);assert.ok(next>at,step);at=next;}};
+ order(ata,'Your whole group bows to the judges','Listen for your name','“Yes, sir” or “Yes, ma’am”','Stand at attention and wait','Begin when the judge gives the command','Hold the last move','Stay until the judge lets you go','If only two or three compete, there are no scores: each judge points','You may be called again. With four or more in the ring','Do the same form as before','all bow');
+ assert.match(ata,/The rules do not say whether you bow again here or say the name of your form/,'what the rules leave open is said');
+ assert.match(ata,/Leaving out one or two moves or turning the wrong way does not make the form unfinished/);assert.match(ata,/the center judge may help you with words or show you the moves/);assert.match(ata,/In a Recreational division an unfinished form costs nothing\. In a Champion division the center judge gives 0 if you leave out four or more moves in a row, stop and do not go on, or needed help/);
+ order(usat,'“Chool-jeon” (enter)','“Cha-ryeot” (attention)','“Kyeong-rye” (bow)','“Joon-bi” (ready)','“Shi-jak” (start)','“Bah-roh”','“Shi-ah”','“Pyo-chul”','“Tuae-jahng” (exit)');
+ for(const cite of ['Art. 13, pp. 23–25','Art. 16.1.2, p. 29','Art. 11, pp. 14–15','Art. 13, pp. 20–21'])assert.ok(usat.includes(cite),cite);
+ assert.match(usat,/ATU: we found no page where ATU describes these steps/);
+ order(aau,'Combined forms, two at a time','bow to each other','Bow to each other again','one at a time','Say your name and the name of your form, but not your school or your instructor','Sport poomsae');assert.match(aau,/pp\. 6, 32, 46–47 and 76–78/);
+ assert.match(itf,/More than one organization is called ITF\./);assert.match(itf,/for its World Championships and World Cups/);assert.match(itf,/Say the name of your pattern/);assert.match(itf,/p\. 25; p\. 66; glossary, p\. 134/);
+ assert.match(part('id="ft-questions-coach"','</ul>'),/<li>How do I go in, bow, begin and finish\?<\/li>/);
+ assert.ok(part('class="ft-to-parents"','</p>').includes('href="#ft-ring"'),'whoever comes from an event card finds the way');
+});
+
+test('page: the steps of the chosen organization are open, one list and not five; without a choice all are folded; a fold that was closed stays closed',async()=>{
+ const state=env=>Object.fromEntries(env.doc.querySelectorAll('#ft-ring details').filter(f=>!f.hidden).map(f=>[f.id.slice(8),Boolean(f.open)]));
+ await opened('',env=>assert.deepEqual(state(env),{ata:false,usatkd:false,aau:false,itf:false}));
+ await opened('?org=atu',env=>assert.deepEqual(state(env),{usatkd:true},'ATU reads the steps of USA Taekwondo, with a word before them'));
+ await opened('?org=ata&discipline=sparring',(env,$)=>assert.ok($('ft-ring').hidden,'it is about forms'));
+ await opened('?org=ata',(env,$)=>{
+  assert.deepEqual(state(env),{ata:true});
+  $('ft-ring-ata').open=false;$('ft-discipline').value='forms';$('ft-discipline').dispatchEvent(env.event('change',{bubbles:true}));assert.deepEqual(state(env),{ata:false});
+  $('ft-org').value='all';$('ft-org').dispatchEvent(env.event('change',{bubbles:true}));assert.deepEqual(state(env),{ata:false,usatkd:false,aau:false,itf:false});
+ });
+ assert.match(read('css/tournament.css').split('@media print')[1],/#ft-ring/,'the printed checklist does not grow');
+ assert.match(read('css/tournament.css').split('@media print')[1],/\.ft-read-here \{ display: none/);assert.equal(html.split('<li class="ft-read-here"').length-1,3,'nor its list of sources');
+});
+
+test('the guide leads to the plan for the weeks before, and says what the classes of ATA tournaments are',()=>{
+ for(const [from,to] of [['class="ft-to-parents"','</p>'],['id="ft-ring"','  </section>'],['id="ft-judged-practice"','</p>']])assert.ok(part(from,to).includes('href="/belt-test.html?for=tournament#bt-plan"'),from);
+ assert.match(plain(part('id="ft-org-ata"','</article>')),/Classes A and B are regional tournaments, which ATA schools hold around the country\. A Class A event is usually larger and gives more points\./);
+});
+
+test('the day at ATA: beginners can be called before the ceremony, and nobody reads 9:30 as the earliest time for a color belt',async()=>{
+ await opened('?org=ata',env=>{
+  const day=seen(env,'ft-parents-day');
+  assert.match(day,/Beginners can be first: in Tennessee, white, orange and yellow belts from age 8 were called at 8:00 a\.m\., before the ceremony\. ATA Tigers, the youngest, were called between 8:00 and 9:45\./);
+  assert.ok(day.indexOf('8:00 a.m.')<day.indexOf('9:30 a.m.'));assert.match(day,/The other color belts up to age 12 had times between 9:30 a\.m\. and 1:30 p\.m\./);
+ });
+ assert.match(plain(part('<summary>Four real plans','</details>')),/ATA Kentucky[^]*At 8:00 black belts up to age 17 and ATA Tigers are called to their rings/);
+});
+
+test('page: the list that was used keeps its place on the screen when the part above it grows or shrinks',async()=>{
+ await opened('',(env,$)=>{
+  const moves=[],scroll=env.win.scrollBy;let y=0;
+  // Above the lists stands as much as the chosen organization has to say. The page scrolls as in Safari: nothing follows by itself.
+  const above={all:900,ata:300,usatkd:500,aau:480,atu:100};
+  for(const id of ['ft-org','ft-discipline'])$(id).getBoundingClientRect=()=>({top:above[new URLSearchParams(env.location.search).get('org')||'all']+($('ft-discipline').value==='sparring'?29:0)-y});
+  env.win.scrollBy=o=>{moves.push(o);y+=o.top;};
+  try{
+   y=600;for(const [id,value] of [['ft-org','ata'],['ft-org','usatkd'],['ft-org','atu'],['ft-org','all'],['ft-org','aau']]){
+    const top=$(id).getBoundingClientRect().top;$(id).value=value;$(id).dispatchEvent(env.event('change',{bubbles:true}));assert.equal($(id).getBoundingClientRect().top,top,value);
+   }
+   assert.equal(moves.length,5);assert.ok(moves.every(m=>m.behavior==='instant'));
+   $('ft-org').value='aau';$('ft-org').dispatchEvent(env.event('change',{bubbles:true}));assert.equal(moves.length,5,'nothing to do when nothing moved');
+  }finally{env.win.scrollBy=scroll;}
+ });
+});
+
+test('page: with ATA chosen the ways to the plan say so, and without it they are the general ones',async()=>{
+ await opened('?org=ata',(env,$)=>{
+  const plans=()=>env.doc.querySelectorAll('#main a').map(a=>a.getAttribute('href')).filter(href=>/^\/belt-test\.html\?for=/.test(href));
+  assert.deepEqual(plans(),Array(3).fill('/belt-test.html?for=tournament&org=ata#bt-plan'));
+  $('ft-org').value='aau';$('ft-org').dispatchEvent(env.event('change',{bubbles:true}));assert.deepEqual(plans(),Array(3).fill('/belt-test.html?for=tournament#bt-plan'),'an AAU event has forms of every style');
+ });
 });

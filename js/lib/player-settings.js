@@ -1,11 +1,11 @@
-/* How a visitor likes to practice, kept in this browser for the next lesson: the speed, the voice, the effects and the side the camera
-   looks from. Nothing else is kept, and nothing is sent anywhere. */
+/* How a visitor likes to practice, kept in this browser for the next lesson: the speed, the voice, the effects, “One move at a
+   time” and the side the camera looks from. Nothing else is kept, and nothing is sent anywhere. */
 import { SPEEDS } from '../animation/lesson-timeline.js';
 import { SIDES } from '../animation/camera-rig.js';
 
 export const SETTINGS_KEY = 'tkdflow.player.v1';
 const onOff = (value) => typeof value === 'boolean';
-const VALID = { speed: (value) => SPEEDS.includes(value), voice: onOff, effects: onOff, side: (value) => Object.keys(SIDES).includes(value) };
+const VALID = { speed: (value) => SPEEDS.includes(value), voice: onOff, effects: onOff, step: onOff, side: (value) => Object.keys(SIDES).includes(value) };
 
 export function createPlayerSettings(source = () => globalThis.localStorage) {
   /** What was kept, without anything an older version or another hand has left there. */

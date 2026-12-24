@@ -12,6 +12,12 @@
 .sh-path li p { margin-top: 8px; }
 .sh-style p { color: var(--gray-600); line-height: 1.7; }
 .sh-style p + p { margin-top: 10px; }
+.sh-more { margin-top: 4px; }
+.sh-more > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: var(--navy); cursor: pointer; list-style: none; }
+.sh-more > summary::-webkit-details-marker { display: none; }
+.sh-more > summary::before { content: ""; flex: none; width: .55em; height: .55em; margin: 0 .2em 0 .1em; border: solid var(--red-dark); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.sh-more[open] > summary::before { transform: rotate(45deg) translate(-.12em, -.12em); }
+.sh-more > p { margin-bottom: 14px; }
 .sh-style-lessons { padding-top: 10px; border-top: 1px solid var(--gray-200); }
 
 .sh-firsts { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 20px; padding: 0; list-style: none; }

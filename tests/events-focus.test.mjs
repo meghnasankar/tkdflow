@@ -74,9 +74,9 @@ test('an ATA card says who can enter, before its other notes, while someone can 
     const e=data.events.find(e=>e.id===card.dataset.event),notes=card.querySelectorAll('.event-notes').map(n=>n.textContent);
     assert.equal(e.organiserClass,`Class ${letter}`,e.id);
     if(status==='upcoming'){
-     assert.match(notes[0],letter==='C'?/^Class C is an in-school tournament: students can compete only if their school’s owner is hosting or co-hosting it\. Ask your school before planning\.$/:/^Only for students of ATA schools\.$/);
+     assert.match(notes[0],letter==='C'?/^Class C is an in-school tournament: students can compete only if their school’s owner is hosting or co-hosting it\. Ask your school before planning\.$/:/^Class B is a regional tournament, only for students of ATA schools\.$/);
      assert.equal(card.querySelector('.event-entry').textContent,notes[0],`${e.id}: it stands out`);assert.deepEqual(notes.slice(1),otherNotes(e)?[otherNotes(e)]:[],`${e.id}: its other notes follow, and nothing is said twice`);own+=notes.length-1;
-    }else{assert.ok(!notes.some(n=>/students can compete|Only for students/.test(n)),e.id);if(e.notes)assert.equal(notes[0],e.notes,e.id);}
+    }else{assert.ok(!notes.some(n=>/students can compete|only for students/i.test(n)),e.id);if(e.notes)assert.equal(notes[0],e.notes,e.id);}
    }
   }finally{await cleanup(env);}
  }
@@ -615,4 +615,18 @@ test('a card leads to the checklists of its organization, only for something to 
    }
   }finally{await cleanup(env);}
  }
+});
+
+test('ATA and ATU have their full names on the card and in the filter; an event without dates says “No date yet” everywhere',async()=>{
+ const NAMES={ATA:'ATA (American Taekwondo Association)',ATU:'ATU (American Taekwondo United)'};
+ for(const [org,name] of Object.entries(NAMES)){
+  const env=await page({search:`?organization=${org}&status=all`});
+  try{
+   assert.ok(env.cards().length>0,org);for(const card of env.cards())assert.equal(card.querySelectorAll('.badge').filter(b=>b.textContent===name).length,1,`${org}: once`);
+   const option=env.doc.getElementById('ev-organization').querySelectorAll('option').find(o=>o.getAttribute('value')===org||o.value===org);assert.ok(option.textContent.startsWith(`${name} (`),option.textContent);
+  }finally{await cleanup(env);}
+ }
+ const env=await page({search:'?status=announced'});
+ try{for(const card of env.cards()){assert.match(card.textContent,/No date yet/);assert.match(card.textContent,/no date yet|No date yet/);assert.doesNotMatch(card.textContent,/TBA|[Dd]ates to be announced/);}assert.ok(env.cards().length>0);}finally{await cleanup(env);}
+ for(const file of ['competitions.html','js/pages/events.js','js/pages/search.js','js/lib/saved-events.js','scripts/build-event-pages.mjs'])assert.doesNotMatch(readFileSync(new URL(`../${file}`,import.meta.url),'utf8'),/Dates TBA|[Dd]ates to be announced/,file);
 });

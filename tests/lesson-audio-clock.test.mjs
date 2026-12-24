@@ -52,3 +52,11 @@ test('at a slow speed the lesson never stands still, and its effects keep to it'
  // The control: played slowly from the start, this player stands still for good.
  const slow=player();slow.playbackRate=.25;slow.play();for(let i=0;i<180;i++)slow.tick();assert.equal(slow.currentTime,0);
 });
+
+test('an event that comes late does not count: a sound that stands still again was not started by a headset key, one that plays again was not stopped by it',()=>{
+ const on={},audio={paused:true,ended:false,seeking:false,readyState:4,currentTime:0,playbackRate:1,play(){this.paused=false;return {then(done){done();}};},pause(){this.paused=true;},addEventListener(name,fn){on[name]=fn;}};
+ const told=[],voice=createLessonAudio(audio,{onInterrupt:()=>told.push('stopped'),onOutsidePlay:()=>told.push('started')});
+ voice.update({time:0,playing:true,rate:1});voice.update({time:0,playing:false,rate:1});on.play();on.pause();assert.deepEqual(told,[],'started and stopped by the lesson');
+ audio.play();on.play();assert.deepEqual(told,['started'],'a key on the headset');on.pause();assert.deepEqual(told,['started'],'an old “pause” while it plays');
+ audio.pause();on.pause();assert.deepEqual(told,['started','stopped'],'the key again');
+});

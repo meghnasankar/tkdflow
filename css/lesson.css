@@ -42,7 +42,9 @@ main :is(a, button, input, select, textarea, summary, [tabindex]) { scroll-margi
 .move-info { padding: 10px 18px; }
 .move-counter { font-size: .78rem; font-weight: 700; color: var(--gray-600); text-transform: uppercase; letter-spacing: .05em; }
 .move-name { font-size: 1.05rem; color: var(--navy); margin: 2px 0; }
-.move-korean { font-size: .88rem; color: var(--gray-600); }
+/* The Korean name, and in our letters beside it. Hangul breaks between words only. */
+.move-korean { font-size: .84rem; line-height: 1.35; color: var(--gray-600); word-break: keep-all; }
+.move-korean:empty { display: none; }
 .move-desc { font-size: .88rem; color: var(--gray-600); line-height: 1.5; }
 
 .progress-wrap { padding: 12px 18px 4px; }
@@ -56,7 +58,6 @@ main :is(a, button, input, select, textarea, summary, [tabindex]) { scroll-margi
 }
 .lesson-ctrl:hover { background: var(--gray-100); }
 .lesson-ctrl:disabled { opacity: .45; cursor: not-allowed; }
-.lesson-ctrl.lesson-replay { width: auto; padding: 0 12px; gap: 6px; font-size: .82rem; font-weight: 600; }
 .lesson-play { width: 52px; height: 52px; border-radius: 50%; background: var(--red); border-color: var(--red); color: white; font-size: 1.1rem; }
 .lesson-play:hover { background: var(--red-dark); }
 .ctrl-sign { flex: none; }
@@ -109,8 +110,11 @@ main :is(a, button, input, select, textarea, summary, [tabindex]) { scroll-margi
 .move-row[aria-current="step"] .move-num { background: var(--red); color: white; }
 .move-row-body { flex: 1; min-width: 0; }
 .move-row-name { display: block; font-size: .9rem; font-weight: 600; color: var(--navy); }
-.move-row-kr { display: block; font-size: .8rem; color: var(--gray-600); }
+.move-row-kr { display: block; font-size: .75rem; line-height: 1.3; color: var(--gray-600); word-break: keep-all; }
 .move-row-dir { font-size: .95rem; flex-shrink: 0; color: var(--gray-600); }
+.part-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; padding: 8px 16px 4px; background: var(--off-white); border-bottom: 1px solid var(--gray-100); }
+.part-head h3 { font-size: .85rem; color: var(--navy); }
+.part-play { min-height: 44px; color: var(--red-dark); font-size: .85rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .kihap-badge { display: inline-block; background: var(--red); color: white; font-size: .66rem; font-weight: 800; padding: 1px 6px; border-radius: 8px; margin-left: 6px; vertical-align: middle; }
 
 .info-section { scroll-margin-top: 84px; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 20px; }
@@ -149,9 +153,12 @@ main :is(a, button, input, select, textarea, summary, [tabindex]) { scroll-margi
 .lesson-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .lesson-study-toggle, .lesson-voice-toggle, .lesson-effects-toggle { min-height: 44px; padding: 6px 12px; border: 1px solid var(--gray-300); border-radius: 9px; color: var(--navy); font-weight: 700; font-size: .8rem; background: var(--gray-50); }
 .lesson-actions button { flex: 1 1 0; min-width: min-content; max-width: 14rem; }
-/* The voice has its button on the picture: whoever opens a lesson in a quiet room finds it before pressing Play. (In Study view, where all buttons are on the screen, it stands beside “Effects on”.) It keeps its width when its word changes. */
-.canvas-wrap > .lesson-voice-toggle { position: absolute; z-index: 1; top: 8px; left: 8px; min-width: 5rem; padding: 6px 8px; box-shadow: 0 2px 10px rgba(13,27,42,.25); }
+/* The voice has its button on the picture: whoever opens a lesson in a quiet room finds it before pressing Play. (In Study view, where all buttons are on the screen, it stands beside “Effects: on”.) It keeps its width when its word changes. */
+.canvas-wrap > .lesson-voice-toggle { position: absolute; z-index: 1; top: 8px; left: 8px; min-width: min(6.5rem, 150px); padding: 6px 8px; box-shadow: 0 2px 10px rgba(13,27,42,.25); }
 .lesson-voice-toggle[aria-pressed="true"], .lesson-effects-toggle[aria-pressed="true"] { background: var(--navy); color: white; }
+.lesson-voice-toggle, .lesson-study-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.sound-sign, .full-sign { flex: none; }
+.lesson-voice-toggle[aria-pressed="true"] .sound-cross, .lesson-voice-toggle:not([aria-pressed="true"]) .sound-waves { display: none; }
 .lesson-voice-toggle:disabled, .lesson-effects-toggle:disabled, .lesson-study-toggle:disabled { opacity: .6; }
 .voice-caption { color: var(--navy); font-size: .84rem; line-height: 1.4; margin-top: 5px; }
 .voice-caption:empty { display: none; }
@@ -185,11 +192,13 @@ main :is(a, button, input, select, textarea, summary, [tabindex]) { scroll-margi
 /* An upright phone: name, performer, time, Play and the instruction stand on the first screen together. */
 @media (max-width: 480px) and (orientation: portrait) {
   .lesson-layout { padding-top: 8px; }
-  .canvas-wrap { height: 37vh; height: 37svh; }
+  .canvas-wrap { height: 34vh; height: 34svh; }
   .progress-wrap { padding: 4px 14px 0; }
 }
 /* A small computer screen or a tablet on its side: a slightly lower picture, and the instruction stands on the first screen too. */
-@media (min-width: 861px) and (min-height: 760px) and (max-height: 820px) { .canvas-wrap { height: 41vh; height: 41svh; } }
+@media (min-width: 861px) and (min-height: 760px) and (max-height: 820px) { .canvas-wrap { height: 38vh; height: 38svh; } }
+/* The smallest phones: the name takes two lines more often there, and the instruction still begins on the first screen. */
+@media (max-width: 345px) and (max-height: 600px) { .canvas-wrap { height: 176px; min-height: 176px; } }
 /* The picture stays below the header while the buttons under it are used: what a camera button does can be seen when it is pressed. Tab
    and Shift+Tab stop below the picture then. (A phone held sideways is too low for this: there the page goes back to the picture. So is a
    phone with letters half as large again, which has room for a few lines only: 33.75em are 540px with normal letters.) */
@@ -208,31 +217,74 @@ main :is(a, button, input, select, textarea, summary, [tabindex]) { scroll-margi
 /* Without the 3D view a message stands there: the box grows with it when the letters are large, and it begins below the voice button. */
 .no-view .canvas-wrap { height: auto; min-height: max(200px, min(48vh, 360px)); min-height: max(200px, min(48svh, 360px)); }
 .no-view .character-loading, .no-view .lesson-fallback { position: static; min-height: inherit; padding-top: 60px; }
-@media (max-width: 480px) and (orientation: portrait) { .no-view .canvas-wrap { min-height: max(200px, 37vh); min-height: max(200px, 37svh); } }
-#lesson-progress { min-width: 0; flex: 1; }
+@media (max-width: 480px) and (orientation: portrait) { .no-view .canvas-wrap { min-height: max(200px, 34vh); min-height: max(200px, 34svh); } }
+.progress-line { position: relative; display: flex; min-width: 0; flex: 1; }
+#lesson-progress { min-width: 0; margin: 0; }
 .lesson-clock { min-width: 13.6ch; color: var(--navy); font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }   /* room for three digits, so that the line does not get shorter while it plays */
 /* Enlarged letters: the time goes below the line, which stays long enough to choose a moment on it. */
 body:not(.lesson-study) .progress-wrap { flex-wrap: wrap; justify-content: flex-end; }
-body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
-.lesson-play { border-radius: 999px; width: auto; min-width: 132px; height: 52px; padding: 0 22px; gap: 8px; font-size: 1.05rem; }
+body:not(.lesson-study) .progress-line { flex-basis: 7rem; }
+/* "Next move" and "Pause" take turns on Play: with these widths the buttons beside it stay put. */
+.lesson-play { border-radius: 999px; width: auto; min-width: 132px; height: 52px; padding: 0 9px; gap: 6px; font-size: 1.05rem; line-height: 1.1; }
 #play-label { font-size: 1rem; font-weight: 700; }
-.lesson-play[data-practice="step"] { min-width: 158px; }   /* "Next move" and "Pause" take turns there: the buttons beside it stay put */
+/* One move at a time: a switch, drawn, with its name on two lines so that it fits beside Play. */
+.lesson-step {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 68px; min-height: 52px; padding: 3px 6px; margin-left: 2px;
+  border-radius: 10px; color: var(--navy); font-size: .8rem; font-weight: 700; line-height: 1.15; text-align: left; touch-action: manipulation;
+}
+.lesson-step:hover { background: var(--gray-100); }
+.lesson-step:disabled { opacity: .45; }
+.step-words { width: 5.4em; }
+.step-track { flex: none; position: relative; width: 36px; height: 20px; border: 2px solid var(--gray-600); border-radius: 12px; background: var(--white); }
+.step-track::before { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--gray-600); }
+.lesson-step[aria-checked="true"] .step-track { background: var(--navy); border-color: var(--navy); }
+.lesson-step[aria-checked="true"] .step-track::before { left: 18px; background: var(--white); }
+@media (max-width: 480px) {
+  .lesson-step { flex-direction: column; gap: 2px; margin-left: 0; padding: 2px; font-size: .72rem; text-align: center; }
+  .step-track { width: 28px; height: 16px; border-radius: 9px; }
+  .step-track::before { top: 1px; left: 1px; width: 10px; height: 10px; }
+  .lesson-step[aria-checked="true"] .step-track::before { left: 13px; }
+}
+/* 320 px: “Next move” on two lines, so that the switch still fits beside Play. */
+@media (max-width: 359px) { .lesson-controls > .lesson-play { min-width: 90px; padding: 0 6px; gap: 4px; } #play-label { max-width: 3.1rem; } }
 .lesson-controls { padding: 4px 12px 8px; }
 .lesson-more { padding: 8px 12px 12px; border-top: 1px solid var(--gray-100); }
 .lesson-more .speed-label { margin-left: 0; }
 .lesson-more .speed-select { min-width: 70px; }
+.lesson-more .range-label .speed-select { min-width: 60px; }
+/* The part that is practiced, as a bar below the time line (js/pages/lesson-player.js, showChoice). Its ends stand where the middle of the handle would. */
+.part-bar { position: absolute; bottom: 0; left: calc(8px + var(--part-from, 0) * (100% - 16px)); right: calc(8px + (1 - var(--part-to, 1)) * (100% - 16px)); height: 5px; border-radius: 3px; background: var(--navy); pointer-events: none; }
+.part-bar[hidden] { display: none; }
+@media (forced-colors: active) { .part-bar { background: Highlight; forced-color-adjust: none; } }
+/* First and last pose, small steps and Replay move: behind “More”, with their names. The box lies over what is below it, so nothing moves. */
+.lesson-more { position: relative; }
+.lesson-tools summary { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 10px; border: 1.5px solid var(--gray-300); border-radius: 8px; color: var(--navy); font-size: .85rem; font-weight: 600; cursor: pointer; }
+.lesson-tools summary::-webkit-details-marker { display: none; }
+.lesson-tools summary::after { content: ''; flex: none; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.lesson-tools[open] summary { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.lesson-tools[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+.lesson-tools-box {
+  position: absolute; z-index: 1; top: calc(100% - 6px); left: 0; right: 0; max-width: 30rem; margin: 0 auto; padding: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  border: 1px solid var(--gray-300); border-radius: 12px; background: var(--white); box-shadow: 0 6px 22px rgba(13,27,42,.25);
+}
+.lesson-ctrl.lesson-tool { width: auto; height: auto; min-height: 44px; padding: 4px 8px; justify-content: flex-start; gap: 6px; font-size: .82rem; font-weight: 600; line-height: 1.2; text-align: left; }
+.lesson-tool > [aria-hidden] { flex: 0 0 20px; text-align: center; }
 /* Speed and Practice, and below them one line that says what the chosen way of practicing does. */
 .lesson-pace { flex: 1 0 100%; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; }
 .lesson-pace > .speed-label { flex-wrap: wrap; max-width: 100%; }
-.lesson-pace #practice { font-size: min(.85rem, 6.6vw); }   /* with enlarged letters its longest line still fits a phone in one piece */
+.lesson-pace > .speed-label[hidden] { display: none; }
+.lesson-pace #practice { font-size: min(.85rem, 6.6vw); max-width: 100%; }
 .speed-note { flex: 1 0 100%; font-size: .78rem; text-align: center; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* an iPhone held sideways would enlarge it */
 /* On phones the two stand side by side with their names above them. In Study view the names fit beside them on the wider phones. */
 @media (max-width: 480px) {
-  .lesson-pace { gap: 4px 8px; }
+  .lesson-pace { gap: 4px 6px; align-items: flex-end; }
+  .lesson-pace > .practice-label { flex: 1 1 7rem; min-width: 0; }   /* it takes the room that is left, and gives way to “From” and “To” */
+  .practice-label .speed-select { width: 100%; }
+  .lesson-more .speed-select { padding-left: 8px; }
   body:not(.lesson-study) .speed-label { flex-direction: column; align-items: flex-start; gap: 2px; font-size: .78rem; }
 }
-/* Under the picture: the time, Previous | Play/Pause (large, always labeled) | Next, and the name and instruction of the move. Then come the
-   buttons that are needed less often: First, the frame steps, Last, Replay move, Speed and Practice, and below them sound and camera. The
+/* Under the picture: the time, Previous | Play/Pause (large, always labeled) | Next | One move at a time, and the name and instruction of the move. Then comes
+   what is needed less often: Practice, Speed and “More” (First, Last, small steps, Replay move), and below them sound and camera. The
    markup has the same order at every size, in Study view too, so Tab follows what is seen. The card with the instruction keeps room for the
    longest one, so nothing below it moves while a lesson plays; the longer description, which has no such room, is the last thing in the box.
    Every playback control keeps a 44 x 44 px target (short landscape Study view compacts only the secondary controls, below). */
@@ -250,17 +302,18 @@ body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
   .move-info .voice-caption { line-height: 1.35; margin-top: 4px; }
 }
 @media (max-width: 345px) { .move-info { min-height: 9.4rem; } }
-/* Phones from 360 to 389 px: Replay move still fits beside the step buttons, as at 390 px, in the page and in Study view. */
-@media (max-width: 389px) {
-  .lesson-more { column-gap: 4px; }
-  .lesson-ctrl.lesson-replay { padding: 0 5px; gap: 4px; }
-  .lesson-replay > [aria-hidden] { display: flex; justify-content: center; flex: 0 0 11px; min-width: 0; }   /* the arrow is wider in some phones' fonts, and 2 px are to spare */
-}
+@media (max-width: 389px) { .lesson-controls { column-gap: 4px; } }   /* 360 px: the switch still fits beside Play */
 /* First play: a large "Play lesson" button centered over the view until playback first starts. The layer
    itself takes no pointer events, so dragging anywhere around the button still turns the camera. The line about a voice that is off
    stands at its foot; where the view is too low for both, the button moves up. */
 .lesson-over { position: absolute; inset: 0; display: grid; grid-template: minmax(0,1fr) auto minmax(min-content,1fr) / minmax(0,1fr); justify-items: center; padding: 8px; pointer-events: none; }
 .lesson-start { grid-row: 2; }
+.lesson-waiting[hidden] { display: none; }
+/* She is back where the part begins: the picture comes up again instead of jumping there. */
+@media (prefers-reduced-motion: no-preference) {
+  #lesson-canvas.is-back { animation: back-again .7s ease-out; }
+  @keyframes back-again { from { opacity: 0; } to { opacity: 1; } }
+}
 .lesson-over > .lesson-waiting { grid-row: 3; align-self: end; position: static; max-width: 100%; margin: 4px 0 0; flex-wrap: nowrap; font-size: min(.88rem, 19px); }   /* enlarged letters stop at 19px, as in .lesson-offer: any larger and it fills the view */
 .lesson-over > .lesson-waiting button { flex: none; font-size: min(.83rem, 18px); }
 .lesson-start[hidden] { display: none; }
@@ -284,6 +337,10 @@ body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
   position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0 auto; width: fit-content; max-width: calc(100% - 16px); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px;
   padding: 4px 4px 4px 12px; border-radius: 12px; background: var(--white); color: var(--navy); font-size: .88rem; box-shadow: 0 2px 10px rgba(13,27,42,.25); pointer-events: none;
 }
+.lesson-waiting.lesson-rest { bottom: 3px; padding: 4px 14px; font-size: min(.88rem, 19px); font-weight: 700; text-align: center; }   /* one line, below her feet */
+/* A low picture has no room there: the line stands beside her head, like the link to the next form. */
+@media (max-height: 560px) { .lesson-waiting.lesson-rest { top: 8px; bottom: auto; left: auto; margin: 0; max-width: calc(50% - 38px); } }
+@media (max-width: 560px) { .lesson-study .lesson-waiting.lesson-rest { top: 8px; bottom: auto; left: auto; margin: 0; max-width: calc(50% - 38px); } }
 .lesson-waiting button { pointer-events: auto; min-height: 44px; padding: 0 6px; font-size: .83rem; color: var(--red-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 /* When the lesson has played to its end: the next form, in the corner beside the performer's head, so that the last pose stays free.
    Enlarged letters stop at 19px here: any larger and a name breaks inside a word on a phone, or is cut off in Study view. */
@@ -319,10 +376,11 @@ body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
 .lesson-study .lesson-controls { padding: 4px 10px; }
 .lesson-study .lesson-more { padding: 4px 10px 3px; border: 0; }
 .lesson-study .progress-wrap { padding: 2px 12px; }
+@media (min-width: 560px) { .lesson-study .lesson-tools-box { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 36rem; } }   /* two rows end above the edge of the screen */
 @media(max-width:960px){ .lesson-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "player" "list" "info"; } }
 @media(max-width:400px){
  .lesson-study .player-card { inset: 8px; width: calc(100% - 16px); height: calc(100svh - 16px); max-height: calc(100dvh - 16px); }
- /* The shared bar: Previous | Play/Pause | Next, then the secondary controls on (at most) two more rows, all 44 px. */
+ /* The shared bar: Previous | Play/Pause | Next, the switch, then Practice, Speed and More, all 44 px. */
  .lesson-study .lesson-play { height: 48px; }
 }
 @media(max-width:480px){
@@ -330,9 +388,19 @@ body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
     and beside the boxes there is no room for them on a phone. */
  .lesson-study .speed-label { flex-direction: column; align-items: flex-start; gap: 0; padding-top: .3rem; font-size: .68rem; line-height: 1; text-indent: 14px; }
  .lesson-study .speed-select { margin-top: -.98rem; padding: 1.05rem 10px .1rem; background: none; text-indent: 0; }
+ /* All five in one row, also with “From” and “To”: a second row would push the camera buttons off a small screen. */
+ .lesson-study .lesson-pace > .practice-label { flex-basis: 3.4rem; }
+ .lesson-study .lesson-pace { column-gap: 4px; }
+ .lesson-study .lesson-more .range-label .speed-select { min-width: 48px; padding-right: 16px; background-position: right 5px center; background-size: 9px auto; }
 }
-/* The narrowest phones: "Replay move" on two lines fits beside the step buttons. */
-@media(max-width:359px){ .lesson-study .replay-label { width: min-content; line-height: 1.15; } }
+@media(max-width:345px){
+ .lesson-study .lesson-more .speed-select { min-width: 56px; padding-left: 5px; padding-right: 15px; font-size: .8rem; background-position: right 4px center; background-size: 9px auto; }
+ .lesson-study .lesson-more .range-label .speed-select { min-width: 45px; padding-right: 14px; }
+ .lesson-study .speed-label { text-indent: 6px; }
+ .lesson-study .lesson-pace { column-gap: 3px; }
+ .lesson-study .lesson-pace > .practice-label { flex-basis: 3.2rem; }
+ .lesson-study .lesson-tools summary { gap: 5px; padding: 0 5px; font-size: .8rem; }
+}
 /* In Study view on phones and tablets the camera buttons stand in one row, or in two where the letters are enlarged. */
 @media(max-width:1199px){
  .lesson-study .lesson-camera-pad { display: flex; flex-wrap: wrap; }
@@ -357,8 +425,9 @@ body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
 .lesson-sources { padding-left: 1.25rem; overflow-wrap: anywhere; }
 .lesson-sources li { margin-block: .65rem; }
 
-.lesson-study .lesson-actions { display: grid; grid-template-columns: repeat(2,minmax(min-content,1fr)) minmax(min-content,1.4fr); }   /* the voice stands here too: js/pages/lesson-player.js, setStudy */
-.lesson-study .lesson-actions button { min-width: 0; max-width: none; padding-inline: 6px; font-size: .73rem; }
+/* The voice stands here too: js/pages/lesson-player.js, setStudy. One row; with large letters on a small phone the last button takes a row of its own. */
+.lesson-study .lesson-actions button { max-width: none; padding-inline: 6px; font-size: .73rem; }
+.lesson-study .lesson-actions .lesson-study-toggle { flex-grow: 1.4; }
 /* A phone held sideways, or a low window: the performer on the left with the caption below (beside her where there is room), every control on
    the right, in the order of the page. The caption keeps its room, so the picture doesn't jump as it wraps. Previous, Play and Next stay 44 px high;
    the other controls are compact (40 x 36 px). Nothing is hidden: every label stays visible. */
@@ -379,30 +448,37 @@ body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
  .lesson-study .lesson-camera-pad [data-camera="reset"] { white-space: nowrap; }
  .lesson-study .lesson-controls { padding: 2px 10px; }
  .lesson-study .lesson-more { gap: 2px 4px; padding: 2px 10px; }
- .lesson-study .lesson-play { height: 44px; min-width: 104px; padding: 0 14px; gap: 6px; font-size: .95rem; }
- .lesson-study .lesson-play[data-practice="step"] { min-width: 132px; }
+ .lesson-study .lesson-play { height: 44px; min-width: 112px; padding: 0 6px; gap: 6px; font-size: .95rem; }
  .lesson-study #play-label { font-size: .9rem; }
- .lesson-study .lesson-more > #btn-first, .lesson-study .lesson-more > #frame-prev,
- .lesson-study .lesson-more > #frame-next, .lesson-study .lesson-more > #btn-last { width: 40px; height: 36px; }
- .lesson-study .lesson-more > #btn-replay-move { height: 36px; padding: 0 10px; }
+ .lesson-study .lesson-step { min-height: 44px; }
  .lesson-study .speed-label { font-size: .75rem; gap: 4px; }
  .lesson-study .lesson-more .speed-select { min-height: 36px; min-width: 64px; padding: 4px 26px 4px 8px; }
  .lesson-study .lesson-pace #practice { font-size: min(.85rem, 2.9vw); }
 }
-/* The narrower ones: Replay move beside the step buttons, and the names of Speed and Practice above them, so that everything stays on the screen. */
+/* The narrower ones: the switch with its name below it, and the names of Speed and Practice above them, so that everything stays on the screen. */
 @media(min-width:560px) and (max-width:799px) and (max-height:560px){
+ .lesson-study .lesson-step { flex-direction: column; gap: 1px; padding: 0 2px; font-size: .7rem; line-height: 1.1; text-align: center; }
+ .lesson-study .step-track { width: 26px; height: 14px; border-radius: 8px; }
+ .lesson-study .step-track::before { top: 0; left: 0; width: 10px; height: 10px; }
+ .lesson-study .lesson-step[aria-checked="true"] .step-track::before { left: 12px; }
+ .lesson-study .lesson-pace { align-items: flex-end; }
+ .lesson-study .lesson-pace > .practice-label { flex: 1 1 6rem; min-width: 0; }
+ .lesson-study .practice-label .speed-select { width: 100%; }
  .lesson-study .lesson-camera-pad { gap: 2px; }
  .lesson-study .lesson-camera-pad button { padding-inline: 2px; }
  .lesson-study .lesson-camera-pad [data-camera="reset"], .lesson-study .lesson-camera-pad [data-camera="behind"] { font-size: .7rem; }
  .lesson-study .lesson-more { column-gap: 3px; }
- .lesson-study .lesson-more > #btn-replay-move { padding: 0 5px; gap: 4px; }
  .lesson-study .lesson-pace { gap: 4px; }
  .lesson-study .speed-label { flex-direction: column; align-items: flex-start; gap: 0; }
  .lesson-study .lesson-pace #practice { font-size: min(.8rem, 2.9vw); }
+ .lesson-study .lesson-tools-box { gap: 4px; padding: 6px; }
+ .lesson-study .lesson-tool { padding: 2px 4px; gap: 3px; font-size: .74rem; }
+ .lesson-study .lesson-tool > [aria-hidden] { flex-basis: 16px; width: 16px; }
 }
+@media(min-width:560px) and (max-width:699px) and (max-height:560px){ .lesson-study .player-region { grid-template-columns: minmax(0,1fr) 304px; } .lesson-study .lesson-controls { column-gap: 4px; } .lesson-study .lesson-voice-toggle { padding-inline: 3px; gap: 3px; } }   /* the switch still fits beside Next */
 /* The bars of Safari leave a phone held sideways about 290 px. Lower rows, and the names of Speed and Practice inside their boxes: then every
    control is on the screen without scrolling, with a few pixels to spare: turned from upright, Safari keeps the first row 6 px higher. */
-@media(orientation:landscape) and (min-width:560px) and (max-height:330px){
+@media(orientation:landscape) and (min-width:560px) and (max-height:345px){
  .lesson-study .player-card { inset: 3px 6px; height: calc(100svh - 6px); max-height: calc(100dvh - 6px); }
  .lesson-study .lesson-view-toolbar { gap: 3px; padding: 2px 10px 3px; }
  .lesson-study .lesson-controls { padding-block: 0 2px; }
@@ -454,7 +530,9 @@ body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
  .lesson-study .lesson-ctrl { width: calc(44*var(--u)); height: calc(44*var(--u)); font-size: calc(16*var(--u)); }
  .lesson-study .lesson-play { width: auto; min-width: calc(172*var(--u)); height: calc(56*var(--u)); gap: calc(8*var(--u)); }
  .lesson-study #play-label { font-size: max(1.05rem, calc(18*var(--u))); }
- .lesson-study .lesson-replay { width: auto; padding: 0 calc(12*var(--u)); gap: calc(6*var(--u)); font-size: max(.82rem, calc(13.5*var(--u))); }
+ .lesson-study .lesson-ctrl.lesson-tool { width: auto; height: auto; }
+ .lesson-study .lesson-ctrl.lesson-tool, .lesson-study .lesson-tools summary { min-height: calc(44*var(--u)); font-size: max(.82rem, calc(13.5*var(--u))); }
+ .lesson-study .lesson-step { min-height: calc(56*var(--u)); font-size: max(.8rem, calc(13.5*var(--u))); }
  .lesson-study .speed-label, .lesson-study .lesson-more .speed-select, .lesson-study .lesson-pace #practice { font-size: max(.82rem, calc(13.5*var(--u))); }
  .lesson-study .lesson-more .speed-select { min-height: calc(44*var(--u)); min-width: calc(76*var(--u)); padding: calc(8*var(--u)) max(26px, 2.1em) calc(8*var(--u)) calc(10*var(--u)); background-position: right .75em center; background-size: .75em auto; }
  .lesson-study .player-region button svg { width: calc(20*var(--u)); height: calc(20*var(--u)); }
@@ -465,10 +543,12 @@ body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
 /* A low window: more of the width for the words, the camera buttons in one row and the playback buttons in one row. Then the longest name and
    instruction fit, and Play stays where it is from pose to pose. */
 @media(min-width:1200px) and (min-height:561px) and (max-height:679px){
- .lesson-study .player-region { grid-template-columns: minmax(0,1fr) minmax(0,1fr) calc(312*var(--u)); grid-template-rows: auto minmax(min-content,1fr) auto auto; }
+ .lesson-study .player-region { grid-template-columns: minmax(0,1fr) minmax(0,1fr) calc(364*var(--u)); grid-template-rows: auto minmax(min-content,1fr) auto auto; }
  .lesson-study .canvas-wrap { grid-area: 1 / 1 / 5 / 2; }
  .lesson-study .progress-wrap { padding-right: 0; }
  .lesson-study .lesson-controls { grid-area: 1 / 3; }
+ .lesson-study .lesson-play { min-width: calc(138*var(--u)); }
+ .lesson-study .lesson-step { flex-direction: column; gap: 2px; margin-left: 0; padding: 2px; text-align: center; }
  .lesson-study .move-info { grid-area: 2 / 2 / 3 / 4; }
  .lesson-study .lesson-more { grid-area: 3 / 2 / 4 / 4; }
  .lesson-study .lesson-view-toolbar { grid-area: 4 / 2 / 5 / 4; }
@@ -481,13 +561,26 @@ body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
 .move-panel-link { margin: 6px 16px; font-size: .88rem; }
 .move-panel-link a { display: inline-block; padding: 4px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 
+/* The plan for some days (js/lib/form-days.js), closed at first. */
+.lesson-days { scroll-margin-top: 84px; }
+.lesson-days-box { padding: 4px 18px 16px; font-size: .88rem; line-height: 1.5; color: var(--gray-600); }
+.days-next { color: var(--red-dark); white-space: nowrap; }
+.days-list { list-style: none; margin: 10px 0; padding: 0; }
+.days-list li { display: flex; flex-wrap: wrap; gap: 0 14px; padding: 6px 0; border-top: 1px solid var(--gray-100); }
+.days-check { display: inline-flex; align-items: center; gap: 10px; min-width: 5.4rem; min-height: 44px; align-self: flex-start; font-weight: 700; color: var(--navy); cursor: pointer; }
+.days-check input { flex: none; width: 22px; height: 22px; accent-color: var(--red); }
+.days-work { flex: 1 1 12rem; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.days-work p { flex: 1 0 100%; padding-top: 11px; color: var(--navy); }
+.days-work .btn { min-height: 44px; }
+.lesson-study .lesson-days { display: none; }
+
 /* The floor pattern (js/lib/floor-view.js): closed at first, below the player's own buttons, so that they stay where the thumb knows them. */
-.lesson-floor { border-top: 1px solid var(--gray-100); }
-.lesson-floor summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px; font-weight: 700; color: var(--navy); cursor: pointer; }
-.lesson-floor summary::-webkit-details-marker { display: none; }
-.lesson-floor summary::before { content: ''; flex: none; width: 9px; height: 9px; border: solid var(--navy); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
-.lesson-floor[open] summary::before { transform: translateY(-2px) rotate(45deg); }
-.lesson-floor summary:focus-visible { outline-offset: -3px; }
+.lesson-floor, .lesson-days { border-top: 1px solid var(--gray-100); }
+:is(.lesson-floor, .lesson-days) summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px; font-weight: 700; color: var(--navy); cursor: pointer; }
+:is(.lesson-floor, .lesson-days) summary::-webkit-details-marker { display: none; }
+:is(.lesson-floor, .lesson-days) summary::before { content: ''; flex: none; width: 9px; height: 9px; border: solid var(--navy); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+:is(.lesson-floor, .lesson-days)[open] summary::before { transform: translateY(-2px) rotate(45deg); }
+:is(.lesson-floor, .lesson-days) summary:focus-visible { outline-offset: -3px; }
 .lesson-floor-map { padding: 4px 18px 16px; font-size: .88rem; line-height: 1.5; color: var(--gray-600); }
 .lesson-floor-map p + p { margin-top: 8px; }
 .lesson-floor-map a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
@@ -532,3 +625,60 @@ body:not(.lesson-study) #lesson-progress { flex-basis: 7rem; }
  .lesson-layout.has-video.has-learning { grid-template-areas: "player" "video" "learning" "list" "info"; grid-template-rows: none; }
 }
 .lesson-study .lesson-video { display: none; }
+
+/* The line with the Korean name, between the English name and the instruction. The box keeps room for the longest of all three together, as it
+   does without names (above): heights measured for every pose. */
+.move-info.has-names { min-height: 9.2rem; }
+.lesson-study .move-korean { font-size: .72rem; line-height: 1.3; }
+.lesson-study .move-info.has-names { min-height: auto; }
+@media (max-width: 600px) { .move-info.has-names { min-height: 10.4rem; } }
+@media (max-width: 480px) {
+  .move-info.has-names { min-height: 9.5rem; }
+  .move-korean { font-size: .78rem; line-height: 1.3; }
+}
+@media (max-width: 389px) { .move-info.has-names { min-height: 10.3rem; } }
+@media (max-width: 345px) { .move-info.has-names { min-height: 12.7rem; } }
+@media (min-width: 561px) and (max-width: 1199px) and (min-height: 561px) { .lesson-study .move-info.has-names { min-height: 7.4rem; } }
+@media (min-width: 901px) and (max-width: 1199px) and (min-height: 561px) { .lesson-study .move-info.has-names { min-height: 5.5rem; } }
+@media (max-width: 560px) and (orientation: portrait) {
+  .lesson-study .move-info.has-names { min-height: 7.1rem; }
+  /* A least height hides from the grid how much stands in the box: with letters twice as large the buttons lay on its last lines. */
+  .lesson-study .player-region { grid-template-rows: minmax(min(140px, 25svh), 1fr) repeat(5, minmax(min-content, auto)); }
+}
+@media (max-width: 400px) and (orientation: portrait) { .lesson-study .move-info.has-names { min-height: 8.1rem; } }
+@media (max-width: 345px) and (orientation: portrait) { .lesson-study .move-info.has-names { min-height: 8.9rem; } }
+/* A low window has no height for a line of its own: the Korean name follows the English one. */
+@media (min-width: 560px) and (max-height: 560px) {
+  .lesson-study .move-info.has-names { padding-block: 1px; font-size: .72rem; line-height: 1.2; }
+  .lesson-study .has-names .voice-caption { margin-top: 1px; line-height: 1.2; }
+  .lesson-study .has-names .move-korean { font-size: .68rem; line-height: 1.2; }
+  .lesson-study .has-names :is(.move-name, .move-korean) { display: inline; }
+}
+@media (min-width: 560px) and (max-width: 740px) and (max-height: 560px) { .lesson-study .move-info.has-names { min-height: 7.4rem; } }
+@media (min-width: 560px) and (max-width: 600px) and (max-height: 560px) { .lesson-study .move-info.has-names { min-height: 8.4rem; } }
+@media (min-width: 1200px) and (min-height: 561px) { .lesson-study .move-korean { font-size: max(.88rem, calc(17*var(--u))); line-height: 1.35; margin-bottom: calc(6*var(--u)); } }
+/* The lowest wide window: the line of the Korean name takes the room of the edges around the words. */
+@media (min-width: 1200px) and (min-height: 561px) and (max-height: 679px) {
+  .lesson-study .move-info.has-names { padding-block: 2px; }
+  .lesson-study .has-names .move-name { margin-block: 2px; }
+  .lesson-study .has-names .move-korean { margin-bottom: 0; }
+}
+/* What judges look at: one closed line under the lesson, for whoever prepares for a tournament. */
+.lesson-judged { margin-top: -56px; scroll-margin-top: 84px; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); }   /* the space under the lesson was for the end of the page */
+.lesson-judged summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px; color: var(--navy); cursor: pointer; }
+.lesson-judged summary::-webkit-details-marker { display: none; }
+.lesson-judged summary::before { content: ''; flex: none; width: 9px; height: 9px; border: solid var(--navy); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.lesson-judged[open] summary::before { transform: translateY(-2px) rotate(45deg); }
+.lesson-judged summary:focus-visible { outline-offset: -3px; }
+.lesson-judged h2 { margin: 0; font-size: 1rem; line-height: 1.4; }
+.judged-body { max-width: 46rem; padding: 4px 18px 18px; line-height: 1.6; }
+.judged-points { display: grid; gap: 12px; margin: 14px 0; padding-left: 1.2em; list-style: disc; }
+.judged-miss { display: block; color: var(--gray-600); }
+.judged-body a { padding-block: 3px; color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+ul.judged-points a + a, ul.judged-books a { position: relative; }
+ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 24px); height: max(100%, 24px); transform: translate(-50%, -50%); }   /* a number of one digit is narrower than a finger */
+.judged-from { margin-top: 14px; }
+.judged-from, .judged-books { color: var(--gray-600); font-size: .9rem; overflow-wrap: anywhere; }
+.judged-books { margin-top: 4px; padding-left: 1.2em; list-style: disc; }
+.lesson-study .lesson-judged { display: none; }
+@media print { .lesson-judged:not([open]) { display: none; } }

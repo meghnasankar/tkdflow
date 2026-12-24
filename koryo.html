@@ -31,7 +31,7 @@
 <!-- /layout:head -->
   <link rel="stylesheet" href="/css/lesson.css">
 <link rel="stylesheet" href="/css/help.css">
-  <script defer src="/js/load-check.js" data-early="/data/lessons/koryo.json /data/narration/koryo.json /assets/animation/avatar-v3.json /assets/animation/avatar-v3.bin /js/animation/lesson-view.js /js/animation/avatar.js /js/animation/avatar-core.js /js/animation/avatar-geometry.js /vendor/three/three.module.js /vendor/three/three.core.js"></script>
+  <script defer src="/js/load-check.js" data-early="/data/lessons/koryo.json /data/names-wt.json /data/narration/koryo.json /assets/animation/avatar-v3.json /assets/animation/avatar-v3.bin /js/animation/lesson-view.js /js/animation/avatar.js /js/animation/avatar-core.js /js/animation/avatar-geometry.js /vendor/three/three.module.js /vendor/three/three.core.js"></script>
   <script type="module" src="/js/pages/form-lesson.js"></script>
 </head>
 <body data-page="forms" data-form-id="koryo">
@@ -88,7 +88,7 @@
         <h2 class="sr-only" id="player-title">Animation player</h2>
         <div class="canvas-wrap">
           <canvas id="lesson-canvas" width="640" height="640" role="img" aria-label="3D character showing the selected pose"></canvas>
-          <button type="button" class="lesson-voice-toggle" id="voice-toggle" aria-pressed="true" aria-controls="lesson-audio" disabled>Voice on</button>
+          <button type="button" class="lesson-voice-toggle" id="voice-toggle" aria-pressed="true" aria-controls="lesson-audio" disabled><svg class="sound-sign" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path class="sound-waves" d="M16 8.5a5 5 0 0 1 0 7M18.6 5.6a9 9 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="sound-cross" d="M16.5 9l6 6M22.5 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="voice-word">Voice: on</span></button>
           <p class="character-loading" id="character-loading" role="status"><span data-load-failed="This lesson could not load.">Loading the 3D character…</span><span class="load-late"><span data-load-failed="">This can take a minute on a slow connection. Still nothing after that? </span><a href="">Reload the page</a></span></p>
           <p class="lesson-fallback" id="lesson-fallback" hidden>The 3D view could not load in this browser. The pose descriptions, movement list and pose links are still available.</p>
           <div class="lesson-over">
@@ -98,12 +98,13 @@
             <div class="lesson-waiting" id="voice-off" hidden><span>The voice is off, as last time.</span> <button type="button" id="btn-voice-on">Turn it on</button></div>
           </div>
           <div class="lesson-waiting" id="voice-waiting" hidden><span>Loading the voice…</span> <button type="button" id="btn-without-voice">Go on without it</button></div>
+          <p class="lesson-waiting lesson-rest" id="part-rest" hidden></p>
           <a class="lesson-offer" id="lesson-offer" href="/keumgang.html#player" hidden><span class="lesson-offer-note">Next form</span> <span class="lesson-offer-name">Keumgang</span></a>
         </div>
 
         <div class="progress-wrap">
           <label class="sr-only" for="lesson-progress">Time in the form</label>
-          <input type="range" id="lesson-progress" min="0" max="1" step="0.01" value="0">
+          <span class="progress-line"><input type="range" id="lesson-progress" min="0" max="1" step="0.01" value="0"><span class="part-bar" id="part-bar" hidden></span></span>
           <output id="lesson-clock" class="lesson-clock" for="lesson-progress" aria-live="off" data-load-failed="Lesson unavailable">Loading lesson…</output>
         </div>
 
@@ -111,21 +112,39 @@
           <button type="button" class="lesson-ctrl" id="btn-prev" aria-label="Previous pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5.5h2.4v13H5zM19 5.5v13L8.6 12z" fill="currentColor"/></svg></button>
           <button type="button" class="lesson-ctrl lesson-play" id="btn-play" aria-label="Play" disabled><svg class="ctrl-sign sign-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg><svg class="ctrl-sign sign-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" fill="currentColor"/></svg><span id="play-label">Play</span></button>
           <button type="button" class="lesson-ctrl" id="btn-next" aria-label="Next pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M16.6 5.5H19v13h-2.4zM5 5.5v13L15.4 12z" fill="currentColor"/></svg></button>
+          <button type="button" class="lesson-step" id="btn-step" role="switch" aria-checked="false" disabled><span class="step-track" aria-hidden="true"></span><span class="step-words">One move at a time</span></button>
         </div>
 
-        <div class="move-info" id="move-info" aria-live="polite">
+        <div class="move-info has-names" id="move-info" aria-live="polite">
           <p class="move-counter" id="move-counter">Ready position</p>
           <h3 class="move-name" id="move-name">Ready stance</h3>
+          <p class="move-korean" id="move-korean"></p>
           <p class="voice-caption" id="voice-instruction"></p>
         </div>
 
-        <div class="lesson-more" role="group" aria-label="More playback">
-          <button type="button" class="lesson-ctrl" id="btn-first" aria-label="First pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h2.2v13H3zM13.2 5.5v13L5.6 12zM21 5.5v13L13.4 12z" fill="currentColor"/></svg></button>
-          <button type="button" class="lesson-ctrl" id="frame-prev" aria-label="Previous frame" title="Previous frame"><span aria-hidden="true">−</span></button>
-          <button type="button" class="lesson-ctrl" id="frame-next" aria-label="Next frame" title="Next frame"><span aria-hidden="true">+</span></button>
-          <button type="button" class="lesson-ctrl" id="btn-last" aria-label="Last pose"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M18.8 5.5H21v13h-2.2zM10.8 5.5v13l7.6-6.5zM3 5.5v13l7.6-6.5z" fill="currentColor"/></svg></button>
-          <button type="button" class="lesson-ctrl lesson-replay" id="btn-replay-move" disabled><span aria-hidden="true">↺</span><span class="replay-label">Replay move</span></button>
+        <div class="lesson-more" role="group" aria-label="What to practice and how fast">
           <div class="lesson-pace">
+            <label class="speed-label practice-label" for="practice">Practice
+              <select class="speed-select" id="practice" aria-describedby="practice-note" autocomplete="off">
+                <option value="on" selected>The whole form</option>
+                <optgroup label="Repeat a part: movements">
+                  <option value="part-1">Part 1: 1 to 8</option>
+                  <option value="part-2">Part 2: 9 to 12</option>
+                  <option value="part-3">Part 3: 13 to 15</option>
+                  <option value="part-4">Part 4: 16 to 20</option>
+                  <option value="part-5">Part 5: 21 to 25</option>
+                  <option value="part-6">Part 6: 26 to 30</option>
+                </optgroup>
+                <option value="repeat">Repeat this move</option>
+                <option value="range">From … to …</option>
+              </select>
+            </label>
+            <label class="speed-label range-label" for="range-from" hidden>From
+              <select class="speed-select" id="range-from" autocomplete="off"></select>
+            </label>
+            <label class="speed-label range-label" for="range-to" hidden>To
+              <select class="speed-select" id="range-to" autocomplete="off"></select>
+            </label>
             <label class="speed-label" for="speed">Speed
               <select class="speed-select" id="speed" aria-describedby="speed-note" autocomplete="off">
                 <option value="0.25">0.25×</option>
@@ -135,20 +154,23 @@
                 <option value="2">2×</option>
               </select>
             </label>
-            <label class="speed-label" for="practice">Practice
-              <select class="speed-select" id="practice" aria-describedby="practice-note" autocomplete="off">
-                <option value="on" selected>Play on</option>
-                <option value="step">Stop after each move</option>
-                <option value="repeat">Repeat this move</option>
-              </select>
-            </label>
-            <p class="speed-note" id="speed-note">1× is a teaching pace. Voice off shortens the pauses.</p>
+            <details class="lesson-tools" id="lesson-tools">
+              <summary>More</summary>
+              <div class="lesson-tools-box" role="group" aria-label="More playback">
+                <button type="button" class="lesson-ctrl lesson-tool" id="btn-first"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h2.2v13H3zM13.2 5.5v13L5.6 12zM21 5.5v13L13.4 12z" fill="currentColor"/></svg>First pose</button>
+                <button type="button" class="lesson-ctrl lesson-tool" id="btn-last"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M18.8 5.5H21v13h-2.2zM10.8 5.5v13l7.6-6.5zM3 5.5v13l7.6-6.5z" fill="currentColor"/></svg>Last pose</button>
+                <button type="button" class="lesson-ctrl lesson-tool" id="frame-prev"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15.5 5.5v13L8 12z" fill="currentColor"/></svg>Small step back</button>
+                <button type="button" class="lesson-ctrl lesson-tool" id="frame-next"><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13L16 12z" fill="currentColor"/></svg>Small step forward</button>
+                <button type="button" class="lesson-ctrl lesson-tool lesson-replay" id="btn-replay-move" disabled><span aria-hidden="true">↺</span><span class="replay-label">Replay move</span></button>
+              </div>
+            </details>
+            <p class="speed-note" id="speed-note">1× is a teaching pace. Without the voice the pauses are shorter.</p>
             <p class="speed-note" id="practice-note" hidden></p>
           </div>
         </div>
 
         <div class="lesson-view-toolbar">
-          <div class="lesson-actions"><button type="button" class="lesson-effects-toggle" id="effects-toggle" aria-pressed="true" aria-controls="lesson-effects" disabled>Effects on</button><button type="button" class="lesson-study-toggle" id="study-view" aria-pressed="false">Study view</button></div>
+          <div class="lesson-actions"><button type="button" class="lesson-effects-toggle" id="effects-toggle" aria-pressed="true" aria-controls="lesson-effects" disabled>Effects: on</button><button type="button" class="lesson-study-toggle" id="study-view" aria-pressed="false"><svg class="full-sign" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="study-word">Full screen</span></button></div>
           <div class="lesson-camera">
             <div class="lesson-focus-switch" role="group" aria-label="Camera focus">
               <button type="button" data-lesson-focus="whole" aria-pressed="true">Whole body</button>
@@ -169,12 +191,47 @@
         </div>
 
         <div class="lesson-view-note">
-          <p>New to this form? Choose “Stop after each move” or “Repeat this move”, slow it down, and look from behind. Study view has the figure and all buttons on one screen, and the <a href="/companions/koryo.html">text version</a> has every move in words.</p>
+          <p>New to this form? Turn on “One move at a time”, slow it down, and look from behind. Then choose a part under “Practice”: it repeats until you stop it. “Full screen” shows only the figure and its buttons, and the <a href="/companions/koryo.html">text version</a> has every move in words.</p>
           <p>Drag the picture to look from any side. The camera stays where you put it when the performer turns. Left and right are the performer’s own.</p>
         </div>
-        <p class="player-keys" id="player-keys">Keys (with the player selected): <kbd>←</kbd> <kbd>→</kbd> step one frame (Shift for a pose), <kbd>Home</kbd> <kbd>End</kbd> first/last pose, <kbd>Space</kbd> or <kbd>K</kbd> play/pause, <kbd>R</kbd> replay the current move once. Camera: <kbd>A</kbd> <kbd>D</kbd> move around (Shift for the next side), <kbd>W</kbd> <kbd>S</kbd> raise or lower, <kbd>+</kbd> <kbd>-</kbd> zoom, <kbd>0</kbd> reset, <kbd>B</kbd> from behind, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> whole body, armwork or footwork.</p>
+        <p class="player-keys" id="player-keys">Keys (with the player selected): <kbd>←</kbd> <kbd>→</kbd> go back or on by one picture (Shift for a pose), <kbd>Home</kbd> <kbd>End</kbd> first/last pose, <kbd>Space</kbd> or <kbd>K</kbd> play/pause, <kbd>R</kbd> replay the current move once. Camera: <kbd>A</kbd> <kbd>D</kbd> move around (Shift for the next side), <kbd>W</kbd> <kbd>S</kbd> raise or lower, <kbd>+</kbd> <kbd>-</kbd> zoom, <kbd>0</kbd> reset, <kbd>B</kbd> from behind, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> whole body, armwork or footwork.</p>
         </div>
 
+        <details class="lesson-days" id="learn-days">
+          <summary><span>Learn it part by part: 7 days <span class="days-next" id="days-next"></span></span></summary>
+          <div class="lesson-days-box">
+            <p>Each day, practice the new part until you can do it without looking. Then do all the parts so far together. Need longer? Stay with a part as long as you like.</p>
+            <ol class="days-list" id="days-list" role="list">
+              <li><label class="days-check" for="day-1"><input type="checkbox" id="day-1" value="1" autocomplete="off"> <span>Day 1<span class="sr-only"> done</span></span></label>
+                <div class="days-work"><p>Part 1: movements 1 to 8</p>
+                <button type="button" class="btn btn-secondary btn-sm" data-practice="part-1" disabled>Practice part 1</button></div></li>
+              <li><label class="days-check" for="day-2"><input type="checkbox" id="day-2" value="2" autocomplete="off"> <span>Day 2<span class="sr-only"> done</span></span></label>
+                <div class="days-work"><p>Part 2: movements 9 to 12</p>
+                <button type="button" class="btn btn-secondary btn-sm" data-practice="part-2" disabled>Practice part 2</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-practice="moves-1-12" disabled>Parts 1 and 2 together</button></div></li>
+              <li><label class="days-check" for="day-3"><input type="checkbox" id="day-3" value="3" autocomplete="off"> <span>Day 3<span class="sr-only"> done</span></span></label>
+                <div class="days-work"><p>Part 3: movements 13 to 15</p>
+                <button type="button" class="btn btn-secondary btn-sm" data-practice="part-3" disabled>Practice part 3</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-practice="moves-1-15" disabled>Parts 1 to 3 together</button></div></li>
+              <li><label class="days-check" for="day-4"><input type="checkbox" id="day-4" value="4" autocomplete="off"> <span>Day 4<span class="sr-only"> done</span></span></label>
+                <div class="days-work"><p>Part 4: movements 16 to 20</p>
+                <button type="button" class="btn btn-secondary btn-sm" data-practice="part-4" disabled>Practice part 4</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-practice="moves-1-20" disabled>Parts 1 to 4 together</button></div></li>
+              <li><label class="days-check" for="day-5"><input type="checkbox" id="day-5" value="5" autocomplete="off"> <span>Day 5<span class="sr-only"> done</span></span></label>
+                <div class="days-work"><p>Part 5: movements 21 to 25</p>
+                <button type="button" class="btn btn-secondary btn-sm" data-practice="part-5" disabled>Practice part 5</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-practice="moves-1-25" disabled>Parts 1 to 5 together</button></div></li>
+              <li><label class="days-check" for="day-6"><input type="checkbox" id="day-6" value="6" autocomplete="off"> <span>Day 6<span class="sr-only"> done</span></span></label>
+                <div class="days-work"><p>Part 6: movements 26 to 30</p>
+                <button type="button" class="btn btn-secondary btn-sm" data-practice="part-6" disabled>Practice part 6</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-practice="moves-1-30" disabled>Parts 1 to 6 together</button></div></li>
+              <li><label class="days-check" for="day-7"><input type="checkbox" id="day-7" value="7" autocomplete="off"> <span>Day 7<span class="sr-only"> done</span></span></label>
+                <div class="days-work"><p>The whole form</p>
+                <button type="button" class="btn btn-secondary btn-sm" data-practice="on" disabled>Play the whole form</button></div></li>
+            </ol>
+            <p id="days-note">Your checkmarks are kept only in this browser. Safari may delete them if you do not visit TKDflow for a week.</p>
+          </div>
+        </details>
         <details class="lesson-floor" id="lesson-floor">
           <summary>Floor pattern</summary>
           <div class="lesson-floor-map" id="lesson-floor-map"><p><span data-load-failed="The floor pattern did not load.">Loading the floor pattern…</span> <a href="/companions/koryo.html#cp-floor-title">See it in the text version</a></p></div>
@@ -200,7 +257,6 @@
         <div class="move-details">
           <h3>More about this pose</h3>
           <div id="move-details" aria-live="polite">
-            <p class="move-korean" lang="ko" id="move-korean"></p>
             <p class="move-desc" id="move-desc"></p>
           </div>
         </div>
@@ -215,7 +271,7 @@
       <section class="move-panel" aria-labelledby="moves-title">
         <div class="move-panel-header">
           <h2 id="moves-title">All poses</h2>
-          <span>The lesson shows 52 poses for the 30 movements: a movement with more than one part has a pose for each part, and the ready position is there at the start and the end.</span>
+          <span>The lesson shows 52 poses for the 30 movements: a movement made of several moves has a pose for each move, and the ready position is there at the start and the end.</span>
         </div>
         <p class="move-panel-link"><a href="/companions/koryo.html#test">Test yourself: which move comes next?</a></p>
         <p class="move-panel-link"><a href="/move-quiz.html?form=koryo">Practice the names: which move is this?</a></p>
@@ -245,6 +301,15 @@
           <li><a href="https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_poomse_bog.pdf" target="_blank" rel="noopener noreferrer">Danish Taekwondo Federation official poomsae book, 1999 edition</a></li>
           <li><a href="https://www.frontline-ma.co.uk/Poomsae%20Koryo.pdf" target="_blank" rel="noopener noreferrer">Frontline Martial Arts own teaching notes, supplementary cross-check</a></li>
         </ul>
+        <!-- layout:lesson-move-names -->
+        <h3>Korean names of the movements</h3>
+        <p>The Korean names and their spelling are those of Kukkiwon’s book of technical terms, or of the other texts below. A pose without one has no name in them that is certain. Your school may use other words.</p>
+        <ul class="lesson-sources">
+          <li><a href="https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf" target="_blank" rel="noopener noreferrer">Kukkiwon: Taekwondo Technical Terminology, 2011 (PDF, a copy at wientaekwondo.com)</a></li>
+          <li><a href="https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf" target="_blank" rel="noopener noreferrer">Korea Taekwondo Association: poomsae competition rules, 2026 (PDF, in Korean)</a></li>
+          <li><a href="https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf" target="_blank" rel="noopener noreferrer">Danish Taekwondo Federation: official Taegeuk book, 1999 (PDF, in Danish)</a></li>
+        </ul>
+<!-- /layout:lesson-move-names -->
         <!-- layout:lesson-more -->
         <ul class="lesson-neighbors">
           <li><a rel="prev" href="/taegeuk-8.html"><span>Previous form:</span> Taegeuk Pal Jang</a></li>
@@ -255,6 +320,25 @@
       </section>
     </div>
 
+    <!-- layout:lesson-judged -->
+<details class="lesson-judged" id="judged"><summary><h2>What judges look at</h2></summary>
+<div class="judged-body">
+<p>These points are from <a href="https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf">the tournament rules of the Korea Taekwondo Association (2026)</a> and <a href="https://www.dtu.de/fileadmin/user_upload/Poomsae_Cards_2025.pdf">the Poomsae Cards of the German Taekwondo Union (2025)</a>. The words are ours. Another organization or your school may look at other things. A belt test is not a tournament: ask your instructor what counts there.</p>
+<ul class="judged-points">
+<li><strong><a href="/koryo.html?pose=1#player">Pose 1</a>:</strong> Before the first move the hands push slowly forward, for about five seconds. The fingertips end as high as the upper lip, and the palms face each other. Our lesson starts after this move. <span class="judged-miss"><b>Mistake:</b> The palms point forward, or the hands end higher or lower.</span></li>
+<li><strong><a href="/koryo.html?pose=3#player">Poses 3</a> and <a href="/koryo.html?pose=9#player" aria-label="Pose 9">9</a>:</strong> The first side kick is as high as the knee, and everybody can see that it is a side kick. <span class="judged-miss"><b>Mistake:</b> It looks like a roundhouse kick, or it is below the knee.</span></li>
+<li><strong><a href="/koryo.html?pose=15#player">Poses 15</a>, <a href="/koryo.html?pose=18#player" aria-label="Pose 18">18</a>, <a href="/koryo.html?pose=21#player" aria-label="Pose 21">21</a> and <a href="/koryo.html?pose=51#player" aria-label="Pose 51">51</a>:</strong> The open hand goes from the hip to the neck, with thumb and fingers wide apart. Pull it back when you kick. <span class="judged-miss"><b>Mistake:</b> The hand strikes with the palm, or the arm stays out during the kick.</span></li>
+<li><strong><a href="/koryo.html?pose=23#player">Poses 23</a> and <a href="/koryo.html?pose=26#player" aria-label="Pose 26">26</a>:</strong> An open hand pushes down in front of the middle of your body. The other hand is open too, below the elbow of the pushing arm, with a gap as wide as a fist. <span class="judged-miss"><b>Mistake:</b> The other hand touches the arm, or goes too far past the elbow.</span></li>
+<li><strong><a href="/koryo.html?pose=29#player">Poses 29</a> and <a href="/koryo.html?pose=37#player" aria-label="Pose 37">37</a>:</strong> Punch into your palm, as high as the solar plexus, so that it can be heard. <span class="judged-miss"><b>Mistake:</b> The hands meet higher or lower.</span></li>
+<li><strong><a href="/koryo.html?pose=32#player">Poses 32</a> and <a href="/koryo.html?pose=40#player" aria-label="Pose 40">40</a>:</strong> The low spearhand and the foot arrive together. The hand is as high as the lower belly. <span class="judged-miss"><b>Mistake:</b> The foot is down first and the hand comes later.</span></li>
+<li><strong><a href="/koryo.html?pose=34#player">Poses 34</a> and <a href="/koryo.html?pose=42#player" aria-label="Pose 42">42</a>:</strong> Press down with the palm in a clear walking stance. The elbow strike follows at once, at the same height as the palm. <span class="judged-miss"><b>Mistake:</b> The palm slaps to the side, or the stance is another one.</span></li>
+<li><strong><a href="/koryo.html?pose=44#player">Pose 44</a>:</strong> Bring the arms down slowly and close the hand little by little. The Korean rules ask for about 8 seconds, the German cards for 5 to 8. In our lesson it takes 5 seconds. <span class="judged-miss"><b>Mistake:</b> You stop before the hit, or the elbows are straight.</span></li>
+</ul>
+<p class="judged-more"><a href="/first-tournament.html#ft-judged-wt">What judges look at in every World Taekwondo form</a></p>
+<p class="judged-from">Where this is written:</p>
+<ul class="judged-books"><li>Korea Taekwondo Association, <cite>Competition Rules, 2026</cite> (in Korean), pages <a href="https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf#page=29">29</a>, <a href="https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf#page=38">38</a>, <a href="https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf#page=55">55</a>, <a href="https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf#page=56">56</a></li><li>German Taekwondo Union, <cite>Poomsae Cards, May 2025</cite> (in German), pages <a href="https://www.dtu.de/fileadmin/user_upload/Poomsae_Cards_2025.pdf#page=14">14</a>, <a href="https://www.dtu.de/fileadmin/user_upload/Poomsae_Cards_2025.pdf#page=15">15</a></li></ul>
+</div></details>
+<!-- /layout:lesson-judged -->
     <!-- layout:lesson-help -->
     <section class="lesson-help" id="lesson-help" aria-labelledby="lesson-help-title">
       <h2 id="lesson-help-title">Help with this lesson</h2>
@@ -295,7 +379,9 @@
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/companions.html">Read and print companions</a></li>
+          <li><a href="/belts.html">Belts in order</a></li>
           <li><a href="/belt-test.html">Belt test plan</a></li>
+          <li><a href="/theory.html">Theory questions</a></li>
           <li><a href="/form-draw.html">Draw a form</a></li>
           <li><a href="/school-forms.html">My school’s forms</a></li>
           <li><a href="/learning.html">Saved forms &amp; progress</a></li>

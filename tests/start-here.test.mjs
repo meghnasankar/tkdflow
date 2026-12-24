@@ -80,13 +80,14 @@ test('lesson tools described are the controls the lesson player actually has',()
  assert.deepEqual(pad,['Move camera left','Move camera right','Raise camera','Lower camera','Zoom out','Zoom in','Reset camera','From behind the performer']);
  assert.match(tools,/move left or right \(each press goes to the next side\), raise or lower, and zoom out or in\. From behind shows [^.]*, and Reset goes back to the front\./);
  const ways=[...lesson.match(/<select [^>]*id="practice"[^]*?<\/select>/)[0].matchAll(/<option [^>]*>([^<]+)</g)].map(m=>m[1]);
- assert.deepEqual(ways,['Play on','Stop after each move','Repeat this move']);for(const w of ways)assert.ok(tools.includes(`${w} `),`${w} is explained`);
- assert.match(tools,/The player opens the next lesson with the speed, the voice, the effects and the side you used last\. This browser keeps them/);
+ assert.deepEqual(ways,['The whole form','Part 1: 1 to 6','Part 2: 7 to 12','Part 3: 13 to 18','Repeat this move','From … to …']);for(const w of ['The whole form','Part 1, Part 2','Repeat this move','From … to …'])assert.ok(tools.includes(w),`${w} is explained`);
+ for(const w of ['One move at a time','Practice this part','Small step back','Small step forward','First pose','Last pose','Replay move','Full screen','Leave full screen','Learn it part by part'])assert.ok(tools.includes(w)&&(lesson.includes(w)||read('js/pages/lesson-player.js').includes(w)),w);
+ assert.match(tools,/The player opens the next lesson with the speed, the voice, the effects, One move at a time and the side you used last\. This browser keeps them/);
  assert.match(tools,/“Test yourself: which move comes next\?” above each lesson’s pose list/);assert.match(lesson,/>Test yourself: which move comes next\?<\/a>/);
  const keys=[...lesson.match(/<p class="player-keys"[^]*?<\/p>/)[0].matchAll(/<kbd>([^<]+)<\/kbd>/g)].map(m=>m[1]);
  for(const k of keys)assert.ok(tools.includes(k),`key ${k} is explained`);
  for(const id of ['voice-toggle','effects-toggle','study-view','btn-copy-link','move-list'])assert.ok(lesson.includes(`id="${id}"`),`lesson control ${id}`);
- assert.match(read('js/pages/lesson-player.js'),/e\.key==='Escape'&&document\.body\.classList\.contains\('lesson-study'\)/,'Escape leaves study view, as stated');
+ assert.match(read('js/pages/lesson-player.js'),/e\.key==='Escape'&&document\.body\.classList\.contains\('lesson-study'\)/,'Escape leaves full screen, as stated');
  assert.match(tools,/Press Escape/);
 });
 
@@ -95,7 +96,7 @@ test('1× is called a teaching pace, here and beside Speed on every lesson page,
  assert.match(plain(html),/Watch it once at 1×, our teaching pace; a real performance is much faster\./);assert.match(plain(section('sh-tools')),/1× is a teaching pace[^.]*turn the voice off to shorten them\./);
  for(const {lessonUrl} of JSON.parse(read('data/forms.json'))){
   const page=read(lessonUrl);assert.match(page,/<select class="speed-select" id="speed" aria-describedby="speed-note" autocomplete="off">/,lessonUrl);
-  assert.match(page,/<\/label>\s*<p class="speed-note" id="speed-note">1× is a teaching pace\. Voice off shortens the pauses\.<\/p>/,lessonUrl);
+  assert.match(page,/<\/details>\s*<p class="speed-note" id="speed-note">1× is a teaching pace\. Without the voice the pauses are shorter\.<\/p>/,lessonUrl);
  }
 });
 
@@ -132,7 +133,7 @@ test('organization facts are sourced, dated and official; guidance makes no endo
  assert.ok(external.length>=5);
  for(const url of external){
   assert.match(url,/^https:\/\//);
-  assert.match(new URL(url.replace(/&amp;/g,'&')).hostname,/(^|\.)(kukkiwon\.or\.kr|worldtaekwondo\.org|itf-d\.de|itf-tkd\.org|itftkd\.sport|tkddigitallibrary\.co\.nz|atamartialarts\.com|taekwondo\.dk)$|^assets\.contentstack\.io$/,url);   // national member federations: Denmark, and USA Taekwondo, which keeps its rule books there
+  assert.match(new URL(url.replace(/&amp;/g,'&')).hostname,/(^|\.)(kukkiwon\.or\.kr|worldtaekwondo\.org|itf-d\.de|itf-tkd\.org|itftkd\.sport|tkddigitallibrary\.co\.nz|atamartialarts\.com|taekwondo\.dk|taekwondobond\.nl)$|^assets\.contentstack\.io$/,url);   // national member federations: Denmark, the Netherlands, which has World Taekwondo’s rules of November 2026 on its site, and USA Taekwondo, which keeps its rule books there
   assert.ok(sources.includes(url),`${url} is listed under Sources`);
  }
  assert.doesNotMatch(text,/approved by|endorsed|certified|reviewed by|has not been reviewed|official TKDflow curriculum/i);
@@ -157,4 +158,22 @@ test('a new student who does not know the name of the form finds the first form 
  for(const f of forms.filter(x=>x.first))assert.ok(step.includes(`<a href="/${f.lessonUrl}">`),f.id);
  // ATA's rules ask for the patch on every white uniform but a white belt's, and the reader is one.
  assert.match(step,/ATA patch\. A white belt’s uniform may not have the patch yet/);
+});
+
+test('styles: each card first says in open text what the organization is, how it spars and what it calls a form, with a source; choosing comes before the cards',()=>{
+ const part=section('sh-styles');
+ assert.ok(part.indexOf('href="/first-class.html#fc-school"')<part.indexOf('id="sh-style-wt"'),'how to choose comes first');
+ for(const [id,words] of [['sh-style-wt',['Kukkiwon in Seoul','World Taekwondo','Olympic','poomsae','kick to the head']],['sh-style-itf',['International Taekwon-Do Federation','several organizations use this name','tul','punches to the head']],['sh-style-ata',['American Taekwondo Association','license','Songahm forms','hands to the head']]]){
+  const start=main.indexOf(`id="${id}"`),card=main.slice(start,main.indexOf('</article>',start)),first=card.slice(card.indexOf('<p>'),card.search(/<details|<p class="sh-style-lessons"/));
+  for(const word of words)assert.ok(plain(first).includes(word),`${id}: ${word}`);
+  assert.ok((first.match(/href="https:/g)||[]).length>=2,`${id} has its sources beside the words`);
+  assert.ok(card.lastIndexOf('</details>')<card.indexOf('sh-style-lessons'),`${id}: the way to the lessons is not folded`);
+ }
+ // The lines about the head are read card by card: that they are for competitions has to come first.
+ const before=plain(part.slice(0,part.indexOf('class="sh-styles"')));assert.match(before,/the head in sparring comes from rules for competitions/);assert.ok(part.indexOf('href="/first-class.html#fc-sparring"')<part.indexOf('id="sh-style-wt"'));
+ for(const [,fold] of part.matchAll(/<details class="sh-more">([^]*?)<\/details>/g))assert.ok(plain(fold).split(/\. [A-Z]/).length>1,'a fold holds more than one sentence, or it saves nothing');
+ // Heard alone, in a list of links, each one says whose rules it opens.
+ for(const [,href,name] of part.matchAll(/<a href="(https:[^"]*(?:[Rr]ules|Rules)[^"]*)">([^<]*)<\/a>/g))assert.match(name,/^(?:WT|ATA|itftkd\.sport,|itf-tkd\.org,) rules of /,href);
+ assert.match(section('sh-sources'),/ata-tournament-rules-for-2026-2027\/">[^\n]*traditional sparring/,'the source says that the document has the sparring rules');
+ assert.doesNotMatch(plain(part),/\bbest\b|better than|traditional than|inferior/i,'no ranking');
 });

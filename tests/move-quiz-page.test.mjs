@@ -103,6 +103,12 @@ test('keys: 1 to 4 answer, Enter goes on, and a pressed button does not count tw
   p.key('Enter', p.$('mq-next')); assert.equal(p.round().at, 0, 'the button does that by itself'); p.key('Enter'); assert.equal(p.round().at, 1);
 });
 
+test('after a round that was left, the focus is on the first choice, which is on the screen', async (t) => {
+  const p = await begin(t, { url: '/move-quiz.html?style=wt' }); await drawn(p);
+  p.press('mq-leave'); await new Promise((done) => setTimeout(done, 5));
+  assert.ok(p.$('mq-quiz').hidden && !p.$('mq-page').hidden); assert.equal(p.doc.activeElement, p.$('mq-forms'));
+});
+
 test('the end lists the missed ones; practicing them asks exactly those; a new round is another one', async (t) => {
   const p = await begin(t, { url: '/move-quiz.html?style=itf&ask=blocks' }); await drawn(p);
   assert.ok(p.round().items.every((item) => questions.get(item.id).kind === 'block'));

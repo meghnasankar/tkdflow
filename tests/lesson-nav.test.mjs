@@ -399,9 +399,9 @@ describe('copy pose link', () => {
   });
 
   test('status text names the pose and offers a manual fallback on failure', () => {
-    assert.equal(copyStatusText({ ok: true }, 7), 'Link to pose 7 copied.');
+    assert.equal(copyStatusText({ ok: true }, 'pose 7'), 'Link to pose 7 copied.');
     for (const reason of ['unavailable', 'denied', 'timeout']) {
-      const t = copyStatusText({ ok: false, reason }, 7);
+      const t = copyStatusText({ ok: false, reason }, 'pose 7');
       assert.match(t, /pose 7/);
       assert.match(t, /selected below/);
       assert.doesNotMatch(t, /copied\./);

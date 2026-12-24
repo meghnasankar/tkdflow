@@ -1,5 +1,5 @@
 /* Builds the pages with the events of one place or organization (events/*.html) from data/competitions.json, their entries in layout/pages.json
-   and the list of them at the end of competitions.html.
+   and the list of them at the end of competitions.html, and the sentence about the calendar on the home page.
 
    A US state, a Canadian province, another country or an organization gets its page once the list has three events of it that are still to
    come. From then on it stands in layout/event-places.json and keeps its page, also when nothing is left: people have links to it. This
@@ -8,20 +8,20 @@
    The files depend only on the list, never on the day or the machine: "today" is the list's lastReviewed. What is over by the visitor's own
    date is moved to the past events by js/pages/event-place.js.
 
-   Only the region between the <!-- event-place --> markers is made here (in competitions.html: <!-- event-places -->). Head, header and footer
+   Only the region between the <!-- event-place --> markers is made here (in competitions.html: <!-- event-places -->, in index.html: <!-- events-teaser -->). Head, header and footer
    are filled in by scripts/sync-layout.mjs, which has to run after this script (npm run sync does).
 
    Usage: node scripts/build-event-pages.mjs           write the files
           node scripts/build-event-pages.mjs --check   fail if one is stale, missing or left over */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_FILTERS, LABELS, LEARNING, REGION_NAMES, disciplineName, disciplinesTitle, entryNote, eventFiltersToParams, regionName } from '../js/lib/events.js';
+import { DEFAULT_FILTERS, LABELS, LEARNING, NO_DATE, REGION_NAMES, disciplineName, disciplinesTitle, entryNote, eventFiltersToParams, regionName } from '../js/lib/events.js';
 import { eventChecklist } from '../js/lib/tournament-guide.js';
 import { calendarFeeds } from '../js/lib/event-calendar.js';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
-export const PLACES = 'layout/event-places.json', PAGES = 'layout/pages.json', LIST = 'competitions.html';
+export const PLACES = 'layout/event-places.json', PAGES = 'layout/pages.json', LIST = 'competitions.html', HOME = 'index.html';
 export const pageFile = (place) => `events/${place.slug}.html`;
 const ENOUGH = 3;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -149,13 +149,13 @@ const listAddress = (filters) => `/${LIST}?${eventFiltersToParams({ ...DEFAULT_F
 export const inTheList = (place) => listAddress(place.kind === 'organization' ? { organization: place.name } : place.kind === 'state' ? { country: place.country, state: place.name } : { country: place.name });
 
 const outside = (href, text, more = '') => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer"${more}>${text}<span aria-hidden="true">&nbsp;↗</span></a>`;
-function eventItem(ev, over) {
+function eventItem(ev, over, own) {
   const tag = over ? 'h3' : 'h4';   // the coming ones stand below their month, the past ones directly below “Past events”
   // ATA takes the page of a tournament down soon after it (eventPage in js/lib/events.js). The script lets go of such a link
   // when the event is over, and shows the link to ATA's calendar instead.
   const goes = ev.organization === 'ATA', page = goes && over ? null : ev.eventUrl || ev.source, name = esc(ev.name);
   const status = { cancelled: 'Canceled', postponed: 'Postponed' }[ev.status], entry = over ? '' : entryNote(ev), learning = LEARNING.includes(ev.kind);
-  const when = !ev.start ? `${ev.year}, dates to be announced` : status === 'Postponed' ? `Was planned for ${dateWords(ev.start, ev.end)}` : dateWords(ev.start, ev.end);
+  const when = !ev.start ? `${ev.year}, no date yet` : status === 'Postponed' ? `Was planned for ${dateWords(ev.start, ev.end)}` : dateWords(ev.start, ev.end);
   const types = (ev.eventTypes || []).map((type) => disciplineName(ev, type)), level = ev.organiserClass || (ev.level === 'unspecified' ? '' : LABELS.level[ev.level]);
   // The script changes the words that are only true before the event (js/pages/event-place.js).
   const title = disciplinesTitle(ev, over || status === 'Canceled'), after = disciplinesTitle(ev, true);
@@ -166,10 +166,11 @@ function eventItem(ev, over) {
 <p class="ep-date">${when}</p>
 <div><${tag}>${page ? outside(page, name, goes ? ' data-goes' : '') : name}</${tag}>${status ? ` <p><span class="badge badge-red">${status}</span></p>` : ''}
 <p>${esc(ev.location)}</p>
-<p>${esc([organizationName(ev.organization), level, learning ? ev.kind : ''].filter(Boolean).join(' · '))}</p>
+<p>${esc([(!own && LABELS.organization[ev.organization]) || organizationName(ev.organization), level, learning ? ev.kind : ''].filter(Boolean).join(' · '))}</p>
 ${about ? `<p>${about}</p>\n` : ''}${ev.registrationDeadline && !status ? `<p${over ? '' : ` data-register-by="${ev.registrationDeadline}"`}>${cheapest}Last day to register: ${dateWords(ev.registrationDeadline)}</p>\n` : ''}${entry ? `<p class="ep-entry">${esc(entry)}</p>\n` : ''}${guide ? `<p class="ep-guide"><a href="${guide.href}">${guide.text}</a></p>\n` : ''}${goes ? `<p class="ep-source"${over ? '' : ' hidden'}>${outside(ev.source, 'Calendar source')}</p>\n` : ''}</div></li>`;
 }
-const listOf = (events, over = false) => `<ul class="ep-events" role="list">\n${events.map((ev) => eventItem(ev, over)).join('\n')}\n</ul>`;
+/** `own`: the page is about one organization, and tells its full name once at the top. */
+const listOf = (events, over, own) => `<ul class="ep-events" role="list">\n${events.map((ev) => eventItem(ev, over, own)).join('\n')}\n</ul>`;
 
 /** Links with the number of events that were still to come. */
 const placeLinks = (links) => `<ul class="ep-places" role="list">\n${links.map(({ href, name, coming }) => `<li><a href="${esc(href)}">${esc(name)}</a> (${coming})</li>`).join('\n')}\n</ul>`;
@@ -193,8 +194,9 @@ export function renderPlace(place, places, doc) {
   const months = new Map(), open = (ev) => !ev.start || ev.status === 'postponed';
   for (const ev of ahead.filter((e) => !open(e))) { const month = ev.start.slice(0, 7); months.set(month, [...(months.get(month) || []), ev]); }
   const parts = [...months].map(([month, list]) => [`${MONTHS[Number(month.slice(5)) - 1]} ${month.slice(0, 4)}`, list]);
-  if (ahead.some(open)) parts.push(['Dates to be announced', ahead.filter(open)]);
+  if (ahead.some(open)) parts.push([NO_DATE, ahead.filter(open)]);
   const near = nearby(place, places, doc), feed = calendarFeeds(doc.events).find((f) => f.name === (place.kind === 'organization' ? place.name : place.country)), about = ORGANIZATIONS[place.name]?.about;
+  const own = place.kind === 'organization', guide = own ? eventChecklist({ organization: place.name }) : null;
   const where = place.kind === 'organization' ? `of ${saidOrganization(organizationName(place.name))}` : `in ${said(place)}`;
   // Without any event of the place the list does not know its name, and would show all events under the link.
   const button = events.length ? { href: inTheList(place), text: 'Open in the event list' } : { href: `/${LIST}`, text: 'Open the whole event list' };
@@ -206,18 +208,18 @@ export function renderPlace(place, places, doc) {
 <p><a class="btn btn-secondary" href="${esc(button.href)}">${button.text}</a></p>
 </div></div>
 <div class="container ep-main">
-${place.kind === 'organization' && about ? `<p>${esc(about)}</p>\n` : ''}<p>${events.length ? 'In the event list you can filter these events, save them and add them to your calendar. ' : ''}TKDflow lists what organizations publish in their calendars. That is not every local event.</p>
+${guide ? `<p class="ep-first">First tournament? <a href="${guide.href}">Checklists for ${esc(organizationName(place.name))} events</a></p>\n` : ''}${own && about ? `<p>${esc(about)}</p>\n` : ''}<p>${events.length ? 'In the event list you can filter these events, save them and add them to your calendar. ' : ''}TKDflow lists what organizations publish in their calendars. That is not every local event.</p>
 <section aria-labelledby="ep-coming-title">
 <h2 id="ep-coming-title">Coming events</h2>
 <p id="ep-none"${ahead.length ? ' hidden' : ''}>The list has no coming events ${esc(where)} now. ${elsewhere} <a href="/${LIST}">whole event list</a>.</p>
 <p id="ep-check"${ahead.length ? '' : ' hidden'}>The name of an event opens its official page. Read that page before you register or travel: dates and places can change.</p>
 <div id="ep-months">
-${parts.map(([title, list]) => `<section class="ep-month">\n<h3>${title}</h3>\n${listOf(list)}\n</section>`).join('\n')}
+${parts.map(([title, list]) => `<section class="ep-month">\n<h3>${title}</h3>\n${listOf(list, false, own)}\n</section>`).join('\n')}
 </div>
 </section>
 <details class="ep-past" id="ep-past"${past.length ? '' : ' hidden'}>
 <summary><h2>Past events (<span id="ep-past-count">${past.length}</span>)</h2></summary>
-${listOf(past, true)}
+${listOf(past, true, own)}
 </details>
 <section aria-labelledby="ep-near-title">
 <h2 id="ep-near-title">${esc(near.title)}</h2>
@@ -236,6 +238,14 @@ export function renderIndex(places, doc) {
   const link = (place) => ({ href: `/${pageFile(place)}`, name: place.kind === 'organization' ? organizationName(place.name) : place.name, coming: eventsOf(place, doc.events).filter((ev) => isComing(ev, doc.lastReviewed)).length });
   return `<p>These pages list the events of one place or organization, month by month. The number says how many were still to come on ${dateWords(doc.lastReviewed)}. For other places, use the filters above.</p>
 ${groups.filter(([, has]) => places.some(has)).map(([title, has]) => `<h3>${title}</h3>\n${placeLinks(places.filter(has).map(link))}`).join('\n')}`;
+}
+
+/** The sentence on the home page. The number is a round one, because some events are over before the calendar is updated again. The page used to
+    load the whole calendar only to count them. */
+export function renderTeaser(doc) {
+  const coming = doc.events.filter((ev) => isComing(ev, doc.lastReviewed)), countries = new Set(coming.map((ev) => ev.country).filter((name) => !NOWHERE.includes(name))).size;
+  const number = coming.length < 20 ? String(coming.length) : `About ${Math.floor(coming.length / 10) * 10}`;
+  return `${number} coming events in ${countries} countries, each with the organizer’s official page. Look by state, by organization, and by what you want to enter.`;
 }
 
 /* ── files ── */
@@ -273,6 +283,7 @@ export function outputs(doc = JSON.parse(read('data/competitions.json')), publis
     [PLACES, `${JSON.stringify({ note: 'Places and organizations with a page in events/. scripts/build-event-pages.mjs adds new ones. Never remove one: people have links to its page.', places }, null, 1)}\n`],
     [PAGES, `${JSON.stringify({ ...layout, pages: others }, null, 2)}\n`],
     [LIST, fill(read(LIST), 'event-places', renderIndex(places, doc), LIST)],
+    [HOME, fill(read(HOME), 'events-teaser', renderTeaser(doc), HOME)],
     ...places.map((place) => { const file = pageFile(place); return [file, fill(existsSync(new URL(file, ROOT)) ? read(file) : SKELETON, 'event-place', renderPlace(place, places, doc), file)]; }),
   ]);
 }

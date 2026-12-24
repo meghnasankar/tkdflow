@@ -41,7 +41,8 @@ for(const f of references)test(`${f.id}: whole-body motion is finite, connected,
    }
   }previous=p;
  }
- assert.ok(maxSpeed<3,`${f.id} joint speed spike ${maxSpeed}`);assert.ok(maxAcceleration<18,`${f.id} joint acceleration spike ${maxAcceleration}`);
+ // (19.5, not 18: in Taegeuk 8 movement 11 the foot that stood turned out in the kick starts its step from there, and has 45 degrees more to turn)
+ assert.ok(maxSpeed<3,`${f.id} joint speed spike ${maxSpeed}`);assert.ok(maxAcceleration<19.5,`${f.id} joint acceleration spike ${maxAcceleration}`);
 });
 test('stationary techniques preserve feet, retreat steps move the named rear foot',()=>{
  for(const id of ['do-san','songahm-1','yul-gok'])for(const p of motions.get(id).referencePlans.filter(p=>p.entry?.footAction==='stay'&&p.before.stance===p.after.stance)){

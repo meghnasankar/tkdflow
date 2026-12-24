@@ -1,19 +1,29 @@
 /* Belt test page. It is complete without JavaScript: then the plan is for any form. With it, visitors choose their form, the links
-   lead to its lesson, and the ticks stay in this browser, separately for each form. No account and no network request. */
+   lead to its lesson, and the ticks stay in this browser, separately for each form. With ?for=tournament it is the plan for a form before
+   a tournament, with checkmarks of its own. ?org=ata, from the tournament guide, leaves out the steps of the other styles. No account and no network request. */
 import {parseScope,applies,storageMessage} from '../lib/tournament-guide.js';
-import {ANY,STORAGE_KEY,createPlanStore,formFromSearch,formQuery,planLink,printedAddress} from '../lib/belt-test.js';
+import {STORAGE_KEY,createPlanStore,forTournament,formFromSearch,formQuery,planKey,planLink,planOf,printedAddress,styleFromSearch} from '../lib/belt-test.js';
 
 const $=id=>document.getElementById(id);
-const items=[...document.querySelectorAll('#bt-plan li[data-item]')],box=li=>li.querySelector('input');
+const tournament=forTournament(location.search),occasion=tournament?'tournament':'test';
+for(const el of document.querySelectorAll('#main [data-for]'))el.hidden=el.dataset.for!==occasion;
+if(tournament){
+ $('bt-title').textContent='Get your form ready for a tournament';document.title=`${$('bt-title').textContent} — TKDflow`;
+ for(const part of $('bt-plan').parentNode.children)part.hidden=part.id!=='bt-plan';   // the rest is about belt tests
+}
+const steps=[...document.querySelectorAll('#bt-plan li[data-item]')],items=steps.filter(li=>!li.hidden),box=li=>li.querySelector('input');
 // The words in the page are those of the general plan: they come back when no form is chosen.
 const links=[...document.querySelectorAll('#main a[data-to]')].map(el=>({el,kind:el.dataset.to,href:el.getAttribute('href'),text:el.textContent}));
 const forms=[...document.querySelectorAll('#bt-form option')].filter(o=>o.getAttribute('value')).map(o=>({id:o.getAttribute('value'),name:o.textContent.trim(),org:o.dataset.org}));
 const STYLES={wt:'WT / Kukkiwon',itf:'ITF',ata:'ATA / Songahm'},ids=forms.map(f=>f.id);
-const store=createPlanStore(undefined,{known:new Set(items.map(li=>li.dataset.item)),ids});
+const store=createPlanStore(undefined,{known:new Set(steps.map(li=>li.dataset.item)),ids});
 let form=chosen(formFromSearch(location.search,ids));
+const asked=styleFromSearch(location.search);   // it stays when the form is taken back
+if(asked)$('bt-form').querySelector('option').after(...[...$('bt-form').querySelectorAll('optgroup')].filter(group=>group.querySelector(`option[data-org="${asked}"]`)));
+const style=()=>form?form.org:asked;
 
 function chosen(id){return forms.find(f=>f.id===id)||null;}
-const key=()=>form?form.id:ANY;
+const key=()=>planKey(form?.id,tournament);
 const label=()=>form?form.name:'any form';
 const shown=()=>items.filter(li=>!li.hidden);
 
@@ -26,28 +36,30 @@ function updateProgress(){
 /** Whoever comes back without the link to their plan finds the way to it: the checkmarks are kept separately for each form. */
 function updateElsewhere(){
  const other=store.last,show=Boolean(other)&&other!==key()&&!store.get(key()).size;
- $('bt-elsewhere').hidden=!show;if(show)$('bt-elsewhere-text').textContent=other===ANY?'You have checkmarks in the plan for any form.':`You have checkmarks for ${chosen(other).name}.`;
+ $('bt-elsewhere').hidden=!show;if(!show)return;
+ const plan=planOf(other),where=plan.tournament===tournament?'':plan.tournament?', for a tournament':', for a belt test';
+ $('bt-elsewhere-text').textContent=plan.id?`You have checkmarks for ${chosen(plan.id).name}${where}.`:`You have checkmarks in the plan for any form${where}.`;
 }
 function render(){
  $('bt-form').value=form?form.id:'';
- $('bt-for').textContent=form?`This plan is for ${form.name} (${STYLES[form.org]}).`:'This plan is for any form.';
- $('bt-address').textContent=printedAddress(form?.id);
+ $('bt-for').textContent=form?`This plan is for ${form.name} (${STYLES[form.org]}).`:asked?`This plan is for any ${STYLES[asked]} form.`:'This plan is for any form.';
+ $('bt-address').textContent=printedAddress(form?.id,tournament,asked);
  for(const {el,kind,href,text} of links){
-  const to=form&&planLink(kind,form);
+  const to=style()&&planLink(kind,form||{org:asked},forms,tournament);
   el.setAttribute('href',to?to.href:href);
   // The link inside the text for parents keeps its words, because the sentence goes on after it.
   if(el.classList.contains('ft-source'))el.textContent=to?to.text:text;
  }
  const ticks=store.get(key());
  for(const li of items){
-  li.hidden=!applies({orgs:parseScope(li.dataset.org)},{org:form?form.org:'all',discipline:'both'});
+  li.hidden=!applies({orgs:parseScope(li.dataset.org)},{org:style()||'all',discipline:'both'});
   box(li).checked=!li.hidden&&ticks.has(li.dataset.item);
  }
  updateProgress();updateElsewhere();
 }
 function choose(id){
  form=chosen(id);
- history.replaceState(null,'',`${location.pathname}${formQuery(form?.id)}${location.hash}`);
+ history.replaceState(null,'',`${location.pathname}${formQuery(form?.id,tournament,asked)}${location.hash}`);
  $('bt-copy-status').textContent='';
  render();
 }
@@ -55,9 +67,15 @@ function choose(id){
 $('bt-choose').hidden=false;$('bt-tools').hidden=false;
 $('bt-choose').addEventListener('submit',e=>e.preventDefault());
 $('bt-form').addEventListener('change',e=>choose(e.target.value));
-$('bt-elsewhere-open').addEventListener('click',()=>{choose(store.last);$('bt-form').focus();});
+$('bt-elsewhere-open').addEventListener('click',()=>{
+ const plan=planOf(store.last);
+ if(plan.tournament!==tournament){location.assign(`/belt-test.html${formQuery(plan.id,plan.tournament)}#bt-plan`);return;}
+ choose(plan.id);$('bt-form').focus();
+});
 for(const li of items)box(li).addEventListener('change',()=>{
- store.set(key(),shown().filter(x=>box(x).checked).map(x=>x.dataset.item));
+ // The general plan can hide the steps of other styles: their checkmarks stay.
+ const before=store.get(key());
+ store.set(key(),items.filter(x=>x.hidden?before.has(x.dataset.item):box(x).checked).map(x=>x.dataset.item));
  updateProgress();updateElsewhere();
 });
 $('bt-reset').addEventListener('click',()=>{
@@ -66,7 +84,7 @@ $('bt-reset').addEventListener('click',()=>{
 });
 $('bt-print').addEventListener('click',()=>window.print());
 $('bt-copy').addEventListener('click',async()=>{
- const url=`${location.origin}${location.pathname}${formQuery(form?.id)}#bt-plan`;
+ const url=`${location.origin}${location.pathname}${formQuery(form?.id,tournament,asked)}#bt-plan`;
  try{await navigator.clipboard.writeText(url);$('bt-copy-status').textContent=`Link copied. It opens the plan for ${label()}; checkmarks are not shared.`;}
  catch{$('bt-copy-status').textContent=`Copy this link: ${url}`;}
 });
@@ -74,3 +92,5 @@ window.addEventListener('popstate',()=>{form=chosen(formFromSearch(location.sear
 // Another tab changed ticks: take them, but keep any that this tab has not stored yet.
 window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY||e.key===null){store.external(e.key===null?null:e.newValue);render();}});
 render();
+// The parts above the plan are gone: go back to where the link leads.
+if(tournament&&location.hash)$(location.hash.slice(1))?.scrollIntoView();

@@ -49,6 +49,18 @@
       ]
     },
     {
+      "id": "basic-techniques",
+      "category": "Forms & curriculum",
+      "kind": "Beginner guide",
+      "title": "Learn the basic stances, blocks, punches and kicks",
+      "body": "One page for each basic technique: the figure repeats it, with the steps, the usual mistakes and the forms that use it.",
+      "url": "techniques.html#basics",
+      "tags": [
+        "Beginners",
+        "Step by step"
+      ]
+    },
+    {
       "id": "companions",
       "category": "Forms & curriculum",
       "kind": "Lesson companion",
@@ -109,6 +121,18 @@
       ]
     },
     {
+      "id": "form-draw",
+      "category": "Forms & curriculum",
+      "kind": "Practice",
+      "title": "Draw a form, as at a tournament or black belt test",
+      "body": "The page draws one or two forms for you from the lists of USA Taekwondo, AAU, World Taekwondo and the Kukkiwon, or from your own list.",
+      "url": "form-draw.html",
+      "tags": [
+        "Practice",
+        "All levels"
+      ]
+    },
+    {
       "id": "belt-test",
       "category": "Forms & curriculum",
       "kind": "Study guide",
@@ -121,6 +145,30 @@
       ]
     },
     {
+      "id": "belts",
+      "category": "Forms & curriculum",
+      "kind": "Study guide",
+      "title": "Taekwondo belts in order",
+      "body": "Every belt from white to black for WT, ITF and ATA schools, with its form, what the colors mean, and which belt comes next.",
+      "url": "belts.html",
+      "tags": [
+        "Beginners",
+        "Parents"
+      ]
+    },
+    {
+      "id": "theory",
+      "category": "Forms & curriculum",
+      "kind": "Practice",
+      "title": "Theory questions for your belt test",
+      "body": "Ten questions about your form, the words of your level and the belts, on the screen or on a sheet with the answers on a second page. WT and ITF.",
+      "url": "theory.html",
+      "tags": [
+        "Practice",
+        "Print"
+      ]
+    },
+    {
       "id": "school-forms",
       "category": "Forms & curriculum",
       "kind": "Personal organizer",
@@ -130,6 +178,30 @@
       "tags": [
         "Private",
         "Printable"
+      ]
+    },
+    {
+      "id": "videos",
+      "category": "Forms & curriculum",
+      "kind": "Study guide",
+      "title": "Watch official videos of the forms and Olympic sparring",
+      "body": "Twenty whole forms performed by a person, on the channels of the Kukkiwon and ITF HQ, and videos that explain forms and Olympic sparring.",
+      "url": "videos.html",
+      "tags": [
+        "Forms",
+        "Sparring"
+      ]
+    },
+    {
+      "id": "history",
+      "category": "Forms & curriculum",
+      "kind": "Study guide",
+      "title": "The history of taekwondo in short",
+      "body": "How taekwondo began, why there are several organizations, and when it came to the Olympic Games, with sources.",
+      "url": "history.html",
+      "tags": [
+        "Beginners",
+        "Sources"
       ]
     },
     {

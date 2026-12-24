@@ -1,0 +1,89 @@
+/* Taekwondo belts in order. Builds on content.css and tournament.css; on paper only the list of a style remains, one sheet for each. */
+.page-hero.bo-hero { padding: 32px 0 26px; }
+.bo-hero h1 { font-size: min(clamp(1.7rem, 4vw, 2.5rem), 14.5vw); }   /* “Taekwondo” in one piece with very large letters */
+.bo-main { padding-top: 20px; }
+
+/* The three styles. Without the script these are links to the three lists, with it only one list is shown (js/pages/belts.js names it on <html>). */
+/* The gray behind the buttons shows as the lines between them, also when large letters need a second row. */
+.bo-tabs ul { display: flex; flex-wrap: wrap; gap: 1px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--gray-300); overflow: hidden; }
+.bo-tabs li { flex: 1 1 auto; display: flex; }
+.bo-tabs a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 10px; text-align: center; font-weight: 700; color: var(--navy); background: var(--white); }
+.bo-tabs a:hover { background: var(--gray-100); }
+.bo-tabs a[aria-current] { background: var(--navy); color: var(--white); }
+.bo-tabs a:focus-visible { outline-offset: -5px; }   /* the row has round corners that would cut the ring off */
+[data-belts="wt"] .bo-style:not(#bo-wt), [data-belts="itf"] .bo-style:not(#bo-itf), [data-belts="ata"] .bo-style:not(#bo-ata) { display: none; }
+.bo-help { margin: 12px 0 28px; color: var(--gray-600); line-height: 1.75; }
+.bo-help a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+
+/* The list: a drawn belt, its name and grade, the form. */
+.bo-list { margin: 18px 0 14px; padding: 0; list-style: none; border-top: 1px solid var(--gray-200); }
+.bo-list li { display: grid; grid-template-columns: clamp(84px, 30%, 180px) minmax(0, 1fr); align-items: center; column-gap: 18px; padding: 10px 0; border-bottom: 1px solid var(--gray-200); }
+.bo-belt { display: block; width: 100%; height: auto; }
+.bo-name strong { margin-right: 8px; color: var(--navy); font-size: 1.08rem; }
+.bo-grade { color: var(--gray-600); }
+.bo-form { color: var(--gray-600); line-height: 1.75; }
+.content-section > .bo-under { margin-top: 10px; font-size: .95rem; }
+.bo-print { display: none; }
+[data-belts] .bo-print { display: block; margin-top: 14px; }
+.bo-print .btn { min-height: 44px; }
+.bo-address { display: none; }   /* only on paper, where the links are gone */
+
+/* The colors of the drawings. Black lines around them keep a white belt on a white page and a stripe on a gray print visible. */
+.bo-white { fill: #FFF; }
+.bo-yellow { fill: #F9D423; }
+.bo-orange { fill: #F28C28; }
+.bo-green { fill: #2E8B57; }
+.bo-blue { fill: #1A56A0; }
+.bo-purple { fill: #7B3FA0; }
+.bo-brown { fill: #7A4A21; }
+.bo-red { fill: #C8102E; }
+.bo-black { fill: #1B1B1B; }
+.bo-camo { fill: #7C8A4E; }
+.bo-camo-dark { fill: #3F4A2B; }
+.bo-camo-light { fill: #C9B889; }
+.bo-seam { fill: none; stroke: #808080; stroke-opacity: .55; stroke-width: .6; }
+.bo-stripe { stroke: #000; stroke-width: 1; }
+.bo-edge { fill: none; stroke: #000; stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+.bo-style h3, .bo-questions h3 { margin: 30px 0 8px; font-size: 1.15rem; scroll-margin-top: 90px; }
+.bo-questions h3:first-of-type { margin-top: 8px; }
+.bo-questions .bo-next { margin-top: 28px; }
+.bo-questions h4 { margin: 12px 0 0; font-size: 1rem; color: var(--navy); }
+.bo-style h4, .bo-questions h4 { scroll-margin-top: 90px; }
+.bo-others { display: grid; gap: 18px; }
+.bo-others h4 { font-size: 1rem; color: var(--navy); }
+.bo-others p { color: var(--gray-600); line-height: 1.75; }
+/* Small belts with their names under them; the columns are as wide as the words need, also with large letters. */
+.bo-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(8em, 100%), 1fr)); gap: 14px 12px; margin: 8px 0 10px; font-size: .92rem; line-height: 1.45; }
+.bo-row .bo-belt { width: 84px; margin-bottom: 4px; }
+.bo-row strong { display: block; color: var(--navy); }
+.bo-meanings { color: var(--gray-600); line-height: 1.75; }
+.bo-meanings ul { list-style: disc; margin: 8px 0; padding-left: 20px; display: grid; gap: 6px; }
+.bo-table td, .bo-table th { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 480px) {
+  .bo-list li { column-gap: 14px; }
+  .bo-tabs a { padding-inline: 6px; }
+}
+
+@media print {
+  @page { margin: 12mm; }
+  header, footer, .skip-link, .page-hero, .bo-tabs, .bo-help, .bo-questions, .bo-sources, .bo-style > :not(.bo-paper), [data-belts] .bo-print { display: none !important; }
+  .bo-main { max-width: none; padding: 0; }
+  .bo-style { margin: 0; color: #000; }
+  .bo-style + .bo-style { break-before: page; page-break-before: always; }   /* without the script all three are printed: a sheet for each */
+  .bo-style h2 { margin: 0 0 4pt; font-size: 24pt; }
+  .bo-style h3 { margin: 8pt 0 2pt; font-size: 12pt; }
+  .bo-style p, .bo-style li { color: #000 !important; line-height: 1.35 !important; }
+  .bo-style > p, .bo-meanings { font-size: 9.5pt !important; }
+  .bo-style a { color: #000 !important; font-weight: inherit !important; text-decoration: none !important; }
+  .bo-meanings ul { display: block; columns: 2; column-gap: 12mm; margin: 2pt 0; }
+  .bo-list { margin: 8pt 0; border-color: #999; }
+  .bo-list li { grid-template-columns: 50mm minmax(0, 1fr); column-gap: 8mm; padding: 4pt 0; border-color: #999; break-inside: avoid; }
+  .bo-name strong { font-size: 14pt; color: #000; }
+  .bo-grade { font-size: 12pt; color: #000; }
+  .bo-form { font-size: 11pt; }
+  .bo-none { display: none; }   /* on a wall, a form is a form: with or without a lesson here */
+  .bo-belt { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bo-address { display: block; margin-top: 8pt !important; font-weight: 700; }
+}

@@ -7,7 +7,8 @@
    names (Taegeuk Il Jang's hand-authored POSES; createFormMotion() POSES for
    the others), officialLabel() count labels, kihap marks, the narration cue's
    turn and its text verbatim. Reference editions and links are copied from
-   the lesson data (Taegeuk Il Jang: from its own page). Nothing is invented,
+   the lesson data (Taegeuk Il Jang: from its own page). The Korean names are
+   those of the lesson (js/lib/move-names.js). Nothing is invented,
    and no source document's content is reproduced. The picture of each pose is
    drawn by scripts/build-pose-pictures.mjs from the same pose.
 
@@ -22,13 +23,16 @@ import { fileURLToPath } from 'node:url';
 import { createFormMotion } from '../js/animation/form-motion.js';
 import { POSES as TAEGEUK_1 } from '../js/lessons/taegeuk-1-data.js';
 import * as TAEGEUK_1_MOTION from '../js/animation/taegeuk-1-motion.js';
+import { partsOf, partQuery } from '../js/lib/form-parts.js';
 import { officialLabel } from '../js/lib/lesson-nav.js';
 import { floorPlan } from '../js/lib/floor-plan.js';
 import { floorMap, drawing } from '../js/lib/floor-map.js';
 import { FLOOR_WORDS, readMap, BOOKS } from '../js/lib/floor-words.js';
 import { ORGS } from '../js/lib/catalog.js';
 import { LOOK, pictureFile } from './pose-picture-look.mjs';
-import { beltLine, aboutName, nameSources } from './form-notes.mjs';
+import { beltLine, aboutName, nameSources, moveNames, namesNote } from './form-notes.mjs';
+import { withNames, nameLine } from '../js/lib/move-names.js';
+import { renderCompanionJudged } from './form-judging.mjs';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (p) => readFileSync(new URL(p, ROOT), 'utf8');
@@ -74,7 +78,7 @@ export function lessonReferences(form) {
 /** The poses of a lesson, and where the figure stands after each of them. */
 export function lessonMotion(form) {
   const motion = form.id === 'taegeuk-1' ? { POSES: TAEGEUK_1, ...TAEGEUK_1_MOTION } : createFormMotion(JSON.parse(read(`data/lessons/${form.id}.json`)));
-  return { poses: motion.POSES, plans: motion.referencePlans };
+  return { poses: withNames(motion.POSES, moveNames(form), form.id), plans: motion.referencePlans };
 }
 
 const svg = (node) => (typeof node === 'string' ? esc(node) : `<${node[0]} ${Object.entries(node[1]).map(([k, v]) => `${k}="${v}"`).join(' ')}>${node[2].map(svg).join('')}</${node[0]}>`);
@@ -116,17 +120,34 @@ const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" c
 <p class="cp-result-actions"><button type="button" class="btn btn-primary" id="cp-again">Go through only these</button> <button type="button" class="btn btn-secondary" id="cp-restart">Hide all poses again</button> <button type="button" class="btn btn-secondary" id="cp-stop">Stop the test</button> <button type="button" class="btn btn-secondary" id="cp-clear">Clear the marks</button></p>
 </section>`;
 
+/** The words of the glossary that name whole techniques of this form, as the form spells them: [name, id of the word]. */
+const GLOSSARY = JSON.parse(read('data/glossary.json')).terms;
+export function glossaryWords(form, poses) {
+  const itf = form.category === 'itf', found = new Map(), bare = (s) => s.replace(/\s/g, '');
+  for (const { korean, roman } of poses) for (const [i, part] of roman.split(' · ').entries()) {
+    const name = part.replace(/^(?:Wen|Oreun)-/, ''), hangul = bare((korean.split(' · ')[i] ?? '').replace(/^(?:왼|오른) /, ''));
+    // An ITF name says stance (“Gunnun So”), tool and height too. The technique is its end: the longest word that the glossary has.
+    const terms = itf
+      ? [GLOSSARY.find((t) => t.org === 'itf' && t.term === `${part.split(' So ')[0]} Sogi`), GLOSSARY.filter((t) => t.org === 'itf' && part.endsWith(t.term)).sort((a, b) => b.term.length - a.term.length)[0]]
+      : [hangul && GLOSSARY.find((t) => t.org !== 'itf' && [t.hangul, t.alias?.hangul].some((word) => word && bare(word) === hangul))];
+    for (const term of terms) if (term && !found.has(term.id)) found.set(term.id, itf ? term.term : name[0].toUpperCase() + name.slice(1));
+  }
+  return [...found].map(([id, name]) => [name, id]);
+}
+
 /** One lesson's companion as plain data (used by the renderer and the tests). */
 export function companion(form) {
   const { poses, plans } = lessonMotion(form);
   const cues = JSON.parse(read(`data/narration/${form.id}.json`)).cues;
   if (cues.length !== poses.length) throw new Error(`${form.id}: ${cues.length} cues for ${poses.length} poses`);
+  const parts = partsOf(form.id, poses);
   return {
     id: form.id, name: form.name, korean: form.koreanName, category: form.category, floor: floorMap(floorPlan({ poses, plans })), style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
     count: lessonCount(form), references: lessonReferences(form),
-    belt: beltLine(form).join(': '), about: aboutName(form), nameSources: nameSources(form), sideways: sideways(plans),
+    belt: beltLine(form).join(': '), about: aboutName(form), nameSources: nameSources(form), sideways: sideways(plans), judged: renderCompanionJudged(form),
+    namesNote: namesNote(form), words: glossaryWords(form, poses),
     rows: poses.map((pose, i) => ({
-      n: i + 1, name: pose.name, korean: pose.korean || '',
+      n: i + 1, part: parts.find((part) => part.poses[0] === i) || null, name: pose.name, names: nameLine(pose),
       label: officialLabel(pose) || (i === 0 ? 'Ready position' : i === poses.length - 1 ? 'Return' : ''),
       turn: turnText(cues[i].turn), kihap: !!pose.kihap, say: cues[i].text,
       picture: `/${pictureFile(form.id, i + 1)}`, way: wayArrow(plans[i].after.facing),
@@ -138,14 +159,16 @@ export const lessons = () => JSON.parse(read('data/forms.json')).filter((f) => f
 
 /* The words beside the picture say all that it shows, so a screen reader passes over it. \uFE0E: an iPhone draws some of these arrows as blue pictures. */
 const figure = ({ picture, way }) => `<p class="cp-fig" aria-hidden="true"><img src="${picture}" width="${LOOK.width}" height="${LOOK.height}" loading="lazy" alt=""><span>${way}\uFE0E</span></p>`;
+/** Above the first pose of a part (js/lib/form-parts.js): its name, and the way to the lesson that repeats it. On the chart it stands on the picture. */
+const partLine = (c, part) => `<p class="cp-part"><a href="${c.lessonUrl}${partQuery(part)}#player">Part ${part.n}</a><span class="cp-part-moves">: ${part.words}</span></p>`;
 /* On paper six poses stand in a row and five rows on the first sheet. From the sixth row on the first pose says which form it is: a second sheet has
    no title, and not every browser can print one there. */
 const PAPER_ROW = 6;
 const pages = (s) => (s.pdfPages ? ` (PDF pages ${s.pdfPages[0]}–${s.pdfPages.at(-1)})` : '');
 
 export function renderCompanion(c) {
-  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${figure(r)}<p class="cp-head"><a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>`
-    + (r.korean ? ` <span class="cp-ko" lang="ko">${esc(r.korean)}</span>` : '') + '</p>'
+  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${r.part ? partLine(c, r.part) : ''}${figure(r)}<p class="cp-head"><a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>`
+    + (r.names.length ? ` <span class="cp-ko">${r.names.map(({ text, lang }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : esc(text))).join('')}</span>` : '') + '</p>'
     + `<p class="cp-meta"${r.n > 5 * PAPER_ROW && r.n % PAPER_ROW === 1 ? ` data-form="${esc(c.name)}"` : ''}><span class="cp-count">${esc(r.label)}</span>${r.turn ? ` <span class="cp-turn">${esc(r.turn)}</span>` : ''}${r.kihap ? ' <span class="cp-kihap">Kihap</span>' : ''}</p>`
     + `<p class="cp-say">${esc(r.say)}</p></li>`).join('\n');
   const sources = c.references.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>${pages(s)}</li>`).join('\n');
@@ -171,6 +194,7 @@ ${testHead(c.id)}
 ${rows}
 </ol>
 ${TEST_END}
+${c.judged}
 ${c.nameSources.length ? `<section class="cp-sources" aria-labelledby="cp-name-title">
 <h2 id="cp-name-title">Name, number and belt</h2>
 <ul>
@@ -185,6 +209,10 @@ ${sources}
 </ul>
 <p>${esc(VOICE)}</p>
 </section>
+<section class="cp-sources" aria-labelledby="cp-names-title">
+<h2 id="cp-names-title">Korean names of the movements</h2>
+<p>${esc(c.namesNote.text)}</p>
+${c.namesNote.sources.length ? `<ul>\n${c.namesNote.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('\n')}\n</ul>\n` : ''}${c.words.length ? `<p class="cp-words">In the glossary: ${c.words.map(([name, id]) => `<a href="/glossary.html#${id}">${esc(name)}</a>`).join(', ')}</p>\n` : ''}</section>
 </div>`;
 }
 

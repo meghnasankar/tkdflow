@@ -21,7 +21,7 @@ test('every pose of every lesson has a picture that is up to date, and there is 
   assert.deepEqual(readdirSync(url(FOLDER)).sort(), forms.map((f) => f.id).sort());
   const { check, sync } = JSON.parse(read('package.json')).scripts;
   assert.match(check, /build-pose-pictures\.mjs --check/);
-  assert.match(sync, /build-move-quiz\.mjs && node scripts\/build-pose-pictures\.mjs/, 'the side of most pictures comes from the quiz');
+  assert.ok(sync.indexOf('build-move-quiz.mjs') > 0 && sync.indexOf('build-move-quiz.mjs') < sync.indexOf('build-pose-pictures.mjs'), 'the side of most pictures comes from the quiz');
 });
 
 test('a changed pose, a changed or lost picture, a figure at the border and a stray file are each found, and only they', () => {
@@ -60,7 +60,7 @@ test('the figure fills the picture, and it is never the same picture twice in a 
   for (const id of Object.keys(OWN_SIDE)) assert.ok(list.some((p) => `${p.form}:${p.n}` === id), `${id} is a pose`);
 });
 
-const rowOf = /<li id="pose-(\d+)"><p class="cp-fig" aria-hidden="true"><img src="([^"]+)" width="(\d+)" height="(\d+)" loading="lazy" alt=""><span>(.)\uFE0E<\/span><\/p><p class="cp-head">/gu;
+const rowOf = /<li id="pose-(\d+)">(?:<p class="cp-part">.*?<\/p>)?<p class="cp-fig" aria-hidden="true"><img src="([^"]+)" width="(\d+)" height="(\d+)" loading="lazy" alt=""><span>(.)\uFE0E<\/span><\/p><p class="cp-head">/gu;
 const ARROWS = { 0: '↑', 45: '↖', 90: '←', 135: '↙', 180: '↓', [-135]: '↘', [-90]: '→', [-45]: '↗' };
 
 test('each text version has the picture of each pose beside its words, loaded late, with its room kept free, and silent for a screen reader', () => {

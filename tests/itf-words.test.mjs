@@ -208,9 +208,10 @@ test('word list: a letter before another word is a word: “L-stance” is not �
 test('the search of the site finds ITF’s words, the theory and the belt meanings, and says which words are ITF’s',()=>{
  const site=prepareSite(JSON.parse(read('data/search-index.json'))),first=q=>{const i=searchSite(site,q).groups[0]?.items[0];return i&&`${i.href} ${i.title}`;};
  for(const [q,want] of Object.entries({'niunja sogi':'/glossary.html#niunja-sogi',niunja:'/glossary.html#niunja-sogi','gunnun sogi':'/glossary.html#gunnun-sogi',gunnun:'/glossary.html#gunnun-sogi','sitting stance':'/glossary.html#annun-sogi',courtesy:'/glossary.html#ye-ui','indomitable spirit':'/glossary.html#baekjul-boolgool',
-  jumbi:'/glossary.html#joon-bi',charyot:'/glossary.html#charyeot','kyong-ye':'/glossary.html#kyeong-rye','L-stance':'/glossary.html#dwitgubi','student oath':'/belt-test.html#bt-itf-theory','itf theory':'/belt-test.html#bt-itf-theory','itf terminology':'/glossary.html','green belt meaning':'/belt-test.html#bt-itf-colors','blue belt meaning':'/belt-test.html#bt-itf-colors'}))
+  jumbi:'/glossary.html#joon-bi',charyot:'/glossary.html#charyeot','kyong-ye':'/glossary.html#kyeong-rye','L-stance':'/glossary.html#dwitgubi','student oath':'/belt-test.html#bt-itf-theory','itf theory':'/theory.html','itf terminology':'/glossary.html','green belt meaning':'/belt-test.html#bt-itf-colors','blue belt meaning':'/belt-test.html#bt-itf-colors'}))
   assert.equal(first(q)?.split(' ')[0],want,q);
  const words=q=>searchSite(site,q).groups.find(g=>g.id==='words').items;
+ assert.ok(searchSite(site,'itf theory').groups[0].items.some(i=>i.href==='/belt-test.html#bt-itf-theory'),'what ITF tests ask stands there too');
  assert.ok(searchSite(site,'tenets').groups.some(g=>g.items.some(i=>i.href==='/glossary.html#g-tenets')));
  for(const [q,id] of [['naeryo makgi','naeryeo-makgi'],['obverse punch','baro-jirugi'],['baro jirugi','baro-jirugi'],['inner forearm block','yop-makgi'],['junbi sogi','junbi-sogi']])assert.equal(words(q)[0].href,`/glossary.html#${id}`,q);
  assert.equal(words('hong')[0].note,'Red','a word of both has no label');assert.ok(words('ready stance').every(i=>/\((?:WT|ITF)\)$/.test(i.note)),'a word of one style says so');
@@ -221,9 +222,9 @@ test('the belt test page has the theory in its own words, with the official oath
  const page=read('belt-test.html'),theory=page.slice(page.indexOf('id="bt-itf-theory"'),page.indexOf('id="bt-itf-colors"'));
  for(const tenet of groupWords(data,'itf').find(g=>g.id==='tenets').terms)assert.ok(theory.toLowerCase().includes(tenet.english.toLowerCase()),tenet.english);
  assert.match(theory,/href="\/glossary\.html\?org=itf#g-tenets"/);assert.match(theory,/href="https:\/\/itftkd\.sport\/[^"]+Official-Protocol-ITF\.pdf"/);assert.doesNotMatch(theory,/I shall|I will/i,'the oath itself is not copied');
- const step=page.match(/<li data-item="words-itf" data-org="itf">[^]*?<\/li>/)[0];
+ const step=page.match(/<li data-item="words-itf" data-org="itf"[^>]*>[^]*?<\/li>/)[0];
  assert.deepEqual([...step.matchAll(/words\.html\?group=([a-z-]+)&amp;org=itf"/g)].map(m=>m[1]),['counting','commands','tenets','stances','blocks']);assert.match(step,/href="\/words\.html\?org=itf">/);assert.match(step,/We have few words for matches and none for higher grades/);
- assert.match(page,/<li data-item="words-list" data-org="ata">/);
+ assert.match(page,/<li data-item="words-list" data-org="ata"[ >]/);
 });
 
 test('a reader who chose one style does not see the whole list first',()=>{

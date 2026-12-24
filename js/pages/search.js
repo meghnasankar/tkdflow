@@ -57,7 +57,7 @@ function eventLink(ev) {
   return `/competitions.html?${new URLSearchParams({ q: name, ...(first && first !== ev && ev.start ? { month: ev.start.slice(0, 7) } : {}) })}`;
 }
 function eventCard(ev) {
-  const dates = !ev.start ? `${ev.year}, dates to be announced` : ev.start === ev.end ? day(ev.start) : `${day(ev.start)} – ${day(ev.end)}`;
+  const dates = !ev.start ? `${ev.year}, no date yet` : ev.start === ev.end ? day(ev.start) : `${day(ev.start)} – ${day(ev.end)}`;
   return card({ title: ev.name, href: eventLink(ev), note: `${dates} · ${ev.location}` });
 }
 const NEARBY = 'TKDflow doesn’t know where you are. Type a state, a city or a country instead of “near me”.';

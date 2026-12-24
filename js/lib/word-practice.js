@@ -22,6 +22,9 @@ export function inStyle(t, org) {
   return t.itf ? { ...t, pages: [], refs: [], alias: undefined, note: undefined, spellings: undefined, elsewhere: undefined, example: null, ...t.itf } : null;
 }
 
+/** Another Korean name for the same technique is right too, and a student who learned it in a lesson has to see that. */
+export const alsoCalled = (t) => (t.alias ? `Also called ${t.alias.term}${t.alias.lessons ? ', the name in the lessons' : ''}.` : '');
+
 /** The groups of data/glossary.json in their order, each with its words; with a style only that style's words, and no empty group. A word that no
     group names still has a place: the last group. */
 export function groupWords(data, org = '') {
@@ -52,9 +55,12 @@ export function shuffle(list, random = Math.random) {
 /** The right word and three wrong ones, mixed. The wrong ones come from the word's own group; from the others only if it is too small. */
 export function choicesFor(term, groups, random = Math.random) {
   const own = groups.find((g) => g.terms.includes(term)), others = groups.filter((g) => g !== own).flatMap((g) => g.terms), wrong = [];
-  for (const t of [...shuffle(own.terms, random), ...shuffle(others, random)]) {
+  // “Geumgang block” is Geumgang-makgi: a Korean word that the English name has too would tell the answer. Other words with it come first.
+  const told = (term.term || '').toLowerCase().split(/[\s-]+/).filter((part) => part.length > 3 && term.english.toLowerCase().includes(part)), same = (t) => told.some((part) => (t.term || '').toLowerCase().includes(part));
+  const mine = shuffle(own.terms, random), rest = shuffle(others, random);
+  for (const t of [...mine.filter(same), ...rest.filter(same), ...mine, ...rest]) {
     if (wrong.length === 3) break;
-    if (t !== term && !tooClose(t, term) && !wrong.some((w) => w.english === t.english)) wrong.push(t);
+    if (t !== term && !wrong.includes(t) && !tooClose(t, term) && !wrong.some((w) => w.english === t.english)) wrong.push(t);
   }
   return shuffle([term, ...wrong], random);
 }

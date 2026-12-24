@@ -38,7 +38,7 @@ test('a change of days or place is told, also from and to a date that is not ann
  const record=savedRecord(ev),say=over=>changeSince(record,{...ev,...over}),plain=text=>text?.replace(/\s/g,' ').replace(/ – /g,'–');
  assert.equal(say({}),null);assert.equal(say({notes:'new',name:'Big Cup'}),null);
  assert.equal(plain(say({start:'2027-03-12',end:'2027-03-14'}).text),'The date changed since you saved it: March 12–14, 2027 instead of March 5–7, 2027.');
- assert.equal(plain(say({start:null,end:null,location:'Dallas'}).text),'The date changed since you saved it: 2027, dates to be announced instead of March 5–7, 2027. The place changed too: Dallas instead of Tulsa.');
+ assert.equal(plain(say({start:null,end:null,location:'Dallas'}).text),'The date changed since you saved it: 2027, no date yet instead of March 5–7, 2027. The place changed too: Dallas instead of Tulsa.');
  assert.ok(changeSince(savedRecord({...ev,start:null,end:null}),ev).dates);
  assert.equal(datesInWords({start:'2027-03-05',end:'2027-03-05'}),'March 5, 2027');
 });

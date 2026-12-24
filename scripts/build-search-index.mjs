@@ -7,7 +7,7 @@
    The file has
      forms       data/forms.json, without what only a card shows
      techniques  the groups of the technique finder: [name, number of poses, ids of the lessons]
-     stances     the stances that the spoken instructions name: [name, ids of the lessons]
+     stances     the stances of the poses, by the lessons' own words: [name, ids of the lessons]
      words       the glossary: { id, term, hangul, english, org, itf, names }; org is “ITF” or “WT” for a word that only
                    one style has, itf is ITF's spelling of a word of both, and names are other spellings and the lessons' own names
      pages       { url, title, parts, place, organization }; `place` has the names of a page with the events of one place or organization: it is
@@ -21,7 +21,8 @@ import { fileURLToPath } from 'node:url';
 import { buildTechniqueIndex } from './build-technique-index.mjs';
 import { pageFile, placeNames } from './build-event-pages.mjs';
 import { askedFor } from './form-videos.mjs';
-import { STANCES } from '../js/lib/technique-names.js';
+import { withArticle } from '../js/lib/move-quiz.js';
+import { STANCES, STANCE_NAMES } from '../js/lib/technique-names.js';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
@@ -37,20 +38,29 @@ const LISTS = ['companions.html'];
 /** The pages with the events of one place: its name, and how people ask for it. The events themselves are searched in the list. */
 const places = new Map(json('layout/event-places.json').places.map((place) => [pageFile(place), { names: placeNames(place), organization: place.kind === 'organization' || undefined }]));
 
+/** The pages of one technique, and what people type for it (layout/basics.json). */
+const basics = new Map(json('layout/basics.json').techniques.map((t) => [`techniques/${t.slug}.html`, [`how to do ${withArticle(t.name.toLowerCase())}`, t.name.toLowerCase(), t.roman, t.roman.replaceAll('-', ' '), t.hangul, ...t.find]]));
+
 /** Parts that are no answer: their words are only the frame of what a script shows there, or a list of videos with the name of an organization above
  *  it. Who asks “what is ITF” wants the page that explains it. */
-const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title', 'competitions.html#by-place', ...['wt', 'itf', 'ata'].map((style) => `videos.html#whole-forms-${style}`)];
+const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title', 'competitions.html#by-place', 'techniques.html#tb-title', ...['wt', 'itf', 'ata'].map((style) => `videos.html#whole-forms-${style}`),
+  // The list of poses and the list of texts of every technique's page: the finder has the poses, and the texts are nearly the same ones each time.
+  ...[...basics.keys()].flatMap((file) => [`${file}#bt-where-title`, `${file}#bt-sources-title`])];
+
+/** “What comes after yellow belt”, for each color. */
+const askedNext = (color) => [`what comes after ${color} belt`, `after ${color} belt`, `belt after ${color}`, `next belt after ${color}`];
 
 /** What people type for a page or a part of one that does not say it in these words. The key is the address without the first slash; an address that is
  *  gone stops the build. A word that stands only in the description of layout/pages.json belongs here too: that text is written for search engines. */
 const ALSO_ASKED = {
   'start-here.html': ['beginner', 'new student', 'parents', 'for kids', 'help', 'finding your form'],
-  'start-here.html#sh-styles': ['difference between WT and ITF', 'kinds of taekwondo'],
+  'start-here.html#sh-styles': ['difference between WT and ITF', 'difference between WT ITF ATA', 'kinds of taekwondo', 'which style is right for me', 'styles of taekwondo'],
   // Who types only the name of an organization wants to know what it is, not the words it uses.
-  'start-here.html#sh-style-wt': ['wt', 'kukkiwon'], 'start-here.html#sh-style-itf': ['itf'], 'start-here.html#sh-style-ata': ['ata'],
-  'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'belt', 'belt colors', 'search for a form', 'search by style, belt and difficulty'],
+  'start-here.html#sh-style-wt': ['wt', 'kukkiwon', 'world taekwondo'], 'start-here.html#sh-style-itf': ['itf'], 'start-here.html#sh-style-ata': ['ata'],
+  'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'search for a form', 'search by style, belt and difficulty'],
   'techniques.html': ['techniques', 'kicks', 'blocks', 'strikes', 'punches', 'moves'],
-  'start-here.html#sh-tools': ['slow motion', 'turn the camera', 'lesson controls'],
+  'techniques/middle-punch.html#bt-fist-title': ['how to make a fist', 'make a fist', 'how to hold a fist', 'where does the thumb go', 'clench a fist'],
+  'start-here.html#sh-tools': ['slow motion', 'turn the camera', 'lesson controls', 'full screen', 'big screen', 'study view', 'repeat a part', 'loop', 'part by part', 'one move at a time', 'step by step', 'learn a form in a week'],
   'glossary.html': ['glossary', 'dictionary', 'korean words', 'korean terms', 'terminology', 'vocabulary', 'itf words', 'itf terminology'],
   'glossary.html#g-tenets': ['tenets', 'tenets of taekwondo', 'five tenets', 'itf tenets'],
   'glossary.html#g-counting': ['korean numbers', 'numbers in korean', 'count to ten', 'count to 10'],
@@ -58,29 +68,51 @@ const ALSO_ASKED = {
   'form-draw.html': ['random poomsae', 'random form', 'poomsae draw', 'random poomsae generator', 'form generator', 'which form will be drawn', 'which poomsae will be drawn', 'draw lots', 'compulsory poomsae', 'surprise me'],
   'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'itf words', 'itf terminology', 'itf korean words', 'vocabulary quiz', 'vocabulary test'],
   'companions.html': ['print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'chart', 'poomsae chart', 'forms chart', 'pattern chart', 'picture chart', 'wall chart', 'poster', 'poomsae poster', 'test yourself', 'quiz'],
-  'school-forms.html': ['my school', 'curriculum', 'belt order', 'for teachers', 'for instructors', 'for coaches', 'send a list to students', 'qr code'],
+  'school-forms.html': ['my school', 'curriculum', 'for teachers', 'for instructors', 'for coaches', 'send a list to students', 'qr code'],
   'videos.html': ['videos', 'youtube', 'movies', 'video gallery'],
+  'videos.html#vg-tokyo-2020': ['olympics', 'olympic taekwondo', 'olympic final', 'olympic sparring video'],
   'videos.html#vg-taegeuk-1': ['Taegeuk 1 move by move video'],
   'videos.html#vg-taegeuk-8': ['Taegeuk 8 jumping kicks video'],
   'videos.html#whole-forms': ['real speed', 'full speed', 'real time', 'form videos', 'poomsae videos', 'pattern videos', 'watch a form', 'watch a person do a form', 'whole form', 'videos of Kukkiwon WT poomsae', 'videos of ITF patterns', ...askedFor(json('data/forms.json'))],
   'history.html': ['who invented taekwondo', 'where taekwondo comes from'],
   'competitions.html': ['tournaments', 'competitions', 'calendar', 'event calendar', 'tournament near me', 'championships', 'saved events', 'google calendar', 'calendar subscription', 'events by year, country and discipline', 'events by state', 'events by country', 'tournaments by state'],
+  'belts.html': ['belt', 'belts', 'belt colors', 'belts in order', 'belt order', 'order of belts', 'belt ranks', 'belt levels', 'belt chart', 'belt colors in order', 'taekwondo belts', 'print belts', 'print the belts', 'belt poster'],
+  'belts.html#bo-wt': ['wt belts', 'kukkiwon belts', 'geup'],
+  'belts.html#bo-itf': ['itf belts', 'gup'],
+  'belts.html#bo-ata': ['ata belts', 'songahm belts', ...['orange', 'camo', 'purple', 'brown'].flatMap(askedNext)],
+  'belts.html#bo-ata-tigers': ['ata tigers', 'tiger belt'],
+  'belts.html#bo-wt-black': ['poom ages', 'dan ages', 'black belt degrees'],
+  'belts.html#bo-after': ['next belt', 'which belt is next', 'what form comes next', 'which form comes after'],
+  ...Object.fromEntries(['white', 'yellow', 'green', 'blue', 'red'].map((color) => [`belts.html#bo-after-${color}`, askedNext(color)])),
+  'belts.html#bo-stripe': ['belt stripe', 'stripe on a belt', 'belt tag', 'belt tip', 'yellow belt with green stripe', 'yellow belt green stripe'],
+  'belts.html#bo-red': ['red belt or black belt', 'which belt is higher', 'highest belt', 'red and black belt', 'red black belt'],
+  'belts.html#bo-camo': ['camo belt', 'camouflage belt'],
+  'belts.html#bo-purple': ['purple belt', 'brown belt', 'orange belt'],
+  'belts.html#bo-time': ['how long does it take to get a black belt', 'how long to black belt', 'how many years to black belt'],
+  'belts.html#bo-change': ['change schools', 'keep my belt', 'switch from itf to wt', 'new school belt'],
   'belt-test.html': ['belt test', 'belt exam', 'grading', 'promotion test', 'test for the next belt', 'what to know for a belt test', 'how to prepare for a belt test'],
+  'theory.html': ['theory test', 'theory questions', 'itf theory', 'belt test questions', 'grading questions', 'belt test theory', 'grading theory', 'quiz', 'printable questions', 'question sheet', 'questions with answers'],
   'belt-test.html#bt-styles': ['black belt test', 'poom test', 'dan test'],
+  'belt-test.html#bt-wt': ['first dan requirements', '1st dan requirements', 'black belt requirements', 'requirements for black belt', 'forms for the black belt test', 'kukkiwon test'],
   'belt-test.html#bt-itf-theory': ['itf theory', 'theory test', 'tenets', 'student oath', 'oath', 'taekwondo oath'],
   'belt-test.html#bt-itf-colors': ['what belt colors mean', 'meaning of belt colors', 'belt color meaning', ...['white', 'yellow', 'green', 'blue', 'red', 'black'].map((color) => `${color} belt meaning`)],
   'belt-test.html#bt-parents-again': ['fail a belt test', 'failed belt test'],
-  'first-class.html': ['start taekwondo', 'how to start taekwondo', 'how do i start taekwondo', 'starting taekwondo', 'begin taekwondo', 'join a class', 'adult beginner', 'taekwondo for adults', 'first class', 'first lesson', 'first day', 'trial class', 'beginner class', 'what to expect in taekwondo class'],
+  'first-class.html': ['start taekwondo', 'how to start taekwondo', 'how do i start taekwondo', 'starting taekwondo', 'begin taekwondo', 'join a class', 'first class', 'first lesson', 'first day', 'trial class', 'beginner class', 'what to expect in taekwondo class'],
+  'first-class.html#fc-late': ['too old', 'am i too old', 'too late to start', 'what age', 'adult beginner', 'taekwondo for adults', 'martial arts for adults'],
   'first-class.html#fc-school': ['how to choose a taekwondo school', 'find a school', 'choose a dojang', 'taekwondo near me', 'best taekwondo school', 'is my school legit', 'mcdojo', 'questions to ask a taekwondo school'],
   'first-class.html#fc-certificate': ['is my black belt real', 'verify a black belt', 'check a kukkiwon certificate', 'fake black belt'],
   'first-class.html#fc-children': ['child safety', 'safesport', 'background check', 'can parents watch'],
+  'first-class.html#fc-size': ['what age can kids start', 'what age can a child start', 'how old do you have to be to start taekwondo', 'minimum age'],
   'first-class.html#fc-cost': ['taekwondo cost', 'how much does taekwondo cost', 'monthly fee', 'price of classes'],
   'first-class.html#fc-contract': ['taekwondo contract', 'cancel a contract', 'cancel membership'],
   'first-class.html#fc-wear': ['what to wear', 'what to wear to taekwondo', 'taekwondo without a uniform'],
   'first-class.html#fc-uniform': ['put on a dobok', 'how to wear a dobok'],
   'first-class.html#fc-belt': ['how to tie a taekwondo belt', 'how to tie', 'tie a belt', 'tie my belt', 'tie a black belt', 'belt knot', 'tying a belt'],
   'first-tournament.html': ['tournament guide', 'competition guide', 'how to compete'],
-  'first-tournament.html#ft-judged': ['poomsae scoring', 'forms scoring', 'poomsae rules', 'poomsae judging'],
+  'first-tournament.html#ft-ring': ['in the ring', 'enter the ring', 'what do i say to the judges', 'what happens in the ring', 'what happens when they call me', 'what if i forget my form', 'forget my form', 'forgot my form at a tournament'],
+  'first-tournament.html#ft-judged': ['poomsae scoring', 'forms scoring', 'poomsae rules', 'poomsae judging', 'what do judges look for', 'what do judges look at', 'what do examiners look for', 'poomsae deductions', 'deductions',
+    'common mistakes', 'typical mistakes', 'common mistakes in poomsae', 'poomsae mistakes', 'form mistakes', 'how to score higher in poomsae', 'how to improve my poomsae'],
+  'first-tournament.html#ft-judged-itf': ['itf scoring', 'itf judging', 'itf pattern scoring', 'how are itf patterns judged', 'tul mistakes'],
   'first-tournament.html#ft-parents-cost': ['cost', 'costs', 'price', 'fees', 'entry fee', 'tournament cost', 'how much does it cost', 'how much does a tournament cost'],
   'first-tournament.html#ft-parents-bring': ['what to bring', 'what to bring to a tournament'],
   'first-tournament.html#ft-parents-safe': ['safe', 'is it safe', 'is taekwondo safe', 'is sparring safe', 'is it safe for kids', 'is it safe for children', 'safe for kids', 'safe for children', 'dangerous', 'is it dangerous', 'is taekwondo dangerous', 'safety', 'hurt', 'injury', 'injuries', 'kicked in the head', 'kick to the head', 'head contact'],
@@ -94,6 +126,7 @@ const ALSO_ASKED = {
   'referee-guide.html#rg-winning-best': ['tie', 'tied round', 'tie decided', 'tie broken', 'break a tie', 'win a tie', 'what happens in a tie'],
   'referee-guide.html#rg-winning-total': ['tie', 'tied match', 'golden round', 'tie decided', 'tie broken', 'break a tie', 'win a tie', 'what happens in a tie'],
   'referee-guide.html#rg-commands': ['korean commands'],
+  'referee-guide.html#rg-training': ['how to become a referee', 'become a referee', 'become a judge', 'referee course', 'referee certification', 'referee license'],
   'referee.html': ['referee training', 'referee game', 'referee quiz'],
   'scoreboard.html': ['timer', 'round timer', 'interval timer', 'how long is a round', 'round length', 'round times', 'stopwatch', 'clock', 'score', 'scoreboard', 'score keeper'],
   'learning.html': ['saved forms', 'bookmarks', 'favorites', 'my progress'],
@@ -195,7 +228,7 @@ export function buildSearchIndex() {
     forms: forms.map(({ id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first, moves, difficulty, difficultyLabel, tags, description, lessonUrl }) => (
       { id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first: first && { title: first.title, belts: first.belts, learned: first.learned }, moves, difficulty, difficultyLabel, tags, description, lessonUrl })),
     techniques: buildTechniqueIndex(forms).groups.map((g) => [g.key, g.forms.reduce((n, f) => n + f.rows.length, 0), g.forms.map((f) => f.id).join(' ')]),
-    stances: Object.entries(STANCES),
+    stances: Object.entries(STANCES).filter(([name]) => Object.values(STANCE_NAMES).some((style) => Object.values(style).some(([ours]) => ours === name))),
     words: json('data/glossary.json').terms.map((t) => ({ id: t.id, term: t.term, hangul: t.hangul || undefined, english: t.english, org: t.org === 'itf' ? 'ITF' : t.itf ? undefined : 'WT', itf: t.itf?.term !== t.term ? t.itf?.term : undefined, names: namesOf(t) })),
     pages: shown.map((page) => {
       const post = posts.find((p) => p.url === page.file), events = places.get(page.file), names = events?.names;
@@ -208,7 +241,7 @@ export function buildSearchIndex() {
         url: page.path,
         title: page.name || page.title.replace(/ [—|] TKDflow$/, ''),   // the title is for the lists of search engines, the name for this one
         account: ['auth', 'profile'].includes(page.key) || undefined,
-        parts: [{ at: '', title: '', also: [...(post ? [post.title] : []), ...(also(page.file) || [])], text },
+        parts: [{ at: '', title: '', also: [...(post ? [post.title] : []), ...(also(page.file) || basics.get(page.file) || [])], text },
           // Two headings may share an address (one of them has no id of its own): the words of this list belong to the first.
           ...parts.map((p) => ({ ...p, also: seen.has(p.at) ? undefined : (seen.add(p.at), also(`${page.file}#${p.at}`)) }))],
       };

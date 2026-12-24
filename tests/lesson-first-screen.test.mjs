@@ -48,7 +48,7 @@ test('the sentence above the poses says truly why a lesson has more poses than m
   const note=plain(/<div class="move-panel-head[^]*?<\/div>/.exec(read(f.lessonUrl))?.[0]??read(f.lessonUrl).match(/The lesson shows [^<]+/)[0]),poses=posesOf(f.id);
   assert.ok(note.includes(`The lesson shows ${poses.length} poses for the ${f.moves} movements: `),`${f.id}: ${note}`);assert.equal(facts[f.id].studyPoses,poses.length,f.id);
   assert.match(note,/the ready position is there at the start and the end\./,f.id);
-  assert.equal(note.includes('a movement with more than one part has a pose for each part'),f.id!=='taegeuk-1'&&poses.length>f.moves+2,f.id);
+  assert.equal(note.includes('a movement made of several moves has a pose for each move'),f.id!=='taegeuk-1'&&poses.length>f.moves+2,f.id);
  }
 });
 
@@ -56,9 +56,9 @@ test('the tips for beginners are the same in every lesson and name things that a
  const tips=new Set();
  for(const f of forms){
   const page=read(f.lessonUrl),note=/<div class="lesson-view-note">[^]*?<\/div>/.exec(page)[0];tips.add(note.replaceAll(f.id,'ID'));
-  const words=plain(note),quoted=[...words.matchAll(/“([^”]+)”/g)].map(m=>m[1]);assert.deepEqual(quoted,['Stop after each move','Repeat this move'],f.id);
-  for(const q of quoted)assert.ok(page.includes(`>${q}</option>`),q);
-  assert.match(note,new RegExp(`href="/companions/${f.id}\\.html"`));assert.ok(page.includes('>Study view</button>')&&page.includes('data-camera="behind"'));
+  const words=plain(note),quoted=[...words.matchAll(/“([^”]+)”/g)].map(m=>m[1]);assert.deepEqual(quoted,['One move at a time','Practice','Full screen'],f.id);
+  for(const q of quoted)assert.ok(page.includes(`>${q}</span></button>`)||page.includes(`for="practice">${q}`),q);
+  assert.match(note,new RegExp(`href="/companions/${f.id}\\.html"`));assert.ok(page.includes('>Full screen</span></button>')&&page.includes('data-camera="behind"'));
   assert.doesNotMatch(plain(main(page)),/source-based|3D study lesson/,f.id);
  }
  assert.equal(tips.size,1);
@@ -76,7 +76,7 @@ test('the first screen of a phone holds the whole picture, the time and Play, an
   const top=1+Number(phone)+44+(w<375?32:36)+3+(w<375?40:21)+11+px(value('.lesson-layout','padding-top',w,h));   // the header, the way back, the name, the line (two rows at most at 360 px), the edges
   const picture=Math.max(200,px(value('.canvas-wrap','height',w,h))),play=top+picture+40+4+52+8;
   assert.ok(play<=h,`${w} × ${h}: Play ends at ${play}`);assert.ok(picture>=200);
-  if(w===390)assert.ok(play+px(value('.move-info','min-height',w,h))<=h+12,'the text ends above the edge of its box, which has 7 px of room below it');
+  if(w===390)for(const box of ['.move-info','.move-info.has-names'])assert.ok(play+px(value(box,'min-height',w,h))<=h+12,'the text ends above the edge of its box, which has 7 px of room below it');
  }
 });
 
@@ -92,7 +92,7 @@ test('the picture stays below the header while the buttons under it are used, an
  const rule=(selector,name,w,h,letters)=>mediaRules.filter(r=>r.selector===selector&&r.media.every(q=>fits(q,w,h,letters))).map(r=>new RegExp(`${name}: ([^;]+)`).exec(r.body)?.[1]).at(-1);
  for(const [w,h] of [[320,568],[375,548],[360,640],[390,664],[402,680],[430,752],[768,1024],[1280,600],[1280,800]]){
   assert.equal(rule(stays,'position',w,h),'sticky',`${w} × ${h}`);const top=parseFloat(rule(stays,'top',w,h));assert.equal(top,69);
-  const picture=Math.max(200,w<=480&&h>w?.37*h:Math.min(.48*h,360));assert.ok(h-top-picture>=200,`${w} × ${h}: the camera buttons, 144 px high at most, are on the screen with it`);
+  const picture=Math.max(200,w<=480&&h>w?.34*h:Math.min(.48*h,360));assert.ok(h-top-picture>=200,`${w} × ${h}: the camera buttons, 144 px high at most, are on the screen with it`);
   assert.equal(rule(margin,'scroll-margin-top',w,h),'calc(84px + max(200px, min(48vh, 360px)))');assert.ok(84+Math.max(200,Math.min(.48*h,360))>=top+picture,'nothing that has the focus is behind the picture');
  }
  for(const [w,h] of [[844,390],[750,292]])assert.equal(rule(stays,'position',w,h),undefined,'too low for a picture that stays');
@@ -124,7 +124,7 @@ test('a link to “About this form” stays there while the list of poses arrive
 
 /* ── Share this pose ── */
 test('sharing hands over the lesson, the move and the link; closing the sheet is no error',async()=>{
- const what={title:'Koryo',pose:{name:'Right side kick'},index:11,url:'https://tkdflow.com/koryo.html?pose=12#player'},sent=[];
+ const what={title:'Koryo',words:'pose 12',say:'pose 12: Right side kick',url:'https://tkdflow.com/koryo.html?pose=12#player'},sent=[];
  assert.equal(await sharePose(what,{share:async d=>{sent.push(d);}}),'shared');
  assert.equal(sent[0].url,what.url);assert.match(sent[0].title,/Koryo/);assert.match(sent[0].text,/Koryo, pose 12: Right side kick/);
  const fails=name=>({share:()=>Promise.reject(Object.assign(new Error(name),{name}))});
@@ -167,7 +167,7 @@ test('a screen reader hears the name, the instruction and the description of a p
  }finally{await p.stop();}
 });
 
-test('in Study view the voice button stands beside “Effects on”, where it covers nothing, and goes back to the picture after it',async()=>{
+test('in Study view the voice button stands beside “Effects: on”, where it covers nothing, and goes back to the picture after it',async()=>{
  const p=await lesson({});try{
   const row=()=>p.$('study-view').parentNode.querySelectorAll('button').map(b=>b.id),voice=p.$('voice-toggle'),onPicture=()=>!!voice.closest('.canvas-wrap');
   assert.ok(onPicture());p.click('study-view');assert.deepEqual(row(),['voice-toggle','effects-toggle','study-view']);

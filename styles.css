@@ -290,6 +290,14 @@ p  { color: var(--gray-600); }
 .page-hero h1 { color: white; }
 .page-hero p { color: rgba(255,255,255,.78); max-width: 620px; margin: 10px 0 0; font-size: 1.05rem; }
 .page-hero .hero-jump + p { margin-top: 18px; }
+/* Pages with a list to look through (events, forms, techniques): on a laptop the list begins on the first screen. */
+@media (min-width: 861px) {
+  .page-hero.list-hero { padding: 24px 0 20px; }
+  .list-hero .section-label { display: none; }
+  .list-hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
+  .list-hero p { max-width: none; margin-top: 6px; }
+}
+@media (min-width: 861px) and (max-height: 800px) { .page-hero { padding: 32px 0 24px; } }
 .page-hero a.back-link { color: rgba(255,255,255,.78); font-size: 0.88rem; display: inline-flex; gap: 4px; margin-bottom: 14px; }
 .page-hero a.back-link:hover { color: white; text-decoration: underline; }
 
@@ -655,7 +663,7 @@ p  { color: var(--gray-600); }
    said only by them gets another sign here: what is chosen, the bars of the menu button, the focus of a search box. */
 @media (forced-colors: active) {
   select:not([multiple]):not([size]) { -webkit-appearance: auto; appearance: auto; background-image: none; }   /* the browser draws the list */
-  button[aria-pressed="true"], button[aria-current="step"], button[aria-current="true"], nav a[aria-current="page"], .nav-links a[aria-current="page"] {
+  button[aria-pressed="true"], button[aria-current="step"], button[aria-current="true"], nav a[aria-current="page"], nav a[aria-current="true"], .nav-links a[aria-current="page"] {
     forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; border-color: Highlight !important;
   }
   button[aria-pressed="true"] *, button[aria-current="step"] *, button[aria-current="true"] * { background: transparent !important; color: inherit !important; }

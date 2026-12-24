@@ -1,0 +1,89 @@
+{
+ "note": "Written by scripts/render-basic-stills.mjs: do not edit. The pose each still picture of a basic technique was made from, and the picture itself.",
+ "pictures": {
+  "walking-stance": {
+   "inputs": "a7618669f923bd8b92beb48b94abf624914b0f6765039ac62df68c4f862ee1bf",
+   "picture": "41153b92a57af98d31cedc17ce62d8dbefc6ee3477c57f91c61a8ef6b7ca8069"
+  },
+  "front-stance": {
+   "inputs": "7201b11ef56aff280f9d341982c65a97ac77b960a7b18078adbf685f10aa8a3e",
+   "picture": "fbd9c33c938bf6d05804a87cfb488a80934d43e8fb0d42c094334e5910badd8d"
+  },
+  "back-stance": {
+   "inputs": "9a20835f9e77c526ca9f54de169acaae9101a6ac3321b387c557582eed31135a",
+   "picture": "1e33080ba2db6a00b11544d3c824daf95593ad8e2c1368b9ee3723b6c72c164c"
+  },
+  "horse-stance": {
+   "inputs": "2f713da360ff89bac6e7802903eb59183cf3b912742b2e916500b43f8c003da6",
+   "picture": "9a97ccf5e89376ce4069942fe0a33a3afbee490febe685a9f69fd7b9599c0dfe"
+  },
+  "tiger-stance": {
+   "inputs": "47357e4c3891ea2a8efe99a335bc1735cbfbe29578d9a0ec0228d1b5d948eab6",
+   "picture": "fee7aad59a56333fbb4e086e7f360abf34941f5107507b06dccb8fb9f201dd5e"
+  },
+  "low-block": {
+   "inputs": "379bbc57f6696fde3513e10a5762a2e0f775b4cd3906d1629a3f8133109be91b",
+   "picture": "df5a9090f160cf2fe423b939e2e0c2e0ad78f92fb08640f896d9e61edc2b105b"
+  },
+  "high-block": {
+   "inputs": "78d0aef17f018f61570232bd4a7dcc6e5573cf34ec6f3c133e1d553f8183e7bc",
+   "picture": "97a2f26b2a2f842c2c211d95e44d67f1280a134ff4d8f9f488db0fca198a8935"
+  },
+  "inward-block": {
+   "inputs": "bd65888aaa841443ea9c580207386c9eab0c0e0ebcb816dc7db43fb8a490b418",
+   "picture": "da0697847f30ef3fe6a945ff91373fd02889e25b402890542d736f3d2eb13352"
+  },
+  "outward-block": {
+   "inputs": "77512c9b02377217565f783425170aa4dedbf9eba28aae649376654c50968cb5",
+   "picture": "61af63de02471bfdca2a944c94dd2f6638d0d9188d8165629fc214756953a9c0"
+  },
+  "knifehand-block": {
+   "inputs": "809136bcfb2e9a742e31aaef2bedd124f642326922aae433d5fbb2366058dcb5",
+   "picture": "9ed0b342e6164ebac4230d65de10ba89bfaab2cabf76745771384d612bd433d3"
+  },
+  "double-knifehand-block": {
+   "inputs": "638a73fc10cbc1754a65b0018a434b4208a9908c2b0437e89aedb743826710b5",
+   "picture": "83b216ec7768f095485ca6f8d09e7e8b0bb6eeffb3ce90a4a4401f729dc9b595"
+  },
+  "palm-block": {
+   "inputs": "16a7d3a037f52aff94bc50f4ff94035a5158c216d742c040f460106d8f214e25",
+   "picture": "36c58c16d3d6d37f9372d4c3503c8034fcf1f8cce8e4dd5cfd51fca8e16a9af8"
+  },
+  "middle-punch": {
+   "inputs": "b8675e3bf09d85a8288a7f36b40701ea6c4c7087b3c4c8ecbe22d9671eed2931",
+   "picture": "fc3f9c81a70f277413a47972251240d44bf42bcd73492b86325b813e5383ffbc"
+  },
+  "spearhand-thrust": {
+   "inputs": "227b8e803bef04dfd5130e0ccf5156c0b6061615a106f9ac171c9cf4a5177826",
+   "picture": "46bcf820b52c6d65c164cdf28893f043ae5fa4882f99423922e4425c63958527"
+  },
+  "knifehand-strike": {
+   "inputs": "4d4411dcf0157dda07e1cd8284bfb719fed799c3c3cc2a816043e6d7129e8ba3",
+   "picture": "24866ada39462e2e8400b99d131587ac395c3fd6baa719df8095c2179e2c6a43"
+  },
+  "backfist": {
+   "inputs": "faa7691edc98212d2b5edab59351d681faeea30d52d0754c1b2eb5d8ad23d4b8",
+   "picture": "c1989a57905cbed85c59bbb7885f9c5e4bd20cbdb46af1d2e3a67cc22f4fed8b"
+  },
+  "elbow-strike": {
+   "inputs": "62a707e76fdaa43e767e0ca9df4b6aa7c9ae9710d7dcccdc3f7e4397f6814cb5",
+   "picture": "0db75fd429e7c4913aa192eb3e80669b1ee16d39e93355cfa2a690c85431a770"
+  },
+  "front-kick": {
+   "inputs": "68624ccab239c4672bea3530056a739369c215b4effc54c62fb47778287ea457",
+   "picture": "9f14598e7aa63ddde435131f51ea782f878072c0689a19e131a80ce8eee1d92e"
+  },
+  "side-kick": {
+   "inputs": "c2be99e3f669c9e17a138152937954ec313896e7674776013aa4733892de09d1",
+   "picture": "d78c484c8530c5ff983e2a60c0a27497b0cb16d74690d0d5061b4d0e202c3039"
+  },
+  "roundhouse-kick": {
+   "inputs": "ec43d1e490e06f1eb9884661c19131ed759d16cbf243170dfa2841536f577df9",
+   "picture": "9d2c24d2c75760253050c1f158213b494e62195f8bf14e58e8faa7c00174dd01"
+  },
+  "target-kick": {
+   "inputs": "f6896aef77dbbc1523d8ce2d4bb006d114a51650ca78afb34aad785d09846708",
+   "picture": "fbed3c654dc1dceb4bdb703a2bfc5e71e2e6ce8eaf3a6182aec1fdb72f91b4b6"
+  }
+ }
+}

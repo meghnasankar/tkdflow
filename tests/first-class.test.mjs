@@ -136,3 +136,42 @@ test('the ways to the page: Start here, belt test, sitemap and the site’s sear
  for(const [q,want] of [['first class',''],['how to tie a taekwondo belt','#fc-belt'],['what to wear','#fc-wear'],['how to choose a taekwondo school','#fc-school'],['taekwondo cost','#fc-cost'],['is my school legit','#fc-school'],['cancel a contract','#fc-contract'],['background check','#fc-children']])
   assert.equal(searchSite(site,q).groups[0]?.items[0].href,`/first-class.html${want}`,q);
 });
+
+test('adults: "Is it too late to start?" is one tap away, and when to ask a doctor stands open with two health services as sources',()=>{
+ const part=section('fc-late'),open=part.replace(/<details[^]*<\/details>/,'');
+ assert.ok(main.slice(main.indexOf('<nav class="fc-who"'),main.indexOf('</nav>')).includes('href="#fc-late"'));
+ assert.match(plain(open),/Ask a doctor first[^]*heart disease/);
+ assert.match(plain(open),/counts martial arts as hard exercise/);
+ // A parent who searches for an age may land here.
+ assert.ok(open.includes('href="#fc-size"'));assert.match(plain(main.slice(main.indexOf('id="fc-size"'),main.indexOf('id="fc-sparring"'))),/from which age children can start/);
+ for(const host of ['www.cdc.gov','www.nhs.uk'])assert.ok(open.includes(`href="https://${host}/`),host);
+ for(const to of ['/belts.html"','/belts.html#bo-time"','#fc-sparring"'])assert.ok(part.includes(`href="${to}`),to);
+});
+
+test('prices are examples of four kinds, each with its place, a source, and the day of the page or that it has none',()=>{
+ const fold=/<details class="ft-fold fc-fold"><summary>Four examples of prices<\/summary>([^]*?)<\/details>/.exec(section('fc-school'))[1],rows=[...fold.matchAll(/<li>([^]*?)<\/li>/g)].map(m=>m[1]);
+ assert.equal(rows.length,4);assert.match(plain(fold),/no average[^]*December 24, 2026/);
+ for(const row of rows){assert.match(plain(row),/^[^,]+, [A-Z][\w. ]+, [A-Z][a-z]+: [^]*\$\d+/);assert.match(row,/href="https:/);assert.match(plain(row),/20\d\d\)|page without a date/);}
+ assert.match(plain(rows[3]),/Adults, college students and families get a discount/);
+});
+
+test('question 2 says what the three names are, and what is new for the screen stays off the two sheets of paper',()=>{
+ const two=main.slice(main.indexOf('id="fc-style"'),main.indexOf('id="fc-teacher"'));
+ assert.match(plain(two),/WT \/ Kukkiwon:[^]*Olympic[^]*ITF:[^]*several organizations use this name[^]*ATA:[^]*Songahm/);assert.ok(two.includes('href="/start-here.html#sh-styles"'));
+ const hidden=/([^}]*)\{ display: none !important; \}/.exec(css.slice(css.indexOf('@media print')))[1];for(const s of ['.fc-styles','#fc-late','.fc-fold'])assert.ok(hidden.includes(s),s);
+});
+
+test('searches of adults and about the three styles lead to the answer',()=>{
+ const site=prepareSite(JSON.parse(read('data/search-index.json')));
+ for(const [q,want] of [['too old','/first-class.html#fc-late'],['am I too old','/first-class.html#fc-late'],['am i too old to start','/first-class.html#fc-late'],['what age','/first-class.html#fc-late'],['adult beginner','/first-class.html#fc-late'],['taekwondo for adults','/first-class.html#fc-late'],['difference between WT ITF ATA','/start-here.html#sh-styles'],['which style is right for me','/start-here.html#sh-styles'],['martial arts for adults','/first-class.html#fc-late'],['how long to black belt','/belts.html#bo-time']])
+  assert.equal(searchSite(site,q).groups[0]?.items[0].href,want,q);
+});
+
+test('an adult’s age in the question changes nothing, whatever the number is; a question about children leads to question 8',()=>{
+ const site=prepareSite(JSON.parse(read('data/search-index.json'))),first=q=>searchSite(site,q).groups[0]?.items[0].href;
+ for(const q of ['am i too old at 42','is 42 too old','too old at 50','start at 40','start taekwondo at 50','starting at 50','beginning at age 35','too late at 61'])assert.equal(first(q),'/first-class.html#fc-late',q);
+ for(const q of ['what age can kids start','how old do you have to be','how old do you have to be to start taekwondo','minimum age'])assert.equal(first(q),'/first-class.html#fc-size',q);
+ assert.match(searchSite(site,'too old').groups[0].items[0].excerpt.map(p=>p.text).join(''),/people of 66 and older/,'the sentence shown is part of the answer, not “old injuries”');
+ assert.equal(searchSite(site,'is 42 too old').asked.text,'is 42 too old','the page and the calendar go on with what was typed');
+ for(const q of ['events starting February 27','start at move 22','taegeuk 8'])assert.notEqual(first(q),'/first-class.html#fc-late',q);
+});

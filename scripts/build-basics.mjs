@@ -1,0 +1,199 @@
+/* Builds the pages that show one basic technique step by step (techniques/*.html) from layout/basics.json, their entries in layout/pages.json
+   and the overview of them in techniques.html. The poses under “Where it comes in the WT forms” are read from the lessons.
+
+   A technique has a page only if its figure does what the official texts say: docs/basic-techniques.md says how to add one.
+
+   Only the regions between the <!-- basic --> markers (techniques.html: <!-- basics -->) are made here. Head, header and footer are filled in by
+   scripts/sync-layout.mjs, which has to run after this script (npm run sync does). The still pictures are taken by scripts/render-basic-stills.mjs.
+
+   Usage: node scripts/build-basics.mjs           write the files
+          node scripts/build-basics.mjs --check   fail if one is stale, missing or left over */
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { buildTechniqueIndex } from './build-technique-index.mjs';
+import { createFormMotion } from '../js/animation/form-motion.js';
+import * as taegeuk1 from '../js/animation/taegeuk-1-motion.js';
+import { withArticle } from '../js/lib/move-quiz.js';
+
+const ROOT = new URL('..', import.meta.url);
+const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const DATA = 'layout/basics.json', PAGES = 'layout/pages.json', LIST = 'techniques.html', QUIZ = 'move-quiz.html';
+export const pageFile = (technique) => `techniques/${technique.slug}.html`;
+export const stillFile = (technique) => `assets/techniques/${technique.slug}.webp`;
+export const basics = () => JSON.parse(read(DATA));
+
+/* ── where it comes ── */
+
+/** The movement of a lesson: its plans, its pose at any time. */
+export const motionOf = (form) => (form === 'taegeuk-1' ? taegeuk1 : createFormMotion(JSON.parse(read(`data/lessons/${form}.json`))));
+let standing = null;
+/** The poses of the WT lessons that end in each stance: stance → form → numbers. Not the ready poses at both ends, and not a kick: it ends on one leg. */
+function stances(forms) {
+  if (standing) return standing;
+  standing = new Map();
+  for (const { id } of forms) motionOf(id).referencePlans.forEach((plan, i, all) => {
+    if (!i || i === all.length - 1 || plan.kick) return;
+    const byForm = standing.get(plan.after.stance) || standing.set(plan.after.stance, new Map()).get(plan.after.stance);
+    byForm.set(id, [...(byForm.get(id) || []), i + 1]);
+  });
+  return standing;
+}
+/** The lessons with this technique: [{ form, poses }]. Only Kukkiwon's forms: the names and the steps are theirs. */
+export function posesOf(technique, index = buildTechniqueIndex()) {
+  const forms = index.forms.filter((f) => f.style === 'wt'), group = index.groups.find((g) => g.key === technique.technique);
+  const found = technique.stance ? stances(forms).get(technique.stance) : new Map((group?.forms || []).map((f) => [f.id, f.rows.map((r) => r.n)]));
+  return forms.map((form) => ({ form, poses: (found?.get(form.id) || []).filter((n) => !technique.except?.[form.id]?.includes(n)) })).filter((f) => f.poses.length);
+}
+
+/* ── the page ── */
+
+const small = (name) => name[0].toLowerCase() + name.slice(1);
+const list = (items, kind = 'ul') => `<${kind}>\n${items.map((item) => `<li>${item}</li>`).join('\n')}\n</${kind}>`;
+const names = (t) => `<span lang="ko">${esc(t.hangul)}</span> · ${esc(t.roman)}`;
+
+/** “kta 41 42, wtf 16” → [['kta', [41, 42]], ['wtf', [16]]] */
+export const sourcesOf = (from) => (!from || from === 'figure' ? [] : from.split(', ').map((part) => { const [id, ...pages] = part.split(' '); return [id, pages.map(Number)]; }));
+/** Everything a page says that has a text behind it. */
+export const saidOf = (t) => [t.use, ...t.steps, ...(t.part ? [...t.part.steps, t.part.check] : []), ...t.check, ...t.mistakes, ...t.schools];
+/** The texts behind the whole page, with all their pages, in the order of layout/basics.json. */
+export function allSources(t, data) {
+  const pages = new Map();
+  for (const [id, numbers] of saidOf(t).flatMap((said) => sourcesOf(said.from))) {
+    if (!data.sources[id]) throw new Error(`${DATA}: ${t.slug} names the source “${id}”, which is not in the list`);
+    pages.set(id, new Set([...(pages.get(id) || []), ...numbers]));
+  }
+  return Object.keys(data.sources).filter((id) => pages.has(id)).map((id) => ({ ...data.sources[id], id, pages: [...pages.get(id)].sort((a, b) => a - b) }));
+}
+const sourceLine = (s) => s.web ? `${esc(s.publisher)}, <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><cite>${esc(s.title)}</cite></a>${s.note ? ` (${esc(s.note)})` : ''}`   // a web page has no page numbers
+  : `${esc(s.publisher)}, <cite>${esc(s.title)}</cite>${s.note ? ` (${esc(s.note)})` : ''}, ${s.pages.length > 1 ? 'pages' : 'page'} ${s.pages.map((n) => (
+  // A booklet counts its pages without the cover: there the link opens the file at its start.
+  `<a href="${esc(s.url)}${s.printed ? '' : `#page=${n}`}" target="_blank" rel="noopener noreferrer">${n}</a>`)).join(', ')}`;
+
+/** A form often has a technique ten times. The first few say enough, and the finder has all of them. */
+const FEW = { forms: 8, poses: 4 };
+function whereItComes(t, index) {
+  const found = posesOf(t, index), search = t.stance ? `q=${encodeURIComponent(`${t.stance} stance`)}&amp;cues=1` : `q=${encodeURIComponent(t.technique)}`;
+  const row = ({ form, poses }) => `<li><span class="bt-form">${esc(form.name)}</span> ${poses.slice(0, FEW.poses).map((n) => `<a href="${form.href}?pose=${n}#player" aria-label="${esc(form.name)}, pose ${n}">Pose ${n}</a>`).join(' ')}${poses.length > FEW.poses ? ` <span>and ${poses.length - FEW.poses} more</span>` : ''}</li>`;
+  const more = found.length - FEW.forms;
+  return `<p>${t.lesson ? `The lessons call it “${esc(t.lesson)}”. ` : ''}Each link opens the lesson at that pose.</p>
+<ul class="bt-poses" role="list">
+${found.slice(0, FEW.forms).map(row).join('\n')}
+</ul>
+<p>${more > 0 ? `${more} more WT ${more === 1 ? 'form has' : 'forms have'} it too. ` : ''}<a href="/${LIST}?${search}">Search all lessons for “${esc(t.stance ? `${t.stance} stance` : t.technique)}”</a></p>`;
+}
+
+export function renderPage(t, data, index = buildTechniqueIndex()) {
+  const name = small(t.name), section = (id, title, content) => `<section aria-labelledby="bt-${id}-title">\n<h2 id="bt-${id}-title">${title}</h2>\n${content}\n</section>\n`;
+  return `<div class="page-hero bt-hero"><div class="container">
+<p class="bt-back"><a href="/${LIST}#basics">All basic techniques</a></p>
+<h1>${esc(t.name)}</h1>
+<p class="bt-names">${names(t)}</p>
+<p class="bt-care">Learn it with an instructor: slowly, with free space around you, and not against another person.${t.care ? ` ${esc(t.care)}` : ''}</p>
+</div></div>
+<div class="container bt-main">
+<div class="bt-side">
+<figure class="bt-stage">
+<div class="bt-figure" id="bt-figure" data-form="${t.figure.form}" data-pose="${t.figure.pose}" data-turn="${t.figure.turn}">
+<img class="bt-still" id="bt-still" src="/${stillFile(t)}" width="640" height="640" alt="${esc(t.still)}">
+<canvas class="bt-canvas" id="bt-canvas" role="img" aria-label="3D figure doing the ${esc(name)} again and again" hidden></canvas>
+<div class="bt-tools bt-run" id="bt-run" hidden><button type="button" class="bt-tool" id="bt-play">Pause</button> <button type="button" class="bt-tool" id="bt-slow" aria-pressed="false">Slower</button></div>
+<div class="bt-tools bt-views" id="bt-views" role="group" aria-label="See the figure from" hidden>
+<button type="button" class="bt-tool" data-view="front" aria-label="From the front">Front</button>
+<button type="button" class="bt-tool" data-view="side" aria-label="From the side">Side</button>
+<button type="button" class="bt-tool" data-view="back" aria-label="From behind">Behind</button>
+</div>
+</div>
+<p class="bt-wait" id="bt-wait" role="status"><span data-load-failed="The moving figure could not load.">The moving figure is on its way…</span> <span class="load-late"><span data-load-failed="">This can take a minute on a slow connection. </span><a href="">Reload the page</a></span></p>
+<noscript><link rel="stylesheet" href="/css/basic-noscript.css"><p class="bt-wait load-failed">The moving figure needs JavaScript. This picture shows the end of the move.</p></noscript>
+</figure>
+<p class="bt-shows">${esc(t.shows)}</p>
+</div>
+<div class="bt-text">
+${section('use', 'What it is', `<p>${esc(t.use.text)}</p>`)}${
+  section('steps', 'Step by step', `${list(t.steps.map((s) => `<strong>${esc(s.name)}.</strong> ${esc(s.text)}`), 'ol')}\n<p>Then practice it on the other side too. This is how WT (Kukkiwon) schools do it. Other styles can do it differently: ask your instructor.</p>`)}${
+  t.part ? section(t.part.id, esc(t.part.name), `${list(t.part.steps.map((s) => esc(s.text)), 'ol')}\n<p>${esc(t.part.check.text)}</p>`) : ''}${
+  section('check', 'Check yourself', `<p>${t.group === 'kicks' ? 'Do it slowly' : 'Stand still at the end'} and look in a mirror.</p>\n${list(t.check.map((c) => esc(c.text)))}`)}${
+  section('mistakes', 'Common mistakes', list(t.mistakes.map((m) => esc(m.text))))}${
+  t.schools.length ? section('schools', 'Names and differences', t.schools.map((s) => `<p>${esc(s.text)}</p>`).join('\n')) : ''}${
+  section('where', 'Where it comes in the WT forms', whereItComes(t, index))}${
+  section('sources', 'Sources', `<p>The steps are in our own words, from these texts. Which foot steps, and which side it starts with, is what the figure does. What the Korean name means is in the <a href="/glossary.html#${t.glossary}">Korean glossary</a>.</p>\n${list(allSources(t, data).map(sourceLine)).replace('<ul>', '<ul class="bt-sources">')}`)}<p class="bt-address">https://tkdflow.com/${pageFile(t)}</p>
+</div>
+</div>`;
+}
+
+/** The overview in techniques.html. */
+export function renderOverview(data) {
+  const card = (t) => `<li><a href="/${pageFile(t)}"><img src="/${stillFile(t)}" width="96" height="96" loading="lazy" alt=""><span><strong>${esc(t.name)}</strong> <span class="tb-names">${names(t)}</span></span></a></li>`;
+  return `<p>Each page shows one technique again and again, says how to do it step by step, and lists what to check in a mirror. For the other techniques, use the list above: it leads to the lessons that show them.</p>
+<nav aria-label="Basic techniques">
+${data.groups.map((g) => `<h3>${esc(g.name)}</h3>\n<ul class="tb-list" role="list">\n${data.techniques.filter((t) => t.group === g.id).map(card).join('\n')}\n</ul>`).join('\n')}
+</nav>`;
+}
+
+/* ── files ── */
+
+/** The entry of a page in layout/pages.json. */
+export const pageEntry = (t) => ({ file: pageFile(t), card: 'basics', key: 'forms', path: `/${pageFile(t)}`, sitemap: true, title: `How to do ${withArticle(small(t.name))} in taekwondo — TKDflow`, description: t.description });
+
+/** The figure is the quiz's, so its files are named once, there. Instead of the list of questions, this page reads one lesson. */
+function early(t) {
+  const files = /data-early="([^"]+)"/.exec(read(QUIZ))[1].split(' ').filter((file) => file !== '/data/move-quiz.json');
+  return [t.figure.form === 'taegeuk-1' ? '/js/animation/taegeuk-1-motion.js' : `/data/lessons/${t.figure.form}.json`, ...files].join(' ');
+}
+const skeleton = () => `<!DOCTYPE html>
+<html lang="en-US"><head>
+<!-- layout:head -->
+<!-- /layout:head -->
+<link rel="stylesheet" href="/css/basic.css">
+<!-- basic-script -->
+<!-- /basic-script -->
+<script type="module" src="/js/pages/basic.js"></script>
+</head><body data-page="forms">
+<!-- layout:header -->
+<!-- /layout:header -->
+<main id="main" tabindex="-1">
+<!-- basic -->
+<!-- /basic -->
+</main>
+<!-- layout:footer -->
+<!-- /layout:footer -->
+</body>
+</html>
+`;
+function fill(html, marker, content, file) {
+  const re = new RegExp(`(<!-- ${marker} -->)[\\s\\S]*?(<!-- /${marker} -->)`);
+  if (!re.test(html)) throw new Error(`${file}: missing <!-- ${marker} --> markers`);
+  return html.replace(re, (m, open, close) => `${open}\n${content}\n${close}`);
+}
+
+/** Path → text of every file this script makes or fills. */
+export function outputs(data = basics()) {
+  const index = buildTechniqueIndex(), layout = JSON.parse(read(PAGES)), others = layout.pages.filter((p) => !p.file.startsWith('techniques/'));
+  others.splice(others.findIndex((p) => p.file === LIST) + 1, 0, ...data.techniques.map(pageEntry));
+  return new Map([
+    [PAGES, `${JSON.stringify({ ...layout, pages: others }, null, 2)}\n`],
+    [LIST, fill(read(LIST), 'basics', renderOverview(data), LIST)],
+    ...data.techniques.map((t) => {
+      const file = pageFile(t), script = `<script defer src="/js/load-check.js" data-early="${early(t)}"></script>`;
+      return [file, fill(fill(existsSync(new URL(file, ROOT)) ? read(file) : skeleton(), 'basic-script', script, file), 'basic', renderPage(t, data, index), file)];
+    }),
+  ]);
+}
+
+function main() {
+  const files = outputs(), folder = new URL('techniques/', ROOT);
+  const stale = [...files].filter(([file, text]) => !existsSync(new URL(file, ROOT)) || read(file) !== text).map(([file]) => file);
+  // Never deleted by itself: people have links to the pages.
+  const left = existsSync(folder) ? readdirSync(folder).map((name) => `techniques/${name}`).filter((file) => !files.has(file)) : [];
+  if (left.length) { console.error(`Pages that ${DATA} does not name: ${left.join(', ')}. Put their techniques back.`); process.exit(1); }
+  if (process.argv.includes('--check')) {
+    if (stale.length) { console.error(`Pages of the basic techniques out of date: ${stale.join(', ')} (run: npm run sync)`); process.exit(1); }
+    console.log('Pages of the basic techniques are in sync.');
+    return;
+  }
+  mkdirSync(folder, { recursive: true });
+  for (const file of stale) writeFileSync(new URL(file, ROOT), files.get(file));
+  console.log(stale.length ? `Updated: ${stale.join(', ')}` : 'Nothing to update.');
+}
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

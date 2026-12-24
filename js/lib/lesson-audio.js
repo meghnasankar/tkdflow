@@ -5,9 +5,10 @@ export function createLessonAudio(audio,{onFail=()=>{},onInterrupt=()=>{},onOuts
  function fail(){if(failed)return;failed=true;enabled=false;stop();onFail();}
  if(audio){audio.preload='auto';for(const name of ['preservesPitch','webkitPreservesPitch','mozPreservesPitch'])if(name in audio)audio[name]=true;audio.addEventListener('error',fail);
   // Paused by something else (a headset or media key, a phone call): the lesson pauses with it.
-  audio.addEventListener('pause',()=>{if(running&&!audio.ended){running=false;onInterrupt();}});
+  // (Both events come a moment late. By then the lesson may have started or stopped the sound itself: only what still holds counts.)
+  audio.addEventListener('pause',()=>{if(running&&audio.paused&&!audio.ended){running=false;onInterrupt();}});
   // Started by something else (the same keys, on a paused lesson): the lesson starts with it, or a sound that is off stays off.
-  audio.addEventListener('play',()=>{if(pending||running)return;if(!enabled||failed){audio.pause();return;}running=true;onOutsidePlay();});}
+  audio.addEventListener('play',()=>{if(pending||running||audio.paused)return;if(!enabled||failed){audio.pause();return;}running=true;onOutsidePlay();});}
  function update({time,playing,rate}){
   if(!audio||failed||!enabled)return true;
   if(!playing){stop();return true;}

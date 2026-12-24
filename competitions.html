@@ -60,7 +60,7 @@
 <!-- /layout:header -->
 
 <main id="main" tabindex="-1">
-  <div class="page-hero events-hero">
+  <div class="page-hero list-hero events-hero">
     <div class="container">
       <p class="section-label on-dark">Events</p>
       <h1>Taekwondo events</h1>
@@ -70,15 +70,17 @@
   </div>
 
   <div class="container">
-    <nav class="major-shortcuts" aria-label="Major national championships"><span class="lead" aria-hidden="true">Majors:</span><a href="/competitions.html?organization=USATKD&amp;major=1"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#trophy"></use></svg> <span>USATKD<span class="rest"> majors</span></span></a><a href="/competitions.html?organization=AAU&amp;major=1"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#trophy"></use></svg> <span>AAU<span class="rest"> majors</span></span></a><a href="/competitions.html?organization=ATU&amp;major=1"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#trophy"></use></svg> <span>ATU<span class="rest"> Nationals</span></span></a></nav>
     <section class="events-section" aria-labelledby="events-title">
       <h2 class="sr-only" id="events-title">Event listings</h2>
-      <div class="tabs" role="group" aria-label="Show">
-        <button type="button" class="tab-btn" data-status="upcoming" aria-pressed="true">Upcoming</button>
-        <button type="button" class="tab-btn" data-status="saved" aria-pressed="false">Saved</button>
-        <button type="button" class="tab-btn" data-status="past" aria-pressed="false">Past<span class="tab-rest"> events</span></button>
-        <button type="button" class="tab-btn" data-status="announced" aria-pressed="false">Dates TBA</button>
-        <button type="button" class="tab-btn" data-status="all" aria-pressed="false">All</button>
+      <div class="events-bar">
+        <div class="tabs" role="group" aria-label="Show">
+          <button type="button" class="tab-btn" data-status="upcoming" aria-pressed="true">Upcoming</button>
+          <button type="button" class="tab-btn" data-status="saved" aria-pressed="false">Saved</button>
+          <button type="button" class="tab-btn" data-status="past" aria-pressed="false">Past<span class="tab-rest"> events</span></button>
+          <button type="button" class="tab-btn" data-status="announced" aria-pressed="false">No date yet</button>
+          <button type="button" class="tab-btn" data-status="all" aria-pressed="false">All</button>
+        </div>
+        <nav class="major-shortcuts" aria-label="Major national championships"><span class="lead" aria-hidden="true">Majors:</span><a href="/competitions.html?organization=USATKD&amp;major=1"><span>USATKD<span class="rest"> majors</span></span></a><a href="/competitions.html?organization=AAU&amp;major=1"><span>AAU<span class="rest"> majors</span></span></a><a href="/competitions.html?organization=ATU&amp;major=1"><span>ATU<span class="rest"> Nationals</span></span></a><a href="/competitions.html?organization=ATA&amp;major=1"><span>ATA<span class="rest"> majors</span></span></a></nav>
       </div>
 
       <form class="event-filters" id="event-filters" role="search">
@@ -206,7 +208,9 @@
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/companions.html">Read and print companions</a></li>
+          <li><a href="/belts.html">Belts in order</a></li>
           <li><a href="/belt-test.html">Belt test plan</a></li>
+          <li><a href="/theory.html">Theory questions</a></li>
           <li><a href="/form-draw.html">Draw a form</a></li>
           <li><a href="/school-forms.html">My school’s forms</a></li>
           <li><a href="/learning.html">Saved forms &amp; progress</a></li>

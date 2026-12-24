@@ -22,10 +22,10 @@
   .ft-print-context { margin-top: 4pt; font-size: 12pt; }
   .bt-address { display: block; overflow-wrap: anywhere; }
   .ft-tools { margin: 4pt 0; padding: 0; border: 0; }
-  .ft-stage { margin-top: 7pt; }
-  .ft-stage h3 { margin-bottom: 3pt; font-size: 12pt; }
+  .ft-stage { margin-top: 5pt; }
+  .ft-stage h3 { margin-bottom: 1pt; font-size: 12pt; }
   .ft-step { width: 18pt; height: 18pt; border: 1px solid #000; background: none; color: #000; }
   .ft-items { gap: 0; }
-  .ft-items li { padding: 1.5pt 0; border: 0; }
+  .ft-items li { padding: 1pt 0; border: 0; }
   .ft-items input { width: 12pt; height: 12pt; margin-top: 1pt; }
 }

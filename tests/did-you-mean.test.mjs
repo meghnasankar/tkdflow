@@ -7,7 +7,7 @@ import {applyState,DEFAULT_STATE,exactNameMatches,matchesQuery,normalize,readQue
 import {answerFor,wording,techniqueIn,techniqueFor,finderFor,letterDistance,soundKey,NOT_HERE} from '../js/lib/did-you-mean.js';
 import {buildTechniqueIndex,renderNames,NAMES} from '../scripts/build-technique-index.mjs';
 import {selectView,parseFinderState,prepareCues} from '../js/lib/technique-finder.js';
-import {TECHNIQUES,STANCES} from '../js/lib/technique-names.js';
+import {TECHNIQUES,KOREAN_NAMES,STANCES} from '../js/lib/technique-names.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const forms=JSON.parse(read('data/forms.json'));
@@ -251,18 +251,19 @@ test('a search for a technique or a stance gets a link to the technique finder t
  for(const [q,technique] of [['kick','kick'],['Kicks','Kick'],['front kicks','front kick'],['left low block','low block'],['roundhouse kick','roundhouse kick'],['punches','punch'],['knife hand','knife hand'],['back fists','back fist'],['frontkick','frontkick'],['앞차기','앞차기'],['지르기','지르기'],['차기','차기'],['막기','막기'],['KICKS','KICK'],['PUNCHES','PUNCH'],['rising elbow strike','rising elbow strike'],['right low block','low block'],['right side kick','side kick'],
   ['how to do a front kick','front kick'],['Which form has a side kick','side kick'],['patterns with a low block','low block'],['taekwondo kicks','kick'],['tkd front kick','front kick'],['blocks','block'],['low blocks','low block'],['one leg stance','one leg stance'],['x block','x block'],['how to do a roundhouse kick?','roundhouse kick'],['“Front kick”','Front kick'],['u shape block','u shape block'],
   ['오른아래막기','아래막기'],['왼쪽 아래막기','아래막기'],['오른 앞차기','앞차기']])assert.equal(techniqueIn(q),technique,q);
- for(const [q,stance] of [['back stance','back stance'],['Walking Stances','Walking Stance'],['left horse stance','horse stance'],['stance','stance']])assert.equal(techniqueIn(q),stance,q);
- for(const q of ['','k','lo','up','ki','막','kr','left','zzzz','koryo','taegeuk 1','white belt','kick zzzz','form','song','sparring','gup','win','tong il','one','leg','cat','koryo stance','back stance kick','which form','how to do a koryo','taekwondo','l stance','frontki','왼','오른쪽'])assert.equal(techniqueIn(q),'',q);
+ for(const [q,stance] of [['back stance','back stance'],['Walking Stances','Walking Stance'],['left horse stance','horse stance'],['stance','stance'],['l stance','l stance'],['L-stance','L-stance'],['뒷굽이','뒷굽이'],['Dwitgubi','Dwitgubi'],['niunja sogi','niunja sogi'],['ap seogi','ap seogi']])assert.equal(techniqueIn(q),stance,q);
+ for(const q of ['arae makgi','Arae-makgi','arae makki','najunde makgi','Chookyo Makgi','rising block'])assert.equal(techniqueIn(q),q,q);
+ for(const q of ['','k','lo','up','ki','막','kr','left','zzzz','koryo','taegeuk 1','white belt','kick zzzz','form','song','sparring','gup','win','tong il','one','leg','cat','koryo stance','back stance kick','which form','how to do a koryo','taekwondo','son','son san','ap','gubi stan','frontki','왼','오른쪽'])assert.equal(techniqueIn(q),'',q);
  // Every pose of every lesson is known by its name.
  for(const name of new Set(index.groups.flatMap(g=>g.forms.flatMap(f=>f.rows.map(r=>r.name)))))assert.ok(techniqueIn(name.replaceAll(' + ',' ')),name);
- // Whatever it returns, the finder has something to show where the link leads. Most stances are only in the spoken instructions.
+ // Whatever it returns, the finder has something to show where the link leads, without the spoken instructions.
  const cues=prepareCues(JSON.parse(read('data/technique-cues.json'))),opened=words=>{const state=parseFinderState(finderFor(words).replace('/techniques.html',''),model.forms);assert.equal(state.q,words);return {state,shown:selectView(model,state,{cues}).groups.length};};
  for(const q of ['kick','low block','front kick','jump','back fist','block','ready','앞차기',...TECHNIQUE_NAMES.flatMap(n=>[n,...n.split(' ')]).filter(w=>w.length>2)]){
   const words=techniqueIn(q);if(!words)continue;const {state,shown}=opened(words);assert.ok(shown>0,`${q} → ${words}`);assert.equal(state.cues,false,`${words}: found by its name`);
   if(/[a-rt-z]$/.test(q)){const many=techniqueIn(q+(/(?:ch|sh|x)$/.test(q)?'es':'s'));assert.equal(many&&opened(many).shown,shown,`${q}, more than one`);}
  }
  assert.ok(STANCE_NAMES.length>9&&['back stance','front stance','walking stance','cat stance','bending ready stance'].every(s=>STANCE_NAMES.includes(s)));
- for(const q of ['stance','ready stance',...STANCE_NAMES]){const {state,shown}=opened(techniqueIn(q));assert.ok(state.cues&&shown>0,q);}
+ for(const q of ['stance','ready stance',...STANCE_NAMES,...Object.keys(KOREAN_NAMES)]){assert.ok(techniqueIn(q),q);const {state,shown}=opened(techniqueIn(q));assert.ok(!state.cues&&shown>0,q);}
 });
 
 test('a technique with a style or a form beside it: the link opens the finder there, if a lesson of theirs has it, and shows nothing else',()=>{
@@ -270,7 +271,7 @@ test('a technique with a style or a form beside it: the link opens the finder th
  const opened=({href})=>{assert.match(href,/^\/techniques\.html\?q=/);return [...new Set(selectView(model,parseFinderState(href.replace('/techniques.html',''),model.forms),{cues}).groups.flatMap(g=>g.forms.map(f=>f.id)))];};
  for(const [q,words,place] of [['side kick','side kick',''],['koryo side kick','side kick',' in Koryo'],['Side kicks in Koryo','Side kick',' in Koryo'],['koryo’s side kick','side kick',' in Koryo'],['taegeuk 5 side kick','side kick',' in Taegeuk Oh Jang'],['kicks in taegeuk il jang','kick',' in Taegeuk Il Jang'],['il jang front kick','front kick',' in Taegeuk Il Jang'],
   ['yul gok twin block','twin block',' in Yul-Gok'],['koryo stance','stance',' in Koryo'],['which taegeuk has a side kick','side kick',' in the Taegeuk forms'],['taegeuk front kick','front kick',' in the Taegeuk forms'],['Songahm back stance','back stance',' in the Songahm forms'],['itf front kick','front kick',' in ITF patterns'],['which itf pattern has a side kick','side kick',' in ITF patterns'],
-  ['itf walking stance','walking stance',' in ITF patterns'],['ata side kick','side kick',' in ATA forms'],['wt side kick','side kick',' in WT poomsae'],
+  ['itf walking stance','walking stance',' in ITF patterns'],['ap gubi','ap gubi',''],['koryo dwit gubi','dwit gubi',' in Koryo'],['apkubi','apkubi',''],['앞 굽이','앞 굽이',''],['ata side kick','side kick',' in ATA forms'],['wt side kick','side kick',' in WT poomsae'],
   // Not in those lessons, or not one place: the finder opens for all of them.
   ['which itf pattern has a roundhouse kick','roundhouse kick',''],['taegeuk 3 side kick','side kick',''],['koryo and keumgang side kick','side kick','']]){
   const link=techniqueFor(forms,q);assert.deepEqual([link?.words,link?.place],[words,place],q);
@@ -278,12 +279,12 @@ test('a technique with a style or a form beside it: the link opens the finder th
   assert.ok(ids.length>0,q);assert.ok(ids.every(id=>form?id===form.id:!of||(typeof of==='string'?forms.find(f=>f.id===id).category===of:of(id))),`${q}: ${ids}`);
  }
  assert.deepEqual(opened(techniqueFor(forms,'taegeuk side kick')),['taegeuk-4','taegeuk-5']);
- // Every technique and stance, with every style and in every lesson it is in. (In spoken instructions the finder looks for each word by itself, so for
- // a stance that a style does not have it may show poses that are near.)
+ // Every technique and stance, with every style and in every lesson it is in. (An ITF pose also has the ITF's word for it, and the finder looks for
+ // each word by itself: a pose may have one word in our name and the other in theirs. “오른 서기” asks for any stance on the right.)
  for(const [name,lessons] of [...Object.entries(TECHNIQUES).filter(([n])=>/^[a-z -]+$/.test(n)),...Object.entries(STANCES)]){
   const ids=lessons.split(' ');assert.ok(ids.length>0&&ids.every(id=>forms.some(f=>f.id===id)),name);
   for(const [style,has] of [['taegeuk',id=>/^taegeuk-/.test(id)],['songahm',id=>/^songahm-/.test(id)],['itf',id=>forms.find(f=>f.id===id).category==='itf'],['ata',id=>/^songahm-/.test(id)]]){
-   const link=techniqueFor(forms,`${style} ${name}`),shown=opened(link);assert.ok(shown.length>0,`${style} ${name}`);assert.ok(link.place?shown.every(has):STANCES[name]||!shown.some(has),`${style} ${name}, “${link.place}”: ${shown}`);if(ids.some(has))assert.ok(link.place,`${style} ${name}`);
+   const link=techniqueFor(forms,`${style} ${name}`),shown=opened(link);assert.ok(shown.length>0,`${style} ${name}`);assert.ok(link.place?shown.every(has):style==='itf'||/^(?:왼|오른) /.test(name)||!shown.some(has),`${style} ${name}, “${link.place}”: ${shown}`);if(ids.some(has))assert.ok(link.place,`${style} ${name}`);
   }
   for(const id of ids){const f=forms.find(x=>x.id===id),link=techniqueFor(forms,`${f.name} ${name}`);assert.equal(link.place,` in ${f.name}`,`${f.name} ${name}`);assert.deepEqual(opened(link),[id],`${f.name} ${name}`);}
  }

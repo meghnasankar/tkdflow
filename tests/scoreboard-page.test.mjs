@@ -483,5 +483,5 @@ test('the pages about sparring lead to the scoreboard, and About says what it ke
   for (const page of ['referee.html', 'referee-guide.html', 'first-tournament.html']) assert.equal(read(page).split(link).length - 1, 1, page);
   const practice = read('referee.html');
   assert.ok(practice.indexOf(link) > practice.indexOf('id="rf-scenarios"'), 'below the practice, which keeps its place on the screen');
-  assert.match(read('about.html'), /“Test yourself” on a form’s text version keeps your place and the poses you were not sure about, “Which move is this\?” keeps your round, and the scoreboard keeps the match and any names you type, in this browser tab until you close it\./);
+  assert.match(read('about.html'), /“Test yourself” on a form’s text version keeps your place and the poses you were not sure about, “Which move is this\?” keeps your round, the theory questions keep theirs, and the scoreboard keeps the match and any names you type, in this browser tab until you close it\./);
 });

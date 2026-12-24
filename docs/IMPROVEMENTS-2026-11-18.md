@@ -5673,3 +5673,941 @@ Two reviewers of the text, of the merged whole and two pairs of people who saw t
 - Text: the page of the AAU handbook about the jacket; the yearly membership of USA Taekwondo in the list of costs; who a poom is for; what stands in the address of a page (privacy text and the draw); what the page of videos holds; Taegeuk 1 is for white and yellow belts in the title and the description too.
 - A search for "uniform" no longer shows Guk Gi, the ITF word for self-control. "How to start taekwondo" leads to the page about the first class, which now has links on the home page, in the footer and in the learning resources.
 - The belt test plan is one Letter sheet again when no form is chosen.
+
+## 24 December 2026 — Release 7: Korean names, learning in parts, basic techniques
+
+The numbers are those of the site review of 22 December. Each part was built, then tried and reviewed again before it was put together.
+
+### One page for each basic technique
+
+New visitors ask how to do one technique before they ask for a whole form. Eleven new pages answer that: `techniques/walking-stance.html`, `front-stance`, `back-stance`, `horse-stance`, `tiger-stance`, `low-block`, `inward-block`, `palm-block`, `middle-punch`, `knifehand-strike` and `target-kick`. The plan was about twenty. The others are left out because the figure and an official text differ (list below).
+
+- **What a page has.** The name in English, Hangul and Latin letters, one sentence about learning with an instructor, and the lessons' figure doing the move again and again, with Front, Side, Behind, Pause and Slower. On an upright phone all of this is on the first screen. Below: what it is, four to six steps, points to check in a mirror, mistakes that an official text names, names and differences in ITF where a source of theirs has them, links to the poses in the WT lessons, and the sources with page links.
+- **The rule.** A step is only on a page if the texts say it and the figure does it, from the start over the way to the end. The joints of the figure were measured for that, and the tests keep measuring: length and angles of the stances, start, height and end of the hands, the bend of the elbows, the way of the kick.
+- **The figure** is the one of "Which move is this?", from the same files. New is only that it can go half as fast. A still picture of the finished move (about 10 KB) stands there first. It stays, with a line that says why, if a file does not arrive, if the browser has no 3D, or without JavaScript. With reduced motion she stands still until Play is pressed. While she is out of sight nothing is drawn. On a phone held sideways her box is as high as the space below the header and a little wider, so that she and all five buttons stay in view while the steps are read.
+- **Ways to the pages.** The technique groups in "Find a technique" (Step by step), the glossary entries, an overview at the end of "Find a technique", the site search ("how to do a low block", "arae makgi", "cat stance"), the sitemap, and one share picture for all. A search that begins with "how to" now shows such a page first if there is one. "How to do a front kick" still leads to the lessons that show it, because there is no page for it.
+- **How it is made.** `scripts/build-basics.mjs` makes the pages from `layout/basics.json`; it is part of `npm run sync` and `npm run check`. `docs/basic-techniques.md` says how to add a page.
+
+#### What was checked
+
+- Every page and its figure from the front, the side and behind, in eight moments of the move, at 390 px (pictures `figure-1` to `figure-3`) and at 1280 px (`figure-1280-a` to `figure-1280-c`), and every page at both widths. Low block, tiger stance and target kick also at 320, 360, 768, 1024, 402 × 680, 750 × 292 and 844 × 390, and with letters at 200 % at 320, 390, 750 and 1280 px: no text is cut off and nothing scrolls sideways. At 750 × 292, two of the buttons were half below the edge while the steps were read. That is repaired and was measured at several places of the page. On the first screen of such a low window the lower part of the figure is still below the edge until you scroll.
+- With the page's script, the lesson, the 3D library, the performer's files or 3D itself missing; without JavaScript; with reduced motion; with the keyboard.
+- 20 new tests. Fifteen faults were put in one after another. Thirteen were caught at once. One showed a gap in a test, which was closed; the other showed a line of the script that did nothing, which was removed. The changes after the second reading (next point) were taken back once, all together: the tests for the width, the elbow, the target hand, the other arm of the punch and the sideways phone failed.
+- **After a second reading against the texts.** The width of the horse stance is given in the reader's own feet, because “two feet” reads as 24 inches. The target kick says to hold the hand well away from the face. The elbow of the knifehand strike is “still bent” and no longer “a little bent”: it is bent as much as in the palm block. The ITF names are called short forms, because the booklets print longer ones. The ITF width of the horse stance is no longer called a difference, because a German text on WT forms gives about the same width.
+- **Middle punch, another pose.** Both texts want the other arm out toward the target before it is pulled back. In the pose used first (Taegeuk 1, pose 5, with a step) that arm came from a low block and stayed bent at about 110 degrees. The page now shows the second of two punches (Taegeuk 3, pose 5), without a step: the other arm is stretched out at the height of the punch until the punch begins. The punching elbow also stays closer to the side.
+- Three older tests were adapted on purpose: the list of page folders, the list of pages with their own share picture, and the order of headings in "Find a technique" (it now has the overview).
+
+#### Read this first (for an instructor)
+
+Nobody has looked at these pages as an instructor yet. The most useful points, in this order:
+
+1. **Middle punch, the turn of the fist.** The texts disagree. KTA 44 calls a turn at the last moment a mistake; WTF 23 asks for exactly that. The figure turns along the way. The page names both and sends the reader to the instructor. The page shows a punch without a step. In the lessons, a punch with a step differs from the texts in one point: the other arm is bent at about 110 degrees before it is pulled back, and its fist passes 16 to 22 cm beyond the middle. This is for the drawing of the punches.
+2. **Knifehand strike, where the hand starts.** No text says how high. The figure starts beside the head. The page says so.
+3. **Palm block, height and elbow.** Only one text (KTA 50) gives them.
+4. **Target kick.** No text we found says how far from the face the hand is, or how high beginners should hold it. The page says “well away from it”, as the figure does it (the arm is almost straight), and sends the reader to the instructor for the height. The figure holds the hand open during the whole kick and stops when the foot touches it. DTU 11 has the hand open shortly before. Folding the leg again and setting the foot down is written on the page, from the general texts about kicks (WTF 33, 34), but the figure does not show it.
+5. **How the foot travels in a step.** KTA 38 wants it to brush the floor and the ball of the foot to touch first. The figure lifts the foot several centimeters and sets it down flat, in all lessons. The pages therefore say nothing about it. This is for the drawing of the steps.
+6. **Horse stance.** The figure comes from a crossed stance, because no lesson has a plain step from feet together to the same side. The page says so.
+7. **Tiger stance.** The figure makes a quarter turn first. The page says that you can practice it straight ahead.
+8. **Back stance, when the back foot turns.** The figure turns it during the step, and the page says so. KTA 39 begins with this foot already turned. WTF 8 only gives the finished stance.
+9. **Low block, the other arm.** WTF 16 holds it over the belt; the page and the figure do the same. KTA 41 holds it at the height of the solar plexus.
+10. **Horse stance, the width.** WTF 6, KTA 38 and Kukkiwon 63 give two foot lengths, and the page says that. DTU 3 recommends about one and a half shoulder widths.
+
+#### Sources of every step
+
+Abbreviations: WTF = World Taekwondo Federation, Poomsae Scoring Guidelines for International Referees; KTA = Korea Taekwondo Association, Competition Rules 2026 (in Korean); DTU = German Taekwondo Union, Poomsae Cards, May 2025 (in German); Kukkiwon = Taekwondo Technical Terminology, 2011; DTaF = Danish Taekwondo Federation, official Taegeuk book, 1999 (in Danish); ITF NZ = International Taekwon-Do New Zealand, essay on the stances, 2011 (written by a third-degree instructor, not a rule book); ITF booklets of ITF Germany (printed page numbers). The numbers are pages of the PDF files. Lines marked "the figure only" say which foot steps or what the figure does, and claim nothing more. ATA: no text of theirs about single techniques was found, so the pages say nothing about ATA.
+
+
+#### Walking stance (Ap-seogi, 앞서기)
+
+Figure: taegeuk-1, pose 3.
+
+| Part | What the page says | Sources |
+| --- | --- | --- |
+| What it is | This is the short, upright stance of the first forms. It is one normal walking step, with your weight in the middle. | Kukkiwon 61; KTA 38 |
+| Step 1 | **Start.** Stand upright with your left foot one step in front. | KTA 38; Kukkiwon 61 |
+| Step 2 | **Step.** Walk forward with your right foot, past the left foot and in a straight line. | KTA 38 |
+| Step 3 | **Length.** Put it down as far in front as in a normal walking step. | Kukkiwon 61; KTA 38; WTF 5 |
+| Step 4 | **Feet.** Point the front foot straight ahead. The back foot turns out a little: at most 30 degrees, a third of a right angle. | WTF 5; KTA 38; DTU 3 |
+| Step 5 | **Legs.** Keep both legs straight, with the same weight on each foot. | WTF 5; KTA 38 |
+| Step 6 | **Body.** Stand tall. Your chest turns a little to the side, as it does when you walk. | WTF 5; KTA 38 |
+| Check | The inside edges of both feet are on one line. | WTF 5 |
+| Check | About one more foot would fit between the back toes and the front heel. | DTU 3; WTF 5 |
+| Check | Both knees are straight. | WTF 5; KTA 38 |
+| Check | Your body leans to no side. | KTA 38; Kukkiwon 61 |
+| Mistake | The step is too long or too short. | KTA 38 |
+| Mistake | The back foot turns out more than 30 degrees. | KTA 38 |
+| Mistake | The body leans out of the middle. | KTA 38 |
+| Difference | In ITF, “walking stance” (Gunnun Sogi) is another, longer stance: one and a half shoulder widths long and one shoulder width wide, with the front knee bent. | ITF NZ 4 |
+
+#### Front stance (Apgubi, 앞굽이)
+
+Figure: taegeuk-1, pose 19.
+
+| Part | What the page says | Sources |
+| --- | --- | --- |
+| What it is | This is a long, low stance. Most of your weight is on the front leg. | Kukkiwon 61; WTF 7; KTA 39 |
+| Step 1 | **Start.** Stand in the same stance with your left foot in front. | the figure only |
+| Step 2 | **Step.** Step forward with your right foot, past the left foot and in a straight line. Your head stays at about the same height. | KTA 38; DTU 3 |
+| Step 3 | **Length.** Put it down about one and a half walking steps in front. | KTA 39; WTF 7 |
+| Step 4 | **Front leg.** Point the foot straight ahead and bend the knee. When you look down, the knee hides your foot. Only the tips of the toes show. | WTF 7; KTA 39; DTU 2 |
+| Step 5 | **Back leg.** Make it straight and keep the heel on the floor. This foot turns out about 30 degrees. | KTA 39; WTF 7; DTU 2 |
+| Step 6 | **Weight.** Put about two thirds of your weight on the front leg. Keep your upper body upright. | KTA 39; WTF 7 |
+| Check | Looking down, you see only the tips of your front toes. | WTF 7 |
+| Check | The back knee is straight and the back heel is down. | KTA 39; DTU 2 |
+| Check | From the front, one or two fists fit between the inside edges of your feet. | WTF 7 |
+| Check | You don’t lean forward. | WTF 7; KTA 39 |
+| Mistake | The back heel lifts, or the back knee bends. | KTA 39 |
+| Mistake | The back foot turns out more than 30 degrees. | KTA 39 |
+| Mistake | The step is so long that you can’t keep your balance. | KTA 39 |
+| Mistake | You land on the heel, or you stamp. | KTA 39 |
+| Difference | The long stance of ITF patterns is called walking stance (Gunnun Sogi). There, the weight is the same on both legs. | ITF NZ 4 |
+
+#### Back stance (Dwitgubi, 뒷굽이)
+
+Figure: taegeuk-8, pose 2.
+
+| Part | What the page says | Sources |
+| --- | --- | --- |
+| What it is | This is a low stance with most of your weight on the back leg. | Kukkiwon 62; WTF 8 |
+| Step 1 | **Start.** Stand with your feet side by side. | the figure only |
+| Step 2 | **Step.** Step straight forward with your left foot, one walking step long. | KTA 39; WTF 8 |
+| Step 3 | **Back foot.** Turn your right foot out until it points to the right. The figure does this during the step. Your feet now make the letter L. | WTF 8; KTA 39 |
+| Step 4 | **Knees.** Bend both knees, the back one more. The back knee points the same way as the back foot, the front knee points forward. | KTA 39; WTF 8; DTU 2 |
+| Step 5 | **Weight.** Put about 70 percent of your weight on the back leg. | WTF 8; Kukkiwon 62 |
+| Step 6 | **Body.** Stay upright, with both heels on the floor. | KTA 39 |
+| Check | The front foot points straight ahead, the back foot straight to the side. | WTF 8; KTA 39 |
+| Check | The front heel is down. | KTA 39 |
+| Check | The back knee is over the back foot, not in front of it. | WTF 8; DTU 2 |
+| Check | Your bottom doesn’t stick out. | KTA 39 |
+| Mistake | The knees open. | KTA 39 |
+| Mistake | The front heel lifts. | KTA 39 |
+| Mistake | The hips go back, so that it looks like a tiger stance. | KTA 39 |
+| Mistake | The back shoulder turns too far to the back. | KTA 39 |
+| Difference | ITF has a similar stance called L-stance (Niunja Sogi). There, both feet turn 15 degrees inward, and the stance has its name from the back foot: with the right foot behind, it is a right L-stance. | ITF NZ 6 |
+
+#### Horse stance (Juchum-seogi, 주춤서기)
+
+Figure: sipjin, pose 10.
+
+| Part | What the page says | Sources |
+| --- | --- | --- |
+| What it is | You stand wide and low, as if you sat on a horse. Both legs carry the same weight. | Kukkiwon 63; KTA 38; WTF 6 |
+| Step 1 | **Start.** Stand with your feet together and your knees a little bent. (The figure starts with crossed feet.) | the figure only |
+| Step 2 | **Step.** Step out to the side with your right foot. Leave a space between your feet that is as long as two of your own feet, one behind the other. | Kukkiwon 63; WTF 6; KTA 38 |
+| Step 3 | **Feet.** Point both feet straight ahead. Their inside edges are parallel. | KTA 38; WTF 6; DTU 3 |
+| Step 4 | **Knees.** Bend both knees until they are over your toes. Look down to check. | KTA 38; Kukkiwon 63 |
+| Step 5 | **Body.** Keep your upper body upright, with the same weight on both legs. | KTA 38; WTF 6; Kukkiwon 63 |
+| Check | Both feet point straight ahead. | WTF 6; KTA 38 |
+| Check | Each knee is in line with the toes of its foot. | KTA 38; Kukkiwon 63 |
+| Check | Your back is upright and not hollow. | KTA 38; DTU 3 |
+| Check | Your bottom doesn’t stick out. | KTA 38 |
+| Mistake | The knees or toes turn out or in. | KTA 38 |
+| Mistake | The bottom goes back. | KTA 38 |
+| Mistake | The upper body leans forward. | KTA 38 |
+| Difference | ITF calls this kind of stance sitting stance (Annun Sogi). | ITF NZ 10 |
+
+#### Tiger stance (Beom-seogi, 범서기)
+
+Figure: taegeuk-7, pose 2.
+
+| Part | What the page says | Sources |
+| --- | --- | --- |
+| What it is | This is a short, low stance. Nearly all your weight is on the back leg, and only the ball of the front foot touches the floor. | Kukkiwon 61, 62; WTF 11 |
+| Step 1 | **Start.** Stand with your feet side by side. The figure turns a quarter turn to its left. You can also practice straight ahead. | the figure only |
+| Step 2 | **Back leg.** Turn your right foot out about 30 degrees and bend the knee until it is over the toes. | KTA 39; WTF 11 |
+| Step 3 | **Front foot.** Put your left foot a short step in front. Its heel is level with the toes of the back foot. | Kukkiwon 61, 62; WTF 11 |
+| Step 4 | **Heel.** Only the ball of the front foot touches the floor. Lift the heel as high as you can. | DTU 3, 10; WTF 11; KTA 39 |
+| Step 5 | **Weight.** Keep 90 percent of your weight or more on the back leg, and the knees close together. | WTF 11; KTA 39; Kukkiwon 61 |
+| Step 6 | **Body.** Keep your upper body upright. | WTF 11; KTA 39 |
+| Check | It feels as if all your weight is on the back leg. | WTF 11 |
+| Check | The front heel is up. | WTF 11; DTU 3 |
+| Check | The knees are close together. | Kukkiwon 61 |
+| Check | You don’t lean back. | KTA 39 |
+| Mistake | The knees open too much. | KTA 39 |
+| Mistake | The step is too short or too long. | KTA 39 |
+| Mistake | The upper body leans back. | KTA 39 |
+
+#### Low block (Arae-makgi, 아래막기)
+
+Figure: taegeuk-3, pose 28.
+
+| Part | What the page says | Sources |
+| --- | --- | --- |
+| What it is | This block stops an attack to the belly or below, such as a front kick. | Kukkiwon 50; DTaF 23 |
+| Step 1 | **Step.** Start with your left foot in front. Step forward with the right foot while your arms get ready. | the figure only |
+| Step 2 | **Blocking arm.** Bring your right fist to your left shoulder. The palm side looks toward your face. | WTF 16; KTA 41 |
+| Step 3 | **Other arm.** Hold your left arm in front of your belly, with the palm side down. | WTF 16 |
+| Step 4 | **Way.** Sweep the right arm down across your body. Your body turns a little with it, and the elbow stays down. The left fist goes back to your hip. | KTA 41; WTF 16 |
+| Step 5 | **Finish.** The right arm stops straight above your right thigh. Two fists, one on top of the other, would fit between them. | WTF 16; KTA 41 |
+| Step 6 | **Together.** Your foot and your fist arrive at the same time. The left fist is at your hip, palm side up. | DTU 2; KTA 29, 41 |
+| Check | The fist is above the front thigh, not beside it. | KTA 41; WTF 16 |
+| Check | The blocking arm is straight. | WTF 16 |
+| Check | There is room for two fists between your fist and your thigh. | WTF 16; KTA 41 |
+| Check | The other fist is at your hip. | KTA 41; WTF 16 |
+| Mistake | Only the arm moves and the body does nothing, or the body twists far too much. | KTA 41 |
+| Mistake | The elbow lifts or sticks out. | KTA 41 |
+| Mistake | The arm goes out straight like a punch. | KTA 41 |
+| Mistake | The arm stops beside the thigh. | KTA 41 |
+| Difference | The first ITF pattern has a low block with the forearm too. The short form of its name there is Palmok Najunde Makgi. | ITF booklet 1 2 |
+
+#### Middle inward block (An-makgi, 안막기)
+
+Figure: taegeuk-3, pose 17.
+
+| Part | What the page says | Sources |
+| --- | --- | --- |
+| What it is | This block pushes an attack to your chest, such as a punch, from the outside to the inside. | Kukkiwon 44; DTaF 24 |
+| Step 1 | **Step.** Start with your left foot in front. Step forward with the right foot while your arms get ready. | the figure only |
+| Step 2 | **Blocking arm.** Lift your left fist out to the side, a little higher than your shoulder. The elbow is bent about as much as a corner and points down. | WTF 18; DTU 4 |
+| Step 3 | **Other arm.** Hold your right arm bent in front of the middle of your chest. | WTF 18 |
+| Step 4 | **Way.** Swing the left forearm in front of your body. The elbow stays low and moves together with your body. The right fist goes back to your hip. | KTA 42; Kukkiwon 44 |
+| Step 5 | **Finish.** Stop when the wrist is in front of the middle of your body, with the fist as high as your shoulder. The elbow is bent at a right angle or a little wider. | WTF 18; KTA 42 |
+| Step 6 | **Together.** Your foot and your arm arrive at the same time. The right fist is at your hip, palm side up. | DTU 2; KTA 29, 42 |
+| Check | The wrist is in front of the middle of your body. | KTA 42; WTF 18 |
+| Check | The fist is as high as your shoulder. | KTA 42; WTF 18 |
+| Check | The elbow points down. | WTF 18; KTA 42 |
+| Check | The wrist is straight. | WTF 18; KTA 29 |
+| Mistake | The elbow lifts. | KTA 42 |
+| Mistake | The fist stops before it gets to the middle. | KTA 42 |
+| Mistake | The elbow is far away from the body. | KTA 42 |
+
+#### Palm block (Batangson-an-makgi, 바탕손 안막기)
+
+Figure: taegeuk-6, pose 31.
+
+| Part | What the page says | Sources |
+| --- | --- | --- |
+| What it is | This block pushes an attack from the outside to the inside with the heel of the hand, the firm part of the palm next to the wrist. | Kukkiwon 44 |
+| Step 1 | **Step.** Start in a front stance with your left foot in front. Step back with this foot while your arms get ready. Now the right foot is in front. | the figure only |
+| Step 2 | **Blocking hand.** Open your right hand and lift it out to the side. The fingertips point up. | DTU 9; DTU 4 |
+| Step 3 | **Other arm.** Hold your left arm bent in front of your chest, as in the middle inward block. | DTU 9; WTF 18 |
+| Step 4 | **Way.** Swing the palm across to the middle of your body. The left fist goes back to your hip. | Kukkiwon 44; DTU 9 |
+| Step 5 | **Finish.** Stop in front of the soft spot just below your breastbone. The wrist is bent back, so that the heel of the hand is in front. | KTA 50 |
+| Step 6 | **Elbow.** It is bent at a right angle or a little wider. | KTA 50 |
+| Check | The hand is as high as the soft spot below your breastbone. | KTA 50 |
+| Check | The wrist is bent back. | KTA 50 |
+| Check | The fingers are together. | KTA 29 |
+| Check | The elbow is still bent. | KTA 50 |
+| Mistake | The hand presses down instead of going across. | KTA 50 |
+| Mistake | The wrist is straight. | KTA 50 |
+| Mistake | The elbow straightens too much. | KTA 50 |
+| Mistake | The fingers are spread. | KTA 29 |
+
+#### Middle punch (Momtong-jireugi, 몸통 지르기)
+
+Figure: taegeuk-3, pose 5.
+
+| Part | What the page says | Sources |
+| --- | --- | --- |
+| What it is | This is a straight punch to the body with the front of the fist. | Kukkiwon 33; WTF 23 |
+| Step 1 | **Start.** Stand in a front stance with your right foot in front. Hold your left fist at your hip, palm side up. | WTF 23; KTA 44 |
+| Step 2 | **Other arm.** Stretch your right arm out in front of you. The fist is in front of the soft spot just below your breastbone. | WTF 23; KTA 44 |
+| Step 3 | **Way.** Push the left fist straight forward. Your elbow stays close to your side. The right fist goes back to your hip at the same time. | KTA 44; DTU 4 |
+| Step 4 | **Turn.** The fist turns over on its way. When the arm is out, the palm side is down. | KTA 44; WTF 23 |
+| Step 5 | **Finish.** The two big knuckles stop in front of the soft spot just below your breastbone. The wrist is straight. | WTF 23; KTA 44 |
+| Step 6 | **With a step.** The figure punches without a step. If you step, your foot and your fist arrive at the same time. | DTU 2; KTA 29 |
+| Check | The fist is in front of the middle of your body. | WTF 23 |
+| Check | The back of your hand and your forearm make a straight line. | WTF 23; KTA 44 |
+| Check | The other fist is at your hip, palm side up. | WTF 23; KTA 41 |
+| Check | The punching shoulder isn’t pushed far forward. | KTA 44 |
+| Mistake | The elbow swings out to the side. | KTA 44 |
+| Mistake | The fist turns over before it starts, or only at the very end. | KTA 44 |
+| Mistake | The fist is pushed upward. | KTA 44 |
+| Mistake | The fist is loose or the wrist is bent. | KTA 44 |
+| Difference | The official texts differ about the turn of the fist. The Korean rules want it all along the way, as the figure does it. The World Taekwondo Federation’s guidelines say that the fist turns only at the last moment. Do it the way your instructor teaches it. | KTA 44; WTF 23 |
+| Difference | The first ITF pattern has a middle punch too. The short form of its name there is Ap Joomuk Kaunde Jirugi. | ITF booklet 1 3 |
+
+#### Knifehand strike (Sonnal-an-chigi, 손날 안치기)
+
+Figure: taegeuk-3, pose 11.
+
+| Part | What the page says | Sources |
+| --- | --- | --- |
+| What it is | This strike goes from the outside to the inside with the edge of the open hand, on the side of the little finger. | Kukkiwon 23, 74 |
+| Step 1 | **Step.** Start with your left foot in front. Step forward with the right foot while your arms get ready. | the figure only |
+| Step 2 | **Striking hand.** Open your left hand, with the fingers together, and lift it out to the side with the elbow bent. The figure lifts it as high as its head. | Kukkiwon 23; KTA 29 |
+| Step 3 | **Other arm.** The figure holds its right arm bent in front of its chest. | the figure only |
+| Step 4 | **Way.** Swing the left hand in to the middle. It turns on the way. The right fist goes back to your hip. | KTA 44; Kukkiwon 23 |
+| Step 5 | **Finish.** The edge of the hand stops at the height of a neck. The elbow is still bent. Don’t straighten it. | KTA 46, 47; KTA 44 |
+| Step 6 | **Together.** Your foot and your hand arrive at the same time. | DTU 2; KTA 29 |
+| Check | The hand is as high as your own neck. | KTA 46, 47 |
+| Check | The elbow isn’t straight. | KTA 44, 47 |
+| Check | The fingers are together and the wrist is straight. | KTA 29 |
+| Check | The other fist is at your hip. | the figure only |
+| Mistake | The hand pushes or stabs forward instead of swinging. | KTA 46, 47 |
+| Mistake | The elbow is fully straight. | KTA 44, 47 |
+| Mistake | The arm strikes flat, level with the floor. | KTA 44 |
+| Difference | The official texts we found don’t say how high the hand starts. Ask your instructor. | no text found (the page says so) |
+| Difference | The ITF pattern Won-Hyo has an inward strike with the knife-hand too. The short form of its name there is Sonkal Nopunde Anuro Taerigi. | ITF booklet 4 4 |
+
+#### Target kick (Pyojeok-chagi, 표적차기)
+
+Figure: taegeuk-7, pose 28.
+
+| Part | What the page says | Sources |
+| --- | --- | --- |
+| What it is | The foot swings from the outside to the inside. In forms, your own open hand is the target. | Kukkiwon 12, 21 |
+| Step 1 | **Hand.** Start with your left foot in front. Hold your left hand open in front of you, at the height of your face but well away from it. The figure’s arm is almost straight. This hand is the target. | Kukkiwon 21; DTU 11; KTA 52 |
+| Step 2 | **Knee.** Lift your right knee in front of you, with the leg folded. | KTA 45; Kukkiwon 12 |
+| Step 3 | **Way.** Swing the foot from the outside to the inside. The knee points up. | Kukkiwon 12 |
+| Step 4 | **Touch.** The inside edge of the foot meets the palm. The hand waits there and doesn’t move. | KTA 52; DTU 11; Kukkiwon 12 |
+| Step 5 | **Back.** Fold the leg again and put the foot down softly. The figure stops before this part. | WTF 33, 34 |
+| Check | The target hand stays still. | KTA 52 |
+| Check | The target hand is in front of the middle of your body. | DTU 11 |
+| Check | The heel of the standing foot is on the floor. | KTA 45 |
+| Check | You look at the target. | KTA 45 |
+| Mistake | The hand moves to meet the foot. | KTA 52 |
+| Mistake | The standing heel lifts. | KTA 45 |
+| Mistake | The kick is high, but the steps before it are skipped or not done well. | KTA 45 |
+| Difference | Kukkiwon uses the English words “crescent kick” for another kick, Bandal-chagi. | Kukkiwon 14, 21 |
+| Difference | In competitions, the hand and the kick are at the height of the face. The official texts we found give no height for beginners. Ask your instructor how high to hold the hand. | KTA 52; DTU 11 |
+
+#### Left out, and why
+
+For all of them the start and the end of the move fit the texts unless noted. If the figure is corrected, a page can be added with one entry in the data file.
+
+| Technique | The text | The figure |
+| --- | --- | --- |
+| High block | KTA 42: more than one fist between the blocking hand and the face or body is a mistake, also on the way; the elbow rising first too | On the way up the wrist is about 45 cm in front of the middle of the body, about three fists from it |
+| Middle outward block, knifehand block, double knifehand block | KTA 41, 42: the hand passes in a slight curve at about the height of the upper lip | Straight, never higher than the shoulder: about 20 cm lower |
+| Backfist to the front | KTA 44, 47: the striking arm passes inside the pulling arm; outside is a mistake | It passes about 17 cm outside |
+| High punch | KTA 44, DTU 4: the elbow brushes the body | The elbow moves about 10 cm away from the side |
+| Front kick, jump front kick | WTF 33: the standing foot turns; DTU 4: by 45 to 90 degrees | The standing foot stays straight ahead, in all lessons |
+| Side kick | KTA 45, DTU 5: the heel is higher than the front of the foot; DTU: the standing foot turns 180 degrees | The toes are about 6 degrees higher; the standing foot turns 140 degrees |
+| Roundhouse kick | KTA 45, 50, WTF 34: the foot travels level | It rises steeply, from about 0.96 m to 1.51 m |
+| Elbow strike | WTF 30, KTA 48, DTU 8, 13: at the height of the jaw | The elbow ends 9 to 10 cm below the chin |
+| Spearhand thrust | KTA 44, 47, DTU 7: pressing and thrusting together | The hand presses first |
+| Assisted block | Kukkiwon 45, 48 only say what it is | No steps to compare |
+
+The front kick matters most: beginners ask for it first, and one value (how far the standing foot turns) would settle the difference. It touches about 45 poses in the lessons, so it belongs to the drawing of the kicks.
+
+#### Still open
+
+- If a movement of these eleven poses is changed, a test says that the still picture is old. Then read the page again and take the picture again (`scripts/render-basic-stills.mjs`).
+- If the drawing of the punches with a step is corrected, the middle punch can show a step again.
+- Tried in one browser engine only, not on a real phone or in Safari and Firefox.
+
+### Lists begin on the first screen of a laptop
+
+#### What changed and why
+
+- **On a laptop (1280 × 720) the page heads took the first screen.** The first event stood at 773 px, the first form at 775 px, the first technique at 870 px, all below the edge. The five pages that are lists (events, forms library, technique finder, word list, word practice) have a low head now: name, one line, and what belongs to it. The first event stands at about 445 px, the first forms at about 500 px, the first technique at about 560 px. Pages that are read keep their head; in a window up to 800 px high it is a little lower.
+- **Events: the tabs and the major championships share one row**, tabs first, because they say what the list shows. The link to the tournament checklists stands beside the name. "More filters" no longer takes a whole row while it is closed.
+- **ATA has a shortcut to its majors**, as USATKD, AAU and ATU have. The data already marked them (World Championships, Fall and Spring Nationals, H.U. Lee Classic, ATA Euro).
+- **The technique finder says things once.** The number of techniques, poses and lessons stood on the page three times. The way to the step-by-step pages and to "Which move is this?" stands above the list, not below 91 groups.
+
+#### How it was checked
+
+- Pictures and measurements at 1280 × 720, 1024 × 768, 900 × 700, 390 × 844 and 320 × 568: nothing is wider than the window, the filters keep their places, a phone sees what it saw before, plus the fourth shortcut.
+- The tests about the order of the events page and about the row of shortcuts follow the new layout.
+
+#### Open
+
+- The head of the home page, the lessons and the text versions was left as it is.
+
+### Belts in order
+
+Checked on December 24, 2026.
+
+#### For docs/IMPROVEMENTS
+
+- **A new page, "Taekwondo belts in order" (`/belts.html`).** People ask what comes after a green belt or what a camo belt is, and the site had no page that showed it. The page has one list each for WT / Kukkiwon, ITF and ATA, from white to black. Each row has a drawn belt with a black outline, its name, its grade, and the form learned at that belt with a link to its lesson, or "no lesson here yet".
+- **Choosing the style.** A row at the top, or the address (`?org=wt`, `?org=itf`, `?org=ata`). A link to a part, such as `#bo-itf-colors`, opens its style. Nothing is stored, so the privacy text stays as it is. The style remembered by the two word pages is not used, because the privacy text names only those pages. Without JavaScript all three lists stand below each other.
+- **WT schools differ, and the page says so first.** "Every WT school can choose its colors. Ask yours." The list is one common order. Denmark, Germany and USA Taekwondo's forms events are shown as examples of other ways, each small belt with its name and grade under it.
+- **What the colors mean.** The ITF text is now in one data file and is written into this page and the belt test page. For the Kukkiwon and for ATA the page says that we found no meaning for each color. ATA's own picture of a pine tree and a rock is told in one sentence.
+- **Black belts.** Tables with the least times and ages: poom and dan from the Kukkiwon, degrees from the ITF by-laws and from ATA's test requirements.
+- **Stripes do not mean the same everywhere.** In ITF and the common WT order, a yellow belt with a green stripe comes right before green. In ATA it is still a yellow belt, and camo comes next. The page says both, and what ATA's black, yellow, blue, red and green stripes stand for.
+- **Which belt comes next** is answered for white, yellow, green, blue and red, each time for all three styles. The search leads to the right line.
+- **Eight questions**, among them stripes and tags, red or black belt, camo, how long to a black belt (no promise), and changing schools.
+- **Printing.** One sheet for each style, to hang up. It also works in gray, because every belt has its name beside it.
+- **Ways to the page.** Start here (parents), first class, belt test, the belt filter of the library, the footer, the sitemap, the site's search, and a share picture. The searches "belt", "belt colors" and "belt order" now lead here. Before, the first two led to the forms library and the third was a search word of "My school's forms".
+
+#### Sources (all read December 24, 2026)
+
+The full list with addresses is in `data/belts.json` and on the page. What each was used for is in `docs/belts-guide.md`.
+
+- WT order: British Taekwondo (picture of ten belts); Deutsche Taekwondo Union, rules of September 12, 2026, page 4.
+- WT examples: Danish rules of 2012; USA Taekwondo Poomsae rules, in effect from January 1, 2027.
+- Kukkiwon: regulations of May 8, 2026; rules of June 1, 2026, Table 1. Both in Korean.
+- ITF: by-laws 1/2025; the pattern table of the encyclopedia; the federation of Ukraine; New Zealand handbook; ITF article; ITF Deutschland, rules of 2014.
+- ATA: tournament rules 2026-2027; nine form sheets (the belt and grade stand only in their file names); kids manual, pages 4, 8 and 9 of the PDF (grades, the two steps, stripes); Tigers page; test requirements of December 3, 2025.
+
+#### What was checked
+
+- Tests: `tests/belts.test.mjs` (17 tests), and other test files that belong to the changed pages. All passed when last run. The whole test suite was not run, as agreed.
+- The new tests were tried against 13 deliberate mistakes. 12 were noticed. Taking "camo belt" out of the finished search index was not, because the question on the page is found without it. Taking out all the new search words was noticed.
+- Every generator reports that its files are in sync.
+- Browser: widths 320, 360, 390, 402, 750, 768, 844, 1024 and 1280. No sideways scroll. Letters at 200 % at 320, 390 and 1280: text wraps, wide tables scroll inside their own frame.
+- Real presses on the row at the top, the Tab and Enter keys, links to parts, no JavaScript, and the browser's accessibility tree. No real screen reader was used. Chrome was the only browser.
+- Print to PDF: one page for each style (WT on A4, ITF and ATA on Letter), three pages without JavaScript. ATA was looked at in gray.
+- As a parent with "yellow with a green stripe": it is in the first list, 7th geup, Taegeuk 2, and the question about stripes explains it. As an ATA child with a camo belt: the search answers it, and the ATA list shows it. As an adult who changes from ITF to WT: "Do I keep my belt" says that the new school decides and that the Taegeuk forms are new.
+
+#### Corrected after a review
+
+- The answer about stripes was wrong for ATA children: it named only black stripes as different there. Now see above.
+- The page said that ATA's form sheets give the grade and the belt. They do not. The grades now come from the kids manual, which shows every belt with its grade, and the page says that the forms are matched by the file names of the sheets.
+- "What comes after yellow belt" found only ATA answers, and "next belt after orange" nothing. Both are answered now.
+- The small belts of other federations had no names beside them.
+- The test of the black belt tables did not look at the ages of the ITF degrees and at two ATA rows. It now compares every cell.
+- Ten more deliberate mistakes were tried against the tests, and all were noticed.
+
+#### Found and corrected on the way
+
+- The 8th dan needs 8 years after the 7th, not 7. It was typed wrong first and corrected against Table 1. The German rules say 7.
+- The ATA Tigers page says ages 4 to 6. ATA's tournament rules recommend 3 to 6. The page follows the program's own page.
+- With very large letters, "(no lesson here yet)" pushed the page sideways. Fixed.
+
+#### Open
+
+- The meaning of a gold stripe along an ATA belt was not found. The tournament rules only allow it. The kids manual shows a black one for the "decided" step.
+- The stripes come from ATA's manual for the kids' program of 2023. Whether adults' and Tiger classes use the same colored stripes is not in it.
+- That some schools call a stripe a "tag" or "tip" is common speech, without a source.
+- The Danish rules are from 2012. The page says so beside the example. Whether there are newer ones is not known.
+- The page is long on a phone (about 9,000 to 10,300 px), mostly because of the tables, questions and sources. The list comes first.
+- An instructor from each style should look at the lists before they are called complete.
+
+#### Pictures in this folder
+
+`390-*`, `1280-*`: the page. `big-320`: letters at 200 %. `focus`: keyboard. `gray-ata`: print in gray. `others-390`, `next-390`, `stripe-390`: the parts changed after the review. `print-*`: the sheets. `share-picture`: for links.
+
+### Theory questions for your belt test
+
+#### What is new
+A page, `theory.html`. A visitor chooses the style (WT / Kukkiwon or ITF) and the form of the test, and gets ten questions. There are two ways: say the answer and then look, or choose from four answers. What was not known comes again, and stands at the end with a link to its place on the site. A sheet with 10 or 20 questions and lines prints with the answers on a second page.
+
+Style and form are in the address (`?org=itf&form=do-san`). The style is the one the word pages remember; choosing one here changes it there too. Nothing else is stored. A running round is kept in the browser's history of that tab, so Back from a lesson and a reload bring it back. The privacy text on About names the page.
+
+#### Where the questions come from
+`scripts/build-theory.mjs` makes `data/theory.json` from the forms library, the lessons, the word list, the official list of forms for black belt tests, the belt test page (colors, oath) and the timeline. A corrected fact corrects its question. `js/lib/theory.js` makes the questions, rounds and sheets.
+
+Written by hand are only:
+- `data/theory-facts.json`: the wording of five history questions, clearly wrong answers for tenets and oath, what the Kukkiwon says of Koryo (a short answer and one sentence), and the four lists of the page.
+- `asked` in `data/form-notes.json`: the names and numbers of the six ITF patterns in a few words. A test compares them with the longer texts.
+
+Kinds of questions. Both styles: number of movements, meaning, first and last technique, words in both directions, counting, dates. WT: signs of the Taegeuk forms, kihap, the form that is always in a Kukkiwon black belt test. ITF: person, meaning of the number, typical belt, tenets, oath, belt colors, founder.
+
+#### What makes a round
+- WT: four questions about the own form, three words, two about earlier forms, one about counting or history. ITF: three, three, two and two, because an ITF grading asks more about tenets, oath, belt colors and history.
+- Words that are new at the own level come first, but take at most two of the three places. The third is a word of an earlier level. After that, what was asked least often in this sitting comes first. In 20 rounds a student now meets 60 different words. Before, a Koryo student met three and a Do-San student eight.
+- For ITF, tenets, oath, colors, history and counting take turns, so each comes within three rounds. The color of the student's own belt comes before the others. A sheet of 20 always has a question about the tenets.
+
+#### Decisions
+- **ITF names for the first and last technique.** The lessons call the first move of Do-San an outside block. In ITF it is a side block, and an outside block is another technique. The answer and the sheet now show both names, as the word questions do: "Side block (in the lessons: Outside block)". Dan-Gun has "Guarding block" and Yul-Gok "Double forearm block". The names come from the word list. With four answers only the ITF names stand there, because a second name in brackets would show which one is right. The question then says "Choose its ITF name", and the explanation gives the name in the lesson.
+- Names that the word list does not have (middle punch, high punch, forearm guarding block, reverse knifehand block) stay as the lessons have them. None of them is the name of another ITF technique in the word list.
+- Korean letters with a figure in them (2보맞서기 for two-step sparring) would show the right answer. They come with the explanation, as on the word page.
+- Koryo: the short answer names the Goryeo Kingdom and the seonbae, because the Kukkiwon's page explains the name with the seonbae.
+- A group with too few words takes its wrong answers from the nearest group: blocks for a block, words about training for Taegeuk and Jang.
+- **No ATA questions.** We found no open list of what ATA schools ask, and there are only three ATA lessons. The page says so and leads to them.
+- Typical belt is asked for ITF only, and not for Chon-Ji. The belt right beside the usual one is never a wrong answer.
+- No kihap question for ITF: the lessons mark none.
+- Pairs that never stand together: signs for light (Taegeuk 1 and 3) and water (2 and 6), names Geon and Gon, techniques the move quiz already keeps apart, and Do-San beside Joong-Gun when the number is asked.
+- "What is One in Korean?" is not asked, because Hana and Il are both right. "What comes after Net?" is asked instead.
+- No question about the Korean flag: we found no grading paper that asks for it.
+- The dates of the Kukkiwon and WT are asked from Taegeuk 7 on. The Danish rules list history at that grade, but not these dates. They stand on our history page with their sources.
+
+#### Sources read
+- ITF New Zealand, syllabus sheets: https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Syllabus-Check-Sheets.pdf
+- Theory tests of a New Zealand club: https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Coloured-Belt-Theory-Tests-1.pdf
+- Oxford University Taekwondo Club, 10th kup: https://users.ox.ac.uk/~outkd/10kup.html
+- Danish Taekwondo Federation, rules of 2012: https://www.taekwondo.dk/files/Dokumenter/Statisk/Love_Politikker/Afsnit_8_regler_for_graduering_2012.pdf
+- Kukkiwon on Koryo: https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1356&menuLevel=3&menuNo=72
+
+#### What was checked
+- 500 rounds for each of the 20 forms and both ways: ten questions, one right answer, four different answers, no empty text, each kind appears. Every link leads to a place that exists. Sheets have as many answers as questions.
+- Twenty-three faults were put in on purpose (for example a wrong fact, similar signs, no repeat, no protection against a double tap, only new words, the lessons' names in ITF). The tests noticed each one.
+- In Chrome at 320, 360, 390, 402, 750x292, 768, 844, 1024, 1280 and 1920 px: nothing wider than the window, no button under 44 px. With letters at 200 % at 320 and 390 px too, and the Stop button stays whole there.
+- Print: two pages for 10 and for 20 questions, on Letter and A4, for eight forms with several sheets each. A sheet that has both the oath and the tenets needs more lines, so its lines stand a little closer. Such sheets were printed for all six ITF forms. The belt test plan still prints on one page.
+- Three visitors: a child with Do-San who comes from the belt test plan, looks at the lesson and goes back; an adult with Koryo and only the keyboard; an instructor who prints a sheet for Won-Hyo.
+- Not checked: Safari, Firefox, a real printer, a real screen reader. The whole test suite was not run.
+
+#### Tests changed on purpose
+- `tests/belt-test.test.mjs`: the plan has one more link.
+- `tests/itf-words.test.mjs`: the search for "itf theory" now shows this page first. The section of the belt test page must still be among the results.
+- `tests/social-cards.test.mjs`: the new page has its own picture.
+
+#### Open
+- At 320 x 568 the Start button is just below the first screen.
+- ITF schools can use longer names than this page, for example "low outer forearm block". The page says that names differ.
+- In the lessons themselves the ITF moves keep their names. Only the theory questions and the word list show the ITF names beside them.
+- The lessons have no link to the page, because it would need a new line.
+
+### Korean names of the movements in all lessons (point 36)
+
+- **The names are there.** Under the English name of a pose, the lesson now shows its Korean name in Korean letters and in ours: "왼 아래막기 Wen-arae-makgi". The same line is in the list "All poses" and in the text versions, also on the printout with the words. Before, only Taegeuk Il Jang had Korean names, in Korean letters only.
+- **WT / Kukkiwon forms: 490 of 499 poses.** Nine poses show no name, because no source gives a sure one: Koryo 30 and 38; Sipjin 4, 9, 13, 18, 22 and 30; Jitae 16. Those lessons say so. The spelling is that of Kukkiwon's book of technical terms (2011). Where a name is not in it, the other sources are the poomsae rules of the Korea Taekwondo Association (2026), the referee guidelines of the World Taekwondo Federation, the two poomsae books of the Danish federation (1999) and the cards of the German Taekwondo Union (2025). A pose with two techniques (Taegeuk Il Jang 6 and 11, Taebaek 32) has both names, each Korean name with its reading beside it.
+- **ITF patterns: every movement.** The names follow the ITF Germany booklet for each pattern, some of them shortened. Four names in Joong-Gun are not the booklet's: the backfists (movements 14 and 17, "yop taerigi") and the wrist releases (15 and 18, "jappyosul tae"). They are the names in the Korean dictionary of ITF New Zealand; the booklet has "bakuro taerigi" and "pulgi tungja". The lesson and the text version say so, with a link to both. The closing return has none. Korean letters stand only where ITF Japan prints exactly the same name: 100 of 162 movements. Where the ITF's own English word is another one, it stands in front: "ITF: rising block · …", "ITF: sitting stance · …".
+- **ATA Songahm forms: no Korean names.** No source was found, and the lessons say so in one sentence.
+- **One place for the names.** They are in one file for each style, with the source of each WT name. The lessons, the text versions and the technique finder all read it. WT names are counted by pose, ITF names by movement; the file says which. The old list inside Taegeuk Il Jang is gone.
+- **Each lesson and text version says where the names are from**, with links, and that a school may use other words. The text version also links the words of the form that the glossary explains.
+- **Nothing moves from pose to pose.** The box under the picture keeps room for the longest name with its instruction. The heights were measured with the names of all 748 poses, on the page from 320 to 1440 px wide and in Study view from 320 × 568 up. To keep picture, Play, name and instruction on the first screen of a phone, the picture there is 34 instead of 37 percent of the screen height. In a low window in Study view the Korean name follows the English one on the same line. Study view fits without scrolling at 750 × 292, 402 × 714 and 844 × 390, checked with the poses that have the longest texts. At 320 × 568 it scrolls 76 px; it was 44 px before.
+- **"All poses" is longer inside its own scroll box**, which has the same height as before. At 390 px the rows of Koryo are together 19 percent longer, those of Yul-Gok 33 percent: many ITF names need two lines. At 320 px it is 36 and 58 percent.
+- **On paper:** the printout with the words has the names. The chart with the pictures does not: for six forms they would have cost one more sheet. The section with the sources adds a sheet to some printouts with words.
+- **Stances in the technique finder.** "Back stance", "front stance", "horse stance", "L-stance", "sitting stance", "뒷굽이" or "niunja sogi" now find the poses in that stance, and each says so: "in a back stance (L-stance)". "Back stance block" finds the blocks in it. The names of the stances are also found written apart or with a k: "ap gubi", "apkubi", "dwit gubi", "앞 굽이". With "itf", "wt" or "ata" in front, a search shows only that style: "itf back stance", "itf side kick". A kick has no stance there. The stance is the one of the lesson's own figure.
+- **Korean names in the searches.** "아래막기", "arae makgi", "arae makki", "najunde makgi" and "Chookyo makgi" find the technique in the finder. The forms library and the site search lead there; the site search also does it for names that only the finder knows, such as "ap chagi", "아래막기", "sitting stance" and "L-stance", below the word of the glossary. In our letters a word must be whole: "palm" does not find Palmok, the forearm.
+
+#### What was checked
+
+- Every WT name was compared with the research list, 499 poses, no difference. Tests compare lessons, lists, text versions and finder with the name files, and the finder is also tested on the page itself, not only on its data.
+- The names of all six ITF patterns were compared word by word with the lines of the booklets. Apart from spelling ("Yop Apcha", printed "yopapcha") and left-out words, only the four in Joong-Gun differ. The booklet and the dictionary were read again for these four.
+- The height of the box was measured again for the three poses with two names, from 320 to 1440 px and in Study view. Up to 389 px wide it got 2 px more room. The printout of Joong-Gun with words has as many sheets as before the added sentence.
+- Looked at: Taegeuk 1, Taegeuk 8, Koryo, Yul-Gok and Songahm 2 at 320, 390, 1024 and 1280 px (not every form at every size), Study view, Koryo and Yul-Gok with letters at 200 percent, and the printed text versions of Taegeuk 8 and Yul-Gok.
+
+#### Open
+
+- **Spelling of three ITF words.** The booklets and our glossary write Chukyo, Nullo and Kiokja; the research list had Chookyo, Noollo and Giokja. The lessons use the first; the finder finds both.
+- **Backfist and wrist release in Joong-Gun:** the sources disagree. An instructor may prefer the booklet's words, "Bakuro Taerigi" and "Pulgi Tungja".
+- **62 ITF movements have no Korean letters**, because no list with exactly that name was found.
+- **No instructor has read the names yet.** That would be worth doing, first for the ITF names that are shortened.
+
+### Small changes
+
+#### What changed and why
+
+- **Learning resources** left out pages that visitors looked for there: draw a form, the videos, the history. They are in the list now, with the new pages on basic techniques, belts and theory. A test compares the list with the footer.
+- **Search:** "USA Taekwondo" leads to its part of the tournament guide first, not to a heading on the belts page.
+- **Belt test plan:** "Let the page draw one of your forms" opened an empty list, even with a form chosen. Now it opens the list of the black belt test that always has the form (Koryo, Keumgang, Taebaek, Pyongwon, Jitae), or the visitor's own list from the first form of the style up to the chosen one.
+
+### Kicks and steps
+
+The figure's front kick, side kick, roundhouse kick and steps now follow the texts for the Kukkiwon forms. Each is one general rule in the drawing, not a correction pose by pose. The ITF and ATA forms are unchanged. The three kicks each have a technique page.
+
+#### What changed
+
+"Poses" counts the held poses in the 14 Kukkiwon forms.
+
+| Movement | Before | Now | Source | Poses | An instructor should look at |
+| --- | --- | --- | --- | --- | --- |
+| Front kick, with the three jump front kicks of Taegeuk 8 | The standing foot pointed at the target all the time | It turns out by 45 degrees on its ball while the leg goes out, never before. The hips open by 20 degrees | World Taekwondo Federation guidelines, p. 33 (it turns); German cards, p. 4 (45 to 90 degrees); Korea Taekwondo Association, p. 45 (turning early is a mistake) | 52 | Is 45 degrees enough? The chest stays square to the target |
+| Side kick, with the two turning side kicks of Pyongwon | The toes of the kicking foot were a little higher than the heel. The standing knee was bent by 24 degrees | The heel is higher by 12 degrees. The standing knee is bent by 15 degrees | Korea Taekwondo Association, p. 45; German cards, p. 5; guidelines, p. 35 | 18 | The standing foot still turns by 140 degrees, not 180 |
+| Roundhouse kick (Taegeuk 6, poses 9 and 20) | The foot rose steeply from below. The standing foot turned by 105 degrees, and its knee was bent by 36 | The knee comes up first, then the foot swings around on one level. The standing foot turns by 135 degrees, and its knee is bent by 11 | Guidelines, p. 34; Korea Taekwondo Association, pp. 45 and 50 | 2 | The standing foot: the Kukkiwon's own demonstration turns it less, about 90 to 100 degrees |
+| Steps | The foot was lifted (about 11 cm on average with all kinds of steps) and came down flat | It brushes along the floor and comes down on the ball, then the heel. In 154 of 168 long steps the ball stays under 6 cm; before it was 20 | Korea Taekwondo Association, pp. 38 to 40 | none, only the way | Taegeuk 2, pose 2, close to the feet |
+| Foot after a kick | It came down flat | It comes down on the ball first, and hips that opened close again on the way | the same pages; guidelines, p. 33 | none, only the way | Taegeuk 4, pose 11 |
+
+The steps that do not come down ball first are stamps, stances in which the heel stays up (cat and cross stance), and steps in which the foot has stood since the first part of the movement.
+
+#### The choices
+
+- **Front kick, 45 degrees.** The task was to take the smallest turn that a text supports. The German cards say 45 to 90. The guidelines say that the foot turns, without a number. A foot that already stands turned further, as in a back stance, stays there.
+- **Side kick, 140 degrees stays.** The guidelines (p. 35) want the toes backward, without a number. The Korean text wants the heel toward the target. Only the German cards say 180. 140 is more backward than sideways, so it agrees with two of the three. The page tells about the 180.
+- **Roundhouse kick, 135 degrees.** The guidelines (p. 34) say that the toes point backward. 135 is the smallest turn that is more backward than sideways. The demonstration shows less than the text. The text was followed. The page names the text and the figure's 135 degrees, but not the demonstration.
+- **ITF and ATA.** No text of theirs was found that asks for these changes. An ITF school (Kido Kwan) writes that the standing foot must not turn at the moment of impact, so turning it there would be wrong. ITF steps go up and down on purpose.
+- **Balance.** With the standing foot turned further, the weight fell 2.7 cm beside it in one roundhouse kick. The hips now stand further back, and the weight is over the sole.
+
+#### The other kicks
+
+- **Target kick** (Taegeuk 7, poses 28 and 31) and **knee strike** (Taegeuk 7, poses 20 and 24): compared with the Korean text (p. 52), the German cards (pp. 10 and 11) and the Kukkiwon's film. Nothing clearly differs, so they are unchanged.
+- **Axe, twisting, back and hook kicks** are in none of the 23 lessons.
+- **Jump front kick** (Taegeuk 8, poses 4 and 5, and pose 28 after the front kick of pose 27): differs, and is not repaired. The Korean text (pp. 53 and 54) wants the second kick before the first foot touches the floor. The Kukkiwon's book of terms (p. 16) also has both kicks in one jump. In the figure the first foot comes down flat about a third of the way into the second kick. Only then the figure hops and the second leg stretches. The version before did the same. The heights fit: first the trunk, then the face.
+- **Flying side kick**: the lessons have turning side kicks in Pyongwon. They follow the side kick.
+
+#### Compared with the version before
+
+All held poses and all ways into them of all 23 forms were compared.
+
+- **Held poses:** only the 72 kicks above differ. Front kick: legs up to 7.7 cm, the standing foot by 45 degrees, arms not at all. Side kick: legs up to 3.6 cm, foot tilted by 17 degrees, body and arms 1.2 cm higher. Roundhouse kick: legs up to 9.8 cm, body and arms up to 3.8 cm.
+- **Ways:** in steps and landings the legs differ by up to 10 cm, and the body with the arms by up to 4.7 cm. Eight ways that are listed as standing still differ too: each has a real step in it.
+- **Target kicks and knee strikes:** no difference.
+- **ITF and ATA forms:** no difference at all.
+- **Hands and arms** were not touched. They only move with the body.
+- **The recorded voice:** all its sentences about kicks and steps are still true.
+
+#### The new pages
+
+Front kick, side kick and roundhouse kick are in the list of basic techniques, in the search and in the glossary. Every step, check and mistake names its source in the page data.
+
+- The line at the top of the front, side and roundhouse kick pages also says: "Kick into the air with nobody near you, and don't snap the knee straight." On the target kick page, where your own hand is the target, it says: "Kick only your own hand, with nobody near you, and don't snap the knee straight."
+- No taekwondo text was found that warns of snapping the knee without a target. General medical and training pages only say that forceful kicks can hurt the joint. So the page gives a careful instruction and no medical claim.
+- No source was found for holding on to a wall or a chair. It is left out.
+- No official text gives a height for beginners. The pages say so and send the reader to the instructor.
+- There is no page for the jump front kick, because the figure and the texts differ (see "The other kicks"). The Korean text (p. 53) also asks for a landing about one step forward. The heights are in the German cards too (pp. 12 and 13).
+
+#### What was looked at
+
+- Front kick: Taegeuk 1, 4, 5, 7 (from a cat stance), 8 (two in a row), Sipjin and Pyongwon (followed by a turning kick). Side kick: Taegeuk 4 and 5, Koryo (two in a row), Taebaek and Jitae. Roundhouse kick: both, because there are only two. Steps: Taegeuk 2 and 3. Each from front, side, above and close to the feet.
+- The three kicks in the real lesson at normal speed, one picture every 33 milliseconds.
+- The three pages at nine sizes from 320 to 1280 pixels, also with letters of double size: nothing sticks out, and all buttons are at least 44 pixels. Keyboard and reduced motion work.
+- All 72 new pose pictures, four form pictures and three technique pictures. Five link pictures and the general link picture, which shows the side kick of Taegeuk 4, were made again and looked at.
+
+#### Tests
+
+- New tests for the kicks and the steps. Each repair was undone for a moment, and its test failed.
+- Every kick page has to say at the top what to kick: the air, or your own hand if that is the target. The test fails with the sentence the target kick had before.
+- Two older limits are a little higher: the greatest speed of a limb from 2 to 2.05, and the greatest acceleration from 18 to 19.5. In the front kick the hips open, so the foot has 3 cm further to go in the same time; in Taegeuk 8 the foot that turned out has 45 degrees more to turn in the next step. The reasons stand in the tests.
+- One control number in the test of drawn details changed from "more than 20" to "20 or more", because the open hips move one thigh.
+- The stored fingerprints of poses and ways were written again for the Kukkiwon forms.
+
+#### Open
+
+- An instructor should decide on the standing foot in the side kick (140 or 180 degrees) and in the roundhouse kick (135, or about 90 to 100 as in the demonstration).
+- An instructor should look at the two double kicks of Taegeuk 8 (poses 4 and 5, 27 and 28): the figure puts the first foot down between the kicks, the Korean text does not. A repair changes the jump itself and is a task of its own.
+- When this is merged with other changes of the figure, the stored fingerprints and all pictures with a kick must be made again.
+
+#### Sources
+
+- World Taekwondo Federation, Poomsae Scoring Guidelines for International Referees: https://d17nlwiklbtu7t.cloudfront.net/983/document/Poomsae_scoring_guidelines.pdf
+- Korea Taekwondo Association, Competition Rules 2026 (Korean): https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf
+- German Taekwondo federation, Poomsae Cards, May 2025 (German): https://www.dtu.de/fileadmin/user_upload/Poomsae_Cards_2025.pdf
+- Kukkiwon, Taekwondo Technical Terminology, 2011: https://research.kukkiwon.or.kr/homepage/boardMedia/11621
+- Kido Kwan, on the ITF front kick: https://kidokwan.org/?p=557
+
+Pictures: `before-after-…` (red: before, green: now), `real-speed-…`, `new-pose-pictures`, `pages`.
+
+### Arms: the ways of the hands follow the official texts
+
+#### In short
+
+In the WT lessons the hands now take the ways that the official texts describe. The change is one rule for each technique in the drawing itself, not pose by pose. Seven new pages show how to do these techniques. The ITF and ATA lessons did not change at all.
+
+Sources: World Taekwondo Federation, Poomsae Scoring Guidelines for International Referees (WTF); Korea Taekwondo Association, Competition Rules 2026, in Korean (KTA); German Taekwondo Union, Poomsae Cards, May 2025, in German (DTU); Kukkiwon, Taekwondo Technical Terminology, 2011 (KKW); Danish Taekwondo Federation, Official Taegeuk book, 1999, in Danish (DTAF).
+
+#### What changed
+
+One fist is about 10 cm wide. The height of the upper lip is 65.5 cm above the hips, the chin 58.5 cm. "Way" is the greatest distance between the old and the new way of a hand or elbow, the middle value of all poses of the kind.
+
+| Technique | Before | After | Source | Poses | Way |
+| --- | --- | --- | --- | --- | --- |
+| High block | The fist went up 23 to 38 cm in front of the body and the face, 5 to 9 cm below the elbow | At most 9 cm in front of them, 3 to 5 cm above the elbow once it is at chest height (Jitae 9, an open hand: at most 12 cm in front, 2 to 3 cm above) | KTA 42, WTF 17 | 9, and 2 with an open hand (Jitae 9, Taebaek 10) | 24 cm |
+| Middle outward block | The top of the fist was at most 40 to 45 cm high, below the shoulder | 61 to 68 cm, the height of the upper lip | KTA 41, WTF 19 | 9, and 2 high ones (Taegeuk 6, 10 and 14) | 34 cm |
+| Knifehand block | The same | The same, measured at the fingertips | KTA 41, WTF 20 | 6 | 35 cm |
+| Double knifehand block | The same | The same | KTA 42, WTF 21 | 15 | 41 cm |
+| Middle punch with a step | The other arm was bent (112 to 114 degrees), its fist 14 to 25 cm beyond the middle | Stretched toward the target (156 degrees), 2 to 6 cm from the middle | KTA 44, WTF 23 | 30 | 18 cm |
+| High punch | The elbow went 11 cm outward | It stays at the side; the other arm is stretched here too | KTA 44, DTU 4 | 2 | 21 cm |
+| Backfist to the front | The fist passed 18 cm outside the other arm | It passes about 15 cm inside, between that arm and the body | KTA 44 and 47, WTF 28 | 7 | 26 cm |
+| Elbow strike (Taegeuk 5: 16 and 18, Taegeuk 8: 33 and 37) | The elbow ended at 49 cm, 6 cm beside the middle, the fist 33 to 35 cm from the body's middle | 60 cm, 1 cm, 23 to 25 cm | WTF 30, KTA 48, DTU 8 and 13 | 4 | 22 cm |
+| Spearhand thrust | The pressing hand was already down when the thrust began, and the thrusting hand sagged 5 to 11 cm below the straight line | The pressing hand starts in front of the chest and presses while the other hand thrusts. The thrusting hand goes straight from the hip to its end, at most 2.5 cm beside the line, with the forearm rising by at most 10 degrees | KTA 44 and 47, DTU 7 | 3 (Taegeuk 4: 3 and 5, Taebaek 32) | 23 cm |
+
+All 748 poses of the 23 forms were compared with the version before. 658 are unchanged. The held pose is different only in the four elbow strikes, by at most 14 cm. The legs differ by at most 0.8 cm. One low block differs on its way because it follows an elbow strike. A punch that follows another technique in the same pose still starts where that one ended.
+
+Four punches with a step kept their old way: Taegeuk 3, poses 13 and 15, and Taegeuk 8, poses 3 and 15. There the front foot only slides on after a block. The arm that blocked stays bent (at most 114 degrees) and is drawn back from there. For Taegeuk 3, KTA 46 takes points off when that arm is stretched out for the punch. For Taegeuk 8 no text says it (KTA 53 is silent), but the movement is the same.
+
+Low block, inward block, palm block and knifehand strike kept their own ways.
+
+The strike of a hand that passes such a place takes 0.04 seconds longer, so that no hand is flung. The start and end times of the poses, and so the voice, did not move. The spoken cues for these poses are still true.
+
+#### Repaired after a review
+
+A reviewer measured the first version of this change and found four flaws. All four were right.
+
+1. The arm that made the knifehand block in Taegeuk 3 stretched to 156 degrees before the punch. It no longer does (see above).
+2. In the high blocks the blocking fist went through the hanging sleeve of the other arm, 2 to 4 cm deep. The simple shapes that the movement is planned with don't show the sleeve. The arm that is drawn back now passes farther in front, and the blocking hand comes up behind it. On the way out the hand is at most about 1 cm in the sleeve in all high blocks, backfists and spearhand thrusts. In the backfists this was about 2 cm in the version before the change too.
+3. The arm that is drawn back swung out to the side, more on one side than on the other (the elbow up to 37 cm from the middle, 27 cm at the hip). Now it is at most 30.5 cm in a high block and 29.5 cm in a backfist, the same on the left and on the right.
+4. The thrusting hand of the spearhand went up in an arc, up to 11 cm above the straight line. Now it goes straight, and the pressing hand goes around it.
+
+#### What follows the changed pose
+
+- The four pose pictures, the picture of Taegeuk 5 in the library and its share picture show the elbow strike as it is now. They were looked at.
+- The quiz takes its movements from the lessons and needed nothing.
+
+#### New pages
+
+High block, middle outward block, knifehand block, double knifehand block, spearhand thrust, backfist, elbow strike. The knifehand block and the double one have two pages: the hands start and end in different places (WTF 20 and 21).
+
+- Every step, check and mistake names its text and page in the data file. What a step says was measured on the figure.
+- Five pages also say where the texts differ from each other: the start of the high block, of the outward block and of the knifehand block, the place of the helping hand in the double knifehand block, and the height of the elbow strike.
+- The glossary, the technique finder, the search and the overview link to the pages. It now says "How to do an elbow strike" and no longer "a elbow strike".
+- The search index left its size limit of 72 KB with the new pages (72.7 KB). The limit was not raised. The lists of poses and of sources of these pages are no longer searched; the technique finder has the poses. It is now 71.2 KB, so there is less than 1 KB left for other new pages.
+- The pages were looked at in widths of 320, 360, 390, 402, 768, 844, 750, 1024 and 1280 pixels, with normal letters and at 200 percent. Nothing sticks out.
+
+#### What an instructor should look at once
+
+1. High block, Taegeuk 2, pose 15: is the fist close enough to the body, and is the start right for your school? WTF 17 puts it in front of the belt, KTA 42 outside and below the other elbow. The figure follows WTF.
+2. Outward and knifehand block, Taegeuk 4, pose 12, and Taegeuk 3, pose 12: the hand starts near the other elbow (WTF 19 and 20). KTA 41 wants it one fist below. The figure's hand is a little above.
+3. The same blocks at the end: KTA 41 wants the fist in line with the shoulder and the elbow above the front thigh. In the figure the hand is about 10 cm farther out. Only the elbow strike's held pose was allowed to change, so this stayed, and the pages don't mention it.
+4. Double knifehand block, Jitae, pose 37: the hand that goes back is as high as the shoulder, with the elbow bent sharply. WTF 21 says "naturally bent", and KTA 42 has its palm facing back.
+5. Elbow strike, Taegeuk 5, pose 16: jaw height (WTF, KTA, DTU) against shoulder height (DTAF 79).
+6. Middle punch with a step, Taegeuk 1, pose 5: the other arm is now stretched out clearly before it is pulled back.
+7. Taegeuk 8, poses 3 and 15: is it right that the arm stays bent there, as in Taegeuk 3?
+8. Spearhand thrust, Taegeuk 4, pose 3: the pressing hand moves inward and down, then under the elbow. Is that how your school presses?
+
+#### Open
+
+- The side blocks with the open hand (Taegeuk 7: 33, Koryo 28 and 36, Pyongwon 5, Jitae 26) still go straight. No text was found for their way.
+- The side punches keep a bent arm at the start, although WTF 25 wants it extended.
+- The backfists of Taegeuk 7 (11, 13, 27, 30) and Taebaek (34), and the elbow strikes into the hand, are other movements and stayed as they were. The new pages don't link to them.
+- In a middle punch with a step the elbow goes about 5 cm outward.
+- The pressing hand of the spearhand goes 4 to 5 cm below its last place and comes up again under the elbow. It has to leave room for the straight thrust. In the version before the change it was 7 to 12 cm.
+- While the arms still get ready for a backfist, the fist touches the other sleeve for about a tenth of a second: at most 2.6 cm deep in Taegeuk 5 (12 and 14), 1 cm or less in the others. In the version before the change it was up to 2.9 cm, but only 0.5 cm in Taegeuk 5, pose 14.
+- The high punch follows the texts now and could have a page.
+
+#### Checks
+
+- A new test measures the seven rules in all WT lessons. All seven parts fail with the version before.
+- Four more parts were added after the review: the bent arm in Taegeuk 3 and 8, the straight line of the spearhand, the arm that is drawn back, and the drawn hands against the drawn sleeves. Each fails when its repair is taken out.
+- Two parts changed on purpose. The four punches above are no longer in the list of punches with a stretched arm. The page test of the high block asked for the fist above the elbow from belly height on, which it only seemed to see because it looked at a few moments. It now looks at 51 moments: the elbow may rise at most 8 cm before the fist has passed it, and the fist then stays above it.
+- The page test measures each new page's figure: start, way and end. Five of these fail with the hands' ways of the version before. The test for "a" and "an" fails with the old wording.
+- The recorded fingerprints of the movements were renewed for the 11 changed WT forms, and those of the held poses for Taegeuk 5 and Taegeuk 8. The reason stands in the files. No limit in a test from before this change was loosened.
+- Every kind was looked at in five or more poses where there are that many: twelve moments from the front, the side and above, next to the version before. Five poses were also looked at every 40 milliseconds. After the review the high block, the backfist and the spearhand were looked at again in this way, and three of the new pages with the moving figure. The punches of Taegeuk 3 and 8 are the same as in the version before the change.
+
+Pictures in this folder: rows "BEFORE" and "AFTER" for each technique, five movements every 40 milliseconds, the seven new page pictures, and two of the pages.
+
+### Learn a form piece by piece
+
+#### What changed
+
+**Repeat a part.** Each of the 23 forms is cut into 3 to 6 parts of 3 to 8 movements, 106 parts in all. Under "Practice" a visitor chooses "The whole form", "Part 1: 1 to 6" and so on, "Repeat this move" or "From … to …". Play then shows the part from its first movement to its last, again and again. Between two rounds there are 6 seconds (3 at double speed): for the first half the figure stays in the last pose and the picture says "End. Go back to where it starts.", then the picture fades in at the start of the part with "Once more, from movement 7." Voice and sounds are silent in that time. The line stands below the figure's feet, and beside its head where the picture is low, so that the last stance can be seen. A dark bar under the time line shows where the part is. Choosing a part starts nothing by itself; "Practice this part" in the list of poses does, and brings the player with Pause into sight.
+
+**From … to ….** It opens with four movements from the one on the screen, and with one more where the fourth is a kick, so that the figure ends with both feet on the floor (Won-Hyo from 17: 17 to 21). Two numbers the wrong way round become one movement.
+
+**Leaving a part.** A pose tapped outside the part goes on with the part that pose belongs to. Outside chosen movements it goes back to the whole form and plays on from there to the end of the form, also after Next or a pull on the time line. Previous and Next go by a whole movement while something repeats.
+
+**Links.** `?part=2#player` opens a part, `?moves=17-20#player` opens movements. The link, copy and share buttons below the player hold the part while one is chosen. A link that names no part of the form says so and starts at pose 1. Links with `?pose=` work as before.
+
+**One move at a time.** A switch beside Play, on every screen size. It is kept for the next lesson like the voice. It works with the whole form, a part or chosen movements; at the end of a part the button says "Again". Turned on in the pause between two rounds, it stops the lesson there. Until the lesson is ready, the switch and the buttons of the plan are off, like Play; a day that is checked by then counts.
+
+**Where the other controls went.** First pose, Last pose, Small step back, Small step forward and Replay move are behind "More", each with its name. "More" opens over what is below it, so nothing moves. It closes with Escape (in full screen the next Escape leaves full screen), when the keyboard goes on to another control, and with a press on another control. Its own buttons leave it open. No control was removed.
+
+**Names.** "Study view" is "Full screen" and "Leave full screen". "Voice on" is "Voice: on" with a loudspeaker sign. "Effects on" is "Effects: on". The buttons for one frame are "Small step back" and "Small step forward" and now move the figure by a visible amount (0.2 seconds of movement, stillness is passed over); before, one press changed a thirtieth of a second. The arrow keys still go by one picture. The same words are in the lessons, Start here, the belt test plan and About. The search also finds "study view", "full screen", "repeat a part" and similar words.
+
+**A plan for some days.** Below the player: "Learn it part by part: 4 days" (one day for each part, and one for the whole form). Each day has "Practice part 2" and "Parts 1 and 2 together". A day can be checked off, and the closed line then says "day 2 is next". Checkmarks stay in the browser; About says so.
+
+**Text versions.** A line "Part 2: movements 7 to 12" stands above the first pose of each part and leads to the lesson with that part. On the picture chart it stands on the picture, in the word print at the end of the first line. No form needs an extra sheet for it.
+
+#### Where the forms are cut, and why
+
+The base is the floor pattern of each lesson and its own list of movements, both already on the site. A part is one line of the floor pattern, with the steps that lead to the next line if these are fewer than three. It begins at a turn or a new line and ends in a stance one can stand in, never on a kick or inside a combination.
+
+- Left and right that mirror each other stay together up to 8 movements (Koryo 1 to 8, Do-San 13 to 20). Longer ones are split between left and right (Taegeuk 8 from 24, Koryo 16 and 21, Pyongwon 6 and 14, 10 and 18).
+- Pyongwon is cut after 13, not 12: movement 12 ends on one leg and a kick follows.
+- Joong-Gun is cut after 26, not 25: 25 is a side kick, and the foot comes down in 26.
+- Jitae 10, a slow high block without a step, stays with 5 to 9.
+- Taegeuk 1: one pose holds movements 5 and 6, another 11 and 12, so no cut goes between them.
+- A part takes about 20 to 65 seconds with the voice at 1×. The way back is at most about 3.5 meters.
+
+These cuts are our own. No instructor has looked at them.
+
+#### What was checked
+
+- Real taps on a 390 × 664 phone screen. The child: opens the plan in Taegeuk 1, practices part 1, sees the end, the way back and the next round, turns on One move at a time, checks off day 1; the next visit says day 2 is next. The adult: taps movement 17 of Won-Hyo, chooses "From … to …" (17 to 21 is set), plays, takes a small step, takes the link, goes to full screen and back.
+- Sizes 320 × 568, 390 × 664, 402 × 680, 402 × 714, 568 × 320, 750 × 292, 768 × 1024, 844 × 390, 1200 × 561, 1280 × 720 and 1280 × 900.  At 390 × 664 the picture grew from 192 to 236 px.
+- Full screen with the whole form, a part and "From … to …", each with "More" closed and open, at 17 sizes from 320 × 568 and 568 × 320 to 1920 × 1080: nothing has to be scrolled and no button lies outside.
+- The switch "One move at a time" pressed in both halves of the pause, at 1× and 2×, with and without the voice: the lesson stops once and no sound starts. Before, voice and effects could start and stop each other without end, and the page could freeze. Late messages from the sound are now ignored, and a stretch with nothing left to play is not started.
+- A slow connection: a day checked before the lesson was ready stays checked.
+- 390 × 664 on the page: picture, Play or Pause, name and instruction are on the first screen.
+- Letters at 200 % (320 and 390 px), without the 3D view, with storage refused (the plan says that the checkmarks are not kept), with reduced motion (no fade), and with the Tab key.
+- Printing: all 23 forms, chart and words, A4 and Letter, with and without the part lines: the same number of sheets.
+- The new tests were tried against the code with one feature taken out at a time: a shorter rest, a wrong end, no link, no leaving of a part, no kept switch, no next day, a wrong cut, and each of the later repairs (the pause, leaving chosen movements, "More", early presses, the landing after a kick, the rows of full screen). A test failed each time.
+
+#### Changed tests
+
+Tests that named the old words or the old rows of buttons now name the new ones. In the test about hidden labels, the "From" and "To" boxes may be hidden while they are not in use. The test of the pose pictures lets a line about the part stand before a picture, and the test of a phone held sideways names the new height up to which the lowest rows are used (345 instead of 330 px). The test of "From … to …" now expects the landing after a kick, and the test of the pause the shorter line. The test of the lesson link and share texts passes the words of the link instead of a number.
+
+#### Open
+
+- "Full screen" fills the browser window; it does not hide the browser's own bars.
+- In a low window held sideways, some secondary buttons are 34 to 40 px high, as before.
+- On a page 320 px wide, and on wider phones with "From … to …", "More" has a row of its own. In full screen on a phone, the closed list then shows only the beginning of "From … to …"; the two numbers stand beside it.
+- "From … to …" can still end on one leg where that is a stance of its own (a bending ready stance, for example), or where somebody chooses a kick as the end.
+- Not tried on a real iPhone or Android phone, nor with a real screen reader.
+- An instructor could look at the cuts; they are in one small file.
+
+### Small changes (second round)
+
+#### What changed and why
+
+- **Word list on a phone:** the source references took a quarter of the list. They are folded now: "Show sources" brings them back, a word that a link leads to shows its source at once, and without JavaScript all of them stand there. The way to a lesson or to a step-by-step page has a line of its own. The whole list is about a sixth shorter, and counting to ten fits on one screen.
+- **Home page:** it downloaded the whole calendar (670 KB, 48 KB compressed) to show one number. The sentence about the events is now written into the page when the calendar is updated (`scripts/build-event-pages.mjs`, part of `npm run sync`): about how many events are coming, in how many countries. The label "Worldwide" on that card said nothing and is gone.
+- **Small hints a first-time visitor missed:** "Draw a form" says next to "1st poom" and "1st dan" which list has Koryo and one Taegeuk form (the 2nd poom or dan in the Kukkiwon's table). The belt test page calls its part about the styles "What tests ask for in WT, ITF and ATA schools". The forms library says "Draw a form, as at a tournament or black belt test".
+- **Search:** "first dan requirements", "black belt requirements", "how to become a referee", "referee certification" and "what form comes next" found nothing or the wrong page. They lead to the right part now.
+
+### Newcomers: what the three names mean, starting as an adult, prices
+
+- **What WT / Kukkiwon, ITF and ATA are.** The section "Styles and schools" of Start here first says how to choose: the school near you and its teacher matter more than the letters; take a trial class and the ten questions. It says before the cards that the lines about the head come from rules for competitions, and that each school decides when and how beginners spar. Then each card says in open text who the organization is, what its competition rules say about the head in sparring, and what it calls a form, with links to the sources that name whose rules they are. Details about the WT and ATA forms are folded; the way to the lessons is not. Question 2 of the first class page has the same in three short lines. The history page has a sentence about ATA, which has schools in other countries too, and says that several organizations use the name ITF.
+- **Is it too late to start?** A new part of the first class page for adults, with a link in the first box of the page. When to ask a doctor stands open, and says that Britain's health service counts martial arts as hard exercise. For a child it leads to question 8, which now asks from which age children can start and names the ages of two ATA programs. What to expect at 40 or older is folded: the same belts and forms, mixed ages, getting tired, a choice about sparring, what to tell the instructor. That fold is general advice, and says so.
+- **Prices.** Four examples in a fold under question 6, with place, source and date. The page says that they are no average and no recommendation. The Houston example says that adults, college students and families get a discount.
+- **The way of the belts.** The page about belts already has the order, the least times and ages, and how long a first black belt takes. Start here and the part for adults link to it; nothing is repeated.
+- **Home.** The first sentence says what a form is and replaces the old one. With letters at 150 % on a phone the first button now stands before that sentence. With the usual letters the order is as before and the button is 16 px higher.
+- **Referee guide.** The first line under the title says that the page is about sparring and leads to "How forms are judged". The menu is unchanged.
+- **Search.** "Too old", "am I too old to start", "what age", "adult beginner", "taekwondo for adults" and "martial arts for adults" lead to the part for adults. An adult's age in the question changes nothing: "am I too old at 42" and "start taekwondo at 50" lead there too. Before, they found nothing. "What age can kids start", "how old do you have to be" and "minimum age" lead to question 8. "Which style is right for me" leads to the three styles.
+
+#### Sources, read on December 24, 2026
+
+| On the page | Source |
+|---|---|
+| WT: the head is a target for the foot only | [World Taekwondo rules of November 1, 2026](https://www.taekwondobond.nl/wp-content/uploads/WT-Competition-Rules-and-Interpretation-November-1-2026.pdf), Article 11, page 32 (copy on the site of the Dutch federation) |
+| ITF: hands and feet to the head score, with control | [Rules 2026-1 of itftkd.sport](https://itftkd.sport/wp-content/uploads/2026/01/Official-ITF-Rules-of-Competition-Version-2026-1.pdf), T33 to T36, page 31; [rules of March 2026 of itf-tkd.org](https://itf-tkd.org/wp-content/uploads/2026/03/itf-tournament-rules-ver.22.03.2026.pdf), Articles 9.3 to 9.5, pages 43 and 44 |
+| ATA: kicks to the head score, hands to the head are not allowed, contact is not needed for a point | [ATA tournament rules 2026–2027](https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/), traditional sparring, in the document linked on that page |
+| ATA: programs for ages 4 to 6 and 7 to 12 | [ATA Tigers](https://atamartialarts.com/programs/ata-tigers/), [ATA Martial Arts Kids](https://atamartialarts.com/programs/ata-martial-arts-kids/) |
+| ATA: since 1969, licensed schools; for every age | [About ATA](https://atamartialarts.com/about/about-ata), [About Songahm Taekwondo](https://atamartialarts.com/about/about-songahm-taekwondo). The year is also in the [Encyclopedia of Arkansas](https://encyclopediaofarkansas.net/?p=4836) |
+| Groups up to 66 and older, for black belts | [World Taekwondo poomsae rules, 2024](https://www.worldtaekwondo.org/att_file/documents/Poomsae%20Competition%20Rules%20and%20Interpretation%20(In%20force%20as%20of%20September%2030%202024).pdf), Article 4, page 6 |
+| When to ask a doctor; martial arts as vigorous exercise (NHS) | [CDC](https://www.cdc.gov/physical-activity-basics/adding-adults/index.html), December 4, 2025; [NHS](https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/), May 22, 2024 |
+| Prices | [The J, St. Louis](https://jccstl.com/programs/taekwondo/) (September 1, 2026), [Treasure Valley YMCA, Boise](https://treasurevalley.recliquecore.com/programs/22526349/martial-arts) (December 2026 to December 2027), [Stanford](https://web.stanford.edu/group/Taekwondo/FAQ) and [Champions Taekwondo, Houston](https://cktkd.com/faq) (both pages without a date) |
+
+#### Checked
+
+- Changed pages at 320 x 568, 390 x 664, 844 x 390 and 1280 x 720, and with letters at 200 % at 320 px: no sideways scrolling. Home, the part for adults, the prices and the styles were also opened at 402 x 680 and 750 x 292. At 360, 768 and 1024 px all changed pages were measured with the folds open: no sideways scrolling.
+- Home with letters at 150 %, end of the first button: 402 px from the top on a phone of 390 x 664 (826 before), 388 px on 320 x 568 (927 before). With the page zoomed to 150 % the button is on the first screen too.
+- Height on a phone of 390 px, before and after: Start here 16,781 and 17,784 px; first class 16,500 and 17,913; history 7,543 and 7,853; referee guide 14,930 and 15,021; home 6,225 and 6,209.
+- The first class page still prints on two sheets, Letter and A4. The part for adults, the three lines on styles and the prices are left out on paper. The first sheet is full on Letter paper: one more line in the ten questions makes a third sheet, so print it again after every change there.
+- The link to the part for adults with a mouse press, and its fold with the Enter key. In Chrome only, not on a real iPhone.
+- Nine new tests. All of them fail on the pages as they were before the repairs or the change they belong to.
+- Two existing tests list the websites a page may link to. The Dutch federation was added for Start here; ATA and two ITF organizations for the history page.
+
+#### Open
+
+- Prices change, and two of the four pages have no date. They should be read again now and then. We found no commercial school in the United States whose own page we could read and that names the price of a belt test. The page says that only the university club names one.
+- Text that an Android phone enlarges by itself, without telling the page, may keep the usual order on the home page. Not tested on a phone.
+- The referee practice page (the 3D arena) has no line about forms; the menu leads to the guide, not to it.
+- No source was found that says which style suits an adult beginner better, so the page does not say so.
+
+### The first tournament for an ATA family, and what a child does in the ring
+
+#### 1. The chosen organization comes first
+- With ATA, USA Taekwondo, AAU or ATU chosen, the part for parents begins with that organization: costs, what to bring, head contact, the plan of the day, whether a beginner may enter, and the first practice tip. The others stay in the folds. A line above says whose facts come first and leads to the choice.
+- Without a choice the page still speaks about all of them. On an upright phone it did not grow: 21,739 px high at 390 px (21,771 before) and 25,332 px at 320 px (25,402 before). Room came from folding the two cards "Forms or sparring?". This holds only for upright phones: on a phone held sideways, a tablet or a computer the page is 160 to 285 px longer than before (for example 15,628 px instead of 15,464 at 750 px, and 14,406 instead of 14,123 at 1280 px).
+- The part for parents stands above the two lists and changes its height with the choice. The list that was used now stays at its place on the screen, also in browsers that do not hold the place themselves, such as Safari.
+- ATA costs: one official price list was found, the flyer of a regional tournament in Tennessee in February 2026 ($55 for traditional forms and sparring together, $20 for each further event, $10 for a spectator, $15 more on the day). The pages of 75 coming ATA events gave no entry price in their text. The page says so and sends families to their school.
+- ATA plan of the day: from four official flyers (Tennessee 2026, Indiana 2025, Kentucky 2027, Alabama 2027) and the arrival times in the ATA rules. The page says that beginners can be first: in Tennessee white, orange and yellow belts from age 8 were called at 8:00 a.m., before the opening ceremony, and ATA Tigers were called between 8:00 and 9:45 at the four events. The flyers disagree on how early to come, and the page says that too.
+
+#### 2. What you do in the ring
+- A new part with numbered steps for ATA, USA Taekwondo with World Taekwondo, AAU and ITF, and what happens after a forgotten move. Folded without a choice; the chosen organization's steps are open.
+- Every part names its rule. Where the ATA rules leave something open (a second bow, saying the name of the form), the page says so. The advice above the steps has two halves: before and after the form, stand still and wait for the judge; during the form, do not stop and go on with the next move you know, because stopping costs points.
+- For ATA the steps also say what happens in a ring of two or three (the judges point to the best instead of giving scores) and after a tie in a ring of four or more (the same form once more, one at a time; a different form loses the tie).
+- ATU publishes no such steps that we could find. The page says that and shows the steps of USA Taekwondo with a warning.
+- ITF: only the rules of itftkd.sport for its world events were found. The page says that local events can differ.
+
+#### 3. A plan for the weeks before
+- The plan of the belt test page now serves both: `/belt-test.html?for=tournament`. It has its own title and steps (how you go in and bow, whether you may choose the form, practicing the whole way), its own checkmarks for each form, and prints on one page. It leads to "Test yourself", "Practice the draw" and the steps in the ring.
+- Each plan says when there are checkmarks in the other one.
+- With ATA chosen in the guide, the plan opens without the steps for WT and ITF and with the Songahm forms first in the list, and the way back to the guide keeps ATA chosen. The other organizations have no such view: their events are not limited to one of the three styles on this site, or we could not confirm it.
+
+#### 4. Words on event cards
+- ATA Class A and Class B are explained in one sentence on the card, on the state pages and in the calendar files. Class C kept its longer sentence. The checklist link on the same card leads to the guide.
+- ATA and ATU have their full names on the card, in the filter and on the state pages. The page of ATA tells it once at the top.
+- "Dates TBA" and "Dates to be announced" are now "No date yet": tab, badge, dates, saved events, search and state pages. Left as they are: sentences about what an organizer has still to announce, and "City to be announced".
+
+#### 5. The page of ATA events
+- Its first line is "First tournament? Checklists for ATA events", with ATA chosen. AAU and USA Taekwondo have the same line, because the pages are made by one script.
+
+#### Sources, read on December 24, 2026
+- [ATA tournament rules 2026–2027](https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/)
+- ATA flyers: [Tennessee](https://atamartialarts.com/media/shvgyl1e/schedule-cordry.pdf), [Indiana](https://atamartialarts.com/media/mhwfewp3/2025-evansville-tournament-1.pdf), [Kentucky](https://atamartialarts.com/media/04rj23ft/2abacf76-30ea-45d0-9834-0522efaa6e13-update.jpeg), [Alabama](https://atamartialarts.com/media/kelniiq1/updated-flyer-mccraine.png)
+- [USA Taekwondo poomsae rules](https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt6408541822f2137a/6b05a22f32e090392a98e689/USATKD_Poomsae_Rules.pdf), Art. 13 and 16; [traditional poomsae rules](https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltef58111bc05dfda6/6b229b5f81cc6bf75032c59a/USATKD_Traditional_Poomsae_Rules.pdf), Art. 11
+- [World Taekwondo poomsae rules](https://www.worldtaekwondo.org/att_file/documents/Poomsae%20Competition%20Rules%20and%20Interpretation%20(In%20force%20as%20of%20September%2030%202024).pdf), Art. 13
+- [AAU handbook](https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing), pp. 6, 32, 46–47, 76–78
+- [ITF rules 2026-1](https://itftkd.sport/wp-content/uploads/2026/01/Official-ITF-Rules-of-Competition-Version-2026-1.pdf), p. 25, 66, 134
+
+#### Checked
+- In a browser at 320, 360, 390, 402, 750, 768, 844, 1024 and 1280 px, and letters at 200 % at 320 px: nothing scrolls sideways. At 200 % the table of head contact rules scrolls inside its own frame, as before.
+- The whole way with real presses: ATA events, checklists, steps in the ring, plan, checkmarks, and back from the belt test plan. Keyboard, no JavaScript, and a browser that refuses storage.
+- Paper: the guide has 11 pages without a choice and 7 with ATA, as before. The plan has one page, with and without a form.
+- New tests were seen failing with the change taken away.
+- After a second look: the four flyers and the ATA rules on small rings, ties and unfinished forms were read again. The place of the organization list was measured at 390 and 320 px for every organization, and that of the discipline list with ATA chosen, with and without the browser's own holding of the place: it moves by 1 px at most. This was measured in Chrome with a choice set by script, not on an iPhone.
+
+#### Open
+- The parts of a form are not in this version. When they are, step 2 of the plan can link to them.
+- Without JavaScript, `?for=tournament` shows the plan for a belt test, because the page cannot read the address then.
+- The Tennessee price list is from an event that is over. A newer one should replace it when an ATA school publishes one.
+- An ATA instructor should read the ATA steps: they follow the rule text, and schools may do small things differently.
+- One search test for "usa taekwondo" expects another first result. It fails in the same way in the version before this work.
+
+### What judges look at in each form (December 24, 2026)
+
+#### What a visitor gets
+
+- **In every lesson** there is a new closed line below "About this form": "What judges look at". Opened, it has four to eight points in the order of the form. Each point says what is right first, then the usual mistake, and its pose numbers open the lesson at that pose with the player in view. The first sentence names the books behind the points, each with a link (for most World Taekwondo forms the tournament rules of the Korea Taekwondo Association and the cards of the German Taekwondo Union). Then it says that a school or another organization may look at other things, and that a belt test is not a tournament. Below them are the rule books with a link to each page.
+- **Taegeuk 1 and 2** say that neither of the two books has a page for them, and that their points are from the general pages. (The Korean tables begin with Taegeuk 3, the German cards with Taegeuk 4.)
+- **ITF and ATA lessons** have what counts in every form of their style, from their own rules.
+- **The text versions** have the same part below the poses; there a pose number leads to the pose on the same page. The books are linked once, above the points, and their pages are plain numbers below: with a link for every page the text of Koryo would be larger than the limit of 45,000 bytes for a text version. It is hidden while "Test yourself" is on, because it names the poses.
+- **On paper** the part is left out. With it, the words-only sheet needed one more page on A4 or Letter for 19 of the 23 forms. The page counts stay as they were: Koryo 6 (A4) and 7 (Letter) in words, 2 as a chart; Sipjin 6 and 6, 2; Taegeuk 1 3 and 3, 1.
+- **The first-tournament guide** has two new parts under "How forms are judged": what judges look at in every World Taekwondo form, with links to all 14 lessons, and ITF events, with links to the 6 lessons. Both name the rule books above the list. The start of “How forms are judged” says that these are rules for tournaments and that a belt test is something else, with a link to the page about belt tests. The sentence that we had not read the ITF rules is gone, because now we have.
+- **The search** answers "koryo mistakes", "common mistakes in koryo", "taegeuk 4 mistakes", "koryo examiner" and "koryo differences" with the part of that form, and "what do judges look for", "what do examiners look for", "poomsae deductions" and "how to score higher in poomsae" with "How forms are judged". "Common mistakes", "mistakes" and "typical mistakes" show "How forms are judged" first and then the eleven technique pages: a heading that stands on many pages no longer comes before a part with a name of its own. "Common mistakes back stance" still leads to that technique.
+- **Four technique pages** have one more mistake: tiger stance (the hips go back, page 39), low block (the other fist ends behind the hip or in front of it, page 41), middle punch (the shoulder is pushed far forward, page 44), target kick (you do not look at the hand you kick, page 45). All from the Korean rules.
+
+#### Sources (all read on December 24, 2026)
+
+- Korea Taekwondo Association, Competition Rules, 2026 (in Korean): general pages 28–31 and 37–45, a table for each form on pages 46–64, slow moves on page 67. https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf
+- German Taekwondo Union, Poomsae Cards, May 2025 (in German): basics on pages 2–6, forms on pages 7–25. https://www.dtu.de/fileadmin/user_upload/Poomsae_Cards_2025.pdf
+- World Taekwondo, Poomsae Competition Rules, in force since September 30, 2024: pages 28–30 of the PDF (printed 25–27).
+- ITF (itftkd.sport), Official ITF Rules of Competition, Version 2026-1: page 66.
+- ITF (itf-tkd.org), ITF Tournament Rules (2026), March 22, 2026: pages 35–39.
+- ATA Tournament Rules 2026–2027, chapter "Judges’ Areas of Concentration" (online, without page numbers).
+
+Both ITF books take points off for a shout, so our ITF lessons, which have none, are right for both. They differ on a long stop (more than two seconds, or as long as three moves); the page says both. They also differ on the last step with the other foot: 0.2 points off in one book (page 66), 0 points for the whole pattern in the other (page 38). The page names no foot, because it is the left one in Chon-Ji, Dan-Gun, Yul-Gok and Joong-Gun and the right one in Do-San and Won-Hyo; our figure does the same as the printed patterns. The Korean and the German text differ on the time of the hammerfist in Koryo (about 8 seconds, or 5 to 8); the page says both.
+
+#### Where our figure, a name or a spoken sentence shows what the rules call a mistake
+
+Nothing of this was changed. These points are not in the lessons, with three exceptions, where the point says what the lesson does: Koryo pose 1 ("Our lesson starts after this move"), Koryo pose 44 ("In our lesson it takes 5 seconds") and the high blocks of Taegeuk 1 and 2. The rules are for tournaments and are strict; not every line is wrong teaching. Heights were measured from the hip joints of the figure (solar plexus 27 cm, shoulder 46, chin 58, upper lip 65, eyes 70). "K" is the Korean, "G" the German text.
+
+| Form, pose | What the rule says | Page | What we show |
+| --- | --- | --- | --- |
+| Taegeuk 8: 4–5 and 27–28, two kicks | The second kick comes before the first foot lands | K 53, 54 | The first foot stands on the floor for a moment, and then she jumps |
+| Taegeuk 8: 27, first kick | Head height | G 13 | Belt height |
+| Taegeuk 4: 3, 5; Taebaek 32, spearhand | The other hand presses down at the same time as the thrust | K 44, 47; G 7 | The hand is down after about 60 percent of the move, then the thrust starts |
+| Taegeuk 5: 16, 18; Taegeuk 8: 33, 37, elbow strike | The elbow ends as high as the chin | K 48; G 8, 13 | About 9 cm below the chin |
+| Pyongwon 6, 19, rising elbow | Elbow as high as the chin | K 60; G 20 | About 8 cm below |
+| Taegeuk 8: 11, 13; Taebaek 18, 25, pulling uppercut | Fist as high as the chin | K 59 | About 9 cm below |
+| Taegeuk 4: 20; Taegeuk 5: 9, backfist | The striking arm moves inside the pulling arm | K 44, 47 | It moves outside |
+| Taegeuk 4: 6, 18, swallow strike | The upper body is turned 45 degrees | G 7 | 30 degrees |
+| Taegeuk 5: 33; Sipjin 41, stamp | One and a half steps ahead | K 49, 63 | About 62 cm, a little more than one step |
+| Taegeuk 5: 25, 28; Taebaek 21, 28; Pyongwon 18, 31, side kick | The other hand does not go below the hip | K 48, 59, 61 | The fist hangs a little lower (about 6 cm) than in the other poses |
+| Koryo 1, ready position | The hands push forward slowly, about 5 seconds | K 38, 67; G 14 | The lesson begins with the hands already in front; the move itself is not shown |
+| Koryo 4, 10, second side kick | Face or head height | K 55; G 14 | Middle height |
+| Koryo 30, 38, "Grasp chamber" | The hands pull back at the same moment as the side kick | K 55; G 14 | A pose of its own before the kick |
+| Koryo 44, hammerfist | About 8 seconds (G: 5 to 8) | K 56, 67; G 15 | 5 seconds |
+| Keumgang 3, 4, 5, palm strike | Fingers turned 45 degrees (G: 30 to 45) | K 57; G 16 | Fingers almost straight up |
+| Keumgang 9, 16, 19, 26, diamond block | The low fist does not go past the side of the body; about 8 seconds | K 57, 67; G 16 | The fist is 45 cm beside the middle; 10 seconds |
+| Keumgang 12, 15, 22, 25, stamp | The foot is lifted to knee height or higher | K 58; G 17 | The ankle is a little lower than the other knee, the sole about 10 cm lower |
+| Taebaek 11, 13, 15 | The wrist pushes away, then the hand grabs and pulls | K 59 | The name says "turnover grab", the voice "press the attack away" |
+| Taebaek 33, wrist release | The left foot steps, as low as in the horse stance (K); in a front stance (G). The two texts differ: K calls a front stance on the diagonal a mistake | K 59; G 19 | The feet are crossed |
+| Pyongwon 18; Jitae 30, side kick | With the small hinge (both fists at the hip) | K 64; G 21, 25 | Both hands come up in a guard. Jitae 33 has it right |
+| Sipjin 33, 36, 39, before the front kick | The small hinge and the kick are finished at the same time | K 63; G 23 | The small hinge is a pose of its own before the kick |
+| Sipjin 35, 38, fork punch | Both elbows straight in the front stance | K 63 | Bent (119 and 137 degrees) |
+| Sipjin 30 | The fists close and the knees straighten slowly | K 63, 67; G 23 | A second opening block, and the voice says so too |
+| Sipjin 2, bull block | One fist between the two fists (a hand span is allowed) | K 62 | 16 cm |
+| Jitae 3, 6, 15; high block in every form | The fist rises before the elbow | K 42, 64; G 24 | The elbow is higher until about 70 percent of the way, and the arm is far from the body |
+| Taegeuk 1: 12, 15; Taegeuk 2: 14, 15; the same words in Taegeuk 5: 24, 27 and Jitae: 3, 6, 15, high block | The arm stops one fist in front of the forehead; back over the forehead is a mistake | K 42 | The figure is right. The spoken sentence says "above your head", which can be taken for the top of the head. In Taegeuk 1 and 2 the point says that both are meant: higher than the eyes, in front of the forehead. A better sentence would be "Raise your left forearm in front of your forehead to block" |
+| Outward and knifehand blocks | The hand passes in a small curve as high as the upper lip | K 41, 42 | About 20 cm lower |
+| Punches with a step | The elbow brushes the body, the pulling hand starts on the line of the target | K 44; G 4 | The elbow goes a little outward, the other arm is bent |
+| Front kicks | Face height; the standing foot turns 45 to 90 degrees | K 45; G 4 | Belt height; the standing foot points straight ahead |
+| Side kicks | The heel is higher than the toes | K 45; G 5 | The toes are higher |
+| Roundhouse kicks | The foot goes level into the target | K 45, 50 | It rises steeply |
+| Steps | The foot brushes over the floor; the ball of the foot touches first | K 38 | The foot is lifted and lands flat |
+
+Pictures of these poses, front and left side, are in `pictures/figure`.
+
+These agree with the rules in time: Taegeuk 6 pose 18 and Taegeuk 7 pose 14 (5 seconds), Taegeuk 8 poses 11 and 13 (8), Pyongwon poses 2 and 3 (8 together), Sipjin poses 2, 27, 29, 32 and 42 (5), Jitae poses 3 and 4 (10 together) and 12 and 15 (5; the rules allow 5 to 8).
+
+#### Points that can be added when the figure is corrected
+
+Other work is going on at the same time on arms and kicks. When a line of the table is repaired, its point can go into `data/form-judging.json`:
+
+- Koryo 4, 10: "The second side kick is at face height or higher. Mistake: Both kicks have the same height." (kta 55, dtu 14)
+- Koryo 24, 27: "Cross your arms in front of the chest and open them to the width of your shoulders. Mistake: The fists strike forward." (kta 55). This one agrees with the figure already; it was left out because Koryo has eight points.
+- Koryo 45, 47, 49: "Strike in front of the middle, as high as the neck. Cross both hands before the low block." (kta 56). Also right already, left out for the same reason.
+- Taegeuk 8, 5 and 28: "The second kick comes before the first foot lands. Mistake: The first foot stands on the floor before you jump." (kta 53 54)
+- Taegeuk 4, 3 and 5: "One hand presses down while the other thrusts. Mistake: First you press, then you thrust." (kta 44 47)
+- Taegeuk 5, 16 and 18; Taegeuk 8, 33 and 37: "The elbow ends as high as the chin." (kta 48, dtu 8 13)
+- Keumgang 12, 15, 22, 25: "Lift the foot to the height of the knee before you stamp." (kta 58, dtu 17)
+
+If a pose is added or taken out of a lesson, the numbers in the file have to move with it. Each point has the names of its poses beside the numbers, and a test compares them with the lesson. It also stops when a pose only gets a new name; then the name in the file has to follow. It cannot see a shift between two poses of the same name that follow each other, such as the two side kicks of Koryo.
+
+#### What was checked
+
+- Each point against the figure, from the front and the side, and in numbers for heights, stances and times.
+- New tests: number and order of the points, that each pose, source and page exists, that each point still belongs to the pose with that name, whose rules are named above the points, which foot ends each ITF pattern, sentences of 25 words at most, the figure's heights and times, the parts in lessons, text versions and guide, the search questions. Taking a piece out makes them fail.
+- After a second reading three points were corrected: in Koryo 23 and 26 both hands are open, and a fist is only the measure of the gap (page 55); in Sipjin 31 only the left fist lifts (page 63); and the last step of the ITF patterns, see above. The numbers of the poses have no gap before the colon any more, and a finger still has 24 pixels.
+- One test was changed on purpose: the guide no longer says that the ITF rules were not read. The list of allowed official addresses in that test has five more, the rule books, and a link may now open a certain page of a PDF. All five are in the guide’s list of sources.
+- In the browser at 320, 360, 390, 402, 750, 768, 844, 1024 and 1280 pixels, and with letters at 200 percent at 320, 390 and 1280: nothing is cut off or scrolls sideways. The closed line is 50 pixels high, on one line. Pressing "18" in Koryo opens pose 18 with the picture in view. By keyboard the line opens and closes, and the first link is next. Without scripts it opens too.
+
+#### Open
+
+- No instructor has read the points. The Korean and German texts were put into our own English words; a reader of Korean should look at them once.
+- Which of the lines in the table to correct first is for the owner to decide. The two kicks of Taegeuk 8 and the height of the second kick in Koryo are the easiest to see.
+- "What do examiners look for" leads to the rules for tournaments, because we have no source for what examiners look at in a belt test. The part now says so at its start and links to the page about belt tests.
+
+### Repaired after the reviews
+
+Four rounds of reviews read the pages as first-time visitors would, tried them on small windows, with the keyboard, with large letters and in forced colors, compared the facts with their sources and watched the movements frame by frame.
+
+- **Two Korean names for one block.** The low and the high block have two names in the sources. The word list, the theory questions, the word practice and the pages of both blocks now name both.
+- **A way out of the part.** While a part repeats, the list of movements, the next buttons and a link to one pose lead out of it where they have to. "Replay move" plays the move once. When a part starts, Pause can be seen: on laptops and tablets it could be hidden behind the picture that stays at the top.
+- **Words.** "Part" means a part of a form everywhere; a movement of several moves is no longer called one.
+- **Blocks are fast when they are heard.** A block that passes a high place on its way was fastest half a second before its end and crept while its swish was heard. Each half of the way now takes as long as its path is long, as far as the arms stay clear of each other.
+- **The foot on the floor.** In a front kick it began to turn while the knee was still coming up, which the Korean rules call a mistake. It now turns while the lower leg goes out, as the page of the front kick says.
+- **Pages of the techniques.** Print rules, larger letters, links that name the style, ways to the next page. On the page of the high block a note about the Korean rules stood under the mistakes; it is a note now.
+- **Theory questions.** Wrong answers that gave the right one away were replaced, and the answer scrolls into sight with large letters.
+- **Searches** whose first answer had become worse than before: "how to punch", "how to kick", "olympics", "print belts".
+
+Left as they are: a hand that brushes the belly of the jacket for a moment in the high block of Taegeuk 2 and Jitae, fists that touch the other sleeve for a tenth of a second, and a small slit in the seat of the trousers in some front kicks. "Above your head" in nine spoken sentences about the high block goes further than the Korean rules ("in front of the forehead"); it needs new voice lines.
+
+The table of differences between our figure and the rules was written before the kicks and the arms were worked over. The spearhands of Taegeuk 4 and the elbow strikes in it are settled.
