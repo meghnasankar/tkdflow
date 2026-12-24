@@ -132,10 +132,15 @@ let studyScroll=0;
 /* “Full screen” (Study view in this file and in the stylesheet): the player fills the window. Its button lies on the picture, in the lower corner on the
    page and in the upper one in full screen, where it leads out again. The two buttons for the sound stand with the other controls there: on the small
    picture of a phone the voice would lie over “Play lesson”. On the page the effects are under “More”. */
+/** The list of the movements is a box that scrolls: its line for this pose stays in sight. In full screen the box is away, so it follows when it is back. */
+function showInList(index){
+ const list=$('move-list'),active=list.children[index];if(!active)return;
+ const top=active.offsetTop;if(top<list.scrollTop||top+active.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=top-list.clientHeight/2+active.offsetHeight/2;
+}
 function showStudy(on){
  if(on)studyScroll=scrollY;document.body.classList.toggle('lesson-study',on);
  if(on)$('study-sound').append(voiceButton,effectsButton);else{canvas.after(voiceButton);$('btn-replay-move').after(effectsButton);}
- $('study-word').textContent=on?'Leave full screen':'Full screen';if(!on)window.scrollTo({top:studyScroll,behavior:'instant'});requestFrame();
+ $('study-word').textContent=on?'Leave full screen':'Full screen';if(!on){window.scrollTo({top:studyScroll,behavior:'instant'});showInList(player.index);}requestFrame();
 }
 /* Back on a phone leaves full screen, not the lesson: full screen has an entry of its own in the history of the browser (createStudyHistory). */
 const inStudy=()=>document.body.classList.contains('lesson-study');
@@ -335,7 +340,7 @@ function render({index,playing,cause,time}) {
   canvas.setAttribute('aria-label',poseDescription(pose,index));
   canvas.dataset.playing=String(playing);
   $('lesson-progress').value=String(time);
-  $('lesson-progress').setAttribute('aria-valuetext',`${time.toFixed(2)} of ${DURATION.toFixed(2)} seconds, ${placeOf(index)}: ${pose.name}`);
+  $('lesson-progress').setAttribute('aria-valuetext',`${time.toFixed(2)} of ${DURATION.toFixed(2)} seconds, ${pose.official?`${placeOf(index)}: `:''}${pose.name}`);
   $('lesson-clock').textContent=`${time.toFixed(2)} / ${DURATION.toFixed(2)} s`;
   if (changed || previousPlaying!==playing || (cause!=='tick'&&cause!=='rate')) {
     if(status.kind==='problem'&&MANUAL_CAUSES.has(cause))setStatus('');
@@ -346,8 +351,7 @@ function render({index,playing,cause,time}) {
     if(changed)poseMore.show(index);poseMore.hold(playing);
     put('voice-instruction',narration?.cues[index]?.text||'');
     document.querySelectorAll('.move-row').forEach((row,i)=>{if(i===index)row.setAttribute('aria-current','step');else row.removeAttribute('aria-current');});
-    const list=$('move-list'),active=list.children[index];
-    if(active){const top=active.offsetTop;if(top<list.scrollTop||top+active.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=top-list.clientHeight/2+active.offsetHeight/2;}
+    showInList(index);
     const play=$('btn-play');play.setAttribute('aria-pressed',String(playing));sayPractice();
     const focused=document.activeElement;
     $('btn-prev').disabled=$('btn-first').disabled=index===0;

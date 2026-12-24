@@ -57,9 +57,8 @@ test('common spellings find the form itself',()=>{
 });
 
 test('a misspelled name is answered with the form that was meant, as a link that finds it',()=>{
- assert.deepEqual(find('con ji'),['chon-ji'],'found at once, so there is nothing to ask');
  // c for k, d for t, two wrong letters in a long name, and a number, which leaves Taebaek out.
- for(const [q,answer] of [['corio','Koryo'],['gee day','Jitae'],['pyangwan','Pyongwon'],['taegek sam jang','Taegeuk 3 (Sam Jang)']])assert.equal(said(q),`Did you mean ${answer}?`,q);
+ for(const [q,answer] of [['con ji','Chon-Ji'],['corio','Koryo'],['gee day','Jitae'],['pyangwan','Pyongwon'],['taegek sam jang','Taegeuk 3 (Sam Jang)']])assert.equal(said(q),`Did you mean ${answer}?`,q);
  for(const [q,answer] of [['korio','Did you mean Koryo?'],['coryo','Did you mean Koryo?'],['고려품새','Did you mean Koryo?'],['taebak','Did you mean Taebaek?'],['sipchin','Did you mean Sipjin?'],['gee tay','Did you mean Jitae?'],['pyongwan','Did you mean Pyongwon?'],
   ['dough san','Did you mean Do-San?'],['do son','Did you mean Do-San?'],['do dan','Did you mean Do-San?'],['do dan form','Did you mean Do-San?'],['wonhio','Did you mean Won-Hyo?'],['yulgock','Did you mean Yul-Gok?'],['jung goon','Did you mean Joong-Gun?'],
   ['tagook','Did you mean Taegeuk 1 to 8?'],['taekook 4','Did you mean Taegeuk 4 (Sa Jang)?'],['tegook sam jang','Did you mean Taegeuk 3 (Sam Jang)?'],['yee jang','Did you mean Taegeuk 2 (Yi Jang)?'],['koryo tutorial','Did you mean Koryo?'],['koryo and keumgang','Did you mean Koryo or Keumgang?']]){

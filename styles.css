@@ -764,6 +764,7 @@ p  { color: var(--gray-600); }
   .lesson-layout, .lesson-top, .move-panel, .info-section { display: block !important; }
   .lesson-study, .move-panel, .move-list { max-height: none !important; overflow: visible !important; }
   .move-list { columns: 2; column-gap: 8mm; }
+  .move-list .kihap-meaning { display: none; }   /* one line more, and the list of some forms would begin on a second sheet */
   .move-panel { margin-bottom: 12pt; }
 }
 

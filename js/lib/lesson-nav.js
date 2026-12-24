@@ -116,18 +116,23 @@ export function createPoseHistory({ win, player, count, path = LESSON_PATH, onPr
 
 /**
  * Full screen as a step in the browser's history, so that the Back button of a phone closes it and stays in the lesson.
- * - enter(): adds an entry with the same address, before the page changes, so that the entry below keeps its place on the page.
+ * - enter(): adds an entry, before the page changes, so that the entry below keeps its place on the page. The heading in the address (“#player”,
+ *   “#move-list”) has done its work and goes: on the way back a browser would jump there again, and take the focus from the button.
  * - leave(): full screen was closed with a button or a key: its entry goes, or the next Back would do nothing.
  * - isOn(): whether the page shows full screen now.
  * - onChange(on): Back, Forward, or a page that is opened again at such an entry: full screen is to be on or off.
- * The address never changes, so createPoseHistory sees nothing of this.
+ * The pose in the address stays, so createPoseHistory sees nothing of this.
  */
 export function createStudyHistory({ win, isOn, onChange }) {
   const here = () => win.history?.state?.study === true;
   let leaving = false;
   const enter = () => {
     // (A browser may refuse: Safari after a hundred entries in half a minute. Full screen works without one.)
-    try { win.history.pushState({ ...win.history.state, study: true }, '', win.location.href); } catch { /* Back leaves the lesson then, as it did before */ }
+    const { state } = win.history, [address, heading] = win.location.href.split('#');
+    try {
+      if (heading !== undefined) win.history.replaceState(state, '', address);
+      win.history.pushState({ ...state, study: true }, '', address);
+    } catch { /* Back leaves the lesson then, as it did before */ }
   };
   return {
     enter,
@@ -260,5 +265,6 @@ export const fullName = (pose) => pose.name + (pose.also ? ` (${pose.also})` : '
 
 /** Accessible description for the canvas: identifies the selected pose. */
 export function poseDescription(pose, index) {
-  return `3D character, ${placeName(officialLabel(pose), index)}: ${fullName(pose)}${pose.kihap ? ', kihap' : ''}.`;
+  const label = officialLabel(pose);   // the ready position and the return to it have no number, and their names say the rest
+  return `3D character${label ? `, ${placeName(label, index)}` : ''}: ${fullName(pose)}${pose.kihap ? ', kihap' : ''}.`;
 }

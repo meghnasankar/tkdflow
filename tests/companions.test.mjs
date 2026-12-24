@@ -20,7 +20,7 @@ const main=html=>html.slice(html.indexOf('<main'),html.indexOf('</main>'));
 const namesOf=f=>namesFile(f.category)&&JSON.parse(read(namesFile(f.category).slice(1)));
 const posesOf=f=>withNames(f.id==='taegeuk-1'?T1:createFormMotion(JSON.parse(read(`data/lessons/${f.id}.json`))).POSES,namesOf(f),f.id);
 const cuesOf=f=>JSON.parse(read(`data/narration/${f.id}.json`)).cues;
-const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)">(?:<p class="cp-part[^"]*">.*?<\/p>)?<p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><b class="cp-no">(.*?)<\/b> <a href="([^"]+)">([^<]+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-also">\([^<]*\)<\/span>)?(?: <span class="cp-ko">(.*?)<\/span>(?=<\/p>))?<\/p><p class="cp-meta">(?:<span class="cp-turn">([^<]*)<\/span>)?( ?<span class="cp-kihap">Kihap<\/span>)?( <span class="cp-meaning">\(a short shout\)<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
+const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)">(?:<p class="cp-part[^"]*">.*?<\/p>)?<p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><b class="cp-no">(.*?)<\/b> <a href="([^"]+)">([^<]+)<\/a> <span class="cp-name"[^>]*>([^<]*)<\/span>(?: <span class="cp-also">\([^<]*\)<\/span>)?(?: <span class="cp-ko">(.*?)<\/span>(?=<\/p>))?<\/p><p class="cp-meta">(?:<span class="cp-turn">([^<]*)<\/span>)?( ?<span class="cp-kihap">Kihap<\/span>)?( <span class="cp-meaning">\(a short shout\)<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
  .map(m=>({id:Number(m[1]),no:m[2].replace(/<[^>]+>/g,''),href:m[3],label:unescape(m[4]),name:unescape(m[5]),korean:m[6]?unescape(m[6]):'',turn:m[7]?unescape(m[7]):'',kihap:Boolean(m[8]),explained:Boolean(m[9]),say:unescape(m[10])}));
 
 test('every companion and the index are exactly what the generator builds; npm run check enforces it',()=>{
@@ -181,7 +181,7 @@ test('the wording explains what “(kick)” means, where a form has it, and cla
 test('every lesson links its own companion and the reading guide; the keyboard hint matches the player',()=>{
  for(const f of forms){
   const html=read(f.lessonUrl);
-  assert.ok(html.includes(`<p class="move-panel-link"><a href="/companions/${f.id}.html">Picture chart and text, to read or print</a></p>`),f.lessonUrl);
+  assert.ok(html.includes(`<p class="move-panel-link"><a href="/companions/${f.id}.html">Text version with pictures, to read or print</a></p>`),f.lessonUrl);
   assert.ok(html.includes('<p class="move-panel-link"><a href="/start-here.html#sh-reading">How to read movements and directions</a></p>'),f.lessonUrl);
   assert.ok(html.includes('<kbd>Home</kbd> <kbd>End</kbd> first/last pose,'),`${f.lessonUrl}: Home/End hint names poses`);
  }

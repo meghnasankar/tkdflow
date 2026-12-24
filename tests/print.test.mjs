@@ -2,7 +2,7 @@
    print style of every page that has none of its own. How the sheets look was checked by eye on real PDFs (docs/pose-pictures.md). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { canPrintChart, choosePaper, namesSheets, printPage, sheetRows } from '../js/lib/print-chart.js';
 import { titleOf } from '../js/lib/form-name.js';
 import { prepareSite, searchSite } from '../js/lib/site-search.js';
@@ -40,6 +40,7 @@ test('“Large print” stands among the choices on every sheet page, and prints
   for (const f of forms) {
     const labels = [...read(`companions/${f.id}.html`).matchAll(/<input type="radio" id="cp-paper-(\w+)" name="cp-paper"[^>]*>\s*([^<]+)</g)].map((m) => [m[1], m[2].trim()]);
     assert.deepEqual(labels, [['pictures', 'With pictures'], ['large', 'Large print, with pictures'], ['words', 'Words only'], ['names', 'Names only']], f.id);
+    assert.match(read(`companions/${f.id}.html`), /<span class="cp-paper-help">“Words only” has the instruction for each movement\. For a sheet to fill in, press “Test yourself” below\.<\/span><\/fieldset>/, f.id);
   }
   const p = open('koryo');
   choosePaper(p.$('#cp-paper')); assert.ok(p.has('.cp-main', 'prints-chart') && !p.has('.cp-main', 'prints-large'));
@@ -94,7 +95,7 @@ test('the names on paper say why a Korean name is missing, where one is, and not
     if (f.category === 'ata') { assert.equal(note, '', f.id); continue; }
     assert.equal(/Korean name (?:is missing|or)/.test(note), empty, `${f.id}: ${note}`); assert.equal(/Korean letters are missing/.test(note), letters, `${f.id}: ${note}`);
   }
-  assert.match(read('companions/koryo.html'), /cp-paper-gaps/); assert.match(read('companions/taebaek.html'), /cp-paper-gaps">“13 \(kick\)” and “18 \(kick\)”: the Korean name is that of the kick alone\./);
+  assert.match(read('companions/koryo.html'), /cp-paper-gaps/); assert.match(read('companions/taebaek.html'), /cp-paper-gaps">Movements 13 and 18, side kick \+ hammerfist: the Korean name is that of the kick alone\./);
   assert.match(print, /\.cp-main:not\(\.prints-names\) \.cp-paper-gaps \{ display: none; \}/);
 });
 
@@ -128,6 +129,13 @@ test('the second sheet of a chart says which form it belongs to, and begins a ro
   assert.match(ruleIn(print, '.cp-main.prints-chart:not(.is-test):not(.prints-large) .cp-poses .cp-on-chart'), /display: block;.*break-before: page/);
   // “2 (kick 1 of 2) Right side kick” took three lines below a picture, and then only four rows fit on a sheet of Letter: printed and looked at with all 23 forms.
   assert.match(ruleIn(print, '.cp-main:is(.prints-chart, .prints-names):not(.is-test) .cp-no-word'), /display: none/);
+  // Two in a row with the same name (Koryo’s side kicks, low and then high) read like a misprint without a count.
+  assert.match(ruleIn(print, '.cp-main:is(.prints-chart, .prints-names):not(.is-test) .cp-name[data-count]::after'), /content: " \(" attr\(data-count\) "\)"/);
+  for (const file of readdirSync(new URL('../companions/', import.meta.url)).filter((f) => f.endsWith('.html'))) {
+    const rows = [...read(`companions/${file}`).matchAll(/<b class="cp-no">(\d+)[^]*?class="cp-name"(?: data-count="(\d of \d)")?>([^<]*)</g)].map((m) => m.slice(1));
+    rows.forEach(([no, count, name], k) => { const same = rows.filter((r) => r[0] === no && r[2] === name); assert.equal(count, same.length > 1 ? `${same.indexOf(rows[k]) + 1} of ${same.length}` : undefined, `${file} ${no} ${name}`); });
+  }
+  assert.equal([...read('companions/koryo.html').matchAll(/data-count="/g)].length, 4);
   assert.match(read('companions/koryo.html'), /<b class="cp-no">2<span class="cp-no-word"> \(kick 1 of 2\)<\/span><\/b>/); assert.match(read('companions/koryo.html'), /A movement with more than one technique has its number more than once\./);
 });
 

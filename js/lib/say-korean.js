@@ -90,11 +90,11 @@ export function say(words, { rate, onWord, onEnd }) {
     const wait = (ms, then) => { clearTimeout(run.timer); run.timer = setTimeout(() => { if (mine()) then(); }, ms); };
     const next = () => { run.utterance = null; if (i + 1 < words.length) begin(i + 1); else finish(run, 'done'); };
     utterance.voice = voice; utterance.lang = word.lang === 'ko' ? 'ko-KR' : voice.lang.replace('_', '-'); utterance.rate = word.rate || rate;
-    // Some browsers never say that a word has ended. It can't take longer than this.
+    // Some browsers never say that a word has ended. It can't take longer than this: 0.4 seconds for a Korean syllable, 0.1 for an English letter.
     // A word that was stopped before it began can begin all the same. It is not wanted any more.
     utterance.onstart = () => {
       if (!mine()) { if (!now) quiet(); return; }
-      begun = true; wait((1500 + 400 * text.length) / rate, () => { run.utterance = null; quiet(); next(); }); onWord?.(i);
+      begun = true; wait((1500 + (word.lang === 'ko' ? 400 : 100) * text.length) / (word.rate || rate), () => { run.utterance = null; quiet(); next(); }); onWord?.(i);
     };
     // A word that “ends” without a start was not read. It is asked for once more.
     utterance.onend = () => { if (!mine()) return; if (begun) next(); else if (again) finish(run, 'failed'); else begin(i, true); };

@@ -396,6 +396,12 @@ test('half as fast is the view’s own pace, and a lost script is said on the pa
   assert.match(read('js/load-check.js'), /#bt-wait/); assert.match(renderPage(techniques[0], data), /data-load-failed="The moving figure could not load\."/);
 });
 
+test('every page that can say “could not load” shows the link to reload with it, not twenty seconds later', () => {
+  const known = read('js/load-check.js').match(/querySelectorAll\('([^']+)'\)\) \{\n    box/)[1].split(', ').map((id) => id.slice(1));
+  const pages = readdirSync(new URL('../', import.meta.url)).filter((f) => f.endsWith('.html')).filter((f) => /data-load-failed=/.test(read(f)) && /\/js\/load-check\.js/.test(read(f)));
+  assert.ok(pages.length > 25); for (const f of pages) assert.ok(known.some((id) => read(f).includes(`id="${id}"`)), `${f}: put its box into js/load-check.js`);
+});
+
 test('on a phone held sideways the whole figure and its buttons fit below the header while the steps are read', () => {
   const css = read('css/basic.css'), rule = css.slice(css.indexOf('@media (min-width: 640px) and (max-height: 430px)')).split('\n}\n')[0];
   const top = /\.bt-stage \{[^}]*position: sticky; top: calc\((\d+)px \+ (\d+)px\)/.exec(rule).slice(1).reduce((sum, n) => sum + Number(n), 0);

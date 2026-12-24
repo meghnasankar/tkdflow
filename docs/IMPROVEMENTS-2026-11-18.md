@@ -7979,3 +7979,22 @@ What visitors with weak eyes, teachers with a tablet and people who come back to
 - **"Movement", not "pose", where a place in a form is meant**, also in the practice plan, the theory questions and the help texts. "Pose" stays in the names of the buttons that go from one picture to the next, and in addresses.
 - **The label above a page title** has 10 pixels of space below it. It is a paragraph, and the rule for the text under the title had put it right onto the title on some twenty pages. No page is higher than before.
 - The step-by-step pages and the theory questions name forms like all other pages.
+
+### Repaired after the reviews
+
+Five reviews (code, words, screens, paper, and kept data) and two walks through the site (an instructor with a boy of ten; a woman of 67 with a tablet and a man of 35 who comes back). None found lost data or a broken lesson.
+
+- **Leaving full screen** jumped down to the list when the address ended in `#move-list`, and no button had the focus when it ended in `#player`: on the way back a browser goes to the heading in the address again. The heading now goes when full screen opens. The box with the list of movements shows the move that was reached.
+- **"Full screen" is on the picture**, and start-here.html still said "below the figure".
+- **Paper:** "(a short shout)" made the lesson of Taegeuk 2 one sheet longer on Letter; it is left out there. Two pictures in a row with the same name (Koryo, movements 2 and 6) have a count on the sheets that leave out the word. The labels of the test sheet stay on one line. Later sheets of a test say "Koryo · Sheet 2 of 3".
+- **What is on which sheet** stands beside the choice: the instructions are on "Words only", and "Test yourself" makes the sheet to fill in.
+- **The search** understands "taegeuk 2 movement 10 (kick)", "television", and "pose" for people who know the old word. start-here.html says how old sheets counted.
+- **The instruction of a move** has 16 pixels on screens from 600 pixels (13 before).
+- **"Leave full screen"** shows only its cross on phones up to 345 pixels with enlarged letters: with its words it lay over her head.
+- "Checklist" also in the links to the belt test, and "movement" in ten more sentences.
+
+#### Open
+
+- "My learning" moves more than before while it loads on a phone with a slow connection (0.24; 0.11 before), because the forms come first now.
+- On a tablet held sideways the name of the move begins higher or lower from move to move in full screen, as on a laptop.
+- Wishes of the visitors for later: a button for practice without hands beside Play, a list to jump to a movement in full screen, the ITF's own names first in ITF lessons, a finder for kicks with pictures, one place that says how to move everything to a new phone.

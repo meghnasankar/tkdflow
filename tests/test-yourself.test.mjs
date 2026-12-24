@@ -60,7 +60,7 @@ test('each lesson: starting the test hides name, instruction, turn and kihap of 
       assert.ok(!visible(p.$(`#pose-${n} .cp-head`)), `${id} pose ${n}: no Korean name either`);
       assert.ok(!visible(p.$(`#pose-${n} .cp-fig`)), `${id} pose ${n}: the picture would tell the move, and its arrow the turn`);
       const label = p.$(`#pose-${n} .cp-head a`).textContent, said = p.button(n).textContent;
-      if (label.includes('(')) assert.match(said, /^Movement \d+ \(picture \d of \d\)$/, `${id} pose ${n}: “${label}” does not tell the kick or the punch`);
+      if (label.includes('(')) assert.match(said, /^Movement \d+ \(\d of \d\)$/, `${id} pose ${n}: “${label}” does not tell the kick or the punch`);
       else assert.equal(said, label, `${id} pose ${n}`);
       assert.doesNotMatch(p.mark(n).getAttribute('aria-label'), /kick|punch|block|strike/, `${id} pose ${n}: nor does the name of its other button`);
       assert.equal(p.button(n).getAttribute('aria-expanded'), 'false');
@@ -171,7 +171,7 @@ test('the lower button goes through all hidden poses and keeps the focus; at the
     const n = i + 10 <= p.count ? i + 10 : i + 10 - p.count;
     if (n === 1) { assert.equal(next.textContent, 'Go to the start', 'from the end back to the front'); next.click(); }
     const asked = p.button(n).textContent;
-    assert.equal(next.textContent, `Show ${n === 1 ? 'the start' : n === p.count ? 'the end' : asked.replace('Movement', 'movement').replace('(picture ', '(')}`);
+    assert.equal(next.textContent, `Show ${n === 1 ? 'the start' : n === p.count ? 'the end' : asked.replace('Movement', 'movement')}`);
     assert.ok(p.row(n).classList.contains('is-next'));
     next.click();
     assert.ok(p.sees(n).includes('.cp-name'), `pose ${n}`);
@@ -197,7 +197,7 @@ test('marked poses are listed with the lesson link, can be gone through alone, a
   assert.deepEqual(items(), [['/koryo.html?pose=3#player', 'Movement 2 (kick 1 of 2) · Right side kick'], ['/koryo.html?pose=5#player', 'Movement 2 (strike) · Right knifehand strike']]);
   p.$('#cp-again').click();
   same(p.env.doc.activeElement, p.button(3), 'at the first of them');
-  assert.deepEqual(items().map((i) => i[1]), ['Movement 2 (picture 1 of 3)', 'Movement 2 (picture 3 of 3)']);
+  assert.deepEqual(items().map((i) => i[1]), ['Movement 2 (1 of 3)', 'Movement 2 (3 of 3)']);
   assert.ok(p.sees(4).includes('.cp-name') && !p.sees(3).length && !p.sees(5).length, 'only these are hidden');
   next.click(); assert.equal(next.textContent, 'Go to movement 2 (3 of 3)');
   next.click(); assert.equal(next.textContent, 'Show movement 2 (3 of 3)');
@@ -226,7 +226,7 @@ test('marked poses that are not neighbors: the button first goes to the next one
   next.click();
   assert.deepEqual(p.sees(18), [], 'the answer is not given yet');
   assert.deepEqual(p.env.doc.scrolls.map((s) => [s.element.id, s.options.block]), [['pose-17', 'start']], 'pose 17 is at the top, pose 18 after it');
-  assert.equal(p.$('#cp-status').textContent, `Next is movement 10 (picture 3 of 3). Before it: ${p.$('#pose-17 .cp-name').textContent}.`);
+  assert.equal(p.$('#cp-status').textContent, `Next is movement 10 (3 of 3). Before it: ${p.$('#pose-17 .cp-name').textContent}.`);
   same(p.env.doc.activeElement, next, 'focus stays on the button');
   assert.equal(next.textContent, 'Show movement 10 (3 of 3)');
   p.row(17).rect = { top: 80, bottom: 578 };
@@ -331,9 +331,9 @@ test('going to a pose: the one before it on top; in a low window the asked pose 
   assert.deepEqual(lineUp({ top: 1000 }, { top: 1300, bottom: 1900 }, 240), ['pose', 'start']);
 });
 
-test('a word that tells the answer becomes “picture 1 of 2”, counted over all pictures of the movement', () => {
+test('a word that tells the answer becomes “1 of 2”, counted over all pictures of the movement', () => {
   assert.deepEqual(testLabels(['Ready position', 'Movement 1', 'Movement 14 (kick)', 'Movement 14 (punch 1 of 2)', 'Movement 14 (punch 2 of 2)', 'Movement 16 (kick)', 'Movement 16 (punch)', 'Movements 3–4', 'Return']),
-    ['Ready position', 'Movement 1', 'Movement 14 (picture 1 of 3)', 'Movement 14 (picture 2 of 3)', 'Movement 14 (picture 3 of 3)', 'Movement 16 (picture 1 of 2)', 'Movement 16 (picture 2 of 2)', 'Movements 3–4', 'Return']);
+    ['Ready position', 'Movement 1', 'Movement 14 (1 of 3)', 'Movement 14 (2 of 3)', 'Movement 14 (3 of 3)', 'Movement 16 (1 of 2)', 'Movement 16 (2 of 2)', 'Movements 3–4', 'Return']);
 });
 
 test('“movement” stands in a part of its own in the button, which a phone only reads out; the words keep a space between them', async () => {
@@ -379,7 +379,9 @@ test('the page tells the sheet how many lines it has and where a new one begins'
     const t = await open(id); const list = t.$('.cp-poses'), rows = [...t.env.doc.querySelectorAll('.cp-poses li[id]')], want = testSheet(rows.length);
     assert.equal(list.classList.contains('is-long'), want.long, id); assert.equal(list.style['--lines'], String(want.lines), id);
     assert.deepEqual(rows.flatMap((li, i) => (li.classList.contains('begins-sheet') ? [i] : [])), rows.map((_, i) => i).filter((i) => i && i % want.perSheet === 0), id);
+    assert.deepEqual(rows.map((li) => li.dataset.sheet).filter(Boolean), id === 'koryo' ? ['Koryo · Sheet 2 of 3', 'Koryo · Sheet 3 of 3'] : [], 'sheets of a class get mixed up');
   }
+  assert.match(read('css/companion.css').replace(/\s+/g, ' '), /\.is-test:not\(\.hides-all\) \.cp-poses \.begins-sheet::before \{ content: attr\(data-sheet\); flex: 0 0 100%;/);
 });
 
 test('letters that a reader has enlarged stay large on the test sheet: one column in the order of the form, and no sheet that ends early', async () => {
@@ -403,7 +405,7 @@ test('the link in each lesson opens the text version ready for the test: every p
     const links = [...html.matchAll(/<p class="move-panel-link"><a href="([^"]+)">([^<]+)<\/a><\/p>/g)].map((m) => ({ at: m.index, href: m[1], text: m[2] })), test = links.find((l) => l.href === `/companions/${id}.html#test`);
     const list = html.indexOf('id="move-list"'), text = links.find((l) => l.href === `/companions/${id}.html`);
     assert.equal(test?.text, 'Test yourself: say the next move', id);
-    assert.equal(text?.text, 'Picture chart and text, to read or print', id);
+    assert.equal(text?.text, 'Text version with pictures, to read or print', id);
     assert.ok(test.at < text.at && text.at < list, `${id}: above the poses, practice first`);
     assert.match(read(`companions/${id}.html`), /<div class="cp-poses-head" id="test"><h2 id="cp-poses-title">Movements<\/h2>/, `${id}: without JavaScript the link leads to the poses`);
   }

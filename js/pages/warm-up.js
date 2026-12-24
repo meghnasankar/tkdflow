@@ -105,7 +105,13 @@ function setPaused(paused) {
   $('wu-pause').textContent = paused ? 'Go on' : 'Pause'; dialog.classList.toggle('is-paused', paused);
   moveOn(!paused); lock.hold(!paused); tick();
 }
+/** When the view came or went. The second tap of a double tap lands on what stands there by then: the whole view is a pause button. */
+let changed = -Infinity;
+document.addEventListener('click', (event) => { if (event.detail && performance.now() - changed < 400) { event.preventDefault(); event.stopPropagation(); } }, true);
+// Enter that is still held down from “Start” would press Pause over and over.
+dialog.addEventListener('keydown', (event) => { if (event.repeat && event.key === 'Enter') event.preventDefault(); });
 function start() {
+  changed = performance.now();
   now = steps(); shown = ''; step = null;
   tone.allow(); callFigure();
   dialog.showModal();
@@ -115,6 +121,7 @@ function start() {
 }
 /** Whichever way it was closed: End, Close, the link, or Escape. */
 function ended() {
+  changed = performance.now();
   run = null; stopTimer(); lock.hold(false); view?.rest(true); $('wu-said').textContent = '';
 }
 $('wu-start').addEventListener('click', start);

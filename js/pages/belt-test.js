@@ -42,7 +42,7 @@ function updateElsewhere(){
 }
 function render(){
  $('bt-form').value=form?form.id:'';
- $('bt-for').textContent=form?`This checklist is for ${form.name} (${STYLES[form.org]}).`:asked?`This checklist is for any ${STYLES[asked]} form.`:'This checklist is for any form.';
+ $('bt-for').textContent=form?`This checklist is for ${form.name}${form.name.endsWith(')')?`, ${STYLES[form.org]}`:` (${STYLES[form.org]})`}.`:asked?`This checklist is for any ${STYLES[asked]} form.`:'This checklist is for any form.';
  $('bt-address').textContent=printedAddress(form?.id,tournament,asked);
  for(const {el,kind,href,text} of links){
   const to=(style()||kind==='weeks')&&planLink(kind,form||{org:asked},forms,tournament);   // the practice plan opens for the same purpose, whatever the form

@@ -118,6 +118,18 @@ test('a voice that never says that it has ended does not stop the drill, and two
   assert.ok(calls.every((x, i) => !i || x.at - calls[i - 1].at >= 4000));
 });
 
+test('a voice that begins and never ends takes little more time than the words need', async (t) => {
+  // “Roundhouse kick” was counted like fifteen Korean syllables: one move stood for 14 seconds instead of 4
+  const p = await begin(t, { needs: null, url: '/drill.html?pace=4' }); p.pass(63); const calls = p.calls().filter((x) => x.lang === 'en-US'); assert.ok(calls.length >= 6, `${calls.length} moves in a minute`);
+});
+
+test('the second tap of a double tap neither pauses the drill that has just begun nor presses what stands there after it; keys are never held back', async (t) => {
+  const p = await page(t); p.pass(3.2); const tap = (id) => { const e = p.env.event('click', { bubbles: true, detail: 1 }); e.detail = 1; p.$(id).dispatchEvent(e); };
+  p.start(); p.pass(.15); tap('dr-see'); assert.notEqual(p.phase(), 'paused'); p.pass(.5); tap('dr-see'); assert.equal(p.phase(), 'paused', 'a tap on purpose does'); tap('dr-pause'); assert.notEqual(p.phase(), 'paused');
+  p.pass(4); tap('dr-stop'); assert.ok(!p.open()); p.pass(.15); tap('dr-again'); assert.ok(!p.open(), 'End twice does not begin again'); p.pass(.5); tap('dr-again'); assert.ok(p.open());
+  p.key(' '); assert.equal(p.phase(), 'paused', 'a key at once');
+});
+
 test('at the end: how many, what was called with a way to each page, and Again', async (t) => {
   const p = await begin(t, { url: '/drill.html?set=form&form=taegeuk-1&minutes=2&pace=4&say=en' }); p.pass(130);
   assert.ok(!p.open()); assert.equal(p.text('dr-end-title'), '30 moves called'); assert.equal(p.doc.activeElement.id, 'dr-end-title'); assert.equal(p.said.at(-1).text, 'Stop'); assert.ok(p.$('dr-room').hidden);

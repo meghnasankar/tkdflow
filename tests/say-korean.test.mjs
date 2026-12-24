@@ -219,6 +219,13 @@ test('English words are read by an English voice of the device, never by an onli
  assert.deepEqual([s.last.text,s.last.lang,s.last.rate,s.last.voice.name],['Low block','en-US',.95,'Samantha']);s.whole();assert.deepEqual([s.last.text,s.last.lang,s.last.rate],['아래막기','ko-KR',.85]);s.whole();assert.deepEqual(ends,['done']);
 });
 
+test('a voice that never tells the end is given up after the time that the word can need: letters count less than syllables',t=>{
+ dom(t);const s=speech(t,[YUNA,{name:'Samantha',voiceURI:'Samantha',lang:'en-US',localService:true,default:false}]),real=globalThis.setTimeout,waits=[];
+ globalThis.setTimeout=(fn,ms)=>{waits.push([fn,ms]);return 0;};t.after(()=>{globalThis.setTimeout=real;});
+ say([{lang:'en',text:'Roundhouse kick',rate:.95},'돌려차기'],{rate:.85,onEnd(){}});s.begin();assert.equal(Math.round(waits.at(-1)[1]),Math.round((1500+15*100)/.95));
+ waits.at(-1)[0]();assert.equal(s.last.text,'돌려차기');s.begin();assert.equal(Math.round(waits.at(-1)[1]),Math.round((1500+4*400)/.85));
+});
+
 test('a word that begins after it was stopped is silenced',t=>{
  dom(t);const s=speech(t);say(['하나'],{rate:1,onEnd(){}});hush();const n=s.canceled;s.speaking=true;s.last.onstart();assert.equal(s.canceled,n+1);
  say(['둘'],{rate:1,onEnd(){}});const old=s.last;s.speaking=true;hush();say(['셋'],{rate:1,onEnd(){}});const m=s.canceled;old.onstart();assert.equal(s.canceled,m,'the next word is not cut off with it');

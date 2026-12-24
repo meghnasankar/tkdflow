@@ -71,8 +71,8 @@ test('wrong answers are mistakes that people make: the same move with the other 
 
 test('the place that stands beside the question does not tell the answer, and the forms have the names of the other pages', () => {
   const { moves } = formOf('taegeuk-3');
-  assert.deepEqual([moves[2].place, moves[3].place, moves[1].place], ['Movement 2 (picture 1 of 3)', 'Movement 2 (picture 2 of 3)', 'Movement 1']);
-  for (const form of forms) for (const { place } of form.moves) assert.match(place, /^(Movements? [\d–]+( \(picture \d of \d\))?|Ready.*|End.*|Return.*)$/, `${form.id}: ${place}`);
+  assert.deepEqual([moves[2].place, moves[3].place, moves[1].place], ['Movement 2 (1 of 3)', 'Movement 2 (2 of 3)', 'Movement 1']);
+  for (const form of forms) for (const { place } of form.moves) assert.match(place, /^(Movements? [\d–]+( \(\d of \d\))?|Ready.*|End.*|Return.*)$/, `${form.id}: ${place}`);
   assert.equal(formOf('taegeuk-3').name, 'Taegeuk 3 (Sam Jang)'); assert.equal(formOf('koryo').name, 'Koryo');
 });
 

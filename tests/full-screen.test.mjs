@@ -65,6 +65,16 @@ test('closed with its button or a key, full screen leaves no entry behind: the n
   b.open();b.close();b.open();await wait(20);assert.equal(b.on(),true,'pressed again before the browser was done');await b.go(-1);assert.deepEqual(b.now(),[false,4,'?pose=5']);
  }finally{b.env.restore();}
 });
+test('the heading in the address goes when full screen opens: on the way out a browser would jump there and take the focus away',async()=>{
+ // “All 18 movements” leaves “#move-list”, a link to a place “#player”. Chrome then went to that list, 2,000 px below the figure, and no button had the focus.
+ const b=browser();try{
+  for(const [from,to] of [['?pose=5#player','?pose=5'],['#move-list','']]){
+   b.env.history.pushState(null,'','/koryo.html'+from);const {at}=b.env.history;b.open();
+   assert.deepEqual([b.env.history.at,b.env.location.search+b.env.location.hash,b.env.history.state?.study],[at+1,to,true]);
+   await b.go(-1);assert.deepEqual([b.on(),b.env.history.at,b.env.location.search+b.env.location.hash,b.env.history.state],[false,at,to,null],'the entry below has no heading either');
+  }
+ }finally{b.env.restore();}
+});
 test('a browser that refuses an entry still has full screen; a page opened again in it shows it; the pose that is kept does not take the mark away',async()=>{
  const b=browser();try{
   b.env.history.pushState=()=>{throw new Error('too many');};assert.doesNotThrow(()=>{b.open();b.close();});await wait(8);assert.equal(b.env.history.at,0,'and closing it does not leave the lesson');
@@ -97,6 +107,15 @@ test('in the lesson: the button and Escape leave full screen, and so does Back, 
   p.click('study-view');p.click('study-view');await wait(10);closed();
   p.click('study-view');p.env.doc.body.dispatchEvent(p.env.event('keydown',{key:'Escape',bubbles:true}));await wait(10);closed();
   p.click('btn-play');assert.ok(p.is('lesson-study'));assert.ok(p.$('player-region').querySelector('.mat-close'));await p.back();assert.deepEqual([p.is('lesson-study'),p.env.history.at],[false,0]);
+ }finally{await p.stop();}
+});
+
+test('the box with the list of movements shows the move that was reached in full screen, where the box is away',async()=>{
+ const p=await lesson('taegeuk-4');try{
+  const list=p.$('move-list'),away=()=>p.is('lesson-study');Object.defineProperty(list,'clientHeight',{get:()=>away()?0:200});
+  [...list.children].forEach((row,i)=>{Object.defineProperty(row,'offsetTop',{get:()=>away()?0:i*50});Object.defineProperty(row,'offsetHeight',{get:()=>away()?0:50});});
+  list.scrollTop=0;p.click('study-view');for(let i=0;i<12;i++)p.click('btn-next');assert.equal(p.player.index,12);assert.equal(list.scrollTop,0);
+  p.click('study-view');assert.ok(list.scrollTop<=600&&list.scrollTop+200>=650,`move 12 stands at 600 to 650, the box shows ${list.scrollTop} to ${list.scrollTop+200}`);
  }finally{await p.stop();}
 });
 

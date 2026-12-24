@@ -76,10 +76,11 @@ function paperNotes(rows, kicks) {
 export function gapsNote({ category, rows }) {
   if (category === 'ata') return '';   // a note of its own says that there are none
   const without = rows.some((r) => !r.names.length), noLetters = rows.some((r) => r.names.length && !r.names.some(({ lang }) => lang));
-  const kickOnly = rows.filter((r) => / \+ /.test(r.name) && / kick /.test(r.name) && r.names.length && !/ · /.test(r.names.map(({ text }) => text).join(''))).map((r) => `“${r.no}”`);
+  const kickOnly = rows.filter((r) => / \+ /.test(r.name) && / kick /.test(r.name) && r.names.length && !/ · /.test(r.names.map(({ text }) => text).join('')));
+  const words = [...new Set(kickOnly.map((r) => r.name.replace(/\b(?:Left|Right) /g, '').toLowerCase()))], numbers = kickOnly.map((r) => r.no.replace(/ \(.*$/, ''));
   return [
     without && noLetters ? 'Where a Korean name or its Korean letters are missing, we have no source for them.' : without ? 'Where the Korean name is missing, our sources have none that is certain.' : noLetters && 'Where the Korean letters are missing, we have no source for them.',
-    kickOnly.length && `${kickOnly.join(' and ')}: the Korean name is that of the kick alone.`,
+    kickOnly.length && `Movement${numbers.length > 1 ? 's' : ''} ${numbers.join(' and ')}, ${words.join(' and ')}: the Korean name is that of the kick alone.`,
   ].filter(Boolean).join(' ');
 }
 /** The way the stance faces after a pose, as on the floor pattern: the top is the way faced at the start. */
@@ -207,9 +208,13 @@ const renderNames = ({ namesNote: { text, sources }, words }) => `<section class
 ${sources.length ? `<ul>\n${sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('\n')}\n</ul>\n` : ''}${words.length ? `<p class="cp-words">In the glossary: ${words.map(([name, id]) => `<a href="/glossary.html#${id}">${esc(name)}</a>`).join(', ')}</p>\n` : ''}</section>
 `;
 
+/** Two places of a movement with the same name, one after the other (“Right side kick”, low and then high): the sheets that leave out “kick 1 of 2” say “1 of 2” behind the name. */
+const sameNames = (rows, { no, name }) => rows.filter((r) => r.name === name && r.no.replace(/ \(.*$/, '') === no.replace(/ \(.*$/, ''));
+const countOf = (rows, r, same = sameNames(rows, r)) => (same.length > 1 ? ` data-count="${same.indexOf(r) + 1} of ${same.length}"` : '');
+
 export function renderCompanion(c) {
   const firstKihap = c.rows.find((r) => r.kihap);
-  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${partLine(c, r)}${figure(r)}<p class="cp-head"><b class="cp-no">${numberMarkup(r.no)}</b> <a href="${c.lessonUrl}?pose=${r.n}#player">${esc(r.label)}</a> <span class="cp-name">${esc(r.name)}</span>${r.also ? ` <span class="cp-also">(${esc(r.also)})</span>` : ''}`
+  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${partLine(c, r)}${figure(r)}<p class="cp-head"><b class="cp-no">${numberMarkup(r.no)}</b> <a href="${c.lessonUrl}?pose=${r.n}#player">${esc(r.label)}</a> <span class="cp-name"${countOf(c.rows, r)}>${esc(r.name)}</span>${r.also ? ` <span class="cp-also">(${esc(r.also)})</span>` : ''}`
     + (r.names.length ? ` <span class="cp-ko">${r.names.map(({ text, lang }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : esc(text))).join('')}</span>` : '') + '</p>'
     + `<p class="cp-meta">${[r.turn && `<span class="cp-turn">${esc(r.turn)}</span>`, r.kihap && '<span class="cp-kihap">Kihap</span>', r === firstKihap && `<span class="cp-meaning">${KIHAP}</span>`].filter(Boolean).join(' ')}</p>`
     + `<p class="cp-say">${esc(r.say)}</p></li>`).join('\n');
@@ -228,7 +233,8 @@ export function renderCompanion(c) {
 <label for="cp-paper-pictures"><input type="radio" id="cp-paper-pictures" name="cp-paper" value="pictures" checked> With pictures</label>
 <label for="cp-paper-large"><input type="radio" id="cp-paper-large" name="cp-paper" value="large"> Large print, with pictures</label>
 <label for="cp-paper-words"><input type="radio" id="cp-paper-words" name="cp-paper" value="words"> Words only</label>
-<label for="cp-paper-names"><input type="radio" id="cp-paper-names" name="cp-paper" value="names"> Names only</label></fieldset>
+<label for="cp-paper-names"><input type="radio" id="cp-paper-names" name="cp-paper" value="names"> Names only</label>
+<span class="cp-paper-help">“Words only” has the instruction for each movement. For a sheet to fill in, press “Test yourself” below.</span></fieldset>
 <p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All sheets</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this sheet</button></p>
 </div></div>
 <div class="container cp-main prints-chart">

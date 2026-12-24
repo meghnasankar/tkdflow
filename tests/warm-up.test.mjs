@@ -154,6 +154,14 @@ test('Start leads through all ten steps, says each one once, sounds at each chan
   assert.deepEqual([...p.$('wu-over').querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')]), [['What to practice now', '/practice.html#pr-now'], ['For after practice', '#wu-after']]);
   p.$('wu-close').click(); assert.equal(p.dialog.open, false); p.$('wu-start').click(); assert.equal(p.text('wu-name'), 'March in place'); assert.equal(p.$('wu-over').hidden, true);
 });
+test('the second tap of a double tap and an Enter that is held down do not pause what has just begun', async (t) => {
+  const p = await page(t), tap = (el) => { const e = p.env.event('click', { bubbles: true }); e.detail = 1; el.dispatchEvent(e); };
+  p.$('wu-start').click(); p.pass(.2); tap(p.$('wu-words')); assert.equal(p.text('wu-pause'), 'Pause'); assert.equal(p.held(), 1);
+  p.pass(.6); tap(p.$('wu-words')); assert.equal(p.text('wu-pause'), 'Go on', 'a tap on purpose does'); tap(p.$('wu-pause'));
+  const held = p.env.event('keydown', { bubbles: true, cancelable: true, key: 'Enter' }); held.repeat = true; assert.equal(p.$('wu-pause').dispatchEvent(held), false);
+  const once = p.env.event('keydown', { bubbles: true, cancelable: true, key: 'Enter' }); assert.equal(p.$('wu-pause').dispatchEvent(once), true);
+  p.pass(1); p.$('wu-end').click(); assert.equal(p.dialog.open, false); let through = 0; p.doc.body.addEventListener('click', () => { through++; }); p.pass(.2); tap(p.$('wu-start')); assert.equal(through, 0, 'End twice presses nothing on the page'); assert.equal(p.dialog.open, false);
+});
 test('a press on Pause or anywhere on the view stops clock and screen lock; Next, Back and End work; after a sleep the right step is there', async (t) => {
   const p = await page(t); p.$('wu-start').click(); await settle(2); p.pass(LEAD + 5.1);
   p.$('wu-pause').click(); const at = p.text('wu-clock'); p.pass(20); await settle(1); assert.equal(p.text('wu-clock'), at); assert.equal(p.text('wu-pause'), 'Go on'); assert.equal(p.held(), 0);

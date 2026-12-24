@@ -80,7 +80,8 @@ test('the cards and guides of the Community use the words of the lesson, also wh
   const old = /\bstudy poses?\b|\bpose[- ]links?\b|\b(?:each|lesson) pose\b|\bposes and left/i;
   for (const [file, texts] of [['guides', guides.map((t) => `${t.title} ${t.body}`)], ['cards', cards.map((c) => [c.title, c.body, ...(c.tags || [])].join(' '))], ['pages', ['community.html', 'profile.html', 'koryo.html'].map((p) => plain(read(p)))]])
     for (const text of texts) assert.doesNotMatch(text, old, file);
-  assert.doesNotMatch(JSON.stringify(index), /\bstudy poses?\b|\bpose[- ]links?\b/i, 'search index');
+  // (`also`: words that are never shown. Somebody who knows the site from before may still type them.)
+  assert.doesNotMatch(JSON.stringify(index, (key, value) => (key === 'also' ? undefined : value)), /\bstudy poses?\b|\bpose[- ]links?\b/i, 'search index');
   // The database still has the first wording of the guides: what it answers is shown in the words of today.
   const seed = read('supabase/discussion-guides.sql');
   for (const guide of guides) {

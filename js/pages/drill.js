@@ -179,10 +179,12 @@ function show(state) {
 }
 
 const running = () => Boolean(drill) && drill.state.phase !== 'over';
+/** When the drill came or went. The second tap of a double tap lands on what stands there by then: the whole picture is a pause button. */
+let changed = -Infinity;
 function open() {
   const list = chosen(moves, choice);
   if (!list.length || running()) return;
-  shown = null; saidPhase = ''; counted = 0; $('dr-said').textContent = '';
+  changed = performance.now(); shown = null; saidPhase = ''; counted = 0; $('dr-said').textContent = '';
   beep.allow(); beeps = !sayReady();
   $('dr-page').hidden = true; $('dr-board').hidden = false; $('dr-board').dataset.screen = choice.screen;
   document.documentElement.classList.add('dr-open'); document.documentElement.classList.toggle('dr-light', choice.screen === 'light');
@@ -198,7 +200,7 @@ function open() {
 function goOn() { beep.allow(); beeps = !sayReady(); drill.goOn(performance.now()); }
 function toggle() { if (!running()) return; if (drill.state.phase === 'paused') goOn(); else drill.pause(); }
 function close({ finished }) {
-  clearInterval(ticking); lock.hold(false);
+  changed = performance.now(); clearInterval(ticking); lock.hold(false);
   const called = drill.called, words = canSay(choice.say === 'ko' && moves.style !== 'ata' ? [{ lang: 'ko', text: '그만' }] : [{ lang: 'en', text: 'Stop' }]);
   if (finished) { if (words.length) read(words, () => {}); else beep.beep(); }   // nobody looks at the phone when it is over
   document.documentElement.classList.remove('dr-open', 'dr-light');
@@ -220,6 +222,7 @@ function toTop(title) { title.focus({ preventScroll: true }); title.scrollIntoVi
 
 /* ── Presses and keys ── */
 function wire() {
+  document.addEventListener('click', (e) => { if (e.detail && performance.now() - changed < 400) { e.preventDefault(); e.stopPropagation(); } }, true);   // keys (detail 0) are never held back
   $('dr-setup').addEventListener('change', (e) => { if (!e.target.closest('#dr-moves')) readChoice(); });
   $('dr-setup').addEventListener('submit', (e) => { e.preventDefault(); open(); });
   $('dr-again').addEventListener('click', open);
@@ -246,7 +249,7 @@ function wire() {
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe($('dr-words'));
 }
 
-const problemOf = (json) => (Array.isArray(json?.first) && json.forms?.length > 0 ? null : 'no moves');
+const problemOf = (json) => (json && [json.groups, json.first, json.forms].every((list) => Array.isArray(list) && list.length) && json.forms.every((form) => form.moves && form.runs) ? null : 'no moves');
 async function begin() {
   try { data = await loadJSON('/data/drill.json', { validate: problemOf, timeoutMs: 60000 }); } catch { sayLost($('dr-wait'), 'The moves could not load.'); return; }
   if (history.state?.drill) history.replaceState(null, '');   // reloaded in the middle of a drill

@@ -16,6 +16,7 @@
 @media (scripting: none) { .cp-paper[hidden] { display: none !important; } }   /* no script will show it: no gap above the buttons */
 .cp-paper legend { float: left; font-weight: 700; }   /* (a legend is only in the row if it floats) */
 .cp-paper label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.cp-paper-help { flex: 1 0 100%; font-size: .86rem; }
 .cp-paper input { flex: none; width: 20px; height: 20px; accent-color: var(--red); }
 .cp-main { max-width: 760px; padding-top: 24px; padding-bottom: 56px; }
 .cp-note { color: var(--gray-600); line-height: 1.6; margin-bottom: 20px; }
@@ -208,6 +209,7 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .is-test:not(.hides-all) .cp-sheet:not(.cp-sheet-who) { display: none; }
   .is-test:not(.hides-all) .cp-sheet-who { height: 8mm; margin-bottom: 3pt; }
   .is-test:not(.hides-all) .cp-poses .begins-sheet { break-before: page; page-break-before: always; }
+  .is-test:not(.hides-all) .cp-poses .begins-sheet::before { content: attr(data-sheet); flex: 0 0 100%; margin-bottom: 2pt; font-size: .75rem; font-weight: 700; }   /* “Koryo · Sheet 2 of 3”: the sheets of a class get mixed up */
   .is-test .cp-meta, .is-test .cp-say { order: 2; margin: 0; padding: 1pt 0 0; font-size: .708rem; line-height: 1.1; }
   .is-test .cp-meta { flex: 0 0 auto; padding: 0 0 0 6pt; }
   .is-test .cp-say { flex: 0 0 100%; margin-bottom: .4mm; }
@@ -225,6 +227,7 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main.prints-chart:not(.is-test) > :not(.cp-note):not(.cp-print-url):not(.cp-poses) { display: none; }
   .cp-main.prints-chart:not(.is-test) .cp-say { display: none; }
   .cp-main:is(.prints-chart, .prints-names):not(.is-test) .cp-no-word { display: none; }   /* “8 (kick)”: the name beside it says it, and a second line of text would push a row to the next sheet */
+  .cp-main:is(.prints-chart, .prints-names):not(.is-test) .cp-name[data-count]::after { content: " (" attr(data-count) ")"; }   /* unless two in a row have the same name */
   /* The Korean names would need a second sheet for some forms: they are on the printout with the words. */
   .cp-main.prints-chart:not(.is-test) .cp-ko { display: none; }
   /* Safari prints everything 7 % larger as long as nothing is wider than the paper: then the last picture of a row had no room. A row says how wide it is. */
