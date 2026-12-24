@@ -34,6 +34,7 @@ function drawChoice() {
     replaceChildren($('fd-list'), now.group.lists.map((l) => h('option', { value: l.id }, l.note ? `${l.name} (${l.note})` : l.name)));
     $('fd-list').value = now.id;
   }
+  $('fd-tip').textContent = now.tip || ''; $('fd-tip').hidden = !now.tip;
   for (const box of ticks()) box.checked = choice.forms.includes(box.value);
   $('fd-own-count').textContent = `Forms on my list: ${choice.forms.length}`;
   $('fd-counts').hidden = now.counts.length < 2;

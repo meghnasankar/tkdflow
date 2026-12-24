@@ -58,8 +58,8 @@
       "rule": "One form is drawn, and the second form is the same for everyone who tests for that rank. Only for the 1st poom are both forms drawn.",
       "source": { "title": "Kukkiwon: Promotion Test Rules, in Korean", "edition": "as changed on June 1, 2026", "place": "Art. 17, pp. 5–6; Table 3, p. 23", "url": "https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=27&boardNo=973" },
       "lists": [
-        { "id": "kukkiwon-1-poom", "name": "1st poom", "note": "under 15", "counts": [2], "from": ["taegeuk-1", "taegeuk-2", "taegeuk-3", "taegeuk-4", "taegeuk-5", "taegeuk-6", "taegeuk-7", "taegeuk-8"] },
-        { "id": "kukkiwon-1-dan", "name": "1st dan", "note": "15 and over", "always": "taegeuk-8", "from": ["taegeuk-1", "taegeuk-2", "taegeuk-3", "taegeuk-4", "taegeuk-5", "taegeuk-6", "taegeuk-7"] },
+        { "id": "kukkiwon-1-poom", "name": "1st poom", "note": "under 15", "tip": "Told to show Koryo and one Taegeuk form? In the Kukkiwon’s table that is the test for the 2nd poom or dan.", "counts": [2], "from": ["taegeuk-1", "taegeuk-2", "taegeuk-3", "taegeuk-4", "taegeuk-5", "taegeuk-6", "taegeuk-7", "taegeuk-8"] },
+        { "id": "kukkiwon-1-dan", "name": "1st dan", "note": "15 and over", "tip": "Told to show Koryo and one Taegeuk form? In the Kukkiwon’s table that is the test for the 2nd poom or dan.", "always": "taegeuk-8", "from": ["taegeuk-1", "taegeuk-2", "taegeuk-3", "taegeuk-4", "taegeuk-5", "taegeuk-6", "taegeuk-7"] },
         { "id": "kukkiwon-2", "name": "2nd poom or dan", "always": "koryo", "from": ["taegeuk-1", "taegeuk-2", "taegeuk-3", "taegeuk-4", "taegeuk-5", "taegeuk-6", "taegeuk-7", "taegeuk-8"] },
         { "id": "kukkiwon-3", "name": "3rd poom or dan", "always": "keumgang", "from": ["taegeuk-1", "taegeuk-2", "taegeuk-3", "taegeuk-4", "taegeuk-5", "taegeuk-6", "taegeuk-7", "taegeuk-8", "koryo"] },
         { "id": "kukkiwon-4", "name": "4th poom or dan", "always": "taebaek", "from": ["taegeuk-1", "taegeuk-2", "taegeuk-3", "taegeuk-4", "taegeuk-5", "taegeuk-6", "taegeuk-7", "taegeuk-8", "koryo", "keumgang"] },

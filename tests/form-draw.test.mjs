@@ -263,3 +263,12 @@ test('the ring of the keyboard focus is white on the navy panel', () => {
   // The shadow of .btn-primary takes the place of the white halo in styles.css, and the blue ring alone has 2.4 to 1 on navy.
   assert.match(read('css/form-draw.css'), /\.fd-draw:focus-visible \{ outline-color: var\(--white\); \}/);
 });
+
+test('page: who was told to show Koryo for a first black belt learns which list that is', async (t) => {
+  const env = await open(t, '?list=kukkiwon-1-dan'), { $ } = env, told = /Told to show Koryo and one Taegeuk form\? .* 2nd poom or dan\./;
+  assert.ok(!$('fd-tip').hidden); assert.match($('fd-tip').textContent, told); assert.equal($('fd-list').getAttribute('aria-describedby'), 'fd-tip');
+  env.change('fd-list', 'kukkiwon-1-poom'); assert.match($('fd-tip').textContent, told);
+  for (const id of ['kukkiwon-2', 'kukkiwon-5']) { env.change('fd-list', id); assert.ok($('fd-tip').hidden && !$('fd-tip').textContent, id); }
+  env.change('fd-group', 'usatkd'); assert.ok($('fd-tip').hidden);
+  const second = data.groups.find((g) => g.id === 'kukkiwon').lists.find((l) => l.id === 'kukkiwon-2'); assert.equal(second.always, 'koryo'); assert.equal(second.from.length, 8);
+});
