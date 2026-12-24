@@ -14,7 +14,13 @@ html { scroll-behavior: auto; }   /* a link to a word goes there at once: on a p
 .gl-style label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .gl-style input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--red-dark); }
 .gl-both { margin: 0 0 12px; }
+.gl-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 16px; }
 .gl-summary { margin: 10px 0; font-weight: 600; color: var(--navy); }
+/* On a phone the sources were a quarter of the list: with the script they are shown on request, and always with a word that a link leads to. */
+.gl-from { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.script-on .gl-from[hidden] { display: inline-flex !important; visibility: hidden; }
+.gl-from input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--red-dark); }
+.script-on:not(.show-sources) .gl-entry:not(:target) :is(.gl-meta, .gl-note-source) { display: none; }
 .script-on .gl-summary:empty::before { content: "\00a0"; }   /* the same for the line with the count */
 .gl-intro { color: var(--gray-600); margin-bottom: 12px; }
 .gl-practice { margin: 0 0 16px; }
@@ -48,12 +54,13 @@ html { scroll-behavior: auto; }   /* a link to a word goes there at once: on a p
 .gl-org { display: inline-block; margin-left: 4px; padding: 0 8px; border: 1px solid var(--gray-300); border-radius: 10px; font-size: .78rem; font-weight: 600; line-height: 1.6; color: var(--gray-600); white-space: nowrap; }
 .gl-plain, .gl-also, .gl-more { margin: 4px 0 0; }
 .gl-also { font-size: .92rem; color: var(--gray-600); }
+.gl-see { margin: 8px 0 0; font-size: .92rem; }
 .gl-meta { margin: 8px 0 0; font-size: .88rem; color: var(--gray-600); }
 .gl-note-source { font-size: .88rem; color: var(--gray-600); }
-.gl-note a, .gl-also a, .gl-meta a, .gl-note-source a, .gl-source a { color: var(--red-dark); text-decoration: underline; }
+.gl-note a, .gl-also a, .gl-see a, .gl-meta a, .gl-note-source a, .gl-source a { color: var(--red-dark); text-decoration: underline; }
 /* A finger's 24 px for each link: the lines are that far apart, and a link fills its line without making it taller. */
-.gl-meta, .gl-note-source, .gl-source { line-height: max(24px, 1.7em); }
-.gl-meta a, .gl-note-source a, .gl-source a { padding-block: .25em; }
+.gl-see, .gl-meta, .gl-note-source, .gl-source { line-height: max(24px, 1.7em); }
+.gl-see a, .gl-meta a, .gl-note-source a, .gl-source a { padding-block: .25em; }
 .gl-note a { padding-block: .16em; }
 .gl-source { margin-top: 32px; font-size: .88rem; color: var(--gray-600); }
 .gl-source h3 { margin: 12px 0 0; font-size: 1rem; }
@@ -68,4 +75,5 @@ html { scroll-behavior: auto; }   /* a link to a word goes there at once: on a p
   .searching .gl-hero h1 + p { display: none; }
   .searching .page-hero.gl-hero { padding: 4px 0; }
   .searching .gl-main { padding-top: 8px; }
+  .searching .gl-from { display: none !important; }   /* the words found come first; the box is there again without a search */
 }

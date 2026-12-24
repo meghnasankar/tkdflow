@@ -98,6 +98,9 @@ const remember = () => { if (history.state?.org !== org) history.replaceState({ 
 
 const field = $('gl-q');
 $('gl-search').hidden = false;
+// The sources of the words: on the page for everybody, shown on request (css/glossary.css).
+const sources = $('gl-show-sources'), showSources = () => document.documentElement.classList.toggle('show-sources', sources.checked);
+$('gl-from').hidden = false; sources.addEventListener('change', showSources); showSources();
 $('gl-style').hidden = false;
 $('gl-search').addEventListener('submit', (e) => e.preventDefault());
 const askedStyle = () => { const asked = new URLSearchParams(location.search).get('org'); return Object.hasOwn(STYLES, asked ?? '') ? asked : savedStyle(storage()); };

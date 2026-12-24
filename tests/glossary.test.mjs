@@ -257,6 +257,25 @@ test('page: search by Korean, romanized or English words, shared in the address'
  }finally{b.restore();}
 });
 
+test('the sources stand in the page for everybody; with the script they are folded, shown on request and with a word that a link leads to',async()=>{
+ const html=read('glossary.html'),css=read('css/glossary.css');
+ // Without the script nothing is hidden: the rule needs the class of js/search-early.js.
+ assert.match(css,/\n\.script-on:not\(\.show-sources\) \.gl-entry:not\(:target\) :is\(\.gl-meta, \.gl-note-source\) \{ display: none; \}/);
+ assert.match(read('js/search-early.js'),/classList\.add\('script-on'\)/);
+ for(const t of data.terms)assert.match(new RegExp(`id="${t.id}"[^]*?</article>`).exec(html)[0],/<p class="gl-meta">Source: /,`${t.id}: its source is in the page`);
+ // The way to a lesson or to a page that shows the move is not a source: it stays.
+ for(const m of html.matchAll(/<p class="gl-meta">([^]*?)<\/p>/g))assert.doesNotMatch(m[1],/href="\//,m[1]);
+ assert.match(html,/<p class="gl-see"><a href="\/techniques\.html[^"]*">/);
+ const p=installDom({url:'https://tkdflow.com/glossary.html'}),$=id=>p.doc.getElementById(id);
+ try{
+  parseInto(p.doc,p.doc.body,html.slice(html.indexOf('<main'),html.indexOf('</main>')+7));await import('../js/pages/glossary.js?run=sources');await settle(2);
+  const box=$('gl-show-sources'),root=p.doc.documentElement;assert.equal($('gl-from').hidden,false);
+  assert.equal(root.classList.contains('show-sources'),false);
+  box.checked=true;box.dispatchEvent(p.event('change',{bubbles:true}));assert.equal(root.classList.contains('show-sources'),true);
+  box.checked=false;box.dispatchEvent(p.event('change',{bubbles:true}));assert.equal(root.classList.contains('show-sources'),false);
+ }finally{p.restore();}
+});
+
 test('a page opened with a search does not draw the whole list first, and shows it if the script does not come',async()=>{
  const html=read('glossary.html'),main=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7),css=read('css/glossary.css'),early=read('js/search-early.js');
  const env=installDom({url:'https://tkdflow.com/glossary.html?q=kick'});
@@ -318,8 +337,8 @@ test('the glossary is reachable from Start here and Community, not the header',(
 
 test('a link to a source has a finger’s 24 px: its lines are that far apart, and it fills its line',()=>{
  const css=read('css/glossary.css');
- assert.match(css,/\n\.gl-meta, \.gl-note-source, \.gl-source \{ line-height: max\(24px, 1\.7em\); \}/);
- const pad=/\n\.gl-meta a, \.gl-note-source a, \.gl-source a \{ padding-block: (\.\d+)em; \}/.exec(css);assert.ok(pad);
+ assert.match(css,/\n\.gl-see, \.gl-meta, \.gl-note-source, \.gl-source \{ line-height: max\(24px, 1\.7em\); \}/);
+ const pad=/\n\.gl-see a, \.gl-meta a, \.gl-note-source a, \.gl-source a \{ padding-block: (\.\d+)em; \}/.exec(css);assert.ok(pad);
  // The letters of the page's font are 17 px high at .88rem (14.08 px).
  assert.ok(17+2*Number(pad[1])*.88*16>=24);
 });
