@@ -243,9 +243,13 @@ test('the short word list: made from the word list, in the page without JavaScri
   // Two columns that the page itself has, about as long as each other: Safari makes none on paper. A name that is long, or has another in parentheses, takes two lines.
   const columns=sheet.split('<div class="wp-column">').slice(1),long=c=>[...c.matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g)].reduce((n,[,ko,en])=>n+(en.length>24||ko.includes(', or ')?2:1),c.split('<h4>').length*1.5);
   assert.equal(columns.length,2,org);assert.ok(Math.abs(long(columns[0])-long(columns[1]))<8,`${org}: ${columns.map(long)}`);assert.deepEqual([...sheet.matchAll(/<h4>(.*?)<\/h4>/g)].map(m=>m[1]),words.map(g=>g.title));
+  // Whoever prints both lists has two sheets of paper: each says what the parentheses mean, and where the words come from.
+  assert.match(html.split(`id="wp-sheet-${org}"`)[1].split('id="wp-sheet-')[0],/<p class="wp-foot">In parentheses: the name in our lessons.*tkdflow\.com\/glossary\.html<\/p>/);
   // One sheet at this size of letters: printed and looked at on Letter and A4. More words than this need another look.
   assert.ok(every.length<=(org==='wt'?71:55),`${org}: ${every.length} words, print the sheet again and look`);
  }
+ for(const org of ['wt','itf'])for(const t of shortWords(data,org).flatMap(g=>g.terms))if(t.lesson&&!t.means)assert.ok(!shortWords(data,org).flatMap(g=>g.terms).some(o=>o!==t&&o.english===t.lesson),`${t.id}: “${t.lesson}” is another word of this list, so say what this one is (means)`);
+ assert.match(html,/Dubaldangseong-chagi <span lang="ko">두발당성차기<\/span><\/dt><dd>Flying kick \(two front kicks in one jump\)<\/dd>/);
  assert.doesNotMatch(html.split('id="short-list"')[1].split('</section>')[0],/ hidden(?![^<]*<button)/,'only the button waits for the script');
  assert.match(html,/There is no list for ATA: we found none that is open to everyone\./);assert.match(html,/<p class="wp-back"><a href="#short-list">/);assert.match(read('glossary.html'),/href="\/words\.html#short-list"/);
 });

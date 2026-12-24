@@ -6,6 +6,7 @@
 .pp-main h2 { margin-bottom: 10px; font-size: clamp(1.4rem, 3vw, 1.85rem); }
 .pp-main h3 { font-size: 1.1rem; }
 .pp-first { margin-bottom: 14px; }
+.plan-kept .pp-first { display: none; }   /* they are for making a plan. js/plan-early.js knows before the page is drawn that there is one */
 .pp-small { font-size: .9rem; color: var(--gray-600); }
 /* These say changes to a screen reader, so they stay on the page while they are empty; only their distance goes. */
 .pp-main .pp-said:empty, .pp-main .pp-problem:empty, .pp-main .pp-small:empty { margin-top: 0; }
@@ -45,7 +46,8 @@
 .pp-ticks label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .pp-ticks input, .pp-check input { flex: none; width: 22px; height: 22px; accent-color: var(--red-dark); }
 .pp-problem { margin-top: 16px; font-weight: 700; color: var(--red-dark); }
-.pp-over { padding: 12px 16px; border-left: 3px solid var(--gold); background: var(--gold-light); color: #713F12; }
+.pp-again { margin-top: 20px; }
+.pp-over, .pp-again { padding: 12px 16px; border-left: 3px solid var(--gold); background: var(--gold-light); color: #713F12; }
 .pp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
 /* Several plans: one row for each. */
@@ -54,10 +56,11 @@
 .pp-plans-one { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 14px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); overflow-wrap: anywhere; }
 .pp-plans-one.is-open { border: 2px solid var(--navy); padding: 9px 13px; }
 .pp-plans-one > p:first-child { flex: 1 1 12rem; min-width: 0; }
-.pp-plans-one strong { display: block; color: var(--navy); }
+.pp-plans-one strong, .pp-stands { display: block; color: var(--navy); }
+.pp-stands::first-letter { text-transform: uppercase; }
 .pp-plans-do { display: flex; flex-wrap: wrap; gap: 8px; }
 .pp-plans-do .btn { min-height: 44px; }
-.pp-plans-list + .pp-small { margin-top: 8px; }
+.pp-plans .pp-actions, .pp-plans > .pp-small { margin-top: 10px; }
 
 /* The plan: today on top. */
 .pp-plan { margin-bottom: 48px; }
@@ -72,7 +75,7 @@
 .pp-next { margin-top: 6px; }
 .pp-missed { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--gray-200); }
 .pp-missed .btn { margin-top: 10px; }
-.pp-said { margin-top: 12px; font-weight: 700; color: var(--navy); }
+.pp-said { scroll-margin-top: 84px; margin-top: 12px; font-weight: 700; color: var(--navy); }
 .pp-check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding-right: 12px; font-weight: 700; color: var(--navy); cursor: pointer; }
 .pp-tasks { display: grid; gap: 6px; margin: 6px 0; padding-left: 20px; list-style: disc; color: var(--gray-800); overflow-wrap: anywhere; }
 .pp-tasks a, .pp-text a, .pp-note a { padding: 3px 0; }   /* 24 px for a finger */
@@ -87,11 +90,13 @@
 .pp-day-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 44px; }
 .pp-day-head > strong { margin-right: auto; }   /* a plan somebody sent: the date stays at the left */
 .pp-day.is-done .pp-tasks, .pp-day.is-done .pp-tasks a { color: var(--gray-500); }
-.pp-tools + .pp-small { margin-top: 10px; }
+.pp-link > * { margin-top: 10px; }
+.pp-plans-one .pp-link { flex: 1 1 100%; min-width: 0; }
+.pp-plans-one .pp-link > * { margin-top: 0; }
 #pp-kept { margin-top: 10px; }
-.pp-copy-box { display: grid; gap: 4px; margin-top: 10px; }
+.pp-copy-box { display: grid; gap: 4px; }
 .pp-copy-box[hidden] { display: none; }
-.pp-paper, .pp-box { display: none; }
+.pp-paper, .pp-box, .pp-the-day { display: none; }
 .pp-code, .pp-blank { display: none; }
 
 .pp-text h3 { margin: 26px 0 6px; }
@@ -100,7 +105,7 @@
 .pp-list { display: grid; gap: 8px; margin: 10px 0; padding-left: 22px; list-style: disc; color: var(--gray-600); line-height: 1.65; }
 ol.pp-list { list-style: decimal; }
 .pp-list strong { color: var(--gray-800); }
-@media (max-width: 480px) { .pp-actions .btn { flex: 1 1 100%; } }
+@media (max-width: 480px) { .pp-actions .btn { flex: 1 1 100%; } .pp-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); } .pp-tools .btn { padding-inline: 8px; } .pp-plans-do { gap: 6px; } .pp-plans-do .btn { padding-inline: 10px; } }   /* two in a row, so that the weeks are not far down */
 
 /* One or two sheets for the refrigerator: two columns, black on white, links as plain words. */
 /* After a reload the browser goes back to the old place, and then the plan is drawn above the text that stands there: the page must not follow that text down. */
@@ -109,20 +114,20 @@ ol.pp-list { list-style: decimal; }
 @media (forced-colors: active) { .pp-pick input:checked + span { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; } }
 @media print {
   @page { margin: 12mm; }
-  .page-hero, .pp-first, .pp-note, .pp-got, .pp-today, .pp-said, .pp-tools, .pp-main .pp-setup, .pp-text, .pp-copy-box, #pp-copied, #pp-kept, .pp-week-done, .navbar, .footer, .skip-link { display: none !important; }
+  .page-hero, .pp-first, .pp-note, .pp-got, .pp-today, .pp-said, .pp-tools, .pp-main .pp-setup, .pp-text, .pp-link, #pp-kept, .pp-week-done, .navbar, .footer, .skip-link { display: none !important; }
   .content-narrow.pp-main { max-width: none; padding: 0; }
-  .pp-plan { margin: 0; font-size: 9pt; line-height: 1.3; color: #000; }
+  .pp-plan { margin: 0; font-size: 9pt; line-height: 1.24; color: #000; }
   .pp-main h2 { margin: 0 0 2pt; font-size: 15pt; }
   .pp-main :focus { outline: 0; }
   .pp-plans, .pp-whose { display: none; }
   #pp-plan-title::before { content: "Practice plan: "; }
   .pp-blank:not([hidden]) { display: flex; gap: 4pt; margin-top: 5pt; } .pp-blank span { flex: 0 1 60mm; border-bottom: 1px solid #000; }
   .pp-code:not(:empty) { display: block; float: right; width: 34mm; margin: 0 0 2mm 5mm; }
-  .pp-code svg { display: block; width: 34mm; height: 34mm; margin: -2mm 0 0; }
+  .pp-code svg { display: block; width: 34mm; height: 34mm; }
   .pp-code p { font-size: 7.5pt; line-height: 1.2; text-align: center; }
   #pp-weeks { clear: right; }
   .pp-plan p, .pp-plan h3, .pp-plan li, .pp-plan a, .pp-plan span, .pp-day.is-done .pp-tasks, .pp-day.is-done .pp-tasks a { color: #000; }
-  .pp-fit { margin: 4pt 1px; padding: 4pt 6pt; border: 1px solid #000; background: none; }
+  .pp-fit { display: flow-root; margin: 4pt 1px; padding: 4pt 6pt; border: 1px solid #000; background: none; }   /* beside the code, not behind it */
   .pp-fit h3 { font-size: 10pt; } .pp-fit p { margin: 0; }
   #pp-weeks { columns: 2; column-gap: 8mm; margin-top: 4pt; }
   #pp-weeks.pp-many { columns: 3; column-gap: 5mm; font-size: 7.3pt; line-height: 1.17; }
@@ -132,7 +137,7 @@ ol.pp-list { list-style: decimal; }
   .pp-week summary { min-height: 0; padding: 3pt 0 1pt; break-after: avoid; } .pp-week summary::before { display: none; }
   .pp-week h3 { font-size: 11pt; }
   .pp-days-list { padding: 0; }
-  .pp-day { padding: 2pt 0; border-color: #999; break-inside: avoid; }
+  .pp-day { padding: 1.5pt 0; border-color: #999; break-inside: avoid; }
   .pp-day-head, .pp-check { min-height: 0; } .pp-check { gap: 5pt; }
   .pp-check input { width: 11pt; height: 11pt; accent-color: #000; }
   .pp-tasks { gap: 0; margin: 1pt 0 0; padding-left: 24pt; }
@@ -142,6 +147,7 @@ ol.pp-list { list-style: decimal; }
   .pp-press { display: none; }
   .pp-box { display: inline-block; width: 11pt; height: 11pt; margin-right: 5pt; border: 1px solid #000; }   /* a plan somebody sent: to check off with a pencil */
   .pp-many .pp-box { width: 9pt; height: 9pt; }
+  .pp-the-day { display: block; break-before: avoid; padding: 2pt 0; border-top: 1px solid #999; }
   /* No plan yet: the general one goes on paper, black on white. */
   body:has(#pp-plan[hidden]) :is(.page-hero, .pp-first, .pp-text) { display: block !important; }
   body:has(#pp-plan[hidden]) .page-hero { padding: 0; background: none; } body:has(#pp-plan[hidden]) .page-hero .container { padding: 0; }

@@ -24,6 +24,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
        term        the word in English letters, as its source spells it; `hangul` the same in Korean
        english     what the source calls it in English
        lesson      what the lessons call it, where that is another name (“High block” for the source's “Upward block”)
+       means       a few words for the lists, where the lessons' name alone would be another word of the list (“Front kick” for the flying kick)
        plain       one or two sentences that explain it, or null
        alias       another Korean name for the same technique, from the same pages: term, hangul, english; `lessons` if it is the one the lessons have
        spellings   other ways to write `term` in English letters, shown on the page
@@ -171,14 +172,15 @@ export function shortWords(data, org) {
 }
 export function renderShortLists(data) {
   const korean = (t) => `${esc(t.term)}${t.hangul ? ` <span lang="ko">${esc(t.hangul)}</span>` : ''}`;
-  const row = (t) => `<div><dt>${korean(t)}${t.alias ? `, or ${korean(t.alias)}` : ''}</dt><dd>${esc(t.english)}${t.lesson ? ` (${esc(t.lesson)})` : ''}</dd></div>`;
+  const row = (t) => `<div><dt>${korean(t)}${t.alias ? `, or ${korean(t.alias)}` : ''}</dt><dd>${esc(t.english)}${t.means || t.lesson ? ` (${esc(t.means || t.lesson)})` : ''}</dd></div>`;
   return Object.entries(STYLES).map(([org, name]) => {
-    const groups = shortWords(data, org), second = SHORT.indexOf(SECOND[org]), group = (g) => `<h4>${esc(g.title)}</h4>\n<dl>\n${g.terms.map(row).join('\n')}\n</dl>`;
+    const groups = shortWords(data, org), words = groups.flatMap((g) => g.terms), second = SHORT.indexOf(SECOND[org]), group = (g) => `<h4>${esc(g.title)}</h4>\n<dl>\n${g.terms.map(row).join('\n')}\n</dl>`;
     return `<div class="wp-sheet" id="wp-sheet-${org}">
-<h3>${esc(name)}: ${groups.reduce((n, g) => n + g.terms.length, 0)} words</h3>
+<h3>${esc(name)}: ${words.length} words</h3>
 <div class="wp-columns">
 ${[groups.slice(0, second), groups.slice(second)].map((some) => `<div class="wp-column">\n${some.map(group).join('\n')}\n</div>`).join('\n')}
 </div>
+<p class="wp-foot">In parentheses: the name in our lessons${words.some((t) => t.means) ? ', or what the word means' : ''}. Schools use different words and spellings. What your instructor teaches counts. All words with their sources: tkdflow.com/glossary.html</p>
 </div>`;
   }).join('\n');
 }

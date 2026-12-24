@@ -57,7 +57,7 @@ test('a wrong answer is clearly wrong: counted again from the lessons, the forms
       if (q.kind === 'first' || q.kind === 'last') for (const w of wrong) assert.ok(!clash(w.toLowerCase(), good.toLowerCase(), form.org), `${q.id}: ${w} beside ${good}`);
       if (q.kind === 'belt') { const gup = (s) => number(s)[0]; for (const w of wrong) assert.ok(Math.abs(gup(w) - gup(good)) > 1, `${q.id}: ${w}`); }
       if (q.kind === 'word') {
-        const all = terms[form.org], term = all.find((t) => `word:${t.id}` === q.topic), named = (s) => all.filter((t) => (q.id.endsWith(':ko') ? t.term === s : s === t.english || s === `${t.english} (in the lessons: ${t.lesson})`));
+        const all = terms[form.org], term = all.find((t) => `word:${t.id}` === q.topic), named = (s) => all.filter((t) => (q.id.endsWith(':ko') ? t.term === s : s === t.english || s === `${t.english} (${t.means || `in the lessons: ${t.lesson}`})`));
         for (const w of wrong) { assert.ok(named(w).length, `${q.id}: ${w}`); assert.ok(named(w).some((t) => !tooClose(t, term)), `${q.id}: ${w}`); }
         if (q.id.endsWith(':ko')) assert.equal(all.filter((t) => data.words[form.org][t.id] !== undefined && t.english === term.english).length, 1, `${q.id}: only one word for it`);
       }
@@ -119,7 +119,7 @@ test('Hangul with a figure in it (2보맞서기) waits for the answer', () => {
 test('the wrong answers for a word are from its group or the one nearest to it, however few words the level has', () => {
   const near = { 'form-blocks': 'blocks', 'taegeuk-forms': 'training' }, random = seeded(29);
   each((form, questions) => {
-    const groups = groupWords(glossary, form.org), groupsOf = (name, isKorean) => groups.filter((g) => g.terms.some((t) => (isKorean ? t.term === name : name === t.english || name === `${t.english} (in the lessons: ${t.lesson})`))).map((g) => g.id);
+    const groups = groupWords(glossary, form.org), groupsOf = (name, isKorean) => groups.filter((g) => g.terms.some((t) => (isKorean ? t.term === name : name === t.english || name === `${t.english} (${t.means || `in the lessons: ${t.lesson}`})`))).map((g) => g.id);
     for (const q of questions.filter((x) => x.kind === 'word')) {
       const own = groups.find((g) => g.terms.some((t) => `word:${t.id}` === q.topic)).id;
       for (let n = 0; n < 4; n++) for (const { text } of askAs(q, 'choose', random).options) assert.ok(groupsOf(text, q.id.endsWith(':ko')).some((id) => id === own || id === near[own]) || (/geumgang/i.test(text) && /geumgang/.test(q.id)), `${form.id} ${q.id}: ${text}`);
@@ -155,6 +155,14 @@ test('another Korean name for the same technique is right too: on the screen, in
   assert.match(askAs(find('wt', 'taegeuk-1', 'word:naeryeo-makgi:en'), 'say').why, /Also called Arae-makgi, the name in the lessons\.$/);
   assert.equal(answerText(askAs(find('wt', 'taegeuk-1', 'word:an-makgi:ko'), 'say').answers), 'An-makgi, or Momtong-makgi');
   assert.equal(answerText(askAs(find('wt', 'koryo', 'word:ageumson-ap-chigi:ko'), 'say').answers), 'Ageumson-ap-chigi, or Kaljaebi (in the lessons)');
+});
+
+test('blue, red and the penalty are no commands: they are asked as words of a match', () => {
+  const asks = new Map(data.forms.filter((f) => f.org === 'wt').flatMap((f) => questionsFor(data, glossary, 'wt', f.id)).map((q) => [q.id, q.ask]));
+  for (const [id, term, english] of [['chung', 'Chung', 'Blue'], ['hong', 'Hong', 'Red'], ['gam-jeom', 'Gam-jeom', 'Penalty']]) {
+    assert.equal(asks.get(`word:${id}:en`), `In a match, what does “${term}” mean?`); assert.equal(asks.get(`word:${id}:ko`), `In a match, which word means “${english}”?`);
+  }
+  assert.equal(asks.get('word:kal-yeo:en'), 'What does the command “Kal-yeo” mean?');
 });
 
 test('a command is asked as a command, and no name that means two words is asked from English', () => {

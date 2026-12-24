@@ -905,11 +905,11 @@ test('the line about the study position keeps its room when Play makes it shorte
 test('My learning shows today’s practice from the plan of this browser, and nothing without a plan or after its day',async()=>{
  const {newPlan,setDone,addDays,localDay,planOf}=await import('../js/lib/practice-plan.js'),today=localDay();
  const plan=(from,more={})=>newPlan({forms:{koryo:'new','taegeuk-1':'known'},aim:'test',date:addDays(today,20),days:[0,1,2,3,4,5,6].filter(d=>d!==new Date(`${addDays(today,1)}T12:00:00`).getDay()),minutes:20,from,...more});
- const show=async value=>{
+ const show=async(value,more)=>{
   const env=installDom({url:'https://tkdflow.com/learning.html',fetch:fetchJson});const {doc,el}=env;
   doc.body.append(el('main',{id:'main'},el('p',{id:'learning-status'}),el('button',{type:'button',id:'learning-refresh'}),el('button',{type:'button',id:'learning-retry'}),el('a',{id:'learning-sign-in',href:'/auth.html'}),el('div',{id:'learning-import'},el('button',{type:'button',id:'learning-import-button'})),
    el('div',{id:'learning-tools',hidden:''},el('section',{id:'learning-plan',hidden:''}),el('section',{id:'learning-next',hidden:''}),el('p',{id:'learning-summary'}),el('div',{id:'learning-tabs'}),el('div',{id:'learning-order-field',hidden:''},el('select',{id:'learning-order'}))),el('div',{id:'learning-cards'})));
-  const svc=await service({mode:'browser'});if(value)localStorage.setItem('tkdflow.practicePlan.v1',value);
+  const svc=await service({mode:'browser'});if(value)localStorage.setItem('tkdflow.practicePlan.v1',value);if(more)localStorage.setItem('tkdflow.practicePlan.more.v1',more);
   await import(`../js/pages/learning.js?run=${++run}`);await settle(10);
   const box=doc.getElementById('learning-plan'),seen={hidden:Boolean(box.hidden),text:box.textContent,link:box.querySelector('a')?.getAttribute('href')};await done({...env,...svc});return seen;
  };
@@ -919,6 +919,6 @@ test('My learning shows today’s practice from the plan of this browser, and no
  for(const value of [null,'{',text({...plan(addDays(today,-9)),choice:{...plan(addDays(today,-9)).choice,date:today}})])assert.equal((await show(value)).hidden,true);
  assert.ok(planOf(plan(today),forms).sessions[0].day===today);
  // Two children on one phone: both, each with its name and its own way in.
- const two=await show(text({id:1,...plan(addDays(today,3),{name:'Ben'}),more:[{id:2,...plan(today,{name:'Mia'})}]}));
+ const two=await show(text({id:1,...plan(addDays(today,3),{name:'Ben'})}),text({more:[{id:2,...plan(today,{name:'Mia'})}]}));
  assert.match(two.text,/^Today’s practiceMiaAbout \d+ minutes:.*Open my planBenNo practice today\. Next: /);assert.equal(two.link,'/practice-plan.html?plan=2');
 });

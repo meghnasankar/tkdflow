@@ -3363,7 +3363,7 @@
     },
     {
      "name": "Finish",
-     "text": "The left wrist is in front of your forehead, about one fist away. The right fist is low, beside your body.",
+     "text": "The left wrist is in front of your forehead, about one fist away. The right fist is low, at the side line of your body and not farther out.",
      "from": "kta 42 57, wtf 17, kkw 49"
     },
     {
@@ -3391,6 +3391,10 @@
     }
    ],
    "mistakes": [
+    {
+     "text": "The low fist goes out past the side of your body.",
+     "from": "kta 57"
+    },
     {
      "text": "The foot drags along the floor before it lifts.",
      "from": "kta 57"

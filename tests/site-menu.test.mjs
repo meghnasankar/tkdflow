@@ -8,8 +8,8 @@ import { GUEST_KEY } from '../js/lib/learning-model.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-async function header(t) {
-  const env = installDom({ url: 'https://tkdflow.com/words.html' }), html = read('words.html'); t.after(() => env.restore());
+async function header(t, page = '/words.html') {
+  const env = installDom({ url: `https://tkdflow.com${page}` }), html = read(page.slice(1)); t.after(() => env.restore());
   for (const [from, to] of [['<header class="navbar"', '<!-- /layout:header -->'], ['<main', '</main>']]) { const at = html.indexOf(from); assert.ok(at > 0, from); parseInto(env.doc, env.doc.body, html.slice(at, html.indexOf(to, at) + (to === '</main>' ? 7 : 0))); }
   const toggle = env.doc.querySelector('.nav-toggle'), menu = env.doc.getElementById('site-nav');
   const nav = (await import('../js/site.js')).initNav(env.doc), links = menu.querySelectorAll('a');   // the script has made the account's links new
@@ -34,6 +34,13 @@ test('“My learning” stands in the folded menu for somebody who has begun or 
   assert.equal(mine().length, 1); assert.equal(mine()[0].querySelector('a').getAttribute('href'), '/learning.html');
   assert.deepEqual(names().slice(2, 5), ['Practice', 'My learning', 'Community']);
   localStorage.removeItem(GUEST_KEY); again(); assert.equal(mine().length, 0);
+});
+
+test('on the page “My learning” only its own entry is the page itself; Practice is the part of the site', async (t) => {
+  const { nav, menu } = await header(t, '/learning.html'), current = () => menu.querySelectorAll('a').filter((a) => a.getAttribute('aria-current')).map((a) => `${a.textContent.trim().split(' Words')[0]}: ${a.getAttribute('aria-current')}`);
+  assert.deepEqual(current(), ['Practice: page'], 'without the entry');
+  localStorage.setItem(GUEST_KEY, JSON.stringify({ version: 1, records: [{ form_id: 'koryo', saved: true }] })); nav.setOpen(true);
+  assert.deepEqual(current(), ['Practice: true', 'My learning: page']);
 });
 
 test('in a wide header there is no room for “My learning”: only the folded menu shows it', () => {

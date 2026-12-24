@@ -10,7 +10,7 @@ const pages = JSON.parse(read('layout/pages.json')).pages.map((p) => p.file), fo
 
 const OLD = ['(?:study|animation) (?:pose|position|mark)s?', 'reference (?:count|edition|performance)s?', 'official (?:movement )?counts?', 'counted movements?', 'movement (?:reference|sequence)s?',
   '(?:lesson )?companions?', 'catalog(?:s|ed|ue|ues|ued)?', 'curriculum order', '3D visuali[sz]ations?', 'step-through', 'study aids?', 'cross-?checks?', 'laterality', 'corroboration',
-  'technique groups?', 'editorial guidance', 'study space', 'explore', 'comprehensive', 'taekwondo journey'];
+  'technique groups?', 'editorial guidance', 'study space', 'explore', 'comprehensive', 'taekwondo journey', 'belt test plans?'];
 const OLD_WORDS = new RegExp(`\\b(?:${OLD.join('|')})\\b`, 'gi');
 
 /* Places that keep a word, each with its reason. */

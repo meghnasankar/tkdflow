@@ -53,8 +53,9 @@ function showLearningEntry(menu) {
   const there = menu.querySelector('.nav-mine'), wanted = hasLearning();
   if (there && !wanted) there.remove();
   if (there || !wanted) return;
-  const here = window.location.pathname === '/learning.html';
-  menu.querySelector('[data-nav="practice"]')?.closest('li').after(h('li', { class: 'nav-mine' },
+  const here = window.location.pathname === '/learning.html', practice = menu.querySelector('[data-nav="practice"]');
+  if (here) practice?.setAttribute('aria-current', 'true');   // the part of the site; the page itself is the next entry
+  practice?.closest('li').after(h('li', { class: 'nav-mine' },
     h('a', { href: '/learning.html', class: here ? 'active' : null, 'aria-current': here ? 'page' : null }, 'My learning')));
 }
 
