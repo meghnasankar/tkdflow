@@ -56,10 +56,11 @@ test('common spellings find the form itself',()=>{
 });
 
 test('a misspelled name is answered with the form that was meant, as a link that finds it',()=>{
+ assert.deepEqual(find('con ji'),['chon-ji'],'found at once, so there is nothing to ask');
  // c for k, d for t, two wrong letters in a long name, and a number, which leaves Taebaek out.
  for(const [q,answer] of [['corio','Koryo'],['gee day','Jitae'],['pyangwan','Pyongwon'],['taegek sam jang','Taegeuk Sam Jang']])assert.equal(said(q),`Did you mean ${answer}?`,q);
  for(const [q,answer] of [['korio','Did you mean Koryo?'],['coryo','Did you mean Koryo?'],['고려품새','Did you mean Koryo?'],['taebak','Did you mean Taebaek?'],['sipchin','Did you mean Sipjin?'],['gee tay','Did you mean Jitae?'],['pyongwan','Did you mean Pyongwon?'],
-  ['con ji','Did you mean Chon-Ji?'],['dough san','Did you mean Do-San?'],['do son','Did you mean Do-San?'],['do dan','Did you mean Do-San?'],['do dan form','Did you mean Do-San?'],['wonhio','Did you mean Won-Hyo?'],['yulgock','Did you mean Yul-Gok?'],['jung goon','Did you mean Joong-Gun?'],
+  ['dough san','Did you mean Do-San?'],['do son','Did you mean Do-San?'],['do dan','Did you mean Do-San?'],['do dan form','Did you mean Do-San?'],['wonhio','Did you mean Won-Hyo?'],['yulgock','Did you mean Yul-Gok?'],['jung goon','Did you mean Joong-Gun?'],
   ['tagook','Did you mean Taegeuk 1 to 8?'],['taekook 4','Did you mean Taegeuk Sa Jang?'],['tegook sam jang','Did you mean Taegeuk Sam Jang?'],['yee jang','Did you mean Taegeuk Yi Jang?'],['koryo tutorial','Did you mean Koryo?'],['koryo and keumgang','Did you mean Koryo or Keumgang?']]){
   assert.equal(said(q),answer,q);
   for(const link of parts(q).filter(p=>p.text)){
@@ -178,7 +179,7 @@ test('a whole question finds what its telling words find',()=>{
  assert.equal(said('what is choong'),'','the beginning of a name');assert.equal(find('taegeuk am jang')[0],'taegeuk-3','before “jang” a small word is a number that lacks a letter');
  // A technique: the forms whose picture shows it, or that have all the words, as in a plain search.
  assert.deepEqual(find('which forms have a side kick'),find('side kick'));assert.deepEqual(find('forms with a low block'),['taegeuk-1','chon-ji'],'and not those that only have “low” in “yellow”');
- for(const q of ['the','what','all'])assert.deepEqual(find(q),forms.filter(f=>matchesQuery(f,q)).map(f=>f.id));assert.deepEqual(find('all'),['jitae'],'alone, a small word is an ordinary one');
+ for(const q of ['the','what','all'])assert.deepEqual(find(q),forms.filter(f=>matchesQuery(f,q)).map(f=>f.id));assert.deepEqual(find('all'),['pyongwon'],'alone, a small word is an ordinary one');
  // A number word after “form” or “belt” is a number too.
  for(const [q,ids] of [['black belt form one',['koryo']],['black belt one',['koryo']],['yellow belt one',['taegeuk-1']],['yellow belt form one',['taegeuk-1']],['black belt poomsae two',['keumgang']],['yellow belt form number one',['taegeuk-1']],['what is the yellow belt form one',['taegeuk-1']]]){assert.deepEqual(find(q),ids,q);assert.deepEqual(find(q.replace('one','1').replace('two','2')),ids,q);}
  assert.deepEqual(find('ten'),['sipjin'],'ten is a word: only one to eight are numbers of their own');

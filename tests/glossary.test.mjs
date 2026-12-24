@@ -358,6 +358,6 @@ test('each of the eight Taegeuk forms has its name explained, with its number, i
  assert.equal(pages.size,8,'a page for each');
  // Who comes from a lesson finds its spelling of the sign here too.
  let signs=0;
- for(const f of wt){const sign=/trigram ☰ (?:<em>)?(\w+)|the (\w+) trigram/.exec(read(f.lessonUrl));if(sign){signs++;assert.match(data.terms.find(x=>x.term===f.name).plain,new RegExp(`\\b${sign[1]||sign[2]}\\b`),f.name);}}
- assert.ok(signs>=5);
+ for(const f of wt){const sign=/Its sign, (\w+), stands for/.exec(read(f.lessonUrl));if(sign){signs++;assert.match(data.terms.find(x=>x.term===f.name).plain,new RegExp(`\\b${sign[1]}\\b`),f.name);}}
+ assert.equal(signs,8);
 });

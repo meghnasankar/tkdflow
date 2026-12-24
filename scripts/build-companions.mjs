@@ -30,7 +30,8 @@ import { floorMap, drawing } from '../js/lib/floor-map.js';
 import { FLOOR_WORDS, readMap, BOOKS } from '../js/lib/floor-words.js';
 import { ORGS } from '../js/lib/catalog.js';
 import { LOOK, pictureFile } from './pose-picture-look.mjs';
-import { beltLine, aboutName, nameSources, moveNames, namesNote } from './form-notes.mjs';
+import { beltLine, aboutName, nameSources, nameTitle, signOf, floorLine, lineSign, seriesWord, moveNames, namesNote, glossaryTerm } from './form-notes.mjs';
+import { newIn, newsLine } from './form-news.mjs';
 import { withNames, nameLine } from '../js/lib/move-names.js';
 import { renderCompanionJudged } from './form-judging.mjs';
 
@@ -64,12 +65,11 @@ export const turnText = (turn) => (turn ? `${turn.side === 'left' ? '↶' : '↷
 export const lessonCount = (form) => ({ term: 'movements', value: form.moves });
 export const countPhrase = ({ term, value }) => `${value} ${term}`;
 
-/** Reference edition and links exactly as the lesson keeps them. */
+/** Reference edition and links of a lesson. Taegeuk 1 has no file in data/lessons, so its own stand in layout/pages.json. */
 export function lessonReferences(form) {
   if (form.id === 'taegeuk-1') {
-    const m = read(form.lessonUrl).match(/Sequence and kihap reference: <a href="(https:[^"]+)"[^>]*>([^<]+)<\/a>/);
-    if (!m) throw new Error('taegeuk-1.html: reference link not found');
-    return { label: 'Sequence and kihap reference', sources: [{ url: m[1], title: m[2] }] };
+    const { label, url, title } = JSON.parse(read('layout/pages.json')).pages.find((p) => p.file === form.lessonUrl).reference;
+    return { label, sources: [{ url, title }] };
   }
   const data = JSON.parse(read(`data/lessons/${form.id}.json`));
   return { label: data.referenceLabel, sources: data.sources.map((s) => ({ url: s.url, title: s.title, pdfPages: s.pdfPages || null })) };
@@ -123,13 +123,13 @@ const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" c
 /** The words of the glossary that name whole techniques of this form, as the form spells them: [name, id of the word]. */
 const GLOSSARY = JSON.parse(read('data/glossary.json')).terms;
 export function glossaryWords(form, poses) {
-  const itf = form.category === 'itf', found = new Map(), bare = (s) => s.replace(/\s/g, '');
+  const itf = form.category === 'itf', found = new Map();
   for (const { korean, roman } of poses) for (const [i, part] of roman.split(' · ').entries()) {
-    const name = part.replace(/^(?:Wen|Oreun)-/, ''), hangul = bare((korean.split(' · ')[i] ?? '').replace(/^(?:왼|오른) /, ''));
+    const name = part.replace(/^(?:Wen|Oreun)-/, ''), hangul = (korean.split(' · ')[i] ?? '').replace(/^(?:왼|오른) /, '');
     // An ITF name says stance (“Gunnun So”), tool and height too. The technique is its end: the longest word that the glossary has.
     const terms = itf
-      ? [GLOSSARY.find((t) => t.org === 'itf' && t.term === `${part.split(' So ')[0]} Sogi`), GLOSSARY.filter((t) => t.org === 'itf' && part.endsWith(t.term)).sort((a, b) => b.term.length - a.term.length)[0]]
-      : [hangul && GLOSSARY.find((t) => t.org !== 'itf' && [t.hangul, t.alias?.hangul].some((word) => word && bare(word) === hangul))];
+      ? [GLOSSARY.find((t) => t.org === 'itf' && t.term === `${part.split(' So ')[0]} Sogi`), glossaryTerm('itf', '', part)]
+      : [glossaryTerm('wt', hangul)];
     for (const term of terms) if (term && !found.has(term.id)) found.set(term.id, itf ? term.term : name[0].toUpperCase() + name.slice(1));
   }
   return [...found].map(([id, name]) => [name, id]);
@@ -144,7 +144,7 @@ export function companion(form) {
   return {
     id: form.id, name: form.name, korean: form.koreanName, category: form.category, floor: floorMap(floorPlan({ poses, plans })), style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
     count: lessonCount(form), references: lessonReferences(form),
-    belt: beltLine(form).join(': '), about: aboutName(form), nameSources: nameSources(form), sideways: sideways(plans), judged: renderCompanionJudged(form),
+    belt: beltLine(form).join(': '), about: aboutName(form), nameSources: nameSources(form), nameTitle: nameTitle(form), sign: signOf(form), line: floorLine(form), word: seriesWord(form), news: newsLine(form), sideways: sideways(plans), judged: renderCompanionJudged(form),
     namesNote: namesNote(form), words: glossaryWords(form, poses),
     rows: poses.map((pose, i) => ({
       n: i + 1, part: parts.find((part) => part.poses[0] === i) || null, name: pose.name, names: nameLine(pose),
@@ -171,6 +171,10 @@ export function renderCompanion(c) {
     + (r.names.length ? ` <span class="cp-ko">${r.names.map(({ text, lang }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : esc(text))).join('')}</span>` : '') + '</p>'
     + `<p class="cp-meta"${r.n > 5 * PAPER_ROW && r.n % PAPER_ROW === 1 ? ` data-form="${esc(c.name)}"` : ''}><span class="cp-count">${esc(r.label)}</span>${r.turn ? ` <span class="cp-turn">${esc(r.turn)}</span>` : ''}${r.kihap ? ' <span class="cp-kihap">Kihap</span>' : ''}</p>`
     + `<p class="cp-say">${esc(r.say)}</p></li>`).join('\n');
+  // With these a form or two would need one sheet of paper more. The ITF patterns had the text about the name before, and have the room for it.
+  const screen = c.category === 'itf' ? '' : ' cp-screen';
+  // The Danish book is a reference for the movements too: it stands in one list only.
+  const nameList = c.nameSources.filter((s) => !c.references.sources.some(({ url }) => url === s.url));
   const sources = c.references.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>${pages(s)}</li>`).join('\n');
   return `<div class="page-hero cp-hero"><div class="container">
 <p class="section-label on-dark">Read and print companion</p>
@@ -186,7 +190,9 @@ export function renderCompanion(c) {
 <p class="cp-note"><span class="cp-note-counts">${esc(NOTE)}</span> ${esc(NOTE_SIDES)} <span id="cp-note-link">${esc(NOTE_LINK)}</span></p>
 <p class="cp-print-url">Lesson: https://tkdflow.com${c.lessonUrl}</p>
 <p class="cp-lacks">${esc(LACKS)}</p>
-${c.about ? `<p class="cp-about">${esc(c.about)}</p>\n` : ''}<p class="cp-to-poses"><a href="#cp-poses-title">Go to the poses</a></p>
+<p class="cp-about${screen}">${[esc(c.about), c.word && esc(`${c.word.term} ${c.word.text}`), c.sign && `Sign: ${esc(c.sign)}.`, c.line && `Line on the floor: ${lineSign(c.line)}, ${esc(c.line.text)}`].filter(Boolean).join(' ')}</p>
+<p class="cp-news">${esc(c.news)}</p>
+<p class="cp-to-poses"><a href="#cp-poses-title">Go to the poses</a></p>
 ${renderFloor(c)}
 ${testHead(c.id)}
 <p class="cp-note cp-fig-note">${esc(pictureNote(c.sideways))}</p>
@@ -195,13 +201,13 @@ ${rows}
 </ol>
 ${TEST_END}
 ${c.judged}
-${c.nameSources.length ? `<section class="cp-sources" aria-labelledby="cp-name-title">
-<h2 id="cp-name-title">Name, number and belt</h2>
+<section class="cp-sources${screen}" aria-labelledby="cp-name-title">
+<h2 id="cp-name-title">${c.nameTitle}</h2>
 <ul>
-${c.nameSources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('\n')}
+${nameList.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('\n')}
 </ul>
 </section>
-` : ''}<section class="cp-sources" aria-labelledby="cp-sources-title">
+<section class="cp-sources" aria-labelledby="cp-sources-title">
 <h2 id="cp-sources-title">Sources</h2>
 <p>${esc(c.references.label)}:</p>
 <ul>
@@ -252,9 +258,9 @@ function fill(html, marker, content, file) {
 
 export const FACTS = 'data/form-facts.json';
 /** Small public facts for the comparison page, from the same lesson data the
- *  companions use: study poses and the number of movements each lesson states. */
+ *  companions use: study poses, the number of movements each lesson states, and the names of what is new in the form. */
 export function renderFacts(list) {
-  const forms = Object.fromEntries(list.map((f) => { const c = companion(f); return [f.id, { studyPoses: c.rows.length, referenceCounts: c.count.value }]; }));
+  const forms = Object.fromEntries(list.map((f) => { const c = companion(f); return [f.id, { studyPoses: c.rows.length, referenceCounts: c.count.value, news: newIn(f).map((item) => item.name) }]; }));
   return JSON.stringify({ version: 1, forms }, null, 1) + '\n';
 }
 

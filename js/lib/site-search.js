@@ -6,7 +6,7 @@
      0 its name is exactly the words   1 its name begins with them   2 one name has them all   3 its names have them together (with its page's)
      4 its text has the words side by side   5 one paragraph has them all   6 its text has them all   7 as the beginning of longer words
    A group stands where its best answer stands. The events come later and always below. */
-import { normalize, plain, applyState, exactNameMatches, matchRank, firstForms, firstItfForm, nth, readQuery, saysStyle, SMALL_WORDS, STYLE_TERMS, DEFAULT_STATE, BELTS } from './catalog.js';
+import { normalize, plain, applyState, exactNameMatches, matchRank, firstForms, firstItfForm, nth, readQuery, saysStyle, SMALL_WORDS, STYLE_TERMS, SIGN_WORDS, signName, DEFAULT_STATE, BELTS } from './catalog.js';
 import { answerFor, wording, techniqueFor, letterDistance, soundKey } from './did-you-mean.js';
 
 export const MAX_QUERY = 80;
@@ -174,7 +174,7 @@ const link = (page, q, more = {}) => `${page}?${new URLSearchParams({ q, ...more
 const sentence = (s) => s[0].toUpperCase() + s.slice(1);
 
 /** What a form says about itself, without the technique in its picture: that would make every fifth form an answer to “side kick”. */
-const formWords = (f) => wordsOf([f.meaning, f.series, f.organization, ...(STYLE_TERMS[f.category] || []), 'forms', f.beltLabel, `${f.belt} belt`, f.difficultyLabel, f.description, ...(f.tags || [])].join(' '));
+const formWords = (f) => wordsOf([f.meaning, f.series, f.organization, ...(STYLE_TERMS[f.category] || []), ...(signName(f) ? SIGN_WORDS : []), 'forms', f.beltLabel, `${f.belt} belt`, f.difficultyLabel, f.description, ...(f.tags || [])].join(' '));
 /** The words beside a form's whole name (“poomsae” in “koryo poomsae”), or null if its name is not there. */
 function besideName(form, said) {
   const names = [form.name, form.koreanName, form.id, ...(form.aliases || [])].map(normalize);
@@ -200,6 +200,42 @@ function judgedForm(site, text) {
   const forms = ids ? site.forms.filter((form) => ids.has(form.id) && form.lessonUrl) : [];
   return forms.length === 1 ? forms[0] : null;
 }
+/* A question about a form, and not only its name: “what does koryo mean”, “koryo floor line”, “what is new in taegeuk 5”. The words of the question are
+   taken away, and what is left has to be a form. */
+const ABOUT = [
+  { words: ['line', 'lines', 'floor', 'diagram', 'yeonmuseon'], sign: 'line', says: 'the line on the floor', at: 'about-form' },
+  { words: ['new', 'introduced', 'techniques', 'moves', 'time'], sign: 'new', says: 'what is new in it', at: 'new-in-form' },
+  { words: ['mean', 'means', 'meaning', 'stand', 'stands', 'represent', 'represents', 'symbolize', 'symbolizes', 'symbol', ...SIGN_WORDS, 'named', 'after'], says: 'what it means', at: 'about-form' },
+];
+const oneOrTwo = (names) => (names.length > 3 ? `${names.slice(0, 3).join(', ')} and ${names.length - 3} more` : names.join(', '));
+function aboutForm({ forms }, asked) {
+  const said = wordsOf(asked.text);
+  for (const { words, sign, says, at } of ABOUT) {
+    if (!(sign ? said.includes(sign) : said.some((word) => words.includes(word)))) continue;
+    const name = asked.telling.filter((word) => !words.includes(word)).join(' '), signed = name && said.some((word) => SIGN_WORDS.includes(word)) && forms.filter((f) => signName(f) === name);
+    const ids = signed?.length ? new Set(signed.map((f) => f.id)) : name && exactNameMatches(forms, name);   // “jin trigram” is Taegeuk 4
+    const found = ids ? forms.filter((f) => ids.has(f.id) && f.lessonUrl && (sign !== 'line' || f.line)) : [];
+    if (found.length !== 1) continue;   // “taegeuk meaning” asks for all eight
+    const [form] = found, note = { line: form.line, new: oneOrTwo(form.news.map(([news]) => news)) }[sign] || form.description;
+    return [{ kind: 'about', form, rank: 0, title: `${form.name}: ${says}`, ko: form.koreanName, href: `/${form.lessonUrl}#${at}`, note }];
+  }
+  return [];
+}
+/** “Which form has the first knifehand block”: in each style the form in which it comes for the first time, at that pose. */
+const FIRST_TIME = /\b(?:which|what|when|where|in)\b.*\bfirst\b|\bfirst (?:form|poomsae|pattern|tul|time)\b.*\b(?:with|has|for)\b/i;
+const NO_TECHNIQUE = ['first', 'time', 'form', 'forms', 'poomsae', 'pattern', 'patterns', 'tul', 'use', 'used', 'come', 'comes', 'appear', 'appears', 'learned', 'taught', 'new'];
+function firstWith({ forms }, asked) {
+  if (!FIRST_TIME.test(asked.text)) return [];
+  const words = asked.telling.filter((word) => !NO_TECHNIQUE.includes(word)), wanted = words.length && readAsked(words.join(' '));
+  if (!wanted) return [];
+  const best = new Map();
+  for (const form of forms) for (const [name, pose] of form.news) {
+    const rank = nameRank([nameOf(name)], wanted), so = best.get(form.category);
+    if (rank < 3 && !(so?.rank <= rank)) best.set(form.category, { rank, form, name, pose });
+  }
+  return [...best.values()].map(({ form, name, pose }) => ({ kind: 'about', form, rank: 0, title: `${form.name}: ${name.toLowerCase()}`, ko: form.koreanName, href: `/${form.lessonUrl}?pose=${pose}#player`,
+    note: `For the first time in the ${form.organization} forms here, at pose ${pose}` }));
+}
 function lessons(site, asked) {
   const { forms } = site, printed = onPaper(site, asked.text);
   const judged = judgedForm(site, asked.text);
@@ -207,11 +243,13 @@ function lessons(site, asked) {
     note: 'What counts at a tournament, and the usual mistakes', more: { href: `/${judged.lessonUrl}`, text: 'Open the lesson' } }]);
   if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${form.name}: picture chart and text`, ko: form.koreanName, href: `/companions/${form.id}.html`,
     note: 'Every pose with its picture and its words, to read or print', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
-  const q = asked.text, exact = exactNameMatches(forms, q), item = (form, rank) => ({ kind: 'lesson', form, rank, title: form.name, ko: form.koreanName, href: `/${form.lessonUrl || `forms.html?q=${encodeURIComponent(form.name)}`}`,
+  const told = [...aboutForm(site, asked), ...firstWith(site, asked)], only = told.length === 1 ? new Set([told[0].form.id]) : null;
+  if (told.length > 1) return group('lessons', 'Form lessons', told);
+  const q = only ? told[0].form.name : asked.text, exact = exactNameMatches(forms, q), item = (form, rank) => ({ kind: 'lesson', form, rank, title: form.name, ko: form.koreanName, href: `/${form.lessonUrl || `forms.html?q=${encodeURIComponent(form.name)}`}`,
     note: [...(form.first ? [form.first.title, `usually learned as a ${form.first.learned}`] : [form.organization, form.beltLabel]), `${form.moves} movements`].join(' · '), more: form.lessonUrl ? { href: `/companions/${form.id}.html`, text: 'Read or print' } : null });
   const said = wordsOf(plain(q));
-  // A grade as the cards write it: “ninth kup” and “gup 9” are “9th gup”.
-  const read = said.includes('gup') ? readAsked(plain(q).replace(/\b(\d{1,2})(?= gup\b)/g, (n) => nth(Number(n))), site.formNames) : asked;
+  // A grade as the cards write it: “ninth kup” and “gup 9” are “9th gup”. “The 8 trigrams” are the trigrams.
+  const read = said.includes('gup') || said.includes('trigrams') ? readAsked(plain(q).replace(/\b(\d{1,2})(?= gup\b)/g, (n) => nth(Number(n))), site.formNames) : asked;
   const found = applyState(forms, { ...DEFAULT_STATE, q }).flatMap((form) => {
     const own = formWords(form), beside = besideName(form, said)?.filter((word) => !SMALL_WORDS.has(word));
     // Its whole name, and what a school calls it or what it says about itself: this form is meant. The last word may not be finished (“do san tu”).
@@ -229,7 +267,7 @@ function lessons(site, asked) {
     // ITF has no pattern for the 10th gup, and the word is mostly theirs.
     ...(form === tul ? { note: 'ITF white belts (10th gup) learn single exercises first. This is the first pattern, for the 9th gup.' } : {}) })),
   ...found.filter((i) => !starts.includes(i.form)).map((i) => ({ ...i, rank: Math.max(i.rank, 1) }))], { href: link('/forms.html', q), text: 'in the forms library' });
-  return group('lessons', 'Form lessons', found, { href: link('/forms.html', q), text: 'in the forms library' });
+  return group('lessons', 'Form lessons', [...told, ...found], { href: link('/forms.html', q), text: 'in the forms library' });
 }
 
 const someLessons = (site, ids) => {
@@ -323,7 +361,8 @@ export function searchSite(site, q, { accounts = true } = {}) {
     group('community', 'Discussion guides', places(site.guides, asked), { href: link('/community.html', asked.telling.join(' ')), text: 'in the discussions' }),
   ].filter(Boolean);
   const said = onPaper(site, asked.text) || judgedForm(site, asked.text) ? null : answerFor(site.forms, asked.text), told = (said?.range || (said?.series && groups.length && readQuery(asked.text).series)) && !asksForForms(asked.text) ? null : said;
-  const answer = told?.sure || !groups.some((g) => g.best < 2 && g.id !== 'lessons') ? told : null;
+  const direct = groups[0]?.items[0]?.kind === 'about';   // the question has its answer: nothing was misspelled
+  const answer = direct ? null : told?.sure || !groups.some((g) => g.best < 2 && g.id !== 'lessons') ? told : null;
   // Beside a good answer, words that only happen to stand in the same text say nothing: “stances … back out” for “back stance”. And the name of a
   // form that is not here is no beginning of another word: “In Wha” is not “What scores”.
   const best = Math.min(...groups.map((g) => g.best)), last = best === 0 ? 4 : best < 5 ? 5 : 7;

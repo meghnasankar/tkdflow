@@ -91,10 +91,10 @@ test('the note under the belt filter tells where a belt with a stripe is, and St
 });
 
 test('the ITF lessons give name and number together, the same in the text version, with the sources on the page', () => {
-  assert.deepEqual(Object.keys(notes.forms), Object.keys(ITF));
-  for (const [id, note] of Object.entries(notes.forms)) {
+  let seen = 0;
+  for (const [id, note] of Object.entries(notes.forms).filter(([id]) => ITF[id])) {
     const f = byId(id), text = `${f.description} ${note.text}`;
-    assert.match(text, new RegExp(`\\b${f.moves}\\b`), `${id}: the number`);
+    seen += 1; assert.match(text, new RegExp(`\\b${f.moves}\\b`), `${id}: the number`);
     assert.ok(note.sources.length >= 3, id);
     for (const file of [f.lessonUrl, `companions/${id}.html`]) {
       const html = read(file);
@@ -102,6 +102,7 @@ test('the ITF lessons give name and number together, the same in the text versio
       for (const s of note.sources) { assert.match(s.url, /^https:\/\//); assert.ok(html.includes(`href="${s.url.replace(/&/g, '&amp;')}"`), `${file}: ${s.url}`); }
     }
   }
+  assert.equal(seen, 6);
   assert.match(byId('yul-gok').description, /pen name/); assert.match(byId('joong-gun').description, /Ito Hirobumi/);
   assert.deepEqual(found('hiro-bumi ito'), ['joong-gun'], 'the ITF spelling finds it too');
 });

@@ -392,6 +392,15 @@ function onPoseLinkClick(e) {
   setStatus(`This page’s address now links to ${words}.`, 'copy', url);
 }
 
+/** “New in this form” links to poses of this very lesson: they are chosen as in the list, without loading the page again. */
+function onNewsClick(e) {
+  const link = e.target.closest('.form-news a');
+  if (!link || link.classList.contains('form-news-more') || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const index = Number(new URL(link.href, window.location.href).searchParams.get('pose')) - 1;
+  choose(() => player.select(index)); poseHistory.push(index); showView();
+}
+
 let copying = false;
 async function onCopyClick() {
   if (copying) return;
@@ -466,6 +475,7 @@ function init() {
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&closeTools())return;if(e.key==='Escape'&&document.body.classList.contains('lesson-study')){setStudy(false);$('study-view').focus();}});
   $('pose-link').addEventListener('click', onPoseLinkClick);
   $('btn-copy-link').addEventListener('click', onCopyClick);
+  $('about-form')?.addEventListener('click', onNewsClick);
   $('btn-share-pose').hidden = typeof navigator.share !== 'function';
   $('btn-share-pose').addEventListener('click', onShareClick);
   render({ index:0,from:0,playing:false,cause:'init',time:0 });

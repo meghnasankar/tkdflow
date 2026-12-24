@@ -1,0 +1,93 @@
+/* What comes for the first time in a form, in the series of its style: worked out from the lessons, for the lesson page, the text version,
+   the comparison and the search. A WT technique is told by its official Korean name (data/names-wt.json), because our English names put some
+   different ones together (“Elbow strike”); one that has no name in any source is only a step of our lesson and is left out. ITF patterns and
+   Songahm forms go by the groups of the technique finder. The stance counts by itself: a known block in a new stance is a new stance only. */
+import { readFileSync } from 'node:fs';
+import { lessonPoses } from './build-technique-index.mjs';
+import { glossaryTerm } from './form-notes.mjs';
+import { STANCE_NAMES } from '../js/lib/technique-names.js';
+
+const json = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
+const forms = json('data/forms.json').filter((f) => f.lessonUrl), basics = json('layout/basics.json').techniques;
+
+/** Two official names of one technique: which fist or which edge of the forearm it is, or that it stands in a ready stance. */
+const SAME = { '몸통 반대지르기': '몸통 지르기', '몸통 바로지르기': '몸통 지르기', '몸통 안막기': '안막기', '안팔목 바깥막기': '바깥막기', '통밀기준비': '통밀기' };
+/** Our words where the name in the lesson would be the same for two of them. */
+const WORDS = {
+  '손날 안치기': 'Inward knifehand strike', '손날 바깥치기': 'Outward knifehand strike', '등주먹 바깥치기': 'Outward backfist',
+  '손날 비틀어 바깥막기': 'Twisting knifehand high block', '손날 올려막기': 'Upward knifehand high block',
+  '손날 거들어 내려막기': 'Double knifehand low block', '바탕손 거들어 안막기': 'Assisted palm block', '바탕손 눌러막기': 'Pressing palm block',
+  '안팔목 헤쳐막기': 'Inner forearm opening block', '외산틀막기': 'Single mountain block', '헤쳐 산틀막기': 'Opening mountain block',
+  '팔굽 표적치기': 'Elbow strike into the palm', '팔굽 옆치기': 'Elbow strike to the side', '메주먹 표적치기': 'Target hammerfist to the side',
+  '거듭 옆차기': 'Two side kicks in a row', '두발당성차기': 'Double jump front kick', '뛰어 앞차기': 'Jump front kick',
+  '편손끝 엎어찌르기': 'Palm-down spearhand', '통밀기': 'Tongmilgi ready stance', '겹손준비': 'Ready stance with overlapped hands',
+};
+/** The ready stance at the start, as a stance: [stance, our words if it is more than that]. */
+const READY = {
+  '준비': ['parallel'], '기본준비': ['parallel'], '통밀기준비': ['parallel'], '겹손준비': ['closed'], '': ['parallel'],
+  'Narani Junbi Sogi': ['parallel', 'Parallel ready stance'], 'Moa Junbi Sogi A': ['closed', 'Closed ready stance A'], 'Moa Junbi Sogi B': ['closed', 'Closed ready stance B'],
+};
+const KINDS = [['Stances', /\bstance\b/i], ['Kicks', /\bkicks?\b/i], ['Blocks', /\b(?:block|guard)\b/i], ['Punches and strikes', /punch|strike|fist|spearhand|uppercut|elbow/i], ['Other moves', /./]];
+export const kindOf = (name) => KINDS.find(([, words]) => words.test(name))[0];
+const sentence = (s) => s.charAt(0).toUpperCase() + s.slice(1), bare = (s) => s.replace(/^(?:왼|오른|left|right)\s+/i, '');
+
+/** The techniques of one pose: [what tells them apart, our name, the Korean name, the ITF’s word]. */
+function movesOf({ pose, techniques }, style, i) {
+  if (style === 'wt') {
+    const names = pose.name.split(' + '), korean = pose.korean.split(' · ').filter(Boolean).map(bare);
+    return korean.filter((ko) => !(i === 0 && READY[ko]?.[0] === 'parallel' && ko !== '통밀기준비')).map((ko, n) => {
+      const key = SAME[ko] || ko;
+      return { key, name: WORDS[key] || sentence(bare(korean.length === names.length ? names[n] : pose.name)), korean: ko, itf: '' };
+    });
+  }
+  // “Annun Sogi” alone: the ITF names only the stance there. A bending ready stance is a stance, and counts as that.
+  if (i === 0 || (style === 'itf' && /\bSogi\b/.test(pose.roman))) return [];
+  return techniques.map((key) => ({ key, name: sentence(techniques.length > 1 ? key : bare(pose.name)), korean: pose.roman, itf: pose.itf.split(', ')[0].replace(/^L-stance$/, '') }));
+}
+function stanceOf({ pose, stance }, style, i) {
+  const [key, words] = i === 0 ? READY[style === 'itf' ? pose.roman : pose.korean] : [stance];
+  if (!key) return [];
+  const known = STANCE_NAMES[style][key], ours = style === 'itf' && key === 'crane' ? 'bending ready stance' : known?.[0] || `${key} stance`;
+  // The ITF’s own word for it, where it is another one: “L-stance”.
+  const other = style === 'itf' && key !== 'crane' ? known?.slice(1).find((name) => /-stance$| stance$/i.test(name)) : '';
+  // Each ready stance has a name of its own, but the feet are what counts: after it a closed stance is not new.
+  return [{ key: `stance:${key}`, name: sentence(words || ours), stance: key, itf: other || '' }, ...(words && key !== 'parallel' ? [{ key: words, name: words, stance: key, itf: '' }] : [])];
+}
+
+/** Where to read how it is done, or what the word means; the pages in techniques/ describe the WT way. */
+function moreOf(move, style) {
+  const page = style === 'wt' && basics.find((t) => (move.stance ? t.stance === move.stance : bare(t.hangul) === move.key));
+  if (page) return { href: `/techniques/${page.slug}.html`, text: 'step by step' };
+  const names = STANCE_NAMES[style][move.stance];
+  const term = names ? glossaryTerm(style, names.at(-1), names.at(-2)) : glossaryTerm(style, move.korean, move.korean);
+  return term ? { href: `/glossary.html#${term.id}`, text: 'meaning' } : null;
+}
+
+const all = new Map();
+for (const style of new Set(forms.map((f) => f.category))) {
+  const seen = new Set();
+  for (const form of forms.filter((f) => f.category === style)) {
+    const poses = lessonPoses(form), items = [];
+    poses.forEach((shown, i) => {
+      if (i === poses.length - 1) return;   // back to the ready stance
+      for (const move of [...stanceOf(shown, style, i), ...movesOf(shown, style, i)]) {
+        if (seen.has(move.key)) continue;
+        seen.add(move.key);
+        if (items.some((item) => item.pose === i + 1 && move.key === move.name && item.key.startsWith('stance:closed'))) items.pop();   // “Closed ready stance A” says it all
+        items.push({ ...move, pose: i + 1, kind: kindOf(move.name), href: `/${form.lessonUrl}?pose=${i + 1}#player`, more: moreOf(move, style) });
+      }
+    });
+    if (!items.length) throw new Error(`${form.id}: nothing new, and the pages have no words for that`);
+    all.set(form.id, items);
+  }
+}
+/** [{ name, itf, kind, pose, href, more }], in the order of the form. */
+export const newIn = (form) => all.get(form.id);
+/** The same by kind, in the order in which a class goes through them. */
+export const newByKind = (form) => KINDS.map(([kind]) => [kind, newIn(form).filter((item) => item.kind === kind)]).filter(([, items]) => items.length);
+export const newsTitle = (form) => (form.first ? 'The techniques of this form' : 'New in this form');
+/** For the text version: “low block, front kick (ITF: …)”. */
+export const newsLine = (form) => `${newsTitle(form)}: ${newByKind(form).flatMap(([, items]) => items).map(({ name, itf }) => name.charAt(0).toLowerCase() + name.slice(1) + (itf ? ` (ITF: ${itf})` : '')).join('; ')}.`;
+const ORG = { wt: 'WT', itf: 'ITF', ata: 'Songahm' };
+export const newsIntro = (form) => (form.first ? `It is the first ${ORG[form.category]} form, so everything in it is new. Each name opens its pose in this lesson.`
+  : `These come here for the first time in the ${ORG[form.category]} forms. Each name opens its pose in this lesson.`);

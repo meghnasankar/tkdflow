@@ -18,11 +18,12 @@ const main=html=>html.slice(html.indexOf('<main'),html.indexOf('</main>')+7);
 const plain=html=>html.replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 const posesOf=id=>id==='taegeuk-1'?T1_POSES:createFormMotion(JSON.parse(read(`data/lessons/${id}.json`))).POSES;
 
-test('above the player stand only the way back, the name and one line with style, belt and number of movements',()=>{
+test('above the player stand only the way back with the link to the meaning beside it, the name and one line with style, belt and number of movements',()=>{
  assert.equal(forms.length,23);
  for(const f of forms){
   const page=main(read(f.lessonUrl)),top=page.slice(page.indexOf('class="page-hero'),page.search(/<div class="lesson-layout[ "]/));
-  assert.deepEqual([...top.matchAll(/<(a|h1|p|ul|dl|button)\b/g)].map(m=>m[1]),['a','h1','p'],f.id);
+  assert.deepEqual([...top.matchAll(/<(a|h1|p|ul|dl|button)\b/g)].map(m=>m[1]),['a','a','h1','p'],f.id);
+  assert.match(top,/<div class="lesson-ways"><a [^>]*href="\/forms\.html">[^<]+<\/a> <a [^>]*href="#about-form">What it means<\/a><\/div>/,`${f.id}: both on one line, so the player stays where it is`);
   const line=/<p class="lesson-line">([^<]+)<\/p>/.exec(top)[1].split(' · ');
   assert.equal(line.at(-1),`${f.moves} movements`,f.id);
   if(f.first)assert.equal(line.at(-2).toLowerCase(),f.first.title.toLowerCase(),f.id);

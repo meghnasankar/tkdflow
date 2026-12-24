@@ -73,7 +73,7 @@ test('every source is a text with a title and a link, and nobody is said to have
  for(const [name,[,source]] of Object.entries(WT.names))assert.ok(Object.keys(WT.sources).some(key=>source.includes(key))||/glossary: /.test(source),`${name}: ${source}`);
  for(const f of forms){
   const part=read(f.lessonUrl).match(/<!-- layout:lesson-move-names -->([^]*?)<!-- \/layout/)[1],links=[...part.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
-  assert.match(part,/<h3>Korean names of the movements<\/h3>/);
+  assert.match(part,/<h3 id="move-names-sources">Korean names of the movements<\/h3>/);
   if(f.category==='ata'){assert.match(part,/<p>The movements have no Korean names here, because we found no source for them\.<\/p>/);assert.equal(links.length,0);continue;}
   assert.match(part,/Your school may use other words\./,f.id);
   if(f.category==='itf')assert.equal(links[0],ITF.sources.booklets[f.id].url,`${f.id}: its own booklet`);else assert.ok(links.includes(WT.sources['Kukkiwon 2011'].url));

@@ -82,7 +82,7 @@ test('the heading line states the lesson’s own count wording and value; source
   const listed=[...html.slice(html.indexOf('cp-sources-title'),html.indexOf('cp-names-title')).matchAll(/<li><a href="([^"]+)" rel="noopener">([^<]+)<\/a>( \(PDF pages (\d+)–(\d+)\))?<\/li>/g)]
    .map(m=>({url:unescape(m[1]),title:unescape(m[2]),pages:m[3]?[Number(m[4]),Number(m[5])]:null}));
   if(f.id==='taegeuk-1'){
-   const [,url,title]=lesson.match(/Sequence and kihap reference: <a href="([^"]+)"[^>]*>([^<]+)<\/a>/);
+   const [,url,title]=lesson.match(/<h3 id="movement-references">[^]*?<li><a href="([^"]+)"[^>]*>([^<]+)<\/a>/);
    assert.deepEqual(listed,[{url,title,pages:null}]);
   }else{
    const data=JSON.parse(read(`data/lessons/${f.id}.json`));

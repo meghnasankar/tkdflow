@@ -7,7 +7,7 @@ import { alsoCalled, choicesFor, groupWords, shuffle, tooClose } from './word-pr
 export const ROUND = 10;
 /** What is asked, in the order of a grading sheet. The page doesn't show these; the tests use them to see that each comes up. */
 export const KINDS = Object.freeze({
-  wt: ['count', 'sign', 'sign-of', 'sign-name', 'meaning', 'test', 'first', 'last', 'kihap', 'word', 'counting', 'history'],
+  wt: ['count', 'sign', 'sign-of', 'sign-name', 'meaning', 'line', 'test', 'first', 'last', 'kihap', 'word', 'counting', 'history'],
   itf: ['count', 'number', 'meaning', 'person', 'belt', 'first', 'last', 'word', 'counting', 'tenets', 'tenet', 'oath', 'colors', 'history'],
 });
 
@@ -65,6 +65,8 @@ function ofForm(form, all, called) {
       choose: { ask: `In which pattern does the number of movements stand for ${numberOf}?`, answer: text(form.name) },
       wrong: (random) => three(named.filter((f) => !(LIVES.includes(f.id) && LIVES.includes(form.id))), random).map((f) => text(f.name)) });
   }
+  // The name of Keumgang is that of a mountain, and so is its line: one gives the other away.
+  if (form.line) add('line', 'meaning', { ask: `What does the line on the floor of ${name} look like?`, answer: text(form.line.is), why: form.line.why, link: about, wrong: (random) => three(others.filter((f) => f.line), random).map((f) => text(f.line.is)) });
   // The first pattern is learned as a white belt or with the first stripe, so it isn't asked. The belt right beside the usual one is never a wrong answer: schools differ by one.
   if (form.belt && place) add('belt', 'belt', { ask: `What is the typical belt for ${name}?`, answer: text(form.belt), why: `${form.name} is usually learned with this belt: ${lower(form.belt)}. Schools can differ.`, link: lesson,
     wrong: (random) => three(others.filter((f) => Math.abs(all.indexOf(f) - place) > 1), random).map((f) => text(f.belt)) });

@@ -191,6 +191,7 @@ openLinkedPart();
 window.addEventListener('hashchange', openLinkedPart);
 // Only a link to a heading needs this file (see there).
 if (window.location?.hash) import('./lib/linked-place.js').then((m) => m.holdLinkedPlace()).catch(() => {});
+window.addEventListener('hashchange', () => { if (window.location.hash) import('./lib/linked-place.js').then((m) => m.followLinkedPart()).catch(() => {}); });
 initNav();
 renderAccountNav();
 watchAccountNav();

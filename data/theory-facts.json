@@ -1,5 +1,5 @@
 {
- "about": "What scripts/build-theory.mjs cannot take from another file of the site for the theory questions (theory.html): the wording of the questions about history, the clearly wrong answers for the tenets and the student oath, and what the Kukkiwon says of Koryo (“stands” is the short answer, “text” the sentence below it). The dates themselves come from the timeline in history.html (“event”).",
+ "about": "What scripts/build-theory.mjs cannot take from another file of the site for the theory questions (theory.html): the wording of the questions about history and the clearly wrong answers for the tenets and the student oath. What a form’s name means is in form-notes.json. The dates themselves come from the timeline in history.html (“event”).",
  "checked": "2026-12-24",
  "listed": [
   { "title": "International Taekwon-Do New Zealand: syllabus sheets for the color belts", "where": "each sheet has a theory part, with Korean words, the history of the pattern, belt colors, tenets, the oath and the founder", "url": "https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Syllabus-Check-Sheets.pdf" },
@@ -15,8 +15,5 @@
   { "id": "wt", "org": "wt", "from": "taegeuk-7", "event": "wt-founded", "ask": "When was World Taekwondo (WT) founded?" }
  ],
  "notTenets": ["Speed", "Victory", "Flexibility", "Luck"],
- "notInOath": ["To win every match", "To earn a black belt in three years", "To learn a new pattern every month", "To break a board at every test"],
- "names": {
-  "koryo": { "stands": "The Goryeo Kingdom", "text": "The Kukkiwon says that the form stands for the seonbae: people who were strong in martial arts, upright and learned.", "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1356&menuLevel=3&menuNo=72" }
- }
+ "notInOath": ["To win every match", "To earn a black belt in three years", "To learn a new pattern every month", "To break a board at every test"]
 }

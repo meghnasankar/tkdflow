@@ -1,5 +1,5 @@
 {
- "about": "What the six ITF lessons and their text versions say about name and number, after the description in forms.json, and where the belts of the ITF patterns come from. Used by scripts/form-notes.mjs. “asked” has the same in a few words, as an answer on the page with the theory questions (scripts/build-theory.mjs). It is not in forms.json because the library's search reads that file: “30” or “map” would find a pattern by accident.",
+ "about": "What the lessons and their text versions say about the name of a form, after the description in forms.json: what it means, for a Taegeuk form its sign, for the WT forms the line on the floor, for the ITF patterns also the number; and where the belts of the ITF patterns come from. This is the one place for it. Used by scripts/form-notes.mjs. “asked” has the same in a few words, as an answer on the page with the theory questions (scripts/build-theory.mjs). It is not in forms.json because the library's search reads that file: “30” or “map” would find a pattern by accident.",
  "checked": "2026-12-24",
  "belts": {
   "note": "The grade beside a pattern is the one a student holds while learning it for the next test. All of these agree.",
@@ -27,6 +27,224 @@
   ]
  },
  "forms": {
+  "taegeuk-1": {
+   "sign": "☰ Keon",
+   "text": "Each Taegeuk form has a sign of three lines, called a gwae or trigram. Heaven stands for the beginning of all things, and this form is where you begin. So learn its basic movements correctly.",
+   "line": {"sign": "王", "text": "the Chinese character for “king.” All eight Taegeuk forms have the same one."},
+   "sources": [
+    {
+     "title": "Kukkiwon: Taegeuk 1 Jang",
+     "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1347&menuLevel=3&menuNo=72"
+    },
+    {
+     "title": "Danish Taekwondo Federation: official Taegeuk book, 1999 (PDF, in Danish)",
+     "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf"
+    }
+   ]
+  },
+  "taegeuk-2": {
+   "sign": "☱ Tae",
+   "text": "The lake is calm on top and deep below, so the form is gentle on the outside and firm on the inside. Keep your breath and your feelings calm. In old texts the sign also stands for joy.",
+   "line": {"sign": "王", "text": "the Chinese character for “king.” All eight Taegeuk forms have the same one."},
+   "sources": [
+    {
+     "title": "Kukkiwon: Taegeuk 2 Jang",
+     "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1349&menuLevel=3&menuNo=72"
+    },
+    {
+     "title": "Danish Taekwondo Federation: official Taegeuk book, 1999 (PDF, in Danish)",
+     "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf"
+    },
+    {
+     "title": "Academy of Korean Studies, Encyclopedia of Korean Culture: the eight signs (in Korean)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059705"
+    }
+   ]
+  },
+  "taegeuk-3": {
+   "sign": "☲ Ri",
+   "text": "Fire gives warmth and light, but a fire that nobody controls does not help. So do the form with courage and with control. Follow each block at once with your own attack.",
+   "line": {"sign": "王", "text": "the Chinese character for “king.” All eight Taegeuk forms have the same one."},
+   "sources": [
+    {
+     "title": "Kukkiwon: Taegeuk 3 Jang",
+     "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1350&menuLevel=3&menuNo=72"
+    },
+    {
+     "title": "Danish Taekwondo Federation: official Taegeuk book, 1999 (PDF, in Danish)",
+     "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf"
+    }
+   ]
+  },
+  "taegeuk-4": {
+   "sign": "☳ Jin",
+   "text": "Thunder comes suddenly and with great power. So move your feet fast, turn quickly and kick with power. The form also stands for dignity.",
+   "line": {"sign": "王", "text": "the Chinese character for “king.” All eight Taegeuk forms have the same one."},
+   "sources": [
+    {
+     "title": "Kukkiwon: Taegeuk 4 Jang",
+     "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1351&menuLevel=3&menuNo=72"
+    },
+    {
+     "title": "Danish Taekwondo Federation: official Taegeuk book, 1999 (PDF, in Danish)",
+     "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf"
+    }
+   ]
+  },
+  "taegeuk-5": {
+   "sign": "☴ Son",
+   "text": "Wind is gentle, but it can suddenly become a storm. So the form has both calm and great power. Keep the muscles around your hips relaxed, and your stances become steady and strong.",
+   "line": {"sign": "王", "text": "the Chinese character for “king.” All eight Taegeuk forms have the same one."},
+   "sources": [
+    {
+     "title": "Kukkiwon: Taegeuk 5 Jang",
+     "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1352&menuLevel=3&menuNo=72"
+    },
+    {
+     "title": "Danish Taekwondo Federation: official Taegeuk book, 1999 (PDF, in Danish)",
+     "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf"
+    }
+   ]
+  },
+  "taegeuk-6": {
+   "sign": "☵ Gam",
+   "text": "Water is soft and flows on without a break, and your movements should follow each other in the same way. Water also flows over what stands in its path. So brush the attack aside, and then strike back.",
+   "line": {"sign": "王", "text": "the Chinese character for “king.” All eight Taegeuk forms have the same one."},
+   "sources": [
+    {
+     "title": "Kukkiwon: Taegeuk 6 Jang",
+     "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1353&menuLevel=3&menuNo=72"
+    },
+    {
+     "title": "Danish Taekwondo Federation: official Taegeuk book, 1999 (PDF, in Danish)",
+     "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf"
+    }
+   ]
+  },
+  "taegeuk-7": {
+   "sign": "☶ Gan",
+   "text": "A mountain is firm, and in old texts the sign also stands for stillness. Mountains are joined in a long range. Join your movements smoothly in the same way, and bend and stretch your joints well.",
+   "line": {"sign": "王", "text": "the Chinese character for “king.” All eight Taegeuk forms have the same one."},
+   "sources": [
+    {
+     "title": "Kukkiwon: Taegeuk 7 Jang",
+     "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1354&menuLevel=3&menuNo=72"
+    },
+    {
+     "title": "Danish Taekwondo Federation: official Taegeuk book, 1999 (PDF, in Danish)",
+     "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf"
+    },
+    {
+     "title": "Academy of Korean Studies, Encyclopedia of Korean Culture: the eight signs (in Korean)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059705"
+    }
+   ]
+  },
+  "taegeuk-8": {
+   "sign": "☷ Gon",
+   "text": "Everything that lives grows on the earth and bears fruit there. The form is an end and a beginning: it completes the Taegeuk forms, and the black belt forms come next. Use your whole body, also when both feet are in the air.",
+   "line": {"sign": "王", "text": "the Chinese character for “king.” All eight Taegeuk forms have the same one."},
+   "sources": [
+    {
+     "title": "Kukkiwon: Taegeuk 8 Jang",
+     "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1355&menuLevel=3&menuNo=72"
+    },
+    {
+     "title": "Danish Taekwondo Federation: official Taegeuk book, 1999 (PDF, in Danish)",
+     "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf"
+    }
+   ]
+  },
+  "koryo": {
+   "asked": {"stands": "The Goryeo Kingdom", "line": "The character for a scholar"},
+   "text": "The form stands for the seonbae: people who were strong in martial arts, honest and well educated. Their spirit was already known in the kingdoms before it.",
+   "line": {"sign": "士", "text": "the Chinese character for a scholar."},
+   "sources": [
+    {
+     "title": "Kukkiwon: Koryo",
+     "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1356&menuLevel=3&menuNo=72"
+    },
+    {
+     "title": "Danish Taekwondo Federation: official poomsae book, 1999 (PDF, in Danish)",
+     "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_poomse_bog.pdf"
+    }
+   ]
+  },
+  "keumgang": {
+   "asked": {"stands": "A diamond, Mount Keumgang, and the strongest warrior", "line": "The character for “mountain”"},
+   "text": "It is also the name of a famous Korean mountain, Mount Keumgang, and of Keumgang Yeoksa, the strongest warrior. So stay firm in the middle like a big mountain, even in the powerful turns.",
+   "line": {"sign": "山", "text": "the Chinese character for “mountain.” The stroke in the middle stands for your spine."},
+   "sources": [
+    {
+     "title": "Kukkiwon: Keumgang",
+     "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1357&menuLevel=3&menuNo=72"
+    },
+    {
+     "title": "Danish Taekwondo Federation: official poomsae book, 1999 (PDF, in Danish)",
+     "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_poomse_bog.pdf"
+    }
+   ]
+  },
+  "taebaek": {
+   "asked": {"stands": "A “bright mountain”: Mount Baekdu", "line": "The character for a craftsman"},
+   "text": "In the legend, Dangun founded the first Korean kingdom there. His idea was to be of use to all people.",
+   "line": {"sign": "工", "text": "the Chinese character for a craftsman. Its two flat strokes stand for heaven and earth, and the stroke between them for people."},
+   "sources": [
+    {
+     "title": "Kukkiwon: Taebaek",
+     "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1358&menuLevel=3&menuNo=72"
+    },
+    {
+     "title": "Danish Taekwondo Federation: official poomsae book, 1999 (PDF, in Danish)",
+     "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_poomse_bog.pdf"
+    }
+   ]
+  },
+  "pyongwon": {
+   "asked": {"stands": "A wide plain", "line": "The character for “one”"},
+   "text": "The land gives life to people and animals, and people live their lives on it. The form is about peace and struggle. Become calm again after each strong movement.",
+   "line": {"sign": "一", "text": "the Chinese character for “one,” a single line."},
+   "sources": [
+    {
+     "title": "Kukkiwon: Pyongwon",
+     "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1359&menuLevel=3&menuNo=72"
+    },
+    {
+     "title": "Danish Taekwondo Federation: official poomsae book, 1999 (PDF, in Danish)",
+     "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_poomse_bog.pdf"
+    }
+   ]
+  },
+  "sipjin": {
+   "asked": {"stands": "Ten things that live long", "line": "The character for “ten”"},
+   "text": "They are the sun, the moon, mountains, water, stones, pine trees, the plant of eternal youth, tortoises, deer and cranes. They give people trust, hope and love.",
+   "line": {"sign": "十", "text": "the Chinese character for “ten.” It also stands for counting and growing without an end."},
+   "sources": [
+    {
+     "title": "Kukkiwon: Shipjin",
+     "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1360&menuLevel=3&menuNo=72"
+    },
+    {
+     "title": "Danish Taekwondo Federation: official poomsae book, 1999 (PDF, in Danish)",
+     "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_poomse_bog.pdf"
+    }
+   ]
+  },
+  "jitae": {
+   "asked": {"stands": "A person who stands on the ground and looks up to the sky", "line": "The Korean vowel “oh”"},
+   "text": "People are born, grow up and die on the earth. The kicks, steps and jumps of the form stand for the struggle of life.",
+   "line": {"sign": "ㅗ", "text": "the Korean vowel “oh.” It looks like a person who stands on the ground and rises toward the sky."},
+   "sources": [
+    {
+     "title": "Kukkiwon: Jitae",
+     "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1361&menuLevel=3&menuNo=72"
+    },
+    {
+     "title": "Danish Taekwondo Federation: official poomsae book, 1999 (PDF, in Danish)",
+     "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_poomse_bog.pdf"
+    }
+   ]
+  },
   "chon-ji": {
    "asked": {"stands": "Heaven and Earth"},
    "text": "ITF teaches that the name stands for the beginning of the world, and that one part of the pattern stands for Heaven and the other for Earth. The ITF texts used for this page give no meaning for the number 19.",
@@ -72,7 +290,12 @@
    ]
   },
   "do-san": {
-   "asked": {"who": "Ahn Chang-Ho", "stands": "A patriot who worked for education in Korea", "number": "His whole life", "numberOf": "a patriot’s whole life"},
+   "asked": {
+    "who": "Ahn Chang-Ho",
+    "stands": "A patriot who worked for education in Korea",
+    "number": "His whole life",
+    "numberOf": "a patriot’s whole life"
+   },
    "text": "Do-San was his pen name. ITF teaches that the 24 movements stand for his whole life, in which he also worked for Korea’s independence.",
    "sources": [
     {
@@ -120,7 +343,12 @@
    ]
   },
   "yul-gok": {
-   "asked": {"who": "Yi I", "stands": "A great philosopher and scholar", "number": "His birthplace at 38 degrees latitude", "numberOf": "the latitude of a scholar’s birthplace"},
+   "asked": {
+    "who": "Yi I",
+    "stands": "A great philosopher and scholar",
+    "number": "His birthplace at 38 degrees latitude",
+    "numberOf": "the latitude of a scholar’s birthplace"
+   },
    "text": "ITF teaches that the 38 movements stand for his birthplace at 38 degrees latitude, a line on the map that crosses Korea. The town, Gangneung, lies a little south of that line. ITF also teaches that the diagram, the path you follow on the floor, stands for “scholar.”",
    "sources": [
     {
@@ -146,7 +374,12 @@
    ]
   },
   "joong-gun": {
-   "asked": {"who": "Ahn Joong-Gun", "stands": "A patriot who assassinated Ito Hirobumi in 1909", "number": "His age when he was executed in 1910", "numberOf": "a patriot’s age when he was executed"},
+   "asked": {
+    "who": "Ahn Joong-Gun",
+    "stands": "A patriot who assassinated Ito Hirobumi in 1909",
+    "number": "His age when he was executed in 1910",
+    "numberOf": "a patriot’s age when he was executed"
+   },
    "text": "Ito was the first Japanese resident-general, the top Japanese official in Korea; ITF texts call him the first governor-general. ITF teaches that the 32 movements stand for Ahn’s age when he was executed in 1910. He was 32 in the traditional Korean count (1 at birth, one more every New Year’s Day) and 30 by birthdays.",
    "sources": [
     {
@@ -172,6 +405,45 @@
     {
      "title": "The Korea Times: how the traditional Korean count of age works",
      "url": "https://www.koreatimes.co.kr/www/nation/2023/06/113_353840.html"
+    }
+   ]
+  },
+  "songahm-1": {
+   "text": "“Songahm” is Korean for “Pine Tree and Rock.” ATA prints both names on its sheet for this form. The lines of the Songahm forms belong to a star with eight points. This one is the straight line through the middle. ATA starts all its forms facing east, out of respect for Korea, the home of taekwondo.",
+   "sources": [
+    {
+     "title": "ATA Martial Arts: official sheet for Songahm 1 (PDF)",
+     "url": "https://media.atamartialarts.com/media/11789/9th-grade-white-belt-form-songahm-1final.pdf"
+    },
+    {
+     "title": "ATA Martial Arts: about Songahm Taekwondo",
+     "url": "https://atamartialarts.com/about/about-songahm-taekwondo"
+    }
+   ]
+  },
+  "songahm-2": {
+   "text": "“Songahm” is Korean for “Pine Tree and Rock.” ATA prints both names on its sheet for this form. The lines of the Songahm forms belong to a star with eight points. This one is a rectangle on the north side. ATA starts all its forms facing east, out of respect for Korea, the home of taekwondo.",
+   "sources": [
+    {
+     "title": "ATA Martial Arts: official sheet for Songahm 2 (PDF)",
+     "url": "https://media.atamartialarts.com/media/11050/8th-grade-orange-belt-form-songahm-2final.pdf"
+    },
+    {
+     "title": "ATA Martial Arts: about Songahm Taekwondo",
+     "url": "https://atamartialarts.com/about/about-songahm-taekwondo"
+    }
+   ]
+  },
+  "songahm-3": {
+   "text": "“Songahm” is Korean for “Pine Tree and Rock.” ATA prints both names on its sheet for this form. The lines of the Songahm forms belong to a star with eight points. This one is a rectangle on the south side. ATA starts all its forms facing east, out of respect for Korea, the home of taekwondo.",
+   "sources": [
+    {
+     "title": "ATA Martial Arts: official sheet for Songahm 3 (PDF)",
+     "url": "https://media.atamartialarts.com/media/11049/7th-grade-yellow-belt-form-songahm-3final.pdf"
+    },
+    {
+     "title": "ATA Martial Arts: about Songahm Taekwondo",
+     "url": "https://atamartialarts.com/about/about-songahm-taekwondo"
     }
    ]
   }

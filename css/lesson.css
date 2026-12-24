@@ -1,13 +1,15 @@
 /* The block on top is low, so that the whole performer and "Play lesson" stand on a phone's first screen. What the form means is
-   further down, under "About this form". */
+   further down, under "About this form"; the link to it stands beside the way back and takes no height. */
 .page-hero.lesson-top { padding: 0 0 11px; }
 .lesson-top .container { display: grid; justify-items: start; }
 .page-hero.lesson-top .back-link { align-items: center; min-height: 44px; margin: 0; }
+.lesson-ways { display: flex; flex-wrap: wrap; justify-self: stretch; column-gap: 24px; }
 .page-hero.lesson-top h1 { margin: 0; line-height: 1.15; }
 .page-hero.lesson-top .lesson-line { margin: 3px 0 0; font-size: .87rem; line-height: 1.45; text-wrap: balance; }
 /* From 360 px on, “Taegeuk Sam Jang 태극 3장” and the line below it stay on one line each. */
 @media (max-width: 374px) {
   .page-hero.lesson-top h1 { font-size: 1.7rem; }
+  .lesson-ways { column-gap: 8px; }
   .page-hero.lesson-top .lesson-line { font-size: .84rem; }
 }
 @media (min-width: 961px) {
@@ -422,6 +424,17 @@ body:not(.lesson-study) .progress-line { flex-basis: 7rem; }
 .lesson-view-note a { color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 480px) { .lesson-view-note { padding: 10px 14px; } }
 
+/* What comes for the first time: by kind, one technique to a line, and two kinds side by side where there is room. */
+.form-news { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 10px 20px; }
+.form-news dt { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--gray-600); font-weight: 700; }
+.form-news ul { list-style: none; padding: 0; }
+.form-news li { line-height: 1.45; }
+.form-news a { display: inline-block; padding: 4px 0; }
+.form-news .form-news-more { margin-left: 8px; font-size: .85rem; font-weight: 400; color: var(--gray-600); }
+
+.lesson-all-sources { margin-top: 18px; border-top: 1px solid var(--gray-200); }
+.lesson-all-sources > summary { padding: 10px 0; min-height: 44px; font-weight: 600; color: var(--navy); cursor: pointer; }
+.lesson-all-sources { scroll-margin-top: 84px; }
 .lesson-sources { padding-left: 1.25rem; overflow-wrap: anywhere; }
 .lesson-sources li { margin-block: .65rem; }
 

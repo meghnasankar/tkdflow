@@ -1,6 +1,6 @@
 /* What a lesson page (scripts/sync-layout.mjs) and its text version (scripts/build-companions.mjs) both say about a form:
-   the typical belt, from data/forms.json, for the ITF patterns what name and number stand for, from data/form-notes.json, and where the
-   Korean names of the movements are from (data/names-wt.json, data/names-itf.json). */
+   the typical belt, from data/forms.json, what its name, its sign, the line on the floor and the number stand for, from data/form-notes.json, and
+   where the Korean names of the movements are from (data/names-wt.json, data/names-itf.json). */
 import { readFileSync } from 'node:fs';
 import { namesFile } from '../js/lib/move-names.js';
 
@@ -25,9 +25,29 @@ export function usualBelt(form) {
   return form.beltLabel.toLowerCase().replace(/ \(.*\)$/, '');
 }
 
-/** Name and number of a pattern, after the library's sentence about its name; null for the forms without such a note. */
-export const aboutName = (form) => (notes[form.id] ? `${form.description} ${notes[form.id].text}` : null);
-export const nameSources = (form) => notes[form.id]?.sources || [];
+/** What a form's name means, after the library's sentence about it, and where that is from. */
+export const aboutName = (form) => `${form.description} ${notes[form.id].text}`;
+export const nameSources = (form) => notes[form.id].sources;
+export const nameTitle = (form) => (form.category === 'itf' ? 'Name, number and belt' : 'Name and meaning');
+/** What the line on the floor stands for, { sign, text }, and the sign of a Taegeuk form, “☰ Keon”; undefined where there is none. */
+export const floorLine = (form) => notes[form.id].line;
+export const signOf = (form) => notes[form.id].sign;
+/** The character on the floor in its own language, for a screen reader. */
+export const lineSign = ({ sign }) => `<span lang="${/\p{Script=Hangul}/u.test(sign) ? 'ko' : 'zh-Hant'}">${sign}</span>`;
+
+/** The word of the glossary for a technique, by its Korean name in Hangul (WT) or in our letters (ITF), without its side. An ITF name says stance and
+ *  height too; the technique is its end, so the longest word counts that it ends with. */
+const GLOSSARY = json('/data/glossary.json').terms;
+/** What the word “Taegeuk” means, from the glossary, for the eight forms that have it in their name: { text, href }. */
+export function seriesWord(form) {
+  const term = GLOSSARY.find((t) => t.id === 'taegeuk');
+  return signOf(form) ? { term: term.term, text: `means “${term.english[0].toLowerCase()}${term.english.slice(1)}.”`, href: `/glossary.html#${term.id}` } : undefined;
+}
+export function glossaryTerm(style, hangul, roman) {
+  const joined = (s) => s.replace(/\s/g, '');
+  if (style === 'itf') return GLOSSARY.filter((t) => t.org === 'itf' && roman?.endsWith(t.term)).sort((a, b) => b.term.length - a.term.length)[0];
+  return style === 'wt' && hangul ? GLOSSARY.find((t) => t.org !== 'itf' && [t.hangul, t.alias?.hangul].some((word) => word && joined(word) === joined(hangul))) : undefined;
+}
 
 /** The names of the movements in a form's style, as js/lib/move-names.js reads them; null for the Songahm forms. */
 const NAMES = Object.fromEntries(['wt', 'itf', 'ata'].map((style) => [style, namesFile(style) && json(namesFile(style))]));

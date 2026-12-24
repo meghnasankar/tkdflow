@@ -5,7 +5,8 @@
    It reads the finished pages, so it runs after the other generators (npm run sync).
 
    The file has
-     forms       data/forms.json, without what only a card shows
+     forms       data/forms.json, without what only a card shows; `line` is what its line on the floor is, `news` what comes for the first time in it,
+                 each with its pose
      techniques  the groups of the technique finder: [name, number of poses, ids of the lessons]
      stances     the stances of the poses, by the lessons' own words: [name, ids of the lessons]
      words       the glossary: { id, term, hangul, english, org, itf, names }; org is “ITF” or “WT” for a word that only
@@ -19,6 +20,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buildTechniqueIndex } from './build-technique-index.mjs';
+import { floorLine } from './form-notes.mjs';
+import { newIn } from './form-news.mjs';
 import { pageFile, placeNames } from './build-event-pages.mjs';
 import { askedFor } from './form-videos.mjs';
 import { STANCES, STANCE_NAMES } from '../js/lib/technique-names.js';
@@ -223,7 +226,8 @@ export function buildSearchIndex() {
   const index = {
     version: 1,
     forms: forms.map(({ id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first, moves, difficulty, difficultyLabel, tags, description, lessonUrl }) => (
-      { id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first: first && { title: first.title, belts: first.belts, learned: first.learned }, moves, difficulty, difficultyLabel, tags, description, lessonUrl })),
+      { id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first: first && { title: first.title, belts: first.belts, learned: first.learned }, moves, difficulty, difficultyLabel, tags, description, lessonUrl }))
+      .map((form) => ({ ...form, line: floorLine(form) && `${floorLine(form).sign}, ${floorLine(form).text}`, news: newIn(form).map(({ name, pose }) => [name, pose]) })),
     techniques: buildTechniqueIndex(forms).groups.map((g) => [g.key, g.forms.reduce((n, f) => n + f.rows.length, 0), g.forms.map((f) => f.id).join(' ')]),
     stances: Object.entries(STANCES).filter(([name]) => Object.values(STANCE_NAMES).some((style) => Object.values(style).some(([ours]) => ours === name))),
     words: json('data/glossary.json').terms.map((t) => ({ id: t.id, term: t.term, hangul: t.hangul || undefined, english: t.english, org: t.org === 'itf' ? 'ITF' : t.itf ? undefined : 'WT', itf: t.itf?.term !== t.term ? t.itf?.term : undefined, names: namesOf(t) })),

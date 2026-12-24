@@ -18,9 +18,7 @@ test('lesson copy describes the turnable camera, not fixed camera views', () => 
   }
   assert.doesNotMatch(read('data/community.json'), /camera views/);
   for (const f of lessons) assert.match(read(f), /a camera you can turn to any side/, `${f} description`);
-  const dataDriven = lessons.filter(f => /Camera directions/.test(read(f)));
-  assert.equal(dataDriven.length, 22, 'the 22 data-driven lessons carry the camera note');
-  for (const f of dataDriven) {
+  for (const f of lessons) {
     const m = mainOf(f);
     assert.match(m, /Camera directions, such as front or left side, are measured from the starting stance\./, f);
     assert.match(m, /Drag the picture to look from any side\./, f);
