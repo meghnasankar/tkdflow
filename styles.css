@@ -660,6 +660,16 @@ p  { color: var(--gray-600); }
 .floor-map .floor-box { fill: var(--white); stroke-width: 1.4; }
 .floor-map .floor-word { fill: var(--white); font-size: 11.5px; }
 
+/* A button that lets the device read a Korean word (js/lib/say-korean.js), and the line about it. */
+.hear { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; border-radius: 22px; color: var(--red-dark); font-size: 1rem; font-weight: 600; line-height: 1.3; text-align: left; touch-action: manipulation; }
+.hear .icon { width: 22px; height: 22px; }
+.hear-text { padding: 4px 16px 4px 12px; border: 1px solid var(--gray-300); background: var(--white); color: var(--navy); }
+.hear.is-saying { --disc: var(--navy); background: radial-gradient(circle, var(--disc) 14px, transparent 14.5px); color: var(--white); }   /* smaller than the place to press, which can reach over the end of the word */
+.hear-text.is-saying { background: var(--navy); }
+.hear-failed { display: block; font-size: .92rem; font-weight: 600; color: var(--red-dark); }
+.hear-note { margin: 12px 0 0; font-size: .9rem; color: var(--gray-600); }
+@media (scripting: enabled) { .hear-note[hidden]:not(.is-gone) { display: block !important; visibility: hidden; } }   /* the voice is found a moment later: nothing moves then */
+
 /* High-contrast colors (Windows contrast themes): the visitor's own colors replace ours, and backgrounds and shadows go. What was
    said only by them gets another sign here: what is chosen, the bars of the menu button, the focus of a search box. */
 @media (forced-colors: active) {
@@ -672,6 +682,7 @@ p  { color: var(--gray-600); }
   :focus-visible { outline-color: CanvasText !important; }
   .search-bar:focus-within { outline: 3px solid CanvasText; outline-offset: 3px; }
   .btn-primary, .btn-gold, .btn-dark { border: 1px solid; }
+  .hear.is-saying { outline: 3px solid CanvasText; }
   .badge, .difficulty .dot { border: 1px solid; }
   .difficulty .dot.filled { background: CanvasText; }
   .belt-stripe, .belt-dot, .swatch { forced-color-adjust: none; }   /* the color itself is what they say */
@@ -718,3 +729,6 @@ p  { color: var(--gray-600); }
   .move-list { columns: 2; column-gap: 8mm; }
   .move-panel { margin-bottom: 12pt; }
 }
+
+/* On every page, also on one with a print style of its own: a word cannot be heard on paper. */
+@media print { .hear, .hear-failed, .hear-note { display: none !important; } }

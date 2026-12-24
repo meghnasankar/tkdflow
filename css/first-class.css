@@ -18,11 +18,15 @@
 .fc-flow { display: grid; gap: 8px; margin: 14px 0; padding-left: 22px; }
 .fc-ask { margin: 28px 0 8px; }
 .fc-keep { white-space: nowrap; }
-.fc-words dt span { font-family: var(--font-kr); font-weight: 400; }
+.fc-words dt span[lang] { font-family: var(--font-kr); font-weight: 400; word-break: keep-all; }
+/* The button stands at the edge of its row and makes no row higher; its place is free from the start. */
+.fc-words div { position: relative; padding-right: 52px; }
+.fc-words .hear { position: absolute; top: 0; right: 2px; bottom: 0; margin: auto 0; }
 @media screen and (max-width: 640px) {
   .fc-words { gap: 8px; }
-  .fc-words div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; align-items: center; padding: 8px 14px; }   /* word and meaning side by side: ten short rows */
-  .fc-words dd { margin: 0; }
+  .fc-words div { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; padding: 8px 40px 8px 12px; }   /* word and meaning side by side: ten short rows. With very large letters the meaning goes below */
+  .fc-words dt { flex: 0 0 min(7.9rem, 100%); }
+  .fc-words dd { flex: 1 1 5.4rem; min-width: 0; margin: 0; line-height: 1.45; }
 }
 /* The words are taps of their own, close to each other on a phone. */
 .fc-words dt a { display: inline-block; padding: 4px 0; }

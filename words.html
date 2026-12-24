@@ -85,6 +85,7 @@
     <fieldset class="wp-field"><legend>Direction</legend>
      <label class="wp-radio" for="wp-way-ko"><input type="radio" name="wp-way" id="wp-way-ko" value="ko" checked> Korean to English</label>
      <label class="wp-radio" for="wp-way-en"><input type="radio" name="wp-way" id="wp-way-en" value="en"> English to Korean</label>
+     <label class="wp-radio" for="wp-way-hear" id="wp-hear" hidden><input type="radio" name="wp-way" id="wp-way-hear" value="hear"> Hear it in Korean</label>
     </fieldset>
     <fieldset class="wp-field"><legend>How to answer</legend>
      <label class="wp-radio" for="wp-how-pick"><input type="radio" name="wp-how" id="wp-how-pick" value="pick" checked> Pick from four answers</label>
@@ -97,10 +98,12 @@
 
    <section class="wp-round" id="wp-round" hidden>
     <h2 id="wp-word" tabindex="-1"></h2>
+    <div id="wp-listen"></div>
     <p class="wp-ask" id="wp-ask"></p>
     <div id="wp-answers"></div>
     <div class="wp-result" id="wp-result"></div>
     <p class="wp-end"><button type="button" class="btn btn-secondary" id="wp-end">End practice</button></p>
+    <p class="wp-note" id="wp-hear-note" hidden>Your device reads the word. Press again to hear it more slowly. Your instructor may say it a little differently.</p>
    </section>
 
    <section class="wp-done" id="wp-done" hidden></section>

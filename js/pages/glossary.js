@@ -6,7 +6,9 @@
    Groups without a match go, with their links. The search lives in ?q= for sharing.
    A reader can choose the words of one style (?org=, and kept in this browser). A word of both then shows its name in that style. */
 import { normalize } from '../lib/catalog.js';
+import { h } from '../lib/dom.js';
 import { fillBox, followTyping, sayCount } from '../lib/search-view.js';
+import { hearButton, hush, onKoreanVoice } from '../lib/say-korean.js';
 import { STYLES, saveStyle, savedStyle } from '../lib/word-practice.js';
 
 const $ = (id) => document.getElementById(id);
@@ -52,6 +54,7 @@ function summary(text, shown, others) {
 
 /** The words of the chosen style, each with its name there. */
 function showStyle() {
+  hush();   // the word that is read may go
   $(`gl-org-${org || 'all'}`).checked = true;
   for (const el of document.querySelectorAll('.gl-face')) el.hidden = el.dataset.face !== (org || 'wt');
   for (const el of document.querySelectorAll('.gl-note [data-org]')) el.hidden = Boolean(org) && el.dataset.org !== org;
@@ -105,7 +108,7 @@ $('gl-style').hidden = false;
 $('gl-search').addEventListener('submit', (e) => e.preventDefault());
 const askedStyle = () => { const asked = new URLSearchParams(location.search).get('org'); return Object.hasOwn(STYLES, asked ?? '') ? asked : savedStyle(storage()); };
 const asked = () => new URLSearchParams(location.search).get('q') || '';
-field.addEventListener('input', () => { apply(field.value); followTyping($('gl-summary'), $('gl-search')); });
+field.addEventListener('input', () => { hush(); apply(field.value); followTyping($('gl-summary'), $('gl-search')); });
 $('gl-clear').addEventListener('click', () => { apply(''); field.focus(); });
 for (const id of ['', ...Object.keys(STYLES)]) $(`gl-org-${id || 'all'}`).addEventListener('change', () => { setStyle(id); apply(field.value); remember(); });
 $('gl-both-show').addEventListener('click', () => { setStyle('', { keep: false }); apply(field.value); remember(); $('gl-org-all').focus({ preventScroll: true }); });
@@ -119,3 +122,23 @@ apply(asked(), { write: false });
 document.documentElement.classList.add('gl-ready');   // a list that waited for the search (js/search-early.js) may be seen now
 openTarget({ jump: Boolean(org) });   // the words of the other style are gone from above it: the browser's own jump was to another place
 remember();
+
+/* A device with a Korean voice reads the words: a button after each name, and one that counts to ten. */
+const korean = (part) => part.querySelector('h3 .gl-ko').textContent;
+function countToTen() {
+  const heading = document.querySelector('#g-counting h2'), row = h('div', { class: 'gl-heading' }), cards = [...document.querySelectorAll('#g-counting .gl-entry')];
+  const show = (at) => cards.forEach((card, i) => card.classList.toggle('is-said', i === at));
+  heading.before(row);
+  row.append(heading, hearButton(cards.map(korean), { text: ['Hear all', h('span', { class: 'sr-only' }, ' ten')], onWord: show, onEnd: () => show(-1) }));
+}
+onKoreanVoice((found) => {
+  $('gl-hear').hidden = false; $('gl-hear-yes').hidden = !found; $('gl-hear-no').hidden = found;
+  if (!found) return;
+  for (const name of document.querySelectorAll('.gl-entry h3')) if (name.querySelector('.gl-ko')) name.after(hearButton(korean(name.parentNode), { name: name.querySelector('.gl-term').textContent }));
+  // “Also called: Arae-makgi 아래막기”: another name for the same technique, three of them the lessons' own.
+  for (const line of document.querySelectorAll('.gl-also')) {
+    const name = line.textContent.startsWith('Also called: ') && line.querySelector('[lang="ko"]');
+    if (name) name.after(hearButton(name.textContent, { name: line.firstChild.textContent.replace('Also called: ', '').trim() }));
+  }
+  countToTen();
+});

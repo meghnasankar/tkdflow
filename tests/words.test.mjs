@@ -204,6 +204,9 @@ test('page: a part that is scrolled to keeps clear of the header, however tall i
   p.press('Next word');globalThis.window.innerHeight=600;p.$('wp-result').offsetHeight=540;p.wrong(p.current()).click();
   assert.equal(p.doc.scrolls.at(-1).options.block,'start','with very large letters “Not this one” comes first, not the button after it');
   p.press('End practice');assert.equal(p.$('wp-done').style.scrollMarginTop,'121px');
+  // A card on a phone held sideways: the answer stands above the buttons, and both do not fit.
+  globalThis.window.innerHeight=292;p.press('Choose other words');p.start('kicks',{how:'card'});p.$('wp-result').offsetHeight=152;p.$('wp-result').rect={top:140,bottom:292,left:0,right:300,width:300,height:152};p.press('Show the answer');
+  assert.equal(p.doc.scrolls.at(-1).element,p.active(),'the answer comes first here too');assert.equal(p.doc.scrolls.at(-1).options.block,'start');assert.equal(p.active().style.scrollMarginTop,'121px');
  }finally{p.restore();}
 });
 

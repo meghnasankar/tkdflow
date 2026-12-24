@@ -35,6 +35,8 @@
 /* Korean in the device's own letters: a new card never waits for a font file. */
 .wp-ko { font-family: var(--font-kr); font-weight: 600; word-break: keep-all; }
 .wp-ask { margin: 4px 0 12px; color: var(--gray-600); }
+.wp-round #wp-listen .hear { margin: 10px 0 4px; }
+.wp-actions .hear { border: 1px solid var(--gray-300); }
 .wp-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 10px; }
 .wp-choice { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 10px 14px; border: 2px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
 .wp-choice:not(:disabled):hover { border-color: var(--navy); }
