@@ -61,11 +61,13 @@
     line?.remove(); line = null;
     if (here < 0) return;
     if (opened && all.at !== here) { all.at = here; save(all); }
-    const { name, minutes } = all.steps[here], next = make('a', 'today-go'), to = lead(next, all, here), last = to === 'Finish', leave = make('button', 'today-leave', 'Leave');
+    const { name, minutes, href } = all.steps[here], length = new URLSearchParams(location.search).get('length'), next = make('a', 'today-go'), to = lead(next, all, here), last = to === 'Finish', leave = make('button', 'today-leave', 'Leave');
     next.append(last ? to : make('span', '', 'Next'), last ? '' : make('span', 'sr-only', ` step: ${to}`));
     leave.type = 'button'; leave.append(make('span', 'sr-only', ' the practice'));
     leave.onclick = () => { const now = read(); if (now) save({ ...now, left: true }); draw(); fill(); document.getElementById('main')?.focus({ preventScroll: true }); };
-    const words = make('p', 'today-words', make('span', '', `Step ${here + 1} of ${all.steps.length}: ${name}${/[?]$/.test(name) ? '' : ','} ${minutes}\u00a0${minutes === 1 ? 'minute' : 'minutes'}. `), make('span', 'today-then', last ? 'This is the last step.' : `Next: ${to}${/[?.!]$/.test(to) ? '' : '.'}`));
+    // Whoever takes the long warm-up instead of the short one is not told the minutes of the short one.
+    const time = length && !href.includes(`length=${length}`) ? (/[?]$/.test(name) ? ' ' : '. ') : `${/[?]$/.test(name) ? '' : ','} ${minutes}\u00a0${minutes === 1 ? 'minute' : 'minutes'}. `;
+    const words = make('p', 'today-words', make('span', '', `Step ${here + 1} of ${all.steps.length}: ${name}${time}`), make('span', 'today-then', last ? 'This is the last step.' : `Next: ${to}${/[?.!]$/.test(to) ? '' : '.'}`));
     line = make('nav', 'today-line', make('div', 'container', words, next, leave));
     line.setAttribute('aria-label', 'Your practice');
     script.after(line);

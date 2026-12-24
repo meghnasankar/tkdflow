@@ -70,7 +70,7 @@ test('after practice: three calm stretches of 20 seconds without bouncing; befor
   assert.match(plain(section('wu-sources')), /ourselves, from the pages below\. None of them has exactly this routine, and no doctor or physical therapist has checked it\./, 'who made it');
   assert.match(plain(main), /Make room around you\. Put your phone where you can see it and will not step on it/);
   // Start is on the first screen of a phone: the shortest warning and the way to the whole one stand above it, and the whole one before the steps.
-  assert.match(plain(stop), /Stop if something hurts, and tell an adult\. Ill, injured or pregnant\? Read this first/); assert.match(stop, /href="#wu-care"/);
+  assert.match(plain(stop), /Stop if something hurts, and tell an adult\. Ill, injured, pregnant, or no sport for a long time\? Read this first/); assert.match(stop, /href="#wu-care"/);
   assert.ok(main.indexOf('id="wu-start"') < main.indexOf('id="wu-care"') && main.indexOf('id="wu-care"') < main.indexOf('id="wu-steps"')); assert.match(care, /^Ill, injured, pregnant, or no sport for a long time\?/);
   assert.doesNotMatch(plain(main), /prevents? injur|protects? you|safe for everyone|!/i, 'no medical promise');
 });

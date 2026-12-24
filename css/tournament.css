@@ -152,7 +152,7 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
   .ft-items li { break-inside: avoid; border-color: #999; }
   .ft-items input { accent-color: #000; }
   .ft-items { display: block; }   /* no grid, because Safari cuts those where a sheet ends */
-  .ft-items li { margin-bottom: 4px; padding: 5px 10px; }
+  .ft-items li { margin-bottom: 3px; padding: 4px 10px; }
   .ft-gear .ft-items li { display: inline-grid; width: 49%; vertical-align: top; }   /* the pieces of gear side by side: less paper */
   .ft-stage h3, .ft-gear h4, .ft-gear .field-help, .ft-stage > p { break-after: avoid; }
   .ft-stage h3 { display: block; }   /* a flex box may be parted from its list */

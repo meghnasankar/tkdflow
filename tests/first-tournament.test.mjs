@@ -862,7 +862,7 @@ test('page: how early to be there, in the words of the chosen organization, and 
  await opened('?org=aau',env=>{const day=seen(env,'ft-parents-day');assert.match(day,/AAU’s rule is at least 30 minutes/);assert.doesNotMatch(day,/\bATA\b/);});
  for(const [org,ata] of [['',true],['?org=ata',true],['?org=usatkd',false]])await opened(org,env=>{
   const ring=seen(env,'ft-parents-ring');assert.match(ring,/do not call out what your child should do/);assert.match(ring,/May you film\? This guide has no rule about it\. Ask the organizer/);
-  assert.equal(/At ATA events[^]*the opponent gets a point\. Cheering is welcome\./.test(ring),ata,org);
+  assert.equal(/At ATA events[^]*except in team sparring[^]*the opponent gets a point, and the person who coached must leave the ring area\. Cheering is welcome\./.test(ring),ata,org);
  });
 });
 

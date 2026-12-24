@@ -504,9 +504,9 @@ test('Library: clearing on a phone with the filters unfolded keeps the page wher
 
 test('Library search: a form that is not here, a number no style has, and a technique each get their own answer',async()=>{
  const STYLES=['All WT / Kukkiwon forms (14)','All ITF forms (6)','All ATA / Songahm forms (3)','Clear search'];
- for(const [search,answer,buttons] of [['?q=toi+gye',' Toi-Gye is not in the library yet.',STYLES],['?q=Taegeuk+9',' The library has Taegeuk 1 to 8.',STYLES],['?q=kicks','',['See every movement for “kick”',...STYLES]],
+ for(const [search,answer,buttons] of [['?q=toi+gye',' Toi-Gye is not in the library.',STYLES],['?q=Taegeuk+9',' The library has Taegeuk 1 to 8.',STYLES],['?q=kicks','',['See every movement for “kick”',...STYLES]],
   ['?q=back+stance','',['See every movement for “back stance”',...STYLES]],
-  ['?q=taegeuk+front+kick','',['See every movement for “front kick” in the Taegeuk forms',...STYLES]],['?q=which+itf+pattern+has+a+roundhouse+kick','',['See every movement for “roundhouse kick”',...STYLES]],['?q=tong+il',' Tong-Il is not in the library yet.',STYLES],['?q=you+shin',' Did you mean Yoo-Sin? It is not in the library yet.',STYLES],['?q=zzzz','',STYLES],['?q=toy+gay',' Toi-Gye is not in the library yet.',STYLES]]){
+  ['?q=taegeuk+front+kick','',['See every movement for “front kick” in the Taegeuk forms',...STYLES]],['?q=which+itf+pattern+has+a+roundhouse+kick','',['See every movement for “roundhouse kick”',...STYLES]],['?q=tong+il',' Tong-Il is not in the library.',STYLES],['?q=you+shin',' Did you mean Yoo-Sin? It is not in the library.',STYLES],['?q=zzzz','',STYLES],['?q=toy+gay',' Toi-Gye is not in the library.',STYLES]]){
   const p=await library({search}),$=id=>p.doc.getElementById(id);
   try{
    assert.equal($('results-summary').textContent.replace(/^.*?”\./,''),answer,search);assert.deepEqual($('forms-grid').querySelectorAll('button,a').map(b=>b.textContent.trim()),buttons,search);

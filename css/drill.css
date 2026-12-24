@@ -59,6 +59,7 @@
 /* As a step of “Practice now” (js/today-line.js puts its line before the page): what it is and Start are on the first screen, the choice is folded below. */
 .today-line ~ main .dr-hero p { display: none; }
 .today-line ~ main .dr-room { min-height: 330px; }
+@media (max-height: 420px) { .today-line ~ main .dr-hero { padding: 8px 0; } .today-line ~ main .dr-hero h1 { margin: 0; font-size: 1.5rem; } }   /* a phone held sideways */
 
 /* ── The drill ── */
 .dr-open, .dr-open body { background: var(--navy); overscroll-behavior: contain; }

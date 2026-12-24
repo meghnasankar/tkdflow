@@ -1,5 +1,5 @@
 /* How the forms library reads a search (js/lib/catalog.js) and what it says when the words are in no form's name
-   (js/lib/did-you-mean.js): the form that was probably meant, a form that is not in the library yet, or the technique finder. */
+   (js/lib/did-you-mean.js): the form that was probably meant, a form that is not in the library, or the technique finder. */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -89,17 +89,17 @@ test('a form that is not in the library is named as such, and never answered wit
  const here=new Set(forms.flatMap(f=>[f.name,f.koreanName,...(f.aliases||[])]).map(normalize));
  for(const [name,spellings] of Object.entries(NOT_HERE))for(const q of [name,...spellings]){
   assert.ok(!here.has(normalize(q)),`${q} is in the library now: take it out of NOT_HERE`);
-  assert.equal(said(q),`${name} is not in the library yet.`,q);
+  assert.equal(said(q),`${name} is not in the library.`,q);
  }
- for(const [q,name] of [['palgwe il jang','Palgwe'],['Pal Gwe 1','Palgwe'],['Pal Gwe Il Jang','Palgwe'],['Choong Jang tul','Choong-Jang'],['hwa rang tul','Hwa-Rang'],['how to do so san','So-San'],['how many moves in hwa rang','Hwa-Rang'],['kicks in hwa-rang','Hwa-Rang'],['moves of in wha','In Wha'],['songahm in wha','In Wha'],['ui am','Eui-Am'],['go dang','Ko-Dang'],['what is choong jung','Choong Jung'],['how do I learn Choong Jung','Choong Jung'],['hwa rang side kick','Hwa-Rang']])assert.equal(said(q),`${name} is not in the library yet.`,q);
+ for(const [q,name] of [['palgwe il jang','Palgwe'],['Pal Gwe 1','Palgwe'],['Pal Gwe Il Jang','Palgwe'],['Choong Jang tul','Choong-Jang'],['hwa rang tul','Hwa-Rang'],['how to do so san','So-San'],['how many moves in hwa rang','Hwa-Rang'],['kicks in hwa-rang','Hwa-Rang'],['moves of in wha','In Wha'],['songahm in wha','In Wha'],['ui am','Eui-Am'],['go dang','Ko-Dang'],['what is choong jung','Choong Jung'],['how do I learn Choong Jung','Choong Jung'],['hwa rang side kick','Hwa-Rang']])assert.equal(said(q),`${name} is not in the library.`,q);
  // The newer competition poomsae, with a number and in Korean too.
- for(const [q,name] of [['Bee-gak','Bigak'],['Bigak 1','Bigak'],['bigak sam jang','Bigak'],['비각 품새','Bigak'],['himchari poomsae','Himchari'],['새별','Saebyeol'],['Narsha','Nareusya']])assert.equal(said(q),`${name} is not in the library yet.`,q);
- assert.deepEqual(parts('himchary'),['Did you mean Himchari? It is not in the library yet.']);
+ for(const [q,name] of [['Bee-gak','Bigak'],['Bigak 1','Bigak'],['bigak sam jang','Bigak'],['비각 품새','Bigak'],['himchari poomsae','Himchari'],['새별','Saebyeol'],['Narsha','Nareusya']])assert.equal(said(q),`${name} is not in the library.`,q);
+ assert.deepEqual(parts('himchary'),['Did you mean Himchari? It is not in the library.']);
  // Written out: the loop above cannot miss a name that has dropped out of NOT_HERE.
  for(const q of ['Palgwe','Toi-Gye','Hwa-Rang','Choong-Moo','Kwang-Gae','Po-Eun','Ge-Baek','Eui-Am','Choong-Jang','Juche','Ko-Dang','Sam-Il','Yoo-Sin','Choi-Yong','Yon-Gae','Ul-Ji','Moon-Moo','So-San','Se-Jong','Tong-Il','Chonkwon','Hansu','Ilyeo','In Wha','Choong Jung','Cheongwon','Bigak','Himchari','Saebyeol','Nareusya'])
-  if(!here.has(normalize(q)))for(const said_ of [q,`taekwondo ${q}`,`${q} TKD`])assert.equal(said(said_),`${q==='Cheongwon'?'Chonkwon':q} is not in the library yet.`,said_);
+  if(!here.has(normalize(q)))for(const said_ of [q,`taekwondo ${q}`,`${q} TKD`])assert.equal(said(said_),`${q==='Cheongwon'?'Chonkwon':q} is not in the library.`,said_);
  // Misspelled, it is asked about, and still before a form that is here but farther away: "kae bek" is not Taebaek.
- for(const [q,name] of [['toi gey','Toi-Gye'],['hwarnag','Hwa-Rang'],['kae bek','Ge-Baek'],['gay baek','Ge-Baek'],['choong mo','Choong-Moo'],['palgew','Palgwe'],['you shin','Yoo-Sin'],['you sin','Yoo-Sin'],['what is juchee','Juche']]){assert.deepEqual(parts(q),[`Did you mean ${name}? It is not in the library yet.`],q);}
+ for(const [q,name] of [['toi gey','Toi-Gye'],['hwarnag','Hwa-Rang'],['kae bek','Ge-Baek'],['gay baek','Ge-Baek'],['choong mo','Choong-Moo'],['palgew','Palgwe'],['you shin','Yoo-Sin'],['you sin','Yoo-Sin'],['what is juchee','Juche']]){assert.deepEqual(parts(q),[`Did you mean ${name}? It is not in the library.`],q);}
 });
 
 test('a number that a style does not have: the library says how many it has',()=>{
@@ -123,7 +123,7 @@ test('a number that a style does not have: the library says how many it has',()=
 
 test('a white belt who is shown the form that is meant is not asked about it; a form that is not shown or not here is still named',()=>{
  for(const [q,id] of [['white belt taegeuk 1','taegeuk-1'],['white belt taegeuk','taegeuk-1'],['white belt wt','taegeuk-1'],['white belt itf pattern 1','chon-ji'],['white belt songahm','songahm-1']]){assert.deepEqual(find(q),[id],q);assert.equal(said(q),'',q);}
- assert.equal(said('white belt koryo'),'Did you mean Koryo?');assert.equal(said('white belt taegeuk 2'),'Did you mean Taegeuk 2 (Yi Jang)?');assert.equal(said('white belt palgwe'),'Palgwe is not in the library yet.');
+ assert.equal(said('white belt koryo'),'Did you mean Koryo?');assert.equal(said('white belt taegeuk 2'),'Did you mean Taegeuk 2 (Yi Jang)?');assert.equal(said('white belt palgwe'),'Palgwe is not in the library.');
 });
 
 test('several numbers at once find those forms: a first and a last one, or each that is named',()=>{
@@ -291,7 +291,7 @@ test('a technique with a style or a form beside it: the link opens the finder th
  }
  // No question is asked beside such a link, unless a form is named that is not here.
  for(const q of ['taegeuk front kick','itf front kick','koryo front kick','which itf pattern has a side kick'])assert.equal(said(q),'',q);
- assert.equal(said('hwa rang side kick'),'Hwa-Rang is not in the library yet.');
+ assert.equal(said('hwa rang side kick'),'Hwa-Rang is not in the library.');
  for(const q of ['','koryo','taegeuk 1','itf patterns','which form','koryo zzzz','the','song'])assert.equal(techniqueFor(forms,q),null,q);
 });
 

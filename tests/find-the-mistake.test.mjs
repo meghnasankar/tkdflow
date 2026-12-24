@@ -148,7 +148,7 @@ test('after the answer both stay: the mistake is marked and told, the right one 
   const p = await page(t); p.start();
   for (const good of [true, false]) {
     const { pair, right } = p.now(); p.answer(good); const said = p.$('fm-said').textContent;
-    assert.match(said, good ? /^Yes/ : /^No/); assert.ok(said.indexOf(pair.say.wrong) > 0 && said.indexOf(pair.say.right) > said.indexOf(pair.say.wrong), 'the right one last'); assert.ok(said.endsWith(pair.say.why));
+    assert.match(said, good ? /^Yes/ : /^This one has the mistake\. The other one is right\./); assert.ok(said.indexOf(pair.say.wrong) > 0 && said.indexOf(pair.say.right) > said.indexOf(pair.say.wrong), 'the right one last'); assert.ok(said.endsWith(pair.say.why));
     p.picks.forEach((b, i) => {
       const side = i === right ? 'right' : 'wrong'; assert.equal(b.dataset.mark, side); assert.equal(b.querySelector('.fm-mark').textContent, side === 'right' ? '✓ Right' : '✗ Mistake', 'not by color alone');
       assert.ok(b.querySelector('img').getAttribute('src').endsWith(`${side}.webp`)); assert.ok(b.querySelector('img').getAttribute('alt').endsWith(pair.say[side])); assert.equal(b.getAttribute('aria-disabled'), 'true');

@@ -114,7 +114,8 @@ function nameOf(choice, style) {
   return h('span', { class: 'mq-name' }, title(name), also ? [' ', h('span', { class: 'mq-also' }, `(${also})`)] : null);
 }
 const answerOf = (item) => questions.get(item.id).answer;
-const right = () => round.items.filter((item) => item.picked === answerOf(item)).length;
+/** `shown`: a remote for slides showed the answer. Nobody knows who knew it, so it does not count. */
+const right = () => round.items.filter((item) => item.picked === answerOf(item) && !item.shown).length;
 function ask({ focus = false } = {}) {
   fitWords();
   const item = round.items[round.at], q = questions.get(item.id), { move } = q, total = round.items.length;
@@ -135,7 +136,7 @@ function ask({ focus = false } = {}) {
 function told() {
   const item = round.items[round.at], q = questions.get(item.id), done = !!item.picked, good = item.picked === q.answer;
   $('mq-quiz').classList.toggle('is-answered', done); $('mq-told').hidden = !done; $('mq-hint').hidden = done;
-  $('mq-verdict').textContent = done ? `${good ? 'Right' : 'No'}, it’s ${withArticle(inOneLine(q.answer, q.move.style))}.` : '';
+  $('mq-verdict').textContent = done ? `${item.shown ? 'It’s' : good ? 'Right, it’s' : 'No, it’s'} ${withArticle(inOneLine(q.answer, q.move.style))}.` : '';
   $('mq-verdict').classList.toggle('is-right', good);
   for (const button of $('mq-answers').children) {
     const { name } = button.dataset, mark = !done ? '' : name === q.answer ? 'right' : name === item.picked ? 'wrong' : 'other';
@@ -152,8 +153,9 @@ function chosen(item, q) {
   const other = moveShowing(item.picked, q, moves);
   return h('p', {}, other ? h('a', { href: lessonLink(other) }, `See ${withArticle(inOneLine(item.picked, q.move.style))}`) : `The ${q.move.style.toUpperCase()} lessons here have no ${item.picked}.`);
 }
-function answer(name) {
+function answer(name, shown = false) {
   const item = round.items[round.at]; if (item.picked) return;
+  if (shown) item.shown = true;
   item.picked = name; save(); told(); $('mq-score').textContent = `${right()} right`;
   $('mq-next').focus({ preventScroll: true });
   if (!round.words) prepare(round.items[round.at + 1]);
@@ -168,9 +170,9 @@ function next() {
 /* ── The end ── */
 const missed = () => round.items.filter((item) => item.picked !== answerOf(item));
 function drawResult() {
-  const wrong = missed(), total = round.items.length;
-  $('mq-result-title').textContent = `${right()} of ${total} right`;
-  $('mq-result-text').textContent = wrong.length ? 'Look at these again:' : 'You named every one.';
+  const wrong = missed(), shown = round.items.filter((item) => item.shown).length, total = round.items.length - shown;
+  $('mq-result-title').textContent = total ? `${right()} of ${total} right` : 'The end of the round';
+  $('mq-result-text').textContent = wrong.length ? 'Look at these again:' : shown ? 'Now look for these moves in the lessons.' : 'You named every one.';
   replaceChildren($('mq-missed'), wrong.map((item) => { const q = questions.get(item.id); return h('li', {}, h('a', { href: lessonLink(q.move) }, `${title(inOneLine(q.answer, q.move.style))}, in ${q.move.formName}`), h('span', {}, `You chose ${withArticle(inOneLine(item.picked, q.move.style))}.`)); }));
   $('mq-missed').hidden = $('mq-retry').hidden = !wrong.length;
   $('mq-order').href = `/next-move.html${forms.some((f) => f.id === round.choice.forms) ? `?form=${round.choice.forms}` : ''}`;
@@ -229,7 +231,7 @@ function listen() {
     if ($('mq-quiz').hidden || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     const item = round.items[round.at], name = /^[1-4]$/.test(event.key) && item.options[event.key - 1];
     if (name) answer(name);
-    else if (event.key === 'PageDown' && item.picked) { event.preventDefault(); next(); }   // what a remote for slides sends
+    else if (event.key === 'PageDown') { event.preventDefault(); if (item.picked) next(); else answer(answerOf(item), true); }   // what a remote for slides sends: the answer, then the next question
     else if (event.key === 'Enter' && item.picked && !event.target.closest?.('a, button')) { event.preventDefault(); next(); }   // a button does it by itself
   });
 }

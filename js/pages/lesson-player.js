@@ -280,7 +280,8 @@ function setPace(){
  setStep(true,false);if(waiting)togglePlayback();
 }
 let fromPage=false;   // the large view was opened from the page, not from full screen
-function openMat(){if(mat.on)return;fromPage=!inStudy();if(fromPage)setStudy(true);mat.show(true,fromPage);}
+let wasLarge=false;   // in this visit
+function openMat(){if(mat.on)return;wasLarge=true;fromPage=!inStudy();if(fromPage)setStudy(true);mat.show(true,fromPage);}
 function closeMat(){const inside=$('player-region').contains(document.activeElement);mat.show(false);if(fromPage){player.pause();setStudy(false);if(!day)showView(true,0);}sayHandsFree();requestFrame();if(inside)$('btn-play').focus({preventScroll:true});backToDay();}   // (it may have been opened from the list of poses, far below the player)
 /* A day of “Learn it part by part” is checked off after it: the large view goes back to the button of that day, not to the player far above it. */
 let day=null;
@@ -313,7 +314,8 @@ function practiceNow(value,button=null){
  const [,from,to]=/^moves-(\d+)-(\d+)$/.exec(value)||[];
  if(from)own=linkedPart(partQuery({first:from,last:to}),{parts,poses:POSES}).range,own=chooseMoves(own);
  player.pause();if(value==='on')player.select(0,'part');
- setPractice(from?'range':value);if(!$('btn-play').disabled)begin(practice==='on'&&!step?{start:0}:partFrom(false));
+ setPractice(from?'range':value);if(step&&wasLarge&&!$('btn-play').disabled)openMat();   // at her own pace too, for whoever chose “Wait for me” there
+ if(!$('btn-play').disabled)begin(practice==='on'&&!step?{start:0}:partFrom(false));
  day=mat.on?button:null;showView(true);
 }
 /** A link to a part (js/lib/form-parts.js) chooses it; the page then stands at its first pose. Without one, a link to a part that was open before is over. */
@@ -370,6 +372,7 @@ function playMove(n,cause='next'){
 /** Page Down of a remote: a class wants to see how the next movement is done, not another picture. What repeats or goes on by itself goes on with it. */
 function playNext(){
  const n=moveAt(moves,player.index),some=scope();
+ if(mat.on&&ownPace()&&!some&&player.atEnd&&!chosen){togglePlayback();return;}   // “The end. Press to begin again.”
  if(flows()&&(player.playing||mat.on)){goToMove(n+1,'next');if(!player.playing&&moves[n+1])player.playPart(partFrom(false));}
  else playMove(ownPace()&&some&&n>=some.to?some.from:n+1);
 }
@@ -523,7 +526,7 @@ function onSlideKey(e) {
    or Page Down. This listens before everything else: the key that makes the screen light again does nothing else. */
 let remote=false;
 function onDarkKey(e) {
-  if(screen.on){if(['Shift','Control','Alt','Meta'].includes(e.key))return;e.preventDefault();e.stopPropagation();screen.light();return;}
+  if(screen.on){if(['Shift','Control','Alt','Meta'].includes(e.key))return;e.preventDefault();e.stopPropagation();if(!e.repeat)screen.light();return;}   // (the key that made it dark may be held a little too long)
   if(!inStudy()||goTo.open||e.defaultPrevented||e.isComposing||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
   if(e.key==='.'||(remote&&e.key.toLowerCase()==='b')){e.preventDefault();e.stopPropagation();screen.dark();}
 }

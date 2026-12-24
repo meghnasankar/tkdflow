@@ -749,6 +749,7 @@ test('the black key of a remote: “.”, and B once Page Up or Page Down was us
   tell(p,'PageDown');await frames(p,3);tell(p,'b',{target:p.$('player-region')});assert.equal(dark(),true);assert.equal(p.playing(),false,'nobody speaks in the dark');tell(p,'b');assert.equal(dark(),false);assert.equal(p.playing(),false);
   tell(p,'B',{shiftKey:true});assert.equal(dark(),false,'Shift with B stays with the camera');tell(p,'.');p.env.doc.querySelector('.dark-screen').dispatchEvent(p.env.event('click',{bubbles:true}));assert.equal(dark(),false);
   tell(p,'.');tell(p,'Escape');assert.equal(dark(),false);assert.ok(studyOn(p),'Escape too only makes it light');
+  tell(p,'.');tell(p,'.',{repeat:true});assert.equal(dark(),true,'the key may be held a little too long');const down=p.env.event('mousedown',{bubbles:true,cancelable:true});p.env.doc.querySelector('.dark-screen').dispatchEvent(down);assert.ok(down.defaultPrevented,'the focus stays where it was');tell(p,'PageDown');assert.equal(dark(),false);
  }finally{await p.stop();}
 });
 
@@ -789,6 +790,25 @@ test('a day of “Learn it part by part”: the large view goes back to the butt
    day.dispatchEvent(p.env.event('click',{bubbles:true}));assert.ok(matOn(p)&&p.playing());doc.scrolls.length=0;close(p);await new Promise(r=>setTimeout(r,60));
    assert.equal(matOn(p),false);assert.equal(p.playing(),false);assert.equal(doc.activeElement,day);assert.ok(doc.scrolls.length&&doc.scrolls.every(s=>s.element===day));
    p.click('btn-play');assert.ok(matOn(p));doc.scrolls.length=0;inMat(p,'mat-close').click();await new Promise(r=>setTimeout(r,60));assert.ok(!doc.scrolls.some(s=>s.element===day),'the day is over');
+  }finally{await p.stop();}
+ }
+});
+
+test('at the end of the form a remote begins it again, as the words in the large view say',async()=>{
+ const p=await page('taegeuk-1',{voice:false});try{
+  p.change('next-move','0');p.click('btn-with-me');await ended(p);for(let i=0;i<30&&!p.player.atEnd;i++){tell(p,'PageDown');await ended(p);}
+  assert.ok(p.player.atEnd);await frames(p,1);assert.equal(shownIn(p,'mat-waits'),'The end. Press to begin again.');
+  tell(p,'PageDown');await frames(p,1);assert.ok(p.playing());assert.ok(moveNow(p)<=1,'from the beginning');
+ }finally{await p.stop();}
+});
+
+test('after “Wait for me” in the large view a day of the plan opens the large view as well, and leads back to its button; without it the part plays on the page',async()=>{
+ for(const large of [true,false]){
+  const p=await page('taegeuk-1',{voice:false}),day=p.$('days-list').querySelectorAll('[data-practice]')[1];try{
+   if(large){p.click('btn-with-me');p.click('mat-pace');await ended(p);inMat(p,'mat-close').click();await new Promise(r=>setTimeout(r,60));assert.equal(matOn(p),false);}
+   else p.change('next-move','0');
+   day.dispatchEvent(p.env.event('click',{bubbles:true}));assert.equal(matOn(p),large);assert.ok(p.playing());assert.equal(p.$('next-move').value,'0');
+   if(large){inMat(p,'mat-close').click();await new Promise(r=>setTimeout(r,60));assert.equal(p.env.doc.activeElement,day);}
   }finally{await p.stop();}
  }
 });

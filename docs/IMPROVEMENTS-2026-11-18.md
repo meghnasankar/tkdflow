@@ -8370,7 +8370,7 @@ Size of the English name in pixels, before and after, for five movements each of
 | 1280 x 800 | 173 to 209 | 164 to 185 | 129 to 209 | 113 to 170 |
 
 - **Checked.** Looked at in Chrome at 320, 390, 768, 844 and 1280 pixels, and with larger letters at 320, 390 and 750 pixels: no sideways scrolling.
-- **Open.** Nobody has tried it with a real remote, on a phone or a TV, in Safari or Firefox, or with a screen reader. Start here still describes Page Down as “go to the next movement” and does not name “Wait for me”, “From behind” or the dark screen.
+- **Open.** Nobody has tried it with a real remote, on a phone or a TV, in Safari or Firefox, or with a screen reader.
 
 ### The lesson page around the player, and the printed sheet
 
@@ -8400,7 +8400,7 @@ Size of the English name in pixels, before and after, for five movements each of
 - **The whole form, in order.** "Call the moves" has a fourth choice. Every movement comes once, from the first to the last, at the pace that is chosen. Left and right are said, and the turn before the name ("Turn left, Left low block"). Then the page says that the form is over and offers it "Once more". It works for all 23 forms.
 - **Only the count.** For a form in its order, the voice can count in Korean instead of saying the names. The number is large on the screen, with the name of the movement below it. Two movements in one stance (Taegeuk 1, movements 5 and 6) are counted together.
 - **Mixed is said.** "Moves of my form, mixed", and "mixed" beside the first moves and the short pieces.
-- **A remote for slides.** Page Down and Page Up go on and back in the drill. In "Which move is this?" and "What comes next?", Page Down goes to the next question once the answer is shown, and does nothing before that.
+- **A remote for slides.** Page Down and Page Up go on and back in the drill. In "Which move is this?" and "What comes next?", Page Down shows the answer, and the next press goes to the next question.
 - **As a step of "Practice now".** The page is headed with the step ("Stances, 2 minutes"). Start is on the first screen, and the choice is folded under "Change something". With other settings than those of the step, the page has its own name again.
 - **Kicks for a beginner.** `/drill.html?set=first&part=kick` begins with the front kick, gives 8 seconds a move, and has the target kick only if somebody ticks it. In all first moves, the running screen says "Low is fine." under a kick.
 - **Which move is this?** The answers have the numbers 1 to 4 on every screen, as "What comes next?" has. On a tablet or a TV the names grow with the window; in a wide window they stand one below the other.
@@ -8507,3 +8507,18 @@ Not done, and open:
 - **Filters.** "What do you want to enter?" (sparring, forms, breaking), Country and State come first. Year and Organization are under "More filters" and count there. Old addresses work. An address with only an organization or a year does not unfold "More filters": the label says how many are active, and the choice stands above the list.
 - **Notes for the keepers of the list.** Three listings say that an organizer's own pages contradict each other. Cards and calendar files now begin such a note with "The organizer's own pages do not agree: ask before you sign up" and leave out how the list deals with it. The data did not change.
 - **Open.** Printing was not tried in Safari or on a phone. The three listings need an answer from ATA and AAU: Sandusky (Class A or B), AAU Nationals 2027 and AAU Team Trials 2027 (place). A few other notes are written in the language of the list, such as "detailsKey 27543" and "Calendar window: TBD".
+
+### Repaired after the reviews
+
+Three independent reviews (code and kept data; facts and words; screens and paper) and two pairs of visitors found nothing that had to stop the release. Repaired:
+
+- **Class view.** After "Wait for me", a day of "Learn it part by part" opens the large view again and leads back to its button. At the end of the form, Page Down begins it again, as the words on the screen say. A black key that is held a little too long no longer makes the screen light at once, and the space bar still works after the dark screen was ended with a press.
+- **The two question games with a remote.** An instructor could not show an answer with a remote. Now the first press of Page Down shows it and the second goes on, in "What comes next?" and "Which move is this?". What was shown that way does not count as known and does not come again.
+- **Warm-up.** The short line above Start also names people who did no sport for a long time. In a practice, whoever takes the 6-minute warm-up is no longer told "3 minutes".
+- **Coming back after years.** The history page says that the WTF has used the name World Taekwondo since June 2017 (https://www.worldtaekwondo.org/wtnews/view.html?nid=29223), and Start here leads there. It also says that the new school decides about the old belt. "Is it too late to start?" says the same.
+- **Tournament guide.** The table has a turning kick to the head with full contact (6 points, as in the referee guide). "Beside the ring" names the exception for team sparring and that the person who coached must leave the ring area. All checklists print on 4 sheets of A4 and 5 of Letter.
+- **Words.** "Find the mistake" now answers "This one has the mistake. The other one is right." The menu of a phone says that Practice has games. The checklist for a belt test leads to the forms by belt. A form that TKDflow does not have is "not in the library", without "yet". The note about the Korean count has the ITF spelling.
+- **Search.** "old belt", "WTF", "moo duk kwan", "game" and "tournament checklist print" find their pages.
+- **Drill as a step, on a phone held sideways.** Start is wholly on the first screen.
+
+Left for later: "Wait for me" is forgotten after a reload, on purpose; the header of the site stands above the question games on a TV; the words practice that is opened with a group has Start far down; Practice now always begins with 20 minutes; "Test yourself" of the text versions does not know a remote; the printed day sheet names no line for the coach.

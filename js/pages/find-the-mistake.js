@@ -56,7 +56,7 @@ function told() {
   });
   $('fm-hint').hidden = done; $('fm-told').hidden = !done;
   replaceChildren($('fm-said'), done && [
-    h('p', { class: `fm-verdict${good(item) ? ' is-right' : ''}` }, good(item) ? 'Yes, that one is right.' : 'No, it’s the other one.'),
+    h('p', { class: `fm-verdict${good(item) ? ' is-right' : ''}` }, good(item) ? 'Yes, that one is right.' : 'This one has the mistake. The other one is right.'),
     h('p', {}, h('strong', {}, 'The mistake: '), pair.wrong.says), h('p', {}, h('strong', {}, 'Right: '), `${pair.right.says} ${pair.why}`), pair.elsewhere && h('p', {}, pair.elsewhere)]);
   if (!done) return;
   replaceChildren($('fm-links'), [pair.page, pair.lesson].map(({ href, name }) => h('a', { href }, name)));

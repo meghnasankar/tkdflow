@@ -103,9 +103,10 @@ test('keys: 1 to 4 answer, Enter goes on, and a pressed button does not count tw
   p.key('Enter', p.$('mq-next')); assert.equal(p.round().at, 0, 'the button does that by itself'); p.key('Enter'); assert.equal(p.round().at, 1);
 });
 
-test('a remote for slides goes to the next question once the answer is shown, and not before', async (t) => {
-  const p = await begin(t); await drawn(p); assert.ok(!p.key('PageDown')?.defaultPrevented); assert.equal(p.round().at, 0);
-  p.key('1'); p.key('PageDown', p.$('mq-next')); assert.equal(p.round().at, 1, 'also while Next has the focus');
+test('a remote for slides shows the answer, and the next press goes on; what was shown does not count', async (t) => {
+  const p = await begin(t); await drawn(p); p.key('PageDown'); assert.equal(p.round().at, 0); assert.equal(p.item().shown, true); assert.match(p.$('mq-verdict').textContent, /^It’s an? /); assert.equal(p.$('mq-score').textContent, '0 right');
+  p.key('PageDown', p.$('mq-next')); assert.equal(p.round().at, 1, 'also while Next has the focus');
+  for (let i = 0; i < 40 && p.$('mq-result').hidden; i++) p.key('PageDown'); assert.equal(p.$('mq-result').hidden, false); assert.equal(p.$('mq-result-title').textContent, 'The end of the round'); assert.equal(p.$('mq-missed').hidden, true);
 });
 
 test('the four answers have the numbers 1 to 4 on every screen, so that a class can call them out', async (t) => {

@@ -52,7 +52,9 @@ export function answer(round, form, picked, random = Math.random) {
   if (picked !== item.n) round.items.push({ ...question(form, item.n, random, item.options), again: true });
 }
 const firstTime = (round) => round.items.filter((item) => !item.again);
-export const knownAtOnce = (round) => firstTime(round).filter((item) => item.picked === item.n).length;
+/** `shown`: a remote for slides showed the answer, so nobody knows who knew it. Such a question does not count, and does not come again. */
+export const knownAtOnce = (round) => firstTime(round).filter((item) => item.picked === item.n && !item.shown).length;
+export const shownOnly = (round) => firstTime(round).filter((item) => item.shown).length;
 export const total = (round) => firstTime(round).length;
 /** The places that were not known at once, in the order of the form. */
 export const missed = (round) => firstTime(round).filter((item) => item.picked && item.picked !== item.n).map((item) => item.n).sort((a, b) => a - b);

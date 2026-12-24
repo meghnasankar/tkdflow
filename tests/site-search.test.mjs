@@ -149,7 +149,7 @@ test('best first: the exact name, then names that begin with the words, then the
 });
 
 test('forms TKDflow does not have, misspellings and single words: the search says so and offers what there is',()=>{
- assert.equal(noted('in wha'),'In Wha is not in the library yet.');assert.equal(noted('palgwe'),'Palgwe is not in the library yet.');
+ assert.equal(noted('in wha'),'In Wha is not in the library.');assert.equal(noted('palgwe'),'Palgwe is not in the library.');
  assert.ok(!find('in wha').groups.some(g=>g.items.some(i=>i.rank>0&&i.rank<4)),'“What …” is not the beginning of “Wha”');
  assert.match(noted('tae back'),/Did you mean Taebaek\?/);
  assert.equal(betterSpelling(site,find('roundhouse kickx').asked),'roundhouse kick');

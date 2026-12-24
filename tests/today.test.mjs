@@ -117,7 +117,9 @@ test('5 minutes: two steps, why nothing cools down, and for the short warm-up th
     const longer = p.$('pt-steps').children[0].querySelector('.pt-longer a'); assert.equal(longer.getAttribute('href'), '/warm-up.html?length=full'); assert.equal(p.$('pt-steps').querySelectorAll('.pt-longer').length, 1);
     assert.equal(p.$('pt-often').hidden, false); assert.equal(p.$('pt-often').querySelector('a').getAttribute('href'), '/practice-plan.html');
   } finally { p.done(); }
-  p = await page('/warm-up.html?length=full', storage); try { assert.match(words(p.line()), /^Step 1 of 5: Warm up/); } finally { p.done(); }
+  // The longer warm-up is the same step; the minutes of the short one would be wrong there.
+  p = await page('/warm-up.html?length=full', storage); try { assert.match(words(p.line()), /^Step 1 of 5: Warm up\. Next: /); } finally { p.done(); }
+  p = await page('/warm-up.html?length=short', storage); try { assert.match(words(p.line()), /^Step 1 of 5: Warm up, 3 minutes\. Next: /); } finally { p.done(); }
 });
 test('a browser that keeps nothing still shows the steps, and says so', async () => {
   const p = await page('/practice.html', null, { script: 'practice' });
