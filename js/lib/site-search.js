@@ -231,8 +231,8 @@ function techniques(site, asked) {
     const rank = nameRank(s.names, words);
     if (rank < 4) held.push({ rank, weight: s.lessons.length, title: sentence(s.key), href: link('/techniques.html', s.key), note: `Every pose in it, in ${someLessons(site, s.lessons)}` });
   }
-  // “Ap chagi”, “아래막기” or “sitting stance”: the finder knows more names than the index has. A word that is exactly that comes first.
-  if (told && !found.length && !held.length) return group('techniques', 'Techniques', [{ rank: 3, title: sentence(told.words), href: told.href, note: 'Every pose with it, each opens the lesson at that pose' }]);
+  // “Ap chagi”, “아래막기” or “sitting stance”: the finder knows more names than the index has. A word or page with that name comes first.
+  if (told && !found.length && !held.length) return group('techniques', 'Techniques', [{ rank: 3.5, title: sentence(told.words), href: told.href, note: 'Every pose with it, each opens the lesson at that pose' }]);
   const typed = words.telling.map((w, i) => (site.techniques.some((t) => nameHas(t.names[0], { ...words.words[i], one: w, same: [] })) ? w : words.words[i].one)).join(' ');
   return group('techniques', 'Techniques', [...found, ...held], { href: told?.href || link('/techniques.html', typed), text: 'in the technique finder' });
 }
@@ -309,7 +309,7 @@ export function searchSite(site, q, { accounts = true } = {}) {
   // A name comes before a text, and a technique's name before a page's: “kick” asks for the kicks. Groups that are equally good keep this order.
   // Only “how to do a low block” asks for the page that says how.
   const how = /^\s*how (?:to|do|can|should)\b/i.test(asked.text);
-  const place = (g) => (how && g.id === 'pages' && g.best === 0 ? -1 : g.best === 0 || (g.id === 'techniques' && g.best < 3) ? 0 : g.best < 4 ? 1 : 2);
+  const place = (g) => (how && g.id === 'pages' && g.best === 0 ? -1 : g.best === 0 || (g.id === 'techniques' && g.best < 3) ? 0 : g.best <= 3 ? 1 : g.best < 4 ? 1.5 : 2);
   groups.sort((a, b) => place(a) - place(b));
   return { asked, groups, total: groups.reduce((n, g) => n + g.total, 0), note: answer && asked.tells ? wording(answer) : null, empty: !asked.tells && !groups.length };
 }
