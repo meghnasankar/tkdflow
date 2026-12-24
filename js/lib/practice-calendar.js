@@ -1,6 +1,6 @@
 /* The practice plan as a calendar file: one all-day entry for each practice day that is still to come, and one for the test itself. */
 import { calendarEntry, calendarFile, stampOf } from './event-calendar.js';
-import { AIMS, linesOf, plainWords, planCode } from './practice-plan.js';
+import { AIMS, lasting, linesOf, plainWords, planCode } from './practice-plan.js';
 
 const SITE = 'https://tkdflow.com', PAGE = `${SITE}/practice-plan.html`;
 
@@ -8,7 +8,7 @@ export function planCalendar({ sessions, code }, choice, forms, today, now = new
   const stamp = stampOf(now), ahead = sessions.filter((s) => !s.done && s.day >= today);
   if (!ahead.length) return null;
   const whose = choice.name ? `${choice.name}: ` : '';
-  const line = (pieces) => [plainWords(pieces), ...pieces.filter((p) => p.href).map((p) => SITE + p.href)].join('\n');
+  const line = (pieces) => [plainWords(pieces), ...lasting(pieces).filter((p) => p.href).map((p) => SITE + p.href)].join('\n');
   // Two plans in the calendar of a family must not replace each other: the same id would be the same entry. The code of a plan stays when the plan is changed,
   // so that a calendar that goes by the id can put the new entry of a day in the place of the old one.
   const own = planCode({ code, choice });

@@ -428,6 +428,7 @@ const GROUP_WORDS = { counting: 'counting', commands: 'the commands', 'dojang-wo
 const PACK = { tournament: '/first-tournament.html#ft-s4', test: '/belt-test.html#bt-s4' };
 
 /** A task in words, as pieces: a text, a link { href, text }, or an explanation { text } that a long plan leaves out on paper.
+ *  A link { onScreen, href, text } stands on the page only, with the words before it: not on paper, in the calendar or on My learning (lasting).
  *  marks: the movements somebody was not sure about, by form; without them the plan is not kept in this browser. */
 export function taskWords({ k, f, p, w }, forms, aim = 'test', marks = null) {
   const of = (id) => forms.find((x) => x.id === id), form = f.length ? of(f[0]) : null, name = form && shortName(form);
@@ -437,7 +438,8 @@ export function taskWords({ k, f, p, w }, forms, aim = 'test', marks = null) {
   const like = aim === 'tournament' ? 'like the tournament' : aim === 'test' ? 'like a test' : 'like at a test';
   switch (k) {
     case 'learn': { const part = partsByNumber(form.id, form.moves)[p - 1]; return ['Learn ', { href: `/${form.id}.html?part=${p}#player`, text: `${name}, part ${p}` }, ` (movements ${part.first} to ${part.last})`]; }
-    case 'join': return ['Repeat from memory', { text: ', then look up only what you forgot' }, ': ', p === 1 ? { href: `/${form.id}.html?part=1#player`, text: `${name}, part 1` } : { href: `/${form.id}.html?moves=1-${partsByNumber(form.id, form.moves)[p - 1].last}#player`, text: `${name}, parts 1 ${p === 2 ? 'and' : 'to'} ${p} together` }];
+    case 'join': return ['Repeat from memory', { text: ', then look up only what you forgot' }, ': ', p === 1 ? { href: `/${form.id}.html?part=1#player`, text: `${name}, part 1` } : { href: `/${form.id}.html?moves=1-${partsByNumber(form.id, form.moves)[p - 1].last}#player`, text: `${name}, parts 1 ${p === 2 ? 'and' : 'to'} ${p} together` },
+      { onScreen: '. Practice the order: ', href: `/next-move.html?form=${form.id}&part=${p}`, text: 'What comes next?' }];
     case 'first': return ['First time the whole form, with the lesson and then without it: ', ...links(lesson)];
     case 'whole': return ['Whole form from memory', { text: ', then look up only what you forgot' }, ': ', ...links(lesson), ...notSure('. ')];
     case 'self': return ['“Test yourself” with the text version: ', ...links(text)];
@@ -464,7 +466,9 @@ export function linesOf(tasks, forms, aim, marks) {
   }
   return lines;
 }
-export const plainWords = (pieces) => pieces.map((piece) => piece.text ?? piece).join('');
+/** A line without what only the page has. */
+export const lasting = (pieces) => pieces.filter((piece) => !piece.onScreen);
+export const plainWords = (pieces) => lasting(pieces).map((piece) => piece.text ?? piece).join('');
 
 /** The choice in one line: "Belt test on Saturday, February 6 · 9 forms · 4 days a week, up to 20 minutes". start: the first of the four weeks without a date.
  *  all: the list of forms, if the title of the plan (planTitle) stands above the line. The form is then named in one of the two. */

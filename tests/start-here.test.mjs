@@ -88,7 +88,7 @@ test('lesson tools described are the controls the lesson player actually has',()
  assert.match(tools,/One move at a time With this switch on, the player waits in the finished move until you press “Next move,”[^.]*\. If you chose 2, 4 or 8 seconds under “After each move,” it goes on by itself \(see Hands-free\)\./);
  assert.match(tools,/set “After each move” to 2, 4 or 8 seconds, then press Play\./,'the large view opens with Play');
  assert.match(tools,/The player opens the next lesson with the speed, the voice, the effects, One move at a time, the pause after a move, the countdown and the side you used last\. This browser keeps them/);
- assert.match(tools,/“Test yourself: which move comes next\?” above each lesson’s list of movements/);assert.match(lesson,/>Test yourself: which move comes next\?<\/a>/);
+ assert.match(tools,/“Test yourself: say the next move” above each lesson’s list of movements/);assert.match(lesson,/>Test yourself: say the next move<\/a>/);
  const keys=[...lesson.match(/<p class="player-keys"[^]*?<\/p>/)[0].matchAll(/<kbd>([^<]+)<\/kbd>/g)].map(m=>m[1]);
  for(const k of keys)assert.ok(tools.includes(k),`key ${k} is explained`);
  for(const id of ['voice-toggle','effects-toggle','study-view','btn-copy-link','move-list'])assert.ok(lesson.includes(`id="${id}"`),`lesson control ${id}`);

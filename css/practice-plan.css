@@ -109,7 +109,7 @@ ol.pp-list { list-style: decimal; }
 @media (forced-colors: active) { .pp-pick input:checked + span { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; } }
 @media print {
   @page { margin: 12mm; }
-  .page-hero, .pp-first, .pp-note, .pp-got, .pp-today, .pp-said, .pp-tools, .pp-main .pp-setup, .pp-text, .pp-copy-box, #pp-copied, #pp-kept, .pp-week-done, .navbar, .footer, .skip-link { display: none !important; }
+  .page-hero, .pp-first, .pp-note, .pp-screen, .pp-got, .pp-today, .pp-said, .pp-tools, .pp-main .pp-setup, .pp-text, .pp-copy-box, #pp-copied, #pp-kept, .pp-week-done, .navbar, .footer, .skip-link { display: none !important; }
   .content-narrow.pp-main { max-width: none; padding: 0; }
   .pp-plan { margin: 0; font-size: 9pt; line-height: 1.3; color: #000; }
   .pp-main h2 { margin: 0 0 2pt; font-size: 15pt; }

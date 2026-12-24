@@ -70,3 +70,17 @@ test('each lesson leads to what a belt test asks besides the form, with this for
   assert.deepEqual(links(line).map(l=>l.href),want,f.id);
  }
 });
+
+test('the exercises stand in one order in Practice, the footer and the learning resources: first the warm-up, then the form, last the names',()=>{
+ const want=['warm-up.html','next-move.html','drill.html','find-the-mistake.html','move-quiz.html'],cards=JSON.parse(read('data/community.json')).posts.map(p=>p.url);
+ const inOrder=(list,where)=>{const at=want.map(f=>list.indexOf(f));assert.ok(at[0]>=0,where);assert.deepEqual(list.filter(f=>want.includes(f)),want,where);};
+ inOrder(footer.map(l=>l.file),'footer');inOrder(cards,'learning resources');
+ const first=read('practice.html').match(/<section aria-labelledby="pr-now">[^]*?<\/section>/)[0];
+ assert.deepEqual(links(first).map(l=>l.file),['warm-up.html','forms.html',...want.slice(1)]);
+ for(const group of mainOf(read('practice.html')).match(/<ul>[^]*?<\/ul>/g))assert.ok(links(group).length<=8,'a short group can be looked through on a phone');
+});
+
+test('“What comes next?” is one page, and the test on the text version has another name',()=>{
+ for(const {file} of pages)assert.doesNotMatch(plain(read(file)),/which move comes next/i,file);
+ assert.match(read('layout/lesson-poses.html'),/#test">Test yourself: say the next move<\/a>/);
+});

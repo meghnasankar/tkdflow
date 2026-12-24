@@ -85,39 +85,15 @@
       ]
     },
     {
-      "id": "glossary",
-      "category": "Forms & curriculum",
-      "kind": "Study guide",
-      "title": "Taekwondo words explained",
-      "body": "Short, plain-English meanings for common Korean taekwondo terms, with their sources and lesson examples where the forms have them.",
-      "url": "glossary.html",
-      "tags": [
-        "Beginners",
-        "Terms"
-      ]
-    },
-    {
-      "id": "words",
+      "id": "warm-up",
       "category": "Forms & curriculum",
       "kind": "Practice",
-      "title": "Practice the words",
-      "body": "Korean taekwondo words one at a time, by group: counting, commands, stances, blocks and kicks. No time limit and no score.",
-      "url": "words.html",
+      "title": "Warm up: six minutes, step by step",
+      "body": "Ten easy steps before practice at home, from marching to slow, low kicks. A clock and the moving figure lead you through them. There is a 3-minute version, and a sheet for the wall.",
+      "url": "warm-up.html",
       "tags": [
-        "Beginners",
-        "Terms"
-      ]
-    },
-    {
-      "id": "move-quiz",
-      "category": "Forms & curriculum",
-      "kind": "Practice",
-      "title": "Which move is this?",
-      "body": "The 3D figure shows one move from a form, again and again, and you pick its name from four. Choose the form you are learning.",
-      "url": "move-quiz.html",
-      "tags": [
-        "All lessons",
-        "Quiz"
+        "Practice",
+        "All levels"
       ]
     },
     {
@@ -157,6 +133,42 @@
       ]
     },
     {
+      "id": "move-quiz",
+      "category": "Forms & curriculum",
+      "kind": "Practice",
+      "title": "Which move is this?",
+      "body": "The 3D figure shows one move from a form, again and again, and you pick its name from four. Choose the form you are learning.",
+      "url": "move-quiz.html",
+      "tags": [
+        "All lessons",
+        "Quiz"
+      ]
+    },
+    {
+      "id": "glossary",
+      "category": "Forms & curriculum",
+      "kind": "Study guide",
+      "title": "Taekwondo words explained",
+      "body": "Short, plain-English meanings for common Korean taekwondo terms, with their sources and lesson examples where the forms have them.",
+      "url": "glossary.html",
+      "tags": [
+        "Beginners",
+        "Terms"
+      ]
+    },
+    {
+      "id": "words",
+      "category": "Forms & curriculum",
+      "kind": "Practice",
+      "title": "Practice the words",
+      "body": "Korean taekwondo words one at a time, by group: counting, commands, stances, blocks and kicks. No time limit and no score.",
+      "url": "words.html",
+      "tags": [
+        "Beginners",
+        "Terms"
+      ]
+    },
+    {
       "id": "form-draw",
       "category": "Forms & curriculum",
       "kind": "Practice",
@@ -187,18 +199,6 @@
       "title": "Practice plan for a test or tournament",
       "body": "Choose your forms and the day. The page says what to practice on which day, in 10, 20 or 30 minutes. Check off the days, or print the plan.",
       "url": "practice-plan.html",
-      "tags": [
-        "Practice",
-        "All levels"
-      ]
-    },
-    {
-      "id": "warm-up",
-      "category": "Forms & curriculum",
-      "kind": "Practice",
-      "title": "Warm up: six minutes, step by step",
-      "body": "Ten easy steps before practice at home, from marching to slow, low kicks. A clock and the moving figure lead you through them. There is a 3-minute version, and a sheet for the wall.",
-      "url": "warm-up.html",
       "tags": [
         "Practice",
         "All levels"

@@ -211,13 +211,14 @@ test('storage: refused, full, broken', () => {
 });
 
 test('every link of every task leads to something that exists', () => {
-  const groups = json('data/glossary.json').groups.map((g) => g.id), draws = json('data/form-draws.json'), kinds = new Set();
+  const groups = json('data/glossary.json').groups.map((g) => g.id), draws = json('data/form-draws.json'), order = json('data/next-move.json').forms, kinds = new Set();
   for (const c of choices()) for (const s of workOut(c, { forms }).sessions) for (const t of s.tasks) {
     kinds.add(t.k); const pieces = taskWords(t, forms, c.aim); assert.ok(plainWords(pieces).length > 10); assert.doesNotMatch(plainWords(pieces), /undefined|null|!/);
     for (const { href } of pieces.filter((p) => p.href)) {
       const url = new URL(href, 'https://tkdflow.com'), file = url.pathname.slice(1); assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), href);
       if (url.hash === '#player') assert.match(read(file), /id="player"/);
-      if (url.searchParams.has('part')) assert.match(read(file), new RegExp(`value="part-${url.searchParams.get('part')}"`), href);
+      if (file === 'next-move.html') assert.ok(order.find((f) => f.id === url.searchParams.get('form')).parts[url.searchParams.get('part') - 1], href);
+      else if (url.searchParams.has('part')) assert.match(read(file), new RegExp(`value="part-${url.searchParams.get('part')}"`), href);
       if (url.searchParams.has('group')) assert.ok(groups.includes(url.searchParams.get('group')), href);
       if (file === 'form-draw.html') { const asked = readDraw(url.search, draws, ids); assert.deepEqual([asked.list, asked.count, asked.forms.length], ['own', 2, t.f.length]); }
     }
@@ -612,4 +613,17 @@ test('the day before leads to the list of things to pack: the guide’s for a to
 
 test('About tells what the plans keep and what a link holds', () => {
   const told = read('about.html').replace(/<[^>]*>/g, ''); for (const words of [/the name or group if you type one/, /the movements that you keep for it after “Test yourself”/, /a short code for its calendar entries/, /can keep six plans/, /The name stands after the “#”\. Browsers do not send that part/]) assert.match(told, words);
+});
+
+test('where parts are repeated, the page also leads to “What comes next?” with that part; paper, calendar and My learning stay as they were', () => {
+  const data = JSON.parse(read('data/next-move.json')).forms, { sessions } = work({ forms: { 'taegeuk-3': 'new' }, date: '2027-01-24' }), joins = sessions.flatMap((s) => s.tasks).filter((t) => t.k === 'join');
+  assert.ok(joins.length > 1);
+  for (const task of joins) {
+    const pieces = taskWords(task, forms), [, id, part] = /^\/next-move\.html\?form=([\w-]+)&part=(\d+)$/.exec(pieces.at(-1).href);
+    assert.equal(id, task.f[0]); assert.equal(Number(part), task.p); assert.ok(data.find((f) => f.id === id).parts[part - 1], `${id} has no part ${part}`);
+    assert.equal(pieces.at(-1).onScreen + pieces.at(-1).text, '. Practice the order: What comes next?'); assert.doesNotMatch(plainWords(pieces), /What comes next/);
+  }
+  const c = choice({ forms: { 'taegeuk-3': 'new' }, date: '2027-01-24' }), calendar = planCalendar(planOf(newPlan(c), forms), c, forms, FROM).replace(/\r?\n /g, '');
+  assert.match(calendar, /Repeat from memory/); assert.doesNotMatch(calendar, /next-move/);
+  assert.match(read('css/practice-plan.css').match(/@media print \{[^]*?display: none/)[0], /\.pp-screen,/);
 });

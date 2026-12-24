@@ -170,7 +170,7 @@ test('storage refused, or the file with the moves lost: the page works, or says 
 });
 
 test('before Start one sentence about safety, tied to the button', () => {
-  assert.match(html, /id="dr-safe"[^>]*>(?:<[^>]+>)?Before you start:[^]*?warm up, make sure there is room to kick on all sides, and stop if something hurts\./); assert.match(html, /id="dr-start" aria-describedby="dr-safe"/);
+  assert.match(html, /id="dr-safe"[^>]*>(?:<[^>]+>)?Before you start:<\/strong> <a href="\/warm-up\.html">warm up<\/a>, make sure there is room to kick on all sides, and stop if something hurts\./); assert.match(html, /id="dr-start" aria-describedby="dr-safe"/);
   assert.ok(html.indexOf('id="dr-safe"') < html.indexOf('id="dr-start"'));
 });
 

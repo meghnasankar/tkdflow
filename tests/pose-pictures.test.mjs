@@ -90,14 +90,15 @@ test('the page says what the pictures and arrows show, also where the body does 
   for (const f of forms) {
     const [, note] = /<p class="cp-note cp-fig-note">([^<]*)<\/p>/.exec(read(`companions/${f.id}.html`)), { poses, plans } = lessonMotion(f);
     assert.ok(note.startsWith('Each picture shows the end of a move, seen from a side that shows it well. The arrow is the way your stance faces: ↑ is the way you face at the start, and ← is to your left.'), f.id);
-    named[f.id] = (/\(poses? ([^)]*)\) the body is turned away: there the arrow is the way the kick goes\.$/.exec(note)?.[1].match(/\d+/g) || []).map(Number);
+    named[f.id] = (/\(movements? ([^)]*)\) the body is turned away: there the arrow is the way the kick goes\.$/.exec(note)?.[1].match(/\d+/g) || []).map(Number);
+    const turned = new Set();
     plans.forEach(({ after, kickYaw }, i) => {
       const away = angle(after.yaw - after.facing) > 70, where = `${f.id} ${i + 1}`;
-      assert.equal(named[f.id].includes(i + 1), away, where);
-      if (away) { assert.match(poses[i].name, /side kick/i, where); assert.ok(angle(kickYaw - after.facing) < 1, `${where}: the kick goes the way of the arrow`); }
+      if (away) { for (const number of poses[i].official) turned.add(number); assert.match(poses[i].name, /side kick/i, where); assert.ok(angle(kickYaw - after.facing) < 1, `${where}: the kick goes the way of the arrow`); }
     });
+    assert.deepEqual(named[f.id], [...turned], `${f.id}: the movements in the note`);
   }
-  assert.deepEqual(named.koryo, [3, 4, 9, 10, 31, 39]); assert.deepEqual(named.jitae, [33], 'in pose 30 the body faces the way of the arrow'); assert.deepEqual(named['taegeuk-1'], []);
+  assert.deepEqual(named.koryo, [2, 6, 18, 23]); assert.deepEqual(named.jitae, [23], 'in the side kick of movement 21 the body faces the way of the arrow'); assert.deepEqual(named['taegeuk-1'], []);
   assert.match(readMap({ steps: [] }), /the way your stance faces there\. In most side kicks it shows the way the kick goes\./);
   assert.match(read('companions.html'), /as a picture chart and as text/);
 });
