@@ -51,7 +51,7 @@ const askedNext = (color) => [`what comes after ${color} belt`, `after ${color} 
  *  gone stops the build. A word that stands only in the description of layout/pages.json belongs here too: that text is written for search engines. */
 const ALSO_ASKED = {
   'start-here.html': ['beginner', 'new student', 'parents', 'for kids', 'help', 'finding your form'],
-  'start-here.html#sh-styles': ['difference between WT and ITF', 'kinds of taekwondo'],
+  'start-here.html#sh-styles': ['difference between WT and ITF', 'difference between WT ITF ATA', 'kinds of taekwondo', 'which style is right for me', 'styles of taekwondo'],
   // Who types only the name of an organization wants to know what it is, not the words it uses.
   'start-here.html#sh-style-wt': ['wt', 'kukkiwon'], 'start-here.html#sh-style-itf': ['itf'], 'start-here.html#sh-style-ata': ['ata'],
   'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'search for a form', 'search by style, belt and difficulty'],
@@ -92,10 +92,12 @@ const ALSO_ASKED = {
   'belt-test.html#bt-itf-theory': ['itf theory', 'theory test', 'tenets', 'student oath', 'oath', 'taekwondo oath'],
   'belt-test.html#bt-itf-colors': ['what belt colors mean', 'meaning of belt colors', 'belt color meaning', ...['white', 'yellow', 'green', 'blue', 'red', 'black'].map((color) => `${color} belt meaning`)],
   'belt-test.html#bt-parents-again': ['fail a belt test', 'failed belt test'],
-  'first-class.html': ['start taekwondo', 'how to start taekwondo', 'how do i start taekwondo', 'starting taekwondo', 'begin taekwondo', 'join a class', 'adult beginner', 'taekwondo for adults', 'first class', 'first lesson', 'first day', 'trial class', 'beginner class', 'what to expect in taekwondo class'],
+  'first-class.html': ['start taekwondo', 'how to start taekwondo', 'how do i start taekwondo', 'starting taekwondo', 'begin taekwondo', 'join a class', 'first class', 'first lesson', 'first day', 'trial class', 'beginner class', 'what to expect in taekwondo class'],
+  'first-class.html#fc-late': ['too old', 'am i too old', 'too late to start', 'what age', 'adult beginner', 'taekwondo for adults', 'martial arts for adults'],
   'first-class.html#fc-school': ['how to choose a taekwondo school', 'find a school', 'choose a dojang', 'taekwondo near me', 'best taekwondo school', 'is my school legit', 'mcdojo', 'questions to ask a taekwondo school'],
   'first-class.html#fc-certificate': ['is my black belt real', 'verify a black belt', 'check a kukkiwon certificate', 'fake black belt'],
   'first-class.html#fc-children': ['child safety', 'safesport', 'background check', 'can parents watch'],
+  'first-class.html#fc-size': ['what age can kids start', 'what age can a child start', 'how old do you have to be to start taekwondo', 'minimum age'],
   'first-class.html#fc-cost': ['taekwondo cost', 'how much does taekwondo cost', 'monthly fee', 'price of classes'],
   'first-class.html#fc-contract': ['taekwondo contract', 'cancel a contract', 'cancel membership'],
   'first-class.html#fc-wear': ['what to wear', 'what to wear to taekwondo', 'taekwondo without a uniform'],

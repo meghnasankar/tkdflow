@@ -107,7 +107,7 @@ test('the photos are the licensed files, sized for the page, with the credits th
 test('the page is self-contained: same-origin images, no embeds or scripts of its own, external links only to sources', () => {
   assert.doesNotMatch(main, /<iframe|<script|<video|<audio/);
   for (const [, src] of main.matchAll(/<img [^>]*src="([^"]+)"/g)) assert.match(src, /^\/assets\/history\//);
-  const allowed = /^https:\/\/(itftkd\.sport|www\.kukkiwon\.or\.kr|m\.kukkiwon\.or\.kr|www\.worldtaekwondo\.org|stillmed\.olympics\.com|www\.paralympic\.org|commons\.wikimedia\.org|creativecommons\.org|www\.youtube\.com)\//;
+  const allowed = /^https:\/\/(itftkd\.sport|itf-tkd\.org|www\.itf-administration\.com|atamartialarts\.com|www\.kukkiwon\.or\.kr|m\.kukkiwon\.or\.kr|www\.worldtaekwondo\.org|stillmed\.olympics\.com|www\.paralympic\.org|commons\.wikimedia\.org|creativecommons\.org|www\.youtube\.com)\//;
   for (const [, href] of main.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, allowed, href);
   for (const [, tag] of main.matchAll(/(<a [^>]*href="https:[^"]+"[^>]*>)/g)) assert.match(tag, /rel="noopener/);
   assert.match(main, /not affiliated with any of these organizations/);
@@ -116,4 +116,12 @@ test('the page is self-contained: same-origin images, no embeds or scripts of it
 
 test('a long name among the sources breaks instead of making the page wider than a phone',()=>{
   assert.match(read('css/history.css').toString('utf8'),/\.hi-sources ul \{ overflow-wrap: anywhere;/);
+});
+
+test('the paragraph on organizations names ATA too, and says once that several bodies use the name ITF, each with a source', () => {
+  const roles = /<p><strong>Two kinds of organization\.<\/strong>([\s\S]*?)<\/p>\s*<p class="hi-source">([\s\S]*?)<\/p>/.exec(main);
+  assert.match(roles[1], /American Taekwondo Association \(ATA\), founded in 1969/); assert.match(roles[1], /several organizations use the name ITF/);
+  assert.doesNotMatch(roles[1], /In the United States, the American Taekwondo Association/, 'ATA has schools in other countries too');
+  assert.match(roles[2], /href="https:\/\/atamartialarts\.com\//);
+  const sources = main.slice(main.indexOf('id="hi-sources"')); for (const host of ['itf-tkd.org', 'www.itf-administration.com', 'atamartialarts.com']) assert.ok(sources.includes(`https://${host}/`), host);
 });

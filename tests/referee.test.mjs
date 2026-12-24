@@ -967,3 +967,9 @@ test('motion is continuous: in no exchange does a joint, a foot or the head jump
     }
   }
 });
+
+test('the guide behind “Referee training” sends those who look for the judging of forms on, before anything else',()=>{
+ const page=readFileSync(new URL('../referee-guide.html',import.meta.url),'utf8'),first=/<\/h1>\s*<p[^>]*>([^]*?)<\/p>/.exec(page)[1];
+ assert.match(first,/about sparring/);assert.match(first,/href="\/first-tournament\.html#ft-judged"/);
+ assert.match(readFileSync(new URL('../first-tournament.html',import.meta.url),'utf8'),/ id="ft-judged"/);
+});

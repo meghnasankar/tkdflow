@@ -284,11 +284,15 @@ const NO_PAGE = [
   [/\bcount(?:ing)?\b.*\bkorean\b|\bkorean\b.*\b(?:numbers?|count(?:ing)?)\b|\bnumbers?\b.*\bkorean\b/i, 'TKDflow has no page with the Korean numbers.', 'hana'],
 ];
 
+/** “Am I too old at 42”, “start taekwondo at 50”: no page has the number, and all of them ask the same. */
+const ADULT_AGE = /\btoo (?:old|late)\b.*\b[2-9]\d\b|\b[2-9]\d\b.*\btoo (?:old|late)\b|\b(?:start|begin|learn)(?:n?ing)?\b.*\bat (?:age |the age of )?[2-9]\d\b/i;
+
 /** Everything but the events. `groups` in the order they are shown; `note` is a line of texts and { text, q } links about a form's name that is
  *  misspelled or not here, or null. */
 export function searchSite(site, q, { accounts = true } = {}) {
   const asked = readAsked(q, site.formNames);
   if (asked.wholes.every((whole) => whole.length < (/^[a-z0-9]/.test(whole) ? 2 : 1))) return { asked, groups: [], total: 0, note: null, empty: true };
+  if (ADULT_AGE.test(asked.text)) return { ...searchSite(site, 'too old', { accounts }), asked };
   const none = NO_PAGE.find(([pattern, , word]) => pattern.test(asked.text) && !(word && site.words.some((w) => w.names.some((name) => name.whole === word))));
   if (none) return { asked, groups: [], total: 0, note: [none[1]], known: true };
   // “Tournaments” asks for the calendar, not for the page of each state: those answer only when their place is named.

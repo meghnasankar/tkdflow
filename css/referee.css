@@ -5,6 +5,9 @@
 html { scroll-behavior: auto; }   /* the guide's links to its parts go there at once: on a phone the page is very long */
 /* The guide's first action, under its title: straight to the 3D practice arena. */
 .rg-hero-action { margin: 18px 0 0; }
+/* The way out for those who came for the judging of forms: the menu has only one entry for both. */
+.page-hero .rg-forms { color: white; }
+.rg-forms a { color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .page-hero .section-label { overflow-wrap: anywhere; }   /* "Competitions" with letters at 200% on a small phone */
 /* The guide's contents, lists, tables, commands and article references. */
 .rg-toc ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; padding: 0; list-style: none; }

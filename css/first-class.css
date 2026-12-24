@@ -28,6 +28,10 @@
 .fc-words dt a { display: inline-block; padding: 4px 0; }
 #fc-class > .fc-practice { margin-top: 16px; }
 
+.fc-fold p, .fc-fold li, #fc-late > p { color: var(--gray-600); line-height: 1.65; }
+#fc-late > p + p { margin-top: 10px; }
+.fc-fold > ul { margin: 6px 0 12px; }
+
 /* The number stands on the picture, so that a step stays together in one, two or three columns. */
 .fc-knot { counter-reset: knot; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0 16px; padding: 0; list-style: none; }
 .fc-knot li { counter-increment: knot; position: relative; padding: 12px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); min-width: 0; }
@@ -51,7 +55,7 @@
 .fc-address { display: none; }
 @media print {
   @page { margin: 10mm; }
-  .fc-who, .fc-print, #fc-next, #fc-sources, .ft-main .section-label, .fc-practice, .fc-styles, #fc-belt > .content-note { display: none !important; }
+  .fc-who, .fc-print, #fc-next, #fc-sources, .ft-main .section-label, .fc-practice, .fc-styles, #fc-late, .fc-fold, #fc-belt > .content-note { display: none !important; }
   .ft-main { font-size: 8.3pt; line-height: 1.27; }
   .ft-main p, .ft-main li, .ft-main dd, .ft-main dt { font-size: inherit !important; line-height: inherit !important; color: #000; }
   .ft-main a { color: #000 !important; font-weight: inherit !important; text-decoration: none !important; }

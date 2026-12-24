@@ -133,7 +133,7 @@ test('organization facts are sourced, dated and official; guidance makes no endo
  assert.ok(external.length>=5);
  for(const url of external){
   assert.match(url,/^https:\/\//);
-  assert.match(new URL(url.replace(/&amp;/g,'&')).hostname,/(^|\.)(kukkiwon\.or\.kr|worldtaekwondo\.org|itf-d\.de|itf-tkd\.org|itftkd\.sport|tkddigitallibrary\.co\.nz|atamartialarts\.com|taekwondo\.dk)$|^assets\.contentstack\.io$/,url);   // national member federations: Denmark, and USA Taekwondo, which keeps its rule books there
+  assert.match(new URL(url.replace(/&amp;/g,'&')).hostname,/(^|\.)(kukkiwon\.or\.kr|worldtaekwondo\.org|itf-d\.de|itf-tkd\.org|itftkd\.sport|tkddigitallibrary\.co\.nz|atamartialarts\.com|taekwondo\.dk|taekwondobond\.nl)$|^assets\.contentstack\.io$/,url);   // national member federations: Denmark, the Netherlands, which has World Taekwondo’s rules of November 2026 on its site, and USA Taekwondo, which keeps its rule books there
   assert.ok(sources.includes(url),`${url} is listed under Sources`);
  }
  assert.doesNotMatch(text,/approved by|endorsed|certified|reviewed by|has not been reviewed|official TKDflow curriculum/i);
@@ -158,4 +158,22 @@ test('a new student who does not know the name of the form finds the first form 
  for(const f of forms.filter(x=>x.first))assert.ok(step.includes(`<a href="/${f.lessonUrl}">`),f.id);
  // ATA's rules ask for the patch on every white uniform but a white belt's, and the reader is one.
  assert.match(step,/ATA patch\. A white belt’s uniform may not have the patch yet/);
+});
+
+test('styles: each card first says in open text what the organization is, how it spars and what it calls a form, with a source; choosing comes before the cards',()=>{
+ const part=section('sh-styles');
+ assert.ok(part.indexOf('href="/first-class.html#fc-school"')<part.indexOf('id="sh-style-wt"'),'how to choose comes first');
+ for(const [id,words] of [['sh-style-wt',['Kukkiwon in Seoul','World Taekwondo','Olympic','poomsae','kick to the head']],['sh-style-itf',['International Taekwon-Do Federation','several organizations use this name','tul','punches to the head']],['sh-style-ata',['American Taekwondo Association','license','Songahm forms','hands to the head']]]){
+  const start=main.indexOf(`id="${id}"`),card=main.slice(start,main.indexOf('</article>',start)),first=card.slice(card.indexOf('<p>'),card.search(/<details|<p class="sh-style-lessons"/));
+  for(const word of words)assert.ok(plain(first).includes(word),`${id}: ${word}`);
+  assert.ok((first.match(/href="https:/g)||[]).length>=2,`${id} has its sources beside the words`);
+  assert.ok(card.lastIndexOf('</details>')<card.indexOf('sh-style-lessons'),`${id}: the way to the lessons is not folded`);
+ }
+ // The lines about the head are read card by card: that they are for competitions has to come first.
+ const before=plain(part.slice(0,part.indexOf('class="sh-styles"')));assert.match(before,/the head in sparring comes from rules for competitions/);assert.ok(part.indexOf('href="/first-class.html#fc-sparring"')<part.indexOf('id="sh-style-wt"'));
+ for(const [,fold] of part.matchAll(/<details class="sh-more">([^]*?)<\/details>/g))assert.ok(plain(fold).split(/\. [A-Z]/).length>1,'a fold holds more than one sentence, or it saves nothing');
+ // Heard alone, in a list of links, each one says whose rules it opens.
+ for(const [,href,name] of part.matchAll(/<a href="(https:[^"]*(?:[Rr]ules|Rules)[^"]*)">([^<]*)<\/a>/g))assert.match(name,/^(?:WT|ATA|itftkd\.sport,|itf-tkd\.org,) rules of /,href);
+ assert.match(section('sh-sources'),/ata-tournament-rules-for-2026-2027\/">[^\n]*traditional sparring/,'the source says that the document has the sparring rules');
+ assert.doesNotMatch(plain(part),/\bbest\b|better than|traditional than|inferior/i,'no ranking');
 });
