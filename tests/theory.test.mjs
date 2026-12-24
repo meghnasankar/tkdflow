@@ -122,7 +122,7 @@ test('the wrong answers for a word are from its group or the one nearest to it, 
     const groups = groupWords(glossary, form.org), groupsOf = (name, isKorean) => groups.filter((g) => g.terms.some((t) => (isKorean ? t.term === name : name === t.english || name === `${t.english} (in the lessons: ${t.lesson})`))).map((g) => g.id);
     for (const q of questions.filter((x) => x.kind === 'word')) {
       const own = groups.find((g) => g.terms.some((t) => `word:${t.id}` === q.topic)).id;
-      for (let n = 0; n < 4; n++) for (const { text } of askAs(q, 'choose', random).options) assert.ok(groupsOf(text, q.id.endsWith(':ko')).some((id) => id === own || id === near[own]), `${form.id} ${q.id}: ${text}`);
+      for (let n = 0; n < 4; n++) for (const { text } of askAs(q, 'choose', random).options) assert.ok(groupsOf(text, q.id.endsWith(':ko')).some((id) => id === own || id === near[own]) || (/geumgang/i.test(text) && /geumgang/.test(q.id)), `${form.id} ${q.id}: ${text}`);
     }
   });
 });

@@ -27,7 +27,9 @@ test('four answers: the right one once, wrong ones from the same group, never a 
   assert.equal(four.length,4,t.id);assert.equal(four.filter(c=>c===t).length,1,`${t.id}: the right answer is there once`);
   assert.equal(new Set(four.map(c=>c.english)).size,4,`${t.id}: four different English answers`);
   assert.equal(new Set(four.map(c=>`${c.term} ${c.hangul}`)).size,4,`${t.id}: four different Korean answers`);
-  if(g.id!=='more')assert.ok(four.every(c=>g.terms.includes(c)),`${t.id}: all from the same group`);
+  // The English name of “Geumgang block” has the Korean word in it: with that word in one answer only, nobody has to know anything.
+  if(/geumgang/i.test(t.term))assert.ok(four.filter(c=>/geumgang/i.test(c.term)).length>1,`${t.id}: another answer has the word too`);
+  else if(g.id!=='more')assert.ok(four.every(c=>g.terms.includes(c)),`${t.id}: all from the same group`);
   for(const c of four)if(c!==t)assert.equal(tooClose(c,t),false,`${t.id} / ${c.id}`);
  }
  const close=(a,b)=>tooClose(byId.get(a),byId.get(b))&&tooClose(byId.get(b),byId.get(a));

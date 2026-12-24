@@ -189,7 +189,7 @@ function showPart(part, { focus = false } = {}) {
     const running = round && round.at < round.items.length;
     $('mq-resume').hidden = !running; if (running) $('mq-resume-text').textContent = `You have a round open, at question ${round.at + 1} of ${round.items.length}.`;
     if (round) { shown = ''; ahead = { id: '', clip: null }; plan(); }
-    if (focus) $('mq-start').focus({ preventScroll: true });   // else the next Tab goes to the end of the page
+    if (focus) $('mq-forms').focus({ preventScroll: true });   // the first choice, which is on the screen; without it the next Tab goes to the end of the page
   }
   scrollTo(0, 0);
 }

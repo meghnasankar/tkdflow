@@ -143,6 +143,19 @@ test('the address chooses the style before the page is drawn; a part of a style 
  }
 });
 
+test('a style that came from a place in the address stays when a link on the page names another place',()=>{
+ const go=(page,address)=>{const {search,hash}=new URL(address,'https://tkdflow.com');Object.assign(page.env.location,{search,hash});page.heard.popstate();page.heard.hashchange();};
+ for(const [from,style] of [['#bo-itf','itf'],['#bo-ata-tigers','ata'],['?org=wt#bo-itf-colors','itf']]){
+  const page=open(from);
+  try{
+   assert.deepEqual(page.moved,[`/belts.html?org=${style}${from.slice(from.indexOf('#'))}`],from);
+   // The skip link and “Questions people ask”: the browser changes only the place, and tells it as a step back or on.
+   for(const place of ['#bo-questions','#main']){go(page,page.moved.at(-1).split('#')[0]+place);assert.equal(page.shown(),style,`${from}, then ${place}`);}
+  }finally{page.done();}
+ }
+ const page=open('?org=itf');try{assert.deepEqual(page.moved,[],'an address that names the style stays as it is');go(page,'/belts.html?org=itf#bo-ata-tigers');assert.equal(page.shown(),'ata');assert.deepEqual(page.moved,['/belts.html?org=ata#bo-ata-tigers']);}finally{page.done();}
+});
+
 test('a tap changes the list, the address and one spoken sentence; a tap for a new tab is left to the browser',()=>{
  const page=open();
  try{

@@ -425,8 +425,9 @@ body:not(.lesson-study) .progress-line { flex-basis: 7rem; }
 .lesson-sources { padding-left: 1.25rem; overflow-wrap: anywhere; }
 .lesson-sources li { margin-block: .65rem; }
 
-.lesson-study .lesson-actions { display: grid; grid-template-columns: repeat(2,minmax(min-content,1fr)) minmax(min-content,1.4fr); }   /* the voice stands here too: js/pages/lesson-player.js, setStudy */
-.lesson-study .lesson-actions button { min-width: 0; max-width: none; padding-inline: 6px; font-size: .73rem; }
+/* The voice stands here too: js/pages/lesson-player.js, setStudy. One row; with large letters on a small phone the last button takes a row of its own. */
+.lesson-study .lesson-actions button { max-width: none; padding-inline: 6px; font-size: .73rem; }
+.lesson-study .lesson-actions .lesson-study-toggle { flex-grow: 1.4; }
 /* A phone held sideways, or a low window: the performer on the left with the caption below (beside her where there is room), every control on
    the right, in the order of the page. The caption keeps its room, so the picture doesn't jump as it wraps. Previous, Play and Next stay 44 px high;
    the other controls are compact (40 x 36 px). Nothing is hidden: every label stays visible. */

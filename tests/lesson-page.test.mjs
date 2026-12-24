@@ -145,7 +145,8 @@ test('with large letters the player’s buttons keep their words whole, and none
  for(const word of ['.lesson-actions button','.lesson-focus-switch button'])assert.match(rule(word),/min-width: min-content/,word);
  assert.match(rule('.lesson-camera-pad'),/minmax\(min-content,1\.5fr\)/,'Reset');
  assert.match(rule('.lesson-camera-pad button'),/font-size: min\(1\.05rem, 22px\)/,'a sign does not outgrow its button');
- assert.match(rule('.lesson-study .lesson-actions'),/repeat\(2,minmax\(min-content,1fr\)\)/,'Study view');
+ // Full screen has the same row, with “Voice” in it: a grid of three there cut “Leave full screen” off at 320 px.
+ for(const own of css.split('\n').filter(l=>/\.lesson-study \.lesson-actions(?: button)? \{/.test(l)))assert.doesNotMatch(own,/display: grid|nowrap|min-width: 0/,own);
  // The time line: 54 px were left of it at 320 px. It keeps 7 rem, or the time goes below it; the time has room for “289.99 / 290.12 s” (13.54 ch as drawn) from the start, so that the line keeps its length while it plays.
  assert.match(rule('body:not(.lesson-study) .progress-wrap'),/flex-wrap: wrap/);assert.match(rule('body:not(.lesson-study) .progress-line'),/flex-basis: 7rem/);
  assert.ok(Number(/min-width: ([\d.]+)ch/.exec(rule('.lesson-clock'))?.[1])>=13.54);

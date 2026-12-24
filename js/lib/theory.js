@@ -100,6 +100,8 @@ function otherPlaces(on, moves, random) {
 }
 
 /* ── the words, and what is asked of everybody ── */
+/** Where the lessons have another word for it, the word list says so in a note. (Its Korean letters stay in the word list.) */
+const noted = (t) => (t.note && t.lesson ? ` ${t.note.text.replace(/ \([\p{Script=Hangul}\s]+\)/gu, '')}` : '');
 function ofWords(groups, every, org, levels) {
   const out = [], times = new Map();
   const heard = groups.flatMap((g) => g.terms), again = new Set(heard.map((t) => t.lesson).filter(Boolean));   // the lessons' name of one word can be the name of another
@@ -110,7 +112,7 @@ function ofWords(groups, every, org, levels) {
   for (const group of groups) for (const t of group.terms) {
     const near = [{ terms: beside(group) }, ...groups.filter((g) => g !== group)];
     const link = { href: `/glossary.html?org=${org}#${t.id}`, text: 'Read it in the word list' }, q = { kind: 'word', topic: `word:${t.id}`, level: levels[t.id], link, late: figured(t) ? t.hangul : undefined };
-    const why = `${t.term} means “${t.english}.”${t.lesson ? ` In the lessons: “${t.lesson}.”` : ''}${t.plain ? ` ${t.plain}` : ''}`, whole = [why, alsoCalled(t)].filter(Boolean).join(' '), others = (show) => (random) => choicesFor(t, near, random).filter((c) => c !== t).map(show);
+    const why = `${t.term} means “${t.english}.”${t.lesson ? ` In the lessons: “${t.lesson}.”` : ''}${t.plain ? ` ${t.plain}` : ''}${noted(t)}`, whole = [why, alsoCalled(t)].filter(Boolean).join(' '), others = (show) => (random) => choicesFor(t, near, random).filter((c) => c !== t).map(show);
     out.push({ ...q, id: `word:${t.id}:en`, ask: group.id === 'commands' ? `What does the command “${t.term}” mean?` : `What does “${t.term}” mean?`, ko: hangul(t), answer: english(t), why: whole, wrong: others(english) });
     // “One” is both Hana and Il: from English to Korean such a word would have two right answers. So would ITF's “Outside block”: the lessons give that name to its side block.
     if (times.get(t.english) === 1 && !(org === 'itf' && again.has(t.english))) out.push({ ...q, id: `word:${t.id}:ko`, ask: group.id === 'commands' ? `Which command means “${t.english}”?` : `What is “${t.english}” in Korean?`, answer: names(t), why, choose: { answer: korean(t), full: names(t), why: whole }, wrong: others(korean) });
