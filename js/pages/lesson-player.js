@@ -287,7 +287,7 @@ function render({index,playing,cause,time}) {
     if((status.kind==='copy'||status.kind==='copy-failed')&&status.pose!==place().url)setStatus('');
     put('move-counter',`Pose ${index+1} of ${POSES.length}${label?` · ${label}`:''}${turn?` · ${turn.side==='left'?'↶':'↷'} Turn ${turn.side} ${turn.degrees}°`:''}${slowNote(pose.desc)}`);
     put('move-name',pose.name+(pose.kihap?' — kihap':''));
-    if(changed)replaceChildren($('move-korean'),...namesOf(pose));
+    if(changed){const names=namesOf(pose),said=nodes=>nodes.map(n=>n.textContent??n).join('');if(said(names)!==said([...$('move-korean').childNodes]))replaceChildren($('move-korean'),...names);}   // the same name twice (Koryo 3 and 4) is said once
     put('move-desc',pose.desc);
     put('voice-instruction',narration?.cues[index]?.text||'');
     document.querySelectorAll('.move-row').forEach((row,i)=>{if(i===index)row.setAttribute('aria-current','step');else row.removeAttribute('aria-current');});

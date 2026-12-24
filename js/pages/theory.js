@@ -5,7 +5,7 @@ import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
 import { sayLost } from '../lib/lost-files.js';
 import { STYLES, saveStyle, savedStyle } from '../lib/word-practice.js';
-import { answerText, answered, askAs, isDone, keptRound, makeSheet, mark, missedOf, placeOf, questionsFor, sheetNumber, shortName, startRound } from '../lib/theory.js';
+import { answerText, answered, askAs, isDone, keptRound, makeSheet, mark, missedOf, placeOf, questionsFor, sheetNumber, shortName, startRound, scrollFor } from '../lib/theory.js';
 
 const $ = (id) => document.getElementById(id);
 const storage = () => { try { return window.localStorage; } catch { return null; } };
@@ -37,7 +37,7 @@ const address = () => `${location.pathname}?org=${org}&form=${formId()}`;
 function share() { history.replaceState(history.state, '', address()); }
 /** The style and form of the address, else the style this browser remembers from the word pages. Nothing else can say it: then only the first question stands there. */
 function fromAddress() {
-  const params = new URLSearchParams(location.search), form = data.forms.find((f) => f.id === params.get('form')), asked = params.get('org');
+  const params = new URLSearchParams(location.search), form = data.forms.find((f) => f.id === params.get('form')), asked = params.get('org')?.trim().toLowerCase();
   const style = Object.hasOwn(STYLES, asked) ? asked : form?.org || savedStyle(storage());
   if (style) useStyle(style, form?.id);
 }
@@ -46,14 +46,14 @@ function fromAddress() {
 function show(part, target) {
   root.classList.toggle('th-open', part !== 'setup'); root.classList.toggle('th-paper', part === 'setup' && !!org);   // the browser's own print command: the sheet, or the end of a round
   $('th-room').hidden = $('th-about').hidden = part !== 'setup'; $('th-round').hidden = part !== 'round'; $('th-done').hidden = part !== 'done';
+  history.scrollRestoration = part === 'setup' ? 'auto' : 'manual';   // back from a source, or after a reload: the question stands in the window, not where the page was before
   changed = performance.now(); scrollTo(0, 0); target?.focus({ preventScroll: true });
 }
-/** The text after an answer: its end comes into view, or its beginning if it is longer than the window (very large letters). */
+/** The text after an answer: its end comes into view, and the answer stays there. If that is more than the window holds (very large letters), it begins with the answer. */
 function reveal(target, block) {
   changed = performance.now(); target.focus({ preventScroll: true });
   const top = root.classList.contains('th-open') && getComputedStyle(document.querySelector('.navbar') || root).display !== 'none' ? document.querySelector('.navbar')?.offsetHeight || 0 : 0;
-  block.style.scrollMarginTop = `${top + 12}px`;
-  block.scrollIntoView({ block: block.offsetHeight + top + 28 > window.innerHeight ? 'start' : 'nearest' });
+  scrollBy(0, scrollFor(target.getBoundingClientRect().top, block.getBoundingClientRect().bottom, top + 12, window.innerHeight - 16));
 }
 
 /* ── A round ──
@@ -107,7 +107,7 @@ function pick(i) {
   });
   /* The answer is named once. “Outside block” in the explanation does not name “Side block.” */
   const full = askAs(q, 'choose'), answer = here.options[here.right].text, why = full.why.toLowerCase(), found = why.indexOf(answer.toLowerCase()), said = found >= 0 && !/[a-z\d]/.test(why.charAt(found - 1));
-  const verdict = h('p', { class: 'th-verdict', tabindex: '-1' }, h('strong', { class: good ? 'is-right' : 'is-wrong' }, good ? 'Right.' : 'Not this one.'), good || said ? '' : ` The answer is “${answer}.”`, ' ', explained(q), good ? '' : ' This question comes again.');
+  const verdict = h('p', { class: 'th-verdict', tabindex: '-1' }, h('strong', { class: good ? 'is-right' : 'is-wrong' }, good ? 'Right.' : 'Not this one.'), good || said ? '' : ` The answer is “${answer}.”`, ' ', explained(full), good ? '' : ' This question comes again.');
   replaceChildren($('th-after'), verdict, place(q), h('p', { class: 'th-buttons' }, button(nextLabel(), 'primary btn-lg', next)));
   reveal(verdict, $('th-after'));
 }
@@ -153,7 +153,7 @@ function listen() {
   $('th-again').addEventListener('click', press(() => begin(startRound(questions, { ...round, last: round, only: missedOf(round) }))));
   $('th-new').addEventListener('click', press(() => begin(startRound(questions, { ...round, last: round }))));
   $('th-change').addEventListener('click', press(leave));
-  addEventListener('popstate', () => { if (!restore()) { if (org) share(); show('setup'); } });
+  addEventListener('popstate', () => { if (!restore()) { if (org) share(); show('setup', $(org ? 'th-form' : 'th-org-wt')); } });
   document.addEventListener('keydown', (e) => {
     if ($('th-round').hidden || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     const at = /^[1-4]$/.test(e.key) ? e.key - 1 : -1, buttons = [...$('th-after').querySelectorAll('button')], open = [...$('th-answers').querySelectorAll('button')].filter((b) => !b.disabled);

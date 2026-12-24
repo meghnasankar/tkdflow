@@ -197,6 +197,8 @@ main :is(a, button, input, select, textarea, summary, [tabindex]) { scroll-margi
 }
 /* A small computer screen or a tablet on its side: a slightly lower picture, and the instruction stands on the first screen too. */
 @media (min-width: 861px) and (min-height: 760px) and (max-height: 820px) { .canvas-wrap { height: 38vh; height: 38svh; } }
+/* The smallest phones: the name takes two lines more often there, and the instruction still begins on the first screen. */
+@media (max-width: 345px) and (max-height: 600px) { .canvas-wrap { height: 176px; min-height: 176px; } }
 /* The picture stays below the header while the buttons under it are used: what a camera button does can be seen when it is pressed. Tab
    and Shift+Tab stop below the picture then. (A phone held sideways is too low for this: there the page goes back to the picture. So is a
    phone with letters half as large again, which has room for a few lines only: 33.75em are 540px with normal letters.) */
@@ -559,6 +561,7 @@ body:not(.lesson-study) .progress-line { flex-basis: 7rem; }
 .move-panel-link a { display: inline-block; padding: 4px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 
 /* The plan for some days (js/lib/form-days.js), closed at first. */
+.lesson-days { scroll-margin-top: 84px; }
 .lesson-days-box { padding: 4px 18px 16px; font-size: .88rem; line-height: 1.5; color: var(--gray-600); }
 .days-next { color: var(--red-dark); white-space: nowrap; }
 .days-list { list-style: none; margin: 10px 0; padding: 0; }
@@ -659,3 +662,22 @@ body:not(.lesson-study) .progress-line { flex-basis: 7rem; }
   .lesson-study .has-names .move-name { margin-block: 2px; }
   .lesson-study .has-names .move-korean { margin-bottom: 0; }
 }
+/* What judges look at: one closed line under the lesson, for whoever prepares for a tournament. */
+.lesson-judged { margin-top: -56px; scroll-margin-top: 84px; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); }   /* the space under the lesson was for the end of the page */
+.lesson-judged summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px; color: var(--navy); cursor: pointer; }
+.lesson-judged summary::-webkit-details-marker { display: none; }
+.lesson-judged summary::before { content: ''; flex: none; width: 9px; height: 9px; border: solid var(--navy); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.lesson-judged[open] summary::before { transform: translateY(-2px) rotate(45deg); }
+.lesson-judged summary:focus-visible { outline-offset: -3px; }
+.lesson-judged h2 { margin: 0; font-size: 1rem; line-height: 1.4; }
+.judged-body { max-width: 46rem; padding: 4px 18px 18px; line-height: 1.6; }
+.judged-points { display: grid; gap: 12px; margin: 14px 0; padding-left: 1.2em; list-style: disc; }
+.judged-miss { display: block; color: var(--gray-600); }
+.judged-body a { padding-block: 3px; color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+ul.judged-points a + a, ul.judged-books a { position: relative; }
+ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 24px); height: max(100%, 24px); transform: translate(-50%, -50%); }   /* a number of one digit is narrower than a finger */
+.judged-from { margin-top: 14px; }
+.judged-from, .judged-books { color: var(--gray-600); font-size: .9rem; overflow-wrap: anywhere; }
+.judged-books { margin-top: 4px; padding-left: 1.2em; list-style: disc; }
+.lesson-study .lesson-judged { display: none; }
+@media print { .lesson-judged:not([open]) { display: none; } }

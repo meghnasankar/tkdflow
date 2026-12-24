@@ -32,6 +32,7 @@ import { ORGS } from '../js/lib/catalog.js';
 import { LOOK, pictureFile } from './pose-picture-look.mjs';
 import { beltLine, aboutName, nameSources, moveNames, namesNote } from './form-notes.mjs';
 import { withNames, nameLine } from '../js/lib/move-names.js';
+import { renderCompanionJudged } from './form-judging.mjs';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (p) => readFileSync(new URL(p, ROOT), 'utf8');
@@ -143,7 +144,7 @@ export function companion(form) {
   return {
     id: form.id, name: form.name, korean: form.koreanName, category: form.category, floor: floorMap(floorPlan({ poses, plans })), style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
     count: lessonCount(form), references: lessonReferences(form),
-    belt: beltLine(form).join(': '), about: aboutName(form), nameSources: nameSources(form), sideways: sideways(plans),
+    belt: beltLine(form).join(': '), about: aboutName(form), nameSources: nameSources(form), sideways: sideways(plans), judged: renderCompanionJudged(form),
     namesNote: namesNote(form), words: glossaryWords(form, poses),
     rows: poses.map((pose, i) => ({
       n: i + 1, part: parts.find((part) => part.poses[0] === i) || null, name: pose.name, names: nameLine(pose),
@@ -193,6 +194,7 @@ ${testHead(c.id)}
 ${rows}
 </ol>
 ${TEST_END}
+${c.judged}
 ${c.nameSources.length ? `<section class="cp-sources" aria-labelledby="cp-name-title">
 <h2 id="cp-name-title">Name, number and belt</h2>
 <ul>

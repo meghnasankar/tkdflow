@@ -86,6 +86,7 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 .content-section > .ft-chips { margin-top: 14px; }
 .ft-chips a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 4px 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); }
 .ft-chips a:hover { border-color: var(--red); }
+.ft-judged-forms { margin-top: 12px; }
 
 .ft-tools { margin: 12px 0 18px; padding: 14px 16px; border-left: 3px solid var(--navy); background: var(--gray-50); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; display: grid; gap: 6px; }
 .ft-actions .btn-sm, .ft-elsewhere .btn-sm { min-height: 44px; }

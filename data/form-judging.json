@@ -1,0 +1,169 @@
+{
+ "version": 1,
+ "read": "2026-12-24",
+ "sources": {
+  "kta": { "short": "the tournament rules of the Korea Taekwondo Association (2026)", "by": "Korea Taekwondo Association", "title": "Competition Rules, 2026", "note": "in Korean", "url": "https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf" },
+  "dtu": { "short": "the Poomsae Cards of the German Taekwondo Union (2025)", "by": "German Taekwondo Union", "title": "Poomsae Cards, May 2025", "note": "in German", "url": "https://www.dtu.de/fileadmin/user_upload/Poomsae_Cards_2025.pdf" },
+  "wt": { "short": "World Taekwondo’s poomsae rules (2024)", "by": "World Taekwondo", "title": "Poomsae Competition Rules, September 30, 2024", "note": "pages of the PDF", "url": "https://www.worldtaekwondo.org/att_file/documents/Poomsae%20Competition%20Rules%20and%20Interpretation%20(In%20force%20as%20of%20September%2030%202024).pdf" },
+  "itfsport": { "short": "the ITF at itftkd.sport (2026)", "by": "International Taekwon-Do Federation (itftkd.sport)", "title": "Official ITF Rules of Competition, Version 2026-1", "url": "https://itftkd.sport/wp-content/uploads/2026/01/Official-ITF-Rules-of-Competition-Version-2026-1.pdf" },
+  "itftkd": { "short": "the ITF at itf-tkd.org (2026)", "by": "International Taekwon-Do Federation (itf-tkd.org)", "title": "ITF Tournament Rules (2026)", "url": "https://itf-tkd.org/wp-content/uploads/2026/03/itf-tournament-rules-ver.22.03.2026.pdf" },
+  "ata": { "short": "ATA’s tournament rules (2026–2027)", "by": "ATA", "title": "Tournament Rules 2026–2027", "chapter": "Judges’ Areas of Concentration", "url": "https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/" }
+ },
+ "common": {
+  "wt": [
+   { "do": "Hands and feet arrive at the same moment.", "miss": "The foot is already down and the hand comes later.", "from": "kta 29 37, dtu 2" },
+   { "do": "Each stance has its right length. In a front stance the back leg is straight and its heel stays on the floor.", "miss": "The back knee bends, the heel lifts, or the feet go in a zigzag.", "from": "kta 37 39, dtu 2" },
+   { "do": "Look where the move goes.", "miss": "You look another way. That is a big mistake.", "from": "wt 28, dtu 4" },
+   { "do": "Shout (kihap) at the move that has the shout.", "miss": "You leave the shout out, or shout at another move. That is a big mistake.", "from": "wt 28" },
+   { "do": "A low block stops about two upright fists above the front thigh. In a middle block the fist is as high as the shoulder. A high block stops one fist in front of the forehead.", "miss": "The arm stops beside the thigh, or the elbow lifts.", "from": "kta 41 42" },
+   { "do": "A punch starts at the hip and ends with a tight fist and a straight wrist.", "miss": "The fist is loose or pushes upward, or the wrist is bent.", "from": "kta 44" },
+   { "do": "Look at the target when you kick.", "miss": "Your head goes far back, or your hands hang below your chest.", "from": "kta 45" },
+   { "do": "Judges want kicks at face height or higher, unless the form says otherwise. The figure in our lessons often kicks lower.", "miss": "The kick is high, but its steps are left out.", "from": "kta 45" },
+   { "do": "Keep going after a slip.", "miss": "You stop for three seconds or longer, or you start the form again.", "from": "wt 28" },
+   { "do": "Begin a move relaxed and finish it strong. Show slow and fast.", "miss": "The body is stiff from the start, or every move has the same speed.", "from": "wt 29" },
+   { "do": "Breathe quietly.", "miss": "Your breathing is loud.", "from": "wt 28, dtu 4" }
+  ],
+  "itf": [
+   { "do": "Do the moves in the right order, all of them.", "miss": "A move is left out, added or changed. In both rule books the whole pattern then gets 0 points.", "from": "itfsport 66, itftkd 37" },
+   { "do": "Keep going.", "miss": "A short stop costs points. A long one gives 0 points: more than two seconds in one book, as long as three moves in the other.", "from": "itfsport 66, itftkd 38 39" },
+   { "do": "Do the pattern without a shout.", "miss": "You shout. It costs points in both rule books.", "from": "itfsport 66, itftkd 39" },
+   { "do": "Each block, punch and kick has its right height.", "miss": "It is too high, too low or out of line.", "from": "itfsport 66, itftkd 39" },
+   { "do": "Look where you block or strike, and keep your balance.", "miss": "You look another way, or you wobble.", "from": "itfsport 66, itftkd 39" },
+   { "do": "End on the spot where you began. Each pattern says which foot moves last, and the last pose of its lesson shows it.", "miss": "You end more than a small step away, or you move the other foot. In one of the two books, moving the other foot gives 0 points.", "from": "itfsport 66, itftkd 38" },
+   { "do": "Say the name of the pattern.", "miss": "You forget it or say a wrong name.", "from": "itfsport 66, itftkd 38" },
+   { "do": "Show power, speed and breath control. One of the two books also gives points for rhythm and sine wave.", "from": "itfsport 66, itftkd 36" }
+  ],
+  "ata": [
+   { "do": "One judge looks only at stances and kicks. A stance needs the right length, width and weight, and the feet must point the right way.", "from": "ata" },
+   { "do": "A middle kick should be as high as your own solar plexus, and a high kick as high as your own head.", "from": "ata" },
+   { "do": "One judge looks only at hand techniques: the way the hand takes, the joints, speed and power. The other arm pulls back as a counterweight.", "from": "ata" },
+   { "do": "The center judge looks at the whole form: memory, rhythm, timing and attitude.", "miss": "Moves are left out, or the form is not finished.", "from": "ata" },
+   { "do": "Do every technique of the form.", "miss": "You do a hand technique in place of a kick, or a kick in place of a hand technique.", "from": "ata" }
+  ]
+ },
+ "forms": {
+  "taegeuk-1": { "general": true, "points": [
+   { "poses": [2, 4], "names": ["Left low block", "Right low block"], "do": "The low block stops about two upright fists above the front thigh.", "miss": "The arm stops beside the thigh, or the elbow lifts.", "from": "kta 41" },
+   { "poses": [3, 5], "names": ["Right middle punch", "Left middle punch"], "do": "The walking stance is as long as one normal step, with both knees straight.", "miss": "The step is too long or too short, or the body leans.", "from": "kta 38" },
+   { "poses": [6, 11], "names": ["Low block + middle punch", "Low block + middle punch"], "do": "In the front stance the back leg is straight and its heel stays on the floor.", "miss": "The back knee bends, or the heel lifts.", "from": "kta 39, dtu 2" },
+   { "poses": [7, 9], "names": ["Left inside block", "Right inside block"], "do": "The inside block stops with the wrist in front of the middle of your body.", "miss": "The fist stops before the middle, or the elbow lifts.", "from": "kta 42" },
+   { "poses": [12, 15], "names": ["Left high block", "Right high block"], "do": "Raise the arm higher than your eyes. The block stops one fist in front of the forehead, not over the top of the head. The wrist is on the middle line of the face.", "miss": "The wrist goes past the face to the side, or back over the forehead.", "from": "kta 42" },
+   { "poses": [13, 16], "names": ["Right front kick", "Left front kick"], "do": "Lift the knee first, then kick forward with the ball of the foot.", "miss": "The leg goes straight up, or your head goes far back.", "from": "kta 45, dtu 4" }
+  ] },
+  "taegeuk-2": { "general": true, "points": [
+   { "poses": [2, 4], "names": ["Left low block", "Right low block"], "do": "The low block stops about two upright fists above the front thigh.", "miss": "The arm stops beside the thigh, or the elbow lifts.", "from": "kta 41" },
+   { "poses": [3, 5], "names": ["Right middle punch", "Left middle punch"], "do": "In the front stance the back leg is straight and its heel stays on the floor.", "miss": "The back knee bends, or the heel lifts.", "from": "kta 39, dtu 2" },
+   { "poses": [6, 7], "names": ["Right inside block", "Left inside block"], "do": "The inside block stops with the wrist in front of the middle of your body.", "miss": "The fist stops before the middle, or the elbow lifts.", "from": "kta 42" },
+   { "poses": [9, 12], "names": ["Right front kick", "Left front kick"], "do": "Lift the knee first, then kick forward with the ball of the foot.", "miss": "The leg goes straight up, or your head goes far back.", "from": "kta 45, dtu 4" },
+   { "poses": [14, 15], "names": ["Left high block", "Right high block"], "do": "Raise the arm higher than your eyes. The block stops one fist in front of the forehead, not over the top of the head. The wrist is on the middle line of the face.", "miss": "The wrist goes past the face to the side, or back over the forehead.", "from": "kta 42" },
+   { "poses": [20, 22, 24], "names": ["Right middle punch", "Left middle punch", "Right middle punch"], "do": "The punch starts at the hip and ends with a tight fist and a straight wrist.", "miss": "The fist is loose, or the wrist is bent.", "from": "kta 44" }
+  ] },
+  "taegeuk-3": { "points": [
+   { "poses": [3, 7], "names": ["Right front kick", "Left front kick"], "do": "The front kick snaps, and the two punches follow it without a stop.", "from": "kta 46" },
+   { "poses": [10, 11], "names": ["Right knifehand strike", "Left knifehand strike"], "do": "Swing the edge of the hand to the height of the neck.", "miss": "The hand pushes or stabs forward.", "from": "kta 46" },
+   { "poses": [12, 14], "names": ["Left knifehand block", "Right knifehand block"], "do": "Block, then punch at once. The fingertips of the blocking hand are as high as your shoulder.", "miss": "The blocking arm straightens while you punch.", "from": "kta 46" },
+   { "poses": [13, 15], "names": ["Right middle punch", "Left middle punch"], "do": "For the punch, your front foot and your weight go forward together, and the back leg straightens.", "miss": "The front foot stays in place or goes to the side, or the weight follows late.", "from": "kta 46" },
+   { "poses": [30, 33], "names": ["Left front kick", "Right front kick"], "do": "The kick, the low block and the punch are one flow.", "miss": "Both hands hang below the chest in the kick.", "from": "kta 46" }
+  ] },
+  "taegeuk-4": { "points": [
+   { "poses": [3, 5], "names": ["Right spearhand", "Left spearhand"], "do": "The spearhand starts at the hip. At the end its elbow rests on the back of the other hand.", "miss": "The elbow lies on the fingers.", "from": "kta 44 47, dtu 7" },
+   { "poses": [6, 18], "names": ["Right swallow strike", "Right swallow strike"], "do": "The block and the strike arrive at the same moment, the strike at the height of the neck.", "miss": "The hand pushes or stabs, or its elbow is fully straight.", "from": "kta 47" },
+   { "poses": [10], "names": ["Right side kick"], "do": "After the first side kick the foot comes down one step ahead, and the second kick follows at once.", "miss": "There is no step ahead between the two kicks.", "from": "kta 47" },
+   { "poses": [14, 17], "names": ["Right inside block", "Left inside block"], "do": "Step back without sliding. The foot and the inside block arrive together.", "miss": "The foot is down first and the block comes later.", "from": "kta 29 47" },
+   { "poses": [20], "names": ["Right backfist"], "do": "The backfist stops in front of the middle of your face, as high as the upper lip, with a straight wrist.", "from": "kta 47, dtu 7" },
+   { "poses": [22, 24], "names": ["Right middle punch", "Left middle punch"], "do": "After the block, let that hand go loose. Then it turns and goes back to the hip while you punch.", "miss": "The hand stays stiff, or it turns too much.", "from": "kta 47" },
+   { "poses": [25, 28], "names": ["Left inside block", "Right inside block"], "do": "After the block, two fast punches follow without a stop.", "miss": "You wait between the block and the punches.", "from": "kta 47" }
+  ] },
+  "taegeuk-5": { "points": [
+   { "poses": [3, 5], "names": ["Left hammerfist", "Right hammerfist"], "do": "The hammerfist goes in a circle over the head and straight down to the height of your shoulder.", "miss": "It stops higher or lower, or swings out to the side like a backfist.", "from": "kta 48, dtu 8" },
+   { "poses": [3, 5], "names": ["Left hammerfist", "Right hammerfist"], "do": "In the same poses the feet make a right angle, about one foot apart.", "miss": "The feet are parallel or together.", "from": "kta 39 48, dtu 8" },
+   { "poses": [16, 18], "names": ["Right elbow strike", "Left elbow strike"], "do": "Turn your body, so that the elbow comes around from the side.", "miss": "The elbow comes up from below, or the shoulder lifts.", "from": "kta 48" },
+   { "poses": [25, 28], "names": ["Right side kick", "Left side kick"], "do": "In the side kick the arm goes out along the leg, like a hammerfist.", "miss": "The arm goes out like a punch.", "from": "kta 48, dtu 8" },
+   { "poses": [26, 29], "names": ["Left elbow strike", "Right elbow strike"], "do": "Turn your hips and bring the elbow to the palm, as high as the solar plexus.", "miss": "The palm is pulled to the elbow, or the hand holds the elbow.", "from": "kta 48" },
+   { "poses": [33], "names": ["Right backfist"], "do": "The stamp can be heard, and the front foot is turned 45 degrees. The backfist and the shout come at the same moment.", "miss": "There is no sound, or the foot points straight ahead.", "from": "kta 49, dtu 8" }
+  ] },
+  "taegeuk-6": { "points": [
+   { "poses": [4, 7], "names": ["Left outside block", "Right outside block"], "do": "After the kick, the foot and the outside block arrive at the same moment.", "miss": "The foot is down before the block is finished.", "from": "kta 50" },
+   { "poses": [8, 19], "names": ["Right knifehand high block", "Left knifehand high block"], "do": "Cross your arms, turn your body and stop the edge of the hand at face height.", "miss": "Only one arm moves, or the hand goes past the side of the body.", "from": "kta 50, dtu 9" },
+   { "poses": [9], "names": ["Right roundhouse kick"], "do": "After the roundhouse kick the foot comes down in front, in the direction of the next move.", "miss": "The feet come together after the kick.", "from": "kta 50" },
+   { "poses": [10, 14], "names": ["Left outside high block", "Right outside high block"], "do": "The high outside block stops at the edge of the body, and the punch follows at once.", "miss": "The block goes past the edge of the body.", "from": "kta 50" },
+   { "poses": [18], "names": ["Low opening block"], "do": "This block is slow, about five seconds. The left arm is outside when the arms cross, and both hands pass the lower belly.", "miss": "The move is much too fast or too slow.", "from": "kta 50, dtu 9" },
+   { "poses": [29, 31], "names": ["Left palm block", "Right palm block"], "do": "The palm block comes from the side, as high as the solar plexus, with the hand bent back.", "miss": "The palm presses down, the wrist is straight, or the elbow opens too far.", "from": "kta 50, dtu 9" }
+  ] },
+  "taegeuk-7": { "points": [
+   { "poses": [2, 5], "names": ["Right palm block", "Left palm block"], "do": "In the tiger stance the front heel is high and your weight is on the back leg.", "miss": "The knees open too far, or the body leans back.", "from": "kta 39, dtu 10" },
+   { "poses": [11, 13], "names": ["Right backfist", "Left backfist"], "do": "The palm block is as high as the solar plexus, and the backfist as high as the upper lip.", "miss": "The helping fist leaves its place at the elbow.", "from": "kta 51" },
+   { "poses": [14], "names": ["Covered ready"], "do": "First bring the feet together. Then raise both hands slowly, for about five seconds, as high as the upper lip.", "miss": "The feet and the hands move at the same time.", "from": "kta 51, dtu 10" },
+   { "poses": [15, 17], "names": ["Left scissor block", "Right scissor block"], "do": "Cross your arms in front of the chest, then block low and outward at the same time.", "miss": "The outward block goes past the edge of the body, or looks like a backfist.", "from": "kta 51" },
+   { "poses": [20, 24], "names": ["Right knee strike", "Left knee strike"], "do": "Open your hands, reach out and pull down below the knee. Close the fists there.", "miss": "The hands are fists from the start, or they stay open.", "from": "kta 51, dtu 10" },
+   { "poses": [21, 25], "names": ["Double uppercut", "Double uppercut"], "do": "Both fists start at the hips and end as high as the ribs, with bent elbows.", "miss": "The fists end much higher or lower, or the elbows are straight.", "from": "kta 51" },
+   { "poses": [22, 26], "names": ["Cross low block", "Cross low block"], "do": "The hand on the side of the front leg is below, and the arms touch.", "miss": "There is a gap between the arms, or the wrong hand is below.", "from": "kta 52, dtu 11" },
+   { "poses": [28, 31], "names": ["Right crescent kick", "Left crescent kick"], "do": "Kick the palm with the inside edge of the foot, as high as your face.", "miss": "The hand moves to meet the foot.", "from": "kta 52, dtu 11" }
+  ] },
+  "taegeuk-8": { "points": [
+   { "poses": [2, 3], "names": ["Left assisted block", "Right middle punch"], "do": "After the block the fist goes back to the hip. Then it punches.", "miss": "The fist punches from where the block ended.", "from": "kta 53" },
+   { "poses": [10, 12], "names": ["Right mountain block", "Left mountain block"], "do": "Both feet stand on one line, with the toes turned a little to the side. The upper fist is no higher than the head.", "miss": "The fist is above the head, or the move is slow.", "from": "kta 53, dtu 12" },
+   { "poses": [11, 13], "names": ["Right pulling uppercut", "Left pulling uppercut"], "do": "Step first. Then the punch rises evenly from the chest for about eight seconds, and the other fist ends at the shoulder.", "miss": "The punch starts at the hip, is fast, or snaps at the end.", "from": "kta 53, dtu 12" },
+   { "poses": [17, 21, 25], "names": ["Right palm block", "Left palm block", "Right palm block"], "do": "Pull the front foot back into a tiger stance while the palm blocks.", "miss": "The foot is not pulled back.", "from": "kta 53, dtu 12" },
+   { "poses": [34, 38], "names": ["Right backfist", "Left backfist"], "do": "The backfist ends as high as the upper lip.", "from": "kta 54" }
+  ] },
+  "koryo": { "points": [
+   { "poses": [1], "names": ["Ready stance"], "do": "Before the first move the hands push slowly forward, for about five seconds. The fingertips end as high as the upper lip, and the palms face each other. Our lesson starts after this move.", "miss": "The palms point forward, or the hands end higher or lower.", "from": "kta 38, dtu 14" },
+   { "poses": [3, 9], "names": ["Right side kick", "Left side kick"], "do": "The first side kick is as high as the knee, and everybody can see that it is a side kick.", "miss": "It looks like a roundhouse kick, or it is below the knee.", "from": "kta 55, dtu 14" },
+   { "poses": [15, 18, 21, 51], "names": ["Right arc hand strike", "Left arc hand strike", "Right arc hand strike", "Right arc hand strike"], "do": "The open hand goes from the hip to the neck, with thumb and fingers wide apart. Pull it back when you kick.", "miss": "The hand strikes with the palm, or the arm stays out during the kick.", "from": "kta 55" },
+   { "poses": [23, 26], "names": ["Knee break", "Knee break"], "do": "An open hand pushes down in front of the middle of your body. The other hand is open too, below the elbow of the pushing arm, with a gap as wide as a fist.", "miss": "The other hand touches the arm, or goes too far past the elbow.", "from": "kta 55, dtu 14" },
+   { "poses": [29, 37], "names": ["Right target punch", "Left target punch"], "do": "Punch into your palm, as high as the solar plexus, so that it can be heard.", "miss": "The hands meet higher or lower.", "from": "kta 55, dtu 14" },
+   { "poses": [32, 40], "names": ["Left low upturned spearhand", "Right low upturned spearhand"], "do": "The low spearhand and the foot arrive together. The hand is as high as the lower belly.", "miss": "The foot is down first and the hand comes later.", "from": "kta 29 55" },
+   { "poses": [34, 42], "names": ["Left palm block", "Right palm block"], "do": "Press down with the palm in a clear walking stance. The elbow strike follows at once, at the same height as the palm.", "miss": "The palm slaps to the side, or the stance is another one.", "from": "kta 56, dtu 15" },
+   { "poses": [44], "names": ["Left target hammerfist"], "do": "Bring the arms down slowly and close the hand little by little. The Korean rules ask for about 8 seconds, the German cards for 5 to 8. In our lesson it takes 5 seconds.", "miss": "You stop before the hit, or the elbows are straight.", "from": "kta 56, dtu 15" }
+  ] },
+  "keumgang": { "points": [
+   { "poses": [2, 13, 23], "names": ["Opening block", "Opening block", "Opening block"], "do": "Cross your arms in front of the chest. The arm on the side of the moving foot is outside. The fists stop at the shoulders.", "miss": "The fists strike forward.", "from": "kta 57, dtu 4" },
+   { "poses": [3, 4, 5], "names": ["Right palm strike", "Left palm strike", "Right palm strike"], "do": "The palm goes from the hip to the height of the chin, and the front stance is finished with it.", "miss": "You rush, so that the stance is not finished.", "from": "kta 57, dtu 16" },
+   { "poses": [6, 7, 8], "names": ["Left inside knifehand block", "Right inside knifehand block", "Left inside knifehand block"], "do": "The hand and the foot arrive together. The hand stops in front of the middle of your body.", "miss": "The hand stops beside the middle, or you pull it back while it is still stiff.", "from": "kta 57" },
+   { "poses": [9, 16, 19, 26], "names": ["Left diamond block", "Right diamond block", "Right diamond block", "Left diamond block"], "do": "Both arms and your eyes arrive together. Lift the foot off the floor and keep the standing knee bent.", "miss": "The foot drags over the floor, or the standing knee straightens.", "from": "kta 57, dtu 16" },
+   { "poses": [10, 17, 20, 27], "names": ["Large hinge", "Large hinge", "Large hinge", "Large hinge"], "do": "One fist is right above the other. The upper one is a little above the solar plexus, one upright fist from the body.", "miss": "The fists are out of line or too far away.", "from": "kta 58" },
+   { "poses": [11, 18, 21, 28], "names": ["Large hinge", "Large hinge", "Large hinge", "Large hinge"], "do": "Turn without a stop and without going up or down.", "miss": "You turn with both fists at the hip.", "from": "kta 58, dtu 17" },
+   { "poses": [12, 15, 22, 25], "names": ["Mountain block", "Mountain block", "Mountain block", "Mountain block"], "do": "Stamp so that it can be heard, and look the way you go. The wrists end as high as the upper lip.", "miss": "The fists end above the head or below the chin, or they strike like backfists.", "from": "kta 58, dtu 17" }
+  ] },
+  "taebaek": { "points": [
+   { "poses": [2, 6], "names": ["Knifehand low opening block", "Knifehand low opening block"], "do": "The hands stop in front of the thighs.", "miss": "The backs of the hands point forward, or the hands go past the thighs.", "from": "kta 59, dtu 18" },
+   { "poses": [3, 7], "names": ["Right front kick", "Left front kick"], "do": "The kick and the two punches are one combination.", "from": "dtu 18" },
+   { "poses": [17, 24], "names": ["Left diamond middle block", "Right diamond middle block"], "do": "Both fists pass in front of the middle of your body, and both blocks end at the same moment.", "miss": "The fists do not pass the middle.", "from": "kta 59" },
+   { "poses": [18, 25], "names": ["Right pulling uppercut", "Left pulling uppercut"], "do": "The punch rises from the chest. The other fist is pulled to the shoulder.", "miss": "The pulled fist goes past the shoulder, or nobody can see it pull.", "from": "kta 59, dtu 19" },
+   { "poses": [19, 26], "names": ["Left side punch", "Right side punch"], "do": "Bring the fist to the hip first. Then punch as high as the solar plexus.", "miss": "The fist punches without going to the hip.", "from": "kta 59" },
+   { "poses": [21, 28], "names": ["Left side kick + Left hammerfist", "Right side kick + Right hammerfist"], "do": "The arm goes out at the same time as the side kick, like a hammerfist.", "miss": "The arm goes out like a punch.", "from": "kta 59, dtu 19" },
+   { "poses": [22, 29], "names": ["Right elbow strike", "Left elbow strike"], "do": "Turn your hips and bring the elbow to the palm, as high as the solar plexus.", "miss": "The palm is pulled to the elbow.", "from": "kta 59, dtu 19" },
+   { "poses": [34], "names": ["Left backfist"], "do": "Cross your hands, then strike as high as the temple with the back of the fist.", "miss": "It looks like a block.", "from": "kta 59" }
+  ] },
+  "pyongwon": { "points": [
+   { "poses": [2, 3], "names": ["Knifehand low opening block", "Tongmilgi"], "do": "Do both moves slowly, about eight seconds together. In the second one the fingertips end as high as the upper lip.", "miss": "The palms point forward at the end.", "from": "kta 38, dtu 20" },
+   { "poses": [6, 19], "names": ["Right rising elbow strike", "Left rising elbow strike"], "do": "The elbow strike goes up, and the fist ends beside the ear.", "miss": "The elbow opens to the side.", "from": "kta 60" },
+   { "poses": [10, 23], "names": ["Double knifehand low block", "Double knifehand low block"], "do": "Finish the block before it. Then the hands go in a big circle over the head, and you stay at the same height.", "miss": "The first block is cut short, or the hands go straight down.", "from": "kta 60" },
+   { "poses": [11, 24], "names": ["Right assisted high side block", "Left assisted high side block"], "do": "The blocking fist passes in front of the face. The other hand is as high as the chest.", "miss": "The fist does not pass the upper lip.", "from": "kta 60" },
+   { "poses": [13, 26], "names": ["Left pulling backfist", "Right pulling backfist"], "do": "The second backfist also starts above the shoulder. Only the first one has a stamp.", "miss": "The second one starts at the armpit, or you stamp twice.", "from": "kta 61, dtu 20" },
+   { "poses": [14, 27], "names": ["Double side elbow", "Double side elbow"], "do": "Both elbows strike to the sides, as high as the chest, and the knees are bent.", "miss": "The elbows go above the shoulders or to the back.", "from": "kta 60, dtu 21" },
+   { "poses": [15, 28], "names": ["Mountain block", "Mountain block"], "do": "The arms start in front of the lower belly and pass the face. The wrists end as high as the upper lip.", "miss": "The arms strike like two backfists.", "from": "kta 60" },
+   { "poses": [31], "names": ["Left side kick"], "do": "The arm goes out along the leg, at the same time as the side kick.", "miss": "You lose your balance when the foot comes down.", "from": "kta 61, dtu 21" }
+  ] },
+  "sipjin": { "points": [
+   { "poses": [2], "names": ["Bull block"], "do": "Raise both fists slowly, for about five seconds, as high as in a high block. The fists lead.", "miss": "The elbows go up first, or the fists end too high.", "from": "kta 62" },
+   { "poses": [3, 12, 21], "names": ["Left palm assisted outside block", "Right palm assisted outside block", "Right palm assisted outside block"], "do": "The fingertips of the helping hand end at the wrist.", "miss": "They go past the wrist.", "from": "kta 62, dtu 22" },
+   { "poses": [5, 14, 23], "names": ["Right spearhand", "Left spearhand", "Left spearhand"], "do": "Before this move, open the fist and turn both hands slowly together. The spearhand goes out with the change to the front stance.", "miss": "One hand turns faster than the other.", "from": "kta 62, dtu 22" },
+   { "poses": [8, 17], "names": ["Opening mountain block", "Opening mountain block"], "do": "Both fists pass the face. The wrists end as high as the upper lip.", "miss": "The arms strike like two backfists.", "from": "kta 62" },
+   { "poses": [9, 18], "names": ["Left target grab", "Right target grab"], "do": "The reaching hand is open, and you step across into a narrow cross stance.", "miss": "The reaching hand is a fist, or the feet are too far apart.", "from": "kta 62" },
+   { "poses": [27, 32, 42], "names": ["Rock pushing", "Rock pushing", "Rock pushing"], "do": "Turn your hips and push slowly from the hip up to eye height, with the wrists bent back.", "miss": "The hands go up in a circle, or they lift and do not push.", "from": "kta 62, dtu 23" },
+   { "poses": [31], "names": ["Left lifting block"], "do": "The left fist comes up in front of the body, as high as the solar plexus.", "miss": "The fist starts behind the body.", "from": "kta 63" },
+   { "poses": [35, 38, 45, 46], "names": ["Fork punch", "Fork punch", "Fork punch", "Fork punch"], "do": "Both fists start at the hip and end at the same height.", "miss": "One fist is higher than the other.", "from": "kta 63, dtu 23" }
+  ] },
+  "jitae": { "points": [
+   { "poses": [4, 7], "names": ["Left middle punch", "Right middle punch"], "do": "The high block and this punch are slow, and both hands finish together. Let the elbow sink by itself after the block.", "miss": "You pull the elbow straight down on purpose.", "from": "kta 64, dtu 24" },
+   { "poses": [9], "names": ["Left knifehand high block"], "do": "Change quickly from the low block to this high block, with a clear back stance.", "miss": "The change of stance cannot be seen.", "from": "kta 64" },
+   { "poses": [12, 15], "names": ["Right outside block", "Left high block"], "do": "Cross your arms in front of the chest and turn your hips. Both hands start together and end together, slowly.", "from": "kta 64, dtu 24" },
+   { "poses": [19], "names": ["Right assisted inside block"], "do": "This block follows the inside block at once.", "from": "kta 64, dtu 24" },
+   { "poses": [25, 28, 31], "names": ["Left low side block", "Right low side block", "Left low side block"], "do": "The low side block starts on the inside.", "miss": "The arm starts on the outside.", "from": "kta 64" },
+   { "poses": [27], "names": ["Left target hammerfist"], "do": "The fist hits the palm as high as the upper lip, and it can be heard.", "from": "kta 64, dtu 25" },
+   { "poses": [31], "names": ["Left low side block"], "do": "After the side kick both feet change place at the same moment.", "miss": "One foot moves first and the other follows.", "from": "kta 64, dtu 25" }
+  ] }
+ }
+}

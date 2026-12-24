@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 import { partsOf } from '../js/lib/form-parts.js';
 import { typicalBelt, beltLine, usualBelt, aboutName, nameSources, namesNote } from './form-notes.mjs';
 import { renderLessonVideo, renderFormVideos } from './form-videos.mjs';
+import { renderLessonJudged, renderGuideJudged } from './form-judging.mjs';
 import { lessonPoses } from './build-technique-index.mjs';
 import { namesFile } from '../js/lib/move-names.js';
 
@@ -242,6 +243,8 @@ export function renderPage(page, html) {
     const line = renderLessonVideo(form);
     out = replaceRegion(out, 'lesson-video', line, page.file).replace(/<div class="lesson-layout(?: has-video)?">/, `<div class="lesson-layout${line && ' has-video'}">`);
   }
+  if (form) out = replaceRegion(out, 'lesson-judged', renderLessonJudged(form), page.file);
+  if (page.file === 'first-tournament.html') out = replaceRegion(out, 'form-judging', renderGuideJudged(forms), page.file);
   if (page.file === 'videos.html') out = replaceRegion(out, 'form-videos', renderFormVideos(forms), page.file);
   if (form) out = replaceRegion(out, 'lesson-move-names', renderMoveNames(form), page.file);
   if (form && aboutName(form)) out = replaceRegion(out, 'lesson-name-sources', renderNameSources(form), page.file);

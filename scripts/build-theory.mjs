@@ -43,7 +43,7 @@ function formFacts(form, { terms, moves, notes, draws, facts }) {
   const kihap = rows.filter((r) => r.kihap).map((r) => ({ movement: Number(r.label.match(/^Movement (\d+)/)[1]), pose: r.n, name: r.name }));
   return {
     id: form.id, name: form.name, org: form.category, url: `/${form.lessonUrl}`, moves: form.moves,
-    usual: form.first ? `${form.first.belts.join(' or ')} belt` : usualBelt(form),
+    usual: form.first ? form.first.learned.replace(/ \(.*\)$/, '') : usualBelt(form),
     ...(itf ? { belt: upper(typicalBelt(form)) } : { test: testOf(form.id, draws) }),
     ...(sign ? { sign } : { stands: { ...(asked || { stands: facts.names[form.id]?.stands || form.meaning.replace(' & ', ' and ') }), why: form.description, more: facts.names[form.id]?.text } }),
     first: endOf(form, 2, moves), last: endOf(form, rows.length - 1, moves), kihap: kihap.length ? kihap : undefined,

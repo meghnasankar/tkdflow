@@ -222,9 +222,9 @@ test('the belt test page has the theory in its own words, with the official oath
  const page=read('belt-test.html'),theory=page.slice(page.indexOf('id="bt-itf-theory"'),page.indexOf('id="bt-itf-colors"'));
  for(const tenet of groupWords(data,'itf').find(g=>g.id==='tenets').terms)assert.ok(theory.toLowerCase().includes(tenet.english.toLowerCase()),tenet.english);
  assert.match(theory,/href="\/glossary\.html\?org=itf#g-tenets"/);assert.match(theory,/href="https:\/\/itftkd\.sport\/[^"]+Official-Protocol-ITF\.pdf"/);assert.doesNotMatch(theory,/I shall|I will/i,'the oath itself is not copied');
- const step=page.match(/<li data-item="words-itf" data-org="itf">[^]*?<\/li>/)[0];
+ const step=page.match(/<li data-item="words-itf" data-org="itf"[^>]*>[^]*?<\/li>/)[0];
  assert.deepEqual([...step.matchAll(/words\.html\?group=([a-z-]+)&amp;org=itf"/g)].map(m=>m[1]),['counting','commands','tenets','stances','blocks']);assert.match(step,/href="\/words\.html\?org=itf">/);assert.match(step,/We have few words for matches and none for higher grades/);
- assert.match(page,/<li data-item="words-list" data-org="ata">/);
+ assert.match(page,/<li data-item="words-list" data-org="ata"[ >]/);
 });
 
 test('a reader who chose one style does not see the whole list first',()=>{

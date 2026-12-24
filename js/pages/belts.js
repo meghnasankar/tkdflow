@@ -28,6 +28,8 @@
     });
     for (const button of document.querySelectorAll('.bo-print button')) button.addEventListener('click', () => window.print());
   });
+  // Back and Forward: the list of the address, also after a jump on the page.
+  window.addEventListener('popstate', () => { if (!ofPlace()) show(asked() || 'wt'); });
   // A link on the page itself, or an address typed by hand, can name a part of a style that is not shown.
   window.addEventListener('hashchange', () => {
     const style = ofPlace();

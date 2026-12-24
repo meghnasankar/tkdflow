@@ -15,7 +15,7 @@ const main=html.slice(html.indexOf('<main'),html.indexOf('</main>'));
 const items=[...main.matchAll(/<li data-item="([^"]+)"([^>]*)>([\s\S]*?)<\/li>/g)].map(([,id,attrs,body])=>({
  id,orgs:parseScope(attrs.match(/data-org="([^"]*)"/)?.[1]),disciplines:parseScope(attrs.match(/data-discipline="([^"]*)"/)?.[1]),body}));
 const CONTEXTS=Object.keys(ORGS).flatMap(org=>Object.keys(DISCIPLINES).map(discipline=>({org,discipline})));
-const OFFICIAL=/^https:\/\/(www\.usatkd\.org|aausports\.org|application\.aausports\.org|drive\.google\.com\/file\/d\/1POLryUPZUwdIX03Texak8eYgY9vKfxx2\/|assets\.contentstack\.io\/v3\/assets\/blteb7d012fc7ebef7f\/|atamartialarts\.com\/events\/|atamartialarts\.com\/media\/|www\.worldtaekwondo\.org\/att_file\/documents\/Poomsae|itftkd\.sport\/wp-content\/uploads\/2026\/01\/Official-ITF-Rules|www\.ataezsignup\.com\/|www\.aautkdaz\.com|americantaekwondounited\.com|www\.joinatu\.com|joinatu\.online|storage\.googleapis\.com\/mailerlite-uploads-prod\/1358458\/|image\.aausports\.org\/dnn\/tkd\/|www\.cdc\.gov\/heads-up\/)/;   // the flyers of AAU and ATA events, the rule books of World Taekwondo and ITF, and the CDC for the signs of a concussion
+const OFFICIAL=/^https:\/\/(www\.usatkd\.org|aausports\.org|application\.aausports\.org|drive\.google\.com\/file\/d\/1POLryUPZUwdIX03Texak8eYgY9vKfxx2\/|assets\.contentstack\.io\/v3\/assets\/blteb7d012fc7ebef7f\/|atamartialarts\.com\/events\/|atamartialarts\.com\/media\/|www\.ataezsignup\.com\/|www\.aautkdaz\.com|americantaekwondounited\.com|www\.joinatu\.com|joinatu\.online|storage\.googleapis\.com\/mailerlite-uploads-prod\/1358458\/|image\.aausports\.org\/dnn\/tkd\/|www\.cdc\.gov\/heads-up\/|www\.worldtaekwondo\.org\/att_file\/|www\.koreataekwondo\.co\.kr\/ebook\/|www\.dtu\.de\/fileadmin\/|itftkd\.sport\/wp-content\/|itf-tkd\.org\/wp-content\/)/;   // the rule books behind “what judges look at”, the flyers of AAU and ATA events, and the CDC for the signs of a concussion
 
 function memoryStorage(initial=null){
  const data=new Map(initial===null?[]:[[STORAGE_KEY,initial]]);
@@ -137,7 +137,7 @@ test('organizer-rule badges and external links point to dated official sources',
  const RULES={usatkd:/<a class="ft-source" href="https:\/\/www\.usatkd\.org\//,aau:/<a class="ft-source" href="https:\/\/drive\.google\.com\/file\/d\/1POLryUPZUwdIX03Texak8eYgY9vKfxx2\//,ata:/<a class="ft-source" href="https:\/\/atamartialarts\.com\/events\/tournament-rules\//};
  for(const i of items.filter(i=>/Organizer rule/.test(i.body))){assert.equal(i.orgs.length,1,i.id);assert.match(i.body,RULES[i.orgs[0]],`${i.id} cites its own organization's rules`);}
  for(const i of items.filter(i=>/ft-source/.test(i.body))){const href=i.body.match(/href="([^"]+)"/)[1];assert.match(href,OFFICIAL,`${i.id}: ${href}`);}
- const external=[...main.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1]);
+ const external=[...main.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1].replace(/#page=\d+$/,''));   // a link may open the page that is meant
  for(const href of external){assert.match(href,/^https:/,href);assert.match(href,OFFICIAL,`only official organizer sources: ${href}`);}
  const sources=main.slice(main.indexOf('id="ft-sources"'));
  for(const href of new Set(external))assert.ok(sources.includes(`href="${href}"`),`listed in Sources: ${href}`);
@@ -215,7 +215,9 @@ test('how forms are judged: points, deductions, time limit and restart, each wit
  assert.match(plain(part('id="ft-judged-practice"','</ul>')),/In USA Taekwondo poomsae and AAU sport poomsae, a small slip costs 0\.1 and a new start costs 0\.6/);
  assert.match(atu,/found no page where ATU explains how forms are scored, so ask the organizer/);assert.match(atu,/packet, p\. 6/);
  assert.match(ata,/Each judge gives 1 to 9 points by comparing you with the others in your ring/);assert.match(ata,/You get one try/);assert.match(ata,/four or more moves in a row/);
- assert.match(plain(part('id="ft-judged"','id="ft-checklist"')),/ITF events have rules of their own for patterns\. See what you do in the ring there, and ask the organizer what the judges look at/);
+ // The rules of two ITF organizations were read on December 24, 2026; which of them an event uses, only its organizer knows.
+ const itf=plain(part('aria-labelledby="ft-judged-itf"','</section>'));
+ assert.match(itf,/There is more than one ITF, and each has its own rules\. These points are from the tournament rules of two of them: the ITF at itftkd\.sport \(2026\) and the ITF at itf-tkd\.org \(2026\)\. The words are ours\. Ask the organizer whose rules your event uses/);assert.match(itf,/Version 2026-1, page 66/);assert.match(itf,/ITF Tournament Rules \(2026\), pages 36, 37, 38, 39/);
 });
 
 test('the forms for each belt are USA Taekwondo’s list, and every number opens that lesson',()=>{

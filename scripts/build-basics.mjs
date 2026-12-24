@@ -109,12 +109,13 @@ export function renderPage(t, data, index = buildTechniqueIndex()) {
 </div>
 <div class="bt-text">
 ${section('use', 'What it is', `<p>${esc(t.use.text)}</p>`)}${
-  section('steps', 'Step by step', `${list(t.steps.map((s) => `<strong>${esc(s.name)}.</strong> ${esc(s.text)}`), 'ol')}\n<p>Then practice it on the other side too.</p>`)}${
+  section('steps', 'Step by step', `${list(t.steps.map((s) => `<strong>${esc(s.name)}.</strong> ${esc(s.text)}`), 'ol')}\n<p>Then practice it on the other side too. This is how WT (Kukkiwon) schools do it. Other styles can do it differently: ask your instructor.</p>`)}${
   section('check', 'Check yourself', `<p>${t.group === 'kicks' ? 'Do it slowly' : 'Stand still at the end'} and look in a mirror.</p>\n${list(t.check.map((c) => esc(c.text)))}`)}${
   section('mistakes', 'Common mistakes', list(t.mistakes.map((m) => esc(m.text))))}${
   t.schools.length ? section('schools', 'Names and differences', t.schools.map((s) => `<p>${esc(s.text)}</p>`).join('\n')) : ''}${
   section('where', 'Where it comes in the forms', whereItComes(t, index))}${
-  section('sources', 'Sources', `<p>The steps are in our own words, from these texts. Which foot steps, and which side it starts with, is what the figure does. What the Korean name means is in the <a href="/glossary.html#${t.glossary}">Korean glossary</a>.</p>\n${list(allSources(t, data).map(sourceLine)).replace('<ul>', '<ul class="bt-sources">')}`)}</div>
+  section('sources', 'Sources', `<p>The steps are in our own words, from these texts. Which foot steps, and which side it starts with, is what the figure does. What the Korean name means is in the <a href="/glossary.html#${t.glossary}">Korean glossary</a>.</p>\n${list(allSources(t, data).map(sourceLine)).replace('<ul>', '<ul class="bt-sources">')}`)}<p class="bt-address">https://tkdflow.com/${pageFile(t)}</p>
+</div>
 </div>`;
 }
 

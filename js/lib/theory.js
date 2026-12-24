@@ -243,3 +243,7 @@ export const sheetNumber = (random = Math.random) => 1000 + Math.floor(random() 
 /** An answer in one line: “Naeryeo-makgi, or Arae-makgi (in the lessons)”. */
 const oneLine = ({ text: said, or }) => (or ? `${said}, or ${or.text}${or.note}` : said);
 export const answerText = (answers) => answers.map(oneLine).join(answers.length > 1 && answers.some((a) => a.text.includes(' ')) ? '; ' : ', ');
+
+/** How far the page has to go so that a text from `from` to `to` (measured in the window) is seen between `top` and `height`. A text that is longer
+    than that stands with its beginning at the top. */
+export const scrollFor = (from, to, top, height) => Math.min(from - top, Math.max(to - height, 0));

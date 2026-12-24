@@ -116,7 +116,7 @@ test('pages work without JavaScript; the Print button is hidden until the script
   assert.doesNotMatch(html,/<script(?![^>]*\bsrc=)(?! type="application\/ld\+json">)|\son[a-z]+=|\sstyle=/,`${file}: no inline script, handler or style`);
   const scripts=[...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]).filter(s=>s!=='/js/site.js');
   assert.deepEqual(scripts,file===INDEX?[]:['/js/pages/companion.js']);
-  assert.ok(Buffer.byteLength(html)<48000,`${file}: compact page (${Buffer.byteLength(html)} bytes)`);
+  assert.ok(Buffer.byteLength(html)<54000,`${file}: compact page (${Buffer.byteLength(html)} bytes)`);   // Koryo with 52 poses, their Korean names and what judges look at; about 10 KB on the line
   if(file!==INDEX)assert.match(html,/<button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this companion<\/button>/);
  }
  const button={hidden:true,listeners:{},addEventListener(t,f){this.listeners[t]=f;}};

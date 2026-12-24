@@ -5,7 +5,7 @@
 addEventListener('error', ({ target }) => {
   if (target?.tagName !== 'SCRIPT' || !target.src.includes('/js/pages/')) return;   // a missing sound or picture is handled elsewhere
   for (const el of document.querySelectorAll('[data-load-failed]')) el.textContent = el.dataset.loadFailed;
-  for (const box of document.querySelectorAll('#player, #rf-practice, #mq-wait, #bt-wait')) {
+  for (const box of document.querySelectorAll('#player, #rf-practice, #mq-wait, #bt-wait, #th-wait')) {
     box.classList.add('load-failed');
     for (const control of box.querySelectorAll('button, select, input')) control.disabled = true;
   }

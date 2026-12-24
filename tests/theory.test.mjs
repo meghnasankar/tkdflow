@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { installDom, settle } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
-import { KINDS, ROUND, answerText, answered, askAs, isDone, keptRound, makeRound, makeSheet, mark, missedOf, placeOf, questionsFor, seeded, startRound } from '../js/lib/theory.js';
+import { KINDS, ROUND, answerText, answered, askAs, isDone, keptRound, makeRound, makeSheet, mark, missedOf, placeOf, questionsFor, seeded, startRound, scrollFor } from '../js/lib/theory.js';
 import { clash } from '../js/lib/move-quiz.js';
 import { groupWords, tooClose } from '../js/lib/word-practice.js';
 import { buildTheory, outputs } from '../scripts/build-theory.mjs';
@@ -258,9 +258,9 @@ test('a sheet has as many answers as questions, and its number brings the same s
 const html = read('theory.html'), main = html.slice(html.indexOf('<main'), html.indexOf('</main>') + 7); let run = 0;
 async function open(t, query = '', { state = null, style = '', lost = false, refused = false } = {}) {
   const env = installDom({ url: `https://tkdflow.com/theory.html${query}`, fetch: async (url) => (lost ? new Response('', { status: 404 }) : new Response(read(String(url).replace('https://tkdflow.com', '').slice(1)))) });
-  const saved = ['history', 'scrollTo', 'innerHeight', 'print', 'getComputedStyle', 'localStorage'].map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]), put = (name, value) => Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
+  const saved = ['history', 'scrollTo', 'scrollBy', 'innerHeight', 'print', 'getComputedStyle', 'localStorage'].map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]), put = (name, value) => Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
   t.after(() => { env.restore(); for (const [name, d] of saved) if (d) Object.defineProperty(globalThis, name, d); else delete globalThis[name]; });
-  put('scrollTo', () => {}); put('getComputedStyle', () => ({ display: 'flex' })); put('innerHeight', 700);
+  put('scrollTo', () => {}); put('scrollBy', () => {}); put('getComputedStyle', () => ({ display: 'flex' })); put('innerHeight', 700);
   const steps = [state], urls = [`/theory.html${query}`]; let place = 0; env.printed = 0; env.win.print = () => { env.printed += 1; }; env.win.innerHeight = 700;
   const copy = (s) => JSON.parse(JSON.stringify(s));
   put('history', { get state() { return steps[place]; }, pushState(s, _, u = urls[place]) { steps.splice(place + 1); urls.splice(place + 1); steps.push(copy(s)); urls.push(u); place += 1; }, replaceState(s, _, u = urls[place]) { steps[place] = copy(s); urls[place] = u; }, back() { place -= 1; env.win.dispatchEvent(env.event('popstate', { state: steps[place] })); } });
@@ -376,4 +376,16 @@ test('the ways to the page: belt test, words, moves, the foot of each page, and 
   assert.match(read('layout/footer.html'), /href="\/theory\.html"/); assert.match(read('sitemap.xml'), /theory\.html/);
   assert.match(read('about.html'), /this browser remembers it\. <a href="\/theory\.html">The theory questions<\/a> use the same choice/, 'the privacy text names the page');
   assert.match(main, /Schools ask different things/); assert.equal((main.match(/Schools ask different things/g) || []).length, 1, 'said once');
+});
+
+test('after an answer the page goes as far as it has to, and the answer itself stays in the window', () => {
+  // a window of 256 px (400 % zoom) with a header of 69: the answer from 200 to 260, the text and the buttons to 520
+  assert.equal(scrollFor(200, 520, 81, 240), 119, 'too long for the window: the answer stands at the top');
+  assert.equal(scrollFor(200, 300, 81, 240), 60, 'the end comes into view'); assert.equal(scrollFor(100, 200, 81, 240), 0, 'all of it is there');
+  assert.equal(scrollFor(-40, 200, 81, 240), -121, 'an answer above the window comes back');
+});
+
+test('the usual belt of the first form is the one its lesson names', () => {
+  const usual = Object.fromEntries(data.forms.map((f) => [f.id, f.usual])), first = library.filter((f) => f.first && usual[f.id]);
+  assert.ok(first.length >= 2); for (const f of first) assert.ok(f.first.learned.startsWith(usual[f.id]), `${f.id}: ${usual[f.id]}`);
 });

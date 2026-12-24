@@ -80,3 +80,26 @@
 .tb-list a > span { min-width: 0; overflow-wrap: anywhere; }
 .tb-list img { flex: none; width: 84px; height: 84px; border-radius: 6px; background: #e8edf1; }
 .tb-names { display: block; color: var(--gray-600); font-size: .92rem; }
+
+/* On paper a page is a sheet to practice from: the name, the picture of the end, the steps, what to check and the usual mistakes.
+   The way to the lessons and the sources is the address at the end. */
+.bt-address { display: none; }
+@media print {
+  @page { margin: 12mm; }
+  header, footer, .skip-link, .bt-back, .bt-tools, .bt-canvas, .bt-wait, .bt-shows, .bt-text section:is([aria-labelledby="bt-where-title"], [aria-labelledby="bt-sources-title"]) { display: none !important; }
+  .page-hero.bt-hero { padding: 0 0 3mm; background: none; }
+  .bt-hero .container, .bt-main { max-width: none; padding: 0; }
+  .bt-hero :is(h1, p) { max-width: none; color: #000 !important; }
+  .bt-hero h1 { font-size: 24pt; }
+  .bt-main { display: block; color: #000; font-size: 10.3pt; line-height: 1.33; }
+  .bt-side { position: static; float: right; width: 62mm; margin: 0 0 4mm 7mm; }
+  .bt-figure { height: auto; aspect-ratio: 1; }
+  .bt-still, .bt-still[hidden] { display: block !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bt-text h2 { margin: 3.5mm 0 1.2mm; color: #000; font-size: 13pt; break-after: avoid; }
+  .bt-text > section:first-of-type h2 { margin-top: 0; }
+  .bt-text :is(ol, ul) { gap: .8mm; margin-bottom: 1.5mm; }
+  .bt-text :is(p, li, strong) { color: #000; }
+  .bt-text li { break-inside: avoid; }
+  .bt-text a { color: #000; font-weight: inherit; text-decoration: none; }
+  .bt-address { display: block; margin-top: 3.5mm; font-weight: 700; }
+}

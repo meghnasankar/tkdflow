@@ -101,8 +101,19 @@
 .cp-result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .cp-sources { margin-top: 32px; color: var(--gray-600); line-height: 1.6; }
-.cp-sources ul { margin: 6px 0 12px; padding-left: 1.2em; display: grid; gap: 4px; }
-.cp-sources a, .cp-more a, .cp-index a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.cp-sources ul { margin: 6px 0 12px; padding-left: 1.2em; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; overflow-wrap: anywhere; }
+.cp-judged { margin-top: 32px; scroll-margin-top: 84px; line-height: 1.6; }
+.judged-points { display: grid; gap: 10px; margin: 12px 0; padding-left: 1.2em; list-style: disc; }
+.judged-miss { display: block; color: var(--gray-600); }
+.judged-from, .judged-books { color: var(--gray-600); font-size: .9rem; overflow-wrap: anywhere; }
+.judged-from { margin-top: 12px; }
+.judged-books { padding-left: 1.2em; list-style: disc; }
+.cp-judged a { padding-block: 3px; }
+ul.judged-points a + a, ul.judged-books a { position: relative; }
+ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 24px); height: max(100%, 24px); transform: translate(-50%, -50%); }   /* a number of one digit is narrower than a finger */
+.is-test .cp-judged { display: none; }   /* it names the poses */
+@media print { .cp-judged { display: none; } }   /* for most forms it would need one more sheet */
+.cp-judged a, .cp-sources a, .cp-more a, .cp-index a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 .cp-index-group { margin-top: 24px; }
 .cp-index { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .cp-index li { padding: 10px 12px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); overflow-wrap: anywhere; }

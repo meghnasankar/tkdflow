@@ -555,6 +555,10 @@
     {
      "text": "The upper body leans back.",
      "from": "kta 39"
+    },
+    {
+     "text": "The hips go back.",
+     "from": "kta 39"
     }
    ],
    "schools": [],
@@ -653,6 +657,10 @@
     },
     {
      "text": "The arm stops beside the thigh.",
+     "from": "kta 41"
+    },
+    {
+     "text": "The other fist ends behind the hip or in front of it.",
      "from": "kta 41"
     }
    ],
@@ -964,6 +972,10 @@
     },
     {
      "text": "The fist is loose or the wrist is bent.",
+     "from": "kta 44"
+    },
+    {
+     "text": "The shoulder is pushed far forward.",
      "from": "kta 44"
     }
    ],
@@ -1506,6 +1518,10 @@
     {
      "text": "The hand moves to meet the foot.",
      "from": "kta 52"
+    },
+    {
+     "text": "You do not look at the hand you kick.",
+     "from": "kta 45"
     },
     {
      "text": "The standing heel lifts.",

@@ -13,7 +13,7 @@ A public, static guide for a first USA Taekwondo (USAT/USATKD), AAU Taekwondo, A
   - how local/open, qualifying and national events differ;
   - one card per organization, keeping ATU, ATA and the Asian Taekwondo Union apart;
   - forms (traditional forms vs sport poomsae) and sparring formats;
-  - how forms are judged: score parts, deductions, time limit and a new start, one part per organization, the forms for each belt with links to the lessons, and what that means for practice;
+  - how forms are judged: score parts, deductions, time limit and a new start, one part per organization, the forms for each belt with links to the lessons, what judges look at in every WT form and in ITF patterns (made from `data/form-judging.json`, see `docs/form-judging.md`), and what that means for practice;
   - questions for the coach and the organizer;
   - a glossary and a dated source list.
 - **Without JavaScript:** everything is shown and readable. The organization and discipline selector and the checklist tools appear only when the script runs; a `<noscript>` note explains this.
@@ -61,7 +61,7 @@ A public, static guide for a first USA Taekwondo (USAT/USATKD), AAU Taekwondo, A
 | [World Taekwondo poomsae rules (PDF)](https://www.worldtaekwondo.org/att_file/documents/Poomsae%20Competition%20Rules%20and%20Interpretation%20(In%20force%20as%20of%20September%2030%202024).pdf) | In force since September 30, 2024; read 2026-12-24 | The commands in the ring (Article 13) |
 | [ITF rules of competition (PDF)](https://itftkd.sport/wp-content/uploads/2026/01/Official-ITF-Rules-of-Competition-Version-2026-1.pdf) | Version 2026-1 of itftkd.sport, for its World Championships and World Cups; read 2026-12-24 | What you do in the ring with a pattern (p. 25, p. 66, p. 134). Page 89 describes the bow for sparring and is not used |
 
-Not known, and said so on the page: how ATU scores forms and what it asks of you in the ring; whether an ATA student bows again or says the name of the form after the name is called; what ITF judges look at in a local event; and the price and plan of a coming ATA event (the school or host decides; on December 24, 2026 none of the pages of 75 coming ATA events gave an entry price in its text). The closing date for a regional ATA tournament is known: 8:00 a.m. Central Time on the Wednesday before (last chapter of the ATA rules, “Major Changes”).
+Not known, and said so on the page: how ATU scores forms and what it asks of you in the ring; whether an ATA student bows again or says the name of the form after the name is called; which ITF rules an event uses; and the price and plan of a coming ATA event (the school or host decides; on December 24, 2026 none of the pages of 75 coming ATA events gave an entry price in its text). The closing date for a regional ATA tournament is known: 8:00 a.m. Central Time on the Wednesday before (last chapter of the ATA rules, “Major Changes”).
 
 USA Taekwondo and AAU each have two lists of forms, and the page keeps them apart, because a form from the wrong list can mean disqualification: USA Taekwondo poomsae (drawn) and traditional poomsae (chosen); AAU sport poomsae (drawn) and combined forms (chosen). The drawn lists are also in `data/form-draws.json`, for “Draw a form” (`form-draw.html`), with the ages of adults; a test compares them with this page, so change both when a new edition of the rules comes out.
 

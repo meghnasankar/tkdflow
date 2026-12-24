@@ -57,6 +57,7 @@ export function planLink(kind,form,forms=[]){
  if(kind==='draw')return drawLink(form,forms);
  return {
   lesson:{href:`/${id}.html#player`,text:`${name} lesson`},
+  parts:{href:`/${id}.html#learn-days`,text:`${name} part by part`},
   text:{href:`/companions/${id}.html`,text:`${name} as text`},
   meaning:{href:`/${id}.html#about-form`,text:`What ${name} means`},
   // #test opens the text version with the test already on.

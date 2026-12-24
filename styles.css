@@ -663,7 +663,7 @@ p  { color: var(--gray-600); }
    said only by them gets another sign here: what is chosen, the bars of the menu button, the focus of a search box. */
 @media (forced-colors: active) {
   select:not([multiple]):not([size]) { -webkit-appearance: auto; appearance: auto; background-image: none; }   /* the browser draws the list */
-  button[aria-pressed="true"], button[aria-current="step"], button[aria-current="true"], nav a[aria-current="page"], .nav-links a[aria-current="page"] {
+  button[aria-pressed="true"], button[aria-current="step"], button[aria-current="true"], nav a[aria-current="page"], nav a[aria-current="true"], .nav-links a[aria-current="page"] {
     forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; border-color: Highlight !important;
   }
   button[aria-pressed="true"] *, button[aria-current="step"] *, button[aria-current="true"] * { background: transparent !important; color: inherit !important; }
