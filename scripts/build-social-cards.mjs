@@ -107,6 +107,10 @@ const pageCards = () => [
     figure: figure('taegeuk-1', 1, -30, 580), prop: wordCard({ hangul: '?', term: 'Next move' }, 'stack'), alt: 'What comes next? Learn the order of a form. The figure of the lessons blocks low, beside a stack of cards with a question mark and the words “Next move”.' },
   { id: 'find-the-mistake', lines: ['Find the', 'mistake'], note: 'Two pictures: which one is right?',
     figure: figure('taegeuk-1', 18, -40, 580), prop: wordCard({ hangul: '?', term: 'Right?' }).replace('>', ' style="top: 330px">'), alt: 'Find the mistake. Two pictures: which one is right? The figure of the lessons in a front stance, beside a card with a question mark and the word “Right?”.' },
+  { id: 'drill', lines: ['Call', 'the moves'], note: 'A drill with a voice, hands free',
+    figure: figure('taegeuk-1', 12, -15, 600), prop: wordCard({ hangul: word('ap-chagi').hangul, term: 'Front kick' }).replace('>', ' style="top: 330px">'), alt: `Call the moves. A drill with a voice, hands free. The figure of the lessons does a front kick, beside a card with the words ${word('ap-chagi').hangul}, Front kick.` },
+  { id: 'warm-up', lines: ['Warm up'], note: 'Ten easy steps before you practice',
+    tiles: ['march', 'arms', 'knees', 'stances'].map((step) => `assets/warm-up/${step}.webp`), alt: 'Warm up. Ten easy steps before you practice. Four steps: march, arm circles, knee lifts, and front stance with a punch.' },
   { id: 'form-draw', lines: ['Draw', 'a form'], note: 'Practice for tournaments and tests',
     figure: figure('koryo', 0, -25, 590), prop: wordCard({ hangul: forms.find((f) => f.id === 'koryo').koreanName, term: 'Koryo' }, 'stack'), alt: `Draw a form. Practice for tournaments and tests. The figure of the lessons in the ready stance of Koryo, beside a stack of cards with the name Koryo (${forms.find((f) => f.id === 'koryo').koreanName}).` },
   { id: 'basics', lines: ['Basic', 'techniques'], note: 'Stances, blocks, punches, kicks',
@@ -169,10 +173,14 @@ h1 span { display: block; white-space: nowrap; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; height: 100%; background: #fff; }
 .tiles svg { width: 100%; height: 100%; }`;
 
+/** One of four small pictures: a form of the library, whose figure stands in the middle of a wide picture, or a square picture by its address. */
+const tileFile = (tile) => (tile.includes('/') ? tile : `assets/forms/${tile}.webp`);
+const tilePicture = (tile) => { const [box, width, height] = tile.includes('/') ? ['0 0 480 480', 480, 480] : ['450 0 420 540', 960, 540]; return `<svg viewBox="${box}" preserveAspectRatio="xMidYMid slice"><image width="${width}" height="${height}" href="/${tileFile(tile)}"/></svg>`; };
+
 function art(card) {
   if (card.art) return `<div class="art">${card.art}</div>`;
   if (card.arena) return `<div class="art scene"><canvas data-arena="${esc(JSON.stringify(card.arena))}" style="height:${card.arena.height * 2}px"></canvas></div>`;
-  if (card.tiles) return `<div class="art"><div class="tiles">${card.tiles.map((id) => `<svg viewBox="450 0 420 540" preserveAspectRatio="xMidYMid slice"><image width="960" height="540" href="/assets/forms/${id}.webp"/></svg>`).join('')}</div></div>`;
+  if (card.tiles) return `<div class="art"><div class="tiles">${card.tiles.map(tilePicture).join('')}</div></div>`;
   const { x, width, ...pose } = card.figure;
   return `<div class="shadow" style="left:${x + width / 2 - 170}px"></div><canvas data-figure="${esc(JSON.stringify(pose))}" style="position:absolute;top:30px;left:${x}px;width:${width}px;height:570px"></canvas>`;
 }
@@ -204,7 +212,7 @@ function poses(card) {
 }
 /** A hash of all that a picture shows: its page (words, colors, layout), its poses, the character and the library pictures in it. */
 export function inputsOf(card) {
-  const files = [...(card.uses || []), ...(card.tiles || []).map((id) => `assets/forms/${id}.webp`)];
+  const files = [...(card.uses || []), ...(card.tiles || []).map(tileFile)];
   if (card.figure || card.arena) files.push('assets/animation/avatar-v3.bin', 'assets/animation/avatar-v3.json');
   return sha([cardPage(card), ...poses(card), ...files.map((f) => sha(readFileSync(join(ROOT, f))))].join('\n'));
 }

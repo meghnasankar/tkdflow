@@ -376,6 +376,7 @@
     },
     {
       "file": "warm-up.html",
+      "card": "warm-up",
       "key": "practice",
       "path": "/warm-up.html",
       "sitemap": true,
@@ -1087,6 +1088,7 @@
     },
     {
       "file": "drill.html",
+      "card": "drill",
       "key": "practice",
       "path": "/drill.html",
       "sitemap": true,

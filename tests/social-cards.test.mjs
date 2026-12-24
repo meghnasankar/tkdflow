@@ -70,7 +70,7 @@ test('a lesson and its text version show the picture of their form, with the nam
 });
 
 test('the named pages have their own picture, all other pages keep the general one', () => {
-  const own = { 'start-here.html': 'start-here', 'forms.html': 'forms', 'glossary.html': 'glossary', 'competitions.html': 'events', 'first-tournament.html': 'first-tournament', 'referee.html': 'referee', 'referee-guide.html': 'referee-guide', 'scoreboard.html': 'scoreboard', 'words.html': 'words', 'move-quiz.html': 'move-quiz', 'next-move.html': 'next-move', 'find-the-mistake.html': 'find-the-mistake', 'belt-test.html': 'belt-test', 'theory.html': 'theory', 'form-draw.html': 'form-draw', 'practice-plan.html': 'practice-plan', 'first-class.html': 'first-class', 'belts.html': 'belts' };
+  const own = { 'start-here.html': 'start-here', 'forms.html': 'forms', 'glossary.html': 'glossary', 'competitions.html': 'events', 'first-tournament.html': 'first-tournament', 'referee.html': 'referee', 'referee-guide.html': 'referee-guide', 'scoreboard.html': 'scoreboard', 'words.html': 'words', 'move-quiz.html': 'move-quiz', 'next-move.html': 'next-move', 'find-the-mistake.html': 'find-the-mistake', 'drill.html': 'drill', 'warm-up.html': 'warm-up', 'belt-test.html': 'belt-test', 'theory.html': 'theory', 'form-draw.html': 'form-draw', 'practice-plan.html': 'practice-plan', 'first-class.html': 'first-class', 'belts.html': 'belts' };
   const lessons = new Set(forms.flatMap((f) => [f.lessonUrl, `companions/${f.id}.html`]));
   for (const { file } of manifest.pages) if (file.startsWith('events/')) own[file] = 'events';   // the events of one place
   for (const { file } of manifest.pages) if (file.startsWith('techniques/')) own[file] = 'basics';   // one technique
@@ -101,11 +101,11 @@ test('every figure stands 60 px or more away from the border, and the check says
   let measured = 0;
   for (const card of list) {
     const e = figureEdges(card, known[card.id]);
-    if (!e) { assert.ok(card.tiles, `${card.id}: only the four small pictures of the library have no edges`); continue; }
+    if (!e) { assert.ok(card.tiles, `${card.id}: only four small pictures have no edges`); continue; }
     measured++;
     assert.ok(e.top >= MARGIN && e.right <= WIDTH - MARGIN && e.bottom <= HEIGHT - MARGIN && e.bottom > e.top + 300, `${card.id}: ${JSON.stringify(e)}`);
   }
-  assert.equal(measured, list.length - 1);
+  assert.equal(measured, list.length - 2, 'all but the library and the warm-up');
   const low = clone(known); low.glossary.edges.bottom = 585;
   assert.deepEqual(problems(list, low), ['glossary: the figure stands 45 px from the border, not 60']);
 });

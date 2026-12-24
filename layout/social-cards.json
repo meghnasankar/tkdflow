@@ -268,6 +268,22 @@
     "bottom": 569
    }
   },
+  "drill": {
+   "alt": "TKDflow: Call the moves. A drill with a voice, hands free. The figure of the lessons does a front kick, beside a card with the words 앞차기, Front kick.",
+   "inputsSha256": "4e51539b8de6d4dc6f9425b0e4bd8c4089e79b4f000ff260c98af1a61c15ab79",
+   "imageSha256": "a8dab25961c12093898c1255c48502d5e48996cbbe47b2c90e5154aeee4df7f6",
+   "edges": {
+    "left": 710,
+    "top": 84,
+    "right": 884,
+    "bottom": 527
+   }
+  },
+  "warm-up": {
+   "alt": "TKDflow: Warm up. Ten easy steps before you practice. Four steps: march, arm circles, knee lifts, and front stance with a punch.",
+   "inputsSha256": "866e1cc8714f220533c41ebed8e1066ee7bd12260424eb287e911c268cea62ee",
+   "imageSha256": "4f27f1315543840ee6349f43981f384bfa8da42df32783c7db753086997178ea"
+  },
   "form-draw": {
    "alt": "TKDflow: Draw a form. Practice for tournaments and tests. The figure of the lessons in the ready stance of Koryo, beside a stack of cards with the name Koryo (고려).",
    "inputsSha256": "5d1eba71d58dce2a33727d36dad6b547d2ab61b7d2564f5ac992cea729edb360",
