@@ -26,10 +26,12 @@ function open(id, hash = '') {
 }
 
 test('the rows of a form are shared out so that no sheet has a single one', () => {
-  assert.deepEqual(sheetRows(25, 'large'), [3, 3, 3]); assert.deepEqual(sheetRows(20, 'large'), [3, 2, 2]); assert.deepEqual(sheetRows(28, 'large'), [3, 3, 2, 2]);
+  assert.deepEqual(sheetRows(25, 'large'), [3, 3, 3]); assert.deepEqual(sheetRows(20, 'large'), [2, 3, 2]); assert.deepEqual(sheetRows(28, 'large'), [2, 3, 3, 2]);
+  assert.deepEqual(sheetRows(25, 'large', true), [2, 3, 2, 2], 'the note about ATA’s names takes a row of the first sheet'); assert.deepEqual(sheetRows(20, 'large', true), [2, 3, 2]);
   assert.deepEqual(sheetRows(31, 'chart'), [4, 2]); assert.deepEqual(sheetRows(25, 'chart'), [5]); assert.deepEqual(sheetRows(52, 'chart'), [5, 4]);
   for (const [kind, row, most] of [['chart', 6, 5], ['large', 3, 3]]) for (let poses = row * 2; poses < 80; poses++) {
     const sheets = sheetRows(poses, kind);
+    if (kind === 'large') { assert.equal(sheets.length, Math.ceil(poses / 9), `${poses}: the smaller first sheet costs none`); if (sheets.length * 3 > Math.ceil(poses / 3)) assert.equal(sheets[0], 2, `${poses}`); }
     assert.equal(sheets.reduce((a, b) => a + b), Math.ceil(poses / row), `${kind} ${poses}`); assert.ok(sheets.every((n) => n > 1 && n <= most), `${kind} ${poses}: ${sheets}`);
   }
 });
@@ -37,7 +39,7 @@ test('the rows of a form are shared out so that no sheet has a single one', () =
 test('“Large print” stands among the choices on every sheet page, and prints the chart larger', () => {
   for (const f of forms) {
     const labels = [...read(`companions/${f.id}.html`).matchAll(/<input type="radio" id="cp-paper-(\w+)" name="cp-paper"[^>]*>\s*([^<]+)</g)].map((m) => [m[1], m[2].trim()]);
-    assert.deepEqual(labels, [['pictures', 'With pictures'], ['large', 'Large print'], ['words', 'Words only'], ['names', 'Names only']], f.id);
+    assert.deepEqual(labels, [['pictures', 'With pictures'], ['large', 'Large print, with pictures'], ['words', 'Words only'], ['names', 'Names only']], f.id);
   }
   const p = open('koryo');
   choosePaper(p.$('#cp-paper')); assert.ok(p.has('.cp-main', 'prints-chart') && !p.has('.cp-main', 'prints-large'));
@@ -108,7 +110,7 @@ test('each sheet in large print says which form it is and how many sheets there 
   for (const f of forms) {
     const p = open(f.id);
     choosePaper(p.$('#cp-paper')); p.choose('large'); p.choose('words'); p.choose('large');
-    const list = [...p.$('.cp-poses').children].filter((li) => !li.classList.contains('cp-on-chart')), poses = list.filter((li) => li.id).length, sheets = sheetRows(poses, 'large');
+    const list = [...p.$('.cp-poses').children].filter((li) => !li.classList.contains('cp-on-chart')), poses = list.filter((li) => li.id).length, sheets = sheetRows(poses, 'large', f.category === 'ata');
     assert.equal(p.$('.cp-hero .cp-on-large').textContent, `Sheet 1 of ${sheets.length}`, f.id);
     const lines = list.flatMap((li, i) => (li.id ? [] : [[li.textContent, list[i + 1].id]])); let first = 1;
     assert.deepEqual(lines, sheets.slice(0, -1).map((rows, i) => { first += rows * 3; return [`${titleOf(f)} · Sheet ${i + 2} of ${sheets.length}`, `pose-${first}`]; }), f.id);
@@ -129,15 +131,19 @@ test('the second sheet of a chart says which form it belongs to, and begins a ro
   assert.match(read('companions/koryo.html'), /<b class="cp-no">2<span class="cp-no-word"> \(kick 1 of 2\)<\/span><\/b>/); assert.match(read('companions/koryo.html'), /A movement with more than one technique has its number more than once\./);
 });
 
-test('large print: pictures at least 4.5 cm high, three in a row, number, name and turn in 16 points or more, and three rows fit on a sheet', () => {
+test('large print: pictures at least 4.5 cm high, three in a row, number, name and turn in 18 points, notes and parts in 14, and room between the columns', () => {
   const mm = (text, name) => Number(new RegExp(`${name}: ([\\d.]+)mm`).exec(text)[1]), pt = (text) => Number(/font-size: ([\d.]+)pt/.exec(text)[1]);
   const img = ruleIn(print, `${LARGE} .cp-fig img`), li = ruleIn(print, `${LARGE} .cp-poses li[id]`), list = ruleIn(print, `${LARGE} .cp-poses`);
   assert.ok(mm(img, 'height') >= 45); assert.ok(Math.abs(mm(img, 'width') / mm(img, 'height') - 26.5 / 31.8) < .01, 'cut like the pictures of the chart, so no figure is');
-  assert.ok(pt(list) >= 16 && pt(list) <= 18);
+  assert.equal(pt(list), 18);
+  for (const s of ['.cp-part', '.cp-segment', '.cp-sheet-note', '.cp-print-url']) assert.ok(pt(new RegExp(`prints-large:not\\(\\.is-test\\) \\${s}(?:, [^{]*)? \\{[^}]*`).exec(print)[0]) >= 14, s);
+  assert.match(ruleIn(print, `${LARGE} .cp-part, ${LARGE} .cp-part.is-right`), /top: 45\.7mm; left: 0; right: auto;/, 'below the picture: on it the words ran over her head and the arrow');
+  assert.match(ruleIn(print, `${LARGE} .cp-part ~ .cp-head`), /margin-top: 5\.4mm/);
   for (const s of ['.cp-head', '.cp-turn', '.cp-meta', '.cp-name']) assert.doesNotMatch(print, new RegExp(`prints-large[^{}]*\\${s} \\{[^}]*font-size`), `${s} has the size of the list`);
   assert.match(ruleIn(print, `${CHART} .cp-head, ${CHART} .cp-meta`), /font-size: inherit/);
-  const side = Number(/@page \{ margin: \d+mm (\d+)mm; \}/.exec(print)[1]), space = 1.6, column = mm(li, 'width') + 1.2 + space;   // two margins, and the space between two poses
+  const side = Number(/@page \{ margin: \d+mm (\d+)mm; \}/.exec(print)[1]), space = 1.7, between = Number(/margin: 0 ([\d.]+)mm/.exec(li)[1]), column = mm(li, 'width') + between + space;   // two margins, and the space between two poses
   for (const width of [210, 215.9]) assert.equal(Math.floor((width - 2 * side + space) / column), 3, `${width}`);
+  assert.ok(between + space >= 6, 'no line is read on into the next column');
   assert.match(ruleIn(print, `${LARGE} .cp-poses .cp-on-large`), /display: block;.*break-before: page/);
   assert.match(ruleIn(print, CHART), /min-width: 181\.5mm/, 'Safari prints larger otherwise, and one picture of each row has no room');
   assert.match(sheetCss.slice(0, sheetCss.indexOf('@media print')), /\.cp-no, \.cp-sheet-no, \.cp-sheet-line \{ display: none; \}/, 'on the screen nothing of this is seen');

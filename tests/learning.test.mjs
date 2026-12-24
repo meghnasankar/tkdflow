@@ -16,6 +16,13 @@ test('untrusted saved records and patches cannot introduce routes, identity fiel
  assert.equal(learningUrl('../auth',row()),'/forms.html');assert.equal(learningUrl(id,row()),'/taegeuk-1.html?resume=1#player');
  assert.equal(resumePose(row({last_pose:19}),12),11);assert.equal(resumePose(null,20),null);
 });
+test('My learning shows the forms right under its heading; where they are kept, the filters and the rest stand below, and what went wrong above',()=>{
+ const html=readFileSync(new URL('../learning.html',import.meta.url),'utf8'),page=html.slice(html.indexOf('<div class="container learning-main">')),css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ const order=['id="learning-cards"','id="learning-plan"','id="learning-next"','id="learning-summary"','id="learning-tabs"','id="learning-order"','id="learning-status"','id="learning-retry"','id="learning-import"'].map(s=>page.indexOf(s));
+ assert.ok(order.every(at=>at>0));assert.deepEqual(order,[...order].sort((a,b)=>a-b));
+ assert.match(css,/\.learning-main\.has-problem \{ display:flex; flex-direction:column; \}\n\.has-problem > \.learning-state \{ order:-1; \}/);
+ assert.match(page,/<div class="learning-state">\s*<p id="learning-status"[^]*?id="learning-retry"[^]*?<\/div>\s*<\/div>/);
+});
 test('bookmark changes preserve progress, and reset preserves the bookmark and can coalesce a later pose',()=>{
  const unsaved=applyLearningPatch(row(),id,{saved:false},NOW);assert.equal(unsaved.last_pose,5);
  const reset=applyLearningPatch(row({practised:true}),id,{reset:true},NOW);assert.equal(reset.saved,true);assert.equal(reset.last_pose,null);assert.equal(reset.practised,false);
@@ -31,7 +38,7 @@ test('browser saves survive reload, discard malformed records and fail safely wh
 });
 test('visitors save only in browser storage and receive accurate persistence wording',async()=>{
  const s=storage(),state=stateFor(s);await state.connect(null,null);state.update(id,{last_pose:4,pose_count:20,saved:true});
- assert.equal(state.get(id).last_pose,4);assert.equal(createBrowserLearningStore(s).read()[0].saved,true);assert.match(learningMessage(state.snapshot()),/browser only/);
+ assert.equal(state.get(id).last_pose,4);assert.equal(createBrowserLearningStore(s).read()[0].saved,true);assert.equal(learningMessage(state.snapshot()),'Your saved forms are kept on this device only. Sign in to see them on other devices too.');
 });
 test('account learning uses owner-bound RPCs and is never cached into visitor storage',async()=>{
  const s=storage(),state=stateFor(s),calls=[];

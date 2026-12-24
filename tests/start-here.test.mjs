@@ -92,7 +92,7 @@ test('lesson tools described are the controls the lesson player actually has',()
  const keys=[...lesson.match(/<p class="player-keys"[^]*?<\/p>/)[0].matchAll(/<kbd>([^<]+)<\/kbd>/g)].map(m=>m[1]);
  for(const k of keys)assert.ok(tools.includes(k),`key ${k} is explained`);
  for(const id of ['voice-toggle','effects-toggle','study-view','btn-copy-link','move-list'])assert.ok(lesson.includes(`id="${id}"`),`lesson control ${id}`);
- assert.match(read('js/pages/lesson-player.js'),/e\.key==='Escape'&&document\.body\.classList\.contains\('lesson-study'\)/,'Escape leaves full screen, as stated');
+ assert.match(read('js/pages/lesson-player.js'),/e\.key==='Escape'&&inStudy\(\)/,'Escape leaves full screen, as stated');
  assert.match(tools,/Press Escape/);
 });
 
@@ -101,7 +101,7 @@ test('1× is called a teaching pace, here and beside Speed on every lesson page,
  assert.match(plain(html),/Watch it once at 1×, our teaching pace; a real performance is much faster\./);assert.match(plain(section('sh-tools')),/1× is a teaching pace[^.]*turn the voice off to shorten them\./);
  for(const {lessonUrl} of JSON.parse(read('data/forms.json'))){
   const page=read(lessonUrl);assert.match(page,/<select class="speed-select" id="speed" aria-describedby="speed-note" autocomplete="off">/,lessonUrl);
-  assert.match(page,/<\/details>\s*<p class="speed-note" id="speed-note">1× is a teaching pace\. Without the voice the pauses are shorter\.<\/p>/,lessonUrl);
+  assert.match(page,/<p class="speed-note" id="speed-note">1× is a teaching pace\. Without the voice the pauses are shorter\.<\/p>\s*<\/div>\s*<\/details>/,`${lessonUrl}: the last line under “More”`);
  }
 });
 

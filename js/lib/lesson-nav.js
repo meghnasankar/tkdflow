@@ -103,13 +103,42 @@ export function createPoseHistory({ win, player, count, path = LESSON_PATH, onPr
       return url;
     },
     keep(url) {
-      win.history.replaceState({ pose: player.index }, '', url);
+      win.history.replaceState({ ...win.history.state, pose: player.index }, '', url);
       lastSearch = win.location.search;   // else the next jump to a heading looked like a new link, and went back to this pose
     },
     destroy() {
       if (!started) return;
       started = false;
       win.removeEventListener('popstate', onPop);
+    },
+  };
+}
+
+/**
+ * Full screen as a step in the browser's history, so that the Back button of a phone closes it and stays in the lesson.
+ * - enter(): adds an entry with the same address, before the page changes, so that the entry below keeps its place on the page.
+ * - leave(): full screen was closed with a button or a key: its entry goes, or the next Back would do nothing.
+ * - isOn(): whether the page shows full screen now.
+ * - onChange(on): Back, Forward, or a page that is opened again at such an entry: full screen is to be on or off.
+ * The address never changes, so createPoseHistory sees nothing of this.
+ */
+export function createStudyHistory({ win, isOn, onChange }) {
+  const here = () => win.history?.state?.study === true;
+  let leaving = false;
+  const enter = () => {
+    // (A browser may refuse: Safari after a hundred entries in half a minute. Full screen works without one.)
+    try { win.history.pushState({ ...win.history.state, study: true }, '', win.location.href); } catch { /* Back leaves the lesson then, as it did before */ }
+  };
+  return {
+    enter,
+    leave() { if (here() && !leaving) { leaving = true; win.history.back(); } },
+    start() {
+      win.addEventListener('popstate', () => {
+        if (leaving && !here()) { leaving = false; if (isOn()) enter(); return; }   // (opened again before the entry was gone)
+        leaving = false;
+        onChange(here());
+      });
+      if (here()) onChange(true);
     },
   };
 }

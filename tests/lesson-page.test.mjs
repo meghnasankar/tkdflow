@@ -78,7 +78,7 @@ test('Study view leaves the floor pattern as it is, and gives it room of its own
  for(const open of [false,true]){box.open=open;study();assert.equal(box.open,open);study();assert.equal(box.open,open);}
  await l.stop();
  const css=read('css/lesson.css').replace(/\/\*[^]*?\*\//g,'');assert.match(css,/\n\.lesson-study \.lesson-floor \{ display: none; \}/);
- const big=css.slice(css.indexOf('@media (min-width: 1200px) and (min-height: 561px) {\n  .lesson-study .lesson-floor'));
+ const big=css.slice(css.indexOf('@media (min-width: 960px) and (min-height: 561px) and (orientation: landscape) {\n  .lesson-study .lesson-floor'));
  assert.match(big,/^[^}]*\{ display: block; position: absolute;/,'closed, a sign over the corner of the picture');
  assert.match(big,/:has\(> \.lesson-floor\[open\]\) \{ display: grid; grid-template-columns: max\(300px, 23vw\) minmax\(0, 1fr\);/);
  assert.match(big,/> \.player-region \{ grid-area: 1 \/ 2; --u: 1px; --u: clamp\(1px, min\(\.0563vw, \.13vh\), 3px\); \}/,'the letters go by what is left: .0732 of 77 %');

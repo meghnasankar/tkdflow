@@ -162,7 +162,7 @@ test('all 23 lesson pages: the choice stands beside Speed, starts with the whole
 test('One move at a time: shown and spoken to its end, a combination stays together, and Play, Space and K go on with the next',async()=>{
  const p=await page();try{
   assert.equal(p.note(),null);p.click('btn-step');
-  assert.equal(p.note(),'Stops after each move. “Next move” plays the next one.');assert.equal(p.$('speed-note').hidden,true,'one line at a time');assert.equal(p.playing(),false,'choosing starts nothing');
+  assert.equal(p.note(),'Stops after each move. “Next move” plays the next one.');assert.equal(p.playing(),false,'choosing starts nothing');
   assert.equal(p.label(),'Play');p.click('btn-start');assert.equal(p.label(),'Pause');
   await p.run(()=>!p.playing());near(p.time(),p.win(0).stop,'after the words of the ready position');assert.equal(p.label(),'Next move');assert.equal(p.$('btn-play').getAttribute('aria-label'),'Play the next move');
   const ways=[()=>p.click('btn-play'),()=>p.key(' '),()=>p.key('k')];
@@ -245,7 +245,7 @@ test('the choice can change while the lesson plays: nothing jumps, and “The wh
   p.click('btn-play');await p.run(()=>p.pose()===3);let at=p.time();
   p.change('practice','repeat');assert.ok(p.playing());near(p.time(),at,'no jump');await p.run(()=>p.player.resting);near(p.time(),p.win(2).stop,'the movement it was in');
   await p.run(()=>!p.player.resting);await p.run(()=>p.pose()===4);at=p.time();
-  p.change('practice','on');assert.ok(p.playing());near(p.time(),at,'no jump back');assert.equal(p.$('replay-status').textContent,'');assert.equal(p.$('speed-note').hidden,false);await p.run(()=>p.pose()===7);
+  p.change('practice','on');assert.ok(p.playing());near(p.time(),at,'no jump back');assert.equal(p.$('replay-status').textContent,'');assert.equal(p.note(),null);await p.run(()=>p.pose()===7);
   p.click('btn-step');await p.run(()=>!p.playing());assert.equal(p.pose(),p.moves[moveAt(p.moves,6)].last+1,'stops after the movement it was in');
   p.change('speed','2');p.click('btn-play');await p.run(()=>!p.playing());assert.equal(p.player.rate,2,'at every speed');
  }finally{await p.stop();}
@@ -313,7 +313,7 @@ test('“More” closes with Escape (before full screen does), when the focus go
   box.open=true;p.click('frame-next');p.click('frame-next');assert.equal(box.open,true,'small steps, one after the other');
   p.$('btn-first').focus();p.click('btn-first');assert.equal(box.open,true);assert.equal(p.env.doc.activeElement,sum,'“First pose” is off on the first pose: the focus stays with the box');
   const goes=to=>p.$('btn-last').dispatchEvent(p.env.event('focusout',{bubbles:true,relatedTarget:to}));
-  goes(p.$('frame-prev'));goes(null);assert.equal(box.open,true,'within the box, or nowhere (a press in Safari)');goes(p.$('effects-toggle'));assert.equal(box.open,false,'with Tab to a button below it');
+  goes(p.$('frame-prev'));goes(null);assert.equal(box.open,true,'within the box, or nowhere (a press in Safari)');goes(p.$('effects-toggle'));assert.equal(box.open,true,'the sound effects are in the box');goes(p.$('player-region').querySelector('[data-lesson-focus]'));assert.equal(box.open,false,'with Tab to a button below it');
   box.open=true;p.click('btn-play');assert.equal(box.open,false,'a press on Play');
  }finally{await p.stop();}
 });

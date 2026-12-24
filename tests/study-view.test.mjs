@@ -1,4 +1,4 @@
-/* Study view on a laptop, a TV or a projector, and the line about the keys: read from the stylesheet (what it looks like was checked in
+/* Study view on a tablet held sideways, a laptop, a TV or a projector, and the line about the keys: read from the stylesheet (what it looks like was checked in
    a browser). The numbers are worked out for real screens, so a size that shrinks is noticed. */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,7 +7,7 @@ import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const css=read('css/lesson.css').replace(/\/\*[^]*?\*\//g,'');
 const block=query=>{const from=css.indexOf(query+'{')>=0?css.indexOf(query+'{'):css.indexOf(query+' {');assert.ok(from>=0,query);let depth=0;for(let i=css.indexOf('{',from);;i++){if(css[i]==='{')depth++;if(css[i]==='}'&&!--depth)return css.slice(css.indexOf('{',from)+1,i);}};
-const wide=block('@media(min-width:1200px) and (min-height:561px)');
+const wide=block('@media(min-width:960px) and (min-height:561px) and (orientation:landscape)');
 const rule=(text,selector)=>text.split('}').map(r=>r.split('{')).filter(([s])=>s?.split(',').some(one=>one.trim()===selector)).map(([,body])=>body).join(';');
 /** Works out a size in px on a screen of w × h with letters of `rem` px. */
 function size(value,{w,h,rem=16}){
@@ -18,7 +18,7 @@ function size(value,{w,h,rem=16}){
 const font=selector=>/font-size: ([^;]+);/.exec(rule(wide,selector))[1];
 
 test('Study view on a wide screen: she has the full height on one side, the words and the controls stand beside her, and the whole width is used',()=>{
- assert.match(rule(wide,'.lesson-study .player-card'),/max-width: none/);
+ assert.match(rule(css,'.lesson-study .player-card'),/max-width: none/);
  assert.match(rule(wide,'.lesson-study .player-region'),/grid-template-columns: minmax\(0,1\.2fr\) minmax\(0,1fr\); grid-template-rows: auto auto minmax\(min-content,1fr\) auto auto/);
  assert.match(rule(wide,'.lesson-study .canvas-wrap'),/grid-area: 1 \/ 1 \/ 6 \/ 2;/,'all five rows');
  const rows=['.progress-wrap','.lesson-controls','.move-info','.lesson-more','.lesson-view-toolbar'].map(s=>/grid-area: (\d) \/ 2;/.exec(rule(wide,`.lesson-study ${s}`))?.[1]);assert.deepEqual(rows,['1','2','3','4','5'],'in the order of the page');
@@ -28,6 +28,7 @@ test('Study view on a wide screen: the move and its instruction can be read acro
  const name=font('.lesson-study .move-name'),words=font('.lesson-study .move-info .voice-caption');
  const laptop={w:1366,h:768},tv={w:1920,h:1080},large={w:3840,h:2160};
  assert.ok(size(name,laptop)>=32&&size(words,laptop)>=22,'1366 × 768');assert.ok(size(name,{w:1200,h:600})>=32&&size(words,{w:1200,h:600})>=22,'the smallest such window');
+ for(const tablet of [{w:1024,h:768},{w:1112,h:834},{w:1180,h:820},{w:1194,h:834}])assert.ok(size(name,tablet)>=32&&size(words,tablet)>=22,`a tablet, ${tablet.w} × ${tablet.h}`);
  assert.ok(size(name,tv)>=size(name,laptop)*1.3&&size(words,tv)>=size(words,laptop)*1.3,'1920 × 1080');assert.ok(size(name,large)>=size(name,tv)*1.9&&size(words,large)>=size(words,tv)*1.9,'3840 × 2160 at 100 %');
  assert.ok(size(name,{...laptop,rem:32})>=size(name,laptop)*1.2,'letters somebody has enlarged are larger here too');
  for(const s of ['.lesson-study .lesson-pace #practice','.lesson-study #play-label','.lesson-study .lesson-camera-pad button'])assert.ok(size(font(s),large)>=size(font(s),laptop)*2,`${s}: the controls grow too`);
@@ -48,7 +49,7 @@ test('Study view in a low window: the longest name and instruction fit between t
 test('Study view on phones and tablets keeps its own rules: nothing of the wide layout reaches them',()=>{
  for(const q of ['@media(min-width:560px) and (max-height:560px)','@media(min-width:800px) and (min-height:386px) and (max-height:560px)'])assert.ok(css.includes(q),q);
  // (the blocks for wide screens: the layout, its low window, and those with a space after the colon: the floor pattern beside it, the Korean name)
- const others=[wide,block('@media(min-width:1200px) and (min-height:561px) and (max-height:679px)')].reduce((rest,part)=>rest.replace(part,''),css).split('@media (min-width: 1200px) and (min-height: 561px)').map((part,i)=>{
+ const others=[wide,block('@media(min-width:1200px) and (min-height:561px) and (max-height:679px)')].reduce((rest,part)=>rest.replace(part,''),css).split('@media (min-width: 960px) and (min-height: 561px) and (orientation: landscape)').map((part,i)=>{
   if(!i)return part;let depth=0,at=part.indexOf('{');do{depth+=part[at]==='{'?1:part[at]==='}'?-1:0;at+=1;}while(depth&&at<part.length);return part.slice(at);
  }).join('');
  assert.ok(!/--u/.test(others),'the sizes that grow with the screen are used on wide screens only');

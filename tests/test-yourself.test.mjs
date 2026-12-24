@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
 import { addDays, localDay } from '../js/lib/practice-plan.js';
-import { nextHidden, parseSaved, scrollNeeded, lineUp, testLabels } from '../js/lib/test-yourself.js';
+import { nextHidden, parseSaved, scrollNeeded, lineUp, testLabels, testSheet } from '../js/lib/test-yourself.js';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const lessons = JSON.parse(read('data/forms.json')).filter((f) => f.lessonUrl).map((f) => f.id);
@@ -354,6 +354,45 @@ test('the test sheet prints the numbers and an empty line, also for poses alread
   for (const s of ['.is-test .cp-head', '.is-test.hides-all .cp-meta', '.is-test.hides-all .cp-say', '.is-test .cp-row-actions', '.is-test .cp-sources', '.cp-test', '.cp-bar', '.cp-result', '.cp-poses-head .btn']) assert.ok(gone.includes(s), s);
   assert.match(print, /\.is-test \.cp-poses li\[id\]::after \{[^}]*border-bottom: 1px solid #000/);
   for (const id of lessons) assert.match(read(`companions/${id}.html`), /data-print hidden>Print the test sheet<\/button> <span>While the test is on, the page prints as a sheet to fill in/, `${id}: said next to the button`);
+});
+
+test('the test sheet has a line for name and date, and every form fits on one sheet with 7 mm or more for each move', () => {
+  const css = read('css/companion.css'), print = css.slice(css.indexOf('@media print')), one = (s) => { const at = print.indexOf(`  ${s} {`); assert.ok(at > 0, s); return print.slice(at, print.indexOf('}', at)); };
+  const [, most, room] = /height: min\((\d+)mm, calc\((\d+)mm \/ var\(--lines, 26\)\)\)/.exec(one('.is-test.hides-all .cp-poses li[id]::after')).map(Number);
+  assert.ok(room <= 259 - 40, 'the head of the sheet needs up to 40 of the 259 mm that Letter has');
+  for (const id of lessons) {
+    const html = read(`companions/${id}.html`), count = html.match(/<li id="pose-\d+"/g).length, { long, lines, perSheet } = testSheet(count);
+    assert.match(html, /<p class="cp-sheet cp-sheet-who"><span>Name<\/span> <span>Date<\/span><\/p>\n<p class="cp-sheet">Write down each move\./, id);
+    assert.ok(Math.min(most, room / lines) >= 7, `${id}: ${room / lines} mm`); assert.ok(lines * (long ? 2 : 1) >= count, id); assert.equal(long, count > 25, id);
+    // Only the names asked for: 20 poses fit on a sheet, and none is left with a few of them.
+    const sheets = Math.ceil(count / perSheet), last = count - (sheets - 1) * perSheet; assert.ok(perSheet <= 20 && sheets === Math.ceil(count / 20) && last >= perSheet - 2, `${id}: ${sheets} sheets, ${last} on the last`);
+  }
+  assert.match(one('.is-test.hides-all .cp-poses.is-long'), /display: grid; grid-template-rows: repeat\(var\(--lines\), auto\); grid-auto-flow: column; grid-template-columns: 1fr 1fr; gap: 0 9mm;/);
+  assert.doesNotMatch(print, /(^|[ {;])columns: \d/, 'Safari prints the columns of a text below each other');
+  assert.match(one('.is-test .cp-poses li[id]::after'), /height: 7mm/); assert.match(one('.is-test:not(.hides-all) .cp-poses .begins-sheet'), /break-before: page/);
+  assert.match(one('.cp-main.is-test'), /min-width: 181\.5mm/, 'Safari prints larger otherwise');
+});
+
+test('the page tells the sheet how many lines it has and where a new one begins', async () => {
+  for (const id of ['koryo', 'taegeuk-1']) {
+    const t = await open(id); const list = t.$('.cp-poses'), rows = [...t.env.doc.querySelectorAll('.cp-poses li[id]')], want = testSheet(rows.length);
+    assert.equal(list.classList.contains('is-long'), want.long, id); assert.equal(list.style['--lines'], String(want.lines), id);
+    assert.deepEqual(rows.flatMap((li, i) => (li.classList.contains('begins-sheet') ? [i] : [])), rows.map((_, i) => i).filter((i) => i && i % want.perSheet === 0), id);
+  }
+});
+
+test('letters that a reader has enlarged stay large on the test sheet: one column in the order of the form, and no sheet that ends early', async () => {
+  const t = await open('koryo'), list = t.$('.cp-poses'), had = globalThis.getComputedStyle, seen = () => ['is-long', 'is-large'].map((c) => list.classList.contains(c));
+  try {
+    assert.deepEqual(seen(), [true, false]);
+    for (const [size, want] of [['18px', [true, false]], ['20px', [false, true]], ['32px', [false, true]], ['16px', [true, false]]]) {
+      globalThis.getComputedStyle = () => ({ fontSize: size });
+      t.$('[data-test-yourself]').click();
+      assert.deepEqual(seen(), want, size); assert.equal(Boolean(t.env.doc.querySelector('.begins-sheet')), !want[1], size);
+    }
+  } finally { globalThis.getComputedStyle = had; }
+  const css = read('css/companion.css');   // the longest label, “Pose 32 Movement 18 (3)”, stays on one line in 13 em
+  assert.match(css, /\.cp-poses\.is-large \.cp-pose-btn \{ width: 13em; \}/); assert.match(css, /\.cp-poses\.is-large li\[id\]::after \{ min-width: 40%; \}/);
 });
 
 test('the link in each lesson opens the text version ready for the test: every pose hidden, from the heading on', async () => {

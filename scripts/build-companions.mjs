@@ -140,6 +140,7 @@ const testHead = (id) => `<div class="cp-poses-head" id="test"><h2 id="cp-poses-
 <p class="cp-test-print"><button type="button" class="btn btn-secondary" data-print hidden>Print the test sheet</button> <span>While the test is on, the page prints as a sheet to fill in: the name of the form, and an empty line for each picture. An instructor can hand it out to a class.</span></p>
 <p class="cp-test-plan">Is a belt test coming up? <a href="/belt-test.html?form=${id}#bt-plan">Open the checklist for this form</a></p>
 </div>
+<p class="cp-sheet cp-sheet-who"><span>Name</span> <span>Date</span></p>
 <p class="cp-sheet">Write down each move. Then check it with the lesson.</p>
 <p class="sr-only" id="cp-status" role="status"></p>`;
 const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" class="btn btn-primary" id="cp-next">Show the start</button> <button type="button" class="btn btn-secondary" id="cp-hint" aria-pressed="false">Picture</button> <button type="button" class="btn btn-secondary" id="cp-to-list" disabled>Your list: 0</button></div>
@@ -224,7 +225,7 @@ export function renderCompanion(c) {
 <p class="cp-meta-line">${esc(c.belt)}. Schools differ.</p>
 <fieldset class="cp-paper" id="cp-paper" hidden><legend>On paper</legend>
 <label for="cp-paper-pictures"><input type="radio" id="cp-paper-pictures" name="cp-paper" value="pictures" checked> With pictures</label>
-<label for="cp-paper-large"><input type="radio" id="cp-paper-large" name="cp-paper" value="large"> Large print</label>
+<label for="cp-paper-large"><input type="radio" id="cp-paper-large" name="cp-paper" value="large"> Large print, with pictures</label>
 <label for="cp-paper-words"><input type="radio" id="cp-paper-words" name="cp-paper" value="words"> Words only</label>
 <label for="cp-paper-names"><input type="radio" id="cp-paper-names" name="cp-paper" value="names"> Names only</label></fieldset>
 <p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All sheets</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this sheet</button></p>

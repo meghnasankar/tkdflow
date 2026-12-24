@@ -131,7 +131,7 @@ export function learningMessage(state) {
  if(state.mode==='loading')return 'Loading your learning…';
  if(state.mode==='account')return state.pending?'Saving to your private account…':'Saved privately to your account · available across devices.';
  if(state.mode==='browser'&&!state.persistent)return 'Browser storage is unavailable. Changes last only while this page stays open.';
- if(state.mode==='browser'&&state.allowAccount===false)return 'Saved on this browser only. Public lessons work without an account.';
- if(state.mode==='browser')return 'Saved on this browser only. Sign in to use private account saves across devices.';
+ if(state.mode==='browser'&&state.allowAccount===false)return 'Your saved forms are kept on this device only. Public lessons work without an account.';
+ if(state.mode==='browser')return 'Your saved forms are kept on this device only. Sign in to see them on other devices too.';
  return 'Your learning list is unavailable. Retry to load it.';
 }

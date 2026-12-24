@@ -108,7 +108,7 @@ test('Study view keeps every playback control, with the Replay move label visibl
  // (The bar's row layout and target sizes are checked in lesson-play-start.test.mjs.)
  const css=read('css/lesson.css'),block=q=>{const start=css.indexOf(q);assert.ok(start>=0,q);return css.slice(start,css.indexOf('\n}\n',start));};
  const cells=(['controls','more'].map(name=>read('koryo.html').match(new RegExp(`<div class="lesson-${name}"[^]*?\\n {8}</div>`))[0]).join('').match(/<button |<label /g)||[]).length;
- assert.equal(cells,15,'Previous, Play, Next and the switch; Practice, From, To, Speed and the seven behind “More”');
+ assert.equal(cells,16,'Previous, Play, Next and the switch; Practice, From, To, Speed and the eight behind “More”, with the sound effects');
  for(const q of ['@media(max-width:400px){','@media(min-width:560px) and (max-height:560px){']){
   assert.doesNotMatch(block(q),/replay-label[^{]*\{[^}]*(clip-path|width: 1px|display: none)/,`${q} keeps the Replay move label visible`);
  }
