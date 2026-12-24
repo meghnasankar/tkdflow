@@ -113,6 +113,8 @@ test('a stance or technique with its own page: the link to it stands above the r
  try{
   assert.equal(how(),'/techniques/front-stance.html');assert.equal(p.$('tf-how').textContent,'Step by step: How to do a front stance');
   for(const [q,want] of [['ap gubi','front-stance'],['뒷굽이','back-stance'],['how to do a horse stance','horse-stance'],['walking stances','walking-stance']]){await p.type(q);assert.equal(how(),`/techniques/${want}.html`,q);}
+  // Found by another name, so that its own group doesn't come first: “an” before a vowel, as in the built files.
+  for(const [q,want] of [['wedging block','How to do an opening block'],['front stance','How to do a front stance']]){await p.type(q);assert.equal(p.$('tf-how').textContent,`Step by step: ${want}`);}
   // A technique has the link in its own group, which is the first one.
   await p.type('low block');assert.equal(how(),null);assert.ok(p.$('tf-groups').children[0].querySelector('.tf-word a[href="/techniques/low-block.html"]'));
   for(const q of ['stance','front','front stance koryo','punch','kick','']){await p.type(q);assert.equal(how(),null,q);}

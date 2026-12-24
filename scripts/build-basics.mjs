@@ -46,6 +46,16 @@ export function posesOf(technique, index = buildTechniqueIndex()) {
   return forms.map((form) => ({ form, poses: (found?.get(form.id) || []).filter((n) => !technique.except?.[form.id]?.includes(n) && (!technique.only || technique.only[form.id]?.includes(n))) })).filter((f) => f.poses.length);
 }
 
+const DAN = { koryo: '1st', keumgang: '2nd', taebaek: '3rd', pyongwon: '4th', sipjin: '5th', jitae: '6th' };
+const nameOf = (form) => form.id.replace(/^taegeuk-/, 'Taegeuk ').replace(/^[a-z]/, (c) => c.toUpperCase());
+/** The form that brings a technique first, for the techniques that no beginner needs (`later`). */
+export const firstForm = (t, index) => posesOf(t, index)[0].form;
+export function whenItComes(t, index) {
+  if (t.when) return t.when.text;   // an earlier form has a variant with a name of its own
+  const form = firstForm(t, index), dan = DAN[form.id];
+  return dan ? `You learn it with ${nameOf(form)}, usually as a ${dan} dan.` : `It comes first in ${nameOf(form)}.`;
+}
+
 /* ── the page ── */
 
 const small = (name) => name[0].toLowerCase() + name.slice(1);
@@ -110,7 +120,7 @@ export function renderPage(t, data, index = buildTechniqueIndex()) {
 <p class="bt-shows">${esc(t.shows)}</p>
 </div>
 <div class="bt-text">
-${section('use', 'What it is', `<p>${esc(t.use.text)}</p>\n<p class="hear-note" id="bt-hear-note" hidden>Your device reads the Korean name. Press again to hear it more slowly. Your instructor may say it a little differently.</p>`)}${
+${section('use', 'What it is', `<p>${esc(t.use.text)}${t.later ? ` ${whenItComes(t, index)}` : ''}</p>\n<p class="hear-note" id="bt-hear-note" hidden>Your device reads the Korean name. Press again to hear it more slowly. Your instructor may say it a little differently.</p>`)}${
   section('steps', 'Step by step', `${list(t.steps.map((s) => `<strong>${esc(s.name)}.</strong> ${esc(s.text)}`), 'ol')}\n<p>Then practice it on the other side too. This is how WT (Kukkiwon) schools do it. Other styles can do it differently: ask your instructor.</p>`)}${
   t.part ? section(t.part.id, esc(t.part.name), `${list(t.part.steps.map((s) => esc(s.text)), 'ol')}\n<p>${esc(t.part.check.text)}</p>`) : ''}${
   section('check', 'Check yourself', `<p>${t.look ? esc(t.look) : `${t.group === 'kicks' ? 'Do it slowly' : 'Stand still at the end'} and look in a mirror.`}</p>\n${list(t.check.map((c) => esc(c.text)))}`)}${
@@ -123,12 +133,15 @@ ${section('use', 'What it is', `<p>${esc(t.use.text)}</p>\n<p class="hear-note" 
 }
 
 /** The overview in techniques.html. */
-export function renderOverview(data) {
+export function renderOverview(data, index = buildTechniqueIndex()) {
   // data-names: with one of these typed in the finder, the link to the page stands above the results.
-  const card = (t) => `<li><a href="/${pageFile(t)}" data-names="${esc([t.name, t.roman, t.hangul, ...t.find].join('|'))}"><img src="/${stillFile(t)}" width="96" height="96" loading="lazy" alt=""><span><strong>${esc(t.name)}</strong> <span class="tb-names">${names(t)}</span></span></a></li>`;
+  const card = (t, first = '') => `<li><a href="/${pageFile(t)}" data-names="${esc([t.name, t.roman, t.hangul, ...t.find].join('|'))}"><img src="/${stillFile(t)}" width="96" height="96" loading="lazy" alt=""><span><strong>${esc(t.name)}</strong> <span class="tb-names">${names(t)}</span>${first && `<span class="tb-names">${esc(first)}</span>`}</span></a></li>`;
+  const group = (name, cards) => `<h3>${esc(name)}</h3>\n<ul class="tb-list" role="list">\n${cards.join('\n')}\n</ul>`;
+  // What a beginner needs stands first, by kind. The rest has a list of its own, in the order in which the forms bring it.
+  const order = index.forms.map((f) => f.id), later = data.techniques.filter((t) => t.later).map((t) => [t, firstForm(t, index)]).sort(([, a], [, b]) => order.indexOf(a.id) - order.indexOf(b.id));
   return `<p>Each page shows one technique again and again, says how to do it step by step, and lists what to check in a mirror. For the other techniques, use the list above: it leads to the lessons that show them.</p>
 <nav aria-label="Basic techniques">
-${data.groups.map((g) => `<h3>${esc(g.name)}</h3>\n<ul class="tb-list" role="list">\n${data.techniques.filter((t) => t.group === g.id).map(card).join('\n')}\n</ul>`).join('\n')}
+${[...data.groups.map((g) => group(g.name, data.techniques.filter((t) => t.group === g.id && !t.later).map((t) => card(t)))), group(data.later, later.map(([t, form]) => card(t, t.when?.card || `First in ${nameOf(form)}`)))].join('\n')}
 </nav>`;
 }
 
@@ -175,7 +188,7 @@ export function outputs(data = basics()) {
   others.splice(others.findIndex((p) => p.file === LIST) + 1, 0, ...data.techniques.map(pageEntry));
   return new Map([
     [PAGES, `${JSON.stringify({ ...layout, pages: others }, null, 2)}\n`],
-    [LIST, fill(read(LIST), 'basics', renderOverview(data), LIST)],
+    [LIST, fill(read(LIST), 'basics', renderOverview(data, index), LIST)],
     ...data.techniques.map((t) => {
       const file = pageFile(t), script = `<script defer src="/js/load-check.js" data-early="${early(t)}"></script>`;
       return [file, fill(fill(existsSync(new URL(file, ROOT)) ? read(file) : skeleton(), 'basic-script', script, file), 'basic', renderPage(t, data, index), file)];

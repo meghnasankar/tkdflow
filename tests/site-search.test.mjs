@@ -21,7 +21,7 @@ const noted=q=>(find(q).note||[]).map(p=>p.text||p).join('');
 
 test('the index is made from the site as it is now, is small, and is what the page accepts',()=>{
  assert.equal(read(FILE),expected(),'run: npm run sync');
- const size=gzipSync(read(FILE),{level:9}).length;assert.ok(size<96*1024,`${size} bytes compressed`);   // Only the search page loads it, once; Vercel sends it about a sixth smaller (Brotli).
+ const size=gzipSync(read(FILE),{level:9}).length;assert.ok(size<112*1024,`${size} bytes compressed`);   // Only the search page loads it, once; Vercel sends it about a sixth smaller (Brotli): half a second on a slow phone line. It was 96 KiB before the pages for the later techniques; the tournament guide alone is a sixth of it.
  assert.equal(indexProblem(index),null);assert.ok(indexProblem({})&&indexProblem(null)&&indexProblem({...index,pages:null}),'something else is refused');
  assert.doesNotMatch(read(FILE),/[\w.+-]+@[\w-]+\.\w/,'no mail address for collectors');
 });

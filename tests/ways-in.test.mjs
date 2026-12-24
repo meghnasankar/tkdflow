@@ -4,6 +4,8 @@
    - before both elbows strike to the sides, the arm on the side the performer goes to is the lower one (German cards, pp. 21 and 23; the Korean rules, p. 60, only say
      that the hands cross and must not change places);
    - Taegeuk 6's twisting block begins with crossed arms (Korean rules, p. 50);
+   - a scissor block begins as the two single blocks do (Korean rules, p. 51): the fist that blocks outward about one fist below the other elbow, palm up, and not at the
+     height of the hip bone (p. 41; the guidelines of World Taekwondo, p. 19, have it near the elbow), the other fist at the opposite shoulder;
    - a fork punch begins with both fists at one hip (Korean rules, p. 63);
    - Sipjin's low cross block begins with the open hands crossed at the hip, not from both sides, and the crossed hands don't change places (Korean rules, p. 63);
    - in Taebaek the wrist turns the attack aside, the hand turns over and takes hold (Korean rules, p. 59; Danish book of 1999, photos 6-1, 7-1, 8-1).
@@ -11,7 +13,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {motions, json} from './helpers/detailed-avatar.mjs';
-import {sub, rotY} from '../js/animation/motion-math.js';
+import {facing} from './helpers/drawn-hand.mjs';
+import {add, norm, scale, sub, rotY} from '../js/animation/motion-math.js';
 
 /** Every moment of the way into a pose: the share of the way, the pose, and both wrists as the chest sees them (x to the performer's left, y up from the hips, z ahead). */
 function way(id, n) {
@@ -44,6 +47,22 @@ test('before an opening block the arm on the side of the moving foot is outside'
     assert.ok(Math.abs(at.left[0] - at.right[0]) < .2 && at[out][2] - at[ins][2] > .08, `${key}: the ${out} wrist is ${((at[out][2] - at[ins][2]) * 100).toFixed(0)} cm farther out than the ${ins} one`);
   }
   assert.deepEqual(seen.sort(), Object.keys(OUTSIDE).sort());
+});
+
+/* The arm that blocks outward in each scissor block. */
+const SCISSORS = {'taegeuk-7 15': 'left', 'taegeuk-7 16': 'right', 'taegeuk-7 17': 'right', 'taegeuk-7 18': 'left', 'taebaek 36': 'right', 'taebaek 40': 'left'};
+test('a scissor block begins as an outward block and a low block do', () => {
+  const seen = [];
+  for (const {id, n, a, key} of plans()) {
+    if (a.type !== 'scissor-block') continue; seen.push(key);
+    const {p} = ready(way(id, n)), side = SCISSORS[key], other = side === 'left' ? 'right' : 'left', fist = arm => add(arm.wrist, scale(norm(sub(arm.wrist, arm.elbow)), .09));
+    const out = fist(p.arms[side]), low = fist(p.arms[other]), below = p.arms[other].elbow[1] - out[1], palm = facing(p, side).palm;
+    assert.ok(below > .05 && below < .15, `${key}: the fist that blocks outward starts ${(below * 100).toFixed(0)} cm below the other elbow`);
+    assert.ok(Math.hypot(...sub(out, p.arms[other].elbow)) < .22, `${key}: it is near that elbow`);
+    assert.ok(palm[1] > .7, `${key}: its palm looks up (${palm.map(v => v.toFixed(2))})`);
+    assert.ok(Math.hypot(...sub(low, p.arms[side].shoulder)) < .25, `${key}: the other fist is at the opposite shoulder`);
+  }
+  assert.deepEqual(seen.sort(), Object.keys(SCISSORS).sort());
 });
 
 test('before a knifehand or ridgehand opening block it is the open hands that cross', () => {

@@ -53,6 +53,10 @@
    "inputs": "b8675e3bf09d85a8288a7f36b40701ea6c4c7087b3c4c8ecbe22d9671eed2931",
    "picture": "fc3f9c81a70f277413a47972251240d44bf42bcd73492b86325b813e5383ffbc"
   },
+  "high-punch": {
+   "inputs": "1a86f22bb9126096e7023c1e65a08d22944066df976bba928d788769f713a7b9",
+   "picture": "f85ef5125b5351c31ba00a2bbd4c669922b940ab3d3256f080fc60578fe52578"
+  },
   "spearhand-thrust": {
    "inputs": "227b8e803bef04dfd5130e0ccf5156c0b6061615a106f9ac171c9cf4a5177826",
    "picture": "46bcf820b52c6d65c164cdf28893f043ae5fa4882f99423922e4425c63958527"
@@ -88,6 +92,42 @@
   "target-kick": {
    "inputs": "f6896aef77dbbc1523d8ce2d4bb006d114a51650ca78afb34aad785d09846708",
    "picture": "fbed3c654dc1dceb4bdb703a2bfc5e71e2e6ce8eaf3a6182aec1fdb72f91b4b6"
+  },
+  "cross-stance": {
+   "inputs": "042c14c550d3d4cce48ec8af2ca66604494884add7cb70c50134a40d0e5b0a86",
+   "picture": "b548a03156417363296ad83e27f65dabf182309fd386962d2f1a484f84e1c392"
+  },
+  "scissor-block": {
+   "inputs": "89bb41fbd8f791c065f94fa6af65cd574cb602ef460bb72a59c711a3a9ce9eb6",
+   "picture": "6b7ade56126bdfe5ba4ebb8195f5a958da88bb8beb98511ccdf75c6710298a91"
+  },
+  "opening-block": {
+   "inputs": "e590b504134809550de7c2ebecbc8b659dca9bdb3542da804c14f523fbe849a8",
+   "picture": "529ba9a97361ee646b58660a0741ddc3ea7fb241478429d7d8a1e965804fc862"
+  },
+  "knee-strike": {
+   "inputs": "f088316a7632698140a78f3817ac1b1db162ba5399e8c81564fac17a9fec6540",
+   "picture": "cf703f1de48be5fd44d0fc6443df62c637b4865c659e72ae2092e854a457c7a9"
+  },
+  "double-uppercut": {
+   "inputs": "cdaf0fadcd6f2ddc8ba8de3c0437969b9e4866371996338a4fc9cf7e3a7231a9",
+   "picture": "89c768c5f526d03e875eb994d33151ea1548333f782745f6d286dcd3a9d34c0a"
+  },
+  "pulling-uppercut": {
+   "inputs": "7a27d0a2bc0647741bd40c06481355a47398d1ea250595af8b7ee7046899d21c",
+   "picture": "896bd11eb9705ba8ff0cd534e8f7844a0e0cef6c5abdc31ac9b82cc5df2421f5"
+  },
+  "palm-strike": {
+   "inputs": "5ab2d91b1f4e1eb9250689a166515f8c31cecc98c5d8b39ff0b0e3b1b21ed4dc",
+   "picture": "5c3f8c963a440c309adcc2878789e50a79780f63702050ea5fcbed75103cac6d"
+  },
+  "diamond-block": {
+   "inputs": "bd6ff3e47f31f53e406105253c120ca67050edf0d8373513c142fc5abefc4c03",
+   "picture": "2cf7021e4aec7d639782d5084d937f7a8a42bfbf704e8c8f0ca3490fa721714c"
+  },
+  "crane-stance": {
+   "inputs": "5b819d6d720ac00377c36c4c10b2f4d3dce5209d06a661b795c99299844f08f5",
+   "picture": "aaedf128d52fd500e488eddc6cd0e54a08526ed3f81337d7b25f273ec74435c6"
   }
  }
 }
