@@ -1097,6 +1097,337 @@
    "still": "The end of the strike: the open left hand is in front of the body at neck height, with the palm up, and the right fist is at the hip."
   },
   {
+   "slug": "front-kick",
+   "group": "kicks",
+   "name": "Front kick",
+   "hangul": "앞차기",
+   "roman": "Ap-chagi",
+   "glossary": "ap-chagi",
+   "technique": "front kick",
+   "except": {
+    "taegeuk-8": [
+     4,
+     5,
+     28
+    ]
+   },
+   "figure": {
+    "form": "taegeuk-1",
+    "pose": 13,
+    "turn": 60
+   },
+   "care": "Kick into the air with nobody near you, and don’t snap the knee straight.",
+   "shows": "The figure stands on the left leg and kicks to the front with the right foot. It stops when the leg is stretched.",
+   "description": "Learn the taekwondo front kick (Ap-chagi) step by step: knee up first, then the foot goes straight forward, ball of the foot first. With a 3D figure.",
+   "find": [
+    "front snap kick",
+    "ap chagi",
+    "apchagi",
+    "ahp chagi",
+    "kick to the front",
+    "how to kick"
+   ],
+   "use": {
+    "text": "You kick at something in front of you. The ball of the foot hits: the round part of the sole just behind the toes.",
+    "from": "kkw 12, wtf 33, kta 45"
+   },
+   "steps": [
+    {
+     "name": "Start",
+     "text": "Start with your left foot in front.",
+     "from": "figure"
+    },
+    {
+     "name": "Knee",
+     "text": "Lift your right knee in front of you, up toward your chest, with the lower leg folded under it.",
+     "from": "wtf 33, kta 45, dtu 4"
+    },
+    {
+     "name": "Kick",
+     "text": "Move the foot straight forward to the target until the leg is stretched.",
+     "from": "wtf 33, kkw 12"
+    },
+    {
+     "name": "Standing foot",
+     "text": "While the leg goes out, let your standing foot turn outward on its ball. The figure turns it by half of a right angle.",
+     "from": "wtf 33, dtu 4"
+    },
+    {
+     "name": "Toes",
+     "text": "Pull your toes back, so that the ball of the foot is in front.",
+     "from": "wtf 33, dtu 4, kta 45"
+    },
+    {
+     "name": "Back",
+     "text": "Fold the leg again while the knee is still up, then put the foot down softly. The figure stops before this part.",
+     "from": "wtf 33, dtu 5"
+    }
+   ],
+   "check": [
+    {
+     "text": "The foot goes forward to the target, not up into the air.",
+     "from": "wtf 33, kta 45"
+    },
+    {
+     "text": "The toes are pulled back.",
+     "from": "wtf 33, dtu 4"
+    },
+    {
+     "text": "The standing leg is almost straight, and its heel is on the floor.",
+     "from": "dtu 4, kta 45"
+    },
+    {
+     "text": "You look at the target.",
+     "from": "kta 45, dtu 4"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The standing heel turns before the kick begins.",
+     "from": "kta 45"
+    },
+    {
+     "text": "The standing heel lifts.",
+     "from": "kta 45"
+    },
+    {
+     "text": "The leg swings up instead of going forward.",
+     "from": "kta 45"
+    },
+    {
+     "text": "The head tips far back.",
+     "from": "kta 45"
+    }
+   ],
+   "schools": [
+    {
+     "text": "The German cards let the standing foot turn by 45 to 90 degrees. The figure turns it by 45. World Taekwondo’s guidelines say that it turns, but not how far.",
+     "from": "dtu 4, wtf 33"
+    },
+    {
+     "text": "The figure kicks at the height of the belly. In competitions, kicks go to the height of the face or higher, unless the form says something else. The official texts we found give no height for beginners. Ask your instructor how high to kick.",
+     "from": "kta 45"
+    }
+   ],
+   "still": "The figure stands on the left leg. The right leg is stretched to the front at the height of the belly, with the toes pulled back."
+  },
+  {
+   "slug": "side-kick",
+   "group": "kicks",
+   "name": "Side kick",
+   "hangul": "옆차기",
+   "roman": "Yeop-chagi",
+   "glossary": "yeop-chagi",
+   "technique": "side kick",
+   "figure": {
+    "form": "taegeuk-4",
+    "pose": 9,
+    "turn": -60
+   },
+   "care": "Kick into the air with nobody near you, and don’t snap the knee straight.",
+   "shows": "The figure stands on the right leg and kicks with the left foot. It stops when the leg is stretched.",
+   "description": "Learn the taekwondo side kick (Yeop-chagi) step by step: knee up, body turned side-on, and the heel higher than the toes at the end. With a 3D figure.",
+   "find": [
+    "yeop chagi",
+    "yeopchagi",
+    "yop chagi",
+    "yup chagi",
+    "kick to the side",
+    "blade kick"
+   ],
+   "use": {
+    "text": "You turn your body sideways to the target and kick with the outside edge of the foot, near the heel.",
+    "from": "kkw 22, wtf 35, kta 45"
+   },
+   "steps": [
+    {
+     "name": "Start",
+     "text": "Start with your right foot in front.",
+     "from": "figure"
+    },
+    {
+     "name": "Knee",
+     "text": "Lift your left knee in front of you, with the lower leg folded close to the thigh.",
+     "from": "wtf 35, dtu 5, kta 45"
+    },
+    {
+     "name": "Turn",
+     "text": "Turn your body side-on. Your standing foot turns with it on its ball, until its heel points toward the target.",
+     "from": "wtf 35, kta 45, dtu 5"
+    },
+    {
+     "name": "Kick",
+     "text": "Stretch the leg toward the target. The outside edge of the foot goes first.",
+     "from": "wtf 35, kkw 22, kta 45"
+    },
+    {
+     "name": "Heel",
+     "text": "At the end, the heel of the kicking foot is higher than its toes, and your standing leg is straight.",
+     "from": "kta 45, dtu 5, wtf 35"
+    },
+    {
+     "name": "Back",
+     "text": "Fold the leg again and put the foot down with control. The figure stops before this part.",
+     "from": "wtf 35, dtu 5"
+    }
+   ],
+   "check": [
+    {
+     "text": "The heel of the kicking foot is higher than its toes.",
+     "from": "kta 45, dtu 5"
+    },
+    {
+     "text": "The toes of the standing foot point away from the target.",
+     "from": "wtf 35, dtu 5"
+    },
+    {
+     "text": "Your head and upper body stay well above your hips.",
+     "from": "kta 45, wtf 35, dtu 5"
+    },
+    {
+     "text": "You look at your kicking foot.",
+     "from": "dtu 5, kta 45"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The heel of the standing foot does not turn toward the target.",
+     "from": "kta 45"
+    },
+    {
+     "text": "The bottom sticks out behind.",
+     "from": "kta 45"
+    },
+    {
+     "text": "The standing heel lifts.",
+     "from": "kta 45"
+    },
+    {
+     "text": "The leg drops down after the kick instead of folding again.",
+     "from": "dtu 5"
+    }
+   ],
+   "schools": [
+    {
+     "text": "The German cards turn the standing foot all the way around, by 180 degrees. The figure turns it a little less, by 140.",
+     "from": "dtu 5"
+    },
+    {
+     "text": "The figure kicks a little higher than the belt. In competitions, kicks go to the height of the face or higher, unless the form says something else. The official texts we found give no height for beginners. Ask your instructor how high to kick.",
+     "from": "kta 45"
+    }
+   ],
+   "still": "The figure stands on the right leg with the body turned side-on. The left leg is stretched to the target, with the heel higher than the toes."
+  },
+  {
+   "slug": "roundhouse-kick",
+   "group": "kicks",
+   "name": "Roundhouse kick",
+   "hangul": "돌려차기",
+   "roman": "Dollyeo-chagi",
+   "glossary": "dollyeo-chagi",
+   "technique": "roundhouse kick",
+   "figure": {
+    "form": "taegeuk-6",
+    "pose": 9,
+    "turn": 30
+   },
+   "care": "Kick into the air with nobody near you, and don’t snap the knee straight.",
+   "shows": "The figure stands on the left leg and kicks with the right foot. It stops when the leg is stretched.",
+   "description": "Learn the taekwondo roundhouse kick (Dollyeo-chagi) step by step: knee up first, then the foot swings around level to the target. With a 3D figure.",
+   "find": [
+    "dollyeo chagi",
+    "dollyo chagi",
+    "dolyo chagi",
+    "round kick",
+    "turning kick",
+    "round house kick"
+   ],
+   "use": {
+    "text": "The foot swings around from the side to a target in front of you. The top of the foot or the ball of the foot hits.",
+    "from": "kkw 15, wtf 34, kta 45"
+   },
+   "steps": [
+    {
+     "name": "Start",
+     "text": "Start with your left foot in front.",
+     "from": "figure"
+    },
+    {
+     "name": "Knee",
+     "text": "Lift your right knee in front of you, with the lower leg folded.",
+     "from": "wtf 34, kta 45"
+    },
+    {
+     "name": "Turn",
+     "text": "Turn your hips into the kick and lift the hip of the kicking leg. Your standing foot turns with them on its ball, until its toes point backward.",
+     "from": "wtf 34, kkw 15"
+    },
+    {
+     "name": "Swing",
+     "text": "Stretch the knee, so that the foot swings around to the target. It travels level, not up from below.",
+     "from": "wtf 34, kta 45"
+    },
+    {
+     "name": "End",
+     "text": "The top of the foot meets the target. Your standing leg is straight.",
+     "from": "wtf 34, kta 45"
+    },
+    {
+     "name": "Back",
+     "text": "Fold the leg again while the knee is still up, then put the foot down softly. The figure stops before this part.",
+     "from": "wtf 34"
+    }
+   ],
+   "check": [
+    {
+     "text": "The foot comes to the target from the side, on one level.",
+     "from": "wtf 34, kta 45"
+    },
+    {
+     "text": "The toes of the standing foot point away from the target.",
+     "from": "wtf 34"
+    },
+    {
+     "text": "The standing leg is straight, and its heel is on the floor.",
+     "from": "wtf 34, kta 45"
+    },
+    {
+     "text": "You look at the target.",
+     "from": "kta 45"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The foot pokes straight at the target instead of swinging around.",
+     "from": "kta 45"
+    },
+    {
+     "text": "The upper body stays stiff and does not turn.",
+     "from": "kta 45"
+    },
+    {
+     "text": "The standing heel lifts.",
+     "from": "kta 45"
+    },
+    {
+     "text": "The kick is high, but the steps before it are skipped or not done well.",
+     "from": "kta 45"
+    }
+   ],
+   "schools": [
+    {
+     "text": "World Taekwondo’s guidelines let the toes of the standing foot point backward at the end. The figure’s toes point backward and to the side, 135 degrees from the target.",
+     "from": "wtf 34"
+    },
+    {
+     "text": "The figure kicks at the height of the face, as Taegeuk 6 asks for it. The official texts we found give no height for beginners. Ask your instructor how high to kick.",
+     "from": "kta 45 50"
+    }
+   ],
+   "still": "The figure stands on the left leg. The right leg is stretched to the front, with the pointed foot at the height of the face."
+  },
+  {
    "slug": "target-kick",
    "group": "kicks",
    "name": "Target kick",
@@ -1110,6 +1441,7 @@
     "pose": 28,
     "turn": 45
    },
+   "care": "Kick only your own hand, with nobody near you, and don’t snap the knee straight.",
    "shows": "The figure stands on the left leg and kicks into its own left hand with the right foot. It stops when the foot touches the hand.",
    "description": "Learn the taekwondo target kick (Pyojeok-chagi, a crescent kick) step by step: the foot swings inward into your own open hand. With a 3D figure.",
    "find": [

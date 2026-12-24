@@ -35,7 +35,8 @@ test('dense whole-body samples have no sudden knee, elbow or ankle flips',()=>{
    if(velocities[key])maxAcceleration=Math.max(maxAcceleration,len(sub(v,velocities[key]))/dt);velocities[key]=v;
   }previous=p;
  }
- assert.ok(maxSpeed<2,`joint speed spike ${maxSpeed}`);assert.ok(maxAcceleration<12,`joint acceleration spike ${maxAcceleration}`);
+ // (2.05, not 2: in the Kukkiwon front kick the hip goes 3 cm into the kick, so the foot has that much further to go in the same time)
+ assert.ok(maxSpeed<2.05,`joint speed spike ${maxSpeed}`);assert.ok(maxAcceleration<12,`joint acceleration spike ${maxAcceleration}`);
 });
 test('both front kicks are actually lifted and extended, and high blocks clear the head',()=>{
  for(const [i,side]of [[12,'right'],[15,'left']]){const p=poseAtTime(CHAPTERS[i].at);assert.ok(p.legs[side].ankle[1]>1);assert.ok(len(sub(p.legs[side].ankle,p.pelvis))>.8);}

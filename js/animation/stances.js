@@ -5,7 +5,7 @@
    Deutschland 2021, ITFNZ 2017) after the Encyclopedia; the ATA's form sheets and videos. They measure in steps, foot lengths,
    fists and shoulder widths and place the knee over the toes or the heel: the meters and degrees are this avatar's (foot
    26 cm, shoulders 50 cm). */
-import {BODY,clamp,rotY,sub,add} from './motion-math.js';
+import {BODY,clamp,rotY,rotZ,sub,add} from './motion-math.js';
 const sides=['left','right'],sign=s=>s==='left'?1:-1,other=s=>s==='left'?'right':'left',RAD=Math.PI/180;
 export const STRAIGHT=8;   // degrees: a straight, not locked, knee
 /* length: ankle to ankle along the way the stance faces (the lead foot ahead); width: ankle to ankle sideways (negative: the
@@ -95,11 +95,11 @@ export function stancePelvis(feet,shape,lead,yaw,hipYaw=yaw){
 }
 /* A planted leg never locks: its reach ends just short of straight, and a held stance stays clear of that limit. */
 const LEG_REACH=legReach(3),PASSING_REACH=legReach(22),BAND=.0015;
-const limitOf=(pelvis,feet,yaw,reach=LEG_REACH)=>Math.min(...sides.map(side=>{const h=add(pelvis,rotY([sign(side)*BODY.hipOffset[0],BODY.hipOffset[1],0],yaw)),f=feet[side].pos,across=Math.hypot(f[0]-h[0],f[2]-h[2]);return f[1]+Math.sqrt(Math.max(.012,reach**2-across**2))-BODY.hipOffset[1];}));
+const limitOf=(pelvis,feet,yaw,reach=LEG_REACH,tilt=0)=>Math.min(...sides.map(side=>{const o=[sign(side)*BODY.hipOffset[0],BODY.hipOffset[1],0],to=tilt?rotZ(o,tilt):o,h=add(pelvis,rotY(to,yaw)),f=feet[side].pos,across=Math.hypot(f[0]-h[0],f[2]-h[2]);return f[1]+Math.sqrt(Math.max(.012,reach**2-across**2))-to[1];}));
 /** The pelvis, lowered where a leg would otherwise not reach its foot. Movements sink in good time (hipSink), so this only
-    catches what is left: it eases in over the last 1.5 mm. */
-export function withinReach(pelvis,feet,yaw){
- const cap=limitOf(pelvis,feet,yaw),y=pelvis[1];if(y<=cap-BAND)return [...pelvis];
+    catches what is left: it eases in over the last 1.5 mm. `tilt`: in a kick one hip is higher than the other, and so within reach of more. */
+export function withinReach(pelvis,feet,yaw,tilt=0){
+ const cap=limitOf(pelvis,feet,yaw,LEG_REACH,tilt),y=pelvis[1];if(y<=cap-BAND)return [...pelvis];
  const u=clamp((y-cap+BAND)/(2*BAND),0,1);return [pelvis[0],cap-BAND+BAND*(2*u-2*u**3+u**4),pelvis[2]];
 }
 /* On a step the hips sink a little as the weight passes from foot to foot, as a person's do: by the least smooth dip over
@@ -109,7 +109,7 @@ export const sinkShape=x=>Math.sin(Math.PI*clamp(x,0,1))**2;
 export function hipSink(sample,n=60){
  let most=0;
  for(let k=1;k<n;k++){
-  const x=k/n,w=sinkShape(x),{pelvis,feet,yaw}=sample(x),over=pelvis[1]-limitOf(pelvis,feet,yaw,LEG_REACH+(PASSING_REACH-LEG_REACH)*w)+BAND;
+  const x=k/n,w=sinkShape(x),{pelvis,feet,yaw,reachTilt=0}=sample(x),over=pelvis[1]-limitOf(pelvis,feet,yaw,LEG_REACH+(PASSING_REACH-LEG_REACH)*w,reachTilt)+BAND;
   if(over>0)most=Math.max(most,over/w);
  }
  return Math.min(most,.12);

@@ -41,6 +41,18 @@
    "inputs": "4d4411dcf0157dda07e1cd8284bfb719fed799c3c3cc2a816043e6d7129e8ba3",
    "picture": "24866ada39462e2e8400b99d131587ac395c3fd6baa719df8095c2179e2c6a43"
   },
+  "front-kick": {
+   "inputs": "68624ccab239c4672bea3530056a739369c215b4effc54c62fb47778287ea457",
+   "picture": "9f14598e7aa63ddde435131f51ea782f878072c0689a19e131a80ce8eee1d92e"
+  },
+  "side-kick": {
+   "inputs": "c2be99e3f669c9e17a138152937954ec313896e7674776013aa4733892de09d1",
+   "picture": "d78c484c8530c5ff983e2a60c0a27497b0cb16d74690d0d5061b4d0e202c3039"
+  },
+  "roundhouse-kick": {
+   "inputs": "ec43d1e490e06f1eb9884661c19131ed759d16cbf243170dfa2841536f577df9",
+   "picture": "9d2c24d2c75760253050c1f158213b494e62195f8bf14e58e8faa7c00174dd01"
+  },
   "target-kick": {
    "inputs": "f6896aef77dbbc1523d8ce2d4bb006d114a51650ca78afb34aad785d09846708",
    "picture": "fbed3c654dc1dceb4bdb703a2bfc5e71e2e6ce8eaf3a6182aec1fdb72f91b4b6"

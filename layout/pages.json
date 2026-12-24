@@ -130,6 +130,33 @@
       "description": "Learn the taekwondo knifehand strike (Sonnal-an-chigi) step by step: from the outside to the inside, at neck height. With a 3D figure to turn."
     },
     {
+      "file": "techniques/front-kick.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/front-kick.html",
+      "sitemap": true,
+      "title": "How to do a front kick in taekwondo — TKDflow",
+      "description": "Learn the taekwondo front kick (Ap-chagi) step by step: knee up first, then the foot goes straight forward, ball of the foot first. With a 3D figure."
+    },
+    {
+      "file": "techniques/side-kick.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/side-kick.html",
+      "sitemap": true,
+      "title": "How to do a side kick in taekwondo — TKDflow",
+      "description": "Learn the taekwondo side kick (Yeop-chagi) step by step: knee up, body turned side-on, and the heel higher than the toes at the end. With a 3D figure."
+    },
+    {
+      "file": "techniques/roundhouse-kick.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/roundhouse-kick.html",
+      "sitemap": true,
+      "title": "How to do a roundhouse kick in taekwondo — TKDflow",
+      "description": "Learn the taekwondo roundhouse kick (Dollyeo-chagi) step by step: knee up first, then the foot swings around level to the target. With a 3D figure."
+    },
+    {
       "file": "techniques/target-kick.html",
       "card": "basics",
       "key": "forms",

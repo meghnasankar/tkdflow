@@ -120,6 +120,27 @@ test('the kick: the hand waits far from the face, the knee comes first, the foot
   assert.ok(parts[0].right.knee > 130, 'folded'); assert.ok(Math.min(...parts.map((p) => p.right.foot[0])) < to.right.foot[0] - 0.2, 'from the outside'); assert.ok(to.right.foot[1] > 1.4); around(to.left.heel, 0, 2, 'the standing heel');
 });
 
+test('front, side and roundhouse kick: the knee comes first, the foot goes its way, the standing foot turns with the kick', () => {
+  const way = (slug, side) => { const at = (part) => figure(slug, part), other = side === 'left' ? 'right' : 'left', sign = side === 'left' ? -1 : 1; return { at, foot: (part) => at(part)[side].foot, bend: (part) => at(part)[side].knee, out: (part) => sign * at(part)[other].out, stands: at(1)[other] }; };
+  const front = way('front-kick', 'right'), side = way('side-kick', 'left'), round = way('roundhouse-kick', 'right');
+  for (const [kick, most] of [[front, 12], [side, 18], [round, 18]]) { assert.ok(kick.bend(0.55) > 130 && kick.bend(1) < 18, 'folded, then stretched'); assert.ok(kick.stands.knee < most, 'the standing leg'); around(kick.stands.heel, 0, 2, 'its heel is on the floor'); }
+  assert.ok(figure('front-kick', 0).left.foot[2] > figure('front-kick', 0).right.foot[2] && figure('side-kick', 0).right.foot[2] > figure('side-kick', 0).left.foot[2] && figure('roundhouse-kick', 0).left.foot[2] > figure('roundhouse-kick', 0).right.foot[2], 'which foot starts in front');
+  around(front.out(0.45), 0, 8, 'not before the knee is up'); around(front.out(1), 45, 2, 'half of a right angle'); around(side.out(1), 140, 2, 'side kick'); around(round.out(1), 135, 2, 'roundhouse kick');
+  for (const part of [0.6, 0.7, 0.8, 1]) around(front.foot(part)[0], front.foot(1)[0], 0.06, 'straight to the front');
+  for (const part of [0.68, 0.72, 0.76]) { around(round.foot(part)[1], round.foot(1)[1], 0.05, 'level'); assert.ok(round.foot(part)[0] < -0.1, 'from the side'); }
+  const shoulder = figure('front-kick', 1).left.shoulder[1]; assert.ok(front.foot(1)[1] > 1 && front.foot(1)[1] < shoulder - 0.2, 'at the height of the belly'); assert.ok(round.foot(1)[1] > figure('roundhouse-kick', 1).left.shoulder[1], 'at the height of the face');
+});
+
+test('every kick page says at the top what to kick, and that nobody is near: the air, or your own hand if that is the target', () => {
+  const kicks = techniques.filter((t) => t.group === 'kicks'); assert.ok(kicks.length >= 4);
+  for (const t of kicks) {
+    const top = read(pageFile(t)).match(/<p class="bt-care">(.*)<\/p>/)[1], ownHand = /your own open hand is the target/.test(t.use.text);
+    assert.match(top, /nobody near you, and don’t snap the knee straight/, t.slug);
+    assert.equal(/into the air/.test(top), !ownHand, `${t.slug}: ${top}`); assert.equal(/only your own hand/.test(top), ownHand, `${t.slug}: ${top}`);
+  }
+  assert.deepEqual(kicks.filter((t) => /your own hand/.test(t.care)).map((t) => t.slug), ['target-kick']);
+});
+
 test('a figure that moves otherwise is noticed by its still picture', () => {
   assert.deepEqual(problems(), [], 'run: node scripts/render-basic-stills.mjs, look at the pictures and read the page again');
   assert.deepEqual(problems([{ ...bySlug('low-block'), figure: { form: 'taegeuk-3', pose: 26, turn: 45 } }]), ['low-block']);
@@ -154,10 +175,10 @@ test('the ways to a page: the finder, the glossary, the overview and the search'
     if (t.technique) { const group = finder.slice(finder.indexOf(`id="t-${t.technique.replaceAll(' ', '-')}"`)); assert.ok(group.slice(0, group.indexOf('</details>')).includes(link), t.technique); }
   }
   const first = (q) => searchSite(site, q).groups.find((g) => g.id === 'pages').items[0].href;
-  for (const [asked, slug] of [['low block', 'low-block'], ['how to do a low block', 'low-block'], ['arae makgi', 'low-block'], ['아래막기', 'low-block'], ['momtong makgi', 'inward-block'], ['cat stance', 'tiger-stance'], ['crescent kick', 'target-kick'], ['ap seogi', 'walking-stance']]) assert.equal(first(asked), `/techniques/${slug}.html`, asked);
+  for (const [asked, slug] of [['low block', 'low-block'], ['how to do a low block', 'low-block'], ['arae makgi', 'low-block'], ['아래막기', 'low-block'], ['momtong makgi', 'inward-block'], ['cat stance', 'tiger-stance'], ['crescent kick', 'target-kick'], ['ap seogi', 'walking-stance'], ['how to do a front kick', 'front-kick'], ['ap chagi', 'front-kick'], ['yeop chagi', 'side-kick'], ['dollyeo chagi', 'roundhouse-kick']]) assert.equal(first(asked), `/techniques/${slug}.html`, asked);
   for (const [asked, group] of [['how to do a low block', 'pages'], ['How do I do a front stance?', 'pages'], ['low block', 'techniques']]) assert.equal(searchSite(site, asked).groups[0].id, group, asked);
-  // The front kick has no page: the search leads to the lessons that show it.
-  assert.equal(searchSite(site, 'how to do a front kick').groups[0].items[0].href, '/techniques.html?q=front+kick');
+  // The scissor block has no page: the search leads to the lessons that show it.
+  assert.equal(searchSite(site, 'how to do a scissor block').groups[0].items[0].href, '/techniques.html?q=scissor+block');
 });
 
 /* ── the page ── */

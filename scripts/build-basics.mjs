@@ -87,7 +87,7 @@ export function renderPage(t, data, index = buildTechniqueIndex()) {
 <p class="bt-back"><a href="/${LIST}#basics">All basic techniques</a></p>
 <h1>${esc(t.name)}</h1>
 <p class="bt-names">${names(t)}</p>
-<p class="bt-care">Learn it with an instructor: slowly, with free space around you, and not against another person.</p>
+<p class="bt-care">Learn it with an instructor: slowly, with free space around you, and not against another person.${t.care ? ` ${esc(t.care)}` : ''}</p>
 </div></div>
 <div class="container bt-main">
 <div class="bt-side">

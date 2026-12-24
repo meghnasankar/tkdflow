@@ -9,6 +9,7 @@ A technique has a page only if the figure does what the official texts say, from
 - `from` names the texts behind a sentence, with their pages: `"kta 41, wtf 16"`. A step that only says which foot steps has `"figure"`.
 - What could teach something wrong should have two texts. A mistake is only listed if a text names it.
 - `figure` is a pose of a lesson and the side it is seen from, in degrees from the front.
+- `care` is the last sentence of the line under the heading. Every kick needs one: what to kick (the air, or your own hand if that is the target), and nobody near.
 - `except` are poses that have the name in the lessons but are another movement (an outward strike, a pressing block).
 
 ## Add or change a page
@@ -32,6 +33,9 @@ The figure follows one of the texts. An instructor should know the other one.
 | Back stance | The figure turns the back foot during the step; the guidelines (page 8) only give the finished stance | The foot is turned before the step (Korea Taekwondo Association, page 39) |
 | Low block | The other arm starts in front of the belly (guidelines, page 16) | It starts at the height of the solar plexus (Korea Taekwondo Association, page 41) |
 | Horse stance | Two foot lengths between the feet (guidelines, page 6; Korea Taekwondo Association, page 38) | About one and a half shoulder widths (German cards, page 3) |
+| Front kick | The standing foot turns out by 45 degrees while the leg goes out (the least the German cards allow, page 4) | 45 to 90 degrees (the same page); it turns, without a number (World Taekwondo Federation, Poomsae Scoring Guidelines, page 33). The page names both |
+| Side kick | The standing foot turns by 140 degrees | 180 degrees (German cards, page 5); its toes point backward, without a number (guidelines, page 35). The page names the first |
+| Roundhouse kick | The standing foot turns by 135 degrees, the least that is more backward than sideways | Its toes point backward (guidelines, page 34). The Kukkiwon’s own demonstration turns it by about 90 to 100 degrees |
 
 The middle punch shows the second of two punches (Taegeuk 3, pose 5), without a step. In the poses with a step the pulling arm is bent at about 110 degrees; both texts want it out toward the target first.
 
@@ -43,9 +47,7 @@ The middle punch shows the second of two punches (Taegeuk 3, pose 5), without a 
 | Middle outward block, knifehand block, double knifehand block | The hand passes in a slight curve at the height of the upper lip (pages 41 and 42) | The hand goes straight and stays about 20 cm lower |
 | Backfist to the front | The striking arm passes on the inside of the other arm (pages 44 and 47) | It passes about 17 cm outside |
 | High punch | The elbow brushes the side of the body (page 44) | It moves about 10 cm outward |
-| Front kick, jump front kick | The standing foot turns (World Taekwondo Federation, Poomsae Scoring Guidelines, page 33; the German federation says 45 to 90 degrees, Poomsae Cards, page 4) | The standing foot stays straight |
-| Side kick | The heel of the kicking foot is higher than its toes (Korea Taekwondo Association, page 45) | The toes are a little higher |
-| Roundhouse kick | The foot travels level to the target (page 45; guidelines, page 34) | It rises steeply |
+| Jump front kick (Taegeuk 8, poses 4 and 5, and pose 28 after the front kick of pose 27) | The second kick follows before the first foot touches the floor (Korea Taekwondo Association, pages 53 and 54; the Kukkiwon’s Technical Terminology, page 16, has both kicks in one jump, the first one low). In poses 4 and 5 the first kick is at the height of the trunk or higher, the second at the height of the face, and the landing is about one step forward (page 53). The heights are also in the German cards (pages 12 and 13) | The first foot comes down flat between the two kicks and stands. Only then the figure hops and the second leg stretches. An instructor should look at it |
 | Elbow strike | The elbow ends at the height of the jaw (German cards, pages 8 and 13) | It ends about 9 cm below the chin |
 | Spearhand thrust | The pressing hand and the thrust move together (page 44) | The hand presses first |
 | Assisted block | No text was found that gives its steps | |

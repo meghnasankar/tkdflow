@@ -119,7 +119,7 @@
       "referenceCounts": [
         7
       ],
-      "sourcePoseSha256": "3a3004b01bef4ace478f36638e1ee8bb735547c5e103c30bd8759dc25dac5993",
+      "sourcePoseSha256": "4496d860fc7a53a9c6ba1c5abfdc3dcf2fccc4279c180bc613048c6547f0c910",
       "theme": "thunder",
       "cameraAngle": -10,
       "series": "TAEGEUK",
@@ -128,19 +128,19 @@
       "meaning": "Thunder & Dignity",
       "name": "Taegeuk Sa Jang",
       "alt": "Taegeuk Sa Jang: the lesson character performing left side kick.",
-      "bytes": 15680,
-      "assetSha256": "2400dfed6bd91b6c097f0669322e49da0d28b0917cbe3be0b3b834c484021f5f",
+      "bytes": 15590,
+      "assetSha256": "77d2d63dedf3ee17276deb72f6ff49881dd027679614b5302653a76141a588e4",
       "renderProof": {
-        "alphaBounds": {
-          "bottom": 871,
-          "count": 132426,
-          "left": 235,
-          "right": 855,
-          "top": 98
-        },
-        "cameraAngle": -10,
         "id": "taegeuk-4",
-        "poseHash": "3a3004b01bef4ace478f36638e1ee8bb735547c5e103c30bd8759dc25dac5993"
+        "poseHash": "4496d860fc7a53a9c6ba1c5abfdc3dcf2fccc4279c180bc613048c6547f0c910",
+        "alphaBounds": {
+          "left": 236,
+          "right": 853,
+          "top": 98,
+          "bottom": 871,
+          "count": 130797
+        },
+        "cameraAngle": -10
       }
     },
     {
@@ -189,7 +189,7 @@
       "referenceCounts": [
         12
       ],
-      "sourcePoseSha256": "271b58099c1c934bcf42d75b06dce8d339b530150c75bb5bf4cdb3e0b50e94ff",
+      "sourcePoseSha256": "8b40717401d4a7d5b40626d28b03669b778a2d456c8fa3d437312f0c3a6005f5",
       "theme": "water",
       "cameraAngle": -10,
       "series": "TAEGEUK",
@@ -198,19 +198,19 @@
       "meaning": "Water & Softness",
       "name": "Taegeuk Yuk Jang",
       "alt": "Taegeuk Yuk Jang: the lesson character performing left roundhouse kick.",
-      "bytes": 18424,
-      "assetSha256": "2acff68a67975fea1d42928c7b723390c9187eb2b0d93439245598dc472f4be2",
+      "bytes": 18374,
+      "assetSha256": "ab74cea20a74b25164293c124372ed88b1eeaddb141228468cde00d99ae65e3e",
       "renderProof": {
-        "alphaBounds": {
-          "bottom": 831,
-          "count": 104570,
-          "left": 316,
-          "right": 765,
-          "top": 134
-        },
-        "cameraAngle": -10,
         "id": "taegeuk-6",
-        "poseHash": "271b58099c1c934bcf42d75b06dce8d339b530150c75bb5bf4cdb3e0b50e94ff"
+        "poseHash": "8b40717401d4a7d5b40626d28b03669b778a2d456c8fa3d437312f0c3a6005f5",
+        "alphaBounds": {
+          "left": 316,
+          "right": 767,
+          "top": 133,
+          "bottom": 829,
+          "count": 100628
+        },
+        "cameraAngle": -10
       }
     },
     {
@@ -294,7 +294,7 @@
       "referenceCounts": [
         2
       ],
-      "sourcePoseSha256": "16a088c57619afa9992dd144e5cd1aacb4c06adda69309f6ae2a78c7fc4cc91a",
+      "sourcePoseSha256": "ef78e558b5e5fdbfc496c7498aedf789167f214ca08a9dd3005a4cae43a98612",
       "theme": "scholar",
       "cameraAngle": 60,
       "series": "BLACK BELT FORM",
@@ -303,19 +303,19 @@
       "meaning": "The Goryeo Kingdom",
       "name": "Koryo",
       "alt": "Koryo: the lesson character performing right side kick.",
-      "bytes": 16466,
-      "assetSha256": "a08f31e448538d9a2e8c896929e9491731fd62875702c38be836b289dc73bb66",
+      "bytes": 16408,
+      "assetSha256": "342449eff9eb3b78612d4da594b23658418bf8468451a6329eb1288a476fb2fc",
       "renderProof": {
-        "alphaBounds": {
-          "bottom": 897,
-          "count": 117465,
-          "left": 301,
-          "right": 798,
-          "top": 107
-        },
-        "cameraAngle": 60,
         "id": "koryo",
-        "poseHash": "16a088c57619afa9992dd144e5cd1aacb4c06adda69309f6ae2a78c7fc4cc91a"
+        "poseHash": "ef78e558b5e5fdbfc496c7498aedf789167f214ca08a9dd3005a4cae43a98612",
+        "alphaBounds": {
+          "left": 299,
+          "right": 798,
+          "top": 106,
+          "bottom": 898,
+          "count": 116400
+        },
+        "cameraAngle": 60
       }
     },
     {
@@ -399,7 +399,7 @@
       "referenceCounts": [
         6
       ],
-      "sourcePoseSha256": "b7a30f7581fcaca489f0da5f9e33c40398a999445854b0a517dc15a5bd13539c",
+      "sourcePoseSha256": "51645feb7500efc1b24b815499c1f2cb9ddabae663c24057046c6fd5440cfbed",
       "theme": "plain",
       "cameraAngle": -10,
       "series": "BLACK BELT FORM",
@@ -408,19 +408,19 @@
       "meaning": "A Vast Plain",
       "name": "Pyongwon",
       "alt": "Pyongwon: the lesson character performing left turning side kick.",
-      "bytes": 19560,
-      "assetSha256": "35e7760b322cf23032ac6bf5b36b94e7a9803fb6239462bc92586c69481fdb2a",
+      "bytes": 19488,
+      "assetSha256": "bf5875176037d3d7f23f40e12c39df3c80d34376305c93e0fd02a5aab6b3dc7d",
       "renderProof": {
-        "alphaBounds": {
-          "bottom": 871,
-          "count": 132426,
-          "left": 235,
-          "right": 855,
-          "top": 98
-        },
-        "cameraAngle": -10,
         "id": "pyongwon",
-        "poseHash": "b7a30f7581fcaca489f0da5f9e33c40398a999445854b0a517dc15a5bd13539c"
+        "poseHash": "51645feb7500efc1b24b815499c1f2cb9ddabae663c24057046c6fd5440cfbed",
+        "alphaBounds": {
+          "left": 236,
+          "right": 853,
+          "top": 98,
+          "bottom": 871,
+          "count": 130797
+        },
+        "cameraAngle": -10
       }
     },
     {

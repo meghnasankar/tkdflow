@@ -18,8 +18,8 @@
   },
   "taegeuk-4": {
    "alt": "TKDflow: Taegeuk Sa Jang (태극 4장), Form 4, WT form, 20 movements. The lesson’s figure shows the pose “Left side kick”.",
-   "inputsSha256": "5324a0ff3625c9b4b67c414914e317b7cfd69c3e3c87470e07529409fbe5c25a",
-   "imageSha256": "1230fc14bfad64571a5f3a5b781fb42a85ca9fa69d395f4b901a756905ebbdd4"
+   "inputsSha256": "8326d05628ff78c753bceb06124cdfafb1efe44e53b727dc200715d2105b1460",
+   "imageSha256": "fe2cf67cc1f808930d8022cdaba17d26bf7f4229f84e83b5a05fd4043eab2e2d"
   },
   "taegeuk-5": {
    "alt": "TKDflow: Taegeuk Oh Jang (태극 5장), Form 5, WT form, 20 movements. The lesson’s figure shows the pose “Right elbow strike”.",
@@ -28,8 +28,8 @@
   },
   "taegeuk-6": {
    "alt": "TKDflow: Taegeuk Yuk Jang (태극 6장), Form 6, WT form, 19 movements. The lesson’s figure shows the pose “Left roundhouse kick”.",
-   "inputsSha256": "cd79006c96e8af89614321fbabe30998afd1556b0db81e190c382456c993dea0",
-   "imageSha256": "12464fe26c0710770d54be78102afbeee049ffb9591d9c9ff37b455876d73211"
+   "inputsSha256": "cd1b4b9a757301ca76348ee0aee5ca8b5f17ca6e480ebe3194232d88a4ff392e",
+   "imageSha256": "edf821093f27070c583f69c7a35436a10f7946e0820278d3ca1f14c2304a1fec"
   },
   "taegeuk-7": {
    "alt": "TKDflow: Taegeuk Chil Jang (태극 7장), Form 7, WT form, 25 movements. The lesson’s figure shows the pose “Left scissor block”.",
@@ -43,8 +43,8 @@
   },
   "koryo": {
    "alt": "TKDflow: Koryo (고려), WT form, 30 movements. The lesson’s figure shows the pose “Right side kick”.",
-   "inputsSha256": "19f65f6f4aa8ad33a462e85f2d8a4585071c8979ef827c6323d875cab664c46b",
-   "imageSha256": "51a27249d6053b0cb1b34f1d05a51b0f6b97e60f9460fc5df5d0ad2267232796"
+   "inputsSha256": "6b74a8b835a2e3fd35b6a009c0813a7035c0a7625de3c3e7aa48cb737dd66931",
+   "imageSha256": "33db8c88eb4ffc9fbc3bfaa1547880b1b596e81da312831e045aaecd8c097fa4"
   },
   "keumgang": {
    "alt": "TKDflow: Keumgang (금강), WT form, 27 movements. The lesson’s figure shows the pose “Left diamond block”.",
@@ -58,8 +58,8 @@
   },
   "pyongwon": {
    "alt": "TKDflow: Pyongwon (평원), WT form, 21 movements. The lesson’s figure shows the pose “Left turning side kick”.",
-   "inputsSha256": "42674ecb7be66f474c9a12ff0bf2c4d7912a6fde0982b75d0844700ccee6e18e",
-   "imageSha256": "12bcd9f38b4f5e37a3e4eb6a578aadd8bd5f2744659689e088cc57b3807fb8de"
+   "inputsSha256": "45834bf43a54b9a2f06ae785debd9e8bb60d7f9f6009d261d48dfcbc133145ac",
+   "imageSha256": "790204ab542c60f1b8a73cc29ff8f27b81e5028e188ad232f5cc29429d2dc726"
   },
   "sipjin": {
    "alt": "TKDflow: Sipjin (십진), WT form, 28 movements. The lesson’s figure shows the pose “Rock pushing”.",
@@ -199,8 +199,8 @@
   },
   "forms": {
    "alt": "TKDflow: Forms library. WT, ITF and ATA forms in 3D. Four pictures from the library, each with the figure in another pose.",
-   "inputsSha256": "809286c20b69858d4f41beffd96cd26d941decaae732e6bbce7d31a4de638eb7",
-   "imageSha256": "a6e175d6eeb0beddcf004252ab65db48bb16881024d7ab05bebc01b7198a3fa0"
+   "inputsSha256": "37c8c35f28fc6bb8ca51fcf0eee2de9d9915364a728c61dcb4fa6ef7e383b591",
+   "imageSha256": "549c13635ee46e73a905eea311159f0cf09c3f82e7978b4afb6012426e19e396"
   },
   "glossary": {
    "alt": "TKDflow: Taekwondo words. Korean terms in plain English. The figure of the lessons blocks, beside the word 막기, Makgi.",
