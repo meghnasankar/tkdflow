@@ -12,7 +12,7 @@ const list = $('wu-list'), dialog = $('wu-run'), lock = createScreenLock(), tone
 const clock = pageClock(() => performance.now(), () => Date.now());
 const ALL = [...list.querySelectorAll('.wu-step')].map((item) => ({
   item, id: item.dataset.step, seconds: Number(item.dataset.seconds), short: item.hasAttribute('data-short'),
-  name: item.querySelector('h3').textContent, does: item.querySelector('.wu-say').textContent, picture: item.querySelector('img').getAttribute('src'),
+  name: item.querySelector('h3').textContent, does: item.querySelector('.wu-say').textContent, easier: item.querySelector('.wu-easier').textContent, picture: item.querySelector('img').getAttribute('src'),
 }));
 
 /* ── the length ── */
@@ -74,12 +74,14 @@ function showStep({ phase, index }) {
   step = now[index];
   $('wu-count').textContent = over ? '' : phase === 'ready' ? 'Get ready' : `Step ${index + 1} of ${now.length}`;
   $('wu-next').textContent = over ? '' : next ? `Next: ${next.name}` : 'This is the last step';
+  $('wu-easy').textContent = over ? '' : step.easier;
   $('wu-stage').hidden = $('wu-tools').hidden = $('wu-end').hidden = over; $('wu-over').hidden = !over;
   dialog.classList.toggle('is-over', over);
   if (over) {
     $('wu-name').textContent = 'Done'; $('wu-does').textContent = 'Start your practice now. Go slowly at first.';
     $('wu-said').textContent = 'Done. Start your practice now. Go slowly at first.';
-    view?.rest(true); lock.hold(false); stopTimer(); $('wu-close').focus();
+    view?.rest(true); lock.hold(false); stopTimer();
+    const next = $('wu-to-practice'); (next.hasAttribute('data-next') ? next : $('wu-close')).focus();   // during a practice the way on is the bright button (js/today-line.js)
   } else if (fresh) {
     $('wu-name').textContent = step.name; $('wu-does').textContent = step.does; $('wu-still').setAttribute('src', step.picture);
     $('wu-said').textContent = `Step ${index + 1} of ${now.length}: ${step.name}. ${step.does}`;

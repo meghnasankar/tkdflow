@@ -9,6 +9,7 @@
   if (own) {   // what is kept is drawn by js/pages/practice.js; its room is there from the beginning
     try {
       const kept = localStorage.getItem(KEY);
+      document.getElementById('pt-part-field').hidden = !localStorage.getItem('tkdflow.learning.browser.v1');   // then a form is chosen already
       if (kept && JSON.parse(kept).day === today()) own.classList.add('has-open');
       else if (localStorage.getItem('tkdflow.practicePlan.v1')) document.getElementById('pt-plan').hidden = false;
     } catch { /* no storage, or not readable: there is only the choice */ }
@@ -74,7 +75,7 @@
      a section that is a step itself. Under the player of a lesson this file puts one, because a part repeats there until somebody stops it. The warm-up and a
      lesson that has played to its end show a link already: during a practice it leads to the next step. */
   const texts = (link) => (link.children.length ? [...link.children] : [link]), before = new Map(), LINKS = {
-    'wu-to-practice': (link, to, last) => { link.textContent = last ? 'Finish the practice' : `Next step: ${to}`; },
+    'wu-to-practice': (link, to, last) => { link.setAttribute('data-next', ''); link.textContent = last ? 'Finish the practice' : `Next step: ${to}`; },
     'lesson-offer': (link, to, last) => { link.children[0].textContent = last ? 'This was the last step' : 'Next step'; link.children[1].textContent = last ? 'Finish the practice' : to; },
   };
   function fill() {
@@ -93,7 +94,7 @@
       const link = document.getElementById(id);
       if (!link) continue;
       if (!before.has(id)) before.set(id, { href: link.getAttribute('href'), words: texts(link).map((el) => el.textContent) });
-      if (here < 0) { const old = before.get(id); link.setAttribute('href', old.href); texts(link).forEach((el, i) => { el.textContent = old.words[i]; }); link.onclick = null; continue; }
+      if (here < 0) { const old = before.get(id); link.setAttribute('href', old.href); texts(link).forEach((el, i) => { el.textContent = old.words[i]; }); link.onclick = null; link.removeAttribute('data-next'); continue; }
       const to = lead(link, all, here);
       say(link, to, to === 'Finish');
     }

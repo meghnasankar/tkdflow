@@ -9,6 +9,7 @@
   .wu-hero p, #wu-steps-title, #wu-sum { display: none; }
   .wu-main { display: flex; flex-direction: column; font-size: 9.4pt; line-height: 1.28; }
   .wu-care { order: 2; margin: 2.5mm 0 0; padding: 1.5mm 0 0; border: 0; border-top: .3mm solid #000; border-radius: 0; background: none; color: #000; font-size: 8.6pt; line-height: 1.28; }
+  .wu-care h2 { display: none; } .wu-care p { display: inline; }   /* its first sentence asks the same */
   .wu-main .content-section { margin: 0; }
   #wu-after { order: 1; }
   .wu-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; margin: 2.5mm 0; }

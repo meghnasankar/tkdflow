@@ -39,10 +39,10 @@ export const FILE = 'data/search-index.json';
 const LEFT_OUT = ['index.html', 'practice.html', '404.html', 'forum.html', 'search.html'];
 
 /** The one part of that list that is an answer itself. */
-const PRACTICE_NOW = { url: '/practice.html#pr-today', title: 'Practice now: 10, 20 or 30 minutes', parts: [{ at: '', title: '',
+const PRACTICE_NOW = { url: '/practice.html#pr-today', title: 'Practice now: 5, 10, 20 or 30 minutes', parts: [{ at: '', title: '',
   also: ['practice now', 'practice', 'practice today', 'short practice', 'quick practice', 'what should i practice today', 'what to practice today', 'what should i do today', 'training', 'workout', 'home workout', 'train at home',
     ...['5', 'five', '10', 'ten', '15', 'fifteen', '20', 'twenty', '30', 'thirty'].flatMap((n) => [`${n} minutes`, `${n} minute practice`]), 'half an hour', 'no time', 'i am bored'],
-  text: 'Choose 10, 20 or 30 minutes, and get four to six steps, one after the other: warm up, your form or your first moves, and cool down.' }] };
+  text: 'Choose 5, 10, 20 or 30 minutes, and get your steps, one after the other: warm up, your form or your first moves, and cool down.' }] };
 
 /** Lists of the lessons: every form's name stands there, and the answer is the lesson itself. Only what comes before the list counts. */
 const LISTS = ['companions.html'];

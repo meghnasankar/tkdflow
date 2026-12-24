@@ -62,13 +62,12 @@
 <script src="/js/today-line.js"></script>
 <!-- /layout:header -->
 <main id="main" tabindex="-1">
- <div class="page-hero wu-hero"><div class="container"><h1>Warm up</h1><p>At home or with a class: ten easy steps, from slow to lively. Make room around you. Put your phone where you can see it and will not step on it, and do the steps with the figure.</p></div></div>
+ <div class="page-hero wu-hero"><div class="container"><h1>Warm up</h1><p>Easy steps, from slow to lively.</p></div></div>
 
  <div class="container content-narrow wu-main">
-  <p class="wu-care"><strong>Your instructor’s warm-up comes first.</strong> Stop if something hurts, if your chest hurts, if you can’t catch your breath, or if you feel dizzy or unwell, and tell an adult or your instructor. Are you pregnant, or do you have a heart problem, asthma or another health problem? Were you injured or ill, or is it a long time since you did any sport? Then ask your doctor first, and start more slowly.</p>
-
   <section class="wu-go" id="wu-go" aria-labelledby="wu-go-title">
-   <h2 id="wu-go-title">Do it with me</h2>
+   <h2 class="sr-only" id="wu-go-title">Do it with me</h2>
+   <p class="wu-stop"><strong>Stop if something hurts, and tell an adult.</strong> Ill, injured or pregnant? <a href="#wu-care">Read this first</a>.</p>
    <noscript><link rel="stylesheet" href="/css/warm-up-noscript.css"><p class="wu-note">The clock and the moving figure need JavaScript, which is off in this browser. All the steps are below, with their times.</p></noscript>
    <div class="wu-choice">
     <fieldset class="wu-lengths"><legend>How long?</legend>
@@ -77,8 +76,14 @@
     </fieldset>
     <button type="button" class="btn btn-primary btn-lg" id="wu-start" disabled>Start</button>
    </div>
-   <p class="wu-small" id="wu-about">It counts 3-2-1, then each step has its clock, and a soft tone tells you when to change. Tap anywhere to pause.</p>
+   <p class="wu-small" id="wu-about">Make room around you. Put your phone where you can see it and will not step on it. It counts 3, 2, 1. Then each step has its clock, and a soft tone tells you when to change. Tap anywhere to pause.</p>
    <p class="wu-small wu-wait"><span data-load-failed="The clock could not load. You can do the steps below on your own."></span> <span class="load-late" id="wu-late"><span>“Start” does not work? </span><a href="">Reload the page</a></span></p>
+  </section>
+
+  <section class="wu-care" id="wu-care" aria-labelledby="wu-care-title">
+   <h2 id="wu-care-title">Ill, injured, pregnant, or no sport for a long time?</h2>
+   <p>Are you pregnant, or do you have a heart problem, asthma or another health problem? Were you injured or ill, or is it a long time since you did any sport? Then ask your doctor first, and start more slowly.</p>
+   <p><strong>For everybody:</strong> Stop if something hurts, if your chest hurts, if you can’t catch your breath, or if you feel dizzy or unwell, and tell an adult or your instructor. Your instructor’s warm-up comes first.</p>
   </section>
 
   <section class="content-section" id="wu-steps" aria-labelledby="wu-steps-title">
@@ -90,70 +95,70 @@
      <div class="wu-step-text"><h3 id="wu-step-march">March in place</h3><p class="wu-time">45 seconds</p>
       <p><span class="wu-say">Walk in place and swing your arms.</span> Keep your elbows bent.</p>
       <p class="wu-feel"><strong>Feels like:</strong> Easy. You could talk all the time.</p>
-      <p><strong>Easier:</strong> Take smaller steps.</p></div>
+      <p class="wu-easier"><strong>Easier:</strong> Take smaller steps.</p></div>
     </li>
     <li class="wu-step" data-step="jog" data-seconds="30">
      <img src="/assets/warm-up/jog.webp" alt="The figure jogs in place with a low, bent leg." width="480" height="480" decoding="async">
      <div class="wu-step-text"><h3 id="wu-step-jog">Easy jog in place</h3><p class="wu-time">30 seconds</p>
       <p><span class="wu-say">Jog in place, with small, soft steps.</span> Your feet stay close to the floor.</p>
       <p class="wu-feel"><strong>Feels like:</strong> You breathe faster, but you can still talk.</p>
-      <p><strong>Easier:</strong> Keep marching. Do that on a hard floor too.</p></div>
+      <p class="wu-easier"><strong>Easier:</strong> Keep marching. Do that on a hard floor too.</p></div>
     </li>
     <li class="wu-step" data-step="arms" data-seconds="40" data-short>
      <img src="/assets/warm-up/arms.webp" alt="The figure holds both arms out to the sides." width="480" height="480" decoding="async">
      <div class="wu-step-text"><h3 id="wu-step-arms">Arm circles</h3><p class="wu-time">40 seconds</p>
       <p><span class="wu-say">Arms out: three circles forward, three back.</span> Start small, then make them larger.</p>
       <p class="wu-feel"><strong>Feels like:</strong> Your shoulders get loose. Nothing pulls.</p>
-      <p><strong>Easier:</strong> Let your arms hang, and roll your shoulders.</p></div>
+      <p class="wu-easier"><strong>Easier:</strong> Let your arms hang, and roll your shoulders.</p></div>
     </li>
     <li class="wu-step" data-step="heels" data-seconds="30">
      <img src="/assets/warm-up/heels.webp" alt="The figure stands with one heel up and the toes on the floor." width="480" height="480" decoding="async">
      <div class="wu-step-text"><h3 id="wu-step-heels">Heel lifts</h3><p class="wu-time">30 seconds</p>
       <p><span class="wu-say">Lift one heel, then the other.</span> Your toes stay on the floor.</p>
       <p class="wu-feel"><strong>Feels like:</strong> Your ankles and calves work a little.</p>
-      <p><strong>Easier:</strong> Hold on to a wall or a chair.</p></div>
+      <p class="wu-easier"><strong>Easier:</strong> Hold on to a wall or a chair.</p></div>
     </li>
     <li class="wu-step" data-step="knees" data-seconds="40" data-short>
      <img src="/assets/warm-up/knees.webp" alt="The figure lifts one knee and touches it with the opposite hand." width="480" height="480" decoding="async">
      <div class="wu-step-text"><h3 id="wu-step-knees">Knee lifts</h3><p class="wu-time">40 seconds</p>
       <p><span class="wu-say">Lift a knee to the opposite hand. Change sides.</span> They touch in front of you. Keep your back straight.</p>
       <p class="wu-feel"><strong>Feels like:</strong> Your legs and your belly work.</p>
-      <p><strong>Easier:</strong> Lift your knees less high, and hold on to a wall.</p></div>
+      <p class="wu-easier"><strong>Easier:</strong> Lift your knees less high, and hold on to a wall.</p></div>
     </li>
     <li class="wu-step" data-step="hips" data-seconds="40" data-short>
      <img src="/assets/warm-up/hips.webp" alt="The figure stands on one leg, with the other knee up and open to the side." width="480" height="480" decoding="async">
      <div class="wu-step-text"><h3 id="wu-step-hips">Hip openers</h3><p class="wu-time">40 seconds</p>
       <p><span class="wu-say">Knee up, open it sideways, foot down. Change legs.</span> The knee comes up in front of you first.</p>
       <p class="wu-feel"><strong>Feels like:</strong> Your hip moves freely. Nothing pinches.</p>
-      <p><strong>Easier:</strong> Hold on to a wall, and open your knee only a little.</p></div>
+      <p class="wu-easier"><strong>Easier:</strong> Hold on to a wall, and open your knee only a little.</p></div>
     </li>
     <li class="wu-step" data-step="bends" data-seconds="30" data-short>
      <img src="/assets/warm-up/bends.webp" alt="The figure bends the knees a little, with both hands out in front." width="480" height="480" decoding="async">
      <div class="wu-step-text"><h3 id="wu-step-bends">Small knee bends</h3><p class="wu-time">30 seconds</p>
       <p><span class="wu-say">Bend your knees a little, and stand up again.</span> Your feet are as wide as your shoulders. Go down only about the width of your hand.</p>
       <p class="wu-feel"><strong>Feels like:</strong> Your thighs work. Your knees do not hurt.</p>
-      <p><strong>Easier:</strong> Bend less, or hold on to a chair.</p></div>
+      <p class="wu-easier"><strong>Easier:</strong> Bend less, or hold on to a chair.</p></div>
     </li>
     <li class="wu-step" data-step="swings" data-seconds="40">
      <img src="/assets/warm-up/swings.webp" alt="The figure swings one leg forward, with the foot just above the floor." width="480" height="480" decoding="async">
      <div class="wu-step-text"><h3 id="wu-step-swings">Low leg swings</h3><p class="wu-time">40 seconds</p>
       <p><span class="wu-say">Three low, loose swings, then the other leg.</span> Swing the leg forward and back. Your foot stays far below your hip.</p>
       <p class="wu-feel"><strong>Feels like:</strong> The leg swings by itself. You do not push it higher.</p>
-      <p><strong>Easier:</strong> Hold on to a wall, and make the swing smaller.</p></div>
+      <p class="wu-easier"><strong>Easier:</strong> Hold on to a wall, and make the swing smaller.</p></div>
     </li>
     <li class="wu-step" data-step="kicks" data-seconds="40" data-short>
      <img src="/assets/warm-up/kicks.webp" alt="The figure kicks slowly to the front, no higher than the knee." width="480" height="480" decoding="async">
      <div class="wu-step-text"><h3 id="wu-step-kicks">Slow, low kicks</h3><p class="wu-time">40 seconds</p>
       <p><span class="wu-say">Knee up, leg out, bend it, foot down. Change legs.</span> Kick lower than your belt, and do not snap the knee straight.</p>
       <p class="wu-feel"><strong>Feels like:</strong> Slow and steady. You could stop at any moment.</p>
-      <p><strong>Easier:</strong> Hold on to a wall, and kick only as high as your shin.</p></div>
+      <p class="wu-easier"><strong>Easier:</strong> Hold on to a wall, and kick only as high as your shin.</p></div>
     </li>
     <li class="wu-step" data-step="stances" data-seconds="40">
      <img src="/assets/warm-up/stances.webp" alt="The figure stands in a front stance with one arm stretched in a punch." width="480" height="480" decoding="async">
      <div class="wu-step-text"><h3 id="wu-step-stances">Front stance and punch</h3><p class="wu-time">40 seconds</p>
       <p><span class="wu-say">Step out, punch slowly, step back. Change sides.</span> Each step goes into a front stance.</p>
       <p class="wu-feel"><strong>Feels like:</strong> You are warm, but not tired.</p>
-      <p><strong>Easier:</strong> Take a shorter step, or leave out the punch.</p></div>
+      <p class="wu-easier"><strong>Easier:</strong> Take a shorter step, or leave out the punch.</p></div>
     </li>
    </ol>
    <p class="wu-paper-tools"><button type="button" class="btn btn-secondary" id="wu-print">Print it for the wall</button> <span class="wu-small">One sheet, with the length that you chose above.</span></p>
@@ -202,6 +207,7 @@
    <p class="wu-clock" id="wu-clock"></p>
   </div>
   <div class="wu-words" id="wu-words"><p class="wu-name" id="wu-name"></p><p class="wu-does" id="wu-does"></p></div>
+  <p class="wu-easy" id="wu-easy"></p>
   <p class="wu-next" id="wu-next"></p>
   <div class="wu-line" aria-hidden="true"><span id="wu-line"></span></div>
   <div class="wu-tools" id="wu-tools"><button type="button" class="wu-button" id="wu-back">Back</button><button type="button" class="wu-button wu-pause" id="wu-pause">Pause</button><button type="button" class="wu-button" id="wu-skip">Next</button></div>

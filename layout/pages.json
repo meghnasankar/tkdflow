@@ -388,9 +388,9 @@
       "key": "practice",
       "path": "/practice-plan.html",
       "sitemap": true,
-      "name": "Practice plan for a test or tournament",
-      "title": "Taekwondo practice plan for a test or tournament — TKDflow",
-      "description": "Choose your taekwondo forms and the day of your belt test or tournament. Get a day-by-day practice plan to check off, print or add to a calendar."
+      "name": "Practice plan, day by day",
+      "title": "Taekwondo practice plan, day by day — TKDflow",
+      "description": "A taekwondo practice plan for a belt test, a tournament, or just for yourself. Choose your forms and days, then check them off, or print the plan."
     },
     {
       "file": "warm-up.html",

@@ -790,5 +790,7 @@ p  { color: var(--gray-600); }
 .today-end { margin: 14px 0; }
 .today-end[data-today="player"] { margin: 10px 16px; }
 .today-end[hidden] { display: none; }
+/* During a practice only the way to the next step is a filled button. */
+.today-end[data-today="end"]:not([hidden]) ~ * .btn-primary { background: var(--white); color: var(--red); border: 2px solid var(--red); box-shadow: none; }
 .lesson-study :is(.today-line, .today-end), .nm-open .today-line, .mq-open .today-line, .dr-open .today-line { display: none; }   /* an exercise has the screen for itself; at its end the way on is there */
 @media print { .today-line, .today-end { display: none !important; } }

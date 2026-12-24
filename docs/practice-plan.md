@@ -1,4 +1,4 @@
-# Practice plan for a test or tournament
+# Practice plan, day by day
 
 `/practice-plan.html` spreads one or more forms over the days before a belt test or a tournament, or over four weeks without a date.
 
