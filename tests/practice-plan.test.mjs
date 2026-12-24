@@ -12,7 +12,7 @@ import { readAddress as readDraw } from '../js/lib/form-draw.js';
 import { planCalendar } from '../js/lib/practice-calendar.js';
 import { prepareSite, searchSite } from '../js/lib/site-search.js';
 import { qrCode, qrPath } from '../js/lib/qr.js';
-import { AIMS, LESSON_SECONDS, afterwards, choiceWords, isOver, nextWords, linesOf, MINUTES, STATES, STORAGE_KEY, MORE_KEY, USUAL, addDays, addressOf, choiceProblem, createPlanStore, dayNumber, isDay, localDay, newPlan, partsByNumber, plainWords, planOf, practiceDays, readAddress, readPlan, setDone, spreadAgain, taskWords, whereNow, workOut, MOST_PLANS, cleanName, formsTitle, namesMarks, numbersInWords, planTitle, readPlans, sameChoice, setMarks, homeLine, linkOf, standWords } from '../js/lib/practice-plan.js';
+import { AIMS, LESSON_SECONDS, afterwards, choiceWords, isOver, nextWords, linesOf, MINUTES, STATES, STORAGE_KEY, MORE_KEY, USUAL, addDays, addressOf, choiceProblem, setLooked, topLine, topMarks, usualDays, createPlanStore, dayNumber, isDay, localDay, newPlan, partsByNumber, plainWords, planOf, practiceDays, readAddress, readPlan, setDone, spreadAgain, taskWords, whereNow, workOut, MOST_PLANS, cleanName, formsTitle, namesMarks, numbersInWords, planTitle, readPlans, sameChoice, setMarks, homeLine, linkOf, standWords } from '../js/lib/practice-plan.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'), json = (p) => JSON.parse(read(p));
 const forms = json('data/forms.json'), ids = forms.map((f) => f.id), of = (id) => forms.find((f) => f.id === id);
@@ -183,7 +183,7 @@ test('the address gives the same choice back; anything else in it is left out', 
   for (const c of choices()) { const asked = readAddress(addressOf(c), FROM); assert.deepEqual(asked, { choice: c, whole: true, over: false }); }
   assert.equal(addressOf(choice()), `?new=koryo&known=${WT.join('.')}&for=test&date=2027-02-06&days=1356&minutes=20&from=2026-12-24`);
   assert.equal(readAddress('', FROM), null); assert.equal(readAddress('?new=nonsense.constructor.__proto__', FROM), null);
-  const plain = readAddress('?new=koryo', FROM); assert.equal(plain.whole, false); assert.deepEqual(plain.choice, { forms: { koryo: 'new' }, aim: 'test', date: '', days: [...USUAL.days], minutes: 20, from: FROM });
+  const plain = readAddress('?new=koryo', FROM); assert.equal(plain.whole, false); assert.deepEqual(plain.choice, { forms: { koryo: 'new' }, aim: 'test', date: '', days: [1, 3, 4, 6], minutes: 20, from: FROM }, 'December 24 is a Thursday');
   assert.equal(readAddress('?for=tournament', FROM).choice.aim, 'tournament');
   for (const bad of ['days=9', 'days=0123456', 'days=11', 'minutes=9999', 'minutes=-10', 'for=constructor', 'date=2027-02-30', 'date=<b>', 'from=9999-99-99']) {
     const { choice: c } = readAddress(`?known=koryo&date=2027-02-06&from=${FROM}&${bad}`.replace(/(date=2027-02-06&)(.*date=)/, '$2').replace(/from=2026-12-24&(from=)/, '$1'), FROM);
@@ -273,12 +273,13 @@ test('the page: choose, make the plan, check off, miss days, spread again', asyn
     p.$('pp-form').value = 'koryo'; p.fire(p.$('pp-form')); assert.match(p.text('pp-count'), /^1 form chosen/);
     for (const v of ['one', 'all']) p.$(`pp-reach-${v}`).checked = v === 'all'; p.fire(p.$('pp-reach-all')); assert.match(p.text('pp-count'), /^9 forms chosen/);
     p.$('pp-setup').dispatchEvent(p.event('submit', {})); assert.match(p.text('pp-problem'), /Choose the date/); assert.ok(p.doc.activeElement === p.$('pp-date'));
+    assert.deepEqual([0, 1, 2, 3, 4, 5, 6].filter((day) => p.$(`pp-day-${day}`).checked), [1, 3, 4, 6], 'today is a Thursday'); for (const day of [5, 4]) press(p, `pp-day-${day}`);
     for (const day of [1, 3]) { p.$(`pp-day-${day}`).checked = false; p.fire(p.$(`pp-day-${day}`)); }
     p.$('pp-day-5').checked = false; p.fire(p.$('pp-day-5')); assert.equal(p.$('pp-day-5').checked, true, 'at least two days stay'); assert.match(p.text('pp-days-said'), /at least two/);
     for (const day of [1, 3]) { p.$(`pp-day-${day}`).checked = true; p.fire(p.$(`pp-day-${day}`)); }
     p.$('pp-date').value = '2027-02-06'; p.$('pp-setup').dispatchEvent(p.event('submit', {}));
     assert.ok(!p.$('pp-plan').hidden && p.$('pp-setup').hidden); assert.ok(p.doc.activeElement === p.$('pp-plan-title'));
-    assert.equal(p.text('pp-sum'), 'Belt test on Saturday, February 6, 2027 · 9 forms · 4 days a week, up to 20 minutes'); assert.deepEqual(p.kept(), newPlan(choice(), { code: p.kept().code }));
+    assert.equal(p.text('pp-sum'), 'Belt test on Saturday, February 6, 2027 · 9 forms · 4 days a week, up to 20 minutes · begins on Friday, December 25'); assert.deepEqual(p.kept(), newPlan(choice(), { code: p.kept().code }));
     assert.match(p.text('pp-today'), /No practice today.*Next: Friday, December 25/); assert.equal(p.location.search, '', 'the address says nothing about the plan');
   } finally { p.done(); }
   p = await open('', { storage, today: '2026-12-25' });
@@ -303,7 +304,7 @@ test('the page: a plan from a link replaces nothing by itself', async () => {
     assert.deepEqual(p.all().map((k) => k.plan), [used, own], 'the own plan is still there'); assert.equal(p.$('pp-plans').hidden, false);
   } finally { p.done(); }
   p = await open('?new=yul-gok', { storage: memory(), today: FROM });
-  try { assert.ok(!p.$('pp-setup').hidden); assert.match(p.text('pp-count'), /^1 form/); assert.equal(p.$('pp-new-yul-gok').checked, true); } finally { p.done(); }
+  try { assert.ok(!p.$('pp-setup').hidden); assert.match(p.text('pp-count'), /^1 form/); assert.equal(p.$('pp-new-yul-gok').checked, false, 'the link does not know how well somebody knows it'); } finally { p.done(); }
 });
 
 test('the page: a link that names a form or a purpose leaves the own plan as it is', async () => {
@@ -333,9 +334,9 @@ test('the page: after the day of the plan a new one begins without the old days'
 test('the page: without a date the days go on from today, and the words say so', async () => {
   const p = await open('', { storage: memory({ [STORAGE_KEY]: JSON.stringify({ version: 1, ...setDone(newPlan(choice({ aim: 'none', date: '' })), '2026-12-25', true) }) }), today: '2027-01-18' });
   try {
-    assert.match(p.text('pp-sum'), /^Four weeks from December 24, no date yet/); assert.match(p.text('pp-today'), /go on from today\. The plan is then four weeks long again/); assert.doesNotMatch(p.text('pp-today'), /days that are left/);
+    assert.match(p.text('pp-sum'), /^Four weeks from December 25, no date ·/); assert.match(p.text('pp-today'), /go on from today\. The plan is then four weeks long again/); assert.doesNotMatch(p.text('pp-today'), /days that are left/);
     const button = p.doc.querySelector('[data-fk="spread"]'); assert.equal(button.textContent, 'Go on from today'); button.click();
-    assert.match(p.text('pp-said'), /four weeks long, from Monday, January 18/); assert.match(p.text('pp-sum'), /^Four weeks from January 18, no date yet/); assert.equal(planOf(p.kept(), forms).sessions.at(-1).day <= '2027-02-14', true);
+    assert.match(p.text('pp-said'), /four weeks long, from Monday, January 18/); assert.match(p.text('pp-sum'), /^Four weeks from January 18, no date ·/); assert.equal(planOf(p.kept(), forms).sessions.at(-1).day <= '2027-02-14', true);
   } finally { p.done(); }
   assert.match(choiceWords(choice({ aim: 'none', date: '' })), /^Four weeks from December 24/);
 });
@@ -433,7 +434,7 @@ test('the page: the list of my school, up to a level; its last level is new, the
   let p = await open('', { storage, today: FROM });
   try {
     assert.equal(p.$('pp-school').hidden, false); assert.match(p.text('pp-level'), /White belt \(1 form\).*Yellow belt \(2 forms\)/);
-    p.$('pp-level').value = '1'; p.$('pp-take').click(); assert.equal(p.$('pp-known-chon-ji').checked, true); assert.equal(p.$('pp-new-dan-gun').checked, true); assert.equal(storage.getItem('tkdflow.schoolForms.v1'), school, 'only read');
+    p.$('pp-level').value = '1'; p.$('pp-take').click(); assert.match(p.text('pp-count'), /^2 forms chosen\. .* takes the last form as new and the forms before it as known\.$/); assert.equal(storage.getItem('tkdflow.schoolForms.v1'), school, 'only read');
   } finally { p.done(); }
   p = await open('', { today: FROM }); try { assert.equal(p.$('pp-school').hidden, true); } finally { p.done(); }
 });
@@ -484,7 +485,7 @@ test('the calendar entries of a plan keep their marks when the plan is changed; 
   try {
     p.$('pp-date').value = '2027-02-20'; submit(p); first = await uids(p); assert.ok(first.length > 25); assert.match(p.text('pp-copied'), /delete the old days from your calendar first/);
     for (const [id, value] of [['pp-name', 'Mia'], ['pp-date', '2027-02-27']]) { p.$('pp-change').click(); p.$(id).value = value; submit(p); assert.ok(left(first, await uids(p)) <= 1, `${id}: only the last day before the test can fall away`); }
-    p.tick('day:2026-12-25'); p.$('pp-change').click(); p.$('pp-one-taegeuk-1').checked = true; p.fire(p.$('pp-one-taegeuk-1')); submit(p); assert.ok(left(await uids(p), first) <= 4, 'one more form, with a day done: only the days of the added week are new');
+    p.tick('day:2026-12-24'); p.$('pp-change').click(); p.$('pp-one-taegeuk-1').checked = true; p.fire(p.$('pp-one-taegeuk-1')); submit(p); assert.ok(left(await uids(p), first) <= 5, 'one more form, with a day done: only the days of the added week are new');
     p.$('pp-another').click(); p.$('pp-form').value = 'taegeuk-2'; p.fire(p.$('pp-form')); p.$('pp-date').value = '2027-02-20'; submit(p); assert.equal(left(first, await uids(p)), first.length, 'the same choice for a second child');
   } finally { p.done(); }
   // A family that opens the link again, or keeps the plan later, does not get everything twice.
@@ -614,15 +615,76 @@ test('what was not sure in “Test yourself” is named on the next days, with i
   for (const marks of [{ koryo: [1] }, { 'taegeuk-3': ['1', -1, 1.5, 1e9] }, 'x', { 'taegeuk-3': 'x' }]) assert.equal('marks' in readPlan(JSON.stringify({ version: 1, ...newPlan(child), marks })), false);
 });
 
-test('“the plan names it” is only said when a day that is still open does so', () => {
+test('“they stand at the top” is only said when the next open day shows them', () => {
   const near = setMarks(newPlan(choice({ forms: { 'taegeuk-1': 'known' }, days: [1, 2, 3, 4, 5, 6], date: '2026-12-27' })), 'taegeuk-1', [1]), names = (plan, today, id = 'taegeuk-1') => namesMarks(plan, id, today, forms);
-  assert.equal(names(near, FROM), true, 'the trial run is still to come'); assert.equal(names(near, '2026-12-26'), false, 'only the easy day is left'); assert.equal(names(setDone(setDone(near, FROM, true), '2026-12-25', true), FROM), false, 'all but the easy day is done');
+  assert.equal(names(near, FROM), true); assert.equal(names(near, '2026-12-26'), false, 'only the easy day is left'); assert.equal(names(setDone(setDone(near, FROM, true), '2026-12-25', true), FROM), false, 'all but the easy day is done');
   assert.equal(names(setMarks(near, 'taegeuk-1', []), FROM), false);
-  // Against the lines themselves, for many plans and each of their days.
-  for (const state of ['known', 'gaps']) for (const length of [7, 12, 20, 35, 56]) for (const minutes of MINUTES) {
-    const plan = setMarks(newPlan(choice({ forms: { 'taegeuk-1': state }, minutes, date: addDays(FROM, length) })), 'taegeuk-1', [1]), { sessions } = planOf(plan, forms);
-    for (const { day } of sessions) assert.equal(names(plan, day), sessions.some((s) => s.day >= day && /not sure about|Not sure last time/.test(linesOf(s.tasks, forms, 'test', plan.marks).map(plainWords).join())), `${state} ${length} ${minutes} ${day}`);
+  // Against the page's own lines, for many plans and each of their days.
+  for (const state of STATES) for (const length of [7, 12, 20, 35, 56]) for (const minutes of MINUTES) {
+    const plan = setMarks(newPlan(choice({ forms: { 'taegeuk-1': state }, minutes, date: addDays(FROM, length) })), 'taegeuk-1', [1]);
+    for (const s of planOf(plan, forms).sessions) {
+      const lines = [topLine(topMarks(plan, s), plan.marks, forms), ...linesOf(s.tasks, forms, 'test', plan.marks)].filter(Boolean).map(plainWords);
+      assert.equal(names(plan, s.day), lines.some((l) => /what you were not sure about/.test(l)), `${state} ${length} ${minutes} ${s.day}`); assert.ok(lines.filter((l) => /what you were not sure about/.test(l)).length < 2, 'said once');
+    }
   }
+});
+
+test('marked movements stand at the top of the next practice until that day is checked off, whatever the day is about', async () => {
+  const two = choice({ forms: { 'taegeuk-2': 'known', 'taegeuk-3': 'known' }, date: '2027-01-30' }), plan = setMarks(newPlan(two), 'taegeuk-3', [1, 2, 14]);
+  const day = (p) => planOf(p, forms).sessions[0].day, first = day(plan), looked = setLooked(setDone(plan, first, true), first, true);
+  assert.deepEqual(looked.looked, { 'taegeuk-3': first }); assert.deepEqual(readPlan(JSON.stringify({ version: 1, ...looked })), looked); assert.equal('looked' in setLooked(looked, first, false), false); assert.equal('looked' in setMarks(looked, 'taegeuk-3', [5]), false, 'marked again: at the top again');
+  assert.deepEqual(setLooked(looked, '2027-01-02', true).looked, { 'taegeuk-3': first }, 'another day changes nothing'); assert.deepEqual(spreadAgain(looked, first, forms).looked, looked.looked);
+  for (const bad of ['x', { koryo: first }, { 'taegeuk-3': 'x' }]) assert.equal('looked' in readPlan(JSON.stringify({ version: 1, ...plan, looked: bad })), false);
+  const p = await open('', { storage: memory(stored(plan)), today: first }), top = () => p.$('pp-today').querySelector('li').textContent.replace(/\u00a0/g, ' '), LINE = 'Begin with what you were not sure about, about 5 minutes more: Taegeuk 3, part 1 (movements 1 and 2), part 3 (movement 14)';
+  try {
+    assert.equal(top(), LINE); assert.deepEqual([...p.$('pp-today').querySelectorAll('li')][0].querySelectorAll('a').map((a) => a.getAttribute('href')), ['/taegeuk-3.html?part=1#player', '/taegeuk-3.html?part=3#player']);
+    assert.equal(p.text('pp-today').split('ot sure').length, 2, 'the same movements are not named twice');
+    p.tick('today'); assert.equal(top(), LINE, 'the day that is done keeps it'); assert.deepEqual(p.kept().looked, { 'taegeuk-3': first });
+    p.tick('today'); assert.equal('looked' in p.kept(), false); assert.equal(top(), LINE); p.tick('today');
+  } finally { p.done(); }
+  const next = planOf(looked, forms).sessions[1].day, q = await open('', { storage: p.storage, today: next }); try { assert.doesNotMatch(q.text('pp-today'), /Begin with/); } finally { q.done(); }
+});
+
+test('the link carries the marked movements, old links stay as they were, and the page says what a link has', async () => {
+  const plan = setMarks(setMarks(newPlan(choice()), 'koryo', [1, 2, 3, 4, 14]), 'taegeuk-3', [7]), link = linkOf({ ...plan, choice: { ...plan.choice, name: 'Mia' } });
+  assert.equal(link, `${addressOf(choice())}&marks=taegeuk-3.7&marks=koryo.1-4.14#name=Mia`.replace('taegeuk-3.7&marks=koryo.1-4.14', link.includes('marks=koryo.1-4.14&') ? 'koryo.1-4.14&marks=taegeuk-3.7' : 'taegeuk-3.7&marks=koryo.1-4.14'));
+  assert.deepEqual(readAddress(link, FROM).marks, plan.marks); assert.equal(linkOf(newPlan(choice())), addressOf(choice())); assert.equal('marks' in readAddress(addressOf(choice()), FROM), false);
+  for (const bad of ['keumgang.1', 'koryo', 'koryo.0.x.100.-3', 'constructor.1', 'koryo.9-3', '']) assert.equal('marks' in readAddress(`${addressOf(choice())}&marks=${bad}`, FROM), false, bad);
+  assert.equal('marks' in readAddress('?new=koryo&marks=koryo.1', FROM), false, 'only with a whole plan');
+  assert.equal(linkOf(plan, { marks: false }), addressOf(choice()), 'for the code on paper');
+  const every = ids.reduce((q, id) => setMarks(q, id, Array.from({ length: of(id).moves }, (_, i) => i + 1).filter((n) => n % 2)), newPlan(choice({ forms: all('known'), name: '태권도'.repeat(13) }))); assert.deepEqual([readAddress(linkOf(every), FROM).marks, readAddress(linkOf(every), FROM).choice.name], [every.marks, every.choice.name], 'the longest link is read whole');
+  let p = await open(link, { today: FROM });
+  try { assert.match(p.text('pp-today'), /Begin with what you were not sure about.*Koryo, part 1/); p.$('pp-got-use').click(); assert.deepEqual(p.kept().marks, plan.marks); p.$('pp-copy').click(); await settle(3); assert.equal(p.$('pp-url').value, `https://tkdflow.com/practice-plan.html${link}`); assert.match(p.text('pp-kept'), /the movements you marked in “Test yourself”\. It has no checkmarks/); } finally { p.done(); }
+  // The plan is kept here already: what is marked here stays, a form without marks gets those of the link.
+  p = await open(link, { storage: memory(stored(setMarks(newPlan({ ...choice(), name: 'Mia' }), 'koryo', [9]))), today: FROM });
+  try { assert.deepEqual(p.kept().marks, { koryo: [9], 'taegeuk-3': [7] }); assert.equal(p.all().length, 1); assert.match(p.text('pp-said'), /and the marked movements from the link\.$/); } finally { p.done(); }
+});
+
+test('whoever begins today practices today, unless somebody chose other days; the page says which day is the first', async () => {
+  for (let i = 0; i < 7; i++) { const day = addDays(FROM, i), days = usualDays(day), n = new Date(`${day}T12:00:00Z`).getUTCDay(); assert.ok(days.includes(n) && days.length === 4, day); assert.ok(days.some((d) => !days.includes((d + 1) % 7)), day); }
+  let p = await open('?new=taegeuk-2', { today: '2026-12-27' });   // a Sunday
+  const days = () => [0, 1, 2, 3, 4, 5, 6].filter((d) => p.$(`pp-day-${d}`).checked);
+  try {
+    assert.deepEqual(days(), [0, 1, 3, 5]); assert.equal(p.text('pp-days-said'), '4 days a week. The first practice is today.');
+    p.$('pp-from').value = '2026-12-29'; p.fire(p.$('pp-from')); assert.deepEqual(days(), [2, 3, 5, 6]); assert.equal(p.text('pp-days-said'), '4 days a week. The first practice is on Tuesday, December 29.');
+    press(p, 'pp-day-2'); p.$('pp-from').value = '2026-12-27'; p.fire(p.$('pp-from')); assert.deepEqual(days(), [3, 5, 6], 'somebody has chosen'); assert.equal(p.text('pp-days-said'), '3 days a week. The first practice is on Wednesday, December 30.');
+    press(p, 'pp-aim-none'); submit(p); assert.match(p.text('pp-sum'), /^Four weeks from December 30, no date/);
+  } finally { p.done(); }
+  p = await open('?new=taegeuk-2', { today: FROM }); try { for (const d of [4, 5]) press(p, `pp-day-${d}`); p.$('pp-date').value = '2027-02-20'; submit(p); assert.match(p.text('pp-sum'), /begins on Friday, December 25$/); } finally { p.done(); }
+});
+
+test('“How well do you know it?” has no answer before somebody gives one; nobody is stopped for it, and the page says what the plan does', async () => {
+  let p = await open('', { today: FROM }); const answers = () => [...p.$('pp-states').querySelectorAll('input')].filter((box) => box.checked).map((box) => box.id);
+  try {
+    p.$('pp-form').value = 'taegeuk-3'; p.fire(p.$('pp-form')); assert.deepEqual(answers(), []); assert.match(p.text('pp-count'), /How well do you know it\? Without an answer, the plan takes it as new\.$/);
+    press(p, 'pp-gaps-taegeuk-3'); assert.match(p.text('pp-count'), /know it\?$/);
+    press(p, 'pp-reach-all'); assert.deepEqual(answers(), ['pp-gaps-taegeuk-3'], 'an answer stays'); assert.match(p.text('pp-count'), /takes the forms before it as known\.$/);
+    p.$('pp-date').value = '2027-02-20'; submit(p); assert.equal(p.text('pp-problem'), ''); assert.deepEqual(p.kept().choice.forms, { 'taegeuk-1': 'known', 'taegeuk-2': 'known', 'taegeuk-3': 'gaps' }); assert.equal(p.text('pp-said'), '');
+    p.$('pp-change').click(); assert.equal(answers().length, 3, 'a plan that is made has its answers');
+  } finally { p.done(); }
+  p = await open('?new=taegeuk-2', { today: FROM });
+  try { p.$('pp-date').value = '2027-02-20'; submit(p); assert.deepEqual(p.kept().choice.forms, { 'taegeuk-2': 'new' }); assert.equal(p.text('pp-said'), 'The plan takes Taegeuk 2 as new. Do you know it already? Press “Change the plan”.'); } finally { p.done(); }
+  assert.match(main, /<h1>[^<]*<\/h1><p>For a belt test, a tournament, or just for yourself, without a date\./);
 });
 
 test('the day before leads to the list of things to pack: the guide’s for a tournament, the belt test page’s for a test', () => {
@@ -771,6 +833,17 @@ test('the line of the home page for several plans: one that is open today counts
   assert.deepEqual(line(done(green), newPlan(ben)), [`Practice today: Ben, about ${about(ben)} minutes`, 2, 'Ben']); assert.deepEqual(line(newPlan(green), over, later(ben)), [`Practice today: Taegeuk 4, about ${about(green)} minutes`, 1, 'Taegeuk 4']);
   assert.deepEqual(line(newPlan(green), newPlan(ben), done(ben)), [`Practice today: 2 plans, about ${about(green) + about(ben)} minutes`, 0, '']);
   assert.deepEqual([line(done(green), done(ben)), line(later(ben), done(green)), line(later(green), later(ben)), line(over, over)].map(([text]) => text), ['My practice plans: done for today', 'My practice plans: done for today', 'My practice plans: next on Mon, Dec 28', 'My practice plans are over: make a new one']);
+});
+
+test('the page: words stand beside the date box while it is empty, because an iPhone shows nothing in it', async () => {
+  let p = await open('', { today: FROM });
+  try {
+    assert.equal(p.$('pp-date-hint').hidden, false); assert.equal(p.text('pp-date-hint'), 'Press the box to choose the day.'); assert.equal(p.$('pp-date').getAttribute('aria-describedby'), 'pp-date-hint');
+    p.$('pp-date').value = '2027-02-20'; p.fire(p.$('pp-date')); assert.equal(p.$('pp-date-hint').hidden, true);
+    p.$('pp-date').value = ''; p.fire(p.$('pp-date')); assert.equal(p.$('pp-date-hint').hidden, false);
+    press(p, 'pp-aim-none'); assert.equal(p.$('pp-date-hint').hidden, true); press(p, 'pp-aim-test'); assert.equal(p.$('pp-date-hint').hidden, false);
+  } finally { p.done(); }
+  p = await open('', { storage: memory(stored(newPlan(green))), today: FROM }); try { p.$('pp-change').click(); assert.equal(p.$('pp-date-hint').hidden, true, 'a plan with a day'); } finally { p.done(); }
 });
 
 test('the page: the empty form says where a plan of another device is', async () => {

@@ -4,7 +4,7 @@ import { h } from './dom.js';
 import { loadJSON } from './data.js';
 import { validateForms } from './validators.js';
 
-const later = (named, them) => (named ? ` The plan names ${them} when this form comes again.` : ` The days left in the plan do not name ${them}, so practice ${them} now.`);
+const later = (named, them) => (named ? ` ${them === 'it' ? 'It stands' : 'They stand'} at the top of your next practice.` : ` The days left in the plan do not name ${them}, so practice ${them} now.`);
 
 /**
  * @param {string} form the form that is tested

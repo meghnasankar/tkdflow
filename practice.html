@@ -28,6 +28,7 @@
 <script type="module" src="/js/site.js"></script>
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/practice.css">
+<script type="module" src="/js/pages/practice.js"></script>
 </head><body data-page="practice">
 <!-- layout:header -->
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -58,10 +59,63 @@
 <main id="main" tabindex="-1">
  <div class="page-hero list-hero pr-hero"><div class="container"><p class="section-label on-dark">Practice</p><h1>Practice and guides</h1><p>Exercises, words, belts and tools, all in one place. New to a form? Begin with its <a href="/forms.html">lesson</a>.</p></div></div>
 
+ <!-- js/today-line.js shows this part, because it needs JavaScript; js/pages/practice.js fills it. -->
+ <section class="container pt" id="pr-today" aria-labelledby="pr-today-title" hidden>
+  <h2 id="pr-today-title" tabindex="-1">Practice now</h2>
+  <div class="pt-plan" id="pt-plan" hidden><h3>Your practice plan</h3></div>
+  <form class="pt-make" id="pt-make" action="/practice.html" autocomplete="off">
+   <p class="pt-lead" id="pt-lead">Choose, and get four to six steps, one after the other.</p>
+   <fieldset class="pt-row"><legend>How long?</legend><label class="pt-pick" for="pt-10"><input type="radio" name="pt-minutes" id="pt-10" value="10" autocomplete="off"><span>10 minutes</span></label><label class="pt-pick" for="pt-20"><input type="radio" name="pt-minutes" id="pt-20" value="20" autocomplete="off" checked><span>20 minutes</span></label><label class="pt-pick" for="pt-30"><input type="radio" name="pt-minutes" id="pt-30" value="30" autocomplete="off"><span>30 minutes</span></label></fieldset>
+   <p class="pt-field"><label for="pt-form">Which form?</label>
+    <select id="pt-form">
+      <option value="">I have no form yet</option>
+      <optgroup label="WT / Kukkiwon">
+       <option value="taegeuk-1">Taegeuk 1 (Il Jang)</option>
+       <option value="taegeuk-2">Taegeuk 2 (Yi Jang)</option>
+       <option value="taegeuk-3">Taegeuk 3 (Sam Jang)</option>
+       <option value="taegeuk-4">Taegeuk 4 (Sa Jang)</option>
+       <option value="taegeuk-5">Taegeuk 5 (Oh Jang)</option>
+       <option value="taegeuk-6">Taegeuk 6 (Yuk Jang)</option>
+       <option value="taegeuk-7">Taegeuk 7 (Chil Jang)</option>
+       <option value="taegeuk-8">Taegeuk 8 (Pal Jang)</option>
+       <option value="koryo">Koryo</option>
+       <option value="keumgang">Keumgang</option>
+       <option value="taebaek">Taebaek</option>
+       <option value="pyongwon">Pyongwon</option>
+       <option value="sipjin">Sipjin</option>
+       <option value="jitae">Jitae</option>
+      </optgroup>
+      <optgroup label="ITF">
+       <option value="chon-ji">Chon-Ji</option>
+       <option value="dan-gun">Dan-Gun</option>
+       <option value="do-san">Do-San</option>
+       <option value="won-hyo">Won-Hyo</option>
+       <option value="yul-gok">Yul-Gok</option>
+       <option value="joong-gun">Joong-Gun</option>
+      </optgroup>
+      <optgroup label="ATA / Songahm">
+       <option value="songahm-1">Songahm 1</option>
+       <option value="songahm-2">Songahm 2</option>
+       <option value="songahm-3">Songahm 3</option>
+      </optgroup>
+    </select></p>
+   <p class="pt-field" id="pt-part-field"><label for="pt-part" id="pt-part-label">How much of it?</label><select id="pt-part" disabled><option value="0">Stances, blocks and kicks</option></select></p>
+   <p class="pt-start"><button type="submit" class="btn btn-primary" id="pt-put" disabled>Show the steps</button></p>
+  </form>
+  <div class="pt-open" id="pt-open" hidden>
+   <p class="pt-about" id="pt-about" role="status"></p>
+   <p class="pt-buttons"><a class="btn btn-primary" id="pt-go" href="/warm-up.html"></a> <button type="button" class="btn btn-secondary" id="pt-other">Choose something else</button></p>
+   <ol class="pt-steps" id="pt-steps" role="list"></ol>
+   <p class="pt-small">Make sure that there is room to kick, and stop if something hurts. The minutes only say about how long a step takes. No clock ends it.</p>
+   <p class="pt-small" id="pt-kept"></p>
+  </div>
+ </section>
+ <script src="/js/today-line.js"></script>
+
  <!-- A new page needs one line here, one in layout/footer.html and one card in data/community.json (docs/site-map.md). -->
  <div class="container pr-main">
   <section aria-labelledby="pr-now">
-   <h2 id="pr-now">Practice now</h2>
+   <h2 id="pr-now">Exercises</h2>
    <ul>
     <li><a href="/warm-up.html">Warm up: six minutes, step by step</a></li>
     <li><a href="/forms.html">Form lessons: whole, or part by part</a></li>

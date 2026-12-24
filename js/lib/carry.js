@@ -26,6 +26,7 @@ export const LEFT = Object.freeze({
   'tkdflow.wordStyle.v1': 'one choice, made again with one press',
   'tkdflow.drill.v1': 'the choices of one exercise; its page has a link of its own for them',
   'tkdflow.test-yourself.': 'gone with the tab; the marks that are kept for a practice plan go along with the plan',
+  'tkdflow.today.v1': 'the steps of one practice, thrown away the next day',
   'tkdflow.move-quiz.v1': 'a round in this tab',
   'tkdflow.next-move.v1': 'a round in this tab',
   'tkdflow.find-the-mistake.v1': 'a round in this tab',

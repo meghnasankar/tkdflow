@@ -778,3 +778,16 @@ p  { color: var(--gray-600); }
 /* Where a sheet is from (js/site.js), and the official page of an event: on paper the name of a link says nothing. */
 .paper-address { display: none; }
 @media print { .paper-address { display: block; margin-top: 10pt; font-size: 9pt; color: #000; } .ep-event h4 a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; font-size: 8.5pt; overflow-wrap: anywhere; } }
+/* The line of an open practice, under the header of the pages that are its steps, and the way to the next step where an exercise ends (js/today-line.js). */
+.today-line { background: var(--gold-light); border-bottom: 1px solid var(--gold); color: var(--navy); }
+.today-line .container { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 48px; }
+.today-words { flex: 1 1 11em; min-width: 0; font-size: .875rem; line-height: 1.3; }
+.today-words span:first-child { font-weight: 700; }
+.today-go, .today-leave { flex: none; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; border: 0; background: none; color: var(--red-dark); font: 700 .95rem var(--font); text-decoration: underline; cursor: pointer; }
+.today-leave { font-weight: 500; }
+.today-line :focus-visible { outline-offset: -3px; }   /* the parts above and below would cover a ring outside */
+.today-end { margin: 14px 0; }
+.today-end[data-today="player"] { margin: 10px 16px; }
+.today-end[hidden] { display: none; }
+.lesson-study :is(.today-line, .today-end), .nm-open .today-line, .mq-open .today-line, .dr-open .today-line { display: none; }   /* an exercise has the screen for itself; at its end the way on is there */
+@media print { .today-line, .today-end { display: none !important; } }

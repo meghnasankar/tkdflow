@@ -30,7 +30,8 @@ function showLength() {
   }
   $('wu-sum').textContent = isShort() ? 'Six steps, three minutes. Go from one to the next without a break.' : 'Ten steps, about six minutes. Go from one to the next without a break.';
 }
-$('wu-short').checked = kept() === 'short'; $('wu-full').checked = !isShort();
+const linked = new URLSearchParams(location.search).get('length');   // a link can name the length (js/lib/today.js). It is not kept: nobody chose it here
+$('wu-short').checked = (['short', 'full'].includes(linked) ? linked : kept()) === 'short'; $('wu-full').checked = !isShort();
 showLength();
 for (const id of ['wu-full', 'wu-short']) $(id).addEventListener('change', () => { keep(isShort() ? 'short' : 'full'); showLength(); });
 

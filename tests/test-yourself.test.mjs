@@ -485,7 +485,7 @@ test('a plan whose day has come takes no marks, and the page promises only what 
   const mark = (p) => { p.toggle.click(); p.button(2).click(); p.mark(2).click(); keep(p).click(); return p.$('#cp-result [role="status"]').textContent; };
   // Two children on one phone: Ben's plan was open last, but his test was four days ago. The list of forms may not arrive.
   for (const lists of [true, false]) await withPlan([JSON.stringify({ version: 1, id: 1, ...dated(-4, 'Ben') }), JSON.stringify({ version: 1, more: [{ id: 2, ...dated(30, 'Mia') }] })], (p, kept, others) => {
-    const said = mark(p); assert.match(said, /^Kept in your practice plan for Mia: movement/); assert.equal(/The plan names/.test(said), lists, 'without the list nobody knows what comes');
+    const said = mark(p); assert.match(said, /^Kept in your practice plan for Mia: movement/); assert.equal(/stands? at the top of your next practice/.test(said), lists, 'without the list nobody knows what comes');
     assert.equal(kept().id, 2); assert.ok(kept().marks.koryo.length); assert.ok(!('marks' in others()[0])); assert.ok([...p.$('#cp-result').querySelectorAll('a')].some((a) => a.getAttribute('href') === '/practice-plan.html?plan=2'));
   }, {}, lists);
   await withPlan(JSON.stringify({ version: 1, ...dated(-4, 'Ben') }), (p) => { p.toggle.click(); assert.ok(!keep(p), 'nothing to keep them for'); });

@@ -118,8 +118,8 @@ test('the tone is soft: rounded notes that swell and fade, two for a change and 
 });
 
 /** The page's own module in a small DOM, with a clock that the test turns. The figure can't come here (no 3D), so the pictures stay. */
-async function page(t, { stored, refuse = false } = {}) {
-  const env = installDom({ url: 'https://tkdflow.com/warm-up.html' }), { doc } = env, $ = (id) => doc.getElementById(id);
+async function page(t, { stored, refuse = false, query = '' } = {}) {
+  const env = installDom({ url: `https://tkdflow.com/warm-up.html${query}` }), { doc } = env, $ = (id) => doc.getElementById(id);
   parseInto(doc, doc.body, main);
   const before = ['navigator', 'performance', 'setInterval', 'clearInterval', 'AudioContext', 'localStorage'].map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]), realDate = Date.now;
   const put = (k, value) => Object.defineProperty(globalThis, k, { value, configurable: true, writable: true });
@@ -185,6 +185,11 @@ test('the short form: six steps of 30 seconds, also in the list; the choice is k
   p.choose('wu-full'); assert.equal(shown().length, 10); assert.equal(p.doc.querySelector('.wu-time').textContent, '45 seconds'); assert.equal(localStorage.getItem('tkdflow.warmUp.v1'), 'full');
   assert.equal((read('js/pages/warm-up.js').match(/setItem\(/g) || []).length, 1);
 });
+test('a link can name the length, for a step of “Practice now”; the kept choice stays, and another word changes nothing', async (t) => {
+  const full = await page(t, { stored: 'short', query: '?length=full' }); assert.equal(full.$('wu-short').checked, false); assert.match(full.text('wu-sum'), /^Ten/);
+});
+test('the short length can be named too', async (t) => { const p = await page(t, { query: '?length=short' }); assert.equal(p.$('wu-short').checked, true); });
+test('a length that does not exist leaves the kept one', async (t) => { const p = await page(t, { stored: 'short', query: '?length=9' }); assert.equal(p.$('wu-short').checked, true); });
 test('the kept choice is there again, and a refused storage does not stop the page', async (t) => {
   const p = await page(t, { stored: 'short' }); assert.equal(p.$('wu-short').checked, true); assert.match(p.text('wu-sum'), /^Six/);
 });
