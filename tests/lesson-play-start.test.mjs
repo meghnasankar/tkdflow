@@ -225,6 +225,17 @@ test('Space and Enter on the start button are left to the browser (one activatio
  }finally{await p.stop();}
 });
 
+test('only one red button: Play below the picture is plain as long as “Play lesson” is there or still to come, and red as soon as it is the only one',async()=>{
+ const plain=p=>p.region.classList.contains('has-start');
+ for(const [how,go,after] of [['Play lesson',p=>p.click(p.$('btn-start')),false],['Play',p=>p.click(p.$('btn-play')),false],['another movement',p=>p.click(p.$('btn-next')),false],['the speed',p=>p.click(p.$('btn-step')),true]]){
+  const p=await page('taegeuk-1');try{assert.equal(plain(p),true,'from the start, so that it does not change its color when she is there');p.load();assert.equal(plain(p),true);go(p);assert.equal(plain(p),after,how);assert.equal(plain(p),p.offered(),how);}finally{await p.stop();}
+ }
+ const q=await page('taegeuk-1');try{q.t.opts.onError();assert.equal(plain(q),false,'without the 3D view');}finally{await q.stop();}
+ const linked=await page('koryo',{search:'?pose=4'});try{linked.load();assert.equal(plain(linked),false,'on a link to a movement');}finally{await linked.stop();}
+ for(const f of JSON.parse(read('data/forms.json')).filter(f=>f.lessonUrl))assert.match(read(f.lessonUrl),/<div class="player-region has-start" id="player-region"/,f.id);
+ const rule=RULES.find(r=>r.selector==='.has-start .lesson-play'&&!r.media).body;assert.match(rule,/background: var\(--white\)/);assert.doesNotMatch(rule,/width|height|padding|margin|font|border:/,'the same place and size');
+});
+
 test('if the character or the 3D view fails, "Play lesson" is never offered, even after a late ready signal',async()=>{
  for(const order of [['error'],['ready','error'],['error','ready']]){
   const p=await page('taegeuk-1');
