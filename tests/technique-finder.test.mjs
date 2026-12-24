@@ -370,5 +370,5 @@ test('the search comes first, then the four kinds and a collapsed “About this 
  assert.match(panel,/^<details class="tf-about">\s*<summary>About this list<\/summary>/,'collapsed by default, native summary');
  for(const t of [/The number is the movement\./,/The ready positions at the beginning and the end of a lesson are not in the list\./,/Turns are not in the list/,/may not be the same/,/Each lesson page says where they are from\./])assert.match(panel,t);
  assert.equal((main.match(/<h1[ >]/g)||[]).length,1);
- assert.deepEqual([...main.matchAll(/<h([1-6])[ >]/g)].map(m=>Number(m[1])),[1,2,2,3,3,3,3,3],'one h1, the results h2, then the overview of the basic techniques with its four groups and the later forms: no skipped levels');
+ assert.deepEqual([...main.matchAll(/<h([1-6])[ >]/g)].map(m=>Number(m[1])),[1,2,2,3,3,3,3,3,3],'one h1, the results h2, then the overview of the basic techniques with its four groups, the kicks for sparring and the later forms: no skipped levels');
 });

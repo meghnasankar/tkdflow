@@ -233,7 +233,7 @@ export function renderNames(index) {
   const known = new Set([...names, ...letters, ...stances].map(([name]) => spelled(name)));
   // “Keumgang makki” is no other name either: the first word is a form, and the search reads it as “in Keumgang”.
   const ofForms = new Set(JSON.parse(read('data/forms.json')).flatMap((f) => [f.id, f.name, ...(f.aliases || [])]).map((name) => name.toLowerCase()));
-  const others = JSON.parse(read('layout/basics.json')).techniques.filter((t) => t.slug !== 'walking-stance').flatMap((t) => [t.name.toLowerCase(), ...t.find].map((name) => [name, t.technique || t.lesson || t.name.toLowerCase()]))
+  const others = JSON.parse(read('layout/basics.json')).techniques.filter((t) => t.slug !== 'walking-stance' && !t.figure.move).flatMap((t) => [t.name.toLowerCase(), ...t.find].map((name) => [name, t.technique || t.lesson || t.name.toLowerCase()]))
     .filter(([name]) => / /.test(name) && !known.has(spelled(name)) && !/\b(?:the|to|how|are)\b/.test(name) && !ofForms.has(name.split(' ')[0])).sort(([a], [b]) => (a < b ? -1 : 1));
   const order = index.forms.map((f) => f.id), ids = (where) => order.filter((id) => where.has(id)).join(' ');
   const list = (found) => found.map(([name, where]) => `  '${name.replace(/['\\]/g, '\\$&')}': '${ids(where)}',`).join('\n');

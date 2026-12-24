@@ -9,7 +9,7 @@
    data/technique-cues.json, fetched once (bounded and shape-checked) when the
    visitor asks to also search spoken instructions; until it is in, results and
    the summary say they are named techniques only. */
-import { createFinderController, findView, summaryText, timesWords, pageFor, kindCards, finderQuery, KINDS, shouldReplaceInput, cuesProblem, prepareCues, DEFAULT_FINDER, CUES_URL, CUES_MAX_LENGTH } from '../lib/technique-finder.js';
+import { createFinderController, findView, summaryText, timesWords, pageBegun, pageFor, kindCards, finderQuery, KINDS, shouldReplaceInput, cuesProblem, prepareCues, DEFAULT_FINDER, CUES_URL, CUES_MAX_LENGTH } from '../lib/technique-finder.js';
 import { readNameLine } from '../lib/move-names.js';
 import { h } from '../lib/dom.js';
 import { loadJSON } from '../lib/data.js';
@@ -23,7 +23,7 @@ const cuesBox = $('tf-cues'), cuesStatus = $('tf-cues-status'), cuesMessage = $(
 const filtersToggle = $('tf-filters-toggle'), howTo = $('tf-how');
 /* The pages that show one technique step by step: the list at the end of this page has them with all their names. */
 const howPages = [...document.querySelectorAll('#basics a[data-names]')].map((a) => ({
-  href: a.getAttribute('href'), kind: a.dataset.kind, pose: a.dataset.pose, names: a.dataset.names.split('|'), korean: a.querySelector('.tb-names').childNodes,
+  href: a.getAttribute('href'), kind: a.dataset.kind, pose: a.dataset.pose, still: a.querySelector('img').getAttribute('src'), names: a.dataset.names.split('|'), korean: a.querySelector('.tb-names').childNodes,
 }));
 const kindLinks = [...document.querySelectorAll('.tf-kinds a')], cards = $('tf-cards'), all = $('tf-all'), heading = $('tf-results-title'), basicPages = $('basics');
 
@@ -151,7 +151,7 @@ function drawKinds() {
   heading.textContent = on && !state.q.trim() ? KINDS[on][1].replace(/^./, (c) => c.toUpperCase()) : 'Techniques';
   setHidden(all, !on, summary);
 }
-const card = (href, pose, name, ...lines) => h('li', {}, h('a', { href }, poseImage(pose), h('span', {}, h('strong', {}, name), lines.filter(Boolean).map((line) => h('span', { class: 'tb-names' }, line)))));
+const card = (href, picture, name, ...lines) => h('li', {}, h('a', { href }, typeof picture === 'string' ? poseImage(picture) : picture, h('span', {}, h('strong', {}, name), lines.filter(Boolean).map((line) => h('span', { class: 'tb-names' }, line)))));
 const list = (items) => h('ul', { class: 'tb-list', role: 'list' }, items);
 function drawCards({ steps, others }) {
   const other = ({ name, note, form, n, forms, ask, group }) => {
@@ -165,7 +165,8 @@ function drawCards({ steps, others }) {
     });
     return li;
   };
-  const step = (page) => card(page.href, page.pose, page.names[0], [...page.korean].map((node) => (node.getAttribute ? h('span', { lang: node.getAttribute('lang') }, node.textContent) : node.textContent)));
+  // The kicks for sparring are in no form: they have the picture of their page.
+  const step = (page) => card(page.href, page.pose || h('img', { src: page.still, width: 640, height: 640, loading: 'lazy', alt: '' }), page.names[0], [...page.korean].map((node) => (node.getAttribute ? h('span', { lang: node.getAttribute('lang') }, node.textContent) : node.textContent)));
   cards.replaceChildren(...(steps.length ? [list(steps.map(step)), ...(others.length ? [h('h3', {}, `More ${KINDS[state.kind][1]} from the lessons`)] : [])] : []), ...(others.length ? [list(others.map(other))] : []));
 }
 
@@ -249,20 +250,21 @@ function apply() {
   wanted = '';
   // “Front stance” is in many techniques and in the name of none: its page stands above them. A technique has the link in its own group, which is
   // seen if that one is open and comes first.
-  const page = pageFor(howPages, state.q), firstGroup = view.groups[0] && groupEls.get(view.groups[0].key).details;
+  const page = pageFor(howPages, state.q) || (!view.groups.length && pageBegun(howPages, state.q)) || null, firstGroup = view.groups[0] && groupEls.get(view.groups[0].key).details;
   const how = page && !(firstGroup?.open && firstGroup.querySelector(`.tf-word a[href="${page.href}"]`))
     && !(state.style === 'itf' && page.names[0] === 'Walking stance (WT)') ? page : null;   // the ITF's walking stance is another one
   // The same “a” or “an” as in the built files (withArticle in move-quiz.js, which is too large to load for one word).
-  if (how) howTo.replaceChildren('Step by step: ', h('a', { href: how.href }, `How to do ${/^[aeio]/i.test(how.names[0]) ? 'an' : 'a'} ${how.names[0].replace(/^./, (c) => c.toLowerCase())}`));
+  const oneOf = how && `${/^[aeio]/i.test(how.names[0]) ? 'an' : 'a'} ${how.names[0].replace(/^./, (c) => c.toLowerCase())}`, inNoForm = Boolean(how && !how.pose && !view.groups.length);
+  if (how) howTo.replaceChildren('Step by step: ', h('a', { href: how.href }, `How to do ${oneOf}`));
   setHidden(howTo, !how, summary);
   if (!view.filtered) openedByFilter = new Set();
   document.documentElement.classList.toggle('searching', Boolean(state.q.trim() || state.style || state.form));
   explainKihap();
-  empty.hidden = !(view.filtered && !view.groups.length) || byKind;
+  empty.hidden = !(view.filtered && !view.groups.length) || byKind || inNoForm;
   $('tf-empty-more').hidden = $('tf-empty-cues').hidden = empty.hidden || state.cues || !state.q.trim();
   $('tf-library').href = `/forms.html${state.q.trim() ? `?q=${encodeURIComponent(state.q.trim())}` : ''}`;
   $('tf-glossary').href = `/glossary.html${state.q.trim() ? `?q=${encodeURIComponent(state.q.trim())}` : ''}`;
-  sayCount(summary, summaryText(view, state, totals, cueStatus));
+  sayCount(summary, inNoForm ? `No form in our lessons has ${oneOf}. We have a page that shows it.` : summaryText(view, state, totals, cueStatus));
   showCueStatus();
   if (hadFocus && document.activeElement !== active && active.isConnected && !active.closest('[hidden]')) active.focus({ preventScroll: true });
 }

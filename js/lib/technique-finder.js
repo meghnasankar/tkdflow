@@ -263,6 +263,12 @@ export function pageFor(pages, q) {
   return !asked || ALL_OF_A_KIND.has(one) ? null : pages.find(({ names }) => names.some((name) => [asked, one].includes(normalize(name)))) || null;
 }
 
+/** The same for a search that finds no movement and is only the beginning of such a name: “axe”, “spinning back”. */
+export function pageBegun(pages, q) {
+  const asked = normalize(q);
+  return asked.length < 3 ? null : pages.find(({ names }) => names.some((name) => normalize(name).startsWith(asked))) || null;
+}
+
 /** What people also write for a word of the lessons. */
 const SAID_OTHERWISE = [[/\bx[ -]?block\b/i, 'cross block'], [/\bscissors\b/i, 'scissor'], [/\bpalm[ -]?heel\b/i, 'palm'], [/\bswallow form\b/i, 'swallow'], [/\bflying\b/i, 'jump']];
 const wordByWord = (text) => ` ${text.split(/[\s-]+/).map(spelled).filter(Boolean).join(' ')} `;

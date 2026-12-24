@@ -63,7 +63,7 @@
 .tf-cards h3 { margin: 20px 0 8px; font-size: 1.05rem; }
 .tf-all { margin-top: 16px; }
 .tf-all a { display: inline-flex; align-items: center; min-height: 44px; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
-.tf-cards .tb-list img { width: 72px; height: 90px; background: #e3e8ef; }
+.tf-cards .tb-list img { width: 72px; height: 90px; object-fit: cover; background: #e3e8ef; }
 .tf-practice a { display: inline-block; min-width: 24px; min-height: 24px; }
 .tf-count { font-size: .85rem; color: var(--gray-600); }
 .tf-group[open] > summary { border-bottom: 1px solid var(--gray-200); }

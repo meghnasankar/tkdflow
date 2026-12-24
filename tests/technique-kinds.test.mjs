@@ -47,9 +47,22 @@ test('a kind shows its techniques as pictures, those with a page of steps first,
  const cards=p.cards(),pages=techniques.filter(x=>x.group==='kicks').map(x=>`/${pageFile(x)}`);
  assert.deepEqual(cards.slice(0,pages.length).map(c=>c.href),pages);assert.deepEqual(cards.slice(pages.length).map(c=>c.name),['Turning side kick']);
  for(const c of cards)assert.ok(existsSync(at(c.src.slice(1))),c.src);
- assert.equal(p.$('tf-summary').textContent,'6 kicks. The first 5 have a page that shows the steps.');assert.equal(p.$('basics').hidden,true,'the same cards do not stand there twice');
+ assert.equal(p.$('tf-summary').textContent,'8 kicks. The first 7 have a page that shows the steps.');assert.equal(p.$('basics').hidden,true,'the same cards do not stand there twice');
  p.history.back();await settle(4);
  assert.equal(p.location.search,'');assert.equal(p.cards(),null);assert.ok(p.groups().length>80);assert.equal(p.$('basics').hidden,false);
+});
+
+test('the kicks for sparring are in no form: they have a picture among the kicks, and a search says where they are instead of “No movements match”',async t=>{
+ const p=await page(t);press(p,p.kind('kicks'));
+ const own=techniques.filter(x=>x.figure.move);assert.equal(own.length,2);
+ for(const x of own)assert.equal(p.cards().find(c=>c.href===`/${pageFile(x)}`).src,`/assets/techniques/${x.slug}.webp`);
+ for(const [words,slug,name] of [['back kick','back-kick','a back kick'],['axe','axe-kick','an axe kick'],['spinning back','back-kick','a back kick'],['naeryeo chagi','axe-kick','an axe kick']]){
+  await p.type(words);
+  assert.equal(p.$('tf-summary').textContent,`No form in our lessons has ${name}. We have a page that shows it.`,words);assert.equal(p.$('tf-empty').hidden,true);
+  assert.equal(p.$('tf-how').querySelector('a').getAttribute('href'),`/techniques/${slug}.html`);
+ }
+ await p.type('zzz');assert.equal(p.$('tf-summary').textContent,'No movements match.');assert.equal(p.$('tf-empty').hidden,false);assert.equal(p.$('tf-how').hidden,true);
+ await p.type('side kick');assert.match(p.$('tf-summary').textContent,/^Found /);
 });
 
 test('every technique and every stance of the lessons is in its kind, in each style',async t=>{
@@ -150,5 +163,5 @@ test('from an entry and from a page of steps, “Call the moves” is set to jus
 });
 
 test('a search without a result leads to the glossary with the same words',async t=>{
- const p=await page(t,'?q=axe+kick');assert.equal(p.$('tf-empty').hidden,false);assert.equal(p.$('tf-glossary').getAttribute('href')||p.$('tf-glossary').href,'/glossary.html?q=axe%20kick');
+ const p=await page(t,'?q=hook+kick');assert.equal(p.$('tf-empty').hidden,false);assert.equal(p.$('tf-glossary').getAttribute('href')||p.$('tf-glossary').href,'/glossary.html?q=hook%20kick');
 });

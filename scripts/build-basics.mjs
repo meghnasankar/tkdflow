@@ -26,6 +26,8 @@ export const DATA = 'layout/basics.json', PAGES = 'layout/pages.json', LIST = 't
 export const pageFile = (technique) => `techniques/${technique.slug}.html`;
 export const stillFile = (technique) => `assets/techniques/${technique.slug}.webp`;
 export const basics = () => JSON.parse(read(DATA));
+/** A technique that no lesson has: its figure has a movement of its own (js/animation/sparring-kicks.js), and nothing leads into a lesson. */
+export const isOwn = (technique) => Boolean(technique.figure.move);
 
 /* ── where it comes ── */
 
@@ -69,7 +71,7 @@ const names = (t) => `<span lang="ko">${esc(t.hangul)}</span> · ${esc(t.roman)}
 /** “kta 41 42, wtf 16” → [['kta', [41, 42]], ['wtf', [16]]] */
 export const sourcesOf = (from) => (!from || from === 'figure' ? [] : from.split(', ').map((part) => { const [id, ...pages] = part.split(' '); return [id, pages.map(Number)]; }));
 /** Everything a page says that has a text behind it. */
-export const saidOf = (t) => [t.use, ...(t.elsewhere ? [t.elsewhere] : []), ...t.steps, ...(t.part ? [...t.part.steps, t.part.check] : []), ...t.check, ...t.mistakes, ...t.schools];
+export const saidOf = (t) => [t.use, ...(t.elsewhere ? [t.elsewhere] : []), ...t.steps, ...(t.part ? [...t.part.steps, t.part.check] : []), ...t.check, ...t.mistakes, ...t.schools, ...(t.where || [])];
 /** The texts behind the whole page, with all their pages, in the order of layout/basics.json. */
 export function allSources(t, data) {
   const pages = new Map();
@@ -97,6 +99,10 @@ ${found.slice(0, FEW.forms).map(row).join('\n')}
 <p>${more > 0 ? `${more} more WT ${more === 1 ? 'form has' : 'forms have'} it too. ` : ''}<a href="/${LIST}?${search}">Search all lessons for “${esc(t.stance ? `${t.stance} stance` : t.technique)}”</a></p>`;
 }
 
+/** Where a technique is used that no lesson has. */
+const whereItIsUsed = (t) => `${t.where.map((said) => `<p>${esc(said.text)}</p>\n${said.links.map(([href, text]) => `<p><a href="${esc(href)}">${esc(text)}</a></p>`).join('\n')}`).join('\n')}
+<p>No lesson on this site has ${withArticle(small(t.name))}. The movement of this figure was made for this page.</p>`;
+
 /** A mistake, with the two pictures that “Find the mistake” has of it: one pair on a page, so that it stays short. */
 function mistakeLine(t, text) {
   const pair = mistakes().pairs.find((p) => p.page && p.technique === t.slug && p.mistake === text);
@@ -106,7 +112,7 @@ const pairLink = (t) => `<p class="mp-more"><a href="/find-the-mistake.html?move
 
 /** The address of a drill with this technique alone, or '' for the two stances that “Call the moves” does not call. */
 export function drillLink(t, drill = JSON.parse(read('data/drill.json'))) {
-  const id = drill.first.find((move) => move.slug === t.slug)?.id || drill.forms.find((f) => f.id === t.figure.form).moves.find((move) => move.ko === t.hangul)?.id;
+  const id = [...drill.first, ...(drill.extra || [])].find((move) => move.slug === t.slug)?.id || drill.forms.find((f) => f.id === t.figure.form)?.moves.find((move) => move.ko === t.hangul)?.id;
   if (!id) return '';
   const search = `?only=${id}`, choice = fromAddress(search, drill), moves = chosen(movesFor(drill, choice), choice);
   if (moves.length !== 1 || moves[0].id !== id) throw new Error(`${DATA}: drill.html${search} does not call ${t.slug} alone`);
@@ -121,12 +127,12 @@ export function renderPage(t, data, index = buildTechniqueIndex()) {
 <p class="bt-back"><a href="/${LIST}#basics">All basic techniques</a></p>
 <h1>${esc(fullName(t))}</h1>
 <p class="bt-names">${names(t)}</p>
-${t.elsewhere ? `<p class="bt-elsewhere">${esc(t.elsewhere.text)}${t.elsewhere.link ? ` <a href="${esc(t.elsewhere.link.href)}">${esc(t.elsewhere.link.text)}</a>` : ''}</p>\n` : ''}<p class="bt-care">Learn it with an instructor${t.look ? ', ' : ': slowly, '}with free space around you, and not against another person.${t.care ? ` ${esc(t.care)}` : ''}</p>
+${t.elsewhere ? `<p class="bt-elsewhere">${esc(t.elsewhere.text)}${t.elsewhere.link ? ` <a href="${esc(t.elsewhere.link.href)}">${esc(t.elsewhere.link.text)}</a>` : ''}</p>\n` : ''}<p class="bt-care">Learn it with an instructor${t.look && !isOwn(t) ? ', ' : ': slowly, '}with free space around you, and not against another person.${t.care ? ` ${esc(t.care)}` : ''}</p>
 </div></div>
 <div class="container bt-main">
 <div class="bt-side">
 <figure class="bt-stage">
-<div class="bt-figure" id="bt-figure" data-form="${t.figure.form}" data-pose="${t.figure.pose}" data-turn="${t.figure.turn}">
+<div class="bt-figure" id="bt-figure" ${isOwn(t) ? `data-move="${t.figure.move}"` : `data-form="${t.figure.form}" data-pose="${t.figure.pose}" data-turn="${t.figure.turn}"`}>
 <img class="bt-still" id="bt-still" src="/${stillFile(t)}" width="640" height="640" alt="${esc(t.still)}">
 <canvas class="bt-canvas" id="bt-canvas" role="img" aria-label="3D figure doing the ${esc(name)} again and again" hidden></canvas>
 <div class="bt-tools bt-run" id="bt-run" hidden><button type="button" class="bt-tool" id="bt-play">Pause</button> <button type="button" class="bt-tool" id="bt-slow" aria-pressed="false">Slower</button></div>
@@ -137,19 +143,19 @@ ${t.elsewhere ? `<p class="bt-elsewhere">${esc(t.elsewhere.text)}${t.elsewhere.l
 </div>
 </div>
 <p class="bt-wait" id="bt-wait" role="status"><span data-load-failed="The moving figure could not load.">The moving figure is on its way…</span> <span class="load-late"><span data-load-failed="">This can take a minute on a slow connection. </span><a href="">Reload the page</a></span></p>
-<noscript><link rel="stylesheet" href="/css/basic-noscript.css"><p class="bt-wait load-failed">The moving figure needs JavaScript. This picture shows the end of the move.</p></noscript>
+<noscript><link rel="stylesheet" href="/css/basic-noscript.css"><p class="bt-wait load-failed">The moving figure needs JavaScript. This picture shows the ${isOwn(t) ? 'kick' : 'end of the move'}.</p></noscript>
 </figure>
 <p class="bt-shows">${esc(t.shows)}</p>
 </div>
 <div class="bt-text">
 ${section('use', 'What it is', `<p>${esc(t.use.text)}${t.later ? ` ${whenItComes(t, index)}` : ''}</p>\n<p class="hear-note" id="bt-hear-note" hidden>Your device reads the Korean name. Press again to hear it more slowly. Your instructor may say it a little differently.</p>`)}${
-  section('steps', 'Step by step', `${list(t.steps.map((s) => `<strong>${esc(s.name)}.</strong> ${esc(s.text)}`), 'ol')}\n<p>Then practice it on the other side too. This is how WT (Kukkiwon) schools do it. Other styles can do it differently: ask your instructor.</p>${drillLink(t) && `\n<p class="bt-drill"><a href="${drillLink(t)}">Call the moves: a voice calls just this one</a></p>`}`)}${
+  section('steps', 'Step by step', `${list(t.steps.map((s) => `<strong>${esc(s.name)}.</strong> ${esc(s.text)}`), 'ol')}\n<p>Then practice it on the other side too. ${isOwn(t) ? 'Schools teach this kick in different ways: do it as your instructor shows it.' : 'This is how WT (Kukkiwon) schools do it. Other styles can do it differently: ask your instructor.'}</p>${drillLink(t) && `\n<p class="bt-drill"><a href="${drillLink(t)}">Call the moves: a voice calls just this one</a></p>`}`)}${
   t.part ? section(t.part.id, esc(t.part.name), `${list(t.part.steps.map((s) => esc(s.text)), 'ol')}\n<p>${esc(t.part.check.text)}</p>`) : ''}${
   section('check', 'Check yourself', `<p>${t.look ? esc(t.look) : `${t.group === 'kicks' ? 'Do it slowly' : 'Stand still at the end'} and look in a mirror.`}</p>\n${list(t.check.map((c) => esc(c.text)))}`)}${
   section('mistakes', 'Common mistakes', `${list(t.mistakes.map((m) => mistakeLine(t, m.text)))}${mistakes().pairs.some((p) => p.technique === t.slug) ? `\n${pairLink(t)}` : ''}`)}${
   t.schools.length ? section('schools', 'Names and differences', t.schools.map((s) => `<p>${esc(s.text)}</p>`).join('\n')) : ''}${
-  section('where', 'Where it comes in the WT forms', whereItComes(t, index))}${
-  section('sources', 'Sources', `<p>The steps are in our own words, from these texts. Which foot steps, and which side it starts with, is what the figure does. What the Korean name means is in the <a href="/glossary.html#${t.glossary}">Korean glossary</a>.</p>\n${list(allSources(t, data).map(sourceLine)).replace('<ul>', '<ul class="bt-sources">')}`)}<p class="bt-address">https://tkdflow.com/${pageFile(t)}</p>
+  isOwn(t) ? section('where', 'Where it is used', whereItIsUsed(t)) : section('where', 'Where it comes in the WT forms', whereItComes(t, index))}${
+  section('sources', 'Sources', `<p>The steps are in our own words, from these texts. ${isOwn(t) ? 'The Kukkiwon book says what the kick is, but not each step. The steps come from the other texts, and no organization has checked them.' : 'Which foot steps, and which side it starts with, is what the figure does.'} What the Korean name means is in the <a href="/glossary.html#${t.glossary}">Korean glossary</a>.</p>\n${list(allSources(t, data).map(sourceLine)).replace('<ul>', '<ul class="bt-sources">')}`)}<p class="bt-address">https://tkdflow.com/${pageFile(t)}</p>
 </div>
 </div>`;
 }
@@ -157,13 +163,13 @@ ${section('use', 'What it is', `<p>${esc(t.use.text)}${t.later ? ` ${whenItComes
 /** The overview in techniques.html. */
 export function renderOverview(data, index = buildTechniqueIndex()) {
   // data-names: with one of these typed in the finder, the link to the page stands above the results.
-  const card = (t, first = '') => `<li><a href="/${pageFile(t)}" data-kind="${t.group}" data-pose="${t.figure.form}/${t.figure.pose}" data-names="${esc([...(t.called ? [t.called] : []), t.name, t.roman, t.hangul, ...t.find].join('|'))}"><img src="/${stillFile(t)}" width="96" height="96" loading="lazy" alt=""><span><strong>${esc(fullName(t))}</strong> <span class="tb-names">${names(t)}</span>${first && `<span class="tb-names">${esc(first)}</span>`}</span></a></li>`;
+  const card = (t, first = '') => `<li><a href="/${pageFile(t)}" data-kind="${t.group}"${isOwn(t) ? '' : ` data-pose="${t.figure.form}/${t.figure.pose}"`} data-names="${esc([...(t.called ? [t.called] : []), t.name, t.roman, t.hangul, ...t.find].join('|'))}"><img src="/${stillFile(t)}" width="96" height="96" loading="lazy" alt=""><span><strong>${esc(fullName(t))}</strong> <span class="tb-names">${names(t)}</span>${first && `<span class="tb-names">${esc(first)}</span>`}</span></a></li>`;
   const group = (name, cards, id = '') => `<h3${id && ` id="basics-${id}"`}>${esc(name)}</h3>\n<ul class="tb-list" role="list">\n${cards.join('\n')}\n</ul>`;
   // What a beginner needs stands first, by kind. The rest has a list of its own, in the order in which the forms bring it.
   const order = index.forms.map((f) => f.id), later = data.techniques.filter((t) => t.later).map((t) => [t, firstForm(t, index)]).sort(([, a], [, b]) => order.indexOf(a.id) - order.indexOf(b.id));
   return `<p>Each page shows one technique again and again, says how to do it step by step, and lists what to check in a mirror. For the other techniques, use the list above: it leads to the lessons that show them.</p>
 <nav aria-label="Basic techniques">
-${[...data.groups.map((g) => group(g.name, data.techniques.filter((t) => t.group === g.id && !t.later).map((t) => card(t)), g.id)), group(data.later, later.map(([t, form]) => card(t, t.when?.card || `First in ${nameOf(form)}`)))].join('\n')}
+${[...data.groups.map((g) => group(g.name, data.techniques.filter((t) => t.group === g.id && !t.later && !isOwn(t)).map((t) => card(t)), g.id)), group(data.sparring, data.techniques.filter(isOwn).map((t) => card(t, 'No form in our lessons has it'))), group(data.later, later.map(([t, form]) => card(t, t.when?.card || `First in ${nameOf(form)}`)))].join('\n')}
 </nav>`;
 }
 
@@ -174,8 +180,9 @@ export const pageEntry = (t) => ({ file: pageFile(t), card: 'basics', key: 'form
 
 /** The figure is the quiz's, so its files are named once, there. Instead of the list of questions, this page reads one lesson. */
 function early(t) {
-  const files = /data-early="([^"]+)"/.exec(read(QUIZ))[1].split(' ').filter((file) => file !== '/data/move-quiz.json');
-  return [t.figure.form === 'taegeuk-1' ? '/js/animation/taegeuk-1-motion.js' : `/data/lessons/${t.figure.form}.json`, ...files].join(' ');
+  const quiz = /data-early="([^"]+)"/.exec(read(QUIZ))[1].split(' ').filter((file) => file !== '/data/move-quiz.json');
+  if (isOwn(t)) return ['/js/animation/sparring-kicks.js', ...quiz].join(' ');
+  return [t.figure.form === 'taegeuk-1' ? '/js/animation/taegeuk-1-motion.js' : `/data/lessons/${t.figure.form}.json`, ...quiz].join(' ');
 }
 const skeleton = () => `<!DOCTYPE html>
 <html lang="en-US"><head>

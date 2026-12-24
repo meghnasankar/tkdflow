@@ -60,6 +60,73 @@
    "note": "in German",
    "url": "https://www.itf-d.de/files/itf-d/downloads/taekwondo/deutsch/Tul%20Hefte/04%20Won-Hyo%20Tul%20Heft.pdf",
    "printed": true
+  },
+  "wtr": {
+   "publisher": "World Taekwondo",
+   "title": "Competition Rules and Interpretation, November 2026",
+   "url": "https://www.taekwondobond.nl/wp-content/uploads/WT-Competition-Rules-and-Interpretation-November-1-2026.pdf"
+  },
+  "pougin": {
+   "publisher": "Michel Pougin, Taekwondo Koblenz",
+   "title": "Tae Kwon Do Techniken richtig erklären, 2008",
+   "note": "in German",
+   "url": "http://www.taekwondo-koblenz.de/wp-content/uploads/2008/02/tkd_techniken_erklaeren.pdf"
+  },
+  "tkn": {
+   "publisher": "Taekwondo Nation",
+   "title": "Taekwondo spinning kicks",
+   "url": "https://www.taekwondonation.com/taekwondo-spinning-kicks/",
+   "web": true
+  },
+  "kurz": {
+   "publisher": "Thomas Kurz, Stadion",
+   "title": "Errors in basic kicks: back kick",
+   "url": "https://stadionbooks.com/errors-in-basic-kicks-back-kick/",
+   "web": true
+  },
+  "mookas": {
+   "publisher": "Mookas",
+   "title": "Lesson on the back kick",
+   "note": "in Korean",
+   "url": "https://mookas.com/news/991",
+   "web": true
+  },
+  "tkbk": {
+   "publisher": "Taekwondobase",
+   "title": "Guide to the kinds of kicks, 2026",
+   "note": "in Korean",
+   "url": "https://taekwondobase.com/taekwondo-kick-types-complete-guide/",
+   "web": true
+  },
+  "tkpb": {
+   "publisher": "Taekwondo Preschool",
+   "title": "Back kick",
+   "url": "https://www.taekwondopreschool.com/backkick.html",
+   "web": true
+  },
+  "tkpa": {
+   "publisher": "Taekwondo Preschool",
+   "title": "Axe kick",
+   "url": "https://www.taekwondopreschool.com/axekick.html",
+   "web": true
+  },
+  "jssm": {
+   "publisher": "Preuschl, Hassmann and Baca, Journal of Sports Science and Medicine, 2016",
+   "title": "A kinematic analysis of the jumping front-leg axe-kick in taekwondo",
+   "url": "https://www.jssm.org/jssm-15-92.xml%3EFulltext",
+   "web": true
+  },
+  "tagb": {
+   "publisher": "West Midlands TAGB",
+   "title": "Kicking secrets: the axe kick",
+   "url": "https://westmidstkd.co.uk/kicking-secrets-the-axe-kick/",
+   "web": true
+  },
+  "tutor": {
+   "publisher": "TKDTutor",
+   "title": "Axe kicks",
+   "url": "https://tkdtutor.blogspot.com/p/martial-arts-taekwondo-axe-kicks.html",
+   "web": true
   }
  },
  "groups": [
@@ -3535,6 +3602,288 @@
     }
    ],
    "still": "The end of the move: the figure stands on the bent right leg, with the left foot against the inside of the right knee and the left knee pointing to the front."
+  },
+  {
+   "slug": "back-kick",
+   "group": "kicks",
+   "name": "Back kick",
+   "hangul": "뒤차기",
+   "roman": "Dwi-chagi",
+   "glossary": "dwi-chagi",
+   "figure": {
+    "move": "back-kick"
+   },
+   "care": "Kick into the air with nobody near you, and don’t snap the knee straight. Look before you turn, and stop if your knee, hip or back hurts.",
+   "shows": "The figure turns to the right and kicks with the right foot. Then she goes back to where she began.",
+   "description": "Learn the taekwondo back kick (Dwi-chagi) step by step: look, turn your back to the target and push the heel straight back. With a 3D figure.",
+   "find": [
+    "spinning back kick",
+    "turning back kick",
+    "dwi chagi",
+    "dwichagi",
+    "dwit chagi",
+    "twi chagi",
+    "kick to the back"
+   ],
+   "use": {
+    "text": "You turn your back to the target, look over your shoulder and push the heel straight back.",
+    "from": "kkw 16, pougin 2, tkn"
+   },
+   "steps": [
+    {
+     "name": "Start",
+     "text": "Stand with your left foot in front, your body turned a little to the right and both fists up.",
+     "from": "figure"
+    },
+    {
+     "name": "Look",
+     "text": "Turn your head to the right first. Look over your right shoulder until you see the target.",
+     "from": "tkn, tkbk, kurz"
+    },
+    {
+     "name": "Turn",
+     "text": "Turn to the right on the balls of your feet and stop when your back is to the target. The heel of your left foot now points to it.",
+     "from": "pougin 2, tkn"
+    },
+    {
+     "name": "Knee",
+     "text": "Lift your right knee and fold the leg. The foot passes close to the standing leg.",
+     "from": "pougin 2, mookas, tkn, tkpb"
+    },
+    {
+     "name": "Kick",
+     "text": "Push the heel straight back to the target. The toes point down, and your upper body leans away from the kick.",
+     "from": "pougin 3, tkn, kurz"
+    },
+    {
+     "name": "Back",
+     "text": "Pull the leg back the same way. Put the foot down with control and turn to the front again.",
+     "from": "tkn, kurz"
+    }
+   ],
+   "part": {
+    "id": "easier",
+    "name": "An easier way to begin",
+    "steps": [
+     {
+      "text": "Do only the turn, without a kick: look, turn on the balls of your feet and stop with your back to the target.",
+      "from": "tkn"
+     },
+     {
+      "text": "Then add the knee. Hold the folded leg for two seconds without falling over.",
+      "from": "tkn"
+     }
+    ],
+    "check": {
+     "text": "When both are steady, add the kick. Do it slowly. Speed comes last.",
+     "from": "tkn"
+    }
+   },
+   "look": "You can’t see this kick in a mirror while you do it. Ask somebody to stand at your side, far enough away, or to film you from there.",
+   "check": [
+    {
+     "text": "You see the target before your foot leaves the floor.",
+     "from": "tkn, tkbk"
+    },
+    {
+     "text": "The kicking leg passes close to the standing leg.",
+     "from": "mookas, pougin 2, tkpb"
+    },
+    {
+     "text": "The heel goes first, and the toes point down.",
+     "from": "tkn, pougin 3"
+    },
+    {
+     "text": "Both fists stay up.",
+     "from": "tkn"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "You turn too far. Then the kick comes from the side, and it is no longer a back kick.",
+     "from": "pougin 3, tkn, mookas"
+    },
+    {
+     "text": "You kick before you see the target.",
+     "from": "tkn"
+    },
+    {
+     "text": "The knee goes out to the side, and the foot flies in a curve.",
+     "from": "tkn"
+    },
+    {
+     "text": "You hit with the ball of the foot instead of the heel.",
+     "from": "kurz"
+    }
+   ],
+   "schools": [
+    {
+     "text": "Teachers don’t agree about the eyes. Some look over the shoulder during the whole kick, and so does the figure. Others look first and keep the neck still while they kick, to be gentle with the spine. Ask your instructor.",
+     "from": "tkbk, kurz"
+    },
+    {
+     "text": "The Kukkiwon book names the stomach and the chest as targets. The figure kicks a little lower, about as high as the belt.",
+     "from": "kkw 16"
+    }
+   ],
+   "where": [
+    {
+     "text": "The back kick is a kick for sparring. World Taekwondo’s rules give 2 points for a kick to the chest protector and 4 for a turning kick. A back kick counts as a turning kick only if the head and shoulders turn with it.",
+     "from": "wtr 36 37",
+     "links": [
+      [
+       "/referee-guide.html",
+       "Referee guide: all the points"
+      ],
+      [
+       "/referee.html?scenario=wt-turning-trunk",
+       "Referee practice: give the points for a back kick"
+      ]
+     ]
+    }
+   ],
+   "still": "The figure stands on the left leg with her back to the target and looks over her right shoulder. The right leg is stretched straight back, with the heel first and the toes down."
+  },
+  {
+   "slug": "axe-kick",
+   "group": "kicks",
+   "name": "Axe kick",
+   "hangul": "내려차기",
+   "roman": "Naeryeo-chagi",
+   "glossary": "naeryeo-chagi",
+   "figure": {
+    "move": "axe-kick"
+   },
+   "care": "Kick into the air with nobody near you, and don’t snap the knee straight. Warm up first and begin low: this kick pulls hard on the backs of your thighs. Stop if they hurt.",
+   "shows": "The figure kicks with the right leg, puts the foot down in front and steps back. She kicks high: you don’t have to.",
+   "description": "Learn the taekwondo axe kick (Naeryeo-chagi) step by step: knee up, leg up, then straight down with the heel. With an easier way and a 3D figure.",
+   "find": [
+    "ax kick",
+    "naeryeo chagi",
+    "naeryeochagi",
+    "naeryo chagi",
+    "neryo chagi",
+    "downward kick"
+   ],
+   "use": {
+    "text": "You lift the leg high in front of you and bring it straight down. The heel or the sole hits from above.",
+    "from": "kkw 20, jssm, tkpa"
+   },
+   "steps": [
+    {
+     "name": "Start",
+     "text": "Stand with your left foot in front, your body turned a little to the right and both fists up.",
+     "from": "figure"
+    },
+    {
+     "name": "Knee",
+     "text": "Turn to the front and lift your right knee, with the leg folded.",
+     "from": "kkw 20, jssm"
+    },
+    {
+     "name": "Up",
+     "text": "Stretch the leg upward in front of you, only as high as you can with a straight back. Don’t snap the knee straight.",
+     "from": "kkw 20, tutor, tkpa"
+    },
+    {
+     "name": "Stand",
+     "text": "Your left foot points out a little and stays flat. Its knee is slightly bent.",
+     "from": "tkpa"
+    },
+    {
+     "name": "Down",
+     "text": "Bring the leg straight down in front of you. It stays long, and the heel goes first.",
+     "from": "kkw 20, jssm, tagb"
+    },
+    {
+     "name": "Land",
+     "text": "Slow down before the floor. Put the ball of the foot down softly in front of you, not the heel.",
+     "from": "tutor"
+    }
+   ],
+   "part": {
+    "id": "easier",
+    "name": "An easier way to begin",
+    "steps": [
+     {
+      "text": "Warm up first. Stretch the backs of your thighs only when you are warm.",
+      "from": "tkpa, tagb"
+     },
+     {
+      "text": "Hold on to a wall. Move the leg slowly up and slowly down again.",
+      "from": "tkbk"
+     }
+    ],
+    "check": {
+     "text": "Go a little higher only when this is easy. Height comes before speed.",
+     "from": "tkbk"
+    }
+   },
+   "check": [
+    {
+     "text": "Your back stays straight and does not lean forward or back.",
+     "from": "tutor, tagb, jssm"
+    },
+    {
+     "text": "The knee you stand on is slightly bent.",
+     "from": "tkpa"
+    },
+    {
+     "text": "The leg comes down straight in front of you, with the heel first.",
+     "from": "kkw 20, jssm"
+    },
+    {
+     "text": "The foot lands softly, with the ball first.",
+     "from": "tutor"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "You lift the leg too high. You can slip and fall backward, or hurt the back of your thigh.",
+     "from": "tkpa, tagb"
+    },
+    {
+     "text": "Your upper body leans forward.",
+     "from": "tagb"
+    },
+    {
+     "text": "The standing knee bends too much.",
+     "from": "tagb"
+    }
+   ],
+   "schools": [
+    {
+     "text": "The Kukkiwon book folds the knee first, and so does the figure. Some teachers begin with a straight leg.",
+     "from": "kkw 20, tutor"
+    },
+    {
+     "text": "The figure goes straight up and straight down. In sparring the leg can also come from the inside or the outside.",
+     "from": "kkw 20, tkpa"
+    }
+   ],
+   "where": [
+    {
+     "text": "The axe kick is a kick for sparring. The Kukkiwon book names the face and the shoulder as targets. World Taekwondo’s rules give 3 points for a kick to the head.",
+     "from": "kkw 20, wtr 36",
+     "links": [
+      [
+       "/referee-guide.html",
+       "Referee guide: all the points"
+      ]
+     ]
+    },
+    {
+     "text": "At many events, children and color belts may touch the head only lightly or not at all.",
+     "links": [
+      [
+       "/first-tournament.html#ft-parents-head",
+       "First tournament: where head contact is allowed"
+      ]
+     ]
+    }
+   ],
+   "still": "The figure stands on the left leg with a straight back and both fists up. The right leg is stretched upward in front of her, with the foot about as high as her face."
   }
- ]
+ ],
+ "sparring": "Kicks for sparring"
 }

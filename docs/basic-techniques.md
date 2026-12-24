@@ -29,6 +29,17 @@ A mistake on these pages can have two pictures beside it, “Not like this” an
 
 If a movement of the lessons is changed, `tests/basics.test.mjs` says which still pictures are old. Then read the page again before you take new pictures: its steps may no longer fit.
 
+## Kicks that no lesson has
+
+The back kick and the axe kick are kicks for sparring. No form in the lessons has them, so their figure has a movement of its own: `js/animation/sparring-kicks.js`.
+
+- In `layout/basics.json` their `figure` is `{ "move": "back-kick" }`, without a form and a pose. `where` says what the kick is used for, with links; it takes the place of the list of forms, and the page adds that no lesson has the kick. If a lesson brings it one day, a test says so.
+- They stand under "Kicks for sparring" in the overview. "Call the moves" offers them among the other WT moves that can be added (`extra` in `data/drill.json`), never in a ready set.
+- The Kukkiwon's Technical Terminology says in a few lines what each kick is. The steps come from teaching pages, and the page says that no organization has checked them. What could hurt somebody has two texts.
+- `hipLean` tips the hips of the figure forward or back (`js/animation/avatar-core.js`). Only these two kicks use it. Without it a leg that is stretched straight back does not come out of the hip.
+- Our own numbers, because no text gives one: the trunk leans by 50 degrees in the back kick, the heel stops at the height of the belt, the standing knee stays bent by about 15 degrees in both kicks, and the foot of the axe kick goes as high as the face.
+- `tests/sparring-kicks.test.mjs` measures them: the standing foot, the balance, the knees, ankles and neck, and what the steps say. After a change, look at every kick from three sides, moment by moment, before new still pictures are taken.
+
 ## Pages where the texts differ from each other
 
 The figure follows one of the texts. An instructor should know the other one.
@@ -47,6 +58,9 @@ The figure follows one of the texts. An instructor should know the other one.
 | Side kick | The standing foot turns by 140 degrees | 180 degrees (German cards, page 5); its toes point backward, without a number (guidelines, page 35). The page names the first |
 | Jump front kick | The first kick is at the height of the trunk or higher, the second one higher (Korea Taekwondo Association, page 53; German cards, page 12) | The first kick is a low one, a feint (Kukkiwon’s Technical Terminology, page 16). The page names both |
 | Roundhouse kick | The standing foot turns by 135 degrees, the least that is more backward than sideways | Its toes point backward (guidelines, page 34). The Kukkiwon’s own demonstration turns it by about 90 to 100 degrees |
+| Back kick | She looks over the shoulder during the whole kick (Taekwondobase; Taekwondo Preschool) | Look first, and do not turn the neck while kicking (Thomas Kurz). The page names both |
+| Back kick, the kicking foot | The toes point down and a little out | Straight down at best, often about 45 degrees (Michel Pougin, page 3) |
+| Axe kick | The knee is folded first (Technical Terminology, page 20) | The leg goes up straight (TKDTutor). The page names both |
 | High punch | The fist turns all along the way (Korea Taekwondo Association, page 44) | It turns only at the last moment (guidelines, page 24). The page names both |
 | Palm strike | The fingertips are tilted about halfway (45 degrees: Korea Taekwondo Association, page 57) | 30 to 45 degrees (German cards, page 16) |
 | Double uppercut | The fists start with the backs of the hands up (Korea Taekwondo Association, page 51); the elbows end at about 105 degrees | They start with the palm sides up, and the elbows end at about 120 degrees (guidelines, page 26). The page names both starts, and says "a little wider than a right angle" for the elbows |
@@ -60,6 +74,8 @@ The figure follows one of the texts. An instructor should know the other one.
 The middle punch shows the second of two punches (Taegeuk 3, pose 5), without a step. In the poses with a step the other arm is stretched out toward the target first, as both texts want it. Taegeuk 3 (13, 15) and Taegeuk 8 (3, 15) are the exception: the front foot only slides on after a block, and the arm that blocked stays bent. In Taegeuk 3 it costs points when it is stretched out (Korea Taekwondo Association, page 46).
 
 ## Left out, because the figure and a text differ
+
+The hook kick has no page yet: nobody has drawn it.
 
 | Technique | What the text says | What the figure does |
 | --- | --- | --- |

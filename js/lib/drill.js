@@ -69,7 +69,7 @@ export function movesFor(data, choice) {
   const first = data.first.map(fromFirst), part = (move) => choice.part === 'all' || move.kind === choice.part;
   const own = choice.set === 'first' ? first.filter(part) : form.moves.map((move) => fromForm(form, move)), more = new Map();
   // Never another style: its words, and often its moves, are different ones.
-  for (const move of [...(style === 'wt' ? first : []), ...data.forms.filter((f) => f.style === style).flatMap((f) => f.moves.map((m) => fromForm(f, m)))]) {
+  for (const move of [...(style === 'wt' ? [...first, ...(data.extra || []).map(fromFirst)] : []), ...data.forms.filter((f) => f.style === style).flatMap((f) => f.moves.map((m) => fromForm(f, m)))]) {
     if (!more.has(move.id) && !own.some((m) => m.id === move.id)) more.set(move.id, move);
   }
   return { style, form: choice.set === 'first' ? null : form, own, more: [...more.values()] };

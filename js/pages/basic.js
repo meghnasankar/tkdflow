@@ -6,13 +6,14 @@ import { hearButton, onKoreanVoice } from '../lib/say-korean.js';
 
 const $ = (id) => document.getElementById(id);
 const box = $('bt-figure'), canvas = $('bt-canvas'), wait = $('bt-wait');
+const shows = `This picture shows the ${box.dataset.move ? 'kick' : 'end of the move'}.`;
 let view = null, seen = true;
 
 function noFigure(reason) {
   view?.rest(true); view = null;
   canvas.hidden = $('bt-run').hidden = $('bt-views').hidden = true;
-  if (reason?.lost) { sayLost(wait, 'The moving figure did not arrive. This picture shows the end of the move.'); return; }
-  wait.hidden = false; wait.classList.add('load-failed'); wait.textContent = 'This browser can’t show the moving figure. This picture shows the end of the move.';
+  if (reason?.lost) { sayLost(wait, `The moving figure did not arrive. ${shows}`); return; }
+  wait.hidden = false; wait.classList.add('load-failed'); wait.textContent = `This browser can’t show the moving figure. ${shows}`;
 }
 /** She takes the picture's place, and the buttons come, once she stands there. */
 function ready() {
@@ -20,11 +21,11 @@ function ready() {
   canvas.classList.remove('is-waiting'); $('bt-run').hidden = $('bt-views').hidden = false;
 }
 async function start() {
-  const { form, pose, turn } = box.dataset;
+  const { form, pose, turn, move } = box.dataset;   // a kick that no lesson has (`move`) has a movement of its own
   let lib, clip;
   try {
     [lib, clip] = await Promise.all([import('../animation/move-view.js'),
-      import('../animation/move-clip.js').then((lesson) => lesson.loadClip({ form, n: Number(pose), turn: Number(turn) }))]);
+      move ? import('../animation/sparring-kicks.js').then((kicks) => kicks.kickClip(move)) : import('../animation/move-clip.js').then((lesson) => lesson.loadClip({ form, n: Number(pose), turn: Number(turn) }))]);
   } catch { noFigure({ lost: true }); return; }
   canvas.classList.add('is-waiting'); canvas.hidden = false;
   try {

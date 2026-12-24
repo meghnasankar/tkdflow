@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { lessonPoses, slug } from './build-technique-index.mjs';
-import { basics, motionOf } from './build-basics.mjs';
+import { basics, isOwn, motionOf } from './build-basics.mjs';
 import { kindOf, movesOf } from './form-news.mjs';
 import { titleOf } from '../js/lib/form-name.js';
 
@@ -112,14 +112,16 @@ export function buildDrill() {
   const lessonsMoves = new Map(forms.filter((f) => f.style === 'wt').flatMap((f) => f.moves).map((move) => [move.ko, move.id]));
   const { techniques, groups } = basics(), KIND = { stances: 'stance', blocks: 'block', hands: 'hand', kicks: 'kick' };
   // The basic techniques “for the later forms” are not for a beginner's first drill. Their blocks and strikes can be added: the forms have them.
-  const first = techniques.filter((t) => !t.later).map((t) => {
+  const first = techniques.filter((t) => !t.later && !isOwn(t)).map((t) => {
     // The same move has the same id as in the lessons, so that it stands in the list once. Two official names for the high block: the lessons have the other.
     const id = lessonsMoves.get(t.hangul) || (t.slug === 'high-block' ? 'high-block' : idOf(t.name));
     const { pose } = lessonPoses(lessons.find((f) => f.id === t.figure.form))[t.figure.pose - 1];
     // Kukkiwon's stances are called without a side: a class says “front stance”, and the foot in front follows from the step.
     return lean({ id, slug: t.slug, name: t.name, ko: t.hangul, roman: t.roman, kind: KIND[t.group], side: t.group === 'stances' ? '' : sideOf(pose.korean), jump: /\bjump\b/i.test(t.name) });
   });
-  return { groups: groups.map(({ id, name }) => ({ id: KIND[id], name })), first, forms };
+  // Kicks that no form has: they can be added, and are in no ready set. Both figures kick with the right leg.
+  const extra = techniques.filter(isOwn).map((t) => ({ id: idOf(t.name), slug: t.slug, name: t.name, ko: t.hangul, roman: t.roman, kind: KIND[t.group], side: 'right' }));
+  return { groups: groups.map(({ id, name }) => ({ id: KIND[id], name })), first, extra, forms };
 }
 export const render = (data) => `${JSON.stringify(data)}\n`;
 

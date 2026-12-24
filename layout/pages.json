@@ -337,6 +337,24 @@
       "description": "Learn the taekwondo crane stance (Hakdari-seogi) step by step: stand on one bent leg, with the other foot against the inside of the knee. With a 3D figure."
     },
     {
+      "file": "techniques/back-kick.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/back-kick.html",
+      "sitemap": true,
+      "title": "How to do a back kick in taekwondo — TKDflow",
+      "description": "Learn the taekwondo back kick (Dwi-chagi) step by step: look, turn your back to the target and push the heel straight back. With a 3D figure."
+    },
+    {
+      "file": "techniques/axe-kick.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/axe-kick.html",
+      "sitemap": true,
+      "title": "How to do an axe kick in taekwondo — TKDflow",
+      "description": "Learn the taekwondo axe kick (Naeryeo-chagi) step by step: knee up, leg up, then straight down with the heel. With an easier way and a 3D figure."
+    },
+    {
       "file": "companions.html",
       "key": "forms",
       "path": "/companions.html",
