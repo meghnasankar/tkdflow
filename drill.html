@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-US"><head>
+<!-- layout:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call the moves: a taekwondo practice drill — TKDflow</title>
+<meta name="description" content="Put your phone down and practice: the page calls blocks, punches and kicks in English or Korean, shows each move and leaves you time to do it.">
+<link rel="canonical" href="https://tkdflow.com/drill.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TKDflow">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Call the moves: a taekwondo practice drill — TKDflow">
+<meta property="og:description" content="Put your phone down and practice: the page calls blocks, punches and kicks in English or Korean, shows each move and leaves you time to do it.">
+<meta property="og:url" content="https://tkdflow.com/drill.html">
+<meta property="og:image" content="https://tkdflow.com/assets/social/drill.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TKDflow: Call the moves. A drill with a voice, hands free. The figure of the lessons does a front kick, beside a card with the words 앞차기, Front kick.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tkdflow.com/assets/social/drill.jpg">
+<meta name="twitter:image:alt" content="TKDflow: Call the moves. A drill with a voice, hands free. The figure of the lessons does a front kick, beside a card with the words 앞차기, Front kick.">
+<meta name="theme-color" content="#0D1B2A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/js/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Practice","item":"https://tkdflow.com/practice.html"},{"@type":"ListItem","position":2,"name":"Call the moves","item":"https://tkdflow.com/drill.html"}]}</script>
+<!-- /layout:head -->
+<link rel="stylesheet" href="/css/content.css">
+<link rel="stylesheet" href="/css/drill.css">
+<script defer src="/js/load-check.js" data-early="/data/drill.json"></script>
+<script type="module" src="/js/pages/drill.js"></script>
+</head><body data-page="practice">
+<!-- layout:header -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="navbar">
+  <div class="container">
+    <a href="/" class="navbar-logo" data-nav="home">
+      <span class="logo-icon" aria-hidden="true">道</span>
+      <span>TKDflow</span><span class="kr" lang="ko">태권도 플로우</span><span class="sr-only">, home</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Open menu</span><span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" aria-label="Main">
+      <ul class="nav-links" id="site-nav">
+        <li><a href="/" data-nav="home">Home</a></li>
+        <li><a href="/forms.html" data-nav="forms">Forms Library</a></li>
+        <li><a href="/practice.html" data-nav="practice" class="active" aria-current="page">Practice <span class="nav-note">Words, belts, tests, class tools</span></a></li>
+        <li><a href="/community.html" data-nav="community">Community</a></li>
+        <li><a href="/competitions.html" data-nav="events">Events</a></li>
+        <li><a href="/referee-guide.html" data-nav="referee">Referee training</a></li>
+        <li><a href="/search.html" data-nav="search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg> Search</a></li>
+        <li class="nav-account" id="nav-account"><a href="/auth.html" class="btn btn-secondary btn-sm nav-account-link">Account</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /layout:header -->
+<main id="main" tabindex="-1">
+ <div class="page-hero dr-hero"><div class="container"><p class="section-label on-dark">Practice at home or in class</p><h1>Call the moves</h1><p>Choose, put your phone down and practice. The page calls one move after another, as an instructor does in class, and shows it in large letters.</p></div></div>
+
+ <div class="container content-narrow dr-page" id="dr-page">
+  <section class="dr-end" id="dr-end" aria-labelledby="dr-end-title" hidden>
+   <h2 id="dr-end-title" tabindex="-1"></h2>
+   <p id="dr-end-time"></p>
+   <p class="dr-buttons"><button type="button" class="btn btn-primary" id="dr-again">Again</button> <button type="button" class="btn btn-secondary" id="dr-change">Change something</button></p>
+   <h3 id="dr-end-list-title">What was called</h3>
+   <ol class="dr-called" id="dr-called" aria-labelledby="dr-end-list-title"></ol>
+  </section>
+  <div class="dr-room" id="dr-room">
+   <noscript><p class="dr-note">Calling the moves needs JavaScript, which is turned off in this browser. The <a href="/techniques.html#basics">basic moves, step by step</a> can be read without it.</p></noscript>
+   <div class="dr-note dr-wait" id="dr-wait" role="status"><span data-load-failed="The moves could not load.">Getting the moves ready…</span> <span class="load-late"><span data-load-failed="">This can take a minute on a slow connection. Still nothing after that? </span><a href="">Reload the page</a></span></div>
+   <form class="dr-setup" id="dr-setup" hidden>
+    <fieldset class="dr-sets">
+     <legend>What should be called?</legend>
+     <div class="dr-choice"><input type="radio" name="set" id="dr-set-first" value="first" checked><label for="dr-set-first"><strong>First moves</strong> <span>The basic moves of WT</span></label></div>
+     <div class="dr-choice"><input type="radio" name="set" id="dr-set-form" value="form"><label for="dr-set-form"><strong>Moves of my form</strong> <span>Each move of one form</span></label></div>
+     <div class="dr-choice"><input type="radio" name="set" id="dr-set-runs" value="runs"><label for="dr-set-runs"><strong>Two or three in a row</strong> <span>Short pieces of one form</span></label></div>
+    </fieldset>
+    <div class="dr-field" id="dr-part-field"><label for="dr-part">Which first moves?</label><select id="dr-part"></select></div>
+    <div class="dr-field" id="dr-form-field" hidden><label for="dr-form">Which form?</label><select id="dr-form"></select></div>
+    <details class="dr-moves" id="dr-moves"><summary id="dr-moves-title">Add or take out single moves</summary><div id="dr-moves-list"></div></details>
+    <details class="dr-moves dr-set" id="dr-set"><summary id="dr-set-title">Voice, time, sides: <span id="dr-set-now">English and Korean, 6 seconds a move, 5 minutes</span></summary><div class="dr-set-in">
+    <fieldset class="dr-row">
+     <legend>How should they be called?</legend>
+     <div class="dr-choice"><input type="radio" name="say" id="dr-say-both" value="both" checked><label for="dr-say-both">English and Korean</label></div>
+     <div class="dr-choice"><input type="radio" name="say" id="dr-say-en" value="en"><label for="dr-say-en">English</label></div>
+     <div class="dr-choice"><input type="radio" name="say" id="dr-say-ko" value="ko"><label for="dr-say-ko">Korean</label></div>
+    </fieldset>
+    <div class="dr-pair">
+     <div class="dr-field"><label for="dr-pace">Time for each move</label><select id="dr-pace" aria-describedby="dr-pace-note"><option value="4">4 seconds</option><option value="6" selected>6 seconds</option><option value="8">8 seconds</option><option value="12">12 seconds</option></select><p class="dr-small" id="dr-pace-note"></p></div>
+     <div class="dr-field"><label for="dr-minutes">How long</label><select id="dr-minutes"><option value="2">2 minutes</option><option value="5" selected>5 minutes</option><option value="10">10 minutes</option><option value="0">Until I stop it</option></select></div>
+    </div>
+    <fieldset class="dr-row dr-two" id="dr-sides">
+     <legend>Left and right</legend>
+     <div class="dr-choice"><input type="radio" name="sides" id="dr-sides-turns" value="turns" checked><label for="dr-sides-turns"><strong id="dr-turns-name">By turns</strong> <span id="dr-turns-note">The picture changes sides each time</span></label></div>
+     <div class="dr-choice"><input type="radio" name="sides" id="dr-sides-called" value="called"><label for="dr-sides-called"><strong>Called</strong> <span>“Left low block”</span></label></div>
+    </fieldset>
+    <div class="dr-checks">
+     <div class="dr-check"><input type="checkbox" id="dr-next-on"><label for="dr-next-on">Show what comes next</label></div>
+     <div class="dr-check"><input type="checkbox" id="dr-light"><label for="dr-light">Light screen, for a bright room</label></div>
+    </div>
+    </div></details>
+    <p class="dr-voice" id="dr-voice" role="status"></p>
+    <p class="dr-safe" id="dr-safe"><strong>Before you start:</strong> <a href="/warm-up.html">warm up</a>, make sure there is room to kick on all sides, and stop if something hurts.</p>
+    <div class="dr-buttons"><button type="submit" class="btn btn-primary btn-lg" id="dr-start" aria-describedby="dr-safe">Start</button> <button type="button" class="btn btn-secondary" id="dr-copy">Copy a link to this drill</button></div>
+    <p class="dr-few" id="dr-few" role="status"></p>
+   </form>
+  </div>
+
+  <section class="content-section dr-about" aria-labelledby="dr-about-title">
+   <h2 id="dr-about-title">Good to know</h2>
+   <ul class="dr-list">
+    <li>A tap on the picture stops the drill for a moment. On a keyboard, the space bar does the same, the arrow keys go back and on, and <kbd>Esc</kbd> ends it.</li>
+    <li>Every move of your set comes once before one comes again.</li>
+    <li>No sound? Turn up the volume, and turn off silent mode on your phone.</li>
+    <li>The names are read by a voice of your own device. The words are not sent anywhere.</li>
+    <li>In class, open this page on the TV or projector. The words grow with the screen.</li>
+    <li>Pieces of two or three moves stand like that in the form. The turns between them are left out.</li>
+    <li>Some moves have two names. The lessons say “inside block,” and the pages of the basic moves say “middle inward block.” In Korean, a high block is Ollyeo-makgi or Eolgul-makgi.</li>
+    <li>In ITF patterns, the names in English are the ITF’s own where our lessons use another word. Songahm forms have the names of ATA’s form sheets.</li>
+   </ul>
+   <p>Not sure how a move goes? <a href="/techniques.html#basics">Basic moves, step by step</a> shows each one slowly. <a href="/move-quiz.html">Which move is this?</a> asks for the names, and the <a href="/scoreboard.html">round timer</a> keeps the time for kicking rounds.</p>
+  </section>
+ </div>
+
+ <section class="dr-board" id="dr-board" aria-labelledby="dr-board-title" hidden>
+  <h2 class="sr-only" id="dr-board-title" tabindex="-1">The moves are being called</h2>
+  <div class="dr-see" id="dr-see">
+   <div class="dr-pictures" id="dr-pictures"></div>
+   <div class="dr-words" id="dr-words"><div class="dr-names" id="dr-names"></div></div>
+   <p class="dr-count" id="dr-count" aria-hidden="true" hidden></p>
+  </div>
+  <p class="dr-coming" id="dr-coming" hidden></p>
+  <div class="dr-line" aria-hidden="true"><span id="dr-line"></span></div>
+  <p class="dr-state" id="dr-state"></p>
+  <p class="dr-mute" id="dr-mute" hidden></p>
+  <p class="sr-only" id="dr-said" role="status"></p>
+  <div class="dr-tools">
+   <button type="button" id="dr-back">Back</button>
+   <button type="button" class="dr-main" id="dr-pause">Pause</button>
+   <button type="button" id="dr-skip">Next</button>
+   <button type="button" id="dr-stop">End</button>
+  </div>
+ </section>
+</main>
+<!-- layout:footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="logo">TKDflow<span>.</span></p>
+        <p>A free taekwondo learning resource created by Meghna Sankar from her training and research.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="/start-here.html">Start here</a></li>
+          <li><a href="/first-class.html">Your first class</a></li>
+          <li><a href="/forms.html">Forms library</a></li>
+          <li><a href="/techniques.html">Find a technique</a></li>
+          <li><a href="/techniques.html#basics">Basic moves, step by step</a></li>
+          <li><a href="/companions.html">Print a form</a></li>
+          <li><a href="/history.html">History of taekwondo</a></li>
+          <li><a href="/videos.html">Video gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Practice</h2>
+        <ul>
+          <li><a href="/practice.html">All practice pages</a></li>
+          <li><a href="/learning.html">My learning</a></li>
+          <li><a href="/warm-up.html">Warm up</a></li>
+          <li><a href="/next-move.html">What comes next?</a></li>
+          <li><a href="/drill.html">Call the moves</a></li>
+          <li><a href="/find-the-mistake.html">Find the mistake</a></li>
+          <li><a href="/move-quiz.html">Which move is this?</a></li>
+          <li><a href="/glossary.html">Korean words</a></li>
+          <li><a href="/words.html">Practice the words</a></li>
+          <li><a href="/belts.html">Belts in order</a></li>
+          <li><a href="/belt-test.html">Belt test checklist</a></li>
+          <li><a href="/practice-plan.html">Practice plan</a></li>
+          <li><a href="/theory.html">Theory questions</a></li>
+          <li><a href="/form-draw.html">Draw a form</a></li>
+          <li><a href="/compare.html">Compare two forms</a></li>
+          <li><a href="/school-forms.html">My school’s forms</a></li>
+          <li><a href="/scoreboard.html">Round timer and scoreboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Events</h2>
+        <ul>
+          <li><a href="/competitions.html">Events</a></li>
+          <li><a href="/first-tournament.html">First tournament guide</a></li>
+          <li><a href="/referee-guide.html">Referee guide</a></li>
+          <li><a href="/referee.html">Referee practice</a></li>
+        </ul>
+        <h2>Community</h2>
+        <ul>
+          <li><a href="/community.html">Discussions</a></li>
+          <li><a href="/community.html?view=resources">Learning resources</a></li>
+          <li><a href="/lesson-faq.html">Lesson questions &amp; answers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>About</h2>
+        <ul>
+          <li><a href="/about.html">About &amp; project status</a></li>
+          <li><a href="/founder.html">Meet Meghna</a></li>
+          <li><a href="/about.html#privacy">Privacy</a></li>
+          <li><a href="/about.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-current-year>2026</span> TKDflow</span>
+      <span>Free to use · No ads</span>
+    </div>
+  </div>
+</footer>
+<!-- /layout:footer -->
+</body></html>

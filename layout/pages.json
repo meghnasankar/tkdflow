@@ -26,8 +26,8 @@
       "path": "/practice.html",
       "sitemap": true,
       "name": "Practice and guides",
-      "title": "Taekwondo practice: words, belts and belt tests — TKDflow",
-      "description": "Taekwondo practice besides the forms: Korean words, basic moves, belts in order, a belt test checklist, theory questions, and tools for a class."
+      "title": "Practice taekwondo at home: warm-up, moves, words — TKDflow",
+      "description": "Practice taekwondo at home: a warm-up, exercises for the order and the names of moves, Korean words, belts in order, belt tests, and tools for a class."
     },
     {
       "file": "forms.html",
@@ -373,6 +373,16 @@
       "name": "Practice plan for a test or tournament",
       "title": "Taekwondo practice plan for a test or tournament — TKDflow",
       "description": "Choose your taekwondo forms and the day of your belt test or tournament. Get a day-by-day practice plan to check off, print or add to a calendar."
+    },
+    {
+      "file": "warm-up.html",
+      "card": "warm-up",
+      "key": "practice",
+      "path": "/warm-up.html",
+      "sitemap": true,
+      "name": "Warm up",
+      "title": "Taekwondo warm-up: 6 minutes, step by step — TKDflow",
+      "description": "Warm up for taekwondo at home: ten easy steps with a clock and a moving figure, from marching to slow, low kicks. Also in 3 minutes, or on paper."
     },
     {
       "file": "compare.html",
@@ -1066,6 +1076,34 @@
       "sitemap": true,
       "title": "Which taekwondo move is this? A quiz in 3D — TKDflow",
       "description": "Watch a 3D figure do one block, strike, kick or stance and pick its name from four. Ten questions a round, from WT, ITF and ATA forms."
+    },
+    {
+      "file": "next-move.html",
+      "card": "next-move",
+      "key": "practice",
+      "path": "/next-move.html",
+      "sitemap": true,
+      "title": "What comes next? Learn the order of a form — TKDflow",
+      "description": "Learn a taekwondo form by heart: see one move and pick the next from three pictures. Part by part or mixed, for 23 poomsae, ITF patterns and ATA forms."
+    },
+    {
+      "file": "drill.html",
+      "card": "drill",
+      "key": "practice",
+      "path": "/drill.html",
+      "sitemap": true,
+      "name": "Call the moves: taekwondo practice drill",
+      "title": "Call the moves: a taekwondo practice drill — TKDflow",
+      "description": "Put your phone down and practice: the page calls blocks, punches and kicks in English or Korean, shows each move and leaves you time to do it."
+    },
+    {
+      "file": "find-the-mistake.html",
+      "card": "find-the-mistake",
+      "key": "practice",
+      "path": "/find-the-mistake.html",
+      "sitemap": true,
+      "title": "Find the mistake: taekwondo stances and kicks — TKDflow",
+      "description": "Two pictures of one taekwondo move: one is right, one has a mistake. Train your eye on WT (Kukkiwon) stances, blocks, punches and kicks."
     },
     {
       "file": "scoreboard.html",

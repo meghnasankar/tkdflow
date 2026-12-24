@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
 import { addDays, localDay } from '../js/lib/practice-plan.js';
-import { nextHidden, parseSaved, scrollNeeded, lineUp, testLabels, testSheet } from '../js/lib/test-yourself.js';
+import { nextHidden, parseSaved, scrollNeeded, lineUp, testSheet } from '../js/lib/test-yourself.js';
+import { testLabels } from '../js/lib/place-words.js';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const lessons = JSON.parse(read('data/forms.json')).filter((f) => f.lessonUrl).map((f) => f.id);
@@ -403,7 +404,7 @@ test('the link in each lesson opens the text version ready for the test: every p
     // Both ways to the text version stand above the list of the poses, first the one to practice with.
     const links = [...html.matchAll(/<p class="move-panel-link"><a href="([^"]+)">([^<]+)<\/a><\/p>/g)].map((m) => ({ at: m.index, href: m[1], text: m[2] })), test = links.find((l) => l.href === `/companions/${id}.html#test`);
     const list = html.indexOf('id="move-list"'), text = links.find((l) => l.href === `/companions/${id}.html`);
-    assert.equal(test?.text, 'Test yourself: which move comes next?', id);
+    assert.equal(test?.text, 'Test yourself: say the next move', id);
     assert.equal(text?.text, 'Text version with pictures, to read or print', id);
     assert.ok(test.at < text.at && text.at < list, `${id}: above the poses, practice first`);
     assert.match(read(`companions/${id}.html`), /<div class="cp-poses-head" id="test"><h2 id="cp-poses-title">Movements<\/h2>/, `${id}: without JavaScript the link leads to the poses`);

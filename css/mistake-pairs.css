@@ -1,0 +1,10 @@
+/* Two pictures side by side, the mistake and the right way: in the list of find-the-mistake.html and on the pages of the basic techniques. */
+.mp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; max-width: 420px; margin: 8px 0; }
+.mp-two figure { display: flex; flex-direction: column; min-width: 0; margin: 0; }
+.mp-two img { display: block; width: 100%; height: auto; border: 2px solid; border-radius: var(--radius-sm); background: #d3dde6; }
+.mp-two .mp-wrong img { border-color: #991B1B; border-style: dashed; }
+.mp-two .mp-right img { border-color: #1E7B3A; }
+.mp-two figcaption { padding-top: 4px; color: var(--gray-600); font-size: .92rem; line-height: 1.35; overflow-wrap: break-word; }
+.mp-two .mp-wrong strong { color: #991B1B; }
+.mp-two .mp-right strong { color: #14532D; }
+.mp-two strong { display: block; }

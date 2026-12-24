@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {installDom,settle} from './helpers/mini-dom.mjs';
 import {parseInto} from './helpers/mini-html.mjs';
-import {hearButton,hush,koreanVoice,onKoreanVoice,reading} from '../js/lib/say-korean.js';
+import {englishVoice,hearButton,hush,koreanVoice,onKoreanVoice,reading,say} from '../js/lib/say-korean.js';
 import {questionsFor} from '../js/lib/theory.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8'),json=p=>JSON.parse(read(p));
@@ -209,4 +209,29 @@ test('the privacy text says what happens to the word, and the sign of the button
  assert.match(read('css/first-class.css'),/\.fc-words dt span\[lang\] \{[^}]*--font-kr/,'only the Korean word is set in the Korean letters, not the line about a voice that did not start');
  assert.ok(Number(read('styles.css').match(/\.hear\.is-saying \{[^}]*radial-gradient\(circle, var\(--disc\) ([\d.]+)px/)[1])<=16,'the disc does not cover the end of the word beside it');
  assert.match(read('styles.css'),/\.hear \{[^}]*min-width: 44px; min-height: 44px/);
+});
+
+test('English words are read by an English voice of the device, never by an online or a joke voice',t=>{
+ const en=(name,more={})=>({name,voiceURI:name,lang:'en-US',localService:true,default:false,...more});
+ assert.equal(englishVoice([en('Bubbles'),en('Zarvox'),en('Samantha'),en('Daniel',{lang:'en-GB'})]).name,'Samantha');
+ assert.equal(englishVoice([en('Cloud',{localService:false}),YUNA]),null);assert.equal(englishVoice([en('Bells'),en('Daniel',{lang:'en_GB'})]).name,'Daniel');
+ dom(t);const s=speech(t,[YUNA,en('Samantha')]),ends=[];say([{lang:'en',text:'Low block',rate:.95},'아래막기'],{rate:.85,onEnd:how=>ends.push(how)});
+ assert.deepEqual([s.last.text,s.last.lang,s.last.rate,s.last.voice.name],['Low block','en-US',.95,'Samantha']);s.whole();assert.deepEqual([s.last.text,s.last.lang,s.last.rate],['아래막기','ko-KR',.85]);s.whole();assert.deepEqual(ends,['done']);
+});
+
+test('a voice that never tells the end is given up after the time that the word can need: letters count less than syllables',t=>{
+ dom(t);const s=speech(t,[YUNA,{name:'Samantha',voiceURI:'Samantha',lang:'en-US',localService:true,default:false}]),real=globalThis.setTimeout,waits=[];
+ globalThis.setTimeout=(fn,ms)=>{waits.push([fn,ms]);return 0;};t.after(()=>{globalThis.setTimeout=real;});
+ say([{lang:'en',text:'Roundhouse kick',rate:.95},'돌려차기'],{rate:.85,onEnd(){}});s.begin();assert.equal(Math.round(waits.at(-1)[1]),Math.round((1500+15*100)/.95));
+ waits.at(-1)[0]();assert.equal(s.last.text,'돌려차기');s.begin();assert.equal(Math.round(waits.at(-1)[1]),Math.round((1500+4*400)/.85));
+});
+
+test('a word that begins after it was stopped is silenced',t=>{
+ dom(t);const s=speech(t);say(['하나'],{rate:1,onEnd(){}});hush();const n=s.canceled;s.speaking=true;s.last.onstart();assert.equal(s.canceled,n+1);
+ say(['둘'],{rate:1,onEnd(){}});const old=s.last;s.speaking=true;hush();say(['셋'],{rate:1,onEnd(){}});const m=s.canceled;old.onstart();assert.equal(s.canceled,m,'the next word is not cut off with it');
+});
+
+test('who asked is told which word failed: the first voice that does not start, or the second',t=>{
+ dom(t);const s=speech(t,[YUNA,{name:'Samantha',voiceURI:'Samantha',lang:'en-US',localService:true,default:false}]),ends=[],words=[{lang:'en',text:'Low block',rate:.95},'아래막기'],go=()=>say(words,{rate:.85,onEnd:(how,at)=>ends.push([how,at])});
+ go();s.last.onerror();go();s.whole();s.last.onerror();go();s.whole();s.whole();assert.deepEqual(ends,[['failed',0],['failed',1],['done',1]]);
 });

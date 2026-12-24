@@ -154,7 +154,7 @@ test('with large letters the player’s buttons keep their words whole, and none
  assert.ok(Number(/min-width: ([\d.]+)ch/.exec(rule('.lesson-clock'))?.[1])>=13.54);
 });
 test('the links above and below the poses stand one to a line, with no dot left hanging',async()=>{
- const p=await lesson();try{const lines=p.env.doc.querySelectorAll('.move-panel-link');assert.equal(lines.length,5);for(const line of lines){assert.equal(line.querySelectorAll('a').length,1);assert.equal(line.textContent,line.querySelector('a').textContent);}}finally{await p.stop();}
+ const p=await lesson();try{const lines=p.env.doc.querySelectorAll('.move-panel-link');assert.equal(lines.length,6);for(const line of lines){assert.equal(line.querySelectorAll('a').length,1);assert.equal(line.textContent,line.querySelector('a').textContent);}}finally{await p.stop();}
 });
 
 /* ── without JavaScript ── */

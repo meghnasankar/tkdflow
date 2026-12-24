@@ -906,6 +906,7 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
 .page-line > span { background: var(--navy); }   /* on the light picture the dark part is what is left */
 .lesson-mat .player-region > .mat-words { display: grid; grid-area: 3 / 1; align-content: center; min-width: 0; min-height: 0; margin: 8px 12px; overflow: hidden; color: var(--white); cursor: pointer; }
 .mat-name { color: var(--white); font-weight: 800; line-height: 1.08; text-align: center; overflow-wrap: normal; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.mat-name, .mat-name * { transition: none !important; }   /* measured by the script: even the 0.01 ms for less motion (styles.css) would give it the old size */
 .mat-number { display: inline-block; min-width: 1.15em; padding: 0 .22em; border-radius: .2em; background: var(--white); color: var(--navy); }
 .lesson-mat .player-region > .lesson-controls { display: flex; grid-area: 4 / 1; flex-wrap: nowrap; padding: 4px 10px 8px; }
 .lesson-mat .lesson-controls > .lesson-ctrl { flex: none; }

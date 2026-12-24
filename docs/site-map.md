@@ -15,7 +15,7 @@ A short map for whoever adds or renames a page. `tests/ways.test.mjs` checks the
 ## The lists
 
 - **Header** (`layout/header.html`): sections only. “Home” is shown in the folded menu; in the wide header the logo leads there (its name for a screen reader ends in “home”, and it is marked as the current page there), because the row has no room for more. The words beside “Practice” are shown in the folded menu only. Measure at 941 px with a member signed in before you add an entry.
-- **Practice** (`practice.html`): every page beside the lessons, grouped by what it is for. It is a list of links and nothing else.
+- **Practice** (`practice.html`): every page beside the lessons, grouped by what it is for. It is a list of links and nothing else. The exercises stand in the order of a practice, here, in the footer and in the learning resources: warm up, (the lessons,) what comes next, call the moves, find the mistake, which move is this. A group has at most eight lines, so that it can be looked through on a phone.
 - **Footer** (`layout/footer.html`): every page that search engines may list, and My learning. Lessons, text versions, technique pages and event pages stand in their own lists: `forms.html`, `companions.html`, `techniques.html`, `competitions.html`.
 - **Explore TKDflow** (`index.html`): six cards, three or four links each. Only what people ask for most.
 - **Learning resources** (`data/community.json`): the pages for learners with one sentence each. The search page calls it “All the guides and tools”.

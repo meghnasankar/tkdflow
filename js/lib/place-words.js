@@ -24,3 +24,9 @@ export const ofTotal = (label, total) => label.replace(/^Movements? \S+/, `$& of
 export const placeName = (label, index) => (label ? label.replace('Movement', 'movement') : index ? 'the return to ready' : 'the ready position');
 /** The label where there is little room, as on a printed chart: “14 (kick)”. */
 export const shortLabel = (label) => label.replace(/^Movements? /, '');
+
+/** The labels where somebody is asked for the move: “Movement 14 (kick)” would tell the answer, so it becomes “Movement 14 (1 of 2)”. */
+export function testLabels(labels) {
+  const bases = labels.map((text) => text.replace(/ \([^)]+\)$/, ''));
+  return labels.map((text, i) => (bases[i] === text ? text : `${bases[i]} (${i - bases.indexOf(bases[i]) + 1} of ${bases.filter((base) => base === bases[i]).length})`));
+}

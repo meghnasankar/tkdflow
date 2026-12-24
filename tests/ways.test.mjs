@@ -19,7 +19,7 @@ test('the footer leads to every page that is to be found; only pages that belong
 
 test('the page Practice names every page of its section, and the menu marks Practice on each of them',()=>{
  const here=new Set(practice.map(l=>l.file)),mine=pages.filter(p=>p.key==='practice').map(p=>p.file);
- for(const f of ['words','glossary','move-quiz','belts','belt-test','practice-plan','theory','form-draw','learning','school-forms','scoreboard','first-class'])assert.ok(mine.includes(`${f}.html`),f);
+ for(const f of ['words','glossary','move-quiz','next-move','drill','find-the-mistake','belts','belt-test','practice-plan','theory','form-draw','learning','school-forms','scoreboard','first-class'])assert.ok(mine.includes(`${f}.html`),f);
  for(const f of mine.filter(f=>f!=='practice.html'))assert.ok(here.has(f),`${f} is not on practice.html`);
  for(const f of mine)assert.match(read(f),/<a href="\/practice\.html" data-nav="practice" class="active"/,f);
  // An anchor in one of these lines, or in the ways of the home page, is really on the page it names.
@@ -32,9 +32,9 @@ test('the first screen of the home page has the first lesson, then one way for e
  assert.deepEqual(links(ways).map(l=>[l.href,l.text]),[['forms.html','All forms by belt'],['belt-test.html','My belt test'],['start-here.html#sh-path-parent','I’m a parent'],['start-here.html#sh-path-teacher','I teach a class']]);
 });
 
-test('Start here has a path for the one who teaches: a class before its belt test, list, a lesson for all to see, names, sheets, clock and events',()=>{
+test('Start here has a path for the one who teaches: how to start a class, a class before its belt test, list, a lesson for all to see, names, sheets, clock and events',()=>{
  const path=read('start-here.html').match(/<h3 id="sh-path-teacher"[^]*?<\/ol>/)[0];
- assert.deepEqual(links(path.replaceAll('href="#','href="/start-here.html#')).map(l=>l.href),['practice-plan.html','theory.html','belts.html','school-forms.html','forms.html','start-here.html#sh-tv','move-quiz.html','companions.html','scoreboard.html','competitions.html']);
+ assert.deepEqual(links(path.replaceAll('href="#','href="/start-here.html#')).map(l=>l.href),['warm-up.html','drill.html','next-move.html','practice-plan.html','theory.html','belts.html','school-forms.html','forms.html','start-here.html#sh-tv','move-quiz.html','companions.html','scoreboard.html','competitions.html']);
 });
 
 test('on Start here a link that names a lesson tool leads to that tool, clear of the header, not to the top of the long list',()=>{
@@ -69,4 +69,18 @@ test('each lesson leads to what a belt test asks besides the form, with this for
   const want=[`belt-test.html?form=${f.id}#bt-plan`,...(f.category==='ata'?[]:[`words.html?org=${f.category}`,`theory.html?form=${f.id}`])];
   assert.deepEqual(links(line).map(l=>l.href),want,f.id);
  }
+});
+
+test('the exercises stand in one order in Practice, the footer and the learning resources: first the warm-up, then the form, last the names',()=>{
+ const want=['warm-up.html','next-move.html','drill.html','find-the-mistake.html','move-quiz.html'],cards=JSON.parse(read('data/community.json')).posts.map(p=>p.url);
+ const inOrder=(list,where)=>{const at=want.map(f=>list.indexOf(f));assert.ok(at[0]>=0,where);assert.deepEqual(list.filter(f=>want.includes(f)),want,where);};
+ inOrder(footer.map(l=>l.file),'footer');inOrder(cards,'learning resources');
+ const first=read('practice.html').match(/<section aria-labelledby="pr-now">[^]*?<\/section>/)[0];
+ assert.deepEqual(links(first).map(l=>l.file),['warm-up.html','forms.html',...want.slice(1)]);
+ for(const group of mainOf(read('practice.html')).match(/<ul>[^]*?<\/ul>/g))assert.ok(links(group).length<=8,'a short group can be looked through on a phone');
+});
+
+test('“What comes next?” is one page, and the test on the text version has another name',()=>{
+ for(const {file} of pages)assert.doesNotMatch(plain(read(file)),/which move comes next/i,file);
+ assert.match(read('layout/lesson-poses.html'),/#test">Test yourself: say the next move<\/a>/);
 });

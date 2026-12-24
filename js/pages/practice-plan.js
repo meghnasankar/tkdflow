@@ -16,7 +16,7 @@ import { downloadCalendar } from '../lib/event-calendar.js';
 import { planCalendar } from '../lib/practice-calendar.js';
 import { qrCode } from '../lib/qr.js';
 import { codePicture } from '../lib/qr-picture.js';
-import { AIMS, DAYS_A_WEEK, MINUTES, MORE_KEY, MOST_PLANS, STORAGE_KEY, USUAL, addDays, addressOf, afterwards, choiceProblem, choiceWords, cleanName, createPlanStore, dayWords, firstDay, isOver, keepsLink, linkCode, linkOf, listed, localDay, newCode, newPlan, planCode, planOf, planTitle, formsTitle, practiceDays, readAddress, sameDays, setDone, dayText, linesOf, shortName, spreadAgain, standWords, whereNow } from '../lib/practice-plan.js';
+import { AIMS, DAYS_A_WEEK, MINUTES, MORE_KEY, MOST_PLANS, STORAGE_KEY, USUAL, addDays, addressOf, afterwards, choiceProblem, choiceWords, cleanName, createPlanStore, dayWords, firstDay, isOver, keepsLink, lasting, linkCode, linkOf, listed, localDay, newCode, newPlan, planCode, planOf, planTitle, formsTitle, practiceDays, readAddress, sameDays, setDone, dayText, linesOf, shortName, spreadAgain, standWords, whereNow } from '../lib/practice-plan.js';
 
 const $ = (id) => document.getElementById(id);
 const store = createPlanStore();
@@ -48,7 +48,7 @@ function input(attributes, on, checked) {
 /* ---------- the plan ---------- */
 
 const together = (text) => text.replace(/(Taegeuk|part) (?=\d)/g, '$1\u00a0');   // the number stays on the line of its form
-const tasksOf = (session, aim) => h('ul', { class: 'pp-tasks' }, linesOf(session.tasks, forms, aim, !got && !unsaved && !session.kept ? (mine.marks || {}) : null).map((line) => h('li', {}, line.map((piece) => (piece.href ? h('a', { href: piece.href }, together(piece.text)) : piece.text ? h('span', { class: 'pp-aside' }, piece.text) : piece)))));
+const tasksOf = (session, aim) => h('ul', { class: 'pp-tasks' }, linesOf(session.tasks, forms, aim, !got && !unsaved && !session.kept ? (mine.marks || {}) : null).map((line) => h('li', {}, line.map((piece) => (piece.onScreen ? h('span', { class: 'pp-screen' }, piece.onScreen, h('a', { href: piece.href }, piece.text)) : piece.href ? h('a', { href: piece.href }, together(piece.text)) : piece.text ? h('span', { class: 'pp-aside' }, piece.text) : piece)))));
 const minutes = ({ minutes: n }) => `about ${n} minutes`;
 
 function tick(session, key, words) {
@@ -60,7 +60,7 @@ function tick(session, key, words) {
 let early = '';
 function renderToday(view, plan) {
   const { choice } = view, now = whereNow(plan, today), parts = [];
-  const block = (title, session, ticked) => [h('h3', {}, title), h('p', { class: 'pp-small' }, minutes(session), !session.done && '. Warm up first, and stop if something hurts.'), tasksOf(session, choice.aim), ticked && !got && tick(session, 'today', 'Done')];
+  const block = (title, session, ticked) => [h('h3', {}, title), h('p', { class: 'pp-small' }, minutes(session), !session.done && ['. ', h('a', { href: '/warm-up.html' }, 'Warm up'), ' first, and stop if something hurts.']), tasksOf(session, choice.aim), ticked && !got && tick(session, 'today', 'Done')];
   if (choice.date === today) parts.push(h('h3', {}, `Today is your ${AIMS[choice.aim].toLowerCase()}`), h('p', {}, 'Do your form once if you like. If you slip later, go on with the next move.'));
   else if (choice.date && choice.date < today) parts.push(h('h3', {}, 'The day has passed'), h('p', {}, 'Make a new plan when you know what comes next. It takes the place of this one.'));
   else {
@@ -131,7 +131,7 @@ function renderPaper(view, { sessions }) {
   const { choice } = view, link = location.origin + location.pathname + linkOf(view), code = link === onPaper ? null : qrCode(link);
   if (link !== onPaper) replaceChildren($('pp-code'), code && code.length <= FINEST && [codePicture(code, 'pp-code-svg', 'QR code with the link to this plan'), h('p', {}, 'Point a phone’s camera here to open this plan.')]);
   onPaper = link;
-  const used = new Set(sessions.flatMap((s) => linesOf(s.tasks, forms, choice.aim).flat()).filter((piece) => piece.href).map((piece) => piece.href.split(/[?#]/)[0]));
+  const used = new Set(sessions.flatMap((s) => linesOf(s.tasks, forms, choice.aim).flatMap(lasting)).filter((piece) => piece.href).map((piece) => piece.href.split(/[?#]/)[0]));
   const where = PLACES.filter(([page]) => [...used].some((path) => (page ? path.startsWith(page) : of(path.slice(1, -5))))).map(([, words]) => words);
   $('pp-paper').textContent = `This plan was made at tkdflow.com/practice-plan.html.${where.length ? ` Where to find what it names: ${where.join('; ')}.` : ''}`;
 }
@@ -424,7 +424,7 @@ async function copyLink(plan, name = '', row = null) {
   const turn = copies;
   const { ok } = await copyText(url, { clipboard: navigator.clipboard });
   if (turn !== copies) return;
-  $('pp-copied').textContent = ok ? `${name ? `Link to “${name}” copied` : 'Link copied'}. It opens this plan without your checkmarks.` : 'The link could not be copied by itself. Copy it from the box.';
+  $('pp-copied').textContent = ok ? `${name ? `Link to “${name}” copied` : 'Link copied'}. It opens this plan without your checkmarks${Object.keys(plan.marks || {}).length ? ' and without the movements you marked' : ''}.` : 'The link could not be copied by itself. Copy it from the box.';
   $('pp-copy-box').hidden = ok;
   if (ok) $('pp-copied').scrollIntoView?.({ block: 'nearest', behavior: 'instant' });   // on a phone it can stand just below the screen
   if (!ok) { $('pp-url').value = url; $('pp-url').focus(); $('pp-url').select?.(); }

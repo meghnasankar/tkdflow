@@ -1,0 +1,96 @@
+/* Warm up (warm-up.html). Builds on content.css. The sheet of paper is in warm-up-print.css. */
+.page-hero.wu-hero { padding: 20px 0 16px; }
+.wu-hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
+.wu-hero p { max-width: none; margin-top: 6px; font-size: .98rem; }
+.content-narrow.wu-main { padding-top: 16px; }
+.wu-main h2 { margin-bottom: 10px; font-size: clamp(1.4rem, 3vw, 1.85rem); }
+.wu-small { color: var(--gray-600); font-size: .92rem; line-height: 1.5; }
+.wu-note { margin-bottom: 12px; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--gray-100); }
+
+.wu-go { margin-bottom: 36px; padding: 16px; border: 2px solid var(--navy); border-radius: var(--radius); background: var(--white); scroll-margin-top: 84px; }
+.wu-choice { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 20px; }
+.wu-lengths { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; border: 0; }
+.wu-lengths legend { padding: 0 0 6px; color: var(--navy); font-weight: 700; }
+.wu-pick { position: relative; display: flex; cursor: pointer; }
+.wu-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wu-pick > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 8px; min-height: 52px; padding: 6px 14px; border: 1px solid var(--gray-400); border-radius: var(--radius-sm); background: var(--white); color: var(--gray-800); text-align: center; }
+.wu-pick input:checked + span { border-color: var(--navy); background: var(--navy); color: var(--white); }
+.wu-pick input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
+.wu-choice .btn { min-height: 52px; min-width: 8.5rem; }
+.wu-go .wu-small { margin-top: 12px; }
+.wu-wait:not(.load-failed *) { margin-top: 0; }
+.wu-care { margin-bottom: 18px; padding: 12px 16px; border-left: 3px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--gold-light); color: #713F12; line-height: 1.55; }
+
+.wu-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 20px; list-style: none; counter-reset: wu; }
+.wu-step { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: flex-start; padding: 12px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); counter-increment: wu; }
+.wu-step img { flex: none; width: max(96px, min(34%, 150px)); height: auto; aspect-ratio: 1; border-radius: var(--radius-sm); background: #e8edf1; }
+.wu-step-text { flex: 1 1 9rem; min-width: 0; }   /* very large letters go below the picture instead of beside it */
+.wu-step h3 { color: var(--navy); font-size: 1.1rem; line-height: 1.3; }
+.wu-step h3::before { content: counter(wu) ". "; }
+.wu-step p { margin-top: 5px; color: var(--gray-600); font-size: .95rem; line-height: 1.5; }
+.wu-step .wu-time { margin-top: 1px; color: var(--red-dark); font-weight: 700; }
+.wu-say, .wu-step strong { color: var(--gray-800); }
+.wu-say { font-weight: 600; }
+.wu-paper-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.wu-stretches, .wu-sources { display: grid; gap: 10px; margin-top: 14px; padding-left: 22px; list-style: disc; color: var(--gray-600); line-height: 1.6; }
+.wu-stretches strong, .wu-sources strong { color: var(--gray-800); }
+.wu-sources { font-size: .95rem; }
+.wu-sources a { padding: 3px 0; }
+.wu-address { display: none; }
+@media (max-width: 760px) { .wu-list { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .wu-choice, .wu-choice .btn, .wu-lengths { width: 100%; min-width: 0; } .wu-pick { flex: 1 1 8rem; } .wu-pick > span { width: 100%; } }
+
+/* ── Do it with me ── The view fills the screen and is read from three meters away, with the phone on the floor: the clock, the name and the sentence are
+   as large as the room allows (js/pages/warm-up.js), and everything beside them is small. */
+.wu-run { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; overflow: auto; overscroll-behavior: contain; background: var(--navy); color: var(--white);
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); touch-action: manipulation; }
+.wu-run[open] { display: grid; gap: 6px 12px; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(110px, 34%) minmax(130px, 1fr) auto auto auto;
+  grid-template-areas: "count end" "stage stage" "words words" "next next" "line line" "tools tools"; }
+.wu-run p { color: var(--white); }
+.wu-run::backdrop { background: var(--navy); }
+.wu-count { grid-area: count; align-self: center; line-height: 1.25; font-size: min(max(1.15rem, 2.8vw), 26px); font-weight: 700; }
+.wu-end { grid-area: end; }
+.wu-stage { grid-area: stage; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 10px; min-height: 0; }
+.wu-figure { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: var(--radius-sm); background: linear-gradient(#e9edf1 50%, #496b8e 50%); }   /* wall and floor go on beside the square picture */
+.wu-figure img, .wu-figure canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.wu-clock { align-self: center; font-size: min(31vw, 23vh); font-weight: 800; white-space: nowrap; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+.wu-words { grid-area: words; min-width: 0; min-height: 0; overflow: hidden; overflow-wrap: normal; }
+.wu-name { font-weight: 800; line-height: 1.04; letter-spacing: -.01em; }
+.wu-does { margin-top: 8px; font-weight: 600; line-height: 1.18; }
+/* styles.css gives everything a very short transition for reduced motion. The size of a letter would then still be the old one while fit() measures it. */
+.wu-name, .wu-does { transition: none !important; }
+.wu-next { grid-area: next; font-size: min(max(1.15rem, 2.8vw), 26px); font-weight: 600; line-height: 1.3; }
+.wu-line { grid-area: line; height: 8px; overflow: hidden; border-radius: 4px; background: rgba(255,255,255,.25); }
+.wu-line span { display: block; width: 100%; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+.wu-tools { grid-area: tools; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+.wu-button { display: inline-flex; flex: 1 1 auto; align-items: center; justify-content: center; min-width: 64px; min-height: 52px; padding: 8px 14px; border: 2px solid rgba(255,255,255,.6); border-radius: var(--radius-sm); color: var(--white); font-size: min(1.05rem, 22px); font-weight: 700; line-height: 1.2; text-align: center; }
+.wu-end { align-self: start; min-height: 44px; }
+.wu-pause { flex-grow: 2; border-color: var(--white); background: var(--white); color: var(--navy); }
+.wu-run :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; box-shadow: none; }
+.wu-run.is-paused .wu-clock { opacity: .6; }
+.wu-run.is-over .wu-words { grid-row: 1 / 5; grid-column: 1 / -1; }
+.wu-run.is-over .wu-line { visibility: hidden; }
+
+/* A phone on its side: the figure left, the words beside it, the buttons in a column at the right edge. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .wu-run[open] { grid-template-columns: minmax(0, 34%) minmax(0, 1fr) auto; grid-template-rows: auto minmax(120px, 1fr) auto auto;
+    grid-template-areas: "stage count end" "stage words tools" "stage next tools" "line line tools"; }
+  .wu-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 4px; }
+  .wu-clock { font-size: min(17vw, 34vh); line-height: .95; }
+  .wu-tools { flex-direction: column; flex-wrap: nowrap; padding-top: 0; }
+  .wu-tools .wu-button { min-height: 44px; }
+  .wu-run.is-over .wu-words { grid-row: 1 / 4; grid-column: 1 / 3; }
+}
+/* A large screen, for a class: the same as the phone on its side. */
+@media (min-width: 900px) and (min-height: 561px) {
+  .wu-run[open] { padding: 20px 28px; gap: 12px 28px; grid-template-columns: minmax(0, 40%) minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "stage count end" "stage words words" "stage next next" "line line line" "tools tools tools"; }
+  .wu-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .wu-clock { font-size: min(16vw, 28vh); }
+  .wu-tools { justify-content: center; }
+  .wu-tools .wu-button { flex: 0 1 14rem; }
+}
+@media (forced-colors: active) {
+  .wu-pick input:checked + span { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+  .wu-line { border: 1px solid CanvasText; } .wu-line span { background: Highlight; forced-color-adjust: none; }
+}

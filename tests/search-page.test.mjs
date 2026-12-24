@@ -71,6 +71,9 @@ run('a screen reader hears the number of answers once, after the typing has stop
  const line=p.$('ss-said');assert.equal(line.getAttribute('role'),'status');assert.equal(p.$('ss-summary').getAttribute('role'),null);assert.equal(p.$('ss-summary').getAttribute('aria-live'),null);
  await p.type('kor');await p.type('koryo');assert.equal(line.textContent,'','not while the words change');
  await wait(950);assert.match(line.textContent,/for “koryo”\.$/);
+ // With Enter the count gets the focus and is read out by that. What was said about the words before may not stay in the page.
+ p.$('ss-q').value='kicks';p.$('ss-q').form.dispatchEvent(p.event('submit',{bubbles:true,cancelable:true}));await settle();
+ assert.equal(p.doc.activeElement.id,'ss-summary');assert.match(p.$('ss-summary').textContent,/for “kicks”\.$/);await wait(950);assert.doesNotMatch(line.textContent,/koryo/);
 });
 
 run('nothing is called missing before the events are looked through','?q=quillfeather',{hold:true},async p=>{

@@ -7998,3 +7998,165 @@ Five reviews (code, words, screens, paper, and kept data) and two walks through 
 - "My learning" moves more than before while it loads on a phone with a slow connection (0.24; 0.11 before), because the forms come first now.
 - On a tablet held sideways the name of the move begins higher or lower from move to move in full screen, as on a laptop.
 - Wishes of the visitors for later: a button for practice without hands beside Play, a list to jump to a movement in full screen, the ITF's own names first in ITF lessons, a finder for kicks with pictures, one place that says how to move everything to a new phone.
+
+## 24 December 2026 — Release 11: warm up, call the moves, what comes next, find the mistake
+
+Four pages for practice at home and in class. Each was built, then tried and reviewed before it was put together, and once more afterward.
+
+### One order for the practice pages
+
+- **The Practice page, the footer and the learning resources** name the pages in the order of a practice: warm up, learn a form with its lesson, then what comes next, call the moves, find the mistake, the names, words, belts and theory. One line at each page says for whom it is.
+- **The names tell the pages apart.** "Test yourself: say the next move" hides the text of a form; "What comes next?" gives three answers to choose from; "Which move is this?" asks for the name.
+- **Teachers** find a way to start a class at the top of their part of start-here.html.
+- Each of the four pages has a share picture of its own.
+
+### Warm up
+
+**New page `/warm-up.html`.** Ten easy steps before practice at home, about six minutes, or six steps in three minutes.
+
+- **The steps.** March, easy jog, arm circles, heel lifts, knee lifts, hip openers, small knee bends, low leg swings, slow low kicks, front stance and punch. Each has one or two sentences, how it feels, an easier way and a picture. No neck circles, no jumps, no bouncing, no held stretches before practice. On a hard floor the page says to march instead of jogging.
+- **Do it with me.** “Start” counts 3-2-1. Then clock, name and sentence fill the screen, with a soft tone at each change and the next step below. The sentence also says when to change legs or sides, as often as the figure does it, because it is all that somebody on the mat or with a screen reader gets. Pause (also with a tap anywhere), Back, Next, End. After the phone slept, the right step is shown. The screen stays on where the browser allows it.
+- **The figure** does all ten steps. Each move was looked at in film strips from the front and from the side. She comes only after “Start”. With reduced motion she stands still, and without 3D the picture of the step stays. When Pause is pressed before she has loaded, she comes standing still.
+- **After practice.** Three calm stretches, about 20 seconds on each side, in words only: she has no wall to lean on, so a picture would look odd.
+- **When not to.** Above the Start button: stop with pain, dizziness or feeling unwell; after an injury, an illness or a long break ask the doctor first.
+- **On paper.** One sheet, Letter or A4, in the chosen length.
+- **The ways to it.** Practice plan, belt test, tournament guide, first class, the help for hands-free practice, the Practice page (twice: also “for the wall”), the footer, the learning resources and the search (“stretching” found nothing before).
+- **Kept in the browser:** only the chosen length. The privacy text says so.
+
+**An instructor has not read the routine.** Please read first:
+
+1. Steps 9 and 10, the slow kicks and the front stance with a punch. The sources have kicks, squats and air punches in warm-ups, but not these two steps in this form.
+2. The three-minute form. It is shorter than every source advises: at least 5 or 6 minutes, and about 15 to 20 for sports (Connecticut Children’s; the FIFA 11+ warm-up for soccer takes 20). The page gives these times and says that the 3 minutes are our own choice. The six-minute form is short for sports too.
+3. “Why move first and stretch later?” The sources do not fully agree. Most say held stretches belong after practice. One children’s hospital says that newer studies see no problem with them inside a full warm-up. Both stand there.
+4. Hip openers and leg swings for small children: is “hold on to a wall” enough?
+
+**Sources, all linked on the page:** NHS (warming up, stretching after), British Heart Foundation, Harvard Health (two pages), Children’s Mercy, the FIFA 11+ warm-up for soccer, Dartmouth-Hitchcock, World Taekwondo coaching material 2025, Nemours KidsHealth, Connecticut Children’s, American Academy of Orthopaedic Surgeons, Cedars-Sinai, familydoctor.org. Children’s Mercy and FIFA 11+ both describe the hip openers: knee up, turned out to the side, one leg after the other. Children’s Mercy and Connecticut Children’s were read as text, not in their original layout. The order and the seconds are our own.
+
+**The lessons’ hands-free view had a fault, now repaired.** With reduced motion, the name of the movement was sometimes cut off and sometimes tiny. The warm-up view had the same fault. In both, the letters now have the same size with and without reduced motion.
+
+**Checked.** 320, 390, 402, 768, 1280 wide, 750 x 292 and 844 x 390; letters at 200 %; keyboard; contrast theme; reduced motion (all ten steps in a row at 402 x 680, 750 x 292 and 1280 x 800, and two movements of a lesson at 402 x 680); a figure that arrives late, after Pause; no JavaScript; 3D files blocked; the page’s own script lost. A whole round was run with a fast clock: each step was announced once.
+
+**Open.**
+- Not tried on a real phone, in Safari or Firefox, or with a real screen reader. The distance of three meters was worked out from the size of the letters, not tried: on a phone held upright the capitals of the name are about 7 mm high and those of the sentence about 5 mm. That is just enough for good eyes. The clock is much larger, and a tablet has room to spare.
+- On an iPhone with the ring switch on silent the tone may not be heard. The change is seen all the same.
+
+
+### What comes next? Learn the order of a form
+
+**New page `/next-move.html`.** A learner sees the move that was just done and picks the one that follows from three pictures with names. It covers all 23 forms.
+
+- **Choice.** Form, one part or the whole form, and “From the start, move by move” or “Mixed: in any order” (up to ten questions out of the part or the form that was chosen). The form studied last in this browser is chosen already, unless the browser holds an account’s sign-in: then the places here could be somebody else’s. The first part is chosen, because a whole Koryo has 51 questions. `?form=taegeuk-3&part=2` opens a part ready to start; `part=all` is the whole form and `way=mixed` the mixed round.
+- **Answers.** They are moves of the same form: the same move with the other side or another turn first, then moves from close by. The turn is part of the answer. If the same move is done at several places of a form, whatever follows it at one place is never a wrong answer at another, so somebody who thinks of the other place is not marked wrong for it. Two moves whose names or pictures are nearly the same are never shown together (a low block and “Low block + middle punch”, a measuring punch and a middle punch, an inside block and a backfist). Two turns that differ only in size, or that end facing the same way, are not either.
+- **After an answer.** The right move stands there large. Right: one word and “Next”. It goes on by itself only if the visitor chose that; the check mark can also be changed while a round waits. Wrong: the sentence of the lesson, what was chosen, and a link to the pose. The question comes again at the end, with other answers, until it is right.
+- **The end.** How many were known at once; each missed place with two small pictures and a link that repeats just this step in the lesson (the return to ready has no movement number, so its link repeats the last part, and the text says so); “Only the missed ones”, “Again”, “Next part” (after the last part “The whole form, mixed”). No points. The round stays in the tab; the privacy text says so.
+- **Counting.** The words come from the text versions, so the count is that of the lesson. A kick and a punch in one movement are two questions, in order. The ready position is given, and the last question is the return to it.
+- **Ways to it.** Practice, footer, learning resources, each lesson beside its list of poses, “Test yourself” on each text version, and the end of “Which move is this?”. Back from there to the names quiz too.
+- **Keys and screen readers.** 1 to 3 answer, Enter goes on. The focus goes to the new text, so it is read once. Without JavaScript the page leads to the text versions.
+
+**How it is made.** `scripts/build-next-move.mjs` writes `data/next-move.json` with the allowed pairs of wrong answers for each place. The rules are there and not in the page, so every question that can be asked is in the file and is tested.
+
+**Checked.** A test reads all 725 places and every pair: three different answers, one of them right. The pairs whose pictures are most alike were looked at. A whole Koryo was played with real presses at 402 x 680 (61 questions with the repeated ones), and one round each at 320, 390, 402, 750 x 292, 768, 844 x 390, 1024 and 1280. At 320 px every place of every form fits on one screen when answered right. All 3,613 sets of answers were put into the page at 27 combinations of window and letter size, from 320 x 568 to 1280 x 800 and with letters at 100, 150 and 200 %: no word is cut off and nothing goes past the side. The list of answers has no fixed height for this reason: with large letters it grows with its words, and one scrolls. In long narrow windows and on small tablets held upright the answers are only as high as they need to be. A part was played with the keyboard alone. The page loads about 400 KB unpacked, 75 KB of it scripts, and then about 4 KB for each picture.
+
+**Open.**
+- Not tried on a real phone, in Safari or Firefox, or with a real screen reader.
+- On a phone held sideways (750 x 292) the lower edge of “Next” can be about 14 px below the screen after a wrong answer.
+- Whether children find a round fun has not been tried with children.
+
+### Call the moves (drill.html)
+
+A new page for practice at home and in class. The visitor chooses, puts the phone down, and the page calls one move after another.
+
+**What is called.** Three ready sets. “First moves” are the four groups of basic techniques on Find a technique (22 moves; the jump is left out). “Moves of my form” has each technique of one form once, at the first pose that shows it, for all 23 forms. “Two or three in a row” has short pieces of one form, always poses that follow each other there without a change of direction, with the name of the form on the screen; the mirrored repeat of a piece is not listed twice. Under “Add or take out single moves” every move can be chosen, and moves of other forms of the same style can be added. Styles are never mixed.
+
+**The names.** They come from the lessons. WT moves have Kukkiwon’s Korean name; where the lessons use one English name for two official techniques (two kinds of elbow strike, for example) the drill tells them apart as the “New in this form” lists do. ITF moves have the ITF’s own English word where our lesson has another one: “rising block”, “fingertip thrust”, “high side block”, “upper elbow strike”, “upset punch”. Two ITF words would be the name of two different moves here, so the part of the arm stands before them, as in the Korean name: “knifehand guarding block”, “double forearm high block”. Our own word stands beside it in small letters. The Korean ITF names are called without the stance. In “Two or three in a row” each move has the Korean name of its own pose, so Baro and Bandae (which arm it is) are the same as in the lesson. Songahm forms have the names of ATA’s form sheets, in English only.
+
+**How it is called.** English, Korean or both; 4, 6, 8 or 12 seconds for a move (half as much again for each further move in a row; a line below the choice says how many seconds a piece of two or three gets); 2, 5 or 10 minutes, or until it is stopped. Left and right go by turns, with the picture turning too, or are called (“Left low block”, “왼 아래막기”; the ITF word for right is written “Orun”). The choice stays in the browser, stands in the address and can be copied as a link. The privacy text on About says so.
+
+**The voice.** The names are read by a voice of the visitor’s own device, the same way as the Korean words elsewhere on the site; online voices are never used. English is new there, by the same rule. If the voice for a language is missing, one sentence says so before the start, the words are shown and a short tone sounds. If a voice does not start, a tone sounds, and the next call tries the voice again, because a slow phone can be late once. After two times in a row that voice is left alone, and one line in the drill says so: “The voice did not start. A tone sounds instead.” English and Korean are counted apart, so one can go on without the other. “Go on” after a pause tries again. If the voice needs longer than the time for a move, it is not cut off, and two seconds are left after it. Some ITF moves have only a romanized name in our sources, so the Korean voice does not read them; the page says that too.
+
+**The drill.** Three, two, one, then each move with its picture and its name as large as the screen allows, a line that gets shorter, the time that is left and, if wanted, what comes next. Dark by default, with a light screen for a bright room. Back, Pause, Next and End; a tap on the picture pauses, the space bar does the same, the arrow keys go back and on, Escape and the browser’s Back end it. The screen stays awake where the browser can do that. Every move of the set comes once before one comes again, and none comes twice in a row. A page in the background, or a phone that slept, pauses. Nothing is said after Pause or End. At the end stand the number of moves and a list with a link to each move, and the window stands at that result, also after End, Escape and the browser’s Back.
+
+**Safety.** One sentence before the start: warm up, make sure there is room to kick, stop if something hurts. No ready set has a jump; in the lists it is marked and has to be chosen.
+
+**Less motion.** For visitors who asked their device for less motion, the site gives every element a transition of 0.01 ms. The names were measured before they had their new size, so they were cut off or tiny by turns. The names have no transition now. The large view for the mat in the lessons had the same fault from before, and it is repaired in the same way (one line in css/lesson.css).
+
+**The ways to it.** Practice, the footer, the card in the learning resources, Find a technique near its head, the path for teachers on Start here, one line under “More help” in the practice plan, and five phrases in the search.
+
+**Checked.** In a desktop browser that imitates phone sizes: 320, 360, 390, 402, 430, 560, 600, 768, 960, 1024, 1280 and 1920 px wide, a phone sideways (750 × 292), letters at 200 percent, reduced motion, a contrast theme and no JavaScript. Whole drills of two minutes were played with a stand-in voice at eight times the speed; no voice, a voice that never starts, one that ends late, a hidden page and refused storage were tried as well. The size of the names with less motion (390 × 664, 402 × 680, 750 × 292, 1920 × 1080) and the place in the page after the drill (five sizes; its natural end, End, Escape and Back) were measured in the browser, before and after the repair. Each rule has a test that fails without it; the one for less motion checks that the rule is in the style sheets, because the tests have no real layout.
+
+**Open.**
+- Not tried on a real phone or in Safari: how the real voices sound, whether the first word comes at once, and where the page stands after the drill.
+- If neither voice ever starts and both languages were chosen, up to three moves get their tone two seconds late before the voices are left alone (with one language, one move).
+- About half of the ITF names have no Hangul in our sources. With a source for them the Korean voice could read them.
+- Some full turns on the spot (Do-San, before the first backfist) keep the direction, so such a piece is listed although the turn is not named.
+- A teacher should look over the ITF names “knifehand guarding block” and “double forearm high block”.
+
+### Find the mistake
+
+A new page, `/find-the-mistake.html`: two pictures of the same move, one right, one with a beginner's mistake. Which one is right? No instructor has read the pairs yet. What to read first is at the end.
+
+#### What is there now
+
+- **Pairs.** There are 24: 10 stances, 8 hands, 6 kicks. Each has its sources with page numbers in `layout/mistakes.json`; the list without JavaScript shows them. For 16 pairs the mistake is one already listed on the page of the technique. For the other 8, see point 2 at the end.
+- **Pictures.** Both pictures come from the same figure and the same camera. The right one is the pose of the lesson. The wrong one is the same pose with one thing changed. 48 pictures, 3.0 to 5.2 KB each, 344 KB together. None is loaded before a round starts; then only the pair on the screen and the next one. All 24 pairs were looked at 160 pixels wide.
+- **Measured.** A test measures both poses of every pair: the right one keeps the rule, the wrong one breaks it clearly, the other measures stay the same (or are named as ones that cannot stay), bones keep their length, feet are on the floor, nothing goes through anything.
+- **Question.** The question names the move, and where to look if only a part is shown. Sides are random. After the answer both pictures stay. The right one has a check mark, the other is marked as the mistake and paler. One sentence says each, one says what the right way is good for, and two links go to the technique and to the lesson.
+- **Round.** Eight pairs, from everything, stances, hands or kicks. There are only six kicks, so that round has six. At the end stands what was missed, with links and only the right pictures. There are no points. The next round brings other pairs than the one just played, also after the missed ones were looked at again. (Hands and kicks have no more pairs than one round needs, so there they come again.) The round is kept in this browser tab only; the privacy part of the about page says so.
+- **Technique pages.** Ten pages show one pair beside the mistake it is about: walking, front and horse stance, low, high, inward and outward block, middle punch, front and side kick. Back stance and tiger stance show none: their lists don't name the mistake of our pairs, and we did not want to add to a sourced list.
+- **Paper.** All ten pages still print on one sheet, A4 and Letter. The middle punch went to two sheets at first; its pair now stands beside "How to make a fist".
+- **Ways to it.** Practice page, footer, the list of guides, the techniques page near its head, the end of a round of "Which move is this?", and search.
+- **Keys and screen readers.** 1 and 2 answer, Enter goes on. Before the answer the description of a picture only says that the difference is told later, and the page says that this exercise is about looking and links to the checks in words. After it, the description names the difference. Enter that is held presses one button only, so the explanation is not skipped.
+- **Double taps.** For 0.4 seconds after something new appears, taps and clicks are ignored. Before, the second tap of a double tap on “Finish” could start a new round or open another page, and the list of missed pairs was gone. Keys are never held back, nor is the first tap after the page has loaded.
+- **Styles.** The page says that the rules are those of WT (Kukkiwon), and that ITF and ATA schools stand and strike differently.
+- **How to make a pair** is in `docs/find-the-mistake.md`.
+
+#### Changed outside the page
+
+- `styles.css`, one word in one line: the room kept for the Korean voice button is now kept on the screen only. It left an empty strip on every printed technique page.
+- `css/basic-print.css`: how a pair looks on paper.
+- The search phrase "mistakes" was added to "How forms are judged", so that this page stays the first answer to it, as a test asks.
+- Three tests got the new page in their lists: storage, link pictures, ways. None was made weaker.
+
+#### Checked
+
+- In Chrome at 320, 360, 390, 402, 750x292, 768, 844x390, 1024 and 1280: no sideways scrolling and no jumps while loading, in the choice, all eight questions and answers, and the end. "Next" is on the screen after each answer from 320x568 up; on a phone held sideways that is only 292 high, the pictures stay whole and one mostly has to scroll a little to "Next".
+- Letters at 200 percent at 320, 390, 844 and 1280: nothing cut off or beside the page. One has to scroll to "Next". At 1280 a jump was measured while loading (0.17). The letters were enlarged by a script during loading, which may be the reason; this was not looked into.
+- Real key presses, no JavaScript, and pictures that do not arrive ("Load it again").
+- Real mouse presses, twice at the same place 0.15 seconds apart, on “Start” and on “Finish” with none, one, two and three pairs missed, at 320x568, 360x640, 390x664, 402x680, 768x1024 and 750x292: the end stays, and a tap on purpose works afterward. Held Enter at 1280x800. Three rounds with a repeat of the missed pairs: the next round had none of the first eight.
+- 34 test files that have to do with the change pass, and the checks of the generators. 19 faults were put in for a moment and all were noticed. Two of them were at first noticed only because the picture was old, not by the measures; for one a limit for the size of a step was added, the other (a slightly bent knee) was still a real mistake, and a nearly straight knee is noticed by the measures.
+- After the last repairs the five test files closest to the page were run again and pass, with the checks of the generators. Each repair was taken out for a moment, and a test noticed it every time.
+- Not checked: Safari and Firefox, a real phone, a real screen reader, a real printer. The whole test suite was run after the parts were joined.
+
+#### For an instructor to read first
+
+1. **The sentences about what the right way is good for.** They are our own explanation, not from the sources.
+2. **Eight pairs whose mistake is not in the list on our own technique page.**
+   - Four of them the World Taekwondo Federation guidelines show as drawings under "Deduction Factors": front stance too short, too narrow and leaning forward (page 7), and front kick with pointed toes (page 33).
+   - Back stance with the weight in front: page 8 shows something close to it, the wrong weight with the body leaning forward. In our picture the hips have moved to the front and the body stays upright.
+   - Side kick looking away: the Korea Taekwondo Association names it on page 45, for all kicks (the eyes don't go to the kicking foot).
+   - For two the sources give the rule, but we found none that names the mistake. Read these first: tiger stance with the heel down, and side kick with the toes up.
+3. **Front kick, leaning back.** The source names the head that tips far back. That the upper body tips with it is our way to show it.
+4. **Side kick, standing foot.** In the right picture it is turned by 140 degrees, as in the lesson. The card of the German Taekwondo Union says 180.
+5. **Middle punch too high.** The source says "pushed upward". The picture shows where such a punch ends.
+
+#### Sources
+
+Korea Taekwondo Association pages 37 to 45, World Taekwondo Federation guidelines pages 5 to 35, German Taekwondo Union cards pages 2 to 5: the same texts as for the basic techniques, listed in `layout/basics.json`.
+
+### Repaired after the reviews
+
+Three reviews (facts, code, screens) and two walks through the site (somebody who practices alone at home, and an instructor with a class of children).
+
+- **Warm up:** the health box names the signs to stop at (chest pain, short of breath, dizzy) and who asks a doctor first (pregnancy, a heart problem, asthma), as the page's own sources do. It says that the choice of steps, their order and their times are ours and that nobody of the profession has checked them. It asks for room and for a safe place for the phone.
+- **Find the mistake** says before the start and at each question that the rules are those of WT. In an ITF school "walking stance" is another, longer stance; the pair says so.
+- **Call the moves:** the settings that most people leave alone are folded into one line that says what is set. "Start" stood two phone screens further down before. A device voice that never tells its end held a move for 14 seconds; now it is given up after the time that the word can need.
+- **A double tap** on "Start" paused the drill and the warm-up at once; the second tap on "End" could open the menu. Both are caught now.
+- **What comes next?** says "Yes", not "Right", because every move begins with a side. "Stop" shows the way back into the round. With very large letters on a phone held sideways, no word breaks.
+- **When a script does not arrive,** each page shows the link to reload at once. "Find the mistake" did so only after 20 seconds.
+- **On paper** the practice pages leave out their choices and empty frames.
+
+#### Wishes for later
+
+- Listening to the voice of the drill, and trying the four pages on real phones, a tablet and a TV.
+- One short practice for today that leads from page to page.
+- The drill cannot say about half of the ITF names in Korean yet.

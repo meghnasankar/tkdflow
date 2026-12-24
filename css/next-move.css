@@ -1,0 +1,125 @@
+/* What comes next? First the choice, then one question at a time, which has the window to itself: on a phone the move that was just done
+   and all three answers are on the screen together. */
+.page-hero.nm-hero { padding: 28px 0 24px; }
+.nm-page { padding-top: 24px; }
+.nm-page a, .nm-more a, .nm-missed a, .nm-ways a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+/* Room for the choice, which the script shows, so that the text below does not jump down. Without scripts nothing comes. */
+.nm-room { min-height: 516px; margin-bottom: 40px; }
+.nm-note, .nm-resume { margin-bottom: 20px; padding: 14px 16px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); }
+.nm-resume { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; border: 2px solid var(--navy); }
+.nm-resume p { flex: 1 1 240px; color: var(--navy); font-weight: 600; }
+.nm-setup { display: grid; gap: 18px; padding: 20px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50); }
+.nm-setup fieldset { display: grid; gap: 8px; min-width: 0; border: 0; }
+.nm-setup legend, .nm-field label { display: block; margin-bottom: 6px; color: var(--navy); font-weight: 700; }
+.nm-field select { width: 100%; min-height: 48px; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background-color: var(--white); color: var(--navy); font-size: 1rem; }
+.nm-choice { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); }
+.nm-choice:focus-within { border-color: var(--focus); }
+.nm-choice input { flex: none; width: 22px; height: 22px; accent-color: var(--navy); }
+.nm-choice label { flex: 1; min-width: 0; padding: 10px 0; color: var(--navy); line-height: 1.3; cursor: pointer; }
+.nm-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.nm-submit .btn { flex: 1 1 200px; max-width: 360px; }
+.nm-submit p { flex: 1 1 200px; min-height: 1.6em; }
+.nm-list { display: grid; gap: 10px; margin: 16px 0; padding-left: 20px; color: var(--gray-600); line-height: 1.6; list-style: disc; }
+@media (max-width: 480px) { .page-hero.nm-hero { padding: 18px 0 16px; } .nm-hero .section-label { display: none; } .nm-page { padding-top: 10px; } .nm-setup { gap: 10px; padding: 10px 12px 12px; } .nm-choice { min-height: 44px; } }
+@media (scripting: none) { .nm-room { min-height: 0; } .nm-wait { display: none; } }
+
+/* ── A question ── */
+/* The round fills a phone, but not a long narrow window, where the answers would be mostly empty. The list of answers itself has no limit:
+   with large letters it grows with its words, because the turn at the end can be all that tells two answers apart. */
+.nm-open .footer { display: none; }
+.nm-round { --top: 0px; --window: 100vh; display: grid; grid-template-rows: auto 1fr; gap: 8px; max-width: 1000px; min-height: min(calc(var(--window) - var(--top)), 46rem); margin: 0 auto; padding: 6px 12px 12px; }
+@supports (height: 100svh) { .nm-round { --window: 100svh; } }
+.nm-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; }
+.nm-bar p { color: var(--navy); font-size: .92rem; font-weight: 600; line-height: 1.3; }
+.nm-form-name { color: var(--gray-600); font-weight: 500; }
+.nm-form-name::before { content: "· "; }
+.nm-stop { min-width: 64px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font-size: .88rem; font-weight: 600; }
+.nm-progress { grid-column: 1 / -1; height: 6px; overflow: hidden; border-radius: 3px; background: var(--gray-200); }
+.nm-progress i { display: block; width: 0; height: 100%; border-radius: 3px; background: var(--navy); transition: width .25s; }
+@media (prefers-reduced-motion: reduce) { .nm-progress i { transition: none; } }
+
+.nm-round img, .nm-missed img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.nm-round img.is-lost, .nm-missed img.is-lost { visibility: hidden; }
+.nm-picture { overflow: hidden; border-radius: var(--radius-sm); background: #e3e9ee; }
+.nm-small { color: var(--gray-600); font-size: .92rem; line-height: 1.35; }
+.nm-move { display: block; color: var(--navy); font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+.nm-name, .nm-turn { display: block; overflow-wrap: break-word; }
+.nm-also { color: var(--gray-600); font-size: .84em; font-weight: 500; }
+.nm-turn { font-size: .92em; font-weight: 600; }
+
+/* On a phone the answers stand below each other, picture and words side by side, and share the height that is left. */
+.nm-ask { display: grid; grid-template-rows: auto auto 1fr; gap: 8px; }
+.nm-before { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 12px; }
+.nm-before .nm-picture { height: 130px; }
+.nm-ask h2 { color: var(--navy); font-size: 1.25rem; line-height: 1.3; }
+.nm-ask h2:focus, .nm-verdict:focus, .nm-result h2:focus { outline: none; box-shadow: none; }   /* focus is only put here so that a screen reader starts here */
+.nm-answers { display: grid; grid-auto-rows: minmax(96px, 1fr); gap: 8px; }
+.nm-answer {
+  position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 12px; padding: 0 12px 0 0; overflow: hidden;
+  border: 2px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font-size: 1.05rem; line-height: 1.25; text-align: left; touch-action: manipulation;
+}
+.nm-answer img { position: absolute; left: 0; top: 0; width: 84px; background: #e3e9ee; }
+.nm-words { grid-column: 2; padding: 6px 0; font-weight: 700; }
+.nm-key { display: none; }
+@media (hover: hover) { .nm-answer:hover { border-color: var(--navy); } }
+.nm-keys { display: none; font-size: .88rem; }
+.nm-keys kbd { padding: 1px 6px; border: 1px solid var(--gray-300); border-radius: 6px; background: var(--gray-50); color: var(--navy); font: 700 .82rem var(--font); }
+
+/* ── The answer: the right move, large ── */
+.nm-told { display: grid; grid-template-rows: minmax(180px, 1fr) auto; gap: 12px; }
+.nm-told .nm-picture { position: relative; max-height: 440px; }
+.nm-told .nm-picture img { position: absolute; inset: 0; }
+.nm-sign { display: block; font-size: 1.35rem; font-weight: 700; line-height: 1.35; }
+.nm-sign.is-right { color: #14532D; } .nm-sign.is-right::before { content: "✓ "; content: "✓ " / ""; }
+.nm-sign.is-wrong { color: #991B1B; }
+.nm-kihap { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 6px; background: var(--navy); color: var(--white); font-size: .88rem; font-weight: 600; }
+.nm-more { display: grid; gap: 6px; margin-top: 8px; line-height: 1.4; }
+.nm-more a { display: inline-block; padding: 4px 0; }
+.nm-more .nm-chosen { color: var(--gray-600); font-size: .92rem; }
+.nm-next { width: 100%; margin-top: 10px; }
+
+/* Small windows: the site's header steps aside for the round. */
+@media (max-width: 767px), (max-height: 599px) { .nm-open :is(.navbar, .skip-link) { display: none; } }
+@media (max-width: 379px), (max-height: 599px) { .nm-before { grid-template-columns: 88px minmax(0, 1fr); } .nm-before .nm-picture { height: 110px; } .nm-answer { font-size: 1rem; } .nm-move { font-size: 1.05rem; } }
+
+/* Wider: the three answers in a row, the picture above the words. */
+@media (min-width: 640px) {
+  .nm-ask { grid-template-rows: auto; align-content: start; }   /* as high as the words: no empty cards in a tall window */
+  .nm-answers { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(30%, 6.5em)), 1fr)); grid-auto-rows: auto; align-items: stretch; }   /* very large letters: one below the other, before a word breaks */
+  .nm-answer { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0; align-items: start; padding: 0; text-align: center; }
+  .nm-answer img { position: static; width: 100%; height: clamp(120px, 27vh, 300px); }
+  .nm-words { grid-column: 1; padding: 8px 8px 10px; }
+  .nm-told { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; gap: 24px; align-content: start; align-items: center; }
+  .nm-told .nm-picture { height: calc(var(--window) - var(--top) - 84px); min-height: 200px; max-height: 560px; }
+}
+@media (min-width: 768px) and (min-height: 600px) {
+  .nm-round { --top: 69px; padding: 14px 24px 24px; gap: 14px; }
+  .nm-ask { gap: 12px; }
+  .nm-before { grid-template-columns: 152px minmax(0, 1fr); gap: 20px; } .nm-before .nm-picture { height: clamp(140px, 24vh, 190px); }
+  .nm-ask h2 { font-size: 1.5rem; } .nm-move { font-size: 1.35rem; }
+  .nm-told .nm-picture { height: calc(var(--window) - var(--top) - 120px); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .nm-keys { display: block; }
+  .nm-key { display: block; position: absolute; z-index: 1; top: 6px; left: 6px; min-width: 24px; padding: 2px 6px; border-radius: 6px; background: var(--white); color: var(--navy); font-size: .88rem; font-weight: 700; text-align: center; }
+}
+/* A phone held sideways: the move that was just done stands beside the answers. */
+@media (min-width: 640px) and (max-height: 599px) {
+  .nm-ask { grid-template-columns: 24% minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: 16px; align-content: start; }
+  .nm-before { grid-row: 1 / 3; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 6px; } .nm-before .nm-picture { height: clamp(100px, 34vh, 180px); }
+  .nm-ask h2 { font-size: 1.1rem; } .nm-answers { align-self: start; } .nm-answer { font-size: .95rem; } .nm-answer img { height: clamp(92px, 34vh, 200px); } .nm-words { padding: 5px 6px 6px; } .nm-keys { grid-column: 2; }
+  .nm-told { gap: 16px; align-items: start; } .nm-told .nm-picture { height: calc(var(--window) - 84px); min-height: 180px; } .nm-sign { font-size: 1.1rem; }
+  .nm-more { gap: 2px; margin-top: 4px; font-size: .92rem; line-height: 1.35; } .nm-more .nm-chosen { font-size: .88rem; } .nm-next { min-height: 44px; margin-top: 4px; padding: 8px 18px; }
+}
+
+/* ── The end of a round ── */
+.nm-result { padding-top: 32px; padding-bottom: 40px; }
+.nm-result h2 { margin-bottom: 8px; font-size: 1.8rem; }
+.nm-missed { display: grid; margin: 14px 0 20px; padding: 0; list-style: none; }
+.nm-missed li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--gray-200); }
+.nm-step { display: flex; align-items: center; gap: 4px; color: var(--gray-600); }
+.nm-step img { width: 48px; height: 60px; border-radius: 6px; background: #e3e9ee; }
+.nm-after { display: block; color: var(--gray-600); font-size: .92rem; }
+.nm-missed a, .nm-ways a { display: inline-block; padding: 6px 0; }
+.nm-buttons { display: grid; gap: 12px; max-width: 360px; margin: 20px 0; }
+.nm-ways a { display: block; width: fit-content; }

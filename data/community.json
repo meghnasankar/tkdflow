@@ -85,6 +85,66 @@
       ]
     },
     {
+      "id": "warm-up",
+      "category": "Forms & curriculum",
+      "kind": "Practice",
+      "title": "Warm up: six minutes, step by step",
+      "body": "Ten easy steps before practice at home, from marching to slow, low kicks. A clock and the moving figure lead you through them. There is a 3-minute version, and a sheet for the wall.",
+      "url": "warm-up.html",
+      "tags": [
+        "Practice",
+        "All levels"
+      ]
+    },
+    {
+      "id": "next-move",
+      "category": "Forms & curriculum",
+      "kind": "Practice",
+      "title": "What comes next?",
+      "body": "Learn the order of a form: you see one move and pick the one that follows from three pictures. Part by part, or mixed.",
+      "url": "next-move.html",
+      "tags": [
+        "All lessons",
+        "Quiz"
+      ]
+    },
+    {
+      "id": "drill",
+      "category": "Forms & curriculum",
+      "kind": "Practice",
+      "title": "Call the moves",
+      "body": "Put your phone down and practice: a voice calls blocks, punches and kicks in English or Korean, with a picture and time to do each one.",
+      "url": "drill.html",
+      "tags": [
+        "All lessons",
+        "Drill"
+      ]
+    },
+    {
+      "id": "find-the-mistake",
+      "category": "Forms & curriculum",
+      "kind": "Practice",
+      "title": "Find the mistake",
+      "body": "Two pictures of one move: which one is right? Train your eye on stances, blocks, punches and kicks, by the rules of WT schools.",
+      "url": "find-the-mistake.html",
+      "tags": [
+        "Beginners",
+        "Quiz"
+      ]
+    },
+    {
+      "id": "move-quiz",
+      "category": "Forms & curriculum",
+      "kind": "Practice",
+      "title": "Which move is this?",
+      "body": "The 3D figure shows one move from a form, again and again, and you pick its name from four. Choose the form you are learning.",
+      "url": "move-quiz.html",
+      "tags": [
+        "All lessons",
+        "Quiz"
+      ]
+    },
+    {
       "id": "glossary",
       "category": "Forms & curriculum",
       "kind": "Study guide",
@@ -106,18 +166,6 @@
       "tags": [
         "Beginners",
         "Terms"
-      ]
-    },
-    {
-      "id": "move-quiz",
-      "category": "Forms & curriculum",
-      "kind": "Practice",
-      "title": "Which move is this?",
-      "body": "The 3D figure shows one move from a form, again and again, and you pick its name from four. Choose the form you are learning.",
-      "url": "move-quiz.html",
-      "tags": [
-        "All lessons",
-        "Quiz"
       ]
     },
     {
