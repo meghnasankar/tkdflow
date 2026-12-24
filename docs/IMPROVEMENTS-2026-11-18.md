@@ -7154,3 +7154,466 @@ Four reviews (facts, paper, menu and ways, code) and two visits, one as a teache
 - We found no list of ATA words that is open to everyone. The glossary says so, and that the commands are ordinary Korean words.
 
 **Left open:** the calendar file was not opened in a real calendar app. In very full plans (many forms in few days) a form “with gaps” may never come as a whole, and the page does not say so. The Korean voice was tried with a stand-in voice only.
+
+## 24 December 2026 — Release 9: the first sparring match, a plan for a class, short lists, real jumps
+
+The numbers are those of the site review of 22 December. Each part was built, then tried and reviewed again before it was put together.
+
+### The jumps, and the moves that rules call a mistake (December 24, 2026)
+
+#### What a visitor gets
+
+- **Taegeuk 8, movements 3 and 19 (poses 4 and 5, 27 and 28).** The two front kicks are one jump now. After the first kick the knee stays up. The figure bends the standing knee, jumps, changes the legs in the air and kicks with the other foot. Before, the first foot stood flat on the floor between the two kicks. The figure is in the air for 0.44 seconds and lands on the ball of the foot, with a knee that gives way. The foot of the second kick then steps down ahead into the front stance of the block.
+- **Songahm 3, movements 13 and 17 (poses 14 and 18), and Yul-Gok, movement 36 (pose 37).** They leave the floor in the same way (0.44 and 0.37 seconds). Before, the body rose and sank as slowly as in a step.
+- **The first kick of Taegeuk 8 (pose 4) is thrown from the floor,** and the voice says so. Before, the figure hopped a little on the way to pose 4, and the sentence was "Lift off and extend a right front kick." Now it is "Chamber your right knee, then extend a front kick.", as in pose 27. "Lift off" is said only where the figure leaves the floor. Nothing was recorded: the sentence is cut from pose 16 of the same lesson.
+- **With and without the voice.** The number of poses, the names and all other spoken sentences are the same. The new sentence is half a second longer, so everything after pose 4 in Taegeuk 8 comes 0.58 seconds later (225.5 seconds in all, before 225.0). The times of the other lessons are the same. While the voice speaks, the figure waits on one leg with the knee up. Then it jumps at a real pace.
+- **A new page, "Jump front kick"**, with a picture that moves, five steps, checks, mistakes and the sources. It is in the list of techniques, in the finder under "Front kick" and under "Jump front kick" (there with the words "two kicks in one jump, as in Taegeuk 8", because Songahm 3 has a jump front kick with one kick), in the glossary (Dubaldangseong-chagi, "flying kick") and in the search ("jump front kick", "flying kick"). At the top it says to learn the kick without a jump first, to have room and a floor that isn't slippery, and to have nobody near. It doesn't say "slowly", as the other pages do: nobody can jump slowly.
+- **Nine kinds of moves follow the rules more closely**, see the table. What is right now has its point under "What judges look at".
+
+#### The table from the notes on judges, line by line
+
+K is the Korean text, G the German one. Heights are measured from the hip joints of the figure (chin 58 cm).
+
+| Form, pose | State | What was done, or why not |
+| --- | --- | --- |
+| Taegeuk 8: 4–5, 27–28, two kicks | Repaired | One jump, see above (K 53, 54) |
+| Taegeuk 8: 27, first kick | Repaired | Head height; the ankle is 1.51 m above the floor (G 13) |
+| Taegeuk 4: 3, 5; Taebaek 32, spearhand | Was already right | The work on the arms had settled it: the hand still goes down while the other one thrusts. Measured again |
+| Taegeuk 5: 16, 18; Taegeuk 8: 33, 37, elbow strike | Was already right | The elbow is at 60 cm since the work on the arms |
+| Pyongwon 6, 19, rising elbow | Repaired | The elbow is at 56 cm, 2 cm below the chin (before 50). The inner side of the fist is beside the ear, 3 cm from it. With the elbow this high, the knuckles reach a little behind the ear (K 60, G 20) |
+| Taegeuk 8: 11, 13; Taebaek 18, 25, pulling uppercut | Repaired | The fist is at 59 cm (K 59) |
+| Taegeuk 4: 20; Taegeuk 5: 9, backfist | Was already right | The striking fist passes inside the other arm since the work on the arms |
+| Taegeuk 4: 6, 18, swallow strike | Left | Only the German text gives the 45 degrees, and the line was not in the order for this job |
+| Taegeuk 5: 33; Sipjin 41, stamp | Repaired | One and a half steps, about 84 cm (K 49, 63) |
+| Taegeuk 5: 25, 28; Taebaek 21, 28; Pyongwon 31, side kick, the other fist | Left | The fist is about 1 cm below the hip joint. That is close, and it was not in the order for this job |
+| Koryo 1, ready position | Left | Told to leave: the move itself is not in the lesson |
+| Koryo 4, 10, second side kick | Repaired | Face height: the ankle is 1.63 m above the floor. The first kick stays at the knee. (K 55, G 14) |
+| Koryo 30, 38 | Left | Told to leave: a pose of its own before the kick |
+| Koryo 44, hammerfist | Left | Told to leave: 5 seconds agree with the German text |
+| Keumgang 3, 4, 5, palm strike | Repaired | The fingers are turned by about 42 degrees; before it was 29 (K 57: 45; G 16: 30 to 45) |
+| Keumgang 9, 16, 19, 26, diamond block | Repaired, but not the time | The low fist is 28 cm beside the middle, before 45. It stays 10 seconds long, because another time would need a new recording. The same block in Pyongwon 16 and 29 changed with it |
+| Keumgang 12, 15, 22, 25, stamp | Repaired | The sole comes up as high as the other knee before the stamp (K 58, G 17). The other stamps of Pyongwon and Sipjin rise as high |
+| Taebaek 11, 13, 15 | Left | Needs another spoken sentence |
+| Taebaek 33 | Left | The two texts contradict each other |
+| Pyongwon 18; Jitae 30, side kick | Repaired | Both fists are at the hip, as in the small hinge (K 64; G 21, 25) |
+| Sipjin 33, 36, 39 | Left | The small hinge is a pose of its own; to join it to the kick would need other spoken sentences |
+| Sipjin 35, 38, fork punch | Left | Not in the order for this job, not looked at closely |
+| Sipjin 30 | Left | Needs another spoken sentence |
+| Sipjin 2, bull block | Left | A hand span is allowed, and the gap is 16 cm |
+| Jitae 3, 6, 15; high blocks, way of the fist | Settled by the work on the arms | Not measured again here |
+| High block, "above your head" | Left | It is the spoken sentence |
+| Outward and knifehand blocks; punches with a step | Settled by the work on the arms | Not measured again here; its notes say what is still open |
+| Front kicks, side kicks, roundhouse kicks, steps | Settled by the work on the kicks | Not measured again here. The other front kicks keep their height |
+
+Thirteen points under "What judges look at" are new or say more. For the two side kicks of Koryo the mistakes are the ones that the Korean text names: the first kick looks like a roundhouse kick, or it is below the knee (K 55). Not added, because eight is the most for one form: Koryo 24 and 27, Koryo 45, 47 and 49, Pyongwon 18, and Sipjin 41.
+
+#### What else changed, and what did not
+
+- All 748 poses and the ways to them were compared with the version before. In Chon-Ji, Dan-Gun, Do-San, Won-Hyo, Joong-Gun, Songahm 1 and 2 and Taegeuk 1, 2, 3, 4, 6 and 7 nothing moved. In Songahm 3 and Yul-Gok only the way of the jumps changed, no held pose. In Taegeuk 8 the way to pose 4 changed too: the standing foot stays on the floor.
+- In Taegeuk 5 and Sipjin the longer stamp moves the last poses forward by about 20 cm. All other poses of these two forms stand up to 2.4 cm somewhere else on the floor, because each form is fitted to its starting point. The pose itself is the same. Taegeuk 5 now ends 47 cm from its start, before 68.
+- The pictures of the changed poses, four pictures in the forms library, five pictures for shared links and three technique pictures were drawn again. Each was looked at.
+- In the quiz and in the pictures of the poses, the diamond block is seen from another side, so that the low fist is not hidden. The rising elbow is seen a little more from the side of the striking arm, so that the elbow, the fist and the eyes show.
+- The notes about basic techniques no longer say that the jump front kick is missing.
+
+#### Where the texts differ
+
+- **Height of the first kick.** The Korean and the German text want the first kick of movement 3 at the height of the trunk or higher. The Kukkiwon's book of terms describes a low first kick that tricks the other person. The page names both.
+- **Landing.** No text that we found says which foot lands first, or how. The page calls it something the figure does.
+
+#### Sources
+
+- Korea Taekwondo Association, Competition Rules, 2026 (in Korean), pages 45–64. https://www.koreataekwondo.co.kr/ebook/2026/p_2026.pdf
+- German Taekwondo Union, Poomsae Cards, May 2025 (in German), pages 7–25. https://www.dtu.de/fileadmin/user_upload/Poomsae_Cards_2025.pdf
+- Kukkiwon, Taekwondo Technical Terminology, 2011, page 16. https://research.kukkiwon.or.kr/homepage/boardMedia/11621#page=16
+
+#### What was checked
+
+- **New tests for the jumps.** Between the two kicks no foot touches the floor, with the voice and without it. In the air the middle of the body follows a free fall to within 1.5 cm in height. The standing foot pushes off from a bent knee, the foot that has to land first does so, on the ball, and no standing foot slides by more than 8 mm. Nine of these ten fail on the version before. One more test compares the voice with the figure in all lessons: "lift off" is said in the five jumps and nowhere else, and the standing foot stays down in the first kick.
+- **New tests for the other moves.** An eighth test, added after a review, measures the drawn fist and the drawn ear in Pyongwon. Other new tests check the mistakes of Koryo's side kicks, the link in the finder and the line of care. Each of them fails without its repair. Of the first seven, six fail on the version before. The seventh, about the pressing hand, passes there too, because that was already right.
+- **Tests changed on purpose.** Five tests of movement now treat a jump apart, because the body goes at its real pace there: limits for speed and acceleration (two tests), for the belt ends (60 degrees in one picture, before 30), for the knee in the air (2.5 cm, before 2), and the foot that pushes off in Yul-Gok, which now may turn but not slide. The recorded values of the poses were renewed. The glossary has one more kick, so its search test and the word practice test count one more.
+- **In the browser.** The page, Taegeuk 8 and the glossary at 320, 360, 390, 402, 750, 768, 844, 1024 and 1280 pixels, and with letters at 200 percent at 320, 390 and 1280: nothing scrolls sideways. The jump was watched in Taegeuk 8 with the voice and without it. Songahm 3, Yul-Gok, Keumgang, Pyongwon and Koryo were opened at a changed pose. The finder, the glossary and the search lead to the new page. No errors in the lessons and searches where they were recorded.
+- **The changed sentence.** The new voice track of Taegeuk 8 was compared with the old one line by line: only this sentence differs. The lesson was played over poses 3 to 5, and voice, text and figure fit. No person has listened to it yet.
+- The whole set of tests was not run, only those that concern this work.
+
+#### Open
+
+- **An instructor should look at it:** the jump of Taegeuk 8 (poses 5 and 28), the landing, the second side kick in Koryo (pose 4) and the rising elbow in Pyongwon (pose 6).
+- **Someone should listen** to pose 4 of Taegeuk 8 once.
+- The times of the diamond block and the lines marked "Left" above.
+- A change to the stamp or the diamond block also changes Pyongwon and Sipjin, because the forms share these moves.
+- The search data is nearly full: 89.2 of 90.1 thousand bytes. The next new page needs room first.
+
+#### Pictures
+
+In `pictures`: the jumps before and now, the other moves, the new page on a phone and a computer, and the jump in the lesson with and without the voice.
+
+### The first sparring match
+
+**Your first sparring match (tournament guide).** Beside “What you do in the ring”, which is about forms, there is now a part for someone who is about to spar for the first time. Seven steps: get checked, go in, bow, start, break and go on, the end of a round, the end. Then what gives points, what costs points, and what to do when something hurts. The steps are Olympic-style and come from USA Taekwondo’s rules for 2027. The first sentence says so, and says to read the event’s own information and ask the coach. With AAU chosen, two links lead to what is different there: the rounds and ties, and contact to the head. ATA’s point sparring is another sport, so it is a part of its own. It opens when ATA is chosen, or when a link leads into it. The links to the whole part leave it closed, so nobody reads two sets of rules one after the other by accident. ATU publishes no steps of its own, and the page does not make any up. The part is about two phone screens long (1,308 px on a phone 664 px high). Details stay in the referee guide, with links. It is not on the printed checklist.
+
+Sources: [USA Taekwondo sparring rules](https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltd8cd03055749b57d/6b05a22eafd7866f9ab3c23a/USATKD_Kyorugi_Rules.pdf), in effect from January 1, 2027: Art. 4.5 (p. 9), 7 (p. 20), 10 (pp. 24–25), 11–12 (pp. 26–28), 14 (pp. 31–34), 19 (pp. 46–47). [USA Taekwondo head contact rules](https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt5089793bfec99d7c/6b0d93669d4b522ca649394a/USATKD_Kyorugi_Modified_Head_Contact_Rules_11302026.pdf), in effect from January 1, 2027: Art. 2 (p. 2), Art. 3 (pp. 4–6). [ATA tournament rules 2026–2027](https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/), point sparring and injuries. The 30-second rest is the one for color belts at USA Taekwondo and AAU.
+
+**Contact to the head.** Directly above the points table in the referee guide stands one line for young people and color belts: contact to the head is light only or not allowed, depending on the event. It links to the table for each organization. The same words stand beside “Kick to the head” in the new part. With light contact a kick to the head gives 3 points, and a turning kick gives no extra points (USA Taekwondo head contact rules, Art. 3.3.2, p. 4; AAU handbook, Art. 22.4.1–22.4.2, p. 60). Both places say so, because the general table gives 6 for a turning kick. The new part also says that a kick to the head costs a point if it is too hard or not allowed (USA Taekwondo, Art. 2.3.1 and 3.3.3). PSS is explained as “Sensors” where it first comes in the text. Before this, a reader of the points table could think that every beginner may kick to the head.
+
+**Words for the gear.** The glossary has a new group, “What you wear for sparring”, with eight words: hogu, and the words for head protector, forearm guard, shin guard, groin guard, gloves, mouthguard and sensing socks. Each names the page of the rules, or the entry of the Standard Korean Dictionary, where the word stands. They are found by hogu, chest protector, body protector, trunk protector, headgear and sparring gear. The pages now say “chest protector (hogu)”; “trunk protector” stays only where it is explained or where a rule is quoted. This includes the explanations in the referee practice. The gear words are not questions in the theory practice, because that practice would otherwise ask for them from white belt on, and we have no source for a belt test that does.
+
+Paddles are not in the glossary. Two searches found no official Korean source for the word.
+
+**The list for the bag.** Each piece of sparring gear has its own checkbox, under “For sparring”. The older item for all the equipment keeps its place in memory and its meaning, so an old checkmark is not lost and says nothing about a single piece. “What to pack” stands among the links at the top. With ATA chosen, hand pads and foot pads have their own boxes. The older ATA item now says only what the single pieces do not: headgear with a face shield, a black chest protector with the ATA logo, and a groin guard for boys and men. It keeps its place in memory. On paper the pieces stand side by side. The checklist has 12 sheets on Letter paper without a choice, 7 with ATA and 7 with USA Taekwondo: the same as before. On A4, without a choice, it has 12 instead of 11.
+
+**A school’s own tournament, or I don’t know yet.** This is a new choice under “Which event is it?”. The list then leaves out every item that only one organization asks for (48 items instead of 60 for forms and sparring). The address keeps the choice, and its checkmarks are kept apart like those of the other choices. The rest of the page shows the four organizations as examples, and the choice says so.
+
+**The referee’s words can be heard.** In the referee guide each of the 15 commands has its Korean letters, its meaning and a button to hear it. Without a Korean voice on the device there are no buttons, and a line says why. Kye-shi is the injury time-out, one minute for first aid (World Taekwondo Art. 19.1, p. 55). Shi-gan means time; in the Korean text of the rules the referee stops the match with it to ask the judges (officiating guideline, p. 62).
+
+**Search.** “sparring gear”, “what to pack”, “first sparring match”, “hogu”, “head kick allowed” and “am i allowed to kick to the head” now lead to these places.
+
+#### What was checked
+
+- Each of the seven points has tests. Twenty-three single changes were taken back for a moment, and each time a test failed. The layout (columns, spacing, the two columns on paper) has no test of its own; it was only looked at.
+- In a browser at 320, 360, 390, 402, 768, 1024 and 1280 px, on phones held sideways (844 × 390, 750 × 292), and with letters at 200 % at 320, 390 and 1280 px: nothing leaves the page or is cut off, except the long name of the school choice in the closed selection box on a phone. The whole name shows in the open list.
+- The links land below the header, the choice stays after a reload, the buttons work by touch and are reached with the Tab key, and without JavaScript everything can be read.
+- The printed pages were counted and looked at, before and after.
+
+#### Changed on purpose in older tests
+
+- The list of what ATA shows has the new items.
+- A test that asked for the old paragraph about equipment now asks for each piece.
+- The search for “headgear” leads to “Pack your bag: For sparring”.
+- The practice says “red chest protector”.
+- The test of the new part asks for “3 points” for a kick to the head, and no longer for “3 or more”.
+
+#### Open
+
+- Nobody who teaches or referees has read the new part yet.
+- The sound was not heard on a real phone; the voice belongs to the device.
+- AAU’s points and times come from what the site already had. The current AAU handbook was not read again.
+- The tournament guide is about 2,260 px longer on a phone (25,004 instead of 22,744 px at 390 px), most of it the new part and the list of gear.
+- The referee guide prints on 11 Letter sheets instead of 10; the last one has only the end of the footer.
+- The search index is about 95 KB compressed; the limit is 96 KB. If more pages grow, the limit or the index needs a decision.
+
+### Practice plan for a class and for a family
+
+#### What is new
+
+1. **Start on.** Step 3 of the form asks for the first day. It is today unless another day is chosen. A day in the past, or on or after the test, is refused with a sentence. The plan, the link and the calendar file keep the day. Whoever opens the link reads "It begins on" with the first practice day, for example "It begins on Monday, January 4." The first day can be changed until it has come, also if somebody did a day early. If the test is moved to before the first day, the page asks for an earlier one. What is missing now stands right below its field, so that it is seen on a phone.
+2. **Name or group (for the paper).** Up to 40 characters, and it may stay empty. The name stands in the heading, on paper, in the titles of the calendar entries and in the link. The form says that the name is kept only in this browser and in the link, and that everyone who has the link can read it. In the link it stands after the "#", a part that browsers do not send to the site. Without a name the paper has an empty line, "Name: ____", and the heading names the form ("Taegeuk 2, new").
+3. **Several plans.** One browser keeps up to six. From the second plan on there is a list with Open, Print and Delete. A plan kept before this change is read as the first one. "Use this plan" no longer replaces the own plan, it puts the new one beside it. Two tabs do not undo each other. With six plans the page says that one has to be deleted first. If the browser refuses to store, no second plan is offered. "My learning" shows today's practice for each plan, with its name.
+4. **From the paper back to the plan.** The paper has a code for the phone, 34 mm wide, that opens this very plan. In the browser that keeps the plan, it opens with its checkmarks. In another browser a plan that has already begun is spread from today on, and a button shows it from its first day. Beside the code stand the pages that the lines speak of, with their addresses.
+5. **For teachers.** Below "Your instructor's plan comes first" stands: "Do you teach? Make a plan for each belt, print it, or send the link to the families."
+6. **Test yourself.** If this browser keeps a plan with the form, "Keep for my practice plan" stands below the marked poses, with a link back to the plan. The next days then name the movements: "Practice what you were not sure about: Taegeuk 3, part 1 (movements 1 and 2), part 2 (movement 10)". If nothing is marked the next time, the old marks can be taken out. On the trial run they are named too. A plan whose day has passed takes no marks: on a phone with two plans they go into the one that is still running. The page says "The plan names it when this form comes again" only if a day that is left does so. If not, it says to practice the movement now. The page About tells what is kept.
+7. **Pack your things.** On the last day these words lead to the list "Pack your bag" of the tournament guide, or to "The day before" on the belt test page.
+8. **Calendar file.** A plan has a short code that stays when the date, the forms or the name change. A calendar that recognizes entries by their code can then replace them instead of showing each day twice. Days that the plan no longer has stay in the calendar, so the page says to delete the old days before a new file is added.
+9. **Two links that differ only in the name.** Opened one after the other in the same tab, each shows its own plan.
+
+#### What was checked
+
+- Every point has tests. Twenty single changes were undone for a moment, one at a time, and each time a test failed. For the way back from "Test yourself" the first test did not notice; it was made stricter and now does.
+- Looked at in a browser: the plan page at 320, 360, 390, 402, 750 by 292, 768, 844 by 390, 1024 and 1280, and with letters at 200 percent at 320 and 390. Nothing runs over the edge. In the plan and the form, no button or field is lower than 44 pixels.
+- Keyboard: after Open and after "Make another plan" the focus stands on the heading, below the header.
+- Paper: plans with one form and with nine, on A4 and Letter, take one or two sheets. The codes were read back from pictures of the printed pages and gave exactly the link, with the name.
+- The changes were put together with the repairs of release 8 in a separate copy. The tests of the plan, "Test yourself", "My learning", search, belt test and printing pass there, and the paper looks right.
+- After a second look, four more points were repaired (first day, marks, calendar file, links with names). Sixteen single changes were undone for a moment, and each time a test failed. The refused first day and the sentence about the calendar were looked at at 320, 390 and 750 by 292, the sentences after "Test yourself" and the links with names at 390. The paper was not printed again after this; only the line of the trial run can be longer on it.
+
+#### Changed on purpose
+
+- One older test expected the question "replace your plan?" when a plan from a link is used. The plan is now kept beside the own one, so the test expects that.
+- A test of this change expected that the first day cannot be changed after a day was done early. It can be changed now until it has come.
+- Two tests compared a new plan with all its fields. They now know the code for the calendar.
+
+#### Open
+
+- The code was read from pictures, not with a phone from a sheet out of a printer.
+- A link with very many forms and a long name in Korean letters would need a code too fine to print. Then no code is printed, and the paper only has the address of the page.
+- The marked movements are named in the plan and on paper, not in the calendar file.
+- The line about the plan on the home page (release 8) speaks only of the plan that was open last.
+- The calendar files were compared with each other, not loaded into a calendar app. A changed plan sent as a new link has a new code if its date, forms or name are different, so a family has to delete the old days.
+- A plan is made of forms, theory and words. Kicks or sparring of a class cannot be added.
+
+### Three short lists to read or print
+
+- **The names of a form on one sheet.** The text version of each form has one more choice beside "On paper": "Names only". It prints the number of each movement, its English name and its Korean one, in Hangul and in our letters, in order. ATA's forms have ATA's own English names, with our usual name in parentheses where it differs, and no Korean column. The page prints the same list as always and hides the rest, so no name is written twice. The script takes the largest letters, from 16 down to 10 points, with which the form fits on one sheet of Letter and of A4. 22 of the 23 forms fit on one sheet (Koryo, Taebaek and Sipjin in 10 points, Jitae, Won-Hyo and Joong-Gun in 11, all others in 12 to 16). Yul-Gok takes two sheets in 12 points, and the second begins at movement 22, where a part of the pattern begins. An address that ends in `#names` opens the page with this choice made; the list of all sheets links to it. Where a Korean name or its Korean letters are missing, the small line at the top says why: we have no source for them, or no certain one. For Taebaek it says that two names are those of the kick alone.
+- **The search finds it.** "Taegeuk 4 names list", "Korean names Koryo to print" and "list of moves Koryo pdf" lead to that sheet. Who asks for large print, a chart or a poster of the moves (“large print Koryo moves”) gets the large print or the picture chart, because the names of a long form have small letters. A question without a word for paper ("names of Koryo moves") still leads to the list in the lesson, now with a link "Print the names" below it.
+- **A short word list on one sheet.** "Practice the words" has a list below the practice: 70 words for WT / Kukkiwon and 55 for ITF, with our letters, Hangul and English, in two columns and on one sheet each (10 and 11.5 points). The words are whole groups of the word list that beginners meet in class: commands, counting to ten, people and things in the dojang, what you train (with the words for punch, kick, block and stance), stances, blocks, punches and strikes, kicks. For ITF not all of them fit on one sheet, so the list has those up to the second pattern, Dan-Gun, by the same levels as the theory questions. The page says so. We have no source that says at which WT belt a word is asked, so that list has the groups as they are. The page also says that a school asks only some of the words at a first test, and that there is no list for ATA. The meaning stands on the right, so one side can be covered. The list is part of the page and needs no JavaScript. With JavaScript only the chosen style shows, and a button beside "Print this list" shows the list of the other style in its place. The list is away while words are asked. The word list page has a button "Short list to print". The two columns are written into the page, because Safari's engine makes no columns on paper.
+- **All theory questions of a belt with their answers.** Below "Start 10 questions" a button says how many there are: "All 112 questions and answers" for Taegeuk 4. It opens a list by topic: the form, the forms before it, tenets and oath, belt colors, history, and the words by group. Each question has its answer below it on a phone, and beside it on a wide screen and on paper. No question is parted from its answer at the end of a sheet, and no heading from its first question. The address keeps style and form (`?org=wt&form=taegeuk-4&all=1`), so an instructor can send it; it also stands at the foot of the printed list. A word is listed once, from Korean to English; the page says that the practice also asks the other way round. Nothing new is stored. As before, the theory questions need JavaScript.
+- **Sources.** No new facts. All names, words, questions and answers come from the data that the site already had.
+- **Checked.** Printed from Chrome to files on Letter and A4: the names of all 23 forms, both word lists, and the questions for Taegeuk 4 (5 sheets) and Joong-Gun (7 sheets). Printed from Safari's engine too, on both papers: both word lists (one sheet each, with at least 13 mm to spare in Chrome on Letter), the names of the ten forms with a line about missing names, and the questions for Chon-Ji, Taegeuk 4 and Yul-Gok. The other print choices, the test sheet, the sheet with theory questions and the end of a word round still print as before. On the screen: 320, 360, 390, 402, 750, 768 and 1280 pixels wide, and letters at 200 %. Nothing scrolls sideways and nothing jumps while loading. The search index is 93,171 bytes compressed (limit 98,304). Each new test was seen to fail without its change.
+- **Changed on purpose in tests.** The choices on paper are now four, and the text at the top of the list of sheets names the new one.
+- **Open.** Not printed from Firefox, nor from the Safari app itself, only from its engine. Koryo's names have only about 5 mm to spare on Letter, so another browser could put the last line on a second sheet. The last sheet of a list of theory questions can have a single question on it (Chon-Ji on A4 in Chrome). In the ITF lists the Korean column also has the ITF name of a move where it differs from ours, as in the lessons.
+
+### Ten new step-by-step pages for the later forms
+
+New pages: high punch, cross stance, scissor block, opening block, knee strike, double uppercut, pulling uppercut, palm strike, diamond block, crane stance. Together with the first 21 there are now 31.
+
+No instructor has checked these pages yet.
+
+#### Repaired after the review
+
+- **Scissor block, a change to the figure.** The fist that blocks outward started at the height of the belt, with the palm toward the body, about 28 cm below the other elbow. The Korean rules (pages 51 and 41) begin it as the single outward block: about one fist below the other elbow, palm up. They count a start at the hip bone as a mistake. The figure now does that (about 11 cm below the elbow), and the page says it. Six movements changed on their way: Taegeuk 7, poses 15 to 18, and Taebaek, poses 36 and 40. Their end positions, and every other movement of the 23 lessons, are the same as before.
+- **Cross stance.** The points about the heels now say that they are for the rear cross stance. The page also says that World Taekwondo's guidelines (page 12) keep the front foot of the front cross stance on its ball, while the figure in the lessons ends with this foot flat.
+- **Opening block.** The page and its card say that the one at the height of the shoulders comes first in Taegeuk 7, and that Taegeuk 6 already has a low one.
+- **Technique finder.** The line above the results says "How to do an opening block", not "a opening block".
+- **Table of differences.** The guidelines (page 12) give about 30 degrees for the back foot of the front cross stance, the German cards (page 3) for the front foot.
+
+#### All candidates
+
+A page was made only where the figure does what the texts say over the whole way, and where the texts describe that way.
+
+| Candidate | Decision | Why |
+| --- | --- | --- |
+| High punch | Page | The other arm is out first, the elbow stays close, the fist ends at the face |
+| Palm strike | Page | From the hip to the chin with tilted fingertips, front stance finished |
+| Knee strike | Page | Open hands with bent elbows, knee above the hip, fists beside the shin |
+| Double uppercut | Page | From the hips, turned over, to the ribs. The figure's elbows end at about 105 degrees, one text says 120 |
+| Pulling uppercut | Page | Slow, from below the breastbone past the chest to the chin |
+| Scissor block | Page | The arms start as for the two single blocks (the figure was corrected for this), cross in front of the chest and end as the two single blocks |
+| Opening (wedging) block | Page | The arm of the moving foot is outside, the fists end at the shoulders |
+| Diamond block | Page | Arms cross, foot at the knee, slow |
+| Cross stance | Page | Rear cross stance by the figure, front cross stance as a part of its own in words |
+| Crane stance | Page | As low as the horse stance, foot at the knee |
+| Arc hand strike | Left out | The figure's thumb isn't spread. The hand has the shape of a palm strike, which the Korean rules name as a mistake (kta 55, kkw 69). A page was started and taken out again |
+| Hammerfist | Left out | The fist should go past the armpit and over the head (kta 48). The figure's fist goes across in front of the forehead |
+| Swallow strike | Left out | The blocking hand starts at the wrong place (kta 42), the trunk turns 30 instead of 45 degrees (dtu 7) |
+| Mountain block | Left out | The foot is not lifted as high as the texts want (kta 58, dtu 17), and the elbows rise until the end |
+| Side punch | Left out | The other arm isn't stretched out first (wtf 25) |
+| Knifehand low block | Left out | The texts give only parts of the way |
+| Large hinge, small hinge | Left out | The texts give only the end |
+
+#### What an instructor should read first
+
+1. **Knee strike.** The page tells children never to pull on a head or neck. That sentence is ours, not from a text.
+2. **Double uppercut.** Two official texts begin with the fists turned differently. The page names both.
+3. **Pulling uppercut and diamond block.** "About 8 seconds" is the number for competition. A school may do it faster.
+4. **Cross stance.** Which way the front foot turns in Taegeuk 5 and in Taegeuk 7, and the part about the front cross stance, which the figure doesn't show. In Koryo (poses 30 and 38), Pyongwon (14 and 27) and Sipjin (9 and 18) the figure ends it with the front foot flat and the back foot on its ball; the guidelines (page 12) have the front foot on its ball.
+5. **Arc hand in Koryo.** The figure in the lesson should probably spread the thumb. This is a change to the figure, not to a page.
+6. **Scissor block.** The new start of the outward arm. A single outward block passes as high as the upper lip on its way (kta 41); the figure's scissor block goes straight up to the shoulder. No text was found that says which is right here, and the page says nothing about it.
+
+#### Where every sentence comes from
+
+wtf = World Taekwondo Federation, Poomsae Scoring Guidelines for International Referees. kta = Korea Taekwondo Association, Competition Rules, 2026. dtu = German Taekwondo Union, Poomsae Cards, May 2025. kkw = Kukkiwon, Taekwondo Technical Terminology, 2011. dtaf = Danish Taekwondo Federation, official Taegeuk book, 1999. dtafp = Danish Taekwondo Federation, official poomse book, 1999. itfnz = International Taekwon-Do New Zealand, essay on stances, 2011. The numbers are pages of the files.
+
+#### High punch (figure: taegeuk-2, pose 10)
+
+| Part | Sentence | Text |
+| --- | --- | --- |
+| What it is | This is the straight punch to the height of the face. The fist starts at the hip, as in the middle punch. | wtf 24, kta 44 |
+| Step 1 | The figure comes from a front kick. Without the kick, start with your left foot in front and step forward with the right foot. | (what the figure does) |
+| Step 2 | Keep your right fist at your hip, palm side up. | wtf 24, kta 44 |
+| Step 3 | Stretch your left arm out in front of you, with the fist as high as your face. | wtf 24, kta 44 |
+| Step 4 | Push the right fist forward and up. Your elbow brushes your side. The left fist goes back to your hip at the same time. | kta 44, dtu 4 |
+| Step 5 | The fist turns over on its way. When the arm is out, the palm side is down. | kta 44, wtf 24 |
+| Step 6 | The two big knuckles stop at the height of the face, in front of the middle of your body. The wrist is straight. Your foot and your fist arrive at the same time. | wtf 24, dtu 2, kta 29 |
+| Check | The fist is as high as your face. | wtf 24 |
+| Check | The back of your hand and your forearm make a straight line. | wtf 24, kta 44 |
+| Check | The other fist is at your hip. | wtf 24 |
+| Check | The punching shoulder isn’t pushed far forward. | kta 44 |
+| Mistake | The elbow swings out to the side. | kta 44 |
+| Mistake | The fist turns over before it starts. | kta 44 |
+| Mistake | At the end, the fist is pushed upward instead of forward. | kta 44 |
+| Mistake | The fist is loose or the wrist is bent. | kta 44 |
+| Mistake | The shoulder is pushed far forward. | kta 44 |
+| Differences | The official texts differ about the turn of the fist. The Korean rules want it all along the way, as the figure does it. The World Taekwondo Federation’s guidelines say that the fist turns only at the last moment. Do it the way your instructor teaches it. | kta 44, wtf 24 |
+
+#### Cross stance (figure: taegeuk-7, pose 25)
+
+| Part | Sentence | Text |
+| --- | --- | --- |
+| What it is | The feet cross on the way to the front, the back or the side. The figure shows the rear cross stance: the foot that moves goes behind the other one. | kkw 63 64, kta 40 |
+| Step 1 | Start with your left foot in front. | (what the figure does) |
+| Step 2 | Turn this foot out by 45 degrees, half of a right angle. | kta 40, wtf 13, dtu 3 10 |
+| Step 3 | Bring your right foot up behind it. Only the ball touches the floor, diagonally behind the left heel. | kta 40, wtf 13 |
+| Step 4 | One fist fits between the left heel and the ball of the right foot. | kta 40, dtu 3, wtf 13 |
+| Step 5 | Bend both knees, as low as in a front stance or a horse stance. | dtu 3, kta 40 |
+| Step 6 | The shin of the back leg lies against the calf of the front leg. | kta 40, wtf 13 |
+| The front cross stance | This one is for steps to the side. The foot that moves crosses in front of the other one. | kta 40, kkw 64 |
+| The front cross stance | Put it down on its ball, beside the little toe of the standing foot and about one fist away. | kta 40, wtf 12, dtu 3 |
+| The front cross stance | Bend both knees. Shin and calf touch here too. | wtf 12, dtu 3, kta 40 |
+| The front cross stance | Koryo has it before the side kicks to the side. | kta 55, dtu 14 |
+| Check | Both knees are bent. | kta 40, dtu 3 |
+| Check | In the rear cross stance, the heel of the front foot is on the floor, and the heel of the back foot is up. | kta 49, wtf 13 |
+| Check | No more than one fist fits between the feet. | kta 40, wtf 13 |
+| Mistake | The knees are straight. | kta 40 |
+| Mistake | One knee sits in the hollow of the other knee, instead of shin against calf. | kta 40 |
+| Mistake | The feet are more than a fist apart. | kta 40, wtf 13 |
+| Mistake | In the rear cross stance, both heels are off the floor. | kta 49 |
+| Mistake | The front foot points straight ahead or all the way to the side. | wtf 13 |
+| Differences | Which way the front foot turns depends on how you stand. In Taegeuk 7 you face the front, and it turns out. At the end of Taegeuk 5 you stand side-on, and it turns in. | dtu 3 10, dtaf 85 |
+| Differences | In the front cross stance, World Taekwondo’s guidelines keep the front foot on its ball. In the lessons here, the figure ends with this foot flat and the heel of the other foot up. Ask your instructor which one your school uses. | wtf 12 |
+| Differences | ITF has an X-stance, Kyocha Sogi. There, both feet point the same way, and after a normal step the weight is on the back foot. | itfnz 12 |
+
+#### Scissor block (figure: taegeuk-7, pose 16)
+
+| Part | Sentence | Text |
+| --- | --- | --- |
+| What it is | Two blocks at the same time: one arm blocks outward at the middle of the body, the other one blocks low. | kkw 47 48, kta 51 |
+| Step 1 | Stand in a front stance with your left foot in front. The figure has done one scissor block already and now does the next one, so it takes no step. | (what the figure does) |
+| Step 2 | Bring your left fist to your right shoulder, with the palm side toward your face, as for a low block. | kta 51 41 |
+| Step 3 | Bring your right fist across your body, about one fist below your left elbow, as for a middle outward block. The palm side looks up. | kta 51 41, wtf 19 |
+| Step 4 | Move both arms at the same time. They pass each other in front of your chest, like the blades of scissors. | kkw 47 48, kta 51 |
+| Step 5 | The right arm swings outward. It stops with the elbow bent and the fist as high as your shoulder. | kta 41, kkw 47 |
+| Step 6 | The left arm sweeps down and stops above your left thigh. | kta 41, kkw 47 |
+| Check | The upper fist is as high as your shoulder. | kta 41 |
+| Check | The upper forearm isn’t outside the line of your body. | kta 51 |
+| Check | The lower fist is above the front thigh, not beside it. | kta 41 |
+| Check | Both arms arrive at the same time. | kkw 47 |
+| Mistake | The upper arm goes out past the side of the body. | kta 51 |
+| Mistake | The upper arm strikes forward like a backfist. | kta 51 |
+| Mistake | An elbow lifts. | kta 41 |
+| Differences | In Taegeuk 7 you do two of them in each front stance, one right after the other. The second time, the arms change jobs. | dtaf 112 |
+
+#### Opening block (figure: taegeuk-7, pose 19)
+
+| Part | Sentence | Text |
+| --- | --- | --- |
+| What it is | The wrists cross and then go apart, one to each side. So this block can push two hands away. | kkw 49, dtaf 120 |
+| Step 1 | The figure turns around first. You can also practice straight ahead: step forward with your left foot. | (what the figure does) |
+| Step 2 | Cross your arms in front of your chest. | kta 43 57, kkw 49 |
+| Step 3 | The arm on the side of the foot that moves is on the outside. Here it is the left one. | kta 57, dtu 4 10 |
+| Step 4 | Pull the arms apart, one to each side. The forearms turn on the way. | kkw 49, kta 43 |
+| Step 5 | Stop with the fists as high as your shoulders and as far apart as your shoulders. The palm sides look away from you. | kta 43 55 57, kkw 50 |
+| Step 6 | Both elbows are bent and point down. | kta 43 |
+| Check | Neither fist is higher than your shoulders. | kta 43 |
+| Check | The forearms aren’t outside the lines of your body. | kta 43 |
+| Check | The elbows point down. | kta 43 |
+| Mistake | The fists end above the shoulders. | kta 43 |
+| Mistake | The arms go too far apart. | kta 43 |
+| Mistake | The fists strike forward like two backfists. | kta 43 57 |
+| Differences | In Koryo and Keumgang, the inner sides of the forearms block. There, the palm sides look at you at the end. It is called An-palmok-hecheo-makgi 안팔목 헤쳐막기. | kta 43 55 57, kkw 50 |
+| Differences | Taegeuk 6 has a low one, Arae-hecheo-makgi 아래 헤쳐막기. It ends in front of the thighs and is done slowly. | kta 43 67 |
+
+#### Knee strike (figure: taegeuk-7, pose 20)
+
+| Part | Sentence | Text |
+| --- | --- | --- |
+| What it is | The knee strikes up while both hands pull down. In the form, you only imagine the other person. | kkw 27, kta 51 |
+| Step 1 | Stand in a front stance with your left foot in front. The figure has just done an opening block. | (what the figure does) |
+| Step 2 | Open both fists and reach forward, as if you took hold of a head or of two shoulders. Don’t straighten the elbows all the way. | kta 51, dtu 10 |
+| Step 3 | Lift your right knee in front of you. It goes clearly higher than your hip. | dtu 10, kkw 27 |
+| Step 4 | Pull both hands down while the knee is up, and close them to fists. | kta 51, dtu 10, dtaf 113 |
+| Step 5 | The fists stop below the knee, beside the shin. | kta 51, dtu 10 |
+| Check | The knee is higher than your hip. | dtu 10 |
+| Check | At the end, both hands are fists. | kta 51, dtu 10 |
+| Check | The fists are below the knee. | dtu 10, kta 51 |
+| Mistake | The hands are fists already when they reach out. | kta 51 |
+| Mistake | The hands stay open to the end. | kta 51 |
+| Mistake | The arms are fully straight when they reach out. | kta 51 |
+| Differences | In Taegeuk 7 a double uppercut follows at once: the raised foot goes down in front, and the other one crosses behind it. | kta 51, dtaf 113 |
+
+#### Double uppercut (figure: taegeuk-7, pose 21)
+
+| Part | Sentence | Text |
+| --- | --- | --- |
+| What it is | Both fists punch at the same time, from below, to the ribs of someone who has come close. | kkw 35, wtf 26 |
+| Step 1 | The figure comes from a knee strike. It puts the right foot down in front and brings the left foot up behind it. | (what the figure does) |
+| Step 2 | Land in a cross stance: the right foot turned out by 45 degrees, the left foot behind it on its ball. | kta 51, dtu 10 |
+| Step 3 | Hold both fists at your hips, with the backs of the hands up. | kta 51 |
+| Step 4 | Punch with both fists at the same time, forward and a little up. They turn over on the way. | kta 51, kkw 35, wtf 26 |
+| Step 5 | The fists stop at the height of the ribs, palm sides up, with straight wrists. | wtf 26, kta 51 |
+| Step 6 | They stay bent, a little wider than a right angle. | wtf 26, kta 51 |
+| Check | Both fists are at the height of your ribs. | kta 51, wtf 26 |
+| Check | Both elbows are bent. | kta 51, wtf 26 |
+| Check | The wrists are straight. | wtf 26 |
+| Mistake | The fists end above or below the ribs. | kta 51, wtf 26 |
+| Mistake | The elbows straighten. | kta 51 |
+| Mistake | The wrists bend. | wtf 26 |
+| Mistake | The front foot isn’t turned out by 45 degrees. | kta 51 |
+| Differences | The official texts differ about the start. The Korean rules begin with the backs of the hands up, as the figure does it. The World Taekwondo Federation’s guidelines begin with the fists facing up. Ask your instructor. | kta 51, wtf 26 |
+
+#### Pulling uppercut (figure: taegeuk-8, pose 11)
+
+| Part | Sentence | Text |
+| --- | --- | --- |
+| What it is | One hand pulls the other person in by the collar. The other fist goes up to the chin, turned over. | kkw 33 34, kta 59 |
+| Step 1 | Start in a front stance with your left foot in front. The figure turns into it from a mountain block. | (what the figure does) |
+| Step 2 | Hold your left fist out in front of you, as if it held a collar. | kkw 34 |
+| Step 3 | Begin with your right fist in front of the soft spot just below your breastbone, not at your hip. The back of the hand is up. | kta 53, dtu 12 |
+| Step 4 | Move the right fist up past your chest. It turns over as it goes, until the palm side looks at you. The left hand pulls at the same time. | kta 53, kkw 34 |
+| Step 5 | The right fist stops at the height of your chin. The left fist stops at your right shoulder. | kta 53 59, dtu 19 |
+| Step 6 | Take about 8 seconds from the start to the end, and don’t snap the last part. | kta 53 67, dtu 12 |
+| Check | The punching fist is as high as your chin. | kta 59 |
+| Check | The other fist is at your shoulder. | kta 53 59 |
+| Check | The speed was the same all the way. | kta 53 |
+| Mistake | The fist starts at the hip. | kta 53 |
+| Mistake | The punch is fast, or it is snapped at the end. | kta 53 |
+| Mistake | The pulling fist isn’t at the shoulder. | kta 53 59 |
+| Differences | The German cards allow 5 to 8 seconds, and recommend 8. | dtu 12 |
+| Differences | The list of slow moves in the Korean rules has the one in Taegeuk 8, but not those in Taebaek. | kta 67 |
+
+#### Palm strike (figure: keumgang, pose 4)
+
+| Part | Sentence | Text |
+| --- | --- | --- |
+| What it is | This strike goes to the front with the heel of the hand, the lower part of the palm, at the height of the chin. | kkw 24 70, kta 57 |
+| Step 1 | Start with your right foot in front. Step forward with the left foot while your arms get ready. | (what the figure does) |
+| Step 2 | Keep your left hand at your hip until you strike. | kta 57 44 |
+| Step 3 | The figure holds its right arm bent in front of its body. | (what the figure does) |
+| Step 4 | Push the heel of the left hand forward and up, straight to the chin. The right fist goes back to your hip. | kkw 24, kta 57 |
+| Step 5 | The heel of the hand stops at the height of a chin. The wrist is bent back, and the fingertips are tilted, about halfway between up and to the side. | kta 57, dtu 16 |
+| Step 6 | End in a clear front stance, with the back leg straight. | kta 57, dtu 16 |
+| Check | The heel of the hand is as high as your own chin. | kta 57 |
+| Check | The fingertips are tilted and don’t point straight up. | kta 57, dtu 16 |
+| Check | The back leg is straight. | dtu 16 |
+| Mistake | The palm looks up. | kta 57 |
+| Mistake | The strike is much too fast. | kta 57 |
+| Differences | In Keumgang, three of them follow each other, each with a step. The names there are also Batangson-teok-chigi 바탕손 턱치기, palm strike to the chin. | kta 57, dtafp 40 |
+
+#### Diamond block (figure: keumgang, pose 19)
+
+| Part | Sentence | Text |
+| --- | --- | --- |
+| What it is | A high block and a low block to the side at the same time. It is named after the Diamond Warrior, a statue that guards temples. | kkw 35 49, kta 57 |
+| Step 1 | Start in a horse stance and look to your right. | (what the figure does) |
+| Step 2 | Cross your arms in front of you: the right fist near your left shoulder, the left fist low in front of your belly. | kta 57 41, wtf 17 |
+| Step 3 | Draw your right foot up to the inside of your left knee. Don’t drag it along the floor. Now you stand in a crane stance. | kta 57, dtu 16 |
+| Step 4 | The left arm goes up as in the high block. At the same time, the right arm goes down to your right side as in the low block. | kkw 49, kta 57 |
+| Step 5 | The left wrist is in front of your forehead, about one fist away. The right fist is low, beside your body. | kta 42 57, wtf 17, kkw 49 |
+| Step 6 | Take about 8 seconds. Both arms arrive at the same time. | kta 57 67, dtu 16 |
+| Check | The upper wrist is in front of the middle of your forehead. | kta 42, wtf 17 |
+| Check | The standing knee is bent. | kta 57, dtu 16 |
+| Check | The raised knee points to the front. | kta 57 |
+| Check | Both arms and your eyes finish at the same time. | kta 57 |
+| Mistake | The foot drags along the floor before it lifts. | kta 57 |
+| Mistake | The standing leg straightens. | kta 57 |
+| Mistake | The raised foot isn’t at the knee. | kta 57 |
+| Differences | In Pyongwon the diamond block is fast. | kta 60, dtu 21 |
+| Differences | The texts give different times: the Korean rules about 8 seconds, the German cards 5 to 8, and an older Danish book about 10. | kta 57, dtu 16, dtafp 42 |
+
+#### Crane stance (figure: taebaek, pose 20)
+
+| Part | Sentence | Text |
+| --- | --- | --- |
+| What it is | In this one-leg stance you stand low, like a crane. The other foot rests against the inside of the knee. | kkw 62 63, kta 40 |
+| Step 1 | Start with your left foot in front and your weight on the right leg. | (what the figure does) |
+| Step 2 | Bend your right knee, so that you are as low as in a horse stance. | kta 40 57, dtu 3, wtf 14 |
+| Step 3 | Lift your left foot off the floor without dragging it. Put its inside edge loosely against the inside of your right knee. | kta 40 57, kkw 62, wtf 14 |
+| Step 4 | The raised knee points to the front. The thigh is nearly level with the floor. | kta 40, dtu 3 |
+| Step 5 | It points straight ahead. | wtf 14, dtu 3 |
+| Check | The standing knee is bent. | kta 40, wtf 14, dtu 3 |
+| Check | The raised foot is at the knee, not below it. | kta 40, wtf 14 |
+| Check | The raised knee points to the front. | kta 40 |
+| Check | The raised foot is loose. | kta 40, dtu 16 |
+| Mistake | The standing leg straightens. | kta 40 57, wtf 14 |
+| Mistake | The raised foot isn’t against the knee. | kta 40 57, wtf 14 |
+| Mistake | The raised knee opens to the side. | kta 40 57 |
+| Mistake | The raised foot rests on top of the knee. | kta 40 57 |
+| Mistake | The foot drags along the floor before it lifts. | kta 57 |
+| Differences | ITF has a one-leg stance, Waebal Sogi. There, the standing leg is straight. | itfnz 16 |
+
+#### Pictures
+
+- stills.jpg: the ten still pictures
+- overview-computer.jpg, overview-phone.jpg: the list with "For the later forms"
+- cross-stance-phone.jpg, diamond-block-phone.jpg, crane-stance-computer.jpg: whole pages
+- arc-hand-left-out.png: the hand that has the wrong shape
+- scissor-block-way.jpg: the corrected scissor block from its start to its end, from the front, the side and behind
+- scissor-block-computer.png: its page
+
+### The menu of a phone, and the voice of a lesson
+
+- **"My learning" in the menu of a phone.** Whoever saved or began a form in this browser, or is signed in, finds "My learning" in the folded menu, below "Practice". Before, the way there was a small sign in the header or the home page. The entry is made when the menu opens, so a new visitor does not see it. The wide header has no room for one more entry and stays as it was. Reading whether something is kept uses what the browser has already; nothing new is stored.
+- **A lesson fetches its voice when it is used.** The voice of a form is a file of 1.3 to 3.5 MB, and every lesson fetched all of it as soon as the figure was there, also for somebody who only reads. Now the browser fetches the beginning (65 to 97 KB) and the rest from the first press on: Play, a pose, the slider. With the voice off nothing is fetched until it is turned on.
+
+Measured in Chrome on emulated lines: before Play 1.2 to 3.1 MB of sound before, 65 to 97 KB now. The first start waits about 25 ms longer. After a jump to a far movement the voice waits about 260 ms on a good line (120 before) and about 600 ms on a slow one. In Safari's engine the first start takes about 300 ms, before and now. In the iPhone simulator both start at once.
+
+Tests: `tests/site-menu.test.mjs` (the entry comes for a kept form, a kept session, not for a new visitor), `tests/lesson-play-start.test.mjs` (what is fetched before and after the first press, with the voice off and on). Taking back each part of the change made a test fail.
+
+Not checked: a real phone on a mobile line.
