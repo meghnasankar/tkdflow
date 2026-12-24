@@ -30,6 +30,12 @@
    "note": "in Danish",
    "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf"
   },
+  "dtafp": {
+   "publisher": "Danish Taekwondo Federation",
+   "title": "Official poomse book, 1999",
+   "note": "in Danish",
+   "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_poomse_bog.pdf"
+  },
   "tkb": {
    "publisher": "Taekwondobase",
    "title": "Guide to the basic punch, 2026",
@@ -74,6 +80,7 @@
    "name": "Kicks"
   }
  ],
+ "later": "For the later forms",
  "techniques": [
   {
    "slug": "walking-stance",
@@ -1456,6 +1463,114 @@
    "still": "The end of the punch: the left arm is straight in front of the body and the right fist is at the hip."
   },
   {
+   "slug": "high-punch",
+   "group": "hands",
+   "name": "High punch",
+   "hangul": "얼굴 지르기",
+   "roman": "Eolgul-jireugi",
+   "glossary": "eolgul",
+   "technique": "high punch",
+   "figure": {
+    "form": "taegeuk-2",
+    "pose": 10,
+    "turn": 45
+   },
+   "shows": "The figure comes from a front kick, steps forward with the right foot and punches with the right fist.",
+   "description": "Learn the taekwondo high punch (Eolgul-jireugi) step by step: from the hip to the height of the face, with a straight wrist. With a 3D figure to turn.",
+   "find": [
+    "face punch",
+    "punch to the face",
+    "high section punch",
+    "olgul jireugi",
+    "olgul jirugi",
+    "ulgul jireugi",
+    "eolgul chirugi"
+   ],
+   "use": {
+    "text": "This is the straight punch to the height of the face. The fist starts at the hip, as in the middle punch.",
+    "from": "wtf 24, kta 44"
+   },
+   "steps": [
+    {
+     "name": "Step",
+     "text": "The figure comes from a front kick. Without the kick, start with your left foot in front and step forward with the right foot.",
+     "from": "figure"
+    },
+    {
+     "name": "Punching arm",
+     "text": "Keep your right fist at your hip, palm side up.",
+     "from": "wtf 24, kta 44"
+    },
+    {
+     "name": "Other arm",
+     "text": "Stretch your left arm out in front of you, with the fist as high as your face.",
+     "from": "wtf 24, kta 44"
+    },
+    {
+     "name": "Way",
+     "text": "Push the right fist forward and up. Your elbow brushes your side. The left fist goes back to your hip at the same time.",
+     "from": "kta 44, dtu 4"
+    },
+    {
+     "name": "Turn",
+     "text": "The fist turns over on its way. When the arm is out, the palm side is down.",
+     "from": "kta 44, wtf 24"
+    },
+    {
+     "name": "Finish",
+     "text": "The two big knuckles stop at the height of the face, in front of the middle of your body. The wrist is straight. Your foot and your fist arrive at the same time.",
+     "from": "wtf 24, dtu 2, kta 29"
+    }
+   ],
+   "check": [
+    {
+     "text": "The fist is as high as your face.",
+     "from": "wtf 24"
+    },
+    {
+     "text": "The back of your hand and your forearm make a straight line.",
+     "from": "wtf 24, kta 44"
+    },
+    {
+     "text": "The other fist is at your hip.",
+     "from": "wtf 24"
+    },
+    {
+     "text": "The punching shoulder isn’t pushed far forward.",
+     "from": "kta 44"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The elbow swings out to the side.",
+     "from": "kta 44"
+    },
+    {
+     "text": "The fist turns over before it starts.",
+     "from": "kta 44"
+    },
+    {
+     "text": "At the end, the fist is pushed upward instead of forward.",
+     "from": "kta 44"
+    },
+    {
+     "text": "The fist is loose or the wrist is bent.",
+     "from": "kta 44"
+    },
+    {
+     "text": "The shoulder is pushed far forward.",
+     "from": "kta 44"
+    }
+   ],
+   "schools": [
+    {
+     "text": "The official texts differ about the turn of the fist. The Korean rules want it all along the way, as the figure does it. The World Taekwondo Federation’s guidelines say that the fist turns only at the last moment. Do it the way your instructor teaches it.",
+     "from": "kta 44, wtf 24"
+    }
+   ],
+   "still": "The end of the punch: the right arm is out in front with the fist at the height of the face, and the left fist is at the hip."
+  },
+  {
    "slug": "spearhand-thrust",
    "group": "hands",
    "name": "Spearhand thrust",
@@ -2025,6 +2140,115 @@
    "still": "The figure stands on the left leg. The right leg is stretched to the front at the height of the belly, with the toes pulled back."
   },
   {
+   "slug": "jump-front-kick",
+   "group": "kicks",
+   "name": "Jump front kick",
+   "hangul": "두발당성 앞차기",
+   "roman": "Dubaldangseong-ap-chagi",
+   "glossary": "dubaldangseong-chagi",
+   "lesson": "front kick",
+   "technique": "front kick",
+   "only": {
+    "taegeuk-8": [
+     5,
+     28
+    ]
+   },
+   "also": {
+    "jump front kick": "two kicks in one jump, as in Taegeuk 8"
+   },
+   "figure": {
+    "form": "taegeuk-8",
+    "pose": 5,
+    "turn": 60
+   },
+   "care": "Learn the front kick without a jump first. Jump only on a floor that isn’t slippery, with lots of room and nothing hard near you. Kick into the air with nobody near you, and don’t snap the knee straight.",
+   "shows": "The figure starts with the first kick already out. It jumps off the left leg, kicks with the left foot in the air, and lands on the right foot. It stops with the left leg still stretched.",
+   "description": "Learn the taekwondo jump front kick step by step: one kick, a jump, and a second kick before the first foot is down again. With a 3D figure.",
+   "find": [
+    "jumping front kick",
+    "double front kick",
+    "flying kick",
+    "flying front kick",
+    "dubaldangseong chagi",
+    "dubal dangsang ap chagi",
+    "twio ap chagi",
+    "ttwieo ap chagi",
+    "jump kick"
+   ],
+   "use": {
+    "text": "You kick to the front with both feet, one after the other, in one jump. The second kick comes before the first foot is back on the floor.",
+    "from": "kkw 16, kta 53 54"
+   },
+   "steps": [
+    {
+     "name": "First kick",
+     "text": "Kick to the front with your right foot, at the height of your trunk or higher.",
+     "from": "kta 53, dtu 12"
+    },
+    {
+     "name": "Jump",
+     "text": "Don’t put the right foot down. Jump while it is still in the air.",
+     "from": "kta 53 54"
+    },
+    {
+     "name": "Second kick",
+     "text": "In the air, kick to the front with your left foot. This kick is the higher one.",
+     "from": "kta 53, dtu 12, kkw 16"
+    },
+    {
+     "name": "Distance",
+     "text": "Come down about one step in front of the place where you jumped.",
+     "from": "kta 53"
+    },
+    {
+     "name": "Landing",
+     "text": "The figure lands on its right foot, with the ball of the foot first, and bends the knee. It stops before the left foot comes down.",
+     "from": "figure"
+    }
+   ],
+   "look": "Ask your instructor to watch you from the side.",
+   "check": [
+    {
+     "text": "The first foot doesn’t touch the floor before the second kick.",
+     "from": "kta 53 54"
+    },
+    {
+     "text": "Both kicks can be seen.",
+     "from": "dtu 12"
+    },
+    {
+     "text": "The second kick is higher than the first.",
+     "from": "kta 53, dtu 12, kkw 16"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The first kick is lower than the trunk.",
+     "from": "kta 53"
+    },
+    {
+     "text": "The head tips far back.",
+     "from": "kta 45"
+    }
+   ],
+   "schools": [
+    {
+     "text": "The Kukkiwon’s book of terms calls it Dubaldangseong-chagi, “flying kick.” In that book the first kick is a low one that tricks the other person. For Taegeuk 8 the Korean tournament rules and the German cards want it higher.",
+     "from": "kkw 16, kta 53, dtu 12"
+    },
+    {
+     "text": "In competitions the second kick goes to the height of the face, and a high jump is welcome. The official texts we found give no height for beginners. Ask your instructor how high to jump and kick.",
+     "from": "kta 53 54"
+    },
+    {
+     "text": "The second time in Taegeuk 8 (poses 27 and 28), the left foot kicks first, and this first kick is already as high as the head.",
+     "from": "dtu 13"
+    }
+   ],
+   "still": "The figure stands on the right leg after the jump. The left leg is stretched to the front, with the foot at the height of the chin."
+  },
+  {
    "slug": "side-kick",
    "group": "kicks",
    "name": "Side kick",
@@ -2348,6 +2572,955 @@
     }
    ],
    "still": "The figure stands on the left leg. The inside edge of the raised right foot meets the open left hand in front of the face."
+  },
+  {
+   "slug": "cross-stance",
+   "group": "stances",
+   "later": true,
+   "name": "Cross stance",
+   "hangul": "꼬아서기",
+   "roman": "Kkoa-seogi",
+   "glossary": "seogi",
+   "stance": "cross",
+   "figure": {
+    "form": "taegeuk-7",
+    "pose": 25,
+    "turn": -45
+   },
+   "shows": "The figure comes from a knee strike, puts the left foot down in front and brings the right foot up behind it. Here, only the legs matter.",
+   "description": "Learn the taekwondo cross stance (Kkoa-seogi) step by step: one foot crosses behind the other, on its ball, one fist away. With a 3D figure to turn.",
+   "find": [
+    "x stance",
+    "crossed stance",
+    "rear cross stance",
+    "front cross stance",
+    "back cross stance",
+    "koa seogi",
+    "kkoa sogi",
+    "dwi kkoa seogi",
+    "dwikkoa seogi",
+    "ap kkoa seogi",
+    "apkkoa seogi",
+    "twist stance"
+   ],
+   "use": {
+    "text": "The feet cross on the way to the front, the back or the side. The figure shows the rear cross stance: the foot that moves goes behind the other one.",
+    "from": "kkw 63 64, kta 40"
+   },
+   "steps": [
+    {
+     "name": "Start",
+     "text": "Start with your left foot in front.",
+     "from": "figure"
+    },
+    {
+     "name": "Front foot",
+     "text": "Turn this foot out by 45 degrees, half of a right angle.",
+     "from": "kta 40, wtf 13, dtu 3 10"
+    },
+    {
+     "name": "Back foot",
+     "text": "Bring your right foot up behind it. Only the ball touches the floor, diagonally behind the left heel.",
+     "from": "kta 40, wtf 13"
+    },
+    {
+     "name": "Distance",
+     "text": "One fist fits between the left heel and the ball of the right foot.",
+     "from": "kta 40, dtu 3, wtf 13"
+    },
+    {
+     "name": "Knees",
+     "text": "Bend both knees, as low as in a front stance or a horse stance.",
+     "from": "dtu 3, kta 40"
+    },
+    {
+     "name": "Legs",
+     "text": "The shin of the back leg lies against the calf of the front leg.",
+     "from": "kta 40, wtf 13"
+    }
+   ],
+   "part": {
+    "id": "front",
+    "name": "The front cross stance",
+    "steps": [
+     {
+      "text": "This one is for steps to the side. The foot that moves crosses in front of the other one.",
+      "from": "kta 40, kkw 64"
+     },
+     {
+      "text": "Put it down on its ball, beside the little toe of the standing foot and about one fist away.",
+      "from": "kta 40, wtf 12, dtu 3"
+     },
+     {
+      "text": "Bend both knees. Shin and calf touch here too.",
+      "from": "wtf 12, dtu 3, kta 40"
+     }
+    ],
+    "check": {
+     "text": "Koryo has it before the side kicks to the side.",
+     "from": "kta 55, dtu 14"
+    }
+   },
+   "check": [
+    {
+     "text": "Both knees are bent.",
+     "from": "kta 40, dtu 3"
+    },
+    {
+     "text": "In the rear cross stance, the heel of the front foot is on the floor, and the heel of the back foot is up.",
+     "from": "kta 49, wtf 13"
+    },
+    {
+     "text": "No more than one fist fits between the feet.",
+     "from": "kta 40, wtf 13"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The knees are straight.",
+     "from": "kta 40"
+    },
+    {
+     "text": "One knee sits in the hollow of the other knee, instead of shin against calf.",
+     "from": "kta 40"
+    },
+    {
+     "text": "The feet are more than a fist apart.",
+     "from": "kta 40, wtf 13"
+    },
+    {
+     "text": "In the rear cross stance, both heels are off the floor.",
+     "from": "kta 49"
+    },
+    {
+     "text": "The front foot points straight ahead or all the way to the side.",
+     "from": "wtf 13"
+    }
+   ],
+   "schools": [
+    {
+     "text": "Which way the front foot turns depends on how you stand. In Taegeuk 7 you face the front, and it turns out. At the end of Taegeuk 5 you stand side-on, and it turns in.",
+     "from": "dtu 3 10, dtaf 85"
+    },
+    {
+     "text": "In the front cross stance, World Taekwondo’s guidelines keep the front foot on its ball. In the lessons here, the figure ends with this foot flat and the heel of the other foot up. Ask your instructor which one your school uses.",
+     "from": "wtf 12"
+    },
+    {
+     "text": "ITF has an X-stance, Kyocha Sogi. There, both feet point the same way, and after a normal step the weight is on the back foot.",
+     "from": "itfnz 12"
+    }
+   ],
+   "still": "The end of the step: the left foot points out to the side, the right foot is on its ball just behind the left heel, and both knees are bent."
+  },
+  {
+   "slug": "scissor-block",
+   "group": "blocks",
+   "later": true,
+   "name": "Scissor block",
+   "hangul": "가위막기",
+   "roman": "Gawi-makgi",
+   "glossary": "gawi-makgi",
+   "technique": "scissor block",
+   "figure": {
+    "form": "taegeuk-7",
+    "pose": 16,
+    "turn": 45
+   },
+   "shows": "The figure stands with the left foot in front. The right arm blocks outward while the left arm blocks low.",
+   "description": "Learn the taekwondo scissor block (Gawi-makgi) step by step: the arms cross in front of the chest, one blocks outward, the other low. With a 3D figure.",
+   "find": [
+    "gawi maki",
+    "kawi makki",
+    "kawi makgi",
+    "gawi makki"
+   ],
+   "use": {
+    "text": "Two blocks at the same time: one arm blocks outward at the middle of the body, the other one blocks low.",
+    "from": "kkw 47 48, kta 51"
+   },
+   "steps": [
+    {
+     "name": "Start",
+     "text": "Stand in a front stance with your left foot in front. The figure has done one scissor block already and now does the next one, so it takes no step.",
+     "from": "figure"
+    },
+    {
+     "name": "Left arm",
+     "text": "Bring your left fist to your right shoulder, with the palm side toward your face, as for a low block.",
+     "from": "kta 51 41"
+    },
+    {
+     "name": "Right arm",
+     "text": "Bring your right fist across your body, about one fist below your left elbow, as for a middle outward block. The palm side looks up.",
+     "from": "kta 51 41, wtf 19"
+    },
+    {
+     "name": "Way",
+     "text": "Move both arms at the same time. They pass each other in front of your chest, like the blades of scissors.",
+     "from": "kkw 47 48, kta 51"
+    },
+    {
+     "name": "Upper arm",
+     "text": "The right arm swings outward. It stops with the elbow bent and the fist as high as your shoulder.",
+     "from": "kta 41, kkw 47"
+    },
+    {
+     "name": "Lower arm",
+     "text": "The left arm sweeps down and stops above your left thigh.",
+     "from": "kta 41, kkw 47"
+    }
+   ],
+   "check": [
+    {
+     "text": "The upper fist is as high as your shoulder.",
+     "from": "kta 41"
+    },
+    {
+     "text": "The upper forearm isn’t outside the line of your body.",
+     "from": "kta 51"
+    },
+    {
+     "text": "The lower fist is above the front thigh, not beside it.",
+     "from": "kta 41"
+    },
+    {
+     "text": "Both arms arrive at the same time.",
+     "from": "kkw 47"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The upper arm goes out past the side of the body.",
+     "from": "kta 51"
+    },
+    {
+     "text": "The upper arm strikes forward like a backfist.",
+     "from": "kta 51"
+    },
+    {
+     "text": "An elbow lifts.",
+     "from": "kta 41"
+    }
+   ],
+   "schools": [
+    {
+     "text": "In Taegeuk 7 you do two of them in each front stance, one right after the other. The second time, the arms change jobs.",
+     "from": "dtaf 112"
+    }
+   ],
+   "still": "The end of the block: the right forearm is upright in front of the right shoulder, and the left arm points down above the left thigh."
+  },
+  {
+   "slug": "opening-block",
+   "group": "blocks",
+   "later": true,
+   "when": {
+    "text": "At the height of the shoulders it comes first in Taegeuk 7. Taegeuk 6 already has a low one.",
+    "card": "First in Taegeuk 7, a low one in Taegeuk 6"
+   },
+   "name": "Opening block",
+   "hangul": "헤쳐막기",
+   "roman": "Hecheo-makgi",
+   "glossary": "hecheo-makgi",
+   "technique": "opening block",
+   "figure": {
+    "form": "taegeuk-7",
+    "pose": 19,
+    "turn": 45
+   },
+   "shows": "The figure turns around, puts the left foot in front and pulls the crossed arms apart.",
+   "description": "Learn the taekwondo opening or wedging block (Hecheo-makgi) step by step: cross the arms in front of the chest, then pull them apart.",
+   "find": [
+    "wedging block",
+    "scattered block",
+    "wedge block",
+    "spreading block",
+    "hecho makgi",
+    "hechyo makki",
+    "haecho makgi",
+    "momtong hecheo makgi",
+    "an palmok hecheo makgi"
+   ],
+   "use": {
+    "text": "The wrists cross and then go apart, one to each side. So this block can push two hands away.",
+    "from": "kkw 49, dtaf 120"
+   },
+   "steps": [
+    {
+     "name": "Step",
+     "text": "The figure turns around first. You can also practice straight ahead: step forward with your left foot.",
+     "from": "figure"
+    },
+    {
+     "name": "Cross",
+     "text": "Cross your arms in front of your chest.",
+     "from": "kta 43 57, kkw 49"
+    },
+    {
+     "name": "Which arm",
+     "text": "The arm on the side of the foot that moves is on the outside. Here it is the left one.",
+     "from": "kta 57, dtu 4 10"
+    },
+    {
+     "name": "Way",
+     "text": "Pull the arms apart, one to each side. The forearms turn on the way.",
+     "from": "kkw 49, kta 43"
+    },
+    {
+     "name": "Finish",
+     "text": "Stop with the fists as high as your shoulders and as far apart as your shoulders. The palm sides look away from you.",
+     "from": "kta 43 55 57, kkw 50"
+    },
+    {
+     "name": "Elbows",
+     "text": "Both elbows are bent and point down.",
+     "from": "kta 43"
+    }
+   ],
+   "check": [
+    {
+     "text": "Neither fist is higher than your shoulders.",
+     "from": "kta 43"
+    },
+    {
+     "text": "The forearms aren’t outside the lines of your body.",
+     "from": "kta 43"
+    },
+    {
+     "text": "The elbows point down.",
+     "from": "kta 43"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The fists end above the shoulders.",
+     "from": "kta 43"
+    },
+    {
+     "text": "The arms go too far apart.",
+     "from": "kta 43"
+    },
+    {
+     "text": "The fists strike forward like two backfists.",
+     "from": "kta 43 57"
+    }
+   ],
+   "schools": [
+    {
+     "text": "In Koryo and Keumgang, the inner sides of the forearms block. There, the palm sides look at you at the end. It is called An-palmok-hecheo-makgi 안팔목 헤쳐막기.",
+     "from": "kta 43 55 57, kkw 50"
+    },
+    {
+     "text": "Taegeuk 6 has a low one, Arae-hecheo-makgi 아래 헤쳐막기. It ends in front of the thighs and is done slowly.",
+     "from": "kta 43 67"
+    }
+   ],
+   "still": "The end of the block: both forearms are up in front of the body, with the fists as high and as far apart as the shoulders."
+  },
+  {
+   "slug": "knee-strike",
+   "group": "hands",
+   "later": true,
+   "name": "Knee strike",
+   "hangul": "무릎 올려치기",
+   "roman": "Mureup-ollyeo-chigi",
+   "glossary": "chigi",
+   "technique": "knee strike",
+   "figure": {
+    "form": "taegeuk-7",
+    "pose": 20,
+    "turn": 60
+   },
+   "shows": "The figure stands on the left leg, lifts the right knee and pulls both hands down.",
+   "description": "Learn the taekwondo knee strike (Mureup-chigi) step by step: reach out with open hands, lift the knee and pull both fists to the shin. With a 3D figure.",
+   "find": [
+    "knee kick",
+    "mureup chigi",
+    "mureup chagi",
+    "mooreup chigi",
+    "murup chigi",
+    "knee attack",
+    "무릎치기"
+   ],
+   "care": "Strike only the air, with nobody near you, and never pull on someone’s head or neck.",
+   "use": {
+    "text": "The knee strikes up while both hands pull down. In the form, you only imagine the other person.",
+    "from": "kkw 27, kta 51"
+   },
+   "steps": [
+    {
+     "name": "Start",
+     "text": "Stand in a front stance with your left foot in front. The figure has just done an opening block.",
+     "from": "figure"
+    },
+    {
+     "name": "Hands",
+     "text": "Open both fists and reach forward, as if you took hold of a head or of two shoulders. Don’t straighten the elbows all the way.",
+     "from": "kta 51, dtu 10"
+    },
+    {
+     "name": "Knee",
+     "text": "Lift your right knee in front of you. It goes clearly higher than your hip.",
+     "from": "dtu 10, kkw 27"
+    },
+    {
+     "name": "Pull",
+     "text": "Pull both hands down while the knee is up, and close them to fists.",
+     "from": "kta 51, dtu 10, dtaf 113"
+    },
+    {
+     "name": "Finish",
+     "text": "The fists stop below the knee, beside the shin.",
+     "from": "kta 51, dtu 10"
+    }
+   ],
+   "check": [
+    {
+     "text": "The knee is higher than your hip.",
+     "from": "dtu 10"
+    },
+    {
+     "text": "At the end, both hands are fists.",
+     "from": "kta 51, dtu 10"
+    },
+    {
+     "text": "The fists are below the knee.",
+     "from": "dtu 10, kta 51"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The hands are fists already when they reach out.",
+     "from": "kta 51"
+    },
+    {
+     "text": "The hands stay open to the end.",
+     "from": "kta 51"
+    },
+    {
+     "text": "The arms are fully straight when they reach out.",
+     "from": "kta 51"
+    }
+   ],
+   "schools": [
+    {
+     "text": "In Taegeuk 7 a double uppercut follows at once: the raised foot goes down in front, and the other one crosses behind it.",
+     "from": "kta 51, dtaf 113"
+    }
+   ],
+   "still": "The end of the strike: the figure stands on the left leg, the right knee is higher than the hip, and both fists are beside the right shin."
+  },
+  {
+   "slug": "double-uppercut",
+   "group": "hands",
+   "later": true,
+   "name": "Double uppercut",
+   "hangul": "두주먹 젖혀지르기",
+   "roman": "Dujumeok-jeocheo-jireugi",
+   "glossary": "jeocheo-jireugi",
+   "technique": "double uppercut",
+   "figure": {
+    "form": "taegeuk-7",
+    "pose": 21,
+    "turn": 45
+   },
+   "shows": "The figure comes from a knee strike, lands in a cross stance and punches with both fists.",
+   "description": "Learn the taekwondo double uppercut (Dujumeok-jeocheo-jireugi) step by step: both fists start at the hips, turn over and stop at the height of the ribs.",
+   "find": [
+    "double fist uppercut",
+    "two fist uppercut",
+    "turn over punch",
+    "double turn over punch",
+    "double middle uppercut",
+    "jecho jireugi",
+    "jeocheo jireugi",
+    "dujumeok jecho jireugi",
+    "젖혀지르기"
+   ],
+   "use": {
+    "text": "Both fists punch at the same time, from below, to the ribs of someone who has come close.",
+    "from": "kkw 35, wtf 26"
+   },
+   "steps": [
+    {
+     "name": "Step",
+     "text": "The figure comes from a knee strike. It puts the right foot down in front and brings the left foot up behind it.",
+     "from": "figure"
+    },
+    {
+     "name": "Stance",
+     "text": "Land in a cross stance: the right foot turned out by 45 degrees, the left foot behind it on its ball.",
+     "from": "kta 51, dtu 10"
+    },
+    {
+     "name": "Fists",
+     "text": "Hold both fists at your hips, with the backs of the hands up.",
+     "from": "kta 51"
+    },
+    {
+     "name": "Way",
+     "text": "Punch with both fists at the same time, forward and a little up. They turn over on the way.",
+     "from": "kta 51, kkw 35, wtf 26"
+    },
+    {
+     "name": "Finish",
+     "text": "The fists stop at the height of the ribs, palm sides up, with straight wrists.",
+     "from": "wtf 26, kta 51"
+    },
+    {
+     "name": "Elbows",
+     "text": "They stay bent, a little wider than a right angle.",
+     "from": "wtf 26, kta 51"
+    }
+   ],
+   "check": [
+    {
+     "text": "Both fists are at the height of your ribs.",
+     "from": "kta 51, wtf 26"
+    },
+    {
+     "text": "Both elbows are bent.",
+     "from": "kta 51, wtf 26"
+    },
+    {
+     "text": "The wrists are straight.",
+     "from": "wtf 26"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The fists end above or below the ribs.",
+     "from": "kta 51, wtf 26"
+    },
+    {
+     "text": "The elbows straighten.",
+     "from": "kta 51"
+    },
+    {
+     "text": "The wrists bend.",
+     "from": "wtf 26"
+    },
+    {
+     "text": "The front foot isn’t turned out by 45 degrees.",
+     "from": "kta 51"
+    }
+   ],
+   "schools": [
+    {
+     "text": "The official texts differ about the start. The Korean rules begin with the backs of the hands up, as the figure does it. The World Taekwondo Federation’s guidelines begin with the fists facing up. Ask your instructor.",
+     "from": "kta 51, wtf 26"
+    }
+   ],
+   "still": "The end of the punch: both fists are in front of the ribs with the palm sides up, the elbows are bent, and the left foot is crossed behind the right one."
+  },
+  {
+   "slug": "pulling-uppercut",
+   "group": "hands",
+   "later": true,
+   "name": "Pulling uppercut",
+   "hangul": "당겨지르기",
+   "roman": "Danggyeo-jireugi",
+   "glossary": "danggyeo-jireugi",
+   "technique": "pulling uppercut",
+   "figure": {
+    "form": "taegeuk-8",
+    "pose": 11,
+    "turn": 45
+   },
+   "shows": "The figure turns to the front over the left foot. The left hand pulls while the right fist goes up, slowly.",
+   "description": "Learn the taekwondo pulling uppercut (Danggyeo-jireugi) step by step: one hand pulls to the shoulder while the other fist goes slowly up to the chin.",
+   "find": [
+    "uppercut",
+    "pulling punch",
+    "jaw punch",
+    "dangkyo teok jireugi",
+    "danggyeo teok jireugi",
+    "dangyeo jireugi",
+    "dangyo teok jireugi",
+    "당겨 턱지르기"
+   ],
+   "care": "Punch only the air, and never pull on anyone.",
+   "use": {
+    "text": "One hand pulls the other person in by the collar. The other fist goes up to the chin, turned over.",
+    "from": "kkw 33 34, kta 59"
+   },
+   "steps": [
+    {
+     "name": "Stance",
+     "text": "Start in a front stance with your left foot in front. The figure turns into it from a mountain block.",
+     "from": "figure"
+    },
+    {
+     "name": "Pulling hand",
+     "text": "Hold your left fist out in front of you, as if it held a collar.",
+     "from": "kkw 34"
+    },
+    {
+     "name": "Punching fist",
+     "text": "Begin with your right fist in front of the soft spot just below your breastbone, not at your hip. The back of the hand is up.",
+     "from": "kta 53, dtu 12"
+    },
+    {
+     "name": "Way",
+     "text": "Move the right fist up past your chest. It turns over as it goes, until the palm side looks at you. The left hand pulls at the same time.",
+     "from": "kta 53, kkw 34"
+    },
+    {
+     "name": "Finish",
+     "text": "The right fist stops at the height of your chin. The left fist stops at your right shoulder.",
+     "from": "kta 53 59, dtu 19"
+    },
+    {
+     "name": "Speed",
+     "text": "Take about 8 seconds from the start to the end, and don’t snap the last part.",
+     "from": "kta 53 67, dtu 12"
+    }
+   ],
+   "check": [
+    {
+     "text": "The punching fist is as high as your chin.",
+     "from": "kta 59"
+    },
+    {
+     "text": "The other fist is at your shoulder.",
+     "from": "kta 53 59"
+    },
+    {
+     "text": "The speed was the same all the way.",
+     "from": "kta 53"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The fist starts at the hip.",
+     "from": "kta 53"
+    },
+    {
+     "text": "The punch is fast, or it is snapped at the end.",
+     "from": "kta 53"
+    },
+    {
+     "text": "The pulling fist isn’t at the shoulder.",
+     "from": "kta 53 59"
+    }
+   ],
+   "schools": [
+    {
+     "text": "The German cards allow 5 to 8 seconds, and recommend 8.",
+     "from": "dtu 12"
+    },
+    {
+     "text": "The list of slow moves in the Korean rules has the one in Taegeuk 8, but not those in Taebaek.",
+     "from": "kta 67"
+    }
+   ],
+   "still": "The end of the punch: the right fist is in front of the chin with the palm side toward the face, and the left fist is at the right shoulder."
+  },
+  {
+   "slug": "palm-strike",
+   "group": "hands",
+   "later": true,
+   "name": "Palm strike",
+   "hangul": "바탕손 앞치기",
+   "roman": "Batangson-ap-chigi",
+   "glossary": "batangson",
+   "technique": "palm strike",
+   "figure": {
+    "form": "keumgang",
+    "pose": 4,
+    "turn": -45
+   },
+   "shows": "The figure steps forward with the left foot and strikes with the left hand.",
+   "description": "Learn the taekwondo palm strike (Batangson-ap-chigi) from Keumgang step by step: the heel of the hand goes from the hip to the chin. With a 3D figure.",
+   "find": [
+    "palm heel strike",
+    "palm hand strike",
+    "palm heel forward strike",
+    "batangson chigi",
+    "batangson teok chigi",
+    "batangson ap chigi",
+    "chin strike",
+    "바탕손 턱치기"
+   ],
+   "use": {
+    "text": "This strike goes to the front with the heel of the hand, the lower part of the palm, at the height of the chin.",
+    "from": "kkw 24 70, kta 57"
+   },
+   "steps": [
+    {
+     "name": "Step",
+     "text": "Start with your right foot in front. Step forward with the left foot while your arms get ready.",
+     "from": "figure"
+    },
+    {
+     "name": "Striking hand",
+     "text": "Keep your left hand at your hip until you strike.",
+     "from": "kta 57 44"
+    },
+    {
+     "name": "Other arm",
+     "text": "The figure holds its right arm bent in front of its body.",
+     "from": "figure"
+    },
+    {
+     "name": "Way",
+     "text": "Push the heel of the left hand forward and up, straight to the chin. The right fist goes back to your hip.",
+     "from": "kkw 24, kta 57"
+    },
+    {
+     "name": "Finish",
+     "text": "The heel of the hand stops at the height of a chin. The wrist is bent back, and the fingertips are tilted, about halfway between up and to the side.",
+     "from": "kta 57, dtu 16"
+    },
+    {
+     "name": "Stance",
+     "text": "End in a clear front stance, with the back leg straight.",
+     "from": "kta 57, dtu 16"
+    }
+   ],
+   "check": [
+    {
+     "text": "The heel of the hand is as high as your own chin.",
+     "from": "kta 57"
+    },
+    {
+     "text": "The fingertips are tilted and don’t point straight up.",
+     "from": "kta 57, dtu 16"
+    },
+    {
+     "text": "The back leg is straight.",
+     "from": "dtu 16"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The palm looks up.",
+     "from": "kta 57"
+    },
+    {
+     "text": "The strike is much too fast.",
+     "from": "kta 57"
+    }
+   ],
+   "schools": [
+    {
+     "text": "In Keumgang, three of them follow each other, each with a step. The names there are also Batangson-teok-chigi 바탕손 턱치기, palm strike to the chin.",
+     "from": "kta 57, dtafp 40"
+    }
+   ],
+   "still": "The end of the strike: the heel of the open left hand is in front at the height of the chin, and the right fist is at the hip."
+  },
+  {
+   "slug": "diamond-block",
+   "group": "blocks",
+   "later": true,
+   "name": "Diamond block",
+   "hangul": "금강막기",
+   "roman": "Geumgang-makgi",
+   "glossary": "geumgang-makgi",
+   "technique": "diamond block",
+   "figure": {
+    "form": "keumgang",
+    "pose": 19,
+    "turn": -45
+   },
+   "shows": "The figure looks to its right, draws up the right foot, and blocks high with the left arm and low with the right arm, slowly.",
+   "description": "Learn the taekwondo diamond block (Geumgang-makgi) step by step: one arm blocks high, the other low to the side, slowly and on one leg. With a 3D figure.",
+   "find": [
+    "geumgang block",
+    "keumgang block",
+    "keumgang makki",
+    "keumgang makgi",
+    "kumgang makki",
+    "geumgang maki",
+    "kumkang makki"
+   ],
+   "use": {
+    "text": "A high block and a low block to the side at the same time. It is named after the Diamond Warrior, a statue that guards temples.",
+    "from": "kkw 35 49, kta 57"
+   },
+   "steps": [
+    {
+     "name": "Start",
+     "text": "Start in a horse stance and look to your right.",
+     "from": "figure"
+    },
+    {
+     "name": "Arms",
+     "text": "Cross your arms in front of you: the right fist near your left shoulder, the left fist low in front of your belly.",
+     "from": "kta 57 41, wtf 17"
+    },
+    {
+     "name": "Leg",
+     "text": "Draw your right foot up to the inside of your left knee. Don’t drag it along the floor. Now you stand in a crane stance.",
+     "from": "kta 57, dtu 16"
+    },
+    {
+     "name": "Way",
+     "text": "The left arm goes up as in the high block. At the same time, the right arm goes down to your right side as in the low block.",
+     "from": "kkw 49, kta 57"
+    },
+    {
+     "name": "Finish",
+     "text": "The left wrist is in front of your forehead, about one fist away. The right fist is low, at the side line of your body and not farther out.",
+     "from": "kta 42 57, wtf 17, kkw 49"
+    },
+    {
+     "name": "Speed",
+     "text": "Take about 8 seconds. Both arms arrive at the same time.",
+     "from": "kta 57 67, dtu 16"
+    }
+   ],
+   "check": [
+    {
+     "text": "The upper wrist is in front of the middle of your forehead.",
+     "from": "kta 42, wtf 17"
+    },
+    {
+     "text": "The standing knee is bent.",
+     "from": "kta 57, dtu 16"
+    },
+    {
+     "text": "The raised knee points to the front.",
+     "from": "kta 57"
+    },
+    {
+     "text": "Both arms and your eyes finish at the same time.",
+     "from": "kta 57"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The low fist goes out past the side of your body.",
+     "from": "kta 57"
+    },
+    {
+     "text": "The foot drags along the floor before it lifts.",
+     "from": "kta 57"
+    },
+    {
+     "text": "The standing leg straightens.",
+     "from": "kta 57"
+    },
+    {
+     "text": "The raised foot isn’t at the knee.",
+     "from": "kta 57"
+    }
+   ],
+   "schools": [
+    {
+     "text": "In Pyongwon the diamond block is fast.",
+     "from": "kta 60, dtu 21"
+    },
+    {
+     "text": "The texts give different times: the Korean rules about 8 seconds, the German cards 5 to 8, and an older Danish book about 10.",
+     "from": "kta 57, dtu 16, dtafp 42"
+    }
+   ],
+   "still": "The end of the block: the figure stands on the left leg, the left arm is up in front of the forehead, and the right arm is low beside the body."
+  },
+  {
+   "slug": "crane-stance",
+   "group": "stances",
+   "later": true,
+   "name": "Crane stance",
+   "hangul": "학다리서기",
+   "roman": "Hakdari-seogi",
+   "glossary": "seogi",
+   "stance": "crane",
+   "figure": {
+    "form": "taebaek",
+    "pose": 20,
+    "turn": -45
+   },
+   "shows": "The figure draws the left foot up to the right knee. Its fists get ready for the next move. Here, only the legs matter.",
+   "description": "Learn the taekwondo crane stance (Hakdari-seogi) step by step: stand on one bent leg, with the other foot against the inside of the knee. With a 3D figure.",
+   "find": [
+    "one leg stance",
+    "stork stance",
+    "hakdari sogi",
+    "haktari seogi",
+    "hak dari seogi"
+   ],
+   "use": {
+    "text": "In this one-leg stance you stand low, like a crane. The other foot rests against the inside of the knee.",
+    "from": "kkw 62 63, kta 40"
+   },
+   "steps": [
+    {
+     "name": "Start",
+     "text": "Start with your left foot in front and your weight on the right leg.",
+     "from": "figure"
+    },
+    {
+     "name": "Standing leg",
+     "text": "Bend your right knee, so that you are as low as in a horse stance.",
+     "from": "kta 40 57, dtu 3, wtf 14"
+    },
+    {
+     "name": "Foot",
+     "text": "Lift your left foot off the floor without dragging it. Put its inside edge loosely against the inside of your right knee.",
+     "from": "kta 40 57, kkw 62, wtf 14"
+    },
+    {
+     "name": "Knee",
+     "text": "The raised knee points to the front. The thigh is nearly level with the floor.",
+     "from": "kta 40, dtu 3"
+    },
+    {
+     "name": "Standing foot",
+     "text": "It points straight ahead.",
+     "from": "wtf 14, dtu 3"
+    }
+   ],
+   "check": [
+    {
+     "text": "The standing knee is bent.",
+     "from": "kta 40, wtf 14, dtu 3"
+    },
+    {
+     "text": "The raised foot is at the knee, not below it.",
+     "from": "kta 40, wtf 14"
+    },
+    {
+     "text": "The raised knee points to the front.",
+     "from": "kta 40"
+    },
+    {
+     "text": "The raised foot is loose.",
+     "from": "kta 40, dtu 16"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The standing leg straightens.",
+     "from": "kta 40 57, wtf 14"
+    },
+    {
+     "text": "The raised foot isn’t against the knee.",
+     "from": "kta 40 57, wtf 14"
+    },
+    {
+     "text": "The raised knee opens to the side.",
+     "from": "kta 40 57"
+    },
+    {
+     "text": "The raised foot rests on top of the knee.",
+     "from": "kta 40 57"
+    },
+    {
+     "text": "The foot drags along the floor before it lifts.",
+     "from": "kta 57"
+    }
+   ],
+   "schools": [
+    {
+     "text": "ITF has a one-leg stance, Waebal Sogi. There, the standing leg is straight.",
+     "from": "itfnz 16"
+    }
+   ],
+   "still": "The end of the move: the figure stands on the bent right leg, with the left foot against the inside of the right knee and the left knee pointing to the front."
   }
  ]
 }

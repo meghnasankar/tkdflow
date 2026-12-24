@@ -166,6 +166,15 @@
       "description": "Learn the taekwondo middle punch (Momtong-jireugi) step by step: from the hip, straight, with the fist turning on its way. With a 3D figure to turn."
     },
     {
+      "file": "techniques/high-punch.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/high-punch.html",
+      "sitemap": true,
+      "title": "How to do a high punch in taekwondo — TKDflow",
+      "description": "Learn the taekwondo high punch (Eolgul-jireugi) step by step: from the hip to the height of the face, with a straight wrist. With a 3D figure to turn."
+    },
+    {
       "file": "techniques/spearhand-thrust.html",
       "card": "basics",
       "key": "forms",
@@ -211,6 +220,15 @@
       "description": "Learn the taekwondo front kick (Ap-chagi) step by step: knee up first, then the foot goes straight forward, ball of the foot first. With a 3D figure."
     },
     {
+      "file": "techniques/jump-front-kick.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/jump-front-kick.html",
+      "sitemap": true,
+      "title": "How to do a jump front kick in taekwondo — TKDflow",
+      "description": "Learn the taekwondo jump front kick step by step: one kick, a jump, and a second kick before the first foot is down again. With a 3D figure."
+    },
+    {
       "file": "techniques/side-kick.html",
       "card": "basics",
       "key": "forms",
@@ -236,6 +254,87 @@
       "sitemap": true,
       "title": "How to do a target kick in taekwondo — TKDflow",
       "description": "Learn the taekwondo target kick (Pyojeok-chagi, a crescent kick) step by step: the foot swings inward into your own open hand. With a 3D figure."
+    },
+    {
+      "file": "techniques/cross-stance.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/cross-stance.html",
+      "sitemap": true,
+      "title": "How to do a cross stance in taekwondo — TKDflow",
+      "description": "Learn the taekwondo cross stance (Kkoa-seogi) step by step: one foot crosses behind the other, on its ball, one fist away. With a 3D figure to turn."
+    },
+    {
+      "file": "techniques/scissor-block.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/scissor-block.html",
+      "sitemap": true,
+      "title": "How to do a scissor block in taekwondo — TKDflow",
+      "description": "Learn the taekwondo scissor block (Gawi-makgi) step by step: the arms cross in front of the chest, one blocks outward, the other low. With a 3D figure."
+    },
+    {
+      "file": "techniques/opening-block.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/opening-block.html",
+      "sitemap": true,
+      "title": "How to do an opening block in taekwondo — TKDflow",
+      "description": "Learn the taekwondo opening or wedging block (Hecheo-makgi) step by step: cross the arms in front of the chest, then pull them apart."
+    },
+    {
+      "file": "techniques/knee-strike.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/knee-strike.html",
+      "sitemap": true,
+      "title": "How to do a knee strike in taekwondo — TKDflow",
+      "description": "Learn the taekwondo knee strike (Mureup-chigi) step by step: reach out with open hands, lift the knee and pull both fists to the shin. With a 3D figure."
+    },
+    {
+      "file": "techniques/double-uppercut.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/double-uppercut.html",
+      "sitemap": true,
+      "title": "How to do a double uppercut in taekwondo — TKDflow",
+      "description": "Learn the taekwondo double uppercut (Dujumeok-jeocheo-jireugi) step by step: both fists start at the hips, turn over and stop at the height of the ribs."
+    },
+    {
+      "file": "techniques/pulling-uppercut.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/pulling-uppercut.html",
+      "sitemap": true,
+      "title": "How to do a pulling uppercut in taekwondo — TKDflow",
+      "description": "Learn the taekwondo pulling uppercut (Danggyeo-jireugi) step by step: one hand pulls to the shoulder while the other fist goes slowly up to the chin."
+    },
+    {
+      "file": "techniques/palm-strike.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/palm-strike.html",
+      "sitemap": true,
+      "title": "How to do a palm strike in taekwondo — TKDflow",
+      "description": "Learn the taekwondo palm strike (Batangson-ap-chigi) from Keumgang step by step: the heel of the hand goes from the hip to the chin. With a 3D figure."
+    },
+    {
+      "file": "techniques/diamond-block.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/diamond-block.html",
+      "sitemap": true,
+      "title": "How to do a diamond block in taekwondo — TKDflow",
+      "description": "Learn the taekwondo diamond block (Geumgang-makgi) step by step: one arm blocks high, the other low to the side, slowly and on one leg. With a 3D figure."
+    },
+    {
+      "file": "techniques/crane-stance.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/crane-stance.html",
+      "sitemap": true,
+      "title": "How to do a crane stance in taekwondo — TKDflow",
+      "description": "Learn the taekwondo crane stance (Hakdari-seogi) step by step: stand on one bent leg, with the other foot against the inside of the knee. With a 3D figure."
     },
     {
       "file": "companions.html",
@@ -937,7 +1036,7 @@
       "sitemap": true,
       "name": "Your first taekwondo tournament",
       "title": "Your first taekwondo tournament: a checklist — TKDflow",
-      "description": "Checklists and plain explanations for a first USA Taekwondo, AAU, ATU or ATA tournament: how to enter, what to bring, and how forms are judged."
+      "description": "Checklists for a first USA Taekwondo, AAU, ATU or ATA tournament: how to enter, what to pack, your first sparring match, and how forms are judged."
     },
     {
       "file": "referee.html",

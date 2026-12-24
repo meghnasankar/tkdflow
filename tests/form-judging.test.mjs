@@ -68,6 +68,8 @@ test('the points agree with what our figure shows',()=>{
  // Koryo, the knee break: both hands are open, the lower one is under the other arm's elbow. A fist is only the measure of the gap.
  all('koryo','below the elbow',(n,i)=>{const p=pose('koryo',n),push=i?'right':'left',low=i?'left':'right';assert.equal(p.arms[push].open,1);assert.equal(p.arms[low].open,1);near(`Koryo ${n}`,p.arms[push].elbow[1]-p.arms[low].wrist[1],FIST,.06);});
  assert.match(at('koryo','below the elbow').do,/The other hand is open too, below the elbow of the pushing arm, with a gap as wide as a fist/);assert.doesNotMatch(at('koryo','below the elbow').do,/hand is a fist/);
+ // Koryo, the two side kicks: only the mistakes that the Korean rules name (p. 55). The two heights are what to do.
+ {const kicks=at('koryo','as high as the knee');assert.deepEqual(kicks.poses,[3,4,9,10]);assert.match(kicks.do,/first side kick is as high as the knee.*second one is at face height/);assert.match(kicks.miss,/looks like a roundhouse kick, or it is below the knee/);assert.doesNotMatch(kicks.miss,/same height/);}
  // Sipjin, the lifting block: one fist lifts, the other goes to the hip.
  near('Sipjin 31 left',fist('sipjin',31,'left'),MARKS.solar,.06);near('Sipjin 31 right',wrist('sipjin',31,'right'),MARKS.belt,.06);
  const lift=data.forms.sipjin.points.find(p=>p.poses[0]===31);assert.match(lift.do,/^The left fist comes up/);assert.doesNotMatch(lift.do+lift.miss,/fists/i);

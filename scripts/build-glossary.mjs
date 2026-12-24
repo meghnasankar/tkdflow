@@ -1,15 +1,17 @@
 /* Glossary of lesson words: renders data/glossary.json into glossary.html, so the
-   page is complete without JavaScript and can't drift from the data.
-     node scripts/build-glossary.mjs           write the section
-     node scripts/build-glossary.mjs --check   fail if glossary.html is stale */
+   page is complete without JavaScript and can't drift from the data. The short word list
+   of words.html is made here too, from the same words.
+     node scripts/build-glossary.mjs           write both
+     node scripts/build-glossary.mjs --check   fail if one of the pages is stale */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { withArticle } from '../js/lib/move-quiz.js';
 import { STYLES, groupWords, inStyle } from '../js/lib/word-practice.js';
+import { wordLevels } from './build-theory.mjs';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
-export const PAGE = 'glossary.html';
+export const PAGE = 'glossary.html', LIST_PAGE = 'words.html';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /* The fields of data/glossary.json. Each has one meaning, here and for every other reader (js/lib/word-practice.js, build-technique-index.mjs):
@@ -21,6 +23,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
        term        the word in English letters, as its source spells it; `hangul` the same in Korean
        english     what the source calls it in English
        lesson      what the lessons call it, where that is another name (“High block” for the source's “Upward block”)
+       means       a few words for the lists, where the lessons' name alone would be another word of the list (“Front kick” for the flying kick)
        plain       one or two sentences that explain it, or null
        alias       another Korean name for the same technique, from the same pages: term, hangul, english; `lessons` if it is the one the lessons have
        spellings   other ways to write `term` in English letters, shown on the page
@@ -58,7 +61,8 @@ function namesOf(t, data) {
 const namesInItf = (itf) => [itf.term, itf.hangul, itf.english, itf.lesson].filter(Boolean);
 
 /** The page that says how to do a word's technique, step by step (layout/basics.json). */
-const HOW_TO = new Map(JSON.parse(read('layout/basics.json')).techniques.map((t) => [t.glossary, `<a href="/techniques/${t.slug}.html">How to do ${esc(withArticle(t.name.toLowerCase()))}</a>`]));
+const HOW_TO = new Map();   // a word like Batangson (palm heel) belongs to more than one
+for (const t of JSON.parse(read('layout/basics.json')).techniques) HOW_TO.set(t.glossary, [...(HOW_TO.get(t.glossary) || []), `<a href="/techniques/${t.slug}.html">How to do ${esc(withArticle(t.name.toLowerCase()))}</a>`]);
 
 /** “In ITF schools: Charyot 차렷 (Attention)”: only what the other style says in another way. */
 function otherName(t, other, label) {
@@ -70,7 +74,7 @@ function otherName(t, other, label) {
 function face(t, data, tag, other) {
   const line = (kind, content) => (content ? `\n<p class="gl-${kind}">${content}</p>` : '');
   const apart = t.elsewhere && data.terms.find((x) => x.id === t.elsewhere.word);
-  const see = [t.example && `<a href="${esc(t.example.href)}">${esc(t.example.label)}</a>`, t.how].filter(Boolean).join(' · ');
+  const see = [t.example && `<a href="${esc(t.example.href)}">${esc(t.example.label)}</a>`, ...(t.how || [])].filter(Boolean).join(' · ');
   return `<h3><span class="gl-term">${esc(t.term)}</span>${t.hangul ? ` <span class="gl-ko" lang="ko">${esc(t.hangul)}</span>` : ''}</h3>
 <p class="gl-en">${esc(t.english)} <span class="gl-org">${tag}</span></p>${line('also', t.lesson && `In the lessons: ${esc(t.lesson)}`)
   }${line('plain', t.plain && esc(t.plain).replace(/[\u3131-\u318E\uAC00-\uD7A3]+/g, '<span lang="ko">$&</span>'))
@@ -148,22 +152,50 @@ ${list(false)}
 ${list(true)}
 </ul>
 <p>There is more than one ITF federation, and they spell some words in different ways. Each ITF word stands in at least two of these lists. The Korean letters follow the Czech and the Japanese list; for some words we put them together from the parts these lists print.</p>
-<p>The page numbers are those of the PDF file, not the printed ones. The dictionary gives no spelling in English letters. Where only the dictionary is named, the spelling follows <a href="https://www.korean.go.kr/front_eng/roman/roman_01.do" rel="noopener">Korea’s official rules for writing Korean in English letters</a>.</p>
+<p>The page numbers are those of the PDF file, not the printed ones. The dictionary gives no spelling in English letters. The rules give the names of the sparring gear only in Korean letters. For these, and where only the dictionary is named, the spelling follows <a href="https://www.korean.go.kr/front_eng/roman/roman_01.do" rel="noopener">Korea’s official rules for writing Korean in English letters</a>.</p>
 </section>`;
 }
 
-export function expected() {
-  const html = read(PAGE), data = JSON.parse(read('data/glossary.json'));
-  const re = /(<!-- glossary -->)[\s\S]*?(<!-- \/glossary -->)/;
-  if (!re.test(html)) throw new Error(`${PAGE}: missing <!-- glossary --> markers`);
-  return html.replace(re, (m, open, close) => `${open}\n${renderGlossary(data)}\n${close}`);
+/** The groups of the short list, which is one sheet of paper for each style: what a beginner hears and does in class. The groups with “more” of
+    something in the forms are left out, and what only the forms have. For ITF the grading sheets say when a word is learned (build-theory.mjs): there
+    the list ends with the second pattern. For WT we have no such source, so it has the groups as they are. */
+export const SHORT = ['commands', 'counting', 'dojang-words', 'training', 'stances', 'blocks', 'hands', 'kicks'];
+/** Where the second column begins, so that both are about as long. The page says it itself, because Safari makes no columns on paper. */
+const SECOND = { wt: 'stances', itf: 'training' };
+const LAST_PATTERN = 1;   // Dan-Gun, counted from 0
+export function shortWords(data, org) {
+  const levels = wordLevels(data, JSON.parse(read('data/forms.json')).filter((f) => f.lessonUrl))[org], all = groupWords(data, org);
+  return SHORT.map((id) => all.find((g) => g.id === id)).map((g) => ({ ...g, terms: org === 'wt' ? g.terms : g.terms.filter((t) => levels[t.id] <= LAST_PATTERN) }));
+}
+export function renderShortLists(data) {
+  const korean = (t) => `${esc(t.term)}${t.hangul ? ` <span lang="ko">${esc(t.hangul)}</span>` : ''}`;
+  const row = (t) => `<div><dt>${korean(t)}${t.alias ? `, or ${korean(t.alias)}` : ''}</dt><dd>${esc(t.english)}${t.means || t.lesson ? ` (${esc(t.means || t.lesson)})` : ''}</dd></div>`;
+  return Object.entries(STYLES).map(([org, name]) => {
+    const groups = shortWords(data, org), words = groups.flatMap((g) => g.terms), second = SHORT.indexOf(SECOND[org]), group = (g) => `<h4>${esc(g.title)}</h4>\n<dl>\n${g.terms.map(row).join('\n')}\n</dl>`;
+    return `<div class="wp-sheet" id="wp-sheet-${org}">
+<h3>${esc(name)}: ${words.length} words</h3>
+<div class="wp-columns">
+${[groups.slice(0, second), groups.slice(second)].map((some) => `<div class="wp-column">\n${some.map(group).join('\n')}\n</div>`).join('\n')}
+</div>
+<p class="wp-foot">In parentheses: the name in our lessons${words.some((t) => t.means) ? ', or what the word means' : ''}. Schools use different words and spellings. What your instructor teaches counts. All words with their sources: tkdflow.com/glossary.html</p>
+</div>`;
+  }).join('\n');
 }
 
+function fill(page, marker, content) {
+  const html = read(page), re = new RegExp(`(<!-- ${marker} -->)[\\s\\S]*?(<!-- /${marker} -->)`);
+  if (!re.test(html)) throw new Error(`${page}: missing <!-- ${marker} --> markers`);
+  return html.replace(re, (m, open, close) => `${open}\n${content}\n${close}`);
+}
+const glossary = () => JSON.parse(read('data/glossary.json'));
+export const expected = () => fill(PAGE, 'glossary', renderGlossary(glossary()));
+export const expectedList = () => fill(LIST_PAGE, 'short-list', renderShortLists(glossary()));
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const now = read(PAGE), next = expected();
+  const stale = [[PAGE, expected()], [LIST_PAGE, expectedList()]].filter(([page, next]) => read(page) !== next), names = stale.map(([page]) => page).join(', ');
   if (process.argv.includes('--check')) {
-    if (now !== next) { console.error(`${PAGE} is out of date (run: npm run sync)`); process.exit(1); }
+    if (names) { console.error(`${names} out of date (run: npm run sync)`); process.exit(1); }
     console.log('Glossary is in sync.');
-  } else if (now !== next) { writeFileSync(new URL(PAGE, ROOT), next); console.log(`Updated: ${PAGE}`); }
-  else console.log('Nothing to update.');
+  } else for (const [page, next] of stale) writeFileSync(new URL(page, ROOT), next);
+  if (!process.argv.includes('--check')) console.log(names ? `Updated: ${names}` : 'Nothing to update.');
 }

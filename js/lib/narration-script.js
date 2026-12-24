@@ -128,7 +128,7 @@ function actionText(a,plan){
  if(a.type.includes('kick')){
   const kind=a.type.includes('roundhouse')?'roundhouse':a.type.includes('crescent')?'crescent':a.type.includes('side')?'side':'front';
   if(kind==='crescent')return `Swing your ${side} leg inward in a crescent toward the opposite palm.`;
-  if(a.airborne||a.type.startsWith('jump-'))return `Lift off and extend a ${side} ${kind} kick.`;
+  if(plan.leap)return `Lift off and extend a ${side} ${kind} kick.`;   // (only where she does: the first of two kicks in one jump is thrown from the floor)
   if(a.repeatedSameLeg)return `Re-chamber the same leg, then extend a ${kind} kick.`;   // (after Koryo's low kick, one at middle height: not the same "again")
   return `Chamber your ${side} knee, then extend a ${(a.height||a.level)==='low'?'low ':''}${kind} kick.`;
  }

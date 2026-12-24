@@ -49,7 +49,7 @@ test('a pose that shows a technique or a stance with a page of its own has the l
  assert.deepEqual(links('taegeuk-1',2),[['Low block step by step','/techniques/low-block.html'],['Walking stance step by step','/techniques/walking-stance.html']]);
  assert.deepEqual(links('chon-ji',2),[['Low block meaning','/glossary.html#najunde-makgi'],['Walking stance meaning','/glossary.html#gunnun-sogi']],'an ITF walking stance is another one');
  assert.deepEqual(links('taegeuk-1',6).map(([text])=>text),['Low block step by step','Middle punch step by step','Front stance step by step']);
- assert.deepEqual(links('koryo',3),[['Side kick step by step','/techniques/side-kick.html']]);for(const n of [30,38])assert.deepEqual(links('koryo',n),[],'the hands are still at the punch there: the small hinge comes with the kick');
+ assert.deepEqual(links('koryo',3),[['Side kick step by step','/techniques/side-kick.html']]);for(const n of [30,38])assert.deepEqual(links('koryo',n),[['Cross stance step by step','/techniques/cross-stance.html']],'the hands are still at the punch there: the small hinge comes with the kick');
  assert.ok(!links('koryo',5).some(([,href])=>/knifehand-strike/.test(href)),'an outward strike is not on that page');
  let bare=0,all=0;for(const {f,poses} of LESSONS.filter(l=>l.f.category!=='ata'))for(let n=1;n<poses.length;n++){all++;if(!links(f.id,n).length)bare++;}
  assert.ok(bare<=all*.03,`${bare} of ${all} poses without any`);

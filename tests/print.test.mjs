@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { choosePaper, sheetRows } from '../js/lib/print-chart.js';
+import { canPrintChart, choosePaper, namesSheets, printPage, sheetRows } from '../js/lib/print-chart.js';
 import { prepareSite, searchSite } from '../js/lib/site-search.js';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
@@ -20,7 +20,7 @@ function open(id, hash = '') {
   env.doc.body.append(main);
   parseInto(env.doc, main, html.slice(html.indexOf('<!-- companion -->'), html.indexOf('<!-- /companion -->')));
   const $ = (s) => env.doc.querySelector(s), has = (s, name) => $(s).classList.contains(name);
-  const choose = (kind) => { for (const each of ['pictures', 'large', 'words']) $(`#cp-paper-${each}`).checked = each === kind; $('#cp-paper').dispatchEvent(env.event('change')); };
+  const choose = (kind) => { for (const each of ['pictures', 'large', 'words', 'names']) $(`#cp-paper-${each}`).checked = each === kind; $('#cp-paper').dispatchEvent(env.event('change')); };
   return { env, $, has, choose, all: (s) => env.doc.querySelectorAll(s) };
 }
 
@@ -33,10 +33,10 @@ test('the rows of a form are shared out so that no sheet has a single one', () =
   }
 });
 
-test('“Large print” stands between the other two choices on every sheet page, and prints the chart larger', () => {
+test('“Large print” stands among the choices on every sheet page, and prints the chart larger', () => {
   for (const f of forms) {
     const labels = [...read(`companions/${f.id}.html`).matchAll(/<input type="radio" id="cp-paper-(\w+)" name="cp-paper"[^>]*>\s*([^<]+)</g)].map((m) => [m[1], m[2].trim()]);
-    assert.deepEqual(labels, [['pictures', 'With pictures'], ['large', 'Large print'], ['words', 'Words only']], f.id);
+    assert.deepEqual(labels, [['pictures', 'With pictures'], ['large', 'Large print'], ['words', 'Words only'], ['names', 'Names only']], f.id);
   }
   const p = open('koryo');
   choosePaper(p.$('#cp-paper')); assert.ok(p.has('.cp-main', 'prints-chart') && !p.has('.cp-main', 'prints-large'));
@@ -45,6 +45,62 @@ test('“Large print” stands between the other two choices on every sheet page
   p.$('.cp-main').classList.remove('is-test'); p.choose('large'); assert.ok(p.has('.cp-hero', 'prints-large'));
   p.choose('words'); for (const part of ['.cp-main', '.cp-hero']) assert.ok(!p.has(part, 'prints-chart') && !p.has(part, 'prints-large'), part);
   p.env.restore();
+});
+
+/* ── names only ── */
+const NAMES = '.cp-main.prints-names:not(.is-test)';
+const namesOf = (p) => p.all('.cp-poses li[id]').map((li) => [li.querySelector('.cp-no'), li.querySelector('.cp-name'), li.querySelector('.cp-ko') || li.querySelector('.cp-also')].map((e) => e?.textContent || ''));
+
+test('“Names only” prints the list of the names and nothing of the chart, and waits for no picture', () => {
+  const p = open('koryo'); let printed = 0;
+  globalThis.window.print = () => { printed += 1; };
+  try {
+    choosePaper(p.$('#cp-paper')); p.choose('names');
+    for (const part of ['.cp-main', '.cp-hero']) assert.ok(p.has(part, 'prints-names') && !p.has(part, 'prints-chart') && !p.has(part, 'prints-large'), part);
+    assert.equal(canPrintChart(p.$('.cp-main')), false, 'the pictures are not there'); p.env.win.dispatchEvent(p.env.event('beforeprint'));
+    assert.ok(p.has('.cp-main', 'prints-names') && !p.has('.cp-main', 'lacks-pictures')); printPage(p.$('[data-print]')); assert.equal(printed, 1, 'at once');
+    p.choose('pictures'); assert.ok(!p.has('.cp-main', 'prints-names') && p.has('.cp-main', 'prints-chart'));
+  } finally { p.env.restore(); }
+  assert.match(ruleIn(print, `${NAMES} > :not(.cp-paper-note):not(.cp-print-url):not(.cp-sheet-note):not(.cp-poses)`), /display: none/);
+  assert.match(ruleIn(print, `${NAMES} :is(.cp-sheet-more, .cp-part, .cp-meta, .cp-say)`), /display: none/);
+  assert.match(ruleIn(print, '.cp-hero.prints-names .cp-on-names'), /display: block/);
+  assert.match(ruleIn(print, `${NAMES} .cp-poses`), /font-size: var\(--names-size/); assert.match(ruleIn(print, `${NAMES} .cp-poses .cp-on-names`), /display: block;.*break-before: page/);
+});
+
+test('each form has its names on one sheet in at least 10 points, or on two that begin with a part of the form', () => {
+  const two = [];
+  for (const f of forms) {
+    const p = open(f.id, '#names'), set = {}; p.$('.cp-poses').style.setProperty = (name, value) => { set[name] = value; }; choosePaper(p.$('#cp-paper')); assert.ok(p.$('#cp-paper-names').checked && p.has('.cp-main', 'prints-names'), `${f.id}: the address makes the choice`);
+    const size = Number.parseFloat(set['--names-size']), lines = p.all('.cp-sheet-line.cp-on-names'), rows = p.all('.cp-poses li[id]');
+    assert.ok(size >= 10 && size <= 16, `${f.id}: ${size}`); assert.match(set['--names-column'], /^\d+\.\dem$/); assert.match(set['--names-number'], /^\d+\.\dem$/);
+    if (lines.length) {
+      two.push(f.id); assert.ok(size >= 11, f.id); assert.deepEqual(lines.map((li) => li.textContent), [`${f.name} · Sheet 2 of 2`]);
+      const all = [...p.$('.cp-poses').children].filter((li) => !li.classList.contains('cp-on-chart')), next = all[all.indexOf(lines[0]) + 1], at = rows.indexOf(next);
+      assert.ok(next.querySelector('.cp-part'), `${f.id}: a part begins here`); assert.ok(at > rows.length * .35 && at < rows.length * .65, `${f.id}: ${at} of ${rows.length}`);
+    } else assert.equal(p.$('.cp-hero .cp-on-names'), null, `${f.id}: “Sheet 1 of 1” says nothing`);
+    assert.ok(namesOf(p).every(([no, name]) => no && name), f.id); if (f.category === 'ata') assert.equal(p.all('.cp-ko').length, 0, `${f.id}: no Korean column`);
+    p.env.restore();
+  }
+  assert.deepEqual(two, ['yul-gok'], 'printed and looked at: all others fit on one sheet of Letter and of A4');
+});
+
+test('the names on paper say why a Korean name is missing, where one is, and nothing on the other sheets', () => {
+  for (const f of forms) {
+    const html = read(`companions/${f.id}.html`), note = /<span class="cp-paper-gaps">([^<]*)<\/span><\/p>/.exec(html)?.[1] || '', rows = [...html.matchAll(/<p class="cp-head">(.*?)<\/p>/g)].map((m) => m[1]);
+    const empty = rows.some((row) => !row.includes('cp-ko')), letters = rows.some((row) => row.includes('cp-ko') && !row.includes('lang="ko"'));
+    if (f.category === 'ata') { assert.equal(note, '', f.id); continue; }
+    assert.equal(/Korean name (?:is missing|or)/.test(note), empty, `${f.id}: ${note}`); assert.equal(/Korean letters are missing/.test(note), letters, `${f.id}: ${note}`);
+  }
+  assert.match(read('companions/koryo.html'), /cp-paper-gaps/); assert.match(read('companions/taebaek.html'), /cp-paper-gaps">“13 \(1\)” and “18 \(1\)”: the Korean name is that of the kick alone\./);
+  assert.match(print, /\.cp-main:not\(\.prints-names\) \.cp-paper-gaps \{ display: none; \}/);
+});
+
+test('longer names or more of them make the letters smaller, and a list that is too long for one sheet is cut only where a part begins', () => {
+  const rows = (n, korean, every = 10) => Array.from({ length: n }, (_, i) => ({ no: String(i), name: 'Left middle punch', korean, starts: i % every === 0 }));
+  const short = namesSheets(rows(20, '지르기 Jireugi')), more = namesSheets(rows(45, '지르기 Jireugi')), long = namesSheets(rows(45, '걷는서기 앞주먹 가운데 바로 찌르기 Gunnun So Ap Joomuk Kaunde Baro Jirugi and much more of it'));
+  assert.equal(short.size, 16); assert.ok(more.size < short.size && more.size >= 10); assert.deepEqual([short.first, more.first], [[0], [0]]);
+  assert.equal(long.first.length, 2); assert.equal(long.first[1] % 10, 0); assert.ok(long.size >= 10);
+  for (const laid of [short, more, long]) assert.ok(laid.air >= 0 && laid.air <= 2, `${laid.air}`);
 });
 
 test('each sheet in large print says which form it is and how many sheets there are, once, before its first pose', () => {
@@ -91,7 +147,7 @@ test('the number of the movement comes first and bold on all three sheets, and t
 
 test('“Words only” prints all its words larger for a reader who has chosen larger letters, not the headings alone', () => {
   // Every size outside the charts, the test sheet and the space for a kihap counts in rem or em. A fixed one stays small.
-  const fixed = [...print.matchAll(/\n {2}([^{}\n]+) \{([^}]*)\}/g)].filter(([, s, r]) => /font-size: [\d.]+(pt|px|mm)/.test(r) && !/prints-(chart|large)|is-test/.test(s)).map((m) => m[1]);
+  const fixed = [...print.matchAll(/\n {2}([^{}\n]+) \{([^}]*)\}/g)].filter(([, s, r]) => /font-size: [\d.]+(pt|px|mm)/.test(r) && !/prints-(chart|large|names)|is-test/.test(s)).map((m) => m[1]);
   assert.deepEqual(fixed, []);
   assert.match(ruleIn(print, 'body'), /font-size: [\d.]+rem/);
   assert.match(ruleIn(print, '.cp-floor'), /flex-wrap: wrap/, 'the words about the map go below it when they need the room');
@@ -115,7 +171,7 @@ test('the links to the sheets say what a visitor gets there', () => {
     const links = [...read(file).matchAll(/<a[^>]* href="\/companions\.html"[^>]*>(.*?)<\/a>/g)].map((m) => m[1]);
     assert.ok(links.length, file); for (const text of links) assert.match(text, /^Print a form/, file);
   }
-  assert.match(read('companions.html'), /<h1>Print a form, or read it<\/h1><p>[^<]*the chart with pictures, large print with big letters and pictures, or the words only\./);
+  assert.match(read('companions.html'), /<h1>Print a form, or read it<\/h1><p>[^<]*the chart with pictures, large print with big letters and pictures, the words only, or only the names of the moves in order\./);
 });
 
 test('the site search leads to the sheets for large print, big letters, sheets, printing and PDF', () => {
@@ -123,6 +179,15 @@ test('the site search leads to the sheets for large print, big letters, sheets, 
   const first = (q) => searchSite(site, q).groups[0]?.items[0]?.href;
   for (const q of ['companion', 'companions', 'bigger letters', 'larger print', 'large font', 'large print', 'big letters', 'large letters', 'big print', 'print', 'sheet', 'sheets', 'PDF', 'print a form', 'form sheet', 'large print forms']) assert.equal(first(q), '/companions.html', q);
   for (const q of ['songahm 2 sheet', 'songahm 2 companion']) assert.equal(first(q), '/companions/songahm-2.html', q);
+  // The names of one form as a list on paper. Without a word for paper the list stands in the lesson, with a way to the printed one.
+  for (const [q, id] of [['taegeuk 4 names list', 'taegeuk-4'], ['korean names koryo to print', 'koryo'], ['list of moves koryo pdf', 'koryo'], ['do-san names pdf', 'do-san']]) assert.equal(first(q), `/companions/${id}.html#names`, q);
+  assert.equal(searchSite(site, 'names of koryo moves').groups[0].items[0].more.href, '/companions/koryo.html#names'); assert.equal(first('koryo pdf'), '/companions/koryo.html');
+  assert.doesNotMatch(searchSite(site, 'songahm 2 names pdf').groups[0].items[0].note, /Korean/, 'ATA’s names have no Korean ones beside them');
+  // The moves in large print or on a chart are not the names, whose letters are the smallest of all for a long form. Who says “names” or “list” gets them.
+  for (const q of ['large print koryo moves', 'koryo movements large print', 'large print of the moves of koryo', 'large print of koryo']) assert.equal(first(q), '/companions/koryo.html#large', q);
+  for (const q of ['koryo moves chart', 'koryo moves poster', 'all moves of koryo poster']) assert.equal(first(q), '/companions/koryo.html', q);
+  for (const q of ['koryo names large print', 'koryo moves pdf', 'koryo names chart']) assert.equal(first(q), '/companions/koryo.html#names', q);
+  assert.equal(first('koryo moves'), '/koryo.html', 'nothing about paper'); assert.equal(first('moves in koryo'), '/koryo.html#moves-title');
   // Asked for in large print, the answer says so and opens the sheet with that choice made.
   for (const q of ['songahm 2 large print', 'songahm 2 in large letters', 'songahm 2 bigger letters']) {
     assert.equal(first(q), '/companions/songahm-2.html#large', q); assert.equal(searchSite(site, q).groups[0].items[0].title, 'Songahm 2: large print', q);
@@ -167,9 +232,9 @@ test('in large print the arrow stands at the edge of its own picture, and the ki
   assert.doesNotMatch(ruleIn(print, `${LARGE} .cp-kihap`), /position|float/, 'a word in the text of its pose');
 });
 
-test('the choice of the sheet comes before the button that prints it, and a link to #large makes it', () => {
+test('the choice of the sheet comes before the button that prints it, and a link to #large or #names makes it', () => {
   for (const f of forms) { const html = read(`companions/${f.id}.html`); assert.ok(html.indexOf('id="cp-paper-words"') < html.indexOf(' data-print hidden>Print this sheet<'), f.id); }
-  for (const f of forms) assert.match(read('companions.html'), new RegExp(`<a href="/companions/${f.id}\\.html#large">large print</a>`), f.id);
+  for (const f of forms) assert.match(read('companions.html'), new RegExp(`<a href="/companions/${f.id}\\.html#large">large print</a> · <a href="/companions/${f.id}\\.html#names">names only</a>`), f.id);
   const plain = open('koryo'); choosePaper(plain.$('#cp-paper')); assert.ok(!plain.has('.cp-main', 'prints-large')); plain.env.restore();
   const asked = open('koryo', '#large'); choosePaper(asked.$('#cp-paper'));
   assert.ok(asked.$('#cp-paper-large').checked && asked.has('.cp-main', 'prints-large')); asked.env.restore();

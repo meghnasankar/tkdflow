@@ -4,7 +4,7 @@
 uploaded: the list stands after the `#`, and browsers do not send that part of an address to a server. So there is also nothing to
 delete later: a link that was sent works for as long as the page does, and it cannot be called back.
 
-- `js/lib/school-link.js`: writes and reads the links. `js/lib/qr.js`: draws the codes. `js/pages/school-planner.js`: the page.
+- `js/lib/school-link.js`: writes and reads the links. `js/lib/qr.js`: works out the codes; `js/lib/qr-picture.js`: draws them, also for the practice plan. `js/pages/school-planner.js`: the page.
 - Tests: `tests/school-link.test.mjs`, `tests/qr.test.mjs`.
 
 ## The address

@@ -27,7 +27,9 @@ test('source movement counts replace known catalogue errors without adding fille
  for(const [id,count]of [['taegeuk-6',19],['pyongwon',21],['sipjin',28]])assert.equal(forms.find(f=>f.id===id).moves,count);
 });
 for(const f of references)test(`${f.id}: whole-body motion is finite, connected, grounded and smooth throughout`,()=>{
- const m=motions.get(f.id),dt=1/120,velocities={};let previous=m.poseAtTime(0),maxSpeed=0,maxAcceleration=0;
+ const m=motions.get(f.id),dt=1/120,velocities={};let previous=m.poseAtTime(0),maxSpeed=0,maxAcceleration=0,leapSpeed=0,leapAcceleration=0;
+ // (from the moment she bends her knee for a jump until she has landed, the body goes at its real pace: a foot kicks at up to 11 m/s there, as a trained kicker's does)
+ const leaps=m.referencePlans.filter(p=>p.leap).map(p=>[.84,.84].map((u,k)=>p.start+u*p.duration+[p.leap.times.gather,p.leap.times.rest][k])),leaping=t=>leaps.some(([a,b])=>t>a-.02&&t<b+.03);
  for(let n=1;n<=Math.floor(m.DURATION/dt);n++){
   const p=m.poseAtTime(n*dt);
   for(const side of ['left','right']){
@@ -36,13 +38,14 @@ for(const f of references)test(`${f.id}: whole-body motion is finite, connected,
    assert.ok(l.ankle[1]>=BODY.ankleHeight-1e-6,f.id+' foot below floor');
    for(const [part,joints]of [['arms',['shoulder','elbow','wrist']],['legs',['hip','knee','ankle']]])for(const joint of joints){
     const point=p[part][side][joint];assert.ok(point.every(Number.isFinite));
-    const key=side+part+joint,v=sub(point,previous[part][side][joint]).map(x=>x/dt);maxSpeed=Math.max(maxSpeed,len(v));
-    if(velocities[key])maxAcceleration=Math.max(maxAcceleration,len(sub(v,velocities[key]))/dt);velocities[key]=v;
+    const key=side+part+joint,v=sub(point,previous[part][side][joint]).map(x=>x/dt);leaping(n*dt)?leapSpeed=Math.max(leapSpeed,len(v)):maxSpeed=Math.max(maxSpeed,len(v));
+    if(velocities[key]){const a=len(sub(v,velocities[key]))/dt;leaping(n*dt)?leapAcceleration=Math.max(leapAcceleration,a):maxAcceleration=Math.max(maxAcceleration,a);}velocities[key]=v;
    }
   }previous=p;
  }
  // (19.5, not 18: in Taegeuk 8 movement 11 the foot that stood turned out in the kick starts its step from there, and has 45 degrees more to turn)
  assert.ok(maxSpeed<3,`${f.id} joint speed spike ${maxSpeed}`);assert.ok(maxAcceleration<19.5,`${f.id} joint acceleration spike ${maxAcceleration}`);
+ assert.ok(leapSpeed<11&&leapAcceleration<190,`${f.id} in a jump: ${leapSpeed} m/s, ${leapAcceleration} m/s²`);
 });
 test('stationary techniques preserve feet, retreat steps move the named rear foot',()=>{
  for(const id of ['do-san','songahm-1','yul-gok'])for(const p of motions.get(id).referencePlans.filter(p=>p.entry?.footAction==='stay'&&p.before.stance===p.after.stance)){
@@ -57,8 +60,10 @@ test('long turns, same-leg double kicks and airborne switching remain distinct',
  const d=motions.get('do-san').referencePlans.find(p=>p.entry?.n===7);assert.equal(d.dyaw,360);
  const k=motions.get('koryo').referencePlans.filter(p=>p.entry?.n===2&&p.kick);assert.equal(k.length,2);assert.ok(k.every(p=>p.kick.side==='right'));assert.ok(k[0].after.feet.right.pos[1]<k[1].after.feet.right.pos[1]);
  const jumps=motions.get('taegeuk-8').referencePlans.filter(p=>p.kick?.airborne);assert.ok(jumps.length>=3);
+ // (the first kick of a pair is thrown from the floor: she takes off from it. tests/jumps.test.mjs looks at the jump itself)
+ const inAir=jumps.filter(p=>p.leap);assert.equal(inAir.length,2);
  // As the kicking leg straightens, the other foot is still more than 10 cm off the floor (its ankle 7 cm above its sole).
- for(const [id,plans]of [['taegeuk-8',jumps],['songahm-3',motions.get('songahm-3').referencePlans.filter(p=>/jump/.test(p.kick?.type||''))]])for(const p of plans){
+ for(const [id,plans]of [['taegeuk-8',inAir],['songahm-3',motions.get('songahm-3').referencePlans.filter(p=>/jump/.test(p.kick?.type||''))]])for(const p of plans){
   const m=motions.get(id),side=p.kick.side,o=side==='left'?'right':'left',reach=l=>Math.hypot(...l.hip.map((v,k)=>v-l.ankle[k]));let t=p.start;
   const full=reach(m.poseAtTime(p.at).legs[side]);while(t<p.at&&!(m.poseAtTime(t).legs[side].ankle[1]>.6&&reach(m.poseAtTime(t).legs[side])>full-.01))t+=1/120;
   const pose=m.poseAtTime(t);assert.ok(t<p.at-.05&&pose.legs[o].ankle[1]>.17&&pose.legs[side].ankle[1]>.17,`${id} pose ${p.index+1}: the standing foot is ${(pose.legs[o].ankle[1]*100-7).toFixed(0)} cm off the floor as the leg straightens`);

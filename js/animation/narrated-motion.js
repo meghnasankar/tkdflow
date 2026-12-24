@@ -38,14 +38,17 @@ export function narratedMotion(base,data,id){
  // For each chapter: where in its own movement the technique lands (`end`), when that is in the chapter (`lands`, seconds), how much slower
  // than its own pace the movement goes (`scale`) and a raised foot comes down (`legs`), and how long the performer stands listening first (`wait`). A movement with two techniques keeps its whole sentence (each lands with its
  // words), and so does one that goes on from standing on one leg: nobody waits on one leg.
+ // A jump (leap.js) takes the time that a body needs for it, however long the sentence is. If she already stands on one leg she draws that kick
+ // back at once (`back`, seconds) and listens with her knee up; `off` is when she then begins to jump.
  const pace=CHAPTERS.map((c,i)=>{if(!i)return {end:1,lands:0,scale:1,legs:1,wait:0};const b=base.CHAPTERS[i],p=base.referencePlans?.[i],end=p&&isDeliberate(p)?1:IMPACT,soon=p?.lands&&end<1&&p.kind!=='combo'&&!data.effects?.some(e=>e.type==='kihap'&&e.pose===i);
   // (after a landing the hands move at their own pace and start a little behind the foot, so that the raised thigh is out of their way)
-  const lands=soon?handsAfterLanding(c,b.duration,end):end*c.duration,scale=Math.min(lands/(end*b.duration),p?.kind==='combo'||p?.onOneLeg?Infinity:soon?1:MAX_STRETCH);return {end,lands,scale,legs:p?.kind==='combo'?LANDING:clamp((lands-AFTER)/(end*b.duration),LANDING,MAX_STRETCH),wait:lands-end*b.duration*scale};});
+  const lands=soon?handsAfterLanding(c,b.duration,end):end*c.duration,leap=p?.leap,scale=leap?1:Math.min(lands/(end*b.duration),p?.kind==='combo'||p?.onOneLeg?Infinity:soon?1:MAX_STRETCH);return {end,lands,scale,legs:p?.kind==='combo'?LANDING:clamp((lands-AFTER)/(end*b.duration),LANDING,MAX_STRETCH),wait:lands-end*b.duration*scale,back:leap?0:undefined,...(leap&&p.onOneLeg?{back:leap.times.back,off:lands+leap.times.gather}:{})};});
  const scales=pace.map(p=>p.scale),sample=base.narrationSampler?base.narrationSampler(scales):base.poseAtTime;
  function indexAtTime(t){for(let i=1;i<CHAPTERS.length;i++){if(t<CHAPTERS[i].start)return i-1;if(t<=CHAPTERS[i].at)return i;}return CHAPTERS.length-1;}
  function originalTime(raw){
   const t=clamp(raw,0,DURATION),i=indexAtTime(t);if(i===0)return 0;
-  const c=CHAPTERS[i],b=base.CHAPTERS[i],{end,lands,scale,wait}=pace[i],x=t-c.start;if(t>=c.at)return b.start+b.duration;
+  const c=CHAPTERS[i],b=base.CHAPTERS[i],{end,lands,scale,wait,back}=pace[i],x=t-c.start;if(t>=c.at)return b.start+b.duration;
+  if(back!==undefined)return b.start+Math.min(b.duration,Math.max(0,x-wait,Math.min(x,back)));
   return x>=lands?b.start+b.duration*(end+(1-end)*(x-lands)/(c.duration-lands)):b.start+Math.max(0,x-wait)/scale;
  }
  // A movement that begins on one leg (after a kick, say) sets that foot down first, at its own pace, before the hands finish with the
@@ -59,7 +62,7 @@ export function narratedMotion(base,data,id){
     movement starts, or once it has landed and its sounds are over). A foot that comes down first has to be down before then. */
  function skipWait(t){
   const i=indexAtTime(t),c=CHAPTERS[i];if(!i||t<c.start||t>=c.at)return t;
-  const down=c.start+(footFirst(i)?pace[i].legs*base.CHAPTERS[i].duration:0),go=c.start+pace[i].wait-.05,over=Math.max(c.start+pace[i].lands+.5,...(data.effects||[]).filter(e=>e.pose===i).map(e=>e.end+.1));
+  const down=c.start+(footFirst(i)?pace[i].legs*base.CHAPTERS[i].duration:pace[i].back||0),go=c.start+(pace[i].off??pace[i].wait)-.05,over=Math.max(c.start+pace[i].lands+.5,...(data.effects||[]).filter(e=>e.pose===i).map(e=>e.end+.1));
   return t>=down&&t<go?go:t>=over?c.at:t;
  }
  return {...base,CHAPTERS,DURATION,indexAtTime,skipWait,poseAtTime:t=>{const scale=pace[indexAtTime(t)].scale;const pose=sample(originalTime(t),{durationScale:scale,legs:legsTime(t)}),shout=data.effects?.find(e=>e.type==='kihap'&&t>=e.start&&t<=e.end);pose.kihap=shout?Math.sin(Math.PI*minimumJerk((t-shout.start)/(shout.end-shout.start)))**2:0;return pose;},poseAtIndex:i=>base.poseAtTime(base.CHAPTERS[clamp(Math.trunc(i),0,CHAPTERS.length-1)].at),originalTime,narration:data};

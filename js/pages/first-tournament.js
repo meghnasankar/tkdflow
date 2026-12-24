@@ -2,7 +2,7 @@
    shown). With it, visitors filter by organization and discipline, share the
    view by URL, keep browser-only ticks per view, and print the selected
    checklist. No account client, personal data or network request is used. */
-import {parseContext,contextQuery,contextKey,contextLabel,DEFAULT_CONTEXT,parseScope,applies,progressText,createChecklistStore,storageMessage,ORGS,DISCIPLINES,STORAGE_KEY} from '../lib/tournament-guide.js';
+import {parseContext,contextQuery,contextKey,contextLabel,DEFAULT_CONTEXT,parseScope,applies,pageOrg,progressText,createChecklistStore,storageMessage,ORGS,DISCIPLINES,STORAGE_KEY} from '../lib/tournament-guide.js';
 
 const $=id=>document.getElementById(id);
 const items=[...document.querySelectorAll('#ft-checklist li[data-item]')];
@@ -14,6 +14,10 @@ const plans=[...document.querySelectorAll('#main a[data-to="plan"]')];
 const known=new Set(items.map(li=>li.dataset.item));
 let store=createChecklistStore(undefined,{known});
 let ctx=parseContext(location.search);
+// The choice can be used before this script is here (a slow connection): what was chosen in the meantime counts, and is not set back.
+const early={};
+if($('ft-org').value!==DEFAULT_CONTEXT.org&&Object.hasOwn(ORGS,$('ft-org').value))early.org=$('ft-org').value;
+if($('ft-discipline').value!==DEFAULT_CONTEXT.discipline&&Object.hasOwn(DISCIPLINES,$('ft-discipline').value))early.discipline=$('ft-discipline').value;
 
 function visibleItems(){return items.filter(li=>!li.hidden);}
 function updateProgress(){
@@ -30,9 +34,12 @@ function updateElsewhere(){
 }
 function render(){
  $('ft-org').value=ctx.org;$('ft-discipline').value=ctx.discipline;
- for(const el of scoped)el.hidden=!applies(scopeOf(el),ctx);
- for(const el of chosen)el.hidden=el.dataset.chosen!==ctx.org;
- $('ft-parents-choice').hidden=ctx.org==='all';$('ft-parents-choice-text').textContent=`Here the facts about ${ORGS[ctx.org].label} come first.`;
+ const page={...ctx,org:pageOrg(ctx.org)};
+ for(const el of scoped)el.hidden=!applies(scopeOf(el),page);
+ for(const el of chosen)el.hidden=el.dataset.chosen!==ctx.org&&el.dataset.chosen!==page.org;
+ $('ft-context-help').hidden=ctx.org==='school';
+ $('ft-parents-choice').hidden=ctx.org==='all';
+ $('ft-parents-choice-text').textContent=ctx.org==='school'?'Your school or the organizer sets the rules. These are examples from four organizations.':`Here the facts about ${ORGS[ctx.org].label} come first.`;
  for(const link of plans)link.setAttribute('href',`/belt-test.html?for=tournament${ctx.org==='ata'?'&org=ata':''}#bt-plan`);   // the plan knows ATA too; the other organizations are not one style there
  const ticks=store.get(contextKey(ctx));
  for(const li of items){
@@ -49,18 +56,19 @@ function unfold(){
  if(!target)return;
  const folds=[];for(let fold=target.closest('.ft-fold');fold;fold=fold.parentNode.closest('.ft-fold'))folds.push(fold);
  const part=target.closest('.ft-judge')||target.closest('.ft-org')||target,own=[...part.children].filter(child=>child.matches('.ft-fold'));
- if(own.length===1)folds.push(own[0]);   // a part with several, like the one for parents, is read without them
+ // A part with several, like the one for parents, is read without them. So is a fold for one organization that is not chosen: it stands beside the text for the others.
+ if(own.length===1&&(!own[0].dataset.org||parseScope(own[0].dataset.org).includes(ctx.org)))folds.push(own[0]);
  const closed=folds.filter(fold=>!fold.open);for(const fold of closed)fold.open=true;
  if(closed.length)target.scrollIntoView();   // the page has grown while the browser was on its way, or it found nothing in a closed fold
 }
-/** What happens in the ring at the chosen organization is open: it is one list then, and no longer a choice of five. */
+/** What happens in the ring at the chosen organization is open, for forms and for sparring: it is one list then, and no longer a choice of five. */
 let ringOf='all';
 function openRing(){
  if(ctx.org===ringOf)return;   // a fold that the reader has closed stays closed
  ringOf=ctx.org;
- for(const fold of document.querySelectorAll('#ft-ring .ft-fold'))fold.open=ctx.org!=='all'&&parseScope(fold.dataset.org).includes(ctx.org);
+ for(const fold of document.querySelectorAll('#ft-ring .ft-fold,#ft-match .ft-fold'))fold.open=ctx.org!=='all'&&parseScope(fold.dataset.org).includes(ctx.org);
 }
-/** The part for parents above the lists grows and shrinks with the choice. Safari does not follow, so the list that was used is put back to its place. */
+/** What stands above the checklists grows and shrinks with the choice. Safari does not follow, so what was used there is put back to its place. */
 function setContext(next,used=null){
  const before=used&&used.getBoundingClientRect().top;
  ctx={...ctx,...next};
@@ -70,15 +78,15 @@ function setContext(next,used=null){
  const moved=used?used.getBoundingClientRect().top-before:0;if(moved)window.scrollBy({top:moved,behavior:'instant'});
 }
 
-$('ft-context').hidden=false;$('ft-tools').hidden=false;
+$('ft-tools').hidden=false;   // the choice above is there from the start, so that nothing moves; without a script a style sheet hides it
 $('ft-context').addEventListener('submit',e=>e.preventDefault());
-$('ft-org').addEventListener('change',e=>setContext({org:Object.hasOwn(ORGS,e.target.value)?e.target.value:'all'},e.target));
-$('ft-discipline').addEventListener('change',e=>setContext({discipline:Object.hasOwn(DISCIPLINES,e.target.value)?e.target.value:'both'},e.target));
+$('ft-org').addEventListener('change',e=>setContext({org:Object.hasOwn(ORGS,e.target.value)?e.target.value:'all'}));
+$('ft-discipline').addEventListener('change',e=>setContext({discipline:Object.hasOwn(DISCIPLINES,e.target.value)?e.target.value:'both'}));
 for(const li of items)li.querySelector('input').addEventListener('change',()=>{
  store.set(contextKey(ctx),visibleItems().filter(x=>x.querySelector('input').checked).map(x=>x.dataset.item));
  updateProgress();updateElsewhere();
 });
-$('ft-elsewhere-open').addEventListener('click',()=>{setContext(viewOf(store.last));$('ft-org').focus();});
+$('ft-elsewhere-open').addEventListener('click',()=>{setContext(viewOf(store.last),$('ft-progress'));$('ft-progress').focus({preventScroll:true});});
 $('ft-reset').addEventListener('click',()=>{
  if(!confirm(`Clear your checkmarks for ${contextLabel(ctx)}? Checkmarks for other views stay.`))return;
  store.set(contextKey(ctx),[]);render();
@@ -98,4 +106,5 @@ $('ft-copy').addEventListener('click',async()=>{
 window.addEventListener('popstate',()=>{ctx=parseContext(location.search);render();});
 // Another tab changed ticks: take its views, keeping any this tab hasn't stored yet.
 window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY||e.key===null){store.external(e.key===null?null:e.newValue);render();}});
-render();unfold();
+if(Object.keys(early).length)setContext(early);else render();
+unfold();

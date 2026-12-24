@@ -454,7 +454,8 @@
       "actions": [
         {
           "type": "front-kick",
-          "side": "left"
+          "side": "left",
+          "level": "high"
         },
         {
           "type": "front-kick",

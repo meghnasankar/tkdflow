@@ -169,7 +169,8 @@ function apply() {
   // “Front stance” is in many techniques and in the name of none: its page stands above them. A technique has the link in its own group, which comes first.
   const page = pageFor(howPages, state.q), firstGroup = view.groups[0] && groupEls.get(view.groups[0].key).details;
   const how = page && !firstGroup?.querySelector(`.tf-word a[href="${page.href}"]`) ? page : null;
-  if (how) howTo.replaceChildren('Step by step: ', h('a', { href: how.href }, `How to do a ${how.names[0].toLowerCase()}`));
+  // The same “a” or “an” as in the built files (withArticle in move-quiz.js, which is too large to load for one word).
+  if (how) howTo.replaceChildren('Step by step: ', h('a', { href: how.href }, `How to do ${/^[aeio]/i.test(how.names[0]) ? 'an' : 'a'} ${how.names[0].toLowerCase()}`));
   setHidden(howTo, !how, summary);
   if (!view.filtered) openedByFilter = new Set();
   document.documentElement.classList.toggle('searching', view.filtered);

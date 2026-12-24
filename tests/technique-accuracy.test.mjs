@@ -62,9 +62,11 @@ test('explicit source hand holds remain fixed during ITF kicks, with the require
  assert.equal(block.entry.turn,-270);assert.equal(block.dyaw,-270);
 });
 test('powerful narrated execution keeps dense speed and acceleration within the smooth-motion envelope',()=>{
- const dt=1/120;for(const {d,m} of motions.values()){let previous=m.poseAtTime(0),velocities={},maxSpeed=0,maxAcceleration=0;
+ const dt=1/120;for(const {b,d,m} of motions.values()){
+  // (a jump goes at the body's own pace, whatever the voice does: tests/form-lessons.test.mjs has its limits)
+  const leaps=(b.referencePlans||[]).filter(p=>p.leap).map(p=>{const c=m.CHAPTERS[p.index],hit=c.start+.84*c.duration;return [hit+p.leap.times.gather-.02,hit+p.leap.times.rest+.03];}),leaping=t=>leaps.some(([a,b])=>t>a&&t<b);let previous=m.poseAtTime(0),velocities={},maxSpeed=0,maxAcceleration=0;
   for(let n=1;n<=Math.floor(m.DURATION/dt);n++){const p=m.poseAtTime(n*dt);
-   for(const side of ['left','right'])for(const [part,joints]of [['arms',['shoulder','elbow','wrist']],['legs',['hip','knee','ankle']]])for(const joint of joints){const key=side+part+joint,v=p[part][side][joint].map((x,i)=>(x-previous[part][side][joint][i])/dt);assert.ok(v.every(Number.isFinite));maxSpeed=Math.max(maxSpeed,Math.hypot(...v));if(velocities[key])maxAcceleration=Math.max(maxAcceleration,Math.hypot(...v.map((x,i)=>(x-velocities[key][i])/dt)));velocities[key]=v;}previous=p;
+   for(const side of ['left','right'])for(const [part,joints]of [['arms',['shoulder','elbow','wrist']],['legs',['hip','knee','ankle']]])for(const joint of joints){const key=side+part+joint,v=p[part][side][joint].map((x,i)=>(x-previous[part][side][joint][i])/dt);assert.ok(v.every(Number.isFinite));if(leaping(n*dt)){velocities[key]=null;continue;}maxSpeed=Math.max(maxSpeed,Math.hypot(...v));if(velocities[key])maxAcceleration=Math.max(maxAcceleration,Math.hypot(...v.map((x,i)=>(x-velocities[key][i])/dt)));velocities[key]=v;}previous=p;
   }assert.ok(maxSpeed<3,d.lessonId+' speed '+maxSpeed);assert.ok(maxAcceleration<18,d.lessonId+' acceleration '+maxAcceleration);
  }
 });

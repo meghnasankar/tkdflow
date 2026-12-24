@@ -214,6 +214,7 @@ p  { color: var(--gray-600); }
 .nav-links a:not(.btn):hover { background: var(--gray-100); color: var(--navy); transition: var(--transition); }
 .navbar .btn:not(:hover):not(:active) { transition: none; }
 .nav-note { display: none; }   /* only in the menu of a phone, where there is room to say what is behind the word */
+.nav-mine { display: none; }   /* “My learning”, for somebody who has begun a form (js/site.js): only there too */
 .nav-links > li:first-child { display: none; }   /* “Home” too: in a wide header the logo right beside it leads there, and seven names need its room */
 .nav-links a.active { font-weight: 700; color: var(--red-dark); background: var(--red-light); }
 .nav-account { display: flex; gap: 8px; margin-left: 8px; }
@@ -501,6 +502,7 @@ p  { color: var(--gray-600); }
   .nav-links.open { display: flex; }
   .nav-links a:not(.btn) { padding: 12px 14px; font-size: 1rem; white-space: normal; }
   .nav-links > li:first-child { display: block; }
+  .nav-mine { display: block; }
   .nav-note { display: inline; margin-left: .4em; font-size: .85rem; font-weight: 500; }
   .nav-account { margin: 8px 0 0; flex-wrap: wrap; }
   .nav-account .btn { flex: 1; min-height: 44px; }   /* comfortable touch targets in the mobile menu */
@@ -556,6 +558,7 @@ p  { color: var(--gray-600); }
     .nav-links.open { display: flex; }
     .nav-links a:not(.btn) { padding: 12px 14px; font-size: 1rem; white-space: normal; }
     .nav-links > li:first-child { display: block; }
+    .nav-mine { display: block; }
     .nav-note { display: inline; margin-left: .4em; font-size: .85rem; font-weight: 500; }
     .nav-account { margin: 8px 0 0; flex-wrap: wrap; }
     .nav-account .btn { flex: 1; min-height: 44px; }

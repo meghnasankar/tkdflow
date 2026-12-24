@@ -6,6 +6,7 @@
 @media (max-width: 340px) { .cp-actions { column-gap: 4px; } }   /* the row must not break only until the text font is there */
 .cp-hero .cp-actions { max-width: none; }   /* on a wide screen the Print button fits into the row, so nothing moves down when it appears */
 .cp-hero { scroll-margin-top: 120px; }   /* a link to #large opens the page at its top, with “Large print” chosen (js/lib/print-chart.js) */
+.cp-hero .container { scroll-margin-top: 200px; }   /* the same for #names */
 /* What the Print button prints. Its place is free from the start, so nothing moves when the script shows it. */
 .cp-paper { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 4px; border: 0; padding: 0; color: rgba(255,255,255,.86); font-size: .92rem; }
 .cp-paper[hidden] { display: flex !important; visibility: hidden; }
@@ -148,7 +149,7 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-no { display: inline; margin-right: 3pt; font-size: 1.15em; }
   .cp-head a, .cp-count, .cp-page-note { display: none; }
   .cp-paper-note { display: block; margin-bottom: 6pt; }
-  .cp-main:not(.prints-chart) .cp-paper-pictures { display: none; }
+  .cp-main:not(.prints-chart) .cp-paper-pictures, .cp-main:not(.prints-names) .cp-paper-gaps { display: none; }
   .cp-main h2 { break-after: avoid; page-break-after: avoid; }
   .cp-to-poses { display: none; }   /* paper has no links */
   .cp-news, .cp-screen { display: none; }   /* some forms would need one more sheet for them */
@@ -229,4 +230,23 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main.prints-large:not(.is-test) .cp-part.is-right { right: 20.5mm; }   /* at the edge of the picture: beside it is the arrow */
   .cp-main.prints-large:not(.is-test) .cp-sheet-note { font-size: 12pt; }
   .cp-main.prints-large:not(.is-test) .cp-meta[data-form]::after { display: none; }
+
+  /* Names only, for the wall or the mat: number, English name and Korean name in three columns. The script finds the largest letters with which
+     the form fits on one sheet (namesSheets in js/lib/print-chart.js reckons with these heights and widths). */
+  .cp-hero.prints-names h1 { font-size: 18pt; }
+  .cp-hero.prints-names .cp-meta-line { font-size: 9pt; }
+  .cp-hero.prints-names .cp-meta-line:not(.cp-sheet-no) + .cp-meta-line { display: none; }
+  .cp-hero.prints-names .cp-on-names { display: block; margin-left: auto; font-weight: 700; }
+  .cp-main.prints-names:not(.is-test) { min-width: 181.5mm; font-size: 8pt; line-height: 1.3; }
+  .cp-main.prints-names:not(.is-test) > :not(.cp-paper-note):not(.cp-print-url):not(.cp-sheet-note):not(.cp-poses) { display: none; }
+  .cp-main.prints-names:not(.is-test) :is(.cp-paper-note, .cp-print-url, .cp-sheet-note) { display: inline; font-size: inherit; line-height: inherit; }
+  .cp-main.prints-names:not(.is-test) :is(.cp-sheet-more, .cp-part, .cp-meta, .cp-say) { display: none; }
+  .cp-main.prints-names:not(.is-test) .cp-poses { margin-top: 4pt; font-size: var(--names-size, 11pt); line-height: 1.12; }
+  .cp-main.prints-names:not(.is-test) .cp-poses li[id] { margin: 0; padding: calc(.03em + var(--names-air, 0mm)) 0; border-bottom: .2mm solid #777; }
+  .cp-main.prints-names:not(.is-test) .cp-head { display: flex; min-width: 0; font-weight: 400; }
+  .cp-main.prints-names:not(.is-test) .cp-no { flex: 0 0 var(--names-number, 6em); margin: 0; font-size: inherit; }
+  .cp-main.prints-names:not(.is-test) .cp-name { flex: 0 0 var(--names-column, 18em); font-weight: 700; }
+  .cp-main.prints-names:not(.is-test) :is(.cp-ko, .cp-also) { flex: 1 1 0; margin: 0; font-size: inherit; font-weight: 400; }
+  .cp-main.prints-names:not(.is-test) .cp-ko [lang] { line-height: 0; }   /* the Korean font sits lower than the other: without this it makes each row higher */
+  .cp-main.prints-names:not(.is-test) .cp-poses .cp-on-names { display: block; margin: 0 0 2mm; padding: 0; border: 0; font-weight: 700; break-before: page; page-break-before: always; }
 }

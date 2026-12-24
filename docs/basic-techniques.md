@@ -10,7 +10,10 @@ A technique has a page only if the figure does what the official texts say, from
 - What could teach something wrong should have two texts. A mistake is only listed if a text names it.
 - `figure` is a pose of a lesson and the side it is seen from, in degrees from the front.
 - `care` is the last sentence of the line under the heading. Every kick needs one: what to kick (the air, or your own hand if that is the target), and nobody near.
-- `except` are poses that have the name in the lessons but are another movement (an outward strike, a pressing block).
+- `except` are poses that have the name in the lessons but are another movement (an outward strike, a pressing block). `only` is the other way round: the few poses of a group that a page is about (the jump front kick among the front kicks). `also` links the page from another group of the finder too, with a few words on what differs: Songahm 3 has a “jump front kick” of its own.
+- `look` is said above the list “Check yourself” instead of the mirror, for a move that can’t be done slowly. The line under the heading then leaves out “slowly” too.
+- `later: true` is for a technique that no beginner needs (first in Taegeuk 5 or later). It stands under "For the later forms" in the overview, in the order of the forms, and its page says when it comes. The form is worked out from the lessons; the dan of each black-belt form is in `scripts/build-basics.mjs`. If an earlier form has a variant with a name of its own (the low opening block of Taegeuk 6), `when` says so instead, on the page and on its card.
+- `find` are other names people type. A name that begins with the name of a form ("Keumgang makki") works in the search, but the technique finder reads it as "in Keumgang".
 
 ## Add or change a page
 
@@ -39,7 +42,17 @@ The figure follows one of the texts. An instructor should know the other one.
 | Horse stance | Two foot lengths between the feet (guidelines, page 6; Korea Taekwondo Association, page 38) | About one and a half shoulder widths (German cards, page 3) |
 | Front kick | The standing foot turns out by 45 degrees while the leg goes out (the least the German cards allow, page 4) | 45 to 90 degrees (the same page); it turns, without a number (World Taekwondo Federation, Poomsae Scoring Guidelines, page 33). The page names both |
 | Side kick | The standing foot turns by 140 degrees | 180 degrees (German cards, page 5); its toes point backward, without a number (guidelines, page 35). The page names the first |
+| Jump front kick | The first kick is at the height of the trunk or higher, the second one higher (Korea Taekwondo Association, page 53; German cards, page 12) | The first kick is a low one, a feint (Kukkiwon’s Technical Terminology, page 16). The page names both |
 | Roundhouse kick | The standing foot turns by 135 degrees, the least that is more backward than sideways | Its toes point backward (guidelines, page 34). The Kukkiwon’s own demonstration turns it by about 90 to 100 degrees |
+| High punch | The fist turns all along the way (Korea Taekwondo Association, page 44) | It turns only at the last moment (guidelines, page 24). The page names both |
+| Palm strike | The fingertips are tilted about halfway (45 degrees: Korea Taekwondo Association, page 57) | 30 to 45 degrees (German cards, page 16) |
+| Double uppercut | The fists start with the backs of the hands up (Korea Taekwondo Association, page 51); the elbows end at about 105 degrees | They start with the palm sides up, and the elbows end at about 120 degrees (guidelines, page 26). The page names both starts, and says "a little wider than a right angle" for the elbows |
+| Pulling uppercut | About 8 seconds (Korea Taekwondo Association, page 53) | 5 to 8 seconds, 8 recommended (German cards, page 12). The page names both |
+| Diamond block | About 10 seconds in the lesson of Keumgang. The page says about 8 (Korea Taekwondo Association, page 57) | 5 to 8 seconds, 8 recommended (German cards, page 16); about 10 (Danish poomse book, page 42 of the file). The page names all three |
+| Cross stance | The page describes the front cross stance in a part of its own, because the figure shows the rear one | The front foot of the front cross stance: 45 degrees (Korea Taekwondo Association, page 40) or about 30 (German cards, page 3). The guidelines (page 12) give about 30 degrees for the back foot. The page gives no number |
+| Cross stance, the front one | In the lessons (Koryo, Pyongwon, Sipjin) the figure ends with the front foot flat and the back foot on its ball | The front foot is on its ball (guidelines, page 12). The page says that the two differ |
+| Scissor block | The fist of the outward block starts about one fist below the other elbow, palm side up (Korea Taekwondo Association, pages 41 and 51) | It starts near that elbow (guidelines, page 19) |
+| Scissor block, the way | The fist of the outward block goes straight up to the shoulder. The page says nothing about that | A single outward block passes as high as the upper lip (Korea Taekwondo Association, page 41). No text was found that says whether this one does too |
 
 The middle punch shows the second of two punches (Taegeuk 3, pose 5), without a step. In the poses with a step the other arm is stretched out toward the target first, as both texts want it. Taegeuk 3 (13, 15) and Taegeuk 8 (3, 15) are the exception: the front foot only slides on after a block, and the arm that blocked stays bent. In Taegeuk 3 it costs points when it is stretched out (Korea Taekwondo Association, page 46).
 
@@ -47,10 +60,18 @@ The middle punch shows the second of two punches (Taegeuk 3, pose 5), without a 
 
 | Technique | What the text says | What the figure does |
 | --- | --- | --- |
-| Jump front kick (Taegeuk 8, poses 4 and 5, and pose 28 after the front kick of pose 27) | The second kick follows before the first foot touches the floor (Korea Taekwondo Association, pages 53 and 54; the Kukkiwon’s Technical Terminology, page 16, has both kicks in one jump, the first one low). In poses 4 and 5 the first kick is at the height of the trunk or higher, the second at the height of the face, and the landing is about one step forward (page 53). The heights are also in the German cards (pages 12 and 13) | The first foot comes down flat between the two kicks and stands. Only then the figure hops and the second leg stretches. An instructor should look at it |
 | Assisted block | No text was found that gives its steps | |
+| Arc hand strike (Koryo) | The thumb is spread wide, so that thumb and first finger make a curve (Technical Terminology, page 69). A hand in the shape of a palm strike costs points (Korea Taekwondo Association, page 55) | The thumb stands close beside the bent fingers, and the palm faces the front: the shape of a palm strike. The way from the hip to the height of the neck fits |
+| Hammerfist (Taegeuk 5) | The fist goes past the armpit, inside the pulling arm, up past the other side of the face and over the head (Korea Taekwondo Association, page 48) | The fist goes across at the height of the forehead and never comes near the armpit |
+| Swallow strike (Taegeuk 4) | The blocking hand must not start inside the opposite hip (Korea Taekwondo Association, page 42), and the trunk turns by 45 degrees (German cards, page 7). No text gives the way as a whole | The hand starts at the opposite hip bone, and the trunk turns by 30 degrees |
+| Mountain block (Keumgang) | The stamping foot is lifted at least to the height of the other knee (Korea Taekwondo Association, page 58; German cards, page 17). The elbows are at their final height from the turning point on (German cards, page 17) | The sole is lifted to about 34 centimeters and the knee is at about 45. The elbows rise until the end |
+| Side punch (Taegeuk 7, Sipjin) | The other arm is stretched out toward the target first (guidelines, page 25) | In Taegeuk 7 it stays bent. In Sipjin the open hand belongs to that form only (Korea Taekwondo Association, page 62) |
+| Single knifehand low block | The texts found give only parts of the way (Technical Terminology, page 50; Korea Taekwondo Association, page 56) | |
+| Large hinge, small hinge | The texts found give only the end (Korea Taekwondo Association, page 58; German cards, page 17; Technical Terminology, page 66) | |
 
-The high punch follows the texts now (the elbow brushes the side; Korea Taekwondo Association, page 44, German cards, page 4) and could have a page. `tests/arm-ways.test.mjs` measures the ways of the hands in all WT lessons.
+The jump front kick stood in this table until December 2026: the first foot came down flat between the two kicks. Now she jumps while it is still up (`js/animation/leap.js`; `tests/jumps.test.mjs` measures the flight and the landing). What no text says is which foot lands first and how; the page tells it as something the figure does. An instructor should look at it.
+
+`tests/arm-ways.test.mjs` measures the ways of the hands in all WT lessons.
 
 ## The links in the lessons
 
@@ -59,10 +80,10 @@ Below the instruction of a pose, a lesson links to its technique and its stance.
 - A WT pose links to a page of this folder if the pose has the technique and is not in its `except`; otherwise to the word in the word list.
 - An ITF pose links only to ITF words. These pages show the WT way. The word is found in the ITF's name of the pose: the longest one with the same end whose other parts stand there in the same order ("Gunnun So Ap Palkup Bandae Taerigi" is an "Ap Palkup Taerigi"). "Taerigi" (strike) and "Tulgi" (thrust) alone say too little, so nothing links to them.
 - The link reads "meaning" if the word list explains the word, and "ITF name" if it only gives the name.
-- Koryo's "Grasp chamber" has no link: the hands are still at the punch there, and the small hinge comes with the side kick.
+- Koryo's "Grasp chamber" has no link for the hands: they are still at the punch there, and the small hinge comes with the side kick. Its cross stance has one.
 - An ATA pose has no link: there is no page and no word for it yet.
 
-A new page needs nothing more than `npm run sync`: the poses then link to it by themselves. `tests/pose-more.test.mjs` checks every link.
+A new page needs nothing more than `npm run sync`: the poses then link to it by themselves. A word in the word list can belong to more than one page (Batangson, Seogi) and then leads to all of them. `tests/pose-more.test.mjs` checks every link.
 
 ## "More about this pose"
 

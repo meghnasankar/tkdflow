@@ -5,6 +5,7 @@
 
 export const ORGS=Object.freeze({
  all:{label:'All four organizations',short:'All organizations',events:null},
+ school:{label:'School tournament, or not known yet',short:'School tournament',events:null},
  usatkd:{label:'USA Taekwondo',short:'USA Taekwondo',events:'USATKD'},
  aau:{label:'AAU Taekwondo',short:'AAU Taekwondo',events:'AAU'},
  atu:{label:'American Taekwondo United',short:'ATU',events:'ATU'},
@@ -14,7 +15,7 @@ export const DISCIPLINES=Object.freeze({both:'Forms and sparring',forms:'Forms',
 export const DEFAULT_CONTEXT=Object.freeze({org:'all',discipline:'both'});
 export const STORAGE_KEY='tkdflow.tournamentChecklist.v1';
 const ITEM_ID=/^[a-z0-9][a-z0-9-]{1,59}$/;
-const CONTEXT_KEY=/^(all|usatkd|aau|atu|ata):(both|forms|sparring)$/;
+const CONTEXT_KEY=/^(all|school|usatkd|aau|atu|ata):(both|forms|sparring)$/;
 const MAX_ITEMS=200;
 
 export function parseContext(search=''){
@@ -36,10 +37,13 @@ export function contextLabel({org,discipline}){return `${ORGS[org]?.label||ORGS.
 /** Scope from data attributes: space-separated lists; empty means everyone. */
 export function parseScope(value){return String(value||'').split(/\s+/).filter(Boolean);}
 export function applies({orgs=[],disciplines=[]},{org,discipline}){
- const orgOk=!orgs.length||org==='all'||orgs.includes(org);
+ // A school sets its own rules: what only one organization asks for is left out. What several ask for is worth a question there too.
+ const orgOk=!orgs.length||org==='all'||(org==='school'?orgs.length>1:orgs.includes(org));
  const disciplineOk=!disciplines.length||discipline==='both'||disciplines.includes(discipline);
  return orgOk&&disciplineOk;
 }
+/** Which organizations the rest of the page is about: all of them for a school's own tournament, because their rules are the examples there. */
+export const pageOrg=org=>org==='school'?'all':org;
 export function eventsHref(org){
  const code=ORGS[org]?.events;
  return code?`/competitions.html?organization=${encodeURIComponent(code)}&status=all`:'/competitions.html';

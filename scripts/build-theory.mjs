@@ -58,6 +58,7 @@ const BASIC = ['counting', 'form-numbers', 'commands', 'dojang-words', 'training
 /** From which form on a word is asked: its place among the forms of the style, or null for a word beyond them. */
 function levelOf(term, group, org, order) {
   if (BASIC.includes(group)) return 0;
+  if (group === 'gear') return null;   // for a tournament: we found no belt test that asks for the names of sparring gear
   const example = term.example && order.indexOf(term.example.href.match(/^\/([\w-]+)\.html/)?.[1]);
   if (org === 'itf') {
     const page = term.refs.find((r) => r.source === 'itf-nz-sheets')?.page ?? (Number.parseInt(term.refs.find((r) => r.source === 'itf-oxford')?.word, 10) - 1 || 0);
@@ -68,7 +69,7 @@ function levelOf(term, group, org, order) {
   const lessons = (term.techniques || []).flatMap((name) => TECHNIQUES[name]?.split(' ') || []).map((id) => order.indexOf(id)).filter((i) => i >= 0);
   return lessons.length ? Math.min(...lessons) : 0;
 }
-function wordLevels(glossary, forms) {
+export function wordLevels(glossary, forms) {
   return Object.fromEntries(Object.keys(STYLES).map((org) => {
     const order = forms.filter((f) => f.category === org).map((f) => f.id);
     // The names of the Taegeuk forms are asked with their signs, not as words.

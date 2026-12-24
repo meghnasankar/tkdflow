@@ -5,7 +5,12 @@
 .wp-hero .wp-which { font-weight: 700; }
 .wp-main { padding-top: 16px; padding-bottom: 48px; }
 /* Room for the form while the words load, so that the footer does not move into view and away again. */
-@media (scripting: enabled) { .wp-main { min-height: 560px; } }
+@media (scripting: enabled) {
+  .wp-main { min-height: 560px; }
+  .wp-wait { min-height: 480px; }
+  .wp-wait ~ .wp-list { visibility: hidden; animation: wp-show 0s 4s forwards; }   /* the short list below the form does not jump: it is seen once the form is there, or after four seconds */
+}
+@keyframes wp-show { to { visibility: visible; } }
 .wp-back { margin-bottom: 12px; }
 .wp-back a, .wp-again a { display: inline-block; padding: 4px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 .wp-setup h2, .wp-done h2 { font-size: 1.35rem; margin: 0 0 12px; }
@@ -50,3 +55,46 @@
 .wp-end { margin: 12px 0 0; }
 .wp-again { margin: 8px 0; padding-left: 20px; }
 .wp-again li { margin: 4px 0; }
+
+/* ── The short list ── two columns of words; from a phone's width on, the Korean word and its meaning stand side by side. */
+.wp-list { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--gray-200); scroll-margin-top: 80px; }
+.wp-list h2 { margin-bottom: 8px; font-size: 1.35rem; }
+.wp-hint { margin-top: 8px; color: var(--gray-600); }
+.wp-print { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.wp-print[hidden] { display: flex !important; visibility: hidden; }   /* its place is free from the start */
+@media (scripting: none) { .wp-print[hidden] { display: none !important; } }
+.wp-sheet { margin-top: 24px; }
+.wp-sheet h3 { margin-bottom: 12px; font-size: 1.15rem; }
+.wp-sheet h4 { margin: 14px 0 2px; font-size: 1rem; break-after: avoid; }
+.wp-sheet dl { margin: 0; }
+.wp-sheet dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding: 5px 0; border-bottom: 1px solid var(--gray-200); break-inside: avoid; overflow-wrap: anywhere; }
+.wp-sheet dt { flex: 1 1 11em; font-weight: 600; color: var(--navy); }
+.wp-sheet dd { flex: 1 1 8em; margin: 0; }
+.wp-sheet [lang] { font-family: var(--font-kr); word-break: keep-all; }
+.wp-foot { display: none; }
+@media (min-width: 768px) { .wp-columns { display: flex; gap: 32px; } .wp-column { flex: 1 1 0; min-width: 0; } .wp-column h4:first-child { margin-top: 0; } }
+
+/* On paper: the short list of the chosen style on one sheet of A4 or Letter, or, after a round, the words to look at again. */
+@media print {
+  @page { margin: 10mm 14mm; }
+  body { background: #fff; color: #000; }
+  .navbar, .footer, .skip-link, .wp-hero, .wp-back, .wp-nojs, .wp-setup, .wp-main button, .wp-print, .wp-hint, .wp-list h2, .wp-list h2 + p { display: none !important; }
+  .wp-main { min-height: 0; min-width: 181.5mm; max-width: none; padding: 0; }   /* Safari prints everything 7 % larger as long as nothing is as wide as the paper */
+  .wp-main * { outline: none !important; box-shadow: none !important; color: #000 !important; }
+  .wp-wait { min-height: 0; }
+  .wp-wait ~ .wp-list { visibility: visible; animation: none; }
+  .wp-list { margin: 0; padding: 0; border: 0; }
+  .wp-sheet { margin: 0; font-size: 10pt; line-height: 1.15; }
+  #wp-sheet-itf { font-size: 11.5pt; }   /* fewer words, so there is room */
+  .wp-sheet + .wp-sheet:not([hidden]) { break-before: page; }
+  .wp-sheet[hidden] + .wp-sheet { break-before: auto; }
+  .wp-sheet h3 { margin: 0 0 2mm; font-size: 15pt; }
+  .wp-sheet h3::before { content: 'Taekwondo words · '; }
+  .wp-columns { display: flow-root; }
+  .wp-column { float: left; width: 48%; } .wp-column + .wp-column { float: right; }   /* Safari knows neither columns nor rows of boxes on paper: it cut a row in two */
+  .wp-sheet h4 { margin: 2.5mm 0 0; font-size: inherit; }
+  .wp-sheet dl div { display: block; padding: .4mm 0; border-color: #999; }
+  .wp-sheet :is(dt, dd) { display: inline-block; width: 48%; vertical-align: top; } .wp-sheet dt { width: 52%; padding-right: 2mm; }
+  .wp-sheet [lang] { line-height: 0; }   /* the Korean font sits lower than the other: without this it makes each row higher */
+  .wp-foot { display: block; margin-top: 3mm; font-size: 8pt; }
+}

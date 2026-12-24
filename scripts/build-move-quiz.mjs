@@ -30,11 +30,12 @@ export const LEFT_OUT = Object.freeze({
    that works is seen at its full length. What goes out to the side is seen best from the front. */
 export const TURN = Object.freeze({ forward: 45, sideways: 15 });
 /* Other sides. Both arms open or cross: from the front, or nearly. An elbow that goes up, and a strike that turns the body with it, are seen
-   from the side of that arm (minus). */
+   from the side of that arm (minus). In Pyongwon that elbow is right in front of the chin, so a little more from the side: the eyes stay free. The low
+   arm of a diamond block hangs beside the raised knee, which hides it from the other side. */
 const OWN_TURN = Object.freeze({ 'bull block': 0, 'mountain block': 0, 'opening mountain block': 0, 'low opening block': 0, 'knifehand low opening block': 0, 'twin low block': 0,
   'opening block': 0, 'ridgehand opening block': 0, 'wedging block': 0, 'double side elbow': 0, 'x rising block': 15, 'cross low block': 25, 'knifehand cross low block': 25,
-  'upward elbow': -35, 'knifehand inward strike': -10 });
-const OWN_TURN_OF = Object.freeze({ 'pyongwon:6': -35, 'pyongwon:19': -35 });
+  'upward elbow': -35, 'knifehand inward strike': -10, 'diamond block': -15 });
+const OWN_TURN_OF = Object.freeze({ 'pyongwon:6': -50, 'pyongwon:19': -50 });
 /* The feet: how far apart they are in a long stance shows from the side, in a wide one from the front. A back stance seen from its open side
    looks like a horse stance, so it starts nearer to the front, where the front foot points at you and the other to the side. */
 const STANCE_TURN = Object.freeze({ walking: 60, front: 60, low: 60, cat: 60, back: 25, fixed: 60, 'rear-foot': 60, crane: 40, cross: 30, horse: 0, closed: 15, parallel: 15 });

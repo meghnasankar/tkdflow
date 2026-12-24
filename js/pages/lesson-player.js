@@ -31,6 +31,7 @@ let voiceOn=kept.voice!==false;
 player.setRate(kept.speed??1);
 // The sound waits for the performer. Its two files are ten times her size: on a slow phone they took two thirds of the line while she
 // was still loading, and Play (which waits for her) was there after 15 seconds instead of 7.
+// With the voice off (it is kept from the last visit) it is not fetched at all until it is turned on.
 let soundAsked=false,effectsAsked=false;
 function loadSound(){
  if(soundAsked)return;soundAsked=true;
@@ -68,7 +69,7 @@ function sayWaiting(on){
  if(!on)handFocus(note);
  note.hidden=!on;$('voice-status').textContent=on?'Loading the voice. You can go on without it.':voice.available?'':$('voice-status').textContent;
 }
-function setVoice(on){voiceOn=on;voice.setEnabled(on);$('voice-word').textContent=on?'Voice: on':'Voice: off';voiceButton.setAttribute('aria-pressed',String(on));voice.update({time:player.time,playing:sounding(),rate:player.rate});endQuiet();requestFrame();}
+function setVoice(on){voiceOn=on;if(on&&!$('btn-play').disabled)loadSound();voice.setEnabled(on);$('voice-word').textContent=on?'Voice: on':'Voice: off';voiceButton.setAttribute('aria-pressed',String(on));voice.update({time:player.time,playing:sounding(),rate:player.rate});endQuiet();requestFrame();}
 /* A voice that is off from the last visit: a line over the view says so, before Play and until the next pose, so that nobody takes the
    sound for broken. It never covers a pose that somebody has chosen to look at, and it makes room for the numbers of the countdown. */
 let quiet=!!narration&&!voiceOn;
@@ -97,7 +98,7 @@ function dismissStart(){
 }
 // The bar's Play and Replay wait for the performer (on a slow connection the voice ran on over an empty view); if the 3D view can't
 // load, the voice and the captions still play.
-function playable(yes){if(yes)loadSound();for(const id of ['btn-play','btn-replay-move'])$(id).disabled=!yes;}
+function playable(yes){if(yes&&voiceOn)loadSound();for(const id of ['btn-play','btn-replay-move'])$(id).disabled=!yes;}
 /* The 3D library is half of what a lesson downloads. While it is on its way the page gets everything else ready: the list, the
    captions and the controls, and the camera's framing, which looks at every pose of the lesson and took a second on a slow phone
    once the library was there. */
@@ -526,6 +527,8 @@ function init() {
   $('about-form')?.addEventListener('click', onNewsClick);
   $('btn-share-pose').hidden = typeof navigator.share !== 'function';
   $('btn-share-pose').addEventListener('click', onShareClick);
+  // Somebody presses, drags or steps (a mere scroll is none of these): from now on the whole voice is worth its data, and Play starts at once from any pose.
+  for (const type of ['click', 'input', 'keydown']) document.querySelector('.lesson-layout')?.addEventListener(type, voice.expect, { capture: true });
   render({ index:0,from:0,playing:false,cause:'init',time:0 });
   poseHistory.start(); // applies ?pose=N or ?part=N (paused) and listens for back/forward
   if (early !== 'on' && practice === 'on') setPractice(early);

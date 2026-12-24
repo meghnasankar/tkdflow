@@ -13,6 +13,7 @@ import {parseInto} from './helpers/mini-html.mjs';
 import {createFormMotion} from '../js/animation/form-motion.js';
 import * as T1 from '../js/animation/taegeuk-1-motion.js';
 import {POSES,LESSON} from '../js/lessons/taegeuk-1-data.js';
+import {SETTINGS_KEY} from '../js/lib/player-settings.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const forms=JSON.parse(read('data/forms.json'));
@@ -34,8 +35,9 @@ const PATHS={'taegeuk-1':{POSES,LESSON,MOTION:T1},koryo:general};
 
 /** Mount a real lesson page. `ready` is the character's state when the page wires up (normally still loading). With `sound` the page
     finds its narration data and two sound elements that play at once, in real time. */
-async function page(id='taegeuk-1',{search='',ready=false,sound=false}={}){
+async function page(id='taegeuk-1',{search='',ready=false,sound=false,kept=null}={}){
  const env=installDom({url:`https://tkdflow.com/${id}.html${search}`}),html=read(`${id}.html`);
+ if(kept)localStorage.setItem(SETTINGS_KEY,JSON.stringify(kept));
  parseInto(env.doc,env.doc.body,html.slice(html.indexOf('<main'),html.indexOf('</main>')+7));
  Object.assign(globalThis,{requestAnimationFrame:fn=>setTimeout(()=>{fn(performance.now());globalThis.__playTest?.afterFrame?.();},0),cancelAnimationFrame:clearTimeout,HTMLButtonElement:globalThis.HTMLElement,scrollY:0,scrollTo(){}});
  env.win.scrollTo=()=>{};
@@ -90,6 +92,27 @@ for(const id of Object.keys(PATHS)){
   }finally{await p.stop();}
  });
 }
+
+test('the voice, a file of up to 3.5 MB: only its beginning until the lesson is used, then all of it; with the voice off nothing until it is turned on',async()=>{
+ const p=await page('taegeuk-1',{sound:true});
+ try{
+  const voice=p.$('lesson-audio'),list=p.env.doc.querySelector('.lesson-layout');
+  assert.ok(!voice.src,'not before the figure is there');p.load();
+  assert.match(voice.src,/taegeuk-1\.mp3$/);assert.equal(voice.preload,'metadata');
+  for(const type of ['scroll','pointerdown','touchstart'])list.dispatchEvent(p.env.event(type,{bubbles:true}));
+  assert.equal(voice.preload,'metadata','a scroll is no use of the player');
+  p.click(p.$('move-list').querySelector('button'));assert.equal(voice.preload,'auto','a pose was chosen: Play may come next');
+ }finally{await p.stop();}
+ const q=await page('taegeuk-1',{sound:true});
+ try{q.load();q.click(q.$('btn-start'));assert.equal(q.$('lesson-audio').preload,'auto','Play');}finally{await q.stop();}
+ const quiet=await page('taegeuk-1',{sound:true,kept:{voice:false}});
+ try{
+  quiet.load();assert.equal(quiet.$('voice-word').textContent,'Voice: off');assert.ok(!quiet.$('lesson-audio').src,'nobody hears it: it is not fetched');
+  quiet.click(quiet.$('btn-start'));assert.ok(!quiet.$('lesson-audio').src);
+  quiet.click(quiet.$('voice-toggle'));assert.match(quiet.$('lesson-audio').src,/taegeuk-1\.mp3$/);assert.equal(quiet.$('voice-word').textContent,'Voice: on');
+  assert.ok(await until(()=>!quiet.$('lesson-audio').paused),'and it speaks');
+ }finally{await quiet.stop();}
+});
 
 test('at the end of the form the overlay stays away: the bar offers Replay from the start, which restarts from pose 1',async()=>{
  const p=await page('taegeuk-1');

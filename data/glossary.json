@@ -29,6 +29,13 @@
       "name": "USA Taekwondo rules",
       "url": "https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltef58111bc05dfda6/6b229b5f81cc6bf75032c59a/USATKD_Traditional_Poomsae_Rules.pdf"
     },
+    "usatkd-sparring": {
+      "title": "Kyorugi Competition Rules & Interpretation",
+      "publisher": "USA Taekwondo",
+      "edition": "in force from January 1, 2027",
+      "name": "USA Taekwondo match rules",
+      "url": "https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltd8cd03055749b57d/6b05a22eafd7866f9ab3c23a/USATKD_Kyorugi_Rules.pdf"
+    },
     "krdict": {
       "title": "Korean-English Learners’ Dictionary",
       "publisher": "National Institute of Korean Language",
@@ -254,6 +261,22 @@
       ]
     },
     {
+      "id": "gear",
+      "short": "Sparring gear",
+      "title": "What you wear for sparring",
+      "note": "Bohodae means protector.",
+      "words": [
+        "hogu",
+        "meori-bohodae",
+        "pal-bohodae",
+        "jeonggangi-bohodae",
+        "sat-bohodae",
+        "janggap",
+        "mauseu-gadeu",
+        "jeonja-gameung-yangmal"
+      ]
+    },
+    {
       "id": "training",
       "short": "What you train",
       "title": "What you train",
@@ -422,6 +445,7 @@
       "note": "Chagi means kicking.",
       "words": [
         "ap-chagi",
+        "dubaldangseong-chagi",
         "dollyeo-chagi",
         "yeop-chagi",
         "dwi-chagi",
@@ -2230,6 +2254,241 @@
       "find": [
         "pum",
         "pumjang"
+      ],
+      "example": null
+    },
+    {
+      "id": "hogu",
+      "term": "Hogu",
+      "hangul": "호구",
+      "english": "Chest protector",
+      "plain": "The padded vest for sparring. It is blue or red.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 16
+        },
+        {
+          "source": "wt",
+          "page": 35
+        },
+        {
+          "source": "stdict",
+          "word": "호구"
+        },
+        {
+          "source": "usatkd-sparring",
+          "page": 12
+        }
+      ],
+      "find": [
+        "trunk protector",
+        "body protector",
+        "chest guard",
+        "hogoo",
+        "sparring gear"
+      ],
+      "note": {
+        "text": "World Taekwondo’s rules call it a trunk protector.",
+        "source": "wt",
+        "page": 14
+      },
+      "example": null
+    },
+    {
+      "id": "meori-bohodae",
+      "term": "Meori-bohodae",
+      "hangul": "머리 보호대",
+      "english": "Head protector",
+      "plain": "You carry it into the ring and put it on after the bow.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 14
+        },
+        {
+          "source": "wt",
+          "page": 16
+        },
+        {
+          "source": "usatkd-sparring",
+          "page": 12
+        }
+      ],
+      "find": [
+        "headgear",
+        "helmet",
+        "sparring gear"
+      ],
+      "example": null
+    },
+    {
+      "id": "pal-bohodae",
+      "term": "Pal-bohodae",
+      "hangul": "팔 보호대",
+      "english": "Forearm guard",
+      "plain": "One for each forearm. You wear them under the uniform.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 14
+        },
+        {
+          "source": "wt",
+          "page": 16
+        },
+        {
+          "source": "usatkd-sparring",
+          "page": 12
+        }
+      ],
+      "find": [
+        "arm guard",
+        "forearm protector",
+        "sparring gear"
+      ],
+      "example": null
+    },
+    {
+      "id": "jeonggangi-bohodae",
+      "term": "Jeonggangi-bohodae",
+      "hangul": "정강이보호대",
+      "english": "Shin guard",
+      "plain": "One for each shin. You wear them under the uniform.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 15
+        },
+        {
+          "source": "wt",
+          "page": 16
+        },
+        {
+          "source": "usatkd-sparring",
+          "page": 12
+        }
+      ],
+      "find": [
+        "shin protector",
+        "shin pad",
+        "leg guard",
+        "sparring gear"
+      ],
+      "example": null
+    },
+    {
+      "id": "sat-bohodae",
+      "term": "Sat-bohodae",
+      "hangul": "샅 보호대",
+      "english": "Groin guard",
+      "plain": "You wear it under the uniform.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 14
+        },
+        {
+          "source": "wt",
+          "page": 16
+        },
+        {
+          "source": "usatkd-sparring",
+          "page": 12
+        }
+      ],
+      "find": [
+        "groin protector",
+        "sparring gear"
+      ],
+      "example": null
+    },
+    {
+      "id": "janggap",
+      "term": "Janggap",
+      "hangul": "장갑",
+      "english": "Gloves",
+      "plain": "Gloves for sparring leave your fingers open. Some events ask for them.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 14
+        },
+        {
+          "source": "wt",
+          "page": 16
+        },
+        {
+          "source": "usatkd-sparring",
+          "page": 15
+        }
+      ],
+      "find": [
+        "hand protector",
+        "sparring gear"
+      ],
+      "example": null
+    },
+    {
+      "id": "mauseu-gadeu",
+      "term": "Mauseu-gadeu",
+      "hangul": "마우스가드",
+      "english": "Mouthguard",
+      "plain": "It covers your upper teeth. The rules allow white or clear ones.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 14
+        },
+        {
+          "source": "wt",
+          "page": 16
+        },
+        {
+          "source": "wt",
+          "page": 17
+        },
+        {
+          "source": "wt",
+          "page": 18
+        }
+      ],
+      "find": [
+        "mouthpiece",
+        "gum shield",
+        "sparring gear"
+      ],
+      "example": null
+    },
+    {
+      "id": "jeonja-gameung-yangmal",
+      "term": "Jeonja-gameung-yangmal",
+      "hangul": "전자감응양말",
+      "english": "Sensing socks",
+      "plain": "Socks for events where sensors count the kicks.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 14
+        },
+        {
+          "source": "wt",
+          "page": 16
+        }
+      ],
+      "find": [
+        "sensor socks",
+        "foot socks",
+        "electronic socks",
+        "sparring gear"
       ],
       "example": null
     },
@@ -5166,6 +5425,31 @@
       "example": {
         "href": "/techniques.html?q=front%20kick",
         "label": "Front kicks in the lessons"
+      }
+    },
+    {
+      "id": "dubaldangseong-chagi",
+      "term": "Dubaldangseong-chagi",
+      "hangul": "두발당성차기",
+      "english": "Flying kick",
+      "lesson": "Front kick",
+      "means": "two front kicks in one jump",
+      "plain": "One jump with two kicks to the front, first one foot, then the other.",
+      "pages": [
+        16
+      ],
+      "find": [
+        "dubal dangsang",
+        "jump front kick",
+        "jumping front kick"
+      ],
+      "elsewhere": {
+        "text": "In the ITF lessons here “front kick” is one kick, without a jump:",
+        "word": "apcha-busigi"
+      },
+      "example": {
+        "href": "/taegeuk-8.html?pose=5",
+        "label": "Taegeuk Pal Jang, pose 5: Left front kick"
       }
     },
     {

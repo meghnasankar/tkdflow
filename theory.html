@@ -80,6 +80,7 @@
       <div class="th-radio"><input type="radio" name="th-way" id="th-way-choose" value="choose"><label for="th-way-choose">Choose from four answers</label></div>
      </fieldset>
      <p class="th-submit"><button type="submit" class="btn btn-primary btn-lg" id="th-start">Start 10 questions</button></p>
+     <p class="th-submit"><a class="btn btn-secondary" id="th-all-link" href="/theory.html">All questions and answers</a></p>
      <section class="th-print" aria-labelledby="th-print-title"><h2 id="th-print-title">On paper</h2>
       <p id="th-print-text"></p>
       <div class="th-field"><label for="th-size">Questions on the sheet</label><select id="th-size"><option value="10">10</option><option value="20">20</option></select></div>
@@ -114,6 +115,14 @@
    <p><a href="/belt-test.html">Belt test plan</a> has the other parts of the test. <a href="/words.html">Practice the words</a> has all the Korean words by group.</p>
   </section>
   </div>
+
+  <section class="th-all" id="th-all" aria-labelledby="th-all-title" hidden>
+   <h2 id="th-all-title"></h2>
+   <p><strong id="th-all-style"></strong> Your school may ask other things and spell a word in another way. What your instructor teaches counts. The practice also asks the words from English to Korean.</p>
+   <p class="th-buttons"><button type="button" class="btn btn-secondary" id="th-all-print">Print this list</button><a class="btn btn-secondary" id="th-all-back" href="/theory.html">Practice these questions</a></p>
+   <div id="th-all-list"></div>
+   <p class="th-all-foot" id="th-all-foot"></p>
+  </section>
 
   <section class="th-round" id="th-round" aria-labelledby="th-question" hidden>
    <div class="th-bar"><p id="th-place"></p><button type="button" class="th-stop" id="th-stop">Stop</button></div>

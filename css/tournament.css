@@ -13,9 +13,10 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 .ft-levels dd, .ft-glossary dd { margin: 4px 0 0; color: var(--gray-600); line-height: 1.6; }
 .ft-glossary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-.ft-context { margin: 16px 0; padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50); }
+.ft-context { margin: 0 0 24px; padding: 16px; scroll-margin-top: 90px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50); }
 .ft-context-title { font-size: 1rem; margin-bottom: 10px; }
 .ft-context-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ft-context p { margin-top: 8px; }
 .ft-field { display: grid; gap: 4px; }
 .ft-field label { font-weight: 700; color: var(--navy); }
 .ft-field select { width: 100%; min-height: 44px; }
@@ -63,6 +64,18 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 #ft-ring .ft-fold .ft-ref { margin-top: 8px; color: var(--gray-500); font-size: .85rem; line-height: 1.5; }
 #ft-ring .ft-fold + p { margin-top: 12px; }
 #ft-ring a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+
+/* The first sparring match: the same steps, with small headings in between. */
+#ft-match h3, .ft-gear h4 { margin: 14px 0 4px; font-size: 1.02rem; }
+#ft-match p, #ft-match .ft-list, #ft-match .ft-steps { color: var(--gray-600); line-height: 1.55; }
+#ft-match .ft-list, #ft-match .ft-steps { gap: 6px; }
+#ft-match-olympic > p:not(:first-child) { margin-top: 6px; }
+#ft-match .ft-list strong { color: var(--gray-800); }
+#ft-match .ft-ref { margin: 4px 0; color: var(--gray-500); font-size: .85rem; line-height: 1.5; }
+#ft-match a { padding-block: 3px; color: var(--red-dark); font-weight: 600; text-decoration: underline; }   /* 24 px for a finger */
+#ft-parents-head { scroll-margin-top: 90px; }   /* links lead to the table itself: clear of the header */
+.ft-gear .field-help { margin-bottom: 6px; }
+.ft-gear .field-help a { padding-block: 3px; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 
 /* How forms are judged: one part per organization, small tables that fit a 320 px phone. */
 .ft-judge { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--gray-200); }
@@ -129,13 +142,15 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 /* Print: the chosen context's checklist with its context line and source links. */
 @media print {
   header, footer, .skip-link, .page-hero, .ft-toc, .ft-context, .ft-actions, .ft-elsewhere, #ft-storage, #ft-copy-status,
-  #ft-parents, .ft-to-parents, #ft-choice, #ft-levels, #ft-ring, #ft-disciplines, #ft-judged, #ft-questions, #ft-glossary, .ft-notice + .ft-toc { display: none !important; }
+  #ft-parents, .ft-to-parents, #ft-choice, #ft-levels, #ft-ring, #ft-match, #ft-disciplines, #ft-judged, #ft-questions, #ft-glossary, .ft-notice + .ft-toc { display: none !important; }
   body { background: #fff; color: #000; }
   .ft-main { padding: 0; max-width: none; }
   .ft-read-here { display: none !important; }   /* sources of parts that are not printed */
   .ft-notice { border: 1px solid #000; background: none; color: #000; }
   .ft-items li { break-inside: avoid; border-color: #999; }
   .ft-items input { accent-color: #000; }
+  .ft-gear .ft-items { display: block; }   /* the pieces of gear side by side, so that the list needs no more paper than before. No grid, because Safari cuts those where a sheet ends */
+  .ft-gear .ft-items li { display: inline-grid; width: 49%; margin-bottom: 6px; vertical-align: top; }
   .ft-stage { break-inside: avoid-page; }
   .ft-fold[open] > summary { display: none; }   /* the script opens the folds for the print; without it, a closed one still says what is missing */
   .ft-org, .ft-tools { border-color: #999; background: none; }

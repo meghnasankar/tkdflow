@@ -65,9 +65,9 @@
           "type": "side-kick",
           "side": "right",
           "phase": 1,
-          "level": "middle",
+          "level": "high",
           "repeatedSameLeg": true,
-          "height": "middle"
+          "height": "high"
         },
         {
           "type": "knifehand-strike",
@@ -78,7 +78,7 @@
       "step": "right",
       "notes": [
         "Standing on the left leg. Low right side kick.",
-        "The same leg draws back to its chamber without coming down. Middle right side kick.",
+        "The same leg draws back to its chamber without coming down. High right side kick.",
         ""
       ],
       "footAction": "step-right",
@@ -149,9 +149,9 @@
           "type": "side-kick",
           "side": "left",
           "phase": 1,
-          "level": "middle",
+          "level": "high",
           "repeatedSameLeg": true,
-          "height": "middle"
+          "height": "high"
         },
         {
           "type": "knifehand-strike",
@@ -162,7 +162,7 @@
       "step": "left",
       "notes": [
         "Standing on the right leg. Low left side kick.",
-        "The same leg draws back to its chamber without coming down. Middle left side kick.",
+        "The same leg draws back to its chamber without coming down. High left side kick.",
         ""
       ],
       "footAction": "step-left",

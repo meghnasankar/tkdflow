@@ -8,6 +8,8 @@ The library uses ordinary lazy-loaded image elements with intrinsic dimensions a
 
 The words on a picture are the form's `meaning` in `data/forms.json`. A changed meaning needs a changed picture: on Taegeuk 8 only the line of text was painted again, on the same background (24 December 2026).
 
+If only some poses changed, only their pictures have to be drawn again: `tests/form-thumbnails.test.mjs` names a form whose pose is another one now. The link previews (`node scripts/build-social-cards.mjs`) are made from these pictures and follow them.
+
 ## Reproduction
 
 1. Run `node scripts/prepare-form-thumbnails.mjs` to select the documented real endpoints. This resets the manifest's render metadata, which must be repopulated after rendering.

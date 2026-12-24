@@ -65,6 +65,16 @@ function paperNotes(rows, kicks) {
     pictures: `Each picture shows the end of a move. The arrow is the way your stance faces: ↑ is the way you face at the start, and ← is to your left.${kicks.length ? ' In most side kicks the arrow is the way the kick goes.' : ''}`,
   };
 }
+/** Above the names on paper: why some of the Korean ones are missing, or say less than the English one beside them. */
+export function gapsNote({ category, rows }) {
+  if (category === 'ata') return '';   // a note of its own says that there are none
+  const without = rows.some((r) => !r.names.length), noLetters = rows.some((r) => r.names.length && !r.names.some(({ lang }) => lang));
+  const kickOnly = rows.filter((r) => / \+ /.test(r.name) && / kick /.test(r.name) && r.names.length && !/ · /.test(r.names.map(({ text }) => text).join(''))).map((r) => `“${r.no}”`);
+  return [
+    without && noLetters ? 'Where a Korean name or its Korean letters are missing, we have no source for them.' : without ? 'Where the Korean name is missing, our sources have none that is certain.' : noLetters && 'Where the Korean letters are missing, we have no source for them.',
+    kickOnly.length && `${kickOnly.join(' and ')}: the Korean name is that of the kick alone.`,
+  ].filter(Boolean).join(' ');
+}
 /** The way the stance faces after a pose, as on the floor pattern: the top is the way faced at the start. */
 export const wayArrow = (facing) => ['↑', '↖', '←', '↙', '↓', '↘', '→', '↗'][((Math.round(facing / 45) % 8) + 8) % 8];
 
@@ -197,9 +207,9 @@ export function renderCompanion(c) {
   const screen = c.category === 'itf' ? '' : ' cp-screen';
   // The Danish book is a reference for the movements too: it stands in one list only.
   const nameList = c.nameSources.filter((s) => !c.references.sources.some(({ url }) => url === s.url));
-  const paper = paperNotes(c.rows, c.sideways);
+  const paper = paperNotes(c.rows, c.sideways), gaps = gapsNote(c);
   const sources = c.references.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>${pages(s)}</li>`).join('\n');
-  return `<div class="page-hero cp-hero prints-chart" id="large"><div class="container">
+  return `<div class="page-hero cp-hero prints-chart" id="large"><div class="container" id="names">
 <p class="section-label on-dark">Read or print</p>
 <h1>${esc(c.name)} <span class="kr-title" lang="ko">${esc(c.korean)}</span></h1>
 <p class="cp-meta-line">${esc(c.style)} · ${c.rows.length} study poses · ${countPhrase(c.count)}</p>
@@ -207,12 +217,13 @@ export function renderCompanion(c) {
 <fieldset class="cp-paper" id="cp-paper" hidden><legend>On paper</legend>
 <label for="cp-paper-pictures"><input type="radio" id="cp-paper-pictures" name="cp-paper" value="pictures" checked> With pictures</label>
 <label for="cp-paper-large"><input type="radio" id="cp-paper-large" name="cp-paper" value="large"> Large print</label>
-<label for="cp-paper-words"><input type="radio" id="cp-paper-words" name="cp-paper" value="words"> Words only</label></fieldset>
+<label for="cp-paper-words"><input type="radio" id="cp-paper-words" name="cp-paper" value="words"> Words only</label>
+<label for="cp-paper-names"><input type="radio" id="cp-paper-names" name="cp-paper" value="names"> Names only</label></fieldset>
 <p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All sheets</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this sheet</button></p>
 </div></div>
 <div class="container cp-main prints-chart">
 <p class="cp-note cp-page-note"><span class="cp-note-counts">${esc(NOTE)}</span> ${esc(NOTE_SIDES)} <span id="cp-note-link">${esc(NOTE_LINK)}</span></p>
-<p class="cp-note cp-paper-note">${esc(paper.all)} <span class="cp-paper-pictures">${esc(paper.pictures)}</span></p>
+<p class="cp-note cp-paper-note">${esc(paper.all)} <span class="cp-paper-pictures">${esc(paper.pictures)}</span>${gaps && `<span class="cp-paper-gaps">${esc(gaps)}</span>`}</p>
 <p class="cp-print-url">Lesson: https://tkdflow.com${c.lessonUrl}</p>
 <p class="cp-lacks">${esc(LACKS)}</p>
 <p class="cp-about${screen}">${[esc(c.about), c.word && esc(`${c.word.term} ${c.word.text}`), c.sign && `Sign: ${esc(c.sign)}.`, c.line && `Line on the floor: ${lineSign(c.line)}, ${esc(c.line.text)}`].filter(Boolean).join(' ')}</p>
@@ -247,7 +258,7 @@ export function renderIndexList(list) {
   return ['wt', 'itf', 'ata'].map((style) => {
     const items = list.filter((c) => c.category === style).map((f) => {
       const c = companion(f);
-      return `<li><a href="/${pageFile(c.id)}">${esc(c.name)}</a> <span lang="ko">${esc(c.korean)}</span> <span class="cp-index-meta">${c.rows.length} study poses · <a href="${c.lessonUrl}">lesson</a> · <a href="/${pageFile(c.id)}#large">large print</a></span></li>`;
+      return `<li><a href="/${pageFile(c.id)}">${esc(c.name)}</a> <span lang="ko">${esc(c.korean)}</span> <span class="cp-index-meta">${c.rows.length} study poses · <a href="${c.lessonUrl}">lesson</a> · <a href="/${pageFile(c.id)}#large">large print</a> · <a href="/${pageFile(c.id)}#names">names only</a></span></li>`;
     }).join('\n');
     return `<section class="cp-index-group" aria-labelledby="cp-${style}"><h2 id="cp-${style}">${esc(STYLE[style])}</h2>\n<ul class="cp-index" role="list">\n${items}\n</ul></section>`;
   }).join('\n');

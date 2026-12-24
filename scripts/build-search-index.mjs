@@ -75,7 +75,7 @@ const ALSO_ASKED = {
   'move-quiz.html': ['name the move', 'which move is this', 'move quiz', 'technique quiz', 'quiz', 'test yourself', 'practice names', 'learn the names of moves', 'game'],
   'form-draw.html': ['random poomsae', 'random form', 'poomsae draw', 'random poomsae generator', 'form generator', 'which form will be drawn', 'which poomsae will be drawn', 'draw lots', 'compulsory poomsae', 'surprise me'],
   'practice-plan.html': ['practice plan', 'class plan', 'lesson plan', '8 week plan', 'plan for my class', 'practice schedule', 'training plan', 'study plan', 'weekly plan', 'how to learn a form in two weeks', 'learn a form in two weeks', 'learn a form fast', 'plan for black belt test', 'plan for belt test', 'learn all taegeuk forms', 'learn all eight taegeuk forms', 'how to remember a form', 'forgot my form', 'prepare for a tournament'],
-  'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'itf words', 'itf terminology', 'itf korean words', 'vocabulary quiz', 'vocabulary test'],
+  'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'itf words', 'itf terminology', 'itf korean words', 'vocabulary quiz', 'vocabulary test', 'word list', 'korean words pdf'],
   'companions.html': ['print', 'print a form', 'large print', 'large print forms', 'larger print', 'big print', 'big letters', 'bigger letters', 'large letters', 'large type', 'large font', 'big font', 'companion', 'companions', 'sheet', 'sheets', 'form sheet', 'print a sheet', 'sheet to print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'chart', 'poomsae chart', 'forms chart', 'pattern chart', 'picture chart', 'wall chart', 'poster', 'poomsae poster', 'test yourself', 'quiz'],
   'school-forms.html': ['my school', 'curriculum', 'for teachers', 'for instructors', 'for coaches', 'send a list to students', 'qr code'],
   'videos.html': ['videos', 'youtube', 'movies', 'video gallery'],
@@ -106,7 +106,7 @@ const ALSO_ASKED = {
   'belts.html#bo-between': ['how long between belts', 'time between belts', 'how long between belt tests', 'how often are belt tests', 'how often is a belt test', 'how long until next belt', 'how long until yellow belt', 'how long to get a yellow belt', 'how long does it take to get a yellow belt', 'how long to yellow belt', 'how long until green belt', 'how long until orange belt', 'months between belts'],
   'belts.html#bo-change': ['change schools', 'keep my belt', 'switch from itf to wt', 'new school belt'],
   'belt-test.html': ['belt test', 'yellow belt test', 'orange belt test', 'green belt test', 'blue belt test', 'red belt test', 'color belt test', 'belt exam', 'grading', 'promotion test', 'test for the next belt', 'what to know for a belt test', 'how to prepare for a belt test'],
-  'theory.html': ['theory test', 'theory questions', 'itf theory', 'belt test questions', 'grading questions', 'belt test theory', 'grading theory', 'quiz', 'printable questions', 'question sheet', 'questions with answers'],
+  'theory.html': ['theory test', 'theory questions', 'itf theory', 'belt test questions', 'grading questions', 'belt test theory', 'grading theory', 'quiz', 'printable questions', 'question sheet', 'questions with answers', 'all theory questions', 'theory answers'],
   'belt-test.html#bt-styles': ['black belt test', 'poom test', 'dan test'],
   'belt-test.html#bt-wt': ['first dan requirements', '1st dan requirements', 'black belt requirements', 'requirements for black belt', 'forms for the black belt test', 'kukkiwon test'],
   'belt-test.html#bt-itf-theory': ['itf theory', 'theory test', 'tenets', 'student oath', 'oath', 'taekwondo oath'],
@@ -136,20 +136,25 @@ const ALSO_ASKED = {
   'first-tournament.html#ft-judged-itf': ['itf scoring', 'itf judging', 'itf pattern scoring', 'how are itf patterns judged', 'tul mistakes'],
   'first-tournament.html#ft-parents-cost': ['cost', 'costs', 'price', 'fees', 'entry fee', 'tournament cost', 'how much does it cost', 'how much does a tournament cost'],
   'first-tournament.html#ft-parents-bring': ['what to bring', 'what to bring to a tournament'],
-  'first-tournament.html#ft-parents-safe': ['safe', 'is it safe', 'is taekwondo safe', 'is sparring safe', 'is it safe for kids', 'is it safe for children', 'safe for kids', 'safe for children', 'dangerous', 'is it dangerous', 'is taekwondo dangerous', 'safety', 'hurt', 'injury', 'injuries', 'kicked in the head', 'kick to the head', 'head contact'],
+  'first-tournament.html#ft-parents-safe': ['safe', 'is it safe', 'is taekwondo safe', 'is sparring safe', 'is it safe for kids', 'is it safe for children', 'safe for kids', 'safe for children', 'dangerous', 'is it dangerous', 'is taekwondo dangerous', 'safety', 'hurt', 'injury', 'injuries', 'kicked in the head', 'kick to the head', 'head contact', 'head kick allowed', 'am i allowed to kick to the head'],
   'first-tournament.html#ft-parents-concussion': ['concussion', 'signs of a concussion', 'head injury', 'hit in the head'],
   'first-tournament.html#ft-parents-day': ['how long does a tournament take', 'how long is a tournament', 'weigh in', 'weigh-in', 'tournament schedule'],
   'first-tournament.html#ft-parents-beginner': ['beginner tournament', 'white belt tournament', 'tournament for beginners', 'can a beginner compete', 'can a white belt compete'],
   'first-tournament.html#ft-s2': ['membership'],
-  'first-tournament.html#ft-s4': ['packing list', 'gear', 'equipment', 'uniform'],
+  'first-tournament.html#ft-s4': ['packing list', 'what to pack', 'gear', 'equipment', 'uniform'],
+  'first-tournament.html#ft-s4-gear': ['sparring gear', 'cup', 'groin cup', 'athletic cup'],
+  'first-tournament.html#ft-match': ['first sparring match', 'my first match'],
+  'first-tournament.html#ft-match-olympic-win': ['how long does a match last', 'how long is a match', 'match length', 'length of a match', 'how long is a sparring match', 'how long does a sparring match last', 'how many rounds', 'number of rounds', 'how many minutes', 'who wins', 'who wins a match'],
+  'first-tournament.html#ft-match-nervous': ['nervous', 'scared', 'afraid', 'fear', 'anxious', 'scared of sparring', 'afraid of sparring', 'nervous before a match', 'nervous before a tournament', 'my child is scared', 'my child is afraid', 'my child is nervous', 'stop a match'],
   'referee-guide.html': ['referee', 'rules', 'sparring rules', 'judge'],
-  'referee-guide.html#rg-scoring': ['score', 'points', 'how to score points in sparring'],
+  'referee-guide.html#rg-scoring': ['score', 'points', 'how to score points in sparring', 'electronic scoring', 'electronic protector', 'electronic protectors', 'electronic hogu', 'sensors', 'pss', 'protector and scoring system', 'how are points counted'],
   'referee-guide.html#rg-winning-best': ['tie', 'tied round', 'tie decided', 'tie broken', 'break a tie', 'win a tie', 'what happens in a tie'],
   'referee-guide.html#rg-winning-total': ['tie', 'tied match', 'golden round', 'tie decided', 'tie broken', 'break a tie', 'win a tie', 'what happens in a tie'],
-  'referee-guide.html#rg-commands': ['korean commands'],
+  'referee-guide.html#rg-commands': ['korean commands', 'referee commands', 'referee calls', 'referee words', 'what does the referee say', 'what does the referee shout', 'what does the referee call'],
   'referee-guide.html#rg-training': ['how to become a referee', 'become a referee', 'become a judge', 'referee course', 'referee certification', 'referee license'],
   'referee.html': ['referee training', 'referee game', 'referee quiz'],
   'scoreboard.html': ['timer', 'round timer', 'interval timer', 'how long is a round', 'round length', 'round times', 'stopwatch', 'clock', 'score', 'scoreboard', 'score keeper'],
+  'scoreboard.html#sb-rules': ['how long does a match last', 'how long is a match', 'match length', 'how many rounds', 'official rounds'],
   'learning.html': ['saved forms', 'bookmarks', 'favorites', 'my progress'],
   'lesson-faq.html': ['faq', 'questions', 'answers'],
   'lesson-help.html': ['ask a question'],
@@ -194,7 +199,7 @@ export function partsOf(html, file) {
   for (const [, close, open, attrs, text] of main[1].matchAll(/<\/([a-z][\w-]*)\s*>|<([a-z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>|([^<]+)/gi)) {
     if (open) {
       const tag = open.toLowerCase(), id = / id="([^"]+)"/.exec(attrs)?.[1] || '';
-      const out = SKIPPED.has(tag) || / hidden(?=[\s=]|$)/.test(attrs) || / aria-hidden="true"/.test(attrs) || / id="tf-groups"| class="gl-list\b/.test(attrs) || / class="[^"]*\bsr-only\b/.test(attrs);
+      const out = SKIPPED.has(tag) || / hidden(?=[\s=]|$)/.test(attrs) || / aria-hidden="true"/.test(attrs) || / id="tf-groups"| class="(?:gl-list|wp-sheet)\b/.test(attrs) || / class="[^"]*\bsr-only\b/.test(attrs);
       if (!VOID.has(tag) && !attrs.endsWith('/')) { stack.push({ tag, out }); if (out) skip += 1; }
       if (skip) continue;
       if (/^h[2-4]$/.test(tag)) {

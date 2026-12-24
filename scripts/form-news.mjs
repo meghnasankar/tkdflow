@@ -82,10 +82,10 @@ const NOT_YET = 'grasp chamber';
  *  poses that show it (layout/basics.json: a strike with the same English name can be another movement). */
 export function explains(form, poses, index) {
   const style = form.category, shown = poses[index], { pose, techniques } = shown;
-  if (index === poses.length - 1 || techniques.includes(NOT_YET)) return [];   // back to the ready stance
+  if (index === poses.length - 1) return [];   // back to the ready stance
   const own = sentence(bare(pose.name.split(' + ')[0])), named = movesOf(shown, style, index);
   // As the lesson names it above the instruction: “Opening block”, not “Inner forearm opening block”. (“Grasp chamber” has no Korean name.)
-  const moves = index === 0 || named.length > 1 ? named : [{ ...named[0], name: own }];
+  const moves = techniques.includes(NOT_YET) ? [] : index === 0 || named.length > 1 ? named : [{ ...named[0], name: own }];
   const shows = (page) => techniques.includes(page.technique) && !page.except?.[form.id]?.includes(index + 1);
   const word = (move) => {
     const more = move.key ? moreOf(move, style) : null, page = basics.find((t) => more?.href === `/techniques/${t.slug}.html`);

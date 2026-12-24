@@ -425,9 +425,9 @@ const S = [];
 { const k = kickRed('roundhouse', 'trunk'); S.push(scenario({
   id: 'wt-trunk-kick', profile: 'wt-2026', title: 'Roundhouse kick to the trunk', clock: 42, tc: 1.5,
   keys: {blue: k.keys, red: rock(RED0, 1.5, .06, k.push)}, contact: {by: 'blue', limb: k.limb, region: 'trunk', on: 'red'},
-  evidence: {pss: 'Hong’s trunk protector registered a valid hit at 1.50 s.', judges: '—'},
+  evidence: {pss: 'Hong’s chest protector registered a valid hit at 1.50 s.', judges: '—'},
   facts: {attacker: 'blue', technique: 'kick', target: 'trunk', contact: true, pss: true, judges: false, clock: 42},
-  steps: ['Chung (blue) steps in with a right roundhouse kick.', 'The instep lands on Hong’s red trunk protector at 1.50 s.', 'The trunk PSS registers the impact.', 'Chung recovers to stance.'],
+  steps: ['Chung (blue) steps in with a right roundhouse kick.', 'The instep lands on Hong’s red chest protector at 1.50 s.', 'The trunk PSS registers the impact.', 'Chung recovers to stance.'],
   options: [{label: 'Blue +1', outcome: {blue: 1, red: 0}}, {label: 'Blue +2', outcome: {blue: 2, red: 0}}, {label: 'Blue +4', outcome: {blue: 4, red: 0}}, {label: 'No points', outcome: {blue: 0, red: 0}}]
 })); }
 { const k = kickRed('roundhouse', 'head', {depth: .010, D: redFor('roundhouse', 'head')}); S.push(scenario({
@@ -441,17 +441,17 @@ const S = [];
 { const p = punch({A0: BLUE_NEAR, D: RED0, side: 'right', region: 'trunk', tc: 1.3}); S.push(scenario({
   id: 'wt-punch', profile: 'wt-2026', title: 'Straight punch to the trunk', clock: 75, tc: 1.3, duration: 2.6,
   keys: {blue: p.keys, red: rock(RED0, 1.3, .04)}, contact: {by: 'blue', limb: p.limb, region: 'trunk', on: 'red'},
-  evidence: {pss: 'Sensing gloves: impact detected on Hong’s trunk protector at 1.30 s.', judges: 'Corner judges: technique validated (2 of 3).'},
+  evidence: {pss: 'Sensing gloves: impact detected on Hong’s chest protector at 1.30 s.', judges: 'Corner judges: technique validated (2 of 3).'},
   facts: {attacker: 'blue', technique: 'punch', target: 'trunk', contact: true, pss: true, judges: true, clock: 75},
-  steps: ['Chung (blue) steps in with a straight right punch.', 'The fist lands on Hong’s trunk protector at 1.30 s.', 'The sensing glove registers the impact and two of three corner judges validate the punch.'],
+  steps: ['Chung (blue) steps in with a straight right punch.', 'The fist lands on Hong’s chest protector at 1.30 s.', 'The sensing glove registers the impact and two of three corner judges validate the punch.'],
   options: [{label: 'Blue +1', outcome: {blue: 1, red: 0}}, {label: 'Blue +2', outcome: {blue: 2, red: 0}}, {label: 'No points (punches never score)', outcome: {blue: 0, red: 0}}]
 })); }
 { const k = kickRed('back', 'trunk'); S.push(scenario({
   id: 'wt-turning-trunk', profile: 'wt-2026', title: 'Back kick to the trunk', clock: 33, tc: 1.5,
   keys: {blue: k.keys, red: rock(RED0, 1.5, .08, k.push)}, contact: {by: 'blue', limb: k.limb, region: 'trunk', on: 'red'},
-  evidence: {pss: 'Hong’s trunk protector registered a valid hit at 1.50 s.', judges: 'Corner judges: turning kick confirmed; head and shoulders rotated with the kick.'},
+  evidence: {pss: 'Hong’s chest protector registered a valid hit at 1.50 s.', judges: 'Corner judges: turning kick confirmed; head and shoulders rotated with the kick.'},
   facts: {attacker: 'blue', technique: 'turning-kick', target: 'trunk', contact: true, pss: true, judges: true, clock: 33},
-  steps: ['Chung (blue) spins, turning head and shoulders, into a back kick.', 'The heel lands on Hong’s trunk protector at 1.50 s.', 'The trunk PSS registers the impact; the judges confirm the turning kick.'],
+  steps: ['Chung (blue) spins, turning head and shoulders, into a back kick.', 'The heel lands on Hong’s chest protector at 1.50 s.', 'The trunk PSS registers the impact; the judges confirm the turning kick.'],
   options: [{label: 'Blue +2', outcome: {blue: 2, red: 0}}, {label: 'Blue +3', outcome: {blue: 3, red: 0}}, {label: 'Blue +4', outcome: {blue: 4, red: 0}}, {label: 'Blue +6', outcome: {blue: 6, red: 0}}]
 })); }
 { const k = kickRed('spin', 'head', {D: redFor('spin', 'head')}); S.push(scenario({
@@ -467,7 +467,7 @@ const S = [];
   keys: {blue: k.keys, red: still(RED0)}, contact: {by: 'blue', limb: k.limb, region: 'trunk', on: 'red'},
   evidence: {pss: 'Trunk PSS: no valid hit registered (impact below the set level).', judges: '—'},
   facts: {attacker: 'blue', technique: 'kick', target: 'trunk', contact: true, pss: false, judges: false, clock: 47},
-  steps: ['Chung (blue) reaches with a right roundhouse kick.', 'The foot touches Hong’s trunk protector at 1.50 s without force; Hong doesn’t move.', 'The trunk PSS registers no valid hit.'],
+  steps: ['Chung (blue) reaches with a right roundhouse kick.', 'The foot touches Hong’s chest protector at 1.50 s without force; Hong doesn’t move.', 'The trunk PSS registers no valid hit.'],
   options: [{label: 'Blue +2 (it touched the protector)', outcome: {blue: 2, red: 0}}, {label: 'No points', outcome: {blue: 0, red: 0}}, {label: 'The judges award 2', outcome: {blue: 2, red: 0}}]
 })); }
 { const p = punch({A0: RED_NEAR, D: BLUE0, side: 'right', region: 'head', tc: 1.3}); S.push(scenario({
@@ -489,7 +489,7 @@ const S = [];
 { const k = kick({A0: RED0, D: BLUE0, side: 'right', kind: 'roundhouse', region: 'below-waist', tc: 1.5, depth: .004, plan: 'red-roundhouse-thigh'}); S.push(scenario({
   id: 'wt-below-waist', profile: 'wt-2026', title: 'A kick to the thigh', clock: 64, tc: 1.5,
   keys: {red: k.keys, blue: rock(BLUE0, 1.5, .03, k.push)}, contact: {by: 'red', limb: k.limb, region: 'below-waist', on: 'blue'},
-  evidence: {pss: 'No PSS score (below the trunk protector).', judges: '—'},
+  evidence: {pss: 'No PSS score (below the chest protector).', judges: '—'},
   facts: {attacker: 'red', technique: 'below-waist', target: null, contact: true, pss: false, judges: false, clock: 64},
   steps: ['Hong (red) kicks low with the right foot.', 'The foot strikes the outside of Chung’s left thigh at 1.50 s; Chung was not lowering into the kick.'],
   options: [{label: 'Blue +1', outcome: {blue: 1, red: 0}}, {label: 'Red +2', outcome: {blue: 0, red: 2}}, {label: 'No decision', outcome: {blue: 0, red: 0}}]
@@ -566,7 +566,7 @@ S.push(retreatOut(8, 'wt-boundary-last10', 'Stepping over the line with 8 second
     boundary: {fighter: 'red', side: 'right', line: ARENA.apothem}, push: {by: 'blue', on: 'red', from: .9, to: 1.9},
     evidence: {pss: '—', judges: '—'},
     facts: {attacker: 'blue', technique: null, target: null, contact: false, pss: false, judges: false, clock: 25, penalties: [{on: 'blue', act: 'push', why: 'pushing the opponent out of the boundary line with prolonged contact', cite: 'push'}], cleared: [{on: 'red', act: 'boundary', why: 'Hong crossed the line because of Chung’s prohibited push, so Hong gets no penalty', cite: 'boundary'}]},
-    steps: ['Chung (blue) puts both hands on Hong’s (red) trunk protector at 0.90 s and keeps pushing.', 'Hong is driven backwards for a full second and the rear foot crosses the boundary line.'],
+    steps: ['Chung (blue) puts both hands on Hong’s (red) chest protector at 0.90 s and keeps pushing.', 'Hong is driven backwards for a full second and the rear foot crosses the boundary line.'],
     options: [{label: 'Blue +1 (red crossed the line)', outcome: {blue: 1, red: 0}}, {label: 'Red +1', outcome: {blue: 0, red: 1}}, {label: 'No decision', outcome: {blue: 0, red: 0}}]
   }));
 }
@@ -598,9 +598,9 @@ S.push(retreatOut(8, 'wt-boundary-last10', 'Stepping over the line with 8 second
   S.push(scenario({
     id: 'wt-turning-then-fall', profile: 'wt-2026', title: 'A scoring back kick, then a fall', clock: 19, tc: 1.5, duration: 3.4,
     keys: {blue: keys, red: rock(RED0, 1.5, .08, k.push)}, contact: {by: 'blue', limb: k.limb, region: 'trunk', on: 'red'}, fall: {fighter: 'blue', by: 2.25},
-    evidence: {pss: 'Hong’s trunk protector registered a valid hit at 1.50 s.', judges: 'Corner judges: turning kick confirmed.'},
+    evidence: {pss: 'Hong’s chest protector registered a valid hit at 1.50 s.', judges: 'Corner judges: turning kick confirmed.'},
     facts: {attacker: 'blue', technique: 'turning-kick', target: 'trunk', contact: true, pss: true, judges: true, clock: 19, fall: {by: 'blue', afterScoringTurningKick: true, target: 'trunk', why: 'Chung fell after scoring with a turning kick, so the fall is not penalized'}},
-    steps: ['Chung (blue) spins into a back kick that lands on Hong’s trunk protector at 1.50 s; the PSS and judges confirm it.', 'Chung loses balance after the kick and goes down to the floor at 2.25 s.'],
+    steps: ['Chung (blue) spins into a back kick that lands on Hong’s chest protector at 1.50 s; the PSS and judges confirm it.', 'Chung loses balance after the kick and goes down to the floor at 2.25 s.'],
     options: [{label: 'Blue +4', outcome: {blue: 4, red: 0}}, {label: 'Blue +4, Red +1 (fall)', outcome: {blue: 4, red: 1}}, {label: 'Blue +2, Red +1', outcome: {blue: 2, red: 1}}]
   }));
 }

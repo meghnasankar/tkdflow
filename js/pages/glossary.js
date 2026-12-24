@@ -58,7 +58,7 @@ function showStyle() {
   $(`gl-org-${org || 'all'}`).checked = true;
   for (const el of document.querySelectorAll('.gl-face')) el.hidden = el.dataset.face !== (org || 'wt');
   for (const el of document.querySelectorAll('.gl-note [data-org]')) el.hidden = Boolean(org) && el.dataset.org !== org;
-  $('gl-practice').href = `/words.html${org ? `?org=${org}` : ''}`;   // the practice opens with the words that are read here
+  $('gl-practice').href = `/words.html${org ? `?org=${org}` : ''}`; $('gl-short').href = `${$('gl-practice').getAttribute('href')}#short-list`;   // the practice opens with the words that are read here
 }
 
 function address(t) {

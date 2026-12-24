@@ -306,6 +306,7 @@ test('another name of a technique leads to it too: “target kick” is “cresc
   assert.equal(link.place,` in ${form.name}`,`${form.name} ${name}`);assert.deepEqual(in_(view),[id],`${form.name} ${name}`);if(!selectView(model,{q:name,style:'',form:id,cues:false}).groups.length)assert.equal(view.meant,ours,name);
  }
  assert.deepEqual(in_(opened(techniqueFor(forms,'taegeuk 7 target kick'))),['taegeuk-7']);assert.equal(techniqueIn('chop'),'','a part of another name says too little');
+ assert.ok(!Object.keys(OTHER_NAMES).some(name=>/^(?:keum|geum|kum)gang/.test(name)),'“Keumgang makki” is read as “in Keumgang”');
  assert.equal(OTHER_NAMES['short stance'],undefined,'WT’s walking stance is short, the ITF’s is long');
 });
 

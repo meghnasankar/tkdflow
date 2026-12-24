@@ -23,8 +23,8 @@
   },
   "taegeuk-5": {
    "alt": "TKDflow: Taegeuk Oh Jang (태극 5장), Form 5, WT form, 20 movements. The lesson’s figure shows the pose “Right elbow strike”.",
-   "inputsSha256": "12c94a5079423e9f9309c2a341ef11844c8359302868ad9c6bca4c1b0a431890",
-   "imageSha256": "520757509a8cdc7496085bda73e590ec0dbcc572169fbb0782d802d81bfada0c"
+   "inputsSha256": "6bd4be21fadd68c4edda8fd149d79c0bd0a7f261414bd39c8d0ddced17ff802b",
+   "imageSha256": "649cf0530e42c632e34298aed1d159721c90986b7febf45753270ecac1709c63"
   },
   "taegeuk-6": {
    "alt": "TKDflow: Taegeuk Yuk Jang (태극 6장), Form 6, WT form, 19 movements. The lesson’s figure shows the pose “Left roundhouse kick”.",
@@ -43,13 +43,13 @@
   },
   "koryo": {
    "alt": "TKDflow: Koryo (고려), WT form, 30 movements. The lesson’s figure shows the pose “Right side kick”.",
-   "inputsSha256": "6b74a8b835a2e3fd35b6a009c0813a7035c0a7625de3c3e7aa48cb737dd66931",
-   "imageSha256": "33db8c88eb4ffc9fbc3bfaa1547880b1b596e81da312831e045aaecd8c097fa4"
+   "inputsSha256": "9e784b097449293fd0afcbc06485f2d6b34c685eed0e215b3f0ce918e49e3b1c",
+   "imageSha256": "80cda999cfb6ac0e5056b189df74008effe9607abd811322169d98c10c37f854"
   },
   "keumgang": {
    "alt": "TKDflow: Keumgang (금강), WT form, 27 movements. The lesson’s figure shows the pose “Left diamond block”.",
-   "inputsSha256": "25e3c0e44398f000da18d0e00ea2b092154406fec70ca1665fb1b29d95578885",
-   "imageSha256": "8a7ba9bb1676d9ccd6e323cb274e8b39a65f975505185fccd8e50ed20a449892"
+   "inputsSha256": "386024475376424b9663be34d43d857a58627fd6a726784d14632a8f90f469dc",
+   "imageSha256": "ec1094cf3d5359f829b63c193f7987dde4d95c56a043251d58292e0cea65568c"
   },
   "taebaek": {
    "alt": "TKDflow: Taebaek (태백), WT form, 26 movements. The lesson’s figure shows the pose “Left knifehand high block + Right knifehand strike”.",
@@ -63,8 +63,8 @@
   },
   "sipjin": {
    "alt": "TKDflow: Sipjin (십진), WT form, 28 movements. The lesson’s figure shows the pose “Rock pushing”.",
-   "inputsSha256": "bd9928531ef4f99096decb64bdffcfd9d120c77349fa7c0b33d644878a92a40f",
-   "imageSha256": "0096d2d1fd756b9a443188bdfabc0ac4ab5e7d4cbac376bbf32b8727d634422c"
+   "inputsSha256": "dd2e6b3deefc57d3467a962e9c3b2be06c4ece98ba731c9ea45f4e22c59dd68b",
+   "imageSha256": "6977730efb79e87732749ecff7e0e621b4667139a8f5b77e0113b337f48f014e"
   },
   "jitae": {
    "alt": "TKDflow: Jitae (지태), WT form, 28 movements. The lesson’s figure shows the pose “Diamond front punch”.",
@@ -210,8 +210,8 @@
   },
   "forms": {
    "alt": "TKDflow: Forms library. WT, ITF and ATA forms in 3D. Four pictures from the library, each with the figure in another pose.",
-   "inputsSha256": "37c8c35f28fc6bb8ca51fcf0eee2de9d9915364a728c61dcb4fa6ef7e383b591",
-   "imageSha256": "549c13635ee46e73a905eea311159f0cf09c3f82e7978b4afb6012426e19e396"
+   "inputsSha256": "ea860e50e2c0e385fdb43b2ed1e213801dbd974dfae4f65c885269622b8c7901",
+   "imageSha256": "fa39a7d6f4aecd4935706222bf413d96e9e9bbcab40f96f1f0ef32c279b8485c"
   },
   "glossary": {
    "alt": "TKDflow: Taekwondo words. Korean terms in plain English. The figure of the lessons blocks, beside the word 막기, Makgi.",

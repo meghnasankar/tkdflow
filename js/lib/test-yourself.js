@@ -1,6 +1,7 @@
 /* "Test yourself" on the text version of a lesson: hides the poses until the student asks for them, so that they find out where memory
    fails. No score. The marks and the state of the test stay in this tab (sessionStorage) and are never sent. */
 import { h } from './dom.js';
+import { offerPlan } from './plan-marks.js';
 
 const TOP = 80;   // the sticky header (69px) and a little air
 
@@ -74,6 +75,8 @@ export function setUpTest(toggle) {
   if (!returned && !byLink && !asked) state.on = false;
   if (fresh) Object.assign(state, { on: true, last: 0, shown: new Set() });
 
+  const toPlan = offerPlan(toggle.dataset.testYourself, { panel, result });
+
   let hinted = 0;   // the hidden pose whose picture is shown as a hint
   let kept = true;
   const save = () => {
@@ -140,6 +143,7 @@ export function setUpTest(toggle) {
       !on || state.shown.has(m) ? ` · ${words(m, 'name')}` : null)));
     $('cp-again').hidden = $('cp-clear').hidden = !unsure.size;
     $('cp-restart').hidden = $('cp-stop').hidden = !on;
+    toPlan(marked.map((m) => Number(/\d+/.exec(counts[m - 1]))).filter(Boolean), on && !n);   // the ready position has no number
   }
 
   function goTo(el, scrollTo = el) {

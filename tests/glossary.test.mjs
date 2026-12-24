@@ -26,7 +26,7 @@ test('entries use the sources’ spellings and Hangul, each with a page or an en
   naeryeo-makgi:내려막기 an-makgi:안막기 bakkat-makgi:바깥막기 ollyeo-makgi:올려막기 sonnal-bakkat-makgi:손날_바깥막기 hecheo-makgi:헤쳐막기 jumeok:주먹 deungjumeok:등주먹 sonnal:손날
   batangson:바탕손 palgup:팔굽 yeop-jireugi:옆지르기 sonnal-an-chigi:손날_안치기 dwi-chagi:뒤차기 naeryeo-chagi:내려차기 an-chagi:안차기 bakkat-chagi:바깥차기 eolgul:얼굴 momtong:몸통
   arae:아래 oreun:오른 wen:왼 poomsae:품새 gyeorugi:겨루기 gyeokpa:격파 junbi-jase:준비자세 seogi:서기 makgi:막기 jireugi:지르기 chigi:치기 chagi:차기 ap-chagi:앞차기
-  dollyeo-chagi:돌려차기 yeop-chagi:옆차기
+  dollyeo-chagi:돌려차기 yeop-chagi:옆차기 dubaldangseong-chagi:두발당성차기
   hecheo-santeul-makgi:헤쳐_산틀막기 jageun-doljjeogwi:작은_돌쩌귀 keun-doljjeogwi:큰_돌쩌귀 bojumeok-junbi:보주먹준비 bawi-milgi:바위밀기 tong-milgi:통밀기 hwangso-makgi:황소막기
   santeul-makgi:산틀막기 oesanteul-makgi:외산틀막기 geumgang-makgi:금강막기 geumgang-bakkat-makgi:금강_바깥막기 geumgang-ap-jireugi:금강_앞지르기 gawi-makgi:가위막기 eotgeoreo-makgi:엇걸어막기
   geodeureo-makgi:거들어막기 kkeureo-olligi:끌어올리기 pyojeok-jireugi:표적지르기 danggyeo-jireugi:당겨지르기 jeocheo-jireugi:젖혀지르기 chetdari-jireugi:쳇다리지르기 jebipum-chigi:제비품치기
@@ -37,7 +37,8 @@ test('entries use the sources’ spellings and Hangul, each with a page or an en
   sonkal-taerigi:손칼_때리기 ap-palkup-taerigi:앞팔굽_때리기 wi-palkup-taerigi:윗팔굽_때리기 sun-sonkut-tulgi:선손끝_뚫기 ap-joomuk:앞주먹 sonkal:손칼 sonkal-dung:손칼등 sonbadak:손바닥 sun-sonkut:선손끝 palmok:팔목
   an-palmok:안팔목 bakat-palmok:바깥팔목 ap-kumchi:앞꿈치 balkal:발칼 dwichook:뒷축 moorup:무릎 apcha-olligi:앞차올리기 apcha-busigi:앞차부시기 yopcha-olligi:옆차올리기 yopcha-jirugi:옆차찌르기 dwitcha-jirugi:뒷차찌르기
   bandal-chagi:반달차기 bandae-dollyo-chagi:반대돌려차기 bituro-chagi:비틀어차기 sambo-matsogi:3보맞서기 ibo-matsogi:2보맞서기 ilbo-matsogi:1보맞서기 jayu-matsogi:자유맞서기 saju-jirugi:사주찌르기 saju-makgi:사주막기
-  hosin-sul:호신술 nopunde:높은데 kaunde:가운데 najunde:낮은데 bandae:반대 anuro:안으로 bakuro:밖으로 ye-ui:예의 yom-chi:염치 in-nae:인내 guk-gi:극기 baekjul-boolgool:백절불굴 junbi-sogi:준비서기 baro-jirugi:바로_찌르기`.split(/\s+/).map(x=>x.replaceAll('_',' ').split(':')));
+  hosin-sul:호신술 nopunde:높은데 kaunde:가운데 najunde:낮은데 bandae:반대 anuro:안으로 bakuro:밖으로
+  hogu:호구 meori-bohodae:머리_보호대 pal-bohodae:팔_보호대 jeonggangi-bohodae:정강이보호대 sat-bohodae:샅_보호대 janggap:장갑 mauseu-gadeu:마우스가드 jeonja-gameung-yangmal:전자감응양말 ye-ui:예의 yom-chi:염치 in-nae:인내 guk-gi:극기 baekjul-boolgool:백절불굴 junbi-sogi:준비서기 baro-jirugi:바로_찌르기`.split(/\s+/).map(x=>x.replaceAll('_',' ').split(':')));
  assert.equal(new Set(data.terms.map(t=>t.id)).size,data.terms.length);
  for(const t of data.terms){
   assert.match(t.id,/^[a-z]+(?:-[a-z]+)*$/);
@@ -47,7 +48,7 @@ test('entries use the sources’ spellings and Hangul, each with a page or an en
   for(const r of t.refs||[]){
    assert.ok(data.sources[r.source],`${t.id}: ${r.source} is a named source`);
    if(r.source==='krdict')assert.ok(Number.isInteger(r.entry)&&r.entry>0,`${t.id}: a dictionary entry`);
-   if(/^(wt|wt-poomsae|usatkd)$/.test(r.source))assert.ok(Number.isInteger(r.page)&&r.page>0,`${t.id}: a page`);
+   if(/^(wt|wt-poomsae|usatkd|usatkd-sparring)$/.test(r.source))assert.ok(Number.isInteger(r.page)&&r.page>0,`${t.id}: a page`);
   }
   // The spelling in English letters and the Hangul name the same kind of technique.
   for(const [end,ko] of Object.entries({chagi:'차기',makgi:'막기',seogi:'서기',jireugi:'지르기',chigi:'치기',sogi:'서기',jirugi:'찌르기',taerigi:'때리기',tulgi:'뚫기',matsogi:'맞서기'}))if(t.id.endsWith(`-${end}`))assert.ok(t.hangul.endsWith(ko),t.id);
@@ -78,7 +79,7 @@ test('one glossary: no word stands there twice, each is in one group, and each f
  // “also” was the lessons' name in one version and a list of spellings in the other, and “groups” of a word were the technique finder's.
  const text=x=>typeof x==='string'&&x.trim()===x&&x!=='',list=x=>Array.isArray(x)&&x.length>0&&x.every(text)&&new Set(x).size===x.length,ids=new Set(data.terms.map(t=>t.id));
  const other=x=>Object.entries(x).every(([name,value])=>/^(?:term|hangul|english|refs)$/.test(name)?FIELDS[name](value):name==='lesson'||name==='plain'||name==='example'?value===null||FIELDS[name](value):false);
- const FIELDS={org:x=>x==='itf',itf:x=>other(x)&&x.refs.length>0,elsewhere:x=>text(x.text)&&ids.has(x.word),id:text,term:text,hangul:text,english:text,lesson:text,plain:x=>x===null||text(x),pages:Array.isArray,refs:Array.isArray,note:x=>text(x.text)&&!!data.sources[x.source]&&x.page>0,alias:x=>text(x.term)&&text(x.hangul)&&(x.english===undefined||text(x.english))&&(x.lessons===undefined||x.lessons===true),
+ const FIELDS={org:x=>x==='itf',itf:x=>other(x)&&x.refs.length>0,elsewhere:x=>text(x.text)&&ids.has(x.word),id:text,term:text,hangul:text,english:text,lesson:text,means:text,plain:x=>x===null||text(x),pages:Array.isArray,refs:Array.isArray,note:x=>text(x.text)&&!!data.sources[x.source]&&x.page>0,alias:x=>text(x.term)&&text(x.hangul)&&(x.english===undefined||text(x.english))&&(x.lessons===undefined||x.lessons===true),
   spellings:list,find:list,near:x=>list(x)&&x.every(id=>ids.has(id)),hand:x=>x===true,techniques:list,example:x=>x===null||(text(x.href)&&text(x.label))};
  const guide=read('scripts/build-glossary.mjs').split('*/').find(part=>part.includes('The fields of data/glossary.json'));
  for(const name of Object.keys(FIELDS))if(name!=='id')assert.ok(guide.includes(`  ${name}  `)||guide.includes('`'+name+'`'),`${name} is described`);
@@ -212,12 +213,14 @@ test('page: search by Korean, romanized or English words, shared in the address'
  const p=await page('?org=wt'),GROUPS=data.groups.filter(g=>g.words.some(id=>WT.some(t=>t.id===id))).length;
  try{
   assert.equal(p.$('gl-search').hidden,false);assert.equal(p.searching(),false);assert.equal(p.$('gl-summary').textContent,`${WT.length} WT / Kukkiwon words.`);
-  for(const q of ['앞차기','front kick','ap chagi','KICK FRONT'])
+  for(const q of ['앞차기','ap chagi'])
    {p.type(q);assert.deepEqual(p.shown(),['ap-chagi'],q);}
+  for(const q of ['front kick','KICK FRONT'])   // the lessons call the two kicks in one jump front kicks too
+   {p.type(q);assert.deepEqual(p.shown(),['ap-chagi','dubaldangseong-chagi'],q);}
   p.type('kick');assert.deepEqual(p.shown(),['chagi',...data.groups.find(g=>g.id==='kicks').words.filter(id=>WT.some(t=>t.id===id))]);
   assert.deepEqual(p.groups(),['g-training','g-kicks'],'groups without a match go');
   assert.deepEqual(p.links(),['#g-training','#g-kicks'],'and so do the links to them');assert.equal(p.searching(),true,'the introduction steps aside');
-  assert.equal(p.location.search,'?q=kick&org=wt');assert.equal(p.$('gl-summary').textContent,`8 of ${WT.length} WT / Kukkiwon words match “kick”.${rest(8)}`);
+  assert.equal(p.location.search,'?q=kick&org=wt');assert.equal(p.$('gl-summary').textContent,`9 of ${WT.length} WT / Kukkiwon words match “kick”.${rest(8)}`);
   for(const [q,id] of [['grasp chamber','jageun-doljjeogwi'],['Large hinge','keun-doljjeogwi'],['large hinge','keun-doljjeogwi'],['돌쩌귀 큰','keun-doljjeogwi'],['knee break','mureup-nulleo-kkeokgi']]){p.type(q);assert.deepEqual(p.shown(),[id],q);}
   // A name comes before an explanation, and an English word is matched from its start: “low” is not in “swallow”.
   for(const [q,...ids] of [['low block','naeryeo-makgi','hecheo-makgi','eotgeoreo-makgi'],['high block','ollyeo-makgi','geodeureo-makgi'],['outside block','bakkat-makgi'],['아래막기','naeryeo-makgi'],['eolgul makgi','ollyeo-makgi'],
@@ -364,4 +367,13 @@ test('each of the eight Taegeuk forms has its name explained, with its number, i
  let signs=0;
  for(const f of wt){const sign=/Its sign, (\w+), stands for/.exec(read(f.lessonUrl));if(sign){signs++;assert.match(data.terms.find(x=>x.term===f.name).plain,new RegExp(`\\b${sign[1]}\\b`),f.name);}}
  assert.equal(signs,8);
+});
+
+test('the sparring gear has its own words, found by every name that people use, and it is no question of a belt test',()=>{
+ const group=data.groups.find(g=>g.id==='gear'),terms=group.words.map(id=>data.terms.find(t=>t.id===id));
+ assert.deepEqual(terms.map(t=>t.english),['Chest protector','Head protector','Forearm guard','Shin guard','Groin guard','Gloves','Mouthguard','Sensing socks']);
+ // World Taekwondo prints the Korean word of every piece: page 16 has the Korean text of its rule about gear.
+ for(const t of terms){assert.ok(t.refs.some(r=>r.source==='wt'&&r.page===16),t.id);assert.ok(t.find.includes('sparring gear'),t.id);assert.equal(t.org,undefined);}
+ for(const name of ['trunk protector','body protector'])assert.ok(terms[0].find.includes(name));assert.ok(terms[1].find.includes('headgear'));
+ const {words}=JSON.parse(read('data/theory.json'));for(const id of group.words)assert.equal(words.wt[id],undefined,id);
 });

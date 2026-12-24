@@ -186,7 +186,7 @@ test('readable without JavaScript: every result is a plain link, controls appear
  for(const id of ['tf-q','tf-style','tf-form'])assert.match(main,new RegExp(`<label for="${id}">`),`${id} is labelled`);
  assert.match(main,/<p class="tf-summary" id="tf-summary" role="status">/);
  assert.equal((groups.match(/<ul aria-label="[^"]+ poses">/g)||[]).length,index.groups.reduce((n,g)=>n+g.forms.length,0),'every pose list names its form');
- assert.ok(Buffer.byteLength(html)<250000,'a single static page of modest size');
+ assert.ok(Buffer.byteLength(html)<260000,'a single static page of modest size');
 });
 
 test('the finder needs no account, storage or new service; its only request is the opt-in same-origin cue file',()=>{
@@ -369,5 +369,5 @@ test('the search comes first, then a short note and a collapsed “About this in
  assert.match(panel,/^<details class="tf-about">\s*<summary>About this index<\/summary>/,'collapsed by default, native summary');
  for(const t of [/Study poses, not official counts\./,/The ready poses at the beginning and the end of a lesson are not in the list\./,/turns are not indexed/,/not claimed to be the same/,/Each lesson page says where they are from\./])assert.match(panel,t);
  assert.equal((main.match(/<h1[ >]/g)||[]).length,1);
- assert.deepEqual([...main.matchAll(/<h([1-6])[ >]/g)].map(m=>Number(m[1])),[1,2,2,3,3,3,3],'one h1, the results h2, then the overview of the basic techniques with its groups: no skipped levels');
+ assert.deepEqual([...main.matchAll(/<h([1-6])[ >]/g)].map(m=>Number(m[1])),[1,2,2,3,3,3,3,3],'one h1, the results h2, then the overview of the basic techniques with its four groups and the later forms: no skipped levels');
 });

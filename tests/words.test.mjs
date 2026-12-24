@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {installDom,settle} from './helpers/mini-dom.mjs';
 import {parseInto} from './helpers/mini-html.mjs';
+import {SHORT,expectedList,shortWords} from '../scripts/build-glossary.mjs';
 import {STORE_KEY,choicesFor,createList,createRound,groupWords,tooClose} from '../js/lib/word-practice.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
@@ -105,7 +106,7 @@ test('page: a whole round with four answers; the focus is on the new text and th
   p.start('kicks');
   assert.equal(p.active(),p.$('wp-word'));assert.equal(p.$('wp-ask').textContent,'What does it mean?');
   const first=p.current();
-  assert.match(p.$('wp-word').textContent,/^Word 1 of 7 · Kicks: /);
+  assert.match(p.$('wp-word').textContent,/^Word 1 of 8 · Kicks: /);
   assert.equal(p.$('wp-word').querySelector('.wp-ko').getAttribute('lang'),'ko');
   p.wrong(first).click();
   assert.equal(p.active().className,'wp-verdict');
@@ -114,7 +115,7 @@ test('page: a whole round with four answers; the focus is on the new text and th
   assert.match(p.choice(first.id).className,/is-correct/);assert.match(p.choice(first.id).textContent,/\(correct answer\)$/);
   assert.equal(p.$('wp-answers').querySelectorAll('.is-wrong').length,1);assert.match(p.$('wp-answers').querySelector('.is-wrong').textContent,/\(your answer\)$/);
   assert.deepEqual(JSON.parse(p.storage.getItem(STORE_KEY)),[first.id],'kept at once, not only at the end');
-  for(let i=1;i<7;i++){p.press('Next word');assert.equal(p.active(),p.$('wp-word'));const t=p.current();assert.ok(kicks.includes(t));p.choice(t.id).click();assert.match(p.active().textContent,/^Correct\. /);}
+  for(let i=1;i<8;i++){p.press('Next word');assert.equal(p.active(),p.$('wp-word'));const t=p.current();assert.ok(kicks.includes(t));p.choice(t.id).click();assert.match(p.active().textContent,/^Correct\. /);}
   p.press('Next word');assert.equal(p.current(),first,'the word not known comes again');assert.match(p.$('wp-word').textContent,/^Again: 1 word left/);
   p.choice(first.id).click();p.press('Finish');
   assert.equal(p.$('wp-round').hidden,true);assert.equal(p.active().tagName,'H2');assert.equal(p.active().textContent,'That was the last word');
@@ -186,8 +187,8 @@ test('page: the second tap of a double tap never presses what has just appeared 
  performance.now=()=>now;
  try{
   p.start('kicks');now+=1000;
-  tap(p.choice(p.current().id));now+=150;tap(button('Next word'));assert.match(p.$('wp-word').textContent,/^Word 1 of 7/,'the explanation stays');
-  now+=500;tap(button('Next word'));assert.match(p.$('wp-word').textContent,/^Word 2 of 7/);
+  tap(p.choice(p.current().id));now+=150;tap(button('Next word'));assert.match(p.$('wp-word').textContent,/^Word 1 of 8/,'the explanation stays');
+  now+=500;tap(button('Next word'));assert.match(p.$('wp-word').textContent,/^Word 2 of 8/);
   now+=150;tap(p.$('wp-end'));assert.equal(p.$('wp-round').hidden,false,'the practice goes on');
   tap(p.wrong(p.current()));assert.equal(p.$('wp-result').textContent,'','no answer by accident');assert.equal(p.storage.getItem(STORE_KEY),null);
   p.choice(p.current().id).click();assert.match(p.active().textContent,/^Correct\. /,'a key is never held back');
@@ -229,4 +230,62 @@ test('the practice and the glossary lead to each other, and the privacy text nam
  assert.match(read('about.html'),/Word practice keeps the list of words you did not know in this browser\./);
  assert.equal(JSON.parse(read('layout/pages.json')).pages.find(p=>p.file==='words.html').sitemap,true);
  assert.ok(read('sitemap.xml').includes('https://tkdflow.com/words.html'));
+});
+
+test('the short word list: made from the word list, in the page without JavaScript, with both ways of writing and the English',()=>{
+ assert.equal(html,expectedList(),'words.html is in sync (npm run sync)');
+ for(const org of ['wt','itf']){
+  const sheet=html.split(`id="wp-sheet-${org}"`)[1].split('</div>\n</div>')[0],words=shortWords(data,org),every=words.flatMap(g=>g.terms);
+  assert.deepEqual(words.map(g=>g.id),SHORT);assert.ok(words.every(g=>g.terms.length),org);assert.equal(sheet.match(/<dt>/g).length,every.length);assert.ok(sheet.includes(`: ${every.length} words</h3>`));
+  for(const t of every)assert.ok(sheet.includes(`<dt>${t.term} <span lang="ko">${t.hangul}</span>`)&&sheet.includes(`<dd>${t.english.replace(/'/g,'&#39;')}`),`${org}: ${t.id}`);
+  for(const id of ['commands','counting','dojang-words','training'])assert.equal(words.find(g=>g.id===id).terms.length,groupWords(data,org).find(g=>g.id===id).terms.length,`${org}: all of ${id}`);
+  assert.ok(every.some(t=>t.hangul===(org==='wt'?'지르기':'찌르기')),`${org}: the word for “punch” itself`);
+  // Two columns that the page itself has, about as long as each other: Safari makes none on paper. A name that is long, or has another in parentheses, takes two lines.
+  const columns=sheet.split('<div class="wp-column">').slice(1),long=c=>[...c.matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g)].reduce((n,[,ko,en])=>n+(en.length>24||ko.includes(', or ')?2:1),c.split('<h4>').length*1.5);
+  assert.equal(columns.length,2,org);assert.ok(Math.abs(long(columns[0])-long(columns[1]))<8,`${org}: ${columns.map(long)}`);assert.deepEqual([...sheet.matchAll(/<h4>(.*?)<\/h4>/g)].map(m=>m[1]),words.map(g=>g.title));
+  // Whoever prints both lists has two sheets of paper: each says what the parentheses mean, and where the words come from.
+  assert.match(html.split(`id="wp-sheet-${org}"`)[1].split('id="wp-sheet-')[0],/<p class="wp-foot">In parentheses: the name in our lessons.*tkdflow\.com\/glossary\.html<\/p>/);
+  // One sheet at this size of letters: printed and looked at on Letter and A4. More words than this need another look.
+  assert.ok(every.length<=(org==='wt'?71:55),`${org}: ${every.length} words, print the sheet again and look`);
+ }
+ for(const org of ['wt','itf'])for(const t of shortWords(data,org).flatMap(g=>g.terms))if(t.lesson&&!t.means)assert.ok(!shortWords(data,org).flatMap(g=>g.terms).some(o=>o!==t&&o.english===t.lesson),`${t.id}: “${t.lesson}” is another word of this list, so say what this one is (means)`);
+ assert.match(html,/Dubaldangseong-chagi <span lang="ko">두발당성차기<\/span><\/dt><dd>Flying kick \(two front kicks in one jump\)<\/dd>/);
+ assert.doesNotMatch(html.split('id="short-list"')[1].split('</section>')[0],/ hidden(?![^<]*<button)/,'only the button waits for the script');
+ assert.match(html,/There is no list for ATA: we found none that is open to everyone\./);assert.match(html,/<p class="wp-back"><a href="#short-list">/);assert.match(read('glossary.html'),/href="\/words\.html#short-list"/);
+});
+
+test('page: the short list shows the words of the chosen style, prints, and is away while words are asked',async()=>{
+ const p=await page({search:'?org=itf#short-list'});let printed=0;p.win.print=()=>{printed+=1;};
+ try{
+  assert.ok(!p.$('short-list').hidden&&p.$('wp-sheet-wt').hidden&&!p.$('wp-sheet-itf').hidden);assert.equal(p.doc.scrolls.at(-1).element,p.$('short-list'),'what stands above it came later');
+  assert.equal(p.$('wp-print').hidden,false);p.press('Print this list');assert.equal(printed,1);
+  const wt=p.$('wp-org-wt');wt.checked=true;wt.dispatchEvent(p.event('change',{bubbles:true}));assert.ok(!p.$('wp-sheet-wt').hidden&&p.$('wp-sheet-itf').hidden);
+  p.start('kicks');assert.ok(p.$('short-list').hidden,'it has the answers');p.press('End practice');assert.ok(p.$('short-list').hidden);p.press('Choose other words');assert.ok(!p.$('short-list').hidden);
+ }finally{p.restore();}
+ const none=await page({search:''});try{assert.ok(!none.$('wp-sheet-wt').hidden&&!none.$('wp-sheet-itf').hidden,'no style chosen: both');}finally{none.restore();}
+ const lost=await page({fail:true});try{assert.ok(!lost.$('short-list').hidden&&!/wp-wait/.test(lost.$('wp-room').className),'the list needs no file');}finally{lost.restore();}
+ const print=read('css/words.css').split('@media print')[1];assert.match(print,/\.wp-sheet \+ \.wp-sheet:not\(\[hidden\]\) \{ break-before: page; \}/);
+ // Safari's engine has no columns on paper and cuts a row of boxes (flex, grid) where a sheet ends.
+ const list=print.split('}').filter(rule=>/\.wp-(?:sheet|column)/.test(rule));assert.ok(list.some(rule=>/\.wp-column \{ float: left/.test(rule)));assert.ok(list.some(rule=>/dl div \{ display: block/.test(rule))&&list.some(rule=>/:is\(dt, dd\) \{ display: inline-block/.test(rule)));
+ for(const rule of list)assert.doesNotMatch(rule,/columns:|display: (?:flex|grid)/);assert.match(html,/<body[^>]* data-paper="own"/);
+ for(const [,size] of print.matchAll(/(?:\.wp-sheet|#wp-sheet-itf) \{[^}]*font-size: ([\d.]+)pt/g))assert.ok(Number(size)>=10,size);
+});
+
+test('page: beside the short list a button shows the list of the other style, in its place, and the page remembers it like the choice above',async()=>{
+ const storage=memory({'tkdflow.wordStyle.v1':'wt'}),p=await page({search:'',storage});let scrolled=0;p.win.scrollBy=(x,y)=>{scrolled+=y;};p.win.print=()=>assert.fail('it only shows the list');
+ try{
+  const other=()=>p.$('wp-print').querySelectorAll('button')[1],shown=()=>['wt','itf'].filter(id=>!p.$(`wp-sheet-${id}`).hidden);
+  assert.deepEqual(shown(),['wt']);assert.equal(other().textContent,'Show the ITF list');
+  const tops=[300,340];other().getBoundingClientRect=()=>({top:tops.shift()});
+  p.press('Show the ITF list');assert.deepEqual(shown(),['itf']);assert.equal(scrolled,40,'the text above has grown, and the list stays where it was');
+  assert.equal(p.doc.activeElement,p.$('wp-sheet-itf').querySelector('h3'),'the new list is read out');assert.equal(p.$('wp-org-itf').checked,true);assert.equal(storage.getItem('tkdflow.wordStyle.v1'),'itf');
+  assert.equal(other().textContent,'Show the WT list');assert.equal(p.$('wp-print').querySelectorAll('button').length,2);
+ }finally{p.restore();}
+ const none=await page({search:''});try{assert.equal(none.$('wp-print').querySelectorAll('button').length,1,'both lists are there');}finally{none.restore();}
+});
+
+test('the search leads to the short list, and its rows are not in the index a second time',async()=>{
+ const {prepareSite,searchSite}=await import('../js/lib/site-search.js'),index=JSON.parse(read('data/search-index.json')),site=prepareSite(index);
+ for(const q of ['word list to print','korean words pdf','short word list'])assert.ok(searchSite(site,q).groups.some(g=>g.items.slice(0,3).some(i=>i.href==='/words.html#short-list')),q);
+ assert.doesNotMatch(index.pages.find(p=>p.url==='/words.html').parts.map(p=>p.text).join(' '),/차렷|Cha-ryeot/);
 });

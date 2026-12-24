@@ -131,7 +131,7 @@ const T={
    :{me:{at:[.06,.22,.42],palm:[.33,-.93,.18],bend:58,aim:'down',open:'palm'},other:a.assisted?under([-.04,-.07,.02],{palm:DOWN}):HIP,wind:W.inwardOpen,inward:true},
  // The wrist turns the attack aside: from the front the hand comes round before the chest, the elbow out, then goes out again, turning over, and takes hold.
  'knifehand-turnover-grab':()=>({me:{at:[.16,.40,.45],palm:[.35,-.8,.45],aim:'down',open:'palm',grip:.6},wind:{me:{body:true,at:[-.05,.27,.24],palm:[0,-.85,-.5],aim:[.8,-.25,.5],open:'knife'},other:HIP}}),
- 'palm-strike':()=>({me:{at:[.04,.55,.53],palm:[-.62,-.68,.27],bend:62,aim:[-.1,-1,0],open:'palm'},wind:W.punch}),
+ 'palm-strike':()=>({me:{at:[.04,.55,.53],palm:[-.82,-.48,.3],bend:62,aim:[-.1,-1,0],open:'palm'},wind:W.punch}),
  'low-side-block':()=>({me:{at:[.45,.02,.03],palm:[-1,-.1,.1],aim:[.2,.3,-1],chest:true},wind:W.low}),
  'knifehand-side-block':(a,c)=>c.side?{me:{at:[.565,.345,.16],palm:[.45,-.4,.8],aim:[.1,-1,.1],open:'knife',chest:true},wind:W.elbow}:{me:{at:[.21,.34,.44],palm:[-.1,-.45,.88],aim:'down',open:'knife'},wind:W.elbow},
 
@@ -143,7 +143,7 @@ const T={
  'twin-vertical-punch':()=>({both:{at:[.105,.60,.50],palm:[-1,-.35,0],aim:'down'},wind:{both:{body:true,at:[.31,.36,.12],palm:UP,aim:[.8,-.6,-.2]}},square:true}),
  'double-uppercut':(a,c)=>({both:{at:itf(c)?[.17,.18,.37]:[.11,.26,.40],palm:UP,aim:[.5,-.8,-.3]},wind:{both:{body:true,at:[.28,.10,.0],palm:DOWN,aim:'hip'}},square:true}),
  'double-punch':()=>({both:{at:[.13,.31,.50],palm:DOWN,aim:'straight'},wind:W.both,square:true}),
- 'pulling-uppercut':(a,c)=>({drive:c.stance==='front'?30:0,me:{at:[.03,.43,.36],palm:[0,.35,-.94],aim:'down'},other:{body:true,at:[.10,.46,.19],palm:[0,-.3,-.95],aim:'guard',follow:true},
+ 'pulling-uppercut':(a,c)=>({drive:c.stance==='front'?30:0,me:{at:[.03,.515,.35],palm:[0,.35,-.94],aim:'down'},other:{body:true,at:[.10,.46,.19],palm:[0,-.3,-.95],aim:'guard',follow:true},
    wind:{me:{body:true,at:[.17,.24,.20],palm:DOWN,aim:'guard'},other:{at:[-.05,.44,.42],palm:DOWN,aim:'guard'}}}),
  'fork-punch':(a,c)=>({both:null,fork:true}),
  'diamond-front-punch':()=>({me:{at:[.02,.31,.52],palm:DOWN,aim:'straight'},other:{at:[.05,.80,.27],palm:FACE_PALM,aim:'high',level:.35},wind:{me:HIP,other:{at:[.02,.40,.33],palm:UP,aim:'guard'}},punch:true}),
@@ -174,7 +174,7 @@ const T={
    wind:{me:{at:[.10,.44,.20],palm:DOWN,aim:'guard',open:'spear'},other:{at:[-.02,.16,.36],palm:DOWN,aim:'guard',open:'palm'}}}),
  'knee-break':()=>({me:{at:[.0,.05,.43],palm:[0,-.95,.3],aim:'low',open:'palm'},other:under([-.02,-.11,.06],{open:'palm'}),wind:{me:{at:[.20,.36,.14],palm:DOWN,aim:'guard',open:'palm'},other:{at:[-.04,-.02,.40],palm:UP,aim:'low',open:'palm'}}}),
 
- 'elbow-strike':(a,c)=>a.mode==='rising'?{me:{at:[.13,.655,.07],palm:[-1,0,0],aim:[-.35,.35,1]},drive:30,wind:{me:HIP,other:{at:[-.04,.28,.40],palm:DOWN,aim:'guard'}},punch:true}
+ 'elbow-strike':(a,c)=>a.mode==='rising'?{me:{body:true,at:[.155,.66,.03],palm:[-1,0,0],aim:[-.2,.7,1]},drive:30,wind:{me:HIP,other:{at:[-.04,.28,.40],palm:DOWN,aim:'guard'}},punch:true}
    :a.mode==='side'?{me:{at:[.235,.27,.20],palm:DOWN,aim:[1,-.15,.05],chest:true},other:{body:true,at:[.05,.165,.25],palm:DOWN,bend:62,aim:'guard',open:'palm'},wind:{me:{at:[-.08,.28,.235],palm:DOWN,aim:'wound',chest:true},other:{body:true,at:[-.03,.115,.375],palm:DOWN,aim:'guard',open:'palm'}}}
    // The elbow comes round to the front on the middle line, the fist in front of the other side of the chest, palm down: plain (the
    // other fist at its hip), with the other palm on the fist, or into the open palm waiting in front of it (placed from the elbow).
@@ -193,7 +193,7 @@ const T={
  'palm-assisted-outside-block':()=>({half:25,me:{body:true,at:[.22,.385,.49],palm:[.1,.4,-.9],aim:'down'},other:{wristOf:[.02,-.116,-.222],palm:[.78,-.30,-.54],aim:'guard',open:'palm',bend:57},wind:W.together}),
  'assisted-high-side-block':()=>({me:{at:[.37,.67,.06],palm:[-1,0,-.1],aim:[.9,-.35,.1],chest:true},other:support([.08,.30,.28],DOWN),wind:{me:{at:[-.08,.30,.30],palm:DOWN,aim:'wound',chest:true},other:{body:true,at:[-.12,.24,.26],palm:DOWN,aim:'guard'}}}),
  'twin-forearm-block':()=>({me:{at:[.13,.40,.47],palm:[-.15,-.5,.85],aim:'down'},other:{at:[-.04,.81,.27],palm:FACE_PALM,aim:'high',level:.3},wind:twin}),
- 'scissor-block':()=>({me:{at:[.20,.385,.40],palm:[.1,.45,-.88],aim:'down'},other:{at:[-.14,.02,.43],palm:[.75,-.15,-.65],aim:'low'},square:true,wind:{me:{at:[-.09,.12,.34],palm:BACK,aim:'wound'},other:{at:[.10,.46,.20],palm:BACK,aim:'wound'}}}),
+ 'scissor-block':()=>({me:{at:[.20,.385,.40],palm:[.1,.45,-.88],aim:'down'},other:{at:[-.14,.02,.43],palm:[.75,-.15,-.65],aim:'low'},square:true,wind:{me:{at:[-.08,.26,.34],palm:UP,aim:'wound'},other:{at:[.10,.46,.20],palm:BACK,aim:'wound'}}}),
  'diamond-middle-block':()=>({me:{at:[.21,.385,.395],palm:[.1,.45,-.88],aim:'down'},other:{at:[.05,.80,.27],palm:FACE_PALM,aim:'high',level:.3},wind:{me:{at:[-.08,.32,.34],palm:DOWN,aim:'wound'},other:{at:[.08,.12,.24],palm:BACK,aim:'wound'}}}),
  'u-shape-block':()=>({me:{at:[.02,.13,.36],palm:[0,.15,.98],bend:0,aim:[.6,-.4,-.7],open:'palm'},other:{at:[.0,.77,.33],palm:[0,-.35,.94],aim:'high',open:'palm',level:.5},wind:{me:{body:true,at:[.10,.10,.20],palm:UP,aim:'guard',open:'palm'},other:{body:true,at:[-.28,.12,.02],palm:UP,aim:'hip',open:'palm'}}}),
  'cross-low-block':()=>({crossLow:true,square:true}),'knifehand-cross-low-block':()=>({crossLow:true,open:'knife',wind:W.hipCross,square:true}),
@@ -208,7 +208,7 @@ const T={
  'mountain-block':a=>a.side==='both'?{both:{body:true,at:[.38,.68,.05],palm:[-1,0,.1],aim:[.95,-.15,.2]},wind:a.mode==='opening'?W.bellyOpening:W.belly,square:true}
    :{me:{body:true,at:[.36,.64,.10],palm:[-1,0,-.1],aim:[.95,-.2,.15]},other:{body:true,at:[-.46,.03,.06],palm:[1,-.1,.1],aim:[-.2,.3,-1]},wind:W.belly},
  'opening-mountain-block':()=>({both:{body:true,at:[.38,.68,.05],palm:[-1,0,.1],aim:[.95,-.15,.2]},wind:W.bellyOpening,square:true}),
- 'diamond-block':()=>({me:{body:true,at:[-.04,.80,.25],palm:FACE_PALM,aim:'high'},other:{body:true,at:[-.43,.02,.05],palm:[1,-.1,.1],aim:[-.2,.3,-1]},wind:{me:{at:[-.08,.10,.24],palm:BACK,aim:'wound'},other:{at:[.08,.46,.30],palm:BACK,aim:'wound'}},square:true}),
+ 'diamond-block':()=>({me:{body:true,at:[-.04,.80,.25],palm:FACE_PALM,aim:'high'},other:{body:true,at:[-.28,-.05,.12],palm:[1,-.1,.1],aim:[-.2,.3,-1]},wind:{me:{at:[-.08,.10,.24],palm:BACK,aim:'wound'},other:{at:[.08,.46,.30],palm:BACK,aim:'wound'}},square:true}),
  'large-hinge':()=>({me:HIP,other:{body:true,at:[.13,.33,.30],palm:DOWN,aim:[-.6,.15,1]},wind:{me:{at:[-.06,.34,.34],palm:DOWN,aim:'guard'},other:{body:true,at:[-.24,.16,.06],palm:UP,aim:'hip'}},square:true}),
  'diamond-ready':()=>({me:{body:true,at:[.10,.30,.30],palm:UP,aim:'guard'},other:HIP,wind:{me:'stay',other:{at:[-.04,.30,.36],palm:DOWN,aim:'guard'}},square:true}),
  // `starting`: the hands on their way to the hip (they get there with the kick, never before it).

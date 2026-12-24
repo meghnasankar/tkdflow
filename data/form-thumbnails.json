@@ -154,7 +154,7 @@
       "referenceCounts": [
         10
       ],
-      "sourcePoseSha256": "6445073d36ffb1265cd1e6a74baa49eb761c61ac63a67afffcbb8e3b11f96452",
+      "sourcePoseSha256": "dbe62a412226072f5fad14c457928c3684153dd8c78da97cce3fd3e8e8dd99ee",
       "theme": "wind",
       "cameraAngle": -70,
       "series": "TAEGEUK",
@@ -163,19 +163,19 @@
       "meaning": "Wind & Gentleness",
       "name": "Taegeuk Oh Jang",
       "alt": "Taegeuk Oh Jang: the lesson character performing right elbow strike.",
-      "bytes": 17370,
-      "assetSha256": "40e2661b9f0c5b2a5eb7968c181a62e1a5d9e30381226cca69fa713ace12505a",
+      "bytes": 17844,
+      "assetSha256": "a0a7b7fff4cdab64f0e2f278e67d8d88af0433efe657196ceb49e2dcc2e77d91",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 940,
-          "count": 109698,
-          "left": 398,
-          "right": 667,
-          "top": 119
+          "bottom": 945,
+          "count": 122205,
+          "left": 407,
+          "right": 674,
+          "top": 115
         },
         "cameraAngle": -70,
         "id": "taegeuk-5",
-        "poseHash": "6445073d36ffb1265cd1e6a74baa49eb761c61ac63a67afffcbb8e3b11f96452"
+        "poseHash": "dbe62a412226072f5fad14c457928c3684153dd8c78da97cce3fd3e8e8dd99ee"
       }
     },
     {
@@ -294,7 +294,7 @@
       "referenceCounts": [
         2
       ],
-      "sourcePoseSha256": "ef78e558b5e5fdbfc496c7498aedf789167f214ca08a9dd3005a4cae43a98612",
+      "sourcePoseSha256": "3f18f894ef81a5d74d030d2fa2992bdf624227786dc946990dd12a313e633b98",
       "theme": "scholar",
       "cameraAngle": 60,
       "series": "BLACK BELT FORM",
@@ -303,19 +303,19 @@
       "meaning": "The Goryeo Kingdom",
       "name": "Koryo",
       "alt": "Koryo: the lesson character performing right side kick.",
-      "bytes": 16408,
-      "assetSha256": "342449eff9eb3b78612d4da594b23658418bf8468451a6329eb1288a476fb2fc",
+      "bytes": 16884,
+      "assetSha256": "96e24937726db06f7a18ffdadddd1b27e606b19aadf8c9553a3d9ceae729f4a5",
       "renderProof": {
-        "id": "koryo",
-        "poseHash": "ef78e558b5e5fdbfc496c7498aedf789167f214ca08a9dd3005a4cae43a98612",
         "alphaBounds": {
-          "left": 299,
-          "right": 798,
-          "top": 106,
-          "bottom": 898,
-          "count": 116400
+          "bottom": 882,
+          "count": 118287,
+          "left": 310,
+          "right": 785,
+          "top": 106
         },
-        "cameraAngle": 60
+        "cameraAngle": 60,
+        "id": "koryo",
+        "poseHash": "3f18f894ef81a5d74d030d2fa2992bdf624227786dc946990dd12a313e633b98"
       }
     },
     {
@@ -329,7 +329,7 @@
       "referenceCounts": [
         8
       ],
-      "sourcePoseSha256": "3a39b336544f6b0c82d299b7f564c4f21514a1ed40a23d2077f6a00125ba2dff",
+      "sourcePoseSha256": "a9fff0e46fe0151ed09fd56362f1e5a7e8a63f981fb415cd8a34d7a1e311574c",
       "theme": "diamond",
       "cameraAngle": 25,
       "series": "BLACK BELT FORM",
@@ -338,19 +338,19 @@
       "meaning": "Diamond Mountain",
       "name": "Keumgang",
       "alt": "Keumgang: the lesson character performing left diamond block.",
-      "bytes": 16546,
-      "assetSha256": "532b4a393011d16c6e48b9df896e7252cec1437eaf18991cb1cbf90adbf9d80d",
+      "bytes": 16534,
+      "assetSha256": "f7d0482fddd91d34813e06b8d792315f5627f6078763021ad966b32fe51e8d77",
       "renderProof": {
         "alphaBounds": {
-          "bottom": 873,
-          "count": 112498,
-          "left": 391,
-          "right": 719,
-          "top": 92
+          "bottom": 881,
+          "count": 115846,
+          "left": 418,
+          "right": 699,
+          "top": 85
         },
         "cameraAngle": 25,
         "id": "keumgang",
-        "poseHash": "3a39b336544f6b0c82d299b7f564c4f21514a1ed40a23d2077f6a00125ba2dff"
+        "poseHash": "a9fff0e46fe0151ed09fd56362f1e5a7e8a63f981fb415cd8a34d7a1e311574c"
       }
     },
     {
@@ -434,7 +434,7 @@
       "referenceCounts": [
         15
       ],
-      "sourcePoseSha256": "7d1c6dbfda2a0536096b680905fbd4b328f523c9c143a9287b4609c50a35dda0",
+      "sourcePoseSha256": "ca4537c03a155d7e04619144ad267f72a72d95fe5b5ec2bccaa2d0d33da9a350",
       "theme": "stone",
       "cameraAngle": 25,
       "series": "BLACK BELT FORM",
@@ -443,19 +443,19 @@
       "meaning": "Ten Symbols of Longevity",
       "name": "Sipjin",
       "alt": "Sipjin: the lesson character performing rock pushing.",
-      "bytes": 16938,
-      "assetSha256": "0656c594f54f2b70731147e6d03808907ace70c14536e090cab0159c92f1d3dc",
+      "bytes": 16966,
+      "assetSha256": "32bc6100b69921d2cc05597577ea16e887eb2af3a19659f2eab3acd6f10bb7dc",
       "renderProof": {
         "alphaBounds": {
           "bottom": 914,
-          "count": 127387,
+          "count": 127366,
           "left": 346,
-          "right": 659,
+          "right": 658,
           "top": 107
         },
         "cameraAngle": 25,
         "id": "sipjin",
-        "poseHash": "7d1c6dbfda2a0536096b680905fbd4b328f523c9c143a9287b4609c50a35dda0"
+        "poseHash": "ca4537c03a155d7e04619144ad267f72a72d95fe5b5ec2bccaa2d0d33da9a350"
       }
     },
     {

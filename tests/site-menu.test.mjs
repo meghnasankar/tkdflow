@@ -4,11 +4,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
+import { GUEST_KEY } from '../js/lib/learning-model.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-async function header(t) {
-  const env = installDom({ url: 'https://tkdflow.com/words.html' }), html = read('words.html'); t.after(() => env.restore());
+async function header(t, page = '/words.html') {
+  const env = installDom({ url: `https://tkdflow.com${page}` }), html = read(page.slice(1)); t.after(() => env.restore());
   for (const [from, to] of [['<header class="navbar"', '<!-- /layout:header -->'], ['<main', '</main>']]) { const at = html.indexOf(from); assert.ok(at > 0, from); parseInto(env.doc, env.doc.body, html.slice(at, html.indexOf(to, at) + (to === '</main>' ? 7 : 0))); }
   const toggle = env.doc.querySelector('.nav-toggle'), menu = env.doc.getElementById('site-nav');
   const nav = (await import('../js/site.js')).initNav(env.doc), links = menu.querySelectorAll('a');   // the script has made the account's links new
@@ -21,6 +22,32 @@ test('the menu closes when the focus goes on to the page, stays while it moves i
   nav.setOpen(true); assert.ok(open());
   leave(toggle, links[0]); assert.ok(open()); leave(links[0], links[1]); assert.ok(open()); leave(links[1], null); assert.ok(open(), 'only the window was left');
   leave(links.at(-1), outside); assert.ok(!open()); assert.ok(!menu.classList.contains('open')); assert.match(toggle.textContent, /Open menu/);
+});
+
+test('“My learning” stands in the folded menu for somebody who has begun or saved a form, and for nobody else', async (t) => {
+  const { env, nav, menu } = await header(t), mine = () => menu.querySelectorAll('.nav-mine'), again = () => { nav.setOpen(false); nav.setOpen(true); };
+  const names = () => menu.querySelectorAll('a').map((a) => a.textContent.trim().split(' Words')[0]);
+  again(); assert.equal(mine().length, 0, 'a new visitor');
+  localStorage.setItem(GUEST_KEY, 'not JSON'); again(); assert.equal(mine().length, 0);
+  localStorage.setItem(GUEST_KEY, JSON.stringify({ version: 1, records: [] })); again(); assert.equal(mine().length, 0, 'everything taken away again');
+  localStorage.setItem(GUEST_KEY, JSON.stringify({ version: 1, records: [{ form_id: 'koryo', saved: true }] })); again(); again();
+  assert.equal(mine().length, 1); assert.equal(mine()[0].querySelector('a').getAttribute('href'), '/learning.html');
+  assert.deepEqual(names().slice(2, 5), ['Practice', 'My learning', 'Community']);
+  localStorage.removeItem(GUEST_KEY); again(); assert.equal(mine().length, 0);
+});
+
+test('on the page “My learning” only its own entry is the page itself; Practice is the part of the site', async (t) => {
+  const { nav, menu } = await header(t, '/learning.html'), current = () => menu.querySelectorAll('a').filter((a) => a.getAttribute('aria-current')).map((a) => `${a.textContent.trim().split(' Words')[0]}: ${a.getAttribute('aria-current')}`);
+  assert.deepEqual(current(), ['Practice: page'], 'without the entry');
+  localStorage.setItem(GUEST_KEY, JSON.stringify({ version: 1, records: [{ form_id: 'koryo', saved: true }] })); nav.setOpen(true);
+  assert.deepEqual(current(), ['Practice: true', 'My learning: page']);
+});
+
+test('in a wide header there is no room for “My learning”: only the folded menu shows it', () => {
+  const css = read('styles.css').replace(/\/\*[^]*?\*\//g, ''), older = inside(css, '@supports not (container-type: inline-size)');
+  assert.equal(last(css.slice(css.indexOf('\n.navbar {'), css.indexOf('@container')), '.nav-mine', 'display'), 'none');
+  assert.equal(last(inside(css, '@container header (max-width: 59.75em)'), '.nav-mine', 'display'), 'block');
+  assert.equal(last(inside(`\n${older}`, '  @media (max-width: 59.75em)'), '.nav-mine', 'display'), 'block');
 });
 
 test('the names in the header stay on one line; in the menu of a phone long ones may take two', () => {

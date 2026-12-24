@@ -3,7 +3,10 @@ export function createLessonAudio(audio,{onFail=()=>{},onInterrupt=()=>{},onOuts
  let enabled=true,failed=!audio,pending=false,version=0,waitingSince=null,lastSeek=null,running=false,from=null,seen=null,seenAt=0;
  function stop(){version++;pending=false;waitingSince=null;running=false;if(audio&&!audio.paused)audio.pause();}
  function fail(){if(failed)return;failed=true;enabled=false;stop();onFail();}
- if(audio){audio.preload='auto';for(const name of ['preservesPitch','webkitPreservesPitch','mozPreservesPitch'])if(name in audio)audio[name]=true;audio.addEventListener('error',fail);
+ /* The voice of a form is a file of 1.3 to 3.5 MB. Until the lesson is used the browser fetches only its beginning (about 0.1 MB), so that somebody
+    who only reads does not pay for the rest; the first press of Play waits a few hundredths of a second longer for it. Safari does the same by itself. */
+ const expect=()=>{if(audio&&!failed&&audio.preload!=='auto')audio.preload='auto';};
+ if(audio){audio.preload='metadata';for(const name of ['preservesPitch','webkitPreservesPitch','mozPreservesPitch'])if(name in audio)audio[name]=true;audio.addEventListener('error',fail);
   // Paused by something else (a headset or media key, a phone call): the lesson pauses with it.
   // (Both events come a moment late. By then the lesson may have started or stopped the sound itself: only what still holds counts.)
   audio.addEventListener('pause',()=>{if(running&&audio.paused&&!audio.ended){running=false;onInterrupt();}});
@@ -12,6 +15,7 @@ export function createLessonAudio(audio,{onFail=()=>{},onInterrupt=()=>{},onOuts
  function update({time,playing,rate}){
   if(!audio||failed||!enabled)return true;
   if(!playing){stop();return true;}
+  expect();
   // A decoder can reach the padded end a frame before the visual clock.
   // Calling play() on an ended element would restart it at zero.
   if(audio.ended&&Number.isFinite(audio.duration)&&time>=audio.duration-.20){stop();return true;}
@@ -42,7 +46,7 @@ export function createLessonAudio(audio,{onFail=()=>{},onInterrupt=()=>{},onOuts
   if(!audio||failed||!enabled||pending||!audio.paused)return;
   pending=true;try{Promise.resolve(audio.play()).catch(()=>{});audio.pause();}catch{/* it is tried again when it is needed */}pending=false;
  }
- return {allow,get enabled(){return enabled&&!failed;},get time(){return audio&&!failed&&enabled&&audio.readyState>=3&&!audio.paused&&!audio.seeking?audio.currentTime:null;},get available(){return !failed;},get waiting(){return waitingSince!==null;},setEnabled(on){enabled=!!on&&!failed;if(!enabled)stop();},stop,update};
+ return {allow,expect,get enabled(){return enabled&&!failed;},get time(){return audio&&!failed&&enabled&&audio.readyState>=3&&!audio.paused&&!audio.seeking?audio.currentTime:null;},get available(){return !failed;},get waiting(){return waitingSince!==null;},setEnabled(on){enabled=!!on&&!failed;if(!enabled)stop();},stop,update};
 }
 /* One lesson frame. When the voice is playing, its own playback position is the clock, so frame hitches and
    effects stalls never push the voice out of step (which used to force a seek and a muted gap). Effects follow

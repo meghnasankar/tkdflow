@@ -21,7 +21,7 @@ const noted=q=>(find(q).note||[]).map(p=>p.text||p).join('');
 
 test('the index is made from the site as it is now, is small, and is what the page accepts',()=>{
  assert.equal(read(FILE),expected(),'run: npm run sync');
- const size=gzipSync(read(FILE),{level:9}).length;assert.ok(size<96*1024,`${size} bytes compressed`);   // Only the search page loads it, once; Vercel sends it about a sixth smaller (Brotli).
+ const size=gzipSync(read(FILE),{level:9}).length;assert.ok(size<112*1024,`${size} bytes compressed`);   // Only the search page loads it, once; Vercel sends it about a sixth smaller (Brotli): half a second on a slow phone line. It was 96 KiB before the pages for the later techniques; the tournament guide alone is a sixth of it.
  assert.equal(indexProblem(index),null);assert.ok(indexProblem({})&&indexProblem(null)&&indexProblem({...index,pages:null}),'something else is refused');
  assert.doesNotMatch(read(FILE),/[\w.+-]+@[\w-]+\.\w/,'no mail address for collectors');
 });
@@ -62,6 +62,7 @@ const FIRST={
  'breaking boards':'words /glossary.html#gyeokpa','practice sheet':'pages /companions.html','for teachers':'pages /school-forms.html','how long is a round':'pages /scoreboard.html','slow motion':'pages /start-here.html#sh-tools',
  uniform:'words /glossary.html#dobok','high section':'words /glossary.html#eolgul','korean numbers':'pages /glossary.html#g-counting','count to 10 in korean':'pages /glossary.html#g-counting',flashcards:'pages /words.html','what to bring':'pages /first-tournament.html#ft-parents-bring',cost:'pages /first-tournament.html#ft-parents-cost','how much does it cost':'pages /first-tournament.html#ft-parents-cost','entry fee':'pages /first-tournament.html#ft-parents-cost',
  'is it safe':'pages /first-tournament.html#ft-parents-safe','is taekwondo safe':'pages /first-tournament.html#ft-parents-safe','is it safe for kids':'pages /first-tournament.html#ft-parents-safe','is taekwondo dangerous':'pages /first-tournament.html#ft-parents-safe',hurt:'pages /first-tournament.html#ft-parents-safe','kicked in the head':'pages /first-tournament.html#ft-parents-safe',concussion:'pages /first-tournament.html#ft-parents-concussion',
+ 'sparring gear':'pages /first-tournament.html#ft-s4-gear','what to pack':'pages /first-tournament.html#ft-s4','first sparring match':'pages /first-tournament.html#ft-match',hogu:'words /glossary.html#hogu','body protector':'words /glossary.html#hogu',headgear:'words /glossary.html#meori-bohodae','head kick allowed':'pages /first-tournament.html#ft-parents-safe','am i allowed to kick to the head':'pages /first-tournament.html#ft-parents-safe',
  'in the ring':'pages /first-tournament.html#ft-ring','what if i forget my form':'pages /first-tournament.html#ft-ring',
  'beginner tournament':'pages /first-tournament.html#ft-parents-beginner','white belt tournament':'pages /first-tournament.html#ft-parents-beginner','how long does a tournament take':'pages /first-tournament.html#ft-parents-day','weigh in':'pages /first-tournament.html#ft-parents-day','korean commands':'pages /referee-guide.html#rg-commands',
  about:'pages /about.html','about us':'pages /about.html','about tkdflow':'pages /about.html','poomsae scoring':'pages /first-tournament.html#ft-judged',
@@ -129,7 +130,7 @@ test('a short word is no run of small words: “ATU” is not “At USA”, and 
  assert.deepEqual(group('dosan','pages')?.items.map(i=>i.href),group('do-san','pages').items.map(i=>i.href),'“dosan” is “Do-San” in a text too');
  const one=prepareSite({...index,forms:[],pages:[{url:'/a.html',title:'Guide',parts:[{at:'',title:'',text:'Look at a judge.'},{at:'b',title:'Bows',text:'The ATA bows first.'}]}],guides:[]});
  assert.deepEqual(searchSite(one,'ATA').groups.flatMap(g=>g.items.map(i=>i.title)),['Bows'],'in a text neither');
- for(const [q,name] of [['knifeh','Knifehand strike'],['frontk','Front kick'],['headgear','4 Pack your bag'],['at usa','How forms are judged: At USA Taekwondo events']])assert.ok(titles(q).includes(name),q);
+ for(const [q,name] of [['knifeh','Knifehand strike'],['frontk','Front kick'],['headgear','4 Pack your bag: For sparring'],['at usa','How forms are judged: At USA Taekwondo events']])assert.ok(titles(q).includes(name),q);
 });
 
 test('what the library has is said for a search about forms, not for one about events or rules',()=>{
@@ -195,6 +196,11 @@ const ASKED={
  'how much is a belt test':'/first-class.html#fc-cost','how much is a uniform':'/first-class.html#fc-cost',seniors:'/first-class.html#fc-late','bad knees':'/first-class.html#fc-late','what is a gup':'/glossary.html#geup','up chagi':'/glossary.html#ap-chagi',
  // by ear, and British spelling
  'kyong nay':'/glossary.html#kyeong-rye',sabumnim:'/glossary.html#sabeom',sabeomnim:'/glossary.html#sabeom','sah bum nim':'/glossary.html#sabeom',kwanjangnim:'/first-class.html#fc-call','kwan jang nim':'/first-class.html#fc-call','colour belt meaning':'/belt-test.html#bt-itf-colors','belt colours in order':'/belts.html',
+ // before a first match
+ 'how long does a match last':'/first-tournament.html#ft-match-olympic-win','match length':'/first-tournament.html#ft-match-olympic-win','how many rounds':'/first-tournament.html#ft-match-olympic-win','how long is a sparring match':'/first-tournament.html#ft-match-olympic-win','number of rounds':'/first-tournament.html#ft-match-olympic-win',
+ 'electronic scoring':'/referee-guide.html#rg-scoring','electronic protector':'/referee-guide.html#rg-scoring','how are points counted':'/referee-guide.html#rg-scoring','referee words':'/referee-guide.html#rg-commands',
+ 'what does the referee say':'/referee-guide.html#rg-commands','referee commands':'/referee-guide.html#rg-commands','referee calls':'/referee-guide.html#rg-commands','what does the referee shout':'/referee-guide.html#rg-commands',
+ scared:'/first-tournament.html#ft-match-nervous',nervous:'/first-tournament.html#ft-match-nervous',afraid:'/first-tournament.html#ft-match-nervous','my child is scared':'/first-tournament.html#ft-match-nervous',cup:'/first-tournament.html#ft-s4-gear',
  'turn around':'/glossary.html#dwiro-dora','class commands':'/glossary.html#g-commands',
 };
 test('what beginners and parents ask leads to the place with the answer, first of all',()=>{
@@ -341,4 +347,8 @@ test('a tab with a known under-13 result is not led to the pages for accounts',(
 
 test('who looks for practice without touching the phone finds the lesson tools on Start here first',()=>{
  for(const q of ['hands free','hands-free','practice without touching','practice without touching the phone','pause between moves','pause after each move','countdown'])assert.equal(first(q)?.split(' ').at(-1),'/start-here.html#sh-tools',q);
+});
+
+test('who asks how long a match is gets the short answer, and the table of the official rounds with it',()=>{
+ for(const q of ['how long does a match last','match length','how many rounds'])assert.deepEqual(group(q,'pages').items.slice(0,2).map(i=>i.href),['/first-tournament.html#ft-match-olympic-win','/scoreboard.html#sb-rules'],q);
 });
