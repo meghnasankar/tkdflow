@@ -8,7 +8,7 @@ import {parseInto} from './helpers/mini-html.mjs';
 import {renderHomeEarly} from '../scripts/sync-layout.mjs';
 import {lessonPoses} from '../scripts/build-technique-index.mjs';
 import {GUEST_KEY,learningRecord} from '../js/lib/learning-model.js';
-import {STORAGE_KEY} from '../js/lib/practice-plan.js';
+import {STORAGE_KEY,MORE_KEY,localDay,addDays,newPlan} from '../js/lib/practice-plan.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const forms=JSON.parse(read('data/forms.json')),HOME=read('index.html'),MAIN=HOME.slice(HOME.indexOf('<main'),HOME.indexOf('</main>')+7).replace(/<noscript>[^]*?<\/noscript>/g,'');
@@ -125,4 +125,15 @@ test('the first sentence says what a form is; with large letters on a phone the 
  const order=s=>Number(new RegExp(`${s}[^{}]*\\{[^}]*order: (\\d)`).exec(rules)?.[1]);
  assert.match(rules,/\.hero-content \{ display: flex; flex-direction: column;/);assert.equal(order('\\.hero-sub \\+ \\.hero-actions'),1);assert.equal(order('\\.hero-content > \\*'),2);
  assert.match(HOME,/<p class="hero-sub">[^\n]*<\/p>\s*<div class="hero-actions">\s*<a [^>]*id="hero-main"/,'the button is the one right after the sentence');
+});
+
+test('with several plans the line names the one that is still open and leads to it; a long name is cut, so that the line stays one line',async()=>{
+ const web=globalThis.fetch,today=localDay(),plan=name=>newPlan({forms:{'taegeuk-2':'new'},aim:'test',date:addDays(today,40),days:[new Date(`${today}T12:00:00Z`).getUTCDay(),(new Date(`${today}T12:00:00Z`).getUTCDay()+3)%7].sort(),minutes:20,from:today,name});
+ const store=storage({[STORAGE_KEY]:JSON.stringify({version:1,id:1,...plan('Mia'),done:[today]}),[MORE_KEY]:JSON.stringify({version:1,more:[{id:2,...plan('Ben')}]})}),p=open(store);
+ globalThis.localStorage=store;globalThis.fetch=async url=>new Response(read(String(url).replace(/^\//,'')));
+ try{
+  await import('../js/pages/home.js?several');await settle(25);const line=p.$('hero-plan');
+  assert.match(line.textContent,/^Practice today: Ben, about \d+ minutes$/);assert.equal(line.getAttribute('href'),'/practice-plan.html?plan=2');assert.equal(line.querySelector('.hero-plan-name').textContent,'Ben');
+ }finally{globalThis.fetch=web;p.restore();}
+ const css=read('css/home.css');assert.match(css,/\.hero-plan a \{[^}]*white-space: pre;/);assert.match(css,/\.hero-plan-name \{[^}]*text-overflow: ellipsis;/);assert.match(css,/\.hero-plan \{ width: 0; min-width: 100%; \}/);
 });

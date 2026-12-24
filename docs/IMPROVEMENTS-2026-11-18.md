@@ -7617,3 +7617,39 @@ Measured in Chrome on emulated lines: before Play 1.2 to 3.1 MB of sound before,
 Tests: `tests/site-menu.test.mjs` (the entry comes for a kept form, a kept session, not for a new visitor), `tests/lesson-play-start.test.mjs` (what is fetched before and after the first press, with the voice off and on). Taking back each part of the change made a test fail.
 
 Not checked: a real phone on a mobile line.
+
+### Repaired after the reviews
+
+Seven reviews read and used this release before it was published: the facts against the rule books, the paper, the code, and walks through the site as a parent before a first sparring tournament, a family with two children on one phone and a teacher with a class. What they found, and what was changed:
+
+#### The first sparring match
+
+- **How long, and who wins.** A new part names the rounds, their length and how a match is won at USA Taekwondo, AAU and ATU, and for ATA's point sparring the five points and the two minutes. Each number has the article and the page of the rule book. ATU's packet gives no time for a round, and the page says so.
+- **Contact to the head.** Directly under the table stands what "light contact" means in the rules of USA Taekwondo: from a touch to a tap. AAU's Grassroot divisions, which allow none, have a row of their own. Only AAU's event is asked about them; at USA Taekwondo a division with nearly the same name allows light contact.
+- **Nervous or afraid?** The part says that a competitor may stop, and how. At AAU the coach asks for it, and the handbook names only an injury as the reason, so the page says to talk to the coach before the day.
+- **The choice of the organization** stands at the top of the page and works before the script has loaded. Without JavaScript it is hidden, because it could do nothing.
+- The referee guide begins with three links for people who only watch.
+- A waiver is not on the list of papers: none of the sources that we read asks for one.
+
+#### The practice plan
+
+- Whoever changes only the name keeps every day, every checkmark and the calendar entries.
+- A link that is opened after its first day has the days of the person who sent it, because the paper has them too. "Start it today instead" is the second button.
+- Before days are planned again, the page says which ones, and asks to check off days that were practiced.
+- A part that was missed is learned later, and the parts are joined after that. Plans that were made before today keep their days: 1,500 plans made with the published code were opened with the new one, and all had the same days, checkmarks and calendar codes.
+- **Several plans.** The plan that was open last stays under its old name in the browser, and the others stand under a second one. A tab that is still open from before writes only the first. In the version that was reviewed it would have deleted the others at the next checkmark.
+- Each row of the list has its own "Copy link" and says how the plan stands today. The line on the home page names the plan that is open today.
+- **Paper.** The code keeps its white border. Two millimeters of it were cut off before, and a long name in Korean made a code that could not be read. The box "Not everything fits" stands beside the code, not behind it. A plan for two forms and five weeks takes one sheet instead of two.
+
+#### Words, menu, search
+
+- Corrected after a second reading of the rules: contact to the head is light also from age 33 on; what ATA and AAU point sparring ask for as gear; glasses, watches and hair clips; the low fist of the diamond block, which stays at the side line of the body. A flying kick is explained as two front kicks in one jump.
+- On "My learning" the entry of that name is the marked one in the menu.
+- The line under a printed word list stands on every sheet of it.
+- The search answers "how many rounds", "how long does a match last", "nervous", "electronic scoring", "referee words" and the like.
+
+#### Left as it is
+
+- The search needs every word of a question. "My daughter is nervous" finds nothing, "nervous" does.
+- The link to a plan carries no checkmarks. If somebody changed a plan after some days were done, a person who opens the link gets nearly the same days, not always the same tasks.
+- Nobody tried these pages in Safari 15.4, Firefox, with a screen reader or on a real phone, and no code was read with a camera from real paper.

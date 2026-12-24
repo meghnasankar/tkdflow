@@ -171,12 +171,13 @@ export function renderShortLists(data) {
   const korean = (t) => `${esc(t.term)}${t.hangul ? ` <span lang="ko">${esc(t.hangul)}</span>` : ''}`;
   const row = (t) => `<div><dt>${korean(t)}${t.alias ? `, or ${korean(t.alias)}` : ''}</dt><dd>${esc(t.english)}${t.means || t.lesson ? ` (${esc(t.means || t.lesson)})` : ''}</dd></div>`;
   return Object.entries(STYLES).map(([org, name]) => {
-    const groups = shortWords(data, org), second = SHORT.indexOf(SECOND[org]), group = (g) => `<h4>${esc(g.title)}</h4>\n<dl>\n${g.terms.map(row).join('\n')}\n</dl>`;
+    const groups = shortWords(data, org), words = groups.flatMap((g) => g.terms), second = SHORT.indexOf(SECOND[org]), group = (g) => `<h4>${esc(g.title)}</h4>\n<dl>\n${g.terms.map(row).join('\n')}\n</dl>`;
     return `<div class="wp-sheet" id="wp-sheet-${org}">
-<h3>${esc(name)}: ${groups.reduce((n, g) => n + g.terms.length, 0)} words</h3>
+<h3>${esc(name)}: ${words.length} words</h3>
 <div class="wp-columns">
 ${[groups.slice(0, second), groups.slice(second)].map((some) => `<div class="wp-column">\n${some.map(group).join('\n')}\n</div>`).join('\n')}
 </div>
+<p class="wp-foot">In parentheses: the name in our lessons${words.some((t) => t.means) ? ', or what the word means' : ''}. Schools use different words and spellings. What your instructor teaches counts. All words with their sources: tkdflow.com/glossary.html</p>
 </div>`;
   }).join('\n');
 }

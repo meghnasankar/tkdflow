@@ -52,10 +52,12 @@ function cta() {
 async function plan() {
   if (!document.documentElement.classList.contains('has-plan')) return;
   try {
-    const [{ createPlanStore, localDay, nextWords }, data] = await Promise.all([import('../lib/practice-plan.js'), loadJSON('/data/forms.json', { validate: validateForms })]);
-    const kept = createPlanStore().load();
-    if (kept) $('hero-plan').textContent = nextWords(kept, data.filter((f) => f.lessonUrl), localDay());
-    else document.documentElement.classList.remove('has-plan');   // it cannot be read
+    const [{ createPlanStore, homeLine, localDay }, data] = await Promise.all([import('../lib/practice-plan.js'), loadJSON('/data/forms.json', { validate: validateForms })]);
+    const kept = createPlanStore().all(), link = $('hero-plan');
+    if (!kept.length) { document.documentElement.classList.remove('has-plan'); return; }   // it cannot be read
+    const { before, name, after, id } = homeLine(kept, data.filter((f) => f.lessonUrl), localDay());
+    replaceChildren(link, before, name && h('span', { class: 'hero-plan-name' }, name), after);
+    if (id) link.setAttribute('href', `/practice-plan.html?plan=${id}`);
   } catch { /* “Open my practice plan” is right too */ }
 }
 

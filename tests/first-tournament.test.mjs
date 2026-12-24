@@ -270,7 +270,9 @@ test('page: choosing an organization or a discipline shows only its judging, wit
 });
 
 test('the page is useful without JavaScript and filters/print are enhancements',()=>{
- assert.match(html,/<form class="ft-context" id="ft-context" action="\/first-tournament\.html" method="get" hidden>/,'selector appears only when JavaScript can apply it');
+ // The choice is there from the start, so that nothing moves when the script comes; without JavaScript a style sheet of its own hides it.
+ assert.match(html,/<form class="ft-context" id="ft-context" action="\/first-tournament\.html" method="get" aria-labelledby="ft-context-title">/);
+ assert.match(html.slice(0,html.indexOf('</head>')),/<noscript><link rel="stylesheet" href="\/css\/tournament-noscript\.css"><\/noscript>/);assert.match(read('css/tournament-noscript.css'),/^\.ft-context \{ display: none; \}$/m);
  assert.match(html,/<div class="ft-tools" id="ft-tools" hidden>/);
  assert.match(html,/<noscript><p class="field-help">All organizations and both disciplines are shown\./);
  for(const id of ['ft-levels','ft-organizations','ft-disciplines','ft-judged','ft-checklist','ft-questions','ft-glossary','ft-sources'])assert.match(main,new RegExp(`id="${id}"`));
@@ -392,7 +394,7 @@ test('page: back without the link, the guide leads to the view that has checkmar
   assert.equal($('ft-elsewhere-text').textContent,'You have checkmarks for AAU Taekwondo · Forms.');assert.ok(!$('ft-elsewhere').hidden);
   $('ft-elsewhere-open').click();
   assert.match($('ft-progress').textContent,/^1 of .*AAU Taekwondo · Forms$/);assert.ok($('ft-elsewhere').hidden);assert.equal(location.search,'?org=aau&discipline=forms');
-  assert.ok(env.doc.activeElement===$('ft-org'));
+  assert.ok(env.doc.activeElement===$('ft-progress'),'the reader stays at the checklists: the choice stands at the top of the page');
  }finally{env.restore();}
 });
 
@@ -519,7 +521,7 @@ test('for parents: what AAU allows to the head is what the referee practice uses
  const said={light:'Light only',none:'Not allowed'};
  assert.match(rows['AAU point sparring'][0],/headgear covers the head, light only, with hands and feet/,'a kind of sparring where the hands score at the head too');assert.match(plain(part('id="ft-parents-safe"','id="ft-parents-day"')),/the kind of sparring, the age and the belt[\s\S]*continuous point sparring, anywhere on the head[\s\S]*full head contact starts at 12 for some black belts, and at 17 for color belts who enter the Senior division/);
  assert.match(PROFILES['aau-youth'].name,/all belts 5–11, color belts 12–17/,'the ages of the two columns');
- assert.deepEqual(rows['AAU Olympic-style'],Array(2).fill(said[PROFILES['aau-youth'].headContact]));assert.deepEqual(rows['AAU Grassroot'],Array(2).fill(said[PROFILES['aau-grassroot'].headContact]));
+ assert.deepEqual(rows['AAU Olympic-style'],Array(2).fill(said[PROFILES['aau-youth'].headContact]));assert.deepEqual(rows['AAU Grassroot, divisions without head contact'],Array(2).fill(said[PROFILES['aau-grassroot'].headContact]));
  assert.deepEqual([rows['USA Taekwondo'],rows['ATU Nationals 2026']],[['Not allowed','Light only'],['Not allowed','Light only']]);
  assert.match(part('id="ft-parents-head"','id="ft-parents-day"'),/href="\/referee-guide\.html#rg-aau"/);assert.match(read('referee-guide.html'),/id="rg-aau"/);
 });
@@ -530,10 +532,14 @@ async function opened(address,then){
  env.doc.querySelectorAll=query=>query.split(',').flatMap(one=>{const [want,not]=one.split(':not(');return find(want).filter(el=>!not||!el.matches(not.slice(0,-1)));});
  try{parseInto(env.doc,env.doc.body,mainHtml);await import(`../js/pages/first-tournament.js?run=${encodeURIComponent(address)}-${Date.now()}`);await settle(4);return await then(env,id=>env.doc.getElementById(id));}finally{env.restore();}
 }
-test('page: the choice stands where the checklists begin, takes the address of an event card, and the organizations below say what is shown',async()=>{
- const check=main.slice(main.indexOf('id="ft-checklist"'));assert.ok(check.indexOf('id="ft-context"')<check.indexOf('class="ft-stage"'));assert.equal(main.split('id="ft-org"').length,2,'one choice, not two');
+test('page: the choice stands under the yellow note, above the list of parts that it filters; it takes the address of an event card, and the organizations below say what is shown',async()=>{
+ const at=['class="notice notice-warn ft-notice"','id="ft-context"','class="ft-toc"','id="ft-parents"','id="ft-checklist"','id="ft-tools"','id="ft-print"','class="ft-stage"'].map(x=>main.indexOf(x));
+ assert.ok(at.every((x,i)=>x>(at[i-1]??0)),'the note, the choice, the list of parts; progress and print stay at the checklists');assert.equal(main.split('id="ft-org"').length,2,'one choice, not two');
+ assert.deepEqual([...main.matchAll(/<a href="([^"]+)">Change the choice<\/a>/g)].map(m=>m[1]),Array(3).fill('#ft-context'),'for parents, at the checklists, at the organizations');
+ assert.match(read('css/tournament.css').split('@media print')[1].split('{ display: none')[0],/\.ft-context,[^]*\.ft-to-parents,/,'neither the choice nor the way to it is on paper');
+ const check=main.slice(main.indexOf('id="ft-checklist"'));
  // Who comes from an event card lands here, below the answers for parents.
- const way=check.slice(0,check.indexOf('id="ft-context"'));for(const id of ['ft-parents-cost','ft-parents-safe','ft-parents-day'])assert.ok(way.includes(`href="#${id}"`),id);
+ const way=check.slice(0,check.indexOf('id="ft-tools"'));for(const id of ['ft-parents-cost','ft-parents-safe','ft-parents-day'])assert.ok(way.includes(`href="#${id}"`),id);
  for(const [code,org] of [['AAU','aau'],['USATKD','usatkd'],['ATU','atu'],['ATA','ata']])assert.equal(eventChecklist({organization:code}).href,`/first-tournament.html?org=${org}#ft-checklist`);
  assert.equal(eventChecklist({organization:'WT'}),null);assert.equal(eventChecklist({}),null);assert.equal(eventChecklist({organization:'USATKD',kind:'Selection'}),null,'team trials are not a first tournament');
  await opened('?org=aau#ft-checklist',(env,$)=>{
@@ -541,6 +547,8 @@ test('page: the choice stands where the checklists begin, takes the address of a
   assert.ok(!$('ft-choice').hidden);assert.equal($('ft-choice-text').textContent,'Shown: AAU Taekwondo · Forms and sparring.');
  });
  await opened('',(env,$)=>assert.equal($('ft-choice').hidden,true,'nothing is left out, so nothing is said'));
+ // One line of help at a time: the box is as high for a school's tournament as before, and nothing below it moves.
+ for(const org of Object.keys(ORGS))await opened(`?org=${org}`,(env,$)=>assert.equal($('ft-context').querySelectorAll('.field-help').filter(p=>!p.hidden).length,1,org));
 });
 
 test('page: a link to a folded part opens it, and paper has every fold open',async()=>{
@@ -650,19 +658,18 @@ test('the day at ATA: beginners can be called before the ceremony, and nobody re
  assert.match(plain(part('<summary>Four real plans','</details>')),/ATA Kentucky[^]*At 8:00 black belts up to age 17 and ATA Tigers are called to their rings/);
 });
 
-test('page: the list that was used keeps its place on the screen when the part above it grows or shrinks',async()=>{
- await opened('',(env,$)=>{
+test('page: “Show them” at the checklists changes the view and keeps the place on the screen, although the parts above grow or shrink',async()=>{
+ await opened('?org=ata',(env,$)=>{
   const moves=[],scroll=env.win.scrollBy;let y=0;
-  // Above the lists stands as much as the chosen organization has to say. The page scrolls as in Safari: nothing follows by itself.
+  // Above the checklists stands as much as the chosen organization has to say. The page scrolls as in Safari: nothing follows by itself.
   const above={all:900,ata:300,usatkd:500,aau:480,atu:100};
-  for(const id of ['ft-org','ft-discipline'])$(id).getBoundingClientRect=()=>({top:above[new URLSearchParams(env.location.search).get('org')||'all']+($('ft-discipline').value==='sparring'?29:0)-y});
+  $('ft-progress').getBoundingClientRect=()=>({top:above[new URLSearchParams(env.location.search).get('org')||'all']-y});
   env.win.scrollBy=o=>{moves.push(o);y+=o.top;};
   try{
-   y=600;for(const [id,value] of [['ft-org','ata'],['ft-org','usatkd'],['ft-org','atu'],['ft-org','all'],['ft-org','aau']]){
-    const top=$(id).getBoundingClientRect().top;$(id).value=value;$(id).dispatchEvent(env.event('change',{bubbles:true}));assert.equal($(id).getBoundingClientRect().top,top,value);
-   }
-   assert.equal(moves.length,5);assert.ok(moves.every(m=>m.behavior==='instant'));
-   $('ft-org').value='aau';$('ft-org').dispatchEvent(env.event('change',{bubbles:true}));assert.equal(moves.length,5,'nothing to do when nothing moved');
+   $('ft-i-choose-instructor').checked=true;$('ft-i-choose-instructor').dispatchEvent(env.event('change',{bubbles:true}));
+   $('ft-org').value='usatkd';$('ft-org').dispatchEvent(env.event('change',{bubbles:true}));assert.equal(moves.length,0,'nothing above the choice changes');
+   y=200;const top=$('ft-progress').getBoundingClientRect().top;$('ft-elsewhere-open').click();
+   assert.equal(env.location.search,'?org=ata');assert.equal($('ft-progress').getBoundingClientRect().top,top);assert.deepEqual(moves,[{top:-200,behavior:'instant'}]);
   }finally{env.win.scrollBy=scroll;}
  });
 });
@@ -681,9 +688,9 @@ test('the first sparring match: the steps in their order with the referee’s wo
  assert.ok(main.indexOf('id="ft-ring"')<main.indexOf('id="ft-match"')&&main.indexOf('id="ft-match"')<main.indexOf('id="ft-levels"'),'beside the part about forms');
  assert.match(match,/^id="ft-match"[^>]* data-discipline="sparring">/);
  const order=(text,...steps)=>{let at=-1;for(const step of steps){const next=text.indexOf(step,at+1);assert.ok(next>at,step);at=next;}};
- const olympic=match.slice(0,match.indexOf('<details')),ata=match.slice(match.indexOf('<details'));
+ const olympic=match.slice(0,match.indexOf('<details')),ata=match.slice(match.indexOf('<details'),match.indexOf('</details>'));
  order(plain(olympic),'USA Taekwondo’s rules for 2027','Your gear is checked','“Chung” (blue), “Hong” (red)','head protector under your left arm','“Cha-ryeot” (attention), “Kyeong-rye” (bow)','Then put on your head protector','“Joon-bi” (ready), “Shi-jak” (start)','“Kal-yeo” (break)','“Kye-sok” (continue)','“Keu-man” (stop)','Rest with your coach','“Chung seung” means that blue wins','“Hong seung” that red wins','What gives points','What costs points','“Gam-jeom”','If something hurts','Stop, and tell the referee, your coach or the event’s doctor','“Kye-shi” (injury time-out)');
- assert.ok(plain(olympic).includes('Arts. 4.5, 7, 10–12, 14 and 19, pp. 9–47'));
+ assert.ok(plain(olympic).includes('Arts. 4.5, 5, 7, 10–12, 14, 16 and 19, pp. 9–47'));
  // The points are those of the referee guide's table.
  const points=[...read('referee-guide.html').split('<caption>Valid points')[1].split('</table>')[0].matchAll(/<tr><td>([^<]+)<\/td><td>(\d)/g)].map(m=>[m[1],m[2]]);
  assert.deepEqual(points.slice(0,4),[['Punch to the chest protector','1'],['Kick to the chest protector','2'],['Kick to the head','3'],['Turning kick to the chest protector','4']]);
@@ -698,7 +705,7 @@ test('the first sparring match: the steps in their order with the referee’s wo
  // Each link to the referee guide leads to the part that it names.
  const guide=read('referee-guide.html'),aau=match.match(/<span data-chosen="aau" hidden>([^]*?)<\/span>/)[1];
  assert.deepEqual([...aau.matchAll(/#([\w-]+)">([^<]+)</g)].map(m=>[m[2],guide.match(new RegExp(`<h[23] id="${m[1]}(?:-title)?">([^<]+)<`))[1]]),[['the rounds and ties','What AAU does differently'],['contact to the head','AAU youth and Grassroot divisions']]);
- order(plain(ata),'a judge checks that you are wearing all the gear','Yes, ma’am','“Break”','five points','two minutes','next point wins','jumping kick 2','2 points, jumping 3','A hand to the head','second time, you are out','The medical team');
+ order(plain(ata),'a judge checks that you are wearing all the gear','Yes, ma’am','“Break”','five points','two minutes','more points win','next point wins','jumping kick 2','2 points, jumping 3','A hand to the head','second time, you are out','The medical team');
  for(const style of [olympic,ata])assert.match(style,/<p class="ft-ref"><a href="https:/);
  for(const s of plain(match).split(/(?<=[.:?])\s/))assert.ok(s.split(' ').length<=26,`short sentences: ${s}`);
  assert.doesNotMatch(plain(match),/!/);
@@ -733,7 +740,7 @@ test('the bag: one checkbox for each piece of sparring gear, under a heading of 
  assert.match(said['pack-hard-things'],/^No jewelry, watch or hair clips in the ring\. Nails cut short, and long hair inside the headgear\./);
  assert.match(said['usat-glasses'],/USA Taekwondo allows none in sparring, not even sport glasses\. Ask your coach early\./);
  assert.match(said['aau-glasses'],/AAU allows none in Olympic-style sparring, not even sport glasses\. In point sparring you may wear sport glasses\./);
- assert.match(said['pack-equipment'],/^All the protective equipment that the organizer and your coach list, labeled with your name\./,'what it stood for before the pieces had their own');
+ assert.match(said['pack-equipment'],/^All the protective equipment that the organizer and your coach list, labeled with your name\.$/,'what it stood for before the pieces had their own');
  for(const [from,to] of [['class="ft-toc"','</nav>'],['class="ft-to-parents"','</p>']])assert.match(part(from,to),/href="#ft-s4">[Ww]hat to pack</);
  const env=installDom({url:'https://tkdflow.com/first-tournament.html?discipline=sparring'}),$=id=>env.doc.getElementById(id);
  try{
@@ -762,7 +769,75 @@ test('a school’s own tournament, or not known yet: a choice that keeps its add
   // The rest of the page has the examples of all four, and says so.
   assert.equal($('ft-parents-head').querySelectorAll('tbody tr').filter(r=>!r.hidden).length,6);for(const id of ['ft-org-ata','ft-org-aau','ft-match-ata','ft-ring-itf'])assert.ok(!$(id).hidden,id);
   assert.match(seen(env,'ft-parents-cost'),/In the five examples below/);assert.equal($('ft-parents-choice-text').textContent,'Your school or the organizer sets the rules. These are examples from four organizations.');
-  assert.match(words($('ft-context')),/Ask the school whose rules it uses/);assert.doesNotMatch(words($('ft-context')),/follows your choice/);
+  assert.match(words($('ft-context')),/Ask the school whose rules it uses/);assert.doesNotMatch(words($('ft-context')),/shows only what fits/);
   $('ft-org').value='aau';$('ft-org').dispatchEvent(env.event('change',{bubbles:true}));assert.equal(env.location.search,'?org=aau');assert.doesNotMatch(words($('ft-context')),/Ask the school/);
  });
+});
+
+/* ── before a first match: what two readers did not find ────────────── */
+test('page: how long a match is and who wins, in at most five sentences, with the words of the chosen organization and no other',async()=>{
+ const said=async org=>{let out;await opened(org?`?org=${org}`:'',(env,$)=>{out=seen(env,'ft-match-olympic-win').trim();});return out;};
+ const [all,usatkd,aau,atu]=[await said(''),await said('usatkd'),await said('aau'),await said('atu')];
+ // USA Taekwondo's sparring rules, Art. 7 (p. 20), 12.4 (p. 28), 14.7.1 (p. 32) and 16 (p. 40); who is in the Aspiring divisions: Art. 5.
+ for(const text of [all,usatkd]){assert.match(text,/^At USA Taekwondo, there are usually three rounds\. A round is 1 minute in the Aspiring divisions, which include color belts and children under 12\. For World Class black belts, it is 1½ minutes at ages 12 to 14, and 2 minutes from 15 on\./);
+  assert.match(text,/Whoever wins two rounds wins the match \(“best of three”\), or the points of all rounds are added up\. In best of three, a lead of 15 points or five “Gam-jeom” \(penalties\) can end a round early\./);assert.doesNotMatch(text,/At AAU,|At the ATU/);}
+ // The same times and numbers stand on the page of the round timer.
+ const timer=plain(read('scoreboard.html').split('id="sb-rules"')[1].split('</section>')[0]).replaceAll('&nbsp;',' ');for(const fact of [/Aspiring divisions\s?3 × 1:00/,/cadets \(12–14\)\s?3 × 1:30/,/juniors \(15–17\) and seniors \(17 and older\)\s?3 × 2:00/,/a lead of 15 points ends the round/,/the fifth in one round loses the round/])assert.match(timer,fact);
+ // AAU handbook, Art. 6 (p. 40), 11.8 (p. 44) and 13 (p. 49); ATU packet of 2026, p. 8.
+ assert.match(aau,/^At AAU, whoever wins two rounds wins the match[^.]*\. A round is 1 minute for all color belts and most black belts\. In World Class, black belts aged 12 to 32 have 1½ or 2 minutes\..* An event may choose other times\. Handbook, pp\. 40, 44 and 49/);
+ assert.match(atu,/^At the ATU Nationals 2026, the points of all three rounds were added up\. The packet does not say how long a round is, so ask\. Packet, p\. 8/);
+ for(const text of [aau,atu])assert.doesNotMatch(text,/USA Taekwondo|Aspiring|official rounds/);
+ const own=part('id="ft-match-olympic-win"','id="ft-match-olympic-points"');
+ for(const p of own.match(/<p[^]*?<\/p>/g)){const lines=plain(p.replace(/<span class="ft-ref">[^]*?<\/span>/,'')).trim().split(/(?<=\.)\s+/);assert.ok(lines.length<=5,p);for(const l of lines)assert.ok(l.split(' ').length<=20,l);}
+ assert.deepEqual([...own.matchAll(/href="(\/[^"]+)"/g)].map(m=>m[1]),['/scoreboard.html#sb-rules','/referee-guide.html#rg-winning','/referee-guide.html#rg-winning-aau']);
+ assert.ok(main.indexOf('Hong seung')<main.indexOf('id="ft-match-olympic-win"'),'after the steps');
+});
+
+test('page: what light contact means stands open under the table, once, and only for those whose rules say it',async()=>{
+ assert.match(part('id="ft-parents-head"','id="ft-parents-no-head"'),/<\/table><\/div>\s*<p id="ft-parents-light" data-org="usatkd aau">/,'directly under the table');
+ const text='light means from a touch to a tap. If a kick is harder, the referee stops the match and gives a penalty.';assert.equal(plain(main).split('from a touch to a tap').length,2,'not a second time in the fold');
+ for(const [org,start] of [['all','In Olympic-style sparring at USA Taekwondo and AAU, '],['usatkd','In Olympic-style sparring, '],['aau','In Olympic-style sparring, ']])await opened(`?org=${org}`,(env,$)=>{assert.ok(!$('ft-parents-light').hidden,org);assert.equal(words($('ft-parents-light')).trim(),start+text,org);});
+ for(const org of ['atu','ata'])await opened(`?org=${org}`,(env,$)=>assert.ok($('ft-parents-light').hidden,org));
+ // The breaks stay folded, each under its own organization.
+ const fold=part('<summary>What follows a hard hit to the head','</details>');assert.match(plain(fold),/AAU sets a break of 50 days up to age 14, and 40 days at ages 15 to 17\./);assert.match(plain(fold),/USA Taekwondo sets a break of 50 days up to age 14, and 40 days at ages 15 to 17, unless the medical staff fully clears the child\./);assert.match(plain(fold),/A medical clearance is needed/);
+ await opened('?org=ata',env=>{const f=env.doc.querySelectorAll('#ft-parents .ft-fold').find(x=>/hard hit/.test(x.textContent));assert.ok(!f.hidden);assert.doesNotMatch(words(f),/USA Taekwondo|AAU/);assert.match(words(f),/At ATA, a child with a concussion may not compete again that day/);});
+});
+
+test('page: AAU’s divisions without head contact are named as such, and whoever does not want it knows what to ask',async()=>{
+ assert.match(part('id="ft-parents-no-head"','</p>'),/^id="ft-parents-no-head" data-org="aau">Do you not want contact to the head\? Ask whether the <span data-chosen="all">AAU <\/span>event has Grassroot divisions\./);
+ // USA Taekwondo’s “Grass Roots” divisions have light contact to the head: beside its rules the question names AAU.
+ for(const [org,event] of [['all','the AAU event'],['school','the AAU event'],['aau','the event']])await opened(`?org=${org}`,(env,$)=>assert.equal(words($('ft-parents-no-head')).trim(),`Do you not want contact to the head? Ask whether ${event} has Grassroot divisions.`,org));
+ assert.match(part('id="ft-parents-no-head"','id="ft-parents-concussion"'),/AAU handbook<\/a>, pp\. 59–61/);
+ for(const [org,shown] of [['aau',true],['all',true],['usatkd',false],['atu',false],['ata',false]])await opened(`?org=${org}`,(env,$)=>assert.equal(!$('ft-parents-no-head').hidden,shown,org));
+});
+
+test('page: nervous or afraid: four sentences for both kinds of sparring, with the rule for stopping of the chosen organization',async()=>{
+ const own=part('id="ft-match-nervous"','</section>'),text=plain(own.slice(own.indexOf('<p>'),own.indexOf('</p>'))).trim();
+ assert.equal(text,'Most people are nervous before a first match. Tell your coach. Before the day, ask to try light sparring in all your gear. You may stop a match at any time: tell the referee, the judge or your coach.');
+ const rule=async org=>{let out;await opened(`?org=${org}`,(env,$)=>{assert.ok(!$('ft-match-nervous').hidden,org);out=seen(env,'ft-match-nervous').slice(text.length).trim();});return out;};
+ // Win by withdrawal: USA Taekwondo, Art. 16, Explanation 1, 4 (p. 40); AAU, Art. 13, 1.3 (p. 49).
+ assert.match(await rule('usatkd'),/^In USA Taekwondo’s rules this is a withdrawal, and the other side wins the match \(Art\. 16, p\. 40\)\.$/);assert.match(await rule('aau'),/^At AAU, your coach asks for it\. The handbook names only an injury as the reason \(Art\. 13, p\. 49\), so talk to your coach before the day\.$/);
+ assert.equal(await rule('ata'),'ATA’s rules do not describe it, so ask your instructor before the day.');assert.equal(await rule('atu'),'');
+ await opened('?discipline=forms',(env,$)=>assert.ok($('ft-match').hidden));
+});
+
+test('the first match leads to the 3D practice, and the bag begins with “ask before you buy” and the names of the pieces',async()=>{
+ assert.match(part('id="ft-match-olympic-points"','id="ft-match-olympic-penalties"'),/<p><a href="\/referee\.html">See kicks and their points in 3D<\/a><\/p>/);
+ const gear=part('id="ft-s4-gear"','</div>'),first=gear.slice(gear.indexOf('<p'),gear.indexOf('</p>'));
+ assert.match(plain(first),/^Ask your coach before you buy anything\. Your school may lend you some of it\./);assert.equal(plain(gear).split('before you buy').length,2,'once in the bag');
+ assert.match(first,/<a href="\/glossary\.html\?org=wt#g-gear">What each piece is, and where you wear it<\/a>/);assert.match(read('glossary.html'),/id="g-gear">\s*<h2>What you wear for sparring</);
+ for(const [org,shown] of [['all',true],['atu',true],['ata',false]])await opened(`?org=${org}`,env=>assert.equal(/What each piece is/.test(words(env.doc.querySelector('.ft-gear').querySelector('.field-help'))),shown,`${org}: ATA has pads that the word list does not name`));
+});
+
+test('page: what was chosen before the script had come stays chosen, also against the address',async()=>{
+ const mainHtml=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7);
+ for(const [address,org,discipline,search] of [['','ata','both','?org=ata'],['?org=aau','atu','sparring','?org=atu&discipline=sparring'],['?org=aau','all','both','?org=aau']]){
+  const env=installDom({url:`https://tkdflow.com/first-tournament.html${address}`}),$=id=>env.doc.getElementById(id);
+  try{
+   parseInto(env.doc,env.doc.body,mainHtml);$('ft-org').value=org;$('ft-discipline').value=discipline;   // the form stands there before the script
+   await import(`../js/pages/first-tournament.js?early=${encodeURIComponent(address+org)}-${Date.now()}`);await settle(4);
+   const want=new URLSearchParams(search);assert.equal(env.location.search,search);assert.equal($('ft-org').value,want.get('org'));assert.equal($('ft-discipline').value,want.get('discipline')||'both');
+   assert.match($('ft-progress').textContent,{ata:/ATA Martial Arts/,atu:/American Taekwondo United · Sparring/,aau:/AAU Taekwondo/}[want.get('org')]);
+  }finally{env.restore();}
+ }
 });

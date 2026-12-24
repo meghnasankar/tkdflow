@@ -8,7 +8,7 @@ import { PART_STARTS } from './form-parts.js';
 import { numberName } from './form-draw.js';
 import { cleanText } from './school-planner.js';
 
-export const STORAGE_KEY = 'tkdflow.practicePlan.v1';
+export const STORAGE_KEY = 'tkdflow.practicePlan.v1', MORE_KEY = 'tkdflow.practicePlan.more.v1';
 /** How well somebody knows a form, as in the address: new, with gaps, known. */
 export const STATES = Object.freeze(['new', 'gaps', 'known']);
 export const AIMS = Object.freeze({ test: 'Belt test', tournament: 'Tournament', none: 'No date yet' });
@@ -74,8 +74,9 @@ export function addressOf({ forms, aim, date, days, minutes, from, name }) {
 
 /**
  * What an address asks for (what stands after the "?", and after the "#"). Anything unknown is left out.
- * @returns {{choice: object, whole: boolean, over: boolean, began?: string}|null} null: it asks for nothing. whole: a plan somebody sent; otherwise only some fields
- *   to begin with. A plan that has begun already starts today for the one who opens it; began: the day it began. over: its day has passed.
+ * @returns {{choice: object, whole: boolean, over: boolean, sent?: string, began?: string}|null} null: it asks for nothing. whole: a plan somebody sent; otherwise only some fields
+ *   to begin with. A plan that has begun already starts today for the one who opens it; sent: the first day in the link, if it has passed;
+ *   began: the same day, if the plan still goes on from it. over: its day has passed.
  */
 export function readAddress(search, today) {
   const [query, hash = ''] = String(search).slice(0, 2000).split('#'), params = new URLSearchParams(query), forms = {};
@@ -87,13 +88,16 @@ export function readAddress(search, today) {
   if (choice.date && choice.from >= choice.date) choice.from = today;
   const problem = choiceProblem(choice, today), over = problem === 'past' || problem === 'today';
   const whole = params.has('from') && !problem, last = aim === 'none' ? addDays(today, 1 - WITHOUT_DATE) : addDays(today, -FARTHEST);
-  return { choice: over ? { ...choice, date: '' } : choice, whole, over, ...(whole && isDay(asked) && asked < today && asked >= last ? { began: asked } : {}) };
+  return { choice: over ? { ...choice, date: '' } : choice, whole, over, ...(whole && isDay(asked) && asked < today ? { sent: asked, ...(asked >= last && { began: asked }) } : {}) };
 }
-/** Is a plan that came with a link the one that is kept here? A plan that was kept after its first day begins on the day it was kept, and so does the link today. */
-export function sameChoice(kept, asked, today) {
+/** Is a plan that came with a link the one that is kept here? A plan that was kept after its first day can begin on the day it was kept, and so does the link today.
+ *  sent: the first day in the link. A kept plan that began before it is an older one: its days were planned again since, and the link brings the new ones. */
+export function sameChoice(kept, asked, today, sent = '') {
   const rest = (choice) => addressOf({ ...choice, from: '' });
-  return rest(kept) === rest(asked) && (kept.from === asked.from || (asked.from === today && kept.from < today));
+  return rest(kept) === rest(asked) && (kept.from === asked.from || (asked.from === today && kept.from < today && kept.from >= sent));
 }
+/** The same for a whole plan and what readAddress says. Days that were spread again without a checkmark have a later first day, in the link too. */
+export const keepsLink = (plan, { choice, sent = choice.from }, today) => sameChoice(plan.choice, choice, today, sent) || sameChoice({ ...plan.choice, from: firstDay(plan) }, { ...choice, from: sent }, today, sent);
 /** Where the form begins: Monday, Wednesday, Friday and Saturday, 20 minutes. */
 export const USUAL = Object.freeze({ days: Object.freeze([1, 3, 5, 6]), minutes: 20 });
 
@@ -133,9 +137,9 @@ export function practiceDays({ aim, date, days }, start) {
 /** How many practice days at the end bring nothing new: a sixth of them, at least the trial run and the day before. */
 const quietDays = (count) => (count < 3 ? 1 : Math.min(6, Math.max(2, Math.round(count / 6))));
 
-/** Where each form stands after what is done already. */
-function standing(entries, parts, orgs, kept, begin) {
-  const states = entries.map(([id, state], place) => ({ id, state, place, org: orgs[id], parts: parts[id].length, learned: state === 'new' ? 0 : parts[id].length, steps: state === 'gaps' ? 0 : 2, mends: 0, mended: null, runs: 0, seen: null, due: begin, details: 0, theory: false }));
+/** Where each form stands after what is done already. apart: a part that was done after a missed one counts (see spreadAgain). */
+function standing(entries, parts, orgs, kept, begin, apart) {
+  const states = entries.map(([id, state], place) => ({ id, state, place, org: orgs[id], parts: parts[id].length, learned: state === 'new' ? 0 : parts[id].length, ahead: apart ? new Set() : null, steps: state === 'gaps' ? 0 : 2, mends: 0, mended: null, runs: 0, seen: null, due: begin, details: 0, theory: false }));
   for (const { d, t } of kept) for (const task of t) for (const id of task.f) { const f = states.find((s) => s.id === id); if (f) carryOut(f, task, dayNumber(d)); }
   return states;
 }
@@ -145,7 +149,11 @@ function carryOut(f, { k, p }, day) {
   if (k === 'detail') { f.details++; return; }
   if (k === 'draw') return;
   f.seen = day;
-  if (k === 'learn') { if (p <= f.learned + 1) f.learned = Math.max(f.learned, Math.min(p, f.parts)); f.due = day + 1; }   // a part after a missed one does not count for the missed one: both come again
+  if (k === 'learn') {   // a part after a missed one does not count for the missed one, which comes again. Then they are joined
+    if (p <= f.learned + 1) f.learned = Math.max(f.learned, Math.min(p, f.parts)); else f.ahead?.add(p);
+    while (f.ahead?.delete(f.learned + 1)) f.learned++;
+    f.due = day + 1;
+  }
   else if (k === 'join') f.due = day + 1;
   else if (k === 'check') { f.steps = Math.max(f.steps, 1); f.due = day + 1; }
   else if (k === 'mend') { if (f.steps < 2) f.due = day + 1; f.steps = 2; f.mends++; f.mended = day; }   // later times do not move the whole form to another day
@@ -161,9 +169,9 @@ function nextFor(f) {
 }
 
 /** One way through all days for these forms. `late`: a new form that is done as a whole for the first time on the day before the test. */
-function run(entries, { parts, orgs, kept, days, minutes, dated, aim }) {
+function run(entries, { parts, orgs, kept, days, minutes, dated, aim, apart }) {
   let late = null;
-  const forms = standing(entries, parts, orgs, kept, days[0]), quiet = days.length - quietDays(days.length), said = new Map();
+  const forms = standing(entries, parts, orgs, kept, days[0], apart), quiet = days.length - quietDays(days.length), said = new Map();
   for (const { t } of kept) for (const { k, w } of t) if (k === 'words') said.set(w, (said.get(w) || 0) + 1);
   const sessions = days.map((day, i) => {
     const tasks = [], last = i === days.length - 1, easy = dated && last, trial = !easy && days.length > 2 && i === days.length - (dated ? 2 : 1);
@@ -205,7 +213,7 @@ function run(entries, { parts, orgs, kept, days, minutes, dated, aim }) {
       return { day, tasks };
     }
 
-    const open = () => forms.find((f) => !complete(f)), missing = forms.reduce((n, f) => n + f.parts - f.learned, 0);
+    const open = () => forms.find((f) => !complete(f)), missing = forms.reduce((n, f) => n + f.parts - f.learned - (f.ahead?.size || 0), 0);
     const fresh = Math.min(missing, MOST_NEW[minutes], Math.max(minutes === 30 ? 2 : 1, Math.ceil(missing / (quiet - i))));
     joins.forEach(repeat);
     const held = Math.min(left, fresh * TAKES.learn);   // new parts keep their room beside what is due
@@ -234,14 +242,14 @@ function run(entries, { parts, orgs, kept, days, minutes, dated, aim }) {
  * The plan for a choice.
  * @param {object} choice
  * @param {{start?: string, kept?: {d: string, t: object[]}[], forms: {id: string, moves: number, category: string}[]}} options start: from this day on (after days were
- *   missed); kept: what was done before it
+ *   missed); kept: what was done before it; apart: see spreadAgain
  * @returns {{sessions: {day: string, tasks: object[], minutes: number}[], left: string[], partly: {id: string, to: number}|null, late: string|null}}
  *   left: forms for which there is no time; partly: the one new form of which only the first parts fit; late: the new form that comes together only on the last day
  */
-export function workOut(choice, { start = choice.from, kept = [], forms }) {
+export function workOut(choice, { start = choice.from, kept = [], apart = false, forms }) {
   const all = sorted(choice.forms), of = new Map(forms.map((f) => [f.id, f])), days = practiceDays(choice, start);
   if (!days.length) return { sessions: [], left: [], partly: null, late: null };
-  const from = { parts: Object.fromEntries(all.map(([id]) => [id, partsByNumber(id, of.get(id).moves)])), orgs: Object.fromEntries(all.map(([id]) => [id, of.get(id).category])), kept, days, minutes: choice.minutes, dated: choice.aim !== 'none', aim: choice.aim };
+  const from = { parts: Object.fromEntries(all.map(([id]) => [id, partsByNumber(id, of.get(id).moves)])), orgs: Object.fromEntries(all.map(([id]) => [id, of.get(id).category])), kept, days, minutes: choice.minutes, dated: choice.aim !== 'none', aim: choice.aim, apart };
   /* A form that cannot be learned to its end helps nobody at a test, and takes the time from the others. So the last new form waits until all
      the rest fits. The only new form stays, as far as it goes, if nothing else suffers. */
   let taken = all, result;
@@ -263,7 +271,7 @@ export function workOut(choice, { start = choice.from, kept = [], forms }) {
   };
 }
 
-/* ---------- a plan that is being carried out: { choice, start, kept, done, code, marks } ---------- */
+/* ---------- a plan that is being carried out: { choice, start, kept, done, code, marks, apart } ---------- */
 
 /** code: stands for the plan in calendar files and stays when the plan is changed. A plan from before there were several has none. */
 export const newPlan = (choice, { code, marks } = {}) => ({ choice, start: choice.from, kept: [], done: [], ...(code && { code }), ...(marks && { marks }) });
@@ -279,9 +287,16 @@ export const linkCode = ({ forms, aim, date, name = '' }) => codeOf([sorted(form
 /** The code of a kept plan. One from before plans had a code gets the one that its calendar entries had then, and keeps it when it is changed. */
 export const planCode = ({ code, choice }) => code || codeOf([Object.entries(choice.forms).sort(), choice.aim, choice.date, choice.from]);
 
+/** The first day of a plan as it stands now: after nothing was done and the days were spread again, the day from which they were. */
+export const firstDay = (plan) => (plan.kept.length ? plan.choice.from : plan.start);
+/** The address that gives somebody else the days of this plan. */
+export const linkOf = (plan) => addressOf({ ...plan.choice, from: firstDay(plan) });
+/** Do two choices give the same days? Everything but the name counts. */
+export const sameDays = (a, b) => addressOf({ ...a, name: '' }) === addressOf({ ...b, name: '' });
+
 /** Everything the page shows: what was done before the days were spread again, then the days as they are now. */
 export function planOf(plan, forms) {
-  const now = workOut(plan.choice, { start: plan.start, kept: plan.kept, forms }), first = dayNumber(plan.kept[0]?.d ?? now.sessions[0]?.day ?? plan.start);
+  const now = workOut(plan.choice, { start: plan.start, kept: plan.kept, apart: plan.apart, forms }), first = dayNumber(plan.kept[0]?.d ?? now.sessions[0]?.day ?? plan.start);
   const week = (day) => Math.floor((dayNumber(day) - first) / 7) + 1;
   return { ...now, code: plan.code, sessions: [
     ...plan.kept.map(({ d, t }) => ({ day: d, tasks: t, minutes: t.reduce((n, x) => n + x.m, 0), done: true, kept: true, week: week(d) })),
@@ -294,21 +309,43 @@ export function whereNow({ sessions }, today) {
   const open = sessions.filter((s) => !s.done);
   return { today: sessions.find((s) => !s.kept && s.day === today) || null, next: open.find((s) => s.day > today) || null, missed: open.filter((s) => s.day < today).length };
 }
-/** One line about a kept plan, for the home page: what comes next. */
-export function nextWords(plan, forms, today) {
+/** How a kept plan stands today. kind: 'today' (open), 'done', 'next' or 'over'. */
+function standsAt(plan, forms, today) {
   const now = whereNow(planOf(plan, forms), today);
-  if (isOver(plan, today, forms) || !(now.today || now.next)) return 'My practice plan is over: make the next one';
-  if (!now.today) return `My practice plan: next on ${dayWords(now.next.day, { weekday: 'short', month: 'short', day: 'numeric' })}`;
-  return now.today.done ? 'My practice plan: done for today' : `My practice plan: today, about ${now.today.minutes} minutes`;
+  if (isOver(plan, today, forms) || !(now.today || now.next)) return { kind: 'over', words: 'over' };
+  if (!now.today) return { kind: 'next', day: now.next.day, words: `next on ${dayWords(now.next.day, { weekday: 'short', month: 'short', day: 'numeric' })}` };
+  return now.today.done ? { kind: 'done', words: 'done for today' } : { kind: 'today', minutes: now.today.minutes, words: `today, about ${now.today.minutes} minutes` };
+}
+/** The same in a few words, for the list of plans: "today, about 18 minutes", "done for today", "next on Mon, Dec 28", "over". */
+export const standWords = (plan, forms, today) => standsAt(plan, forms, today).words;
+/** One line about the only plan, for the home page: what comes next. */
+export function nextWords(plan, forms, today) {
+  const { kind, words } = standsAt(plan, forms, today);
+  return kind === 'over' ? 'My practice plan is over: make the next one' : `My practice plan: ${words}`;
+}
+/**
+ * The same line for all plans of a browser: one that is still open today counts more than one that is done.
+ * @returns {{before: string, name: string, after: string, id: number}} name: may be cut if the line is too long; id: the plan that the line is about, or 0
+ */
+export function homeLine(plans, forms, today) {
+  const line = (before, name = '', after = '', id = 0) => ({ before, name, after, id });
+  if (plans.length === 1) return line(nextWords(plans[0].plan, forms, today));
+  const all = plans.map(({ id, plan }) => ({ id, plan, ...standsAt(plan, forms, today) })), open = all.filter((p) => p.kind === 'today');
+  if (open.length === 1) return line('Practice today: ', open[0].plan.choice.name || shortName(forms.find((f) => f.id === leading(open[0].plan.choice)[0])), `, about ${open[0].minutes} minutes`, open[0].id);
+  if (open.length) return line(`Practice today: ${open.length} plans, about ${open.reduce((n, p) => n + p.minutes, 0)} minutes`);
+  const [first] = all.filter((p) => p.kind === 'done').concat(all.filter((p) => p.kind === 'next').sort((a, b) => (a.day < b.day ? -1 : 1)));
+  return line(first ? `My practice plans: ${first.words}` : 'My practice plans are over: make a new one');
 }
 
 export const setDone = (plan, day, on) => ({ ...plan, done: on ? [...new Set([...plan.done, day])].sort() : plan.done.filter((d) => d !== day) });
 
-/** The rest spread again from today on, also for a changed choice. What is done stays done: a day that was checked before its date counts as today. */
+/** The rest spread again from today on, also for a changed choice. What is done stays done: a day that was checked before its date counts as today.
+ *  apart: a part that was done after a missed one is not learned again. Plans that were spread before this rule do not have it: their open days, and the
+ *  checkmarks on them, belong to the days as they were worked out then. */
 export function spreadAgain(plan, today, forms, choice = plan.choice) {
   const done = planOf(plan, forms).sessions.filter((s) => s.done).map((s) => ({ d: s.day > today ? today : s.day, t: s.tasks })).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
   const next = done.some((s) => s.d === today) ? addDays(today, 1) : today, start = choice.from > next ? choice.from : next;   // a first day that is still to come stays
-  return { ...newPlan(choice, plan), start, kept: done };
+  return { ...newPlan(choice, plan), start, kept: done, ...(done.length && { apart: true }) };
 }
 
 /** Is there nothing left to do in it? The day has come, or, without a date, every day is checked off. What comes next is a new plan, without the old days. */
@@ -318,7 +355,7 @@ export const isOver = (plan, today, forms) => (plan.choice.aim === 'none' ? plan
 export function afterwards(plan, forms) {
   const entries = sorted(plan.choice.forms), of = new Map(forms.map((f) => [f.id, f])), done = planOf(plan, forms).sessions.filter((s) => s.done).map((s) => ({ d: s.day, t: s.tasks }));
   const parts = Object.fromEntries(entries.map(([id]) => [id, partsByNumber(id, of.get(id).moves)]));
-  return Object.fromEntries(standing(entries, parts, {}, done, 0).map((f) => [f.id, f.runs && f.steps > 1 ? 'known' : f.state]));
+  return Object.fromEntries(standing(entries, parts, {}, done, 0, true).map((f) => [f.id, f.runs && f.steps > 1 ? 'known' : f.state]));
 }
 
 /** The movements somebody was not sure about in "Test yourself", kept with the plan until the next test of that form. */
@@ -347,23 +384,21 @@ function readOne(raw) {
   const choice = readChoice(raw?.choice);
   if (!choice || !isDay(raw.start) || !Array.isArray(raw.kept) || !Array.isArray(raw.done)) return null;
   const kept = raw.kept.slice(0, 400).filter((s) => isDay(s?.d) && Array.isArray(s.t)).map((s) => ({ d: s.d, t: s.t.map(readTask).filter(Boolean) })).filter((s) => s.t.length);
-  const plan = { ...newPlan(choice, { code: typeof raw.code === 'string' && /^[a-z\d]{1,8}$/.test(raw.code) && raw.code }), start: raw.start, kept, done: [...new Set(raw.done.filter(isDay))].sort() };
+  const plan = { ...newPlan(choice, { code: typeof raw.code === 'string' && /^[a-z\d]{1,8}$/.test(raw.code) && raw.code }), start: raw.start, kept, done: [...new Set(raw.done.filter(isDay))].sort(), ...(raw.apart === true && { apart: true }) };
   const marks = raw.marks && typeof raw.marks === 'object' ? Object.keys(choice.forms).filter((id) => Object.hasOwn(raw.marks, id) && Array.isArray(raw.marks[id])) : [];
   return marks.reduce((p, id) => setMarks(p, id, raw.marks[id].filter((n) => Number.isInteger(n) && n > 0 && n < 100)), plan);
 }
 const IDS = Array.from({ length: MOST_PLANS }, (_, i) => i + 1);
-/** All plans of a browser, the one that was open last first: [{ id, plan }]. That one is written as the only plan was before there could be several, so a plan
- *  from that time is simply the first; the others stand behind it under "more". */
-export function readPlans(text) {
-  let raw = null;
-  try { raw = JSON.parse(text); } catch { return []; }
-  if (raw?.version !== 1) return [];
-  const plans = [];
-  for (const one of [raw, ...(Array.isArray(raw.more) ? raw.more : [])]) {
-    const plan = readOne(one), free = IDS.filter((id) => !plans.some((p) => p.id === id));
-    if (plan && free.length) plans.push({ id: free.includes(one.id) ? one.id : free[0], plan });
+/** All plans of a browser, the one that was open last first: [{ id, plan }]. That one stands alone under the name from the time when there could be only one:
+ *  a tab that is still open from then reads and writes it there, without a number, and knows nothing of the others. They stand under MORE_KEY. */
+export function readPlans(text, others = null) {
+  const parse = (json) => { try { const raw = JSON.parse(json); return raw?.version === 1 ? raw : null; } catch { return null; } }, more = parse(others)?.more, plans = [];
+  for (const raw of [parse(text), ...(Array.isArray(more) ? more : [])]) {
+    const plan = readOne(raw), id = IDS.includes(raw?.id) ? raw.id : 0;
+    if (plan && !(id && plans.some((p) => p.id === id))) plans.push({ id, plan });   // the same number twice: another tab is just writing, and the first is the new one
   }
-  return plans;
+  for (const one of plans) one.id = one.id || IDS.find((id) => !plans.some((p) => p.id === id)) || 0;
+  return plans.filter((p) => p.id);
 }
 export const readPlan = (text) => readPlans(text)[0]?.plan || null;
 
@@ -372,18 +407,24 @@ export const readPlan = (text) => readPlans(text)[0]?.plan || null;
 export function createPlanStore(source = () => globalThis.localStorage) {
   let state = 'ok';
   const all = () => {
-    let text = null;
-    try { text = source().getItem(STORAGE_KEY); } catch { state = 'refused'; return []; }
-    const plans = text === null ? [] : readPlans(text);
-    state = text !== null && !plans.length ? 'broken' : 'ok';
+    let kept = [];
+    try { kept = [STORAGE_KEY, MORE_KEY].map((key) => source().getItem(key)); } catch { state = 'refused'; return []; }
+    const plans = readPlans(...kept);
+    state = !plans.length && kept.some((text) => text !== null) ? 'broken' : 'ok';
     return plans;
   };
   const write = (plans) => {
-    const [first, ...more] = plans.map(({ id, plan }) => ({ id, ...plan }));
+    const [first, ...more] = plans.map(({ id, plan }) => ({ id, ...plan })), text = (value) => value && JSON.stringify({ version: 1, ...value });
+    const put = (key, value) => { if (value) source().setItem(key, value); else source().removeItem(key); };
+    let before = null;
     try {
-      if (first) source().setItem(STORAGE_KEY, JSON.stringify({ version: 1, ...first, ...(more.length ? { more } : {}) })); else source().removeItem(STORAGE_KEY);
+      before = source().getItem(MORE_KEY);
+      put(MORE_KEY, text(more.length && { more })); put(STORAGE_KEY, text(first));
       state = 'ok'; return true;
-    } catch { state = 'refused'; return false; }
+    } catch {
+      try { put(MORE_KEY, before); } catch { /* it is as it was */ }
+      state = 'refused'; return false;
+    }
   };
   return {
     get state() { return state; },
@@ -404,10 +445,15 @@ export function createPlanStore(source = () => globalThis.localStorage) {
 /** "Taegeuk 4" for Taegeuk Sa Jang, as the lessons' numbers are known; other forms have only their name. */
 export const shortName = (form) => numberName(form.id) || form.name;
 export const listed = (list) => (list.length < 3 ? list.join(' and ') : `${list.slice(0, -1).join(', ')}, and ${list[list.length - 1]}`);
-/** What a plan is called: by its name, or by its form ("Taegeuk 2, new"). Of several forms the one to learn stands for all. */
-export function formsTitle({ forms: chosen }, forms) {
-  const list = sorted(chosen), [id, state] = list.find(([, s]) => s === 'new') || list.find(([, s]) => s === 'gaps') || list[list.length - 1], name = shortName(forms.find((f) => f.id === id)), others = list.length - 1;
-  return others ? `${name} and ${others === 1 ? '1 other form' : `${others} other forms`}` : name + { new: ', new', gaps: ', with gaps', known: '' }[state];
+/** The form that stands for a plan: of several the one to learn, then one with gaps, then the last. */
+const leading = ({ forms }) => { const list = sorted(forms); return list.find(([, s]) => s === 'new') || list.find(([, s]) => s === 'gaps') || list[list.length - 1]; };
+/** What a plan is called without a name: "Taegeuk 2, new", "Taegeuk 4, with Taegeuk 1 to 3", "Koryo, with 8 more forms". */
+export function formsTitle(choice, forms) {
+  const [id, state] = leading(choice), nameOf = (one) => shortName(forms.find((f) => f.id === one)), name = nameOf(id), others = sorted(choice.forms).map(([one]) => one).filter((one) => one !== id);
+  if (!others.length) return name + { new: ', new', gaps: ', with gaps', known: '' }[state];
+  const [series, ...rest] = [id, ...others].map((one) => /^(.+) (\d+)$/.exec(nameOf(one)) || []), numbers = rest.map(([, , n]) => Number(n));
+  const row = series[1] && rest.every(([, kind]) => kind === series[1]) && numbers.every((n, i) => !i || n === numbers[i - 1] + 1);
+  return `${name}, with ${row ? `${series[1]} ${numbersInWords(numbers)}` : others.length === 1 ? '1 more form' : `${others.length} more forms`}`;
 }
 export const planTitle = (choice, forms) => choice.name || formsTitle(choice, forms);
 /** "1 to 3, 7, and 9" */

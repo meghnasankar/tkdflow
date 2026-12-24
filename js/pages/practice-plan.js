@@ -1,7 +1,7 @@
 /* "Practice plan for a test or tournament" (practice-plan.html). What comes on which day is worked out in js/lib/practice-plan.js; here are the choices,
    the plan on the page, and what happens when somebody checks off a day or missed some. The page shows one plan. This browser keeps up to six,
    for the groups of a teacher or for two children; with two or more, a list stands above. A plan that came with a link is only shown: it is not kept before
-   somebody presses "Use this plan", and then it stands beside the others. */
+   somebody presses "Use this plan", and then it stands beside the others. It has the days of the one who sent it, because the paper has them too. */
 import { loadJSON } from '../lib/data.js';
 import { validateForms } from '../lib/validators.js';
 import { h, replaceChildren } from '../lib/dom.js';
@@ -15,7 +15,7 @@ import { downloadCalendar } from '../lib/event-calendar.js';
 import { planCalendar } from '../lib/practice-calendar.js';
 import { qrCode } from '../lib/qr.js';
 import { codePicture } from '../lib/qr-picture.js';
-import { AIMS, DAYS_A_WEEK, MINUTES, MOST_PLANS, STORAGE_KEY, USUAL, addDays, addressOf, afterwards, choiceProblem, choiceWords, cleanName, createPlanStore, dayWords, isOver, linkCode, listed, localDay, newCode, newPlan, planCode, planOf, planTitle, formsTitle, practiceDays, readAddress, sameChoice, setDone, dayText, linesOf, shortName, spreadAgain, whereNow } from '../lib/practice-plan.js';
+import { AIMS, DAYS_A_WEEK, MINUTES, MORE_KEY, MOST_PLANS, STORAGE_KEY, USUAL, addDays, addressOf, afterwards, choiceProblem, choiceWords, cleanName, createPlanStore, dayWords, firstDay, isOver, keepsLink, linkCode, linkOf, listed, localDay, newCode, newPlan, planCode, planOf, planTitle, formsTitle, practiceDays, readAddress, sameDays, setDone, dayText, linesOf, shortName, spreadAgain, standWords, whereNow } from '../lib/practice-plan.js';
 
 const $ = (id) => document.getElementById(id);
 const store = createPlanStore();
@@ -23,9 +23,10 @@ const STATE_WORDS = { new: 'New', gaps: 'Has gaps', known: 'I know it' };
 let forms = [], school = null, today = localDay();
 let mine = null, at = 0, got = null;   // the plan of this browser that is open, its number in the list, and one that came with the link
 let adding = false;               // the choices are for one more plan: the open one stays as it is
-let began = '';                   // the first day of a plan from a link, if it has passed
+let began = '';                   // the first day of a plan from a link, if some of its practice days have passed
 let unsaved = false;              // the browser refused to keep the last change: what is on the page is newer than what is stored
-let draft = null, openWeeks = null, shown = null, copies = 0;
+let draft = null, before = null;  // the choices that are being made, and those of the plan that they change
+let openWeeks = null, shown = null, copies = 0;
 const of = (id) => forms.find((f) => f.id === id);
 const short = (day) => dayWords(day, { weekday: 'short', month: 'short', day: 'numeric' });
 const title = (plan) => together(planTitle(plan.choice, forms));
@@ -58,7 +59,7 @@ function tick(session, key, words) {
 let early = '';
 function renderToday(view, plan) {
   const { choice } = view, now = whereNow(plan, today), parts = [];
-  const block = (title, session, ticked) => [h('h3', {}, title), h('p', { class: 'pp-small' }, minutes(session)), tasksOf(session, choice.aim), ticked && !got && tick(session, 'today', 'Done')];
+  const block = (title, session, ticked) => [h('h3', {}, title), h('p', { class: 'pp-small' }, minutes(session), !session.done && '. Warm up first, and stop if something hurts.'), tasksOf(session, choice.aim), ticked && !got && tick(session, 'today', 'Done')];
   if (choice.date === today) parts.push(h('h3', {}, `Today is your ${AIMS[choice.aim].toLowerCase()}`), h('p', {}, 'Do your form once if you like. If you slip later, go on with the next move.'));
   else if (choice.date && choice.date < today) parts.push(h('h3', {}, 'The day has passed'), h('p', {}, 'Make a new plan when you know what comes next. It takes the place of this one.'));
   else {
@@ -99,26 +100,34 @@ function renderWeeks(view, plan) {
       h('summary', { 'data-fk': `week:${week}` }, h('h3', {}, `Week ${week}`), h('span', {}, `${dayWords(start, { month: 'short', day: 'numeric' })} to ${dayWords(end, { month: 'short', day: 'numeric' })}`), !got && h('span', { class: 'pp-week-done' }, `${done} of ${days.length} done`)),
       h('ol', { class: 'pp-days-list' }, days.map((s, i) => h('li', { class: s.done ? 'pp-day is-done' : 'pp-day' },
         h('div', { class: 'pp-day-head' }, got ? [h('span', { class: 'pp-box', 'aria-hidden': 'true' }), h('strong', {}, short(s.day))] : tick(s, `day:${s.kept ? `kept-${week}-${i}` : s.day}`, [short(s.day), h('span', { class: 'sr-only' }, ', done')]), h('span', { class: 'pp-small' }, minutes(s))),
-        tasksOf(s, view.choice.aim)))));
+        tasksOf(s, view.choice.aim))), week === weeks[weeks.length - 1] && view.choice.date && h('li', { class: 'pp-the-day' }, h('strong', {}, `${short(view.choice.date)}: ${AIMS[view.choice.aim].toLowerCase()}`))));
   }));
 }
 
 /** All plans of this browser, as soon as there are two. */
 function renderPlans() {
   const kept = got || unsaved ? [] : store.all().sort((a, b) => a.id - b.id);
-  $('pp-plans').hidden = kept.length < 2; $('pp-plans-full').hidden = kept.length < MOST_PLANS;
+  $('pp-plans').hidden = kept.length < 2; $('pp-plans-full').hidden = kept.length < MOST_PLANS; $('pp-plans-more').hidden = kept.length >= MOST_PLANS;
+  if ($('pp-link').closest('li')) { forgetLink(); linkBeside(); }   // its row is drawn again. Under the open plan the link of another one would be wrong
   replaceChildren($('pp-plans-list'), kept.map(({ id, plan }) => {
     const { choice } = plan, name = title(plan), button = (words, key, on) => h('button', { type: 'button', class: 'btn btn-secondary btn-sm', 'data-fk': `plan:${id}:${key}`, 'aria-label': `${words}: ${name}`, on: { click: on } }, words);
     return h('li', { class: id === at ? 'pp-plans-one is-open' : 'pp-plans-one', 'aria-current': id === at ? 'true' : null },
-      h('p', {}, h('strong', {}, name), ' ', h('span', { class: 'pp-small' }, [id === at && 'Open below', choice.name && together(formsTitle(choice, forms)), AIMS[choice.aim] + (choice.date ? `, ${dayWords(choice.date, { month: 'short', day: 'numeric' })}` : '')].filter(Boolean).join(' · '))),
-      h('p', { class: 'pp-plans-do' }, id !== at && button('Open', 'open', () => openPlan(id)), button('Print', 'print', () => { openPlan(id); window.print(); }), button('Delete', 'delete', () => remove(id))));
+      h('p', {}, h('strong', {}, name), ' ', h('span', { class: 'pp-stands' }, standWords(plan, forms, today)), ' ', h('span', { class: 'pp-small' }, [id === at && 'Open below', choice.name && together(formsTitle(choice, forms)), AIMS[choice.aim] + (choice.date ? `, ${dayWords(choice.date, { month: 'short', day: 'numeric' })}` : '')].filter(Boolean).join(' · '))),
+      h('p', { class: 'pp-plans-do' }, id !== at && button('Open', 'open', () => openPlan(id)), button('Print', 'print', () => printOne(id)), button('Copy link', 'copy', (e) => copyLink(plan, name, e.target.closest('li'))), button('Delete', 'delete', () => remove(id))));
   }));
+}
+
+/** Prints a plan of the list. It has to be the open one for that; the person stays at the button. */
+function printOne(id) {
+  const key = `plan:${id}:print`;
+  if (id !== at) { take(id); openWeeks = null; if (mine) store.save(mine, at); forgetLink(); say(''); redraw(key); focusTarget(findKey($('pp-plans'), key)); }
+  if (id === at) window.print();   // otherwise another tab has deleted it
 }
 
 /** On paper: the code that opens this plan, and where the pages are that its lines name. Drawn only when the plan has changed. */
 let onPaper = '';
-function renderPaper({ choice }, { sessions }) {
-  const link = location.origin + location.pathname + addressOf(choice), code = link === onPaper ? null : qrCode(link);
+function renderPaper(view, { sessions }) {
+  const { choice } = view, link = location.origin + location.pathname + linkOf(view), code = link === onPaper ? null : qrCode(link);
   if (link !== onPaper) replaceChildren($('pp-code'), code && code.length <= FINEST && [codePicture(code, 'pp-code-svg', 'QR code with the link to this plan'), h('p', {}, 'Point a phone’s camera here to open this plan.')]);
   onPaper = link;
   const used = new Set(sessions.flatMap((s) => linesOf(s.tasks, forms, choice.aim).flat()).filter((piece) => piece.href).map((piece) => piece.href.split(/[?#]/)[0]));
@@ -137,18 +146,19 @@ function renderPlan() {
   $('pp-sum').textContent = choiceWords(view.choice, view.start, forms).replace(/(\d) (forms?|days|minutes)/g, '$1\u00a0$2').replace(/(Taegeuk) (?=\d)/g, '$1\u00a0');
   $('pp-blank').hidden = Boolean(view.choice.name);
   $('pp-got').hidden = !got;
-  const earlier = got && began && view.choice.from !== began;   // spread from today on, although it began before
+  const moved = got && began && view.choice.from !== began;   // it starts today, although the one who sent it began before
   $('pp-got-text').textContent = !got ? '' : [
-    earlier ? `This plan began on ${dayWords(began)}. Here its days are spread again from today on.` : !first ? '' : first < today ? `It began on ${dayWords(first)}.` : `It begins ${first > today ? `on ${dayWords(first)}` : 'today'}.`,
-    full ? 'This browser already keeps six plans, and that is all it can keep. Delete one of them, then open the link again.' : mine ? 'It is not kept yet. If you use it, it stands beside your own plans.' : 'Press the button to keep it in this browser and check off the days.'].filter(Boolean).join(' ');
-  $('pp-got-use').hidden = Boolean(full); $('pp-got-began').hidden = !earlier;
+    moved ? 'It starts today now. Its days are not the same as on the printed plan.' : got && began ? `It began on ${dayWords(began)}. Its days are the same as on the printed plan, unless the plan was changed later.` : !first ? '' : `It begins ${first > today ? `on ${dayWords(first)}` : 'today'}.`,
+    full ? 'This browser already keeps six plans, and that is all it can keep. Delete one of them, then open the link again.' : mine ? 'It is not kept yet. If you use it, it stands beside your own plans.' : 'Press “Use this plan” to keep it in this browser and check off the days.'].filter(Boolean).join(' ');
+  $('pp-got-use').hidden = Boolean(full); $('pp-got-began').hidden = !(got && began);
+  $('pp-got-began').textContent = moved ? 'Back to the days as they were sent' : 'Start it today instead';
   $('pp-got-own').textContent = mine ? 'Go to my own plan' : 'Make a plan of my own';
   renderPlans(); renderPaper(view, plan);
   renderToday(view, plan); renderFit(view, plan); renderWeeks(view, plan);
   if (!view.kept.length && begins && dayText(begins) > addDays(view.start, 7)) $('pp-sum').textContent += ` · begins on ${dayWords(dayText(begins))}, twelve weeks before the day`;
   else if (!view.kept.length && view.choice.from > today && first) $('pp-sum').textContent += ` · begins on ${dayWords(first)}`;
   $('pp-change').hidden = $('pp-delete').hidden = Boolean(got);
-  $('pp-another').hidden = Boolean(got) || unsaved || store.state === 'refused' || isOver(mine, today, forms) || !store.free();
+  $('pp-another').hidden = Boolean(got) || unsaved || !$('pp-plans').hidden || store.state === 'refused' || isOver(mine, today, forms) || !store.free();
   $('pp-change').textContent = mine && isOver(mine, today, forms) ? 'Make a new plan' : 'Change the plan';
   $('pp-calendar').hidden = !plan.sessions.some((s) => !s.done && s.day >= today);
   $('pp-print').hidden = !plan.sessions.length;
@@ -168,7 +178,7 @@ function keep(plan, id = at || store.free() || 1) {
   mine = plan; at = id; adding = false;
   unsaved = !store.save(plan, id);
   // Without storage the address keeps at least the choices, for a reload.
-  history.replaceState(null, '', location.pathname + (unsaved ? addressOf(plan.choice) : ''));
+  history.replaceState(null, '', location.pathname + (unsaved ? linkOf(plan) : ''));
 }
 /** Another tab may have changed the plan since: its version counts, unless this one could not be stored. */
 function latest() {
@@ -190,10 +200,9 @@ function spread() {
   if (same) keep(spreadAgain(mine, today, forms));
   openWeeks = null;
   redraw('spread');
-  $('pp-today').scrollIntoView?.({ block: 'start', behavior: 'instant' });   // the button is gone; what counts now is what comes today
-  if (!same) { say(OTHER); return; }
   const { next, today: now } = whereNow(shown, today);
-  say(!next && !now ? 'No practice days are left.' : mine.choice.date ? 'The rest is spread over the days that are left.' : `The plan goes on. It is four weeks long, from ${dayWords(mine.start)}.`);
+  say(!same ? OTHER : !next && !now ? 'No practice days are left.' : mine.choice.date ? 'The rest is spread over the days that are left.' : `The plan goes on. It is four weeks long, from ${dayWords(mine.start)}.`);
+  $('pp-said').scrollIntoView?.({ block: 'start', behavior: 'instant' });   // the button is gone; what counts now is what comes today, below these words
 }
 
 /* ---------- the choices ---------- */
@@ -231,11 +240,14 @@ function fillSetup() {
   for (const box of boxes('pp-days')) box.checked = draft.days.includes(Number(box.value));
   for (const box of boxes('pp-minutes')) box.checked = Number(box.value) === draft.minutes;
   $('pp-date').value = draft.date; $('pp-date').setAttribute('min', addDays(today, 1));
-  $('pp-from').value = draft.from > today ? draft.from : today; $('pp-from').setAttribute('min', today); $('pp-from-field').hidden = begun() && mine.choice.from <= today;
+  const own = ownStart(), running = goesOn();
+  $('pp-from').value = own || (draft.from > today ? draft.from : today); $('pp-from').setAttribute('min', own || today); $('pp-from-field').hidden = running;
+  $('pp-from-hint').hidden = !own || running; $('pp-from-hint').textContent = own ? `The plan began on ${dayWords(own, { month: 'long', day: 'numeric' })}. To begin it again from the start, choose today.` : '';
   $('pp-name').value = draft.name || '';
   $('pp-back').hidden = !mine; $('pp-make').textContent = mine && !over && !adding ? 'Change my plan' : 'Make my plan';
   $('pp-setup-title').textContent = !mine ? 'Make a plan' : adding ? 'Make another plan' : over ? 'Make a new plan' : 'Change your plan';
-  renderStates(); renderAim(); sayDays();
+  $('pp-elsewhere').hidden = Boolean(mine);
+  renderStates(); renderAim(); sayDays(); sayAgain();
 }
 /** The form of the list, alone or with all before it in its style. Those are most likely known already. */
 function takeForms() {
@@ -248,7 +260,7 @@ function takeForms() {
 function takeSchool() {
   const ids = formsUpTo(school, Number($('pp-level').value)).forms, last = formsUpTo({ levels: [school.levels[Number($('pp-level').value)]] }, 0).forms;
   draft.forms = Object.fromEntries(ids.map((id) => [id, last.includes(id) ? 'new' : 'known']));
-  renderStates();
+  renderStates(); sayAgain();
 }
 function offerSchool() {
   school = createPlannerStore().load().list;   // only read: this page never saves it
@@ -268,8 +280,26 @@ function chooseDay(box) {
 
 const PROBLEMS = { forms: ['Choose at least one form first.', 'pp-form'], date: ['Choose the date, or “No date yet”.', 'pp-date'], past: ['This day has passed. Choose a day that is still to come.', 'pp-date'], today: ['That is today. Choose a later day, or “No date yet”.', 'pp-date'], far: ['That is more than a year away. Choose “No date yet” for now.', 'pp-date'], days: ['Choose 2 to 6 days a week.', 'pp-day-1'],
   begun: ['The first day has passed. Choose today or a later day.', 'pp-from'], late: ['That first day is more than a year away. Choose an earlier one.', 'pp-from'], order: ['The plan has to start before the day itself. Choose an earlier first day.', 'pp-from'] };
-/** Is something of the plan that is being changed done already? Then it goes on from today. A first day that is still to come (a day was done early) can be changed. */
-const begun = () => Boolean(mine && !adding && !isOver(mine, today, forms) && planOf(mine, forms).sessions.some((s) => s.done));
+/** Are the choices those of the open plan? Not for one more plan, and not when its day has passed. */
+const changing = () => Boolean(mine && !adding && !isOver(mine, today, forms));
+/** Is something of the plan that is being changed done already? A first day that is still to come (a day was done early) can be changed then too. */
+const begun = () => changing() && planOf(mine, forms).sessions.some((s) => s.done);
+/** Then it goes on from today, and there is no first day to choose. */
+const goesOn = () => begun() && mine.choice.from <= today;
+/** The first day of a plan that is being changed, if it has passed and nothing is checked off: it may stay. A teacher checks off nothing, and the class goes on. */
+const ownStart = () => (changing() && !begun() && firstDay(mine) < today ? firstDay(mine) : '');
+/** The choices as they stand in the fields. */
+function chosen() {
+  const { name, ...rest } = draft, typed = cleanName($('pp-name').value);
+  return { ...rest, date: draft.aim === 'none' ? '' : $('pp-date').value, from: goesOn() ? firstDay(mine) : $('pp-from').value || today, ...(typed && { name: typed }) };
+}
+/** Before the button: what happens to the days, as soon as a choice changes them and some are checked off. */
+function sayAgain() {
+  const next = begun() && chosen(), again = Boolean(next) && !sameDays(next, before);
+  $('pp-again').hidden = !again;
+  $('pp-again').textContent = !again ? '' : `Days that you checked off stay. All other days are planned again from ${fromWhen(spreadAgain(mine, today, forms, next).start)}.${whereNow(planOf(mine, forms), today).missed ? ' Did you practice on a day that is not checked? Check it off first.' : ''}`;
+}
+const fromWhen = (day) => (day <= today ? 'today' : day === addDays(today, 1) ? 'tomorrow' : dayWords(day));
 /** Says what is missing below its field, because the page goes there and a phone shows no more than that; without a field above the buttons. */
 function tellProblem(text, field) {
   const line = $('pp-problem'), place = field && $(field).closest('.pp-field, fieldset');
@@ -279,18 +309,27 @@ function tellProblem(text, field) {
 function make(event) {
   event.preventDefault();
   today = localDay();
-  draft.date = draft.aim === 'none' ? '' : $('pp-date').value;
-  draft.from = $('pp-from').value || today; draft.name = cleanName($('pp-name').value);
-  if (!draft.name) delete draft.name;
-  const goesOn = begun(), running = goesOn && mine.choice.from <= today, [text, field] = PROBLEMS[choiceProblem({ ...draft, from: running ? today : draft.from }, today)] || [];
+  const next = chosen(), change = changing(), rename = change && sameDays(next, before), [text, field] = PROBLEMS[choiceProblem({ ...next, from: rename || goesOn() || next.from === ownStart() ? today : next.from }, today)] || [];
   tellProblem(text || '', field);
   if (field) { $(field).focus(); return; }
   if (adding && !store.free()) { tellProblem('This browser already keeps six plans. Go back to the plan and delete one first.'); return; }
-  if (goesOn) latest();
-  const fresh = newPlan({ ...draft }, mine && !adding && !isOver(mine, today, forms) ? { ...mine, code: planCode(mine) } : { code: newCode() });
-  keep(goesOn ? spreadAgain(mine, today, forms, { ...draft, from: running ? mine.choice.from : draft.from }) : fresh, adding ? store.free() : undefined);
+  let words = '';
+  if (rename) {   // the days, the checkmarks and the first day stay exactly as they are
+    const named = next.name !== before.name;
+    latest();
+    const { name, ...rest } = mine.choice;
+    keep({ ...mine, choice: named ? { ...rest, ...(next.name && { name: next.name }) } : mine.choice });
+    words = `${named ? 'The name is changed.' : 'Nothing is changed.'} The days stay as they were.`;
+  } else if (change) {
+    latest();
+    const again = begun();
+    const own = { ...mine, code: planCode(mine) };   // its calendar entries keep their marks
+    keep(again ? spreadAgain(own, today, forms, next) : newPlan(next, own));
+    words = `The plan is changed. ${again ? `The open days are planned again from ${fromWhen(mine.start)}. ` : ''}If others have the old link or paper, give them the new one.`;
+  } else keep(newPlan(next, { code: newCode() }), adding ? store.free() : undefined);
   got = null; openWeeks = null;
   show('plan');
+  say(words);
 }
 
 /* ---------- which part of the page is shown ---------- */
@@ -298,6 +337,7 @@ function make(event) {
 function show(part, { focus = true } = {}) {
   $('pp-plan').hidden = part !== 'plan'; $('pp-setup').hidden = part !== 'setup'; $('pp-separate-row').hidden = true;
   if (part === 'plan') adding = false;
+  document.documentElement.classList.toggle('plan-kept', part === 'plan' && !got);   // js/plan-early.js
   forgetLink(); say('');
   if (part === 'plan') renderPlan(); else fillSetup();
   if (!focus) return;
@@ -307,7 +347,7 @@ function show(part, { focus = true } = {}) {
 /** The choices of the own plan, to change them. After its day they are the beginning of the next plan. */
 function ownDraft() {
   const over = isOver(mine, today, forms);
-  return { ...mine.choice, forms: over ? afterwards(mine, forms) : { ...mine.choice.forms }, date: over ? '' : mine.choice.date, days: [...mine.choice.days] };
+  return { ...mine.choice, forms: over ? afterwards(mine, forms) : { ...mine.choice.forms }, date: over ? '' : mine.choice.date, days: [...mine.choice.days], from: firstDay(mine) };
 }
 /** A link that only names a form or a purpose, opened by somebody who has a plan: the plan stays, and a form that is not in it is offered in addition. */
 function besideOwn({ choice, over }) {
@@ -318,7 +358,7 @@ function besideOwn({ choice, over }) {
     return;
   }
   const alone = { ...emptyDraft(), ...choice }, room = store.free() > 0;
-  draft = ownDraft();
+  draft = ownDraft(); before = ownDraft();
   for (const id of added) draft.forms[id] = choice.forms[id];
   $('pp-over').textContent = `You already have a plan. ${listed(added.map((id) => shortName(of(id))))} ${added.length === 1 ? 'is' : 'are'} added to its forms here. Press “Change my plan” to keep that,${room ? ' “Make a separate plan” to plan it by itself,' : ''} or “Back to the plan” to leave it as it was.`;
   $('pp-over').hidden = false;
@@ -341,7 +381,7 @@ function openPlan(id, options) {
 function change() {
   if (mine) latest();
   adding = false;
-  draft = mine ? ownDraft() : emptyDraft();
+  draft = mine ? ownDraft() : emptyDraft(); before = mine && ownDraft();
   $('pp-over').hidden = true;
   show('setup');
 }
@@ -372,14 +412,25 @@ function remove(id = at) {
 /* ---------- link, paper, calendar ---------- */
 
 function forgetLink() { copies += 1; $('pp-copied').textContent = ''; $('pp-copy-box').hidden = true; }
-async function copyLink() {
-  const { choice } = got || mine, url = location.origin + location.pathname + addressOf(choice), turn = ++copies, { ok } = await copyText(url, { clipboard: navigator.clipboard });
+/** The line about the link stands in the row of the list where the button was pressed, or under the buttons of the open plan. */
+function linkBeside(row) {
+  const line = $('pp-link');
+  if (row) row.append(line); else if ($('pp-tools').nextElementSibling !== line) $('pp-tools').after(line);
+}
+/** Copies the link of the plan that is open, or of one of the list. What is said about it stands beside the button that was pressed. */
+async function copyLink(plan, name = '', row = null) {
+  const url = location.origin + location.pathname + linkOf(plan);
+  forgetLink(); linkBeside(row);
+  const turn = copies;
+  const { ok } = await copyText(url, { clipboard: navigator.clipboard });
   if (turn !== copies) return;
-  $('pp-copied').textContent = ok ? 'Link copied. It opens this plan without your checkmarks.' : 'The link could not be copied by itself. Copy it from the box.';
+  $('pp-copied').textContent = ok ? `${name ? `Link to “${name}” copied` : 'Link copied'}. It opens this plan without your checkmarks.` : 'The link could not be copied by itself. Copy it from the box.';
   $('pp-copy-box').hidden = ok;
+  if (ok) $('pp-copied').scrollIntoView?.({ block: 'nearest', behavior: 'instant' });   // on a phone it can stand just below the screen
   if (!ok) { $('pp-url').value = url; $('pp-url').focus(); $('pp-url').select?.(); }
 }
 function saveCalendar() {
+  forgetLink(); linkBeside();
   downloadCalendar(planCalendar(shown, (got || mine).choice, forms, today), 'tkdflow-practice-plan.ics');
   $('pp-copied').textContent = 'The file has every day that is still to come. Open it to add them to your calendar. They do not change when you change the plan. If you change it and add a new file, delete the old days from your calendar first.';
 }
@@ -398,22 +449,27 @@ function listen() {
   $('pp-days').addEventListener('change', ({ target }) => chooseDay(target));
   $('pp-minutes').addEventListener('change', ({ target }) => { draft.minutes = MINUTES.find((n) => n === Number(target.value)) || USUAL.minutes; });
   $('pp-back').addEventListener('click', () => show('plan'));
-  $('pp-change').addEventListener('click', change); $('pp-delete').addEventListener('click', () => remove()); $('pp-another').addEventListener('click', () => another()); $('pp-separate').addEventListener('click', () => another(separate));
-  $('pp-got-began').addEventListener('click', () => { got = newPlan({ ...got.choice, from: began }, got); openWeeks = null; redraw(); focusTarget($('pp-plan-title')); });
+  $('pp-change').addEventListener('click', change); $('pp-delete').addEventListener('click', () => remove()); $('pp-another').addEventListener('click', () => another()); $('pp-another-list').addEventListener('click', () => another()); $('pp-separate').addEventListener('click', () => another(separate));
+  $('pp-got-began').addEventListener('click', () => {   // the days of the one who sent it, or from today
+    const sent = got.choice.from === began;
+    got = newPlan({ ...got.choice, from: sent ? today : began }, got); openWeeks = null; redraw();
+    say(sent ? 'The plan starts today now.' : 'These are the days as they were sent.');
+  });
+  for (const type of ['input', 'change']) $('pp-setup').addEventListener(type, sayAgain);
   $('pp-got-use').addEventListener('click', useGot); $('pp-got-own').addEventListener('click', leaveGot);
   $('pp-print').addEventListener('click', () => window.print());
-  $('pp-copy').addEventListener('click', copyLink); $('pp-calendar').addEventListener('click', saveCalendar);
+  $('pp-copy').addEventListener('click', () => copyLink(got || mine)); $('pp-calendar').addEventListener('click', saveCalendar);
   // Another link opened in this tab: if only the name after the "#" differs, the browser does not load the page again by itself.
   window.addEventListener('hashchange', () => { if (new URLSearchParams(location.hash.slice(1)).has('name')) location.reload(); });
   // Another tab changed the plan. Choices that are being made here stay as they are.
   window.addEventListener('storage', (e) => {
-    if ((e.key !== STORAGE_KEY && e.key !== null) || unsaved) return;
+    if (![STORAGE_KEY, MORE_KEY, null].includes(e.key) || unsaved) return;
     const had = at, kept = store.all();
     if (store.state === 'broken') return;
     take(had);
     if (!$('pp-setup').hidden) {   // a plan that came or went meanwhile is not the one that is being made here
       if (at !== had || !kept.length) adding = Boolean(mine);
-      $('pp-back').hidden = !mine; return;
+      $('pp-back').hidden = !mine; sayAgain(); return;
     }
     if (at !== had) openWeeks = null;
     if (got || mine) redraw(); else { draft = emptyDraft(); show('setup', { focus: false }); }
@@ -443,9 +499,13 @@ async function start() {
   $('pp-over').textContent = notes.join(' '); $('pp-over').hidden = !notes.length;
   $('pp-wait').hidden = true;
   if (asked) {
-    const ids = Object.keys(asked.choice.forms), same = asked.whole && kept.find(({ plan }) => sameChoice(plan.choice, asked.choice, today));
+    const ids = Object.keys(asked.choice.forms), same = asked.whole && kept.find(({ plan }) => keepsLink(plan, asked, today));
     if (same) { openPlan(same.id, { focus: false }); say('This browser already keeps this plan. Here it is, with your checkmarks.'); return; }
-    if (asked.whole) { got = newPlan(asked.choice, { code: linkCode(asked.choice) }); began = asked.began || ''; }
+    if (asked.whole) {
+      const sent = asked.began && newPlan({ ...asked.choice, from: asked.began }, { code: linkCode(asked.choice) });
+      began = sent && planOf(sent, forms).sessions[0]?.day < today ? asked.began : '';
+      got = began ? sent : newPlan(asked.choice, { code: linkCode(asked.choice) });
+    }
     const has = kept.find(({ plan }) => ids.length && !isOver(plan, today, forms) && ids.every((id) => plan.choice.forms[id]));   // of several plans the one with this form
     if (!got && has) take(has.id);
   }

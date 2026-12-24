@@ -1009,3 +1009,10 @@ test('the referee’s words: each with its Korean letters and what it means, and
   }finally{for(const [k,d] of was)if(d)Object.defineProperty(globalThis,k,d);else delete globalThis[k];env.restore();}
  }
 });
+
+test('somebody who only watches finds three ways on the first screen of the guide: what scores, the words, who wins',()=>{
+ const html=readFileSync(new URL('../referee-guide.html',import.meta.url),'utf8'),hero=html.slice(html.indexOf('<div class="page-hero">'),html.indexOf('</div></div>',html.indexOf('<div class="page-hero">')));
+ const line=hero.match(/<\/h1><p class="rg-forms">[^]*?<\/p><p class="rg-watch">([^]*?)<\/p>/)[1];assert.equal(line.replace(/<[^>]+>/g,''),'Is it your first match as a spectator? Read these three: what scores, the referee’s words, who wins.');
+ const title=id=>html.match(new RegExp(`<h2 id="${id}-title">([^<]+)<`))[1];
+ assert.deepEqual([...line.matchAll(/<a href="#([^"]+)">([^<]+)</g)].map(m=>[m[2],title(m[1])]),[['what scores','What scores'],['the referee’s words','Commands'],['who wins','How a round and a match are won']]);
+});

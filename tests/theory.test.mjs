@@ -157,6 +157,14 @@ test('another Korean name for the same technique is right too: on the screen, in
   assert.equal(answerText(askAs(find('wt', 'koryo', 'word:ageumson-ap-chigi:ko'), 'say').answers), 'Ageumson-ap-chigi, or Kaljaebi (in the lessons)');
 });
 
+test('blue, red and the penalty are no commands: they are asked as words of a match', () => {
+  const asks = new Map(data.forms.filter((f) => f.org === 'wt').flatMap((f) => questionsFor(data, glossary, 'wt', f.id)).map((q) => [q.id, q.ask]));
+  for (const [id, term, english] of [['chung', 'Chung', 'Blue'], ['hong', 'Hong', 'Red'], ['gam-jeom', 'Gam-jeom', 'Penalty']]) {
+    assert.equal(asks.get(`word:${id}:en`), `In a match, what does “${term}” mean?`); assert.equal(asks.get(`word:${id}:ko`), `In a match, which word means “${english}”?`);
+  }
+  assert.equal(asks.get('word:kal-yeo:en'), 'What does the command “Kal-yeo” mean?');
+});
+
 test('a command is asked as a command, and no name that means two words is asked from English', () => {
   assert.equal(find('wt', 'taegeuk-1', 'word:ba-ro:ko').ask, 'Which command means “Return”?'); assert.equal(find('wt', 'taegeuk-1', 'word:ba-ro:en').ask, 'What does the command “Ba-ro” mean?');
   // The lessons call ITF's side block an outside block, and ITF has another block of that name.

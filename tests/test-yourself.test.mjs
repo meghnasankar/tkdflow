@@ -383,22 +383,22 @@ test('the link goes on with a test that is not finished, starts a finished one a
 });
 
 /* ---------- the practice plan ---------- */
-const PLAN = 'tkdflow.practicePlan.v1', plan = (forms, name) => ({ choice: { forms, aim: 'none', date: '', days: [1, 3], minutes: 20, from: '2026-12-24', ...(name && { name }) }, start: '2026-12-24', kept: [], done: [] });
+const PLAN = 'tkdflow.practicePlan.v1', MORE = 'tkdflow.practicePlan.more.v1', plan = (forms, name) => ({ choice: { forms, aim: 'none', date: '', days: [1, 3], minutes: 20, from: '2026-12-24', ...(name && { name }) }, start: '2026-12-24', kept: [], done: [] });
 async function withPlan(text, work, storage = {}, lists = true) {
-  const data = { [PLAN]: text }, before = globalThis.fetch, local = { getItem: (k) => data[k] ?? null, setItem: (k, v) => { data[k] = v; }, removeItem: (k) => { delete data[k]; }, ...storage };
+  const data = Array.isArray(text) ? { [PLAN]: text[0], [MORE]: text[1] } : { [PLAN]: text }, before = globalThis.fetch, local = { getItem: (k) => data[k] ?? null, setItem: (k, v) => { data[k] = v; }, removeItem: (k) => { delete data[k]; }, ...storage };
   globalThis.fetch = async (url) => (lists ? new Response(read(String(url).slice(1))) : new Response('', { status: 503 }));
   const p = await open('koryo', { local }); for (let i = 0; i < 20; i++) await new Promise((done) => setTimeout(done, 5));   // the plan's file is loaded only now
-  try { await work(p, () => JSON.parse(data[PLAN])); } finally { globalThis.fetch = before; }
+  try { await work(p, () => JSON.parse(data[PLAN]), () => JSON.parse(data[MORE]).more); } finally { globalThis.fetch = before; }
 }
 const keep = (p) => p.$('button.cp-to-plan');
 
 test('a plan with this form: the marked movements can be kept for it, and there is a way back; the other plans stay as they are', async () => {
   const green = plan({ 'taegeuk-1': 'new' }), mine = plan({ koryo: 'gaps' }, 'Mia');
-  await withPlan(JSON.stringify({ version: 1, id: 1, ...green, more: [{ id: 2, ...mine }] }), (p, kept) => {
+  await withPlan([JSON.stringify({ version: 1, id: 1, ...green }), JSON.stringify({ version: 1, more: [{ id: 2, ...mine }] })], (p, kept, others) => {
     p.toggle.click(); assert.equal(keep(p).hidden, true, 'nothing is marked yet'); for (const place of ['#cp-test', '#cp-result']) assert.ok([...p.$(place).querySelectorAll('a')].some((a) => a.getAttribute('href') === '/practice-plan.html?plan=2'), place);
     for (const n of [1, 2, 3]) { p.button(n).click(); p.mark(n).click(); }
     const numbers = [...new Set([1, 2, 3].map((n) => Number(/\d+/.exec(p.$(`#pose-${n} .cp-count`).textContent)?.[0])).filter(Boolean))];
-    assert.equal(keep(p).hidden, false); keep(p).click(); assert.equal(kept().id, 2); assert.deepEqual(kept().marks, { koryo: numbers }, 'numbers of movements, not of poses'); assert.deepEqual(kept().more, [{ id: 1, ...green }]);
+    assert.equal(keep(p).hidden, false); keep(p).click(); assert.equal(kept().id, 2); assert.deepEqual(kept().marks, { koryo: numbers }, 'numbers of movements, not of poses'); assert.deepEqual(others(), [{ id: 1, ...green }]);
     const said = p.$('#cp-result [role="status"]'); assert.match(said.textContent, /^Kept in your practice plan for Mia: movement/); p.mark(2).click(); assert.equal(said.textContent, '', 'the marks are others now');
   });
   // Everything known the next time: the old marks can go.
@@ -416,9 +416,9 @@ test('a plan whose day has come takes no marks, and the page promises only what 
   const from = (n) => addDays(localDay(), n), dated = (n, name, more = {}) => ({ ...plan({ koryo: 'known' }, name), ...more, start: from(-20), choice: { ...plan({ koryo: 'known' }, name).choice, aim: 'test', date: from(n), days: [0, 1, 2, 3, 4, 5], from: from(-20) } });
   const mark = (p) => { p.toggle.click(); p.button(2).click(); p.mark(2).click(); keep(p).click(); return p.$('#cp-result [role="status"]').textContent; };
   // Two children on one phone: Ben's plan was open last, but his test was four days ago. The list of forms may not arrive.
-  for (const lists of [true, false]) await withPlan(JSON.stringify({ version: 1, id: 1, ...dated(-4, 'Ben'), more: [{ id: 2, ...dated(30, 'Mia') }] }), (p, kept) => {
+  for (const lists of [true, false]) await withPlan([JSON.stringify({ version: 1, id: 1, ...dated(-4, 'Ben') }), JSON.stringify({ version: 1, more: [{ id: 2, ...dated(30, 'Mia') }] })], (p, kept, others) => {
     const said = mark(p); assert.match(said, /^Kept in your practice plan for Mia: movement/); assert.equal(/The plan names/.test(said), lists, 'without the list nobody knows what comes');
-    assert.equal(kept().id, 2); assert.ok(kept().marks.koryo.length); assert.ok(!('marks' in kept().more[0])); assert.ok([...p.$('#cp-result').querySelectorAll('a')].some((a) => a.getAttribute('href') === '/practice-plan.html?plan=2'));
+    assert.equal(kept().id, 2); assert.ok(kept().marks.koryo.length); assert.ok(!('marks' in others()[0])); assert.ok([...p.$('#cp-result').querySelectorAll('a')].some((a) => a.getAttribute('href') === '/practice-plan.html?plan=2'));
   }, {}, lists);
   await withPlan(JSON.stringify({ version: 1, ...dated(-4, 'Ben') }), (p) => { p.toggle.click(); assert.ok(!keep(p), 'nothing to keep them for'); });
   // The test is tomorrow: only the short, easy day is left.

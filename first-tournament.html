@@ -30,6 +30,7 @@
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/content.css">
 <link rel="stylesheet" href="/css/tournament.css">
+<noscript><link rel="stylesheet" href="/css/tournament-noscript.css"></noscript>
 <script type="module" src="/js/pages/first-tournament.js"></script>
 </head><body data-page="forms" data-paper="own">
 <!-- layout:header -->
@@ -66,6 +67,29 @@
    <p><strong>The organizer’s own information always comes first:</strong> the flyer, the event page or the packet. Rules, fees, deadlines and equipment differ between organizations, events and years. This guide says what to check. It does not confirm that anyone may enter. <a href="#ft-sources">Our sources, and when we read them</a></p>
   </div>
 
+  <form class="ft-context" id="ft-context" action="/first-tournament.html" method="get" aria-labelledby="ft-context-title">
+   <h2 class="ft-context-title" id="ft-context-title">Which event is it?</h2>
+   <div class="ft-context-fields">
+    <div class="ft-field"><label for="ft-org">Organization</label>
+     <select id="ft-org" name="org" class="select-input">
+      <option value="all">All four organizations</option>
+      <option value="school">A school’s own tournament, or I don’t know yet</option>
+      <option value="usatkd">USA Taekwondo (USAT)</option>
+      <option value="aau">AAU Taekwondo</option>
+      <option value="atu">American Taekwondo United (ATU)</option>
+      <option value="ata">ATA Martial Arts</option>
+     </select></div>
+    <div class="ft-field"><label for="ft-discipline">Discipline</label>
+     <select id="ft-discipline" name="discipline" class="select-input">
+      <option value="both">Forms and sparring</option>
+      <option value="forms">Forms</option>
+      <option value="sparring">Sparring</option>
+     </select></div>
+   </div>
+   <p class="field-help" id="ft-context-help">The page then shows only what fits. Its address keeps your choice, so you can share it.</p>
+   <p class="field-help" data-chosen="school" hidden>Ask the school whose rules it uses. The page shows four organizations as examples.</p>
+  </form>
+
   <nav class="ft-toc" aria-label="On this page">
    <ol>
     <li><a href="#ft-parents">For parents</a></li>
@@ -93,7 +117,7 @@
     <li><a href="#ft-parents-day">How the day goes</a></li>
     <li><a href="#ft-parents-beginner">May a beginner enter?</a></li>
    </ul>
-   <p class="ft-choice" id="ft-parents-choice" hidden><span id="ft-parents-choice-text"></span> <a href="#ft-checklist">Change the choice</a></p>
+   <p class="ft-choice" id="ft-parents-choice" hidden><span id="ft-parents-choice-text"></span> <a href="#ft-context">Change the choice</a></p>
 
    <h3 id="ft-parents-cost">What it costs</h3>
    <!-- data-chosen: words for one organization, shown only when it is chosen; "all" is for no choice. Without a script the same facts stand in the folds. -->
@@ -129,12 +153,14 @@
     <tbody>
      <tr data-org="usatkd"><th scope="row">USA Taekwondo</th><td>Not allowed</td><td>Light only</td></tr>
      <tr data-org="aau"><th scope="row">AAU Olympic-style</th><td>Light only</td><td>Light only</td></tr>
-     <tr data-org="aau"><th scope="row">AAU Grassroot</th><td>Not allowed</td><td>Not allowed</td></tr>
+     <tr data-org="aau"><th scope="row">AAU Grassroot, divisions without head contact</th><td>Not allowed</td><td>Not allowed</td></tr>
      <tr data-org="aau"><th scope="row">AAU point sparring</th><td colspan="2">Allowed where the headgear covers the head, light only, with hands and feet. In continuous point sparring, anywhere on the head</td></tr>
      <tr data-org="atu"><th scope="row">ATU Nationals 2026</th><td>Not allowed</td><td>Light only</td></tr>
      <tr data-org="ata"><th scope="row">ATA point sparring</th><td colspan="2">Allowed where the headgear covers the head, light to moderate, with feet only</td></tr>
     </tbody>
    </table></div>
+   <p id="ft-parents-light" data-org="usatkd aau">In Olympic-style sparring<span data-chosen="all"> at USA Taekwondo and AAU</span>, light means from a touch to a tap. If a kick is harder, the referee stops the match and gives a penalty.</p>
+   <p id="ft-parents-no-head" data-org="aau">Do you not want contact to the head? Ask whether the <span data-chosen="all">AAU </span>event has Grassroot divisions.</p>
    <p class="ft-ref"><span data-org="usatkd"><a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt5089793bfec99d7c/6b0d93669d4b522ca649394a/USATKD_Kyorugi_Modified_Head_Contact_Rules_11302026.pdf">USA Taekwondo head contact rules</a>, from January 1, 2027, pp. 2–10.</span> <span data-org="aau"><a href="https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing">AAU handbook</a>, pp. 59–61, 73 and 80.</span> <span data-org="atu">ATU packet, p. 7.</span> <span data-org="ata"><a href="https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/">ATA rules</a>, point sparring.</span></p>
    <p data-org="usatkd">At USA Taekwondo, full head contact starts at 12 for some black belts, and at 17 for color belts who enter the Senior division. In the Grass Roots divisions, black belts aged 12 to 14 have light contact only. So does everybody from age 33 on.</p>
    <p data-org="atu">At the ATU Nationals 2026, everybody from age 33 on had light contact only, and so did color belts aged 18 to 32.</p>
@@ -151,9 +177,9 @@
     <p><strong>Call 911 or go to the emergency room</strong> if your child has a seizure, passes out or cannot stay awake, keeps throwing up, has a headache that gets worse, slurs words, is weak or numb, cannot move as well as usual, gets more and more confused, is restless or upset, behaves unusually, does not know people or places, sees double, or has one pupil larger than the other.</p>
     <p class="ft-ref">CDC HEADS UP: <a href="https://www.cdc.gov/heads-up/signs-symptoms/index.html">signs</a>, <a href="https://www.cdc.gov/heads-up/response/index.html">what to do</a></p>
    </div>
-   <details class="ft-fold"><summary>What light contact means, and what follows a hard hit</summary>
-   <p>In Olympic-style sparring at USA Taekwondo and AAU, light means from a touch to a tap. If a kick is harder, the referee stops the match, calls the medical staff and gives a penalty. Our referee guide explains <a href="/referee-guide.html#rg-aau">the AAU rules</a>.</p>
-   <p>At both, a child who cannot go on after a hard hit to the head does not spar again that day and is checked for a concussion. After that, AAU sets a break of 50 days up to age 14, and 40 days at ages 15 to 17. At USA Taekwondo the same break applies unless the medical staff fully clears the child. Both want a medical clearance before the child spars again. At ATA, a child with a concussion may not compete again that day, and no parent or instructor can overrule that.</p>
+   <details class="ft-fold" data-org="usatkd aau ata"><summary>What follows a hard hit to the head</summary>
+   <p data-org="usatkd aau">In Olympic-style sparring<span data-chosen="all"> at USA Taekwondo and AAU</span>, the referee also calls the medical staff. A child who cannot go on after a hard hit does not spar again that day and is checked for a concussion. <span data-org="aau">After that, AAU sets a break of 50 days up to age 14, and 40 days at ages 15 to 17.</span> <span data-org="usatkd">USA Taekwondo sets a break of 50 days up to age 14, and 40 days at ages 15 to 17, unless the medical staff fully clears the child.</span> A medical clearance is needed before the child spars again. <span data-org="aau">Our referee guide explains <a href="/referee-guide.html#rg-aau">the AAU rules</a>.</span></p>
+   <p data-org="ata">At ATA, a child with a concussion may not compete again that day, and no parent or instructor can overrule that.</p>
    </details>
 
    <h3 id="ft-parents-day">How the day goes</h3>
@@ -182,33 +208,12 @@
    <p class="section-label">Checklists</p>
    <h2 id="ft-check-title">Step-by-step checklists</h2>
    <p class="ft-to-parents">For parents: <a href="#ft-parents-cost">what it costs</a>, <a href="#ft-parents-safe">is it safe?</a>, <a href="#ft-parents-day">how the day goes</a>. For you: <a href="#ft-s4">what to pack</a><span data-discipline="forms">, <a href="#ft-ring">what you do in the ring</a>, <a data-to="plan" href="/belt-test.html?for=tournament#bt-plan">a plan for your form</a></span><span data-discipline="sparring">, <a href="#ft-match">your first sparring match</a></span>.</p>
-   <form class="ft-context" id="ft-context" action="/first-tournament.html" method="get" hidden>
-    <h3 class="ft-context-title">Which event is it?</h3>
-    <div class="ft-context-fields">
-     <div class="ft-field"><label for="ft-org">Organization</label>
-      <select id="ft-org" name="org" class="select-input">
-       <option value="all">All four organizations</option>
-       <option value="school">A school’s own tournament, or I don’t know yet</option>
-       <option value="usatkd">USA Taekwondo (USAT)</option>
-       <option value="aau">AAU Taekwondo</option>
-       <option value="atu">American Taekwondo United (ATU)</option>
-       <option value="ata">ATA Martial Arts</option>
-      </select></div>
-     <div class="ft-field"><label for="ft-discipline">Discipline</label>
-      <select id="ft-discipline" name="discipline" class="select-input">
-       <option value="both">Forms and sparring</option>
-       <option value="forms">Forms</option>
-       <option value="sparring">Sparring</option>
-      </select></div>
-    </div>
-    <p data-chosen="school" hidden>This checklist fits any event. The rest of the page shows four organizations as examples. Ask the school whose rules it uses. If it is one of them, choose it here.</p>
-    <p class="field-help" id="ft-context-help"><span id="ft-context-follows">The rest of the page follows your choice too. </span>The page address updates, so you can share or bookmark it.</p>
-   </form>
    <noscript><p class="field-help">All organizations and both disciplines are shown. Turn on JavaScript to filter the guide and keep checklist checkmarks.</p></noscript>
    <p class="ft-print-context" id="ft-print-context">Showing guidance for all four organizations, forms and sparring.</p>
    <p>Items marked <span class="badge badge-navy">Organizer rule</span> point to an official source. The others are general advice.</p>
    <div class="ft-tools" id="ft-tools" hidden>
-    <p class="ft-progress" id="ft-progress" role="status"></p>
+    <p class="ft-progress" id="ft-progress" role="status" tabindex="-1"></p>
+    <p class="ft-to-parents">Is it another event? <a href="#ft-context">Change the choice</a></p>
     <p class="ft-elsewhere" id="ft-elsewhere" hidden><span id="ft-elsewhere-text"></span> <button type="button" class="btn btn-secondary btn-sm" id="ft-elsewhere-open">Show them</button></p>
     <p class="field-help" id="ft-storage" role="status"></p>
     <div class="ft-actions"><button type="button" class="btn btn-primary btn-sm" id="ft-print">Print this checklist</button><button type="button" class="btn btn-secondary btn-sm" id="ft-copy">Copy link to this view</button><button type="button" class="btn btn-secondary btn-sm" id="ft-reset">Clear my checkmarks for this view</button></div>
@@ -275,12 +280,12 @@
     </ul>
     <div class="ft-gear" data-discipline="sparring">
     <h4 id="ft-s4-gear">For sparring</h4>
-    <p class="field-help">Events often list these pieces. Yours may ask for more or fewer.</p>
+    <p class="field-help">Ask your coach before you buy anything. Your school may lend you some of it. Events often list these pieces, and yours may ask for more or fewer.<span data-org="usatkd aau atu"> <a href="/glossary.html?org=wt#g-gear">What each piece is, and where you wear it</a></span></p>
     <ul class="ft-items" aria-labelledby="ft-s4-gear">
      <li data-item="pack-chest" data-org="usatkd aau atu" data-discipline="sparring"><input type="checkbox" id="ft-i-pack-chest"><label for="ft-i-pack-chest" class="ft-item-label">Chest protector (hogu). Where sensors count the kicks, the event may provide it: ask.</label></li>
      <li data-item="pack-head" data-discipline="sparring"><input type="checkbox" id="ft-i-pack-head"><label for="ft-i-pack-head" class="ft-item-label">Head protector (headgear).</label></li>
      <li data-item="pack-mouthguard" data-discipline="sparring"><input type="checkbox" id="ft-i-pack-mouthguard"><label for="ft-i-pack-mouthguard" class="ft-item-label">Mouthguard. Some rules allow only clear or white ones.</label></li>
-     <li data-item="pack-groin" data-discipline="sparring"><input type="checkbox" id="ft-i-pack-groin"><label for="ft-i-pack-groin" class="ft-item-label">Groin guard, worn under the uniform. Some rules ask everyone to wear one, girls and women too.</label></li>
+     <li data-item="pack-groin" data-discipline="sparring"><input type="checkbox" id="ft-i-pack-groin"><label for="ft-i-pack-groin" class="ft-item-label">Groin guard (cup), worn under the uniform. Some rules ask everyone to wear one, girls and women too.</label></li>
      <li data-item="pack-forearm" data-org="usatkd aau atu" data-discipline="sparring"><input type="checkbox" id="ft-i-pack-forearm"><label for="ft-i-pack-forearm" class="ft-item-label">Forearm guards, worn under the uniform.</label></li>
      <li data-item="pack-shin" data-org="usatkd aau atu" data-discipline="sparring"><input type="checkbox" id="ft-i-pack-shin"><label for="ft-i-pack-shin" class="ft-item-label">Shin guards, and instep guards for the top of the foot.</label></li>
      <li data-item="pack-gloves" data-org="usatkd aau atu" data-discipline="sparring"><input type="checkbox" id="ft-i-pack-gloves"><label for="ft-i-pack-gloves" class="ft-item-label">Gloves, if the event asks for them.</label></li>
@@ -293,7 +298,7 @@
      <li data-item="pack-hard-things" data-discipline="sparring"><input type="checkbox" id="ft-i-pack-hard-things"><label for="ft-i-pack-hard-things" class="ft-item-label">No jewelry, watch or hair clips in the ring. Nails cut short, and long hair inside the headgear.</label></li>
      <li data-item="usat-glasses" data-org="usatkd" data-discipline="sparring"><input type="checkbox" id="ft-i-usat-glasses"><label for="ft-i-usat-glasses" class="ft-item-label"><span class="badge badge-navy">Organizer rule</span> Do you wear glasses? USA Taekwondo allows none in sparring, not even sport glasses. Ask your coach early.</label> <a class="ft-source" href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltd8cd03055749b57d/6b05a22eafd7866f9ab3c23a/USATKD_Kyorugi_Rules.pdf">Source, Art. 4</a></li>
      <li data-item="aau-glasses" data-org="aau" data-discipline="sparring"><input type="checkbox" id="ft-i-aau-glasses"><label for="ft-i-aau-glasses" class="ft-item-label"><span class="badge badge-navy">Organizer rule</span> Do you wear glasses? AAU allows none in Olympic-style sparring, not even sport glasses. In point sparring you may wear sport glasses. Ask your coach early.</label> <a class="ft-source" href="https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing">Source, pp. 38 and 72</a></li>
-     <li data-item="pack-equipment" data-discipline="sparring"><input type="checkbox" id="ft-i-pack-equipment"><label for="ft-i-pack-equipment" class="ft-item-label">All the protective equipment that the organizer and your coach list, labeled with your name. Check with them before you buy anything.</label></li>
+     <li data-item="pack-equipment" data-discipline="sparring"><input type="checkbox" id="ft-i-pack-equipment"><label for="ft-i-pack-equipment" class="ft-item-label">All the protective equipment that the organizer and your coach list, labeled with your name.</label></li>
     </ul>
     </div>
    </section>
@@ -410,24 +415,30 @@
      <li><strong>“Keu-man” (stop):</strong> the round is over. Rest with your coach, often for 30 seconds.</li>
      <li><strong>The end:</strong> bow again. “Chung seung” means that blue wins, “Hong seung” that red wins.</li>
     </ol>
+    <h3 id="ft-match-olympic-win">How long, and who wins</h3>
+    <p data-org="usatkd">At USA Taekwondo, there are usually three rounds. A round is 1 minute in the Aspiring divisions, which include color belts and children under 12. For World Class black belts, it is 1½ minutes at ages 12 to 14, and 2 minutes from 15 on. Whoever wins two rounds wins the match (“best of three”), or the points of all rounds are added up. In best of three, a lead of 15 points or five “Gam-jeom” (penalties) can end a round early.</p>
+    <p data-chosen="aau" hidden>At AAU, whoever wins two rounds wins the match (“best of three”). A round is 1 minute for all color belts and most black belts. In World Class, black belts aged 12 to 32 have 1½ or 2 minutes. A lead of 15 points or five “Gam-jeom” (penalties) can end a round early. An event may choose other times. <span class="ft-ref"><a href="https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing">Handbook</a>, pp. 40, 44 and 49</span></p>
+    <p data-chosen="atu" hidden>At the ATU Nationals 2026, the points of all three rounds were added up. The packet does not say how long a round is, so ask. <span class="ft-ref"><a href="https://storage.googleapis.com/mailerlite-uploads-prod/1358458/9skn6kz5FfhhjjpiErxu64zlAjKpUhAhIxRqoNcr.pdf">Packet</a>, p. 8</span></p>
+    <p data-org="usatkd aau"><span data-org="usatkd"><a href="/scoreboard.html#sb-rules">Table of the official rounds</a> · <a href="/referee-guide.html#rg-winning">All the details</a></span><span data-chosen="all"> · </span><span data-org="aau"><a href="/referee-guide.html#rg-winning-aau">Rounds at AAU</a></span></p>
     <h3 id="ft-match-olympic-points">What gives points</h3>
     <ul class="ft-list">
      <li><strong>Chest protector (hogu):</strong> a punch gives 1 point, a kick 2, and a turning kick, such as a back kick, 4.</li>
      <li><strong>Kick to the head:</strong> 3 points, where it is allowed. Under 12, or a teen with a color belt? Then contact to the head is light only or not allowed, depending on the event. At 33 or older it is light only at USA Taekwondo and some other events. <a href="#ft-parents-head">See the table</a>. With light contact, a turning kick gives 3 too.</li>
     </ul>
+    <p><a href="/referee.html">See kicks and their points in 3D</a></p>
     <h3 id="ft-match-olympic-penalties">What costs points</h3>
     <p>“Gam-jeom” gives the other side a point. You get one for stepping over the line, falling, grabbing or running away. Also for a kick below the waist, a hand to the head, or an attack after “Kal-yeo”. A kick to the head costs a point too if it is too hard or not allowed.</p>
     <h3 id="ft-match-olympic-hurt">If something hurts</h3>
     <p>Stop, and tell the referee, your coach or the event’s doctor. At “Kye-shi” (injury time-out) you get one minute for first aid. Were you hit on the head, and now you feel dizzy, sick or confused, or your head hurts? Say so at once, and don’t go on. <a href="#ft-parents-concussion">Signs of a concussion</a></p>
-    <p>More: <a href="/referee-guide.html#rg-commands">hear the referee’s words</a>, <a href="/referee-guide.html#rg-winning">how you win</a>.</p>
-    <p class="ft-ref"><a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltd8cd03055749b57d/6b05a22eafd7866f9ab3c23a/USATKD_Kyorugi_Rules.pdf">USA Taekwondo sparring rules</a>, Arts. 4.5, 7, 10–12, 14 and 19, pp. 9–47; <a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt5089793bfec99d7c/6b0d93669d4b522ca649394a/USATKD_Kyorugi_Modified_Head_Contact_Rules_11302026.pdf">head contact rules</a>, Arts. 2–3, pp. 2–6</p>
+    <p><a href="/referee-guide.html#rg-commands">Hear the referee’s words</a></p>
+    <p class="ft-ref"><a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltd8cd03055749b57d/6b05a22eafd7866f9ab3c23a/USATKD_Kyorugi_Rules.pdf">USA Taekwondo sparring rules</a>, Arts. 4.5, 5, 7, 10–12, 14, 16 and 19, pp. 9–47; <a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt5089793bfec99d7c/6b0d93669d4b522ca649394a/USATKD_Kyorugi_Modified_Head_Contact_Rules_11302026.pdf">head contact rules</a>, Arts. 2–3, pp. 2–6</p>
    </div>
    <details class="ft-fold" id="ft-match-ata" data-org="ata"><summary>Point sparring at an ATA tournament</summary>
     <ol class="ft-steps">
      <li><strong>Get checked:</strong> a judge checks that you are wearing all the gear that ATA asks for.</li>
      <li><strong>Your name is called:</strong> answer “Yes, sir” or “Yes, ma’am”, and run to the mark that the judge shows you. From now on, do what the center judge says.</li>
      <li><strong>“Break”:</strong> stop. The three judges show whether somebody has a point.</li>
-     <li><strong>The end:</strong> it is over when somebody has five points, or after two minutes. In a tie, the next point wins.</li>
+     <li><strong>The end:</strong> it is over when somebody has five points, or after two minutes. Then more points win. In a tie, the next point wins.</li>
     </ol>
     <h3 id="ft-match-ata-points">What gives points</h3>
     <ul class="ft-list">
@@ -441,6 +452,9 @@
     <p>Stop, and tell the judge. The medical team comes to the ring and decides whether you may go on. Were you hit on the head, and now you feel dizzy, sick or confused, or your head hurts? Say so at once, and don’t go on. <a href="#ft-parents-concussion">Signs of a concussion</a></p>
     <p class="ft-ref"><a href="https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/">ATA tournament rules 2026–2027</a>, “Traditional Point Sparring Competition” and “Injuries”</p>
    </details>
+   <h3 id="ft-match-nervous">Nervous or afraid?</h3>
+   <p>Most people are nervous before a first match. Tell your coach. Before the day, ask to try light sparring in all your gear. You may stop a match at any time: tell the referee, the judge or your coach.</p>
+   <p class="ft-ref" data-org="usatkd aau ata"><span data-org="usatkd">In <a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltd8cd03055749b57d/6b05a22eafd7866f9ab3c23a/USATKD_Kyorugi_Rules.pdf">USA Taekwondo’s rules</a> this is a withdrawal, and the other side wins the match (Art. 16, p. 40).</span> <span data-org="aau">At AAU, your coach asks for it. The <a href="https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing">handbook</a> names only an injury as the reason (Art. 13, p. 49), so talk to your coach before the day.</span> <span data-org="ata">ATA’s rules do not describe it, so ask your instructor before the day.</span></p>
   </section>
 
   <section class="content-section" id="ft-levels" aria-labelledby="ft-levels-title">
@@ -461,7 +475,7 @@
    <p class="section-label">Organizations</p>
    <h2 id="ft-org-title">Which organization runs your event?</h2>
    <p>The flyer, event page or packet names it. This guide covers four. Two of them have almost the same letters: ATU and ATA are different organizations with different rules.</p>
-   <p class="ft-choice" id="ft-choice" hidden><span id="ft-choice-text"></span> <a href="#ft-checklist">Change the choice</a></p>
+   <p class="ft-choice" id="ft-choice" hidden><span id="ft-choice-text"></span> <a href="#ft-context">Change the choice</a></p>
 
    <div class="ft-orgs">
     <article class="ft-org" id="ft-org-usatkd" data-org="usatkd" aria-labelledby="ft-org-usatkd-title">
