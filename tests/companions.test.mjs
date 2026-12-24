@@ -55,7 +55,7 @@ test('every row matches its lesson: pose link, name, count label, turn, kihap an
 test('every pose has the names its lesson has: Hangul marked as Korean, our letters and the ITF’s word not; the Songahm forms have none',()=>{
  for(const f of forms){
   const rows=rowsOf(page(f.id)),poses=posesOf(f);
-  rows.forEach((r,i)=>assert.equal(r.korean,nameLine(poses[i]).map(({text,lang})=>lang?`<span lang="${lang}">${text}</span>`:text).join(''),`${f.id} pose ${i+1}`));
+  rows.forEach((r,i)=>assert.equal(r.korean,nameLine(poses[i]).map(({text,lang,own})=>lang?`<span lang="${lang}">${text}</span>`:own?`<b class="cp-own">${text}</b>`:text).join(''),`${f.id} pose ${i+1}`));
   if(f.category==='ata')assert.ok(rows.every(r=>!r.korean),`${f.id}: no Korean names are invented`);
   else assert.ok(rows.filter(r=>r.korean).length>=rows.length-7,`${f.id} shows its Korean names`);
  }

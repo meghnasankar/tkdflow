@@ -36,6 +36,13 @@ export function groupWords(data, org = '') {
   return groups.filter((g) => g.terms.length);
 }
 
+/** The words that are new for one belt, where a source says so: [{ id: 'gup-9', title, terms }]. Only the ITF's grading sheets do; nothing for WT. */
+export function gradeWords(data, org, words = groupWords(data, org).flatMap((g) => g.terms)) {
+  if (!data.grades || data.grades.org !== org) return [];
+  const byId = new Map(words.map((t) => [t.id, t]));
+  return data.grades.list.map(({ words: ids, id, title }) => ({ id, title, terms: ids.map((w) => byId.get(w)).filter(Boolean) }));
+}
+
 const parts = (text) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const holds = (a, b) => parts(b).every((w) => parts(a).includes(w));
 /** What a word can be called in English: the source's name, and the lessons' name where that is another one. Both are right. */

@@ -4,14 +4,14 @@
 import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
 import { hearButton, hush, onKoreanVoice } from '../lib/say-korean.js';
-import { STYLES, alsoCalled, choicesFor, createList, createRound, groupWords, saveStyle, savedStyle } from '../lib/word-practice.js';
+import { STYLES, alsoCalled, choicesFor, createList, createRound, gradeWords, groupWords, saveStyle, savedStyle } from '../lib/word-practice.js';
 
 const $ = (id) => document.getElementById(id);
 const storage = () => { try { return window.localStorage; } catch { return null; } };
 const validate = (d) => (Array.isArray(d?.terms) && Array.isArray(d?.groups) && d.terms.length ? null : 'no words');
 const count = (n) => `${n} ${n === 1 ? 'word' : 'words'}`;
 
-let data = null, org = '', groups = [], all = [], list = null, round = null, way = 'ko', how = 'pick', voice = false, changed = -Infinity, other = null;
+let data = null, org = '', groups = [], belts = [], all = [], list = null, round = null, way = 'ko', how = 'pick', voice = false, changed = -Infinity, other = null;
 
 /** New text brings new buttons to where the last one was. The second tap of a double tap must not press them: it could end the
     practice or answer a word nobody has read. Keys (detail 0) never land on a button by accident. */
@@ -140,9 +140,11 @@ const NOTES = {
 /** Takes the words of one style, and says so under the title. A group that both styles have stays chosen. */
 function useStyle(next, group = $('wp-group').value) {
   org = next;
-  groups = groupWords(data, org); all = groups.flatMap((g) => g.terms);
-  replaceChildren($('wp-group'), ...groups.map((g) => h('option', { value: g.id }, `${g.title} (${g.terms.length})`)), h('option', { value: 'all' }, `All ${STYLES[org]} words (${all.length})`));
-  $('wp-group').value = group === 'all' || groups.some((g) => g.id === group) ? group : groups[0].id;
+  groups = groupWords(data, org); all = groups.flatMap((g) => g.terms); belts = gradeWords(data, org, all);
+  const option = (g) => h('option', { value: g.id }, `${g.title} (${g.terms.length})`);
+  replaceChildren($('wp-group'), ...groups.map(option), belts.length ? h('optgroup', { label: 'New words for one belt' }, belts.map(option)) : null, h('option', { value: 'all' }, `All ${STYLES[org]} words (${all.length})`));
+  $('wp-group').value = group === 'all' || [...groups, ...belts].some((g) => g.id === group) ? group : 'counting';   // the numbers are the easiest beginning
+  $('wp-belts').hidden = !belts.length;
   $(`wp-org-${org}`).checked = true;
   for (const id of Object.keys(STYLES)) $(`wp-sheet-${id}`).hidden = id !== org;
   if (!other) { other = button('', 'secondary', turnList); $('wp-print').append(other); }
@@ -170,7 +172,7 @@ function share() { history.replaceState(null, '', `${location.pathname}?group=${
  *  last, or WT, whose words these links meant. */
 function styleOf(asked, group) {
   if (Object.hasOwn(STYLES, asked)) return asked;
-  const having = Object.keys(STYLES).filter((id) => groupWords(data, id).some((g) => g.id === group));
+  const having = Object.keys(STYLES).filter((id) => [...groupWords(data, id), ...gradeWords(data, id)].some((g) => g.id === group));
   return having.length === 1 ? having[0] : savedStyle(storage()) || (having.length || group === 'all' ? 'wt' : '');
 }
 
@@ -185,7 +187,7 @@ async function init() {
   if (style) useStyle(style, group);
   for (const id of Object.keys(STYLES)) $(`wp-org-${id}`).addEventListener('change', () => choose(id));
   $('wp-group').addEventListener('change', share);
-  $('wp-setup').addEventListener('submit', (e) => { e.preventDefault(); if (!org) return; const g = groups.find((x) => x.id === $('wp-group').value); start(g ? g.terms : all); });
+  $('wp-setup').addEventListener('submit', (e) => { e.preventDefault(); if (!org) return; const g = [...groups, ...belts].find((x) => x.id === $('wp-group').value); start(g ? g.terms : all); });
   $('wp-saved-only').addEventListener('click', press(() => start(saved())));
   $('wp-saved-clear').addEventListener('click', press(() => { list.clear(all.map((t) => t.id)); setup(); $('wp-cleared').hidden = false; $('wp-cleared').focus(); }));
   $('wp-end').addEventListener('click', press(finish));

@@ -28,6 +28,8 @@
 }
 .wp-setup .wp-ata { margin: 0 0 20px; }
 .wp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
+.wp-setup .wp-belts { margin: -6px 0 18px; }
+.wp-belts a { color: var(--red-dark); text-decoration: underline; }
 .wp-note { margin: 12px 0 0; font-size: .9rem; color: var(--gray-600); }
 
 .wp-round, .wp-done { max-width: 640px; overflow-wrap: anywhere; }

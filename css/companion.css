@@ -65,6 +65,7 @@
 }
 @media screen and (max-width: 340px) { .cp-fig { width: 80px; margin-right: 10px; } .cp-head a { font-size: .8rem; } }   /* “Movement 10 (punch 1 of 2)” has room beside the picture */
 .cp-ko { display: block; margin-top: 1px; font-size: .92em; font-weight: 500; color: var(--gray-600); word-break: keep-all; }
+.cp-own { display: block; font-size: 1.06em; font-weight: 500; color: var(--navy); }   /* the ITF's own name, in a line of its own */
 .cp-also { font-size: .92em; font-weight: 500; color: var(--gray-600); }
 .cp-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: .86rem; color: var(--gray-600); margin-top: 2px; }
 .cp-kihap { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--red-dark); }
@@ -160,7 +161,7 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-print-url { display: block; font-size: .75rem; margin-bottom: 6pt; }
   .lacks-pictures .cp-lacks { display: block; font-size: .75rem; margin-bottom: 6pt; }
   .cp-poses { display: block; }
-  .cp-poses li { margin-bottom: 4pt; border: 0; border-bottom: 1px solid #999; border-radius: 0; padding: 4pt 0; break-inside: avoid; page-break-inside: avoid; }
+  .cp-poses li { margin-bottom: 4pt; border: 0; border-bottom: 1px solid #999; border-radius: 0; padding: 3.5pt 0; break-inside: avoid; page-break-inside: avoid; }
   /* The number of the movement comes first, as on every other sheet of the form. The poses of the lesson are not counted here. */
   .cp-no { display: inline; margin-right: 3pt; font-size: 1.15em; }
   .cp-head a, .cp-page-note, .cp-meaning { display: none; }
@@ -168,9 +169,11 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main:not(.prints-chart) .cp-paper-pictures, .cp-main:not(.prints-names) .cp-paper-gaps { display: none; }
   .cp-main h2 { break-after: avoid; page-break-after: avoid; }
   .cp-to-poses { display: none; }   /* paper has no links */
+  .cp-words { display: none; }
   .cp-news, .cp-screen { display: none; }   /* some forms would need one more sheet for them */
   .cp-sheet-note { margin-bottom: 6pt; font-size: .75rem; line-height: 1.35; }   /* as long as a pose: in full size it would cost some forms a sheet */
   .cp-ko { display: inline; margin: 0 0 0 3pt; }   /* a line of its own for each name would be one sheet more */
+  .cp-own { display: inline; font-size: 1em; font-weight: 500; color: #000; }   /* so on paper the ITF's name only comes first; “Names only” has a column for it */
   .cp-part { float: right; margin: 0 0 0 8pt; padding: 0; border: 0; font-size: .833rem; }   /* at the end of the first line: lines of their own would cost some forms a sheet */
   .cp-sources, .cp-floor p { break-inside: avoid; page-break-inside: avoid; }   /* no single line of them on a last sheet */
   .cp-sources { margin-top: 10pt; line-height: 1.4; }

@@ -66,7 +66,7 @@ export function namesNote(form) {
   if (form.category === 'itf') {
     const { booklets, hangul, english } = names.sources, other = names.otherwise[form.id];
     return {
-      text: `The Korean names follow the booklet of ITF Germany for this pattern, some of them shortened; the Korean letters are those of ITF Japan, where it prints the same name. ${other ? `${other.text} ` : ''}“ITF:” marks the ITF’s own English word where ours is another one. ${school}`,
+      text: `The Korean names follow the booklet of ITF Germany for this pattern, some of them shortened; the Korean letters are those of ITF Japan, where it prints the same name; the others we put together from words of our glossary. ${other ? `${other.text} ` : ''}“ITF:” marks the ITF’s own English word where ours is another one. ${school}`,
       sources: [booklets[form.id], english, hangul, ...(other ? [names.sources[other.source]] : [])],
     };
   }

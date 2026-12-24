@@ -89,6 +89,26 @@ test('practice: the first question is the style; the choice is in the address an
  finally{again.restore();}
 });
 
+test('practice: the ITF words that are new for one belt, as the grading sheets have them; none for WT',async()=>{
+ const belts=JSON.parse(read('data/belts.json')).styles.find(s=>s.id==='itf').belts,all=data.grades.list.flatMap(g=>g.words);
+ assert.equal(new Set(all).size,all.length,'a word is new once');assert.ok(data.sources[data.grades.source]);
+ for(const g of data.grades.list){
+  const belt=belts.find(b=>b.grade===g.id.replace(/gup-(\d+)/,'$1th gup'));
+  assert.equal(g.title,`${belt.grade}: ${belt.color}${belt.stripe?`, ${belt.stripe} stripe`:' belt'}`);assert.equal(g.page,Number(g.id.slice(4))-1);
+  for(const id of g.words)assert.ok(inStyle(byId.get(id),'itf'),`${id} is an ITF word`);
+ }
+ // No word stands later than the sheet that its own entry names.
+ for(const t of ITF)for(const r of (byId.get(t.id).itf||byId.get(t.id)).refs)if(r.source==='itf-nz-sheets'&&all.includes(t.id))assert.ok(data.grades.list.find(g=>g.words.includes(t.id)).page>=r.page,t.id);
+ const p=await open('words.html',{search:'?group=gup-8'});
+ try{
+  assert.equal(p.$('wp-org-itf').checked,true,'only ITF has it');assert.equal(p.$('wp-group').value,'gup-8');assert.equal(p.$('wp-belts').hidden,false);
+  assert.equal(p.$('wp-group').querySelectorAll('optgroup option').length,7);assert.equal(p.$('wp-group').options.at(-1).value,'all');
+  p.press('Start');assert.match(p.$('wp-word').textContent,/^Word 1 of 6 · \S/);assert.equal(p.$('wp-answers').querySelectorAll('.wp-choice').length,4);
+ }finally{p.restore();}
+ const wt=await open('words.html',{search:'?group=counting&org=wt'});
+ try{assert.equal(wt.$('wp-belts').hidden,true);assert.equal(wt.$('wp-group').querySelectorAll('optgroup').length,0);}finally{wt.restore();}
+});
+
 test('practice: an old link names only a group and still opens it; a link changes nothing that is kept',async()=>{
  for(const [search,kept,org,group] of [['?group=kicks',null,'wt','kicks'],['?group=kicks','itf','itf','kicks'],['?group=form-strikes','itf','wt','form-strikes'],['?group=tenets','wt','itf','tenets'],['?group=all',null,'wt','all'],['?group=kicks&org=itf','wt','itf','kicks'],['?org=ata&group=kicks',null,'wt','kicks'],['?group=nothing',null,'','']]){
   const storage=memory(kept?{[KEY]:kept}:{}),p=await open('words.html',{search,storage});

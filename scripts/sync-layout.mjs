@@ -177,6 +177,7 @@ function lessonValues(form, page) {
     level: esc(form.difficultyLabel),
     moves: String(form.moves),
     hasNames: namesFile(form.category) ? ' has-names' : '',   // the player keeps room for the line with the Korean name
+    ownNames: form.category === 'itf' ? ' own-names' : '',   // in the list the ITF's name has a line of its own
     posesNote: esc(posesNote(form, page)),
     sheetNote: sheetNote(form) ? `<p class="move-panel-note">${esc(Object.values(sheetNote(form)).join(' '))}</p>\n` : '',
     poseMore: renderPoseMore(form),

@@ -82,7 +82,7 @@ export function buildTechniqueIndex(forms = JSON.parse(read('data/forms.json')))
         const byForm = groups.get(key);
         if (!byForm.has(form.id)) byForm.set(form.id, []);
         byForm.get(form.id).push({
-          n: i + 1, name: pose.name, label: officialLabel(pose), korean: pose.korean, roman: pose.roman, itf: pose.itf, stance, kihap: !!pose.kihap,
+          n: i + 1, name: pose.name, label: officialLabel(pose), korean: pose.korean, roman: pose.roman, itf: pose.itf, ownFirst: pose.ownFirst, stance, kihap: !!pose.kihap,
         });
       }
     });

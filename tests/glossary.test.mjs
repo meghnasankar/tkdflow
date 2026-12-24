@@ -263,6 +263,29 @@ test('page: search by Korean, romanized or English words, shared in the address'
  }finally{b.restore();}
 });
 
+test('spelled by ear: the commands and the basic words are found, and a word that is not found gets the nearest one',async()=>{
+ const html=read('glossary.html'),env=installDom({url:'https://tkdflow.com/glossary.html'});
+ try{
+  parseInto(env.doc,env.doc.body,html.slice(html.indexOf('<main'),html.indexOf('</main>')+7));await import('../js/pages/glossary.js?run=ear');await settle(2);
+  const $=id=>env.doc.getElementById(id),shown=()=>env.doc.querySelectorAll('.gl-entry').filter(e=>!e.hidden).map(e=>e.id),type=v=>{$('gl-q').value=v;$('gl-q').dispatchEvent(env.event('input',{bubbles:true}));};
+  for(const [q,id] of [['junbee','joon-bi'],['chariot','charyeot'],['kunyay','kyeong-rye'],['keeyap','kihap'],['dee','tti'],['ap','ap-chagi'],['mumtong','momtong'],['gooman','keu-man'],['chaggy','chagi']]){type(q);assert.ok(shown().includes(id),`${q} finds ${id}`);assert.equal(env.doc.querySelectorAll('.gl-meant').length,0,q);}
+  const links=()=>env.doc.querySelectorAll('.gl-meant a').map(a=>a.textContent);
+  for(const [q,...names] of [['charriott','Cha-ryeot (Attention)'],['atention','Cha-ryeot (Attention)'],['roundhose kick','Dollyeo-chagi (Roundhouse kick)'],['low blok','Naeryeo-makgi (Downward block)','Najunde Makgi (Low block)']]){type(q);assert.deepEqual(shown(),[],q);assert.deepEqual(links(),names,q);}
+  assert.match($('gl-summary').textContent,/match “low blok”\. Did you mean Naeryeo-makgi \(Downward block\) or Najunde Makgi \(Low block\)\?$/,'in the line that a screen reader hears');
+  // Nothing near: no guess.
+  for(const q of ['zzzz','hook kick','tornado kick','water','xy']){type(q);assert.deepEqual(links(),[],q);}
+  // In the ITF's list the word has the ITF's name, and a press makes that search.
+  $('gl-org-itf').checked=true;$('gl-org-all').checked=false;$('gl-org-itf').dispatchEvent(env.event('change',{bubbles:true}));type('low blok');assert.deepEqual(links(),['Najunde Makgi (Low block)']);
+  type('atention');assert.deepEqual(links(),['Charyot (Attention)']);env.doc.querySelector('.gl-meant a').click();
+  assert.equal($('gl-q').value,'Charyot');assert.ok(shown().includes('charyeot'));assert.equal(env.location.search,'?q=Charyot&org=itf');assert.deepEqual(links(),[]);assert.equal(env.doc.activeElement,$('gl-summary'));
+ }finally{env.restore();}
+});
+
+test('the commands of a class come first: the first group, and in it those of a class before those of a match; the practice still begins with the numbers',()=>{
+ assert.equal(data.groups[0].id,'commands');assert.deepEqual(data.groups[0].words.slice(0,8),['charyeot','kyeong-rye','joon-bi','shi-jak','keu-man','ba-ro','she-uh','dwiro-dora']);
+ const page=read('glossary.html');assert.equal(/<ul>\n<li><a href="([^"]+)"/.exec(page.slice(page.indexOf('id="gl-groups"')))[1],'#g-commands');assert.equal(/<section class="gl-group" id="([^"]+)"/.exec(page)[1],'g-commands');
+});
+
 test('the sources stand in the page for everybody; with the script they are folded, shown on request and with a word that a link leads to',async()=>{
  const html=read('glossary.html'),css=read('css/glossary.css');
  // Without the script nothing is hidden: the rule needs the class of js/search-early.js.

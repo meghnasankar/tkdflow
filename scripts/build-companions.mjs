@@ -215,7 +215,7 @@ const countOf = (rows, r, same = sameNames(rows, r)) => (same.length > 1 ? ` dat
 export function renderCompanion(c) {
   const firstKihap = c.rows.find((r) => r.kihap);
   const rows = c.rows.map((r) => `<li id="pose-${r.n}">${partLine(c, r)}${figure(r)}<p class="cp-head"><b class="cp-no">${numberMarkup(r.no)}</b> <a href="${c.lessonUrl}?pose=${r.n}#player">${esc(r.label)}</a> <span class="cp-name"${countOf(c.rows, r)}>${esc(r.name)}</span>${r.also ? ` <span class="cp-also">(${esc(r.also)})</span>` : ''}`
-    + (r.names.length ? ` <span class="cp-ko">${r.names.map(({ text, lang }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : esc(text))).join('')}</span>` : '') + '</p>'
+    + (r.names.length ? ` <span class="cp-ko">${r.names.map(({ text, lang, own }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : own ? `<b class="cp-own">${esc(text)}</b>` : esc(text))).join('')}</span>` : '') + '</p>'
     + `<p class="cp-meta">${[r.turn && `<span class="cp-turn">${esc(r.turn)}</span>`, r.kihap && '<span class="cp-kihap">Kihap</span>', r === firstKihap && `<span class="cp-meaning">${KIHAP}</span>`].filter(Boolean).join(' ')}</p>`
     + `<p class="cp-say">${esc(r.say)}</p></li>`).join('\n');
   // With these a form or two would need one sheet of paper more. The ITF patterns had the text about the name before, and have the room for it.

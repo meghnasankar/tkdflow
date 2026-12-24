@@ -16,27 +16,29 @@ export async function loadNames(style) {
 /**
  * The poses of a lesson with their names: korean (Hangul), roman (the same in our letters) and itf (the ITF's English word, where ours means
  * something else to an ITF student). WT names are listed by pose, as the page counts. ITF names are listed by movement, as the booklets count;
- * there the ready stance has an entry of its own.
+ * there the ready stance has an entry of its own. `ownFirst`: an ITF class knows a move by the ITF's name, so its line begins with that one.
  */
 export function withNames(poses, names, id) {
   const list = names?.poses?.[id] ?? {}, byMovement = 'ready' in list;
   return poses.map((pose, i) => {
     const [korean, roman, itf] = list[!byMovement ? i + 1 : i === 0 ? 'ready' : pose.official?.[0]] ?? [];
-    return { ...pose, korean: korean || '', roman: roman || '', itf: itf || '' };
+    return { ...pose, korean: korean || '', roman: roman || '', itf: itf || '', ownFirst: byMovement };
   });
 }
 
 /** What stands under the English name, piece by piece; only the Hangul is Korean text for a screen reader. A pose of two techniques has each Hangul
- *  name beside its own reading, for people who cannot tell the Hangul apart. */
-export function nameLine({ itf, korean, roman }) {
+ *  name beside its own reading, for people who cannot tell the Hangul apart. An ITF line begins with the ITF's name (`own`: a page can give it a line
+ *  of its own); the Hangul and the ITF's English word follow it. */
+export function nameLine({ itf, korean, roman, ownFirst }) {
+  if (ownFirst && roman) return [{ text: roman, own: true }, korean && { text: ' ' }, korean && { text: korean, lang: 'ko' }, itf && { text: ` (ITF: ${itf})` }].filter(Boolean);
   const hangul = (korean || '').split(' · ');
-  return [itf && { text: `ITF: ${itf} · ` }, ...(roman || '').split(' · ').flatMap((name, i) => [
-    i > 0 && { text: ' · ' }, hangul[i] && { text: hangul[i], lang: 'ko' }, hangul[i] && name && { text: ' ' }, name && { text: name }])].filter(Boolean);
+  return (roman || '').split(' · ').flatMap((name, i) => [
+    i > 0 && { text: ' · ' }, hangul[i] && { text: hangul[i], lang: 'ko' }, hangul[i] && name && { text: ' ' }, name && { text: name }]).filter(Boolean);
 }
 /** The other way round: { korean, roman, itf } from such a line in a page. Without Hangul the whole line is one text. */
 export function readNameLine(line) {
   const letters = [...(line?.childNodes || [])].filter((node) => !node.tagName).map((node) => node.textContent).join('').replace(/\s+/g, ' ').trim();
-  const [, itf = '', roman] = /^(?:ITF: (.*?) · )?(.*)$/.exec(letters);
+  const [, roman, itf = ''] = /^(.*?)(?: ?\(ITF: (.*)\))?$/.exec(letters);
   return { korean: [...(line?.querySelectorAll('[lang]') || [])].map((name) => name.textContent).join(' · '), roman, itf };
 }
 
