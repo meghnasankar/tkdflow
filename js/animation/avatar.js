@@ -175,7 +175,7 @@ export function createProceduralAvatar({onReady,onError}={}){
  const WRIST_OFFSET=68;
  function applyPose(pose){if(!rig)return;
   rig.face.userData.setKihap(pose.kihap||0);
-  const {pelvis,chest,arms,legs,neck}=rig;pelvis.position.set(...pose.pelvis);rootQ.setFromEuler(new THREE.Euler(0,pose.yaw*RAD,(pose.tilt||0)*RAD,'YXZ'));pelvis.quaternion.copy(rootQ);
+  const {pelvis,chest,arms,legs,neck}=rig;pelvis.position.set(...pose.pelvis);rootQ.setFromEuler(new THREE.Euler((pose.hipLean||0)*RAD,pose.yaw*RAD,(pose.tilt||0)*RAD,'YXZ'));pelvis.quaternion.copy(rootQ);
   chestQ.setFromEuler(new THREE.Euler(pose.lean*RAD,pose.chestYaw*RAD,(pose.chestTilt||0)*RAD,'YXZ'));chest.quaternion.copy(rootQ).invert().multiply(chestQ);neck.quaternion.setFromAxisAngle(axisY,pose.headYaw*RAD);
   for(const side of ['left','right']){
    const a=arms[side],p=pose.arms[side],upper=direction(p.shoulder,p.elbow),lower=direction(p.elbow,p.wrist),normal=new THREE.Vector3().crossVectors(upper,lower).normalize();

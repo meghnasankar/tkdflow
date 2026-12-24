@@ -7,7 +7,9 @@
    A reader can choose the words of one style (?org=, and kept in this browser). A word of both then shows its name in that style. */
 import { normalize } from '../lib/catalog.js';
 import { h } from '../lib/dom.js';
-import { fillBox, followTyping, sayCount } from '../lib/search-view.js';
+import { focusTarget } from '../lib/focus-keep.js';
+import { fillBox, followTyping, sayCount, showCount } from '../lib/search-view.js';
+import { nearest } from '../lib/sounds-alike.js';
 import { hearButton, hush, onKoreanVoice } from '../lib/say-korean.js';
 import { STYLES, saveStyle, savedStyle } from '../lib/word-practice.js';
 
@@ -41,6 +43,23 @@ function inChosen(found, q) {
   if (!org) return found;
   const mine = found.filter((e) => e.orgs.includes(org)), own = mine.filter((e) => matches(e.own[org], q));
   return own.length ? own : mine;
+}
+
+/** “Did you mean Cha-ryeot (Attention)?” for a search that finds nothing: the nearest names, in the chosen style those that it uses itself first. A press
+ *  makes that search. */
+function meant(q) {
+  const here = entries.filter((e) => e.orgs.includes(org)), style = org || 'wt';
+  const ways = org ? [here.map((e) => ({ e, names: e.own[org] })), here.map((e) => ({ e, names: e.names }))] : [];
+  const near = [...ways, entries.map((e) => ({ e, names: e.names }))].map((some) => nearest(some, q)).find((some) => some.length) || [];
+  const parts = near.map(({ e }) => {
+    const face = e.el.querySelector(`[data-face="${style}"]`) || e.el, name = face.querySelector('.gl-term').textContent, english = face.querySelector('.gl-en').firstChild.textContent.trim();
+    return h('a', { href: `?q=${encodeURIComponent(name)}${org ? `&org=${org}` : ''}`, on: { click(event) {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault(); apply(name);
+      focusTarget($('gl-summary')); showCount($('gl-summary'), $('gl-search'));   // the link is gone now, as in the forms library
+    } } }, `${name} (${english})`);
+  });
+  return parts.length ? [' ', h('strong', { class: 'gl-meant' }, 'Did you mean ', ...parts.flatMap((part, i) => [i ? (i === parts.length - 1 ? ' or ' : ', ') : '', part]), '?')] : [];
 }
 
 const plural = (n) => `${n} ${n === 1 ? 'word' : 'words'}`;
@@ -77,7 +96,7 @@ function apply(q, { write = true } = {}) {
   $('gl-groups').hidden = !shown.length;
   document.documentElement.classList.toggle('searching', t !== '');   // the styles let the introduction step aside
   fillBox(field, text);
-  sayCount($('gl-summary'), summary(t, shown.length, others));
+  sayCount($('gl-summary'), summary(t, shown.length, others), ...(found.length ? [] : meant(t)));   // beside the count: a screen reader hears it with that
   $('gl-both').hidden = !others;
   $('gl-empty').hidden = found.length > 0;
   if (write && location.pathname + location.search + location.hash !== address(t)) history.replaceState({ org }, '', address(t));

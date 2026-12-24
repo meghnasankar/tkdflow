@@ -54,8 +54,8 @@
       "key": "forms",
       "path": "/techniques/walking-stance.html",
       "sitemap": true,
-      "title": "How to do a walking stance in taekwondo — TKDflow",
-      "description": "Learn the taekwondo walking stance (Ap-seogi) step by step: how long the step is, where the feet point and what to check in a mirror. With a 3D figure."
+      "title": "How to do a walking stance (WT) in taekwondo — TKDflow",
+      "description": "Learn the WT walking stance (Ap-seogi) of taekwondo step by step: how long the step is, where the feet point and what to check. With a 3D figure."
     },
     {
       "file": "techniques/front-stance.html",
@@ -335,6 +335,24 @@
       "sitemap": true,
       "title": "How to do a crane stance in taekwondo — TKDflow",
       "description": "Learn the taekwondo crane stance (Hakdari-seogi) step by step: stand on one bent leg, with the other foot against the inside of the knee. With a 3D figure."
+    },
+    {
+      "file": "techniques/back-kick.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/back-kick.html",
+      "sitemap": true,
+      "title": "How to do a back kick in taekwondo — TKDflow",
+      "description": "Learn the taekwondo back kick (Dwi-chagi) step by step: look, turn your back to the target and push the heel straight back. With a 3D figure."
+    },
+    {
+      "file": "techniques/axe-kick.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/axe-kick.html",
+      "sitemap": true,
+      "title": "How to do an axe kick in taekwondo — TKDflow",
+      "description": "Learn the taekwondo axe kick (Naeryeo-chagi) step by step: knee up, leg up, then straight down with the heel. With an easier way and a 3D figure."
     },
     {
       "file": "companions.html",

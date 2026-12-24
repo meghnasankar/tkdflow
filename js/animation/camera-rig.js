@@ -1,13 +1,17 @@
 /* Free orbit camera for the lesson view. Pure math, no renderer or DOM.
    Angles are degrees. Azimuth 0 is in front of the starting stance (+z);
    90 is the performer's left side (+x), 180 is behind them, -90 their right.
-   The camera never follows the performer's turns, only their position. */
+   The camera follows the performer's position, and their turns only when somebody asks for it (“Always behind her”). */
 export const FOCUS=Object.freeze({whole:'Whole body',arms:'Armwork',feet:'Footwork'});
 export const LIMITS=Object.freeze({minElevation:0,maxElevation:70,minZoom:.75,maxZoom:2.5});
+/* What one press of “Zoom in” does (js/animation/camera-input.js). */
+export const FIRST_STEP=1.25;
 export const DEFAULT_CAMERA=Object.freeze({azimuth:50,elevation:18,zoom:1});
 export const PRESETS=Object.freeze({front:{azimuth:0,elevation:11},back:{azimuth:180,elevation:11},side:{azimuth:90,elevation:10},'other-side':{azimuth:-90,elevation:10},'three-quarter':{azimuth:50,elevation:18}});
 /* The eight sides directionName() knows, for a camera that is to stand on one of them. The usual view is from the front, a little to the left. */
 export const SIDES=Object.freeze({front:0,'front-left':DEFAULT_CAMERA.azimuth,'left side':90,'back-left':135,back:180,'back-right':-135,'right side':-90,'front-right':-45});
+/* The ninth way to look: behind the performer, also after a turn. Kept with the sides (js/lib/player-settings.js). */
+export const BEHIND_HER='behind-her';
 export const FOV=30;
 const RAD=Math.PI/180,TAN=Math.tan(FOV/2*RAD),PAD=.095,CELL=.015,MARGIN=1.035,TAU=90;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -128,6 +132,38 @@ export function fitDistance(f,aspect){
  return distance*MARGIN;
 }
 
+/* The first step closer. A quarter closer cut the kicking foot off in every fourth pose: the usual distance fits the form from every side at once, but
+   not with a quarter to spare. So this step goes as near as the whole form fits from this side, with the best height to look at. It is the same
+   for the whole lesson: nothing moves in and out with the kicks. */
+const NEAR_PAD=.07;
+export function nearFit(f,azimuth,elevation,aspect){
+ const {back,right,up}=basis(azimuth,elevation),n=f.points.length,deep=new Float64Array(n),high=new Float64Array(n),wide=new Float64Array(n);
+ f.points.forEach((p,i)=>{deep[i]=p[0]*back[0]+p[1]*back[1]+p[2]*back[2];high[i]=p[0]*up[0]+p[1]*up[1]+p[2]*up[2];wide[i]=(Math.abs(p[0]*right[0]+p[2]*right[2])+NEAR_PAD)/(TAN*aspect);});
+ const need=y=>{let far=1;for(let i=0;i<n;i++)far=Math.max(far,deep[i]-y*back[1]+Math.max(wide[i],(Math.abs(high[i]-y*up[1])+NEAR_PAD)/TAN));return far;};
+ // (the need has one lowest point: a third of the range goes away with each round)
+ let low=f.targetY-.4,top=f.targetY+.4;
+ for(let i=0;i<14;i++){const a=low+(top-low)/3,b=top-(top-low)/3;if(need(a)<need(b))top=b;else low=a;}
+ const targetY=(low+top)/2;return {targetY,distance:need(targetY)};
+}
+
+/* Which way the performer stands at each moment, in degrees that go on counting (a turn to the left adds), so that the camera goes round the same
+   way as she does. It is the way of the stance: hips that open for a kick or a punch are no turn. She listens first and turns then, so a new way
+   counts from the moment her body has begun to turn. Null for a motion that has no such plans. */
+export function createFacing({referencePlans:plans,CHAPTERS,indexAtTime,poseAtTime}={}){
+ if(!plans?.length||!CHAPTERS||!indexAtTime)return null;
+ const ways=[];plans.forEach((plan,i)=>ways.push(i?ways[i-1]+(plan.dyaw||0):plan.after?.facing||0));
+ const begins=new Map();
+ function begin(i){
+  if(begins.has(i))return begins.get(i);
+  const {start,at}=CHAPTERS[i],from=poseAtTime(start).yaw;let t=start;
+  while(t<at&&Math.abs(wrap(poseAtTime(t).yaw-from))<15)t+=.05;
+  begins.set(i,Math.min(t,at));return begins.get(i);
+ }
+ return time=>{const i=indexAtTime(time);return i&&ways[i]!==ways[i-1]&&time<begin(i)?ways[i-1]:ways[i];};
+}
+/* The way round behind her: it sets off and arrives softly, never goes past the place, and takes about two and a half seconds for half a circle. */
+const SWING=Object.freeze({soft:.4,fastest:100});
+
 /** Plain-language direction for the status line: where the camera stands relative to the starting stance. */
 export function directionName(azimuth){
  const names=['front','front-left','left side','back-left','back','back-right','right side','front-right'];
@@ -137,10 +173,12 @@ export function heightName(elevation){return elevation<8?'level':elevation<35?'s
 
 /* Footwork looks this far around the current lesson time, so it widens before a kick starts and settles back after it lands. */
 export const FOLLOW=Object.freeze({before:.25,after:.75,step:.05,outMs:80,inMs:450,aimMs:150});
-export function createCameraRig({framing,aspect=1,reducedMotion=()=>false,sample=null,duration=0,side='front-left'}={}){
- const fits=new Map(),legCache=new Map();let shape=aspect,time=0,followed=null;
+export function createCameraRig({framing,aspect=1,reducedMotion=()=>false,sample=null,duration=0,facing=null,side='front-left'}={}){
+ const fits=new Map(),legCache=new Map();let shape=aspect,time=0,followed=null,near=null;
  const fitFor=(focus,a=shape)=>{const key=focus+'@'+a.toFixed(2);if(!fits.has(key))fits.set(key,fitDistance(framing[focus],a));return fits.get(key);};
  const goal={azimuth:SIDES[side]??DEFAULT_CAMERA.azimuth,elevation:DEFAULT_CAMERA.elevation,zoom:DEFAULT_CAMERA.zoom,focus:'whole'};
+ /* “Always behind her”: null, or how far beside her back somebody has dragged the camera. */
+ let aside=null;const swing={at:0,speed:0,time:0},behind=()=>facing(time)+180+aside;
  const following=()=>goal.focus==='feet'&&!!sample&&!reducedMotion();
  function followGoal(){
   const key=time.toFixed(3)+'@'+shape.toFixed(2);if(followed?.key===key)return followed;
@@ -153,20 +191,28 @@ export function createCameraRig({framing,aspect=1,reducedMotion=()=>false,sample
   const targetY=(lo+hi)/2,need=followNeed(pts,targetY,shape),steady=fitFor('feet');
   followed=need<steady?{key,targetY,distance:need}:{key,targetY:framing.feet.targetY,distance:steady};return followed;
  }
- const goalDistance=()=>(following()?followGoal().distance:fitFor(goal.focus))/goal.zoom;
- const goalAim=()=>following()?followGoal().targetY:framing[goal.focus].targetY;
- const now={azimuth:goal.azimuth,elevation:goal.elevation,distance:goalDistance(),targetY:goalAim()};
+ const now={azimuth:goal.azimuth,elevation:goal.elevation};
+ /* Whole body, closer than usual: up to the first step the whole form stays in the picture, and each further step is a real one from there. */
+ const closer=()=>goal.focus==='whole'&&goal.zoom>1+1e-9;
+ function nearGoal(){
+  const key=[now.azimuth.toFixed(1),now.elevation.toFixed(1),shape.toFixed(2)].join();
+  if(near?.key!==key)near={key,...nearFit(framing.whole,now.azimuth,now.elevation,shape)};return near;
+ }
+ const usualDistance=()=>(following()?followGoal().distance:fitFor(goal.focus))/goal.zoom;
+ const goalDistance=()=>closer()?Math.max(usualDistance(),nearGoal().distance*Math.min(1,FIRST_STEP/goal.zoom)):usualDistance();
+ const goalAim=()=>{if(following())return followGoal().targetY;const usual=framing[goal.focus].targetY;return closer()?usual+(nearGoal().targetY-usual)*Math.min(1,(goal.zoom-1)/(FIRST_STEP-1)):usual;};
+ now.distance=goalDistance();now.targetY=goalAim();
  let last=null,framingPushes=0;
  /* Framing guard for every focus, run after each easing step and each drag, pinch or resize.
     It projects this frame's points for the focus (Whole body: head, hands, feet and joints; Armwork:
     head and arms; Footwork: knees and feet) at the current angle, aim and screen shape. If any would
     fall outside the frame, the camera moves straight back along its current line of sight by exactly
     enough. Moving back along the view axis only widens the view, so a focus change, a jump to another
-    pose or a resize can't crop the body while the aim is still easing. A manual zoom-in past 1× is a
-    deliberate crop and is left alone. */
+    pose or a resize can't crop the body while the aim is still easing. A manual zoom-in past the first
+    step (in Armwork and Footwork: past 1×) is a deliberate crop and is left alone. */
  const GUARD_PAD=.05;
  function keepInFrame(){
-  if(!sample||goal.zoom>1+1e-9)return;
+  if(!sample||goal.zoom>(goal.focus==='whole'?FIRST_STEP:1)+1e-9)return;
   const pts=focusPoints(sample(clamp(time,0,duration)))[goal.focus],{back,right,up}=basis(now.azimuth,now.elevation);
   let need=0;
   for(const p of pts){
@@ -179,16 +225,25 @@ export function createCameraRig({framing,aspect=1,reducedMotion=()=>false,sample
  }
  function snap(){now.azimuth=goal.azimuth;now.elevation=goal.elevation;now.distance=goalDistance();now.targetY=goalAim();}
  function settle(){if(reducedMotion())snap();}
+ /* A turn that somebody asks for ends “Always behind her”: the camera then stays where they put it. */
+ function leave(){aside=null;}
+ function goBehind(dt){
+  const to=behind(),left=to-swing.at,jumped=Math.abs(time-swing.time)>.5;swing.time=time;goal.azimuth=wrap(to);
+  if(jumped||(Math.abs(left)<.05&&Math.abs(swing.speed)<.5)){swing.at=to;swing.speed=0;now.azimuth=goal.azimuth;return false;}   // (another pose was chosen: she stands there at once, and so does the camera)
+  // A spring that does not swing, held below the greatest speed. Small steps keep it calm on a slow phone too.
+  for(let rest=dt/1000;rest>1e-6;){const step=Math.min(rest,.01),w=2/SWING.soft,gap=Math.sign(to-swing.at)*Math.min(Math.abs(to-swing.at),SWING.fastest*SWING.soft);swing.speed+=(w*w*gap-2*w*swing.speed)*step;swing.at+=swing.speed*step;rest-=step;}
+  now.azimuth=wrap(swing.at);return true;
+ }
  const rig={
-  get state(){return {azimuth:goal.azimuth,elevation:goal.elevation,zoom:goal.zoom,focus:goal.focus,distance:goalDistance()};},
+  get state(){return {azimuth:goal.azimuth,elevation:goal.elevation,zoom:goal.zoom,focus:goal.focus,distance:goalDistance(),behindHer:aside!==null};},
   get current(){return {...now};},
   get aspect(){return shape;},
   /** How many times the framing guard moved the camera back (by more than 2 mm). */
   get framingPushes(){return framingPushes;},
   /* Keys and buttons ease to the new angle. */
-  turn(deg){goal.azimuth=wrap(goal.azimuth+deg);settle();},
+  turn(deg){leave();goal.azimuth=wrap(goal.azimuth+deg);settle();},
   /* Next multiple of 45° in that direction, so steps land on named sides. */
-  turnToNext(dir){const q=goal.azimuth/45;goal.azimuth=wrap(dir>0?(Math.floor(q+1e-6)+1)*45:(Math.ceil(q-1e-6)-1)*45);settle();},
+  turnToNext(dir){leave();const q=goal.azimuth/45;goal.azimuth=wrap(dir>0?(Math.floor(q+1e-6)+1)*45:(Math.ceil(q-1e-6)-1)*45);settle();},
   tilt(deg){goal.elevation=clamp(goal.elevation+deg,LIMITS.minElevation,LIMITS.maxElevation);settle();},
   zoomBy(f){goal.zoom=clamp(goal.zoom*f,LIMITS.minZoom,LIMITS.maxZoom);settle();},
   setFocus(name){if(!FOCUS[name])return false;goal.focus=name;goal.zoom=1;settle();return true;},
@@ -196,21 +251,30 @@ export function createCameraRig({framing,aspect=1,reducedMotion=()=>false,sample
   at(t){time=Number(t)||0;keepInFrame();return rig;},
   reset(){rig.stand('front-left');},
   /* To one of the eight sides, at the usual height and distance. */
-  stand(name){Object.assign(goal,{azimuth:SIDES[name],elevation:DEFAULT_CAMERA.elevation,zoom:DEFAULT_CAMERA.zoom});settle();},
-  preset(name){const p=PRESETS[name];if(!p)return false;Object.assign(goal,p,{zoom:1});snap();return true;},
+  stand(name){leave();Object.assign(goal,{azimuth:SIDES[name],elevation:DEFAULT_CAMERA.elevation,zoom:DEFAULT_CAMERA.zoom});settle();},
+  /* Behind her, and round with her when she turns. It goes the short way there. */
+  stayBehind(){
+   if(!facing)return false;aside=0;const to=behind();swing.at=to+wrap(now.azimuth-to);swing.speed=0;swing.time=time;
+   Object.assign(goal,{azimuth:wrap(to),elevation:DEFAULT_CAMERA.elevation,zoom:DEFAULT_CAMERA.zoom});settle();return true;
+  },
+  preset(name){const p=PRESETS[name];if(!p)return false;leave();Object.assign(goal,p,{zoom:1});snap();return true;},
   /* Dragging and pinching follow the pointer directly. */
-  drag(dAz,dEl){goal.azimuth=wrap(goal.azimuth+dAz);goal.elevation=clamp(goal.elevation+dEl,LIMITS.minElevation,LIMITS.maxElevation);now.azimuth=goal.azimuth;now.elevation=goal.elevation;keepInFrame();},
+  drag(dAz,dEl){
+   // Behind her a drag looks past her a little, and the camera still goes round with her; a longer one takes it away from there. (A finger that only presses the picture always drags it a little.)
+   if(aside!==null&&Math.abs(aside+dAz)<=45){aside+=dAz;swing.at+=dAz;}else leave();
+   goal.azimuth=wrap(goal.azimuth+dAz);goal.elevation=clamp(goal.elevation+dEl,LIMITS.minElevation,LIMITS.maxElevation);now.azimuth=aside===null?goal.azimuth:wrap(swing.at);now.elevation=goal.elevation;keepInFrame();
+  },
   pinch(f){goal.zoom=clamp(goal.zoom*f,LIMITS.minZoom,LIMITS.maxZoom);now.distance=goalDistance();keepInFrame();},
   /* A new screen shape reframes at once rather than drifting. */
   setAspect(a){if(!(a>0))return;shape=a;now.distance=Math.max(now.distance,goalDistance());keepInFrame();},
-  /** Advance easing; returns true while still moving. */
   /** Advance easing at this clock time (ms), for this lesson time (s); returns true while still moving. */
   update(ms,lessonTime=time){
    const dt=last===null?16:Math.min(100,Math.max(0,ms-last));last=ms;time=Number(lessonTime)||0;
-   if(reducedMotion()){snap();return false;}
+   if(reducedMotion()){if(aside!==null){goal.azimuth=wrap(behind());Object.assign(swing,{at:behind(),speed:0,time});}snap();return false;}
    const rate=tau=>1-Math.exp(-dt/tau),k=rate(TAU);let moving=false;
    const ease=(cur,target,eps,step=k)=>{const d=target-cur;if(Math.abs(d)<eps)return target;moving=true;return cur+d*step;};
-   const turn=ease(0,wrap(goal.azimuth-now.azimuth),.05);now.azimuth=turn===wrap(goal.azimuth-now.azimuth)?goal.azimuth:wrap(now.azimuth+turn);
+   if(aside!==null)moving=goBehind(dt);
+   else{const turn=ease(0,wrap(goal.azimuth-now.azimuth),.05);now.azimuth=turn===wrap(goal.azimuth-now.azimuth)?goal.azimuth:wrap(now.azimuth+turn);}
    now.elevation=ease(now.elevation,goal.elevation,.05);
    const far=goalDistance(),aim=goalAim(),tracking=following();
    /* Footwork backs out quickly and moves in slowly; other changes ease evenly. */
@@ -222,7 +286,8 @@ export function createCameraRig({framing,aspect=1,reducedMotion=()=>false,sample
   },
   /** Eye and look-at target for a performer whose pelvis is here. */
   place(pelvis){const {back}=basis(now.azimuth,now.elevation),target=[pelvis[0],now.targetY,pelvis[2]];return {target,eye:target.map((v,i)=>v+back[i]*now.distance),distance:now.distance};},
-  label(){const s=rig.state,zoom=Math.round(s.zoom*100);return `Camera ${directionName(s.azimuth)}, ${heightName(s.elevation)}. ${FOCUS[s.focus]}${zoom===100?'':`, zoom ${zoom}%`}.`;},
+  label(){const s=rig.state,zoom=Math.round(s.zoom*100);return `Camera ${s.behindHer?'always behind her':directionName(s.azimuth)}, ${heightName(s.elevation)}. ${FOCUS[s.focus]}${zoom===100?'':`, zoom ${zoom}%`}.`;},
  };
+ if(side===BEHIND_HER&&facing){rig.stayBehind();now.azimuth=goal.azimuth;swing.at=behind();}
  return rig;
 }

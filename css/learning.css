@@ -1,0 +1,39 @@
+/* My learning: the page while its forms are on their way, a form that was just taken off, and taking everything to another phone. */
+
+/* Until the forms are there, only their place is shown. What stands below them comes with them, so nothing is pushed down in front of the reader. */
+.learning-main { min-height: calc(100vh - 200px); }
+.is-coming > :not(.learning-list):not(#learning-got):not(noscript) { display: none; }
+@media (scripting: none) { .is-coming > .learning-list { display: none; } }   /* nothing is on its way; the line above says why */
+/* A link from another phone: first the question, then the page. */
+.is-asked > :not(#learning-got) { display: none; }
+
+.learning-undo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; gap: 10px 16px; padding: 16px 20px; border: 1px dashed var(--gray-400); border-radius: var(--radius); }
+.learning-undo .btn { scroll-margin: 130px 0 24px; }
+.learning-undo p { overflow-wrap: anywhere; }
+
+.learning-carry { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--gray-200); }
+.learning-carry > h2 { font-size: 1.1rem; }
+.learning-carry > p { max-width: 65ch; margin: 6px 0 12px; }
+.carry-box { max-width: 42rem; margin: 14px 0; padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); overflow-wrap: anywhere; scroll-margin-top: 84px; }
+.carry-box h2 { font-size: 1.25rem; }
+.carry-box h3 { font-size: 1.1rem; }
+.carry-box p { margin: 8px 0; }
+.carry-list { display: grid; gap: 4px; margin: 8px 0; padding: 0; list-style: none; }
+.carry-list a { display: inline-block; min-height: 24px; color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+/* A name in it can be somebody else's: marks piled on a letter must not be drawn over the next row. That cuts off the browser's own dot too. */
+.carry-list li { contain: paint; padding-left: 1.2em; }
+.carry-list li::before { content: "•"; float: left; margin-left: -.9em; }
+.carry-own { font-weight: 700; color: var(--navy); }
+/* As large as the box allows, but always whole on the screen: a camera has to see all of it. */
+.carry-code { margin: 12px 0; }
+.carry-code-svg { display: block; width: 100%; max-width: 26rem; max-width: min(26rem, calc(100vh - 100px)); min-width: 220px; height: auto; }
+.carry-code figcaption { margin-top: 6px; font-size: .88rem; color: var(--gray-600); }
+.carry-box label { display: block; margin: 12px 0 4px; font-weight: 700; font-size: .88rem; color: var(--navy); }
+.carry-box input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--gray-400); border-radius: var(--radius-sm); font: inherit; font-size: 1rem; }
+.carry-said:empty { margin: 0; }   /* empty it takes no room, but stays there: a screen reader only hears a change in what is already on the page */
+.carry-file { margin-top: 8px; }
+.carry-file summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 600; color: var(--navy); }
+.carry-file label { display: block; margin-bottom: 6px; overflow-wrap: anywhere; }
+.carry-file input { max-width: 100%; min-height: 44px; }
+/* The browser's own “Choose file” is 18px high on an iPhone. */
+.carry-file input::file-selector-button { min-height: 44px; margin-right: 10px; padding: 8px 14px; border: 1px solid var(--gray-400); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font: inherit; font-weight: 600; cursor: pointer; }

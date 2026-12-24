@@ -118,8 +118,8 @@ test('the tone is soft: rounded notes that swell and fade, two for a change and 
 });
 
 /** The page's own module in a small DOM, with a clock that the test turns. The figure can't come here (no 3D), so the pictures stay. */
-async function page(t, { stored, refuse = false } = {}) {
-  const env = installDom({ url: 'https://tkdflow.com/warm-up.html' }), { doc } = env, $ = (id) => doc.getElementById(id);
+async function page(t, { stored, refuse = false, query = '' } = {}) {
+  const env = installDom({ url: `https://tkdflow.com/warm-up.html${query}` }), { doc } = env, $ = (id) => doc.getElementById(id);
   parseInto(doc, doc.body, main);
   const before = ['navigator', 'performance', 'setInterval', 'clearInterval', 'AudioContext', 'localStorage'].map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]), realDate = Date.now;
   const put = (k, value) => Object.defineProperty(globalThis, k, { value, configurable: true, writable: true });
@@ -154,6 +154,12 @@ test('Start leads through all ten steps, says each one once, sounds at each chan
   assert.deepEqual([...p.$('wu-over').querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')]), [['What to practice now', '/practice.html#pr-now'], ['For after practice', '#wu-after']]);
   p.$('wu-close').click(); assert.equal(p.dialog.open, false); p.$('wu-start').click(); assert.equal(p.text('wu-name'), 'March in place'); assert.equal(p.$('wu-over').hidden, true);
 });
+test('“Once more” at the end begins again in the open view, with the same choice', async (t) => {
+  const p = await page(t); p.choose('wu-short'); p.$('wu-start').click(); p.pass(LEAD + totalOf(steps) + 1); assert.equal(p.$('wu-over').hidden, false);
+  let opened = 0; p.dialog.showModal = () => { opened++; }; const said = p.said.length; p.$('wu-more').click(); await settle(1);
+  assert.equal(opened, 0, 'a view that is open cannot be opened again'); assert.equal(p.dialog.open, true); assert.equal(p.$('wu-over').hidden, true); assert.equal(p.$('wu-tools').hidden, false); assert.equal(p.doc.activeElement.id, 'wu-pause'); assert.equal(p.text('wu-clock'), '3'); assert.equal(p.held(), 1);
+  p.pass(LEAD + .4); assert.equal(p.text('wu-count'), 'Step 1 of 6'); assert.equal(p.said.length, said + 1);
+});
 test('the second tap of a double tap and an Enter that is held down do not pause what has just begun', async (t) => {
   const p = await page(t), tap = (el) => { const e = p.env.event('click', { bubbles: true }); e.detail = 1; el.dispatchEvent(e); };
   p.$('wu-start').click(); p.pass(.2); tap(p.$('wu-words')); assert.equal(p.text('wu-pause'), 'Pause'); assert.equal(p.held(), 1);
@@ -179,6 +185,11 @@ test('the short form: six steps of 30 seconds, also in the list; the choice is k
   p.choose('wu-full'); assert.equal(shown().length, 10); assert.equal(p.doc.querySelector('.wu-time').textContent, '45 seconds'); assert.equal(localStorage.getItem('tkdflow.warmUp.v1'), 'full');
   assert.equal((read('js/pages/warm-up.js').match(/setItem\(/g) || []).length, 1);
 });
+test('a link can name the length, for a step of “Practice now”; the kept choice stays, and another word changes nothing', async (t) => {
+  const full = await page(t, { stored: 'short', query: '?length=full' }); assert.equal(full.$('wu-short').checked, false); assert.match(full.text('wu-sum'), /^Ten/);
+});
+test('the short length can be named too', async (t) => { const p = await page(t, { query: '?length=short' }); assert.equal(p.$('wu-short').checked, true); });
+test('a length that does not exist leaves the kept one', async (t) => { const p = await page(t, { stored: 'short', query: '?length=9' }); assert.equal(p.$('wu-short').checked, true); });
 test('the kept choice is there again, and a refused storage does not stop the page', async (t) => {
   const p = await page(t, { stored: 'short' }); assert.equal(p.$('wu-short').checked, true); assert.match(p.text('wu-sum'), /^Six/);
 });

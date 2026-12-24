@@ -5,7 +5,7 @@ import { LessonPlayer } from '../js/lib/lesson-player.js';
 import { POSES } from '../js/lessons/taegeuk-1-data.js';
 import {
   parsePoseParam, poseLinkProblemText, poseUrl, createPoseHistory, playerKeyAction, timelineKeyStep, handlePlayerKey,
-  createLifecyclePause, copyText, copyStatusText, poseDescription, officialLabel,
+  createLifecyclePause, copyText, copyStatusText, poseDescription, officialLabel, slideKey,
 } from '../js/lib/lesson-nav.js';
 
 const COUNT = POSES.length; // 20 animation poses
@@ -453,4 +453,11 @@ describe('page wiring', () => {
     assert.doesNotMatch(src, /localStorage|sessionStorage|indexedDB|document\.cookie/);
     assert.doesNotMatch(src.slice(src.indexOf('function init()')), /\.play\(\)/, 'init never starts playback');
   });
+});
+
+test('the keys of a remote for slides: Page Down and Page Up from anywhere, the arrows not from a field; never with a modifier', () => {
+  const key = (name, o = {}) => ({ key: name, target: { tagName: 'BODY' }, ...o });
+  assert.deepEqual(['PageDown', 'ArrowRight', 'PageUp', 'ArrowLeft', 'Home', ' ', 'ArrowDown'].map((k) => slideKey(key(k))), ['next', 'next', 'prev', 'prev', null, null, null]);
+  for (const tagName of ['SELECT', 'INPUT', 'TEXTAREA']) assert.deepEqual([slideKey(key('PageDown', { target: { tagName } })), slideKey(key('ArrowRight', { target: { tagName } }))], ['next', null], tagName);
+  for (const mod of ['ctrlKey', 'metaKey', 'altKey', 'shiftKey', 'defaultPrevented', 'isComposing']) assert.equal(slideKey(key('PageDown', { [mod]: true })), null, mod);
 });

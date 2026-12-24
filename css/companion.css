@@ -65,11 +65,11 @@
 }
 @media screen and (max-width: 340px) { .cp-fig { width: 80px; margin-right: 10px; } .cp-head a { font-size: .8rem; } }   /* “Movement 10 (punch 1 of 2)” has room beside the picture */
 .cp-ko { display: block; margin-top: 1px; font-size: .92em; font-weight: 500; color: var(--gray-600); word-break: keep-all; }
+.cp-own { display: block; font-size: 1.06em; font-weight: 500; color: var(--navy); }   /* the ITF's own name, in a line of its own */
 .cp-also { font-size: .92em; font-weight: 500; color: var(--gray-600); }
 .cp-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: .86rem; color: var(--gray-600); margin-top: 2px; }
 .cp-kihap { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--red-dark); }
 .cp-say { margin-top: 6px; line-height: 1.6; }
-@media screen { .cp-meta:empty { display: none; } }   /* a pose without a turn or a kihap */
 
 /* "Test yourself" (js/lib/test-yourself.js). The heading's row is as high as the button from the start, so nothing moves when it appears. */
 .cp-poses-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 44px; margin-bottom: 10px; scroll-margin-top: 90px; }
@@ -160,7 +160,7 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-print-url { display: block; font-size: .75rem; margin-bottom: 6pt; }
   .lacks-pictures .cp-lacks { display: block; font-size: .75rem; margin-bottom: 6pt; }
   .cp-poses { display: block; }
-  .cp-poses li { margin-bottom: 4pt; border: 0; border-bottom: 1px solid #999; border-radius: 0; padding: 4pt 0; break-inside: avoid; page-break-inside: avoid; }
+  .cp-poses li { margin-bottom: 4pt; border: 0; border-bottom: 1px solid #999; border-radius: 0; padding: 3.5pt 0; break-inside: avoid; page-break-inside: avoid; }
   /* The number of the movement comes first, as on every other sheet of the form. The poses of the lesson are not counted here. */
   .cp-no { display: inline; margin-right: 3pt; font-size: 1.15em; }
   .cp-head a, .cp-page-note, .cp-meaning { display: none; }
@@ -168,9 +168,11 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main:not(.prints-chart) .cp-paper-pictures, .cp-main:not(.prints-names) .cp-paper-gaps { display: none; }
   .cp-main h2 { break-after: avoid; page-break-after: avoid; }
   .cp-to-poses { display: none; }   /* paper has no links */
+  .cp-words { display: none; }
   .cp-news, .cp-screen { display: none; }   /* some forms would need one more sheet for them */
   .cp-sheet-note { margin-bottom: 6pt; font-size: .75rem; line-height: 1.35; }   /* as long as a pose: in full size it would cost some forms a sheet */
   .cp-ko { display: inline; margin: 0 0 0 3pt; }   /* a line of its own for each name would be one sheet more */
+  .cp-own { display: inline; font-size: 1em; font-weight: 500; color: #000; }   /* so on paper the ITF's name only comes first; “Names only” has a column for it */
   .cp-part { float: right; margin: 0 0 0 8pt; padding: 0; border: 0; font-size: .833rem; }   /* at the end of the first line: lines of their own would cost some forms a sheet */
   .cp-sources, .cp-floor p { break-inside: avoid; page-break-inside: avoid; }   /* no single line of them on a last sheet */
   .cp-sources { margin-top: 10pt; line-height: 1.4; }
@@ -270,6 +272,20 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main.prints-large:not(.is-test) .cp-segment { font-size: 14pt; }
   .cp-main.prints-large:not(.is-test) .cp-part ~ .cp-head { margin-top: 5.4mm; }
   .cp-main.prints-large:not(.is-test) .cp-sheet-note { font-size: 14pt; }
+
+  /* Large print with all the words: one column, no pictures, and nothing below 14 points. In rem, as “Words only”: 1.5rem is 18 points, and more for a reader
+     who has chosen larger letters. */
+  .cp-hero.prints-large-words .cp-meta-line { display: none; }
+  .cp-hero.prints-large-words h1 { font-size: 1.85rem; }
+  .cp-main.prints-large-words:not(.is-test) > :not(.cp-note):not(.cp-print-url):not(.cp-poses) { display: none; }
+  .cp-main.prints-large-words:not(.is-test) :is(.cp-paper-note, .cp-print-url, .cp-sheet-note) { font-size: 1.17rem; line-height: 1.25; }
+  .cp-main.prints-large-words:not(.is-test) .cp-poses { font-size: 1.5rem; line-height: 1.25; }
+  .cp-main.prints-large-words:not(.is-test) .cp-poses li[id] { margin: 0; padding: 2.5mm 0; }
+  .cp-main.prints-large-words:not(.is-test) :is(.cp-head, .cp-meta, .cp-say) { font-size: inherit; line-height: inherit; }
+  .cp-main.prints-large-words:not(.is-test) .cp-ko { display: block; margin: 0; font-size: 1.17rem; }
+  .cp-main.prints-large-words:not(.is-test) .cp-poses li[id]:last-of-type { break-before: avoid; }   /* “Return to ready” is never alone on a sheet */
+  .cp-main.prints-large-words:not(.is-test) .cp-say { margin-top: .5mm; }
+  .cp-main.prints-large-words:not(.is-test) .cp-part { font-size: 1.17rem; }
 
   /* Names only, for the wall or the mat: number, English name and Korean name in three columns. The script finds the largest letters with which
      the form fits on one sheet (namesSheets in js/lib/print-chart.js reckons with these heights and widths). */

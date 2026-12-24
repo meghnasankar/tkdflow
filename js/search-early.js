@@ -8,5 +8,6 @@
   let style = asked.get('org');
   try { style = style || localStorage.getItem('tkdflow.wordStyle.v1'); } catch { /* nothing is kept in this browser */ }
   if (style) root.classList.add('one-style');
+  if (asked.get('kind')) root.classList.add('by-kind');   // the kicks, blocks, strikes or stances in techniques.html
   if (['q', 'style', 'form'].some((name) => (asked.get(name) || '').trim())) root.classList.add('searching');
 })();

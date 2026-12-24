@@ -81,13 +81,39 @@ test('every source is a text with a title and a link, and nobody is said to have
  }
 });
 
+test('Hangul that no source prints as a whole: every word is one of a glossary entry with its sources, in the order of the ITF’s name; else there is none',()=>{
+ const {names,words}=ITF.together,terms=new Map(json('data/glossary.json').terms.map(t=>[t.id,t.itf?{...t,...t.itf}:t])),rows=Object.values(ITF.poses).flatMap(list=>Object.values(list)),used=new Set();
+ for(const name of names){
+  const [ko]=rows.find(([,roman])=>roman===name),parts=ko.split(' ').map(word=>{used.add(word);const t=terms.get(words[word]);assert.ok(t,`${name}: ${word}`);
+   assert.ok(t.hangul.split(' ').includes(word),`${word} stands in ${t.term}`);assert.ok(t.refs.length>1,`${word} has sources`);return {word,t};});
+  // Read word by word, our letters say the same in the same order: “Sun Sonkut” is one Hangul word, and “So” is the short Sogi.
+  let rest=name.replace(/ So /,' Sogi ').split(' ');
+  for(const {word,t} of parts){const at=t.hangul.split(' ').indexOf(word),many=t.hangul.split(' ').length,said=t.term.split(' '),own=many===1?said:at===0?said.slice(0,-1):said.slice(-1);assert.deepEqual(rest.slice(0,own.length),own,`${name}: ${word}`);rest=rest.slice(own.length);}
+  assert.deepEqual(rest,[],name);for(const row of rows)if(row[1]===name)assert.equal(row[0],ko,`${name}: the same everywhere`);
+ }
+ assert.deepEqual(new Set(Object.keys(words)),used);
+ // What has no Hangul has a word that the glossary does not have: a side strike, a twin fist, crossed fists, the wrist release, and the ready stances.
+ assert.deepEqual([...new Set(rows.filter(([ko])=>!ko).map(([,roman])=>roman.replace(/^\w+ So /,'')))].sort(),['Dung Joomuk Nopunde Yop Taerigi','Jappyosul Tae','Kyocha Joomuk Chukyo Makgi','Moa Junbi Sogi A','Moa Junbi Sogi B','Narani Junbi Sogi','Sang Joomuk Nopunde Sewo Jirugi']);
+});
+
+test('ITF lessons and text versions give the ITF’s own name a line of its own, right under the English one; the others stay as they are',()=>{
+ for(const f of forms){
+  const itf=f.category==='itf',sheet=read(`companions/${f.id}.html`);
+  assert.equal(/<ol class="move-list own-names" id="move-list">/.test(read(f.lessonUrl)),itf,f.id);
+  const own=[...sheet.matchAll(/<span class="cp-name"[^>]*>[^<]*<\/span> <span class="cp-ko"><b class="cp-own">([^<]+)<\/b>/g)].map(m=>m[1]);
+  assert.deepEqual(own,itf?named(f).filter(p=>p.roman).map(p=>p.roman):[],f.id);
+ }
+ assert.match(css,/\.own-names \.move-row-kr > span:first-child \{ display: block;/);assert.match(read('css/companion.css'),/\n\.cp-own \{ display: block;/);
+});
+
 test('Taegeuk Il Jang has no second list of names, and no page has one written by hand',()=>{
  for(const file of ['js/lessons/taegeuk-1-data.js',...forms.map(f=>f.lessonUrl)])assert.doesNotMatch(read(file).replace(/<!-- layout:[^]*?<!-- \/layout:[^>]*-->/g,'').replace(/<head>[^]*?<\/head>/,''),/막기|지르기|차기|makgi/i,file);
 });
 
-test('the line under the English name: the ITF’s word, Hangul, our letters; only the Hangul is marked as Korean',()=>{
+test('the line under the English name: Hangul and our letters; in the ITF the ITF’s own name first, its English word last; only the Hangul is marked as Korean',()=>{
  assert.deepEqual(nameLine({korean:'왼 아래막기',roman:'Wen-arae-makgi',itf:''}),[{text:'왼 아래막기',lang:'ko'},{text:' '},{text:'Wen-arae-makgi'}]);
- assert.deepEqual(nameLine({korean:'',roman:'Palmok Chukyo Makgi',itf:'rising block'}),[{text:'ITF: rising block · '},{text:'Palmok Chukyo Makgi'}]);
+ assert.deepEqual(nameLine({korean:'팔목 추켜막기',roman:'Palmok Chukyo Makgi',itf:'rising block',ownFirst:true}),[{text:'Palmok Chukyo Makgi',own:true},{text:' '},{text:'팔목 추켜막기',lang:'ko'},{text:' (ITF: rising block)'}]);
+ assert.deepEqual(nameLine({korean:'',roman:'Jappyosul Tae',itf:'',ownFirst:true}),[{text:'Jappyosul Tae',own:true}]);assert.deepEqual(nameLine({korean:'',roman:'',itf:'',ownFirst:true}),[]);
  assert.deepEqual(nameLine({korean:'',roman:'',itf:''}),[]);assert.deepEqual(nameLine({}),[]);
 });
 
@@ -104,7 +130,7 @@ test('a pose of two techniques has each Hangul name beside its own reading',()=>
 
 test('the names can be read back from their line in a page, with or without Hangul',()=>{
  const line=(pose)=>{const env=installDom({url:'https://tkdflow.com/'});try{parseInto(env.doc,env.doc.body,`<p id="x">${nameLine(pose).map(({text,lang})=>lang?`<span lang="${lang}">${text}</span>`:text).join('')}</p>`);return readNameLine(env.doc.getElementById('x'));}finally{env.restore();}};
- for(const f of forms){const seen=new Set();for(const {korean,roman,itf} of named(f)){const key=korean+roman+itf;if(seen.has(key))continue;seen.add(key);assert.deepEqual(line({korean,roman,itf}),{korean,roman,itf},f.id);}}
+ for(const f of forms){const seen=new Set();for(const {korean,roman,itf,ownFirst} of named(f)){const key=korean+roman+itf;if(seen.has(key))continue;seen.add(key);assert.deepEqual(line({korean,roman,itf,ownFirst}),{korean,roman,itf},f.id);}}
  assert.deepEqual(readNameLine(null),{korean:'',roman:'',itf:''});
 });
 
@@ -171,7 +197,7 @@ test('the box keeps room for the longest name with its instruction, on the page 
  const fits=(q,w,h)=>[...q.matchAll(/\((min|max)-(width|height): ?(\d+)px\)/g)].every(([,side,axis,n])=>side==='min'?(axis==='width'?w:h)>=+n:(axis==='width'?w:h)<=+n)&&(!/orientation: ?portrait/.test(q)||h>=w);
  const room=(selector,w,h)=>rules.filter(r=>r.selector===selector&&r.media.every(q=>fits(q,w,h))).flatMap(r=>[...r.body.matchAll(/min-height: ([^;]+)/g)].map(m=>m[1].trim())).at(-1);
  // The height of the longest of all 748 poses, measured in a browser.
- for(const [w,most] of [[320,202.8],[345,164.5],[346,164.5],[360,164.5],[389,151],[390,151],[430,151],[480,129],[481,165],[600,146],[601,146],[768,126],[1024,146],[1220,145],[1280,145],[1440,145]])assert.ok(parseFloat(room('.move-info.has-names',w,900))*16>=most,`${w} px`);
+ for(const [w,most] of [[320,202.8],[345,164.5],[346,164.5],[360,164.5],[389,151],[390,151],[430,151],[480,129],[481,165],[600,146],[601,146],[768,126],[961,153.2],[1024,153.2],[1220,145],[1280,145],[1440,145]])assert.ok(parseFloat(room('.move-info.has-names',w,900))*16>=most,`${w} px`);
  for(const [w,h,most] of [[320,568,141],[345,640,128],[360,640,128],[390,664,128],[400,700,111],[402,714,111],[430,752,110],[540,800,113],[561,800,118],[768,1024,103],[900,900,87],[570,320,133],[667,375,118]])assert.ok(parseFloat(room('.lesson-study .move-info.has-names',w,h))*16>=most,`Study view ${w} × ${h}`);
  // In the view for a class, also on a tablet held sideways, the words have all the height that the controls leave: the row with what is left.
  assert.match(css,/@media\(min-width:960px\) and \(min-height:561px\) and \(orientation:landscape\)\{\n \.lesson-study \.player-region \{[^}]*grid-template-rows: auto auto minmax\(min-content,1fr\) auto auto; \}/);

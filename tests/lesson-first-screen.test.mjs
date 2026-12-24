@@ -57,8 +57,8 @@ test('the tips for beginners are the same in every lesson and name things that a
  const tips=new Set();
  for(const f of forms){
   const page=read(f.lessonUrl),note=/<div class="lesson-view-note">[^]*?<\/div>/.exec(page)[0];tips.add(note.replaceAll(f.id,'ID'));
-  const words=plain(note),quoted=[...words.matchAll(/“([^”]+)”/g)].map(m=>m[1]);assert.deepEqual(quoted,['One move at a time','Practice','Full screen','More'],f.id);
-  for(const q of quoted)assert.ok(page.includes(`>${q}</span></button>`)||page.includes(`for="practice">${q}`)||page.includes(`<summary>${q}</summary>`),q);
+  const words=plain(note),quoted=[...words.matchAll(/“([^”]+)”/g)].map(m=>m[1]);assert.deepEqual(quoted,['One move at a time','Always behind her','Practice','Full screen','Do it with me','More','Always behind her'],f.id);
+  for(const q of quoted)assert.ok(page.includes(`>${q}</span></button>`)||page.includes(`>${q}</button>`)||page.includes(`<span>${q}</span>`)||page.includes(`for="practice">${q}`)||page.includes(`<summary>${q}</summary>`),q);
   assert.match(note,new RegExp(`href="/companions/${f.id}\\.html"`));assert.ok(page.includes('>Full screen</span></button>')&&page.includes('data-camera="behind"'));
   assert.doesNotMatch(plain(main(page)),/source-based|3D study lesson/,f.id);
  }

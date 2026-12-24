@@ -6,7 +6,7 @@
 
    The file has
      forms       data/forms.json, without what only a card shows; `line` is what its line on the floor is, `news` what comes for the first time in it,
-                 each with its pose; and the places of the kihap: [movement, name]
+                 each with its pose; `parts` is the first movement of each part; and the places of the kihap: [movement, name]
      techniques  the groups of the technique finder: [name, number of poses, ids of the lessons]; then what ATA's form sheets call some of them, with
                  our word as a fourth part
      stances     the stances of the poses, by the lessons' own words: [name, ids of the lessons]; then what ATA's sheets call one of them,
@@ -28,6 +28,7 @@ import { pageFile, placeNames } from './build-event-pages.mjs';
 import { askedFor } from './form-videos.mjs';
 import { withArticle } from '../js/lib/move-quiz.js';
 import { STANCES, STANCE_NAMES } from '../js/lib/technique-names.js';
+import { PART_STARTS } from '../js/lib/form-parts.js';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
@@ -36,6 +37,12 @@ export const FILE = 'data/search-index.json';
 
 /** Pages that are no answer: the start page and the list of all practice pages only lead to the others, and the lessons and their text versions are found as forms. */
 const LEFT_OUT = ['index.html', 'practice.html', '404.html', 'forum.html', 'search.html'];
+
+/** The one part of that list that is an answer itself. */
+const PRACTICE_NOW = { url: '/practice.html#pr-today', title: 'Practice now: 10, 20 or 30 minutes', parts: [{ at: '', title: '',
+  also: ['practice now', 'practice', 'practice today', 'short practice', 'quick practice', 'what should i practice today', 'what to practice today', 'what should i do today', 'training', 'workout', 'home workout', 'train at home',
+    ...['5', 'five', '10', 'ten', '15', 'fifteen', '20', 'twenty', '30', 'thirty'].flatMap((n) => [`${n} minutes`, `${n} minute practice`]), 'half an hour', 'no time', 'i am bored'],
+  text: 'Choose 10, 20 or 30 minutes, and get four to six steps, one after the other: warm up, your form or your first moves, and cool down.' }] };
 
 /** Lists of the lessons: every form's name stands there, and the answer is the lesson itself. Only what comes before the list counts. */
 const LISTS = ['companions.html'];
@@ -68,21 +75,21 @@ const ALSO_ASKED = {
   'techniques.html': ['techniques', 'kicks', 'blocks', 'strikes', 'punches', 'moves'],
   'techniques.html#basics': ['how to block', 'step by step', 'basic techniques', 'basics', 'basic moves', 'how to do the basic techniques', 'techniques step by step', 'learn the basics'],
   'techniques/middle-punch.html#bt-fist-title': ['how to make a fist', 'make a fist', 'how to hold a fist', 'where does the thumb go', 'clench a fist'],
-  'start-here.html#sh-tools': ['slow motion', 'turn the camera', 'lesson controls', 'full screen', 'big screen', 'study view', 'repeat a part', 'loop', 'part by part', 'one move at a time', 'hands free', 'practice without touching the phone', 'pause between moves', 'pause after each move', 'countdown', 'step by step', 'learn a form in a week'],
+  'start-here.html#sh-tools': ['middle of a form', 'part of a form', 'slower', 'slow down', 'speed', 'sound off', 'no sound', 'turn off the voice', 'count out loud', 'from behind', 'see it from the back', 'play it again and again', 'slow motion', 'turn the camera', 'lesson controls', 'full screen', 'big screen', 'study view', 'repeat a part', 'loop', 'part by part', 'one move at a time', 'hands free', 'practice without touching the phone', 'pause between moves', 'pause after each move', 'countdown', 'step by step', 'learn a form in a week'],
   'start-here.html#sh-reading-poses': ['pose', 'poses', 'study pose', 'study poses', 'animation pose', 'what is a pose', 'what is a movement', 'number of the pose'],
-  'start-here.html#sh-tv': ['television', 'smart tv', 'airplay', 'chromecast', 'google cast', 'cast', 'cast to tv', 'screen mirroring', 'show on tv', 'show on a tv', 'watch on tv', 'connect to tv', 'tv', 'projector', 'beamer', 'show a lesson in class'],
+  'start-here.html#sh-tv': ['phone to tv', 'cast from android', 'android', 'watch on a big tv', 'television', 'smart tv', 'airplay', 'chromecast', 'google cast', 'cast', 'cast to tv', 'screen mirroring', 'show on tv', 'show on a tv', 'watch on tv', 'connect to tv', 'tv', 'projector', 'beamer', 'show a lesson in class'],
   'glossary.html': ['glossary', 'dictionary', 'korean words', 'korean terms', 'terminology', 'vocabulary', 'itf words', 'itf terminology', 'pronunciation', 'how to say it in korean', 'hear korean words', 'pronounce', 'how to say', 'how to pronounce', 'korean pronunciation', 'korean words pronunciation', 'how to say korean words', 'how to pronounce korean words', 'how to pronounce taekwondo words'],
   'glossary.html#g-tenets': ['tenets', 'tenets of taekwondo', 'five tenets', 'itf tenets'],
-  'glossary.html#g-counting': ['korean numbers', 'numbers in korean', 'count to ten', 'count to 10'],
-  'move-quiz.html': ['name the move', 'which move is this', 'move quiz', 'technique quiz', 'quiz', 'test yourself', 'practice names', 'learn the names of moves', 'game'],
-  'next-move.html': ['what comes next', 'next move', 'order of moves', 'learn the order', 'memorize a form', 'order quiz', 'guess the next move', 'guessing game', 'remember the order', 'game for a class', 'games for kids', 'class game'],
-  'drill.html': ['drill', 'call out moves', 'kicking drill', 'drill at home', 'random moves', 'short practice', 'practice kicks at home', 'just kicks'],
+  'glossary.html#g-counting': ['hana dul set', 'hana dul', 'hana dul set net', 'one to ten', 'numbers from one to ten', 'korean numbers', 'numbers in korean', 'count to ten', 'count to 10'],
+  'move-quiz.html': ['names of the moves', 'name the move', 'which move is this', 'move quiz', 'technique quiz', 'quiz', 'test yourself', 'practice names', 'learn the names of moves', 'game'],
+  'next-move.html': ['order of the moves', 'what order', 'what comes next', 'next move', 'order of moves', 'learn the order', 'memorize a form', 'order quiz', 'guess the next move', 'guessing game', 'remember the order', 'game for a class', 'games for kids', 'class game'],
+  'drill.html': ['practice without a partner', 'practice alone', 'drill', 'call out moves', 'kicking drill', 'drill at home', 'random moves', 'short practice', 'practice kicks at home', 'just kicks'],
   'find-the-mistake.html': ['spot the mistake', 'mistake quiz', 'beginner mistakes', 'what am i doing wrong', 'right or wrong'],
   'form-draw.html': ['random poomsae', 'random form', 'poomsae draw', 'random poomsae generator', 'form generator', 'which form will be drawn', 'which poomsae will be drawn', 'draw lots', 'compulsory poomsae', 'surprise me'],
-  'warm-up.html': ['stretching', 'stretches', 'warming up', 'cool down', 'exercises before practice', 'warm-up for a class', 'warm-up for kids', 'warm-up for kids class', 'class warm-up'],
-  'practice-plan.html': ['practice plan', 'class plan', 'lesson plan', '8 week plan', 'plan for my class', 'practice schedule', 'training plan', 'study plan', 'weekly plan', 'how to learn a form in two weeks', 'learn a form in two weeks', 'learn a form fast', 'plan for black belt test', 'plan for belt test', 'learn all taegeuk forms', 'learn all eight taegeuk forms', 'how to remember a form', 'forgot my form', 'prepare for a tournament'],
+  'warm-up.html': ['5 minute warm up', 'stretch before practice', 'warm up again', 'stretching', 'stretches', 'warming up', 'cool down', 'exercises before practice', 'warm-up for a class', 'warm-up for kids', 'warm-up for kids class', 'class warm-up'],
+  'practice-plan.html': ['what should i do today', 'what to practice today', 'no time', 'how long to learn a form', 'how long does it take to learn a form', 'practice plan', 'class plan', 'lesson plan', '8 week plan', 'plan for my class', 'practice schedule', 'training plan', 'study plan', 'weekly plan', 'how to learn a form in two weeks', 'learn a form in two weeks', 'learn a form fast', 'plan for black belt test', 'plan for belt test', 'learn all taegeuk forms', 'learn all eight taegeuk forms', 'how to remember a form', 'forgot my form', 'prepare for a tournament'],
   'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'itf words', 'itf terminology', 'itf korean words', 'vocabulary quiz', 'vocabulary test', 'word list', 'korean words pdf'],
-  'companions.html': ['print', 'print a form', 'large print', 'large print forms', 'larger print', 'big print', 'big letters', 'bigger letters', 'large letters', 'large type', 'large font', 'big font', 'companion', 'companions', 'sheet', 'sheets', 'form sheet', 'print a sheet', 'sheet to print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'chart', 'poomsae chart', 'forms chart', 'pattern chart', 'picture chart', 'wall chart', 'poster', 'poomsae poster', 'test yourself', 'quiz'],
+  'companions.html': ['blank sheet', 'empty sheet', 'sheet to fill in', 'fill in the blanks', 'fill in', 'write down the moves', 'test sheet', 'large print with words', 'print', 'print a form', 'large print', 'large print forms', 'larger print', 'big print', 'big letters', 'bigger letters', 'large letters', 'large type', 'large font', 'big font', 'companion', 'companions', 'sheet', 'sheets', 'form sheet', 'print a sheet', 'sheet to print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'chart', 'poomsae chart', 'forms chart', 'pattern chart', 'picture chart', 'wall chart', 'poster', 'poomsae poster', 'test yourself'],
   'school-forms.html': ['my school', 'curriculum', 'for teachers', 'for instructors', 'for coaches', 'send a list to students', 'qr code'],
   'videos.html': ['videos', 'youtube', 'movies', 'video gallery'],
   'videos.html#vg-tokyo-2020': ['olympics', 'olympic taekwondo', 'olympic final', 'olympic sparring video'],
@@ -111,8 +118,8 @@ const ALSO_ASKED = {
   'belts.html#bo-time': ['how long does it take to get a black belt', 'how long to black belt', 'how many years to black belt'],
   'belts.html#bo-between': ['how long between belts', 'time between belts', 'how long between belt tests', 'how often are belt tests', 'how often is a belt test', 'how long until next belt', 'how long until yellow belt', 'how long to get a yellow belt', 'how long does it take to get a yellow belt', 'how long to yellow belt', 'how long until green belt', 'how long until orange belt', 'months between belts'],
   'belts.html#bo-change': ['change schools', 'keep my belt', 'switch from itf to wt', 'new school belt'],
-  'belt-test.html': ['belt test', 'yellow belt test', 'orange belt test', 'green belt test', 'blue belt test', 'red belt test', 'color belt test', 'belt exam', 'grading', 'promotion test', 'test for the next belt', 'what to know for a belt test', 'how to prepare for a belt test'],
-  'theory.html': ['theory test', 'theory questions', 'itf theory', 'belt test questions', 'grading questions', 'belt test theory', 'grading theory', 'quiz', 'printable questions', 'question sheet', 'questions with answers', 'all theory questions', 'theory answers'],
+  'belt-test.html': ['nervous before a test', 'nervous before a belt test', 'nervous before the belt test', 'my child is nervous before the belt test', 'belt test', 'yellow belt test', 'orange belt test', 'green belt test', 'blue belt test', 'red belt test', 'color belt test', 'belt exam', 'grading', 'promotion test', 'test for the next belt', 'what to know for a belt test', 'how to prepare for a belt test'],
+  'theory.html': ['theory quiz', 'exam questions', 'theory test', 'theory questions', 'itf theory', 'belt test questions', 'grading questions', 'belt test theory', 'grading theory', 'printable questions', 'question sheet', 'questions with answers', 'all theory questions', 'theory answers'],
   'belt-test.html#bt-styles': ['black belt test', 'poom test', 'dan test'],
   'belt-test.html#bt-wt': ['first dan requirements', '1st dan requirements', 'black belt requirements', 'requirements for black belt', 'forms for the black belt test', 'kukkiwon test'],
   'belt-test.html#bt-itf-theory': ['itf theory', 'theory test', 'tenets', 'student oath', 'oath', 'taekwondo oath'],
@@ -122,7 +129,7 @@ const ALSO_ASKED = {
   'belt-test.html#bt-parents-often': ['how often should I practice', 'how often to practice', 'how long should I practice', 'how much should I practice', 'how many times a week', 'practice every day', 'practice schedule', 'practice at home', 'practicing at home', 'taekwondo at home', 'home practice'],
   'belt-test.html#bt-parents-what': ['white belt practice', 'what to practice', 'what should I practice', 'beginner practice', 'practice at home', 'practicing at home', 'home practice'],
   'first-class.html': ['start taekwondo', 'how to start taekwondo', 'how do i start taekwondo', 'starting taekwondo', 'begin taekwondo', 'join a class', 'first class', 'first lesson', 'first day', 'trial class', 'beginner class', 'what to expect in taekwondo class'],
-  'first-class.html#fc-late': ['too old', 'senior', 'seniors', 'bad knees', 'am i too old', 'am i too old to start', 'too late to start', 'what age', 'adult beginner', 'taekwondo for adults', 'martial arts for adults'],
+  'first-class.html#fc-late': ['my knee hurts', 'too old', 'senior', 'seniors', 'bad knees', 'am i too old', 'am i too old to start', 'too late to start', 'what age', 'adult beginner', 'taekwondo for adults', 'martial arts for adults'],
   'first-class.html#fc-school': ['how to choose a taekwondo school', 'find a school', 'choose a dojang', 'taekwondo near me', 'best taekwondo school', 'is my school legit', 'mcdojo', 'questions to ask a taekwondo school'],
   'first-class.html#fc-certificate': ['is my black belt real', 'verify a black belt', 'check a kukkiwon certificate', 'fake black belt'],
   'first-class.html#fc-children': ['child safety', 'safesport', 'background check', 'can parents watch'],
@@ -136,6 +143,9 @@ const ALSO_ASKED = {
   'first-class.html#fc-women': ['taekwondo for girls', 'taekwondo for women', 'can girls do taekwondo', 'girls', 'women', 'is taekwondo good for girls', 'female', 'ladies'],
   'first-class.html#fc-belt': ['how to tie a taekwondo belt', 'how to tie', 'tie a belt', 'tie my belt', 'tie a black belt', 'belt knot', 'tying a belt'],
   'first-tournament.html': ['tournament guide', 'competition guide', 'how to compete'],
+  'first-tournament.html#ft-parents-ring': ['beside the mat', 'next to the mat', 'beside the ring', 'coach from the side', 'shout from the side', 'cheer', 'coach chair', 'who can sit in the coach chair', 'can i coach my child', 'can parents sit at the ring', 'video review', 'video replay', 'who can ask for a video review', 'protest'],
+  'first-tournament.html#ft-levels-local': ['local tournament', 'small tournament', 'local tournament rules', 'in-house tournament'],
+  'start-here.html#sh-path-returning': ['back after a break', 'back after 20 years', 'starting again', 'start again after years', 'coming back to taekwondo'],
   'first-tournament.html#ft-ring': ['in the ring', 'enter the ring', 'what do i say to the judges', 'what happens in the ring', 'what happens when they call me', 'what if i forget my form', 'forget my form', 'forgot my form at a tournament'],
   'first-tournament.html#ft-judged': ['poomsae scoring', 'forms scoring', 'poomsae rules', 'poomsae judging', 'what do judges look for', 'what do judges look at', 'what do examiners look for', 'poomsae deductions', 'deductions',
     'mistakes', 'common mistakes', 'typical mistakes', 'common mistakes in poomsae', 'poomsae mistakes', 'form mistakes', 'how to score higher in poomsae', 'how to improve my poomsae'],
@@ -159,9 +169,9 @@ const ALSO_ASKED = {
   'referee-guide.html#rg-commands': ['korean commands', 'referee commands', 'referee calls', 'referee words', 'what does the referee say', 'what does the referee shout', 'what does the referee call'],
   'referee-guide.html#rg-training': ['how to become a referee', 'become a referee', 'become a judge', 'referee course', 'referee certification', 'referee license'],
   'referee.html': ['referee training', 'referee game', 'referee quiz'],
-  'scoreboard.html': ['timer', 'round timer', 'interval timer', 'how long is a round', 'round length', 'round times', 'stopwatch', 'clock', 'score', 'scoreboard', 'score keeper'],
-  'scoreboard.html#sb-rules': ['how long does a match last', 'how long is a match', 'match length', 'how many rounds', 'official rounds'],
-  'learning.html': ['saved forms', 'bookmarks', 'favorites', 'my progress'],
+  'scoreboard.html': ['timer', 'round timer', 'interval timer', 'stopwatch', 'clock', 'score', 'scoreboard', 'score keeper'],
+  'scoreboard.html#sb-rules': ['how long is a round', 'round length', 'round times', 'how long is a round for kids', 'how long does a match last', 'how long is a match', 'match length', 'how many rounds', 'official rounds'],
+  'learning.html': ['saved forms', 'bookmarks', 'favorites', 'my progress', 'new phone', 'other phone', 'tablet', 'transfer', 'move my data', 'backup'],
   'lesson-faq.html': ['faq', 'questions', 'answers'],
   'lesson-help.html': ['ask a question'],
   'community.html': ['forum', 'discussions', 'chat'],
@@ -282,7 +292,7 @@ export function buildSearchIndex() {
     version: 1,
     forms: forms.map(({ id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first, moves, difficulty, difficultyLabel, tags, description, lessonUrl }) => (
       { id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first: first && { title: first.title, belts: first.belts, learned: first.learned }, moves, difficulty, difficultyLabel, tags, description, lessonUrl }))
-      .map((form) => ({ ...form, line: floorLine(form) && `${floorLine(form).sign}, ${floorLine(form).text}`, news: newIn(form).map(({ name, pose }) => [name, pose]), kihap: kihap(form.id) })),
+      .map((form) => ({ ...form, line: floorLine(form) && `${floorLine(form).sign}, ${floorLine(form).text}`, news: newIn(form).map(({ name, pose }) => [name, pose]), parts: PART_STARTS[form.id], kihap: kihap(form.id) })),
     techniques: [...finder.groups.map((g) => [g.key, g.forms.reduce((n, f) => n + f.rows.length, 0), g.forms.map((f) => f.id).join(' ')]), ...sheetNames(finder)],
     stances: [...Object.entries(STANCES).filter(([name]) => Object.values(STANCE_NAMES).some((style) => Object.values(style).some(([ours]) => ours === name))),
       ...Object.values(STANCE_NAMES.ata).flatMap(([ours, ...sheet]) => sheet.map((name) => [name.toLowerCase(), STANCES[name.toLowerCase()], ours]))],
@@ -302,7 +312,7 @@ export function buildSearchIndex() {
           // Two headings may share an address (one of them has no id of its own): the words of this list belong to the first.
           ...parts.map((p) => ({ ...p, also: seen.has(p.at) ? undefined : (seen.add(p.at), also(`${page.file}#${p.at}`)) }))],
       };
-    }),
+    }).concat(PRACTICE_NOW),
     guides: [...json('data/forum.json').topics.filter((t) => t.editorial).map((t) => ({ url: `/community.html?topic=${t.id}`, title: t.title, text: t.body.replace(/\n+/g, '\n') })),
       ...posts.filter((p) => !pages.some((page) => page.file === p.url)).map((p) => ({ url: `/${p.url}`, title: p.title, text: p.body }))],
   };

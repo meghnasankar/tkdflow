@@ -68,8 +68,9 @@ test('Study view: “More” and “From … to …” leave every control on th
 test('the line in the rest never lies over her feet: below them where the picture is high, beside her head where it is low',()=>{
  assert.match(rule(css.slice(0,css.indexOf('.lesson-waiting.lesson-rest')+200),'.lesson-waiting.lesson-rest'),/bottom: 3px/);
  for(const [query,selector] of [['@media (max-height: 560px)','.lesson-waiting.lesson-rest'],['@media (max-width: 560px)','.lesson-study .lesson-waiting.lesson-rest']]){
-  const at=css.indexOf(`${query} { ${selector} {`);assert.ok(at>0,query);assert.match(css.slice(at,css.indexOf('}',at)),/top: 8px; bottom: auto; left: auto; margin: 0; max-width: calc\(50% - 38px\)/,query);
+  const at=css.indexOf(`${query} { ${selector} {`);assert.ok(at>0,query);assert.match(css.slice(at,css.indexOf('}',at)),/top: 58px; bottom: auto; left: auto; margin: 0; max-width: calc\(50% - 38px\)/,`${query}: below “Do it with me”`);
  }
+ assert.match(css,/@media \(max-width: 345px\) \{ \.lesson-study \.lesson-waiting\.lesson-rest \{ top: 8px; z-index: 3; \} \}/,'320 px: the picture is too low for the button and the line, which is over it for a few seconds');
  assert.ok(read('js/pages/lesson-player.js').match(/at==='end'\?'([^']+)'/)[1].length<=32,'short enough for one line on a phone');
 });
 

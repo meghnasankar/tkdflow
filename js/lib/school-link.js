@@ -19,9 +19,9 @@ export const MAX_LINK = 1900;
 const PREFIX = '#list=';
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 
-/* ---------- bytes and letters ---------- */
+/* ---------- bytes and letters (also for js/lib/carry.js) ---------- */
 
-function toLetters(bytes) {
+export function toLetters(bytes) {
   let out = '';
   for (let i = 0; i < bytes.length; i += 3) {
     const three = (bytes[i] << 16) | ((bytes[i + 1] || 0) << 8) | (bytes[i + 2] || 0);
@@ -29,7 +29,7 @@ function toLetters(bytes) {
   }
   return out;
 }
-function fromLetters(text) {
+export function fromLetters(text) {
   const out = [];
   for (let i = 0, bits = 0, held = 0; i < text.length; i++) {
     bits = ((bits << 6) | LETTERS.indexOf(text[i])) & 0xffff;
@@ -39,7 +39,7 @@ function fromLetters(text) {
   return out;
 }
 /** CRC-16 (the CCITT polynomial), as four hexadecimal digits. It finds a link that was cut or changed by accident; it is no lock. */
-function checksum(bytes) {
+export function checksum(bytes) {
   let crc = 0xffff;
   for (const byte of bytes) {
     crc ^= byte << 8;

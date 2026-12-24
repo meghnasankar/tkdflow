@@ -1,4 +1,4 @@
-/* Practice and guides: every tool and guide in one or two screens of a phone. Links only, readable without JavaScript. */
+/* Practice and guides: first a short practice for today, then every tool and guide in one or two screens of a phone. The links are readable without JavaScript. */
 .pr-hero a { color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .pr-main { display: grid; gap: 14px 40px; padding-top: 20px; padding-bottom: 40px; }
 .pr-main h2 { font-size: 1.05rem; padding-bottom: 4px; border-bottom: 2px solid var(--red); }
@@ -6,6 +6,48 @@
 .pr-main li { display: flex; border-bottom: 1px solid var(--gray-200); }
 .pr-main li a { flex: 1; display: flex; align-items: center; min-height: 44px; padding: 4px 0; font-size: .95rem; line-height: 1.3; font-weight: 600; color: var(--red-dark); overflow-wrap: anywhere; }
 .pr-main li a:hover { text-decoration: underline; }
+/* Practice now. The choice, or the steps of the practice that is open. */
+.pt { padding-top: 20px; padding-bottom: 8px; scroll-margin-top: 69px; }
+.pt h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); } .pt h2:focus { outline: none; box-shadow: none; }   /* the focus goes there by itself */
+.pt h3 { font-size: 1.05rem; }
+.pt [hidden] { display: none; }
+.has-open .pt-make { display: none; } .has-open { min-height: 640px; }   /* until the steps are drawn */
+.pt-lead { margin-bottom: 12px; color: var(--gray-600); }
+.pt-make { display: grid; gap: 12px; }
+.pt-make .pt-lead { margin: 0; }
+.pt-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.4em), 1fr)); gap: 8px; min-width: 0; max-width: 26rem; border: 0; }
+.pt-row legend, .pt-field label { padding: 0 0 4px; font-weight: 700; color: var(--navy); }
+.pt-pick { position: relative; display: flex; cursor: pointer; }
+.pt-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pt-pick > span { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 6px 4px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--gray-800); font-weight: 600; text-align: center; }
+.pt-pick input:checked + span { border-color: var(--navy); background: var(--navy); color: var(--white); }
+.pt-pick input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
+.pt-field { display: grid; min-width: 0; }
+.pt-field select { width: 100%; max-width: 26rem; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background-color: var(--white); color: var(--navy); }
+.pt-field select:disabled { color: var(--gray-500); background-color: var(--gray-100); }
+.pt-plan { min-height: 13rem; margin: 10px 0 16px; padding: 14px 16px; border: 2px solid var(--navy); border-radius: var(--radius); }
+.pt-plan-one + .pt-plan-one { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--gray-200); }
+.pt-plan ul { display: grid; gap: 4px; margin: 6px 0 12px; padding-left: 20px; list-style: disc; color: var(--gray-800); overflow-wrap: anywhere; }
+.pt-plan-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.pt-about { font-weight: 600; color: var(--gray-800); }
+.pt-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.pt-steps { display: grid; margin: 0 0 12px; padding: 0; list-style: none; }
+.pt-steps li { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid var(--gray-200); }
+.pt-steps li > div { min-width: 0; }
+.pt-number { flex: none; display: grid; place-items: center; width: 2em; height: 2em; margin-top: 6px; border: 2px solid var(--gray-300); border-radius: 50%; font-weight: 700; color: var(--navy); }
+.is-next .pt-number { border-color: var(--red); }
+.is-done .pt-number { border-color: var(--navy); background: var(--navy); color: var(--white); }
+.pt-steps a { display: inline-flex; align-items: center; min-height: 44px; color: var(--red-dark); font-weight: 700; text-decoration: underline; }
+.pt-minutes { color: var(--gray-600); } .pt-done { margin-left: 4px; font-weight: 700; color: var(--navy); }
+.pt-small { max-width: 44rem; font-size: .9rem; color: var(--gray-600); }
+.pt-small:empty { display: none; }
+@media (max-width: 699px) { .pt-plan { min-height: 20rem; } }
+@media (min-width: 700px) {
+  .pt { padding-top: 32px; }
+  .pt-make { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.1fr) auto; align-items: end; column-gap: 16px; } .pt-make .pt-lead { grid-column: 1 / -1; }
+}
+@media (min-width: 700px) and (max-width: 999px) { .pt-make { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (forced-colors: active) { .pt-pick input:checked + span { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; } }
 @media (max-width: 860px) { .page-hero.pr-hero { padding: 24px 0 20px; } .pr-hero .section-label { display: none; } }
 @media (min-width: 700px) {
   .pr-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; padding-top: 36px; padding-bottom: 64px; }

@@ -12,7 +12,7 @@ export function largest(low, high, fits) {
 /**
  * @param {object} o
  * @param {HTMLElement} o.region the player, @param {HTMLElement} o.picture the box with the 3D view, @param {HTMLElement} o.controls the row with Play
- * @param {() => void} o.onPress a press on the picture or on the words, @param {() => void} o.onClose “Show all controls”
+ * @param {() => void} o.onPress a press on the picture or on the words, @param {() => void} o.onClose “End”, or “Show all controls” in full screen
  */
 export function createHandsFree({ region, picture, controls, onPress, onClose }) {
   const body = region.ownerDocument.body, name = h('p', { class: 'mat-name', id: 'mat-name', 'aria-atomic': 'true' }), words = h('div', { class: 'mat-words' }, name);
@@ -45,7 +45,8 @@ export function createHandsFree({ region, picture, controls, onPress, onClose })
 
   return {
     get on() { return on; },
-    show(yes) { on = yes; body.classList.toggle('lesson-mat', yes); fit(); },
+    /** @param {boolean} [fromPage] opened from the page: the button leads back there, and is called as in the warm-up and in Call the moves */
+    show(yes, fromPage = false) { on = yes; if (yes) close.textContent = fromPage ? 'End' : 'Show all controls'; body.classList.toggle('lesson-mat', yes); fit(); },
     /** What stands beside the picture: the number of the movement, as in the list, and the name of the pose; or a sentence, without a number. */
     say(number, text) {
       if (said === `${number} ${text}`) return;

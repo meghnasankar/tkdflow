@@ -24,7 +24,7 @@ const cueFile=read(CUES),cueData=JSON.parse(cueFile),cues=prepareCues(cueData);
 const index=buildTechniqueIndex();
 const model={forms:index.forms,groups:index.groups.map(g=>({key:g.key,forms:g.forms.map(f=>({id:f.id,rows:f.rows}))}))};
 const indexed=new Set(index.groups.flatMap(g=>g.forms.flatMap(f=>f.rows.map(r=>`${f.id}:${r.n}`))));
-const st=(q,over={})=>({q,style:'',form:'',cues:false,...over});
+const st=(q,over={})=>({q,style:'',form:'',cues:false,kind:'',...over});
 const view=(q,over={},opts={})=>selectView(model,st(q,over),opts);
 const rowsOf=v=>v.groups.flatMap(g=>g.forms.flatMap(f=>f.rows.map(r=>({...r,form:f.id,group:g.key}))));
 

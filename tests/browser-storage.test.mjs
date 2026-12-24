@@ -15,6 +15,7 @@ const TOLD={
  'tkdflow.beltTestPlan.v1':/Checkmarks in the belt test checklist and in the first tournament checklists stay in this browser/,
  'tkdflow.tournamentChecklist.v1':/Checkmarks in the belt test checklist and in the first tournament checklists stay in this browser/,
  'tkdflow.practicePlan.v1':/The practice plan keeps your forms, how well you know them, the date, your practice days and what you checked off in this browser/,
+ 'tkdflow.today.v1':/Practice now keeps the steps of your practice in this browser until the end of the day: the form, the minutes and which steps are done/,
  'tkdflow.warmUp.v1':/The warm-up page keeps in this browser whether you chose the long or the short version/,
  'tkdflow.practicePlan.more.v1':/The browser can keep six plans/,
  'tkdflow.schoolForms.v1':/My school’s forms keeps your list in this browser/,
@@ -30,7 +31,7 @@ const TOLD={
  'tkdflow.returnTo.v1':/this tab also keeps the address of that page/,
 };
 /** Names of files, events and channels: nothing is kept under them. */
-const OTHER=new Set(['tkdflow-','tkdflow-avatar-v2','tkdflow-practice-plan.ics','tkdflow-saved-events.ics','tkdflow-school-forms','tkdflow-school-forms.json','tkdflow.returnTo','tkdflow:session']);
+const OTHER=new Set(['tkdflow-','tkdflow-avatar-v2','tkdflow-my-learning.txt','tkdflow-practice-plan.ics','tkdflow-saved-events.ics','tkdflow-school-forms','tkdflow-school-forms.json','tkdflow.returnTo','tkdflow:session']);
 
 test('everything the site keeps in the browser is told in the privacy text on About',()=>{
  const files=readdirSync(new URL('../js/',import.meta.url),{recursive:true}).filter(f=>String(f).endsWith('.js')),found=new Set();
@@ -40,8 +41,12 @@ test('everything the site keeps in the browser is told in the privacy text on Ab
 });
 
 test('what somebody collects here over weeks comes with a word about Safari, which forgets it after a week without a visit',()=>{
- for(const page of ['belt-test.html','first-tournament.html','school-forms.html','js/pages/events.js','koryo.html','js/pages/practice-plan.js'])assert.match(read(page),/only in this browser|in this browser only/,page);
- for(const page of ['belt-test.html','first-tournament.html','school-forms.html','js/pages/events.js','koryo.html','js/pages/practice-plan.js'])assert.match(read(page),/Safari may delete (?:them|it) if you do not visit TKDflow for a week/,page);
+ for(const page of ['learning.html','belt-test.html','first-tournament.html','school-forms.html','js/pages/events.js','koryo.html','js/pages/practice-plan.js'])assert.match(read(page),/only in this browser|in this browser only/,page);
+ for(const page of ['learning.html','belt-test.html','first-tournament.html','school-forms.html','js/pages/events.js','koryo.html','js/pages/practice-plan.js'])assert.match(read(page),/Safari may delete (?:them|it) if you do not visit TKDflow for a week/,page);
+});
+
+test('the privacy text tells what a link to another phone holds, and that nobody gets it but the one who has the link',()=>{
+ assert.match(privacy,/My learning can put what this browser keeps into a link or a file.*your practice plans with their names, dates and checkmarks.*nothing from an account.*after the “#”.*everyone who has the link or the file can read it.*keeps nothing from it until you press “Add to this device”/);
 });
 
 test('the privacy text tells that a lesson asks the account service, also for somebody without an account',()=>{

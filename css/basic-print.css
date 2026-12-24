@@ -6,11 +6,11 @@
   .bt-hero .container, .bt-main { max-width: none; padding: 0; }
   .bt-hero :is(h1, p) { max-width: none; color: #000 !important; }
   .bt-hero h1 { font-size: 24pt; }
-  .bt-main { display: block; color: #000; font-size: 10.3pt; line-height: 1.33; }
+  .bt-main { display: block; color: #000; font-size: 10.3pt; line-height: 1.3; }
   .bt-side { position: static; float: right; width: 62mm; margin: 0 0 4mm 7mm; }
   .bt-figure { height: auto; aspect-ratio: 1; }
   .bt-still, .bt-still[hidden] { display: block !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .bt-text h2 { margin: 3.5mm 0 1.2mm; color: #000; font-size: 13pt; break-after: avoid; }
+  .bt-text h2 { margin: 3mm 0 1mm; color: #000; font-size: 13pt; break-after: avoid; }
   .bt-text > section:first-of-type h2 { margin-top: 0; }
   .bt-text :is(ol, ul) { gap: .8mm; margin-bottom: 1.5mm; }
   .bt-text :is(p, li, strong) { color: #000; }
@@ -25,7 +25,7 @@
   .bt-text .mp-two figcaption { padding-top: .3mm; font-size: 7.5pt; line-height: 1.2; }
   .bt-text .mp-two :is(.mp-wrong, .mp-right) strong { color: #000; }
   .bt-text .mp-text { display: none; }
-  .mp-more { display: none; }
+  .mp-more, .bt-drill, .bt-elsewhere a { display: none; }
   /* The middle punch has the longest sheet. Its pair, the bent wrist, stands in the free space beside “How to make a fist”. */
   [aria-labelledby="bt-fist-title"] ~ [aria-labelledby="bt-mistakes-title"] { position: relative; }
   .bt-text [aria-labelledby="bt-fist-title"] ~ section .mp-two { position: absolute; right: 0; bottom: calc(100% + 7mm); width: 35mm; }

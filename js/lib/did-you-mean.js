@@ -15,6 +15,8 @@ import { normalize, plain, SMALL_WORDS, saysStyle, readQuery, countedForms, exac
 import { TECHNIQUES, KOREAN_NAMES, OTHER_NAMES, STANCES } from './technique-names.js';
 import { spelled, asOne } from './move-names.js';
 import { titleOf } from './form-name.js';
+import { distance, letterDistance, soundKey } from './sounds-alike.js';
+export { letterDistance, soundKey };
 
 /** Real forms that are not in the library, so that a search for one is not answered with a form that merely sounds alike
  *  (So-San is one letter from Do-San), and other common spellings. A form that is added to the library must leave this list; a test checks that. */
@@ -35,40 +37,6 @@ export const NOT_HERE = Object.freeze({
   Kicho: ['gicho', '기초'], Kibon: ['gibon', '기본'], 'Saju Jirugi': ['사주지르기'], 'Saju Makgi': ['사주막기'],
 });
 const MISSING = new Map(Object.entries(NOT_HERE).flatMap(([name, other]) => [name, ...other].map((spelling) => [normalize(spelling), name])));
-
-/** Letters that are wrong, missing, extra or swapped with their neighbour. */
-export function letterDistance(a, b) {
-  let before = [], row = Array.from({ length: b.length + 1 }, (_, i) => i);
-  for (let i = 1; i <= a.length; i++) {
-    const next = [i];
-    for (let j = 1; j <= b.length; j++) {
-      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) next[j] = Math.min(next[j], before[j - 2] + 1);
-    }
-    before = row; row = next;
-  }
-  return row[b.length];
-}
-
-/** One spelling for what sounds alike: Korean names are written in many ways (Taeguk, Tae Kook), and people type what they hear (dough san, gee tay). */
-export function soundKey(name) {
-  return name.replace(/^kn/, 'n').replace(/ough|oe|oa|eo/g, 'o').replace(/oo|ou|eu/g, 'u').replace(/ae|ay|ai|ei/g, 'e').replace(/ee|ea|ie/g, 'i')
-    .replace(/ck|c(?!h)|q/g, 'k').replace(/g(?=[ie])/g, 'j').replace(/ch/g, 'j').replace(/sh/g, 's').replace(/([aeiou])h(?![aeiouy])/g, '$1')
-    .replace(/k/g, 'g').replace(/t/g, 'd').replace(/p/g, 'b').replace(/(.)\1+/g, '$1');
-}
-
-/** How far a search is from a name: 0 is the name, 0.5 sounds the same, 1 or 2 have as many wrong letters, 1.5 has one other sound, Infinity is something
- *  else. Short names allow fewer: every four-letter word is near some other. */
-function distance(typed, name) {
-  if (typed === name) return 0;
-  if (typed.length < 5 || !/^[a-z]+$/.test(typed)) return Infinity;
-  // No name is written with a plain c: it is a k (“coryo”), or a ch without its h (“con ji”).
-  const letters = Math.min(letterDistance(typed, name), letterDistance(typed.replace(/c(?!h)/g, 'k'), name));
-  const a = soundKey(typed), b = soundKey(name), sounds = letterDistance(a, b);
-  if (sounds === 0 && a.length > 3) return 0.5;
-  if (letters <= (typed.length < 8 ? 1 : 2)) return letters;
-  return sounds === 1 && Math.min(a.length, b.length) > 5 ? 1.5 : Infinity;
-}
 
 /** The closest answer to a search, or null. */
 export function suggestion(forms, q) {

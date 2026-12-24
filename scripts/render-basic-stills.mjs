@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { basics, motionOf, pageFile, stillFile } from './build-basics.mjs';
+import { kickClip } from '../js/animation/sparring-kicks.js';
 import { openChrome, serve } from './build-social-cards.mjs';
 
 const ROOT = new URL('..', import.meta.url), SIZE = 640;
@@ -20,10 +21,12 @@ export const RECORD = 'layout/basic-stills.json';
 const record = () => (existsSync(at(RECORD)) ? JSON.parse(readFileSync(at(RECORD), 'utf8')).pictures : {});
 
 /** What a picture shows: every joint at the end of the move, and the side it is seen from. */
-export function inputsOf({ figure: { form, pose, turn } }) {
+export function inputsOf({ figure: { form, pose, turn, move } }) {
+  if (move) { const clip = kickClip(move); return joints(clip.turn, clip.sample(clip.time.at(Infinity))); }   // (with reduced motion she stands there)
   const motion = motionOf(form), { start, duration } = motion.CHAPTERS[pose - 1], end = motion.movementSampler(pose - 1)(start + duration);
-  return sha(JSON.stringify([turn, end], (_, v) => (typeof v === 'number' ? Math.round(v * 1e3) / 1e3 : v)));
+  return joints(turn, end);
 }
+const joints = (turn, pose) => sha(JSON.stringify([turn, pose], (_, v) => (typeof v === 'number' ? Math.round(v * 1e3) / 1e3 : v)));
 export function problems(techniques = basics().techniques, known = record()) {
   return techniques.filter((t) => {
     const was = known[t.slug];

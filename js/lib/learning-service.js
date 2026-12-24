@@ -42,6 +42,16 @@ export class LearningState {
   this.pending.set(id,mergePatch(this.pending.get(id)||{},clean));this.emit();
   if(!this.error)this.drain();return true;
  }
+ /** Undo: the record of a form as it was before a change. In the browser with its old dates; an account writes the time itself, so only what differs is sent. */
+ putBack(row) {
+  const old=learningRecord(row);if(!old)return false;
+  if(this.mode==='browser'){this.readBrowser();this.changes++;this.records.set(old.form_id,old);this.browserStore.write([...this.records.values()]);this.emit();return true;}
+  const now=this.get(old.form_id),patch={};
+  if(old.saved!==!!now?.saved)patch.saved=old.saved;
+  if(old.practised!==!!now?.practised)patch.practised=old.practised;
+  if(old.last_pose!==null&&old.last_pose!==now?.last_pose){patch.last_pose=old.last_pose;patch.pose_count=old.pose_count;}
+  return this.update(old.form_id,patch);
+ }
  async drain() {
   if(this.worker||this.mode!=='account'||!this.pending.size)return;
   const token={},generation=this.generation,owner=this.owner;this.worker=token;this.error='';this.emit();

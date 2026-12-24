@@ -497,11 +497,11 @@ test('page: a tick refused because the data was damaged, then another tab’s re
 });
 
 /* ── the part for parents, and the choice beside the checklists ─────── */
-test('for parents: five answers at the top, each with its chip; the examples have a source, a date and the day they were read',()=>{
+test('for parents: six answers at the top, each with its chip; the examples have a source, a date and the day they were read',()=>{
  const parents=part('id="ft-parents"','  </section>'),text=plain(parents);
  assert.ok(main.indexOf('id="ft-parents"')<main.indexOf('id="ft-checklist"')&&main.indexOf('id="ft-checklist"')<main.indexOf('id="ft-levels"'),'the answers, then the checklists, then the rest');
  const chips=[...parents.matchAll(/<li><a href="#([^"]+)">([^<]+)<\/a><\/li>/g)].map(m=>[m[1],m[2]]);
- assert.deepEqual(chips,[...parents.matchAll(/<h3 id="([^"]+)">([^<]+)<\/h3>/g)].map(m=>[m[1],m[2]]),'chips and headings have the same names, in the same order');assert.equal(chips.length,5);
+ assert.deepEqual(chips,[...parents.matchAll(/<h3 id="([^"]+)">([^<]+)<\/h3>/g)].map(m=>[m[1],m[2]]),'chips and headings have the same names, in the same order');assert.equal(chips.length,6);
  const prices=parents.slice(parents.indexOf('id="ft-parents-prices"'),parents.indexOf('id="ft-parents-bring"'));
  assert.match(prices,/We read them on December 24, 2026/);
  const events=[...prices.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m=>m[1]);assert.equal(events.length,5);
@@ -514,6 +514,17 @@ test('for parents: five answers at the top, each with its chip; the examples hav
  const signs=parents.slice(parents.indexOf('class="ft-signs"'),parents.indexOf('</div>',parents.indexOf('class="ft-signs"')));
  assert.match(plain(signs),/stops for the day/);assert.match(plain(signs),/Only a healthcare provider can say/);assert.match(plain(signs),/Call 911/);assert.match(plain(signs),/hours or days later/);
  for(const sign of ['seizure','passes out','stay awake','throwing up','headache that gets worse','slurs','weak','numb','cannot move as well','confused','restless','behaves unusually','know people or places','sees double','pupil'])assert.ok(plain(signs).split('Call 911')[1].includes(sign),`the CDC names it as a danger sign: ${sign}`);assert.equal((signs.match(/href="https:\/\/www\.cdc\.gov\/heads-up\//g)||[]).length,2);
+});
+
+test('beside the ring: who sits in the coach’s chair and who asks for a review, each from the rules of its organization',()=>{
+ const ring=main.slice(main.indexOf('id="ft-parents-ring"'),main.indexOf('id="ft-parents-beginner"')),rows=[...ring.matchAll(/<li data-(?:org|chosen)[^]*?<\/li>/g)].map(m=>m[0]);assert.equal(rows.length,6);
+ for(const [i,words] of [[0,/one coach goes to the ring[^]*Only the coach can ask the referee to look at a video[^]*Arts\. 10 and 21, pp\. 29 and 63–64/],[1,/16 or older[^]*does not say anything about parents/],[2,/without a coach, but then nobody can protest[^]*pp\. 14 and 20/],[3,/nobody may coach from the side[^]*includes parents/],[4,/quiet words or hand signs[^]*Only coaches can ask for a video review[^]*Arts\. 5\.2 and 13\.2/],[5,/18 or older[^]*Only the coach may file a protest[^]*T14 and T52/]])assert.match(plain(rows[i]),words);
+ for(const i of [1,2,4,5])assert.match(rows[i],/href="https:\/\/(?:www\.usatkd\.org|drive\.google\.com|itf-tkd\.org|itftkd\.sport)\//,`row ${i}`);
+ assert.match(plain(ring),/At a small tournament the organizer decides/);
+});
+test('a small local tournament: the invitation decides, and there are questions to ask instead of rules nobody can know',()=>{
+ const local=main.slice(main.indexOf('id="ft-levels-local"'),main.indexOf('</ul>',main.indexOf('id="ft-levels-local"')));
+ assert.match(plain(local),/The invitation decides/);const asks=[...local.matchAll(/<li>([^<]+)<\/li>/g)].map(m=>m[1]);assert.ok(asks.length>=6);for(const ask of asks)assert.match(ask,/\?$/);
 });
 
 test('for parents: what AAU allows to the head is what the referee practice uses, and the referee guide explains it',()=>{

@@ -95,14 +95,17 @@ export function renderHead(page, html = '') {
     .trimEnd();
 }
 
+/** The pages that can be a step of “Practice now” (js/lib/today.js), besides the lessons. The line of an open practice stands right under their header. */
+const STEP_PAGES = ['warm-up.html', 'drill.html', 'next-move.html', 'move-quiz.html'];
 export function renderHeader(page) {
+  const step = STEP_PAGES.includes(page.file) || forms.some((f) => f.lessonUrl === page.file) ? '\n<script src="/js/today-line.js"></script>' : '';
   return read('layout/header.html').trimEnd().replace(/<a ([^>]*?)data-nav="([a-z0-9-]+)"([^>]*)>/g, (m, pre, key, post) => {
     if (key !== page.key) return m;
     const isLogo = /navbar-logo/.test(pre + post);
     // On the home page the name says so: in a wide header it stands for the entry “Home”. It does not look like a marked entry.
     if (isLogo) return `<a ${pre}data-nav="${key}"${post} aria-current="page">`;
     return `<a ${pre}data-nav="${key}"${post} class="active" aria-current="page">`;
-  });
+  }) + step;
 }
 
 export function renderFooter() {
@@ -177,6 +180,7 @@ function lessonValues(form, page) {
     level: esc(form.difficultyLabel),
     moves: String(form.moves),
     hasNames: namesFile(form.category) ? ' has-names' : '',   // the player keeps room for the line with the Korean name
+    ownNames: form.category === 'itf' ? ' own-names' : '',   // in the list the ITF's name has a line of its own
     posesNote: esc(posesNote(form, page)),
     sheetNote: sheetNote(form) ? `<p class="move-panel-note">${esc(Object.values(sheetNote(form)).join(' '))}</p>\n` : '',
     poseMore: renderPoseMore(form),

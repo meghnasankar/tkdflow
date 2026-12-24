@@ -83,7 +83,7 @@ async function myLearning(opts,view='saved'){
  doc.body.append(el('main',{id:'main',class:'learning-main'},el('p',{id:'learning-status'}),el('button',{type:'button',id:'learning-refresh'}),el('button',{type:'button',id:'learning-retry'}),
   el('a',{id:'learning-sign-in',href:'/auth.html'}),el('div',{id:'learning-import'},el('button',{type:'button',id:'learning-import-button'})),
   el('div',{id:'learning-tools',hidden:''},el('section',{id:'learning-next',hidden:''}),el('p',{id:'learning-summary'}),el('div',{id:'learning-tabs'}),
-   el('div',{id:'learning-order-field',hidden:''},el('select',{id:'learning-order'}))),el('section',{},el('h2',{id:'learning-list-title',class:'sr-only',tabindex:'-1'},'Your forms'),el('button',{type:'button',id:'learning-other',hidden:''},'Choose another list'),el('div',{id:'learning-cards'}))));
+   el('div',{id:'learning-order-field',hidden:''},el('select',{id:'learning-order'}))),el('section',{},el('h2',{id:'learning-list-title',class:'sr-only',tabindex:'-1'},'Your forms'),el('button',{type:'button',id:'learning-other',hidden:''},'Choose another list'),el('p',{id:'learning-said',role:'status'}),el('div',{id:'learning-cards'}))));
  const svc=await service(opts);
  await import(`../js/pages/learning.js?run=${++run}`);await settle(10);
  const cards=()=>doc.getElementById('learning-cards').children.filter(n=>n.dataset.form);
@@ -183,19 +183,20 @@ test('lesson widget: Mark as practised keeps focus while saving, after confirmat
  }
 });
 
-test('My learning, Saved: Unsave moves focus to the card now in its place, then to the empty-state link',async()=>{
+test('My learning, Saved: Unsave moves focus to Undo, which stands where the card was, also after the last card',async()=>{
  const env=await myLearning({rows:[row('taegeuk-1',{updated_at:'2026-11-17T10:00:00Z'}),row('chon-ji',{updated_at:'2026-11-16T10:00:00Z'}),row('koryo',{updated_at:'2026-11-15T10:00:00Z'})]});
  try{
   assert.deepEqual(env.cards().map(c=>c.dataset.form),['taegeuk-1','chon-ji','koryo']);
   env.key('save:chon-ji').focus();env.key('save:chon-ji').click();
   assert.deepEqual(env.cards().map(c=>c.dataset.form),['taegeuk-1','koryo'],'the middle card leaves Saved at once');
-  is(env.doc.activeElement,env.key('open:koryo'),'focus moved to the card now in second place');
+  is(env.doc.activeElement,env.key('undo'),'focus moved to Undo, which stands in its place');
+  assert.deepEqual(env.doc.getElementById('learning-cards').children.map(n=>n.dataset.form||'undo'),['taegeuk-1','undo','koryo']);
   await env.srv.release('confirm');await settle(5);
-  is(env.doc.activeElement,env.key('open:koryo'),'and stays there after confirmation');
+  is(env.doc.activeElement,env.key('undo'),'and stays there after confirmation');
   env.key('save:taegeuk-1').click();await env.srv.release('confirm');await settle(5);
   env.key('save:koryo').focus();env.key('save:koryo').click();
   assert.equal(env.cards().length,0);
-  is(env.doc.activeElement,env.key('learning:explore'),'last card gone: the empty-state link');
+  is(env.doc.activeElement,env.key('undo'),'last card gone: Undo, and the way to the library after it');assert.ok(env.key('learning:explore'));
   await env.srv.release('confirm');await settle(5);
  }finally{await done(env);}
 });
@@ -269,7 +270,7 @@ function withConfirm(answer){
  return {calls,restore(){if(prev===undefined)delete globalThis.confirm;else globalThis.confirm=prev;}};
 }
 
-test('My learning, In progress: Clear progress moves focus to the card now in its place; while saving it neither asks nor writes',async()=>{
+test('My learning, In progress: Clear progress moves focus to Undo in its place; while saving it neither asks nor writes',async()=>{
  const env=await myLearning({rows:[row('koryo',{last_pose:3,pose_count:52,updated_at:'2026-11-17T10:00:00Z'}),row('taegeuk-1',{last_pose:2,pose_count:20,updated_at:'2026-11-16T10:00:00Z'})]},'progress');
  const ask=withConfirm(true);
  try{
@@ -277,18 +278,17 @@ test('My learning, In progress: Clear progress moves focus to the card now in it
   env.key('reset:koryo').focus();env.key('reset:koryo').click();
   assert.equal(ask.calls.length,1);assert.equal(env.srv.calls.length,1);assert.equal(env.srv.calls[0].reset_progress,true);
   assert.deepEqual(env.cards().map(c=>c.dataset.form),['taegeuk-1'],'koryo left In progress (it stays saved)');
-  is(env.doc.activeElement,env.key('open:taegeuk-1'),'focus moved to the card now in its place');
+  is(env.doc.activeElement,env.key('undo'),'focus moved to Undo, which stands in its place');
   const busy=env.key('reset:taegeuk-1');
   assert.equal(busy.getAttribute('aria-disabled'),'true');assert.equal(busy.disabled,false);
   busy.click();
   assert.equal(ask.calls.length,1,'no second confirmation while saving');assert.equal(env.srv.calls.length,1,'and no write');
   await env.srv.release('confirm');await settle(5);
-  is(env.doc.activeElement,env.key('open:taegeuk-1'));
   assert.equal(env.s.get('koryo').saved,true);assert.equal(env.s.get('koryo').last_pose,null);
  }finally{ask.restore();await done(env);}
 });
 
-test('My learning, Practised: clearing the last card focuses the empty-state link; a cancelled or overtaken confirmation writes nothing',async()=>{
+test('My learning, Practised: clearing the last card focuses Undo; a cancelled or overtaken confirmation writes nothing',async()=>{
  const env=await myLearning({rows:[row('chon-ji',{practised:true,saved:false,updated_at:'2026-11-17T10:00:00Z'}),row('koryo',{updated_at:'2026-11-16T10:00:00Z'})]},'practised');
  let ask=withConfirm(false);
  try{
@@ -303,9 +303,9 @@ test('My learning, Practised: clearing the last card focuses the empty-state lin
   ask=withConfirm(true);
   env.key('reset:chon-ji').focus();env.key('reset:chon-ji').click();
   assert.equal(env.cards().length,0,'no practised forms left');
-  is(env.doc.activeElement,env.key('learning:explore'),'focus moved to the empty-state link');
+  is(env.doc.activeElement,env.key('undo'),'focus moved to Undo');assert.ok(env.key('learning:explore'));
   await env.srv.release('confirm');await settle(5);
-  is(env.doc.activeElement,env.key('learning:explore'));
+  is(env.doc.activeElement,env.key('undo'));
  }finally{ask.restore();await done(env);}
 });
 
@@ -932,7 +932,7 @@ test('My learning shows today’s practice from the plan of this browser, and no
  const show=async(value,more)=>{
   const env=installDom({url:'https://tkdflow.com/learning.html',fetch:fetchJson});const {doc,el}=env;
   doc.body.append(el('main',{id:'main'},el('p',{id:'learning-status'}),el('button',{type:'button',id:'learning-refresh'}),el('button',{type:'button',id:'learning-retry'}),el('a',{id:'learning-sign-in',href:'/auth.html'}),el('div',{id:'learning-import'},el('button',{type:'button',id:'learning-import-button'})),
-   el('div',{id:'learning-tools',hidden:''},el('section',{id:'learning-plan',hidden:''}),el('section',{id:'learning-next',hidden:''}),el('p',{id:'learning-summary'}),el('div',{id:'learning-tabs'}),el('div',{id:'learning-order-field',hidden:''},el('select',{id:'learning-order'}))),el('section',{},el('h2',{id:'learning-list-title',class:'sr-only',tabindex:'-1'},'Your forms'),el('button',{type:'button',id:'learning-other',hidden:''},'Choose another list'),el('div',{id:'learning-cards'}))));
+   el('div',{id:'learning-tools',hidden:''},el('section',{id:'learning-plan',hidden:''}),el('section',{id:'learning-next',hidden:''}),el('p',{id:'learning-summary'}),el('div',{id:'learning-tabs'}),el('div',{id:'learning-order-field',hidden:''},el('select',{id:'learning-order'}))),el('section',{},el('h2',{id:'learning-list-title',class:'sr-only',tabindex:'-1'},'Your forms'),el('button',{type:'button',id:'learning-other',hidden:''},'Choose another list'),el('p',{id:'learning-said',role:'status'}),el('div',{id:'learning-cards'}))));
   const svc=await service({mode:'browser'});if(value)localStorage.setItem('tkdflow.practicePlan.v1',value);if(more)localStorage.setItem('tkdflow.practicePlan.more.v1',more);
   await import(`../js/pages/learning.js?run=${++run}`);await settle(10);
   const box=doc.getElementById('learning-plan'),seen={hidden:Boolean(box.hidden),text:box.textContent,link:box.querySelector('a')?.getAttribute('href')};await done({...env,...svc});return seen;
@@ -945,4 +945,42 @@ test('My learning shows today’s practice from the plan of this browser, and no
  // Two children on one phone: both, each with its name and its own way in.
  const two=await show(text({id:1,...plan(addDays(today,3),{name:'Ben'})}),text({more:[{id:2,...plan(today,{name:'Mia'})}]}));
  assert.match(two.text,/^Today’s practiceMiaAbout \d+ minutes:.*Open my planBenNo practice today\. Next: /);assert.equal(two.link,'/practice-plan.html?plan=2');
+});
+
+/* Undo after a form is taken off My learning. */
+const lineOf=env=>env.doc.querySelector('.learning-undo'),saidOf=env=>env.doc.getElementById('learning-said').textContent;
+test('My learning: a form that was taken off comes back with Undo as it was, with its old dates, and at its old place',async()=>{
+ const koryo=row('koryo',{last_pose:7,pose_count:52,practised:true,studied_at:'2026-11-12T08:30:00Z',updated_at:'2026-11-12T08:30:00Z'}),rows=[row('taegeuk-1',{updated_at:'2026-11-17T10:00:00Z'}),koryo,row('chon-ji',{updated_at:'2026-11-05T10:00:00Z'})];
+ for(const view of ['saved','all']){
+  const env=await myLearning({mode:'browser',rows},view),ask=withConfirm(true);
+  try{
+   const before=env.cards().map(c=>c.dataset.form),stored=()=>JSON.parse(localStorage.getItem('tkdflow.learning.browser.v1')).records.find(r=>r.form_id==='koryo');
+   env.key('save:koryo').click();
+   if(view==='all'){assert.equal(lineOf(env),null,'still in this list with its place: its own button saves it again');env.key('reset:koryo').click();assert.equal(stored(),undefined);}
+   assert.equal(saidOf(env),view==='all'?'Koryo is off your list.':'Koryo is off this list.');assert.ok(lineOf(env).textContent.startsWith(saidOf(env)),'seen and heard in the same words');
+   env.key('undo').click();
+   assert.deepEqual(env.cards().map(c=>c.dataset.form),before);assert.equal(lineOf(env),null);assert.equal(saidOf(env),'Koryo is back.');
+   assert.deepEqual([stored().last_pose,stored().studied_at],[7,koryo.studied_at]);assert.equal(stored().saved,view==='saved','back to what it was before the last press');
+   is(env.doc.activeElement,env.key('open:koryo'));
+  }finally{ask.restore();await done(env);}
+ }
+});
+test('My learning: Undo goes with the next press on something, not with a clock and not with a background change',async()=>{
+ const env=await myLearning({mode:'browser',rows:[row('taegeuk-1'),row('koryo'),row('chon-ji')]});
+ try{
+  env.key('save:koryo').click();env.s.emit();await settle(5);assert.ok(lineOf(env));
+  env.doc.getElementById('learning-list-title').dispatchEvent(env.event('click',{bubbles:true}));assert.ok(lineOf(env),'a press on nothing');
+  env.key('save:chon-ji').click();assert.equal(env.doc.querySelectorAll('.learning-undo').length,1);assert.match(lineOf(env).textContent,/Chon-Ji/,'the last one only');
+  env.key('view:all').click();assert.equal(lineOf(env),null);assert.equal(saidOf(env),'');
+ }finally{await done(env);}
+});
+test('My learning with an account: Undo sends only what the last press changed, and never into another account',async()=>{
+ const env=await myLearning({rows:[row('koryo',{last_pose:7,pose_count:52}),row('taegeuk-1')]});
+ try{
+  env.key('save:koryo').click();env.key('undo').click();await env.srv.release('confirm');await settle(5);await env.srv.release('confirm');await settle(5);
+  const {lesson_id,save_form,pose_index,practise,reset_progress}=env.srv.calls.at(-1);assert.deepEqual([lesson_id,save_form,pose_index,practise,reset_progress],['koryo',true,null,null,false]);
+  env.key('save:koryo').click();assert.ok(lineOf(env));await env.srv.release('confirm');
+  const other=server([row('do-san')]);await env.s.connect(other.client,'owner-2');await settle(5);
+  assert.equal(lineOf(env),null);assert.deepEqual(env.cards().map(c=>c.dataset.form),['do-san']);
+ }finally{await done(env);}
 });

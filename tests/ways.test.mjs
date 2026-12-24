@@ -34,7 +34,7 @@ test('the first screen of the home page has the first lesson, then one way for e
 
 test('Start here has a path for the one who teaches: how to start a class, a class before its belt test, list, a lesson for all to see, names, sheets, clock and events',()=>{
  const path=read('start-here.html').match(/<h3 id="sh-path-teacher"[^]*?<\/ol>/)[0];
- assert.deepEqual(links(path.replaceAll('href="#','href="/start-here.html#')).map(l=>l.href),['warm-up.html','drill.html','next-move.html','practice-plan.html','theory.html','belts.html','school-forms.html','forms.html','start-here.html#sh-tv','move-quiz.html','companions.html','scoreboard.html','competitions.html']);
+ assert.deepEqual(links(path.replaceAll('href="#','href="/start-here.html#')).map(l=>l.href),['warm-up.html','drill.html','next-move.html','practice-plan.html','theory.html','belts.html','school-forms.html','forms.html','start-here.html#sh-tv','start-here.html#sh-tool-with-me','move-quiz.html','companions.html','scoreboard.html','competitions.html']);
 });
 
 test('on Start here a link that names a lesson tool leads to that tool, clear of the header, not to the top of the long list',()=>{

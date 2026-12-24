@@ -57,7 +57,15 @@ function readAll() {
   $('th-all-title').textContent = title; $('th-all-style').textContent = `${STYLES[org]}, ${formNow().usual}.`; $('th-all-back').href = address();
   const rows = (list) => h('dl', {}, list.map((q) => h('div', {}, h('dt', {}, written({ text: q.ask, ko: q.ko })), h('dd', {}, inFull(q.answers)))));
   // A heading and its first question are one box, which no sheet ends in: Safari does not keep a heading with what follows it.
-  replaceChildren($('th-all-list'), topics.map(({ title: topic, questions: [first, ...more] }) => h('section', {}, h('div', { class: 'th-all-top' }, h('h3', {}, topic), rows([first])), more.length ? rows(more) : null)));
+  const section = ({ title: topic, questions: [first, ...more] }) => h('section', {}, h('div', { class: 'th-all-top' }, h('h3', {}, topic), rows([first])), more.length ? rows(more) : null);
+  // So are the last three questions with the address below them: the last sheet of paper never has one question alone.
+  const rest = [...topics], end = [];
+  for (let need = 3; need > 0 && rest.length;) {
+    const last = rest.pop(), count = last.questions.length;
+    if (count > need) { rest.push({ ...last, questions: last.questions.slice(0, count - need) }); end.unshift(rows(last.questions.slice(count - need))); } else end.unshift(section(last));
+    need -= count;
+  }
+  replaceChildren($('th-all-list'), [...rest.map(section), h('div', { class: 'th-all-end' }, ...end, $('th-all-foot'))]);
   $('th-all-foot').textContent = `https://tkdflow.com/theory.html?org=${org}&form=${formId()}&all=1`;
   $('th-all-print').addEventListener('click', () => window.print());
 }

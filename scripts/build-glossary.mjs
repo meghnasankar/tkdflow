@@ -20,6 +20,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
      sources     the other sources by their id; `refs` of a word name one, with a `page`, an `entry` or a `word` of it
      groups      the groups of the page and of the practice, in order: id, short (for the link at the top), title, note (one sentence), words (ids);
                  `itf` has the note for ITF, where it is another one
+     grades      the ITF words that are new for each belt, for the practice, with the page of the grading sheet. A word stands with the first sheet that has it
      terms       the words:
        term        the word in English letters, as its source spells it; `hangul` the same in Korean
        english     what the source calls it in English

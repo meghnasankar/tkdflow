@@ -17,13 +17,23 @@ test('data/drill.json is what the lessons say today, and it stays small', () => 
 });
 
 test('the first moves are the four groups of Find a technique, without those for the later forms and without the jump', () => {
-  const beginners = basics.techniques.filter((t) => !t.later);
+  const beginners = basics.techniques.filter((t) => !t.later && !t.figure.move);
   assert.deepEqual(data.first.map((m) => m.slug), beginners.map((t) => t.slug));
   assert.deepEqual(data.groups.map((g) => g.name), basics.groups.map((g) => g.name));
   const all = listOf({ set: 'first' }), { more } = movesFor(data, choose({}));
   for (const later of basics.techniques.filter((t) => t.later && t.group !== 'stances')) assert.ok(more.some((m) => m.ko === later.hangul), `${later.name} can be added`);
   assert.equal(all.length, beginners.length - 1); assert.ok(!all.some((m) => m.jump || /jump/i.test(m.name)));
   for (const kind of ['stance', 'block', 'hand', 'kick']) { const some = listOf({ set: 'first', part: kind }); assert.ok(some.length >= 4 && some.every((m) => m.kind === kind), kind); }
+});
+
+test('the back kick and the axe kick are in no ready set, can be added in a WT drill, and only there', () => {
+  const slugs = ['back-kick', 'axe-kick']; assert.deepEqual(data.extra.map((m) => m.slug), slugs);
+  assert.ok(!listOf({ set: 'first' }).some((m) => slugs.includes(m.id))); assert.ok(!data.first.some((m) => slugs.includes(m.slug)));
+  for (const more of [{ set: 'first' }, { set: 'form', form: 'taegeuk-3' }]) {
+    const added = listOf({ ...more, with: slugs }).filter((m) => slugs.includes(m.id)); assert.equal(added.length, 2);
+    for (const m of added) { assert.equal(m.kind, 'kick'); assert.ok(m.ko && m.roman && m.steps[0].side === 'right'); assert.ok(existsSync(new URL(`..${m.steps[0].img}`, import.meta.url)) && existsSync(new URL(`..${m.steps[0].href}`, import.meta.url))); }
+  }
+  for (const form of ['dan-gun', 'songahm-2']) assert.ok(!movesFor(data, choose({ set: 'form', form })).more.some((m) => slugs.includes(m.id)), form);
 });
 
 test('the moves of a form: each once, every pose of the form is there or left out for a reason, and the name is the lesson’s', () => {
@@ -55,7 +65,7 @@ test('ITF and ATA: only their own words, and never a move of another style to ad
   }
   for (const form of data.forms) for (const set of ['form', 'runs']) {
     const { own, more, style } = movesFor(data, choose({ set, form: form.id })), known = new Set(data.forms.filter((f) => f.style === form.style).flatMap((f) => f.moves.map((m) => m.name)));
-    if (form.style === 'wt') for (const m of data.first) known.add(m.name);
+    if (form.style === 'wt') for (const m of [...data.first, ...data.extra]) known.add(m.name);
     assert.equal(style, form.style);
     for (const m of [...own, ...more]) for (const step of m.steps) assert.ok(known.has(step.name), `${form.id}: ${step.name}`);
     assert.equal(new Set([...own, ...more].map((m) => m.id)).size, own.length + more.length);

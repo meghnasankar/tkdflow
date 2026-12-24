@@ -1,8 +1,8 @@
 import {mountLessonLearning} from '../lib/learning-ui.js';
 import {mountLessonHelp} from '../lib/lesson-help-ui.js';
 import {LessonTimeline,replayWindow} from '../animation/lesson-timeline.js';
-import {framingInSlices,directionName} from '../animation/camera-rig.js';
-import {officialLabel,fullName,poseDescription,poseUrl,poseLinkProblemText,handlePlayerKey,timelineKeyStep,createPoseHistory,createStudyHistory,createLifecyclePause,copyText,copyStatusText,sharePose} from '../lib/lesson-nav.js';
+import {framingInSlices,directionName,BEHIND_HER} from '../animation/camera-rig.js';
+import {officialLabel,fullName,poseDescription,poseUrl,poseLinkProblemText,handlePlayerKey,timelineKeyStep,slideKey,createPoseHistory,createStudyHistory,createLifecyclePause,copyText,copyStatusText,sharePose} from '../lib/lesson-nav.js';
 import {ofTotal,placeName} from '../lib/place-words.js';
 import {h,replaceChildren} from '../lib/dom.js';
 import {loadJSON} from '../lib/data.js';
@@ -13,6 +13,7 @@ import {nameLine} from '../lib/move-names.js';
 import {createScreenLock} from '../lib/screen-lock.js';
 import {movesOf,moveAt,moveName,moveWindow,moveDone,practicePart,smallStep,COUNT} from '../lib/practice.js';
 import {createHandsFree} from '../lib/hands-free.js';
+import {createGoTo} from '../lib/go-to.js';
 import {createBeep} from '../lib/count-beep.js';
 import {partsOf,partAt,stretch,partQuery,linkedPart,fromHere} from '../lib/form-parts.js';
 import {mountFormDays} from '../lib/form-days.js';
@@ -101,7 +102,7 @@ function dismissStart(){
 }
 // The bar's Play and Replay wait for the performer (on a slow connection the voice ran on over an empty view); if the 3D view can't
 // load, the voice and the captions still play.
-function playable(yes){if(yes&&voiceOn)loadSound();for(const id of ['btn-play','btn-replay-move'])$(id).disabled=!yes;}
+function playable(yes){if(yes&&voiceOn)loadSound();for(const id of ['btn-play','btn-replay-move','btn-with-me','btn-play-part'])$(id).disabled=!yes;}
 /* The 3D library is half of what a lesson downloads. While it is on its way the page gets everything else ready: the list, the
    captions and the controls, and the camera's framing, which looks at every pose of the lesson and took a second on a slow phone
    once the library was there. */
@@ -110,6 +111,7 @@ async function showPerformer(){
  const framing=await framingInSlices(MOTION.poseAtTime,DURATION);
  let made;try{made=await library;}catch{noPerformer({lost:true});return;}
  try{view=made.createLessonView(canvas,{motion:MOTION,side:kept.side,framing,requestFrame,onCamera:cameraChanged,onReady:performerReady,onError:noPerformer});}catch{noPerformer();return;}
+ if(view.camera)sayBehindHer(view.camera.rig.state);   // (kept from the last lesson)
  if(view.ready&&!viewReady)performerReady();   // a figure that was there at once
 }
 function performerReady(){$('character-loading').hidden=true;viewReady=true;playable(true);offerStart();sayQuiet();}
@@ -121,10 +123,12 @@ function noPerformer(reason){
 /* ── camera: focus buttons, camera buttons and keys; announced once it settles ── */
 function cameraControls(){return document.querySelectorAll('[data-lesson-focus],[data-camera]');}
 let cameraNote=null;
+function sayBehindHer(state){document.querySelector('[data-camera="behind-her"]')?.setAttribute('aria-pressed',String(!!state.behindHer));}
 function cameraChanged(state,reason){
  document.querySelectorAll('[data-lesson-focus]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lessonFocus===state.focus)));
+ sayBehindHer(state);
  if(reason==='drag')return;
- const side=directionName(state.azimuth);if(side!==(kept.side??'front-left')){kept.side=side;settings.keep('side',side);}
+ const side=state.behindHer?BEHIND_HER:directionName(state.azimuth);if(side!==(kept.side??'front-left')){kept.side=side;settings.keep('side',side);}
  clearTimeout(cameraNote);cameraNote=setTimeout(()=>{const el=$('camera-status');if(el&&view?.camera)el.textContent=view.camera.rig.label();},350);
 }
 function cameraAction(action){const cam=view?.camera;if(!cam||!applyCameraAction(cam.rig,action))return false;cam.changed('action');return true;}
@@ -137,7 +141,15 @@ function showInList(index){
  const list=$('move-list'),active=list.children[index];if(!active)return;
  const top=active.offsetTop;if(top<list.scrollTop||top+active.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=top-list.clientHeight/2+active.offsetHeight/2;
 }
+/* On a narrow screen the list is a low box that scrolls. A phone draws no bar beside it, so its lower edge fades while there is more, and a button opens all of it. */
+function listEnd(){const list=$('move-list');list.parentNode.classList.toggle('at-end',list.scrollTop+list.clientHeight>=list.scrollHeight-8);}
+function showAllMoves(on){
+ const button=$('btn-all-moves');button.setAttribute('aria-expanded',String(on));$('move-list').classList.toggle('is-whole',on);
+ put(button,on?'Show fewer movements':`Show all ${TOTAL} movements`);
+ if(!on){showInList(player.index);button.scrollIntoView({block:'nearest'});}listEnd();
+}
 function showStudy(on){
+ goTo.close();
  if(on)studyScroll=scrollY;document.body.classList.toggle('lesson-study',on);
  if(on)$('study-sound').append(voiceButton,effectsButton);else{canvas.after(voiceButton);$('btn-replay-move').after(effectsButton);}
  $('study-word').textContent=on?'Leave full screen':'Full screen';if(!on){window.scrollTo({top:studyScroll,behavior:'instant'});showInList(player.index);}requestFrame();
@@ -160,7 +172,7 @@ const MANUAL_CAUSES = new Set(['part', 'next', 'prev', 'first', 'last', 'select'
 function offerNext(on){
  const link=$('lesson-offer');if(link.hidden===!on)return;
  if(!on)handFocus(link);
- link.hidden=!on;
+ link.hidden=!on;$('btn-with-me').hidden=on;   // (it has the same corner)
 }
 /* The map of the floor (js/lib/floor-view.js) is loaded and drawn when it is first opened, so it costs the start of the lesson nothing. */
 const floorBox=$('lesson-floor');
@@ -174,7 +186,7 @@ function openFloor(){
 }
 const screenLock=createScreenLock();   // the phone's screen stays on while a lesson plays
 /* The words of a pose are a live region while the lesson stands still: writing the same words again would have them read out again. */
-function put(id,text){const el=$(id);if(el.textContent!==text)el.textContent=text;}
+function put(id,text){const el=typeof id==='string'?$(id):id;if(el.textContent!==text)el.textContent=text;}
 /** Our own word for a movement that the ATA sheet calls something else: smaller, after the sheet's. */
 const alsoName=pose=>pose.also?[' ',h('span',{class:'also-name'},`(${pose.also})`)]:null;
 function putName(pose){
@@ -208,6 +220,8 @@ function showChoice(){
  $('practice').value=practice;
  for(const id of ['range-from','range-to']){$(id).parentNode.hidden=practice!=='range';if(own)$(id).value=String(own[id.slice(6)]);}
  const bar=$('part-bar'),some=area();bar.hidden=!some||!!some.whole;
+ // “Practice the order” asks for the part that is practiced here.
+ const order=[...document.querySelectorAll('.move-panel-link a')].find(a=>a.getAttribute('href').startsWith('/next-move.html'));if(order)order.setAttribute('href',`/next-move.html?form=${LESSON.id}${some?`&part=${some.whole?'all':partAt(parts,moves[some.from].first).n}`:''}`);
  if(!bar.hidden){const at=n=>(n/DURATION).toFixed(4);bar.style.setProperty('--part-from',at(moveWindow(MOTION,moves[some.from],sounds).start));bar.style.setProperty('--part-to',at(moveWindow(MOTION,moves[some.to],sounds).stop));}
 }
 function setPractice(value,cause='part'){
@@ -224,7 +238,7 @@ function holdRule(){
  if(mode()==='step'&&player.restingAt==='start'){player.pause();player.free();$('replay-status').textContent='';return;}
  if(player.playing&&mode()!=='on')player.playPart({...partFrom(true),lead:player.lead});else{player.free();$('replay-status').textContent='';}
 }
-function setStep(on){step=on;settings.keep('step',on);holdRule();sayPractice();sayRest();requestFrame();}
+function setStep(on,keep=true){step=on;if(keep)settings.keep('step',on);holdRule();sayPractice();sayRest();requestFrame();}
 /** “After each move”, under “More”: go on, wait for a press, or go on by itself after some seconds. The first of them is what the switch beside Play turns off. */
 function setNext(value){if(value!=='on'){pause=Number(value);settings.keep('pause',pause);}setStep(value!=='on');}
 /* ── hands-free (js/lib/hands-free.js): a countdown before Play, a pause after each movement, and a view that can be read from the mat ── */
@@ -239,9 +253,17 @@ function begin(part){
  else{player.playPart({...part,lead:COUNT});for(const sound of [voice,effects])sound.allow();if(voice.enabled)beep.allow();}
  if(mat.on&&!$('player-region').contains(document.activeElement))$('btn-play').focus({preventScroll:true});   // (“Practice this part” is behind the large view now)
 }
+/* “Do it with me”: hands-free at once, with the pause that was chosen last. It is the choice under “More”, made and started with one press; that choice
+   shows it. It holds for this visit: whoever tried it once finds “Play lesson” as it was in the next lesson. */
+const USUAL_PAUSE=4;
+function doItWithMe(){
+ if(mode()==='wait'&&player.playing)openMat();
+ else{player.pause();pause||=USUAL_PAUSE;setStep(true,false);begin(partFrom(false));}
+ if(mat.on)$('btn-play').focus({preventScroll:true});   // the large view hides the button that was pressed: without this the space bar would do nothing
+}
 let fromPage=false;   // the large view was opened from the page, not from full screen
-function openMat(){if(mat.on)return;fromPage=!inStudy();if(fromPage)setStudy(true);mat.show(true);}
-function closeMat(){const inside=$('player-region').contains(document.activeElement);mat.show(false);if(fromPage){setStudy(false);showView(true,0);}sayHandsFree();requestFrame();if(inside)$('btn-play').focus({preventScroll:true});}   // (it may have been opened from the list of poses, far below the player)
+function openMat(){if(mat.on)return;fromPage=!inStudy();if(fromPage)setStudy(true);mat.show(true,fromPage);}
+function closeMat(){const inside=$('player-region').contains(document.activeElement);mat.show(false);if(fromPage){player.pause();setStudy(false);showView(true,0);}sayHandsFree();requestFrame();if(inside)$('btn-play').focus({preventScroll:true});}   // (it may have been opened from the list of poses, far below the player)
 /** On every frame: the number of the countdown, with its beep, and how much of the pause is left. */
 function sayHandsFree(){
  const at=player.playing?player.restingAt:null;
@@ -283,9 +305,11 @@ function sayPractice(){
  put('play-label',player.playing?'Pause':one?'Repeat':again?'Again':next?'Next move':'Play');
  $('btn-play').setAttribute('aria-label',player.playing?'Pause':one?'Repeat this move':again?`Play ${practiced()} again`:next?'Play the next move':some?`Play ${practiced()}`:player.atEnd&&!(step&&chosen)?'Replay from the start':'Play');   // (a last pose that was chosen is played first)
  if(startButton){const back=practice==='on'&&chosen&&player.index>0&&!!POSES[player.index].official,words=some?`Play ${practiced()}`:one?'Repeat this move':back?`Go on from ${moveName(POSES,moves[moveAt(moves,player.index)])}`:'Play lesson';   // (back: the lesson opened where it was left; “Play lesson” would sound like the beginning)
-  startOverlay.classList.toggle('is-back',back);startButton.setAttribute('aria-label',words);startButton.querySelector('.lesson-start-label').textContent=words;}
+  startOverlay.classList.toggle('is-back',back||!!some);startButton.setAttribute('aria-label',words);startButton.querySelector('.lesson-start-label').textContent=words;}
  put('practice-note',waits?`Waits ${pause} seconds after each move, then goes on by itself.${scope()?` Repeats ${inFull()}${some?.n?',':''} until you stop it.`:''}`:repeat?`Repeats ${inFull()}${area()?.n?',':''} until you stop it.`:!step?'':practice==='repeat'||(some&&some.from===some.to)?`Plays ${practiced()} once and stops.`:some?`Stops after each move of ${practiced()}, then begins again.`:'Stops after each move. “Next move” plays the next one.');
  $('practice-note').hidden=mode()==='on';
+ // The picture that stays at the top may lie over Play while somebody chooses “From … to …” far below it: what was chosen can be played right there.
+ const near=$('btn-play-part');put(near.querySelector('span'),one?'Repeat this move':`Play ${practiced()}`);if(!near.hidden&&player.playing)handFocus(near);near.hidden=player.playing||practice==='on';
  $('btn-step').setAttribute('aria-checked',String(step));$('btn-step').querySelector('.step-words').textContent=step&&pause?`One move, ${pause} s pause`:'One move at a time';
  $('next-move').value=step?String(pause):'on';$('btn-count').setAttribute('aria-checked',String(counts()));
  for(const [id,way] of [['btn-prev','Previous'],['btn-next','Next']])$(id).setAttribute('aria-label',`${way} ${flows()?'move':'pose'}`);
@@ -300,6 +324,13 @@ function sayRest(){
 }
 /* While something repeats, choosing another movement goes on with that one, or, outside the movements somebody chose, with the form from there. */
 function choose(act){const on=flows()&&player.playing;act();if(on)player.playPart(partFrom(false));}
+/* The list that “Movement 10 of 18” opens in full screen and in the large view, and the keys of a remote: from movement to movement. */
+const goToMove=(n,cause='select')=>{const to=moves[n];if(to)choose(()=>player.select(to.first,cause));};
+const goTo=createGoTo({
+ entries:moves.map(({first,last},n)=>({label:POSES[first].official?.join('–')??(n?'E':'R'),name:POSES.slice(first,last+1).map(pose=>fullName(pose)).filter((name,i,all)=>name!==all[i-1]).map((name,i)=>i?name.replace(/^(Left|Right|Both) /,word=>word.toLowerCase()):name).join(', then ')})),
+ current:()=>moveAt(moves,player.index),onPick:n=>goToMove(n),
+});
+const goToLine=goTo.opener('in-study'),goToSign=goTo.opener('in-mat');$('move-counter').before(goToLine);canvas.after(goToSign);
 /* Previous and Next: a pose; while something repeats or goes on by itself, a movement, so that nobody has to press through the poses of a combination. */
 function go(way){
  if(!flows()){player[way]();return;}
@@ -346,6 +377,7 @@ function render({index,playing,cause,time}) {
     if(status.kind==='problem'&&MANUAL_CAUSES.has(cause))setStatus('');
     if((status.kind==='copy'||status.kind==='copy-failed')&&status.pose!==place().url)setStatus('');
     put('move-counter',`${label?ofTotal(label,TOTAL):index?'End':'Ready'}${turn?` · Turn ${turn.side} ${turn.degrees}°`:''}${slowNote(pose.desc)}`);
+    put(goToLine,$('move-counter').textContent);put(goToSign,label?ofTotal(officialLabel({official:pose.official}),TOTAL):index?'End':'Ready');
     putName(pose);
     if(changed){const names=namesOf(pose),said=nodes=>nodes.map(n=>n.textContent??n).join('');if(said(names)!==said([...$('move-korean').childNodes]))replaceChildren($('move-korean'),...names);$('move-korean').classList.toggle('has-two',(pose.korean||'').includes(' · '));}   // the same name twice (Koryo 3 and 4) is said once
     if(changed)poseMore.show(index);poseMore.hold(playing);
@@ -435,7 +467,13 @@ function replayStatus(cause,index){
 function togglePlayback(){if(!player.playing&&$('btn-play').disabled)return;if(!player.playing&&mode()!=='on'){begin(partFrom(false));return;}if(!player.playing&&replaySelection&&indexForReplay())player.seek(MOTION.CHAPTERS[player.index].start,'replay-move');if(player.playing||player.stopAt!==null)player.toggle();else begin({start:player.atEnd?0:player.time});}   // (stopAt: “Replay move” was paused, and goes on to its end)
 const keyboardPlayer={prev:()=>go('prev'),next:()=>go('next'),first:()=>choose(()=>player.first()),last:()=>choose(()=>player.last()),toggle:togglePlayback,replay:replayMove};
 
+/** A remote sends its keys to the page if no button has the focus, so the whole page listens in full screen and in the large view. */
+function onSlideKey(e) {
+  const way=inStudy()&&!goTo.open?slideKey(e):null;if(!way)return false;
+  e.preventDefault();goToMove(moveAt(moves,player.index)+(way==='next'?1:-1),way);return true;
+}
 function onRegionKey(e) {
+  if(onSlideKey(e))return;
   const camera=cameraKeyAction(e);
   if(camera&&cameraAction(camera)){e.preventDefault();return;}
   const along=timelineKeyStep(e);
@@ -493,7 +531,7 @@ async function onShareClick() {
 }
 
 function init() {
-  buildList();
+  buildList();listEnd();
 
   $('lesson-progress').max = String(DURATION);
   for (const id of ['range-from', 'range-to']) {
@@ -503,6 +541,8 @@ function init() {
   player.subscribe(render);
   $('btn-play').addEventListener('click',togglePlayback);
   startButton?.addEventListener('click',()=>{if(!player.playing)togglePlayback();});   // only ever starts playback
+  $('btn-with-me').addEventListener('click',doItWithMe);
+  $('btn-play-part').addEventListener('click',()=>{begin(partFrom(false));showView(true);});
   $('btn-replay-move')?.addEventListener('click',()=>{replayMove();showView();});   // in a low window the button may stand on the screen without the picture
   $('btn-next').addEventListener('click', () => go('next'));
   $('btn-prev').addEventListener('click', () => go('prev'));
@@ -531,7 +571,7 @@ function init() {
   $('frame-prev').addEventListener('click',()=>{player.seek(smallStep(MOTION,player.time,-1),'frame');showView(false,1500);});   // pressed several times in a row
   $('frame-next').addEventListener('click',()=>{player.seek(smallStep(MOTION,player.time,1),'frame');showView(false,1500);});
   document.querySelectorAll('[data-lesson-focus]').forEach(button=>button.addEventListener('click',()=>{cameraAction({type:'focus',focus:button.dataset.lessonFocus});showView();}));
-  document.querySelectorAll('[data-camera]').forEach(button=>button.addEventListener('click',()=>{cameraAction(BUTTON_ACTIONS[button.dataset.camera]);showView(false,['reset','behind'].includes(button.dataset.camera)?350:1500);}));   // an arrow is pressed several times: the page stays with it until the last press
+  document.querySelectorAll('[data-camera]').forEach(button=>button.addEventListener('click',()=>{cameraAction(BUTTON_ACTIONS[button.dataset.camera]);showView(false,['reset','behind','behind-her'].includes(button.dataset.camera)?350:1500);}));   // an arrow is pressed several times: the page stays with it until the last press
   floorBox.addEventListener('toggle',openFloor);openFloor();   // (it may have been opened before this script had arrived)
   $('study-view').addEventListener('click',()=>setStudy(!inStudy()));
   effectsButton.addEventListener('click',()=>{setEffects(!effects.enabled);settings.keep('effects',effects.enabled);loadEffects();effects.update({time:player.time,playing:sounding(),rate:player.rate});requestFrame();});
@@ -540,7 +580,9 @@ function init() {
   $('btn-without-voice').addEventListener('click',()=>setVoice(false));
   tools.addEventListener('focusout',e=>{if(e.relatedTarget&&!tools.contains(e.relatedTarget))tools.open=false;});
   document.addEventListener('click',e=>{if(!tools.contains(e.target))tools.open=false;});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&closeTools())return;if(e.key==='Escape'&&mat.on){closeMat();return;}if(e.key==='Escape'&&inStudy()){setStudy(false);$('study-view').focus();}});
+  $('btn-all-moves').addEventListener('click',()=>showAllMoves($('btn-all-moves').getAttribute('aria-expanded')!=='true'));
+  $('move-list').addEventListener('scroll',listEnd,{passive:true});
+  document.addEventListener('keydown',e=>{if(onSlideKey(e))return;if(goTo.open){if(e.key==='Escape'){e.preventDefault();goTo.close();}return;}if(e.key==='Escape'&&closeTools())return;if(e.key==='Escape'&&mat.on){closeMat();return;}if(e.key==='Escape'&&inStudy()){setStudy(false);$('study-view').focus();}});
   $('pose-link').addEventListener('click', onPoseLinkClick);
   $('btn-copy-link').addEventListener('click', onCopyClick);
   $('about-form')?.addEventListener('click', onNewsClick);

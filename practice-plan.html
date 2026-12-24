@@ -60,7 +60,7 @@
 </header>
 <!-- /layout:header -->
 <main id="main" tabindex="-1">
- <div class="page-hero pp-hero"><div class="container"><h1>Practice plan for a test or tournament</h1><p>Choose your forms and the day. The page spreads the practice over the days you have.</p></div></div>
+ <div class="page-hero pp-hero"><div class="container"><h1>Practice plan for a test or tournament</h1><p>For a belt test, a tournament, or just for yourself, without a date. Choose your forms, and the page spreads the practice over the days.</p></div></div>
 
  <div class="container content-narrow pp-main">
   <p class="pp-first"><strong>Your instructor’s plan comes first.</strong> This one is for the days in between, at home. <a href="/warm-up.html">Warm up</a> first, and make sure that there is room to kick. If something hurts, stop and tell your instructor.</p>
@@ -143,9 +143,10 @@
     <div class="pp-states" id="pp-states"></div>
    </section>
    <section class="pp-step" aria-labelledby="pp-s2"><h3 id="pp-s2">2. For which day?</h3>
-    <fieldset class="pp-row" id="pp-aim"><legend class="sr-only">What is the plan for?</legend><label class="pp-pick" for="pp-aim-test"><input type="radio" name="pp-aim" id="pp-aim-test" value="test" autocomplete="off"><span>Belt test</span></label><label class="pp-pick" for="pp-aim-tournament"><input type="radio" name="pp-aim" id="pp-aim-tournament" value="tournament" autocomplete="off"><span>Tournament</span></label><label class="pp-pick" for="pp-aim-none"><input type="radio" name="pp-aim" id="pp-aim-none" value="none" autocomplete="off"><span>No date yet</span></label></fieldset>
-    <p class="pp-field" id="pp-date-field"><label for="pp-date">Date</label><input type="date" id="pp-date"></p>
-    <p class="pp-small" id="pp-nodate" hidden>Then the plan is four weeks long.</p>
+    <fieldset class="pp-row" id="pp-aim"><legend class="sr-only">What is the plan for?</legend><label class="pp-pick" for="pp-aim-test"><input type="radio" name="pp-aim" id="pp-aim-test" value="test" autocomplete="off"><span>Belt test</span></label><label class="pp-pick" for="pp-aim-tournament"><input type="radio" name="pp-aim" id="pp-aim-tournament" value="tournament" autocomplete="off"><span>Tournament</span></label><label class="pp-pick" for="pp-aim-none"><input type="radio" name="pp-aim" id="pp-aim-none" value="none" autocomplete="off"><span>No date</span></label></fieldset>
+    <p class="pp-field" id="pp-date-field"><label for="pp-date">Date</label><input type="date" id="pp-date" aria-describedby="pp-date-hint"></p>
+    <p class="pp-small" id="pp-date-hint" hidden>Press the box to choose the day.</p>
+    <p class="pp-small" id="pp-nodate" hidden>For yourself, or if you do not know the day yet. The plan is then four weeks long.</p>
    </section>
    <section class="pp-step" aria-labelledby="pp-s3"><h3 id="pp-s3">3. When do you practice?</h3>
     <p class="pp-field" id="pp-from-field"><label for="pp-from">Start on</label><input type="date" id="pp-from" aria-describedby="pp-from-hint"></p>
@@ -170,7 +171,7 @@
     <li><strong>A new form comes part by part.</strong> Learn one part a day, or two if you have 20 minutes or more. Each <a href="/forms.html">lesson</a> can repeat one part: choose it under “Practice”.</li>
     <li><strong>On the next practice day, repeat the parts so far from memory.</strong> Then add the next one. Do the whole form only when you have learned every part.</li>
     <li><strong>Come back to the whole form after a day, then after about 3 days, a week and two weeks.</strong> The plan does the same with forms you already know. On a day with nothing due, it takes a form that has rested.</li>
-    <li><strong>Forgot the middle of a form?</strong> Use “Test yourself” in its <a href="/companions.html">text version</a> to find the gaps, and write down the numbers of those movements. If this browser keeps a plan with the form, “Keep for my practice plan” writes them into it. The next day, practice only the parts they are in. Do that on two more days.</li>
+    <li><strong>Forgot the middle of a form?</strong> Use “Test yourself” in its <a href="/companions.html">text version</a> to find the gaps, and write down the numbers of those movements. If this browser keeps a plan with the form, “Keep for my practice plan” writes them into it, and they stand at the top of your next practice. The next day, practice only the parts they are in. Do that on two more days.</li>
     <li><strong>Do the form from memory first.</strong> Look at the lesson after that, and only at what you forgot. A whole lesson plays for about 2 to 5 minutes. The plan has time for that only on the day you first do the whole form.</li>
     <li><strong>Learn nothing new in the last days.</strong> Repeat what you know. Then do a trial run in front of someone. With many forms, <a href="/form-draw.html?list=own">let the page draw two</a>.</li>
     <li><strong>The day before: short and easy.</strong> One or two forms, once, calmly. Then pack your things and rest.</li>

@@ -17,7 +17,7 @@ test('untrusted saved records and patches cannot introduce routes, identity fiel
  assert.equal(resumePose(row({last_pose:19}),12),11);assert.equal(resumePose(null,20),null);
 });
 test('My learning shows the forms right under its heading; where they are kept, the filters and the rest stand below, and what went wrong above',()=>{
- const html=readFileSync(new URL('../learning.html',import.meta.url),'utf8'),page=html.slice(html.indexOf('<div class="container learning-main">')),css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ const html=readFileSync(new URL('../learning.html',import.meta.url),'utf8'),page=html.slice(html.indexOf('<div class="container learning-main')),css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  const order=['id="learning-cards"','id="learning-plan"','id="learning-next"','id="learning-summary"','id="learning-tabs"','id="learning-order"','id="learning-status"','id="learning-retry"','id="learning-import"'].map(s=>page.indexOf(s));
  assert.ok(order.every(at=>at>0));assert.deepEqual(order,[...order].sort((a,b)=>a-b));
  assert.match(css,/\.learning-main\.has-problem \{ display:flex; flex-direction:column; \}\n\.has-problem > \.learning-state \{ order:-1; \}/);

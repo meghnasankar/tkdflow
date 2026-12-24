@@ -8160,3 +8160,185 @@ Three reviews (facts, code, screens) and two walks through the site (somebody wh
 - Listening to the voice of the drill, and trying the four pages on real phones, a tablet and a TV.
 - One short practice for today that leads from page to page.
 - The drill cannot say about half of the ITF names in Korean yet.
+
+## 24 December 2026 — Release 12: wishes of the test visitors
+
+The numbers are those of the site review of 22 December. Each part was built, then tried and reviewed again before it was put together.
+
+### Practice now, and a plan that answers more
+
+**Practice now.** At the top of the practice page somebody chooses 10, 20 or 30 minutes and a form, or "I have no form yet". The page answers with four to six steps whose minutes add up: warm up, the form or one part of it, the moves called, what comes next, cool down. Without a form the steps are stances, blocks and kicks. Each step opens its page with the right settings.
+
+While a practice is open, the pages of its steps have one line under the header: which step this is, how long it takes, what comes next, a link to the next step and a button to leave. The same way on stands where an exercise ends. Back on the practice page the steps show what is done and where to go on. Nothing ends a step by time, and there are no points and no days in a row. The steps stay in this browser until the end of the day. Without JavaScript the page is the list of links that it was.
+
+The form is chosen beforehand if the browser knows one: the form studied last, a saved form, or the form of today's plan. The part follows from the days checked off in the lesson or from the place in it. Whoever keeps a practice plan sees today's practice from the plan first.
+
+**Home page.** One line leads there. It took the place of the link to the quiz about names, and the video gallery moved one card over, so the page is exactly as long as before.
+
+**Practice plan.** The first day of the plan is a practice day from the start, and the page says which day the first practice is. "How well do you know it?" has no answer until somebody gives one; the page says what it takes without an answer. The top of the page says that a plan can be for a test, a tournament or just for yourself. Movements marked in "Test yourself" stand at the top of the next practice until that day is checked off. The copied link carries them; the QR code on paper does not, and the page says so. Old links work as before.
+
+**Checked.** Rules and pages with automatic tests; each new behavior was undone for a moment to see its test fail. Looked at in Chrome at 320, 390, 402, 750, 768, 1024 and 1280 pixels, and with letters twice as large: no sideways scrolling. A whole practice was walked through on phone, tablet and desktop sizes, and the start of one with the keyboard.
+
+**Open.** Nobody has tried it in Safari or Firefox, on a real phone, or with a screen reader. No instructor has looked at the order or the minutes of the steps. Whoever is signed in keeps the places of forms in the account; the practice page does not ask the account, so the form is not chosen beforehand there.
+
+### On the mat: practice without the phone in your hand
+
+**“Do it with me”.** The picture of every lesson has a button in its upper right corner. One press opens the large view, counts 3-2-1, shows one move, waits 4 seconds and goes on by itself. If somebody chose 2, 4 or 8 seconds before, it uses that. It is not a second setting: “After each move” under “More” shows the same choice. It holds for this visit only; the next lesson opens as before. The corner was free, it is on the first screen of every size, and it takes no height. The row with Play is full on a phone, and the lower left corner is needed for “Go on from movement 10”. On screens up to 260 px wide the button is away; “More” still has the choice. At the end of the form the link to the next form takes its corner. Start here names the button for a new student, for a class and in the lesson tools.
+
+**Go to a movement.** In full screen and in the large view, “Movement 10 of 18” is a button. It opens a list with numbers and names. Escape, Close and a press beside the list close it, and only it. The page itself has nothing new.
+
+**Remote for slides.** In full screen and in the large view, Page Down, Page Up and the right and left arrows go to the next and previous movement. Before, the arrows went a tiny step there too; Shift with an arrow still goes a pose. On the page all keys do what they did.
+
+**Zoom.** The first press on “Zoom in” used to go a quarter nearer. From each side that cut a hand, a foot or the head in 123 to 186 of the 748 places. Now it goes as near as the whole form fits from the present side, and looks at the best height for it. That is 1.16 to 1.25 times nearer in a wide picture and 1.10 to 1.25 times in an upright one. The next presses go nearer and can cut something off, as before.
+
+**Always behind her.** A new camera button. The camera stays at her back and goes round with her, softly, at most 100 degrees a second, never past the place. With reduced motion it is there at once. “From behind” is now called “Behind the start”, because that is what it does. A press on a turn button, Reset or a long drag ends the new choice. The side is kept for the next lesson like the others. Left and right stay hers, and seen from behind they are also yours. The floor pattern is not changed: it is a map of the floor and does not turn. In fast double turns the camera comes a little later: in 10 of 748 places it is still more than 45 degrees away when she lands, and so it is in 7.8 % of the time in all.
+
+**List of movements on a phone.** Its lower edge fades while there is more, and below it stands “Show all 18 movements”, with the number of the form.
+
+**“From … to …” at 390 x 664.** The picture that stays at the top could lie over Play. Now a second Play with the chosen movements stands right below the choice. It is away while she plays and with the whole form.
+
+#### Also repaired
+
+- With a part chosen, the longer words on the large start button ran under the full screen sign on a phone. The button now stands to the left, as it does for “Go on from movement 10”.
+- The line “The voice is off, as last time” now stands below the new button. Up to 345 px wide there is no room for it; there only the button “Voice: off” says so.
+
+#### What was checked
+
+- 748 places, eight sides, three shapes of the picture for the zoom; between the poses too, at five angles.
+- 748 places for the way she stands; all 23 lessons at 60 pictures a second for the speed and calm of the camera.
+- In a real browser: the keys, the list, Escape and a press beside it; pictures at 195, 320, 360, 390, 402, 750, 768, 844, 1024 and 1280 px, and with letters at 200 %. Nothing scrolls sideways.
+- Each change was undone for a moment to see its test fail (14 times).
+
+#### Open
+
+- At 320 x 568 in full screen the ninth camera button has a row of its own, so 80 px have to be scrolled there; it was 32 before. At 390 x 664 everything fits.
+- At 320 px the line “End. Go back to where it starts.” lies over “Do it with me” for a few seconds in full screen.
+- Not tried on a real phone, a real remote, a TV, Safari or Firefox, or with a screen reader.
+
+### Find a technique, the way a beginner looks for one
+
+- **Begin with the kind.** Below the search box stand four large links with a picture each: Kicks, Blocks, Punches and strikes, Stances. A press shows that kind as pictures with names, those with a page of steps first and the others from the lessons after them. The choice stands in the address (`?kind=kicks`), works with Back and goes together with the style and the form: with ITF or ATA chosen, the pictures come from those forms and the cards lead to the lessons, because the pages of steps show the WT way. The kinds stand below the box and not above it: at 390 and at 320 pixels both fit on the first screen, and the box does not move away while somebody types. They take the place of the row of five step pages. Without JavaScript they lead to the same groups in the overview of the basic techniques.
+- **Several results are closed** and show picture, name and number of forms. A single one is open. An opened entry stays open while somebody types. Because the first entry is now closed too, the link “How to do a low block” stands above the results.
+- **Words typed while a kind is chosen** stay in that kind. If it has nothing, all kinds are searched and the line says “Not among the kicks”.
+- **Names inside an entry.** “Reverse punch” is shown as “Reverse punch”, with “Listed under Middle punch” below it. The same holds for “round kick”, “guarding block”, “rising block”, “fingertip thrust”, “outer forearm block” and the other names on the sheets of ATA and in the ITF’s English. What people also call a technique now comes first: “turning kick” found only the turning side kick, and now finds the roundhouse kick above it. “Obverse punch” and “reverse punch” find the ITF’s punches by their Korean names (Baro and Bandae Jirugi, as the glossary has them, with its sources).
+- **No wrong finds from two moves in one picture.** “Low punch” used to find “Low block + middle punch”. The lessons have no low punch, so nothing is found, and a new button leads to the glossary with the same words.
+- **One name, two meanings.** The page of the walking stance is called “Walking stance (WT)” and says under the heading that ITF’s walking stance is another, longer one, with a link to it (source: International Taekwon-Do New Zealand, Stances as performed in patterns, page 4). The page of the target kick says that the lessons call it crescent kick and that Kukkiwon uses that name for another kick (Kukkiwon, Taekwondo Technical Terminology, pages 14 and 21). In the finder, movements in a walking stance say whose it is, the ITF’s guarding block is named in the entry of the knifehand block, and the entry of the crescent kick has the same note as the page.
+- **Practice just this move.** 30 of the 32 pages of steps, and every entry that “Call the moves” can call, link to a drill with only this move, in the right style. The addresses are short (`/drill.html?only=front-kick`). “Find the mistake” can be opened with the pairs of one technique (`?move=front-kick`): they are one more choice, already chosen.
+- **Loading.** Measured on a slowed phone (1.6 Mbit/s, 150 ms, processor four times slower, files not compressed): first text after 2.1 to 2.2 seconds (before: 2.1), search box ready after 3.8 seconds (before: 3.5), 30 requests instead of 26, 643 KB instead of 600. The four new requests are the four pictures, 16 KB together, which come after the first text. A search now asks for the pictures of its results: 41 requests instead of 26 for “low block”.
+
+Checked: 320, 360, 390, 402, 480, 560, 768, 1024 and 1280 pixels wide, 750 × 292 and 844 × 390, letters at 200 % at 390 pixels, the keyboard on the kinds, and the page without scripts.
+
+Open: nobody has tried it on a real phone or with a screen reader. The jump front kick of ATA’s Songahm 3 may differ from WT’s; no source was found, so the page of steps does not say so. “Inside block” and “outside block” are used the other way round in some schools; no source was read for that, so nothing is said. A search in the address still moves the list a little when the script arrives (0.05, before 0.02).
+
+### Back kick and axe kick
+
+What a visitor sees
+
+- Two new pages: "Back kick" (뒤차기, Dwi-chagi) and "Axe kick" (내려차기, Naeryeo-chagi). Each has the moving figure, six steps, an easier way to begin, a check, common mistakes, what schools do differently, where the kick is used, and the sources.
+- The pages say that no lesson on the site has these kicks, that the movement was made for the page, and that no organization has checked the steps.
+- "Find a technique" has a new list, "Kicks for sparring". The word list links to both pages. The search finds them with "back kick", "spinning back kick", "axe kick", "ax kick", "dwi chagi", "naeryeo chagi" and the Korean letters.
+- "Call the moves" offers both among the other WT moves that can be added. They are in no ready set.
+
+How the figure was made
+
+- The movement is new. No picture of any form was changed by it: 747 of the 748 pose pictures came out byte for byte the same when they were drawn again. The other one (Koryo, picture 20) comes out slightly different with the old figure code too.
+- Both kicks were drawn at 8 to 12 moments from the front, the side and behind.
+- Round 1 and measuring found three faults, all repaired: the axe kick's knee bent the wrong way near the top, the ankle folded too far in the middle of the back kick, and the feet of the axe kick were too close to one line at the landing.
+- Round 3 repaired the start of the axe kick: the knee went out to the side. Now the back foot turns first and the knee comes up in front.
+- Measured: the standing foot turns on its ball without sliding, the weight is over it, knees, ankles and neck stay in a person's range, both fists stay up, and nothing jumps.
+
+Decisions
+
+- The Kukkiwon's Technical Terminology (2011, pages 16 and 20) names and describes the kicks in a few lines. The steps come from teaching pages. What could hurt somebody has two texts.
+- Back kick, the eyes: the texts differ. Some look over the shoulder during the whole kick, one advises to keep the neck still. The figure looks over the shoulder, and the page names both.
+- Our own numbers: the back kick is about as high as the belt, the trunk leans by 50 degrees, the standing knee is bent by about 15 degrees, and the axe kick goes as high as the face.
+- The official Korean name of the axe kick is Naeryeo-chagi. Other Korean names are not on the page.
+
+Sources
+
+- Kukkiwon, Taekwondo Technical Terminology, 2011: https://research.kukkiwon.or.kr/homepage/boardMedia/11621
+- World Taekwondo, Competition Rules, November 2026, pages 36 and 37 of the file: https://www.taekwondobond.nl/wp-content/uploads/WT-Competition-Rules-and-Interpretation-November-1-2026.pdf
+- Back kick: http://www.taekwondo-koblenz.de/wp-content/uploads/2008/02/tkd_techniken_erklaeren.pdf, https://www.taekwondonation.com/taekwondo-spinning-kicks/, https://stadionbooks.com/errors-in-basic-kicks-back-kick/, https://mookas.com/news/991, https://www.taekwondopreschool.com/backkick.html
+- Axe kick: https://www.taekwondopreschool.com/axekick.html, https://www.jssm.org/jssm-15-92.xml%3EFulltext, https://westmidstkd.co.uk/kicking-secrets-the-axe-kick/, https://tkdtutor.blogspot.com/p/martial-arts-taekwondo-axe-kicks.html
+- Both: https://taekwondobase.com/taekwondo-kick-types-complete-guide/
+
+Open
+
+- No instructor has looked at the two movements.
+- Hook kick: not begun.
+- At the top of the axe kick the jacket tears at the kicking hip and shows white over the belt, if the figure is turned to the kicking side. The high kicks of the lessons have the same fault. The page starts from the other side.
+- The easier ways are only text. The figure does not show them.
+- "Find a technique" says "No movements match" for these two kicks, with the link to the page below it.
+
+### Names and words
+
+#### What is new
+- **ITF lessons.** The ITF's own name of a move has a line of its own under the English name, then the Korean letters. The same order stands in the text versions. On paper both stay in one line, so no form needs one more sheet.
+- **Call the moves.** 17 ITF names (53 places in the forms) have Korean letters now and can be read by a Korean voice. Every word of them is in the word list with its sources.
+- **Word list.** A search that finds nothing asks "Did you mean ...?" beside the count. More spellings by ear are found (junbee, chariot, kunyay, keeyap, mumtong). The commands of a class are the first group; no word is hidden.
+- **Practice the words.** ITF students can choose the words that are new for one belt, 10th to 4th gup.
+
+#### Where it is
+- `data/names-itf.json`: the names. `together` lists the 17 names we put together and the entry of each word.
+- `js/lib/move-names.js`: the order of the line.
+- `js/lib/sounds-alike.js`: how near two names are. The forms library, the search and the word list share it.
+- `data/glossary.json`: `find` has the spellings by ear, `grades` the words of each belt.
+- `js/lib/word-practice.js`: `gradeWords` gives the words of a belt.
+
+#### Rules to keep
+- A name with a word that is not in the word list gets no Korean letters. Without them so far: the backfist side strike, the twin vertical punch, the X-fist rising block, the wrist release, and the ready stances Narani Junbi Sogi and Moa Junbi Sogi A and B.
+- A word stands with the first grading sheet that has it, by itself or inside a longer name. The sheets are those of International Taekwon-Do New Zealand. We have no such source for WT, so WT has no choice by belt.
+- The practice still begins with the numbers, although the commands come first in the list.
+
+#### Not checked
+- No Korean speaker or ITF instructor has read the 17 names.
+- No real Korean voice, phone or printer was used.
+
+### My learning: to another phone, Undo, and no jump
+
+- **Take this to another phone or computer.** Whoever studies without an account lost everything with a new phone. A button in My learning now makes a link that holds what this browser keeps: forms with places, dates and practiced marks; days checked off under “Learn it part by part”; practice plans with their checkmarks; saved events; words to practice; referee answers; the checkmarks of the belt test and tournament checklists; and the list of My school’s forms. The page lists the contents, shows the link as a QR code, and offers to copy or send it. If it is too much for a code, the page says so and offers the link or a file; if it is too long for a link, only the file.
+- **Nothing reaches a server.** The data stands after the “#” of the address. Events, words and referee scenes are only short codes that the other side looks up in the site’s own files, so nobody can bring in an event with a false name or address.
+- **The other side asks first.** It says what it found, for example “1 practice plan: ‘Ben’”, and keeps nothing before “Add to this device” is pressed. Adding deletes nothing. The later of two places in a form counts, checkmarks are put together, the same plan is there once, and what does not fit is said. Then the address no longer holds the data. If the browser refuses to keep it, the link stays.
+- **What stays behind, and why.** The settings of the player, the warm-up, the word style and “Call the moves” are choices for one device. Rounds, the scoreboard and the marks of “Test yourself” end with the tab; marks that were kept for a practice plan go along with the plan. Nothing of an account goes along.
+- **Damaged or hostile links.** A checksum finds a link that was cut. Everything else is rebuilt from known values with limits for number and length, and names are shown as text only. Tests try cut links, forged ones, very long ones and wrong dates.
+- **Undo.** A form that is taken off the list leaves a line with “Undo” in its place, as high as its card, so nothing moves under the finger. It is said once and goes with the next press. In the browser the old dates come back. With an account, Undo after “Clear progress” dates the form today, because the server writes the time.
+- **No jump while it loads.** With a slow network and a slowed processor, layout shift was 0.05 to 0.24 before, in eight cases (phone and computer, no forms to five, with and without an account). It is now 0.000 in all eight.
+- **Where things are kept** is said once, above the button: in this browser only, another phone does not know it, and Safari may delete it after a week without a visit. The privacy text on About tells what a link or file holds.
+
+Checked: in Chrome from one empty profile to another, and into a profile with other data; at 320, 360, 390, 402, 768, 1024 and 1280 px, and sideways at 844 x 390 and 750 x 292; with letters at 200 % at 320 and 390 px. The QR code was read back from screenshots at six sizes by the reader of the operating system.
+
+Still open: nobody has scanned the code with a real phone, or tried the link, the file and “Send link” in Safari or on Android. The account cases used a made-up answer of the account service, not a real account.
+
+### Small things that visitors wished for
+
+#### What a visitor sees
+1. **Search.** A place in a form is found in other words: "Koryo 12", "Koryo 12-15", "middle of Taegeuk 4", "last part of Koryo", "what comes after movement 12 in Koryo". Without a form ("next move after low block", "movement 12") a sentence says that every form has its own order and gives an example. "20 minutes" opens the practice plan, "quiz" opens Which move is this?, "how long is a round" the table of round times.
+2. **Text versions.** Test yourself has a third choice: "All the words: only the picture stays". "Only the names" says that the instruction stays and tells a part of the answer. New on paper: "Large print, words only" (18 points, 3 to 8 sheets).
+3. **Warm up**: "Once more" at the end. **What comes next?**: 1, 2, 3 on the pictures on every screen; "Keep for my practice plan" after a round with missed places, only if this browser has a plan with that form. It adds to the marks and never takes any out.
+4. **Android phone to TV** (start-here.html#sh-tv): with the link to Google's page.
+5. **Tournament guide**: "What may I do beside the ring?" (#ft-parents-ring) and "Forms at a small local tournament" (#ft-levels-local).
+6. **Theory list on paper**: the last three questions and the address stay together.
+7. **Lesson link** "Practice the order" opens the part that is chosen.
+
+#### For whoever works here next
+- `js/lib/site-search.js`: `placeIn`, `nextAfter`, `TIME_ONLY`. The index has `parts` (first movement of each part) for each form.
+- `js/lib/plan-marks.js`: `offerPlan(form, { result, add: true })` for rounds that ask only a part of a form.
+- `scripts/build-companions.mjs` no longer writes an empty `cp-meta` line. That made room under the 56,000 bytes of tests/companions.test.mjs for the new choices.
+- `js/pages/lesson-player.js`: one hunk in `showChoice()` (area mat's file).
+
+### Repaired after the reviews
+
+Four reviews (code, facts, screens, paper) and three walks through the site (a family, instructors with a class, and somebody who comes back after years).
+
+- **Practice now in two tabs:** two open steps of one practice wrote to each other without end, and "Next" and "Leave" could not be pressed. Now only a page that is opened, or comes back, writes which step it is. The browser's Back button finds the right one of two steps with the same address. A damaged entry is thrown away instead of stopping the page.
+- **A printed lesson** lost the last lines of its list of movements: the fade that shows on a narrow screen that the list goes on lay over them, white on white. The new ITF names no longer cost a sheet more. Two technique pages, the kinds of techniques and the practice page no longer print a second sheet with only an address on it, and no choices that only a screen can take.
+- **The large view of a lesson** had a tiny name of the move on a tablet held upright and with enlarged letters. The name fills its place again. When the view was opened from the page, its button is called "End" and pauses the lesson; the space bar works right after "Do it with me".
+- **The camera buttons** break no word on a small phone or with enlarged letters.
+- **Facts:** the axe kick page says what comes from one source only (which part of the foot lands first) and no longer asks for a flat foot. Links into a rule book open its page by the page of the file and name the page that is printed. "Reverse punch" is found in Taegeuk 1 too, where the sources name the fist; the other WT lessons only say "middle punch", and the page says so. Four sentences of the tournament guide are more careful (some of it may not apply to your event).
+- **Plans on another phone:** a plan that was spread again or got another name is no longer there twice, and movements that were practiced already do not come back at the top.
+- **The search** finds "Practice now" for "20 minutes" and "half an hour", and answers for people who stand beside the ring.
+
+#### Wishes for later
+
+- A remote and a pause until a key is pressed for a whole class, "From behind" in the large view, and the Korean name there.
+- Tried on real phones, tablets, a TV and with a real remote; read by an instructor (order and minutes of "Practice now", back kick and axe kick, the 17 ITF names in Korean letters).

@@ -16,6 +16,10 @@ html { scroll-behavior: auto; }   /* a link to a word goes there at once: on a p
 .gl-both { margin: 0 0 12px; }
 .gl-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 16px; }
 .gl-summary { margin: 10px 0; font-weight: 600; color: var(--navy); }
+/* “Did you mean …?” beside the count, as in the forms library. */
+.gl-meant { display: block; }
+.gl-meant a { display: inline-block; padding: 4px 0; color: var(--red-dark); text-decoration: underline; }
+@media (pointer: coarse) { .gl-meant a { padding: 9px 0; } }
 /* On a phone the sources were a quarter of the list: with the script they are shown on request, and always with a word that a link leads to. */
 .gl-from { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .script-on .gl-from[hidden] { display: inline-flex !important; visibility: hidden; }

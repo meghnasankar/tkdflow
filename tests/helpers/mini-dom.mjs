@@ -24,7 +24,8 @@ class Target{
    for(const fn of [...(node._listeners?.get(`${event.type} capture`)||[])])fn.call(node,event);
    if(event.stopped)return !event.defaultPrevented;
   }
-  for(let node=this;node;node=event.bubbles?node.parentNode:null){
+  // The way up is fixed when the event begins, as in browsers: a listener that takes the button away does not stop it.
+  for(const node of event.bubbles?path.reverse():[this]){
    event.currentTarget=node;
    for(const fn of [...(node._listeners?.get(event.type)||[])])fn.call(node,event);
    if(event.stopped)break;

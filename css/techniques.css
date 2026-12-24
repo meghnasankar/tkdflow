@@ -1,7 +1,14 @@
 /* Find a technique: static grouped index, progressively filtered. */
 .tf-main { padding-top: 20px; }
-.tf-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 14px; }
-.tf-links strong, .tf-links a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; }
+/* The kinds: four large links, each with a picture. The chosen one has a frame and a line, not only a color. */
+.tf-kinds { margin-bottom: 14px; }
+.tf-kinds p { margin-bottom: 8px; font-weight: 700; color: var(--navy); }
+.tf-kinds ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.tf-kinds a { display: flex; align-items: center; gap: 12px; height: 100%; min-height: 64px; padding: 4px 10px 4px 4px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font-weight: 800; line-height: 1.25; }
+.tf-kinds a > span { min-width: 0; overflow-wrap: anywhere; }
+.tf-kinds a:hover > span, .tf-kinds a[aria-current] > span { text-decoration: underline; text-underline-offset: 3px; }
+.tf-kinds a[aria-current] { border-color: var(--red-dark); box-shadow: 0 0 0 2px var(--red-dark); }
+.tf-kinds img { flex: none; width: 56px; height: 70px; border-radius: 6px; background: #e3e8ef; }
 .tf-about { margin: -6px 0 20px; max-width: 860px; }
 .tf-about > summary { font-weight: 700; color: var(--navy); }
 .tf-notes { display: grid; gap: 8px; margin: 8px 0 0; padding-left: 1.2em; color: var(--gray-600); line-height: 1.65; }
@@ -31,7 +38,7 @@
 .tf-empty p:last-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
 .tf-groups { display: grid; gap: 10px; }
-.tf-group { border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); overflow-wrap: anywhere; }
+.tf-group { border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); overflow-wrap: anywhere; scroll-margin-top: 84px; }
 .tf-group > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px 16px; cursor: pointer; min-height: 44px; list-style: none; }
 .tf-about > summary { display: inline-flex; align-items: center; gap: 8px; padding: 8px 2px; cursor: pointer; min-height: 44px; list-style: none; }
 .tf-group > summary::-webkit-details-marker, .tf-about > summary::-webkit-details-marker { display: none; }
@@ -44,13 +51,27 @@
 .tf-group > summary:hover .tf-name { text-decoration: underline; }
 .tf-group > summary:focus-visible, .tf-about > summary:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 .tf-name { flex: 1 1 10em; min-width: 0; font-weight: 800; color: var(--navy); }
+/* The picture of an entry, where several are found, and the name of the entry that has the one that was asked for. */
+.tf-picture { flex: none; width: 48px; height: 60px; border-radius: 6px; background: #e3e8ef; }
+.tf-group.with-picture > summary { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-content: center; gap: 0 12px; padding-top: 6px; padding-bottom: 6px; line-height: 1.4; }
+.with-picture > summary::before, .with-picture > summary .tf-picture { grid-row: 1 / span 2; }
+.with-other-name > summary::before, .with-other-name > summary .tf-picture { grid-row: 1 / span 3; }
+.with-picture .tf-name, .with-picture .tf-under, .with-picture .tf-count { grid-column: 3; }
+.with-picture .tf-name { align-self: end; }
+.with-picture .tf-count { align-self: start; }
+.tf-under { font-size: .85rem; color: var(--gray-600); }
+.tf-cards h3 { margin: 20px 0 8px; font-size: 1.05rem; }
+.tf-all { margin-top: 16px; }
+.tf-all a { display: inline-flex; align-items: center; min-height: 44px; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.tf-cards .tb-list img { width: 72px; height: 90px; object-fit: cover; background: #e3e8ef; }
+.tf-practice a { display: inline-block; min-width: 24px; min-height: 24px; }
 .tf-count { font-size: .85rem; color: var(--gray-600); }
 .tf-group[open] > summary { border-bottom: 1px solid var(--gray-200); }
 
 /* What the technique's name means, in the glossary. */
 .tf-word { padding: 10px 16px 6px; font-size: .92rem; color: var(--gray-600); }
 .tf-word.tf-how { margin-bottom: 14px; padding: 0; font-size: 1rem; }
-.tf-word a, .tf-links a { color: var(--red-dark); text-decoration: underline; }
+.tf-word a { color: var(--red-dark); text-decoration: underline; }
 
 .tf-form { padding: 10px 16px 12px; }
 .tf-word + .tf-form { padding-top: 4px; }
@@ -87,6 +108,10 @@
   .tf-cues-status { flex: 0 0 100%; }
   .script-on .tf-controls[hidden] { display: flex !important; }
   .searching .page-hero h1 + p, .searching .tf-intro, .searching .tf-about { display: none; }
+  .by-kind .tf-intro { display: block; }   /* the way to another kind */
+  .by-kind .tf-about { display: none; }
+  .tf-kinds a { gap: 8px; }
+  .tf-kinds img { width: 48px; height: 60px; }
   .searching .tf-results h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* still read out */
 }
 @media (max-width: 860px) and (max-height: 430px) {
@@ -97,6 +122,8 @@
   .searching .tf-word { padding-top: 6px; padding-bottom: 2px; }
 }
 @media (hover: none) { .tf-summary:focus-visible { outline: none; box-shadow: none; } }   /* the Search key of a phone moves focus to the count: no frame round it */
+@media (max-width: 599px) { .tf-kinds ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.5rem, 40%)), 1fr)); } }   /* two beside each other; with much larger letters one */
+@media (max-width: 359px) { .tf-kinds a { padding-right: 4px; } .tf-kinds img { width: 40px; height: 50px; } }
 @media (max-width: 480px) {
   .tf-fields { grid-template-columns: minmax(0, 1fr); }
   .tf-group > summary, .tf-word, .tf-form { padding-left: 12px; padding-right: 12px; }

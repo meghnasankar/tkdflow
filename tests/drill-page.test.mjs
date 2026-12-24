@@ -123,6 +123,13 @@ test('a voice that begins and never ends takes little more time than the words n
   const p = await begin(t, { needs: null, url: '/drill.html?pace=4' }); p.pass(63); const calls = p.calls().filter((x) => x.lang === 'en-US'); assert.ok(calls.length >= 6, `${calls.length} moves in a minute`);
 });
 
+test('a drill that has not all its moves says so in the folded line: who comes from the page of a kick reads which one is called', async (t) => {
+  const p = await page(t, { url: '/drill.html?only=back-kick' }); assert.equal(p.text('dr-moves-title'), 'Add or take out single moves: only back kick'); assert.equal(p.text('dr-few'), '1 move in this drill.');
+  const q = await page(t); assert.equal(q.text('dr-moves-title'), 'Add or take out single moves');
+  const boxes = q.$('dr-moves-list').querySelectorAll('input'), press = (box) => { box.checked = !box.checked; box.dispatchEvent(q.env.event('change', { bubbles: true })); };
+  press(boxes[0]); assert.equal(q.text('dr-moves-title'), 'Add or take out single moves: 21 chosen'); press(boxes[0]); assert.equal(q.text('dr-moves-title'), 'Add or take out single moves');
+});
+
 test('the settings that most people leave alone are folded, and their line says what is set; Start comes right after the choice of moves', async (t) => {
   const p = await page(t), now = () => p.text('dr-set-now'); p.pass(3.2); assert.equal(now(), 'English and Korean, 6 seconds a move, 5 minutes');
   assert.ok(html.indexOf('id="dr-set"') < html.indexOf('id="dr-start"') && !/<details[^>]*id="dr-set"[^>]* open/.test(html)); const folded = html.match(/<details class="dr-moves dr-set"[^]*?<\/details>/)[0];
@@ -176,7 +183,8 @@ test('the choice: forms of all styles, single moves, the address and this browse
 
 test('Songahm forms have English names only, some ITF names no Hangul: one sentence says what is called', async (t) => {
   const p = await begin(t, { url: '/drill.html?set=form&form=songahm-1&say=ko' }); assert.match(p.text('dr-voice'), /English names only/); p.pass(3.3); assert.equal(p.calls()[0].lang, 'en-US');
-  const q = await begin(t, { url: '/drill.html?set=form&form=chon-ji&say=ko' }); assert.match(q.text('dr-voice'), /no Korean spelling/); q.pass(40); assert.ok(q.tones() > 0 && q.calls().length > 0 && q.calls().every((x) => x.lang === 'ko-KR'));
+  const q = await begin(t, { url: '/drill.html?set=form&form=do-san&say=ko' }); assert.match(q.text('dr-voice'), /no Korean spelling/); q.pass(70); assert.ok(q.tones() > 0 && q.calls().length > 0 && q.calls().every((x) => x.lang === 'ko-KR'));
+  const r = await begin(t, { url: '/drill.html?set=form&form=dan-gun&say=ko' }); assert.equal(r.text('dr-voice'), ''); r.pass(50); assert.equal(r.tones(), 0, 'every move of Dan-Gun has its Korean name'); assert.ok(r.calls().some((x) => x.text === '손칼 가운데 밖으로 때리기'));
 });
 
 test('what comes next only for those who want it; two or three in a row have a picture each', async (t) => {

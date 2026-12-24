@@ -131,7 +131,7 @@ test('page: cards from English to Korean, ending early, and the list on the next
  try{
   p.start('counting',{way:'en',how:'card'});
   assert.equal(p.$('wp-ask').textContent,'What is it in Korean?');assert.equal(p.$('wp-answers').querySelectorAll('.wp-choice').length,0);
-  const english=p.$('wp-word').querySelector('.wp-term').textContent;missed=groups[0].terms.find(t=>t.english===english);
+  const english=p.$('wp-word').querySelector('.wp-term').textContent;missed=groups.find(g=>g.id==='counting').terms.find(t=>t.english===english);
   p.press('Show the answer');
   assert.equal(p.active().className,'wp-back-side');assert.match(p.active().textContent,new RegExp(`${missed.term} ${missed.hangul}`));
   p.press('Not yet');assert.match(p.$('wp-word').textContent,/^Word 2 of 10/);assert.equal(p.active(),p.$('wp-word'));

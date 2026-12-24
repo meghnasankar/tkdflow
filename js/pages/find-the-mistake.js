@@ -17,6 +17,14 @@ const fresh = () => { changed = performance.now(); };
 
 /* ── What to look at ── */
 const radios = () => [...$('fm-setup').querySelectorAll('input')];
+/** The page of a technique links to its own pairs (?move=front-kick): they are one more choice, and the chosen one. */
+const asked = pairs.filter((p) => p.page.href === `/techniques/${new URLSearchParams(location.search).get('move')}.html`), MOVE = 'move';
+function offerMove() {
+  if (!asked.length) return;
+  const name = asked[0].page.name.split(',')[0], n = asked.length;
+  $('fm-setup').querySelector('fieldset').querySelector('.fm-choice').before(h('div', { class: 'fm-choice' }, h('input', { type: 'radio', name: 'group', id: 'fm-move', value: MOVE }), h('label', { for: 'fm-move' }, `Only ${name[0].toLowerCase()}${name.slice(1)}: ${n} pair${n === 1 ? '' : 's'}`)));
+  for (const radio of radios()) radio.checked = radio.value === MOVE;
+}
 const group = () => radios().find((radio) => radio.checked)?.value || 'all';
 function sayFew() { const n = pairs.filter((p) => p.group === group()).length; $('fm-few').textContent = n && n < 8 ? `There are ${n} pairs of ${group()}, so this round is shorter.` : ''; }
 
@@ -109,7 +117,8 @@ function listen() {
   // Links too, so it is caught here and not at each button. Keys (detail 0) never land on something by accident.
   document.addEventListener('click', (event) => { if (event.detail && performance.now() - changed < 400) { event.preventDefault(); event.stopPropagation(); } }, true);
   $('fm-setup').addEventListener('change', sayFew);
-  $('fm-setup').addEventListener('submit', (event) => { event.preventDefault(); const name = group(); enter(); begin(makeRound(pairs, { group: name, avoid: played() }), name); });
+  $('fm-setup').addEventListener('submit', (event) => { event.preventDefault(); const name = group(); enter();
+    if (name === MOVE) begin(shuffled(asked).map(({ id }) => itemOf(id)), asked[0].group); else begin(makeRound(pairs, { group: name, avoid: played() }), name); });
   $('fm-back').addEventListener('click', () => { enter(); showRound({ focus: true }); });
   $('fm-leave').addEventListener('click', leave); $('fm-change').addEventListener('click', leave);
   $('fm-next').addEventListener('click', next);
@@ -135,6 +144,6 @@ function listen() {
 }
 
 listen();
-$('fm-wait').hidden = true; $('fm-setup').hidden = $('fm-show-line').hidden = false; sayFew();
+$('fm-wait').hidden = true; $('fm-setup').hidden = $('fm-show-line').hidden = false; offerMove(); sayFew();
 round = saved();
 if (round && history.state?.round) showRound(); else if (round) showPart('setup');

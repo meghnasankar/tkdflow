@@ -3,7 +3,7 @@
 import { createBeep } from '../lib/count-beep.js';
 import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
-import { STORE, choiceFrom, chosen, clock, createDrill, fromAddress, movesFor, put, secondsFor, tally, toAddress, wordsOf } from '../lib/drill.js';
+import { STORE, choiceFrom, chosen, clock, createDrill, fromAddress, movesFor, put, secondsFor, small, tally, toAddress, wordsOf } from '../lib/drill.js';
 import { largest } from '../lib/hands-free.js';
 import { copyText } from '../lib/lesson-nav.js';
 import { sayLost } from '../lib/lost-files.js';
@@ -57,14 +57,19 @@ function groupsOf(list, on) {
 }
 function drawMoves() {
   const on = new Set(chosen(moves, choice).map((move) => move.id)), jumps = moves.own.some((move) => move.jump);
-  $('dr-moves-title').textContent = choice.set === 'runs' ? 'Choose single pieces' : 'Add or take out single moves';
   replaceChildren($('dr-moves-list'),
     jumps && h('p', { class: 'dr-small' }, 'Jumps are off until you choose them.'),
     choice.set === 'runs' ? h('fieldset', { class: 'dr-group' }, h('legend', {}, moves.form.name), moves.own.map((move) => moveBox(move, on.has(move.id)))) : groupsOf(moves.own, on),
     moves.more.length > 0 && h('details', { class: 'dr-more', open: moves.more.some((move) => on.has(move.id)) }, h('summary', {}, `Other ${STYLES[moves.style].split(' ')[0]} moves`), groupsOf(moves.more, on)));
 }
+/** What differs from the whole set stands in the folded line: nobody should read “All of them” above a drill with one kick. */
+function differs(list) {
+  if (!choice.without.length && !choice.with.length) return '';
+  return list.length > 3 ? `${list.length} chosen` : list.length ? `only ${list.map((move) => small(move.name)).join(', ')}` : 'none chosen';
+}
 function drawCount() {
-  const n = chosen(moves, choice).length, what = choice.set === 'runs' ? ['piece', 'pieces'] : ['move', 'moves'];
+  const list = chosen(moves, choice), n = list.length, runs = choice.set === 'runs', what = runs ? ['piece', 'pieces'] : ['move', 'moves'], now = differs(list);
+  replaceChildren($('dr-moves-title'), runs ? 'Choose single pieces' : 'Add or take out single moves', now && [': ', h('span', { class: 'dr-now' }, now)]);
   $('dr-few').textContent = n ? `${n} ${what[n > 1 ? 1 : 0]} in this drill.` : `Choose at least one ${what[0]} first.`;
   $('dr-start').disabled = !n;
 }

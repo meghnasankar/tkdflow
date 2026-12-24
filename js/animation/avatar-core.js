@@ -185,6 +185,8 @@ function createPoser(av) {
     // that lifts the kicking hip and leans the trunk away).
     const yawQ = new THREE.Quaternion().setFromAxisAngle(Y, p.yaw * Math.PI / 180);
     const pelvisQ = p.tilt ? yawQ.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), p.tilt * Math.PI / 180)) : yawQ;
+    // In a back kick the hips tip forward with the trunk, in an axe kick a little back (`hipLean`, sparring-kicks.js). No lesson has it.
+    if (p.hipLean) pelvisQ.copy(new THREE.Quaternion().setFromEuler(new THREE.Euler(p.hipLean * Math.PI / 180, p.yaw * Math.PI / 180, (p.tilt || 0) * Math.PI / 180, 'YXZ')));
     const chestQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(p.lean * Math.PI / 180, p.chestYaw * Math.PI / 180, (p.chestTilt || 0) * Math.PI / 180, 'YXZ'));
     const pel = V(p.pelvis);
     set('pelvis', pel.clone().add(R.pelvis.head.clone().sub(R.chest.head).applyQuaternion(pelvisQ)), pelvisQ);

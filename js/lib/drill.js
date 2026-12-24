@@ -25,9 +25,15 @@ export function choiceFrom(given, data) {
 /** The choice in the address, or null without one. */
 export function fromAddress(search, data) {
   const params = new URLSearchParams(search), given = Object.fromEntries(params);
-  if (!Object.keys(USUAL).some((name) => params.has(name))) return null;
+  if (![...Object.keys(USUAL), 'only'].some((name) => params.has(name))) return null;
   for (const name of LISTS) given[name] = (given[name] || '').split('.');
-  return choiceFrom({ ...given, next: given.next === '1' }, data);
+  const choice = choiceFrom({ ...given, next: given.next === '1' }, data);
+  return given.only ? justOne(choice, given.only, data) : choice;
+}
+/** `only=front-kick`: the page of a technique links to a drill of this one move. The page itself writes the long form, so what is changed there counts. */
+function justOne(choice, id, data) {
+  const moves = movesFor(data, choice), { own, more } = moves;
+  return [...own, ...more].some((move) => move.id === id) ? own.reduce((so, move) => put(moves, so, move.id, move.id === id), put(moves, choice, id, true)) : choice;
 }
 /** Only what differs from the usual choice, and only what counts for this set. */
 export function toAddress(choice) {
@@ -63,7 +69,7 @@ export function movesFor(data, choice) {
   const first = data.first.map(fromFirst), part = (move) => choice.part === 'all' || move.kind === choice.part;
   const own = choice.set === 'first' ? first.filter(part) : form.moves.map((move) => fromForm(form, move)), more = new Map();
   // Never another style: its words, and often its moves, are different ones.
-  for (const move of [...(style === 'wt' ? first : []), ...data.forms.filter((f) => f.style === style).flatMap((f) => f.moves.map((m) => fromForm(f, m)))]) {
+  for (const move of [...(style === 'wt' ? [...first, ...(data.extra || []).map(fromFirst)] : []), ...data.forms.filter((f) => f.style === style).flatMap((f) => f.moves.map((m) => fromForm(f, m)))]) {
     if (!more.has(move.id) && !own.some((m) => m.id === move.id)) more.set(move.id, move);
   }
   return { style, form: choice.set === 'first' ? null : form, own, more: [...more.values()] };
@@ -82,12 +88,12 @@ export function put(moves, choice, id, on) {
 const SIDE = { left: 'Left', right: 'Right' };
 /** Kukkiwon's names carry the side in front, as in the lessons; the ITF's word for it is written “Orun” (data/glossary.json). */
 const KOREAN_SIDE = { wt: { left: ['왼', 'Wen-'], right: ['오른', 'Oreun-'] }, itf: { left: ['왼', 'Wen '], right: ['오른', 'Orun '] } };
-const small = (s) => s[0].toLowerCase() + s.slice(1);
+export const small = (s) => (/^[A-Z][ -]/.test(s) ? s : s[0].toLowerCase() + s.slice(1));   // “X block” keeps its X
 /** The names of one step, with the side in front where it is called. */
 export function namesOf(step, side, style) {
   const korean = side && KOREAN_SIDE[style]?.[side], lower = style === 'wt' ? small : (s) => s;
   return {
-    en: side ? `${SIDE[side]} ${/^[A-Z] /.test(step.name) ? step.name : small(step.name)}` : step.name, also: step.also || '',
+    en: side ? `${SIDE[side]} ${small(step.name)}` : step.name, also: step.also || '',
     ko: korean && step.ko ? `${korean[0]} ${step.ko}` : step.ko || '', roman: korean && step.roman ? `${korean[1]}${lower(step.roman)}` : step.roman || '',
   };
 }

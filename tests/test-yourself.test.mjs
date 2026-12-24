@@ -111,6 +111,16 @@ test('only the names: the rest stays readable, a tap anywhere on the row shows t
   p.env.restore();
 });
 
+test('all the words: only the picture stays, so nothing tells the name; the choice “only the names” says what still does', async () => {
+  const p = await open(); p.toggle.click(); p.choose('words');
+  assert.deepEqual(p.sees(2), []); assert.ok(visible(p.$('#pose-2 .cp-fig')), 'the picture is there'); assert.equal(p.saved().hide, 'words');
+  assert.ok(p.$('.cp-main').classList.contains('hides-all'), 'the sheet of paper has no pictures: only numbers and lines');
+  p.button(2).click(); assert.deepEqual(p.sees(2), ['.cp-name', '.cp-say', '.cp-turn']); assert.deepEqual(p.sees(3), []);
+  p.choose('all'); assert.ok(!visible(p.$('#pose-3 .cp-fig')));
+  assert.match(p.$('label[for="cp-hide-names"]').textContent, /the instruction stays, and it tells a part of the answer/); assert.match(p.$('#cp-test').textContent, /The sheet itself has no pictures/);
+  p.env.restore();
+});
+
 test('the picture alone is a hint for the next pose: a second press takes it away, the next pose has none, and showing the pose shows both', async () => {
   const p = await open(), hint = p.$('#cp-hint'), next = p.$('#cp-next'), picture = (n) => visible(p.$(`#pose-${n} .cp-fig`));
   p.toggle.click();
@@ -314,6 +324,7 @@ test('starting the test brings its heading to the top, so that the explanation i
 test('saved data that is broken or from another lesson is dropped', () => {
   for (const text of [null, '', '{', '[]', '7', 'null']) assert.deepEqual(parseSaved(text, 20), { on: false, hide: 'all', shown: new Set(), unsure: new Set(), last: 0 }, String(text));
   assert.deepEqual(parseSaved('{"on":true,"shown":[1,99,"2",0],"unsure":"3","last":21}', 20), { on: true, hide: 'all', shown: new Set([1]), unsure: new Set(), last: 0 });
+  for (const hide of ['all', 'words', 'names']) assert.equal(parseSaved(JSON.stringify({ hide }), 20).hide, hide, 'the choice is there again after a reload'); assert.equal(parseSaved('{"hide":"x"}', 20).hide, 'all');
   assert.equal(nextHidden(3, new Set([3]), 2), 1, 'from the front again');
   assert.equal(nextHidden(3, new Set([1, 2, 3]), 0), 0);
 });
@@ -474,7 +485,7 @@ test('a plan whose day has come takes no marks, and the page promises only what 
   const mark = (p) => { p.toggle.click(); p.button(2).click(); p.mark(2).click(); keep(p).click(); return p.$('#cp-result [role="status"]').textContent; };
   // Two children on one phone: Ben's plan was open last, but his test was four days ago. The list of forms may not arrive.
   for (const lists of [true, false]) await withPlan([JSON.stringify({ version: 1, id: 1, ...dated(-4, 'Ben') }), JSON.stringify({ version: 1, more: [{ id: 2, ...dated(30, 'Mia') }] })], (p, kept, others) => {
-    const said = mark(p); assert.match(said, /^Kept in your practice plan for Mia: movement/); assert.equal(/The plan names/.test(said), lists, 'without the list nobody knows what comes');
+    const said = mark(p); assert.match(said, /^Kept in your practice plan for Mia: movement/); assert.equal(/stands? at the top of your next practice/.test(said), lists, 'without the list nobody knows what comes');
     assert.equal(kept().id, 2); assert.ok(kept().marks.koryo.length); assert.ok(!('marks' in others()[0])); assert.ok([...p.$('#cp-result').querySelectorAll('a')].some((a) => a.getAttribute('href') === '/practice-plan.html?plan=2'));
   }, {}, lists);
   await withPlan(JSON.stringify({ version: 1, ...dated(-4, 'Ben') }), (p) => { p.toggle.click(); assert.ok(!keep(p), 'nothing to keep them for'); });

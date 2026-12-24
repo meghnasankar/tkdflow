@@ -166,6 +166,28 @@
   },
   "groups": [
     {
+      "id": "commands",
+      "short": "Commands",
+      "title": "Commands in class and in a match",
+      "note": "What an instructor or a referee calls out.",
+      "words": [
+        "charyeot",
+        "kyeong-rye",
+        "joon-bi",
+        "shi-jak",
+        "keu-man",
+        "ba-ro",
+        "she-uh",
+        "dwiro-dora",
+        "hae-san",
+        "kal-yeo",
+        "kye-sok",
+        "chung",
+        "hong",
+        "gam-jeom"
+      ]
+    },
+    {
       "id": "counting",
       "short": "Counting",
       "title": "Counting to ten",
@@ -220,28 +242,6 @@
         "taegeuk-yuk",
         "taegeuk-chil",
         "taegeuk-pal"
-      ]
-    },
-    {
-      "id": "commands",
-      "short": "Commands",
-      "title": "Commands in class and in a match",
-      "note": "What an instructor or a referee calls out.",
-      "words": [
-        "charyeot",
-        "kyeong-rye",
-        "joon-bi",
-        "shi-jak",
-        "ba-ro",
-        "she-uh",
-        "dwiro-dora",
-        "kal-yeo",
-        "kye-sok",
-        "keu-man",
-        "chung",
-        "hong",
-        "gam-jeom",
-        "hae-san"
       ]
     },
     {
@@ -525,7 +525,748 @@
       ]
     }
   ],
+  "grades": {
+    "org": "itf",
+    "source": "itf-nz-sheets",
+    "about": "The words that are new on each grading sheet of International Taekwon-Do New Zealand: a word stands with the first sheet that has it, by itself or inside a longer name, and only if it is in this list. The sheet for the 9th gup says “Korean, 1-10”, the one for the 10th gup “dobok, dojang”. The sheets for the 3rd and 2nd gup add at most one word of ours.",
+    "list": [
+      {
+        "id": "gup-10",
+        "title": "10th gup: white belt",
+        "page": 9,
+        "words": [
+          "charyeot",
+          "kyeong-rye",
+          "joon-bi",
+          "dojang",
+          "dobok",
+          "seogi",
+          "makgi",
+          "jireugi",
+          "narani-seogi",
+          "charyot-sogi",
+          "junbi-sogi",
+          "gunnun-sogi",
+          "najunde-makgi",
+          "yop-makgi",
+          "jumeok",
+          "ap-joomuk",
+          "sonkal",
+          "palmok",
+          "an-palmok",
+          "apcha-olligi",
+          "apcha-busigi",
+          "saju-jirugi",
+          "saju-makgi",
+          "nopunde",
+          "kaunde",
+          "najunde"
+        ]
+      },
+      {
+        "id": "gup-9",
+        "title": "9th gup: white, yellow stripe",
+        "page": 8,
+        "words": [
+          "hana",
+          "dul",
+          "set",
+          "net",
+          "daseot",
+          "yeoseot",
+          "ilgop",
+          "yeodeol",
+          "ahop",
+          "yeol",
+          "chagi",
+          "tul",
+          "matsogi",
+          "tulgi",
+          "niunja-sogi",
+          "annun-sogi",
+          "daebi-makgi",
+          "dollyeo-chagi",
+          "yopcha-olligi",
+          "sambo-matsogi"
+        ]
+      },
+      {
+        "id": "gup-8",
+        "title": "8th gup: yellow belt",
+        "page": 7,
+        "words": [
+          "taerigi",
+          "chukyo-makgi",
+          "sang-palmok-makgi",
+          "sonkal-taerigi",
+          "sonkal-dung",
+          "yopcha-jirugi"
+        ]
+      },
+      {
+        "id": "gup-7",
+        "title": "7th gup: yellow, green stripe",
+        "page": 6,
+        "words": [
+          "hecheo-makgi",
+          "deungjumeok",
+          "bandae-jirugi",
+          "sun-sonkut-tulgi",
+          "sun-sonkut",
+          "bakat-palmok",
+          "dwitcha-jirugi",
+          "bandae",
+          "anuro"
+        ]
+      },
+      {
+        "id": "gup-6",
+        "title": "6th gup: green belt",
+        "page": 5,
+        "words": [
+          "moa-seogi",
+          "guburyo-sogi",
+          "gojung-sogi",
+          "naeryeo-makgi",
+          "dollimyo-makgi",
+          "baro-jirugi",
+          "sonbadak",
+          "naeryeo-chagi",
+          "bandal-chagi",
+          "bandae-dollyo-chagi",
+          "ibo-matsogi",
+          "jayu-matsogi"
+        ]
+      },
+      {
+        "id": "gup-5",
+        "title": "5th gup: green, blue stripe",
+        "page": 4,
+        "words": [
+          "kyocha-sogi",
+          "golcho-makgi",
+          "sang-sonkal-makgi",
+          "doo-palmok-makgi",
+          "palgup",
+          "ap-palkup-taerigi",
+          "bituro-chagi",
+          "bakuro"
+        ]
+      },
+      {
+        "id": "gup-4",
+        "title": "4th gup: blue belt",
+        "page": 3,
+        "words": [
+          "nachuo-sogi",
+          "dwitbal-sogi",
+          "ollyeo-makgi",
+          "nullo-makgi",
+          "digutja-makgi",
+          "sewo-jirugi",
+          "dwijibo-jirugi",
+          "kiokja-jirugi",
+          "wi-palkup-taerigi",
+          "ilbo-matsogi"
+        ]
+      }
+    ]
+  },
   "terms": [
+    {
+      "id": "charyeot",
+      "term": "Cha-ryeot",
+      "hangul": "차렷",
+      "english": "Attention",
+      "plain": "Stand straight and still.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        },
+        {
+          "source": "krdict",
+          "entry": 82460
+        }
+      ],
+      "find": [
+        "charyuht",
+        "charyot",
+        "charyut",
+        "chariot",
+        "charyo",
+        "chareyot"
+      ],
+      "itf": {
+        "term": "Charyot",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 10
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 12
+          }
+        ]
+      },
+      "example": null
+    },
+    {
+      "id": "kyeong-rye",
+      "term": "Kyeong-rye",
+      "hangul": "경례",
+      "english": "Bow",
+      "plain": "Bend forward from the waist.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        },
+        {
+          "source": "krdict",
+          "entry": 32383
+        }
+      ],
+      "spellings": [
+        "Kyung-rye"
+      ],
+      "find": [
+        "gyeongnye",
+        "kyungnye",
+        "kyongye",
+        "kyungye",
+        "kyungnae",
+        "kyong rye",
+        "kyong nay",
+        "kyung nay",
+        "kyong nae",
+        "kyung ne",
+        "kunyay",
+        "kyunyay",
+        "kunye",
+        "kyungyay"
+      ],
+      "itf": {
+        "term": "Kyong Ye",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 17
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 12
+          }
+        ]
+      },
+      "example": null
+    },
+    {
+      "id": "joon-bi",
+      "term": "Joon-bi",
+      "hangul": "준비",
+      "english": "Ready",
+      "plain": "Get ready to start.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        }
+      ],
+      "spellings": [
+        "Junbi"
+      ],
+      "find": [
+        "choonbi",
+        "chunbi",
+        "joonbee",
+        "jumbi",
+        "junbee",
+        "joombi",
+        "choonbee"
+      ],
+      "itf": {
+        "term": "Junbi",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 16
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 12
+          }
+        ]
+      },
+      "example": null
+    },
+    {
+      "id": "shi-jak",
+      "term": "Shi-jak",
+      "hangul": "시작",
+      "english": "Start",
+      "plain": "The form or the round begins.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        },
+        {
+          "source": "wt-poomsae",
+          "page": 23
+        }
+      ],
+      "spellings": [
+        "Sijak"
+      ],
+      "find": [
+        "shijack",
+        "seejak",
+        "sheejak",
+        "seejack",
+        "shijock"
+      ],
+      "itf": {
+        "term": "Si Jak",
+        "plain": "The pattern, the round or the exercise begins.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 22
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
+      "example": null
+    },
+    {
+      "id": "keu-man",
+      "term": "Keu-man",
+      "hangul": "그만",
+      "english": "Stop",
+      "plain": "The round is over.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        }
+      ],
+      "find": [
+        "geuman",
+        "guman",
+        "kuman",
+        "gooman",
+        "kooman",
+        "gumahn"
+      ],
+      "itf": {
+        "term": "Guman",
+        "plain": "Stop what you are doing.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 13
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 12
+          }
+        ]
+      },
+      "example": null
+    },
+    {
+      "id": "ba-ro",
+      "term": "Ba-ro",
+      "hangul": "바로",
+      "english": "Return",
+      "plain": "Said after a form: go back to the ready position.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt-poomsae",
+          "page": 23
+        },
+        {
+          "source": "stdict",
+          "word": "바로"
+        }
+      ],
+      "spellings": [
+        "Bah-roh"
+      ],
+      "find": [
+        "paro",
+        "barro",
+        "pahro"
+      ],
+      "itf": {
+        "term": "Baro",
+        "plain": "Go back to the ready position. In names of techniques it means “obverse,” the opposite of Bandae.",
+        "refs": [
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-index",
+            "page": 10
+          },
+          {
+            "source": "itf-cz",
+            "page": 12
+          },
+          {
+            "source": "itf-oxford",
+            "word": "10kup.html"
+          }
+        ]
+      },
+      "example": null
+    },
+    {
+      "id": "she-uh",
+      "term": "She-uh",
+      "hangul": "쉬어",
+      "english": "At ease",
+      "plain": "Said after the bow: you can relax.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt-poomsae",
+          "page": 23
+        }
+      ],
+      "spellings": [
+        "Swieo"
+      ],
+      "find": [
+        "shiuh",
+        "shio",
+        "shuh",
+        "sheeo",
+        "shwio",
+        "swiuh",
+        "shuio"
+      ],
+      "near": [
+        "kal-yeo"
+      ],
+      "itf": {
+        "term": "Swiyo",
+        "plain": "You can relax.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 23
+          },
+          {
+            "source": "itf-nz-handbook",
+            "page": 25
+          },
+          {
+            "source": "itf-cz",
+            "page": 13
+          }
+        ]
+      },
+      "example": null
+    },
+    {
+      "id": "dwiro-dora",
+      "term": "Dwiro-dora",
+      "hangul": "뒤로돌아",
+      "english": "Turn around",
+      "plain": "Turn half a circle to the right. A general Korean command, also used in military drill.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "stdict",
+          "word": "뒤로돌아"
+        },
+        {
+          "source": "en-ko",
+          "word": "about-face"
+        }
+      ],
+      "find": [
+        "dwee ro tora",
+        "dwiro tora",
+        "dwi dora",
+        "dwilo dora",
+        "tui tora",
+        "about face",
+        "turn round",
+        "dora",
+        "dweero dora",
+        "tiro tora"
+      ],
+      "example": null
+    },
+    {
+      "id": "hae-san",
+      "org": "itf",
+      "term": "Hae San",
+      "hangul": "해산",
+      "english": "Dismiss",
+      "plain": "The class is over.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "itf-index",
+          "page": 15
+        },
+        {
+          "source": "itf-nz-handbook",
+          "page": 25
+        },
+        {
+          "source": "itf-cz",
+          "page": 12
+        }
+      ],
+      "find": [
+        "class dismissed",
+        "haesahn"
+      ],
+      "example": null
+    },
+    {
+      "id": "kal-yeo",
+      "term": "Kal-yeo",
+      "hangul": "갈려",
+      "english": "Break",
+      "plain": "The referee stops the match and the clock for a moment.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        }
+      ],
+      "find": [
+        "galyeo",
+        "kallyeo",
+        "kalyo",
+        "kalyuh",
+        "galyuh",
+        "callyo"
+      ],
+      "near": [
+        "keu-man"
+      ],
+      "example": null
+    },
+    {
+      "id": "kye-sok",
+      "term": "Kye-sok",
+      "hangul": "계속",
+      "english": "Continue",
+      "plain": "The match goes on after a break.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        }
+      ],
+      "find": [
+        "gyesok",
+        "kaesok",
+        "kyesuk",
+        "kaysok",
+        "kesuk"
+      ],
+      "near": [
+        "shi-jak"
+      ],
+      "itf": {
+        "term": "Kesok",
+        "plain": "Go on.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 17
+          },
+          {
+            "source": "itf-cz",
+            "page": 12
+          }
+        ]
+      },
+      "example": null
+    },
+    {
+      "id": "chung",
+      "term": "Chung",
+      "hangul": "청",
+      "english": "Blue",
+      "plain": "The competitor in blue.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        }
+      ],
+      "find": [
+        "cheong",
+        "chong"
+      ],
+      "itf": {
+        "term": "Chong",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 10
+          },
+          {
+            "source": "itf-cz",
+            "page": 14
+          }
+        ]
+      },
+      "example": null
+    },
+    {
+      "id": "hong",
+      "term": "Hong",
+      "hangul": "홍",
+      "english": "Red",
+      "plain": "The competitor in red.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 32
+        },
+        {
+          "source": "wt",
+          "page": 33
+        }
+      ],
+      "itf": {
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 5
+          },
+          {
+            "source": "itf-cz",
+            "page": 14
+          }
+        ]
+      },
+      "example": null
+    },
+    {
+      "id": "gam-jeom",
+      "term": "Gam-jeom",
+      "hangul": "감점",
+      "english": "Penalty",
+      "plain": "It gives points to the other competitor.",
+      "pages": [],
+      "refs": [
+        {
+          "source": "wt",
+          "page": 36
+        },
+        {
+          "source": "wt",
+          "page": 37
+        },
+        {
+          "source": "wt",
+          "page": 40
+        }
+      ],
+      "find": [
+        "kamjeom",
+        "kamjum",
+        "gamjum"
+      ],
+      "itf": {
+        "term": "Kamjom",
+        "english": "Minus point",
+        "plain": "One point is taken away.",
+        "refs": [
+          {
+            "source": "itf-index",
+            "page": 17
+          },
+          {
+            "source": "itf-cz",
+            "page": 14
+          },
+          {
+            "source": "itf-oxford",
+            "word": "8kup.html"
+          }
+        ]
+      },
+      "example": null
+    },
     {
       "id": "hana",
       "term": "Hana",
@@ -540,7 +1281,8 @@
         }
       ],
       "find": [
-        "hanna"
+        "hanna",
+        "hahna"
       ],
       "itf": {
         "refs": [
@@ -610,7 +1352,8 @@
       ],
       "find": [
         "seht",
-        "saet"
+        "saet",
+        "sett"
       ],
       "itf": {
         "refs": [
@@ -645,7 +1388,8 @@
       ],
       "find": [
         "neht",
-        "naet"
+        "naet",
+        "nett"
       ],
       "itf": {
         "refs": [
@@ -681,7 +1425,9 @@
       "find": [
         "dasot",
         "dasut",
-        "tasut"
+        "tasut",
+        "tasot",
+        "dasuht"
       ],
       "itf": {
         "term": "Dasot",
@@ -718,7 +1464,9 @@
       "find": [
         "yosot",
         "yosut",
-        "yasut"
+        "yasut",
+        "yasot",
+        "yuhsut"
       ],
       "itf": {
         "term": "Yosot",
@@ -755,7 +1503,8 @@
       "find": [
         "ilgob",
         "ilgup",
-        "ilkop"
+        "ilkop",
+        "eelgop"
       ],
       "itf": {
         "refs": [
@@ -791,7 +1540,9 @@
       "find": [
         "yodol",
         "yodul",
-        "yuhdul"
+        "yuhdul",
+        "yuddle",
+        "yadul"
       ],
       "itf": {
         "term": "Yodul",
@@ -1395,569 +2146,6 @@
       }
     },
     {
-      "id": "charyeot",
-      "term": "Cha-ryeot",
-      "hangul": "차렷",
-      "english": "Attention",
-      "plain": "Stand straight and still.",
-      "pages": [],
-      "refs": [
-        {
-          "source": "wt",
-          "page": 32
-        },
-        {
-          "source": "wt",
-          "page": 33
-        },
-        {
-          "source": "krdict",
-          "entry": 82460
-        }
-      ],
-      "find": [
-        "charyuht",
-        "charyot",
-        "charyut"
-      ],
-      "itf": {
-        "term": "Charyot",
-        "refs": [
-          {
-            "source": "itf-index",
-            "page": 10
-          },
-          {
-            "source": "itf-nz-handbook",
-            "page": 25
-          },
-          {
-            "source": "itf-cz",
-            "page": 12
-          }
-        ]
-      },
-      "example": null
-    },
-    {
-      "id": "kyeong-rye",
-      "term": "Kyeong-rye",
-      "hangul": "경례",
-      "english": "Bow",
-      "plain": "Bend forward from the waist.",
-      "pages": [],
-      "refs": [
-        {
-          "source": "wt",
-          "page": 32
-        },
-        {
-          "source": "wt",
-          "page": 33
-        },
-        {
-          "source": "krdict",
-          "entry": 32383
-        }
-      ],
-      "spellings": [
-        "Kyung-rye"
-      ],
-      "find": [
-        "gyeongnye",
-        "kyungnye",
-        "kyongye",
-        "kyungye",
-        "kyungnae",
-        "kyong rye",
-        "kyong nay",
-        "kyung nay",
-        "kyong nae",
-        "kyung ne"
-      ],
-      "itf": {
-        "term": "Kyong Ye",
-        "refs": [
-          {
-            "source": "itf-index",
-            "page": 17
-          },
-          {
-            "source": "itf-nz-handbook",
-            "page": 25
-          },
-          {
-            "source": "itf-cz",
-            "page": 12
-          }
-        ]
-      },
-      "example": null
-    },
-    {
-      "id": "joon-bi",
-      "term": "Joon-bi",
-      "hangul": "준비",
-      "english": "Ready",
-      "plain": "Get ready to start.",
-      "pages": [],
-      "refs": [
-        {
-          "source": "wt",
-          "page": 32
-        },
-        {
-          "source": "wt",
-          "page": 33
-        }
-      ],
-      "spellings": [
-        "Junbi"
-      ],
-      "find": [
-        "choonbi",
-        "chunbi",
-        "joonbee",
-        "jumbi"
-      ],
-      "itf": {
-        "term": "Junbi",
-        "refs": [
-          {
-            "source": "itf-index",
-            "page": 16
-          },
-          {
-            "source": "itf-nz-handbook",
-            "page": 25
-          },
-          {
-            "source": "itf-cz",
-            "page": 12
-          }
-        ]
-      },
-      "example": null
-    },
-    {
-      "id": "shi-jak",
-      "term": "Shi-jak",
-      "hangul": "시작",
-      "english": "Start",
-      "plain": "The form or the round begins.",
-      "pages": [],
-      "refs": [
-        {
-          "source": "wt",
-          "page": 32
-        },
-        {
-          "source": "wt",
-          "page": 33
-        },
-        {
-          "source": "wt-poomsae",
-          "page": 23
-        }
-      ],
-      "spellings": [
-        "Sijak"
-      ],
-      "find": [
-        "shijack",
-        "seejak"
-      ],
-      "itf": {
-        "term": "Si Jak",
-        "plain": "The pattern, the round or the exercise begins.",
-        "refs": [
-          {
-            "source": "itf-index",
-            "page": 22
-          },
-          {
-            "source": "itf-nz-handbook",
-            "page": 25
-          },
-          {
-            "source": "itf-cz",
-            "page": 13
-          }
-        ]
-      },
-      "example": null
-    },
-    {
-      "id": "ba-ro",
-      "term": "Ba-ro",
-      "hangul": "바로",
-      "english": "Return",
-      "plain": "Said after a form: go back to the ready position.",
-      "pages": [],
-      "refs": [
-        {
-          "source": "wt-poomsae",
-          "page": 23
-        },
-        {
-          "source": "stdict",
-          "word": "바로"
-        }
-      ],
-      "spellings": [
-        "Bah-roh"
-      ],
-      "find": [
-        "paro"
-      ],
-      "itf": {
-        "term": "Baro",
-        "plain": "Go back to the ready position. In names of techniques it means “obverse,” the opposite of Bandae.",
-        "refs": [
-          {
-            "source": "itf-nz-handbook",
-            "page": 25
-          },
-          {
-            "source": "itf-index",
-            "page": 10
-          },
-          {
-            "source": "itf-cz",
-            "page": 12
-          },
-          {
-            "source": "itf-oxford",
-            "word": "10kup.html"
-          }
-        ]
-      },
-      "example": null
-    },
-    {
-      "id": "she-uh",
-      "term": "She-uh",
-      "hangul": "쉬어",
-      "english": "At ease",
-      "plain": "Said after the bow: you can relax.",
-      "pages": [],
-      "refs": [
-        {
-          "source": "wt-poomsae",
-          "page": 23
-        }
-      ],
-      "spellings": [
-        "Swieo"
-      ],
-      "find": [
-        "shiuh",
-        "shio",
-        "shuh"
-      ],
-      "near": [
-        "kal-yeo"
-      ],
-      "itf": {
-        "term": "Swiyo",
-        "plain": "You can relax.",
-        "refs": [
-          {
-            "source": "itf-index",
-            "page": 23
-          },
-          {
-            "source": "itf-nz-handbook",
-            "page": 25
-          },
-          {
-            "source": "itf-cz",
-            "page": 13
-          }
-        ]
-      },
-      "example": null
-    },
-    {
-      "id": "dwiro-dora",
-      "term": "Dwiro-dora",
-      "hangul": "뒤로돌아",
-      "english": "Turn around",
-      "plain": "Turn half a circle to the right. A general Korean command, also used in military drill.",
-      "pages": [],
-      "refs": [
-        {
-          "source": "stdict",
-          "word": "뒤로돌아"
-        },
-        {
-          "source": "en-ko",
-          "word": "about-face"
-        }
-      ],
-      "find": [
-        "dwee ro tora",
-        "dwiro tora",
-        "dwi dora",
-        "dwilo dora",
-        "tui tora",
-        "about face",
-        "turn round"
-      ],
-      "example": null
-    },
-    {
-      "id": "kal-yeo",
-      "term": "Kal-yeo",
-      "hangul": "갈려",
-      "english": "Break",
-      "plain": "The referee stops the match and the clock for a moment.",
-      "pages": [],
-      "refs": [
-        {
-          "source": "wt",
-          "page": 32
-        },
-        {
-          "source": "wt",
-          "page": 33
-        }
-      ],
-      "find": [
-        "galyeo",
-        "kallyeo",
-        "kalyo"
-      ],
-      "near": [
-        "keu-man"
-      ],
-      "example": null
-    },
-    {
-      "id": "kye-sok",
-      "term": "Kye-sok",
-      "hangul": "계속",
-      "english": "Continue",
-      "plain": "The match goes on after a break.",
-      "pages": [],
-      "refs": [
-        {
-          "source": "wt",
-          "page": 32
-        },
-        {
-          "source": "wt",
-          "page": 33
-        }
-      ],
-      "find": [
-        "gyesok",
-        "kaesok",
-        "kyesuk"
-      ],
-      "near": [
-        "shi-jak"
-      ],
-      "itf": {
-        "term": "Kesok",
-        "plain": "Go on.",
-        "refs": [
-          {
-            "source": "itf-index",
-            "page": 17
-          },
-          {
-            "source": "itf-cz",
-            "page": 12
-          }
-        ]
-      },
-      "example": null
-    },
-    {
-      "id": "keu-man",
-      "term": "Keu-man",
-      "hangul": "그만",
-      "english": "Stop",
-      "plain": "The round is over.",
-      "pages": [],
-      "refs": [
-        {
-          "source": "wt",
-          "page": 32
-        },
-        {
-          "source": "wt",
-          "page": 33
-        }
-      ],
-      "find": [
-        "geuman",
-        "guman",
-        "kuman"
-      ],
-      "itf": {
-        "term": "Guman",
-        "plain": "Stop what you are doing.",
-        "refs": [
-          {
-            "source": "itf-index",
-            "page": 13
-          },
-          {
-            "source": "itf-nz-handbook",
-            "page": 25
-          },
-          {
-            "source": "itf-cz",
-            "page": 12
-          }
-        ]
-      },
-      "example": null
-    },
-    {
-      "id": "chung",
-      "term": "Chung",
-      "hangul": "청",
-      "english": "Blue",
-      "plain": "The competitor in blue.",
-      "pages": [],
-      "refs": [
-        {
-          "source": "wt",
-          "page": 32
-        },
-        {
-          "source": "wt",
-          "page": 33
-        }
-      ],
-      "find": [
-        "cheong",
-        "chong"
-      ],
-      "itf": {
-        "term": "Chong",
-        "refs": [
-          {
-            "source": "itf-index",
-            "page": 10
-          },
-          {
-            "source": "itf-cz",
-            "page": 14
-          }
-        ]
-      },
-      "example": null
-    },
-    {
-      "id": "hong",
-      "term": "Hong",
-      "hangul": "홍",
-      "english": "Red",
-      "plain": "The competitor in red.",
-      "pages": [],
-      "refs": [
-        {
-          "source": "wt",
-          "page": 32
-        },
-        {
-          "source": "wt",
-          "page": 33
-        }
-      ],
-      "itf": {
-        "refs": [
-          {
-            "source": "itf-index",
-            "page": 5
-          },
-          {
-            "source": "itf-cz",
-            "page": 14
-          }
-        ]
-      },
-      "example": null
-    },
-    {
-      "id": "gam-jeom",
-      "term": "Gam-jeom",
-      "hangul": "감점",
-      "english": "Penalty",
-      "plain": "It gives points to the other competitor.",
-      "pages": [],
-      "refs": [
-        {
-          "source": "wt",
-          "page": 36
-        },
-        {
-          "source": "wt",
-          "page": 37
-        },
-        {
-          "source": "wt",
-          "page": 40
-        }
-      ],
-      "find": [
-        "kamjeom",
-        "kamjum",
-        "gamjum"
-      ],
-      "itf": {
-        "term": "Kamjom",
-        "english": "Minus point",
-        "plain": "One point is taken away.",
-        "refs": [
-          {
-            "source": "itf-index",
-            "page": 17
-          },
-          {
-            "source": "itf-cz",
-            "page": 14
-          },
-          {
-            "source": "itf-oxford",
-            "word": "8kup.html"
-          }
-        ]
-      },
-      "example": null
-    },
-    {
-      "id": "hae-san",
-      "org": "itf",
-      "term": "Hae San",
-      "hangul": "해산",
-      "english": "Dismiss",
-      "plain": "The class is over.",
-      "pages": [],
-      "refs": [
-        {
-          "source": "itf-index",
-          "page": 15
-        },
-        {
-          "source": "itf-nz-handbook",
-          "page": 25
-        },
-        {
-          "source": "itf-cz",
-          "page": 12
-        }
-      ],
-      "find": [
-        "class dismissed"
-      ],
-      "example": null
-    },
-    {
       "id": "dojang",
       "term": "Dojang",
       "hangul": "도장",
@@ -1974,7 +2162,9 @@
       ],
       "find": [
         "dochang",
-        "dojahng"
+        "dojahng",
+        "dojong",
+        "dojung"
       ],
       "itf": {
         "term": "Do Jang",
@@ -2010,7 +2200,9 @@
       ],
       "find": [
         "tobok",
-        "dobuk"
+        "dobuk",
+        "dobock",
+        "doboke"
       ],
       "itf": {
         "term": "Do Bok",
@@ -2044,7 +2236,8 @@
         "ddi",
         "dhee",
         "tee",
-        "dee"
+        "dee",
+        "ddee"
       ],
       "itf": {
         "term": "Ti",
@@ -2083,7 +2276,9 @@
         "sabumnim",
         "sabeomnim",
         "sahbumnim",
-        "sabomnim"
+        "sabomnim",
+        "sabonim",
+        "sahbeom"
       ],
       "itf": {
         "term": "Sabum",
@@ -2125,7 +2320,11 @@
       "find": [
         "gihap",
         "kiap",
-        "kiyap"
+        "kiyap",
+        "keeyap",
+        "keyap",
+        "kyap",
+        "keehap"
       ],
       "itf": {
         "refs": [
@@ -2511,7 +2710,9 @@
       "find": [
         "pumsae",
         "poomse",
-        "pumse"
+        "pumse",
+        "poomsay",
+        "pumsay"
       ],
       "elsewhere": {
         "text": "ITF schools call it",
@@ -2538,7 +2739,9 @@
       ],
       "find": [
         "kyeorugi",
-        "gyorugi"
+        "gyorugi",
+        "kyuroogi",
+        "gyuroogi"
       ],
       "elsewhere": {
         "text": "ITF schools call it",
@@ -2578,7 +2781,9 @@
       ],
       "find": [
         "sogi",
-        "suhgi"
+        "suhgi",
+        "sogee",
+        "sugi"
       ],
       "itf": {
         "term": "Sogi",
@@ -2611,7 +2816,10 @@
       ],
       "find": [
         "makki",
-        "maki"
+        "maki",
+        "mahki",
+        "makee",
+        "magki"
       ],
       "itf": {
         "refs": [
@@ -2643,7 +2851,10 @@
       "find": [
         "jirugi",
         "chirugi",
-        "jireuki"
+        "jireuki",
+        "jirugee",
+        "chirugee",
+        "jeerugi"
       ],
       "itf": {
         "term": "Jirugi",
@@ -2736,7 +2947,9 @@
         12
       ],
       "find": [
-        "chaki"
+        "chaki",
+        "chaggy",
+        "chagee"
       ],
       "itf": {
         "refs": [
@@ -6208,7 +6421,10 @@
         "olgul",
         "ulgul",
         "olgool",
-        "high section"
+        "high section",
+        "ulgool",
+        "olgull",
+        "ulgle"
       ],
       "elsewhere": {
         "text": "ITF schools call it",
@@ -6229,7 +6445,10 @@
       "find": [
         "montong",
         "momdong",
-        "middle section"
+        "middle section",
+        "mumtong",
+        "momtung",
+        "mumtung"
       ],
       "elsewhere": {
         "text": "ITF schools call it",
@@ -6250,7 +6469,9 @@
       "find": [
         "arai",
         "ahrae",
-        "low section"
+        "low section",
+        "aray",
+        "ahray"
       ],
       "elsewhere": {
         "text": "ITF schools call it",

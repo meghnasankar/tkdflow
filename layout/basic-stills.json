@@ -128,6 +128,14 @@
   "crane-stance": {
    "inputs": "5b819d6d720ac00377c36c4c10b2f4d3dce5209d06a661b795c99299844f08f5",
    "picture": "aaedf128d52fd500e488eddc6cd0e54a08526ed3f81337d7b25f273ec74435c6"
+  },
+  "back-kick": {
+   "inputs": "caec895d744d7b5d127a561bf1a550a7633d523b6ed641328078f4457435e5be",
+   "picture": "45b9c7552669a3718e34906f68eac900d81ca64409525b83dd4a9855b5583fdb"
+  },
+  "axe-kick": {
+   "inputs": "95dcab5055ca139c76e8876a7c75f0b2bf1b52cf78e180c0097625c96c4469a2",
+   "picture": "51df365d74703068a74d1db84f856f1cac5c1ca222f793ee0531aaf2ce48fa77"
   }
  }
 }

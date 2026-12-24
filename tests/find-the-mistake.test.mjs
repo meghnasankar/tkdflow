@@ -67,7 +67,7 @@ test('on the page of a technique the pair stands beside the mistake it shows: �
     assert.equal((page.match(/class="mp-two"/g) || []).length, pair ? 1 : 0, t.slug); assert.equal(page.includes('/css/mistake-pairs.css'), !!pair, t.slug);
     if (!pair) continue;
     const line = section.match(/<li>[^]*?<\/li>/g).find((li) => li.includes('mp-two')); assert.ok(line.startsWith(`<li>${pair.mistake}`), `${t.slug}: ${line.slice(0, 90)}`);
-    assert.match(line, /Not like this<\/strong>[^]*Right<\/strong>/); assert.match(section, /href="\/find-the-mistake\.html"/);
+    assert.match(line, /Not like this<\/strong>[^]*Right<\/strong>/); assert.ok(section.includes(`href="/find-the-mistake.html?move=${t.slug}"`));
   }
   const print = read('css/basic-print.css').split('@media print')[1]; assert.match(print, /print-color-adjust: exact/); assert.match(print, /\.mp-two \{[^}]*break-inside: avoid/); assert.match(print, /\.mp-two img \{[^}]*print-color-adjust: exact/); assert.doesNotMatch(print, /\.mp-(?:two|wrong|right)[^{]*\{[^}]*display: none/, 'the pictures and their names are printed');
 });
@@ -106,8 +106,8 @@ test('a kept round is only used if it still makes sense', () => {
 
 /* ── the page ── */
 
-async function page(t, { session = {}, state = null, storage = true, group = 'all' } = {}) {
-  const env = installDom({ url: `https://tkdflow.com/${FILE}`, session }), { doc, win } = env; parseInto(doc, doc.body, main);
+async function page(t, { session = {}, state = null, storage = true, group = 'all', search = '' } = {}) {
+  const env = installDom({ url: `https://tkdflow.com/${FILE}${search}`, session }), { doc, win } = env; parseInto(doc, doc.body, main);
   const $ = (id) => doc.getElementById(id), names = ['history', 'scrollTo', 'Image'], saved = names.map((n) => [n, Object.getOwnPropertyDescriptor(globalThis, n)]), asked = [];
   t.after(() => { env.restore(); for (const [n, d] of saved) if (d) Object.defineProperty(globalThis, n, d); else delete globalThis[n]; });
   const put = (name, value) => Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
@@ -231,4 +231,13 @@ test('the round stays in this tab: after a reload it goes on, Back and Stop lead
 test('the button under the pairs shows and hides the whole list, and a picture that did not arrive can be loaded again', async (t) => {
   const p = await page(t), show = p.$('fm-show'); p.press(show); assert.ok(!p.$('fm-every').hidden); assert.equal(show.getAttribute('aria-expanded'), 'true'); p.press(show); assert.ok(p.$('fm-every').hidden); assert.equal(show.getAttribute('aria-expanded'), 'false');
   p.start(); const image = p.picks[0].querySelector('img'), src = image.getAttribute('src'); image.dispatchEvent(p.event('error')); assert.ok(!p.$('fm-lost').hidden); p.press('fm-again'); assert.ok(p.$('fm-lost').hidden); assert.equal(image.getAttribute('src'), src);
+});
+
+test('a link from the page of a technique offers a round with its own pairs only, and chooses it; the next round is of the same kind', async (t) => {
+  const p = await page(t, { search: '?move=front-kick' }), mine = pairs.filter((x) => x.technique === 'front-kick'), radio = p.$('fm-move');
+  assert.equal(radio.checked, true); assert.match(p.$('fm-setup').textContent, new RegExp(`Only front kick: ${mine.length} pairs`));
+  for (const other of p.$('fm-setup').querySelectorAll('input')) if (other !== radio) other.checked = false;   // the test DOM has no groups of buttons
+  p.start(); assert.deepEqual(p.round().items.map(({ id }) => id).sort(), mine.map(({ id }) => id).sort()); assert.equal(p.round().group, 'kicks');
+  assert.ok(fitting(p.round(), pairs), 'the round is kept like any other');
+  for (const search of ['', '?move=nothing', '?move=scissor-block']) assert.equal((await page(t, { search })).$('fm-move'), null, search);
 });

@@ -6,9 +6,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { register } from 'node:module';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
-import { allSources, basics, firstForm, motionOf, outputs, pageFile, posesOf, renderPage, saidOf, sourcesOf, stillFile } from '../scripts/build-basics.mjs';
+import { allSources, basics, firstForm, isOwn, motionOf, outputs, pageFile, posesOf, renderPage, saidOf, sourcesOf, stillFile } from '../scripts/build-basics.mjs';
 import { problems } from '../scripts/render-basic-stills.mjs';
 import { buildTechniqueIndex, groupKey, lessonPoses } from '../scripts/build-technique-index.mjs';
+import { kickClip } from '../js/animation/sparring-kicks.js';
 import { lessonMotion } from '../js/animation/move-clip.js';
 import { prepareSite, searchSite } from '../js/lib/site-search.js';
 
@@ -32,7 +33,7 @@ test('the pages, their entries and the overview are what the data file says', ()
 test('every technique has its name three times, four to six steps, three or four points for the mirror, and its mistakes', () => {
   for (const t of techniques) {
     const html = region(read(pageFile(t)));
-    assert.match(t.hangul, /^[가-힣 ]+$/); assert.ok(html.includes(`<h1>${t.name}</h1>`) && html.includes(`<span lang="ko">${t.hangul}</span> · ${t.roman}`), t.slug);
+    assert.match(t.hangul, /^[가-힣 ]+$/); assert.ok(html.includes(`<h1>${t.called || t.name}</h1>`) && html.includes(`<span lang="ko">${t.hangul}</span> · ${t.roman}`), t.slug);
     assert.ok(t.steps.length >= 4 && t.steps.length <= 6 && t.check.length >= 3 && t.check.length <= 4 && t.mistakes.length, t.slug);
     assert.ok(html.indexOf('Learn it with an instructor') < html.indexOf('id="bt-figure"') && html.indexOf('id="bt-figure"') < html.indexOf('Step by step'), 'care, figure, steps');
     for (const { text } of saidOf(t)) assert.ok(html.replaceAll('&quot;', '"').includes(text), `${t.slug}: ${text}`);
@@ -48,7 +49,7 @@ test('every sentence has an official text with its page behind it, and the page 
     for (const step of t.steps) if (step.from === 'figure') assert.match(step.text, /figure|^Start with your|^Start in a|^Step forward with|^Stand (?:in|with)/, `${t.slug}: ${step.text}`);
     for (const said of t.schools) if (!said.from) assert.match(said.text, /don’t say/);
     const sources = allSources(t, data); assert.ok(sources.length >= 3, t.slug);
-    for (const s of sources) if (s.web) assert.ok(html.includes(`<a href="${s.url}" target="_blank" rel="noopener noreferrer"><cite>${s.title}</cite></a>`), `${t.slug}: ${s.id}`); else { assert.ok(s.pages.length && s.pages.every((n) => n > 0), s.id); for (const n of s.pages) assert.ok(html.includes(`<a href="${s.url}${s.printed ? '' : `#page=${n}`}" target="_blank" rel="noopener noreferrer">${n}</a>`), `${t.slug}: ${s.id} ${n}`); }
+    for (const s of sources) if (s.web) assert.ok(html.includes(`<a href="${s.url}" target="_blank" rel="noopener noreferrer"><cite>${s.title}</cite></a>`), `${t.slug}: ${s.id}`); else { assert.ok(s.pages.length && s.pages.every((n) => n > 0), s.id); for (const n of s.pages) assert.ok(html.includes(`<a href="${s.url}${s.printed ? '' : `#page=${n}`}" target="_blank" rel="noopener noreferrer">${n - (s.before || 0)}</a>`), `${t.slug}: ${s.id} ${n}`); }
   }
   assert.throws(() => allSources({ ...techniques[0], use: { text: '', from: 'nobody 3' } }, data), /not in the list/);
 });
@@ -258,7 +259,7 @@ test('a figure that moves otherwise is noticed by its still picture', () => {
 /* ── the forms ── */
 test('every linked pose shows the technique, and none is left out by accident', () => {
   const forms = JSON.parse(read('data/forms.json')), used = [];
-  for (const t of techniques) {
+  for (const t of techniques.filter((x) => !isOwn(x))) {   // (the kicks for sparring are in no lesson: their own test is below)
     const links = [...region(read(pageFile(t))).matchAll(/href="\/([\w-]+)\.html\?pose=(\d+)#player"/g)].map(([, file, n]) => [forms.find((f) => f.lessonUrl === `${file}.html`), Number(n)]);
     assert.ok(links.length, t.slug);
     for (const [form, n] of links) {
@@ -293,16 +294,35 @@ test('the ways to a page: the finder, the glossary, the overview and the search'
   assert.equal(searchSite(site, 'how to do a mountain block').groups[0].items[0].href, '/techniques.html?q=mountain+block');
 });
 
+test('the kicks for sparring: the page says that no lesson has them, shows a movement of their own, and every way leads to it', () => {
+  const own = techniques.filter(isOwn), lessons = JSON.parse(read('data/forms.json')).filter((f) => f.lessonUrl); assert.deepEqual(own.map((t) => t.slug), ['back-kick', 'axe-kick']);
+  const site = prepareSite(JSON.parse(read('data/search-index.json'))), finder = read('techniques.html'), words = read('glossary.html');
+  for (const t of own) {
+    const html = region(read(pageFile(t))), name = t.name.toLowerCase();
+    assert.ok(html.includes(`data-move="${t.slug}"`) && !/data-form|undefined|\?pose=/.test(html), t.slug); assert.equal(kickClip(t.figure.move).id, t.slug);
+    assert.match(html, new RegExp(`No lesson on this site has an? ${name}\\.`)); assert.match(html, /no organization has checked them/); assert.doesNotMatch(html, /Where it comes in the WT forms|This is how WT \(Kukkiwon\) schools do it/);
+    for (const form of lessons) for (const { pose, techniques: shown } of lessonPoses(form)) assert.ok(!shown.includes(name) && !`${pose.korean}`.includes(t.hangul), `${form.id} has it: then the page has to say so`);
+    for (const said of t.where) for (const [href] of said.links) { const [file, id] = href.slice(1).split(/[?#]/); assert.ok(read(file).length); if (href.includes('#')) assert.ok(read(file).includes(`id="${id}"`), href); if (href.includes('scenario=')) assert.ok(read('js/referee/scenarios.js').includes(`id: '${id.split('=')[1]}'`), href); }
+    assert.ok(finder.includes(`href="/${pageFile(t)}" data-kind="kicks" data-names="${t.name}|`)); assert.ok(words.includes(`href="/${pageFile(t)}"`)); assert.ok(read('sitemap.xml').includes(pageFile(t)));
+  }
+  for (const [asked, slug] of [['back kick', 'back-kick'], ['spinning back kick', 'back-kick'], ['how to do a back kick', 'back-kick'], ['dwi chagi', 'back-kick'], ['뒤차기', 'back-kick'], ['axe kick', 'axe-kick'], ['ax kick', 'axe-kick'], ['how to do an axe kick', 'axe-kick'], ['naeryeo chagi', 'axe-kick'], ['내려차기', 'axe-kick']]) {
+    const [group] = searchSite(site, asked).groups; assert.equal(group.id, 'pages', asked); assert.equal(group.items[0].href, `/techniques/${slug}.html`, asked);
+  }
+  // What could hurt somebody has two texts behind it.
+  for (const said of [bySlug('back-kick').steps[1], bySlug('back-kick').steps[2], bySlug('axe-kick').mistakes[0], bySlug('axe-kick').part.steps[0]]) assert.ok(sourcesOf(said.from).length >= 2, said.text);
+});
+
 test('it is “a low block” and “an elbow strike” in every place that names a page', () => {
   assert.match(read('techniques/elbow-strike.html'), /<title>How to do an elbow strike in taekwondo/); assert.match(read('techniques/low-block.html'), /<title>How to do a low block in taekwondo/);
   for (const file of ['techniques.html', 'glossary.html', 'data/search-index.json']) { const text = read(file); assert.match(text, /[Hh]ow to do an elbow strike/, file); assert.match(text, /[Hh]ow to do a low block/, file); assert.doesNotMatch(text, /[Hh]ow to do a [aeio]/, file); }
 });
 
 test('what a beginner needs stands first; the techniques of the later forms have a list of their own, in the order of the forms', () => {
-  const finder = read('techniques.html'), overview = finder.slice(finder.indexOf('<!-- basics -->'), finder.indexOf('<!-- /basics -->')), parts = overview.split('<h3>').slice(1);
-  assert.deepEqual(parts.map((part) => part.split('</h3>')[0]), [...data.groups.map((g) => g.name), 'For the later forms']);
+  const finder = read('techniques.html'), overview = finder.slice(finder.indexOf('<!-- basics -->'), finder.indexOf('<!-- /basics -->')), parts = overview.split(/<h3[^>]*>/).slice(1);
+  assert.deepEqual(parts.map((part) => part.split('</h3>')[0]), [...data.groups.map((g) => g.name), 'Kicks for sparring', 'For the later forms']);
+  assert.deepEqual(parts.at(-2).match(/\/techniques\/[\w-]+(?=\.html)/g), ['/techniques/back-kick', '/techniques/axe-kick']); assert.equal(parts.at(-2).match(/No form in our lessons has it/g).length, 2);
   const slugs = (part) => [...part.matchAll(/href="\/techniques\/([\w-]+)\.html"/g)].map(([, slug]) => slug), late = techniques.filter((t) => t.later);
-  data.groups.forEach((g, i) => assert.deepEqual(slugs(parts[i]), techniques.filter((t) => t.group === g.id && !t.later).map((t) => t.slug)));
+  data.groups.forEach((g, i) => assert.deepEqual(slugs(parts[i]), techniques.filter((t) => t.group === g.id && !t.later && !isOwn(t)).map((t) => t.slug)));
   assert.deepEqual(slugs(parts.at(-1)).sort(), late.map((t) => t.slug).sort());
   const index = buildTechniqueIndex(), order = index.forms.map((f) => f.id), firsts = slugs(parts.at(-1)).map((slug) => order.indexOf(firstForm(bySlug(slug), index).id)); assert.deepEqual(firsts, [...firsts].sort((a, b) => a - b));
   for (const t of late) assert.ok(order.indexOf(firstForm(t, index).id) >= order.indexOf('taegeuk-5'), t.slug);
@@ -341,7 +361,7 @@ test('nothing comes from another host, and the figure is only asked for by the p
     for (const [, tag, address] of html.replace(/<link rel="canonical"[^>]*>/, '').matchAll(/<(script|link|img|source|iframe|video|audio)\b[^>]*?(?:src|href)="([^"]+)"/g)) assert.match(address, /^\/(?!\/)/, `${t.slug}: ${tag}`);
     const early = html.match(/data-early="([^"]+)"/)[1].split(' '), quiz = read('move-quiz.html').match(/data-early="([^"]+)"/)[1].split(' ');
     assert.deepEqual(early.slice(1), quiz.filter((file) => file !== '/data/move-quiz.json'), 'the quiz’s files');
-    assert.equal(early[0], t.figure.form === 'taegeuk-1' ? '/js/animation/taegeuk-1-motion.js' : `/data/lessons/${t.figure.form}.json`);
+    assert.equal(early[0], isOwn(t) ? '/js/animation/sparring-kicks.js' : t.figure.form === 'taegeuk-1' ? '/js/animation/taegeuk-1-motion.js' : `/data/lessons/${t.figure.form}.json`);
     for (const file of early) assert.ok(read(file.slice(1)).length, file);
   }
   assert.doesNotMatch(read('js/pages/basic.js'), /^import [^\n]*animation/m); assert.doesNotMatch(read('techniques.html'), /animation\/|pages\/basic\.js/);
@@ -359,9 +379,9 @@ test('without JavaScript there are the picture, its description and all the text
 });
 
 /** Opens the page of the low block. `view`: 'ready', 'none' (no WebGL), 'lost' (a file of hers) or 'gone' (the lesson). */
-async function page(t, view = 'ready') {
+async function page(t, view = 'ready', slug = 'low-block') {
   for (const id of 'xyz') await lessonMotion(id, async () => ({}));   // the lesson kept from the page before makes room
-  const env = installDom({ url: 'https://tkdflow.com/techniques/low-block.html' }), { doc } = env, html = read('techniques/low-block.html'), $ = (id) => doc.getElementById(id), calls = [];
+  const env = installDom({ url: `https://tkdflow.com/techniques/${slug}.html` }), { doc } = env, html = read(`techniques/${slug}.html`), $ = (id) => doc.getElementById(id), calls = [];
   parseInto(doc, doc.body, html.slice(html.indexOf('<main'), html.indexOf('</main>') + 7));
   const put = { fetch: async (file) => { if (view === 'gone') throw new TypeError('gone'); return { ok: true, status: 200, headers: new Headers(), text: async () => read(String(file).replace(/^https:\/\/tkdflow\.com/, '').slice(1)) }; },
     IntersectionObserver: class { constructor(tell) { calls.scroll = (on) => tell([{ isIntersecting: on }]); } observe() {} },
@@ -385,6 +405,11 @@ test('the figure takes the place of the picture; the buttons stop it, slow it do
   slow.click(); assert.equal(calls.at(-1), 'slow'); assert.equal(slow.getAttribute('aria-pressed'), 'true'); slow.click(); assert.equal(calls.at(-1), 'fast'); assert.equal(slow.getAttribute('aria-pressed'), 'false');
   for (const [i, name] of ['front', 'side', 'back'].entries()) { views[i].click(); assert.equal(calls.at(-1), name); assert.deepEqual(views.map((b) => b.getAttribute('aria-pressed')), [0, 1, 2].map((n) => String(n === i))); }
   calls.scroll(false); assert.equal(calls.at(-1), 'rest', 'out of sight nothing is drawn'); calls.scroll(true); assert.equal(calls.at(-1), 'draw');
+});
+test('a kick for sparring brings its own movement and asks for no lesson; without her the line speaks of the kick', async (t) => {
+  const { $, calls } = await page(t, 'ready', 'back-kick'); globalThis.fetch = () => assert.fail('no lesson is asked for');
+  await until(() => !$('bt-run').hidden, 'the figure is there'); assert.equal(calls[0], 'back-kick');
+  const none = await page(t, 'none', 'axe-kick'); await until(() => /can’t show/.test(none.$('bt-wait').textContent), 'a message'); assert.match(none.$('bt-wait').textContent, /This picture shows the kick\./);
 });
 for (const [view, says] of [['none', /can’t show the moving figure/], ['lost', /did not arrive.*Reload the page/], ['gone', /did not arrive.*Reload the page/]]) test(`the figure can't come (${view}): the picture stays and the line says why`, async (t) => {
   const { $ } = await page(t, view); await until(() => says.test($('bt-wait').textContent), 'a message');
