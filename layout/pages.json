@@ -94,6 +94,15 @@
       "description": "Learn the taekwondo low block (Arae-makgi) step by step: where the arm starts, its way down and where the fist stops. With a 3D figure to turn."
     },
     {
+      "file": "techniques/high-block.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/high-block.html",
+      "sitemap": true,
+      "title": "How to do a high block in taekwondo — TKDflow",
+      "description": "Learn the taekwondo high block (Ollyeo-makgi, Eolgul-makgi) step by step: the way up in front of the body and the end. With a 3D figure to turn."
+    },
+    {
       "file": "techniques/inward-block.html",
       "card": "basics",
       "key": "forms",
@@ -101,6 +110,33 @@
       "sitemap": true,
       "title": "How to do a middle inward block in taekwondo — TKDflow",
       "description": "Learn the middle inward block in taekwondo (An-makgi, Momtong-makgi) step by step: where the arm starts and where it stops. With a 3D figure to turn."
+    },
+    {
+      "file": "techniques/outward-block.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/outward-block.html",
+      "sitemap": true,
+      "title": "How to do a middle outward block in taekwondo — TKDflow",
+      "description": "Learn the middle outward block in taekwondo (Bakkat-makgi) step by step: where the fist starts, its curve and where it stops. With a 3D figure to turn."
+    },
+    {
+      "file": "techniques/knifehand-block.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/knifehand-block.html",
+      "sitemap": true,
+      "title": "How to do a knifehand block in taekwondo — TKDflow",
+      "description": "Learn the taekwondo knifehand block (Sonnal-bakkat-makgi) step by step: open hand, slight curve, fingertips at shoulder height. With a 3D figure to turn."
+    },
+    {
+      "file": "techniques/double-knifehand-block.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/double-knifehand-block.html",
+      "sitemap": true,
+      "title": "How to do a double knifehand block in taekwondo — TKDflow",
+      "description": "Learn the taekwondo double knifehand block step by step: where both open hands start, the slight curve and where they stop. With a 3D figure to turn."
     },
     {
       "file": "techniques/palm-block.html",
@@ -121,6 +157,15 @@
       "description": "Learn the taekwondo middle punch (Momtong-jireugi) step by step: from the hip, straight, with the fist turning on its way. With a 3D figure to turn."
     },
     {
+      "file": "techniques/spearhand-thrust.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/spearhand-thrust.html",
+      "sitemap": true,
+      "title": "How to do a spearhand thrust in taekwondo — TKDflow",
+      "description": "Learn the taekwondo spearhand thrust (Pyeonsonkkeut-sewo-jjireugi) step by step: one hand presses while the other thrusts. With a 3D figure to turn."
+    },
+    {
       "file": "techniques/knifehand-strike.html",
       "card": "basics",
       "key": "forms",
@@ -128,6 +173,24 @@
       "sitemap": true,
       "title": "How to do a knifehand strike in taekwondo — TKDflow",
       "description": "Learn the taekwondo knifehand strike (Sonnal-an-chigi) step by step: from the outside to the inside, at neck height. With a 3D figure to turn."
+    },
+    {
+      "file": "techniques/backfist.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/backfist.html",
+      "sitemap": true,
+      "title": "How to do a backfist in taekwondo — TKDflow",
+      "description": "Learn the taekwondo backfist to the front (Deungjumeok-ap-chigi) step by step: under the other arm, up on the inside and out. With a 3D figure to turn."
+    },
+    {
+      "file": "techniques/elbow-strike.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/elbow-strike.html",
+      "sitemap": true,
+      "title": "How to do an elbow strike in taekwondo — TKDflow",
+      "description": "Learn the taekwondo elbow strike (Palgup-dollyeo-chigi) step by step: from the hip around to the front, at jaw height. With a 3D figure to turn."
     },
     {
       "file": "techniques/front-kick.html",

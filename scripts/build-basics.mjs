@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { buildTechniqueIndex } from './build-technique-index.mjs';
 import { createFormMotion } from '../js/animation/form-motion.js';
 import * as taegeuk1 from '../js/animation/taegeuk-1-motion.js';
+import { withArticle } from '../js/lib/move-quiz.js';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
@@ -133,7 +134,7 @@ ${data.groups.map((g) => `<h3>${esc(g.name)}</h3>\n<ul class="tb-list" role="lis
 /* ── files ── */
 
 /** The entry of a page in layout/pages.json. */
-export const pageEntry = (t) => ({ file: pageFile(t), card: 'basics', key: 'forms', path: `/${pageFile(t)}`, sitemap: true, title: `How to do a ${small(t.name)} in taekwondo — TKDflow`, description: t.description });
+export const pageEntry = (t) => ({ file: pageFile(t), card: 'basics', key: 'forms', path: `/${pageFile(t)}`, sitemap: true, title: `How to do ${withArticle(small(t.name))} in taekwondo — TKDflow`, description: t.description });
 
 /** The figure is the quiz's, so its files are named once, there. Instead of the list of questions, this page reads one lesson. */
 function early(t) {

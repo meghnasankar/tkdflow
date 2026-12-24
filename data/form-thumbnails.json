@@ -154,7 +154,7 @@
       "referenceCounts": [
         10
       ],
-      "sourcePoseSha256": "1469c4b470f1f14721e60455cfba3ece04a0d05904dc0b383dd1df0cde938289",
+      "sourcePoseSha256": "6445073d36ffb1265cd1e6a74baa49eb761c61ac63a67afffcbb8e3b11f96452",
       "theme": "wind",
       "cameraAngle": -35,
       "series": "TAEGEUK",
@@ -163,19 +163,19 @@
       "meaning": "Wind & Gentleness",
       "name": "Taegeuk Oh Jang",
       "alt": "Taegeuk Oh Jang: the lesson character performing right elbow strike.",
-      "bytes": 17812,
-      "assetSha256": "a2d312cbb093fd81bd6ad291957eab27f168ad9ce1af19309a49f751e1e7f4f1",
+      "bytes": 17868,
+      "assetSha256": "9d2ae76f0da98a440433c9bbb6c25a3670b5edf169cae005f2810d50572bab7b",
       "renderProof": {
         "alphaBounds": {
           "bottom": 945,
-          "count": 118701,
-          "left": 410,
-          "right": 679,
+          "count": 122172,
+          "left": 407,
+          "right": 674,
           "top": 115
         },
         "cameraAngle": -35,
         "id": "taegeuk-5",
-        "poseHash": "1469c4b470f1f14721e60455cfba3ece04a0d05904dc0b383dd1df0cde938289"
+        "poseHash": "6445073d36ffb1265cd1e6a74baa49eb761c61ac63a67afffcbb8e3b11f96452"
       }
     },
     {

@@ -4,6 +4,7 @@
      node scripts/build-glossary.mjs --check   fail if glossary.html is stale */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { withArticle } from '../js/lib/move-quiz.js';
 import { STYLES, groupWords, inStyle } from '../js/lib/word-practice.js';
 
 const ROOT = new URL('..', import.meta.url);
@@ -57,7 +58,7 @@ function namesOf(t, data) {
 const namesInItf = (itf) => [itf.term, itf.hangul, itf.english, itf.lesson].filter(Boolean);
 
 /** The page that says how to do a word's technique, step by step (layout/basics.json). */
-const HOW_TO = new Map(JSON.parse(read('layout/basics.json')).techniques.map((t) => [t.glossary, `<a href="/techniques/${t.slug}.html">How to do a ${esc(t.name.toLowerCase())}</a>`]));
+const HOW_TO = new Map(JSON.parse(read('layout/basics.json')).techniques.map((t) => [t.glossary, `<a href="/techniques/${t.slug}.html">How to do ${esc(withArticle(t.name.toLowerCase()))}</a>`]));
 
 /** “In ITF schools: Charyot 차렷 (Attention)”: only what the other style says in another way. */
 function otherName(t, other, label) {

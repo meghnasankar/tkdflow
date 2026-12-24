@@ -111,6 +111,48 @@ test('the hands: where they start, their way and where they stop', () => {
   from = figure('knifehand-strike', 0.5); to = figure('knifehand-strike', 1);
   assert.ok(from.left.fist[0] > 0.25 && from.left.fist[1] > from.left.shoulder[1] + 0.1, 'beside the head'); around(to.left.wrist[0], 0, 0.06, 'the middle'); assert.ok(to.left.fist[1] > to.left.shoulder[1] && to.left.fist[1] < to.left.shoulder[1] + 0.14, 'neck'); around(to.left.bend, 118, 15, 'still bent');
 });
+const reach = (a, b) => Math.hypot(...a.map((v, i) => v - b[i])), LIP = 0.225;   // (the upper lip is about 22 cm above the shoulders)
+const PARTS = [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 1], wayOf = (slug) => PARTS.map((part) => figure(slug, part));
+const atHip = (arm, what) => assert.ok(arm.fist[2] < 0.1 && arm.fist[1] < arm.shoulder[1] - 0.4, `${what}: the other fist at the hip`);
+test('the high block: from the belt up close to the body and the face, the fist first', () => {
+  const [from, ...way] = wayOf('high-block'), to = way.at(-1);
+  assert.ok(from.right.fist[0] > 0.1, 'across'); around(from.right.fist[1], to.left.fist[1], 0.05, 'as low as the belt'); around(from.left.fist[1], from.left.shoulder[1], 0.08, 'the other arm as high as the shoulders');
+  for (const { right } of way) if (right.fist[1] > 1.1 && right.fist[1] < 1.7) assert.ok(right.fist[2] < 0.32, `the fist is close to her at ${right.fist[1].toFixed(2)}`);
+  // The elbow waits until the fist has gone by, and stays below it from there.
+  const fine = Array.from({ length: 51 }, (_, k) => figure('high-block', 0.5 + k / 100).right), passed = fine.findIndex((arm) => arm.fist[1] > arm.elbow[1]), risen = fine[passed].elbow[1] - fine[0].elbow[1];
+  assert.ok(risen < 0.08, `the elbow has gone up ${(risen * 100).toFixed(0)} cm before the fist is above it`); for (const arm of fine.slice(passed)) assert.ok(arm.fist[1] > arm.elbow[1], 'the fist stays above the elbow');
+  around(to.right.wrist[0], 0, 0.06, 'the middle of the forehead'); assert.ok(to.right.wrist[1] > to.right.shoulder[1] + 0.25); around(to.right.wrist[2], 0.25, 0.04, 'a fist in front of it'); atHip(to.left, 'high block');
+});
+test('the outward blocks: from the other elbow in a curve as high as the lip, then down to the shoulder', () => {
+  for (const [slug, s, o] of [['outward-block', 'right', 'left'], ['knifehand-block', 'left', 'right'], ['double-knifehand-block', 'right', 'left']]) {
+    const [from, ...way] = wayOf(slug), to = way.at(-1), open = slug === 'outward-block' ? 0 : 0.08, tip = (arm) => arm.fist.map((v, i) => v + (v - arm.wrist[i]) / 0.09 * open);   // the fingers are longer than the fist
+    assert.ok(Math.sign(from[s].fist[0]) !== Math.sign(to[s].fist[0]), `${slug}: it starts on the other side`);
+    if (slug.startsWith('double')) { around(from[s].fist[1], 0.97, 0.04, 'in front of the belt'); around(from[o].fist[1], from[o].shoulder[1], 0.08, 'the other hand as high as the shoulder'); assert.ok(from[o].bend < 120, 'bent'); }
+    else { assert.ok(reach(from[s].wrist, from[o].elbow) < 0.23, `${slug}: near the elbow`); around(from[o].fist[1], from[o].shoulder[1], 0.08, 'the other arm as high as the shoulders'); }
+    around(Math.max(...way.map((p) => tip(p[s])[1])) - to[s].shoulder[1], LIP, 0.06, `${slug}: the top of the curve`);
+    around(tip(to[s])[1], to[s].shoulder[1], 0.07, `${slug}: as high as the shoulder`); around(to[s].bend, 105, 15, 'a corner or a little wider'); assert.ok(to[s].elbow[1] < to[s].wrist[1], 'the elbow points down');
+    if (slug.startsWith('double')) { const [x, , z] = to[o].wrist, turned = to.chest / DEG; around(x * Math.cos(turned) - z * Math.sin(turned), 0, 0.05, 'the other hand in front of the middle of the chest, which is turned'); assert.ok(z * Math.cos(turned) + x * Math.sin(turned) > 0.2 && to[o].wrist[1] < to[o].shoulder[1] - 0.12 && to[o].wrist[1] > 1.1); } else atHip(to[o], slug);
+  }
+  assert.ok(figure('outward-block', 0).right.foot[2] > 0.4); around(figure('outward-block', 0).right.foot[2], figure('outward-block', 1).right.foot[2], 0.02, 'no step');
+});
+test('the spearhand: one hand presses while the other thrusts, and the elbow ends on its back', () => {
+  const [from, ...way] = wayOf('spearhand-thrust'), to = way.at(-1);
+  assert.ok(from.right.fist[2] < 0.22 && from.right.fist[1] < 1, 'at the hip'); assert.ok(from.left.fist[1] > from.left.shoulder[1] - 0.1, 'in front of the chest');
+  const done = (p, s) => reach(p[s].wrist, from[s].wrist) / reach(to[s].wrist, from[s].wrist), middle = way.filter((p) => done(p, 'right') > 0.25 && done(p, 'right') < 0.75);
+  assert.ok(middle.length && middle.every((p) => p.left.wrist[1] < from.left.wrist[1] - 0.03 && p.left.wrist[1] > to.left.wrist[1] - 0.06), 'halfway the other hand is on its way down');
+  around(to.right.fist[0], 0, 0.06, 'the middle'); assert.ok(to.right.bend > 145 && to.right.fist[1] < to.right.shoulder[1] - 0.1); assert.ok(to.left.fist[1] < to.right.elbow[1] && reach(to.left.fist, to.right.elbow) < 0.16, 'under the elbow');
+});
+test('the backfist: under the other armpit, up between that arm and the body, to the lip', () => {
+  const [from, ...way] = wayOf('backfist'), to = way.at(-1);
+  assert.ok(from.right.fist[0] > 0.15 && from.right.fist[1] < from.left.shoulder[1] - 0.1 && from.left.fist[1] > from.right.fist[1] + 0.1, 'under the armpit, below the other arm');
+  for (const p of way.slice(0, 4)) assert.ok(p.right.fist[2] < p.left.fist[2] + 0.05, 'between the other arm and the body');
+  around(to.right.fist[0], 0, 0.05, 'the middle'); around(to.right.fist[1] - to.right.shoulder[1], LIP, 0.08, 'as high as the lip'); around(to.right.bend, 100, 10, 'a little wider than a corner'); atHip(to.left, 'backfist');
+});
+test('the elbow strike: the fist waits at the hip and stays close, the elbow comes around to the jaw', () => {
+  const [from, ...way] = wayOf('elbow-strike'), to = way.at(-1); atHip(from.right, 'elbow strike');
+  assert.ok(Math.min(...way.map((p) => p.right.elbow[0])) < from.right.elbow[0] - 0.1, 'around the side'); for (const p of way) assert.ok(Math.hypot(p.right.fist[0], p.right.fist[2]) < 0.4, 'the fist stays close');
+  around(to.right.elbow[0], 0, 0.05, 'the middle'); around(to.right.elbow[1] - to.right.shoulder[1], 0.14, 0.03, 'as high as the jaw'); assert.ok(to.right.elbow[2] > to.right.shoulder[2] + 0.15, 'to the front');
+});
 test('the kick: the hand waits far from the face, the knee comes first, the foot swings in and touches the hand', () => {
   const to = figure('target-kick', 1), parts = [0.5, 0.6, 0.7, 0.8].map((part) => figure('target-kick', part));
   for (const p of parts) assert.ok(p.left.bend > 145 && p.left.fist[2] > 0.4, 'the arm is almost straight');
@@ -177,8 +219,16 @@ test('the ways to a page: the finder, the glossary, the overview and the search'
   const first = (q) => searchSite(site, q).groups.find((g) => g.id === 'pages').items[0].href;
   for (const [asked, slug] of [['low block', 'low-block'], ['how to do a low block', 'low-block'], ['arae makgi', 'low-block'], ['아래막기', 'low-block'], ['momtong makgi', 'inward-block'], ['cat stance', 'tiger-stance'], ['crescent kick', 'target-kick'], ['ap seogi', 'walking-stance'], ['how to do a front kick', 'front-kick'], ['ap chagi', 'front-kick'], ['yeop chagi', 'side-kick'], ['dollyeo chagi', 'roundhouse-kick']]) assert.equal(first(asked), `/techniques/${slug}.html`, asked);
   for (const [asked, group] of [['how to do a low block', 'pages'], ['How do I do a front stance?', 'pages'], ['low block', 'techniques']]) assert.equal(searchSite(site, asked).groups[0].id, group, asked);
+  for (const [asked, slug] of [['high block', 'high-block'], ['how to do an elbow strike', 'elbow-strike'], ['eolgul makgi', 'high-block'], ['바깥막기', 'outward-block'], ['bakkat makgi', 'outward-block'], ['knifehand block', 'knifehand-block'], ['double knifehand block', 'double-knifehand-block'], ['spearhand', 'spearhand-thrust'], ['backfist', 'backfist'], ['palgup dollyeo chigi', 'elbow-strike']]) assert.equal(first(asked), `/techniques/${slug}.html`, asked);
+  // The lists of poses and of texts are no answer of their own, and the index has to stay small.
+  for (const page of JSON.parse(read('data/search-index.json')).pages.filter((p) => p.url.startsWith('/techniques/'))) assert.ok(page.parts.some((p) => p.at === 'bt-steps-title') && !page.parts.some((p) => /where|sources/.test(p.at)), page.url);
   // The scissor block has no page: the search leads to the lessons that show it.
   assert.equal(searchSite(site, 'how to do a scissor block').groups[0].items[0].href, '/techniques.html?q=scissor+block');
+});
+
+test('it is “a low block” and “an elbow strike” in every place that names a page', () => {
+  assert.match(read('techniques/elbow-strike.html'), /<title>How to do an elbow strike in taekwondo/); assert.match(read('techniques/low-block.html'), /<title>How to do a low block in taekwondo/);
+  for (const file of ['techniques.html', 'glossary.html', 'data/search-index.json']) { const text = read(file); assert.match(text, /[Hh]ow to do an elbow strike/, file); assert.match(text, /[Hh]ow to do a low block/, file); assert.doesNotMatch(text, /[Hh]ow to do a [aeio]/, file); }
 });
 
 /* ── the page ── */

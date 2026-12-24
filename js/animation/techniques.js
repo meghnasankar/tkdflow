@@ -40,17 +40,16 @@ const LOW=[.13,-.02,.39],LOW_PALM=[-.75,-.15,-.65];
 
 /* ── wind-ups ── each hand's place on the way, before it goes out. `over`: the working arm crosses above and nearer the body;
    `under`: below and further out. */
+const ELBOW={me:{body:true,at:[-.10,.31,.33],palm:UP,aim:'wound'},other:{body:true,at:[.01,.43,.22],palm:DOWN,aim:'guard'}};
+const UNDER={...ELBOW,me:{...ELBOW.me,palm:DOWN}};
 const W={
  punch:{me:HIP,other:{at:[-.04,.28,.42],palm:DOWN,aim:'guard',reach:true}},
- punchHigh:{me:HIP,other:{at:[-.04,.47,.42],palm:DOWN,aim:'guard',reach:true}},   // (the hand that draws back waits higher too: in the Kukkiwon forms out toward the upper lip)
- punchLip:{me:HIP,other:{at:[-.02,.58,.44],palm:DOWN,aim:'straight',reach:true}},
+ punchHigh:{me:HIP,other:{at:[-.04,.47,.42],palm:DOWN,aim:'guard',reach:true}},   // (the hand that draws back waits higher too)
  over:{me:{body:true,at:[-.10,.435,.185],palm:[.3,.3,-.9],aim:'wound'},other:{body:true,at:[-.055,.26,.357],palm:DOWN,aim:'guard'}},
- under:{me:{body:true,at:[-.10,.31,.33],palm:DOWN,aim:'wound'},other:{body:true,at:[.01,.43,.22],palm:DOWN,aim:'guard'}},
+ under:UNDER,
  // The Kukkiwon's own, from the scoring guidelines: an outward block starts palm up by the other arm's elbow, a double knife-hand block
  // palm up over the waist with the other hand back at shoulder height, a front backfist under the other arm's armpit.
- elbow:{me:{body:true,at:[-.10,.31,.33],palm:UP,aim:'wound'},other:{body:true,at:[.01,.43,.22],palm:DOWN,aim:'guard'}},
- waist:{me:{body:true,at:[-.04,.13,.28],palm:UP,aim:'wound'},other:{body:true,at:[-.38,.42,-.02],palm:DOWN,aim:[-.6,-.6,-.4]}},
- armpit:{me:{body:true,at:[-.13,.28,.24],palm:DOWN,aim:'wound'},other:{body:true,at:[.03,.47,.20],palm:DOWN,aim:[-.9,-.35,.1]}},
+ elbow:ELBOW,
  low:{me:{body:true,at:[-.115,.465,.18],palm:[.2,.3,-.9],aim:'wound'},other:{body:true,at:[-.05,.12,.40],palm:DOWN,aim:'guard'}},
  lowItf:{me:{body:true,at:[-.10,.365,.24],palm:[.2,.3,-.9],aim:'wound'},other:{body:true,at:[-.035,.25,.365],palm:DOWN,aim:'guard'}},
  high:{me:{body:true,at:[-.07,.08,.29],palm:[0,1,-.2],aim:'wound'},other:{body:true,at:[-.05,.38,.35],palm:DOWN,aim:'guard'}},
@@ -61,6 +60,27 @@ const W={
  overhead:{me:{at:[.10,.86,.12],palm:[-.2,-.2,.95],aim:'high'},other:{body:true,at:[-.10,.36,.28],palm:DOWN,aim:'guard'}},   // the low block that comes round over the head
  thrust:{me:HIP,other:{at:[-.06,.16,.36],palm:DOWN,aim:'guard'}},   // the supporting hand waits under the line of the thrust
  both:{both:HIP},
+ // The Kukkiwon forms' ways, from the Korean rules of 2026, pp. 41 to 47 (`via`: where a hand passes half way out).
+ // A high block goes up close before the chest and the mouth, the fist before the elbow, at most a fist from the body. The fist drawn back passes far
+ // enough out in front, its elbow low, for the block to come up behind the hanging sleeve; an open hand is longer and passes a little farther to its own side.
+ highNear:{me:{body:true,at:[-.037,.11,.23],palm:[0,1,-.2],aim:'wound'},other:{body:true,at:[-.027,.356,.407],palm:DOWN,aim:'guard'},via:{me:{body:true,at:[.085,.418,.197],palm:BACK,aim:[.78,-.345,1.035]},other:{body:true,at:[-.078,.31,.385],palm:DOWN,aim:[-.86,-.565,-.035]}}},
+ highNearOpen:{me:{body:true,at:[-.04,.087,.233],palm:[0,1,-.2],aim:'wound'},other:{body:true,at:[-.04,.366,.41],palm:DOWN,aim:'guard'},via:{me:{body:true,at:[.137,.405,.18],palm:BACK,aim:[1.2,-.4,1.06]},other:{body:true,at:[-.105,.25,.42],palm:DOWN,aim:[-1,-.53,-.08]}}},
+ // An outward block passes in a slight curve, the tip of the fist or of the fingers as high as the upper lip.
+ elbowUp:{...ELBOW,via:{me:{at:[.05,.56,.31],palm:BACK,aim:'down'}}},
+ underUp:{...UNDER,via:{me:{at:[.05,.56,.31],palm:BACK,aim:'down'}}},
+ elbowUpOpen:{...ELBOW,via:{me:{at:[.05,.50,.31],palm:BACK,aim:'down'}}},
+ waistUp:{me:{body:true,at:[-.04,.13,.28],palm:UP,aim:'wound'},other:{body:true,at:[-.38,.42,-.02],palm:DOWN,aim:[-.6,-.6,-.4]},via:{me:{at:[.02,.50,.30],palm:BACK,aim:'down'}}},
+ // The fist that is drawn back is stretched out along the line of the punch first; a high punch's elbow keeps to the side of the body.
+ punchOut:{me:HIP,other:{at:[0,.31,.53],palm:DOWN,aim:'straight',reach:true,line:true}},
+ punchOutHigh:{me:HIP,other:{at:[0,.60,.535],palm:DOWN,aim:'straight',reach:true,line:true},via:{me:{body:true,at:[.25,.27,.31],palm:IN,aim:[.25,-.9,.2]}}},
+ // A backfist comes up inside the arm that is drawn back, between it and the chest.
+ inside:{me:{body:true,at:[-.105,.25,.226],palm:DOWN,aim:'wound'},other:{body:true,at:[-.005,.40,.304],palm:DOWN,aim:[-1.115,-.265,.02]},via:{me:{body:true,at:[.087,.42,.219],palm:BACK,aim:[.385,-.88,.94]},other:{body:true,at:[-.115,.348,.368],palm:DOWN,aim:[-.475,-.62,.045]}}},
+ // An elbow strike comes round to the front level with its fist: neither the fist first nor up from below.
+ elbowRound:{me:HIP,other:{at:[-.04,.28,.42],palm:DOWN,aim:'guard',reach:true},via:{me:{body:true,at:[.20,.36,.24],palm:DOWN,aim:[1,-.2,.2]}}},
+ // The palm presses down from the height of the chest while the fingertips go straight out over it: the pressing hand goes round in front, out of their way.
+ // (`pressed`: the same press as a technique of its own, seen from the other side.)
+ pressed:{me:{at:[-.04,.36,.39],palm:DOWN,aim:'guard'},other:HIP,via:{me:{at:[.15,.19,.46],palm:DOWN,aim:[1.1,-1,-.3]}}},
+ press:{me:HIP,other:{at:[.04,.36,.39],palm:DOWN,aim:'guard'},via:{me:{straight:.025,palm:IN,aim:[.65,-1.35,-.3]},other:{at:[-.15,.19,.46],palm:DOWN,aim:[-1.1,-1,-.3]}}},
  // Crossed at the wrists, one arm a sleeve's thickness in front of the other.
  crossed:{me:{at:[-.01,.396,.214],palm:BACK,aim:[.5,-.8,0]},other:{at:[-.033,.416,.373],palm:BACK,aim:[-.5,-.85,.1]}},
  // The same crossing for an opening block, named from the outer arm: that is the one on the side of the moving foot (openedBy).
@@ -84,21 +104,21 @@ const W={
 const itf=c=>c.tradition==='itf',ata=c=>c.tradition==='ata',wt=c=>!itf(c)&&!ata(c),is=(a,h)=>(a.height||a.level)===h;
 const T={
  'low-block':(a,c)=>({me:{at:itf(c)?[.14,-.02,.42]:LOW,palm:LOW_PALM,aim:'low'},wind:itf(c)?W.lowItf:W.low}),
- 'high-block':(a,c)=>({me:{at:FACE,palm:FACE_PALM,aim:'high',level:.35},wind:W.high}),
+ 'high-block':(a,c)=>({me:{at:FACE,palm:FACE_PALM,aim:'high',level:.35},wind:wt(c)?W.highNear:W.high}),
  'inside-block':(a,c)=>({me:{at:[.01,.39,.385],palm:[0,.1,-1],aim:'inside'},wind:wt(c)?W.open:W.inward,inward:true}),
- 'outside-block':(a,c)=>a.edge==='inner'?{me:{at:[.21,.39,.395],palm:[.1,.45,-.88],aim:'down'},wind:W.under}:itf(c)?{me:{at:[.15,.59,.40],palm:[-.2,-.45,.87],aim:'down'},wind:W.over}
-   :{me:{at:ata(c)&&is(a,'high')?[.20,.54,.38]:[.22,.385,.395],palm:[-.1,-.45,.88],aim:'down'},wind:wt(c)?W.elbow:W.under},
- 'outside-high-block':()=>({me:{at:[.21,.55,.39],palm:[-.1,-.4,.9],aim:'down'},wind:W.elbow}),
+ 'outside-block':(a,c)=>a.edge==='inner'?{me:{at:[.21,.39,.395],palm:[.1,.45,-.88],aim:'down'},wind:wt(c)?W.underUp:W.under}:itf(c)?{me:{at:[.15,.59,.40],palm:[-.2,-.45,.87],aim:'down'},wind:W.over}
+   :{me:{at:ata(c)&&is(a,'high')?[.20,.54,.38]:[.22,.385,.395],palm:[-.1,-.45,.88],aim:'down'},wind:wt(c)?W.elbowUp:W.under},
+ 'outside-high-block':()=>({me:{at:[.21,.55,.39],palm:[-.1,-.4,.9],aim:'down'},wind:W.elbowUp}),
  'inner-forearm-outward-block':(a,c)=>c.side?{me:{at:[.44,.55,.14],palm:[.2,.1,-1],aim:[.2,-1,.1],chest:true},wind:W.under}
    :{me:{at:itf(c)?[.14,.40,.48]:[.22,.385,.395],palm:[.1,.5,-.86],aim:'down'},wind:W.under},
  'forearm-guarding-block':()=>({me:{at:[.15,.39,.46],palm:[-.15,-.6,.78],aim:'down'},other:GUARD_FIST,wind:W.back}),
- 'knifehand-block':(a,c)=>({me:{at:itf(c)?[.14,.35,.47]:[.21,.34,.44],palm:[-.1,-.45,.88],aim:'down',open:'knife'},other:a.guarding?GUARD_KNIFE:HIP,wind:a.guarding?W.back:wt(c)?W.elbow:W.over}),
- 'double-knifehand-block':(a,c)=>({me:{at:ata(c)?[.20,.52,.40]:[.20,.34,.45],palm:[-.1,-.45,.88],aim:'down',open:'knife'},other:GUARD_KNIFE,wind:wt(c)?W.waist:W.back}),
+ 'knifehand-block':(a,c)=>({me:{at:itf(c)?[.14,.35,.47]:[.21,.34,.44],palm:[-.1,-.45,.88],aim:'down',open:'knife'},other:a.guarding?GUARD_KNIFE:HIP,wind:a.guarding?W.back:wt(c)?W.elbowUpOpen:W.over}),
+ 'double-knifehand-block':(a,c)=>({me:{at:ata(c)?[.20,.52,.40]:[.20,.34,.45],palm:[-.1,-.45,.88],aim:'down',open:'knife'},other:GUARD_KNIFE,wind:wt(c)?W.waistUp:W.back}),
  'twin-knifehand-block':()=>({me:{at:[.14,.37,.47],palm:[-.1,-.45,.88],aim:'down',open:'knife'},other:{at:[-.04,.81,.27],palm:FACE_PALM,aim:'high',open:'knife',level:.3},wind:twin}),
  'double-knifehand-low-block':a=>({me:{at:[.14,.03,.44],palm:[-.35,-.8,-.4],aim:'low',open:'knife'},other:GUARD_KNIFE,wind:a.path==='overhead'?W.overhead:W.back}),
  'knifehand-low-block':a=>({me:{at:[.14,.03,.44],palm:[-.35,-.8,-.4],aim:'low',open:'knife'},other:a.assisted?GUARD_KNIFE:HIP,wind:a.assisted?W.back:W.low}),
- 'knifehand-high-block':a=>a.detail==='twisting'?{me:{at:[.18,.50,.43],palm:[-.1,-.2,1],aim:'down',open:'knife'},drive:45,wind:W.elbow,inward:true}   // (the arms cross first; the trunk still winds up the other way and twists into it)
-   :{me:{at:FACE,palm:FACE_PALM,aim:'high',open:'knife',level:.35},wind:W.high},
+ 'knifehand-high-block':(a,c)=>a.detail==='twisting'?{me:{at:[.18,.50,.43],palm:[-.1,-.2,1],aim:'down',open:'knife'},drive:45,wind:W.elbow,inward:true}   // (the arms cross first; the trunk still winds up the other way and twists into it)
+   :{me:{at:FACE,palm:FACE_PALM,aim:'high',open:'knife',level:.35},wind:wt(c)?W.highNearOpen:W.high},
  'inside-knifehand-block':()=>({me:{at:[.01,.38,.385],palm:[0,.5,-.86],aim:'inside',open:'knife'},wind:W.inwardOpen,inward:true}),
  'reverse-knifehand-block':()=>({me:{at:[.14,.35,.46],palm:[.1,.6,-.8],aim:'down',open:'ridge'},wind:W.under}),
  'hooking-block':()=>({me:{at:[.17,.44,.60],palm:[0,-.8,.6],aim:'straight',open:'knife'},drive:25,wind:{me:{at:[-.08,.28,.30],palm:DOWN,aim:'wound'},other:{at:[.0,.18,.34],palm:UP,aim:'guard'}}}),
@@ -106,7 +126,7 @@ const T={
  'upward-palm-block':()=>({me:{at:[.08,.25,.46],palm:UP,aim:[.5,-.85,0],open:'palm'},wind:{me:{at:[.18,-.02,.32],palm:[-.5,.3,-.8],aim:'low'},other:{at:[-.02,.30,.36],palm:DOWN,aim:'guard'}}}),
  'pressing-block':()=>({me:{at:[.18,.03,.37],palm:DOWN,aim:'low',open:'palm'},other:{at:[-.11,.29,.38],palm:UP,aim:'guard',open:'palm'},square:true,
    wind:{me:{at:[.18,.44,.34],palm:IN,aim:'guard',open:'palm'},other:{at:[-.12,.06,.36],palm:IN,aim:'low',open:'palm'}}}),
- 'palm-block':a=>is(a,'downward')?a.under==='elbow'?{me:{at:[-.04,.225,.28],palm:DOWN,aim:'out',open:'palm'},wind:{me:{at:[.06,.20,.36],palm:DOWN,aim:'guard',open:'palm'},other:HIP}}   // (pressed down on the way in: the thrust passes over it)
+ 'palm-block':(a,c)=>is(a,'downward')?a.under==='elbow'?{me:{at:[-.04,.225,.28],palm:DOWN,aim:'out',open:'palm'},wind:wt(c)?W.pressed:{me:{at:[.06,.20,.36],palm:DOWN,aim:'guard',open:'palm'},other:HIP}}   // (pressed down on the way in: the thrust passes over it)
    :{me:{at:[.05,.27,.36],palm:DOWN,aim:'out',open:'palm'},wind:W.inwardOpen}
    :{me:{at:[.06,.22,.42],palm:[.33,-.93,.18],bend:58,aim:'down',open:'palm'},other:a.assisted?under([-.04,-.07,.02],{palm:DOWN}):HIP,wind:W.inwardOpen,inward:true},
  // The wrist turns the attack aside: from the front the hand comes round before the chest, the elbow out, then goes out again, turning over, and takes hold.
@@ -115,8 +135,8 @@ const T={
  'low-side-block':()=>({me:{at:[.45,.02,.03],palm:[-1,-.1,.1],aim:[.2,.3,-1],chest:true},wind:W.low}),
  'knifehand-side-block':(a,c)=>c.side?{me:{at:[.565,.345,.16],palm:[.45,-.4,.8],aim:[.1,-1,.1],open:'knife',chest:true},wind:W.elbow}:{me:{at:[.21,.34,.44],palm:[-.1,-.45,.88],aim:'down',open:'knife'},wind:W.elbow},
 
- 'middle-punch':(a,c)=>({me:{at:itf(c)?[.02,.43,.56]:[.02,.31,.53],palm:DOWN,aim:'straight'},wind:W.punch,punch:true}),
- 'high-punch':(a,c)=>({me:{at:itf(c)?[.02,.67,.51]:[.02,.60,.535],palm:DOWN,aim:'straight'},wind:wt(c)?W.punchLip:W.punchHigh,punch:true}),
+ 'middle-punch':(a,c)=>({me:{at:itf(c)?[.02,.43,.56]:[.02,.31,.53],palm:DOWN,aim:'straight'},wind:wt(c)&&!c.slides?W.punchOut:W.punch,punch:true}),   // (slides: the punch that belongs to the block before it. That arm is not stretched out first: Korean rules of 2026, p. 46)
+ 'high-punch':(a,c)=>({me:{at:itf(c)?[.02,.67,.51]:[.02,.60,.535],palm:DOWN,aim:'straight'},wind:wt(c)?W.punchOutHigh:W.punchHigh,punch:true}),
  'side-punch':(a,c)=>c.side?{me:{at:[.745,.31,.03],palm:DOWN,aim:[0,-1,-.15],chest:true},wind:{me:HIP,other:{body:true,at:[-.16,.30,.34],palm:DOWN,aim:'guard',reach:true}},punch:true}:{me:{at:[.02,.31,.52],palm:DOWN,aim:'straight'},wind:W.punch,punch:true},
  'measuring-punch':()=>({me:{at:[.19,.45,.565],palm:DOWN,aim:'straight'},wind:{me:{at:[-.10,.16,.28],palm:[.2,.3,-.9],aim:'wound'},other:'stay'}}),
  'angle-punch':()=>({me:{at:[.03,.42,.29],palm:DOWN,aim:[.8,.1,.75]},wind:{me:{at:[.26,.40,.06],palm:DOWN,aim:[1,-.2,-.5]},other:{at:[-.04,.40,.38],palm:DOWN,aim:'guard'}},punch:true}),
@@ -131,7 +151,7 @@ const T={
  'backfist':(a,c)=>c.side?{me:{at:is(a,'middle')?[.56,.32,.16]:[.55,.56,.16],palm:[0,.1,-1],aim:[.1,-1,.1],chest:true},wind:W.under}
    :a.path==='outward'?{me:{at:[.21,.57,.48],palm:[-1,.1,-.1],aim:'down'},wind:W.over}
    :a.mode==='outside'?{me:{at:[.17,.62,.46],palm:[-1,0,-.2],aim:'down'},wind:W.over}
-   :{me:{at:itf(c)?[.06,.59,.45]:[.01,.54,.41],palm:[0,.5,-.87],aim:'down'},other:a.assisted?under([-.04,-.07,.02],{palm:DOWN}):HIP,wind:a.assisted?{me:{at:[.06,.30,.30],palm:BACK,aim:'down'},other:'hold'}:wt(c)?W.armpit:W.under},
+   :{me:{at:itf(c)?[.06,.59,.45]:[.01,.54,.41],palm:[0,.5,-.87],aim:'down'},other:a.assisted?under([-.04,-.07,.02],{palm:DOWN}):HIP,wind:a.assisted?{me:{at:[.06,.30,.30],palm:BACK,aim:'down'},other:'hold'}:wt(c)?W.inside:W.under},
  'assisted-backfist':()=>({me:{at:[.0,.55,.36],palm:[0,.4,-.9],aim:'inside'},other:support([.055,.245,.28]),wind:W.under}),
  'pulling-backfist':()=>({me:{at:[.03,.53,.35],palm:[0,.4,-.9],aim:'down'},other:{at:[.04,.25,.27],palm:DOWN,aim:'out',body:true},wind:{me:{at:[.28,.56,.10],palm:[-1,0,0],aim:'guard'},other:{at:[-.04,.44,.50],palm:DOWN,aim:'straight'}},inward:true}),
  'hammerfist':a=>({me:{at:[.70,.43,.04],palm:a.mode==='outward'?DOWN:[0,0,1],aim:[0,-1,-.1],chest:true},wind:{me:a.mode==='outward'?{at:[-.13,.50,.27],palm:BACK,aim:'wound',chest:true}:{at:[-.12,.72,.22],palm:BACK,aim:'high',chest:true},other:{body:true,at:[-.05,.30,.36],palm:DOWN,aim:'guard'}}}),
@@ -148,7 +168,7 @@ const T={
  'throat-strike':()=>({me:{at:[.04,.52,.49],palm:[0,-.8,.6],aim:'straight',open:'palm'},wind:W.thrust}),
  'arc-hand-strike':()=>({me:{at:[.04,.50,.50],palm:[0,-.75,.65],bend:14,aim:'straight',open:'palm'},wind:W.thrust}),
  'spearhand':(a,c)=>{const flat=a.orientation==='palm-down',s=itf(c)||ata(c)?{at:[.07,.44,.55]}:{at:[.03,.31,.52]};
-   return {me:{...s,palm:flat?DOWN:IN,aim:'straight',open:'spear'},other:flat?HIP:under([-.08,itf(c)||ata(c)?-.105:-.085,-.01],{palm:DOWN,open:'palm',bend:12}),square:itf(c),wind:flat?null:W.thrust};},
+   return {me:{...s,palm:flat?DOWN:IN,aim:'straight',open:'spear'},other:flat?HIP:under([-.08,itf(c)||ata(c)?-.105:-.085,-.01],{palm:DOWN,open:'palm',bend:12}),square:itf(c),wind:flat?null:wt(c)?W.press:W.thrust};},
  'low-spearhand':()=>({me:{at:[.06,.03,.42],palm:IN,aim:'low',open:'spear'},wind:W.thrust}),
  'low-upturned-spearhand':()=>({me:{at:[.04,.00,.43],palm:UP,aim:[.6,-.4,-.6],open:'spear'},other:{body:true,at:[.12,.47,.17],palm:[-.2,.2,-.95],aim:'guard',open:'palm',follow:true},
    wind:{me:{at:[.10,.44,.20],palm:DOWN,aim:'guard',open:'spear'},other:{at:[-.02,.16,.36],palm:DOWN,aim:'guard',open:'palm'}}}),
@@ -158,9 +178,9 @@ const T={
    :a.mode==='side'?{me:{at:[.235,.27,.20],palm:DOWN,aim:[1,-.15,.05],chest:true},other:{body:true,at:[.05,.165,.25],palm:DOWN,bend:62,aim:'guard',open:'palm'},wind:{me:{at:[-.08,.28,.235],palm:DOWN,aim:'wound',chest:true},other:{body:true,at:[-.03,.115,.375],palm:DOWN,aim:'guard',open:'palm'}}}
    // The elbow comes round to the front on the middle line, the fist in front of the other side of the chest, palm down: plain (the
    // other fist at its hip), with the other palm on the fist, or into the open palm waiting in front of it (placed from the elbow).
-   :a.assisted?{me:{at:[-.20,.50,.19],palm:DOWN,aim:[0,.12,1]},other:{at:[-.33,.45,.27],palm:[.5,-.1,-.85],aim:'guard',open:'palm'},drive:25,wind:W.punch,punch:true}
+   :a.assisted?{me:{at:[-.22,.572,.072],palm:DOWN,aim:[0,.55,1]},other:{at:[-.335,.51,.165],palm:[.5,-.1,-.85],aim:'guard',open:'palm'},drive:25,wind:W.elbowRound,punch:true}
    :a.detail==='target'||a.targetHand||itf(c)?{...(itf(c)?{me:{at:[-.068,.489,.133],palm:DOWN,aim:[.078,-.059,1]},other:{under:[-.084,-.003,.024],palm:[-.318,-.373,-1.008],aim:[-.45,-.503,1.171],open:'palm',bend:-10}}:{me:{body:true,at:[-.098,.329,.14],palm:DOWN,aim:[.033,-.446,1]},other:{body:true,under:[-.095,-.033,-.007],palm:[.361,-.259,-.79],aim:[-.329,.075,-.022],open:'palm',bend:7}}),drive:itf(c)?8:25,wind:{me:HIP,other:{at:[-.05,.33,.40],palm:BACK,aim:'guard',open:'palm'}},punch:true}
-   :{me:{at:[-.20,.50,.19],palm:DOWN,aim:[0,.12,1]},drive:25,wind:W.punch,punch:true},
+   :{me:{at:[-.22,.572,.072],palm:DOWN,aim:[0,.55,1]},drive:25,wind:W.elbowRound,punch:true},
  'upward-elbow':()=>({me:{at:[.16,.69,-.075],palm:[-.45,-.89,0],aim:[-.15,.55,.82]},square:true,wind:{me:{...HIP,palm:DOWN},other:{at:[-.04,.26,.40],palm:DOWN,aim:'guard'}},punch:true}),
  'double-side-elbow':()=>({both:{body:true,at:[.235,.345,.19],palm:DOWN,aim:[1,.02,-.05]},wind:W.level,square:true}),
 
@@ -339,7 +359,7 @@ function target(state,kind,a,c,s,mine,o){
 const CIRCLE=[.9,0,-.2,0,-.3];
 /** Where both hands draw back to on the way into a movement. A hand with nothing to do there stays, or goes by way of its
     hip. `steps`: whether the movement takes a step (then the hand not punching reaches out first; on the spot it keeps its
-    place). */
+    place); `slides`: whether only the front foot slides on. */
 export function windArms(actions,c,before,held){
  const state=blank();let any=false;
  for(const a of actions){
@@ -353,11 +373,18 @@ export function windArms(actions,c,before,held){
   const wound=side?{...cc,turn:0}:cc;   // a technique to the side winds up in front of the body, not along its own line
   // In the Kukkiwon forms a hand that ends open is open on the way too (it used to pop open in the last moment).
   const opens=sd=>{const held=c.tradition!=='wt'?null:spec.both??(sd===mine?spec.me:spec.other);return held&&held!==HIP&&typeof held==='object'?held.open:null;},shaped=(h,sd)=>h&&typeof h==='object'&&!h.open&&opens(sd)?{...h,open:opens(sd)}:h;
-  const set=(sd,h,sg)=>{if(h==='stay'||h==='hold'||(h.reach&&!c.steps)){keep(state,sd,before);return;}put(state,sd,place(shaped(h,sd),sd,sg,wound,null));};
+  // `line`: this hand is on the line of the target, however far the chest is still turned away from it (c.windYaw, form-motion.js).
+  const at=h=>h.line&&c.windYaw?{...wound,turn:wrap(c.chestYaw+turn-c.windYaw())}:wound;
+  const set=(sd,h,sg)=>{if(h==='stay'||h==='hold'||(h.reach&&!c.steps)){keep(state,sd,before);return;}put(state,sd,place(shaped(h,sd),sd,sg,at(h),null));};
+  // A hand with a technique of its own goes its own way, not the way of a hand that is only drawn back.
+  const busy=actions.some(x=>x!==a&&!hasNoHands(x)&&windSide(x,c)===o);
+  // `straight`: half way along the line from where the hand draws back to where it ends (and so much higher, m).
+  const between=(h,sd,from)=>{const m=scale(add(place(from,sd,s,at(from),null).pos,held.hands[sd]),.5);return {...h,body:true,at:[s*m[0],m[1]+h.straight,m[2]]};};
+  for(const [k,h] of Object.entries(w.via||{})){if(k==='other'&&busy)continue;const sd=k==='me'?mine:o;(state.via??={})[sd]=place(h.straight?between(h,sd,w[k]):h,sd,s,wound,null);}
   if(w.left){for(const sd of sides)set(sd,w[sd],sign(sd));continue;}
   if(w.both){for(const sd of sides)set(sd,w.both,sign(sd));continue;}
   set(mine,w.me,s);if(state.set[o])continue;
-  const h=w.other??'stay';if(h==='stay'||h==='hold'||h===HIP||(h.reach&&!c.steps))set(o,h,s);else settle(state,o,d=>place(shifted(shaped(h,o),d),o,s,wound,null));
+  const h=w.other??'stay';if(h==='stay'||h==='hold'||h===HIP||(h.reach&&!c.steps))set(o,h,s);else settle(state,o,d=>place(shifted(shaped(h,o),d),o,s,at(h),null));
  }
  if(!any){
   // Into a kick the hands go straight to their guard; with a fist or a hinge that goes out with the kick they first gather in
