@@ -77,11 +77,11 @@ export function decide(profileId, facts) {
   };
   // Techniques that score.
   if (technique === 'punch' && target === 'trunk' && contact) {
-    if (pss && judges) add(attacker, 1, 'PSS + judges', 'valid punch to the trunk protector', C.punch);
+    if (pss && judges) add(attacker, 1, 'PSS + judges', 'valid punch to the chest protector', C.punch);
   }
   if ((technique === 'kick' || technique === 'turning-kick') && target === 'trunk' && contact) {
     if (pss) {
-      add(attacker, 2, 'PSS', 'valid kick to the trunk protector', C.trunkKick);
+      add(attacker, 2, 'PSS', 'valid kick to the chest protector', C.trunkKick);
       if (technique === 'turning-kick' && judges) add(attacker, 2, 'judges', 'turning kick: the points are doubled', C.turning);
     } else warnings.push({by: 'PSS', why: 'the trunk PSS did not register a valid hit, so no points (and no turning bonus)', cite: C.noPss || C.trunkKick});
   }

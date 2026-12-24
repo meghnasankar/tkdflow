@@ -62,6 +62,7 @@ const FIRST={
  'breaking boards':'words /glossary.html#gyeokpa','practice sheet':'pages /companions.html','for teachers':'pages /school-forms.html','how long is a round':'pages /scoreboard.html','slow motion':'pages /start-here.html#sh-tools',
  uniform:'words /glossary.html#dobok','high section':'words /glossary.html#eolgul','korean numbers':'pages /glossary.html#g-counting','count to 10 in korean':'pages /glossary.html#g-counting',flashcards:'pages /words.html','what to bring':'pages /first-tournament.html#ft-parents-bring',cost:'pages /first-tournament.html#ft-parents-cost','how much does it cost':'pages /first-tournament.html#ft-parents-cost','entry fee':'pages /first-tournament.html#ft-parents-cost',
  'is it safe':'pages /first-tournament.html#ft-parents-safe','is taekwondo safe':'pages /first-tournament.html#ft-parents-safe','is it safe for kids':'pages /first-tournament.html#ft-parents-safe','is taekwondo dangerous':'pages /first-tournament.html#ft-parents-safe',hurt:'pages /first-tournament.html#ft-parents-safe','kicked in the head':'pages /first-tournament.html#ft-parents-safe',concussion:'pages /first-tournament.html#ft-parents-concussion',
+ 'sparring gear':'pages /first-tournament.html#ft-s4-gear','what to pack':'pages /first-tournament.html#ft-s4','first sparring match':'pages /first-tournament.html#ft-match',hogu:'words /glossary.html#hogu','body protector':'words /glossary.html#hogu',headgear:'words /glossary.html#meori-bohodae','head kick allowed':'pages /first-tournament.html#ft-parents-safe','am i allowed to kick to the head':'pages /first-tournament.html#ft-parents-safe',
  'in the ring':'pages /first-tournament.html#ft-ring','what if i forget my form':'pages /first-tournament.html#ft-ring',
  'beginner tournament':'pages /first-tournament.html#ft-parents-beginner','white belt tournament':'pages /first-tournament.html#ft-parents-beginner','how long does a tournament take':'pages /first-tournament.html#ft-parents-day','weigh in':'pages /first-tournament.html#ft-parents-day','korean commands':'pages /referee-guide.html#rg-commands',
  about:'pages /about.html','about us':'pages /about.html','about tkdflow':'pages /about.html','poomsae scoring':'pages /first-tournament.html#ft-judged',
@@ -129,7 +130,7 @@ test('a short word is no run of small words: “ATU” is not “At USA”, and 
  assert.deepEqual(group('dosan','pages')?.items.map(i=>i.href),group('do-san','pages').items.map(i=>i.href),'“dosan” is “Do-San” in a text too');
  const one=prepareSite({...index,forms:[],pages:[{url:'/a.html',title:'Guide',parts:[{at:'',title:'',text:'Look at a judge.'},{at:'b',title:'Bows',text:'The ATA bows first.'}]}],guides:[]});
  assert.deepEqual(searchSite(one,'ATA').groups.flatMap(g=>g.items.map(i=>i.title)),['Bows'],'in a text neither');
- for(const [q,name] of [['knifeh','Knifehand strike'],['frontk','Front kick'],['headgear','4 Pack your bag'],['at usa','How forms are judged: At USA Taekwondo events']])assert.ok(titles(q).includes(name),q);
+ for(const [q,name] of [['knifeh','Knifehand strike'],['frontk','Front kick'],['headgear','4 Pack your bag: For sparring'],['at usa','How forms are judged: At USA Taekwondo events']])assert.ok(titles(q).includes(name),q);
 });
 
 test('what the library has is said for a search about forms, not for one about events or rules',()=>{

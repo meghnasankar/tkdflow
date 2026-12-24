@@ -329,7 +329,7 @@ test('the arena can be inspected without pinching, and Next scenario takes focus
   assert.match(js, /prefers-reduced-motion: reduce/);
   assert.match(css, /\.rf-head \{[^}]*scroll-margin-top: 84px/, 'clears the sticky header');
   const first = SCENARIOS[0];
-  assert.equal(first.id, 'wt-trunk-kick'); assert.match(first.steps.join(' '), /lands on Hong’s red trunk protector at 1\.50 s/);
+  assert.equal(first.id, 'wt-trunk-kick'); assert.match(first.steps.join(' '), /lands on Hong’s red chest protector at 1\.50 s/);
   assert.doesNotMatch(JSON.stringify(SCENARIOS), /blue-and-red/);
 });
 
@@ -972,4 +972,40 @@ test('the guide behind “Referee training” sends those who look for the judgi
  const page=readFileSync(new URL('../referee-guide.html',import.meta.url),'utf8'),first=/<\/h1>\s*<p[^>]*>([^]*?)<\/p>/.exec(page)[1];
  assert.match(first,/about sparring/);assert.match(first,/href="\/first-tournament\.html#ft-judged"/);
  assert.match(readFileSync(new URL('../first-tournament.html',import.meta.url),'utf8'),/ id="ft-judged"/);
+});
+
+test('the guide says before the points what holds for young people and beginners, explains the sensors where they first stand, and calls the gear by one name',()=>{
+ const page=readFileSync(new URL('../referee-guide.html',import.meta.url),'utf8'),main=page.slice(page.indexOf('<main'),page.indexOf('</main>'));
+ const line=main.slice(0,main.indexOf('<caption>Valid points')).split('<p ').at(-1);
+ assert.match(line,/Under 12, or a teen with a color belt\?<\/strong>[^<]*light only or not allowed, depending on the event\. <a href="\/first-tournament\.html#ft-parents-head">/,'the last line above the table');
+ assert.match(line,/With light contact at USA Taekwondo and AAU, a turning kick to the head gives 3 points, not 6\. <span class="rg-ref">.*Art\. 3\.3\.2, p\. 4; AAU Art\. 22\.4\.1–22\.4\.2, p\. 60/,'the 6 in the table is not for them');
+ assert.match(readFileSync(new URL('../first-tournament.html',import.meta.url),'utf8'),/ id="ft-parents-head"/);
+ const text=main.replace(/<[^>]+>/g,'');
+ assert.ok(text.indexOf('Sensors (PSS) in the chest protector (hogu), the socks and the head protector')===text.indexOf('PSS')-'Sensors ('.length,'where PSS first stands');
+ assert.deepEqual(text.match(/\S+ \S+ trunk protector/g),['rules call trunk protector'],'the word of the rules only as such');
+});
+
+test('the referee’s words: each with its Korean letters and what it means, and a button to hear it where the device has a Korean voice',async()=>{
+ const page=readFileSync(new URL('../referee-guide.html',import.meta.url),'utf8'),part=page.slice(page.indexOf('id="rg-commands"'),page.indexOf('</section>',page.indexOf('id="rg-commands"')));
+ const rows=[...part.matchAll(/<div><dt>([^<]+) <span lang="ko">([^<]+)<\/span><\/dt><dd>([\s\S]*?)<\/dd><\/div>/g)].map(m=>[m[1],m[2],m[3]]);
+ const terms=new Map(JSON.parse(readFileSync(new URL('../data/glossary.json',import.meta.url),'utf8')).terms.map(t=>[t.term,t.hangul]));
+ assert.equal(rows.length,15);let known=0;for(const [name,ko] of rows)if(terms.has(name)){known+=1;assert.equal(ko,terms.get(name),name);}assert.equal(known,10,'the same letters as in the glossary');
+ assert.match(rows.find(r=>r[0]==='Kye-shi')[2],/one minute for first aid/);assert.match(rows.find(r=>r[0]==='Shi-gan')[2],/stops the match with it to ask the judges/);
+ assert.match(page,/<script type="module" src="\/js\/pages\/referee-guide\.js"><\/script>/);
+ const {installDom}=await import('./helpers/mini-dom.mjs'),{parseInto}=await import('./helpers/mini-html.mjs');
+ for(const voices of [[{lang:'ko-KR',name:'Yuna',localService:true}],[]]){
+  const env=installDom({url:'https://tkdflow.com/referee-guide.html'}),was=['speechSynthesis','SpeechSynthesisUtterance'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]),said=[];
+  try{
+   parseInto(env.doc,env.doc.body,page.slice(page.indexOf('<main'),page.indexOf('</main>')+7));
+   Object.defineProperty(globalThis,'speechSynthesis',{configurable:true,value:{getVoices:()=>voices,speak:u=>{said.push(u.text);setTimeout(()=>{u.onstart?.();u.onend?.();});},cancel(){},speaking:false,pending:false}});
+   Object.defineProperty(globalThis,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text;}}});
+   await import(`../js/pages/referee-guide.js?run=${voices.length}`);await new Promise(done=>setTimeout(done,voices.length?60:3200));
+   const buttons=env.doc.querySelectorAll('.rg-commands button'),note=env.doc.getElementById('rg-hear-note');
+   assert.equal(note.hidden,false);
+   if(!voices.length){assert.equal(buttons.length,0);assert.match(note.textContent,/found no Korean voice/);continue;}
+   assert.match(note.textContent,/Press again to hear one more slowly/);assert.deepEqual(buttons.map(b=>b.getAttribute('aria-label')),rows.map(r=>`Hear ${r[0]}`));
+   buttons[2].click();await new Promise(done=>setTimeout(done,20));assert.deepEqual(said,['차렷']);
+   buttons[14].click();await new Promise(done=>setTimeout(done,150));assert.deepEqual(said.slice(1),'하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열'.split(' '));
+  }finally{for(const [k,d] of was)if(d)Object.defineProperty(globalThis,k,d);else delete globalThis[k];env.restore();}
+ }
 });

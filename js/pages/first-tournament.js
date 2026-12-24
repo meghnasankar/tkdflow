@@ -2,7 +2,7 @@
    shown). With it, visitors filter by organization and discipline, share the
    view by URL, keep browser-only ticks per view, and print the selected
    checklist. No account client, personal data or network request is used. */
-import {parseContext,contextQuery,contextKey,contextLabel,DEFAULT_CONTEXT,parseScope,applies,progressText,createChecklistStore,storageMessage,ORGS,DISCIPLINES,STORAGE_KEY} from '../lib/tournament-guide.js';
+import {parseContext,contextQuery,contextKey,contextLabel,DEFAULT_CONTEXT,parseScope,applies,pageOrg,progressText,createChecklistStore,storageMessage,ORGS,DISCIPLINES,STORAGE_KEY} from '../lib/tournament-guide.js';
 
 const $=id=>document.getElementById(id);
 const items=[...document.querySelectorAll('#ft-checklist li[data-item]')];
@@ -30,9 +30,12 @@ function updateElsewhere(){
 }
 function render(){
  $('ft-org').value=ctx.org;$('ft-discipline').value=ctx.discipline;
- for(const el of scoped)el.hidden=!applies(scopeOf(el),ctx);
- for(const el of chosen)el.hidden=el.dataset.chosen!==ctx.org;
- $('ft-parents-choice').hidden=ctx.org==='all';$('ft-parents-choice-text').textContent=`Here the facts about ${ORGS[ctx.org].label} come first.`;
+ const page={...ctx,org:pageOrg(ctx.org)};
+ for(const el of scoped)el.hidden=!applies(scopeOf(el),page);
+ for(const el of chosen)el.hidden=el.dataset.chosen!==ctx.org&&el.dataset.chosen!==page.org;
+ $('ft-context-follows').hidden=ctx.org==='school';
+ $('ft-parents-choice').hidden=ctx.org==='all';
+ $('ft-parents-choice-text').textContent=ctx.org==='school'?'Your school or the organizer sets the rules. These are examples from four organizations.':`Here the facts about ${ORGS[ctx.org].label} come first.`;
  for(const link of plans)link.setAttribute('href',`/belt-test.html?for=tournament${ctx.org==='ata'?'&org=ata':''}#bt-plan`);   // the plan knows ATA too; the other organizations are not one style there
  const ticks=store.get(contextKey(ctx));
  for(const li of items){
@@ -49,16 +52,17 @@ function unfold(){
  if(!target)return;
  const folds=[];for(let fold=target.closest('.ft-fold');fold;fold=fold.parentNode.closest('.ft-fold'))folds.push(fold);
  const part=target.closest('.ft-judge')||target.closest('.ft-org')||target,own=[...part.children].filter(child=>child.matches('.ft-fold'));
- if(own.length===1)folds.push(own[0]);   // a part with several, like the one for parents, is read without them
+ // A part with several, like the one for parents, is read without them. So is a fold for one organization that is not chosen: it stands beside the text for the others.
+ if(own.length===1&&(!own[0].dataset.org||parseScope(own[0].dataset.org).includes(ctx.org)))folds.push(own[0]);
  const closed=folds.filter(fold=>!fold.open);for(const fold of closed)fold.open=true;
  if(closed.length)target.scrollIntoView();   // the page has grown while the browser was on its way, or it found nothing in a closed fold
 }
-/** What happens in the ring at the chosen organization is open: it is one list then, and no longer a choice of five. */
+/** What happens in the ring at the chosen organization is open, for forms and for sparring: it is one list then, and no longer a choice of five. */
 let ringOf='all';
 function openRing(){
  if(ctx.org===ringOf)return;   // a fold that the reader has closed stays closed
  ringOf=ctx.org;
- for(const fold of document.querySelectorAll('#ft-ring .ft-fold'))fold.open=ctx.org!=='all'&&parseScope(fold.dataset.org).includes(ctx.org);
+ for(const fold of document.querySelectorAll('#ft-ring .ft-fold,#ft-match .ft-fold'))fold.open=ctx.org!=='all'&&parseScope(fold.dataset.org).includes(ctx.org);
 }
 /** The part for parents above the lists grows and shrinks with the choice. Safari does not follow, so the list that was used is put back to its place. */
 function setContext(next,used=null){

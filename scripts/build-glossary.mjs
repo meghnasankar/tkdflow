@@ -151,7 +151,7 @@ ${list(false)}
 ${list(true)}
 </ul>
 <p>There is more than one ITF federation, and they spell some words in different ways. Each ITF word stands in at least two of these lists. The Korean letters follow the Czech and the Japanese list; for some words we put them together from the parts these lists print.</p>
-<p>The page numbers are those of the PDF file, not the printed ones. The dictionary gives no spelling in English letters. Where only the dictionary is named, the spelling follows <a href="https://www.korean.go.kr/front_eng/roman/roman_01.do" rel="noopener">Korea’s official rules for writing Korean in English letters</a>.</p>
+<p>The page numbers are those of the PDF file, not the printed ones. The dictionary gives no spelling in English letters. The rules give the names of the sparring gear only in Korean letters. For these, and where only the dictionary is named, the spelling follows <a href="https://www.korean.go.kr/front_eng/roman/roman_01.do" rel="noopener">Korea’s official rules for writing Korean in English letters</a>.</p>
 </section>`;
 }
 

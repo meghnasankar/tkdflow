@@ -155,7 +155,6 @@ test('content keeps organizations distinct and avoids unsupported or universal c
  assert.match(text,/current online coach certification and an event coaching pass/);
  assert.match(text,/Ask your instructor whether a local or open event suits your first tournament\./);
  assert.doesNotMatch(text,/Most students start|most welcoming/);
- assert.match(text,/head protector, chest protector, mouthguard, forearm and shin\/instep guards and groin protection; electronic scoring socks or gloves only where the event requires them/);
  assert.doesNotMatch(text,/\b(Adidas|Daedo|KP&P|KPNP|Mooto|Century|Macho|Hayabusa|Proforce)\b/i,'no brand claims');
  // Prices stand only in the part for parents, as examples of one event each; the signs of a concussion only there too, from the CDC.
  const elsewhere=[main.slice(0,main.indexOf('id="ft-parents"')),main.slice(main.indexOf('id="ft-checklist"'))].join(' ').replace(/<ul class="ft-sources">[\s\S]*?<\/ul>/,'').replace(/<[^>]+>/g,' ');
@@ -184,7 +183,7 @@ test('ATA has a card, a choice and checklist points of its own, and is kept apar
  assert.match(text,/It is not ATU \(American Taekwondo United\)/);assert.match(plain(part('id="ft-org-atu"','</article>')),/It is not the ATA \(American Taekwondo Association/);
  for(const fact of [/current ATA membership, you train regularly at an ATA-licensed school or club, and your instructor agrees/,/Class C is an in-school tournament, only for students of the school owner or owners who hold it\. Classes A and B are regional/,/needs an account at ATAezsignup/,/sign up by 8:00 a\.m\. Central Time on the Wednesday before\. After that you can still sign up at the event, at a higher price/,/traditional forms, traditional weapons, combat weapons sparring, point sparring or one-steps/,/white belts do not need the patch/,/do not give the schedule or the fee of each event\. The school or host decides/])assert.match(text,fact);
  for(const href of ['https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/','https://atamartialarts.com/events/tournament-faqs/','https://www.ataezsignup.com/','/competitions.html?organization=ATA&amp;status=all'])assert.ok(card.includes(`href="${href}"`),href);
- assert.deepEqual(items.filter(i=>i.orgs.includes('ata')).map(i=>i.id),['ata-class','ata-registration','ata-sparring-gear']);
+ assert.deepEqual(items.filter(i=>i.orgs.includes('ata')).map(i=>i.id),['ata-class','ata-registration','ata-hand-pads','ata-foot-pads','ata-sparring-gear']);
  assert.equal(items.filter(i=>i.orgs.includes('ata')&&i.orgs.includes('atu')).length,0);
  // The rules name a closing date for regional tournaments, so nothing on the page may deny it.
  assert.doesNotMatch(text,/no closing date/);assert.match(plain(items.find(i=>i.id==='ata-registration').body),/regional tournament, do it by 8:00 a\.m\. Central Time on the Wednesday before/);
@@ -634,7 +633,7 @@ test('page: the steps of the chosen organization are open, one list and not five
   $('ft-org').value='all';$('ft-org').dispatchEvent(env.event('change',{bubbles:true}));assert.deepEqual(state(env),{ata:false,usatkd:false,aau:false,itf:false});
  });
  assert.match(read('css/tournament.css').split('@media print')[1],/#ft-ring/,'the printed checklist does not grow');
- assert.match(read('css/tournament.css').split('@media print')[1],/\.ft-read-here \{ display: none/);assert.equal(html.split('<li class="ft-read-here"').length-1,3,'nor its list of sources');
+ assert.match(read('css/tournament.css').split('@media print')[1],/\.ft-read-here \{ display: none/);assert.equal(html.split('<li class="ft-read-here"').length-1,4,'nor its list of sources');
 });
 
 test('the guide leads to the plan for the weeks before, and says what the classes of ATA tournaments are',()=>{
@@ -673,5 +672,86 @@ test('page: with ATA chosen the ways to the plan say so, and without it they are
   const plans=()=>env.doc.querySelectorAll('#main a').map(a=>a.getAttribute('href')).filter(href=>/^\/belt-test\.html\?for=/.test(href));
   assert.deepEqual(plans(),Array(3).fill('/belt-test.html?for=tournament&org=ata#bt-plan'));
   $('ft-org').value='aau';$('ft-org').dispatchEvent(env.event('change',{bubbles:true}));assert.deepEqual(plans(),Array(3).fill('/belt-test.html?for=tournament#bt-plan'),'an AAU event has forms of every style');
+ });
+});
+
+/* ── the first sparring match, the gear one by one, and a school's own tournament ─────────── */
+test('the first sparring match: the steps in their order with the referee’s words, points, penalties and what to do when something hurts, for Olympic-style and for ATA',()=>{
+ const match=part('id="ft-match"','  </section>');
+ assert.ok(main.indexOf('id="ft-ring"')<main.indexOf('id="ft-match"')&&main.indexOf('id="ft-match"')<main.indexOf('id="ft-levels"'),'beside the part about forms');
+ assert.match(match,/^id="ft-match"[^>]* data-discipline="sparring">/);
+ const order=(text,...steps)=>{let at=-1;for(const step of steps){const next=text.indexOf(step,at+1);assert.ok(next>at,step);at=next;}};
+ const olympic=match.slice(0,match.indexOf('<details')),ata=match.slice(match.indexOf('<details'));
+ order(plain(olympic),'USA Taekwondo’s rules for 2027','Your gear is checked','“Chung” (blue), “Hong” (red)','head protector under your left arm','“Cha-ryeot” (attention), “Kyeong-rye” (bow)','Then put on your head protector','“Joon-bi” (ready), “Shi-jak” (start)','“Kal-yeo” (break)','“Kye-sok” (continue)','“Keu-man” (stop)','Rest with your coach','“Chung seung” means that blue wins','“Hong seung” that red wins','What gives points','What costs points','“Gam-jeom”','If something hurts','Stop, and tell the referee, your coach or the event’s doctor','“Kye-shi” (injury time-out)');
+ assert.ok(plain(olympic).includes('Arts. 4.5, 7, 10–12, 14 and 19, pp. 9–47'));
+ // The points are those of the referee guide's table.
+ const points=[...read('referee-guide.html').split('<caption>Valid points')[1].split('</table>')[0].matchAll(/<tr><td>([^<]+)<\/td><td>(\d)/g)].map(m=>[m[1],m[2]]);
+ assert.deepEqual(points.slice(0,4),[['Punch to the chest protector','1'],['Kick to the chest protector','2'],['Kick to the head','3'],['Turning kick to the chest protector','4']]);
+ assert.match(plain(olympic),/Chest protector \(hogu\): a punch gives 1 point, a kick 2, and a turning kick, such as a back kick, 4\./);
+ assert.match(olympic,/Kick to the head:<\/strong> 3 points, where it is allowed\.[^]*?light only or not allowed, depending on the event\. <a href="#ft-parents-head">See the table<\/a>\. With light contact, a turning kick gives 3 too\./,'beside the points of the kick');
+ assert.match(plain(olympic),/What costs points “Gam-jeom”.*A kick to the head costs a point too if it is too hard or not allowed\. If something hurts/,'the penalty that a young beginner meets first');
+ assert.match(olympic,/<p class="ft-ref">[^]*Modified_Head_Contact_Rules_11302026\.pdf">head contact rules<\/a>, Arts\. 2–3, pp\. 2–6</);
+ // Each link to the referee guide leads to the part that it names.
+ const guide=read('referee-guide.html'),aau=match.match(/<span data-chosen="aau" hidden>([^]*?)<\/span>/)[1];
+ assert.deepEqual([...aau.matchAll(/#([\w-]+)">([^<]+)</g)].map(m=>[m[2],guide.match(new RegExp(`<h[23] id="${m[1]}(?:-title)?">([^<]+)<`))[1]]),[['the rounds and ties','What AAU does differently'],['contact to the head','AAU youth and Grassroot divisions']]);
+ order(plain(ata),'a judge checks that you are wearing all the gear','Yes, ma’am','“Break”','five points','two minutes','next point wins','jumping kick 2','2 points, jumping 3','A hand to the head','second time, you are out','The medical team');
+ for(const style of [olympic,ata])assert.match(style,/<p class="ft-ref"><a href="https:/);
+ for(const s of plain(match).split(/(?<=[.:?])\s/))assert.ok(s.split(' ').length<=26,`short sentences: ${s}`);
+ assert.doesNotMatch(plain(match),/!/);
+ for(const [from,to] of [['class="ft-toc"','</nav>'],['class="ft-to-parents"','</p>']])assert.match(part(from,to),/data-discipline="sparring">[^]*?href="#ft-match"/);
+});
+
+test('page: a link to the first match opens the ATA rules only for somebody who has chosen ATA or asks for them',async()=>{
+ for(const [address,open] of [['#ft-match',false],['?org=school#ft-match',false],['?org=ata#ft-match',true],['#ft-match-ata',true],['#ft-match-ata-points',true]])await opened(address,(env,$)=>assert.equal(Boolean($('ft-match-ata').open),open,address));
+ await opened('?org=ata#ft-match',(env,$)=>{$('ft-match-ata').open=false;env.win.dispatchEvent(env.event('hashchange'));assert.equal($('ft-match-ata').open,true,'closed, and asked for again');});
+});
+
+test('page: the sparring part goes with forms alone; with ATA chosen its fold is open and stands alone; the printed checklist does not have it',async()=>{
+ const shown=(env,$)=>[$('ft-match').hidden,$('ft-match-olympic').hidden,$('ft-match-ata').hidden,Boolean($('ft-match-ata').open)].map(Boolean);
+ await opened('',(env,$)=>assert.deepEqual(shown(env,$),[false,false,false,false]));
+ await opened('?discipline=forms',(env,$)=>assert.equal($('ft-match').hidden,true));
+ await opened('?org=ata',(env,$)=>assert.deepEqual(shown(env,$),[false,true,false,true]));
+ await opened('?org=aau',(env,$)=>assert.deepEqual(shown(env,$),[false,false,true,false]));
+ assert.match(read('css/tournament.css').split('@media print')[1],/#ft-match,[^{]*\{ display: none/);
+});
+
+test('the bag: one checkbox for each piece of sparring gear, under a heading of its own; an old checkmark keeps its item and its meaning',async()=>{
+ const gear=part('class="ft-gear"','</div>'),ids=[...gear.matchAll(/data-item="([^"]+)"/g)].map(m=>m[1]);
+ assert.match(gear,/^class="ft-gear" data-discipline="sparring">\s*<h4 id="ft-s4-gear">For sparring<\/h4>/);
+ assert.deepEqual(ids,['pack-chest','pack-head','pack-mouthguard','pack-groin','pack-forearm','pack-shin','pack-gloves','pack-socks','ata-hand-pads','ata-foot-pads','ata-sparring-gear','pack-equipment']);
+ const said=Object.fromEntries(ids.map(id=>[id,plain(items.find(i=>i.id===id).body)]));
+ for(const [id,word] of Object.entries({'pack-chest':/^Chest protector \(hogu\)/,'pack-head':/^Head protector/,'pack-mouthguard':/^Mouthguard/,'pack-groin':/^Groin guard/,'pack-forearm':/^Forearm guards/,'pack-shin':/^Shin guards, and instep/,'pack-gloves':/^Gloves, if/,'pack-socks':/^Sensing socks, only if/}))assert.match(said[id],word);
+ for(const piece of [/hand pads/,/foot pads/,/mouth/i])assert.doesNotMatch(said['ata-sparring-gear'],piece,'no piece stands in the bag twice');
+ for(const own of [/face shield/,/black, with the ATA logo/,/Boys and men must wear a groin guard/])assert.match(said['ata-sparring-gear'],own);
+ assert.match(said['pack-equipment'],/^All the protective equipment that the organizer and your coach list, labeled with your name\./,'what it stood for before the pieces had their own');
+ for(const [from,to] of [['class="ft-toc"','</nav>'],['class="ft-to-parents"','</p>']])assert.match(part(from,to),/href="#ft-s4">[Ww]hat to pack</);
+ const env=installDom({url:'https://tkdflow.com/first-tournament.html?discipline=sparring'}),$=id=>env.doc.getElementById(id);
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,contexts:{'all:sparring':['pack-water','pack-equipment']}}));
+  parseInto(env.doc,env.doc.body,html.slice(html.indexOf('<main'),html.indexOf('</main>')+7));await import(`../js/pages/first-tournament.js?run=${Date.now()}gear`);await settle(4);
+  const ticked=()=>env.doc.querySelectorAll('#ft-checklist input').filter(i=>i.checked).map(i=>i.id.slice(5));
+  assert.deepEqual(ticked(),['pack-water','pack-equipment']);
+  $('ft-i-pack-head').checked=true;$('ft-i-pack-head').dispatchEvent(env.event('change',{bubbles:true}));
+  assert.deepEqual(JSON.parse(localStorage.getItem(STORAGE_KEY)).contexts['all:sparring'],['pack-water','pack-head','pack-equipment']);
+ }finally{env.restore();}
+ await opened('?org=ata&discipline=sparring',env=>assert.deepEqual(env.doc.querySelectorAll('.ft-gear li').filter(li=>!li.hidden).map(li=>li.dataset.item),['pack-chest','pack-head','pack-mouthguard','pack-groin','ata-hand-pads','ata-foot-pads','ata-sparring-gear','pack-equipment'],'ATA has pads for hands and feet and asks for no forearm guards'));
+ await opened('?discipline=forms',env=>assert.equal(env.doc.querySelector('.ft-gear').hidden,true));
+});
+
+test('a school’s own tournament, or not known yet: a choice that keeps its address and its checkmarks and leaves out what one organization asks for',async()=>{
+ assert.match(main,/<option value="school">A school’s own tournament, or I don’t know yet<\/option>/);
+ assert.deepEqual(parseContext('?org=school&discipline=sparring'),{org:'school',discipline:'sparring'});assert.equal(contextQuery({org:'school',discipline:'both'}),'?org=school');
+ assert.equal(eventsHref('school'),'/competitions.html');
+ const store=createChecklistStore(memoryStorage());assert.equal(store.set('school:both',['pack-water']),true);
+ await opened('?org=school',(env,$)=>{
+  const shown=new Set(env.doc.querySelectorAll('#ft-checklist li[data-item]').filter(li=>!li.hidden).map(li=>li.dataset.item));
+  for(const i of items)assert.equal(shown.has(i.id),i.orgs.length!==1,i.id);
+  assert.ok(!shown.has('usat-sport80')&&!shown.has('ata-sparring-gear')&&shown.has('pay-forms')&&shown.has('pack-shin'));
+  assert.equal($('ft-org').value,'school');assert.match($('ft-progress').textContent,/School tournament, or not known yet/);
+  // The rest of the page has the examples of all four, and says so.
+  assert.equal($('ft-parents-head').querySelectorAll('tbody tr').filter(r=>!r.hidden).length,6);for(const id of ['ft-org-ata','ft-org-aau','ft-match-ata','ft-ring-itf'])assert.ok(!$(id).hidden,id);
+  assert.match(seen(env,'ft-parents-cost'),/In the five examples below/);assert.equal($('ft-parents-choice-text').textContent,'Your school or the organizer sets the rules. These are examples from four organizations.');
+  assert.match(words($('ft-context')),/Ask the school whose rules it uses/);assert.doesNotMatch(words($('ft-context')),/follows your choice/);
+  $('ft-org').value='aau';$('ft-org').dispatchEvent(env.event('change',{bubbles:true}));assert.equal(env.location.search,'?org=aau');assert.doesNotMatch(words($('ft-context')),/Ask the school/);
  });
 });

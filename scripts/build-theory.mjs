@@ -58,6 +58,7 @@ const BASIC = ['counting', 'form-numbers', 'commands', 'dojang-words', 'training
 /** From which form on a word is asked: its place among the forms of the style, or null for a word beyond them. */
 function levelOf(term, group, org, order) {
   if (BASIC.includes(group)) return 0;
+  if (group === 'gear') return null;   // for a tournament: we found no belt test that asks for the names of sparring gear
   const example = term.example && order.indexOf(term.example.href.match(/^\/([\w-]+)\.html/)?.[1]);
   if (org === 'itf') {
     const page = term.refs.find((r) => r.source === 'itf-nz-sheets')?.page ?? (Number.parseInt(term.refs.find((r) => r.source === 'itf-oxford')?.word, 10) - 1 || 0);

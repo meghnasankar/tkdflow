@@ -29,6 +29,7 @@
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/content.css">
 <link rel="stylesheet" href="/css/referee.css">
+<script type="module" src="/js/pages/referee-guide.js"></script>
 </head><body data-page="referee" data-paper="own">
 <!-- layout:header -->
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -79,7 +80,7 @@
   <section class="content-section" id="rg-officials" aria-labelledby="rg-officials-title">
    <h2 id="rg-officials-title">Who decides what</h2>
    <ul class="rg-list">
-    <li><strong>Sensors (PSS)</strong> in the trunk and head protectors decide whether a kick lands on a scoring area with a proper level of impact. Coaches can’t challenge those determinations by video replay; the one exception is a kick to the head that scores no point, which only the center referee may ask the Review Jury to check. <span class="rg-ref">WT Art. 12.2.3, p. 33; Art. 21.3.2, p. 63</span></li>
+    <li><strong>Sensors (PSS)</strong> in the chest protector (hogu), the socks and the head protector decide whether a kick lands on a scoring area with a proper level of impact. Coaches can’t challenge those determinations by video replay; the one exception is a kick to the head that scores no point, which only the center referee may ask the Review Jury to check. <span class="rg-ref">WT Art. 12.2.3, p. 33; Art. 21.3.2, p. 63</span></li>
     <li><strong>Judges</strong> mark valid points with hand-held scoring devices. They validate punches (with sensing gloves, the PSS detects the impact and the judges confirm the technique) and add the extra points for turning kicks once the PSS has scored the kick. Without PSS, judges score everything. <span class="rg-ref">WT Art. 13.1–13.2, p. 35; Art. 20.3.2.2, p. 59</span></li>
     <li><strong>The center referee</strong> controls the match, gives every command, and declares penalties, the winner and any retirement. In principle the referee doesn’t award points, but must convene the judges and correct a score when two corner judges ask for it. <span class="rg-ref">WT Art. 20.3.2.1, p. 59; Art. 14.1, p. 37</span></li>
     <li><strong>The Review Jury</strong> reviews instant video replays and tells the referee the decision within 30 seconds; <strong>the Technical Assistant</strong> watches that scores, penalties and time are shown correctly and keeps a paper record. <span class="rg-ref">WT Art. 20.3.2.3–20.3.2.4, p. 59</span></li>
@@ -102,15 +103,16 @@
 
   <section class="content-section" id="rg-scoring" aria-labelledby="rg-scoring-title">
    <h2 id="rg-scoring-title">What scores</h2>
-   <p><strong>Permitted:</strong> a straight punch with the knuckles of a tightly clenched fist, and kicks with any part of the foot below the ankle bone. Punches and kicks may target the trunk protector (not the spine); only kicks may target the head, above the collarbone. <span class="rg-ref">WT Art. 11, p. 32</span></p>
+   <p><strong>Permitted:</strong> a straight punch with the knuckles of a tightly clenched fist, and kicks with any part of the foot below the ankle bone. Punches and kicks may target the chest protector, which the rules call trunk protector (not the spine); only kicks may target the head, above the collarbone. <span class="rg-ref">WT Art. 11, p. 32</span></p>
+   <p class="rg-head"><strong>Under 12, or a teen with a color belt?</strong> Then, in Olympic-style sparring, contact to the head is light only or not allowed, depending on the event. <a href="/first-tournament.html#ft-parents-head">See the table for each organization</a>. With light contact at USA Taekwondo and AAU, a turning kick to the head gives 3 points, not 6. <span class="rg-ref"><a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt5089793bfec99d7c/6b0d93669d4b522ca649394a/USATKD_Kyorugi_Modified_Head_Contact_Rules_11302026.pdf">USA Taekwondo head contact rules</a>, Art. 3.3.2, p. 4; AAU Art. 22.4.1–22.4.2, p. 60</span></p>
    <div class="table-frame"><table class="rg-table">
     <caption>Valid points (WT Art. 12.3, p. 33)</caption>
     <thead><tr><th scope="col">Technique</th><th scope="col">Points</th><th scope="col">Decided by</th></tr></thead>
     <tbody>
-     <tr><td>Punch to the trunk protector</td><td>1</td><td>PSS impact + judges</td></tr>
-     <tr><td>Kick to the trunk protector</td><td>2</td><td>PSS</td></tr>
+     <tr><td>Punch to the chest protector</td><td>1</td><td>PSS impact + judges</td></tr>
+     <tr><td>Kick to the chest protector</td><td>2</td><td>PSS</td></tr>
      <tr><td>Kick to the head</td><td>3</td><td>PSS (judges if no head PSS)</td></tr>
-     <tr><td>Turning kick to the trunk</td><td>4</td><td>PSS scores the kick; judges add 2</td></tr>
+     <tr><td>Turning kick to the chest protector</td><td>4</td><td>PSS scores the kick; judges add 2</td></tr>
      <tr><td>Turning kick to the head</td><td>6</td><td>PSS scores the kick; judges add 3</td></tr>
      <tr><td>Each Gam-jeom against the opponent</td><td>1 (2 in the cases below)</td><td>Referee</td></tr>
     </tbody>
@@ -175,15 +177,24 @@
   <section class="content-section" id="rg-commands" aria-labelledby="rg-commands-title">
    <h2 id="rg-commands-title">Commands</h2>
    <dl class="rg-commands">
-    <dt>Chung, Hong</dt><dd>Call to the blue and red contestants, at the start and the end.</dd>
-    <dt>Cha-ryeot · Kyeong-rye</dt><dd>Attention · bow.</dd>
-    <dt>Joon-bi · Shi-jak</dt><dd>Ready · start.</dd>
-    <dt>Keu-man</dt><dd>Stop: the end of a round.</dd>
-    <dt>Kal-yeo · Kye-sok</dt><dd>Break (the clock stops) · continue (the clock restarts).</dd>
-    <dt>Chung Seung · Hong Seung</dt><dd>Blue wins · red wins.</dd>
-    <dt>Ha-nah … Yeol</dt><dd>The count, one to ten, after a knock-down.</dd>
+    <div><dt>Chung <span lang="ko">청</span></dt><dd>Blue. Called at the start and at the end.</dd></div>
+    <div><dt>Hong <span lang="ko">홍</span></dt><dd>Red.</dd></div>
+    <div><dt>Cha-ryeot <span lang="ko">차렷</span></dt><dd>Attention.</dd></div>
+    <div><dt>Kyeong-rye <span lang="ko">경례</span></dt><dd>Bow.</dd></div>
+    <div><dt>Joon-bi <span lang="ko">준비</span></dt><dd>Ready.</dd></div>
+    <div><dt>Shi-jak <span lang="ko">시작</span></dt><dd>Start.</dd></div>
+    <div><dt>Kal-yeo <span lang="ko">갈려</span></dt><dd>Break: stop at once. The clock stops too.</dd></div>
+    <div><dt>Kye-sok <span lang="ko">계속</span></dt><dd>Continue. The clock runs again.</dd></div>
+    <div><dt>Keu-man <span lang="ko">그만</span></dt><dd>Stop: the end of a round.</dd></div>
+    <div><dt>Gam-jeom <span lang="ko">감점</span></dt><dd>Penalty: one point for the other side, <a href="#rg-penalties">sometimes two</a>.</dd></div>
+    <div><dt>Kye-shi <span lang="ko">계시</span></dt><dd>Injury time-out: one minute for first aid.</dd></div>
+    <div><dt>Shi-gan <span lang="ko">시간</span></dt><dd>Time. In the Korean text of the rules, the referee stops the match with it to ask the judges.</dd></div>
+    <div><dt>Chung Seung <span lang="ko">청승</span></dt><dd>Blue wins.</dd></div>
+    <div><dt>Hong Seung <span lang="ko">홍승</span></dt><dd>Red wins.</dd></div>
+    <div><dt>Ha-nah to Yeol <span lang="ko">하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열</span></dt><dd>The count, one to ten, after a knock-down.</dd></div>
    </dl>
-   <p class="rg-ref-line">WT Art. 10.4, p. 29; Art. 18 Explanation #2, p. 53. The referee also declares “Kye-shi” and “Shi-gan”; see WT Art. 20.3.2.1.2, p. 59, for the full list.</p>
+   <p class="hear-note" id="rg-hear-note" hidden>Your device reads the words. Press again to hear one more slowly. A referee may say it a little differently.</p>
+   <p class="rg-ref-line">WT Art. 10.4, p. 29; Art. 14.1–14.3, p. 37; Art. 18.1, p. 51, and Explanation #2, p. 53; Art. 19.1, p. 55; Art. 20.3.2.1.2, p. 59, and the Korean guideline, p. 62</p>
   </section>
 
   <section class="content-section" id="rg-stoppages" aria-labelledby="rg-stoppages-title">
