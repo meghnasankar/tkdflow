@@ -4,11 +4,11 @@
   "sources": [
     {
       "url": "https://itkdc.com/wp-content/uploads/patterns/joong-gun-pattern.pdf",
-      "title": "NP/Intrepid Joong-Gun numbered school curriculum"
+      "title": "NP/Intrepid: the school’s numbered movements of Joong-Gun"
     },
     {
       "url": "https://southburytkd.com/Media/Patterns/Joong-Gun.pdf",
-      "title": "Southbury Taekwon-Do source crosscheck for counts 18/27 (2026)"
+      "title": "Southbury Taekwon-Do: Joong-Gun (to compare movements 18 and 27, 2026)"
     }
   ],
   "ready": "closed-B",
@@ -595,5 +595,5 @@
   "returnFoot": "left",
   "returnHeading": 0,
   "movementCount": 32,
-  "referenceLabel": "NP/Intrepid Joong-Gun numbered school curriculum"
+  "referenceLabel": "NP/Intrepid: the school’s numbered movements of Joong-Gun"
 }

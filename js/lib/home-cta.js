@@ -4,8 +4,8 @@
    previous signup, member or setup banner never lingers; on first load it matches
    the static banner in index.html, so nothing flashes. */
 export const LIBRARY_CTA=Object.freeze({kind:'library',title:'Keep learning at your own pace',
- text:'Explore full-body animations, discussion guides and the worldwide events calendar. All learning resources are free to browse.',
- actions:[{href:'/forms.html',label:'Browse the forms library',primary:true},{href:'/about.html',label:'Project status'}]});
+ text:'Study the 3D lessons, read the guides, or find an event. All of it is free.',
+ actions:[{href:'/forms.html',label:'Browse the forms library',primary:true},{href:'/about.html',label:'About TKDflow'}]});
 
 /** state: a LearningState snapshot. Always returns a banner; loading gets the library banner. */
 export function homeCta(state,{configured,signupEnabled}){

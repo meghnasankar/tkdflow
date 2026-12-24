@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { createFormMotion } from '../js/animation/form-motion.js';
 import * as TAEGEUK_1 from '../js/animation/taegeuk-1-motion.js';
 import { buildTechniqueCues, buildTechniqueIndex, lessonPoses } from './build-technique-index.mjs';
+import { titleOf } from '../js/lib/form-name.js';
 import { TECHNIQUES, STANCES } from '../js/lib/move-quiz.js';
 
 const ROOT = new URL('..', import.meta.url);
@@ -111,7 +112,7 @@ export function buildMoveQuiz(forms = JSON.parse(read('data/forms.json'))) {
       const said = technique && inWords(line, technique), lead = plan.entry?.lead === 'right' ? 1 : -1;
       moves.push([n, technique, stance, technique ? startTurn(motion, plan, technique, id) : 0, stance ? lead * STANCE_TURN[plan.entry.stance] || 0 : 0, line, said === line ? true : said]);
     });
-    return { id: form.id, name: form.name, style: form.category, url: `/${form.lessonUrl}`, moves };
+    return { id: form.id, name: titleOf(form), style: form.category, url: `/${form.lessonUrl}`, moves };
   }) };
 }
 export const render = (quiz) => `{"version":${quiz.version},"forms":[\n${quiz.forms.map(({ moves, ...form }) => `${JSON.stringify(form).slice(0, -1)},"moves":[\n${moves.map((m) => JSON.stringify(m)).join(',\n')}]}`).join(',\n')}]}\n`;

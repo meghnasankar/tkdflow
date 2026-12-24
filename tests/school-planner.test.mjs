@@ -267,7 +267,7 @@ test('page: Move up/down keeps focus on the moved item; first and last are aria-
   p.addLesson(0,'taegeuk-1');p.addLesson(0,'taegeuk-2');
   const t2=p.saved().levels[0].forms[1].id;
   p.key(`fu:${t2}`).focus();p.key(`fu:${t2}`).click();
-  is(p.doc.activeElement,p.key(`fu:${t2}`));assert.equal(p.status(),'Moved Taegeuk Yi Jang to 1 of 2 in Green.');
+  is(p.doc.activeElement,p.key(`fu:${t2}`));assert.equal(p.status(),'Moved Taegeuk 2 (Yi Jang) to 1 of 2 in Green.');
  }finally{p.done();}
 });
 

@@ -911,7 +911,7 @@
       },
       "example": {
         "href": "/taegeuk-1.html",
-        "label": "Taegeuk Il Jang"
+        "label": "Taegeuk 1 (Il Jang)"
       }
     },
     {
@@ -945,7 +945,7 @@
       },
       "example": {
         "href": "/taegeuk-2.html",
-        "label": "Taegeuk Yi Jang"
+        "label": "Taegeuk 2 (Yi Jang)"
       }
     },
     {
@@ -975,7 +975,7 @@
       },
       "example": {
         "href": "/taegeuk-3.html",
-        "label": "Taegeuk Sam Jang"
+        "label": "Taegeuk 3 (Sam Jang)"
       }
     },
     {
@@ -1005,7 +1005,7 @@
       },
       "example": {
         "href": "/taegeuk-4.html",
-        "label": "Taegeuk Sa Jang"
+        "label": "Taegeuk 4 (Sa Jang)"
       }
     },
     {
@@ -1039,7 +1039,7 @@
       },
       "example": {
         "href": "/taegeuk-5.html",
-        "label": "Taegeuk Oh Jang"
+        "label": "Taegeuk 5 (Oh Jang)"
       }
     },
     {
@@ -1072,7 +1072,7 @@
       },
       "example": {
         "href": "/taegeuk-6.html",
-        "label": "Taegeuk Yuk Jang"
+        "label": "Taegeuk 6 (Yuk Jang)"
       }
     },
     {
@@ -1105,7 +1105,7 @@
       },
       "example": {
         "href": "/taegeuk-7.html",
-        "label": "Taegeuk Chil Jang"
+        "label": "Taegeuk 7 (Chil Jang)"
       }
     },
     {
@@ -1138,7 +1138,7 @@
       },
       "example": {
         "href": "/taegeuk-8.html",
-        "label": "Taegeuk Pal Jang"
+        "label": "Taegeuk 8 (Pal Jang)"
       }
     },
     {
@@ -1240,7 +1240,7 @@
       ],
       "example": {
         "href": "/taegeuk-1.html",
-        "label": "Taegeuk Il Jang"
+        "label": "Taegeuk 1 (Il Jang)"
       }
     },
     {
@@ -2693,7 +2693,7 @@
       },
       "example": {
         "href": "/taegeuk-3.html?pose=10",
-        "label": "Taegeuk Sam Jang, pose 10: Right knifehand strike"
+        "label": "Taegeuk 3, pose 10: Right knifehand strike"
       }
     },
     {
@@ -2913,7 +2913,7 @@
       },
       "example": {
         "href": "/taegeuk-1.html?pose=1",
-        "label": "Taegeuk Il Jang, pose 1: Junbi — Ready stance"
+        "label": "Taegeuk 1, pose 1: Junbi — Ready stance"
       }
     },
     {
@@ -3530,7 +3530,7 @@
       },
       "example": {
         "href": "/taegeuk-1.html?pose=2",
-        "label": "Taegeuk Il Jang, pose 2: Left low block"
+        "label": "Taegeuk 1, pose 2: Left low block"
       }
     },
     {
@@ -3582,7 +3582,7 @@
       },
       "example": {
         "href": "/taegeuk-1.html?pose=7",
-        "label": "Taegeuk Il Jang, pose 7: Left inside block"
+        "label": "Taegeuk 1, pose 7: Left inside block"
       }
     },
     {
@@ -3629,7 +3629,7 @@
       },
       "example": {
         "href": "/taegeuk-4.html?pose=12",
-        "label": "Taegeuk Sa Jang, pose 12: Left outside block"
+        "label": "Taegeuk 4, pose 12: Left outside block"
       }
     },
     {
@@ -3690,7 +3690,7 @@
       },
       "example": {
         "href": "/taegeuk-1.html?pose=12",
-        "label": "Taegeuk Il Jang, pose 12: Left high block"
+        "label": "Taegeuk 1, pose 12: Left high block"
       }
     },
     {
@@ -3712,7 +3712,7 @@
       },
       "example": {
         "href": "/taegeuk-3.html?pose=12",
-        "label": "Taegeuk Sam Jang, pose 12: Left knifehand block"
+        "label": "Taegeuk 3, pose 12: Left knifehand block"
       }
     },
     {
@@ -3763,7 +3763,7 @@
       },
       "example": {
         "href": "/taegeuk-7.html?pose=19",
-        "label": "Taegeuk Chil Jang, pose 19: Opening block"
+        "label": "Taegeuk 7, pose 19: Opening block"
       }
     },
     {
@@ -4014,7 +4014,7 @@
       },
       "example": {
         "href": "/taegeuk-8.html?pose=2",
-        "label": "Taegeuk Pal Jang, pose 2: Left assisted block"
+        "label": "Taegeuk 8, pose 2: Left assisted block"
       }
     },
     {
@@ -4033,7 +4033,7 @@
       ],
       "example": {
         "href": "/taegeuk-7.html?pose=22",
-        "label": "Taegeuk Chil Jang, pose 22: Cross low block"
+        "label": "Taegeuk 7, pose 22: Cross low block"
       }
     },
     {
@@ -4052,7 +4052,7 @@
       ],
       "example": {
         "href": "/taegeuk-7.html?pose=15",
-        "label": "Taegeuk Chil Jang, pose 15: Left scissor block"
+        "label": "Taegeuk 7, pose 15: Left scissor block"
       }
     },
     {
@@ -4106,7 +4106,7 @@
       ],
       "example": {
         "href": "/taegeuk-8.html?pose=10",
-        "label": "Taegeuk Pal Jang, pose 10: Right mountain block"
+        "label": "Taegeuk 8, pose 10: Right mountain block"
       }
     },
     {
@@ -4442,7 +4442,7 @@
       },
       "example": {
         "href": "/taegeuk-3.html?pose=12",
-        "label": "Taegeuk Sam Jang, pose 12: Left knifehand block"
+        "label": "Taegeuk 3, pose 12: Left knifehand block"
       }
     },
     {
@@ -4507,7 +4507,7 @@
       ],
       "example": {
         "href": "/taegeuk-4.html?pose=3",
-        "label": "Taegeuk Sa Jang, pose 3: Right spearhand"
+        "label": "Taegeuk 4, pose 3: Right spearhand"
       }
     },
     {
@@ -4601,7 +4601,7 @@
       },
       "example": {
         "href": "/taegeuk-3.html?pose=10",
-        "label": "Taegeuk Sam Jang, pose 10: Right knifehand strike"
+        "label": "Taegeuk 3, pose 10: Right knifehand strike"
       }
     },
     {
@@ -4948,7 +4948,7 @@
       ],
       "example": {
         "href": "/taegeuk-8.html?pose=11",
-        "label": "Taegeuk Pal Jang, pose 11: Right pulling uppercut"
+        "label": "Taegeuk 8, pose 11: Right pulling uppercut"
       }
     },
     {
@@ -4970,7 +4970,7 @@
       },
       "example": {
         "href": "/taegeuk-7.html?pose=21",
-        "label": "Taegeuk Chil Jang, pose 21: Double uppercut"
+        "label": "Taegeuk 7, pose 21: Double uppercut"
       }
     },
     {
@@ -5022,7 +5022,7 @@
       ],
       "example": {
         "href": "/taegeuk-4.html?pose=6",
-        "label": "Taegeuk Sa Jang, pose 6: Right swallow strike"
+        "label": "Taegeuk 4, pose 6: Right swallow strike"
       }
     },
     {
@@ -5514,7 +5514,7 @@
       },
       "example": {
         "href": "/taegeuk-4.html?pose=9",
-        "label": "Taegeuk Sa Jang, pose 9: Left side kick"
+        "label": "Taegeuk 4, pose 9: Left side kick"
       }
     },
     {
@@ -5871,7 +5871,7 @@
       ],
       "example": {
         "href": "/taegeuk-7.html?pose=14",
-        "label": "Taegeuk Chil Jang, pose 14: Covered ready"
+        "label": "Taegeuk 7, pose 14: Covered ready"
       }
     },
     {

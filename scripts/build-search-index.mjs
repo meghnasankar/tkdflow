@@ -64,7 +64,7 @@ const ALSO_ASKED = {
   'start-here.html#sh-chamber': ['chamber', 'chambering', 'what is chambering', 'what is a chamber', 'chamber position', 'rechamber'],
   // Who types only the name of an organization wants to know what it is, not the words it uses.
   'start-here.html#sh-style-wt': ['wt', 'kukkiwon', 'world taekwondo'], 'start-here.html#sh-style-itf': ['itf'], 'start-here.html#sh-style-ata': ['ata'],
-  'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'search for a form', 'search by style, belt and difficulty'],
+  'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'catalog', 'forms catalog', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'search for a form', 'search by style, belt and difficulty'],
   'techniques.html': ['techniques', 'kicks', 'blocks', 'strikes', 'punches', 'moves'],
   'techniques.html#basics': ['how to block', 'step by step', 'basic techniques', 'basics', 'basic moves', 'how to do the basic techniques', 'techniques step by step', 'learn the basics'],
   'techniques/middle-punch.html#bt-fist-title': ['how to make a fist', 'make a fist', 'how to hold a fist', 'where does the thumb go', 'clench a fist'],

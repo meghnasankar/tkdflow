@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { FREE, OWN_SIDE, RECORD, pictures, problems } from '../scripts/build-pose-pictures.mjs';
 import { FOLDER, LOOK, pictureFile } from '../scripts/pose-picture-look.mjs';
 import { lessonMotion } from '../scripts/build-companions.mjs';
+import { titleOf } from '../js/lib/form-name.js';
 import { floorPlan } from '../js/lib/floor-plan.js';
 import { readMap } from '../js/lib/floor-words.js';
 import { fetchPictures, printPage, choosePaper } from '../js/lib/print-chart.js';
@@ -209,7 +210,7 @@ test('on paper each turn stands with its pose, and a second sheet names the form
   assert.match(print, /\.cp-meta\[data-form\]::after \{ content: attr\(data-form\)/);
   for (const f of forms) {
     const metas = [...read(`companions/${f.id}.html`).matchAll(/<p class="cp-meta"(?: data-form="([^"]+)")?>/g)].map((m) => m[1]);
-    assert.deepEqual(metas, lessonMotion(f).poses.map((_, i) => (i >= 30 && i % 6 === 0 ? f.name : undefined)), f.id);
+    assert.deepEqual(metas, lessonMotion(f).poses.map((_, i) => (i >= 30 && i % 6 === 0 ? titleOf(f) : undefined)), f.id);
   }
 });
 

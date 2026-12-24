@@ -3,6 +3,7 @@ import {validateForms} from '../lib/validators.js';
 import {getLearningService,learningMessage} from '../lib/learning-service.js';
 import {learningCard,studiedTime,openLabel,savingBusy,readyToSave} from '../lib/learning-ui.js';
 import {learningUrl,studiedDate,sortLearning,formToRevisit} from '../lib/learning-model.js';
+import {titleOf} from '../lib/form-name.js';
 import {h} from '../lib/dom.js';
 import {keepFocus,findKey,setHidden,setDisabled} from '../lib/focus-keep.js';
 import {createPlanStore,localDay,dayWords,linesOf,plainWords,planOf,planTitle,whereNow} from '../lib/practice-plan.js';
@@ -16,9 +17,9 @@ readAddress();
 /** One calm suggestion, never a count or a goal: children read this. */
 function renderNext(records){
  const box=$('learning-next'),record=formToRevisit([...records.values()]),form=record&&forms.find(f=>f.id===record.form_id);
- keepFocus(box,()=>box.replaceChildren(...(form?[h('h2',{},`Go back to ${form.name}?`),
+ keepFocus(box,()=>box.replaceChildren(...(form?[h('h2',{},`Go back to ${titleOf(form)}?`),
   h('p',{},'Of your saved and practiced forms, this is the one you studied longest ago: ',studiedTime(studiedDate(record)),'.'),
-  h('a',{class:'btn btn-primary btn-sm','data-fk':'next','aria-label':`${openLabel(record)}: ${form.name}`,href:learningUrl(form.id,record)},openLabel(record))]:[])),{fallback:()=>$('learning-summary')});
+  h('a',{class:'btn btn-primary btn-sm','data-fk':'next','aria-label':`${openLabel(record)}: ${titleOf(form)}`,href:learningUrl(form.id,record)},openLabel(record))]:[])),{fallback:()=>$('learning-summary')});
  box.hidden=!form;
 }
 /** What the practice plans of this browser say for today, if there are any and their day is still to come. The page only reads them. */
@@ -62,7 +63,7 @@ function render(){
  // the card now in its place, then the empty-state link, then the summary.
  keepFocus(cards,()=>{
   if(shown.length)cards.replaceChildren(...shown.map(form=>learningCard(form,records.get(form.id),state,service)));
-  else showEmpty(cards,state.mode==='unavailable'?'Retry to see your saved learning.':'Nothing here yet. Save a form in the library or use a lesson’s controls to begin.',h('a',{href:'/forms.html',class:'btn btn-primary btn-sm','data-fk':'learning:explore'},'Explore forms'));
+  else showEmpty(cards,state.mode==='unavailable'?'Retry to see your saved learning.':'Nothing here yet. Save a form in the library or use a lesson’s controls to begin.',h('a',{href:'/forms.html',class:'btn btn-primary btn-sm','data-fk':'learning:explore'},'Find a form'));
  },{fallback:saved=>{
   const at=Math.max(0,before.indexOf(saved.key.split(':')[1]));
   const now=[...cards.children].filter(n=>n.dataset?.form);
@@ -77,4 +78,4 @@ $('learning-import-button').addEventListener('click',()=>{if(readyToSave(service
 $('learning-order').append(...Object.entries(ORDERS).map(([value,label])=>h('option',{value},label)));
 $('learning-order').addEventListener('change',e=>{order=e.target.value;writeAddress();render();});
 window.addEventListener('popstate',()=>{readAddress();render();});
-loadInto($('learning-cards'),'/data/forms.json',{title:'Your form catalog could not load.',validate:validateForms,onData:data=>{forms=data;loaded=true;renderPlan();render();}});
+loadInto($('learning-cards'),'/data/forms.json',{title:'The list of forms could not load.',validate:validateForms,onData:data=>{forms=data;loaded=true;renderPlan();render();}});

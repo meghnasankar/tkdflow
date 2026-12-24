@@ -60,7 +60,7 @@ test('cue text is not in the page: the default page weight is unchanged and noth
  assert.match(mainHtml,/<form class="tf-controls"[^>]* hidden>[\s\S]*<input type="checkbox" id="tf-cues" name="cues" value="1" aria-describedby="tf-cues-hint">[\s\S]*<\/form>/,'the option is part of the script-only controls');
  assert.match(mainHtml,/<label for="tf-cues">Also search spoken instructions<\/label>/);
  assert.match(mainHtml,/<p class="tf-hint" id="tf-cues-hint">Finds poses whose spoken instruction uses your words, even if the technique has another name\.<\/p>/);
- assert.match(mainHtml,/Until the instructions have loaded, results are named techniques only\./,'About this index says what the option does');
+ assert.match(mainHtml,/check “Also search spoken instructions” to find words that the voice says in a lesson/,'About this list says what the option does');
 });
 
 test('cuesProblem rejects malformed, oversized or hostile files',()=>{
@@ -102,7 +102,7 @@ test('with the data, a pose also matches through its spoken instruction, shown a
  }
  assert.equal(new Set(rows.map(r=>`${r.form}:${r.n}`)).size,on.poses,'a pose in two groups counts once');
  assert.equal(summaryText(on,st('chamber',{cues:true}),{},'ready'),
-  `${on.poses} study poses in ${on.forms} forms, ${on.groups.length} technique groups matching “chamber” (${on.cueOnly} only in spoken instructions).`);
+  `${on.poses} poses in ${on.forms} forms, ${on.groups.length} techniques matching “chamber” (${on.cueOnly} only in spoken instructions).`);
 });
 
 test('each word may match the name or the instruction; filters, row caps and exact form names still apply',()=>{
@@ -123,9 +123,9 @@ test('the summary says when results are named techniques only, and what was sear
  assert.equal(summaryText(v,s,{},'error'),base+' Named techniques only: spoken instructions could not load.');
  assert.equal(summaryText(v,st('chamber'),{},'error'),base,'off: no qualifier');
  const none=view('pivot',{cues:true},{cues});assert.equal(none.groups.length,0);
- assert.equal(summaryText(none,st('pivot',{cues:true}),{},'ready'),'No study poses match in technique names or spoken instructions.');
- assert.equal(summaryText(view('pivot'),st('pivot',{cues:true}),{},'loading'),'No study poses match. Named techniques only for now: spoken instructions are loading.');
- assert.equal(summaryText(view('pivot'),st('pivot'),{}),'No study poses match.','off: unchanged');
+ assert.equal(summaryText(none,st('pivot',{cues:true}),{},'ready'),'No poses match in technique names or spoken instructions.');
+ assert.equal(summaryText(view('pivot'),st('pivot',{cues:true}),{},'loading'),'No poses match. Named techniques only for now: spoken instructions are loading.');
+ assert.equal(summaryText(view('pivot'),st('pivot'),{}),'No poses match.','off: unchanged');
 });
 
 /* ---------- URL and controller ---------- */
@@ -307,11 +307,11 @@ test('page: retrying a search with no named match (Koryo “throat”) updates s
  try{
   assert.equal(view('throat',{form:'koryo'}).groups.length,0,'no named technique matches');
   await p.srv.reply('500');
-  assert.equal(p.summary(),'No study poses match. Named techniques only: spoken instructions could not load.');
+  assert.equal(p.summary(),'No poses match. Named techniques only: spoken instructions could not load.');
   const retry=p.$('tf-cues-retry');retry.focus();retry.click();
   assert.ok(p.doc.activeElement===p.$('tf-cues-status'),'focus on the message');
   assert.equal(p.status(),'Loading spoken instructions… Results show named techniques only for now.');
-  assert.equal(p.summary(),'No study poses match. Named techniques only for now: spoken instructions are loading.','summary matches the status at retry start');
+  assert.equal(p.summary(),'No poses match. Named techniques only for now: spoken instructions are loading.','summary matches the status at retry start');
   assert.equal(p.shown(p.$('tf-empty')),true,'empty state stays while loading');
   await p.srv.reply('ok');
   const v=view('throat',{form:'koryo',cues:true},{cues});

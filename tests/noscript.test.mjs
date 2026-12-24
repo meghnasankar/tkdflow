@@ -2,6 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
+import {titleOf} from '../js/lib/form-name.js';
 import {beltLine} from '../scripts/form-notes.mjs';
 import {renderPlainForms} from '../scripts/sync-layout.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
@@ -12,7 +13,7 @@ test('the forms library lists every lesson with its style and belt, and leads to
  const styles=list.split('<h3>').slice(1);assert.deepEqual(styles.map(s=>text(s).split(' ')[0]),['WT','ITF','ATA']);
  for(const f of forms){
   const part=styles[['wt','itf','ata'].indexOf(f.category)];
-  assert.ok(part.includes(`<li><a href="/companions/${f.id}.html">${f.name}</a> ${beltLine(f).join(': ')}</li>`),f.id);
+  assert.ok(part.includes(`<li><a href="/companions/${f.id}.html">${titleOf(f)}</a> ${beltLine(f).join(': ')}</li>`),f.id);
   assert.ok(existsSync(new URL(`../companions/${f.id}.html`,import.meta.url)));
  }
  assert.equal(list.match(/<li>/g).length,forms.length);assert.doesNotMatch(list,/href="\/[a-z0-9-]+\.html"/,'a lesson itself needs scripts');

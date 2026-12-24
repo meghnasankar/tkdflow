@@ -1,5 +1,6 @@
 /* "Draw a form" (form-draw.html): the lists, the draw and the address, without a page around them. Tested in Node.
    The official lists are in data/form-draws.json, each with its source. */
+import { numberName } from './form-name.js';
 
 export const OWN = 'own';
 /** The list for an address that names none: the first belt whose list has more forms than one draw needs. */
@@ -63,16 +64,12 @@ export function drawForms(from, count, { practice = false, had = [], last = [], 
 
 /* ---------- words ---------- */
 
-const NUMBER = /^taegeuk-(\d)$/;
-/** "Taegeuk 4" for Taegeuk Sa Jang: few parents can count in Korean. Empty for other forms. */
-export const numberName = (id) => (NUMBER.test(id) ? `Taegeuk ${id.match(NUMBER)[1]}` : '');
-
 /** A list in a few words: "Taegeuk 4 to 8, Koryo, Keumgang". */
 export function inWords(from, names) {
-  const numbers = from.filter((id) => NUMBER.test(id)).map((id) => Number(id.match(NUMBER)[1])).sort((a, b) => a - b), runs = [];
+  const numbers = from.filter(numberName).map((id) => Number(numberName(id).slice(-1))).sort((a, b) => a - b), runs = [];
   for (const n of numbers) if (runs.length && runs[runs.length - 1][1] === n - 1) runs[runs.length - 1][1] = n; else runs.push([n, n]);
   const taegeuk = runs.map(([a, b]) => (a === b ? `${a}` : b === a + 1 ? `${a} and ${b}` : `${a} to ${b}`)).join(', ');
-  return [taegeuk && `Taegeuk ${taegeuk}`, ...from.filter((id) => !NUMBER.test(id)).map((id) => names.get(id).name)].filter(Boolean).join(', ');
+  return [taegeuk && `Taegeuk ${taegeuk}`, ...from.filter((id) => !numberName(id)).map((id) => names.get(id).name)].filter(Boolean).join(', ');
 }
 
 /** Where the list stands when it is gone through for practice. */

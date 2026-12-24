@@ -261,7 +261,7 @@ test('the lesson’s own link back to the text goes on with the test at the same
 
 test('the note does not promise a link in each pose while the test is on', async () => {
   const p = await open(), says = () => visible(p.$('#cp-note-link'));
-  assert.match(p.$('.cp-note').textContent, /own\. Each pose links to the lesson, paused on that pose\.$/);
+  assert.match(p.$('.cp-note').textContent, /own\. Each pose links to the lesson\.$/);
   assert.ok(says());
   p.toggle.click();
   assert.ok(!says());

@@ -4,6 +4,7 @@
    only its latest response. Drafts stay in memory only. Member identity is
    never shown to moderators. */
 import {h,replaceChildren} from '../lib/dom.js';
+import {titleOf} from '../lib/form-name.js';
 import {loadJSON} from '../lib/data.js';
 import {validateForms} from '../lib/validators.js';
 import {getAccountService} from '../lib/account-service.js';
@@ -247,7 +248,7 @@ $('review-status').addEventListener('change',loadQueue);
 $('faq-form').addEventListener('submit',submitFaq);
 $('faq-form-cancel').addEventListener('click',()=>{if(faqBusy)return;$('faq-form').reset();resetFaqForm();$('faq-form-status').textContent='';});
 window.addEventListener('online',()=>{if(account)connect();});
-try{const forms=await loadJSON('/data/forms.json',{validate:validateForms,timeoutMs:6000});for(const f of forms)names[f.id]=f.name;}catch{/* lesson IDs stay readable */}
+try{const forms=await loadJSON('/data/forms.json',{validate:validateForms,timeoutMs:6000});for(const f of forms)names[f.id]=titleOf(f);}catch{/* lesson IDs stay readable */}
 for(const select of [$('review-lesson'),$('faq-form-lesson')])select.append(...FORM_IDS.map(id=>h('option',{value:id},lessonName(id))));
 $('faq-form-lesson').addEventListener('change',()=>{const count=POSE_COUNTS[$('faq-form-lesson').value];$('faq-form-pose').max=count?String(count):'';});
 if(!isLesson($('review-lesson').value))$('review-lesson').value='';

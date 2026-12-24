@@ -24,14 +24,14 @@ const decode=s=>s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'
 /* The poses each lesson page really plays (independent of the generator). */
 const namesOf=f=>namesFile(f.category)&&JSON.parse(read(namesFile(f.category).slice(1)));
 const actual=new Map(lessons.map(f=>[f.id,withNames(f.id==='taegeuk-1'?T1:createFormMotion(JSON.parse(read(`data/lessons/${f.id}.json`))).POSES,namesOf(f),f.id)]));
-const links=[...main.matchAll(/<li(?: data-stance="[a-z-]+")?><a href="\/([a-z0-9-]+)\.html\?pose=(\d+)#player">Pose (\d+) · ([^<]+)<\/a>( <span class="tf-ref">([^<]+)<\/span>)?( <span class="tf-ko">(.*?)<\/span>(?= <span|<\/li>))?/g)]
- .map(m=>({form:m[1],n:Number(m[2]),shown:Number(m[3]),name:decode(m[4]),ref:m[6]?decode(m[6]):null,korean:m[8]?decode(m[8].replace(/<[^>]+>/g,'')):''}));
+const links=[...main.matchAll(/<li(?: data-stance="[a-z-]+")?><a href="\/([a-z0-9-]+)\.html\?pose=(\d+)#player">(?:(Movements? [^·<]+) · )?([^<]+)<\/a> <span class="tf-ref">Pose (\d+)<\/span>( <span class="tf-ko">(.*?)<\/span>(?= <span|<\/li>))?/g)]
+ .map(m=>({form:m[1],n:Number(m[2]),shown:Number(m[5]),name:decode(m[4]),ref:m[3]?decode(m[3]):null,korean:m[7]?decode(m[7].replace(/<[^>]+>/g,'')):''}));
 
 test('a search that finds nothing is made again with the lessons’ own word, and the line says so',()=>{
  const found=(q,more={})=>{const state={q,style:'',form:'',cues:false,...more};return {...findView(model,state),line:summaryText(findView(model,state),state,{})};};
  assert.equal(view('target kick').groups.length,0);
- const kick=found('target kick');assert.deepEqual(kick.groups.map(g=>g.key),['crescent kick']);assert.equal(kick.line,'2 study poses in 1 form, 1 technique group matching “target kick”. The lessons call it “crescent kick”.');
- assert.deepEqual(found('Target-Kick',{form:'taegeuk-7'}).groups.map(g=>g.key),['crescent kick']);assert.equal(found('target kick',{form:'koryo'}).line,'No study poses match.');
+ const kick=found('target kick');assert.deepEqual(kick.groups.map(g=>g.key),['crescent kick']);assert.equal(kick.line,'2 poses in 1 form, 1 technique matching “target kick”. The lessons call it “crescent kick”.');
+ assert.deepEqual(found('Target-Kick',{form:'taegeuk-7'}).groups.map(g=>g.key),['crescent kick']);assert.equal(found('target kick',{form:'koryo'}).line,'No poses match.');
  for(const [q,key] of [['down block','low block'],['face block','high block'],['x-block','cross low block'],['scissors block','scissor block'],['palm heel strike','palm strike'],['swallow form strike','swallow strike'],['long stance','back']])if(key!=='back')assert.equal(found(q).groups[0]?.key,key,q);else assert.ok(found(q).groups.length>9,q);
  for(const q of ['front kick','axe kick','zzzz','']){const plain=view(q),same=found(q);assert.deepEqual([same.poses,same.meant],[plain.poses,undefined],q);}   // found as it is, or not here at all
 });
@@ -65,7 +65,7 @@ test('all 23 lessons are covered: every mid-form pose appears, only the opening 
  assert.equal(seen.size,expected);
  const stats=indexStats(index);
  assert.equal(stats.poses,expected,'summary counts each (form, pose) once');
- assert.match(main,new RegExp(`<p class="tf-summary" id="tf-summary" role="status">${stats.groups} techniques in ${expected} study poses, from all ${lessons.length} lessons\\.</p>`));
+ assert.match(main,new RegExp(`<p class="tf-summary" id="tf-summary" role="status">${stats.groups} techniques in ${expected} poses, from all ${lessons.length} lessons\\.</p>`));
  assert.ok(index.groups.some(g=>g.key==='bending ready')&&index.groups.some(g=>g.key==='covered ready'),'mid-form ready techniques are kept');
 });
 
@@ -202,11 +202,11 @@ test('the finder needs no account, storage or new service; its only request is t
  assert.equal(JSON.parse(read('package.json')).dependencies,undefined,'no new runtime package');
 });
 
-test('the intro explains study poses vs counts and claims no equivalence or certification',()=>{
+test('the page explains poses and movements and claims no equivalence or certification',()=>{
  const text=main.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
- assert.match(text,/Study poses, not official counts\./);
- assert.match(text,/Each link opens the lesson paused on that pose\./);
- assert.match(text,/are not claimed to be the same/);
+ assert.match(text,/One movement of a form can have several poses in the lesson\./);
+ assert.match(text,/Find a stance, block, strike or kick, and open the lesson at that pose\./);
+ assert.match(text,/similar names in different styles stand apart, because they may not be the same/);
  const intro=text.slice(0,text.indexOf('Techniques '));
  assert.doesNotMatch(intro,/equivalent|official name|certified|approved|reviewed by|instructor/i);
 });
@@ -336,7 +336,7 @@ test('copy promises only what the index covers: named techniques and stances, no
  for(const [where,text] of [['meta description',page.description],
   ['community resource',JSON.parse(read('data/community.json')).posts.find(p=>p.id==='techniques').body]])
   assert.doesNotMatch(text,/stance/i,`${where} does not offer stances`);
- assert.match(hero,/Look up a stance, or a block, strike or kick/);assert.match(main,/turns are not indexed/,'the intro says what is not covered');assert.match(main,/A kick has no stance here\./);
+ assert.match(hero,/Find a stance, block, strike or kick/);assert.match(main,/Turns are not in the list/,'the intro says what is not covered');assert.match(main,/A kick has no stance here\./);
  const hub=read('start-here.html');
  for(const m of hub.matchAll(/[^.]*href="\/techniques\.html"[^.]*\./g))assert.doesNotMatch(m[0],/stance/i);
 });
@@ -356,18 +356,18 @@ test('collapsed groups show a decorative expand/collapse indicator and keep nati
  assert.doesNotMatch(read('js/pages/techniques.js'),/keydown|keyup|keypress|preventDefault\(\)[^;]*summary/,'Enter and Space toggle groups natively');
 });
 
-test('the search comes first, then a short note and a collapsed “About this index”',()=>{
+test('the search comes first, then the ways to the basic techniques and a collapsed “About this list”',()=>{
  const at=s=>{const i=main.indexOf(s);assert.ok(i>0,s);return i;};
- const hero=at('<h1>Find a technique</h1>'),stats=at('<p class="tf-summary"'),brief=at('<p class="tf-brief">'),
+ const hero=at('<h1>Find a technique</h1>'),stats=at('<p class="tf-summary"'),ways=at('<nav class="tf-links"'),
   controls=at('<form class="tf-controls"'),about=at('<details class="tf-about">'),results=at('<h2 id="tf-results-title">Techniques</h2>');
- assert.ok(hero<controls&&controls<brief&&brief<about&&about<results&&results<stats,'hero, search, note, about, results with their number');
- assert.equal(main.match(/\d+ study poses/g).length,1,'the page says its counts once');
- const note=main.slice(brief,main.indexOf('</p>',brief)).replace(/<[^>]+>/g,'');
- assert.match(note,/not official movement counts/,'the always-visible note says pose numbers are not counts');
- assert.ok(note.length<220,'the always-visible note stays short');
+ assert.ok(hero<controls&&controls<ways&&ways<about&&about<results&&results<stats,'hero, search, ways, about, results with their number');
+ assert.equal(main.match(/\d+ poses, from all/g).length,1,'the page says its counts once');
+ const row=[...main.slice(ways,main.indexOf('</nav>',ways)).matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)];
+ assert.ok(row.length>=5&&row.length<=7,'a short row');assert.equal(row.at(-1)[1],'#basics','the last one leads to all of them, below the list');
+ for(const [,href,name] of row.slice(0,-1))assert.ok(read(href.slice(1)).includes(`<h1>${name}`),`${href} is the page of the ${name}`);
  const panel=main.slice(about,main.indexOf('</details>',about));
- assert.match(panel,/^<details class="tf-about">\s*<summary>About this index<\/summary>/,'collapsed by default, native summary');
- for(const t of [/Study poses, not official counts\./,/The ready poses at the beginning and the end of a lesson are not in the list\./,/turns are not indexed/,/not claimed to be the same/,/Each lesson page says where they are from\./])assert.match(panel,t);
+ assert.match(panel,/^<details class="tf-about">\s*<summary>About this list<\/summary>/,'collapsed by default, native summary');
+ for(const t of [/One movement of a form can have several poses/,/The ready poses at the start and the end of a lesson are not in the list\./,/Turns are not in the list/,/may not be the same/,/Each lesson page says where they are from\./])assert.match(panel,t);
  assert.equal((main.match(/<h1[ >]/g)||[]).length,1);
  assert.deepEqual([...main.matchAll(/<h([1-6])[ >]/g)].map(m=>Number(m[1])),[1,2,2,3,3,3,3,3],'one h1, the results h2, then the overview of the basic techniques with its four groups and the later forms: no skipped levels');
 });

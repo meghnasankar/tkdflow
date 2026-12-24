@@ -14,6 +14,7 @@
 import { normalize, plain, SMALL_WORDS, saysStyle, readQuery, countedForms, exactNameMatches, matchesQuery, matchRank, firstForms } from './catalog.js';
 import { TECHNIQUES, KOREAN_NAMES, OTHER_NAMES, STANCES } from './technique-names.js';
 import { spelled, asOne } from './move-names.js';
+import { titleOf } from './form-name.js';
 
 /** Real forms that are not in the library, so that a search for one is not answered with a form that merely sounds alike
  *  (So-San is one letter from Do-San), and other common spellings. A form that is added to the library must leave this list; a test checks that. */
@@ -147,7 +148,7 @@ export function wording(told) {
   };
   const all = [...new Set(forms.map((f) => f.category))].map(listed);
   if (range) return ['The library has ', ...all.flatMap((part, i) => [...(i ? [i === all.length - 1 ? ' and ' : ', '] : []), part]), '.'];
-  const whole = series ? countedForms(forms, forms[0].category) : [], parts = [...all.slice(0, series ? 1 : 0), ...forms.filter((f) => !whole.includes(f)).map((f) => ({ text: f.name, q: f.name }))];
+  const whole = series ? countedForms(forms, forms[0].category) : [], parts = [...all.slice(0, series ? 1 : 0), ...forms.filter((f) => !whole.includes(f)).map((f) => ({ text: titleOf(f), q: f.name }))];
   return ['Did you mean ', ...parts.flatMap((part, i) => [...(i ? [i === parts.length - 1 ? ' or ' : ', '] : []), part]), '?'];
 }
 

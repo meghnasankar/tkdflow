@@ -34,13 +34,15 @@ test('every title is its own and short enough to be shown; so is every descripti
 });
 
 const STYLE = { wt: /\bpoomsae\b/, itf: /\bITF pattern \(tul\)/, ata: /\bATA form\b/ };
+/** The name a visitor reads: the number of a Taegeuk form first, then its Korean name. */
+const shown = (f) => { const n = /^태극 (\d)장$/.exec(f.koreanName)?.[1]; return n ? `Taegeuk ${n} (${f.name.replace('Taegeuk ', '')})` : f.name; };
 test('a lesson is found by its number, its Korean name, the word its style uses and its belt', () => {
   for (const f of forms) {
-    const p = at(f.lessonUrl), title = titleOf(p), text = meta(p, 'description'), n = /^태극 (\d)장$/.exec(f.koreanName)?.[1];
-    assert.ok(title.startsWith(n ? `Taegeuk ${n} (${f.name.replace('Taegeuk ', '')}) ` : `${f.name} `), title);
+    const p = at(f.lessonUrl), title = titleOf(p), text = meta(p, 'description');
+    assert.ok(title.startsWith(`${shown(f)} `), title);
     assert.match(title, STYLE[f.category], f.id); assert.ok(title.includes(` ${f.belt} belts`), title);
     if (/^\d\w\w Dan/.test(f.beltLabel)) assert.ok(title.includes(f.beltLabel.replace(' Dan+', ' dan ')), title);
-    assert.ok(text.startsWith(n ? `${f.name} (Taegeuk ${n}) ` : `${f.name} `), text);
+    assert.ok(text.startsWith(`${shown(f)} `), text);
   }
 });
 
@@ -62,11 +64,11 @@ test('a shared link gives no other number than its picture', () => {
   }
 });
 
-test('who comes for “Taegeuk 1” sees it right below the name of the form, and the name itself stays', () => {
+test('who comes for “Taegeuk 1” sees it first in the name of the form, and the official name stands beside it', () => {
   for (const f of forms) {
-    const { main } = at(f.lessonUrl), n = /^태극 (\d)장$/.exec(f.koreanName)?.[1], line = /<\/h1>\s*<p class="lesson-line">([^<]+)<\/p>/.exec(main)[1];
-    assert.deepEqual(line.match(/Taegeuk \d/g) ?? [], n ? [`Taegeuk ${n}`] : [], f.id); if (n) assert.ok(line.startsWith(`Taegeuk ${n} · `), f.id);
-    assert.ok(main.includes(`<h1>${f.name} <span class="kr-title" lang="ko">${f.koreanName}</span></h1>`), f.id);
+    const { main } = at(f.lessonUrl), line = /<\/h1>\s*<p class="lesson-line">([^<]+)<\/p>/.exec(main)[1];
+    assert.doesNotMatch(line, /Taegeuk \d/, `${f.id}: not said twice`);
+    assert.ok(main.includes(`<h1>${shown(f)} <span class="kr-title" lang="ko">${f.koreanName}</span></h1>`), f.id);
   }
 });
 

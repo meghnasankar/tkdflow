@@ -12,7 +12,7 @@ export const FAQ_STATUS_LABELS=Object.freeze({draft:'Draft · not public',publis
 /** Allowed moderator moves; mirrors set_lesson_question_status. */
 export const NEXT_STATUSES=Object.freeze({submitted:['reviewed','resolved','closed'],reviewed:['resolved','closed'],resolved:['reviewed','closed'],closed:['reviewed']});
 export const STATUS_ACTIONS=Object.freeze({reviewed:'Mark reviewed',resolved:'Mark resolved',closed:'Close',reopen:'Reopen'});
-export const POSE_NOTE='Pose numbers count the animation’s poses, not the form’s official movements.';
+export const POSE_NOTE='Pose numbers are those of the lesson, not the numbers of the movements.';
 const CONTROL=/[\u0001-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -35,7 +35,7 @@ export function poseContext(index,count){
  return {pose_index:index,pose_count:count};
 }
 export function poseLabel(index,count){
- return Number.isInteger(index)&&Number.isInteger(count)?`Animation pose ${index+1} of ${count}`:'The whole form';
+ return Number.isInteger(index)&&Number.isInteger(count)?`Pose ${index+1} of ${count}`:'The whole form';
 }
 /** Link back to the exact pose. ?pose= is an explicit link, so it outranks resume. */
 export function poseHref(lesson,index){

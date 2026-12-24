@@ -21,7 +21,7 @@ test('category slugs, address state and the all-word search',()=>{
  assert.equal(resourceQuery({category:'Forms & curriculum',q:' print '}),'?view=resources&category=forms-curriculum&q=print');
  assert.equal(resourceQuery({category:'all',q:''}),'?view=resources');
  const companions=posts.find(p=>p.id==='companions');
- for(const q of ['print read','READ print','Lesson companion','all lessons'])assert.ok(resourceMatches(companions,q),q);
+ for(const q of ['print read','READ print','picture chart','all lessons'])assert.ok(resourceMatches(companions,q),q);
  assert.ok(!resourceMatches(companions,'print zzzz'),'every word must match');
 });
 

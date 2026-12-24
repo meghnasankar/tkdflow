@@ -8,6 +8,7 @@ import {ANY,BLACK_BELT_TEST,STORAGE_KEY,createPlanStore,forTournament,formFromSe
 import {readAddress} from '../js/lib/form-draw.js';
 import {STORAGE_KEY as TOURNAMENT_KEY} from '../js/lib/tournament-guide.js';
 import {prepareSite,searchSite} from '../js/lib/site-search.js';
+import {titleOf} from '../js/lib/form-name.js';
 import {validateCommunity} from '../js/lib/validators.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
@@ -35,11 +36,11 @@ async function open(query='',{storage=memory(),confirm=()=>true,clipboard}={}){
 
 test('the list has every form of the library, by style, and every link of every plan exists',()=>{
  const options=[...main.matchAll(/<option value="([^"]+)" data-org="([^"]+)">([^<]+)<\/option>/g)].map(m=>[m[1],m[2],m[3]]);
- assert.deepEqual(options,forms.map(f=>[f.id,f.category,f.name]),'as in data/forms.json');
+ assert.deepEqual(options,forms.map(f=>[f.id,f.category,titleOf(f)]),'as in data/forms.json');
  for(const f of forms)for(const kind of ['lesson','text','meaning','test','theory']){
-  const {href,text:words}=planLink(kind,f),[file,place]=href.slice(1).split(/\?[^#]*|#/);
+  const {href,text:words}=planLink(kind,{...f,name:titleOf(f)}),[file,place]=href.slice(1).split(/\?[^#]*|#/);
   if(place)assert.ok(existsSync(new URL('../'+file,import.meta.url))&&read(file).includes(`id="${place}"`),href);
-  assert.ok(existsSync(new URL('../'+file,import.meta.url)),href);assert.ok(words.includes(f.name),words);
+  assert.ok(existsSync(new URL('../'+file,import.meta.url)),href);assert.ok(words.includes(titleOf(f)),words);
   if(kind==='lesson')assert.match(read(file),/id="player"/);
  }
  assert.equal(planLink('other',forms[0]),null);
@@ -126,7 +127,7 @@ test('back without the link: the page leads to the plan that has checkmarks, the
   p.$('bt-elsewhere-open').click();
   assert.match(p.$('bt-progress').textContent,/^2 of .*Koryo$/);assert.ok(p.$('bt-elsewhere').hidden);assert.equal(globalThis.location.search,'?form=koryo');
   assert.ok(p.$('bt-form')===globalThis.document.activeElement,'the button is gone: the focus stands on the choice of the form');
-  p.$('bt-reset').click();assert.equal(p.$('bt-elsewhere-text').textContent,'You have checkmarks for Taegeuk Sam Jang.');
+  p.$('bt-reset').click();assert.equal(p.$('bt-elsewhere-text').textContent,'You have checkmarks for Taegeuk 3 (Sam Jang).');
   p.choose('');p.check('watch');p.choose('taegeuk-8');assert.equal(p.$('bt-elsewhere-text').textContent,'You have checkmarks in the plan for any form.');
  }finally{p.done();}
 });

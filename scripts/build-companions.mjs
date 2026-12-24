@@ -24,6 +24,7 @@ import { createFormMotion } from '../js/animation/form-motion.js';
 import { POSES as TAEGEUK_1 } from '../js/lessons/taegeuk-1-data.js';
 import * as TAEGEUK_1_MOTION from '../js/animation/taegeuk-1-motion.js';
 import { partsOf, partQuery } from '../js/lib/form-parts.js';
+import { titleOf } from '../js/lib/form-name.js';
 import { officialLabel } from '../js/lib/lesson-nav.js';
 import { floorPlan } from '../js/lib/floor-plan.js';
 import { floorMap, drawing } from '../js/lib/floor-map.js';
@@ -41,9 +42,11 @@ export const INDEX = 'companions.html';
 export const pageFile = (id) => `companions/${id}.html`;
 const STYLE = Object.fromEntries(ORGS.filter((o) => o.id !== 'all').map((o) => [o.id, o.label]));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-export const NOTE = 'Pose numbers count the lesson’s study poses. “Movement” gives the number of the movement in the form.';
+export const NOTE = 'A movement can have several poses, and the ready position has two: one at the start and one at the end.';
+/** Said once on a page, where the word comes first. */
+export const KIHAP = '(a short shout)';
 const NOTE_SIDES = 'Left and right are the performer’s own.';
-const NOTE_LINK = 'Each pose links to the lesson, paused on that pose.';   // hidden while "Test yourself" is on, because then it is not so
+const NOTE_LINK = 'Each pose links to the lesson.';   // hidden while "Test yourself" is on, because then it is not so
 export const VOICE = 'Instructions are the text of the lesson’s spoken guidance.';
 
 /* Above the poses and, on paper, above the chart. */
@@ -163,7 +166,7 @@ export function companion(form) {
   const parts = partsOf(form.id, poses);
   const label = (pose, i) => officialLabel(pose) || (i === 0 ? 'Ready position' : i === poses.length - 1 ? 'Return' : '');
   return {
-    id: form.id, name: form.name, korean: form.koreanName, category: form.category, floor: floorMap(floorPlan({ poses, plans })), style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
+    id: form.id, name: titleOf(form), korean: form.koreanName, category: form.category, floor: floorMap(floorPlan({ poses, plans })), style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
     count: lessonCount(form), references: lessonReferences(form),
     belt: beltLine(form).join(': '), about: aboutName(form), nameSources: nameSources(form), nameTitle: nameTitle(form), sign: signOf(form), line: floorLine(form), word: seriesWord(form), news: newsLine(form), sideways: sideways(plans), judged: renderCompanionJudged(form),
     namesNote: namesNote(form), sheetNote: sheetNote(form), words: glossaryWords(form, poses),
@@ -199,9 +202,10 @@ ${sources.length ? `<ul>\n${sources.map((s) => `<li><a href="${esc(s.url)}" rel=
 `;
 
 export function renderCompanion(c) {
-  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${partLine(c, r)}${figure(r)}<p class="cp-head"><b class="cp-no">${esc(r.no)}</b> <a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>${r.also ? ` <span class="cp-also">(${esc(r.also)})</span>` : ''}`
+  const firstKihap = c.rows.find((r) => r.kihap);
+  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${partLine(c, r)}${figure(r)}<p class="cp-head"><b class="cp-no">${esc(r.no)}</b> <span class="cp-count">${esc(r.label)}</span> <a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>${r.also ? ` <span class="cp-also">(${esc(r.also)})</span>` : ''}`
     + (r.names.length ? ` <span class="cp-ko">${r.names.map(({ text, lang }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : esc(text))).join('')}</span>` : '') + '</p>'
-    + `<p class="cp-meta"${r.n > 5 * PAPER_ROW && r.n % PAPER_ROW === 1 ? ` data-form="${esc(c.name)}"` : ''}><span class="cp-count">${esc(r.label)}</span>${r.turn ? ` <span class="cp-turn">${esc(r.turn)}</span>` : ''}${r.kihap ? ' <span class="cp-kihap">Kihap</span>' : ''}</p>`
+    + `<p class="cp-meta"${r.n > 5 * PAPER_ROW && r.n % PAPER_ROW === 1 ? ` data-form="${esc(c.name)}"` : ''}>${[r.turn && `<span class="cp-turn">${esc(r.turn)}</span>`, r.kihap && '<span class="cp-kihap">Kihap</span>', r === firstKihap && `<span class="cp-meaning">${KIHAP}</span>`].filter(Boolean).join(' ')}</p>`
     + `<p class="cp-say">${esc(r.say)}</p></li>`).join('\n');
   // With these a form or two would need one sheet of paper more. The ITF patterns had the text about the name before, and have the room for it.
   const screen = c.category === 'itf' ? '' : ' cp-screen';
@@ -212,7 +216,7 @@ export function renderCompanion(c) {
   return `<div class="page-hero cp-hero prints-chart" id="large"><div class="container" id="names">
 <p class="section-label on-dark">Read or print</p>
 <h1>${esc(c.name)} <span class="kr-title" lang="ko">${esc(c.korean)}</span></h1>
-<p class="cp-meta-line">${esc(c.style)} · ${c.rows.length} study poses · ${countPhrase(c.count)}</p>
+<p class="cp-meta-line">${esc(c.style)} · ${countPhrase(c.count)} in ${c.rows.length} poses</p>
 <p class="cp-meta-line">${esc(c.belt)}. Schools differ.</p>
 <fieldset class="cp-paper" id="cp-paper" hidden><legend>On paper</legend>
 <label for="cp-paper-pictures"><input type="radio" id="cp-paper-pictures" name="cp-paper" value="pictures" checked> With pictures</label>
@@ -258,7 +262,7 @@ export function renderIndexList(list) {
   return ['wt', 'itf', 'ata'].map((style) => {
     const items = list.filter((c) => c.category === style).map((f) => {
       const c = companion(f);
-      return `<li><a href="/${pageFile(c.id)}">${esc(c.name)}</a> <span lang="ko">${esc(c.korean)}</span> <span class="cp-index-meta">${c.rows.length} study poses · <a href="${c.lessonUrl}">lesson</a> · <a href="/${pageFile(c.id)}#large">large print</a> · <a href="/${pageFile(c.id)}#names">names only</a></span></li>`;
+      return `<li><a href="/${pageFile(c.id)}">${esc(c.name)}</a> <span lang="ko">${esc(c.korean)}</span> <span class="cp-index-meta">${countPhrase(c.count)} · <a href="${c.lessonUrl}">lesson</a> · <a href="/${pageFile(c.id)}#large">large print</a> · <a href="/${pageFile(c.id)}#names">names only</a></span></li>`;
     }).join('\n');
     return `<section class="cp-index-group" aria-labelledby="cp-${style}"><h2 id="cp-${style}">${esc(STYLE[style])}</h2>\n<ul class="cp-index" role="list">\n${items}\n</ul></section>`;
   }).join('\n');

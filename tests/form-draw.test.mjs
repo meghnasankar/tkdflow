@@ -6,6 +6,7 @@ import { installDom, settle } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
 import { FIRST_LIST, OWN, addressOf, drawForms, drawsProblem, formsById, formsUpTo, inWords, listOf, progressWords, randomBelow, readAddress, readShown, sameIn } from '../js/lib/form-draw.js';
 import { STORAGE_KEY } from '../js/lib/school-planner.js';
+import { titleOf } from '../js/lib/form-name.js';
 import { prepareSite, searchSite } from '../js/lib/site-search.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'), json = (p) => JSON.parse(read(p));
@@ -50,7 +51,7 @@ const rows = (html) => [...html.matchAll(/<tr><th scope="row">([\s\S]*?)<\/tr>/g
 test('without JavaScript the page has every list as text, the same as the draw uses, with rule and source', () => {
   const row = (l) => [[l.name.replace(/^Black belt, a/, 'A'), l.note].filter(Boolean).join(' '), inWords(l.from, names)];
   for (const id of ['usatkd', 'wt']) assert.deepEqual(rows(section(id)).map(([a, b]) => [a.replace(/^Black belt, a/, 'A'), b]), group(id).lists.map(row), id);
-  assert.deepEqual(rows(section('kukkiwon')), group('kukkiwon').lists.map((l) => (l.always ? [...row(l), names.get(l.always).name] : [row(l)[0], `${row(l)[1]}: two are drawn`, 'None'])));
+  assert.deepEqual(rows(section('kukkiwon')), group('kukkiwon').lists.map((l) => (l.always ? [...row(l), titleOf(names.get(l.always))] : [row(l)[0], `${row(l)[1]}: two are drawn`, 'None'])));
   assert.match(plain(section('aau')), /The lists are the same as those of USA Taekwondo above/); assert.deepEqual(group('aau').lists.map((l) => l.from), group('usatkd').lists.map((l) => l.from));
   assert.match(plain(section('aau')), /no line for black belts of ages 8–9/);
   for (const g of data.groups) { const text = plain(section(g.id)); for (const part of [g.rule, g.source.title, g.source.edition, g.source.place]) assert.ok(text.includes(part), `${g.id}: ${part}`); assert.ok(section(g.id).includes(`href="${g.source.url.replace(/&/g, '&amp;')}"`), g.id); }
@@ -157,7 +158,7 @@ test('page: one press draws two forms with name, Hangul, picture and links, and 
   $('fd-panel').rect = { top: 80, bottom: 690 };
   const drawn = env.cards(); assert.equal(drawn.length, 2); assert.equal($('fd-said').textContent, `Draw 1: ${drawn.join(' and ')}`); assert.equal($('fd-said').getAttribute('role'), 'status');
   assert.equal(env.doc.activeElement, $('fd-draw'), 'the keyboard stays on the button'); assert.equal($('fd-draw').textContent, 'Draw again');
-  const form = lessons.find((f) => f.name === drawn[0]), card = $('fd-cards').children[0];
+  const form = lessons.find((f) => titleOf(f) === drawn[0]), card = $('fd-cards').children[0];
   assert.equal(card.querySelector('img').getAttribute('src'), form.thumbnail.src); assert.ok(card.textContent.includes(form.koreanName) && card.textContent.includes(`Taegeuk ${form.id.slice(-1)}`));
   assert.deepEqual(card.querySelectorAll('a').map((a) => a.href), [`/${form.id}.html?pose=1#player`, `/companions/${form.id}.html#test`]);
   assert.match(read(`companions/${form.id}.html`), /id="test"/); assert.match(read(`${form.id}.html`), /id="player"/);
@@ -192,7 +193,7 @@ test('page: a link inside the page (the rule, the skip link) leaves the forms an
   $('fd-draw').click(); const first = env.cards(), old = history.state; $('fd-draw').click(); const drawn = env.cards(), left = $('fd-progress').textContent;
   step(env, $('fd-source').firstElementChild.getAttribute('href'));
   assert.deepEqual(env.cards(), drawn); assert.equal($('fd-times').textContent, 'Draw 2'); assert.equal($('fd-progress').textContent, left); assert.equal($('fd-draw').textContent, 'Draw again');
-  assert.deepEqual(history.state?.drawn.map((id) => names.get(id).name), drawn, 'the new step remembers them, for Back from a lesson'); assert.equal(env.location.hash, '#fd-usatkd', 'the address keeps the place on the page');
+  assert.deepEqual(history.state?.drawn.map((id) => titleOf(names.get(id))), drawn, 'the new step remembers them, for Back from a lesson'); assert.equal(env.location.hash, '#fd-usatkd', 'the address keeps the place on the page');
   $('fd-draw').click(); const third = env.cards(); assert.equal($('fd-times').textContent, 'Draw 3'); assert.equal(new Set([...first, ...drawn, ...third]).size, 5, 'all five have come up');
   step(env, '?list=usatkd-red', old); assert.deepEqual(env.cards(), third, 'back at the top of the same list, the newest draw stays');
 });

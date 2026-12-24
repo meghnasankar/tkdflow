@@ -6,6 +6,7 @@ import { loadJSON } from '../lib/data.js';
 import { validateForms } from '../lib/validators.js';
 import { h, replaceChildren } from '../lib/dom.js';
 import { ORGS } from '../lib/catalog.js';
+import { titleOf } from '../lib/form-name.js';
 import { copyText } from '../lib/lesson-nav.js';
 import { parseCompare, compareQuery, factRows, sharedLines, formLinks, factsProblem } from '../lib/form-compare.js';
 
@@ -21,7 +22,7 @@ const MESSAGES = {
 
 function options(select, emptyLabel) {
   const groups = ORGS.filter((o) => o.id !== 'all').map((o) => h('optgroup', { label: o.label },
-    ...forms.filter((f) => f.category === o.id).map((f) => h('option', { value: f.id }, f.name))));
+    ...forms.filter((f) => f.category === o.id).map((f) => h('option', { value: f.id }, titleOf(f)))));
   replaceChildren(select, h('option', { value: '' }, emptyLabel), ...groups);
 }
 
@@ -29,7 +30,7 @@ function card(form, slot) {
   const t = form.thumbnail;
   return h('article', { class: 'cf-card', 'aria-labelledby': `cf-title-${slot}` },
     t ? h('img', { class: 'cf-thumb', src: t.src, width: t.width, height: t.height, alt: t.alt, loading: 'lazy', decoding: 'async' }) : null,
-    h('h2', { id: `cf-title-${slot}` }, form.name),
+    h('h2', { id: `cf-title-${slot}` }, titleOf(form)),
     h('p', { class: 'cf-korean', lang: 'ko' }, form.koreanName),
     form.meaning ? h('p', { class: 'cf-meaning' }, form.meaning) : null,
     form.description ? h('p', { class: 'cf-desc' }, form.description) : null,
@@ -47,7 +48,7 @@ function render(problems = []) {
   $('cf-note').hidden = !shown.length;
   $('cf-counts-note').hidden = !shown.length || !facts;
   const message = [...new Set(problems.map((p) => MESSAGES[p]))].join(' ');
-  $('cf-summary').textContent = message || (shown.length === 2 ? `Comparing ${a.name} and ${b.name}.` : shown.length === 1 ? `Choose a second form to compare with ${shown[0].name}.` : 'Choose two forms to compare.');
+  $('cf-summary').textContent = message || (shown.length === 2 ? `Comparing ${titleOf(a)} and ${titleOf(b)}.` : shown.length === 1 ? `Choose a second form to compare with ${titleOf(shown[0])}.` : 'Choose two forms to compare.');
   $('cf-swap').setAttribute('aria-disabled', String(shown.length < 2));
   $('cf-copy').setAttribute('aria-disabled', String(!shown.length));
 }

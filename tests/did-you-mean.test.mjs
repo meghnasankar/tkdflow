@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {applyState,DEFAULT_STATE,exactNameMatches,matchesQuery,normalize,readQuery,matchRank} from '../js/lib/catalog.js';
 import {answerFor,wording,techniqueIn,techniqueFor,finderFor,letterDistance,soundKey,NOT_HERE} from '../js/lib/did-you-mean.js';
+import {titleOf} from '../js/lib/form-name.js';
 import {buildTechniqueIndex,renderNames,NAMES} from '../scripts/build-technique-index.mjs';
 import {selectView,findView,parseFinderState,prepareCues} from '../js/lib/technique-finder.js';
 import {TECHNIQUES,KOREAN_NAMES,STANCES,OTHER_NAMES} from '../js/lib/technique-names.js';
@@ -58,13 +59,13 @@ test('common spellings find the form itself',()=>{
 test('a misspelled name is answered with the form that was meant, as a link that finds it',()=>{
  assert.deepEqual(find('con ji'),['chon-ji'],'found at once, so there is nothing to ask');
  // c for k, d for t, two wrong letters in a long name, and a number, which leaves Taebaek out.
- for(const [q,answer] of [['corio','Koryo'],['gee day','Jitae'],['pyangwan','Pyongwon'],['taegek sam jang','Taegeuk Sam Jang']])assert.equal(said(q),`Did you mean ${answer}?`,q);
+ for(const [q,answer] of [['corio','Koryo'],['gee day','Jitae'],['pyangwan','Pyongwon'],['taegek sam jang','Taegeuk 3 (Sam Jang)']])assert.equal(said(q),`Did you mean ${answer}?`,q);
  for(const [q,answer] of [['korio','Did you mean Koryo?'],['coryo','Did you mean Koryo?'],['고려품새','Did you mean Koryo?'],['taebak','Did you mean Taebaek?'],['sipchin','Did you mean Sipjin?'],['gee tay','Did you mean Jitae?'],['pyongwan','Did you mean Pyongwon?'],
   ['dough san','Did you mean Do-San?'],['do son','Did you mean Do-San?'],['do dan','Did you mean Do-San?'],['do dan form','Did you mean Do-San?'],['wonhio','Did you mean Won-Hyo?'],['yulgock','Did you mean Yul-Gok?'],['jung goon','Did you mean Joong-Gun?'],
-  ['tagook','Did you mean Taegeuk 1 to 8?'],['taekook 4','Did you mean Taegeuk Sa Jang?'],['tegook sam jang','Did you mean Taegeuk Sam Jang?'],['yee jang','Did you mean Taegeuk Yi Jang?'],['koryo tutorial','Did you mean Koryo?'],['koryo and keumgang','Did you mean Koryo or Keumgang?']]){
+  ['tagook','Did you mean Taegeuk 1 to 8?'],['taekook 4','Did you mean Taegeuk 4 (Sa Jang)?'],['tegook sam jang','Did you mean Taegeuk 3 (Sam Jang)?'],['yee jang','Did you mean Taegeuk 2 (Yi Jang)?'],['koryo tutorial','Did you mean Koryo?'],['koryo and keumgang','Did you mean Koryo or Keumgang?']]){
   assert.equal(said(q),answer,q);
   for(const link of parts(q).filter(p=>p.text)){
-   const meant=answerFor(forms,q).forms.filter(f=>answerFor(forms,q).series||f.name===link.text).map(f=>f.id);
+   const meant=answerFor(forms,q).forms.filter(f=>answerFor(forms,q).series||titleOf(f)===link.text).map(f=>f.id);
    assert.ok(meant.length,q);assert.deepEqual(find(link.q).sort(),meant.sort(),`${q}: its link finds what it says`);assert.equal(said(link.q),'',`${q}: and asks nothing more`);
   }
  }
@@ -123,7 +124,7 @@ test('a number that a style does not have: the library says how many it has',()=
 
 test('a white belt who is shown the form that is meant is not asked about it; a form that is not shown or not here is still named',()=>{
  for(const [q,id] of [['white belt taegeuk 1','taegeuk-1'],['white belt taegeuk','taegeuk-1'],['white belt wt','taegeuk-1'],['white belt itf pattern 1','chon-ji'],['white belt songahm','songahm-1']]){assert.deepEqual(find(q),[id],q);assert.equal(said(q),'',q);}
- assert.equal(said('white belt koryo'),'Did you mean Koryo?');assert.equal(said('white belt taegeuk 2'),'Did you mean Taegeuk Yi Jang?');assert.equal(said('white belt palgwe'),'Palgwe is not in the library yet.');
+ assert.equal(said('white belt koryo'),'Did you mean Koryo?');assert.equal(said('white belt taegeuk 2'),'Did you mean Taegeuk 2 (Yi Jang)?');assert.equal(said('white belt palgwe'),'Palgwe is not in the library yet.');
 });
 
 test('several numbers at once find those forms: a first and a last one, or each that is named',()=>{
@@ -151,13 +152,13 @@ test('a grade or an age is not the number of a form',()=>{
  for(const [q,ids] of [['8 gup',['dan-gun']],['8th gup',['dan-gun']],['what is the 8 kup form',['dan-gun']],['8th-gup',['dan-gun']],['5 gup',['yul-gok']],['4 kup',['joong-gun']],['10 gup',['taegeuk-1','chon-ji','songahm-1']],['3 gup',[]],['what is the form for 1 gup',[]],['1 dan',['koryo']],['1st-dan',['koryo']],['first-dan',['koryo']],['what is the first-dan form',['koryo']],['2 degree black belt',['keumgang']],['8 degree black belt',[]],['5 dan',['sipjin']],['9 dan',[]],
   ['pre-dan',['taegeuk-8']],['pre dan',['taegeuk-8']],['what is the pre dan form',['taegeuk-8']],['Pre-Dan forms',['taegeuk-8']],['bo-dan',[]],['8 dan gun',['dan-gun']],['8th dan gun',['dan-gun']],['8th dan',[]],['9th dan',[]],['ninth dan',[]],['what is the 9th dan form',[]]])assert.deepEqual(find(q),ids,q);
  for(const [q,answer] of [['taegeuk 8th gup','Taegeuk 1 to 8'],['Taegeuk 1st dan','Taegeuk 1 to 8'],['taegeuk 2nd poom','Taegeuk 1 to 8'],['taegeuk for my 7 year old','Taegeuk 1 to 8'],['taegeuk gup 8','Taegeuk 1 to 8'],['taegeuk for a 7yo','Taegeuk 1 to 8'],['taegeuk for 4-6 year olds','Taegeuk 1 to 8'],['taegeuk for ages 4 to 6','Taegeuk 1 to 8'],['taegeuk ages 7','Taegeuk 1 to 8'],['taegeuk 8-7 gup','Taegeuk 1 to 8'],['taegeuk 8th and 7th gup','Taegeuk 1 to 8'],['taegeuk grades 8 to 1','Taegeuk 1 to 8'],['songahm 1st degree black belt form','Songahm 1 to 3']]){assert.deepEqual(find(q),[],q);assert.equal(said(q),`Did you mean ${answer}?`,q);}
- assert.equal(said('taegeuk 1 dan gun'),'Did you mean Taegeuk Il Jang or Dan-Gun?','Dan-Gun is a form');
- assert.equal(said('taegeuk 1 for 7 year olds'),'Did you mean Taegeuk Il Jang?','only the second number is an age');assert.equal(said('taegeuk for 4-6 year olds 3'),'Did you mean Taegeuk Sam Jang?');
- assert.equal(said('Taegeuk 1 – 8th gup'),'Did you mean Taegeuk Il Jang?','the dash stands between a form and a grade');assert.deepEqual(find('taegeuk 1 to 3 for 8 year olds'),[]);assert.equal(said('taegeuk 1 to 3 for 8 year olds'),'Did you mean Taegeuk 1 to 8?');
+ assert.equal(said('taegeuk 1 dan gun'),'Did you mean Taegeuk 1 (Il Jang) or Dan-Gun?','Dan-Gun is a form');
+ assert.equal(said('taegeuk 1 for 7 year olds'),'Did you mean Taegeuk 1 (Il Jang)?','only the second number is an age');assert.equal(said('taegeuk for 4-6 year olds 3'),'Did you mean Taegeuk 3 (Sam Jang)?');
+ assert.equal(said('Taegeuk 1 – 8th gup'),'Did you mean Taegeuk 1 (Il Jang)?','the dash stands between a form and a grade');assert.deepEqual(find('taegeuk 1 to 3 for 8 year olds'),[]);assert.equal(said('taegeuk 1 to 3 for 8 year olds'),'Did you mean Taegeuk 1 to 8?');
 });
 
 test('a form that is asked for by its number may stand beside another one',()=>{
- for(const [q,answer] of [['koryo and taegeuk 8','Taegeuk Pal Jang or Koryo'],['taegeuk and koryo','Taegeuk 1 to 8 or Koryo'],['Koryo, Keumgang and Songahm','Songahm 1 to 3, Koryo or Keumgang'],['taegeuk 1 chon ji','Taegeuk Il Jang or Chon-Ji'],['taegeuk 2 tutorial','Taegeuk Yi Jang'],['introduction to taegeuk 3','Taegeuk Sam Jang']])assert.equal(said(q),`Did you mean ${answer}?`,q);
+ for(const [q,answer] of [['koryo and taegeuk 8','Taegeuk 8 (Pal Jang) or Koryo'],['taegeuk and koryo','Taegeuk 1 to 8 or Koryo'],['Koryo, Keumgang and Songahm','Songahm 1 to 3, Koryo or Keumgang'],['taegeuk 1 chon ji','Taegeuk 1 (Il Jang) or Chon-Ji'],['taegeuk 2 tutorial','Taegeuk 2 (Yi Jang)'],['introduction to taegeuk 3','Taegeuk 3 (Sam Jang)']])assert.equal(said(q),`Did you mean ${answer}?`,q);
  assert.equal(said('taegeuk 9 koryo'),'The library has Taegeuk 1 to 8.');
 });
 
@@ -223,7 +224,7 @@ test('a question with a word that says something else is not answered with a par
   const q=`what is the ${word} ${core}`;assert.deepEqual(find(q),[],q);assert.equal(every(q).length,0,`${q}: no form has all of these words`);
  }
  for(const q of ['which form is after yellow belt','what form comes before green belt','how many moves are in the yellow belt form','I passed my yellow belt test what form is next','who invented forms','what is the best form for beginners','which form is the most beautiful'])assert.deepEqual(find(q),[],q);
- for(const [q,answer] of [['what form comes after koryo','Koryo'],['which form is after do san','Do-San'],['1 and taegeuk 2 and songahm 3','Taegeuk 1 to 8'],['how long is koryo','Koryo'],['is there a video of koryo','Koryo'],['which form comes after taegeuk 3','Taegeuk Sam Jang'],['who made taegeuk','Taegeuk 1 to 8']]){assert.deepEqual(find(q),[],q);assert.equal(said(q),`Did you mean ${answer}?`,q);}
+ for(const [q,answer] of [['what form comes after koryo','Koryo'],['which form is after do san','Do-San'],['1 and taegeuk 2 and songahm 3','Taegeuk 1 to 8'],['how long is koryo','Koryo'],['is there a video of koryo','Koryo'],['which form comes after taegeuk 3','Taegeuk 3 (Sam Jang)'],['who made taegeuk','Taegeuk 1 to 8']]){assert.deepEqual(find(q),[],q);assert.equal(said(q),`Did you mean ${answer}?`,q);}
  // Numbers alone are no question, and neither is another art.
  for(const q of ['1 to 3','number one','which one','all eight','what to do'])assert.deepEqual([find(q),said(q)],[[],''],q);
  for(const q of ['tang soo do','Tang Soo Do forms','karate do kata','hapkido forms'])assert.deepEqual([find(q),said(q)],[[],''],q);

@@ -4,6 +4,7 @@
      node scripts/build-belts.mjs --check   fail if a page is stale */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { titleOf } from '../js/lib/form-name.js';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
@@ -29,11 +30,8 @@ export function beltDrawing({ color, stripe, half, stripes = 1 }) {
   return `<svg class="bo-belt" viewBox="0 0 96 24" aria-hidden="true" focusable="false">${parts.join('')}<rect class="bo-edge" x=".6" y=".6" width="94.8" height="22.8"/></svg>`;
 }
 
-/** “Taegeuk 2 (Yi Jang)”: students know the number, the lesson has the Korean one. */
-const formName = ({ id, name }) => (id.startsWith('taegeuk-') ? `Taegeuk ${id.slice(8)} (${name.replace('Taegeuk ', '')})` : name);
-
 function learned(style, { text, forms = [], later = [] }, library) {
-  const lessons = forms.map((id) => { const form = library.find((f) => f.id === id); if (!form) throw new Error(`data/belts.json: no form “${id}”`); return `<a href="/${esc(form.lessonUrl)}">${esc(formName(form))}</a>`; });
+  const lessons = forms.map((id) => { const form = library.find((f) => f.id === id); if (!form) throw new Error(`data/belts.json: no form “${id}”`); return `<a href="/${esc(form.lessonUrl)}">${esc(titleOf(form))}</a>`; });
   const parts = [...lessons, ...(later.length ? [`${esc(later.join(', '))}<span class="bo-none"> (no lesson here yet)</span>`] : [])], names = parts.join(', ');
   const count = forms.length + later.length, label = `${style.form}${count > 1 ? 's' : ''}: `;
   return text ? `${esc(text)}${names && ` ${names}`}.` : label + names;

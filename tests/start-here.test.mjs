@@ -6,7 +6,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {applyState,DEFAULT_STATE,sortForms} from '../js/lib/catalog.js';
 import {AGE_POLICY} from '../js/lib/age-gate.js';
-import {POSES} from '../js/lessons/taegeuk-1-data.js';
+import {numberName,titleOf} from '../js/lib/form-name.js';
+import {createFormMotion} from '../js/animation/form-motion.js';
+import {officialLabel} from '../js/lib/lesson-nav.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const html=read('start-here.html');
@@ -24,7 +26,7 @@ test('style cards state the real lesson counts, ranges and filters for each styl
   const lessons=sortForms(forms.filter(f=>f.category===org&&f.lessonUrl),'curriculum');
   total+=lessons.length;
   assert.match(card,new RegExp(`\\b${lessons.length} lessons\\b`),`${org} lesson count`);
-  assert.ok(card.includes(lessons[0].name),`${org} first lesson ${lessons[0].name}`);
+  assert.ok(card.includes(numberName(lessons[0].id)||lessons[0].name),`${org} first lesson ${lessons[0].name}`);
   if(lessons.length>3)assert.ok(card.includes(lessons.at(-1).name),`${org} last lesson ${lessons.at(-1).name}`);
   assert.match(main.slice(start,main.indexOf('</article>',start)),new RegExp(`href="/forms\\.html\\?org=${org}"`));
  }
@@ -46,26 +48,28 @@ test('each style’s first form link opens that style’s first lesson in curric
  for(const [,href,name,label] of firsts){
   const org={'WT / Kukkiwon':'wt',ITF:'itf',ATA:'ata'}[label];
   const first=sortForms(forms.filter(f=>f.category===org&&f.lessonUrl),'curriculum')[0];
-  assert.equal(href,first.lessonUrl);assert.equal(name,first.name);
+  assert.equal(href,first.lessonUrl);assert.equal(name,titleOf(first));
  }
 });
 
 test('the spellings the guide promises are found by the real library search',()=>{
  const step=plain(section('sh-choose'));
- const pairs=[...step.matchAll(/([A-Z][\w-]+(?: (?:Il Jang|\d|#\d))?) is also(?: written)? ([A-Z][\w-]+(?: #?\d)?)/g)].map(m=>[m[1],m[2]]);
+ const pairs=[...step.matchAll(/([A-Z][\w-]+(?: (?:Il Jang|\d|#\d))?) is also(?: written)? ([A-Z][\w-]+(?: Il Jang| #?\d)?)/g)].map(m=>[m[1],m[2]]);
  assert.ok(pairs.length>=4,'spelling examples are listed');
  for(const [name,variant] of pairs){
-  const target=forms.find(f=>f.name===name);assert.ok(target,`${name} is a catalogue form`);
+  const target=forms.find(f=>(numberName(f.id)||f.name)===name);assert.ok(target,`${name} is a catalogue form`);
   const found=applyState(forms,{...DEFAULT_STATE,q:variant}).map(f=>f.id);
   assert.deepEqual(found,[target.id],`searching “${variant}” finds only ${name}`);
  }
 });
 
 test('the pose-vs-count example matches the catalogue and the lesson data',()=>{
- const t1=forms.find(f=>f.id==='taegeuk-1');
- assert.match(text,new RegExp(`Taegeuk Il Jang is commonly counted as ${t1.moves} movements; its animation has ${POSES.length} poses`));
- assert.notEqual(t1.moves,POSES.length,'the example shows a real difference');
+ const t2=forms.find(f=>f.id==='taegeuk-2'),{POSES}=createFormMotion(JSON.parse(read('data/lessons/taegeuk-2.json')));
+ assert.ok(text.includes(`Taegeuk 2 has ${t2.moves} movements; its lesson has ${POSES.length} poses. The ready position has a pose at the start and one at the end, and five of the movements have two poses: one for the kick and one for the punch after it.`));
  assert.match(POSES[0].name,/Junbi|Ready/);assert.match(POSES.at(-1).name,/Baro|Return/,'ready and return are poses, as the guide says');
+ // Who counts along finds the sum: the movements, the two ready poses, and one more for each kick with its punch.
+ const two=POSES.filter((p,i)=>officialLabel(p)?.endsWith('(2)')&&/punch/.test(p.name)&&officialLabel(POSES[i-1]).endsWith('(1)')&&/kick/.test(POSES[i-1].name));
+ assert.equal(two.length,5);assert.equal(t2.moves+2+two.length,POSES.length);
 });
 
 test('lesson tools described are the controls the lesson player actually has',()=>{

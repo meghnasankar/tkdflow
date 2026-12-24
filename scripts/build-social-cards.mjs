@@ -18,6 +18,7 @@ import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lessonCount } from './build-companions.mjs';
+import { numberName, titleOf } from '../js/lib/form-name.js';
 import { createFormMotion } from '../js/animation/form-motion.js';
 import * as taegeuk1 from '../js/animation/taegeuk-1-motion.js';
 import { solveFighter, stateAt } from '../js/referee/fighter.js';
@@ -39,8 +40,8 @@ const forms = JSON.parse(read('data/forms.json')).filter((f) => f.lessonUrl);
 const thumbnails = JSON.parse(read('data/form-thumbnails.json')).files;
 const KIND = { wt: 'WT form', itf: 'ITF pattern', ata: 'ATA form' };
 
-/** "Taegeuk Il Jang" is too long for one line at this size: the series stands above, the name of the form below. */
-const nameLines = (name) => { const words = name.split(' '); return words.length > 2 ? [words[0], words.slice(1).join(' ')] : [name]; };
+/** "Taegeuk 1 (Il Jang)" is too long for one line at this size: the number stands above, the Korean name below. */
+const nameLines = (form) => { const number = numberName(form.id), name = titleOf(form); return number ? [number, name.slice(number.length + 1)] : [name]; };
 
 /* The library's pictures, a little higher than they are, because some feet stand close to the lower border. The copy behind
    fills the strip that this leaves free below. */
@@ -49,13 +50,11 @@ const libraryImage = (src) => [LIBRARY.y, 0].map((y) => `<image y="${y}" width="
 
 function lessonCard(form) {
   const count = lessonCount(form), pose = thumbnails.find((t) => t.id === form.id).poseName;
-  // Few parents read Korean numbers, neither as Hangul nor as "Il, Yi, Sam": the number of a Taegeuk form also stands there in English.
-  const number = form.koreanName.match(/(\d+)장$/)?.[1], label = number && `Form ${number}`;
   return {
-    id: form.id, lines: nameLines(form.name), hangul: form.koreanName, label, badge: form.organization, note: `${count.value} ${count.term}`,
+    id: form.id, lines: nameLines(form), hangul: form.koreanName, badge: form.organization, note: `${count.value} ${count.term}`,
     art: `<svg class="library" viewBox="${LIBRARY.x} ${LIBRARY.y} 471.43 540">${libraryImage(form.thumbnail.src.replace(/^\//, ''))}</svg>`,
     uses: [form.thumbnail.src.replace(/^\//, '')],
-    alt: `TKDflow: ${form.name} (${form.koreanName}), ${label ? `${label}, ` : ''}${KIND[form.category]}, ${count.value} ${count.term}. The lesson’s figure shows the pose “${pose}”.`,
+    alt: `TKDflow: ${titleOf(form)}, ${form.koreanName}, ${KIND[form.category]}, ${count.value} ${count.term}. The lesson’s figure shows the pose “${pose}”.`,
   };
 }
 
@@ -178,7 +177,7 @@ function art(card) {
 const titleLine = (line) => esc(line).replace(/\bIl\b/, '<i class="serif">I</i>l');
 
 export function cardPage(card) {
-  const page = card.badge ? (card.lines.length > 1 ? '' : ' class="single"') : ' class="page"', accent = card.hangul ? `<p class="accent" lang="ko">${esc(card.hangul)}${card.label ? ` <span lang="en-US">· ${esc(card.label)}</span>` : ''}</p>` : card.accent ? `<p class="accent latin">${esc(card.accent)}</p>` : '';
+  const page = card.badge ? (card.lines.length > 1 ? '' : ' class="single"') : ' class="page"', accent = card.hangul ? `<p class="accent" lang="ko">${esc(card.hangul)}</p>` : card.accent ? `<p class="accent latin">${esc(card.accent)}</p>` : '';
   return `<!DOCTYPE html><html lang="en-US"><head><meta charset="UTF-8"><link rel="stylesheet" href="/css/fonts.css"><style>${css()}</style></head><body>
 ${art(card)}
 <svg class="edge" viewBox="0 0 1200 630"><defs><linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${color('navy')}"/><stop offset="1" stop-color="${color('navy-mid')}"/></linearGradient></defs><path d="M0 0H760C690 170 677 420 745 630H0Z" fill="url(#navy)"/></svg>

@@ -11,6 +11,7 @@
 import { normalize, plain, applyState, exactNameMatches, matchRank, firstForms, firstItfForm, nth, readQuery, saysStyle, SMALL_WORDS, STYLE_TERMS, SIGN_WORDS, signName, DEFAULT_STATE, BELTS, CARDINALS } from './catalog.js';
 import { answerFor, wording, techniqueFor, letterDistance, soundKey } from './did-you-mean.js';
 import { ALL_OF_A_KIND } from './move-names.js';
+import { titleOf } from './form-name.js';
 
 export const MAX_QUERY = 80;
 export const INDEX_URL = '/data/search-index.json';
@@ -248,7 +249,7 @@ function aboutForm({ forms, spokenNames }, whole) {
     const found = ids ? forms.filter((f) => ids.has(f.id) && f.lessonUrl && (sign !== 'line' || f.line)) : [];
     if (found.length !== 1) continue;   // “taegeuk meaning” asks for all eight
     const [form] = found, note = { line: form.line, new: oneOrTwo(form.news.map(([news]) => news)) }[sign] || told || form.description;
-    return [{ kind: 'about', form, rank: 0, title: `${form.name}: ${says}`, ko: form.koreanName, href: `/${form.lessonUrl}#${at}`, note }];
+    return [{ kind: 'about', form, rank: 0, title: `${titleOf(form)}: ${says}`, ko: form.koreanName, href: `/${form.lessonUrl}#${at}`, note }];
   }
   return [];
 }
@@ -264,20 +265,20 @@ function firstWith({ forms }, asked) {
     const rank = nameRank([nameOf(name)], wanted), so = best.get(form.category);
     if (rank < 3 && !(so?.rank <= rank)) best.set(form.category, { rank, form, name, pose });
   }
-  return [...best.values()].map(({ form, name, pose }) => ({ kind: 'about', form, rank: 0, title: `${form.name}: ${name.toLowerCase()}`, ko: form.koreanName, href: `/${form.lessonUrl}?pose=${pose}#player`,
+  return [...best.values()].map(({ form, name, pose }) => ({ kind: 'about', form, rank: 0, title: `${titleOf(form)}: ${name.toLowerCase()}`, ko: form.koreanName, href: `/${form.lessonUrl}?pose=${pose}#player`,
     note: `For the first time in the ${form.organization} forms here, at pose ${pose}` }));
 }
-const lessonItem = (form, rank) => ({ kind: 'lesson', form, rank, title: form.name, ko: form.koreanName, href: `/${form.lessonUrl || `forms.html?q=${encodeURIComponent(form.name)}`}`,
+const lessonItem = (form, rank) => ({ kind: 'lesson', form, rank, title: titleOf(form), ko: form.koreanName, href: `/${form.lessonUrl || `forms.html?q=${encodeURIComponent(form.name)}`}`,
   note: [...(form.first ? [form.first.title, `usually learned as a ${form.first.learned}`] : [form.organization, form.beltLabel]), `${form.moves} movements`].join(' · '), more: form.lessonUrl ? { href: `/companions/${form.id}.html`, text: 'Read or print' } : null });
 function lessons(site, asked) {
   const { forms } = site, printed = onPaper(site, asked.text), large = LARGE.test(asked.text);
   const judged = judgedForm(site, asked.text);
-  if (judged) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: judged, rank: 0, title: `${judged.name}: what judges look at`, ko: judged.koreanName, href: `/${judged.lessonUrl}#judged`,
+  if (judged) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: judged, rank: 0, title: `${titleOf(judged)}: what judges look at`, ko: judged.koreanName, href: `/${judged.lessonUrl}#judged`,
     note: 'What counts at a tournament, and the usual mistakes', more: { href: `/${judged.lessonUrl}`, text: 'Open the lesson' } }]);
   const named = namesOnPaper(site, asked.text);
-  if (named) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: named, rank: 0, title: `${named.name}: names only`, ko: named.koreanName, href: `/companions/${named.id}.html#names`,
+  if (named) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: named, rank: 0, title: `${titleOf(named)}: names only`, ko: named.koreanName, href: `/companions/${named.id}.html#names`,
     note: `The name of every move in order${named.category === 'ata' ? '' : ', in English and Korean'}, to print`, more: { href: `/${named.lessonUrl}`, text: 'Open the lesson' } }]);
-  if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${form.name}: ${large ? 'large print' : 'picture chart and text'}`, ko: form.koreanName, href: `/companions/${form.id}.html${large ? '#large' : ''}`,
+  if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${titleOf(form)}: ${large ? 'large print' : 'picture chart and text'}`, ko: form.koreanName, href: `/companions/${form.id}.html${large ? '#large' : ''}`,
     note: large ? 'Big letters and pictures, to print' : 'Every pose with its picture and its words, to read or print, also in large print', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
   const fact = formFact(site, asked, (form) => lessonItem(form, 0)) || countedOn(site, asked, (form) => lessonItem(form, 0));
   if (fact) return { ...group('lessons', 'Form lessons', fact), told: true };
@@ -432,7 +433,7 @@ function formFact(site, asked, lesson) {
   const form = oneForm(site, asked.text, AROUND);
   if (!form) return count ? movesOf(site, asked, lesson) : null;
   const at = (form.kihap || []).map(([movement, name]) => `movement ${movement} (${name})`), item = lesson(form);
-  if (count && !yell) return [{ ...item, title: `${form.name}: ${form.moves} movements` }];
+  if (count && !yell) return [{ ...item, title: `${titleOf(form)}: ${form.moves} movements` }];
   return at.length ? [{ ...item, note: `Kihap at ${listed(at)}` }] : [{ ...item, note: `${item.note}. The lesson marks no kihap: ask your instructor where your school has one.` }];
 }
 /** One movement or pose of a form, or all its movements in order. */
@@ -442,9 +443,9 @@ function movesOf(site, { text }, lesson) {
   const form = oneForm(site, said ? text.replace(said, ' ') : text, AROUND_ALL);
   if (!form) return null;
   const item = lesson(form), last = /^last$/i.test(word), n = last ? form.moves : Number(digits || counted) || ORDINALS.indexOf(word?.toLowerCase()) + 1;
-  if (said && (before || after) && !last) return [{ ...item, title: `${form.name}: pose ${n}`, href: `${item.href}?pose=${n}#player`, note: 'The lesson opens at this pose' }];
-  if (said && n > 0 && n <= form.moves) return [{ ...item, title: `${form.name}: movement ${n}${last ? ', the last one' : ''}`, href: `${item.href}?moves=${n}-${n}#player`, note: 'The lesson opens at this movement, and Play repeats it' }];
-  return [{ ...item, title: `${form.name}: ${said ? '' : 'all '}${form.moves} movements${said ? '' : ' in order'}`, href: `${item.href}#moves-title`,
+  if (said && (before || after) && !last) return [{ ...item, title: `${titleOf(form)}: pose ${n}`, href: `${item.href}?pose=${n}#player`, note: 'The lesson opens at this pose' }];
+  if (said && n > 0 && n <= form.moves) return [{ ...item, title: `${titleOf(form)}: movement ${n}${last ? ', the last one' : ''}`, href: `${item.href}?moves=${n}-${n}#player`, note: 'The lesson opens at this movement, and Play repeats it' }];
+  return [{ ...item, title: `${titleOf(form)}: ${said ? '' : 'all '}${form.moves} movements${said ? '' : ' in order'}`, href: `${item.href}#moves-title`,
     note: `The list beside the player has each one with its English${form.category === 'ata' ? '' : ' and Korean'} name`, more: said ? item.more : { href: `/companions/${form.id}.html#names`, text: 'Print the names' } }];
 }
 const COUNTED = ['ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth'];
@@ -453,7 +454,7 @@ function countedOn(site, asked, lesson) {
   const [, word, digits] = /^(?:the )?(?:(ninth|tenth|eleventh|twelfth|thirteenth|fourteenth) |(\d+)(?:st|nd|rd|th)? )(?:form|poomsae)$/i.exec(asked.text) || [];
   const n = word ? COUNTED.indexOf(word.toLowerCase()) + 9 : Number(digits || /^(?:form|poomsae) (?:number )?(\d+)$/i.exec(asked.text)?.[1]);
   const wt = site.forms.filter((form) => form.category === 'wt'), form = n > 8 ? wt[n - 1] : null;
-  return form?.lessonUrl ? [{ ...lesson(form), note: `Only Taegeuk 1 to 8 have a number. Counted on, ${form.name} is the ${nth(n)} WT form.` }] : null;
+  return form?.lessonUrl ? [{ ...lesson(form), note: `Only Taegeuk 1 to 8 have a number. Counted on, ${titleOf(form)} is the ${nth(n)} WT form.` }] : null;
 }
 
 /* ── the order of the groups ── */

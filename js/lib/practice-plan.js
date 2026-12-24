@@ -5,7 +5,7 @@
    A day is written as 2027-02-06 and counted as a whole number: no clock and no time zone can move it. */
 import { FORM_IDS } from './learning-model.js';
 import { PART_STARTS } from './form-parts.js';
-import { numberName } from './form-draw.js';
+import { numberName } from './form-name.js';
 import { cleanText } from './school-planner.js';
 
 export const STORAGE_KEY = 'tkdflow.practicePlan.v1';

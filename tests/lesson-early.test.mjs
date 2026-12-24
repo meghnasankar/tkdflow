@@ -97,7 +97,7 @@ test('while the 3D library is on its way the poses can be read and chosen; the s
   const p = await lesson();
   try {
     assert.ok(p.t.opts === null, 'no view yet'); assert.equal(p.env.doc.querySelectorAll('.move-row').length, koryo.POSES.length);
-    p.click(p.$('btn-next')); assert.match(p.$('move-counter').textContent, /^Pose 2 of /); assert.equal(p.$('move-name').textContent.startsWith(koryo.POSES[1].name), true);
+    p.click(p.$('btn-next')); assert.match(p.$('move-counter').textContent, /^Movement 1 · Pose 2 of /); assert.equal(p.$('move-name').textContent.startsWith(koryo.POSES[1].name), true);
     assert.equal(p.$('btn-play').disabled, true); assert.deepEqual(p.loads, []); assert.ok(!p.$('lesson-audio').src);
     p.arrive(); assert.equal(await p.wait(() => p.t.opts), true);
     assert.ok(p.t.opts.framing.whole.points.length > 100, 'the framing was ready before the view'); assert.deepEqual(p.loads, [], 'the library alone starts no sound');

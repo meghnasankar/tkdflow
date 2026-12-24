@@ -15,9 +15,10 @@
 @media (min-width: 34em) { .page-hero.lesson-top .lesson-ways .lesson-print { flex: 0 0 auto; max-width: none; } }   /* em: with large letters there is less room */
 .page-hero.lesson-top h1 { margin: 0; line-height: 1.15; }
 .page-hero.lesson-top .lesson-line { margin: 3px 0 0; font-size: .87rem; line-height: 1.45; text-wrap: balance; }
-/* From 360 px on, “Taegeuk Sam Jang 태극 3장” and the line below it stay on one line each. */
+/* From 360 px on, “Taegeuk 3 (Sam Jang) 태극 3장” and the line below it stay on one line each. */
+@media (max-width: 450px) { .page-hero.lesson-top h1 { font-size: 1.59rem; } }
 @media (max-width: 374px) {
-  .page-hero.lesson-top h1 { font-size: 1.7rem; }
+  .page-hero.lesson-top h1 { font-size: 1.5rem; }
   .page-hero.lesson-top .lesson-ways { column-gap: 8px; }
   .page-hero.lesson-top .lesson-line { font-size: .84rem; }
 }
@@ -131,6 +132,7 @@ main :is(a, button, input, select, textarea, summary, [tabindex]) { scroll-margi
 .part-head h3 { font-size: .85rem; color: var(--navy); }
 .part-play { min-height: 44px; color: var(--red-dark); font-size: .85rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .kihap-badge { display: inline-block; background: var(--red); color: white; font-size: .66rem; font-weight: 800; padding: 1px 6px; border-radius: 8px; margin-left: 6px; vertical-align: middle; }
+.kihap-meaning { white-space: nowrap; font-size: .86em; font-weight: 500; color: var(--gray-600); }
 
 .info-section { scroll-margin-top: 84px; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 20px; }
 .info-section h2 { font-size: 1rem; margin-bottom: 12px; }
@@ -146,6 +148,7 @@ main :is(a, button, input, select, textarea, summary, [tabindex]) { scroll-margi
 .lesson-end .lesson-neighbors { display: flex; flex-wrap: wrap; gap: 10px; }
 .lesson-end .lesson-neighbors a { padding: 11px 16px; min-height: 44px; background: var(--white); border: 1px solid var(--gray-300); border-radius: var(--radius-sm); }
 .lesson-end .lesson-neighbors a:hover { background: var(--gray-50); }
+@media (max-width: 900px) { .lesson-end .lesson-neighbors a { padding-left: 11px; padding-right: 11px; } }   /* a phone held sideways: all three in one row */
 .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .info-grid dt { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--gray-600); font-weight: 700; }
 .info-grid dd { font-size: .9rem; color: var(--navy); font-weight: 600; }

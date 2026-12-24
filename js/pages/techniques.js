@@ -38,7 +38,7 @@ for (const details of container.querySelectorAll('details.tf-group')) {
     for (const li of block.querySelectorAll('li')) {
       const a = li.querySelector('a');
       const n = Number(new URL(a.getAttribute('href'), location.origin).searchParams.get('pose'));
-      rows.push({ n, name: a.textContent.replace(/^Pose \d+ · /, ''), ...readNameLine(li.querySelector('.tf-ko')), stance: li.dataset.stance || '' });
+      rows.push({ n, name: a.textContent.replace(/^Movements? [^·]+ · /, ''), ...readNameLine(li.querySelector('.tf-ko')), stance: li.dataset.stance || '' });
       rowEls.set(`${key}|${id}|${n}`, li);
       items.push({ li, n, cueEl: null, heldEl: null });
     }
@@ -120,6 +120,13 @@ function syncControls() {
   filtersToggle.textContent = used ? `Filters (${used} on)` : 'Filters';
 }
 
+/** Kihap is explained once, at the first pose in view that has one. In a closed group nobody would see it. */
+const kihapMeaning = h('span', { class: 'tf-meaning' }, ' (a short shout)');
+function explainKihap() {
+  const first = [...container.querySelectorAll('.tf-kihap')].find((el) => el.closest('details').open && !el.closest('[hidden]'));
+  if (first) first.parentNode.insertBefore(kihapMeaning, first.nextSibling); else kihapMeaning.remove();
+}
+
 function apply() {
   // Groups are reordered by moving their elements; keep keyboard focus on the
   // same result link if a move (not a hide) would otherwise drop it.
@@ -174,6 +181,7 @@ function apply() {
   setHidden(howTo, !how, summary);
   if (!view.filtered) openedByFilter = new Set();
   document.documentElement.classList.toggle('searching', view.filtered);
+  explainKihap();
   empty.hidden = !(view.filtered && !view.groups.length);
   $('tf-empty-more').hidden = $('tf-empty-cues').hidden = empty.hidden || state.cues || !state.q.trim();
   $('tf-library').href = `/forms.html${state.q.trim() ? `?q=${encodeURIComponent(state.q.trim())}` : ''}`;
@@ -216,6 +224,7 @@ $('tf-empty-clear').addEventListener('click', clear);
 // The pressed button goes away with its box: the count beside the search says what happens next.
 $('tf-empty-cues').addEventListener('click', () => { controller.choose({ cues: true, q: input.value }); focusTarget(summary, { scroll: true, scrollTarget: controls }); });
 filtersButton(filtersToggle);
+container.addEventListener('toggle', explainKihap, true);   // “toggle” does not bubble
 
 controls.hidden = false;
 controller.start();

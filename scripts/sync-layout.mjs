@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { numberName, titleOf } from '../js/lib/form-name.js';
 import { partsOf } from '../js/lib/form-parts.js';
 import { typicalBelt, beltLine, usualBelt, aboutName, nameSources, nameTitle, namesNote, floorLine, lineSign, signOf, seriesWord, sheetNote } from './form-notes.mjs';
 import { newByKind, newNumbers, newsTitle, newsIntro } from './form-news.mjs';
@@ -116,13 +117,11 @@ export function neighbors(form) {
   return { previous: style[i - 1] || null, next: style[i + 1] || null };
 }
 
-/** The one line under a lesson's name: “Taegeuk 3 · WT · usually green belt · 20 movements”. For the first form of a style that is what a white belt
- *  looks for, in the words of the home page: “Taegeuk 1 · first WT form · 18 movements”. Its belts stand under “About this form”. */
+/** The one line under a lesson's name: “WT · usually green belt · 20 movements”. For the first form of a style that is what a white belt
+ *  looks for, in the words of the home page: “First WT form · 18 movements”. Its belts stand under “About this form”. */
 export function lessonLine(form) {
-  const number = /^taegeuk-(\d)$/.exec(form.id)?.[1];
   const what = form.first ? [form.first.title] : [form.organization, `usually ${usualBelt(form)}`];
-  const line = [number && `Taegeuk ${number}`, ...what, `${form.moves} movements`].filter(Boolean).join(' · ');
-  return line.replace(' · First ', ' · first ');
+  return [...what, `${form.moves} movements`].join(' · ');
 }
 
 /** Why a lesson has more poses than the form has movements: said once, above the list of poses. */
@@ -163,10 +162,10 @@ export function renderTestWays(form) {
 /** What the shared lesson parts say about one form. */
 function lessonValues(form, page) {
   const parts = partsOf(form.id, lessonPoses(form).map(({ pose }) => pose)), { previous, next } = neighbors(form), library = `/forms.html?org=${form.category}`, org = form.organization;
-  const link = (rel, f) => f && `<li><a rel="${rel}" href="/${f.lessonUrl}"><span>${rel === 'prev' ? 'Previous' : 'Next'} form:</span> ${esc(f.name)}</a></li>`;
+  const link = (rel, f) => f && `<li><a rel="${rel}" href="/${f.lessonUrl}"><span>${rel === 'prev' ? 'Previous' : 'Next'} form:</span> ${esc(titleOf(f))}</a></li>`;
   return {
     id: form.id,
-    name: esc(form.name),
+    name: esc(titleOf(form)),
     org: esc(org),
     korean: esc(form.koreanName),
     line: esc(lessonLine(form)),
@@ -189,7 +188,7 @@ function lessonValues(form, page) {
     // Offered over the view when the lesson has played to its end.
     offerHref: next ? `/${next.lessonUrl}#player` : library,
     offerNote: next ? 'Next form' : `Last ${esc(org)} form here`,
-    offerName: next ? esc(next.name) : `All ${esc(org)} forms`,
+    offerName: next ? esc(titleOf(next)) : `All ${esc(org)} forms`,
   };
 }
 
@@ -208,9 +207,9 @@ export function renderSources(form) {
   const { label, sources } = lessonReferences(form), names = namesNote(form);
   return `        <details class="lesson-all-sources" id="lesson-sources">
         <summary>Sources for this lesson</summary>
-        <h3 id="movement-references">Movement references</h3>
-        <p><strong>Reference edition:</strong> ${esc(label)}.</p>
-        <p>Original 3D visualization of the referenced movement sequence. Source videos and illustrations have not been copied. Camera directions, such as front or left side, are measured from the starting stance.</p>
+        <h3 id="movement-references">The movements</h3>
+        <p><strong>This lesson follows:</strong> ${esc(label)}.</p>
+        <p>The 3D figure is our own work. No video or drawing was copied from a source. The sides of the view, such as front or left, are measured from the starting stance.</p>
 ${sourceList(sources)}
 ${region('lesson-name-sources', `        <h3 id="name-sources">${nameTitle(form)}</h3>\n${sourceList(nameSources(form))}`)}
 ${region('lesson-move-names', `        <h3 id="move-names-sources">Korean names of the movements</h3>\n        <p>${esc(names.text)}</p>${names.sources.length ? `\n${sourceList(names.sources)}` : ''}`)}
@@ -223,7 +222,7 @@ export function renderHomeEarly() {
   const list = forms.map((f) => {
     const counts = Array(f.moves).fill(0);
     for (const { pose } of lessonPoses(f)) if (pose.official) counts[pose.official[0] - 1]++;
-    return `${f.id}|${f.category === 'wt' ? f.name.replace(/^Taegeuk .*/, `Taegeuk ${f.id.slice(8)}`) : f.name}|${counts.join('')}`;
+    return `${f.id}|${numberName(f.id) || f.name}|${counts.join('')}`;
   });
   return `<script src="/js/home-early.js" data-forms="${esc(list.join(';'))}"></script>`;
 }
@@ -231,7 +230,7 @@ export function renderHomeEarly() {
 /** The forms library without JavaScript: a plain list, inside <noscript>. It leads to the text versions, because a lesson needs scripts itself. */
 export function renderPlainForms() {
   const groups = [['wt', 'WT / Kukkiwon poomsae'], ['itf', 'ITF patterns'], ['ata', 'ATA Songahm forms']].map(([style, title]) => {
-    const items = forms.filter((f) => f.category === style).map((f) => `              <li><a href="/companions/${f.id}.html">${esc(f.name)}</a> ${esc(beltLine(f).join(': '))}</li>`);
+    const items = forms.filter((f) => f.category === style).map((f) => `              <li><a href="/companions/${f.id}.html">${esc(titleOf(f))}</a> ${esc(beltLine(f).join(': '))}</li>`);
     return `            <h3>${title}</h3>\n            <ul>\n${items.join('\n')}\n            </ul>`;
   });
   return `        <noscript>

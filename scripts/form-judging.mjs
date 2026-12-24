@@ -1,6 +1,7 @@
 /* “What judges look at”: the part of a lesson page (scripts/sync-layout.mjs), of its text version (scripts/build-companions.mjs) and of the
    first-tournament guide, all from data/form-judging.json. docs/form-judging.md says how a point gets into that file. */
 import { readFileSync } from 'node:fs';
+import { numberName } from '../js/lib/form-name.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/form-judging.json', import.meta.url), 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -86,7 +87,7 @@ ${body(form, 'judged', (n) => `#pose-${n}`, false)}
 
 /** In the first-tournament guide: what counts in every form, and the way to each form's own points. */
 export function renderGuideJudged(forms) {
-  const lessons = (style) => forms.filter((f) => f.category === style).map((f) => `<li><a href="/${f.lessonUrl}#judged">${esc(f.name)}</a></li>`).join('');
+  const lessons = (style) => forms.filter((f) => f.category === style).map((f) => `<li><a href="/${f.lessonUrl}#judged">${esc(numberName(f.id) || f.name)}</a></li>`).join('');
   const { wt, itf } = data.common;
   return `<section class="ft-judge" data-org="usatkd aau atu" aria-labelledby="ft-judged-wt">
 <h3 id="ft-judged-wt">In every World Taekwondo form</h3>

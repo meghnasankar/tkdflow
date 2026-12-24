@@ -29,14 +29,14 @@ test('client pose counts match every lesson animation and the SQL table',()=>{
  assert.deepEqual(Object.keys(POSE_COUNTS).sort(),[...FORM_IDS].sort());
 });
 
-test('question text, pose context and links are validated and labelled as animation poses',()=>{
+test('question text, pose context and links are validated and labelled as poses of the lesson',()=>{
  assert.equal(questionProblem('too short'),'Use 10–1,000 characters for the question.');
  assert.equal(questionProblem('x'.repeat(1001)),'Use 10–1,000 characters for the question.');
  assert.match(questionProblem('A bell \u0007 character inside'),/unsupported characters/);
  assert.equal(questionProblem('  A long enough question?  '),null);
  assert.deepEqual(poseContext(4,25),{pose_index:4,pose_count:25});
  for(const [i,c] of [[25,25],[-1,25],[1.5,25],[0,0],[0,201],[3,undefined]])assert.equal(poseContext(i,c),null);
- assert.equal(poseLabel(4,25),'Animation pose 5 of 25');assert.equal(poseLabel(null,null),'The whole form');
+ assert.equal(poseLabel(4,25),'Pose 5 of 25');assert.equal(poseLabel(null,null),'The whole form');
  assert.equal(poseHref('taegeuk-2',4),'/taegeuk-2.html?pose=5#player','explicit ?pose= link (1-based) outranks resume');
  assert.equal(poseHref('taegeuk-2',null),'/taegeuk-2.html#player');
  assert.equal(poseHref('../evil',2),'/forms.html');

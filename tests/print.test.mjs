@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { canPrintChart, choosePaper, namesSheets, printPage, sheetRows } from '../js/lib/print-chart.js';
+import { titleOf } from '../js/lib/form-name.js';
 import { prepareSite, searchSite } from '../js/lib/site-search.js';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
@@ -110,7 +111,7 @@ test('each sheet in large print says which form it is and how many sheets there 
     const list = [...p.$('.cp-poses').children].filter((li) => !li.classList.contains('cp-on-chart')), poses = list.filter((li) => li.id).length, sheets = sheetRows(poses, 'large');
     assert.equal(p.$('.cp-hero .cp-on-large').textContent, `Sheet 1 of ${sheets.length}`, f.id);
     const lines = list.flatMap((li, i) => (li.id ? [] : [[li.textContent, list[i + 1].id]])); let first = 1;
-    assert.deepEqual(lines, sheets.slice(0, -1).map((rows, i) => { first += rows * 3; return [`${f.name} · Sheet ${i + 2} of ${sheets.length}`, `pose-${first}`]; }), f.id);
+    assert.deepEqual(lines, sheets.slice(0, -1).map((rows, i) => { first += rows * 3; return [`${titleOf(f)} · Sheet ${i + 2} of ${sheets.length}`, `pose-${first}`]; }), f.id);
     p.env.restore();
   }
 });
@@ -119,7 +120,7 @@ test('the chart with six in a row begins its second sheet earlier only where the
   for (const f of forms) {
     const p = open(f.id); choosePaper(p.$('#cp-paper'));
     const poses = p.all('.cp-poses li[id]').length, alone = poses > 30 && poses <= 36;
-    assert.deepEqual([...p.all('.cp-sheet-line.cp-on-chart')].map((li) => li.textContent), alone ? [`${f.name} · Sheet 2 of 2`] : [], `${f.id}: ${poses}`);
+    assert.deepEqual([...p.all('.cp-sheet-line.cp-on-chart')].map((li) => li.textContent), alone ? [`${titleOf(f)} · Sheet 2 of 2`] : [], `${f.id}: ${poses}`);
     p.env.restore();
   }
   assert.match(ruleIn(print, '.cp-main.prints-chart:not(.is-test):not(.prints-large) .cp-poses .cp-on-chart'), /display: block;.*break-before: page/);
@@ -140,7 +141,7 @@ test('large print: pictures at least 4.5 cm high, three in a row, number, name a
 });
 
 test('the number of the movement comes first and bold on all three sheets, and the number of the pose, which is another one, is not printed', () => {
-  assert.match(ruleIn(print, '.cp-no'), /display: inline/); assert.match(ruleIn(print, '.cp-head a, .cp-count, .cp-page-note'), /display: none/);
+  assert.match(ruleIn(print, '.cp-no'), /display: inline/); assert.match(ruleIn(print, '.cp-head a, .cp-count, .cp-page-note, .cp-meaning'), /display: none/);
   for (const f of forms) assert.match(read(`companions/${f.id}.html`), /<p class="cp-note cp-paper-note">The bold number is the number of the movement\./, f.id);
   assert.doesNotMatch(print, /\.cp-no(?![\w-])[^{}]*\{[^}]*(display: none|font-weight)/);
 });

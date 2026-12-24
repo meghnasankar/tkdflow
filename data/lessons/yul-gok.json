@@ -4,11 +4,11 @@
   "sources": [
     {
       "url": "https://itkdc.com/wp-content/uploads/patterns/yul-gok-pattern.pdf",
-      "title": "NP/Intrepid Yul-Gok numbered school curriculum"
+      "title": "NP/Intrepid: the school’s numbered movements of Yul-Gok"
     },
     {
       "url": "https://southburytkd.com/Yul-Gok.aspx",
-      "title": "Southbury Taekwon-Do school curriculum timing crosscheck"
+      "title": "Southbury Taekwon-Do: Yul-Gok (to compare the timing)"
     }
   ],
   "ready": "parallel",
@@ -690,5 +690,5 @@
   "returnFoot": "left",
   "returnHeading": 0,
   "movementCount": 38,
-  "referenceLabel": "NP/Intrepid Yul-Gok numbered school curriculum"
+  "referenceLabel": "NP/Intrepid: the school’s numbered movements of Yul-Gok"
 }

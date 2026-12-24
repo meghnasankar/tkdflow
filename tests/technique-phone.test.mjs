@@ -121,3 +121,25 @@ test('a stance or technique with its own page: the link to it stands above the r
  }finally{p.done();}
  assert.ok(html.indexOf('id="tf-summary"')<html.indexOf('id="tf-how" hidden')&&html.indexOf('id="tf-how"')<html.indexOf('id="tf-groups"'));
 });
+
+test('the number of the movement is no part of a pose’s name: “movement” finds nothing, and a number finds no row by its label',async()=>{
+ const p=await page('?q=movement'),shown=()=>p.doc.querySelectorAll('.tf-group').filter(g=>!g.hidden).length;
+ try{
+  assert.ok(html.includes('>Movements 5–6 · Low block + middle punch</a>'),'two movements can share a pose');
+  for(const q of ['movement','movements','move','low block 5']){await p.type(q);assert.equal(p.$('tf-groups').textContent.includes('Movements 5–6'),true);
+   if(q!=='low block 5')assert.equal(shown(),0,q);else assert.ok(p.doc.querySelectorAll('.tf-group').filter(g=>!g.hidden).every(g=>!/^Middle punch/.test(g.textContent)),q);}
+ }finally{p.done();}
+});
+
+test('while browsing, kihap is explained at the first one that is seen: in an open group, and nowhere while all are closed',async()=>{
+ const p=await page(),said=()=>p.doc.querySelectorAll('.tf-meaning');
+ const group=id=>p.$(id),turn=(id,open)=>{group(id).open=open;group(id).dispatchEvent(p.event('toggle'));};
+ try{
+  const [first,second]=p.doc.querySelectorAll('.tf-group').filter(g=>g.querySelector('.tf-kihap')).map(g=>g.id);
+  assert.equal(said().length,0,'all groups are closed');
+  turn(second,true);assert.deepEqual(said().map(e=>e.closest('.tf-group').id),[second]);
+  turn(first,true);assert.deepEqual(said().map(e=>e.closest('.tf-group').id),[first],'once, at the first');
+  turn(first,false);assert.deepEqual(said().map(e=>e.closest('.tf-group').id),[second]);
+  await p.type('roundhouse');assert.equal(said().length,1);assert.equal(said()[0].closest('[hidden]'),null);assert.equal(said()[0].closest('.tf-group').open,true);
+ }finally{p.done();}
+});

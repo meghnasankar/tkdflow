@@ -22,11 +22,11 @@
     },
     {
       "url": "https://www.frontline-ma.co.uk/Poomsae%20Jitae.pdf",
-      "title": "Frontline Martial Arts own teaching notes, supplementary cross-check"
+      "title": "Frontline Martial Arts: the school’s own teaching notes (to compare)"
     },
     {
       "url": "https://springwatertaekwondo.com/learn/patterns/jitae.html",
-      "title": "Springwater own Jitae curriculum, corroboration of lifted right leg only"
+      "title": "Springwater Taekwondo: Jitae (only for the lifted right leg)"
     }
   ],
   "sequence": [
@@ -616,6 +616,6 @@
   },
   "instructorReviewed": false,
   "movementCount": 28,
-  "referenceLabel": "DTaF 1999 reference edition",
+  "referenceLabel": "The poomsae book of the Danish Taekwondo Federation, 1999",
   "reviewStatus": "pending"
 }

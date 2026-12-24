@@ -10,6 +10,7 @@ import {readFileSync} from 'node:fs';
 import {register} from 'node:module';
 import {installDom,settle} from './helpers/mini-dom.mjs';
 import {normalize,sortForms} from '../js/lib/catalog.js';
+import {titleOf} from '../js/lib/form-name.js';
 
 const REAL=new URL('../js/lib/learning-service.js',import.meta.url).href+'?real';
 const FAKE=`import {learningMessage as m} from ${JSON.stringify(REAL)};
@@ -135,11 +136,11 @@ test('Library cards: the picture is a plain named link to the lesson; the footer
   const cards=env.doc.querySelectorAll('.form-card');assert.equal(cards.length,forms.length,'one card per form');
   const interactive='a,button,input,select,textarea,[tabindex]';
   for(const card of cards){
-   const f=forms.find(x=>card.querySelector('.form-card-title').textContent===x.name);assert.ok(f,'each card is a catalogued form');
+   const f=forms.find(x=>card.querySelector('.form-card-title').textContent===titleOf(x));assert.ok(f,'each card is a catalogued form');
    const pic=card.children[0];assert.ok(pic.classList.contains('form-card-visual'));
    if(f.lessonUrl){
     assert.equal(pic.tagName,'A','the picture is a link');assert.equal(pic.getAttribute('href'),f.lessonUrl,'to the lesson');
-    assert.equal(pic.getAttribute('aria-label'),`Open lesson: ${f.name}`,'named for where it goes and which form');
+    assert.equal(pic.getAttribute('aria-label'),`Open lesson: ${titleOf(f)}`,'named for where it goes and which form');
     assert.equal(pic.querySelectorAll(interactive).length,0,'nothing interactive inside the link');
     if(f.thumbnail)assert.equal(pic.querySelectorAll('img').length,1);
    }else assert.notEqual(pic.tagName,'A');
@@ -431,7 +432,7 @@ test('Library search: cards render in the ranked order, across series, with no s
 });
 
 test('Library: White, or a search for “white belt”, says why the first WT form is among them; a technique search keeps its own hint',async()=>{
- const START='WT / Kukkiwon schools usually start with Taegeuk Il Jang. Some teach it to white belts, others to yellow belts, so it is under both colors here.';
+ const START='WT / Kukkiwon schools usually start with Taegeuk 1 (Il Jang). Some teach it to white belts, others to yellow belts, so it is under both colors here.';
  assert.match(readFileSync(new URL('../forms.html',import.meta.url),'utf8'),/<p class="technique-hint" id="technique-hint" hidden><\/p>/,'the line is on the page');
  const TECHNIQUE='Looking for a technique? See every lesson pose for “block”.',WT='taegeuk-1.html',FINDER='/techniques.html?q=block';
  const ITF='ITF white belts (10th gup) learn single exercises first. The first pattern, Chon-Ji, comes at the 9th gup.';
@@ -463,7 +464,7 @@ test('Library search: the closest name leads across series, and the sort control
  p=await library({search:'?q=Won&sort=name'});
  try{
   assert.doesNotMatch(p.doc.getElementById('results-summary').textContent,/closest/);
-  assert.equal(label(p.doc),'Curriculum order','the default option keeps its plain label when another sort is chosen');
+  assert.equal(label(p.doc),'Belt order','the default option keeps its plain label when another sort is chosen');
   assert.equal(p.doc.getElementById('sort').value,'name');
  }finally{await done(p);}
 });
@@ -708,7 +709,7 @@ test('My learning: one suggestion opens the form left longest at its last pose, 
  try{
   const box=env.doc.getElementById('learning-next');
   assert.equal(box.hidden,false);assert.equal(box.querySelectorAll('a').length,1);
-  assert.match(box.textContent,/^Go back to Taegeuk Il Jang\?.*: 2 weeks ago\./);assert.equal(env.key('next').getAttribute('href'),'/taegeuk-1.html?resume=1#player');
+  assert.match(box.textContent,/^Go back to Taegeuk 1 \(Il Jang\)\?.*: 2 weeks ago\./);assert.equal(env.key('next').getAttribute('href'),'/taegeuk-1.html?resume=1#player');
   env.key('next').focus();
   let answer;const wait=env.s.connect({rpc:()=>new Promise(resolve=>{answer=resolve;})},'owner-2');await settle(2);
   assert.equal(box.hidden,true);assert.equal(box.textContent,'','nothing of the old account stays while the next one loads');

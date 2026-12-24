@@ -1,5 +1,5 @@
 {"version":1,"forms":[
-{"id":"taegeuk-1","name":"Taegeuk Il Jang","style":"wt","url":"/taegeuk-1.html","moves":[
+{"id":"taegeuk-1","name":"Taegeuk 1 (Il Jang)","style":"wt","url":"/taegeuk-1.html","moves":[
 [2,"low block","walking stance",-45,-60,"Turn left into a walking stance. Sweep your left arm down to block.",true],
 [3,"middle punch","walking stance",45,60,"Step forward and punch to the middle with your right fist.","Step forward and punch at the height of your chest with your right fist."],
 [4,"low block","walking stance",45,60,"Turn right into a walking stance. Sweep your right arm down to block.",true],
@@ -18,7 +18,7 @@
 [17,"middle punch","walking stance",-45,-60,"Land with your left foot forward and punch with your left fist.",""],
 [18,"low block","front stance",-45,-60,"Turn right into a front stance. Sweep your left arm down to block.",true],
 [19,"middle punch","front stance",45,60,"Step forward and punch with your right fist. Finish with a strong shout.",""]]},
-{"id":"taegeuk-2","name":"Taegeuk Yi Jang","style":"wt","url":"/taegeuk-2.html","moves":[
+{"id":"taegeuk-2","name":"Taegeuk 2 (Yi Jang)","style":"wt","url":"/taegeuk-2.html","moves":[
 [2,"low block","walking stance",-45,-60,"Turn left into a walking stance. Sweep your left arm down for a low block.","Turn left into a walking stance. Sweep your left arm down to block."],
 [3,"middle punch","front stance",45,60,"Set a front stance. Punch to the middle with your right fist.","Set a front stance. Punch at the height of your chest with your right fist."],
 [4,"low block","walking stance",45,60,"Turn right into a walking stance. Sweep your right arm down for a low block.","Turn right into a walking stance. Sweep your right arm down to block."],
@@ -42,7 +42,7 @@
 [22,"middle punch","walking stance",-45,-60,"Land in a walking stance. Punch to the middle with your left fist.","Land in a walking stance. Punch at the height of your chest with your left fist."],
 [23,"front kick","",45,0,"Chamber your right knee, then extend a front kick.",""],
 [24,"middle punch","walking stance",45,60,"Land in a walking stance. Punch to the middle with your right fist. Finish with a strong shout.","Land in a walking stance. Punch at the height of your chest with your right fist."]]},
-{"id":"taegeuk-3","name":"Taegeuk Sam Jang","style":"wt","url":"/taegeuk-3.html","moves":[
+{"id":"taegeuk-3","name":"Taegeuk 3 (Sam Jang)","style":"wt","url":"/taegeuk-3.html","moves":[
 [2,"low block","walking stance",-45,-60,"Turn left into a walking stance. Sweep your left arm down for a low block.","Turn left into a walking stance. Sweep your left arm down to block."],
 [3,"front kick","",45,0,"Chamber your right knee, then extend a front kick.",""],
 [4,"middle punch","front stance",45,60,"Land in a front stance. Punch to the middle with your right fist.","Land in a front stance. Punch at the height of your chest with your right fist."],
@@ -77,7 +77,7 @@
 [33,"front kick","",45,0,"Chamber your right knee, then extend a front kick.",""],
 [34,"low block","walking stance",45,60,"Land in a walking stance. Sweep your right arm down for a low block.","Land in a walking stance. Sweep your right arm down to block."],
 [35,"middle punch","walking stance",-45,60,"Punch to the middle with your left fist. Finish with a strong shout.","Punch at the height of your chest with your left fist."]]},
-{"id":"taegeuk-4","name":"Taegeuk Sa Jang","style":"wt","url":"/taegeuk-4.html","moves":[
+{"id":"taegeuk-4","name":"Taegeuk 4 (Sa Jang)","style":"wt","url":"/taegeuk-4.html","moves":[
 [2,"double knifehand block","back stance",-45,-25,"Turn left into a back stance. Extend the front knifehand while the other hand guards your body.","Turn left into a back stance. Extend your front open hand while the other hand guards your body."],
 [3,"spearhand","front stance",45,60,"Set a front stance. Thrust your right fingertips forward with the other hand supporting.",true],
 [4,"double knifehand block","back stance",45,25,"Turn right into a back stance. Extend the front knifehand while the other hand guards your body.","Turn right into a back stance. Extend your front open hand while the other hand guards your body."],
@@ -107,7 +107,7 @@
 [28,"inside block","front stance",45,60,"Set a front stance. Sweep your right forearm inward across your body.",true],
 [29,"middle punch","front stance",-45,60,"Punch to the middle with your left fist.","Punch at the height of your chest with your left fist."],
 [30,"middle punch","front stance",45,60,"Punch to the middle with your right fist. Finish with a strong shout.","Punch at the height of your chest with your right fist."]]},
-{"id":"taegeuk-5","name":"Taegeuk Oh Jang","style":"wt","url":"/taegeuk-5.html","moves":[
+{"id":"taegeuk-5","name":"Taegeuk 5 (Oh Jang)","style":"wt","url":"/taegeuk-5.html","moves":[
 [2,"low block","front stance",-45,-60,"Turn left into a front stance. Sweep your left arm down for a low block.","Turn left into a front stance. Sweep your left arm down to block."],
 [3,"hammerfist","",-15,0,"Turn right. Strike down with your left hammerfist.","Turn right. Strike down with the bottom of your left fist."],
 [4,"low block","front stance",45,60,"Turn right into a front stance. Sweep your right arm down for a low block.","Turn right into a front stance. Sweep your right arm down to block."],
@@ -140,7 +140,7 @@
 [31,"inside block","front stance",45,-60,"Sweep your right forearm inward across your body.",true],
 [32,"front kick","",45,0,"Chamber your right knee, then extend a front kick.",""],
 [33,"backfist","cross stance",45,30,"Land in a cross stance. Strike forward with your right backfist. Finish with a strong shout.","Land in a cross stance. Strike forward with the back of your right fist."]]},
-{"id":"taegeuk-6","name":"Taegeuk Yuk Jang","style":"wt","url":"/taegeuk-6.html","moves":[
+{"id":"taegeuk-6","name":"Taegeuk 6 (Yuk Jang)","style":"wt","url":"/taegeuk-6.html","moves":[
 [2,"low block","front stance",-45,-60,"Turn left into a front stance. Sweep your left arm down for a low block.","Turn left into a front stance. Sweep your left arm down to block."],
 [3,"front kick","",45,0,"Chamber your right knee, then extend a front kick.",""],
 [4,"outside block","back stance",-45,-25,"Draw back into a back stance. Move your left forearm outward to block.",true],
@@ -172,7 +172,7 @@
 [30,"middle punch","front stance",45,-60,"Punch to the middle with your right fist.","Punch at the height of your chest with your right fist."],
 [31,"palm block","front stance",45,60,"Draw back into a front stance. Sweep your right palm inward across your body.",true],
 [32,"middle punch","front stance",-45,60,"Punch to the middle with your left fist.","Punch at the height of your chest with your left fist."]]},
-{"id":"taegeuk-7","name":"Taegeuk Chil Jang","style":"wt","url":"/taegeuk-7.html","moves":[
+{"id":"taegeuk-7","name":"Taegeuk 7 (Chil Jang)","style":"wt","url":"/taegeuk-7.html","moves":[
 [2,"palm block","cat stance",45,-60,"Turn left into a cat stance. Sweep your right palm inward across your body.",true],
 [3,"front kick","",45,0,"Chamber your right knee, then extend a front kick.",""],
 [4,"inside block","cat stance",-45,-60,"Draw back into a cat stance. Sweep your left forearm inward across your body.",true],
@@ -206,7 +206,7 @@
 [32,"elbow strike","horse stance",-15,0,"Turn right into a horse stance. Drive your left elbow toward the opposite open palm.",true],
 [33,"knifehand side block","horse stance",-15,0,"Extend your left knifehand out to the side.","Extend the edge of your open left hand out to the side."],
 [34,"side punch","horse stance",15,0,"Turn left into a horse stance. Punch out to the side with your right fist. Finish with a strong shout.",""]]},
-{"id":"taegeuk-8","name":"Taegeuk Pal Jang","style":"wt","url":"/taegeuk-8.html","moves":[
+{"id":"taegeuk-8","name":"Taegeuk 8 (Pal Jang)","style":"wt","url":"/taegeuk-8.html","moves":[
 [2,"assisted block","back stance",-45,-25,"Set a back stance. Block with your left forearm, supported by the other hand.",true],
 [3,"middle punch","front stance",45,-60,"Set a front stance. Punch to the middle with your right fist.","Set a front stance. Punch at the height of your chest with your right fist."],
 [4,"front kick","",45,0,"Chamber your right knee, then extend a front kick.",""],

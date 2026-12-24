@@ -326,7 +326,7 @@ function render({index,playing,cause,time}) {
   if (changed || previousPlaying!==playing || (cause!=='tick'&&cause!=='rate')) {
     if(status.kind==='problem'&&MANUAL_CAUSES.has(cause))setStatus('');
     if((status.kind==='copy'||status.kind==='copy-failed')&&status.pose!==place().url)setStatus('');
-    put('move-counter',`Pose ${index+1} of ${POSES.length}${label?` · ${label}`:''}${turn?` · Turn ${turn.side} ${turn.degrees}°`:''}${slowNote(pose.desc)}`);
+    put('move-counter',`${label?`${label} · `:''}Pose ${index+1} of ${POSES.length}${turn?` · Turn ${turn.side} ${turn.degrees}°`:''}${slowNote(pose.desc)}`);
     putName(pose);
     if(changed){const names=namesOf(pose),said=nodes=>nodes.map(n=>n.textContent??n).join('');if(said(names)!==said([...$('move-korean').childNodes]))replaceChildren($('move-korean'),...names);$('move-korean').classList.toggle('has-two',(pose.korean||'').includes(' · '));}   // the same name twice (Koryo 3 and 4) is said once
     if(changed)poseMore.show(index);poseMore.hold(playing);
@@ -363,6 +363,7 @@ function showView(controls = false, wait = 350) {
 }
 
 function buildList() {
+  const firstKihap = POSES.findIndex((pose) => pose.kihap);   // the word is explained once, where it comes first
   replaceChildren($('move-list'), ...POSES.map((pose, i) => {
     const label = officialLabel(pose), part = parts.find((p) => p.poses[0] === i), segment = pose.segment && `Segment\u00a0${pose.segment}`;   // (on a narrow phone the number does not stand alone on a line)
     return h('li', {},
@@ -372,7 +373,7 @@ function buildList() {
       h('button', { type: 'button', class: 'move-row', on: { click: () => { choose(() => player.select(i)); showView(); } } },
         h('span', { class: 'move-num', 'aria-hidden': 'true' }, pose.official ? pose.official.join('–') : (i === 0 ? 'R' : 'E')),
         h('span', { class: 'move-row-body' },
-          h('span', { class: 'move-row-name' }, pose.name, alsoName(pose), pose.kihap ? h('span', { class: 'kihap-badge' }, h('span', { lang: 'ko' }, '기합'), ' kihap') : null,
+          h('span', { class: 'move-row-name' }, pose.name, alsoName(pose), pose.kihap ? h('span', { class: 'kihap-badge' }, h('span', { lang: 'ko' }, '기합'), ' kihap') : null, i === firstKihap ? h('span', { class: 'kihap-meaning' }, ' (a short shout)') : null,
             h('span', { class: 'sr-only' }, label ? `, ${label}` : '')),
           h('span', { class: 'move-row-kr' }, namesOf(pose))),
         h('span', { class: 'move-row-dir', 'aria-hidden': 'true' }, pose.dir+'\uFE0E')));   // (as text: an iPhone draws some of these arrows as blue pictures)
@@ -533,7 +534,7 @@ function init() {
   poseHistory.start(); // applies ?pose=N or ?part=N (paused) and listens for back/forward
   if (early !== 'on' && practice === 'on') setPractice(early);
   mountFormDays({ id: LESSON.id, onPractice: practiceNow });
-  mountLessonLearning({id:LESSON.id,title:LESSON.title||document.querySelector('h1').textContent,count:POSES.length,player});
+  mountLessonLearning({id:LESSON.id,title:lessonTitle(),count:POSES.length,player});
   mountLessonHelp({id:LESSON.id,title:lessonTitle(),count:POSES.length,player,poseName:i=>POSES[i]?.name||''});
   lifecycle.start();
   viewReady||=!!view?.ready;playable(viewReady||canvas.hidden);offerStart();   // (also covers a character that was ready before the page finished wiring up)
@@ -545,6 +546,6 @@ function init() {
 init();
 showPerformer();
 
-function lessonTitle(){return LESSON.title||document.querySelector('h1')?.firstChild?.textContent?.trim()||'this lesson';}
+function lessonTitle(){return document.querySelector('h1')?.firstChild?.textContent?.trim()||'this lesson';}
 function indexForReplay(){return !!narration&&player.index>0&&!player.atEnd;}   // (with the sound off as well: the move was skipped)
 }

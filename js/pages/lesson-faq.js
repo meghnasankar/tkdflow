@@ -1,6 +1,7 @@
 /* Public lesson answers. Readable by everyone without signing in; this page
    never starts an account client (see public-faq.js). Text renders as text. */
 import {h,replaceChildren} from '../lib/dom.js';
+import {titleOf} from '../lib/form-name.js';
 import {loadJSON} from '../lib/data.js';
 import {validateForms} from '../lib/validators.js';
 import {readPublicFaq} from '../lib/public-faq.js';
@@ -64,7 +65,7 @@ $('faq-lesson').addEventListener('change',e=>{lesson=isLesson(e.target.value)?e.
 $('faq-search').addEventListener('submit',e=>{e.preventDefault();clearTimeout(timer);writeUrl();load();});
 $('faq-retry').addEventListener('click',load);
 window.addEventListener('online',load);
-try{const forms=await loadJSON('/data/forms.json',{validate:validateForms,timeoutMs:6000});for(const f of forms)names[f.id]=f.name;}catch{/* lesson IDs stay readable */}
+try{const forms=await loadJSON('/data/forms.json',{validate:validateForms,timeoutMs:6000});for(const f of forms)names[f.id]=titleOf(f);}catch{/* lesson IDs stay readable */}
 $('faq-lesson').append(...FORM_IDS.map(id=>h('option',{value:id},names[id]||id)));
 $('faq-lesson').value=lesson;
 load();

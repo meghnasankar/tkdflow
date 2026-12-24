@@ -37,7 +37,7 @@ test('one number of movements for a form, wherever it is given, and nobody has t
  for(const f of forms){
   assert.equal(facts[f.id].referenceCounts,f.moves,f.id);
   assert.match(main(read(f.lessonUrl)),new RegExp(`<dt>Movements</dt><dd>${f.moves}\\b`),f.id);
-  assert.match(plain(main(read(`companions/${f.id}.html`))),new RegExp(` study poses · ${f.moves} movements\\b`),f.id);
+  assert.match(plain(main(read(`companions/${f.id}.html`))),new RegExp(` · ${f.moves} movements in \\d+ poses `),f.id);
  }
  const seen=['','companions/'].flatMap(dir=>readdirSync(new URL('../'+(dir||'.'),import.meta.url)).filter(n=>n.endsWith('.html')).map(n=>dir+n));assert.ok(seen.length>60);
  for(const file of [...seen,'js/lib/form-compare.js','layout/social-cards.json','data/search-index.json'])assert.doesNotMatch(read(file).replace(/\s+/g,' '),/reference counts?\b|counted separately|shown separately/i,file);

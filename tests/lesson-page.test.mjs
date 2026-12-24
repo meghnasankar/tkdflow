@@ -9,6 +9,7 @@ import {installDom,settle} from './helpers/mini-dom.mjs';
 import {parseInto} from './helpers/mini-html.mjs';
 import {manifest,neighbors,renderPage} from '../scripts/sync-layout.mjs';
 import {createFormMotion} from '../js/animation/form-motion.js';
+import {titleOf} from '../js/lib/form-name.js';
 import {createScreenLock} from '../js/lib/screen-lock.js';
 import {createAvatar} from '../js/animation/avatar.js';
 
@@ -67,8 +68,8 @@ test('the floor pattern is drawn when it is opened, follows the lesson, and a pr
  l.click(l.$('btn-next'));await settle(4);assert.equal(map(),null,'nothing is drawn for a visitor who does not open it');
  box.open=true;box.dispatchEvent(l.env.event('toggle'));assert.ok(await until(()=>map()));assert.deepEqual(now(),['Movement 1'],'at the pose the lesson is on');
  l.click(l.$('btn-last'));assert.deepEqual(now(),[]);
- l.click([...map().querySelectorAll('[role="button"]')].find(g=>g.getAttribute('aria-label')==='Movement 15'));assert.match(l.$('move-counter').textContent,/Movement 15$/);assert.deepEqual(now(),['Movement 15']);
- for(const part of [.3,.55,.8]){l.seek(Number(l.$('lesson-progress').max)*part);assert.ok(now().length);assert.match(l.$('move-counter').textContent,new RegExp(`· ${now()[0]}\\b`),'also when the time moves');}
+ l.click([...map().querySelectorAll('[role="button"]')].find(g=>g.getAttribute('aria-label')==='Movement 15'));assert.match(l.$('move-counter').textContent,/^Movement 15 · Pose \d+ of 52$/);assert.deepEqual(now(),['Movement 15']);
+ for(const part of [.3,.55,.8]){l.seek(Number(l.$('lesson-progress').max)*part);assert.ok(now().length);assert.match(l.$('move-counter').textContent,new RegExp(`^${now()[0]}\\b.* · Pose \\d+ of `),'also when the time moves');}
  await l.stop();
 });
 
@@ -92,11 +93,12 @@ test('every lesson leads to the form before and after it in its own style, in th
   assert.equal(lists.length,2,f.id);assert.ok(html.indexOf('lesson-neighbors')<html.indexOf('id="lesson-help"')&&html.lastIndexOf('lesson-neighbors')>html.indexOf('id="lesson-help"'),'in the references box and at the end');
   for(const list of lists){
    const links=[...list.matchAll(/<a (?:rel="(\w+)" )?href="([^"]+)">(?:<span>([^<]+)<\/span> )?([^<]+)<\/a>/g)].map(m=>[m[1],m[2],m[3],m[4]]);
-   assert.deepEqual(links,[chain[i-1]&&['prev','/'+chain[i-1].lessonUrl,'Previous form:',chain[i-1].name],chain[i+1]&&['next','/'+chain[i+1].lessonUrl,'Next form:',chain[i+1].name],[undefined,`/forms.html?org=${style}`,undefined,'Choose another form']].filter(Boolean),f.id);
+   assert.deepEqual(links,[chain[i-1]&&['prev','/'+chain[i-1].lessonUrl,'Previous form:',titleOf(chain[i-1])],chain[i+1]&&['next','/'+chain[i+1].lessonUrl,'Next form:',titleOf(chain[i+1])],[undefined,`/forms.html?org=${style}`,undefined,'Choose another form']].filter(Boolean),f.id);
   }
   assert.ok(html.includes(`id="lesson-offer" href="${chain[i+1]?`/${chain[i+1].lessonUrl}#player`:`/forms.html?org=${style}`}" hidden`),`${f.id}: the offer in the player`);
   assert.doesNotMatch(html,/href="\/forms\.html">Choose/);
  });
+ assert.match(css,/@media \(max-width: 900px\) \{ \.lesson-end \.lesson-neighbors a \{ padding-left: 11px; padding-right: 11px; \} \}/,'on a phone held sideways the longest names fit into one row');
  assert.match(css,/\.info-section a, \.lesson-neighbors a \{ color: var\(--red-dark\); font-weight: 600; text-decoration: underline;/,'links look like links');
 });
 
