@@ -1,0 +1,125 @@
+{
+ "note": "Written by scripts/render-mistake-pictures.mjs: do not edit. The poses and the camera each pair was drawn from, and the two pictures themselves.",
+ "pairs": {
+  "front-knee": {
+   "inputs": "5c3d341e038881aef860c00a8fb43208a5a2b7e75d8b8734423994d94f27da34",
+   "right": "502368d6dd60549f1b60a01c9db12537214fa112e48a787062b256c2438bbdf4",
+   "wrong": "7cf7417ad24f55aea8e26cb96e5809c378b3589d1fffd8686fef9a2e50550a22"
+  },
+  "front-foot": {
+   "inputs": "c3c8b3aba1b8bf1fbbfdba439a94079863c4fd04171264d562ba47c2eee3094f",
+   "right": "54fa4ed4d508fe7990848980e6b6f5cf1012a2ed4facca3d15a247e8061c3ac4",
+   "wrong": "4cf67c2ddc6a1f6a199353f7a418e0b6899412f1c25f64dcd714b99f721f1e73"
+  },
+  "front-short": {
+   "inputs": "f6cddec9aab60349044aa17a5d4596b242f9837caa812a689d9965b90f108847",
+   "right": "03eea52b6bb8a5a5701974fb5cd586ef56bebd7dfc50d572aea48127ee15087b",
+   "wrong": "55df9af80618320009b88f471ee228c30d33bfe175c5db7ab85771e29f24db02"
+  },
+  "front-narrow": {
+   "inputs": "fcf6d5beaab014d15364bb445b85315f72030e4fe46148485e3938db84c2c3b7",
+   "right": "a28bc3caa3515d76e5b996246f0c1ea67db52cf9d80c561332c1ee0659efdc99",
+   "wrong": "cd994d3a1b27f7d5e4897f39f78d0e2afc6d8af0ba02e6496489a1f5cd64313c"
+  },
+  "front-lean": {
+   "inputs": "766e211482b65d6fe241071799857ac9b67fc2413da71aaa2628347a65f6d445",
+   "right": "03eea52b6bb8a5a5701974fb5cd586ef56bebd7dfc50d572aea48127ee15087b",
+   "wrong": "1db8efdbaddd13c92d31df2842e41438e1e5a9e87c7d4aa97e0bbba6c64c6844"
+  },
+  "walk-long": {
+   "inputs": "20bbcf841cb8ec8d0181e001561a94bf27a0da298675d7abde78f02d1fe67303",
+   "right": "7edf4a99bc02af577250d4ac4a660dcbcc288b9cd43281ca9618b4b464686517",
+   "wrong": "1bf095aa04b05b827bcbfe022f256643c5bed184f4db2c0d8b21c2b365a9840d"
+  },
+  "back-weight": {
+   "inputs": "f76d7b4c820273be9cc76e588dd3612ab7fc8ab112bb5c20ce76b1013d63c268",
+   "right": "2e3d817df60e1af4da40768198d0df54064b800fb4fa4c71c6b34a6a14ac6a16",
+   "wrong": "dc886b90c976ff0032cefb82051e696c9fdb3ba576a64d51fc4f46e5145aacae"
+  },
+  "horse-knees": {
+   "inputs": "bc6e5511ee1f87eb477c56a13452ccac033add0be63d20f032afea1ae15d89ab",
+   "right": "2addb60849c99180ff81dd8ac4b1c771ddad77f749f816369d09c95107a3c224",
+   "wrong": "64cd3acbf0d1355b5d5d9e5c41c5a171b20906b0d4ba60b53d93972afa52ac88"
+  },
+  "horse-feet": {
+   "inputs": "3f79bd38e8e942ee9f134783af7d04582ca0d9c85302635ba6cb3786f4873c2a",
+   "right": "2addb60849c99180ff81dd8ac4b1c771ddad77f749f816369d09c95107a3c224",
+   "wrong": "262d65bc959a057cb8e6f682b4bbcb4e23067f517d5b1d2cd1c71b0fee38c68f"
+  },
+  "tiger-heel": {
+   "inputs": "3dab595d1dc9f7d44e97aaccaeebf5b2b069305bba36a13d700bb2b2c4f2e232",
+   "right": "f0dd342f1e547104be8e88ab05095bce319b0078b5217c7fa80c4576267815ea",
+   "wrong": "a6a62ede8b0c4b34697c0b1882065cfea78eb6492569c1ded976827cbdf967a0"
+  },
+  "low-hip": {
+   "inputs": "bb9ddc5b669a21e7a94b14ba7683749b975c3b5d4e8f10badd6b5477aa5315ec",
+   "right": "adcebc995c0d5f9c9f9c62c818fcaa741943003846c16c817f664594da91a30d",
+   "wrong": "b17fdb233b7b0d49f7a967eac76a292753227af0ff2ca232504e89177b333979"
+  },
+  "low-side": {
+   "inputs": "e37fe6e170713c066b50cfcb25b376d686a32f40b88be65692b0fadb989042a5",
+   "right": "4d4e97419de00e65864e29ab46799f007f85076e18dc8f29f10b9bf9f2591810",
+   "wrong": "7931d62df6dc6d0626976fef046b72388fa2e086b1d28a4149662cf6633dd09e"
+  },
+  "high-back": {
+   "inputs": "1e30c5119798ef25c9381d2df1f64cdda3a978d06165699220d0d9d5b8777ec8",
+   "right": "ea9ce9b02adc7b0836082c40b28b64751a39e4ec04d3b92c9f3864bf701a559e",
+   "wrong": "3672314a37f06da0fa9d1b60c73a20b680541d914f0b8e1e5c18ddd374c293ee"
+  },
+  "high-aside": {
+   "inputs": "a008f26f3ad4b7e8ff6bbc1f4744e2427ae2a7bdc1fcca56aa648562fbcc8fb8",
+   "right": "db4837f134afe6ff7936e9a8c6910ac23e4a0925953b5db22a134c0fe0b3fafb",
+   "wrong": "18dea0d1e2a8c63a973dae044751d07df5004a7f7c6fb54e39b3144b43797819"
+  },
+  "in-short": {
+   "inputs": "0ce58558658fccc58f51576df58854ef0255861657ca41a4f86313ef9e2bf798",
+   "right": "5e96b798074d58f040017633b961b8817cd682bb6a4d411e3e65614c7ecfd267",
+   "wrong": "8af07bb4769b5379c74807634de47b6d7aba9661fa20cd16cc8f894068551a6a"
+  },
+  "out-elbow": {
+   "inputs": "a5a1267266873e8ce3b013323e4b90c2dd29d909b55e3f0c2fe29d4b7e0b57f7",
+   "right": "9b60043d067be8a45d5f23aa11b2ea9014e3cc581dfdad8e504ac70b330134a3",
+   "wrong": "2f8509c269ba609726be1d5391970f855239b51d622cadc304f15d59b837981f"
+  },
+  "punch-up": {
+   "inputs": "4e9a36b20d13f92bdb250427abc6be6aca5191d28a8c497c2be87a201d6f570f",
+   "right": "a9c1d1c3169c8d06b35767cd5e857edcb3d55d080b38567391854e9ef6dc3d2a",
+   "wrong": "982ead78d15e7ab52b5cfa2f7b32c0434347596d8d31de30798967fdbcd9bfb7"
+  },
+  "punch-wrist": {
+   "inputs": "862a05143c0724a07a1458fb3bdeec15b20856f3eaeb27f9501650850cc0c6da",
+   "right": "2426a681cdacfbb0348414c6634e6760cebb9316d1f0c0dd4680f5a36a4d41e3",
+   "wrong": "8a864950d10f4f2f573d3d67a38d63be03d1ac1eb0cce7db2d85b80c9c6a3610"
+  },
+  "kick-toes": {
+   "inputs": "0d5da086b4db7925eee6147b137806de662ada42a2ad51256e77780ef09ed2d0",
+   "right": "eaaf87561a2fdffcc56fb35e33db183057ef29bb9fe263ca14221bd6b615afdb",
+   "wrong": "77244dfe10a55a0c89c6ca9fc2c89b1d43600e595f556b47954b4bf8390c85bf"
+  },
+  "kick-heel": {
+   "inputs": "6725909fbe45c7cb76ef05c070518bd45748211546f60c03be68a750290e78b1",
+   "right": "cb258cd0b55b46ee87cdefdcadc7e599e7e001e107c2c2ffd462160ba0b2e6a3",
+   "wrong": "dbfe6913001d5627ef209abf250b1ed2322722191900b777b708d3a2e12f1e46"
+  },
+  "kick-lean": {
+   "inputs": "53443d61df6b200c995f4a43c956d4a2fabad4d4682c6bb7404d60c8c7af53fb",
+   "right": "d8b13c8e86f16439fd4176afb8f15b414b789ed63c75f45e2313548881afbd60",
+   "wrong": "5e6da0eee0801168caa3bf6f95df7a3ba2878ef5482468d9f94f84e0b06e7693"
+  },
+  "side-heel": {
+   "inputs": "afab25ecf996563a9216730b33417715c6abf445ca04828d857050902e54c61a",
+   "right": "1c5111574261a584a5cf94422c590bc8a821f5260f5f2dc540b5121b719b3aa1",
+   "wrong": "b394f7a07a7e810f84e04dfbfcb37a287093c0baf70d0fe8f1d06f9d47a3d145"
+  },
+  "side-toes": {
+   "inputs": "5ad9bb4c21ab8f07cde65a6b3c85d0743849c40f49cc36f793dd3c9c634c2e6f",
+   "right": "a200f0740aa039c207ac2a20cc0db27e3fcb268601e7c8aa81535e60f1adf394",
+   "wrong": "23ab2de2ea51190de0de2ef280c0d94123e8db547e0fca5c13f15d4a03bf337d"
+  },
+  "side-gaze": {
+   "inputs": "666d851c61d3bcb434baf99193b9953919a0a16321199396910d926485cb45c0",
+   "right": "de4d090f2bfa16bd5a2293a45effa2ad7edbc7277b76180f3b9e0b531d262e05",
+   "wrong": "4ac5beb8f54ccdfb6760debc5680eff8a23312027c2b6dd1d0ddba728b4647e4"
+  }
+ }
+}

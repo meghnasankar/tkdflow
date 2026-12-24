@@ -24,6 +24,8 @@ A technique has a page only if the figure does what the official texts say, from
 
 Do not give a length in “feet”: that reads as 12 inches. Say “as long as two of your own feet”.
 
+A mistake on these pages can have two pictures beside it, “Not like this” and “Right”. They come from “Find the mistake”: [how to make a pair](find-the-mistake.md). If the words of such a mistake change here, change `mistake` in `layout/mistakes.json` too; the build says so.
+
 If a movement of the lessons is changed, `tests/basics.test.mjs` says which still pictures are old. Then read the page again before you take new pictures: its steps may no longer fit.
 
 ## Pages where the texts differ from each other

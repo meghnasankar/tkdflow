@@ -21,8 +21,9 @@ const TOLD={
  'tkdflow.formDays.v1':/Days that you check off under “Learn it part by part” in a lesson stay in this browser/,
  'tkdflow.scoreboard.v1':/the scoreboard keeps the match and any names you type, in this browser tab until you close it/,
  'tkdflow.test-yourself.':/“Test yourself” on a form’s text version keeps your place and the poses you were not sure about/,
- 'tkdflow.move-quiz.v1':/“Which move is this\?” keeps your round, .*in this browser tab until you close it/,
- 'tkdflow.next-move.v1':/“What comes next\?” keeps its own, .*in this browser tab until you close it/,
+ 'tkdflow.move-quiz.v1':/“Which move is this\?”, “What comes next\?” and “Find the mistake” keep your round, .*in this browser tab until you close it/,
+ 'tkdflow.next-move.v1':/“What comes next\?” and “Find the mistake” keep your round, .*in this browser tab until you close it/,
+ 'tkdflow.find-the-mistake.v1':/“Find the mistake” keep your round, .*in this browser tab until you close it/,
  'tkdflow.ageScreen.v1':/a tab-only eligibility result for the age screen/,
  'tkdflow.returnTo.v1':/this tab also keeps the address of that page/,
 };

@@ -257,6 +257,17 @@
     "bottom": 550
    }
   },
+  "find-the-mistake": {
+   "alt": "TKDflow: Find the mistake. Two pictures: which one is right? The figure of the lessons in a front stance, beside a card with a question mark and the word “Right?”.",
+   "inputsSha256": "799f4ba9d3988ec47b2ca43f807df9981d2c096e84aee2c06ec1f3df2ffa41ba",
+   "imageSha256": "e19e9b9f04527615b928e88fdf907234f7b35a1a4de36c794a2e5892a6106710",
+   "edges": {
+    "left": 722,
+    "top": 80,
+    "right": 868,
+    "bottom": 569
+   }
+  },
   "form-draw": {
    "alt": "TKDflow: Draw a form. Practice for tournaments and tests. The figure of the lessons in the ready stance of Koryo, beside a stack of cards with the name Koryo (고려).",
    "inputsSha256": "5d1eba71d58dce2a33727d36dad6b547d2ab61b7d2564f5ac992cea729edb360",

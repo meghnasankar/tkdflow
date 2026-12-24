@@ -105,6 +105,8 @@ const pageCards = () => [
     figure: figure('taegeuk-1', 11, -30, 580), prop: wordCard({ hangul: '?', term: 'High block?' }).replace('>', ' style="top: 330px">'), alt: 'Which move is this? Name blocks, kicks and stances. The figure of the lessons blocks high, beside a card with a question mark and the name “High block?”.' },
   { id: 'next-move', lines: ['What', 'comes next?'], note: 'Learn the order of a form',
     figure: figure('taegeuk-1', 1, -30, 580), prop: wordCard({ hangul: '?', term: 'Next move' }, 'stack'), alt: 'What comes next? Learn the order of a form. The figure of the lessons blocks low, beside a stack of cards with a question mark and the words “Next move”.' },
+  { id: 'find-the-mistake', lines: ['Find the', 'mistake'], note: 'Two pictures: which one is right?',
+    figure: figure('taegeuk-1', 18, -40, 580), prop: wordCard({ hangul: '?', term: 'Right?' }).replace('>', ' style="top: 330px">'), alt: 'Find the mistake. Two pictures: which one is right? The figure of the lessons in a front stance, beside a card with a question mark and the word “Right?”.' },
   { id: 'form-draw', lines: ['Draw', 'a form'], note: 'Practice for tournaments and tests',
     figure: figure('koryo', 0, -25, 590), prop: wordCard({ hangul: forms.find((f) => f.id === 'koryo').koreanName, term: 'Koryo' }, 'stack'), alt: `Draw a form. Practice for tournaments and tests. The figure of the lessons in the ready stance of Koryo, beside a stack of cards with the name Koryo (${forms.find((f) => f.id === 'koryo').koreanName}).` },
   { id: 'basics', lines: ['Basic', 'techniques'], note: 'Stances, blocks, punches, kicks',

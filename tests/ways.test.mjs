@@ -19,7 +19,7 @@ test('the footer leads to every page that is to be found; only pages that belong
 
 test('the page Practice names every page of its section, and the menu marks Practice on each of them',()=>{
  const here=new Set(practice.map(l=>l.file)),mine=pages.filter(p=>p.key==='practice').map(p=>p.file);
- for(const f of ['words','glossary','move-quiz','drill','belts','belt-test','practice-plan','theory','form-draw','learning','school-forms','scoreboard','first-class'])assert.ok(mine.includes(`${f}.html`),f);
+ for(const f of ['words','glossary','move-quiz','next-move','drill','find-the-mistake','belts','belt-test','practice-plan','theory','form-draw','learning','school-forms','scoreboard','first-class'])assert.ok(mine.includes(`${f}.html`),f);
  for(const f of mine.filter(f=>f!=='practice.html'))assert.ok(here.has(f),`${f} is not on practice.html`);
  for(const f of mine)assert.match(read(f),/<a href="\/practice\.html" data-nav="practice" class="active"/,f);
  // An anchor in one of these lines, or in the ways of the home page, is really on the page it names.

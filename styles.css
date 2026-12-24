@@ -696,7 +696,7 @@ p  { color: var(--gray-600); }
 .hear-text.is-saying { background: var(--navy); }
 .hear-failed { display: block; font-size: .92rem; font-weight: 600; color: var(--red-dark); }
 .hear-note { margin: 12px 0 0; font-size: .9rem; color: var(--gray-600); }
-@media (scripting: enabled) { .hear-note[hidden]:not(.is-gone) { display: block !important; visibility: hidden; } }   /* the voice is found a moment later: nothing moves then */
+@media screen and (scripting: enabled) { .hear-note[hidden]:not(.is-gone) { display: block !important; visibility: hidden; } }   /* the voice is found a moment later: nothing moves then */
 
 /* High-contrast colors (Windows contrast themes): the visitor's own colors replace ours, and backgrounds and shadows go. What was
    said only by them gets another sign here: what is chosen, the bars of the menu button, the focus of a search box. */

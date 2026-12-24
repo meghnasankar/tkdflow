@@ -1086,6 +1086,15 @@
       "description": "Put your phone down and practice: the page calls blocks, punches and kicks in English or Korean, shows each move and leaves you time to do it."
     },
     {
+      "file": "find-the-mistake.html",
+      "card": "find-the-mistake",
+      "key": "practice",
+      "path": "/find-the-mistake.html",
+      "sitemap": true,
+      "title": "Find the mistake: taekwondo stances and kicks — TKDflow",
+      "description": "Two pictures of one taekwondo move: one is right, one has a common beginner mistake. Train your eye on WT stances, blocks, punches and kicks."
+    },
+    {
       "file": "scoreboard.html",
       "card": "scoreboard",
       "key": "practice",

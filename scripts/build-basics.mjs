@@ -16,6 +16,7 @@ import * as taegeuk1 from '../js/animation/taegeuk-1-motion.js';
 import { withArticle } from '../js/lib/move-quiz.js';
 import { titleOf } from '../js/lib/form-name.js';
 import { placeText } from '../js/lib/saved-place.js';
+import { DATA as PAIRS, mistakes, twoPictures } from './mistake-pairs.mjs';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
@@ -77,7 +78,7 @@ export function allSources(t, data) {
   }
   return Object.keys(data.sources).filter((id) => pages.has(id)).map((id) => ({ ...data.sources[id], id, pages: [...pages.get(id)].sort((a, b) => a - b) }));
 }
-const sourceLine = (s) => s.web ? `${esc(s.publisher)}, <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><cite>${esc(s.title)}</cite></a>${s.note ? ` (${esc(s.note)})` : ''}`   // a web page has no page numbers
+export const sourceLine = (s) => s.web ? `${esc(s.publisher)}, <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><cite>${esc(s.title)}</cite></a>${s.note ? ` (${esc(s.note)})` : ''}`   // a web page has no page numbers
   : `${esc(s.publisher)}, <cite>${esc(s.title)}</cite>${s.note ? ` (${esc(s.note)})` : ''}, ${s.pages.length > 1 ? 'pages' : 'page'} ${s.pages.map((n) => (
   // A booklet counts its pages without the cover: there the link opens the file at its start.
   `<a href="${esc(s.url)}${s.printed ? '' : `#page=${n}`}" target="_blank" rel="noopener noreferrer">${n}</a>`)).join(', ')}`;
@@ -94,6 +95,13 @@ ${found.slice(0, FEW.forms).map(row).join('\n')}
 </ul>
 <p>${more > 0 ? `${more} more WT ${more === 1 ? 'form has' : 'forms have'} it too. ` : ''}<a href="/${LIST}?${search}">Search all lessons for “${esc(t.stance ? `${t.stance} stance` : t.technique)}”</a></p>`;
 }
+
+/** A mistake, with the two pictures that “Find the mistake” has of it: one pair on a page, so that it stays short. */
+function mistakeLine(t, text) {
+  const pair = mistakes().pairs.find((p) => p.page && p.technique === t.slug && p.mistake === text);
+  return `${esc(text)}${pair ? `\n${twoPictures(pair)}` : ''}`;
+}
+const PAIR_LINK = '<p class="mp-more"><a href="/find-the-mistake.html">Find the mistake: two pictures, and one is right</a></p>';
 
 export function renderPage(t, data, index = buildTechniqueIndex()) {
   const name = small(t.name), section = (id, title, content) => `<section aria-labelledby="bt-${id}-title">\n<h2 id="bt-${id}-title">${title}</h2>\n${content}\n</section>\n`;
@@ -126,7 +134,7 @@ ${section('use', 'What it is', `<p>${esc(t.use.text)}${t.later ? ` ${whenItComes
   section('steps', 'Step by step', `${list(t.steps.map((s) => `<strong>${esc(s.name)}.</strong> ${esc(s.text)}`), 'ol')}\n<p>Then practice it on the other side too. This is how WT (Kukkiwon) schools do it. Other styles can do it differently: ask your instructor.</p>`)}${
   t.part ? section(t.part.id, esc(t.part.name), `${list(t.part.steps.map((s) => esc(s.text)), 'ol')}\n<p>${esc(t.part.check.text)}</p>`) : ''}${
   section('check', 'Check yourself', `<p>${t.look ? esc(t.look) : `${t.group === 'kicks' ? 'Do it slowly' : 'Stand still at the end'} and look in a mirror.`}</p>\n${list(t.check.map((c) => esc(c.text)))}`)}${
-  section('mistakes', 'Common mistakes', list(t.mistakes.map((m) => esc(m.text))))}${
+  section('mistakes', 'Common mistakes', `${list(t.mistakes.map((m) => mistakeLine(t, m.text)))}${mistakes().pairs.some((p) => p.technique === t.slug) ? `\n${PAIR_LINK}` : ''}`)}${
   t.schools.length ? section('schools', 'Names and differences', t.schools.map((s) => `<p>${esc(s.text)}</p>`).join('\n')) : ''}${
   section('where', 'Where it comes in the WT forms', whereItComes(t, index))}${
   section('sources', 'Sources', `<p>The steps are in our own words, from these texts. Which foot steps, and which side it starts with, is what the figure does. What the Korean name means is in the <a href="/glossary.html#${t.glossary}">Korean glossary</a>.</p>\n${list(allSources(t, data).map(sourceLine)).replace('<ul>', '<ul class="bt-sources">')}`)}<p class="bt-address">https://tkdflow.com/${pageFile(t)}</p>
@@ -186,13 +194,14 @@ function fill(html, marker, content, file) {
 
 /** Path → text of every file this script makes or fills. */
 export function outputs(data = basics()) {
+  for (const pair of mistakes().pairs) if (pair.mistake && !data.techniques.find((t) => t.slug === pair.technique)?.mistakes.some((m) => m.text === pair.mistake)) throw new Error(`${PAIRS}: ${pair.id} belongs to a mistake that ${pair.technique} does not list: “${pair.mistake}”`);
   const index = buildTechniqueIndex(), layout = JSON.parse(read(PAGES)), others = layout.pages.filter((p) => !p.file.startsWith('techniques/'));
   others.splice(others.findIndex((p) => p.file === LIST) + 1, 0, ...data.techniques.map(pageEntry));
   return new Map([
     [PAGES, `${JSON.stringify({ ...layout, pages: others }, null, 2)}\n`],
     [LIST, fill(read(LIST), 'basics', renderOverview(data, index), LIST)],
     ...data.techniques.map((t) => {
-      const file = pageFile(t), script = `<script defer src="/js/load-check.js" data-early="${early(t)}"></script>`;
+      const file = pageFile(t), script = `<script defer src="/js/load-check.js" data-early="${early(t)}"></script>${mistakes().pairs.some((p) => p.page && p.technique === t.slug) ? '\n<link rel="stylesheet" href="/css/mistake-pairs.css">' : ''}`;
       return [file, fill(fill(existsSync(new URL(file, ROOT)) ? read(file) : skeleton(), 'basic-script', script, file), 'basic', renderPage(t, data, index), file)];
     }),
   ]);
