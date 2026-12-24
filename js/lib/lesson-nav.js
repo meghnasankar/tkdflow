@@ -2,9 +2,12 @@
    pause-on-hide and copy-to-clipboard. Everything here is pure or takes its
    browser objects as arguments, so it can be tested in Node.
 
-   Pose numbers are 1-based positions in the animation (Pose 1 … Pose N).
-   They are NOT the draft official movement numbers, which live on each
-   pose as `official` and are labelled separately. */
+   Pose numbers are 1-based positions in the animation. They stand in addresses only: what
+   people read is the number of the movement (place-words.js). */
+
+import { officialLabel, placeName } from './place-words.js';
+
+export { officialLabel };
 
 export const POSE_PARAM = 'pose';
 export const PLAYER_HASH = '#player';
@@ -31,14 +34,13 @@ export function parsePoseParam(search, count) {
 }
 
 /** Message shown when a link could not be used. Never echoes the raw value. */
-export function poseLinkProblemText(problem, count) {
+export function poseLinkProblemText(problem) {
   if (!problem) return '';
   const why = {
-    malformed: 'was not a pose number',
-    'out-of-range': `is outside poses 1–${count}`,
-    duplicate: 'named more than one pose',
-  }[problem] ?? 'could not be read';
-  return `The pose in this link ${why}, so the lesson starts at pose 1.`;
+    'out-of-range': 'names a place that this form does not have',
+    duplicate: 'names more than one place',
+  }[problem] ?? 'does not say which place it means';
+  return `This link ${why}, so the lesson starts at the beginning.`;
 }
 
 /**
@@ -101,13 +103,47 @@ export function createPoseHistory({ win, player, count, path = LESSON_PATH, onPr
       return url;
     },
     keep(url) {
-      win.history.replaceState({ pose: player.index }, '', url);
+      win.history.replaceState({ ...win.history.state, pose: player.index }, '', url);
       lastSearch = win.location.search;   // else the next jump to a heading looked like a new link, and went back to this pose
     },
     destroy() {
       if (!started) return;
       started = false;
       win.removeEventListener('popstate', onPop);
+    },
+  };
+}
+
+/**
+ * Full screen as a step in the browser's history, so that the Back button of a phone closes it and stays in the lesson.
+ * - enter(): adds an entry, before the page changes, so that the entry below keeps its place on the page. The heading in the address (“#player”,
+ *   “#move-list”) has done its work and goes: on the way back a browser would jump there again, and take the focus from the button.
+ * - leave(): full screen was closed with a button or a key: its entry goes, or the next Back would do nothing.
+ * - isOn(): whether the page shows full screen now.
+ * - onChange(on): Back, Forward, or a page that is opened again at such an entry: full screen is to be on or off.
+ * The pose in the address stays, so createPoseHistory sees nothing of this.
+ */
+export function createStudyHistory({ win, isOn, onChange }) {
+  const here = () => win.history?.state?.study === true;
+  let leaving = false;
+  const enter = () => {
+    // (A browser may refuse: Safari after a hundred entries in half a minute. Full screen works without one.)
+    const { state } = win.history, [address, heading] = win.location.href.split('#');
+    try {
+      if (heading !== undefined) win.history.replaceState(state, '', address);
+      win.history.pushState({ ...state, study: true }, '', address);
+    } catch { /* Back leaves the lesson then, as it did before */ }
+  };
+  return {
+    enter,
+    leave() { if (here() && !leaving) { leaving = true; win.history.back(); } },
+    start() {
+      win.addEventListener('popstate', () => {
+        if (leaving && !here()) { leaving = false; if (isOn()) enter(); return; }   // (opened again before the entry was gone)
+        leaving = false;
+        onChange(here());
+      });
+      if (here()) onChange(true);
     },
   };
 }
@@ -205,14 +241,14 @@ export async function copyText(text, { clipboard, timeoutMs = 3000, schedule = s
   try { return await Promise.race([attempt, deadline]); } finally { cancel(timer); }
 }
 
-/** `what` the link leads to, in words: “pose 7”, “part 2”. */
+/** `what` the link leads to, in words: “movement 7”, “part 2”. */
 export function copyStatusText(result, what) {
   if (result.ok) return `Link to ${what} copied.`;
   return `Could not copy automatically. The link to ${what} is selected below; copy it with your keyboard or menu.`;
 }
 
 /**
- * Hand a pose or a part to the browser's share sheet: `words` name it (“pose 5”), `say` tells more (“pose 5: Left low block”).
+ * Hand a pose or a part to the browser's share sheet: `words` name it (“movement 4”), `say` tells more (“movement 4: Left low block”).
  * @returns {Promise<'shared'|'closed'|'failed'>} 'closed' when the visitor shut the sheet or it is still open: nothing to report.
  */
 export async function sharePose({ title, words, say, url }, nav) {
@@ -224,20 +260,11 @@ export async function sharePose({ title, words, say, url }, nav) {
   }
 }
 
-/** Draft movement label for a pose, e.g. "Movement 4" or "Movements 2–3 (kick)". */
-export function officialLabel(pose) {
-  if (!pose.official) return null;
-  const nums = pose.official;
-  const base = nums.length > 1 ? `Movements ${nums[0]}–${nums.at(-1)}` : `Movement ${nums[0]}`;
-  return pose.subpose ? `${base} (${pose.subpose})` : base;
-}
-
 /** The name of a pose in one line of text: in the ATA lessons the sheet's word, and ours in parentheses where it is another one. */
 export const fullName = (pose) => pose.name + (pose.also ? ` (${pose.also})` : '');
 
 /** Accessible description for the canvas: identifies the selected pose. */
-export function poseDescription(pose, index, count) {
-  const label = officialLabel(pose);
-  return `3D character, pose ${index + 1} of ${count}: ${fullName(pose)}${pose.kihap ? ', kihap' : ''}`
-    + (label ? `. ${label}.` : '.');
+export function poseDescription(pose, index) {
+  const label = officialLabel(pose);   // the ready position and the return to it have no number, and their names say the rest
+  return `3D character${label ? `, ${placeName(label, index)}` : ''}: ${fullName(pose)}${pose.kihap ? ', kihap' : ''}.`;
 }

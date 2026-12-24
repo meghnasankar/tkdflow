@@ -1,5 +1,5 @@
 /* What a lesson says about the pose on the screen besides its name and its instruction: the links to its technique and its stance, the word
-   “chamber”, “More about this pose”, the way to the list, and that “Play lesson” leaves her hands free. */
+   “chamber”, “More about this movement”, the way to the list, and that “Play lesson” leaves her hands free. */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -70,7 +70,7 @@ test('an ITF pose leads to the word for just that technique, never to “strike�
  assert.ok(lesson('yul-gok').page.includes('<a class="form-news-more" href="/glossary.html#ap-palkup-taerigi"'),'“New in this form” says the same');
 });
 
-test('“More about this pose” never says again what the name and the instruction say, and is empty when nothing is left',()=>{
+test('“More about this movement” never says again what the name and the instruction say, and is empty when nothing is left',()=>{
  assert.deepEqual(newSentences('Walking stance. Left low block.','Left low block','Turn left into a walking stance. Sweep your left arm down.'),[]);
  assert.deepEqual(newSentences('Right fist punches to the middle section.','Right middle punch','Step forward and punch to the middle with your right fist.'),[],'one word more is no news');
  assert.deepEqual(newSentences('Back stance. The left foot steps back too.','Right palm block','Draw back.'),['The left foot steps back too.']);
@@ -111,8 +111,8 @@ test('a pose with a point of the judges leads to that very point; one without do
  assert.ok(parseFloat(/\.judged-points li \{ scroll-margin-top: (\d+)px/.exec(css)[1])>69,'not under the header');assert.match(css,/\.judged-points li:target \{ background: /,'and one sees which');
 });
 
-test('below the instruction one press leads to the list of poses, with their number, where the list is not beside the player',()=>{
- for(const {f,page,poses} of LESSONS){assert.ok(page.includes(`<a class="pose-all" href="#move-list">All ${poses.length} poses</a>`),f.id);assert.ok(page.indexOf('class="pose-all"')>page.indexOf('id="voice-instruction"')&&page.indexOf('class="pose-all"')<page.indexOf('id="practice"'),f.id);assert.equal(page.split('id="move-list"').length,2);}
+test('below the instruction one press leads to the list of poses, with the number of movements, where the list is not beside the player',()=>{
+ for(const {f,page,poses} of LESSONS){assert.ok(page.includes(`<a class="pose-all" href="#move-list">All ${f.moves} movements</a>`),f.id);assert.ok(page.indexOf('class="pose-all"')>page.indexOf('id="voice-instruction"')&&page.indexOf('class="pose-all"')<page.indexOf('id="practice"'),f.id);assert.equal(page.split('id="move-list"').length,2);}
  assert.match(css,/@media \(min-width: 961px\) \{ \.pose-line > \.pose-all \{ display: none; \} \}/);assert.match(css,/@media\(max-width:960px\)\{ \.lesson-layout \{ grid-template-columns: minmax\(0,1fr\)/);
  assert.ok(parseFloat(/\.move-list \{ scroll-margin-top: (\d+)px/.exec(css)[1])>69,'and not under the header');
 });

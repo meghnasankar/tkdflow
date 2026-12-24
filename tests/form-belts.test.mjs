@@ -81,7 +81,7 @@ test('the line under the name of a lesson says the usual belt in a few words, th
     assert.ok(usualBelt(f).includes(f.belt) && usualBelt(f).length <= 26, f.id);
     if (!f.first) assert.ok(line(f).includes(` · usually ${usualBelt(f)} · `), f.id);
   }
-  assert.deepEqual(['taegeuk-1', 'chon-ji', 'songahm-1'].map((id) => line(byId(id))), ['Taegeuk 1 · first WT form · 18 movements', 'First ITF pattern · 19 movements', 'First ATA form · 18 movements']);
+  assert.deepEqual(['taegeuk-1', 'chon-ji', 'songahm-1'].map((id) => line(byId(id))), ['First WT form · 18 movements', 'First ITF pattern · 19 movements', 'First ATA form · 18 movements']);
 });
 
 test('the note under the belt filter tells where a belt with a stripe is, and Start here lists the sources of the ITF belts', () => {

@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {applyState,DEFAULT_STATE,sortForms} from '../js/lib/catalog.js';
 import {AGE_POLICY} from '../js/lib/age-gate.js';
+import {numberName,titleOf} from '../js/lib/form-name.js';
+import {PLACES} from '../js/lib/form-places.js';
 import {POSES} from '../js/lessons/taegeuk-1-data.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
@@ -24,7 +26,7 @@ test('style cards state the real lesson counts, ranges and filters for each styl
   const lessons=sortForms(forms.filter(f=>f.category===org&&f.lessonUrl),'curriculum');
   total+=lessons.length;
   assert.match(card,new RegExp(`\\b${lessons.length} lessons\\b`),`${org} lesson count`);
-  assert.ok(card.includes(lessons[0].name),`${org} first lesson ${lessons[0].name}`);
+  assert.ok(card.includes(numberName(lessons[0].id)||lessons[0].name),`${org} first lesson ${lessons[0].name}`);
   if(lessons.length>3)assert.ok(card.includes(lessons.at(-1).name),`${org} last lesson ${lessons.at(-1).name}`);
   assert.match(main.slice(start,main.indexOf('</article>',start)),new RegExp(`href="/forms\\.html\\?org=${org}"`));
  }
@@ -46,26 +48,27 @@ test('each style’s first form link opens that style’s first lesson in curric
  for(const [,href,name,label] of firsts){
   const org={'WT / Kukkiwon':'wt',ITF:'itf',ATA:'ata'}[label];
   const first=sortForms(forms.filter(f=>f.category===org&&f.lessonUrl),'curriculum')[0];
-  assert.equal(href,first.lessonUrl);assert.equal(name,first.name);
+  assert.equal(href,first.lessonUrl);assert.equal(name,titleOf(first));
  }
 });
 
 test('the spellings the guide promises are found by the real library search',()=>{
  const step=plain(section('sh-choose'));
- const pairs=[...step.matchAll(/([A-Z][\w-]+(?: (?:Il Jang|\d|#\d))?) is also(?: written)? ([A-Z][\w-]+(?: #?\d)?)/g)].map(m=>[m[1],m[2]]);
+ const pairs=[...step.matchAll(/([A-Z][\w-]+(?: (?:Il Jang|\d|#\d))?) is also(?: written)? ([A-Z][\w-]+(?: Il Jang| #?\d)?)/g)].map(m=>[m[1],m[2]]);
  assert.ok(pairs.length>=4,'spelling examples are listed');
  for(const [name,variant] of pairs){
-  const target=forms.find(f=>f.name===name);assert.ok(target,`${name} is a catalogue form`);
+  const target=forms.find(f=>(numberName(f.id)||f.name)===name);assert.ok(target,`${name} is a catalogue form`);
   const found=applyState(forms,{...DEFAULT_STATE,q:variant}).map(f=>f.id);
   assert.deepEqual(found,[target.id],`searching “${variant}” finds only ${name}`);
  }
 });
 
-test('the pose-vs-count example matches the catalogue and the lesson data',()=>{
+test('the guide says what a movement is; its example of movements and pictures is a form of the library, as its lesson has it',()=>{
  const t1=forms.find(f=>f.id==='taegeuk-1');
- assert.match(text,new RegExp(`Taegeuk Il Jang is commonly counted as ${t1.moves} movements; its animation has ${POSES.length} poses`));
- assert.notEqual(t1.moves,POSES.length,'the example shows a real difference');
- assert.match(POSES[0].name,/Junbi|Ready/);assert.match(POSES.at(-1).name,/Baro|Return/,'ready and return are poses, as the guide says');
+ assert.match(text,/What is a movement\? A movement is one numbered step of a form\. It can have more than one technique/);
+ const [,moves,pictures]=text.match(/a form of (\d+) movements can have (\d+) pictures/),t2=forms.find(f=>f.id==='taegeuk-2'),places=PLACES['taegeuk-2'].split('|');
+ assert.deepEqual([Number(moves),Number(pictures)],[t2.moves,places.length]);for(const word of ['8 (kick)','8 (punch)'])assert.ok(places.includes(word)&&text.includes(`“Movement ${word}”`),word);
+ assert.notEqual(t1.moves,POSES.length);assert.doesNotMatch(text,/official count|study pose/i);
 });
 
 test('lesson tools described are the controls the lesson player actually has',()=>{
@@ -85,11 +88,11 @@ test('lesson tools described are the controls the lesson player actually has',()
  assert.match(tools,/One move at a time With this switch on, the player waits in the finished move until you press “Next move,”[^.]*\. If you chose 2, 4 or 8 seconds under “After each move,” it goes on by itself \(see Hands-free\)\./);
  assert.match(tools,/set “After each move” to 2, 4 or 8 seconds, then press Play\./,'the large view opens with Play');
  assert.match(tools,/The player opens the next lesson with the speed, the voice, the effects, One move at a time, the pause after a move, the countdown and the side you used last\. This browser keeps them/);
- assert.match(tools,/“Test yourself: which move comes next\?” above each lesson’s pose list/);assert.match(lesson,/>Test yourself: which move comes next\?<\/a>/);
+ assert.match(tools,/“Test yourself: which move comes next\?” above each lesson’s list of movements/);assert.match(lesson,/>Test yourself: which move comes next\?<\/a>/);
  const keys=[...lesson.match(/<p class="player-keys"[^]*?<\/p>/)[0].matchAll(/<kbd>([^<]+)<\/kbd>/g)].map(m=>m[1]);
  for(const k of keys)assert.ok(tools.includes(k),`key ${k} is explained`);
  for(const id of ['voice-toggle','effects-toggle','study-view','btn-copy-link','move-list'])assert.ok(lesson.includes(`id="${id}"`),`lesson control ${id}`);
- assert.match(read('js/pages/lesson-player.js'),/e\.key==='Escape'&&document\.body\.classList\.contains\('lesson-study'\)/,'Escape leaves full screen, as stated');
+ assert.match(read('js/pages/lesson-player.js'),/e\.key==='Escape'&&inStudy\(\)/,'Escape leaves full screen, as stated');
  assert.match(tools,/Press Escape/);
 });
 
@@ -98,7 +101,7 @@ test('1× is called a teaching pace, here and beside Speed on every lesson page,
  assert.match(plain(html),/Watch it once at 1×, our teaching pace; a real performance is much faster\./);assert.match(plain(section('sh-tools')),/1× is a teaching pace[^.]*turn the voice off to shorten them\./);
  for(const {lessonUrl} of JSON.parse(read('data/forms.json'))){
   const page=read(lessonUrl);assert.match(page,/<select class="speed-select" id="speed" aria-describedby="speed-note" autocomplete="off">/,lessonUrl);
-  assert.match(page,/<\/details>\s*<p class="speed-note" id="speed-note">1× is a teaching pace\. Without the voice the pauses are shorter\.<\/p>/,lessonUrl);
+  assert.match(page,/<p class="speed-note" id="speed-note">1× is a teaching pace\. Without the voice the pauses are shorter\.<\/p>\s*<\/div>\s*<\/details>/,`${lessonUrl}: the last line under “More”`);
  }
 });
 
@@ -131,7 +134,9 @@ test('readable without JavaScript: no page script, hidden content or JS-only not
 test('organization facts are sourced, dated and official; guidance makes no endorsement claim',()=>{
  const sources=section('sh-sources');
  assert.match(plain(sources),/checked on November 18, 2026/);
- const external=[...main.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1]);
+ // The steps for a TV are those of the makers of the devices: help, not a source of what the guide says about taekwondo.
+ const help=[...section('sh-tools').matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1]);assert.deepEqual(help.map(u=>new URL(u).hostname),['support.apple.com','support.google.com']);
+ const external=[...main.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1]).filter(u=>!help.includes(u));
  assert.ok(external.length>=5);
  for(const url of external){
   assert.match(url,/^https:\/\//);

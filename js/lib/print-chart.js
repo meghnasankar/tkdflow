@@ -31,10 +31,12 @@ export function fetchPictures(chart) {
 
 // How many poses stand in a row, and how many rows on a sheet at most: css/companion.css
 const LAYOUT = { chart: { row: 6, rows: 5 }, large: { row: 3, rows: 3 } };
-/** How many rows each sheet gets. No row stands alone on the last sheet: the sheet before gives it one. */
-export function sheetRows(poses, kind) {
-  const { row, rows: most } = LAYOUT[kind], rows = Math.ceil(poses / row), sheets = Array(Math.ceil(rows / most)).fill(most), last = sheets.length - 1;
-  sheets[last] = rows - last * most;
+/** How many rows each sheet gets. In large print the title and the notes fill a part of the first sheet: it gets a row less where that costs no
+ *  sheet more, and always with the note about ATA's names (`noted`). No row stands alone on the last sheet: the sheet before gives it one. */
+export function sheetRows(poses, kind, noted = false) {
+  const { row, rows: most } = LAYOUT[kind], rows = Math.ceil(poses / row), first = kind === 'large' && (noted || rows % most) ? most - 1 : most;
+  const sheets = [first, ...Array(Math.max(0, Math.ceil((rows - first) / most))).fill(most)], last = sheets.length - 1;
+  sheets[last] -= sheets.reduce((a, b) => a + b) - rows;
   if (last && sheets[last] === 1) { sheets[last - 1]--; sheets[last]++; }
   return sheets;
 }
@@ -81,7 +83,7 @@ export function namesSheets(rows) {
 }
 function markNames(chart) {
   const list = chart.querySelector('.cp-poses'), said = (li, name) => li.querySelector(name)?.textContent || '';
-  const { size, number, column, air, first } = namesSheets([...list.querySelectorAll('li[id]')].map((li) => ({ no: said(li, '.cp-no'), name: said(li, '.cp-name'), korean: said(li, '.cp-ko') || said(li, '.cp-also'), starts: !!li.querySelector('.cp-part') })));
+  const { size, number, column, air, first } = namesSheets([...list.querySelectorAll('li[id]')].map((li) => ({ no: said(li, '.cp-no').replace(/ \(.*$/, ''), name: said(li, '.cp-name') + (li.querySelector('.cp-name')?.dataset.count ? ' (1 of 2)' : ''), korean: said(li, '.cp-ko') || said(li, '.cp-also'), starts: !!li.querySelector('.cp-part') })));
   for (const [name, value] of [['size', `${size}pt`], ['number', `${number.toFixed(1)}em`], ['column', `${column.toFixed(1)}em`], ['air', `${(air / 2).toFixed(2)}mm`]]) list.style.setProperty(`--names-${name}`, value);
   if (first.length > 1) markSheets(chart, 'names', first);
 }
@@ -95,9 +97,9 @@ function markSheets(chart, kind, first) {
   first.forEach((row, i) => { if (i) list.insertBefore(h('li', { class: 'cp-sheet-line' + own, text: `${name} · ${line(i + 1)}` }), rows[row]); });
 }
 /** The first pose of each sheet of a chart. */
-function firstPoses(poses, kind) {
+function firstPoses(poses, kind, noted) {
   let next = 0;
-  return sheetRows(poses, kind).map((rows) => { const first = next; next += rows * LAYOUT[kind].row; return first; });
+  return sheetRows(poses, kind, noted).map((rows) => { const first = next; next += rows * LAYOUT[kind].row; return first; });
 }
 
 /** The choice beside the Print button: “With pictures”, “Large print”, “Words only” or “Names only”. */
@@ -111,13 +113,14 @@ export function choosePaper(paper) {
     }
   };
   const apply = () => {
-    if (chosen('large') && !hero.querySelector('.cp-on-large')) markSheets(chart, 'large', firstPoses(count, 'large'));
+    if (chosen('large') && !hero.querySelector('.cp-on-large')) markSheets(chart, 'large', firstPoses(count, 'large', !!chart.querySelector('.cp-sheet-note')));
     if (chosen('names') && !hero.querySelector('.cp-on-names')) markNames(chart);
     if (chosen('names')) print('names'); else print(!chosen('words') && 'chart', chosen('large') && 'large');
     chart.classList.remove('lacks-pictures');
   };
-  // The rows of a chart fill the sheets by themselves. Only where the last row would stand alone does the second sheet begin a row earlier.
-  if (Math.ceil(count / LAYOUT.chart.row) % LAYOUT.chart.rows === 1) markSheets(chart, 'chart', firstPoses(count, 'chart'));
+  // The second sheet of a chart says which form it belongs to, and begins a row earlier where the last row would stand alone.
+  const first = firstPoses(count, 'chart');
+  if (first.length > 1) markSheets(chart, 'chart', first);
   paper.addEventListener('change', apply);
   // The print command of the browser itself does not wait. Asking for the pictures here would be too late, and Safari then prints blank sheets.
   window.addEventListener('beforeprint', () => {

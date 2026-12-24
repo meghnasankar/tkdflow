@@ -7,14 +7,15 @@ import { h, replaceChildren } from '../lib/dom.js';
 import { sayLost } from '../lib/lost-files.js';
 import { ORGS } from '../lib/catalog.js';
 import { copyText } from '../lib/lesson-nav.js';
+import { numberName, titleOf } from '../lib/form-name.js';
 import { countText, createPlannerStore } from '../lib/school-planner.js';
-import { OWN, addressOf, drawForms, drawsProblem, formsById, formsUpTo, inWords, listOf, numberName, progressWords, readAddress, readShown, sameIn } from '../lib/form-draw.js';
+import { OWN, addressOf, drawForms, drawsProblem, formsById, formsUpTo, inWords, listOf, progressWords, readAddress, readShown, sameIn } from '../lib/form-draw.js';
 
 const $ = (id) => document.getElementById(id);
 const LOOK_UP = 'https://www.kukkiwon.or.kr/eng/board/list?boardManagementNo=55&page=1&menuLevel=3&menuNo=72';
 let data = null, lessons = [], names = new Map(), choice = null, shown = null, school = null, copies = 0, at = '';
 const list = () => listOf(data, choice);
-const nameOf = (id) => names.get(id).name;
+const nameOf = (id) => titleOf(names.get(id));
 
 /* ── What to draw from ── */
 function fillGroups() {
@@ -71,12 +72,12 @@ function draw() {
 }
 
 function card(id, tag) {
-  const form = names.get(id), number = numberName(id), to = (href, text) => h('a', { class: 'btn btn-secondary', href }, text, h('span', { class: 'sr-only' }, `: ${form.name}`));
+  const form = names.get(id), to = (href, text) => h('a', { class: 'btn btn-secondary', href }, text, h('span', { class: 'sr-only' }, `: ${titleOf(form)}`));
   return h('article', { class: 'fd-card', 'aria-labelledby': `fd-card-${id}` },
     form.thumbnail ? h('img', { class: 'fd-picture', src: form.thumbnail.src, width: form.thumbnail.width, height: form.thumbnail.height, alt: '', decoding: 'async' })
       : h('div', { class: 'fd-picture fd-no-picture', lang: 'ko' }, form.koreanName),
-    h('div', { class: 'fd-form' }, tag && h('p', { class: 'fd-tag' }, tag), h('h2', { id: `fd-card-${id}` }, form.name),
-      form.thumbnail && h('p', { class: 'fd-other' }, h('span', { lang: 'ko' }, form.koreanName), number && ` · ${number}`)),
+    h('div', { class: 'fd-form' }, tag && h('p', { class: 'fd-tag' }, tag), h('h2', { id: `fd-card-${id}` }, titleOf(form)),
+      form.thumbnail && h('p', { class: 'fd-other' }, h('span', { lang: 'ko' }, form.koreanName))),
     form.lessonUrl ? h('p', { class: 'fd-links' }, to(`/${form.lessonUrl}?pose=1#player`, 'Open the lesson'), to(`/companions/${id}.html#test`, 'Text and “Test yourself”'))
       : h('p', { class: 'fd-links' }, h('span', {}, 'There is no lesson for this form on TKDflow yet.'), h('a', { class: 'fd-look-up', href: LOOK_UP, rel: 'noopener' }, 'Kukkiwon’s poomsae pages')));
 }

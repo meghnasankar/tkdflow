@@ -77,7 +77,7 @@ test('every source is a text with a title and a link, and nobody is said to have
   if(f.category==='ata'){assert.match(part,/<p>The movements have no Korean names here, because we found no source for them\.<\/p>/);assert.equal(links.length,0);continue;}
   assert.match(part,/Your school may use other words\./,f.id);
   if(f.category==='itf')assert.equal(links[0],ITF.sources.booklets[f.id].url,`${f.id}: its own booklet`);else assert.ok(links.includes(WT.sources['Kukkiwon 2011'].url));
-  assert.equal(part.includes('A pose without one'),without.some(([id])=>id===f.id),`${f.id} says so where a name is missing`);
+  assert.equal(part.includes('Where a movement has no Korean name here'),without.some(([id])=>id===f.id),`${f.id} says so where a name is missing`);
  }
 });
 
@@ -172,6 +172,8 @@ test('the box keeps room for the longest name with its instruction, on the page 
  const room=(selector,w,h)=>rules.filter(r=>r.selector===selector&&r.media.every(q=>fits(q,w,h))).flatMap(r=>[...r.body.matchAll(/min-height: ([^;]+)/g)].map(m=>m[1].trim())).at(-1);
  // The height of the longest of all 748 poses, measured in a browser.
  for(const [w,most] of [[320,202.8],[345,164.5],[346,164.5],[360,164.5],[389,151],[390,151],[430,151],[480,129],[481,165],[600,146],[601,146],[768,126],[1024,146],[1220,145],[1280,145],[1440,145]])assert.ok(parseFloat(room('.move-info.has-names',w,900))*16>=most,`${w} px`);
- for(const [w,h,most] of [[320,568,141],[345,640,128],[360,640,128],[390,664,128],[400,700,111],[402,714,111],[430,752,110],[540,800,113],[561,800,118],[768,1024,103],[900,900,87],[1024,768,87],[570,320,133],[667,375,118]])assert.ok(parseFloat(room('.lesson-study .move-info.has-names',w,h))*16>=most,`Study view ${w} × ${h}`);
+ for(const [w,h,most] of [[320,568,141],[345,640,128],[360,640,128],[390,664,128],[400,700,111],[402,714,111],[430,752,110],[540,800,113],[561,800,118],[768,1024,103],[900,900,87],[570,320,133],[667,375,118]])assert.ok(parseFloat(room('.lesson-study .move-info.has-names',w,h))*16>=most,`Study view ${w} × ${h}`);
+ // In the view for a class, also on a tablet held sideways, the words have all the height that the controls leave: the row with what is left.
+ assert.match(css,/@media\(min-width:960px\) and \(min-height:561px\) and \(orientation:landscape\)\{\n \.lesson-study \.player-region \{[^}]*grid-template-rows: auto auto minmax\(min-content,1fr\) auto auto; \}/);
  for(const f of forms)assert.equal(/<div class="move-info has-names" id="move-info"/.test(read(f.lessonUrl)),f.category!=='ata',`${f.id}: room only where there are names`);
 });

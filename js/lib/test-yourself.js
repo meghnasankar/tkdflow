@@ -2,6 +2,7 @@
    fails. No score. The marks and the state of the test stay in this tab (sessionStorage) and are never sent. */
 import { h } from './dom.js';
 import { offerPlan } from './plan-marks.js';
+import { placeName } from './place-words.js';
 
 const TOP = 80;   // the sticky header (69px) and a little air
 
@@ -39,15 +40,19 @@ export function lineUp(before, pose, room) {
   return ['pose', pose.bottom - pose.top <= room ? 'end' : 'start'];
 }
 
-/** The counts as the test shows them: “Movement 14 (kick)” would tell the answer, so it becomes “Movement 14 (1)”, as in the other forms. */
-export function testCounts(counts) {
-  const seen = {};
-  return counts.map((text) => {
-    const base = text.replace(/ \([^\d)]+\)$/, '');
-    if (base === text) return text;
-    seen[base] = (seen[base] || 0) + 1;
-    return `${base} (${seen[base]})`;
-  });
+/** The labels as the test shows them: “Movement 14 (kick)” would tell the answer, so it becomes “Movement 14 (1 of 2)”. */
+export function testLabels(labels) {
+  const bases = labels.map((text) => text.replace(/ \([^)]+\)$/, ''));
+  return labels.map((text, i) => (bases[i] === text ? text : `${bases[i]} (${i - bases.indexOf(bases[i]) + 1} of ${bases.filter((base) => base === bases[i]).length})`));
+}
+
+/** The sheet to fill in (css/companion.css): how many lines stand below each other, and in how many columns; and, where only the names are asked for
+ *  and each pose has its instruction too, how many poses go on a sheet, so that none is left with a few of them. Letters that a reader has
+ *  enlarged stay large on paper: then all poses stand below each other, with whole words, on as many sheets as they need. */
+export function testSheet(count, letters = 16) {
+  if (letters >= 19) return { large: true, long: false, lines: 20, perSheet: Infinity };
+  const long = count > 25;
+  return { large: false, long, lines: long ? Math.ceil(count / 2) : count, perSheet: Math.ceil(count / Math.ceil(count / 20)) };
 }
 
 const $ = (id) => document.getElementById(id);
@@ -85,14 +90,18 @@ export function setUpTest(toggle) {
   const row = (n) => rows[n - 1];
   const part = (n, name) => row(n).querySelector(`.cp-${name}`);
   const words = (n, name) => part(n, name)?.textContent || '';
-  const counts = testCounts(rows.map((_, i) => words(i + 1, 'count')));
+  const labels = rows.map((li) => li.querySelector('.cp-head a').textContent), hidden = testLabels(labels);
+  /** What the student reads of a pose: its real label only once it is shown. */
+  const label = (n) => (!state.on || state.shown.has(n) ? labels : hidden)[n - 1];
+  /** The same in a sentence, while the pose is still hidden: “movement 14 (1 of 2)”, “the ready position”. */
+  const spoken = (n) => placeName(/^Movement/.test(hidden[n - 1]) ? hidden[n - 1] : null, n - 1);
 
   /* The button of a row stays in place when its pose is shown, so the focus stays too. */
   function addControls(n) {
     row(n).prepend(h('button', { type: 'button', class: 'cp-pose-btn' },
-      h('span', { class: 'cp-pose-n', text: `Pose ${n}` }), ' ', h('span', { text: counts[n - 1] })));
+      h('span', { class: 'cp-pose-n', text: hidden[n - 1] })));
     row(n).append(h('p', { class: 'cp-row-actions' },
-      h('button', { type: 'button', class: 'cp-mark', 'aria-label': `Not sure about pose ${n}`, text: 'Not sure' })));
+      h('button', { type: 'button', class: 'cp-mark', 'aria-label': `Not sure about ${spoken(n)}`, text: 'Not sure' })));
   }
 
   /* Everything hidden gets the hidden attribute: nobody finds it, with eyes, a screen reader or the search of the browser. */
@@ -100,7 +109,6 @@ export function setUpTest(toggle) {
     const { on } = state, shown = !on || state.shown.has(n), rest = shown || state.hide === 'names';
     const button = part(n, 'pose-btn'), actions = part(n, 'row-actions');
     row(n).querySelector('.cp-head a').hidden = on;
-    part(n, 'count').hidden = on;
     part(n, 'head').hidden = !shown;
     part(n, 'fig').hidden = !rest && n !== hinted;
     part(n, 'say').hidden = !rest;
@@ -112,8 +120,22 @@ export function setUpTest(toggle) {
     part(n, 'mark').setAttribute('aria-pressed', String(state.unsure.has(n)));
   }
 
+  function layOutSheet() {
+    const sheet = testSheet(count, parseFloat(globalThis.getComputedStyle?.(document.documentElement).fontSize) || 16);
+    list.classList.toggle('is-long', sheet.long);
+    list.classList.toggle('is-large', sheet.large);
+    list.style.setProperty('--lines', String(sheet.lines));
+    const name = document.querySelector('.cp-hero h1').childNodes[0].textContent.trim(), sheets = Math.ceil(count / sheet.perSheet);
+    rows.forEach((li, i) => {
+      const begins = i > 0 && i % sheet.perSheet === 0;
+      li.classList.toggle('begins-sheet', begins);
+      if (begins) li.dataset.sheet = `${name} · Sheet ${i / sheet.perSheet + 1} of ${sheets}`; else delete li.dataset.sheet;
+    });
+  }
+
   function paint() {
     save();
+    layOutSheet();
     const { on, unsure } = state, n = nextHidden(count, state.shown, state.last), marked = [...unsure].sort((a, b) => a - b);
     if (hinted !== n) hinted = 0;
     if (on && !part(1, 'pose-btn')) rows.forEach((_, i) => addControls(i + 1));
@@ -127,7 +149,11 @@ export function setUpTest(toggle) {
     $('cp-note-link').hidden = on;   // no pose has its link during the test
     choices.forEach((c) => { c.checked = c.value === state.hide; });
     // A pose that does not follow the last one is out of sight: the button first goes there, so that the student sees the question before the answer.
-    next.textContent = n ? `${n === state.last + 1 ? 'Show' : 'Go to'} pose ${n}` : unsure.size ? 'See your list' : 'Finish';
+    if (n) {
+      // On a narrow phone three buttons share one row: there the word “movement” is only heard (css/companion.css).
+      const [, movement, rest] = /^(movements? )?(.*)$/.exec(n === 1 ? 'the start' : n === count ? 'the end' : spoken(n));
+      next.replaceChildren(`${n === state.last + 1 ? 'Show' : 'Go to'} `, movement ? h('span', { class: 'cp-word', text: movement }) : '', rest);
+    } else next.textContent = unsure.size ? 'See your list' : 'Finish';
     // With only the names hidden every picture is there already.
     hint.hidden = !n || state.hide === 'names';
     hint.setAttribute('aria-pressed', String(!!n && n === hinted));
@@ -135,15 +161,15 @@ export function setUpTest(toggle) {
     toList.textContent = `Your list: ${unsure.size}`; toList.disabled = !unsure.size;   // an empty list is no place to go: it would look like an answer
 
     result.hidden = !on && !unsure.size;
-    $('cp-result-text').textContent = (on && !n ? 'You have seen every pose. ' : '') + (unsure.size
-      ? `Each link opens the lesson, paused on that pose. ${kept ? 'The marks stay in this browser and are gone when you close this tab.' : 'This browser does not let the site store the marks: they are gone when you leave this page.'}`
-      : 'You have not marked a pose. When you see a pose and did not know it, press “Not sure” under it.');
+    $('cp-result-text').textContent = (on && !n ? 'You have seen every movement. ' : '') + (unsure.size
+      ? `Each link opens the lesson, paused at that movement. ${kept ? 'The marks stay in this browser and are gone when you close this tab.' : 'This browser does not let the site store the marks: they are gone when you leave this page.'}`
+      : 'You have not marked a movement. When you see one and did not know it, press “Not sure” under it.');
     $('cp-unsure').replaceChildren(...marked.map((m) => h('li', {},
-      h('a', { href: row(m).querySelector('.cp-head a').getAttribute('href'), text: `Pose ${m}` }), ` ${counts[m - 1]}`,
+      h('a', { href: row(m).querySelector('.cp-head a').getAttribute('href'), text: label(m) }),
       !on || state.shown.has(m) ? ` · ${words(m, 'name')}` : null)));
     $('cp-again').hidden = $('cp-clear').hidden = !unsure.size;
     $('cp-restart').hidden = $('cp-stop').hidden = !on;
-    toPlan(marked.map((m) => Number(/\d+/.exec(counts[m - 1]))).filter(Boolean), on && !n);   // the ready position has no number
+    toPlan(marked.map((m) => Number(/\d+/.exec(labels[m - 1]))).filter(Boolean), on && !n);   // the ready position has no number
   }
 
   function goTo(el, scrollTo = el) {
@@ -172,7 +198,7 @@ export function setUpTest(toggle) {
     state.last = n;
     paint();
     const rest = state.hide === 'all' ? [words(n, 'turn').replace(/^\W+/, ''), words(n, 'kihap')].filter(Boolean).map((t) => ` ${t}.`).join('') + ` ${words(n, 'say')}` : '';
-    status.textContent = `Pose ${n}: ${words(n, 'name')}.${rest}`;
+    status.textContent = `${labels[n - 1]}: ${words(n, 'name')}.${rest}`;
     bringIntoView(n);
   }
 
@@ -180,7 +206,7 @@ export function setUpTest(toggle) {
   function showHint() {
     const n = nextHidden(count, state.shown, state.last);
     hinted = hinted === n ? 0 : n;
-    status.textContent = hinted ? `The picture of pose ${n} is shown.` : '';
+    status.textContent = hinted ? `The picture is shown: ${spoken(n)}.` : '';
     paint();
     if (hinted) bringIntoView(n);
   }
@@ -231,7 +257,7 @@ export function setUpTest(toggle) {
     else if (n === state.last + 1) show(n);
     else {
       ask(n);
-      status.textContent = `Next is pose ${n}, ${counts[n - 1]}.${state.shown.has(n - 1) ? ` Before it: ${words(n - 1, 'name')}.` : ''}`;
+      status.textContent = `Next is ${spoken(n)}.${state.shown.has(n - 1) ? ` Before it: ${words(n - 1, 'name')}.` : ''}`;
     }
   });
   hint.addEventListener('click', showHint);
@@ -246,6 +272,7 @@ export function setUpTest(toggle) {
   });
 
   toggle.hidden = false;
+  layOutSheet();
   if (state.on || state.unsure.size) paint();
   // The browser goes to #test only after this script, and would take the page and the focus away from the place chosen here.
   if (asked) history.replaceState(history.state, '', location.pathname + location.search);

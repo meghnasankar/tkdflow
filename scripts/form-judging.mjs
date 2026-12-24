@@ -1,6 +1,9 @@
 /* “What judges look at”: the part of a lesson page (scripts/sync-layout.mjs), of its text version (scripts/build-companions.mjs) and of the
    first-tournament guide, all from data/form-judging.json. docs/form-judging.md says how a point gets into that file. */
 import { readFileSync } from 'node:fs';
+import { numberName } from '../js/lib/form-name.js';
+import { lessonPoses } from './build-technique-index.mjs';
+import { officialLabel } from '../js/lib/place-words.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/form-judging.json', import.meta.url), 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -42,15 +45,15 @@ function books(points, pageLinks) {
 export const sourceLine = (from) => books([{ from }], true).join('; ');
 const bookList = (points, cls, pageLinks = true) => `<ul class="${cls}">${books(points, pageLinks).map((b) => `<li>${b}</li>`).join('')}</ul>`;
 
-/** “Poses 3 and 9”, each number a link. */
-function poseLinks(poses, href) {
-  const links = poses.map((n, i) => (i ? `<a href="${href(n)}" aria-label="Pose ${n}">${n}</a>` : `<a href="${href(n)}">Pose${poses.length > 1 ? 's' : ''} ${n}</a>`));
+/** “Movements 2 and 8 (kick)”, each number a link. */
+function poseLinks(poses, href, labels) {
+  const links = poses.map((n, i) => { const label = labels[n - 1]; return i ? `<a href="${href(n)}" aria-label="${label}">${label.replace(/^Movements? /, '')}</a>` : `<a href="${href(n)}">${poses.length > 1 ? label.replace(/^Movement /, 'Movements ') : label}</a>`; });
   return `<strong>${links.length > 1 ? `${links.slice(0, -1).join(', ')} and ${links.at(-1)}` : links[0]}:</strong> `;
 }
 /** Where the point about a pose stands in its lesson: “judged-7”, by the first pose that it names. A pose with more than one point leads to the first. */
 export const judgedPlace = (points, pose) => { const point = points.find((p) => p.poses?.includes(pose)); return point && `judged-${point.poses[0]}`; };
 /** `places`: each point can be linked to. (Two points that begin with the same pose stand one below the other: the link leads to the first.) */
-const pointList = (points, cls, href, places) => `<ul class="${cls}">\n${points.map((p, i) => `<li${places && p.poses && points.findIndex((q) => q.poses?.[0] === p.poses[0]) === i ? ` id="judged-${p.poses[0]}"` : ''}>${p.poses ? poseLinks(p.poses, href) : ''}${esc(p.do)}${p.miss ? ` <span class="judged-miss"><b>Mistake:</b> ${esc(p.miss)}</span>` : ''}</li>`).join('\n')}\n</ul>`;
+const pointList = (points, cls, href, places, labels) => `<ul class="${cls}">\n${points.map((p, i) => `<li${places && p.poses && points.findIndex((q) => q.poses?.[0] === p.poses[0]) === i ? ` id="judged-${p.poses[0]}"` : ''}>${p.poses ? poseLinks(p.poses, href, labels) : ''}${esc(p.do)}${p.miss ? ` <span class="judged-miss"><b>Mistake:</b> ${esc(p.miss)}</span>` : ''}</li>`).join('\n')}\n</ul>`;
 
 /* Whose rules, and that they are not everybody's. A belt test is not a tournament, and a reader who has one soon must see that here. */
 const WHO = {
@@ -64,9 +67,9 @@ const LIMITS = 'The words are ours. Another organization or your school may look
 const MORE = { wt: ['ft-judged-wt', 'What judges look at in every World Taekwondo form'], itf: ['ft-judged-itf', 'How ITF patterns are judged'], ata: ['ft-judged-ata', 'How forms are judged at ATA events'] };
 
 function body(form, cls, href, pageLinks) {
-  const points = judgedPoints(form), [id, more] = MORE[form.category];
+  const points = judgedPoints(form), [id, more] = MORE[form.category], labels = lessonPoses(form).map(({ pose }) => officialLabel(pose) || 'Ready position');
   return `<p>${WHO[form.category](form, points)} ${LIMITS}</p>
-${pointList(points, `${cls}-points`, href, pageLinks !== false)}
+${pointList(points, `${cls}-points`, href, pageLinks !== false, labels)}
 <p class="${cls}-more"><a href="${GUIDE}#${id}">${more}</a></p>
 <p class="${cls}-from">Where this is written:</p>
 ${bookList(points, `${cls}-books`, pageLinks)}`;
@@ -86,7 +89,7 @@ ${body(form, 'judged', (n) => `#pose-${n}`, false)}
 
 /** In the first-tournament guide: what counts in every form, and the way to each form's own points. */
 export function renderGuideJudged(forms) {
-  const lessons = (style) => forms.filter((f) => f.category === style).map((f) => `<li><a href="/${f.lessonUrl}#judged">${esc(f.name)}</a></li>`).join('');
+  const lessons = (style) => forms.filter((f) => f.category === style).map((f) => `<li><a href="/${f.lessonUrl}#judged">${esc(numberName(f.id) || f.name)}</a></li>`).join('');
   const { wt, itf } = data.common;
   return `<section class="ft-judge" data-org="usatkd aau atu" aria-labelledby="ft-judged-wt">
 <h3 id="ft-judged-wt">In every World Taekwondo form</h3>

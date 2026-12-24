@@ -11,12 +11,13 @@
      <!-- layout:header -->…<!-- /layout:header -->
      <!-- layout:footer -->…<!-- /layout:footer -->
    and declares its navigation key with <body data-page="…">.
-   The 23 lesson pages also share the block on top, their player, the line with a video of a person (scripts/form-videos.mjs), the top of “All poses”, what is said about the form, the help section and the links
+   The 23 lesson pages also share the block on top, their player, the line with a video of a person (scripts/form-videos.mjs), the top of “All movements”, what is said about the form, the help section and the links
    to the forms before and after them (layout/lesson-*.html, in regions of the same names; the order is that of data/forms.json).
    The forms library gets the plain list that is shown without JavaScript (“forms-plain”). */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { numberName, titleOf } from '../js/lib/form-name.js';
 import { partsOf } from '../js/lib/form-parts.js';
 import { typicalBelt, beltLine, usualBelt, aboutName, nameSources, nameTitle, namesNote, floorLine, lineSign, signOf, seriesWord, sheetNote } from './form-notes.mjs';
 import { newByKind, newNumbers, newsTitle, newsIntro } from './form-news.mjs';
@@ -116,20 +117,18 @@ export function neighbors(form) {
   return { previous: style[i - 1] || null, next: style[i + 1] || null };
 }
 
-/** The one line under a lesson's name: “Taegeuk 3 · WT · usually green belt · 20 movements”. For the first form of a style that is what a white belt
- *  looks for, in the words of the home page: “Taegeuk 1 · first WT form · 18 movements”. Its belts stand under “About this form”. */
+/** The one line under a lesson's name: “WT · usually green belt · 20 movements”. For the first form of a style that is what a white belt
+ *  looks for, in the words of the home page: “First WT form · 18 movements”. Its belts stand under “About this form”. */
 export function lessonLine(form) {
-  const number = /^taegeuk-(\d)$/.exec(form.id)?.[1];
   const what = form.first ? [form.first.title] : [form.organization, `usually ${usualBelt(form)}`];
-  const line = [number && `Taegeuk ${number}`, ...what, `${form.moves} movements`].filter(Boolean).join(' · ');
-  return line.replace(' · First ', ' · first ');
+  return [...what, `${form.moves} movements`].join(' · ');
 }
 
-/** Why a lesson has more poses than the form has movements: said once, above the list of poses. */
+/** Why a lesson has more pictures than the form has movements: said once, above the list of them. */
 export function posesNote(form, page) {
   const { studyPoses } = facts[form.id], ends = 'the ready position is there at the start and the end';
   if (page.posesNote) return page.posesNote;
-  return `The lesson shows ${studyPoses} poses for the ${form.moves} movements: ${studyPoses > form.moves + 2 ? `a movement made of several moves has a pose for each move, and ${ends}` : ends}.`;
+  return `${form.moves} movements in ${studyPoses} pictures: ${studyPoses > form.moves + 2 ? `a movement made of several moves has a picture for each move, and ${ends}` : ends}.`;
 }
 
 /** The plan under the player: a part a day, each time with the parts before it, and the whole form on the last day. */
@@ -153,20 +152,20 @@ function renderNews(form) {
   return `<h3 id="new-in-form">${newsTitle(form)}</h3>\n<p>${newsIntro(form)}</p>\n<dl class="form-news">\n${kinds.join('\n')}\n</dl>${also || ''}`;
 }
 
-/** From a lesson to what a belt test asks besides the form. ATA has no word list and no theory questions here, so its lessons lead to the plan only. */
+/** From a lesson to what a belt test asks besides the form. ATA has no word list and no theory questions here, so its lessons lead to the checklist only. */
 export function renderTestWays(form) {
   const words = form.category === 'ata' ? [] : [[`/words.html?org=${form.category}`, 'Korean words'], [`/theory.html?form=${form.id}`, 'theory']];
-  const ways = [[`/belt-test.html?form=${form.id}#bt-plan`, 'plan'], ...words].map(([href, text]) => `<a href="${href}">${text}</a>`);
+  const ways = [[`/belt-test.html?form=${form.id}#bt-plan`, 'checklist'], ...words].map(([href, text]) => `<a href="${href}">${text}</a>`);
   return `<p class="lesson-test-ways">Belt test: ${ways.join(' ')}</p>`;
 }
 
 /** What the shared lesson parts say about one form. */
 function lessonValues(form, page) {
   const parts = partsOf(form.id, lessonPoses(form).map(({ pose }) => pose)), { previous, next } = neighbors(form), library = `/forms.html?org=${form.category}`, org = form.organization;
-  const link = (rel, f) => f && `<li><a rel="${rel}" href="/${f.lessonUrl}"><span>${rel === 'prev' ? 'Previous' : 'Next'} form:</span> ${esc(f.name)}</a></li>`;
+  const link = (rel, f) => f && `<li><a rel="${rel}" href="/${f.lessonUrl}"><span>${rel === 'prev' ? 'Previous' : 'Next'} form:</span> ${esc(titleOf(f))}</a></li>`;
   return {
     id: form.id,
-    name: esc(form.name),
+    name: esc(titleOf(form)),
     org: esc(org),
     korean: esc(form.koreanName),
     line: esc(lessonLine(form)),
@@ -180,7 +179,6 @@ function lessonValues(form, page) {
     hasNames: namesFile(form.category) ? ' has-names' : '',   // the player keeps room for the line with the Korean name
     posesNote: esc(posesNote(form, page)),
     sheetNote: sheetNote(form) ? `<p class="move-panel-note">${esc(Object.values(sheetNote(form)).join(' '))}</p>\n` : '',
-    poseCount: String(facts[form.id].studyPoses),
     poseMore: renderPoseMore(form),
     moreForms: [link('prev', previous), link('next', next), `<li><a href="${library}">Choose another form</a></li>`].filter(Boolean).join('\n'),
     partOptions: parts.map((part) => `<option value="part-${part.n}">${part.name}: ${part.words.replace(/^movements? /, '')}</option>`).join('\n'),
@@ -189,7 +187,7 @@ function lessonValues(form, page) {
     // Offered over the view when the lesson has played to its end.
     offerHref: next ? `/${next.lessonUrl}#player` : library,
     offerNote: next ? 'Next form' : `Last ${esc(org)} form here`,
-    offerName: next ? esc(next.name) : `All ${esc(org)} forms`,
+    offerName: next ? esc(titleOf(next)) : `All ${esc(org)} forms`,
   };
 }
 
@@ -208,9 +206,9 @@ export function renderSources(form) {
   const { label, sources } = lessonReferences(form), names = namesNote(form);
   return `        <details class="lesson-all-sources" id="lesson-sources">
         <summary>Sources for this lesson</summary>
-        <h3 id="movement-references">Movement references</h3>
-        <p><strong>Reference edition:</strong> ${esc(label)}.</p>
-        <p>Original 3D visualization of the referenced movement sequence. Source videos and illustrations have not been copied. Camera directions, such as front or left side, are measured from the starting stance.</p>
+        <h3 id="movement-references">The movements</h3>
+        <p><strong>This lesson follows:</strong> ${esc(label)}.</p>
+        <p>The 3D figure is our own work. No video or drawing was copied from a source. The sides of the view, such as front or left, are measured from the starting stance.</p>
 ${sourceList(sources)}
 ${region('lesson-name-sources', `        <h3 id="name-sources">${nameTitle(form)}</h3>\n${sourceList(nameSources(form))}`)}
 ${region('lesson-move-names', `        <h3 id="move-names-sources">Korean names of the movements</h3>\n        <p>${esc(names.text)}</p>${names.sources.length ? `\n${sourceList(names.sources)}` : ''}`)}
@@ -223,7 +221,7 @@ export function renderHomeEarly() {
   const list = forms.map((f) => {
     const counts = Array(f.moves).fill(0);
     for (const { pose } of lessonPoses(f)) if (pose.official) counts[pose.official[0] - 1]++;
-    return `${f.id}|${f.category === 'wt' ? f.name.replace(/^Taegeuk .*/, `Taegeuk ${f.id.slice(8)}`) : f.name}|${counts.join('')}`;
+    return `${f.id}|${numberName(f.id) || f.name}|${counts.join('')}`;
   });
   return `<script src="/js/home-early.js" data-forms="${esc(list.join(';'))}"></script>`;
 }
@@ -231,13 +229,13 @@ export function renderHomeEarly() {
 /** The forms library without JavaScript: a plain list, inside <noscript>. It leads to the text versions, because a lesson needs scripts itself. */
 export function renderPlainForms() {
   const groups = [['wt', 'WT / Kukkiwon poomsae'], ['itf', 'ITF patterns'], ['ata', 'ATA Songahm forms']].map(([style, title]) => {
-    const items = forms.filter((f) => f.category === style).map((f) => `              <li><a href="/companions/${f.id}.html">${esc(f.name)}</a> ${esc(beltLine(f).join(': '))}</li>`);
+    const items = forms.filter((f) => f.category === style).map((f) => `              <li><a href="/companions/${f.id}.html">${esc(titleOf(f))}</a> ${esc(beltLine(f).join(': '))}</li>`);
     return `            <h3>${title}</h3>\n            <ul>\n${items.join('\n')}\n            </ul>`;
   });
   return `        <noscript>
           <link rel="stylesheet" href="/css/noscript.css">
           <div class="plain-forms">
-            <p class="plain-note">Searching the library and the moving figures need JavaScript, which is off in this browser. These text versions work without it. They list every pose in order, with the words the voice says. Schools differ in which belt learns a form.</p>
+            <p class="plain-note">Searching the library and the moving figures need JavaScript, which is off in this browser. These text versions work without it. They list every movement in order, with the words the voice says. Schools differ in which belt learns a form.</p>
 ${groups.join('\n')}
           </div>
         </noscript>`;

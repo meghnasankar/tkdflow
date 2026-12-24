@@ -14,6 +14,8 @@ import { buildTechniqueIndex } from './build-technique-index.mjs';
 import { createFormMotion } from '../js/animation/form-motion.js';
 import * as taegeuk1 from '../js/animation/taegeuk-1-motion.js';
 import { withArticle } from '../js/lib/move-quiz.js';
+import { titleOf } from '../js/lib/form-name.js';
+import { placeText } from '../js/lib/saved-place.js';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
@@ -84,9 +86,9 @@ const sourceLine = (s) => s.web ? `${esc(s.publisher)}, <a href="${esc(s.url)}" 
 const FEW = { forms: 8, poses: 4 };
 function whereItComes(t, index) {
   const found = posesOf(t, index), search = t.stance ? `q=${encodeURIComponent(`${t.stance} stance`)}&amp;cues=1` : `q=${encodeURIComponent(t.technique)}`;
-  const row = ({ form, poses }) => `<li><span class="bt-form">${esc(form.name)}</span> ${poses.slice(0, FEW.poses).map((n) => `<a href="${form.href}?pose=${n}#player" aria-label="${esc(form.name)}, pose ${n}">Pose ${n}</a>`).join(' ')}${poses.length > FEW.poses ? ` <span>and ${poses.length - FEW.poses} more</span>` : ''}</li>`;
+  const row = ({ form, poses }) => `<li><span class="bt-form">${esc(titleOf(form))}</span> ${poses.slice(0, FEW.poses).map((n, i) => `<a href="${form.href}?pose=${n}#player" aria-label="${esc(titleOf(form))}, ${placeText(form.id, n - 1)}">${i ? '' : poses.length > 1 ? 'Movements ' : 'Movement '}${placeText(form.id, n - 1).replace(/^movements? /, '')}</a>`).join(' ')}${poses.length > FEW.poses ? ` <span>and ${poses.length - FEW.poses} more</span>` : ''}</li>`;
   const more = found.length - FEW.forms;
-  return `<p>${t.lesson ? `The lessons call it “${esc(t.lesson)}”. ` : ''}Each link opens the lesson at that pose.</p>
+  return `<p>${t.lesson ? `The lessons call it “${esc(t.lesson)}”. ` : ''}Each link opens the lesson at that movement.</p>
 <ul class="bt-poses" role="list">
 ${found.slice(0, FEW.forms).map(row).join('\n')}
 </ul>

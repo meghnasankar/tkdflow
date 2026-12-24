@@ -1,6 +1,7 @@
 /* The videos in which a person performs a whole form, from data/form-videos.json: the line below the player of a lesson and the list on videos.html,
    both written by scripts/sync-layout.mjs. How to replace a video: docs/form-videos.md. */
 import { readFileSync } from 'node:fs';
+import { numberName, titleOf } from '../js/lib/form-name.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/form-videos.json', import.meta.url), 'utf8'));
 
@@ -26,15 +27,11 @@ function aroundIt(video) {
 export function renderLessonVideo(form) {
   const video = formVideo(form);
   if (!video) return '';
-  return `      <p class="lesson-video">See a person perform it: <a href="${esc(videoHref(video))}" target="_blank" rel="noopener noreferrer">${esc(form.name)} by ${esc(video.by)}, ${video.length} (opens YouTube)</a>.${aroundIt(video)}${video.watch ? ` ${esc(video.watch)}` : ''}</p>`;
+  return `      <p class="lesson-video">See a person perform it: <a href="${esc(videoHref(video))}" target="_blank" rel="noopener noreferrer">${esc(titleOf(form))} by ${esc(video.by)}, ${video.length} (opens YouTube)</a>.${aroundIt(video)}${video.watch ? ` ${esc(video.watch)}` : ''}</p>`;
 }
 
-/** “Taegeuk Sam Jang” is “Taegeuk 3” to many. */
-const byNumber = (form) => form.id.replace(/^taegeuk-(\d)$/, 'Taegeuk $1');
-const numbered = (form) => (byNumber(form) === form.id ? '' : ` (${byNumber(form)})`);
-
 /** What people type to find the list on videos.html: “koryo video”, “taegeuk 3 video”. */
-export const askedFor = (forms) => forms.filter(formVideo).flatMap((form) => [form.name, ...(numbered(form) ? [byNumber(form)] : [])].map((name) => `${name} video`));
+export const askedFor = (forms) => forms.filter(formVideo).flatMap((form) => [form.name, ...(numberName(form.id) ? [numberName(form.id)] : [])].map((name) => `${name} video`));
 
 const GROUPS = [
   { style: 'wt', title: 'WT / Kukkiwon', from: 'the Kukkiwon', note: 'All on the YouTube channel of the Kukkiwon. After the form, each video goes on with explanations.' },
@@ -45,11 +42,11 @@ const GROUPS = [
 /** The list on videos.html, by style. A form without a video is named, or its visitors would look for it. */
 export function renderFormVideos(forms) {
   const row = (form) => {
-    const video = formVideo(form), name = esc(form.name);
-    return `    <li><span class="vg-form">${name}${numbered(form)}</span> <span class="vg-links"><a href="${esc(videoHref(video))}" rel="noopener">Watch<span class="sr-only"> ${name} on YouTube</span>: ${esc(video.by.replace(/^the | for ITF HQ$/g, ''))}, ${video.length}</a> <a href="/${form.lessonUrl}">Lesson<span class="sr-only">: ${name}</span></a></span></li>`;
+    const video = formVideo(form), name = esc(titleOf(form));
+    return `    <li><span class="vg-form">${name}</span> <span class="vg-links"><a href="${esc(videoHref(video))}" rel="noopener">Watch<span class="sr-only"> ${name} on YouTube</span>: ${esc(video.by.replace(/^the | for ITF HQ$/g, ''))}, ${video.length}</a> <a href="/${form.lessonUrl}">Lesson<span class="sr-only">: ${name}</span></a></span></li>`;
   };
   const lists = GROUPS.map(({ style, title, from, note }) => {
-    const own = forms.filter((form) => form.category === style), shown = own.filter(formVideo), none = own.filter((form) => !formVideo(form)).map((form) => esc(form.name));
+    const own = forms.filter((form) => form.category === style), shown = own.filter(formVideo), none = own.filter((form) => !formVideo(form)).map((form) => esc(titleOf(form)));
     return [`   <h3 id="whole-forms-${style}">${title}</h3>`,
       ...(shown.length ? [`   <p>${note}</p>`, '   <ul class="vg-forms">', ...shown.map(row), '   </ul>'] : []),
       ...(none.length ? [`   <p>We found no video of ${none.join(', ').replace(/, ([^,]*)$/, ' or $1')} from ${from} itself.</p>`] : [])].join('\n');

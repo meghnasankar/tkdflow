@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cards, cardPage, figureEdges, fighterPoints, HEIGHT, imageFile, inputsOf, MARGIN, problems, RECORD, WIDTH } from '../scripts/build-social-cards.mjs';
+import { titleOf } from '../js/lib/form-name.js';
 import { manifest, renderHead, socialCard } from '../scripts/sync-layout.mjs';
 
 const ROOT = new URL('..', import.meta.url);
@@ -60,10 +61,10 @@ test('a lesson and its text version show the picture of their form, with the nam
   for (const f of forms) {
     const lesson = read(f.lessonUrl), count = lesson.match(/<dt>(Movements)<\/dt><dd>(\d+)/), shown = cardPage(list.find((c) => c.id === f.id));
     const text = shown.replace(/<style>[\s\S]*?<\/style>/, '').replace(/<\/?i\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-    for (const part of [f.name, f.koreanName, f.organization, `${count[2]} ${count[1].toLowerCase()}`, 'TKDflow']) assert.ok(text.includes(part), `${f.id}: "${part}" in "${text}"`);
+    for (const part of [titleOf(f), f.koreanName, f.organization, `${count[2]} ${count[1].toLowerCase()}`, 'TKDflow']) assert.ok(text.includes(part), `${f.id}: "${part}" in "${text}"`);
     for (const html of [lesson, read(`companions/${f.id}.html`)]) {
       assert.equal(meta(html, 'og:image'), `https://tkdflow.com/assets/social/${f.id}.jpg`);
-      assert.ok(meta(html, 'og:image:alt').includes(`${f.name} (${f.koreanName})`) && meta(html, 'og:image:alt').includes(`${count[2]} ${count[1].toLowerCase()}`));
+      assert.ok(meta(html, 'og:image:alt').includes(`${titleOf(f)}, ${f.koreanName}`) && meta(html, 'og:image:alt').includes(`${count[2]} ${count[1].toLowerCase()}`));
     }
   }
 });
@@ -85,13 +86,13 @@ test('the named pages have their own picture, all other pages keep the general o
   assert.match(renderHead({ ...manifest.pages[0], card: 'words' }), /assets\/social\/words\.jpg/, 'a page only has to name its card');
 });
 
-test('the number of a Taegeuk form stands on its picture in English, and "Il" cannot be read as the Roman number II', () => {
+test('the number of a Taegeuk form stands on its picture as a figure, and "Il" cannot be read as the Roman number II', () => {
   const taegeuk = list.filter((c) => c.id.startsWith('taegeuk-'));
   assert.equal(taegeuk.length, 8);
   for (const card of taegeuk) {
     const number = card.id.split('-')[1];
-    assert.ok(cardPage(card).includes(`Form ${number}<`), card.id);
-    assert.ok(card.alt.includes(`Form ${number},`), card.id);
+    assert.ok(cardPage(card).includes(`>Taegeuk ${number}<`), card.id);
+    assert.ok(card.alt.startsWith(`TKDflow: Taegeuk ${number} (`), card.id);
   }
   assert.match(cardPage(taegeuk[0]), /<i class="serif">I<\/i>l Jang/);
 });

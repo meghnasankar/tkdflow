@@ -1,6 +1,6 @@
 # Which page leads where
 
-A short map for whoever adds or renames a page. `tests/ways.test.mjs` checks the rules in it.
+A short map for whoever adds or renames a page. `tests/ways.test.mjs` checks the rules in it. The names of things, and the words we do not use, are in `docs/words.md`.
 
 ## The ways in
 

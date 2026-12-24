@@ -9,6 +9,7 @@ import { h, replaceChildren } from '../lib/dom.js';
 import { loadJSON } from '../lib/data.js';
 import { validateForms } from '../lib/validators.js';
 import { ORGS } from '../lib/catalog.js';
+import { titleOf } from '../lib/form-name.js';
 import { keepFocus, findKey, focusTarget, setHidden } from '../lib/focus-keep.js';
 import {
   STORAGE_KEY, EXPORT_NAME, MAX_IMPORT_BYTES, LIMITS, emptyList, formCount, countText, cleanText,
@@ -544,7 +545,7 @@ async function start() {
   try {
     const forms = await loadJSON('/data/forms.json', { validate: validateForms, timeoutMs: 8000 });
     const styles = new Map(ORGS.map((o) => [o.id, o.label]));
-    lessons = new Map(forms.filter((f) => f.lessonUrl).map((f) => [f.id, { id: f.id, name: f.name, href: `/${f.lessonUrl}`, style: f.category, styleLabel: styles.get(f.category) || '' }]));
+    lessons = new Map(forms.filter((f) => f.lessonUrl).map((f) => [f.id, { id: f.id, name: titleOf(f), href: `/${f.lessonUrl}`, style: f.category, styleLabel: styles.get(f.category) || '' }]));
   } catch {
     $('sp-load-error').hidden = false;
     setHidden($('sp-loading'), true, $('sp-load-retry'));

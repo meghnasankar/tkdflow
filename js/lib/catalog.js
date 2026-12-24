@@ -1,5 +1,6 @@
 /* Forms catalogue: search, filters, sorting, facet counts and URL state.
    Pure functions — used by forms.html and the home page, tested in Node. */
+import { titleOf } from './form-name.js';
 
 export const ORGS = Object.freeze([
   { id: 'all', label: 'All styles' },
@@ -14,7 +15,7 @@ export const LEVELS = Object.freeze([
   { id: '4', label: 'Advanced' }, { id: '5', label: 'Expert' },
 ]);
 export const SORTS = Object.freeze([
-  { id: 'curriculum', label: 'Curriculum order' },
+  { id: 'curriculum', label: 'Belt order' },
   { id: 'name', label: 'Name (A–Z)' },
   { id: 'difficulty-asc', label: 'Difficulty (low → high)' },
   { id: 'difficulty-desc', label: 'Difficulty (high → low)' },
@@ -373,7 +374,7 @@ export function sortForms(forms, sort) {
   const list = forms.map((f, i) => ({ f, i }));
   const by = {
     curriculum: (a, b) => a.i - b.i,
-    name: (a, b) => a.f.name.localeCompare(b.f.name) || a.i - b.i,
+    name: (a, b) => titleOf(a.f).localeCompare(titleOf(b.f)) || a.i - b.i,
     'difficulty-asc': (a, b) => a.f.difficulty - b.f.difficulty || a.i - b.i,
     'difficulty-desc': (a, b) => b.f.difficulty - a.f.difficulty || a.i - b.i,
     'moves-asc': (a, b) => a.f.moves - b.f.moves || a.i - b.i,

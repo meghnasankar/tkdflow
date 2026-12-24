@@ -6,6 +6,7 @@ import {STEPS,armJoints,armPlaces,clearWay,delayed,jointsBetween,lateOf,shoulder
 import {TECHNIQUES,blankArms,bodyHand,chestTurn,coilOf,holdArms,putHand,windArms} from './techniques.js';
 import {CROSS,KICK,createLeap} from './leap.js';
 import {SOLE_TIP,hipSink,legReach,passingPelvis,sinkShape,stancePelvis,stanceShape,tipHeel,withinReach} from './stances.js';
+import {pictureWords} from '../lib/place-words.js';
 const GROUNDED=.075;   // an ankle this low has its foot flat on the floor (ankle height is 0.07)
 /* How a kicking foot goes from the floor to its chamber, as shares of the time it has: when it starts across and when it is far enough ahead,
    how much of the rise it makes at once and when it starts the rest, and how far it swings out on its own side (m). A side kick's chamber is in
@@ -637,9 +638,10 @@ function buildMotion(form){
    // sheet's has not all of its words: “middle punch”, but not “front kick” beside “#2 front kick”.
    const sheet=entry.sheetName,side=['left','right'].includes(sideOfName(actions[0]))?sideOfName(actions[0])+' ':'',own=techniqueWords(actions[0].type);
    const segment=g===0&&form.segments?form.segments.indexOf(entry.n)+1:0;   // which segment of the sheet begins here
-   POSES.push({name:sheet?sentence(side+sheet):entry.label&&groups.length===1?entry.label:names.join(' + '),...(sheet&&!sheet.includes(own)?{also:own}:{}),...(segment?{segment}:{}),korean:entry.korean||'',desc:(note||`${kick?/jump/.test(kick.type)?'Both feet off the floor':`Standing on the ${support} leg`:`${sentence(techniqueWords(entry.stance||'front'))} stance${stepsBack(plans.at(-1))?', stepping back':''}`}. ${names.join(' and ')}.`)+paceNote(entry,duration),official:[entry.n],subpose:groups.length>1?String(g+1):null,dir:['↑','↖','←','↙','↓','↘','→','↗'][((Math.round(yaw/45)%8)+8)%8],kihap:actions.some(a=>a.kihap)||!!entry.kihap&&g===groups.length-1});
+   POSES.push({name:sheet?sentence(side+sheet):entry.label&&groups.length===1?entry.label:names.join(' + '),...(sheet&&!sheet.includes(own)?{also:own}:{}),...(segment?{segment}:{}),korean:entry.korean||'',desc:(note||`${kick?/jump/.test(kick.type)?'Both feet off the floor':`Standing on the ${support} leg`:`${sentence(techniqueWords(entry.stance||'front'))} stance${stepsBack(plans.at(-1))?', stepping back':''}`}. ${names.join(' and ')}.`)+paceNote(entry,duration),official:[entry.n],subpose:null,dir:['↑','↖','←','↙','↓','↘','→','↗'][((Math.round(yaw/45)%8)+8)%8],kihap:actions.some(a=>a.kihap)||!!entry.kihap&&g===groups.length-1});
    before=after;time=at;
   }
+  if(groups.length>1)pictureWords(POSES.slice(-groups.length).map(p=>p.name)).forEach((word,i)=>{POSES[POSES.length-groups.length+i].subpose=word;});
  }
  // The closing turn: the returning foot steps back to the ready stance while the other pivots on its ball. An open half turn
  // goes toward the side of the foot that moves.

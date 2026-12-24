@@ -20,7 +20,7 @@ test('lesson copy describes the turnable camera, not fixed camera views', () => 
   for (const f of lessons) assert.match(read(f), /a camera you can turn to any side/, `${f} description`);
   for (const f of lessons) {
     const m = mainOf(f);
-    assert.match(m, /Camera directions, such as front or left side, are measured from the starting stance\./, f);
+    assert.match(m, /The sides of the view, such as front or left, are measured from the starting stance\./, f);
     assert.match(m, /Drag the picture to look from any side\./, f);
   }
   // The direction words used in that note are the ones the camera announces.

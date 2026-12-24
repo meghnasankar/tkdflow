@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {formVideo, videoHref, renderLessonVideo, renderFormVideos} from '../scripts/form-videos.mjs';
+import {titleOf} from '../js/lib/form-name.js';
 import {prepareSite, searchSite} from '../js/lib/site-search.js';
 
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8'), json = p => JSON.parse(read(p));
@@ -51,7 +52,7 @@ test('a lesson with a video says so in one line right below the player, and a le
     if (!v) continue;
     assert.ok(html.indexOf('<!-- /layout:lesson-player -->') < html.indexOf(line) && html.indexOf(line) < html.indexOf('<!-- layout:lesson-poses -->'), form.id);
     const link = /<a href="([^"]+)" target="_blank" rel="noopener noreferrer">([^<]+)<\/a>/.exec(line);
-    assert.equal(link[1].replace('&amp;', '&'), videoHref(v)); assert.equal(link[2], `${form.name} by ${v.by}, ${v.length} (opens YouTube)`);
+    assert.equal(link[1].replace('&amp;', '&'), videoHref(v)); assert.equal(link[2], `${titleOf(form)} by ${v.by}, ${v.length} (opens YouTube)`);
     assert.doesNotMatch(line, /<(?:img|iframe|video)|!|approved|certified|endorsed/i, form.id);
   }
 });
@@ -68,8 +69,8 @@ test('the gallery lists the same videos by style, each with its lesson, and name
   assert.equal(section, renderFormVideos(forms).trim(), 'page and data agree');
   const rows = [...section.matchAll(/<li><span class="vg-form">([^<]+)<\/span> <span class="vg-links"><a href="([^"]+)" rel="noopener">Watch<span class="sr-only"> ([^<]+) on YouTube<\/span>: ([^<]+), (\d+:\d\d)<\/a> <a href="\/([^"]+)">Lesson/g)];
   assert.deepEqual(rows.map(([, , href, name, , length, lesson]) => [name, href.replace('&amp;', '&'), length, lesson]),
-    withVideo.map(form => [form.name, videoHref(formVideo(form)), formVideo(form).length, form.lessonUrl]));
-  assert.ok(section.includes('Taegeuk Sam Jang (Taegeuk 3)'));
+    withVideo.map(form => [titleOf(form), videoHref(formVideo(form)), formVideo(form).length, form.lessonUrl]));
+  assert.ok(section.includes('Taegeuk 3 (Sam Jang)'));
   assert.match(section, /<h3 id="whole-forms-ata">ATA<\/h3>\s*<p>We found no video of Songahm 1, Songahm 2 or Songahm 3 from ATA itself\.<\/p>/);
   assert.doesNotMatch(section, /<img|<iframe/);
   assert.ok(page.indexOf('id="vg-grid"') < page.indexOf(section) && page.indexOf('href="#whole-forms"') < page.indexOf('id="vg-grid"'), 'the cards come first, with a way past them');

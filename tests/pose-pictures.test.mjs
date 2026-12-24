@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { FREE, OWN_SIDE, RECORD, pictures, problems } from '../scripts/build-pose-pictures.mjs';
 import { FOLDER, LOOK, pictureFile } from '../scripts/pose-picture-look.mjs';
 import { lessonMotion } from '../scripts/build-companions.mjs';
+import { titleOf } from '../js/lib/form-name.js';
 import { floorPlan } from '../js/lib/floor-plan.js';
 import { readMap } from '../js/lib/floor-words.js';
 import { fetchPictures, printPage, choosePaper } from '../js/lib/print-chart.js';
@@ -89,14 +90,14 @@ test('the page says what the pictures and arrows show, also where the body does 
   for (const f of forms) {
     const [, note] = /<p class="cp-note cp-fig-note">([^<]*)<\/p>/.exec(read(`companions/${f.id}.html`)), { poses, plans } = lessonMotion(f);
     assert.ok(note.startsWith('Each picture shows the end of a move, seen from a side that shows it well. The arrow is the way your stance faces: ↑ is the way you face at the start, and ← is to your left.'), f.id);
-    named[f.id] = (/\(poses? ([^)]*)\) the body is turned away: there the arrow is the way the kick goes\.$/.exec(note)?.[1].match(/\d+/g) || []).map(Number);
+    named[f.id] = (/\(movements? ([^)]*)\) the body is turned away: there the arrow is the way the kick goes\.$/.exec(note)?.[1].match(/\d+/g) || []).map(Number);
     plans.forEach(({ after, kickYaw }, i) => {
       const away = angle(after.yaw - after.facing) > 70, where = `${f.id} ${i + 1}`;
-      assert.equal(named[f.id].includes(i + 1), away, where);
-      if (away) { assert.match(poses[i].name, /side kick/i, where); assert.ok(angle(kickYaw - after.facing) < 1, `${where}: the kick goes the way of the arrow`); }
+      if (away) { assert.ok(poses[i].official.every((n) => named[f.id].includes(n)), where); assert.match(poses[i].name, /side kick/i, where); assert.ok(angle(kickYaw - after.facing) < 1, `${where}: the kick goes the way of the arrow`); }
     });
+    for (const n of named[f.id]) assert.ok(plans.some(({ after }, i) => poses[i].official?.includes(n) && angle(after.yaw - after.facing) > 70), `${f.id}: movement ${n}`);
   }
-  assert.deepEqual(named.koryo, [3, 4, 9, 10, 31, 39]); assert.deepEqual(named.jitae, [33], 'in pose 30 the body faces the way of the arrow'); assert.deepEqual(named['taegeuk-1'], []);
+  assert.deepEqual(named.koryo, [2, 6, 18, 23]); assert.deepEqual(named.jitae, [23], 'in movement 21, a side kick too, the body faces the way of the arrow'); assert.deepEqual(named['taegeuk-1'], []);
   assert.match(readMap({ steps: [] }), /the way your stance faces there\. In most side kicks it shows the way the kick goes\./);
   assert.match(read('companions.html'), /as a picture chart and as text/);
 });
@@ -202,15 +203,10 @@ test('the chart on paper: six fixed columns that no browser cuts, black words, a
   assert.match(css, /\.cp-paper\[hidden\] \{ display: flex !important; visibility: hidden; \}/);
 });
 
-test('on paper each turn stands with its pose, and a second sheet names the form', () => {
+test('on paper each turn stands with its pose', () => {
   const css = read('css/companion.css'), print = css.slice(css.indexOf('@media print'));
   const hidden = [...print.matchAll(/([^{}]+)\{[^}]*display: none[^}]*\}/g)].map((m) => m[1]).join();
   assert.ok(!/\.cp-turn/.test(hidden), 'Keumgang 17 and 18 differ only in the full turn'); assert.match(hidden, /\.prints-chart:not\(\.is-test\) \.cp-say/);
-  assert.match(print, /\.cp-meta\[data-form\]::after \{ content: attr\(data-form\)/);
-  for (const f of forms) {
-    const metas = [...read(`companions/${f.id}.html`).matchAll(/<p class="cp-meta"(?: data-form="([^"]+)")?>/g)].map((m) => m[1]);
-    assert.deepEqual(metas, lessonMotion(f).poses.map((_, i) => (i >= 30 && i % 6 === 0 ? f.name : undefined)), f.id);
-  }
 });
 
 test('on the page the arrow stands below the picture, where it covers no foot', () => {

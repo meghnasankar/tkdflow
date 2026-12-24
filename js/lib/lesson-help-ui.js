@@ -8,7 +8,7 @@ import {currentSession} from './account-ops.js';
 import {createEligibilityStore,INELIGIBLE} from './age-gate.js';
 import {helpAccess,submitQuestion} from './lesson-help-service.js';
 import {readPublicFaq} from './public-faq.js';
-import {QuestionComposer,QUESTION_MAX,POSE_NOTE,accessMessage,faqRecord,faqHref,poseLabel} from './lesson-help-model.js';
+import {QuestionComposer,QUESTION_MAX,accessMessage,faqRecord,faqHref,poseLabel} from './lesson-help-model.js';
 import {faqItem} from './lesson-faq-ui.js';
 
 const SHOWN=5;
@@ -55,9 +55,9 @@ export function mountLessonHelp({id,title,count=null,player=null,poseName=()=>''
   const capture=()=>composer.capture(poseChoice.checked?currentIndex():null,state.count);
   function paint(){
    const index=currentIndex(),p=composer.pose;
-   attached.textContent=p?`Attached: ${poseLabel(p.pose_index,p.pose_count)}${state.poseName(p.pose_index)?` · ${state.poseName(p.pose_index)}`:''}. ${POSE_NOTE}`:'Attached: the whole form, not a single pose.';
+   attached.textContent=p?`Attached: ${poseLabel(id,p.pose_index)}${state.poseName(p.pose_index)?` · ${state.poseName(p.pose_index)}`:''}.`:'Attached: the whole form, not a single movement.';
    useNow.hidden=!(poseChoice.checked&&index!==null&&p&&p.pose_index!==index);
-   useNow.textContent=index===null?'':`Use the pose now showing (pose ${index+1})`;
+   useNow.textContent=index===null?'':`Use the movement now showing (${poseLabel(id,index)})`;
    counter.textContent=`${text.value.trim().length.toLocaleString('en-US')} / ${QUESTION_MAX.toLocaleString('en-US')} characters`;
    const sending=composer.status==='sending';
    for(const control of [send,text,poseChoice,wholeChoice,useNow])control.disabled=sending||(control===poseChoice&&!state.player);
@@ -80,7 +80,7 @@ export function mountLessonHelp({id,title,count=null,player=null,poseName=()=>''
   }}},
    h('h3',{class:'lesson-help-subtitle'},'Ask a private question'),
    h('fieldset',{class:'help-scope'},h('legend',{},'What is your question about?'),
-    h('label',{for:'help-scope-pose'},poseChoice,state.player?' The pose showing in the player':' A single pose (unavailable while the animation is not loaded)'),
+    h('label',{for:'help-scope-pose'},poseChoice,state.player?' The movement showing in the player':' A single movement (unavailable while the animation is not loaded)'),
     h('label',{for:'help-scope-form'},wholeChoice,' The whole form')),
    attached,useNow,
    h('label',{for:'help-question'},'Your question'),text,counter,

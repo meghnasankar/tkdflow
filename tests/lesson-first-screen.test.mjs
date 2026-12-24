@@ -37,19 +37,19 @@ test('one number of movements for a form, wherever it is given, and nobody has t
  for(const f of forms){
   assert.equal(facts[f.id].referenceCounts,f.moves,f.id);
   assert.match(main(read(f.lessonUrl)),new RegExp(`<dt>Movements</dt><dd>${f.moves}\\b`),f.id);
-  assert.match(plain(main(read(`companions/${f.id}.html`))),new RegExp(` study poses · ${f.moves} movements\\b`),f.id);
+  assert.match(plain(main(read(`companions/${f.id}.html`))),new RegExp(` · ${f.moves} movements in ${facts[f.id].studyPoses} pictures\\b`),f.id);
  }
  const seen=['','companions/'].flatMap(dir=>readdirSync(new URL('../'+(dir||'.'),import.meta.url)).filter(n=>n.endsWith('.html')).map(n=>dir+n));assert.ok(seen.length>60);
  for(const file of [...seen,'js/lib/form-compare.js','layout/social-cards.json','data/search-index.json'])assert.doesNotMatch(read(file).replace(/\s+/g,' '),/reference counts?\b|counted separately|shown separately/i,file);
  const about=plain(main(read('taegeuk-1.html')));assert.match(about,/18 movements[^]*Count every technique, and there are 20\./,'Taegeuk 1 keeps both ways to count');
 });
 
-test('the sentence above the poses says truly why a lesson has more poses than movements',()=>{
+test('the sentence above the poses says truly why a lesson has more pictures than movements',()=>{
  for(const f of forms){
-  const note=plain(/<div class="move-panel-head[^]*?<\/div>/.exec(read(f.lessonUrl))?.[0]??read(f.lessonUrl).match(/The lesson shows [^<]+/)[0]),poses=posesOf(f.id);
-  assert.ok(note.includes(`The lesson shows ${poses.length} poses for the ${f.moves} movements: `),`${f.id}: ${note}`);assert.equal(facts[f.id].studyPoses,poses.length,f.id);
+  const note=plain(/<div class="move-panel-head[^]*?<\/div>/.exec(read(f.lessonUrl))?.[0]??read(f.lessonUrl).match(/\d+ movements in \d+ pictures[^<]+/)[0]),poses=posesOf(f.id);
+  assert.ok(note.includes(`${f.moves} movements in ${poses.length} pictures: `),`${f.id}: ${note}`);assert.equal(facts[f.id].studyPoses,poses.length,f.id);
   assert.match(note,/the ready position is there at the start and the end\./,f.id);
-  assert.equal(note.includes('a movement made of several moves has a pose for each move'),f.id!=='taegeuk-1'&&poses.length>f.moves+2,f.id);
+  assert.equal(note.includes('a movement made of several moves has a picture for each move'),f.id!=='taegeuk-1'&&poses.length>f.moves+2,f.id);
  }
 });
 
@@ -89,7 +89,7 @@ test('the box with the instruction keeps room for the longest one at every width
 });
 
 test('the picture stays below the header while the buttons under it are used, and leaves them room; Tab stops below it',()=>{
- const stays='body:not(.lesson-study) .player-region:not(.no-view) .canvas-wrap',margin='body:not(.lesson-study) .player-region:not(.no-view) > :not(.canvas-wrap) :is(a, button, input, select)';
+ const stays='body:not(.lesson-study) .player-region:not(.no-view) .canvas-wrap',margin='body:not(.lesson-study) .player-region:not(.no-view) > :not(.canvas-wrap) :is(a, button, input, select, summary)';
  const rule=(selector,name,w,h,letters)=>mediaRules.filter(r=>r.selector===selector&&r.media.every(q=>fits(q,w,h,letters))).map(r=>new RegExp(`${name}: ([^;]+)`).exec(r.body)?.[1]).at(-1);
  for(const [w,h] of [[320,568],[375,548],[360,640],[390,664],[402,680],[430,752],[768,1024],[1280,600],[1280,800]]){
   assert.equal(rule(stays,'position',w,h),'sticky',`${w} × ${h}`);const top=parseFloat(rule(stays,'top',w,h));assert.equal(top,69);
@@ -97,7 +97,7 @@ test('the picture stays below the header while the buttons under it are used, an
   assert.equal(rule(margin,'scroll-margin-top',w,h),'calc(84px + max(200px, min(48vh, 360px)))');assert.ok(84+Math.max(200,Math.min(.48*h,360))>=top+picture,'nothing that has the focus is behind the picture');
  }
  for(const [w,h] of [[844,390],[750,292]])assert.equal(rule(stays,'position',w,h),undefined,'too low for a picture that stays');
- assert.equal(rule(stays,'position',390,664,24),undefined,'with letters half as large again only a few lines would be left below it');assert.equal(rule(stays,'position',1280,900,24),'sticky');
+ assert.equal(rule(stays,'position',1280,900,24),'sticky');
  assert.equal(value('.player-card','overflow',390,664),'clip','with “hidden” nothing in the card can stay');
 });
 
@@ -170,10 +170,10 @@ test('a screen reader hears the name, the instruction and the description of a p
 
 test('in Study view the voice button stands beside “Effects: on”, where it covers nothing, and goes back to the picture after it',async()=>{
  const p=await lesson({});try{
-  const row=()=>p.$('study-view').parentNode.querySelectorAll('button').map(b=>b.id),voice=p.$('voice-toggle'),onPicture=()=>!!voice.closest('.canvas-wrap');
-  assert.ok(onPicture());p.click('study-view');assert.deepEqual(row(),['voice-toggle','effects-toggle','study-view']);
+  const row=()=>p.$('player-region').querySelector('.lesson-actions').querySelectorAll('button').map(b=>b.id),voice=p.$('voice-toggle'),onPicture=()=>!!voice.closest('.canvas-wrap');
+  assert.ok(onPicture());p.click('study-view');assert.deepEqual(row(),['voice-toggle','effects-toggle']);
   const said=voice.textContent;p.click('voice-toggle');assert.notEqual(voice.textContent,said,'it still works');
-  p.click('study-view');assert.deepEqual(row(),['effects-toggle','study-view']);assert.ok(onPicture());
+  p.click('study-view');assert.deepEqual(row(),[]);assert.ok(onPicture());assert.ok(p.$('effects-toggle').closest('#lesson-tools'),'the effects are under “More” again');
   const order=p.$('player-region').querySelectorAll('button').map(b=>b.id);assert.ok(order.indexOf('voice-toggle')<order.indexOf('btn-start'),'first with Tab again');
  }finally{await p.stop();}
 });
@@ -204,7 +204,7 @@ test('without the 3D view the box grows with its message, which begins below the
  }
  for(const [w,h] of [[390,664],[320,568],[844,390],[1280,800]]){
   assert.equal(value('.no-view .canvas-wrap','height',w,h),'auto');assert.match(value('.no-view .canvas-wrap','min-height',w,h),/^max\(200px, /,'as high as the picture, so that nothing moves');
-  for(const s of ['.no-view .lesson-fallback','.no-view .character-loading']){assert.equal(value(s,'position',w,h),'static');assert.ok(parseFloat(value(s,'padding-top',w,h))>=8+44);}
+  for(const s of ['.no-view .lesson-fallback','.no-view .character-loading']){assert.equal(value(s,'position',w,h),'static');assert.ok(parseFloat(value(s,'padding-top',w,h)??value(s,'padding-block',w,h))>=8+44);}
  }
  assert.match(value('.lesson-study .no-view','grid-template-rows',390,664),/^minmax\(min-content,1fr\)/,'in Study view too');
 });

@@ -10,7 +10,8 @@ import { ORGS } from '../lib/catalog.js';
 import { copyText } from '../lib/lesson-nav.js';
 import { focusTarget, keepFocus, findKey } from '../lib/focus-keep.js';
 import { createPlannerStore } from '../lib/school-planner.js';
-import { formsUpTo, numberName } from '../lib/form-draw.js';
+import { formsUpTo } from '../lib/form-draw.js';
+import { titleOf } from '../lib/form-name.js';
 import { downloadCalendar } from '../lib/event-calendar.js';
 import { planCalendar } from '../lib/practice-calendar.js';
 import { qrCode } from '../lib/qr.js';
@@ -208,13 +209,12 @@ function spread() {
 /* ---------- the choices ---------- */
 
 const emptyDraft = () => ({ forms: {}, aim: 'test', date: '', from: today, days: [...USUAL.days], minutes: USUAL.minutes });
-const full = (form) => (numberName(form.id) ? `${form.name} (${numberName(form.id)})` : form.name);
 const boxes = (id) => [...$(id).querySelectorAll('input')];
 
 function renderStates() {
   const ids = forms.map((f) => f.id).filter((id) => draft.forms[id]);
   $('pp-count').textContent = ids.length ? `${ids.length === 1 ? '1 form' : `${ids.length} forms`} chosen. How well do you know ${ids.length === 1 ? 'it' : 'each one'}?` : '';
-  replaceChildren($('pp-states'), ids.map((id) => h('fieldset', { class: 'pp-row pp-state' }, h('legend', {}, full(of(id))),
+  replaceChildren($('pp-states'), ids.map((id) => h('fieldset', { class: 'pp-row pp-state' }, h('legend', {}, titleOf(of(id))),
     Object.entries(STATE_WORDS).map(([state, words]) => h('label', { class: 'pp-pick', for: `pp-${state}-${id}` },
       input({ type: 'radio', name: `pp-state-${id}`, id: `pp-${state}-${id}`, value: state }, () => { draft.forms[id] = state; }, draft.forms[id] === state), h('span', {}, words))))));
   for (const box of boxes('pp-singles')) box.checked = Boolean(draft.forms[box.value]);

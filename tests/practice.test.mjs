@@ -162,7 +162,7 @@ test('all 23 lesson pages: the choice stands beside Speed, starts with the whole
 test('One move at a time: shown and spoken to its end, a combination stays together, and Play, Space and K go on with the next',async()=>{
  const p=await page();try{
   assert.equal(p.note(),null);p.click('btn-step');
-  assert.equal(p.note(),'Stops after each move. “Next move” plays the next one.');assert.equal(p.$('speed-note').hidden,true,'one line at a time');assert.equal(p.playing(),false,'choosing starts nothing');
+  assert.equal(p.note(),'Stops after each move. “Next move” plays the next one.');assert.equal(p.playing(),false,'choosing starts nothing');
   assert.equal(p.label(),'Play');p.click('btn-start');assert.equal(p.label(),'Pause');
   await p.run(()=>!p.playing());near(p.time(),p.win(0).stop,'after the words of the ready position');assert.equal(p.label(),'Next move');assert.equal(p.$('btn-play').getAttribute('aria-label'),'Play the next move');
   const ways=[()=>p.click('btn-play'),()=>p.key(' '),()=>p.key('k')];
@@ -245,7 +245,7 @@ test('the choice can change while the lesson plays: nothing jumps, and “The wh
   p.click('btn-play');await p.run(()=>p.pose()===3);let at=p.time();
   p.change('practice','repeat');assert.ok(p.playing());near(p.time(),at,'no jump');await p.run(()=>p.player.resting);near(p.time(),p.win(2).stop,'the movement it was in');
   await p.run(()=>!p.player.resting);await p.run(()=>p.pose()===4);at=p.time();
-  p.change('practice','on');assert.ok(p.playing());near(p.time(),at,'no jump back');assert.equal(p.$('replay-status').textContent,'');assert.equal(p.$('speed-note').hidden,false);await p.run(()=>p.pose()===7);
+  p.change('practice','on');assert.ok(p.playing());near(p.time(),at,'no jump back');assert.equal(p.$('replay-status').textContent,'');assert.equal(p.note(),null);await p.run(()=>p.pose()===7);
   p.click('btn-step');await p.run(()=>!p.playing());assert.equal(p.pose(),p.moves[moveAt(p.moves,6)].last+1,'stops after the movement it was in');
   p.change('speed','2');p.click('btn-play');await p.run(()=>!p.playing());assert.equal(p.player.rate,2,'at every speed');
  }finally{await p.stop();}
@@ -313,7 +313,7 @@ test('“More” closes with Escape (before full screen does), when the focus go
   box.open=true;p.click('frame-next');p.click('frame-next');assert.equal(box.open,true,'small steps, one after the other');
   p.$('btn-first').focus();p.click('btn-first');assert.equal(box.open,true);assert.equal(p.env.doc.activeElement,sum,'“First pose” is off on the first pose: the focus stays with the box');
   const goes=to=>p.$('btn-last').dispatchEvent(p.env.event('focusout',{bubbles:true,relatedTarget:to}));
-  goes(p.$('frame-prev'));goes(null);assert.equal(box.open,true,'within the box, or nowhere (a press in Safari)');goes(p.$('effects-toggle'));assert.equal(box.open,false,'with Tab to a button below it');
+  goes(p.$('frame-prev'));goes(null);assert.equal(box.open,true,'within the box, or nowhere (a press in Safari)');goes(p.$('effects-toggle'));assert.equal(box.open,true,'the sound effects are in the box');goes(p.$('player-region').querySelector('[data-lesson-focus]'));assert.equal(box.open,false,'with Tab to a button below it');
   box.open=true;p.click('btn-play');assert.equal(box.open,false,'a press on Play');
  }finally{await p.stop();}
 });
@@ -351,8 +351,8 @@ test('a link opens the part or the movements it names, paused; the page offers t
    assert.equal(p.$('pose-link').textContent,words);assert.ok(p.$('pose-link').getAttribute('href').endsWith(`/won-hyo.html${search}#player`),p.$('pose-link').getAttribute('href'));
   }finally{await p.stop();}
  }
- for(const search of ['?part=9','?part=x','?moves=20-17','?moves=3-99']){const p=await page('won-hyo',{search});try{assert.equal(p.$('practice').value,'on',search);assert.equal(p.pose(),1);assert.match(p.$('player-status').textContent,/The lesson starts at pose 1\./,search);}finally{await p.stop();}}
- const p=await page('won-hyo',{search:'?pose=7'});try{assert.equal(p.pose(),7,'old links lead where they did');assert.equal(p.$('pose-link').textContent,'Link to pose 7');}finally{await p.stop();}
+ for(const search of ['?part=9','?part=x','?moves=20-17','?moves=3-99']){const p=await page('won-hyo',{search});try{assert.equal(p.$('practice').value,'on',search);assert.equal(p.pose(),1);assert.match(p.$('player-status').textContent,/The lesson starts at the beginning\./,search);}finally{await p.stop();}}
+ const p=await page('won-hyo',{search:'?pose=7'});try{assert.equal(p.pose(),7,'old links lead where they did');assert.equal(p.$('pose-link').textContent,'Link to movement 6');}finally{await p.stop();}
 });
 
 test('Replay move plays the movement once and stops, also while a part is chosen; then Play goes on with the part',async()=>{
@@ -502,7 +502,7 @@ test('hands-free: Previous, Next and a pose go on with that move, without counti
 test('“Repeat the whole form” begins again after a longer pause, with and without hands-free; the page keeps its link to the pose',async()=>{
  for(const pause of [0,2]){
   const p=await page('taegeuk-1',{before:()=>localStorage.setItem('tkdflow.player.v1',JSON.stringify({step:!!pause,pause,count:false}))}),end=lesson('taegeuk-1').motion.DURATION;try{
-   p.change('practice','all');assert.equal(p.$('part-bar').hidden,true);assert.equal(p.$('pose-link').textContent,'Link to pose 1');
+   p.change('practice','all');assert.equal(p.$('part-bar').hidden,true);assert.equal(p.$('pose-link').textContent,'Link to the ready position');
    assert.equal(p.note(),pause?'Waits 2 seconds after each move, then goes on by itself. Repeats the whole form until you stop it.':'Repeats the whole form until you stop it.');
    p.tap(p.moves.length);p.click('btn-play');await p.run(()=>p.player.resting&&p.time()===end,120);let s=0;const words=new Set();
    while(p.player.resting){words.add(p.$('part-rest').textContent);if(!p.$('part-rest').hidden)assert.equal(p.$('player-region').querySelector('.mat-name').textContent,p.$('part-rest').textContent,'in the large view too');await frames(p,1);s+=.05;}

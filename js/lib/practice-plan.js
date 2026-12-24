@@ -5,7 +5,7 @@
    A day is written as 2027-02-06 and counted as a whole number: no clock and no time zone can move it. */
 import { FORM_IDS } from './learning-model.js';
 import { PART_STARTS } from './form-parts.js';
-import { numberName } from './form-draw.js';
+import { numberName } from './form-name.js';
 import { cleanText } from './school-planner.js';
 
 export const STORAGE_KEY = 'tkdflow.practicePlan.v1', MORE_KEY = 'tkdflow.practicePlan.more.v1';
@@ -486,8 +486,8 @@ export function taskWords({ k, f, p, w }, forms, aim = 'test', marks = null) {
     case 'join': return ['Repeat from memory', { text: ', then look up only what you forgot' }, ': ', p === 1 ? { href: `/${form.id}.html?part=1#player`, text: `${name}, part 1` } : { href: `/${form.id}.html?moves=1-${partsByNumber(form.id, form.moves)[p - 1].last}#player`, text: `${name}, parts 1 ${p === 2 ? 'and' : 'to'} ${p} together` }];
     case 'first': return ['First time the whole form, with the lesson and then without it: ', ...links(lesson)];
     case 'whole': return ['Whole form from memory', { text: ', then look up only what you forgot' }, ': ', ...links(lesson), ...notSure('. ')];
-    case 'self': return ['“Test yourself” with the text version: ', ...links(text)];
-    case 'check': return ['Find the gaps with “Test yourself”', { text: '. Mark every pose you are not sure about, and write down its movement number' + (marks ? ', or press “Keep for my practice plan” below the poses' : '') }, ': ', ...links(text)];
+    case 'self': return ['“Test yourself”, movement by movement: ', ...links(text)];
+    case 'check': return ['Find the gaps with “Test yourself”', { text: '. Mark every movement you are not sure about, and write down its number' + (marks ? ', or press “Keep for my practice plan” below the list' : '') }, ': ', ...links(text)];
     case 'mend': return f.length === 1 && unsure(f[0]).length ? ['Practice what you were not sure about: ', ...markedParts(form, unsure(f[0]))] : ['Practice the parts that had gaps', { text: '. Find them by the numbers you wrote down, under “Practice” in the lesson' }, ': ', ...links((id) => `/${id}.html#player`)];
     case 'detail': return ['Slowly, with clean stances: ', { href: `/${form.id}.html?part=${p}#player`, text: `${name}, part ${p}` }];
     case 'theory': return ['Answer the ', { href: `/theory.html?org=${form.category}&form=${form.id}`, text: `theory questions for ${name}` }];

@@ -13,6 +13,7 @@ const storage = () => { try { return window.localStorage; } catch { return null;
 const root = document.documentElement;
 let voice = false, data = null, glossary = null, org = '', questions = [];   // the questions of the chosen style and form
 let round = null, number = 0, changed = -Infinity;
+let paper = location.hash === '#th-print-title';   // a link to the sheets: they stand on the page only when the style is known
 
 /** New text brings new buttons to where the last one was. The second tap of a double tap must not press them. Keys (detail 0) never land there by accident. */
 const press = (fn) => (e) => { if (!e.detail || performance.now() - changed > 400) fn(e); };
@@ -31,6 +32,7 @@ function useStyle(next, form = '') {
   $('th-form').value = forms.some((f) => f.id === form) ? form : forms[0].id;
   $(`th-org-${org}`).checked = true; $('th-rest').hidden = false; $('th-first').hidden = true;
   useForm();
+  if (paper) { paper = false; $('th-print-title').scrollIntoView(); }
 }
 function useForm() {
   questions = questionsFor(data, glossary, org, formId()); mixSheet();

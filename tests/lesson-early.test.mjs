@@ -97,7 +97,14 @@ test('while the 3D library is on its way the poses can be read and chosen; the s
   const p = await lesson();
   try {
     assert.ok(p.t.opts === null, 'no view yet'); assert.equal(p.env.doc.querySelectorAll('.move-row').length, koryo.POSES.length);
-    p.click(p.$('btn-next')); assert.match(p.$('move-counter').textContent, /^Pose 2 of /); assert.equal(p.$('move-name').textContent.startsWith(koryo.POSES[1].name), true);
+    // The counter gives one number, that of the movement; the ready position has none, at the start and at the end.
+    const line = () => p.$('move-counter').textContent.split(' · ')[0], said = () => p.$('lesson-progress').getAttribute('aria-valuetext');
+    assert.equal(line(), 'Ready'); assert.equal(p.$('pose-link').textContent, 'Link to the ready position');
+    p.click(p.$('btn-last')); assert.equal(line(), 'End');
+    p.click(p.env.doc.querySelectorAll('.move-row')[18]); assert.equal(line(), 'Movement 11 of 30 (kick)'); assert.match(said(), /movement 11 \(kick\)/); assert.doesNotMatch(said(), /pose \d/);
+    assert.equal(p.$('pose-link').textContent, 'Link to movement 11 (kick)'); assert.ok(p.$('pose-link').getAttribute('href').endsWith('?pose=19#player'), 'the address keeps the pose');
+    p.click(p.env.doc.querySelectorAll('.move-row')[0]);
+    p.click(p.$('btn-next')); assert.match(p.$('move-counter').textContent, /^Movement 1 of 30\b/); assert.equal(p.$('move-name').textContent.startsWith(koryo.POSES[1].name), true);
     assert.equal(p.$('btn-play').disabled, true); assert.deepEqual(p.loads, []); assert.ok(!p.$('lesson-audio').src);
     p.arrive(); assert.equal(await p.wait(() => p.t.opts), true);
     assert.ok(p.t.opts.framing.whole.points.length > 100, 'the framing was ready before the view'); assert.deepEqual(p.loads, [], 'the library alone starts no sound');
@@ -138,7 +145,7 @@ test('without the 3D library the page says so, and the voice and the captions st
   const p = await lesson();
   try {
     p.lose(new Error('Failed to fetch dynamically imported module')); assert.equal(await p.wait(() => !p.$('btn-play').disabled), true);
-    assert.match(p.$('character-loading').textContent, /The performer did not download\. You can still read every pose below\./); assert.match(p.$('character-loading').textContent, /Reload the page/);
+    assert.match(p.$('character-loading').textContent, /The performer did not download\. You can still read every movement below\./); assert.match(p.$('character-loading').textContent, /Reload the page/);
     assert.equal(p.$('lesson-canvas').hidden, true); assert.deepEqual(p.loads, ['lesson-audio']); assert.equal(p.$('lesson-start').hidden, true);
   } finally { await p.stop(); }
 });

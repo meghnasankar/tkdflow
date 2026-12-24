@@ -2,8 +2,9 @@
    print style of every page that has none of its own. How the sheets look was checked by eye on real PDFs (docs/pose-pictures.md). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { canPrintChart, choosePaper, namesSheets, printPage, sheetRows } from '../js/lib/print-chart.js';
+import { titleOf } from '../js/lib/form-name.js';
 import { prepareSite, searchSite } from '../js/lib/site-search.js';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
@@ -25,10 +26,12 @@ function open(id, hash = '') {
 }
 
 test('the rows of a form are shared out so that no sheet has a single one', () => {
-  assert.deepEqual(sheetRows(25, 'large'), [3, 3, 3]); assert.deepEqual(sheetRows(20, 'large'), [3, 2, 2]); assert.deepEqual(sheetRows(28, 'large'), [3, 3, 2, 2]);
+  assert.deepEqual(sheetRows(25, 'large'), [3, 3, 3]); assert.deepEqual(sheetRows(20, 'large'), [2, 3, 2]); assert.deepEqual(sheetRows(28, 'large'), [2, 3, 3, 2]);
+  assert.deepEqual(sheetRows(25, 'large', true), [2, 3, 2, 2], 'the note about ATA’s names takes a row of the first sheet'); assert.deepEqual(sheetRows(20, 'large', true), [2, 3, 2]);
   assert.deepEqual(sheetRows(31, 'chart'), [4, 2]); assert.deepEqual(sheetRows(25, 'chart'), [5]); assert.deepEqual(sheetRows(52, 'chart'), [5, 4]);
   for (const [kind, row, most] of [['chart', 6, 5], ['large', 3, 3]]) for (let poses = row * 2; poses < 80; poses++) {
     const sheets = sheetRows(poses, kind);
+    if (kind === 'large') { assert.equal(sheets.length, Math.ceil(poses / 9), `${poses}: the smaller first sheet costs none`); if (sheets.length * 3 > Math.ceil(poses / 3)) assert.equal(sheets[0], 2, `${poses}`); }
     assert.equal(sheets.reduce((a, b) => a + b), Math.ceil(poses / row), `${kind} ${poses}`); assert.ok(sheets.every((n) => n > 1 && n <= most), `${kind} ${poses}: ${sheets}`);
   }
 });
@@ -36,7 +39,8 @@ test('the rows of a form are shared out so that no sheet has a single one', () =
 test('“Large print” stands among the choices on every sheet page, and prints the chart larger', () => {
   for (const f of forms) {
     const labels = [...read(`companions/${f.id}.html`).matchAll(/<input type="radio" id="cp-paper-(\w+)" name="cp-paper"[^>]*>\s*([^<]+)</g)].map((m) => [m[1], m[2].trim()]);
-    assert.deepEqual(labels, [['pictures', 'With pictures'], ['large', 'Large print'], ['words', 'Words only'], ['names', 'Names only']], f.id);
+    assert.deepEqual(labels, [['pictures', 'With pictures'], ['large', 'Large print, with pictures'], ['words', 'Words only'], ['names', 'Names only']], f.id);
+    assert.match(read(`companions/${f.id}.html`), /<span class="cp-paper-help">“Words only” has the instruction for each movement\. For a sheet to fill in, press “Test yourself” below\.<\/span><\/fieldset>/, f.id);
   }
   const p = open('koryo');
   choosePaper(p.$('#cp-paper')); assert.ok(p.has('.cp-main', 'prints-chart') && !p.has('.cp-main', 'prints-large'));
@@ -91,7 +95,7 @@ test('the names on paper say why a Korean name is missing, where one is, and not
     if (f.category === 'ata') { assert.equal(note, '', f.id); continue; }
     assert.equal(/Korean name (?:is missing|or)/.test(note), empty, `${f.id}: ${note}`); assert.equal(/Korean letters are missing/.test(note), letters, `${f.id}: ${note}`);
   }
-  assert.match(read('companions/koryo.html'), /cp-paper-gaps/); assert.match(read('companions/taebaek.html'), /cp-paper-gaps">“13 \(1\)” and “18 \(1\)”: the Korean name is that of the kick alone\./);
+  assert.match(read('companions/koryo.html'), /cp-paper-gaps/); assert.match(read('companions/taebaek.html'), /cp-paper-gaps">Movements 13 and 18, side kick \+ hammerfist: the Korean name is that of the kick alone\./);
   assert.match(print, /\.cp-main:not\(\.prints-names\) \.cp-paper-gaps \{ display: none; \}/);
 });
 
@@ -107,40 +111,54 @@ test('each sheet in large print says which form it is and how many sheets there 
   for (const f of forms) {
     const p = open(f.id);
     choosePaper(p.$('#cp-paper')); p.choose('large'); p.choose('words'); p.choose('large');
-    const list = [...p.$('.cp-poses').children].filter((li) => !li.classList.contains('cp-on-chart')), poses = list.filter((li) => li.id).length, sheets = sheetRows(poses, 'large');
+    const list = [...p.$('.cp-poses').children].filter((li) => !li.classList.contains('cp-on-chart')), poses = list.filter((li) => li.id).length, sheets = sheetRows(poses, 'large', f.category === 'ata');
     assert.equal(p.$('.cp-hero .cp-on-large').textContent, `Sheet 1 of ${sheets.length}`, f.id);
     const lines = list.flatMap((li, i) => (li.id ? [] : [[li.textContent, list[i + 1].id]])); let first = 1;
-    assert.deepEqual(lines, sheets.slice(0, -1).map((rows, i) => { first += rows * 3; return [`${f.name} · Sheet ${i + 2} of ${sheets.length}`, `pose-${first}`]; }), f.id);
+    assert.deepEqual(lines, sheets.slice(0, -1).map((rows, i) => { first += rows * 3; return [`${titleOf(f)} · Sheet ${i + 2} of ${sheets.length}`, `pose-${first}`]; }), f.id);
     p.env.restore();
   }
 });
 
-test('the chart with six in a row begins its second sheet earlier only where the last row would stand alone', () => {
+test('the second sheet of a chart says which form it belongs to, and begins a row earlier where the last row would stand alone', () => {
   for (const f of forms) {
     const p = open(f.id); choosePaper(p.$('#cp-paper'));
-    const poses = p.all('.cp-poses li[id]').length, alone = poses > 30 && poses <= 36;
-    assert.deepEqual([...p.all('.cp-sheet-line.cp-on-chart')].map((li) => li.textContent), alone ? [`${f.name} · Sheet 2 of 2`] : [], `${f.id}: ${poses}`);
+    const list = [...p.$('.cp-poses').children], poses = p.all('.cp-poses li[id]').length, lines = p.all('.cp-sheet-line.cp-on-chart');
+    assert.deepEqual(lines.map((li) => `${li.textContent}, ${list[list.indexOf(li) + 1].id}`), poses > 30 ? [`${titleOf(f)} · Sheet 2 of 2, pose-${sheetRows(poses, 'chart')[0] * 6 + 1}`] : [], `${f.id}: ${poses}`);
     p.env.restore();
   }
   assert.match(ruleIn(print, '.cp-main.prints-chart:not(.is-test):not(.prints-large) .cp-poses .cp-on-chart'), /display: block;.*break-before: page/);
+  // “2 (kick 1 of 2) Right side kick” took three lines below a picture, and then only four rows fit on a sheet of Letter: printed and looked at with all 23 forms.
+  assert.match(ruleIn(print, '.cp-main:is(.prints-chart, .prints-names):not(.is-test) .cp-no-word'), /display: none/);
+  // Two in a row with the same name (Koryo’s side kicks, low and then high) read like a misprint without a count.
+  assert.match(ruleIn(print, '.cp-main:is(.prints-chart, .prints-names):not(.is-test) .cp-name[data-count]::after'), /content: " \(" attr\(data-count\) "\)"/);
+  for (const file of readdirSync(new URL('../companions/', import.meta.url)).filter((f) => f.endsWith('.html'))) {
+    const rows = [...read(`companions/${file}`).matchAll(/<b class="cp-no">(\d+)[^]*?class="cp-name"(?: data-count="(\d of \d)")?>([^<]*)</g)].map((m) => m.slice(1));
+    rows.forEach(([no, count, name], k) => { const same = rows.filter((r) => r[0] === no && r[2] === name); assert.equal(count, same.length > 1 ? `${same.indexOf(rows[k]) + 1} of ${same.length}` : undefined, `${file} ${no} ${name}`); });
+  }
+  assert.equal([...read('companions/koryo.html').matchAll(/data-count="/g)].length, 4);
+  assert.match(read('companions/koryo.html'), /<b class="cp-no">2<span class="cp-no-word"> \(kick 1 of 2\)<\/span><\/b>/); assert.match(read('companions/koryo.html'), /A movement with more than one technique has its number more than once\./);
 });
 
-test('large print: pictures at least 4.5 cm high, three in a row, number, name and turn in 16 points or more, and three rows fit on a sheet', () => {
+test('large print: pictures at least 4.5 cm high, three in a row, number, name and turn in 18 points, notes and parts in 14, and room between the columns', () => {
   const mm = (text, name) => Number(new RegExp(`${name}: ([\\d.]+)mm`).exec(text)[1]), pt = (text) => Number(/font-size: ([\d.]+)pt/.exec(text)[1]);
   const img = ruleIn(print, `${LARGE} .cp-fig img`), li = ruleIn(print, `${LARGE} .cp-poses li[id]`), list = ruleIn(print, `${LARGE} .cp-poses`);
   assert.ok(mm(img, 'height') >= 45); assert.ok(Math.abs(mm(img, 'width') / mm(img, 'height') - 26.5 / 31.8) < .01, 'cut like the pictures of the chart, so no figure is');
-  assert.ok(pt(list) >= 16 && pt(list) <= 18);
+  assert.equal(pt(list), 18);
+  for (const s of ['.cp-part', '.cp-segment', '.cp-sheet-note', '.cp-print-url']) assert.ok(pt(new RegExp(`prints-large:not\\(\\.is-test\\) \\${s}(?:, [^{]*)? \\{[^}]*`).exec(print)[0]) >= 14, s);
+  assert.match(ruleIn(print, `${LARGE} .cp-part, ${LARGE} .cp-part.is-right`), /top: 45\.7mm; left: 0; right: auto;/, 'below the picture: on it the words ran over her head and the arrow');
+  assert.match(ruleIn(print, `${LARGE} .cp-part ~ .cp-head`), /margin-top: 5\.4mm/);
   for (const s of ['.cp-head', '.cp-turn', '.cp-meta', '.cp-name']) assert.doesNotMatch(print, new RegExp(`prints-large[^{}]*\\${s} \\{[^}]*font-size`), `${s} has the size of the list`);
   assert.match(ruleIn(print, `${CHART} .cp-head, ${CHART} .cp-meta`), /font-size: inherit/);
-  const side = Number(/@page \{ margin: \d+mm (\d+)mm; \}/.exec(print)[1]), space = 1.6, column = mm(li, 'width') + 1.2 + space;   // two margins, and the space between two poses
+  const side = Number(/@page \{ margin: \d+mm (\d+)mm; \}/.exec(print)[1]), space = 1.7, between = Number(/margin: 0 ([\d.]+)mm/.exec(li)[1]), column = mm(li, 'width') + between + space;   // two margins, and the space between two poses
   for (const width of [210, 215.9]) assert.equal(Math.floor((width - 2 * side + space) / column), 3, `${width}`);
+  assert.ok(between + space >= 6, 'no line is read on into the next column');
   assert.match(ruleIn(print, `${LARGE} .cp-poses .cp-on-large`), /display: block;.*break-before: page/);
   assert.match(ruleIn(print, CHART), /min-width: 181\.5mm/, 'Safari prints larger otherwise, and one picture of each row has no room');
   assert.match(sheetCss.slice(0, sheetCss.indexOf('@media print')), /\.cp-no, \.cp-sheet-no, \.cp-sheet-line \{ display: none; \}/, 'on the screen nothing of this is seen');
 });
 
 test('the number of the movement comes first and bold on all three sheets, and the number of the pose, which is another one, is not printed', () => {
-  assert.match(ruleIn(print, '.cp-no'), /display: inline/); assert.match(ruleIn(print, '.cp-head a, .cp-count, .cp-page-note'), /display: none/);
+  assert.match(ruleIn(print, '.cp-no'), /display: inline/); assert.match(ruleIn(print, '.cp-head a, .cp-page-note, .cp-meaning'), /display: none/);
   for (const f of forms) assert.match(read(`companions/${f.id}.html`), /<p class="cp-note cp-paper-note">The bold number is the number of the movement\./, f.id);
   assert.doesNotMatch(print, /\.cp-no(?![\w-])[^{}]*\{[^}]*(display: none|font-weight)/);
 });
@@ -262,5 +280,5 @@ test('a sheet of a page without a print style of its own says at its end where i
   assert.match(site, /if \(!document\.body\.dataset\.paper\) document\.body\.append\?\.\(h\('p', \{ class: 'container paper-address' \}, `https:\/\/tkdflow\.com\$\{window\.location\?\.pathname \|\| '\/'\}`\)\);/);
   assert.match(css, /\n\.paper-address \{ display: none; \}\n@media print \{ \.paper-address \{ display: block;[^}]*\} \.ep-event h4 a\[href\^="http"\]::after \{ content: " \(" attr\(href\) "\)";/, 'not on the screen');
   for (const words of ['.on-screen', '.gl-groups', '.lesson-test-ways', 'details:not([open]):not(.tf-group)']) assert.ok(general.includes(words), `${words} stays off the paper`);
-  assert.match(read('koryo.html'), /<span class="on-screen">Each name opens its pose in this lesson\.<\/span>/);
+  assert.match(read('koryo.html'), /<span class="on-screen">Each name opens that movement in this lesson\.<\/span>/);
 });

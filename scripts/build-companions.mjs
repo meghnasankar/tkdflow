@@ -5,7 +5,7 @@
    - the lesson list in /companions.html
    Rows use exactly what each lesson already shows or speaks: the study pose
    names (Taegeuk Il Jang's hand-authored POSES; createFormMotion() POSES for
-   the others), officialLabel() count labels, kihap marks, the narration cue's
+   the others), officialLabel() movement labels, kihap marks, the narration cue's
    turn and its text verbatim. Reference editions and links are copied from
    the lesson data (Taegeuk Il Jang: from its own page). The Korean names are
    those of the lesson (js/lib/move-names.js). Nothing is invented,
@@ -24,7 +24,8 @@ import { createFormMotion } from '../js/animation/form-motion.js';
 import { POSES as TAEGEUK_1 } from '../js/lessons/taegeuk-1-data.js';
 import * as TAEGEUK_1_MOTION from '../js/animation/taegeuk-1-motion.js';
 import { partsOf, partQuery } from '../js/lib/form-parts.js';
-import { officialLabel } from '../js/lib/lesson-nav.js';
+import { titleOf } from '../js/lib/form-name.js';
+import { officialLabel, shortLabel } from '../js/lib/place-words.js';
 import { floorPlan } from '../js/lib/floor-plan.js';
 import { floorMap, drawing } from '../js/lib/floor-map.js';
 import { FLOOR_WORDS, readMap, BOOKS } from '../js/lib/floor-words.js';
@@ -41,27 +42,33 @@ export const INDEX = 'companions.html';
 export const pageFile = (id) => `companions/${id}.html`;
 const STYLE = Object.fromEntries(ORGS.filter((o) => o.id !== 'all').map((o) => [o.id, o.label]));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-export const NOTE = 'Pose numbers count the lesson’s study poses. “Movement” gives the number of the movement in the form.';
+/** Said once on a page, where the word comes first. */
+export const KIHAP = '(a short shout)';
+/** The first pose that is one of the pictures of its movement, rather “8 (kick)” than “2 (kick 1 of 2)”; undefined in a form with one picture for each movement. */
+const partOf = (rows) => rows.find(({ no }) => /\([^\d]+\)/.test(no)) || rows.find(({ no }) => no.includes('('));
+/** What “(kick)” means. */
+export const partNote = (rows) => { const row = partOf(rows); return row ? `A movement can have more than one picture: “${row.label}” says which one it is.` : ''; };
 const NOTE_SIDES = 'Left and right are the performer’s own.';
-const NOTE_LINK = 'Each pose links to the lesson, paused on that pose.';   // hidden while "Test yourself" is on, because then it is not so
+const NOTE_LINK = 'Each number links to the lesson, paused at that movement.';   // hidden while "Test yourself" is on, because then it is not so
 export const VOICE = 'Instructions are the text of the lesson’s spoken guidance.';
 
 /* Above the poses and, on paper, above the chart. */
 export const PICTURE_NOTE = 'Each picture shows the end of a move, seen from a side that shows it well. The arrow is the way your stance faces: ↑ is the way you face at the start, and ← is to your left.';
-/* In most side kicks the hips are turned away from the arrow, by 85°: the numbers of the poses where that is so. */
-const sideways = (plans) => plans.flatMap(({ after }, i) => (Math.cos((after.yaw - after.facing) * Math.PI / 180) < 0.25 ? [i + 1] : []));
-/** The note above the poses; it names the poses in which the arrow is not the way the body faces. */
-export const pictureNote = (kicks) => PICTURE_NOTE + (kicks.length
-  ? ` In the side kick${kicks.length > 1 ? 's' : ''} (pose${kicks.length > 1 ? 's' : ''} ${kicks.join(', ').replace(/, (\d+)$/, ' and $1')}) the body is turned away: there the arrow is the way the kick goes.` : '');
+/* In most side kicks the hips are turned away from the arrow, by 85°: the numbers of the movements where that is so, one for each kick. */
+const sideways = (plans, poses) => plans.flatMap(({ after }, i) => (Math.cos((after.yaw - after.facing) * Math.PI / 180) < 0.25 ? poses[i].official : []));
+/** The note above the pictures; it names the movements in which the arrow is not the way the body faces. */
+export const pictureNote = (kicks, moves = [...new Set(kicks)]) => PICTURE_NOTE + (kicks.length
+  ? ` In the side kick${kicks.length > 1 ? 's' : ''} (movement${moves.length > 1 ? 's' : ''} ${moves.join(', ').replace(/, (\d+)$/, ' and $1')}) the body is turned away: there the arrow is the way the kick goes.` : '');
 /* Only on paper, when the browser's own print command came before the pictures (js/lib/print-chart.js). */
 const LACKS = 'Not all pictures were loaded, so here are only the words. For the sheet with pictures, press the button “Print this sheet” on the page. It gets the pictures first.';
-/** The bold number before each name on paper: the movement’s number, as on every other sheet of the form. The poses of the lesson are not counted there. */
-const paperNumber = (label) => ({ 'Ready position': 'Start', Return: 'End' })[label] || label.replace(/^Movements? /, '');
-/** What stands above the poses on paper instead of the notes of the page, whose numbers are those of the poses. */
+/** The bold number before each name on paper: the movement’s number, as on every other sheet of the form. */
+/** “8 (kick)” with the word by itself: the list of the names leaves it out, because the name beside it says it. */
+const numberMarkup = (no) => esc(no).replace(/ \([^)]*\)$/, '<span class="cp-no-word">$&</span>');
+const paperNumber = (label) => ({ 'Ready position': 'Start', Return: 'End' })[label] || shortLabel(label);
+/** What stands above the pictures on paper instead of the notes of the page. */
 function paperNotes(rows, kicks) {
-  const part = rows.map((r) => r.no).find((no) => /\(1\)$/.test(no));
   return {
-    all: `The bold number is the number of the movement.${part ? ` “${part}” is the first part of movement ${parseInt(part, 10)}.` : ''} Left and right are the performer’s own.`,
+    all: `The bold number is the number of the movement.${partOf(rows) ? ' A movement with more than one technique has its number more than once.' : ''} Left and right are the performer’s own.`,
     pictures: `Each picture shows the end of a move. The arrow is the way your stance faces: ↑ is the way you face at the start, and ← is to your left.${kicks.length ? ' In most side kicks the arrow is the way the kick goes.' : ''}`,
   };
 }
@@ -69,10 +76,11 @@ function paperNotes(rows, kicks) {
 export function gapsNote({ category, rows }) {
   if (category === 'ata') return '';   // a note of its own says that there are none
   const without = rows.some((r) => !r.names.length), noLetters = rows.some((r) => r.names.length && !r.names.some(({ lang }) => lang));
-  const kickOnly = rows.filter((r) => / \+ /.test(r.name) && / kick /.test(r.name) && r.names.length && !/ · /.test(r.names.map(({ text }) => text).join(''))).map((r) => `“${r.no}”`);
+  const kickOnly = rows.filter((r) => / \+ /.test(r.name) && / kick /.test(r.name) && r.names.length && !/ · /.test(r.names.map(({ text }) => text).join('')));
+  const words = [...new Set(kickOnly.map((r) => r.name.replace(/\b(?:Left|Right) /g, '').toLowerCase()))], numbers = kickOnly.map((r) => r.no.replace(/ \(.*$/, ''));
   return [
     without && noLetters ? 'Where a Korean name or its Korean letters are missing, we have no source for them.' : without ? 'Where the Korean name is missing, our sources have none that is certain.' : noLetters && 'Where the Korean letters are missing, we have no source for them.',
-    kickOnly.length && `${kickOnly.join(' and ')}: the Korean name is that of the kick alone.`,
+    kickOnly.length && `Movement${numbers.length > 1 ? 's' : ''} ${numbers.join(' and ')}, ${words.join(' and ')}: the Korean name is that of the kick alone.`,
   ].filter(Boolean).join(' ');
 }
 /** The way the stance faces after a pose, as on the floor pattern: the top is the way faced at the start. */
@@ -84,6 +92,9 @@ export const turnText = (turn) => (turn ? `Turn ${turn.side} ${turn.degrees}°` 
 /** The number of movements that the lesson page states. */
 export const lessonCount = (form) => ({ term: 'movements', value: form.moves });
 export const countPhrase = ({ term, value }) => `${value} ${term}`;
+
+/** The line above the sources names the text that the lesson follows. Where the first source has the same words, it would only stand there twice. */
+const sameText = ({ label, sources: [first] }) => label.match(/[\p{L}\d]{4,}/gu).every((word) => first.title.includes(word));
 
 /** Reference edition and links of a lesson. Taegeuk 1 has no file in data/lessons, so its own stand in layout/pages.json. */
 export function lessonReferences(form) {
@@ -121,23 +132,24 @@ ${numbers.map(svg).join('')}
 
 /* "Test yourself" (js/lib/test-yourself.js): written into the page but hidden, so without JavaScript the page only shows the text,
    and the lesson's link to #test leads to the first pose. */
-const testHead = (id) => `<div class="cp-poses-head" id="test"><h2 id="cp-poses-title">Poses</h2> <button type="button" class="btn btn-secondary" data-test-yourself="${id}" hidden>Test yourself</button></div>
+const testHead = (id) => `<div class="cp-poses-head" id="test"><h2 id="cp-poses-title">Movements</h2> <button type="button" class="btn btn-secondary" data-test-yourself="${id}" hidden>Test yourself</button></div>
 <div class="cp-test" id="cp-test" hidden>
-<p>Say or do the next move. Then tap the pose to see it. Need a hint? “Picture” shows the next pose without its words.</p>
+<p>Say or do the next move. Then tap its line to see it. Need a hint? “Picture” shows the next one without its words.</p>
 <fieldset><legend>What to hide</legend>
 <label for="cp-hide-all"><input type="radio" id="cp-hide-all" name="cp-hide" value="all" checked> Everything: picture, name, instruction, turn and kihap</label>
 <label for="cp-hide-names"><input type="radio" id="cp-hide-names" name="cp-hide" value="names"> Only the names</label></fieldset>
-<p class="cp-test-print"><button type="button" class="btn btn-secondary" data-print hidden>Print the test sheet</button> <span>While the test is on, the page prints as a sheet to fill in: the name of the form, and an empty line for each pose. An instructor can hand it out to a class.</span></p>
-<p class="cp-test-plan">Is a belt test coming up? <a href="/belt-test.html?form=${id}#bt-plan">Open the plan for this form</a></p>
+<p class="cp-test-print"><button type="button" class="btn btn-secondary" data-print hidden>Print the test sheet</button> <span>While the test is on, the page prints as a sheet to fill in: the name of the form, and an empty line for each picture. An instructor can hand it out to a class.</span></p>
+<p class="cp-test-plan">Is a belt test coming up? <a href="/belt-test.html?form=${id}#bt-plan">Open the checklist for this form</a></p>
 </div>
+<p class="cp-sheet cp-sheet-who"><span>Name</span> <span>Date</span></p>
 <p class="cp-sheet">Write down each move. Then check it with the lesson.</p>
 <p class="sr-only" id="cp-status" role="status"></p>`;
-const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" class="btn btn-primary" id="cp-next">Show pose 1</button> <button type="button" class="btn btn-secondary" id="cp-hint" aria-pressed="false">Picture</button> <button type="button" class="btn btn-secondary" id="cp-to-list" disabled>Your list: 0</button></div>
+const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" class="btn btn-primary" id="cp-next">Show the start</button> <button type="button" class="btn btn-secondary" id="cp-hint" aria-pressed="false">Picture</button> <button type="button" class="btn btn-secondary" id="cp-to-list" disabled>Your list: 0</button></div>
 <section class="cp-result" id="cp-result" aria-labelledby="cp-result-title" hidden>
-<h2 id="cp-result-title" tabindex="-1">Poses you marked “Not sure”</h2>
+<h2 id="cp-result-title" tabindex="-1">What you marked “Not sure”</h2>
 <p id="cp-result-text"></p>
 <ul class="cp-index" id="cp-unsure" role="list"></ul>
-<p class="cp-result-actions"><button type="button" class="btn btn-primary" id="cp-again">Go through only these</button> <button type="button" class="btn btn-secondary" id="cp-restart">Hide all poses again</button> <button type="button" class="btn btn-secondary" id="cp-stop">Stop the test</button> <button type="button" class="btn btn-secondary" id="cp-clear">Clear the marks</button></p>
+<p class="cp-result-actions"><button type="button" class="btn btn-primary" id="cp-again">Go through only these</button> <button type="button" class="btn btn-secondary" id="cp-restart">Hide all again</button> <button type="button" class="btn btn-secondary" id="cp-stop">Stop the test</button> <button type="button" class="btn btn-secondary" id="cp-clear">Clear the marks</button></p>
 </section>`;
 
 /** The words of the glossary that name whole techniques of this form, as the form spells them: [name, id of the word]. */
@@ -163,9 +175,9 @@ export function companion(form) {
   const parts = partsOf(form.id, poses);
   const label = (pose, i) => officialLabel(pose) || (i === 0 ? 'Ready position' : i === poses.length - 1 ? 'Return' : '');
   return {
-    id: form.id, name: form.name, korean: form.koreanName, category: form.category, floor: floorMap(floorPlan({ poses, plans })), style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
+    id: form.id, name: titleOf(form), korean: form.koreanName, category: form.category, floor: floorMap(floorPlan({ poses, plans })), style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
     count: lessonCount(form), references: lessonReferences(form),
-    belt: beltLine(form).join(': '), about: aboutName(form), nameSources: nameSources(form), nameTitle: nameTitle(form), sign: signOf(form), line: floorLine(form), word: seriesWord(form), news: newsLine(form), sideways: sideways(plans), judged: renderCompanionJudged(form),
+    belt: beltLine(form).join(': '), about: aboutName(form), nameSources: nameSources(form), nameTitle: nameTitle(form), sign: signOf(form), line: floorLine(form), word: seriesWord(form), news: newsLine(form), sideways: sideways(plans, poses), judged: renderCompanionJudged(form),
     namesNote: namesNote(form), sheetNote: sheetNote(form), words: glossaryWords(form, poses),
     rows: poses.map((pose, i) => ({
       n: i + 1, part: parts.find((part) => part.poses[0] === i) || null, segment: pose.segment || 0, name: pose.name, also: pose.also || '', kick: Boolean(plans[i].kick), names: nameLine(pose),
@@ -186,9 +198,6 @@ const figure = ({ picture, way }) => `<p class="cp-fig" aria-hidden="true"><img 
 const partLine = (c, { part, segment, kick, name }) => (part || segment ? `<p class="cp-part${kick && name.startsWith('Left ') ? ' is-right' : ''}">${[
   part && `<a href="${c.lessonUrl}${partQuery(part)}#player">Part ${part.n}</a><span class="cp-part-moves">: ${part.words}</span>`,
   segment && `<span class="cp-segment">Segment ${segment}</span>`].filter(Boolean).join('<span class="cp-part-dot"> · </span>')}</p>` : '');
-/* On paper six poses stand in a row and five rows on the first sheet. From the sixth row on the first pose says which form it is: a second sheet has
-   no title, and not every browser can print one there. */
-const PAPER_ROW = 6;
 const pages = (s) => (s.pdfPages ? ` (PDF pages ${s.pdfPages[0]}–${s.pdfPages.at(-1)})` : '');
 
 /** Where the Korean names are from. An ATA form has none: the note above its poses says so, because a part of its own would be one more sheet of paper. */
@@ -198,10 +207,15 @@ const renderNames = ({ namesNote: { text, sources }, words }) => `<section class
 ${sources.length ? `<ul>\n${sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('\n')}\n</ul>\n` : ''}${words.length ? `<p class="cp-words">In the glossary: ${words.map(([name, id]) => `<a href="/glossary.html#${id}">${esc(name)}</a>`).join(', ')}</p>\n` : ''}</section>
 `;
 
+/** Two places of a movement with the same name, one after the other (“Right side kick”, low and then high): the sheets that leave out “kick 1 of 2” say “1 of 2” behind the name. */
+const sameNames = (rows, { no, name }) => rows.filter((r) => r.name === name && r.no.replace(/ \(.*$/, '') === no.replace(/ \(.*$/, ''));
+const countOf = (rows, r, same = sameNames(rows, r)) => (same.length > 1 ? ` data-count="${same.indexOf(r) + 1} of ${same.length}"` : '');
+
 export function renderCompanion(c) {
-  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${partLine(c, r)}${figure(r)}<p class="cp-head"><b class="cp-no">${esc(r.no)}</b> <a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>${r.also ? ` <span class="cp-also">(${esc(r.also)})</span>` : ''}`
+  const firstKihap = c.rows.find((r) => r.kihap);
+  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${partLine(c, r)}${figure(r)}<p class="cp-head"><b class="cp-no">${numberMarkup(r.no)}</b> <a href="${c.lessonUrl}?pose=${r.n}#player">${esc(r.label)}</a> <span class="cp-name"${countOf(c.rows, r)}>${esc(r.name)}</span>${r.also ? ` <span class="cp-also">(${esc(r.also)})</span>` : ''}`
     + (r.names.length ? ` <span class="cp-ko">${r.names.map(({ text, lang }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : esc(text))).join('')}</span>` : '') + '</p>'
-    + `<p class="cp-meta"${r.n > 5 * PAPER_ROW && r.n % PAPER_ROW === 1 ? ` data-form="${esc(c.name)}"` : ''}><span class="cp-count">${esc(r.label)}</span>${r.turn ? ` <span class="cp-turn">${esc(r.turn)}</span>` : ''}${r.kihap ? ' <span class="cp-kihap">Kihap</span>' : ''}</p>`
+    + `<p class="cp-meta">${[r.turn && `<span class="cp-turn">${esc(r.turn)}</span>`, r.kihap && '<span class="cp-kihap">Kihap</span>', r === firstKihap && `<span class="cp-meaning">${KIHAP}</span>`].filter(Boolean).join(' ')}</p>`
     + `<p class="cp-say">${esc(r.say)}</p></li>`).join('\n');
   // With these a form or two would need one sheet of paper more. The ITF patterns had the text about the name before, and have the room for it.
   const screen = c.category === 'itf' ? '' : ' cp-screen';
@@ -212,23 +226,24 @@ export function renderCompanion(c) {
   return `<div class="page-hero cp-hero prints-chart" id="large"><div class="container" id="names">
 <p class="section-label on-dark">Read or print</p>
 <h1>${esc(c.name)} <span class="kr-title" lang="ko">${esc(c.korean)}</span></h1>
-<p class="cp-meta-line">${esc(c.style)} · ${c.rows.length} study poses · ${countPhrase(c.count)}</p>
+<p class="cp-meta-line">${esc(c.style)} · ${countPhrase(c.count)} in ${c.rows.length} pictures</p>
 <p class="cp-meta-line">${esc(c.belt)}. Schools differ.</p>
 <fieldset class="cp-paper" id="cp-paper" hidden><legend>On paper</legend>
 <label for="cp-paper-pictures"><input type="radio" id="cp-paper-pictures" name="cp-paper" value="pictures" checked> With pictures</label>
-<label for="cp-paper-large"><input type="radio" id="cp-paper-large" name="cp-paper" value="large"> Large print</label>
+<label for="cp-paper-large"><input type="radio" id="cp-paper-large" name="cp-paper" value="large"> Large print, with pictures</label>
 <label for="cp-paper-words"><input type="radio" id="cp-paper-words" name="cp-paper" value="words"> Words only</label>
-<label for="cp-paper-names"><input type="radio" id="cp-paper-names" name="cp-paper" value="names"> Names only</label></fieldset>
+<label for="cp-paper-names"><input type="radio" id="cp-paper-names" name="cp-paper" value="names"> Names only</label>
+<span class="cp-paper-help">“Words only” has the instruction for each movement. For a sheet to fill in, press “Test yourself” below.</span></fieldset>
 <p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All sheets</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this sheet</button></p>
 </div></div>
 <div class="container cp-main prints-chart">
-<p class="cp-note cp-page-note"><span class="cp-note-counts">${esc(NOTE)}</span> ${esc(NOTE_SIDES)} <span id="cp-note-link">${esc(NOTE_LINK)}</span></p>
+<p class="cp-note cp-page-note">${partNote(c.rows) && `<span class="cp-note-counts">${esc(partNote(c.rows))}</span> `}${esc(NOTE_SIDES)} <span id="cp-note-link">${esc(NOTE_LINK)}</span></p>
 <p class="cp-note cp-paper-note">${esc(paper.all)} <span class="cp-paper-pictures">${esc(paper.pictures)}</span>${gaps && `<span class="cp-paper-gaps">${esc(gaps)}</span>`}</p>
 <p class="cp-print-url">Lesson: https://tkdflow.com${c.lessonUrl}</p>
 <p class="cp-lacks">${esc(LACKS)}</p>
 <p class="cp-about${screen}">${[esc(c.about), c.word && esc(`${c.word.term} ${c.word.text}`), c.sign && `Sign: ${esc(c.sign)}.`, c.line && `Line on the floor: ${lineSign(c.line)}, ${esc(c.line.text)}`].filter(Boolean).join(' ')}</p>
 <p class="cp-news">${esc(c.news)}</p>
-<p class="cp-to-poses"><a href="#cp-poses-title">Go to the poses</a></p>
+<p class="cp-to-poses"><a href="#cp-poses-title">Go to the movements</a></p>
 ${renderFloor(c)}
 ${testHead(c.id)}
 ${c.sheetNote ? `<p class="cp-note cp-sheet-note">${esc(c.sheetNote.names)} <span class="cp-sheet-more">${esc(`${c.sheetNote.more} ${c.namesNote.text}`)}</span></p>\n` : ''}<p class="cp-note cp-fig-note">${esc(pictureNote(c.sideways))}</p>
@@ -245,8 +260,7 @@ ${nameList.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)
 </section>
 <section class="cp-sources" aria-labelledby="cp-sources-title">
 <h2 id="cp-sources-title">Sources</h2>
-<p>${esc(c.references.label)}:</p>
-<ul>
+${sameText(c.references) ? '' : `<p>${esc(c.references.label)}:</p>\n`}<ul>
 ${sources}
 </ul>
 <p>${esc(VOICE)}</p>
@@ -258,7 +272,7 @@ export function renderIndexList(list) {
   return ['wt', 'itf', 'ata'].map((style) => {
     const items = list.filter((c) => c.category === style).map((f) => {
       const c = companion(f);
-      return `<li><a href="/${pageFile(c.id)}">${esc(c.name)}</a> <span lang="ko">${esc(c.korean)}</span> <span class="cp-index-meta">${c.rows.length} study poses · <a href="${c.lessonUrl}">lesson</a> · <a href="/${pageFile(c.id)}#large">large print</a> · <a href="/${pageFile(c.id)}#names">names only</a></span></li>`;
+      return `<li><a href="/${pageFile(c.id)}">${esc(c.name)}</a> <span lang="ko">${esc(c.korean)}</span> <span class="cp-index-meta">${countPhrase(c.count)} · <a href="${c.lessonUrl}">lesson</a> · <a href="/${pageFile(c.id)}#large">large print</a> · <a href="/${pageFile(c.id)}#names">names only</a></span></li>`;
     }).join('\n');
     return `<section class="cp-index-group" aria-labelledby="cp-${style}"><h2 id="cp-${style}">${esc(STYLE[style])}</h2>\n<ul class="cp-index" role="list">\n${items}\n</ul></section>`;
   }).join('\n');
@@ -288,6 +302,15 @@ function fill(html, marker, content, file) {
   return html.replace(re, (m, open, close) => `${open}\n${content}\n${close}`);
 }
 
+export const PLACES = 'js/lib/form-places.js';
+/** What every pose is called, for the pages that know a place only by the number of its pose (js/lib/saved-place.js). */
+export function renderPlaces(list) {
+  const places = (f) => companion(f).rows.map(({ label }) => (label.startsWith('Movement') ? shortLabel(label) : '')).join('|');
+  return `/* Generated by scripts/build-companions.mjs from the lessons (run: npm run sync). Do not edit.
+   For each pose of a lesson the number of its movement, and which picture of it the pose is. The ready position and the return to it have none. */\nexport const PLACES = Object.freeze({\n${
+    list.map((f) => `  '${f.id}': '${places(f)}',`).join('\n')}\n});\n`;
+}
+
 export const FACTS = 'data/form-facts.json';
 /** Small public facts for the comparison page, from the same lesson data the
  *  companions use: study poses, the number of movements each lesson states, and the names of what is new in the form. */
@@ -304,6 +327,7 @@ export function outputs() {
     ...list.map((f) => [pageFile(f.id), fill(current(pageFile(f.id), 'companion'), 'companion', renderCompanion(companion(f)), pageFile(f.id))]),
     [INDEX, fill(read(INDEX), 'companion-index', renderIndexList(list), INDEX)],
     [FACTS, renderFacts(list)],
+    [PLACES, renderPlaces(list)],
   ];
 }
 

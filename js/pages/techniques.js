@@ -6,7 +6,7 @@
    data/technique-cues.json, fetched once (bounded and shape-checked) when the
    visitor asks to also search spoken instructions; until it is in, results and
    the summary say they are named techniques only. */
-import { createFinderController, findView, summaryText, pageFor, shouldReplaceInput, cuesProblem, prepareCues, DEFAULT_FINDER, CUES_URL, CUES_MAX_LENGTH } from '../lib/technique-finder.js';
+import { createFinderController, findView, summaryText, timesWords, pageFor, shouldReplaceInput, cuesProblem, prepareCues, DEFAULT_FINDER, CUES_URL, CUES_MAX_LENGTH } from '../lib/technique-finder.js';
 import { readNameLine } from '../lib/move-names.js';
 import { h } from '../lib/dom.js';
 import { loadJSON } from '../lib/data.js';
@@ -38,7 +38,7 @@ for (const details of container.querySelectorAll('details.tf-group')) {
     for (const li of block.querySelectorAll('li')) {
       const a = li.querySelector('a');
       const n = Number(new URL(a.getAttribute('href'), location.origin).searchParams.get('pose'));
-      rows.push({ n, name: a.textContent.replace(/^Pose \d+ · /, ''), ...readNameLine(li.querySelector('.tf-ko')), stance: li.dataset.stance || '' });
+      rows.push({ n, name: a.textContent.replace(/^Movements? [^·]+ · /, ''), ...readNameLine(li.querySelector('.tf-ko')), stance: li.dataset.stance || '' });
       rowEls.set(`${key}|${id}|${n}`, li);
       items.push({ li, n, cueEl: null, heldEl: null });
     }
@@ -47,7 +47,7 @@ for (const details of container.querySelectorAll('details.tf-group')) {
   }
   model.groups.push(group);
 }
-const totals = { poses: new Set([...rowEls.keys()].map((k) => k.split('|').slice(1).join(':'))).size, forms: formOptions.length, groups: model.groups.length };
+const totals = { forms: formOptions.length, groups: model.groups.length };
 const staticOrder = [...groupEls.values()].map((g) => g.details);
 
 let state = { ...DEFAULT_FINDER }, previous = null;
@@ -120,6 +120,13 @@ function syncControls() {
   filtersToggle.textContent = used ? `Filters (${used} on)` : 'Filters';
 }
 
+/** Kihap is explained once, at the first pose in view that has one. In a closed group nobody would see it. */
+const kihapMeaning = h('span', { class: 'tf-meaning' }, ' (a short shout)');
+function explainKihap() {
+  const first = [...container.querySelectorAll('.tf-kihap')].find((el) => el.closest('details').open && !el.closest('[hidden]'));
+  if (first) first.parentNode.insertBefore(kihapMeaning, first.nextSibling); else kihapMeaning.remove();
+}
+
 function apply() {
   // Groups are reordered by moving their elements; keep keyboard focus on the
   // same result link if a move (not a hide) would otherwise drop it.
@@ -134,7 +141,7 @@ function apply() {
     const g = view.groups.find((x) => x.key === key);
     details.hidden = !g;
     if (!g) continue;
-    countEl.textContent = view.filtered ? `${g.poses} matching pose${g.poses === 1 ? '' : 's'} · ${g.forms.length} form${g.forms.length === 1 ? '' : 's'}` : original;
+    countEl.textContent = view.filtered ? `${timesWords(g.poses)} · ${g.forms.length} form${g.forms.length === 1 ? '' : 's'}` : original;
     if (view.filtered) {
       if (g.open && !details.open) { details.open = true; openedByFilter.add(key); }
     } else if (openedByFilter.has(key)) { details.open = false; }
@@ -151,7 +158,7 @@ function apply() {
       }
       if (f && f.hidden) {
         const name = formOptions.find((x) => x.id === f.id)?.name || f.id;
-        const label = `Show all ${f.rows.length} poses in ${name}`;
+        const label = `Show all ${f.rows.length} in ${name}`;
         if (!ref.button) {
           ref.button = h('button', { type: 'button', class: 'link-btn tf-show-all', on: { click: () => {
             expanded.add(`${key}|${f.id}`);
@@ -174,6 +181,7 @@ function apply() {
   setHidden(howTo, !how, summary);
   if (!view.filtered) openedByFilter = new Set();
   document.documentElement.classList.toggle('searching', view.filtered);
+  explainKihap();
   empty.hidden = !(view.filtered && !view.groups.length);
   $('tf-empty-more').hidden = $('tf-empty-cues').hidden = empty.hidden || state.cues || !state.q.trim();
   $('tf-library').href = `/forms.html${state.q.trim() ? `?q=${encodeURIComponent(state.q.trim())}` : ''}`;
@@ -216,6 +224,7 @@ $('tf-empty-clear').addEventListener('click', clear);
 // The pressed button goes away with its box: the count beside the search says what happens next.
 $('tf-empty-cues').addEventListener('click', () => { controller.choose({ cues: true, q: input.value }); focusTarget(summary, { scroll: true, scrollTarget: controls }); });
 filtersButton(filtersToggle);
+container.addEventListener('toggle', explainKihap, true);   // “toggle” does not bubble
 
 controls.hidden = false;
 controller.start();

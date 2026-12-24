@@ -2,7 +2,9 @@ import {h} from './dom.js';
 import {icon} from './icons.js';
 import {getLearningService,learningMessage} from './learning-service.js';
 import {learningUrl,resumePose,studiedDate,daysAgo,isEarlierDay} from './learning-model.js';
+import {placeOfTotal} from './saved-place.js';
 import {keepFocus,setHidden} from './focus-keep.js';
+import {titleOf} from './form-name.js';
 
 /* Saving controls while a change is pending stay focusable: they are marked
    aria-disabled (styled like disabled) rather than natively disabled, because a
@@ -17,25 +19,25 @@ const busyAttrs=state=>({disabled:!canSave(state),'aria-disabled':savingBusy(sta
 
 export function saveFormButton(form,record,state,service) {
  const saved=!!record?.saved;
- return h('button',{type:'button',class:`btn btn-secondary btn-sm save-form${saved?' is-saved':''}`,'aria-pressed':String(saved),'aria-label':`${saved?'Unsave':'Save'} ${form.name}`,'data-fk':`save:${form.id}`,'data-learning-key':`save:${form.id}`,...busyAttrs(state),
+ return h('button',{type:'button',class:`btn btn-secondary btn-sm save-form${saved?' is-saved':''}`,'aria-pressed':String(saved),'aria-label':`${saved?'Unsave':'Save'} ${titleOf(form)}`,'data-fk':`save:${form.id}`,'data-learning-key':`save:${form.id}`,...busyAttrs(state),
   on:{click:()=>{if(readyToSave(service))service.update(form.id,{saved:!service.get(form.id)?.saved});}}},icon('bookmark'),saved?'Saved':'Save form');
 }
 /** The day in plain words; the exact date is in the element for software and as a tooltip. */
 export const studiedTime=(date,now=new Date())=>h('time',{datetime:date.toISOString(),title:date.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})},daysAgo(date,now));
-/** "Last studied 3 days ago: pose 5 of 20", with only the parts that are known. */
+/** "Last studied 3 days ago: movement 5 of 18", with only the parts that are known. */
 function lastStudied(record){
- const date=studiedDate(record),pose=record?.last_pose!=null?`: pose ${record.last_pose+1} of ${record.pose_count}`:'';
- return date?['Last studied ',studiedTime(date),pose]:pose?[`Last studied${pose}`]:null;
+ const date=studiedDate(record),words=record?.last_pose!=null?placeOfTotal(record.form_id,record.last_pose):'',place=words&&`: ${words}`;
+ return date?['Last studied ',studiedTime(date),place]:place?[`Last studied${place}`]:null;
 }
 export const openLabel=record=>record.last_pose!==null?'Resume lesson':'Open lesson';
 export function learningCard(form,record,state,service) {
  return h('article',{class:'learning-card','data-form':form.id},
   form.thumbnail?h('img',{src:form.thumbnail.src,width:form.thumbnail.width,height:form.thumbnail.height,alt:'',loading:'lazy',decoding:'async'}):null,
-  h('div',{class:'learning-card-body'},h('p',{class:'section-label'},`${form.organization}${record.practised?' · Practiced':''}`),h('h3',{},form.name),
+  h('div',{class:'learning-card-body'},h('p',{class:'section-label'},`${form.organization}${record.practised?' · Practiced':''}`),h('h3',{},titleOf(form)),
    h('p',{},lastStudied(record)||(record.saved?'Saved for later':'Marked as practiced')),
-   h('div',{class:'learning-card-actions'},h('a',{class:'btn btn-primary btn-sm','data-fk':`open:${form.id}`,'aria-label':`${openLabel(record)}: ${form.name}`,href:learningUrl(form.id,record)},openLabel(record)),saveFormButton(form,record,state,service)),
+   h('div',{class:'learning-card-actions'},h('a',{class:'btn btn-primary btn-sm','data-fk':`open:${form.id}`,'aria-label':`${openLabel(record)}: ${titleOf(form)}`,href:learningUrl(form.id,record)},openLabel(record)),saveFormButton(form,record,state,service)),
    record.last_pose!==null||record.practised?h('button',{type:'button',class:'link-btn reset-learning','data-fk':`reset:${form.id}`,'data-learning-key':`reset:${form.id}`,...busyAttrs(state),
-    on:{click:()=>{if(!readyToSave(service))return;if(confirm(`Clear your study position and practiced mark for ${form.name}? Your saved-form choice will stay.`)&&readyToSave(service))service.update(form.id,{reset:true});}}},'Clear progress'):null));
+    on:{click:()=>{if(!readyToSave(service))return;if(confirm(`Clear your place and the practiced mark for ${titleOf(form)}? A saved form stays saved.`)&&readyToSave(service))service.update(form.id,{reset:true});}}},'Clear progress'):null));
 }
 export function mountLessonLearning({id,title,count,player}) {
  const service=getLearningService(),holder=h('section',{class:'lesson-learning','aria-label':'Saved form and lesson progress'}),actions=h('div',{class:'learning-card-actions'}),position=h('p'),said=h('p',{role:'status'}),status=h('p',{role:'status',class:'learning-storage-note'}),retry=h('button',{type:'button',class:'btn btn-secondary btn-sm',hidden:true,on:{click:()=>service.retry()}},'Retry saving');
@@ -81,7 +83,7 @@ export function mountLessonLearning({id,title,count,player}) {
    on:{click:()=>setPractised(true,AGAIN)}},'I practiced it again today'):null].filter(Boolean)),
   {fallback:()=>status});
   const words=lastStudied(record);
-  position.replaceChildren(...(words?[...words,'.']:['Your study position is saved when you use the lesson controls.']));
+  position.replaceChildren(...(words?[...words,'.']:['Your place is saved when you use the lesson controls.']));
   const message=learningMessage(state);if(status.textContent!==message)status.textContent=message;   // the same words written again would be read out again
   setHidden(retry,!state.error,status);   // a focused Retry hands focus to the status
   if(!ready&&saving){

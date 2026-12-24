@@ -237,11 +237,14 @@ export function findView(model, state, options) {
   return view;
 }
 
+/** How often a technique comes. (Not “movements”: a movement with two kicks counts twice.) */
+export const timesWords = (n) => (n === 1 ? 'once' : `${n} times`);
+
 /** Polite live summary. `cueStatus` ('idle' | 'loading' | 'ready' | 'error')
  *  only matters when the visitor asked for spoken instructions: until the data
  *  is in, the text says the results are named techniques only. */
 export function summaryText(view, state, totals, cueStatus = 'idle') {
-  if (!view.filtered) return `${totals.groups} techniques in ${totals.poses} study poses, from all ${totals.forms} lessons.`;   // as scripts/build-technique-index.mjs writes it into the page
+  if (!view.filtered) return `${totals.groups} techniques from all ${totals.forms} lessons.`;   // as scripts/build-technique-index.mjs writes it into the page
   const searching = Boolean(state.cues && state.q.trim() && !view.exactForms.length);
   // ATA's sheets have a name of their own for one stance (the column “Stance”).
   const [ours, sheet] = Object.values(STANCE_NAMES.ata).find(([, name]) => name && askedStance(state.q)?.includes(spelled(name))) || [];
@@ -250,13 +253,13 @@ export function summaryText(view, state, totals, cueStatus = 'idle') {
     ? (cueStatus === 'error' ? ' Named techniques only: spoken instructions could not load.' : ' Named techniques only for now: spoken instructions are loading.')
     : '';
   if (!view.groups.length) {
-    if (searching && cueStatus === 'ready') return `No study poses match in technique names or spoken instructions.${stance}`;
-    return `No study poses match.${stance}${namesOnly}`;
+    if (searching && cueStatus === 'ready') return `No movements match in technique names or spoken instructions.${stance}`;
+    return `No movements match.${stance}${namesOnly}`;
   }
   const q = state.q.trim();
   const viaCues = searching && cueStatus === 'ready' && view.cueOnly ? ` (${view.cueOnly} only in spoken instructions)` : '';
-  return `${view.poses} study pose${view.poses === 1 ? '' : 's'} in ${view.forms} form${view.forms === 1 ? '' : 's'}`
-    + `, ${view.groups.length} technique group${view.groups.length === 1 ? '' : 's'}${q ? ` matching “${q}”` : ''}${viaCues}.${stance}${namesOnly}`;
+  return `Found ${timesWords(view.poses)} in ${view.forms} form${view.forms === 1 ? '' : 's'}`
+    + `, ${view.groups.length} technique${view.groups.length === 1 ? '' : 's'}${q ? ` matching “${q}”` : ''}${viaCues}.${stance}${namesOnly}`;
 }
 
 /** Canonical state: whatever a shared link of this state would read back. */

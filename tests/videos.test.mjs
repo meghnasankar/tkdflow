@@ -135,7 +135,7 @@ const MOMENTS = {
 };
 
 test('every verified time stamp opens its video at that second, as one clearly named link', () => {
-  const names = {'taegeuk-1': 'Taegeuk Il Jang', 'taegeuk-8': 'Taegeuk Pal Jang', 'koryo': 'Koryo', 'songahm-1': 'Songahm 1', 'tokyo-2020': 'the Tokyo 2020 final'};
+  const names = {'taegeuk-1': 'Taegeuk 1', 'taegeuk-8': 'Taegeuk 8', 'koryo': 'Koryo', 'songahm-1': 'Songahm 1', 'tokyo-2020': 'the Tokyo 2020 final'};
   let total = 0;
   for (const c of cards) {
     const v = VERIFIED[c.id], prompts = c.body.slice(c.body.indexOf('<ul class="vg-prompts"'), c.body.indexOf('</ul>'));

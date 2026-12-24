@@ -2,7 +2,8 @@ import {mountLessonLearning} from '../lib/learning-ui.js';
 import {mountLessonHelp} from '../lib/lesson-help-ui.js';
 import {LessonTimeline,replayWindow} from '../animation/lesson-timeline.js';
 import {framingInSlices,directionName} from '../animation/camera-rig.js';
-import {officialLabel,fullName,poseDescription,poseUrl,poseLinkProblemText,handlePlayerKey,timelineKeyStep,createPoseHistory,createLifecyclePause,copyText,copyStatusText,sharePose} from '../lib/lesson-nav.js';
+import {officialLabel,fullName,poseDescription,poseUrl,poseLinkProblemText,handlePlayerKey,timelineKeyStep,createPoseHistory,createStudyHistory,createLifecyclePause,copyText,copyStatusText,sharePose} from '../lib/lesson-nav.js';
+import {ofTotal,placeName} from '../lib/place-words.js';
 import {h,replaceChildren} from '../lib/dom.js';
 import {loadJSON} from '../lib/data.js';
 import {narratedMotion,narrationProblem} from '../animation/narrated-motion.js';
@@ -20,6 +21,8 @@ import {createPoseMore} from '../lib/pose-more.js';
 import {sayLost,sayNoFloor} from '../lib/lost-files.js';
 import {cameraKeyAction,applyCameraAction,BUTTON_ACTIONS} from '../animation/camera-input.js';
 export async function mountLesson({POSES,LESSON,MOTION}){
+/** What a pose is called in a sentence: “movement 10 (kick)”, “the ready position”. */
+const TOTAL=Math.max(...POSES.flatMap(pose=>pose.official||[])),placeOf=index=>placeName(officialLabel(POSES[index]),index);
 let narration=null;
 try{narration=await loadJSON(`/data/narration/${LESSON.id}.json`,{timeoutMs:6000,validate:data=>narrationProblem(data,MOTION,LESSON.id)});MOTION=narratedMotion(MOTION,narration,LESSON.id);}catch{/* The visual study aid remains usable when recorded voice is unavailable. */}
 const {DURATION}=MOTION,lessonPath=`/${LESSON.id}.html`;
@@ -112,7 +115,7 @@ async function showPerformer(){
 function performerReady(){$('character-loading').hidden=true;viewReady=true;playable(true);offerStart();sayQuiet();}
 function noPerformer(reason){
  // Its files did not arrive: a reload helps, and the loading line says so. Anything else is a browser that can't show 3D.
- if(reason?.lost)sayLost($('character-loading'),'The performer did not download. You can still read every pose below.');else{$('character-loading').hidden=true;$('lesson-fallback').hidden=false;}
+ if(reason?.lost)sayLost($('character-loading'),'The performer did not download. You can still read every movement below.');else{$('character-loading').hidden=true;$('lesson-fallback').hidden=false;}
  playable(true);canvas.hidden=true;$('player-region').classList.add('no-view');sayQuiet();cameraControls().forEach(control=>{control.disabled=true;});if(startButton)startButton.disabled=true;if(startOverlay)startOverlay.hidden=true;
 }   // (clean-main port of the Play change to animation-unavailable.js: never offer "Play lesson" for an animation that can't play)
 /* ── camera: focus buttons, camera buttons and keys; announced once it settles ── */
@@ -126,8 +129,23 @@ function cameraChanged(state,reason){
 }
 function cameraAction(action){const cam=view?.camera;if(!cam||!applyCameraAction(cam.rig,action))return false;cam.changed('action');return true;}
 let studyScroll=0;
-/* “Full screen” (Study view in this file and in the stylesheet): the player fills the window. There the voice button stands with the others: on the small picture of a phone it would lie over “Play lesson”. */
-function setStudy(on){if(on)studyScroll=scrollY;document.body.classList.toggle('lesson-study',on);if(on)effectsButton.before(voiceButton);else canvas.after(voiceButton);$('study-view').setAttribute('aria-pressed',String(on));$('study-word').textContent=on?'Leave full screen':'Full screen';if(!on)window.scrollTo({top:studyScroll,behavior:'instant'});requestFrame();}
+/* “Full screen” (Study view in this file and in the stylesheet): the player fills the window. Its button lies on the picture, in the lower corner on the
+   page and in the upper one in full screen, where it leads out again. The two buttons for the sound stand with the other controls there: on the small
+   picture of a phone the voice would lie over “Play lesson”. On the page the effects are under “More”. */
+/** The list of the movements is a box that scrolls: its line for this pose stays in sight. In full screen the box is away, so it follows when it is back. */
+function showInList(index){
+ const list=$('move-list'),active=list.children[index];if(!active)return;
+ const top=active.offsetTop;if(top<list.scrollTop||top+active.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=top-list.clientHeight/2+active.offsetHeight/2;
+}
+function showStudy(on){
+ if(on)studyScroll=scrollY;document.body.classList.toggle('lesson-study',on);
+ if(on)$('study-sound').append(voiceButton,effectsButton);else{canvas.after(voiceButton);$('btn-replay-move').after(effectsButton);}
+ $('study-word').textContent=on?'Leave full screen':'Full screen';if(!on){window.scrollTo({top:studyScroll,behavior:'instant'});showInList(player.index);}requestFrame();
+}
+/* Back on a phone leaves full screen, not the lesson: full screen has an entry of its own in the history of the browser (createStudyHistory). */
+const inStudy=()=>document.body.classList.contains('lesson-study');
+const studyHistory=createStudyHistory({win:window,isOn:inStudy,onChange:on=>{if(on===inStudy())return;if(mat.on)mat.show(false);showStudy(on);sayHandsFree();}});
+function setStudy(on){if(on===inStudy())return;if(on)studyHistory.enter();showStudy(on);if(!on)studyHistory.leave();}
 /* ── status line: deep-link problems and copy results ── */
 let status = { kind: null, pose: null };
 function setStatus(text, kind = null, pose = null) {
@@ -222,7 +240,7 @@ function begin(part){
  if(mat.on&&!$('player-region').contains(document.activeElement))$('btn-play').focus({preventScroll:true});   // (“Practice this part” is behind the large view now)
 }
 let fromPage=false;   // the large view was opened from the page, not from full screen
-function openMat(){if(mat.on)return;fromPage=!document.body.classList.contains('lesson-study');if(fromPage)setStudy(true);mat.show(true);}
+function openMat(){if(mat.on)return;fromPage=!inStudy();if(fromPage)setStudy(true);mat.show(true);}
 function closeMat(){const inside=$('player-region').contains(document.activeElement);mat.show(false);if(fromPage){setStudy(false);showView(true,0);}sayHandsFree();requestFrame();if(inside)$('btn-play').focus({preventScroll:true});}   // (it may have been opened from the list of poses, far below the player)
 /** On every frame: the number of the countdown, with its beep, and how much of the pause is left. */
 function sayHandsFree(){
@@ -264,9 +282,10 @@ function sayPractice(){
  const some=area(),repeat=mode()==='repeat',waits=mode()==='wait',one=repeat&&!some,done=step&&moveDone(here()),again=done&&!!scope()&&moveAt(moves,player.index)===scope().to,next=done&&!again&&!player.atEnd;
  put('play-label',player.playing?'Pause':one?'Repeat':again?'Again':next?'Next move':'Play');
  $('btn-play').setAttribute('aria-label',player.playing?'Pause':one?'Repeat this move':again?`Play ${practiced()} again`:next?'Play the next move':some?`Play ${practiced()}`:player.atEnd&&!(step&&chosen)?'Replay from the start':'Play');   // (a last pose that was chosen is played first)
- if(startButton){const words=some?`Play ${practiced()}`:one?'Repeat this move':'Play lesson';startButton.setAttribute('aria-label',words);startButton.querySelector('.lesson-start-label').textContent=words;}
+ if(startButton){const back=practice==='on'&&chosen&&player.index>0&&!!POSES[player.index].official,words=some?`Play ${practiced()}`:one?'Repeat this move':back?`Go on from ${moveName(POSES,moves[moveAt(moves,player.index)])}`:'Play lesson';   // (back: the lesson opened where it was left; “Play lesson” would sound like the beginning)
+  startOverlay.classList.toggle('is-back',back);startButton.setAttribute('aria-label',words);startButton.querySelector('.lesson-start-label').textContent=words;}
  put('practice-note',waits?`Waits ${pause} seconds after each move, then goes on by itself.${scope()?` Repeats ${inFull()}${some?.n?',':''} until you stop it.`:''}`:repeat?`Repeats ${inFull()}${area()?.n?',':''} until you stop it.`:!step?'':practice==='repeat'||(some&&some.from===some.to)?`Plays ${practiced()} once and stops.`:some?`Stops after each move of ${practiced()}, then begins again.`:'Stops after each move. “Next move” plays the next one.');
- $('practice-note').hidden=mode()==='on';$('speed-note').hidden=mode()!=='on';
+ $('practice-note').hidden=mode()==='on';
  $('btn-step').setAttribute('aria-checked',String(step));$('btn-step').querySelector('.step-words').textContent=step&&pause?`One move, ${pause} s pause`:'One move at a time';
  $('next-move').value=step?String(pause):'on';$('btn-count').setAttribute('aria-checked',String(counts()));
  for(const [id,way] of [['btn-prev','Previous'],['btn-next','Next']])$(id).setAttribute('aria-label',`${way} ${flows()?'move':'pose'}`);
@@ -290,11 +309,11 @@ function go(way){
 /* ── what the link below the player leads to: the pose, or the part that is practiced ── */
 function place(){
  const index=player.index,some=area()?.whole?null:area();
- return some?{words:some.n?practiced():some.words,say:inFull(),url:poseUrl(window.location.origin,index,lessonPath,partQuery(some)),some}:{words:`pose ${index+1}`,say:`pose ${index+1}: ${fullName(POSES[index])}`,url:poseUrl(window.location.origin,index,lessonPath)};
+ return some?{words:some.n?practiced():some.words,say:inFull(),url:poseUrl(window.location.origin,index,lessonPath,partQuery(some)),some}:{words:placeOf(index),say:`${placeOf(index)}: ${fullName(POSES[index])}`,url:poseUrl(window.location.origin,index,lessonPath)};
 }
 function sayPlace(){
- const {words,url,some}=place(),link=$('pose-link'),kind=some?some.n?'part':'':'pose';
- link.href=url;put('pose-link',`Link to ${words}`);put('btn-copy-link',`Copy ${kind} link`.replace('  ',' '));put('btn-share-pose',`Share this ${kind||'choice'}`);
+ const {words,url,some}=place(),link=$('pose-link'),kind=some?some.n?'part':'':POSES[player.index].official?'movement':'';
+ link.href=url;put('pose-link',`Link to ${words}`);put('btn-copy-link',`Copy ${kind} link`.replace('  ',' '));put('btn-share-pose',`Share this ${kind||(some?'choice':'position')}`);
 }
 /* “More” lies over the buttons below it, so it closes when somebody goes on to something else: with Tab, with a press outside it, or with Escape.
    (Safari gives a pressed button no focus: a focus that goes nowhere says nothing.) */
@@ -318,22 +337,21 @@ function render({index,playing,cause,time}) {
   loadEffects();voice.update({time,playing:sounding(),rate:player.rate});effects.update({time,playing:sounding(),rate:player.rate});
   if(index!==previousIndex)floor?.mark(index);
   const pose=POSES[index],label=officialLabel(pose),turn=narration?.cues[index]?.turn||turnFact(MOTION.referencePlans?.[index],MOTION.referencePlans?.[index-1]),changed=index!==previousIndex;
-  canvas.setAttribute('aria-label',poseDescription(pose,index,POSES.length));
+  canvas.setAttribute('aria-label',poseDescription(pose,index));
   canvas.dataset.playing=String(playing);
   $('lesson-progress').value=String(time);
-  $('lesson-progress').setAttribute('aria-valuetext',`${time.toFixed(2)} of ${DURATION.toFixed(2)} seconds, pose ${index+1}: ${pose.name}`);
+  $('lesson-progress').setAttribute('aria-valuetext',`${time.toFixed(2)} of ${DURATION.toFixed(2)} seconds, ${pose.official?`${placeOf(index)}: `:''}${pose.name}`);
   $('lesson-clock').textContent=`${time.toFixed(2)} / ${DURATION.toFixed(2)} s`;
   if (changed || previousPlaying!==playing || (cause!=='tick'&&cause!=='rate')) {
     if(status.kind==='problem'&&MANUAL_CAUSES.has(cause))setStatus('');
     if((status.kind==='copy'||status.kind==='copy-failed')&&status.pose!==place().url)setStatus('');
-    put('move-counter',`Pose ${index+1} of ${POSES.length}${label?` · ${label}`:''}${turn?` · Turn ${turn.side} ${turn.degrees}°`:''}${slowNote(pose.desc)}`);
+    put('move-counter',`${label?ofTotal(label,TOTAL):index?'End':'Ready'}${turn?` · Turn ${turn.side} ${turn.degrees}°`:''}${slowNote(pose.desc)}`);
     putName(pose);
     if(changed){const names=namesOf(pose),said=nodes=>nodes.map(n=>n.textContent??n).join('');if(said(names)!==said([...$('move-korean').childNodes]))replaceChildren($('move-korean'),...names);$('move-korean').classList.toggle('has-two',(pose.korean||'').includes(' · '));}   // the same name twice (Koryo 3 and 4) is said once
     if(changed)poseMore.show(index);poseMore.hold(playing);
     put('voice-instruction',narration?.cues[index]?.text||'');
     document.querySelectorAll('.move-row').forEach((row,i)=>{if(i===index)row.setAttribute('aria-current','step');else row.removeAttribute('aria-current');});
-    const list=$('move-list'),active=list.children[index];
-    if(active){const top=active.offsetTop;if(top<list.scrollTop||top+active.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=top-list.clientHeight/2+active.offsetHeight/2;}
+    showInList(index);
     const play=$('btn-play');play.setAttribute('aria-pressed',String(playing));sayPractice();
     const focused=document.activeElement;
     $('btn-prev').disabled=$('btn-first').disabled=index===0;
@@ -363,6 +381,7 @@ function showView(controls = false, wait = 350) {
 }
 
 function buildList() {
+  const firstKihap = POSES.findIndex((pose) => pose.kihap);   // the word is explained once, where it comes first
   replaceChildren($('move-list'), ...POSES.map((pose, i) => {
     const label = officialLabel(pose), part = parts.find((p) => p.poses[0] === i), segment = pose.segment && `Segment\u00a0${pose.segment}`;   // (on a narrow phone the number does not stand alone on a line)
     return h('li', {},
@@ -372,7 +391,7 @@ function buildList() {
       h('button', { type: 'button', class: 'move-row', on: { click: () => { choose(() => player.select(i)); showView(); } } },
         h('span', { class: 'move-num', 'aria-hidden': 'true' }, pose.official ? pose.official.join('–') : (i === 0 ? 'R' : 'E')),
         h('span', { class: 'move-row-body' },
-          h('span', { class: 'move-row-name' }, pose.name, alsoName(pose), pose.kihap ? h('span', { class: 'kihap-badge' }, h('span', { lang: 'ko' }, '기합'), ' kihap') : null,
+          h('span', { class: 'move-row-name' }, pose.name, alsoName(pose), pose.kihap ? h('span', { class: 'kihap-badge' }, h('span', { lang: 'ko' }, '기합'), ' kihap') : null, i === firstKihap ? h('span', { class: 'kihap-meaning' }, ' (a short shout)') : null,
             h('span', { class: 'sr-only' }, label ? `, ${label}` : '')),
           h('span', { class: 'move-row-kr' }, namesOf(pose))),
         h('span', { class: 'move-row-dir', 'aria-hidden': 'true' }, pose.dir+'\uFE0E')));   // (as text: an iPhone draws some of these arrows as blue pictures)
@@ -385,7 +404,7 @@ const poseHistory = createPoseHistory({
   player,
   count: POSES.length,
   onProblem: (problem) => {
-    if (problem) setStatus(poseLinkProblemText(problem, POSES.length), 'problem');
+    if (problem) setStatus(poseLinkProblemText(problem), 'problem');
     else if (status.kind === 'problem') setStatus('');
   },
   elsewhere: partOfLink,
@@ -404,8 +423,8 @@ function slowNote(desc){const s=/Slow: (about \d+ seconds)/.exec(desc||'');retur
 function replayStatus(cause,index){
   const el=$('replay-status');if(!el)return;
   const move=()=>moveName(POSES,moves[moveAt(moves,index)]);
-  if(cause==='move-replay')el.textContent=step?`Replaying ${move()}.`:`Replaying pose ${index+1}: ${POSES[index].name}.`;
-  else if(cause==='move-ended')el.textContent=step?`Stopped after ${move()}: ${POSES[index].name}. ${scope()&&moveAt(moves,index)===scope().to?`Play begins ${practiced()} again.`:'“Next move” plays the next one.'}`:`Paused on pose ${index+1}: ${POSES[index].name}.`;
+  if(cause==='move-replay')el.textContent=step?`Replaying ${move()}.`:`Replaying ${placeOf(index)}: ${POSES[index].name}.`;
+  else if(cause==='move-ended')el.textContent=step?`Stopped after ${move()}: ${POSES[index].name}. ${scope()&&moveAt(moves,index)===scope().to?`Play begins ${practiced()} again.`:'“Next move” plays the next one.'}`:`Paused on ${placeOf(index)}: ${POSES[index].name}.`;
   else if(cause==='play'&&(flows()||player.lead))el.textContent=[mode()==='repeat'||(flows()&&scope())?`Repeating ${inFull()}.`:'',mode()==='wait'?`Waits ${pause} seconds after each move.`:'',player.lead?`Starts in ${COUNT} seconds.`:''].filter(Boolean).join(' ');
   else if(cause==='ended'){
     const [note='',name='']=[...$('lesson-offer').children].map(part=>part.textContent);   // “Next form”, “Taegeuk Yi Jang”, or “Last WT form here”, “All WT forms”
@@ -514,14 +533,14 @@ function init() {
   document.querySelectorAll('[data-lesson-focus]').forEach(button=>button.addEventListener('click',()=>{cameraAction({type:'focus',focus:button.dataset.lessonFocus});showView();}));
   document.querySelectorAll('[data-camera]').forEach(button=>button.addEventListener('click',()=>{cameraAction(BUTTON_ACTIONS[button.dataset.camera]);showView(false,['reset','behind'].includes(button.dataset.camera)?350:1500);}));   // an arrow is pressed several times: the page stays with it until the last press
   floorBox.addEventListener('toggle',openFloor);openFloor();   // (it may have been opened before this script had arrived)
-  $('study-view').addEventListener('click',()=>setStudy(!document.body.classList.contains('lesson-study')));
+  $('study-view').addEventListener('click',()=>setStudy(!inStudy()));
   effectsButton.addEventListener('click',()=>{setEffects(!effects.enabled);settings.keep('effects',effects.enabled);loadEffects();effects.update({time:player.time,playing:sounding(),rate:player.rate});requestFrame();});
   voiceButton.addEventListener('click',()=>{setVoice(!voice.enabled);settings.keep('voice',voice.enabled);});
   $('btn-voice-on').addEventListener('click',()=>{setVoice(true);settings.keep('voice',true);});
   $('btn-without-voice').addEventListener('click',()=>setVoice(false));
   tools.addEventListener('focusout',e=>{if(e.relatedTarget&&!tools.contains(e.relatedTarget))tools.open=false;});
   document.addEventListener('click',e=>{if(!tools.contains(e.target))tools.open=false;});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&closeTools())return;if(e.key==='Escape'&&mat.on){closeMat();return;}if(e.key==='Escape'&&document.body.classList.contains('lesson-study')){setStudy(false);$('study-view').focus();}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&closeTools())return;if(e.key==='Escape'&&mat.on){closeMat();return;}if(e.key==='Escape'&&inStudy()){setStudy(false);$('study-view').focus();}});
   $('pose-link').addEventListener('click', onPoseLinkClick);
   $('btn-copy-link').addEventListener('click', onCopyClick);
   $('about-form')?.addEventListener('click', onNewsClick);
@@ -530,10 +549,11 @@ function init() {
   // Somebody presses, drags or steps (a mere scroll is none of these): from now on the whole voice is worth its data, and Play starts at once from any pose.
   for (const type of ['click', 'input', 'keydown']) document.querySelector('.lesson-layout')?.addEventListener(type, voice.expect, { capture: true });
   render({ index:0,from:0,playing:false,cause:'init',time:0 });
+  studyHistory.start();
   poseHistory.start(); // applies ?pose=N or ?part=N (paused) and listens for back/forward
   if (early !== 'on' && practice === 'on') setPractice(early);
   mountFormDays({ id: LESSON.id, onPractice: practiceNow });
-  mountLessonLearning({id:LESSON.id,title:LESSON.title||document.querySelector('h1').textContent,count:POSES.length,player});
+  mountLessonLearning({id:LESSON.id,title:lessonTitle(),count:POSES.length,player});
   mountLessonHelp({id:LESSON.id,title:lessonTitle(),count:POSES.length,player,poseName:i=>POSES[i]?.name||''});
   lifecycle.start();
   viewReady||=!!view?.ready;playable(viewReady||canvas.hidden);offerStart();   // (also covers a character that was ready before the page finished wiring up)
@@ -545,6 +565,6 @@ function init() {
 init();
 showPerformer();
 
-function lessonTitle(){return LESSON.title||document.querySelector('h1')?.firstChild?.textContent?.trim()||'this lesson';}
+function lessonTitle(){return document.querySelector('h1')?.firstChild?.textContent?.trim()||'this lesson';}
 function indexForReplay(){return !!narration&&player.index>0&&!player.atEnd;}   // (with the sound off as well: the move was skipped)
 }

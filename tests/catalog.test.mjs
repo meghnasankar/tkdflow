@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import {
   applyState, facetCounts, stateFromParams, stateToParams, DEFAULT_STATE, matchesQuery, destinationFor, formRecordProblem, normalize, matchRank, firstWtForm, sortForms,
 } from '../js/lib/catalog.js';
+import { titleOf } from '../js/lib/form-name.js';
 
 const forms = JSON.parse(readFileSync(new URL('../data/forms.json', import.meta.url), 'utf8'));
 const S = (over) => ({ ...DEFAULT_STATE, ...over });
@@ -35,8 +36,8 @@ test('search matches Korean names, ids and ignores case/hyphens/spacing', () => 
 });
 
 test('sorting changes the order', () => {
-  const byName = names(applyState(forms, S({ sort: 'name' })));
-  assert.deepEqual(byName, [...byName].sort((a, b) => a.localeCompare(b)));
+  const sorted = applyState(forms, S({ sort: 'name' })), byName = names(sorted), shown = sorted.map(titleOf);
+  assert.deepEqual(shown, [...shown].sort((a, b) => a.localeCompare(b)), 'by the name on the card: Taegeuk 1 to 8 stand in order');
   const hard = applyState(forms, S({ sort: 'difficulty-desc' }));
   assert.ok(hard[0].difficulty >= hard.at(-1).difficulty);
   const moves = applyState(forms, S({ sort: 'moves-asc' }));
@@ -180,7 +181,7 @@ test('partial names put the closest name match first, without changing what matc
 });
 
 test('a chosen sort, filters, exact names and the URL are unchanged by search ranking', () => {
-  const byName = applyState(forms, S({ q: 'won', sort: 'name' })).map((f) => f.name);
+  const byName = applyState(forms, S({ q: 'won', sort: 'name' })).map(titleOf);
   assert.deepEqual(byName, [...byName].sort((a, b) => a.localeCompare(b)), 'name sort still wins over ranking');
   assert.deepEqual(applyState(forms, S({ q: 'do', org: 'itf' })).map((f) => f.category), applyState(forms, S({ q: 'do', org: 'itf' })).map(() => 'itf'));
   assert.equal(applyState(forms, S({ q: 'do', org: 'itf' }))[0].id, 'do-san');
@@ -213,7 +214,7 @@ test('the belt filter says colours are typical, not a school rule, and links to 
   const group = html.slice(html.indexOf('<legend>Belt color</legend>') - 80, html.indexOf('id="level-options"'));
   assert.match(group, /<fieldset class="filter-group" aria-describedby="belt-note">/);
   assert.match(group, /<p class="filter-note" id="belt-note">[^<]*not a rule[^<]*<a href="\/school-forms\.html">/);
-  assert.match(group, /Taegeuk Il Jang, the first WT form, is under White and Yellow\./, 'one form under two colors: the note says so');
+  assert.match(group, /Taegeuk 1 \(Il Jang\), the first WT form, is under White and Yellow\./, 'one form under two colors: the note says so');
 });
 
 const FIRST = { wt: 'taegeuk-1', itf: 'chon-ji', ata: 'songahm-1' };

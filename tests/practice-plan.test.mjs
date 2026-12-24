@@ -103,7 +103,7 @@ test('the parts with gaps come on three days, before anything that only fills th
   assert.deepEqual(at(sessions, 'mend'), [1, 2, 3]); assert.deepEqual(at(sessions, 'whole').slice(0, 1), [2], 'the first whole run stays where it was');
   const total = (k) => sessions.flatMap((s) => s.tasks).filter((t) => t.k === k).reduce((n, t) => n + t.m, 0); assert.ok(total('mend') > total('words'), `${total('mend')} and ${total('words')} minutes`);
   // The marks of “Test yourself” are gone when the tab is closed, so the next day needs the numbers on paper.
-  const words = (k) => plainWords(taskWords({ k, f: ['taegeuk-3'], m: 5 }, forms)); assert.match(words('check'), /write down its movement number/); assert.match(words('mend'), /the numbers you wrote down/);
+  const words = (k) => plainWords(taskWords({ k, f: ['taegeuk-3'], m: 5 }, forms)); assert.match(words('check'), /write down its number/); assert.match(words('mend'), /the numbers you wrote down/);
   // What was done counts after the days are spread again.
   let kept = newPlan(choice(plan)); for (const s of sessions.slice(0, 3)) kept = setDone(kept, s.day, true);
   assert.equal(planOf(spreadAgain(kept, '2026-12-29', forms), forms).sessions.filter((s) => !s.done).flatMap((s) => s.tasks).filter((t) => t.k === 'mend').length, 1);

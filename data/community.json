@@ -5,7 +5,7 @@
       "category": "Forms & curriculum",
       "kind": "Beginner guide",
       "title": "New to taekwondo forms? Start here",
-      "body": "How WT/Kukkiwon, ITF and ATA forms differ, how to find your school’s form, what the animation’s poses and left/right mean, and how to use the lessons.",
+      "body": "How WT/Kukkiwon, ITF and ATA forms differ, how to find your school’s form, what a movement is, what left and right mean, and how to use the lessons.",
       "url": "start-here.html",
       "tags": [
         "Beginners",
@@ -28,7 +28,7 @@
       "id": "forms",
       "category": "Forms & curriculum",
       "kind": "Study guide",
-      "title": "Find a form and study its movement sequence",
+      "title": "Find a form and learn it step by step",
       "body": "Compare WT/Kukkiwon, ITF and ATA forms, then use the full-body animation, voice instructions and a camera you can turn to any side.",
       "url": "forms.html",
       "tags": [
@@ -41,11 +41,11 @@
       "category": "Forms & curriculum",
       "kind": "Technique finder",
       "title": "Find a technique in every lesson",
-      "body": "Search blocks, strikes and kicks across all form lessons and open each lesson paused on the exact study pose.",
+      "body": "Search blocks, strikes and kicks across all form lessons and open the lesson paused at each movement that uses it.",
       "url": "techniques.html",
       "tags": [
         "All lessons",
-        "Study poses"
+        "Movements"
       ]
     },
     {
@@ -63,9 +63,9 @@
     {
       "id": "companions",
       "category": "Forms & curriculum",
-      "kind": "Lesson companion",
+      "kind": "Print or read",
       "title": "Print a form, or read it",
-      "body": "Every form lesson as a picture chart and as text: each pose with its count, turn, kihap and spoken instruction, linked to the lesson paused on it.",
+      "body": "Every form lesson as a picture chart and as text: each movement with its picture, turn, kihap and spoken instruction, and a link to that place in the lesson.",
       "url": "companions.html",
       "tags": [
         "All lessons",
@@ -77,7 +77,7 @@
       "category": "Forms & curriculum",
       "kind": "Study guide",
       "title": "Compare two forms side by side",
-      "body": "Choose two forms to see their style, series, typical belt or level and lesson counts together, with links to each lesson and its printable text.",
+      "body": "Choose two forms to see their style, typical belt or level and number of movements together, with links to each lesson and its printable text.",
       "url": "compare.html",
       "tags": [
         "All lessons",
@@ -137,7 +137,7 @@
       "category": "Forms & curriculum",
       "kind": "Study guide",
       "title": "Get ready for a belt test",
-      "body": "What a belt test usually has, a step-by-step plan with a checklist for your form, tips for the test day and answers for parents.",
+      "body": "What a belt test usually has, a step-by-step checklist for your form, tips for the test day and answers for parents.",
       "url": "belt-test.html",
       "tags": [
         "Beginners",
@@ -293,7 +293,7 @@
       "category": "Learning together",
       "kind": "Discussion guide",
       "title": "Ask one clear question at a time",
-      "body": "Use a specific form name, organization and pose link so others can understand the movement or curriculum you mean.",
+      "body": "Name the form and the organization, and add a link to the movement, so others can understand which movement or curriculum you mean.",
       "url": "community.html?category=technique-qa",
       "tags": [
         "Questions",

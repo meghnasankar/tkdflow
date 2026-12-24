@@ -1,6 +1,7 @@
 /* The questions of "Theory questions for your belt test" (theory.html). Every question is made here from data/theory.json
    (scripts/build-theory.mjs) and the word list (data/glossary.json), so a fact that is corrected there corrects its question.
    Also here: which questions make a round, their four answers, and the sheet for paper. No page in this file. */
+import { titleOf } from './form-name.js';
 import { clash, title } from './move-quiz.js';
 import { alsoCalled, choicesFor, groupWords, shuffle, tooClose } from './word-practice.js';
 
@@ -14,10 +15,7 @@ export const KINDS = Object.freeze({
 /** “5”, “11 and 30”, “5, 10, and 23” */
 const listed = (list) => (list.length < 3 ? list.join(' and ') : `${list.slice(0, -1).join(', ')}, and ${list.at(-1)}`);
 /** “Taegeuk 3 (Sam Jang)”: students know the form by its number, and the lesson has the name. Other forms have only a name. */
-export function shortName(form) {
-  const number = form.id.match(/^taegeuk-(\d)$/);
-  return number ? `Taegeuk ${number[1]} (${form.name.replace('Taegeuk ', '')})` : form.name;
-}
+export const shortName = titleOf;
 const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 const text = (answer) => ({ text: answer });
 const three = (list, random) => shuffle(list, random).slice(0, 3);
@@ -42,15 +40,15 @@ function techniqueIn(terms, org) {
 /* ── the questions about one form ──
    topic: two questions of one topic never come in one round, because one gives the other away. */
 function ofForm(form, all, called) {
-  const name = shortName(form), pose = (n, label = `See it in the lesson of ${form.name}`) => ({ href: `${form.url}?pose=${n}#player`, text: label });
-  const lesson = { href: form.url, text: `Open the lesson of ${form.name}` }, about = { href: `${form.url}#about-form`, text: `Read about ${form.name}` };
+  const name = shortName(form), pose = (n, label = `See it in the lesson of ${name}`) => ({ href: `${form.url}?pose=${n}#player`, text: label });
+  const lesson = { href: form.url, text: `Open the lesson of ${name}` }, about = { href: `${form.url}#about-form`, text: `Read about ${name}` };
   const out = [], place = all.indexOf(form), others = all.filter((f) => f !== form);
   const add = (kind, topic, q) => out.push({ id: `${form.id}:${kind}`, kind, topic: `${form.id}:${topic}`, form: form.id, ...q });
 
-  add('count', 'count', { ask: `How many movements does ${name} have?`, answer: text(String(form.moves)), why: `${form.name} has ${form.moves} movements.`, link: lesson,
+  add('count', 'count', { ask: `How many movements does ${name} have?`, answer: text(String(form.moves)), why: `${name} has ${form.moves} movements.`, link: lesson,
     wrong: (random) => three([...new Set(others.map((f) => f.moves))].filter((n) => n !== form.moves && n !== ALSO_COUNTED[form.id]), random).map((n) => text(String(n))) });
   if (form.sign) {
-    const { sign } = form, why = sign.why.replace('Its sign', `The sign of ${form.name}`), link = { href: `/glossary.html?org=wt#${sign.at}`, text: 'Read it in the word list' };
+    const { sign } = form, why = sign.why.replace('Its sign', `The sign of ${name}`), link = { href: `/glossary.html?org=wt#${sign.at}`, text: 'Read it in the word list' };
     const apart = others.filter((f) => f.sign && !SIGNS_ALIKE.some((pair) => pair.includes(f.id) && pair.includes(form.id)));
     add('sign', 'sign', { ask: `What does the sign of ${name} stand for?`, answer: text(sign.means), why, link, wrong: (random) => three(apart, random).map((f) => text(f.sign.means)) });
     add('sign-of', 'sign', { ask: `Which Taegeuk form has the sign for “${sign.means.toLowerCase()}”?`, answer: text(name), why, link, wrong: (random) => three(apart, random).map((f) => text(shortName(f))) });
@@ -63,7 +61,7 @@ function ofForm(form, all, called) {
     // “Joong-Gun is named after Ahn Joong-Gun” would be no question.
     if (who && !who.includes(form.name)) add('person', 'meaning', { ask: `Which person is ${name} named after?`, answer: text(who), why, link: about,
       wrong: (random) => three([...named.map((f) => f.stands.who).filter((w) => w && w !== who), ...named.filter((f) => PEOPLE.includes(f.id)).map((f) => f.name)], random).map(text) });
-    if (number) add('number', 'count', { ask: `What do the ${form.moves} movements of ${name} stand for?`, answer: text(number), why: `ITF teaches that the ${form.moves} movements of ${form.name} stand for ${numberOf}.`, link: about,
+    if (number) add('number', 'count', { ask: `What do the ${form.moves} movements of ${name} stand for?`, answer: text(number), why: `ITF teaches that the ${form.moves} movements of ${name} stand for ${numberOf}.`, link: about,
       // Only three patterns have such a number, too few for four answers. Turned around, it works. Do-San and Joong-Gun never stand together here: a life and an age are too close.
       choose: { ask: `In which pattern does the number of movements stand for ${numberOf}?`, answer: text(form.name) },
       wrong: (random) => three(named.filter((f) => !(LIVES.includes(f.id) && LIVES.includes(form.id))), random).map((f) => text(f.name)) });
@@ -71,9 +69,9 @@ function ofForm(form, all, called) {
   // The name of Keumgang is that of a mountain, and so is its line: one gives the other away.
   if (form.line) add('line', 'meaning', { ask: `What does the line on the floor of ${name} look like?`, answer: text(form.line.is), why: form.line.why, link: about, wrong: (random) => three(others.filter((f) => f.line), random).map((f) => text(f.line.is)) });
   // The first pattern is learned as a white belt or with the first stripe, so it isn't asked. The belt right beside the usual one is never a wrong answer: schools differ by one.
-  if (form.belt && place) add('belt', 'belt', { ask: `What is the typical belt for ${name}?`, answer: text(form.belt), why: `${form.name} is usually learned with this belt: ${lower(form.belt)}. Schools can differ.`, link: lesson,
+  if (form.belt && place) add('belt', 'belt', { ask: `What is the typical belt for ${name}?`, answer: text(form.belt), why: `${name} is usually learned with this belt: ${lower(form.belt)}. Schools can differ.`, link: lesson,
     wrong: (random) => three(others.filter((f) => Math.abs(all.indexOf(f) - place) > 1), random).map((f) => text(f.belt)) });
-  if (form.test) add('test', 'test', { ask: `Which form is always part of the Kukkiwon’s test for the ${form.test.name}?`, answer: text(name), why: `The Kukkiwon’s test for the ${form.test.name} always has ${form.name}. Another form is drawn.`,
+  if (form.test) add('test', 'test', { ask: `Which form is always part of the Kukkiwon’s test for the ${form.test.name}?`, answer: text(name), why: `The Kukkiwon’s test for the ${form.test.name} always has ${name}. Another form is drawn.`,
     link: { href: `/form-draw.html?list=${form.test.list}`, text: 'See what is drawn for this test' }, wrong: (random) => three(others.filter((f) => f.stands), random).map((f) => text(shortName(f))) });
   for (const [kind, end] of [['first', form.first], ['last', form.last]]) {
     if (!end) continue;

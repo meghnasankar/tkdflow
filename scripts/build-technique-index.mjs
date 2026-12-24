@@ -26,7 +26,9 @@ import { POSES as TAEGEUK_1 } from '../js/lessons/taegeuk-1-data.js';
 import * as TAEGEUK_1_MOTION from '../js/animation/taegeuk-1-motion.js';
 import { withNames, nameLine, spelled } from '../js/lib/move-names.js';
 import { moveNames } from './form-notes.mjs';
-import { officialLabel } from '../js/lib/lesson-nav.js';
+import { titleOf } from '../js/lib/form-name.js';
+import { officialLabel } from '../js/lib/place-words.js';
+import { timesWords } from '../js/lib/technique-finder.js';
 import { ORGS } from '../js/lib/catalog.js';
 import { withArticle } from '../js/lib/move-quiz.js';
 
@@ -88,7 +90,7 @@ export function buildTechniqueIndex(forms = JSON.parse(read('data/forms.json')))
   const order = new Map(lessons.map((f, i) => [f.id, i]));
   return {
     forms: lessons.map((f) => ({
-      id: f.id, name: f.name, style: f.category, href: `/${f.lessonUrl}`,
+      id: f.id, name: f.name, title: titleOf(f), style: f.category, href: `/${f.lessonUrl}`,
       terms: [f.id, f.name, f.koreanName, ...(f.aliases || [])],
     })),
     lessons: lessonsOut,
@@ -107,8 +109,7 @@ export function indexStats(index) {
 
 function renderRow(form, row) {
   const names = nameLine(row).map(({ text, lang }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : esc(text))).join('');
-  return `<li${row.stance ? ` data-stance="${row.stance}"` : ''}><a href="${form.href}?pose=${row.n}#player">Pose ${row.n} · ${esc(row.name)}</a>`
-    + (row.label ? ` <span class="tf-ref">${esc(row.label)}</span>` : '')
+  return `<li${row.stance ? ` data-stance="${row.stance}"` : ''}><a href="${form.href}?pose=${row.n}#player">${esc(row.label)} · ${esc(row.name)}</a>`
     + (names ? ` <span class="tf-ko">${names}</span>` : '')
     + (row.kihap ? ' <span class="tf-kihap">kihap</span>' : '')
     + '</li>';
@@ -138,11 +139,11 @@ export function renderGroups(index) {
   return index.groups.map((g) => {
     const poses = g.forms.reduce((n, f) => n + f.rows.length, 0);
     return `<details class="tf-group" id="t-${slug(g.key)}"><summary><span class="tf-name">${esc(sentence(g.key))}</span> `
-      + `<span class="tf-count">${poses} pose${poses === 1 ? '' : 's'} · ${g.forms.length} form${g.forms.length === 1 ? '' : 's'}</span></summary>\n`
+      + `<span class="tf-count">${timesWords(poses)} · ${g.forms.length} form${g.forms.length === 1 ? '' : 's'}</span></summary>\n`
       + renderMeaning(g, terms, (id) => forms.get(id).style) + renderHowTo(g, techniques)
       + g.forms.map((f) => {
         const form = forms.get(f.id);
-        return `<div class="tf-form" data-form="${f.id}"><p class="tf-form-name">${esc(form.name)} <span>${STYLE[form.style]}</span></p><ul aria-label="${esc(form.name)} poses">`
+        return `<div class="tf-form" data-form="${f.id}"><p class="tf-form-name">${esc(form.title)} <span>${STYLE[form.style]}</span></p><ul aria-label="${esc(form.title)}: where it comes">`
           + f.rows.map((r) => renderRow(form, r)).join('') + '</ul></div>';
       }).join('\n') + '\n</details>';
   }).join('\n');
@@ -150,7 +151,7 @@ export function renderGroups(index) {
 
 export function renderFormOptions(index) {
   return ['<option value="">All forms</option>', ...index.forms.map((f) =>
-    `<option value="${f.id}" data-style="${f.style}" data-terms="${esc(f.terms.join('|'))}">${esc(f.name)}</option>`)].join('\n');
+    `<option value="${f.id}" data-style="${f.style}" data-terms="${esc(f.terms.join('|'))}">${esc(f.title)}</option>`)].join('\n');
 }
 
 export function renderStyleOptions() {
@@ -159,7 +160,7 @@ export function renderStyleOptions() {
 
 export function renderStats(index) {
   const s = indexStats(index);
-  return `<p class="tf-summary" id="tf-summary" role="status">${s.groups} techniques in ${s.poses} study poses, from all ${index.lessons.length} lessons.</p>`;
+  return `<p class="tf-summary" id="tf-summary" role="status">${s.groups} techniques from all ${index.lessons.length} lessons.</p>`;
 }
 
 /** The indexed poses' own spoken instructions, keyed "<lesson id>:<1-based pose>"

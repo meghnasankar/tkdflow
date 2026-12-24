@@ -58,12 +58,15 @@ export function publishedTopic(client,id){
  if(!/^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(id||''))return Promise.resolve({data:null,error:null});
  return bounded(()=>client.from('discussion_topics').select(TOPIC_COLUMNS).eq('id',id).eq('status','published').maybeSingle(),{label:'Discussion'});
 }
-/* Two seeded editorial guides were stored before the site used US spelling, and the seed
-   never rewrites existing rows. Only these exact phrases in these exact guides are shown
-   in US spelling; every other topic, field and member post is returned untouched. */
+/* Two seeded editorial guides were stored before the site used US spelling, and two before the
+   lessons called a place by its movement. The seed never rewrites existing rows. Only these exact
+   phrases in these exact guides are shown in today's words; every other topic, field and member
+   post is returned untouched. */
 export const GUIDE_WORDING=Object.freeze({
  'e3575f0d-d099-5f5b-8b54-86240a223faa':[['A belt colour alone','A belt color alone']],
  'dfe87518-ec3e-5013-9b2a-ab7fb3a6713e':[['practise with attention','practice with attention']],
+ '8ed923a0-5c90-5103-a9a8-c8a069e58b4e':[['The pose-link button lets you share the exact study pose','The button “Copy movement link” lets you share the exact place']],
+ 'f498178a-cd12-5c69-a816-fcf45a18bfb4':[['add a pose link','add a link to it']],
 });
 export function guideWording(row){
  const fixes=row?.editorial===true&&typeof row.body==='string'&&GUIDE_WORDING[String(row.id).toLowerCase()];

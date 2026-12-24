@@ -22,7 +22,7 @@ The owner approved staging checks and conditional production publication.
   - Eligible members can ask a private question from the same section.
 - **Composing a question:**
   - The current animation pose is captured when the member starts writing. The member can switch to "The whole form", or update to the pose now showing.
-  - The pose is labelled as an *animation pose*, never as an official movement count.
+  - The question stores the number of the pose, but people read the movement it belongs to, such as “movement 10 (kick)”. The names come from the table `js/lib/form-places.js`, which is made from the lessons.
   - The question stores the lesson ID, pose index and canonical pose count, and links back with an explicit `?pose=N#player` link. Explicit pose links already take precedence over saved-learning resume.
   - The composer never moves the player, changes the address or writes saved learning.
 - **Who can ask:** members with a confirmed email and a completed profile (name, username, belt level) who are 13 or over. Age 13+ is established by an enrollment band, or by a recorded profile age of 13+.

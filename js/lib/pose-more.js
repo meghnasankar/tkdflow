@@ -1,5 +1,5 @@
 /* What belongs to the pose on the screen, from the page’s own <template id="pose-more"> (scripts/pose-more.mjs): the links to its technique and
-   its stance and the word “chamber” in the line below the instruction, everything else under “More about this pose”. */
+   its stance and the word “chamber” in the line below the instruction, everything else under “More about this movement”. */
 export function createPoseMore(doc, { onLeave }) {
   const store = doc.getElementById('pose-more'), line = doc.getElementById('pose-words'), box = doc.getElementById('move-details');
   const items = [...((store?.content || store)?.children || [])].map((node) => ({ node, short: node.tagName !== 'DIV', poses: node.getAttribute('data-poses').split(' ').map(Number) }));

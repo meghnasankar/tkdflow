@@ -7,6 +7,7 @@ import { validateForms } from '../lib/validators.js';
 import {getLearningService,learningMessage} from '../lib/learning-service.js';
 import {learningCard} from '../lib/learning-ui.js';
 import {icon} from '../lib/icons.js';
+import {titleOf} from '../lib/form-name.js';
 import {createCtaRenderer} from '../lib/home-cta.js';
 import { h, replaceChildren } from '../lib/dom.js';
 import { keepFocus } from '../lib/focus-keep.js';
@@ -27,7 +28,7 @@ async function forms() {
       h('a', { class: 'form-mini-card', href: destinationFor(f) },
         h('div', { class: 'form-mini-visual', 'aria-hidden': 'true' }, f.thumbnail ? h('img',{src:f.thumbnail.src,width:f.thumbnail.width,height:f.thumbnail.height,alt:'',loading:'lazy',decoding:'async'}) : icon('forms')),
         h('div', { class: 'form-mini-body' },
-          h('h3', {}, f.name),
+          h('h3', {}, titleOf(f)),
           h('p', { class: 'sub' }, h('span', { lang: 'ko' }, f.koreanName), ` · ${f.organization} · ${f.difficultyLabel}`),
           h('span', { class: 'go' }, f.lessonUrl ? 'Open lesson →' : 'View in library →'))))));
   } catch (error) {

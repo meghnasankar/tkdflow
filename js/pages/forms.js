@@ -6,6 +6,7 @@ import {
 import { answerFor, wording, techniqueFor } from '../lib/did-you-mean.js';
 import {getLearningService,learningMessage} from '../lib/learning-service.js';
 import {saveFormButton} from '../lib/learning-ui.js';
+import {titleOf} from '../lib/form-name.js';
 import {icon} from '../lib/icons.js';
 import {renderFilterChips} from '../lib/filter-chips.js';
 import { validateForms } from '../lib/validators.js';
@@ -57,7 +58,7 @@ function difficultyDots(level, label) {
 function card(f, heading = 'h3') {
   const tags = f.tags.map((t, i) => h('span', { class: `badge ${safeClass(f.tagStyles?.[i], BADGE_CLASSES, 'badge-navy')}` }, t.startsWith('⬛') ? icon('belt') : null, t.replace(/^⬛\s*/,'')));
   const action = f.lessonUrl
-    ? h('a', { class: 'btn btn-gold btn-sm', href: f.lessonUrl, 'data-fk': `open:${f.id}` }, 'Open lesson', h('span', { class: 'sr-only' }, `: ${f.name}`))
+    ? h('a', { class: 'btn btn-gold btn-sm', href: f.lessonUrl, 'data-fk': `open:${f.id}` }, 'Open lesson', h('span', { class: 'sr-only' }, `: ${titleOf(f)}`))
     : h('span', { class: 'badge badge-muted' }, 'Lesson not available yet');
   const picture = f.thumbnail
     ? h('img', { src: f.thumbnail.src, width: f.thumbnail.width, height: f.thumbnail.height,
@@ -65,13 +66,13 @@ function card(f, heading = 'h3') {
     : icon('forms');
   // The picture opens the lesson too: one plain link round the image (nothing else inside it), named like the button.
   const visual = f.lessonUrl
-    ? h('a', { class: 'form-card-visual', href: f.lessonUrl, 'aria-label': `Open lesson: ${f.name}`, 'data-fk': `picture:${f.id}` }, picture)
+    ? h('a', { class: 'form-card-visual', href: f.lessonUrl, 'aria-label': `Open lesson: ${titleOf(f)}`, 'data-fk': `picture:${f.id}` }, picture)
     : h('div', { class: 'form-card-visual' }, picture);
   return h('article', { class: `form-card${f.lessonUrl ? ' has-lesson' : ''}` },
     visual,
     h('div', { class: 'form-card-body' },
       h('div', { class: 'form-tag-row' }, ...tags),
-      h(heading, { class: 'form-card-title' }, f.name),
+      h(heading, { class: 'form-card-title' }, titleOf(f)),
       h('p', { class: 'kr-name' }, h('span', { lang: 'ko' }, f.koreanName), f.meaning ? ` — ${f.meaning}` : ''),
       difficultyDots(f.difficulty, f.difficultyLabel),
       // The first form of a style says so: “Yellow Belt” alone tells a white belt that it is for later.
@@ -147,14 +148,14 @@ function renderResults() {
   if (defaultSort) defaultSort.textContent = ranksBySearch(state) ? 'Closest name match' : SORTS.find((s) => s.id === DEFAULT_STATE.sort).label;
   if (!forms.length) {
     $('results-summary').textContent = 'Showing 0 of 0 forms.';
-    showEmpty(grid, 'The forms catalog is empty right now. Please check back later.');
+    showEmpty(grid, 'The list of forms is empty right now. Please check back later.');
     return;
   }
   // The answer to a misspelled name stands beside the count, right under the search box, where a phone's keyboard does not cover it.
   const q = state.q.trim(), answer = answerFor(forms, q);
   // The first WT form is also under yellow: say why it is among the white-belt forms. ITF has no pattern for the 10th gup: say which comes first.
   const first = firstWtForm(forms, state), tul = firstItfForm(forms, state);
-  const why = [...(first ? ['WT / Kukkiwon schools usually start with ', h('a', { href: first.lessonUrl }, first.name), '. Some teach it to white belts, others to yellow belts, so it is under both colors here.'] : []),
+  const why = [...(first ? ['WT / Kukkiwon schools usually start with ', h('a', { href: first.lessonUrl }, titleOf(first)), '. Some teach it to white belts, others to yellow belts, so it is under both colors here.'] : []),
     ...(tul ? [`${first ? ' ' : ''}ITF white belts (10th gup) learn single exercises first. The first pattern, `, h('a', { href: tul.lessonUrl }, tul.name), ', comes at the 9th gup.'] : [])];
   const starts = startingWith(forms, q, results);
   grid.closest('.forms-layout')?.classList.toggle('searching', Boolean(q));
@@ -171,13 +172,13 @@ function renderResults() {
     const named = !results.length || results.some((f) => matchRank(f, q) < 3);
     replaceChildren(hint,
       ...(results.length ? why : []),
-      ...(technique && !named ? [`${why.length ? ' ' : ''}Looking for a technique? `, h('a', { href: technique.href }, `See every lesson pose for “${technique.words}”${technique.place}`), '.'] : []));
+      ...(technique && !named ? [`${why.length ? ' ' : ''}Looking for a technique? `, h('a', { href: technique.href }, `See every movement for “${technique.words}”${technique.place}`), '.'] : []));
     hint.hidden = !hint.textContent;
   }
   if (!results.length) {
     showEmpty(grid, `No forms match these filters.${!q && RANGE[state.org] ? ` ${RANGE[state.org]}` : ''}`,
       h('button', { type: 'button', class: 'btn btn-secondary btn-sm', on: { click: clearAll } }, 'Clear search and filters'),
-      technique ? h('a', { class: 'btn btn-secondary btn-sm', href: technique.href }, `See every lesson pose for “${technique.words}”${technique.place}`) : null);
+      technique ? h('a', { class: 'btn btn-secondary btn-sm', href: technique.href }, `See every movement for “${technique.words}”${technique.place}`) : null);
     return;
   }
   // Series groups only for the plain curriculum view: a ranked search or a chosen
@@ -285,7 +286,7 @@ loadInto($('forms-grid'), '/data/forms.json', {
     loaded = true;
     const lessons = data.filter((f) => f.lessonUrl).length;
     const styles = new Set(data.map((f) => f.category)).size;
-    $('hero-summary').textContent = `${data.length} forms cataloged across ${styles} styles · ${lessons} interactive lesson${lessons === 1 ? '' : 's'} so far.`;
+    $('hero-summary').textContent = `${data.length} forms in ${styles} styles, ${lessons === data.length ? 'each' : lessons} with a 3D lesson.`;
     render();
   },
 });
