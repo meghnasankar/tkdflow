@@ -88,12 +88,12 @@ export function put(moves, choice, id, on) {
 const SIDE = { left: 'Left', right: 'Right' };
 /** Kukkiwon's names carry the side in front, as in the lessons; the ITF's word for it is written “Orun” (data/glossary.json). */
 const KOREAN_SIDE = { wt: { left: ['왼', 'Wen-'], right: ['오른', 'Oreun-'] }, itf: { left: ['왼', 'Wen '], right: ['오른', 'Orun '] } };
-const small = (s) => s[0].toLowerCase() + s.slice(1);
+export const small = (s) => (/^[A-Z][ -]/.test(s) ? s : s[0].toLowerCase() + s.slice(1));   // “X block” keeps its X
 /** The names of one step, with the side in front where it is called. */
 export function namesOf(step, side, style) {
   const korean = side && KOREAN_SIDE[style]?.[side], lower = style === 'wt' ? small : (s) => s;
   return {
-    en: side ? `${SIDE[side]} ${/^[A-Z] /.test(step.name) ? step.name : small(step.name)}` : step.name, also: step.also || '',
+    en: side ? `${SIDE[side]} ${small(step.name)}` : step.name, also: step.also || '',
     ko: korean && step.ko ? `${korean[0]} ${step.ko}` : step.ko || '', roman: korean && step.roman ? `${korean[1]}${lower(step.roman)}` : step.roman || '',
   };
 }

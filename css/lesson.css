@@ -931,6 +931,7 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
 .count-in { position: absolute; z-index: 1; top: 50%; left: 50%; display: grid; place-items: center; width: 1.3em; height: 1.3em; border-radius: 50%; background: var(--navy); color: var(--white); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; transform: translate(-50%, -50%); pointer-events: none; }
 .count-in[hidden], .mat-line, .mat-words, .mat-close { display: none; }
 .lesson-mat .player-card { inset: 0; width: 100%; height: 100vh; height: 100svh; max-width: none; max-height: none; border: 0; border-radius: 0; overflow: hidden; background: var(--navy); }
+@media screen { .lesson-mat .player-card { box-shadow: 0 0 0 100vmax var(--navy); } }   /* an iPhone on its side leaves a strip of the page below 100svh */
 .lesson-mat .player-region { grid-template: minmax(0,1.1fr) auto minmax(0,1fr) auto / minmax(0,1fr); touch-action: manipulation; }
 .lesson-mat .player-region > *, .lesson-mat .player-card > .lesson-floor, .lesson-mat .lesson-controls > .lesson-step, .lesson-mat .canvas-wrap > :is(.lesson-voice-toggle, .lesson-study-toggle) { display: none; }
 .lesson-mat .player-region > .canvas-wrap { display: block; grid-area: 1 / 1; position: relative; height: auto; min-height: 0; cursor: pointer; }
