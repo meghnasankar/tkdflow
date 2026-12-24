@@ -23,7 +23,8 @@ const text = (answer) => ({ text: answer });
 const three = (list, random) => shuffle(list, random).slice(0, 3);
 
 /** An English name as the word pages show it: with the lessons' own name where that is another one. */
-const english = (t) => ({ text: t.lesson ? `${t.english} (in the lessons: ${t.lesson})` : t.english });
+/** The lessons’ name in parentheses. Where it is the name of another word too (a flying kick is a “front kick” there), `means` says what this one is. */
+const english = (t) => ({ text: t.means ? `${t.english} (${t.means})` : t.lesson ? `${t.english} (in the lessons: ${t.lesson})` : t.english });
 /* A figure in the Hangul (3보맞서기 for “Sambo Matsogi”) tells which “three” is right, so it waits for the answer, as on the word page. */
 const figured = (t) => /\d/.test(t.hangul || ''), hangul = (t) => (figured(t) ? undefined : t.hangul || undefined);
 const korean = (t) => ({ text: t.term, ko: hangul(t) });

@@ -134,7 +134,7 @@ test('checklist items are unique, correctly scoped and non-empty in every view',
 });
 
 test('organizer-rule badges and external links point to dated official sources',()=>{
- const RULES={usatkd:/<a class="ft-source" href="https:\/\/www\.usatkd\.org\//,aau:/<a class="ft-source" href="https:\/\/drive\.google\.com\/file\/d\/1POLryUPZUwdIX03Texak8eYgY9vKfxx2\//,ata:/<a class="ft-source" href="https:\/\/atamartialarts\.com\/events\/tournament-rules\//};
+ const RULES={usatkd:/<a class="ft-source" href="https:\/\/(?:www\.usatkd\.org\/|assets\.contentstack\.io\/v3\/assets\/blteb7d012fc7ebef7f\/[^"]*USATKD_)/,aau:/<a class="ft-source" href="https:\/\/drive\.google\.com\/file\/d\/1POLryUPZUwdIX03Texak8eYgY9vKfxx2\//,ata:/<a class="ft-source" href="https:\/\/atamartialarts\.com\/events\/tournament-rules\//};
  for(const i of items.filter(i=>/Organizer rule/.test(i.body))){assert.equal(i.orgs.length,1,i.id);assert.match(i.body,RULES[i.orgs[0]],`${i.id} cites its own organization's rules`);}
  for(const i of items.filter(i=>/ft-source/.test(i.body))){const href=i.body.match(/href="([^"]+)"/)[1];assert.match(href,OFFICIAL,`${i.id}: ${href}`);}
  const external=[...main.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1].replace(/#page=\d+$/,''));   // a link may open the page that is meant
@@ -159,7 +159,7 @@ test('content keeps organizations distinct and avoids unsupported or universal c
  // Prices stand only in the part for parents, as examples of one event each; the signs of a concussion only there too, from the CDC.
  const elsewhere=[main.slice(0,main.indexOf('id="ft-parents"')),main.slice(main.indexOf('id="ft-checklist"'))].join(' ').replace(/<ul class="ft-sources">[\s\S]*?<\/ul>/,'').replace(/<[^>]+>/g,' ');
  assert.doesNotMatch(elsewhere,/\$\s?\d|USD\s?\d|\b\d+\s?dollars/i,'no fees');
- assert.doesNotMatch(elsewhere.replace('the signs of a concussion are the CDC’s',''),/diagnos|concussion|treatment/i,'no medical advice');
+ assert.doesNotMatch(elsewhere.replace('the signs of a concussion are the CDC’s','').replaceAll('Signs of a concussion',''),/diagnos|concussion|treatment/i,'no medical advice');
  assert.doesNotMatch(text,/weight[- ]cut|dehydrat|diagnos|treatment/i,'no medical or weight-cutting advice');
  assert.doesNotMatch(text,/you (are|will be) (eligible|qualified|ready)/i);
  assert.equal((text.match(/current packet|event’s official packet/g)||[]).length<=3,true,'one clear packet note, not repeated cautions');
@@ -183,7 +183,7 @@ test('ATA has a card, a choice and checklist points of its own, and is kept apar
  assert.match(text,/It is not ATU \(American Taekwondo United\)/);assert.match(plain(part('id="ft-org-atu"','</article>')),/It is not the ATA \(American Taekwondo Association/);
  for(const fact of [/current ATA membership, you train regularly at an ATA-licensed school or club, and your instructor agrees/,/Class C is an in-school tournament, only for students of the school owner or owners who hold it\. Classes A and B are regional/,/needs an account at ATAezsignup/,/sign up by 8:00 a\.m\. Central Time on the Wednesday before\. After that you can still sign up at the event, at a higher price/,/traditional forms, traditional weapons, combat weapons sparring, point sparring or one-steps/,/white belts do not need the patch/,/do not give the schedule or the fee of each event\. The school or host decides/])assert.match(text,fact);
  for(const href of ['https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/','https://atamartialarts.com/events/tournament-faqs/','https://www.ataezsignup.com/','/competitions.html?organization=ATA&amp;status=all'])assert.ok(card.includes(`href="${href}"`),href);
- assert.deepEqual(items.filter(i=>i.orgs.includes('ata')).map(i=>i.id),['ata-class','ata-registration','ata-hand-pads','ata-foot-pads','ata-sparring-gear']);
+ assert.deepEqual(items.filter(i=>i.orgs.includes('ata')).map(i=>i.id),['ata-class','ata-registration','ata-hand-pads','ata-foot-pads','ata-chest','ata-sparring-gear']);
  assert.equal(items.filter(i=>i.orgs.includes('ata')&&i.orgs.includes('atu')).length,0);
  // The rules name a closing date for regional tournaments, so nothing on the page may deny it.
  assert.doesNotMatch(text,/no closing date/);assert.match(plain(items.find(i=>i.id==='ata-registration').body),/regional tournament, do it by 8:00 a\.m\. Central Time on the Wednesday before/);
@@ -688,7 +688,11 @@ test('the first sparring match: the steps in their order with the referee’s wo
  const points=[...read('referee-guide.html').split('<caption>Valid points')[1].split('</table>')[0].matchAll(/<tr><td>([^<]+)<\/td><td>(\d)/g)].map(m=>[m[1],m[2]]);
  assert.deepEqual(points.slice(0,4),[['Punch to the chest protector','1'],['Kick to the chest protector','2'],['Kick to the head','3'],['Turning kick to the chest protector','4']]);
  assert.match(plain(olympic),/Chest protector \(hogu\): a punch gives 1 point, a kick 2, and a turning kick, such as a back kick, 4\./);
- assert.match(olympic,/Kick to the head:<\/strong> 3 points, where it is allowed\.[^]*?light only or not allowed, depending on the event\. <a href="#ft-parents-head">See the table<\/a>\. With light contact, a turning kick gives 3 too\./,'beside the points of the kick');
+ assert.match(olympic,/Kick to the head:<\/strong> 3 points, where it is allowed\.[^]*?light only or not allowed, depending on the event\. At 33 or older it is light only at USA Taekwondo and some other events\. <a href="#ft-parents-head">See the table<\/a>\. With light contact, a turning kick gives 3 too\./,'beside the points of the kick');
+ // Art. 3.1 of USA Taekwondo's head contact rules names two more groups than the table for children and teens; the ATU packet (p. 7) has the older one too.
+ assert.match(main,/<p data-org="usatkd">At USA Taekwondo, full head contact starts at 12[^<]*In the Grass Roots divisions, black belts aged 12 to 14 have light contact only\. So does everybody from age 33 on\.<\/p>/);
+ assert.match(main,/<p data-org="atu">At the ATU Nationals 2026, everybody from age 33 on had light contact only, and so did color belts aged 18 to 32\.<\/p>/);
+ for(const id of ['ft-match-olympic-hurt','ft-match-ata-hurt'])assert.match(main.split(`id="${id}"`)[1].split('</p>')[0],/Were you hit on the head, and now you feel dizzy, sick or confused, or your head hurts\? Say so at once, and don’t go on\. <a href="#ft-parents-concussion">Signs of a concussion<\/a>$/,`${id}: one minute of first aid is not for a hit to the head`);
  assert.match(plain(olympic),/What costs points “Gam-jeom”.*A kick to the head costs a point too if it is too hard or not allowed\. If something hurts/,'the penalty that a young beginner meets first');
  assert.match(olympic,/<p class="ft-ref">[^]*Modified_Head_Contact_Rules_11302026\.pdf">head contact rules<\/a>, Arts\. 2–3, pp\. 2–6</);
  // Each link to the referee guide leads to the part that it names.
@@ -718,11 +722,17 @@ test('page: the sparring part goes with forms alone; with ATA chosen its fold is
 test('the bag: one checkbox for each piece of sparring gear, under a heading of its own; an old checkmark keeps its item and its meaning',async()=>{
  const gear=part('class="ft-gear"','</div>'),ids=[...gear.matchAll(/data-item="([^"]+)"/g)].map(m=>m[1]);
  assert.match(gear,/^class="ft-gear" data-discipline="sparring">\s*<h4 id="ft-s4-gear">For sparring<\/h4>/);
- assert.deepEqual(ids,['pack-chest','pack-head','pack-mouthguard','pack-groin','pack-forearm','pack-shin','pack-gloves','pack-socks','ata-hand-pads','ata-foot-pads','ata-sparring-gear','pack-equipment']);
+ assert.deepEqual(ids,['pack-chest','pack-head','pack-mouthguard','pack-groin','pack-forearm','pack-shin','pack-gloves','pack-socks','ata-hand-pads','ata-foot-pads','ata-chest','ata-sparring-gear','aau-point-gear','pack-hard-things','usat-glasses','aau-glasses','pack-equipment']);
  const said=Object.fromEntries(ids.map(id=>[id,plain(items.find(i=>i.id===id).body)]));
  for(const [id,word] of Object.entries({'pack-chest':/^Chest protector \(hogu\)/,'pack-head':/^Head protector/,'pack-mouthguard':/^Mouthguard/,'pack-groin':/^Groin guard/,'pack-forearm':/^Forearm guards/,'pack-shin':/^Shin guards, and instep/,'pack-gloves':/^Gloves, if/,'pack-socks':/^Sensing socks, only if/}))assert.match(said[id],word);
  for(const piece of [/hand pads/,/foot pads/,/mouth/i])assert.doesNotMatch(said['ata-sparring-gear'],piece,'no piece stands in the bag twice');
- for(const own of [/face shield/,/black, with the ATA logo/,/Boys and men must wear a groin guard/])assert.match(said['ata-sparring-gear'],own);
+ for(const own of [/face shield/,/Boys and men must wear a groin guard/])assert.match(said['ata-sparring-gear'],own);
+ // AAU handbook of November 1, 2026: point sparring, Art. I (p. 71), and continuous point sparring (p. 79). Olympic-style: Art. 7.1 (p. 38); USA Taekwondo sparring rules, Art. 4, 6.1 and 7.1 (p. 10).
+ assert.match(said['ata-chest'],/black, with the ATA logo, worn over the uniform top/);
+ assert.match(said['aau-point-gear'],/full hand protectors and full foot protectors\. A hogu as in Olympic-style sparring is not allowed there\. Continuous point sparring asks for a clear face shield too/);
+ assert.match(said['pack-hard-things'],/^No jewelry, watch or hair clips in the ring\. Nails cut short, and long hair inside the headgear\./);
+ assert.match(said['usat-glasses'],/USA Taekwondo allows none in sparring, not even sport glasses\. Ask your coach early\./);
+ assert.match(said['aau-glasses'],/AAU allows none in Olympic-style sparring, not even sport glasses\. In point sparring you may wear sport glasses\./);
  assert.match(said['pack-equipment'],/^All the protective equipment that the organizer and your coach list, labeled with your name\./,'what it stood for before the pieces had their own');
  for(const [from,to] of [['class="ft-toc"','</nav>'],['class="ft-to-parents"','</p>']])assert.match(part(from,to),/href="#ft-s4">[Ww]hat to pack</);
  const env=installDom({url:'https://tkdflow.com/first-tournament.html?discipline=sparring'}),$=id=>env.doc.getElementById(id);
@@ -734,7 +744,8 @@ test('the bag: one checkbox for each piece of sparring gear, under a heading of 
   $('ft-i-pack-head').checked=true;$('ft-i-pack-head').dispatchEvent(env.event('change',{bubbles:true}));
   assert.deepEqual(JSON.parse(localStorage.getItem(STORAGE_KEY)).contexts['all:sparring'],['pack-water','pack-head','pack-equipment']);
  }finally{env.restore();}
- await opened('?org=ata&discipline=sparring',env=>assert.deepEqual(env.doc.querySelectorAll('.ft-gear li').filter(li=>!li.hidden).map(li=>li.dataset.item),['pack-chest','pack-head','pack-mouthguard','pack-groin','ata-hand-pads','ata-foot-pads','ata-sparring-gear','pack-equipment'],'ATA has pads for hands and feet and asks for no forearm guards'));
+ await opened('?org=ata&discipline=sparring',env=>assert.deepEqual(env.doc.querySelectorAll('.ft-gear li').filter(li=>!li.hidden).map(li=>li.dataset.item),['pack-head','pack-mouthguard','pack-groin','ata-hand-pads','ata-foot-pads','ata-chest','ata-sparring-gear','pack-hard-things','pack-equipment'],'ATA has pads for hands and feet, a chest protector of its own, and asks for no forearm guards'));
+ await opened('?org=aau&discipline=sparring',env=>{const shown=env.doc.querySelectorAll('.ft-gear li').filter(li=>!li.hidden).map(li=>li.dataset.item);assert.ok(shown.includes('aau-point-gear')&&shown.includes('pack-chest')&&shown.includes('aau-glasses')&&!shown.includes('usat-glasses')&&!shown.includes('ata-chest'));});
  await opened('?discipline=forms',env=>assert.equal(env.doc.querySelector('.ft-gear').hidden,true));
 });
 

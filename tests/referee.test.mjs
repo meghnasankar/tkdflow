@@ -977,8 +977,8 @@ test('the guide behind “Referee training” sends those who look for the judgi
 test('the guide says before the points what holds for young people and beginners, explains the sensors where they first stand, and calls the gear by one name',()=>{
  const page=readFileSync(new URL('../referee-guide.html',import.meta.url),'utf8'),main=page.slice(page.indexOf('<main'),page.indexOf('</main>'));
  const line=main.slice(0,main.indexOf('<caption>Valid points')).split('<p ').at(-1);
- assert.match(line,/Under 12, or a teen with a color belt\?<\/strong>[^<]*light only or not allowed, depending on the event\. <a href="\/first-tournament\.html#ft-parents-head">/,'the last line above the table');
- assert.match(line,/With light contact at USA Taekwondo and AAU, a turning kick to the head gives 3 points, not 6\. <span class="rg-ref">.*Art\. 3\.3\.2, p\. 4; AAU Art\. 22\.4\.1–22\.4\.2, p\. 60/,'the 6 in the table is not for them');
+ assert.match(line,/Under 12, or a teen with a color belt\?<\/strong>[^<]*light only or not allowed, depending on the event\. At USA Taekwondo it is light only from age 33 on, too, for every belt\. <a href="\/first-tournament\.html#ft-parents-head">/,'the last line above the table');
+ assert.match(line,/With light contact at USA Taekwondo and AAU, a turning kick to the head gives 3 points, not 6\. <span class="rg-ref">.*Art\. 3\.1 and 3\.3\.2, p\. 4; AAU Art\. 22\.4\.1–22\.4\.2, p\. 60/,'the 6 in the table is not for them');
  assert.match(readFileSync(new URL('../first-tournament.html',import.meta.url),'utf8'),/ id="ft-parents-head"/);
  const text=main.replace(/<[^>]+>/g,'');
  assert.ok(text.indexOf('Sensors (PSS) in the chest protector (hogu), the socks and the head protector')===text.indexOf('PSS')-'Sensors ('.length,'where PSS first stands');

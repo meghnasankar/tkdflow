@@ -246,6 +246,8 @@ test('the short word list: made from the word list, in the page without JavaScri
   // One sheet at this size of letters: printed and looked at on Letter and A4. More words than this need another look.
   assert.ok(every.length<=(org==='wt'?71:55),`${org}: ${every.length} words, print the sheet again and look`);
  }
+ for(const org of ['wt','itf'])for(const t of shortWords(data,org).flatMap(g=>g.terms))if(t.lesson&&!t.means)assert.ok(!shortWords(data,org).flatMap(g=>g.terms).some(o=>o!==t&&o.english===t.lesson),`${t.id}: “${t.lesson}” is another word of this list, so say what this one is (means)`);
+ assert.match(html,/Dubaldangseong-chagi <span lang="ko">두발당성차기<\/span><\/dt><dd>Flying kick \(two front kicks in one jump\)<\/dd>/);
  assert.doesNotMatch(html.split('id="short-list"')[1].split('</section>')[0],/ hidden(?![^<]*<button)/,'only the button waits for the script');
  assert.match(html,/There is no list for ATA: we found none that is open to everyone\./);assert.match(html,/<p class="wp-back"><a href="#short-list">/);assert.match(read('glossary.html'),/href="\/words\.html#short-list"/);
 });
