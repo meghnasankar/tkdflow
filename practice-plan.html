@@ -63,22 +63,30 @@
 
  <div class="container content-narrow pp-main">
   <p class="pp-first"><strong>Your instructor’s plan comes first.</strong> This one is for the days in between, at home. Warm up first, and make sure that there is room to kick. If something hurts, stop and tell your instructor.</p>
+  <p class="pp-first">Do you teach? Make a plan for each belt, print it, or send the link to the families.</p>
   <noscript><p class="pp-note">Making a plan with your own dates needs JavaScript, which is off in this browser. <a href="#pp-general">The general plan below</a> works without it.</p></noscript>
   <p class="pp-note pp-wait" id="pp-wait" role="status"><span>Loading the forms…</span> <span class="load-late"><span>This can take a minute on a slow connection. Still nothing after that? </span><a href="">Reload the page</a></span></p>
 
   <section class="pp-plan" id="pp-plan" aria-labelledby="pp-plan-title" hidden>
+   <div class="pp-plans" id="pp-plans" hidden>
+    <h2 id="pp-plans-title" tabindex="-1">Your plans</h2>
+    <ul class="pp-plans-list" id="pp-plans-list" role="list"></ul>
+    <p class="pp-small" id="pp-plans-full" hidden>This browser keeps six plans at most. To make another one, delete one first.</p>
+   </div>
+   <div class="pp-code" id="pp-code"></div>
    <h2 id="pp-plan-title" tabindex="-1">Your plan</h2>
    <p class="pp-sum" id="pp-sum"></p>
+   <p class="pp-blank" id="pp-blank">Name: <span></span></p>
+   <p class="pp-paper" id="pp-paper">https://tkdflow.com/practice-plan.html</p>
    <div class="pp-got" id="pp-got" hidden>
     <p id="pp-got-text"></p>
-    <p class="pp-actions"><button type="button" class="btn btn-primary" id="pp-got-use">Use this plan</button> <button type="button" class="btn btn-secondary" id="pp-got-own">Go to my own plan</button></p>
+    <p class="pp-actions"><button type="button" class="btn btn-primary" id="pp-got-use">Use this plan</button> <button type="button" class="btn btn-secondary" id="pp-got-began" hidden>Show it from its first day</button> <button type="button" class="btn btn-secondary" id="pp-got-own">Go to my own plan</button></p>
    </div>
    <div class="pp-today" id="pp-today"></div>
    <p class="pp-said" id="pp-said" role="status"></p>
    <div class="pp-fit" id="pp-fit" hidden></div>
    <div id="pp-weeks"></div>
-   <p class="pp-paper">https://tkdflow.com/practice-plan.html</p>
-   <div class="pp-actions pp-tools"><button type="button" class="btn btn-secondary" id="pp-print">Print the plan</button> <button type="button" class="btn btn-secondary" id="pp-copy">Copy link to this plan</button> <button type="button" class="btn btn-secondary" id="pp-calendar">Calendar file</button> <button type="button" class="btn btn-secondary" id="pp-change">Change the plan</button> <button type="button" class="btn btn-secondary" id="pp-delete">Delete the plan</button></div>
+   <div class="pp-actions pp-tools"><button type="button" class="btn btn-secondary" id="pp-print">Print the plan</button> <button type="button" class="btn btn-secondary" id="pp-copy">Copy link to this plan</button> <button type="button" class="btn btn-secondary" id="pp-calendar">Calendar file</button> <button type="button" class="btn btn-secondary" id="pp-change">Change the plan</button> <button type="button" class="btn btn-secondary" id="pp-another">Make another plan</button> <button type="button" class="btn btn-secondary" id="pp-delete">Delete the plan</button></div>
    <p class="pp-small" id="pp-copied" role="status"></p>
    <p class="pp-copy-box" id="pp-copy-box" hidden><label for="pp-url">Link to this plan</label><input type="text" id="pp-url" readonly></p>
    <p class="pp-small" id="pp-kept"></p>
@@ -87,6 +95,7 @@
   <form class="pp-setup" id="pp-setup" action="/practice-plan.html" autocomplete="off" novalidate hidden>
    <h2 id="pp-setup-title" tabindex="-1">Make a plan</h2>
    <p class="pp-over" id="pp-over" hidden></p>
+   <p class="pp-actions" id="pp-separate-row" hidden><button type="button" class="btn btn-secondary" id="pp-separate">Make a separate plan</button></p>
    <section class="pp-step" aria-labelledby="pp-s1"><h3 id="pp-s1">1. Which forms?</h3>
     <p class="pp-field"><label for="pp-form">The form you will show</label>
      <select id="pp-form">
@@ -134,9 +143,14 @@
     <p class="pp-small" id="pp-nodate" hidden>Then the plan is four weeks long.</p>
    </section>
    <section class="pp-step" aria-labelledby="pp-s3"><h3 id="pp-s3">3. When do you practice?</h3>
+    <p class="pp-field" id="pp-from-field"><label for="pp-from">Start on</label><input type="date" id="pp-from"></p>
     <fieldset class="pp-row pp-days" id="pp-days"><legend>Choose 2 to 6 days a week</legend><label class="pp-pick" for="pp-day-0"><input type="checkbox" id="pp-day-0" value="0" autocomplete="off"><span>Sun<span class="sr-only">day</span></span></label><label class="pp-pick" for="pp-day-1"><input type="checkbox" id="pp-day-1" value="1" autocomplete="off"><span>Mon<span class="sr-only">day</span></span></label><label class="pp-pick" for="pp-day-2"><input type="checkbox" id="pp-day-2" value="2" autocomplete="off"><span>Tue<span class="sr-only">sday</span></span></label><label class="pp-pick" for="pp-day-3"><input type="checkbox" id="pp-day-3" value="3" autocomplete="off"><span>Wed<span class="sr-only">nesday</span></span></label><label class="pp-pick" for="pp-day-4"><input type="checkbox" id="pp-day-4" value="4" autocomplete="off"><span>Thu<span class="sr-only">rsday</span></span></label><label class="pp-pick" for="pp-day-5"><input type="checkbox" id="pp-day-5" value="5" autocomplete="off"><span>Fri<span class="sr-only">day</span></span></label><label class="pp-pick" for="pp-day-6"><input type="checkbox" id="pp-day-6" value="6" autocomplete="off"><span>Sat<span class="sr-only">urday</span></span></label></fieldset>
     <p class="pp-small" id="pp-days-said" role="status"></p>
     <fieldset class="pp-row" id="pp-minutes"><legend>Up to how many minutes a day?</legend><label class="pp-pick" for="pp-minutes-10"><input type="radio" name="pp-minutes" id="pp-minutes-10" value="10" autocomplete="off"><span>10</span></label><label class="pp-pick" for="pp-minutes-20"><input type="radio" name="pp-minutes" id="pp-minutes-20" value="20" autocomplete="off"><span>20</span></label><label class="pp-pick" for="pp-minutes-30"><input type="radio" name="pp-minutes" id="pp-minutes-30" value="30" autocomplete="off"><span>30</span></label></fieldset>
+   </section>
+   <section class="pp-step" aria-labelledby="pp-s4"><h3 id="pp-s4">4. Whose plan is it?</h3>
+    <p class="pp-field"><label for="pp-name">Name or group (for the paper)</label><input type="text" id="pp-name" maxlength="40" autocomplete="off" aria-describedby="pp-name-hint"></p>
+    <p class="pp-small" id="pp-name-hint">You can leave this empty. For example: Yellow belts. For a child, a first name is enough. The name is kept only in this browser and in the link to the plan. Everyone who has the link can read it.</p>
    </section>
    <p class="pp-problem" id="pp-problem" role="alert"></p>
    <p class="pp-actions"><button type="submit" class="btn btn-primary" id="pp-make">Make my plan</button> <button type="button" class="btn btn-secondary" id="pp-back" hidden>Back to the plan</button></p>
@@ -149,7 +163,7 @@
     <li><strong>A new form comes part by part.</strong> Learn one part a day, or two if you have 20 minutes or more. Each <a href="/forms.html">lesson</a> can repeat one part: choose it under “Practice”.</li>
     <li><strong>On the next practice day, repeat the parts so far from memory.</strong> Then add the next one. Do the whole form only when you have learned every part.</li>
     <li><strong>Come back to the whole form after a day, then after about 3 days, a week and two weeks.</strong> The plan does the same with forms you already know. On a day with nothing due, it takes a form that has rested.</li>
-    <li><strong>Forgot the middle of a form?</strong> Use “Test yourself” in its <a href="/companions.html">text version</a> to find the gaps, and write down the numbers of those movements. The next day, practice only the parts they are in. Do that on two more days.</li>
+    <li><strong>Forgot the middle of a form?</strong> Use “Test yourself” in its <a href="/companions.html">text version</a> to find the gaps, and write down the numbers of those movements. If this browser keeps a plan with the form, “Keep for my practice plan” writes them into it. The next day, practice only the parts they are in. Do that on two more days.</li>
     <li><strong>Do the form from memory first.</strong> Look at the lesson after that, and only at what you forgot. A whole lesson plays for about 2 to 5 minutes. The plan has time for that only on the day you first do the whole form.</li>
     <li><strong>Learn nothing new in the last days.</strong> Repeat what you know. Then do a trial run in front of someone. With many forms, <a href="/form-draw.html?list=own">let the page draw two</a>.</li>
     <li><strong>The day before: short and easy.</strong> One or two forms, once, calmly. Then pack your things and rest.</li>

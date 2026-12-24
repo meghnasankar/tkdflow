@@ -917,4 +917,7 @@ test('My learning shows today’s practice from the plan of this browser, and no
  assert.match((await show(text(setDone(plan(today),today,true)))).text,/Done for today/);
  for(const value of [null,'{',text({...plan(addDays(today,-9)),choice:{...plan(addDays(today,-9)).choice,date:today}})])assert.equal((await show(value)).hidden,true);
  assert.ok(planOf(plan(today),forms).sessions[0].day===today);
+ // Two children on one phone: both, each with its name and its own way in.
+ const two=await show(text({id:1,...plan(addDays(today,3),{name:'Ben'}),more:[{id:2,...plan(today,{name:'Mia'})}]}));
+ assert.match(two.text,/^Today’s practiceMiaAbout \d+ minutes:.*Open my planBenNo practice today\. Next: /);assert.equal(two.link,'/practice-plan.html?plan=2');
 });

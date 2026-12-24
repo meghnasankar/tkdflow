@@ -16,7 +16,8 @@ import {
   exportText, parseImport, createPlannerStore, storageMessage,
 } from '../lib/school-planner.js';
 import { listLink, listHash, readListHash } from '../lib/school-link.js';
-import { qrCode, qrPath } from '../lib/qr.js';
+import { qrCode } from '../lib/qr.js';
+import { codePicture as pictureOf } from '../lib/qr-picture.js';
 import { copyText } from '../lib/lesson-nav.js';
 
 const $ = (id) => document.getElementById(id);
@@ -379,17 +380,7 @@ $('sp-preview-cancel').addEventListener('click', () => {
 
 /* ---------- share ---------- */
 
-const NS = 'http://www.w3.org/2000/svg';
-function codePicture(code) {
-  const { size, path } = qrPath(code), svg = document.createElementNS(NS, 'svg');
-  for (const [name, value] of Object.entries({ class: 'sp-code-svg', viewBox: `0 0 ${size} ${size}`, role: 'img', 'aria-label': 'QR code with the link to this list', 'shape-rendering': 'crispEdges' })) svg.setAttribute(name, value);
-  for (const [d, fill] of [[`M0 0h${size}v${size}H0z`, '#fff'], [path, '#000']]) {
-    const part = document.createElementNS(NS, 'path');
-    part.setAttribute('d', d); part.setAttribute('fill', fill);
-    svg.append(part);
-  }
-  return svg;
-}
+const codePicture = (code) => pictureOf(code, 'sp-code-svg', 'QR code with the link to this list');
 const sayShare = (text) => { $('sp-share-status').textContent = text; };
 function closeShare(target) {
   setHidden($('sp-share'), true, target);

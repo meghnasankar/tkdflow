@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
+import { addDays, localDay } from '../js/lib/practice-plan.js';
 import { nextHidden, parseSaved, scrollNeeded, lineUp, testCounts } from '../js/lib/test-yourself.js';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
@@ -14,9 +15,10 @@ const KEY = 'tkdflow.test-yourself.koryo';
 const visible = (el) => { for (let n = el; n?.tagName; n = n.parentNode) if (n.hidden) return false; return true; };
 const same = (a, b, what) => assert.ok(a === b, `${what} (got ${a?.id || a?.className || a?.tagName})`);
 
-async function open(id = 'koryo', { session = {}, type = 'navigate', referrer = '', refused = false, hash = '' } = {}) {
+async function open(id = 'koryo', { session = {}, type = 'navigate', referrer = '', refused = false, hash = '', local } = {}) {
   const env = installDom({ url: `https://tkdflow.com/companions/${id}.html${hash}`, session });
   env.doc.referrer = referrer;
+  if (local) Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: local });
   const html = read(`companions/${id}.html`), main = env.el('main', { id: 'main' });
   env.doc.body.append(main);
   parseInto(env.doc, main, html.slice(html.indexOf('<!-- companion -->'), html.indexOf('<!-- /companion -->')));
@@ -378,4 +380,47 @@ test('the link goes on with a test that is not finished, starts a finished one a
     assert.ok(!visible(p.$('#cp-test')), type);
     p.env.restore();
   }
+});
+
+/* ---------- the practice plan ---------- */
+const PLAN = 'tkdflow.practicePlan.v1', plan = (forms, name) => ({ choice: { forms, aim: 'none', date: '', days: [1, 3], minutes: 20, from: '2026-12-24', ...(name && { name }) }, start: '2026-12-24', kept: [], done: [] });
+async function withPlan(text, work, storage = {}, lists = true) {
+  const data = { [PLAN]: text }, before = globalThis.fetch, local = { getItem: (k) => data[k] ?? null, setItem: (k, v) => { data[k] = v; }, removeItem: (k) => { delete data[k]; }, ...storage };
+  globalThis.fetch = async (url) => (lists ? new Response(read(String(url).slice(1))) : new Response('', { status: 503 }));
+  const p = await open('koryo', { local }); for (let i = 0; i < 20; i++) await new Promise((done) => setTimeout(done, 5));   // the plan's file is loaded only now
+  try { await work(p, () => JSON.parse(data[PLAN])); } finally { globalThis.fetch = before; }
+}
+const keep = (p) => p.$('button.cp-to-plan');
+
+test('a plan with this form: the marked movements can be kept for it, and there is a way back; the other plans stay as they are', async () => {
+  const green = plan({ 'taegeuk-1': 'new' }), mine = plan({ koryo: 'gaps' }, 'Mia');
+  await withPlan(JSON.stringify({ version: 1, id: 1, ...green, more: [{ id: 2, ...mine }] }), (p, kept) => {
+    p.toggle.click(); assert.equal(keep(p).hidden, true, 'nothing is marked yet'); for (const place of ['#cp-test', '#cp-result']) assert.ok([...p.$(place).querySelectorAll('a')].some((a) => a.getAttribute('href') === '/practice-plan.html?plan=2'), place);
+    for (const n of [1, 2, 3]) { p.button(n).click(); p.mark(n).click(); }
+    const numbers = [...new Set([1, 2, 3].map((n) => Number(/\d+/.exec(p.$(`#pose-${n} .cp-count`).textContent)?.[0])).filter(Boolean))];
+    assert.equal(keep(p).hidden, false); keep(p).click(); assert.equal(kept().id, 2); assert.deepEqual(kept().marks, { koryo: numbers }, 'numbers of movements, not of poses'); assert.deepEqual(kept().more, [{ id: 1, ...green }]);
+    const said = p.$('#cp-result [role="status"]'); assert.match(said.textContent, /^Kept in your practice plan for Mia: movement/); p.mark(2).click(); assert.equal(said.textContent, '', 'the marks are others now');
+  });
+  // Everything known the next time: the old marks can go.
+  await withPlan(JSON.stringify({ version: 1, ...mine, marks: { koryo: [2] } }), (p, kept) => {
+    p.toggle.click(); assert.equal(keep(p).hidden, true); for (let n = 1; n <= p.count; n++) p.button(n).click(); assert.match(keep(p).textContent, /^Take the old marks out/); keep(p).click(); assert.equal('marks' in kept(), false); assert.match(p.$('#cp-result [role="status"]').textContent, /no marked movements/);
+  });
+});
+
+test('without a plan with this form nothing is offered; a browser that refuses to store says so', async () => {
+  for (const text of [null, '{', JSON.stringify({ version: 1, ...plan({ 'taegeuk-1': 'new' }) })]) await withPlan(text, (p) => { p.toggle.click(); assert.ok(!keep(p)); });
+  await withPlan(JSON.stringify({ version: 1, ...plan({ koryo: 'new' }) }), (p) => { p.toggle.click(); p.button(2).click(); p.mark(2).click(); keep(p).click(); assert.match(p.$('#cp-result [role="status"]').textContent, /could not be changed\. Write the numbers down/); }, { setItem() { throw new Error('full'); } });
+});
+
+test('a plan whose day has come takes no marks, and the page promises only what the plan does', async () => {
+  const from = (n) => addDays(localDay(), n), dated = (n, name, more = {}) => ({ ...plan({ koryo: 'known' }, name), ...more, start: from(-20), choice: { ...plan({ koryo: 'known' }, name).choice, aim: 'test', date: from(n), days: [0, 1, 2, 3, 4, 5], from: from(-20) } });
+  const mark = (p) => { p.toggle.click(); p.button(2).click(); p.mark(2).click(); keep(p).click(); return p.$('#cp-result [role="status"]').textContent; };
+  // Two children on one phone: Ben's plan was open last, but his test was four days ago. The list of forms may not arrive.
+  for (const lists of [true, false]) await withPlan(JSON.stringify({ version: 1, id: 1, ...dated(-4, 'Ben'), more: [{ id: 2, ...dated(30, 'Mia') }] }), (p, kept) => {
+    const said = mark(p); assert.match(said, /^Kept in your practice plan for Mia: movement/); assert.equal(/The plan names/.test(said), lists, 'without the list nobody knows what comes');
+    assert.equal(kept().id, 2); assert.ok(kept().marks.koryo.length); assert.ok(!('marks' in kept().more[0])); assert.ok([...p.$('#cp-result').querySelectorAll('a')].some((a) => a.getAttribute('href') === '/practice-plan.html?plan=2'));
+  }, {}, lists);
+  await withPlan(JSON.stringify({ version: 1, ...dated(-4, 'Ben') }), (p) => { p.toggle.click(); assert.ok(!keep(p), 'nothing to keep them for'); });
+  // The test is tomorrow: only the short, easy day is left.
+  await withPlan(JSON.stringify({ version: 1, ...dated(1) }), (p) => { const said = mark(p); assert.match(said, /^Kept in your practice plan: movement/); assert.match(said, /do not name (it|them), so practice (it|them) now\.$/); });
 });

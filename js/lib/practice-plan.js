@@ -6,12 +6,15 @@
 import { FORM_IDS } from './learning-model.js';
 import { PART_STARTS } from './form-parts.js';
 import { numberName } from './form-draw.js';
+import { cleanText } from './school-planner.js';
 
 export const STORAGE_KEY = 'tkdflow.practicePlan.v1';
 /** How well somebody knows a form, as in the address: new, with gaps, known. */
 export const STATES = Object.freeze(['new', 'gaps', 'known']);
 export const AIMS = Object.freeze({ test: 'Belt test', tournament: 'Tournament', none: 'No date yet' });
 export const MINUTES = Object.freeze([10, 20, 30]);
+/** So many plans this browser keeps, and so many letters a name has: it has to fit on one line of paper. */
+export const MOST_PLANS = 6, NAME_LENGTH = 40;
 export const DAYS_A_WEEK = Object.freeze({ least: 2, most: 6 });
 /** Without a date a plan is four weeks long. With one, it begins at most twelve weeks before: a longer one would not fit on two sheets. */
 const WITHOUT_DATE = 28, LONGEST = 84, FARTHEST = 366;
@@ -36,47 +39,60 @@ const cleanDays = (days) => [...new Set((Array.isArray(days) ? days : []).filter
 const enoughDays = (days) => days.length >= DAYS_A_WEEK.least && days.length <= DAYS_A_WEEK.most;
 
 /** What keeps a choice from becoming a plan, or ''. */
-export function choiceProblem({ forms, aim, date, days }, today) {
+export function choiceProblem({ forms, aim, date, days, from }, today) {
   if (!sorted(forms).length) return 'forms';
   if (!enoughDays(days)) return 'days';
-  if (aim === 'none') return '';
+  const start = from === undefined ? '' : !isDay(from) || from < today ? 'begun' : dayNumber(from) - dayNumber(today) > FARTHEST ? 'late' : '';
+  if (aim === 'none') return start;
   if (!isDay(date)) return 'date';
   const ahead = dayNumber(date) - dayNumber(today);
-  return ahead < 0 ? 'past' : ahead === 0 ? 'today' : ahead > FARTHEST ? 'far' : '';
+  return ahead < 0 ? 'past' : ahead === 0 ? 'today' : ahead > FARTHEST ? 'far' : start || (from >= date ? 'order' : '');
 }
+/** The name of a plan, from a field, a link or the storage: one short line, or '' if there is nothing to see in it. */
+export const cleanName = (name) => { const text = typeof name === 'string' ? cleanText(name, NAME_LENGTH) : ''; return /[\p{L}\p{N}\p{P}\p{S}]/u.test(text) ? text : ''; };
+/** A choice without a name has no field for it. */
+const named = ({ name, ...choice }) => { const text = cleanName(name); return text ? { ...choice, name: text } : choice; };
 
 /** A choice from the browser's storage, rebuilt from known values only; null if it is none. */
 function readChoice(raw) {
   if (!raw || typeof raw !== 'object' || !raw.forms || typeof raw.forms !== 'object') return null;
   const forms = Object.fromEntries(sorted(raw.forms)), days = cleanDays(raw.days);
   if (!Object.keys(forms).length || !enoughDays(days) || !Object.hasOwn(AIMS, raw.aim) || !MINUTES.includes(raw.minutes) || !isDay(raw.from) || (raw.aim !== 'none' && !isDay(raw.date))) return null;
-  return { forms, aim: raw.aim, date: raw.aim === 'none' ? '' : raw.date, days, minutes: raw.minutes, from: raw.from };
+  return named({ forms, aim: raw.aim, date: raw.aim === 'none' ? '' : raw.date, days, minutes: raw.minutes, from: raw.from, name: raw.name });
 }
 
 /* ---------- the address ---------- */
 
-/** A plan as an address: forms, date, days and minutes, nothing about the person and nothing about what is done. */
-export function addressOf({ forms, aim, date, days, minutes, from }) {
+/** A plan as an address: forms, date, days and minutes, and nothing about what is done. The name stands after the "#": browsers do not send that part to
+ *  a server, so TKDflow never gets it. The signs that a message can cut off at the end of a link are written as numbers. */
+export function addressOf({ forms, aim, date, days, minutes, from, name }) {
   const list = sorted(forms), params = STATES.map((state) => [state, list.filter(([, s]) => s === state).map(([id]) => id).join('.')]).filter(([, ids]) => ids);
   params.push(['for', aim], ...(aim === 'none' ? [] : [['date', date]]), ['days', days.join('')], ['minutes', minutes], ['from', from]);
-  return `?${params.map(([key, value]) => `${key}=${value}`).join('&')}`;
+  const text = cleanName(name);
+  return `?${params.map(([key, value]) => `${key}=${value}`).join('&')}${text && `#name=${encodeURIComponent(text).replace(/[!'()*.~_-]/g, (sign) => `%${sign.charCodeAt(0).toString(16).toUpperCase()}`)}`}`;
 }
 
 /**
- * What an address asks for. Anything unknown is left out.
- * @returns {{choice: object, whole: boolean, over: boolean}|null} null: it asks for nothing. whole: a plan somebody sent; otherwise only some fields to begin with.
- *   A plan that has begun already starts today for the one who opens it. over: its day has passed.
+ * What an address asks for (what stands after the "?", and after the "#"). Anything unknown is left out.
+ * @returns {{choice: object, whole: boolean, over: boolean, began?: string}|null} null: it asks for nothing. whole: a plan somebody sent; otherwise only some fields
+ *   to begin with. A plan that has begun already starts today for the one who opens it; began: the day it began. over: its day has passed.
  */
 export function readAddress(search, today) {
-  const params = new URLSearchParams(String(search).slice(0, 2000)), forms = {};
+  const [query, hash = ''] = String(search).slice(0, 2000).split('#'), params = new URLSearchParams(query), forms = {};
   for (const state of STATES) for (const id of (params.get(state) || '').split('.')) if (FORM_IDS.includes(id)) forms[id] = state;
   if (!Object.keys(forms).length && !params.has('for')) return null;
   const aim = Object.hasOwn(AIMS, params.get('for') ?? '') ? params.get('for') : 'test', date = isDay(params.get('date')) && aim !== 'none' ? params.get('date') : '';
   const days = cleanDays((params.get('days') || '').split('').map(Number)), minutes = Number(params.get('minutes')), asked = params.get('from');
-  const choice = { forms, aim, date, days: enoughDays(days) ? days : [...USUAL.days], minutes: MINUTES.includes(minutes) ? minutes : USUAL.minutes, from: isDay(asked) && asked > today && dayNumber(asked) - dayNumber(today) <= FARTHEST ? asked : today };
+  const choice = named({ forms, aim, date, name: new URLSearchParams(hash).get('name'), days: enoughDays(days) ? days : [...USUAL.days], minutes: MINUTES.includes(minutes) ? minutes : USUAL.minutes, from: isDay(asked) && asked > today && dayNumber(asked) - dayNumber(today) <= FARTHEST ? asked : today });
   if (choice.date && choice.from >= choice.date) choice.from = today;
   const problem = choiceProblem(choice, today), over = problem === 'past' || problem === 'today';
-  return { choice: over ? { ...choice, date: '' } : choice, whole: params.has('from') && !problem, over };
+  const whole = params.has('from') && !problem, last = aim === 'none' ? addDays(today, 1 - WITHOUT_DATE) : addDays(today, -FARTHEST);
+  return { choice: over ? { ...choice, date: '' } : choice, whole, over, ...(whole && isDay(asked) && asked < today && asked >= last ? { began: asked } : {}) };
+}
+/** Is a plan that came with a link the one that is kept here? A plan that was kept after its first day begins on the day it was kept, and so does the link today. */
+export function sameChoice(kept, asked, today) {
+  const rest = (choice) => addressOf({ ...choice, from: '' });
+  return rest(kept) === rest(asked) && (kept.from === asked.from || (asked.from === today && kept.from < today));
 }
 /** Where the form begins: Monday, Wednesday, Friday and Saturday, 20 minutes. */
 export const USUAL = Object.freeze({ days: Object.freeze([1, 3, 5, 6]), minutes: 20 });
@@ -247,15 +263,27 @@ export function workOut(choice, { start = choice.from, kept = [], forms }) {
   };
 }
 
-/* ---------- a plan that is being carried out: { choice, start, kept, done } ---------- */
+/* ---------- a plan that is being carried out: { choice, start, kept, done, code, marks } ---------- */
 
-export const newPlan = (choice) => ({ choice, start: choice.from, kept: [], done: [] });
+/** code: stands for the plan in calendar files and stays when the plan is changed. A plan from before there were several has none. */
+export const newPlan = (choice, { code, marks } = {}) => ({ choice, start: choice.from, kept: [], done: [], ...(code && { code }), ...(marks && { marks }) });
+export const newCode = () => Math.random().toString(36).slice(2, 8);
+/** A short code for what something is made of: the same gives the same one. */
+export function codeOf(what) {
+  let code = 5381;
+  for (const letter of JSON.stringify(what)) code = (code * 33 + letter.codePointAt(0)) % 4294967296;
+  return code.toString(36);
+}
+/** The code of a plan that is only shown from a link: the same link gives the same one, also when the first day has passed and the plan begins today. */
+export const linkCode = ({ forms, aim, date, name = '' }) => codeOf([sorted(forms), aim, date, name]);
+/** The code of a kept plan. One from before plans had a code gets the one that its calendar entries had then, and keeps it when it is changed. */
+export const planCode = ({ code, choice }) => code || codeOf([Object.entries(choice.forms).sort(), choice.aim, choice.date, choice.from]);
 
 /** Everything the page shows: what was done before the days were spread again, then the days as they are now. */
 export function planOf(plan, forms) {
   const now = workOut(plan.choice, { start: plan.start, kept: plan.kept, forms }), first = dayNumber(plan.kept[0]?.d ?? now.sessions[0]?.day ?? plan.start);
   const week = (day) => Math.floor((dayNumber(day) - first) / 7) + 1;
-  return { ...now, sessions: [
+  return { ...now, code: plan.code, sessions: [
     ...plan.kept.map(({ d, t }) => ({ day: d, tasks: t, minutes: t.reduce((n, x) => n + x.m, 0), done: true, kept: true, week: week(d) })),
     ...now.sessions.map((s) => ({ ...s, done: plan.done.includes(s.day), kept: false, week: week(s.day) })),
   ] };
@@ -279,8 +307,8 @@ export const setDone = (plan, day, on) => ({ ...plan, done: on ? [...new Set([..
 /** The rest spread again from today on, also for a changed choice. What is done stays done: a day that was checked before its date counts as today. */
 export function spreadAgain(plan, today, forms, choice = plan.choice) {
   const done = planOf(plan, forms).sessions.filter((s) => s.done).map((s) => ({ d: s.day > today ? today : s.day, t: s.tasks })).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
-  const start = done.some((s) => s.d === today) ? addDays(today, 1) : today;
-  return { choice, start, kept: done, done: [] };
+  const next = done.some((s) => s.d === today) ? addDays(today, 1) : today, start = choice.from > next ? choice.from : next;   // a first day that is still to come stays
+  return { ...newPlan(choice, plan), start, kept: done };
 }
 
 /** Is there nothing left to do in it? The day has come, or, without a date, every day is checked off. What comes next is a new plan, without the old days. */
@@ -293,6 +321,16 @@ export function afterwards(plan, forms) {
   return Object.fromEntries(standing(entries, parts, {}, done, 0).map((f) => [f.id, f.runs && f.steps > 1 ? 'known' : f.state]));
 }
 
+/** The movements somebody was not sure about in "Test yourself", kept with the plan until the next test of that form. */
+export function setMarks(plan, id, numbers) {
+  const { marks = {}, ...rest } = plan, { [id]: old, ...others } = marks, list = [...new Set(numbers)].sort((a, b) => a - b), next = list.length ? { ...others, [id]: list } : others;
+  return Object.keys(next).length ? { ...rest, marks: next } : rest;
+}
+
+/** Does a day that is still open name the marked movements of this form? Near the end of a plan there may be none. */
+export const namesMarks = (plan, id, today, forms) => planOf(plan, forms).sessions.some((s) => !s.done && s.day >= today
+  && [plan.marks || {}, {}].map((marks) => linesOf(s.tasks.filter((t) => t.f.includes(id)), forms, plan.choice.aim, marks).map(plainWords).join()).reduce((a, b) => a !== b));
+
 /* ---------- storage ---------- */
 
 const KINDS = [...Object.keys(TAKES), 'trial', 'easy'], WORD_GROUPS = Object.entries(WORDS).flatMap(([org, groups]) => groups.map((group) => `${org}:${group}`));
@@ -304,31 +342,60 @@ function readTask(raw) {
   if (raw.k === 'words') { if (!WORD_GROUPS.includes(raw.w)) return null; task.w = raw.w; }
   return ['words', 'easy'].includes(raw.k) || task.f.length ? task : null;
 }
-export function readPlan(text) {
-  let raw = null;
-  try { raw = JSON.parse(text); } catch { return null; }
-  const choice = raw?.version === 1 ? readChoice(raw.choice) : null;
+/** A plan from the storage, rebuilt from known values only; null if it is none. */
+function readOne(raw) {
+  const choice = readChoice(raw?.choice);
   if (!choice || !isDay(raw.start) || !Array.isArray(raw.kept) || !Array.isArray(raw.done)) return null;
   const kept = raw.kept.slice(0, 400).filter((s) => isDay(s?.d) && Array.isArray(s.t)).map((s) => ({ d: s.d, t: s.t.map(readTask).filter(Boolean) })).filter((s) => s.t.length);
-  return { choice, start: raw.start, kept, done: [...new Set(raw.done.filter(isDay))].sort() };
+  const plan = { ...newPlan(choice, { code: typeof raw.code === 'string' && /^[a-z\d]{1,8}$/.test(raw.code) && raw.code }), start: raw.start, kept, done: [...new Set(raw.done.filter(isDay))].sort() };
+  const marks = raw.marks && typeof raw.marks === 'object' ? Object.keys(choice.forms).filter((id) => Object.hasOwn(raw.marks, id) && Array.isArray(raw.marks[id])) : [];
+  return marks.reduce((p, id) => setMarks(p, id, raw.marks[id].filter((n) => Number.isInteger(n) && n > 0 && n < 100)), plan);
 }
+const IDS = Array.from({ length: MOST_PLANS }, (_, i) => i + 1);
+/** All plans of a browser, the one that was open last first: [{ id, plan }]. That one is written as the only plan was before there could be several, so a plan
+ *  from that time is simply the first; the others stand behind it under "more". */
+export function readPlans(text) {
+  let raw = null;
+  try { raw = JSON.parse(text); } catch { return []; }
+  if (raw?.version !== 1) return [];
+  const plans = [];
+  for (const one of [raw, ...(Array.isArray(raw.more) ? raw.more : [])]) {
+    const plan = readOne(one), free = IDS.filter((id) => !plans.some((p) => p.id === id));
+    if (plan && free.length) plans.push({ id: free.includes(one.id) ? one.id : free[0], plan });
+  }
+  return plans;
+}
+export const readPlan = (text) => readPlans(text)[0]?.plan || null;
 
-/** The one plan of this browser. state: 'ok', 'refused' (nothing can be kept) or 'broken' (what stands there cannot be read; it stays until a new plan replaces it). */
+/** The plans of this browser. state: 'ok', 'refused' (nothing can be kept) or 'broken' (what stands there cannot be read; it stays until a new plan replaces it).
+ *  Every change reads all plans again first, so that two tabs with two plans do not undo each other. */
 export function createPlanStore(source = () => globalThis.localStorage) {
   let state = 'ok';
+  const all = () => {
+    let text = null;
+    try { text = source().getItem(STORAGE_KEY); } catch { state = 'refused'; return []; }
+    const plans = text === null ? [] : readPlans(text);
+    state = text !== null && !plans.length ? 'broken' : 'ok';
+    return plans;
+  };
+  const write = (plans) => {
+    const [first, ...more] = plans.map(({ id, plan }) => ({ id, ...plan }));
+    try {
+      if (first) source().setItem(STORAGE_KEY, JSON.stringify({ version: 1, ...first, ...(more.length ? { more } : {}) })); else source().removeItem(STORAGE_KEY);
+      state = 'ok'; return true;
+    } catch { state = 'refused'; return false; }
+  };
   return {
     get state() { return state; },
-    load() {
-      let text = null;
-      try { text = source().getItem(STORAGE_KEY); } catch { state = 'refused'; return null; }
-      const plan = text === null ? null : readPlan(text);
-      state = text !== null && !plan ? 'broken' : 'ok';
-      return plan;
-    },
-    save(plan) {
-      try { source().setItem(STORAGE_KEY, JSON.stringify({ version: 1, ...plan })); state = 'ok'; return true; } catch { state = 'refused'; return false; }
-    },
-    clear() { try { source().removeItem(STORAGE_KEY); state = 'ok'; return true; } catch { state = 'refused'; return false; } },
+    all,
+    /** The plan that was open last. */
+    load: () => all()[0]?.plan || null,
+    /** A number for one more plan, or 0 if there are as many as fit. */
+    free() { const taken = all().map((p) => p.id); return IDS.find((id) => !taken.includes(id)) || 0; },
+    /** Keeps a plan under its number, or in the place of the one that was open last. It is the open one now. */
+    save(plan, id) { const plans = all(), at = id || plans[0]?.id || 1; return write([{ id: at, plan }, ...plans.filter((p) => p.id !== at)]); },
+    /** Takes out one plan, or all. */
+    clear: (id) => write(id ? all().filter((p) => p.id !== id) : []),
   };
 }
 
@@ -337,35 +404,60 @@ export function createPlanStore(source = () => globalThis.localStorage) {
 /** "Taegeuk 4" for Taegeuk Sa Jang, as the lessons' numbers are known; other forms have only their name. */
 export const shortName = (form) => numberName(form.id) || form.name;
 export const listed = (list) => (list.length < 3 ? list.join(' and ') : `${list.slice(0, -1).join(', ')}, and ${list[list.length - 1]}`);
+/** What a plan is called: by its name, or by its form ("Taegeuk 2, new"). Of several forms the one to learn stands for all. */
+export function formsTitle({ forms: chosen }, forms) {
+  const list = sorted(chosen), [id, state] = list.find(([, s]) => s === 'new') || list.find(([, s]) => s === 'gaps') || list[list.length - 1], name = shortName(forms.find((f) => f.id === id)), others = list.length - 1;
+  return others ? `${name} and ${others === 1 ? '1 other form' : `${others} other forms`}` : name + { new: ', new', gaps: ', with gaps', known: '' }[state];
+}
+export const planTitle = (choice, forms) => choice.name || formsTitle(choice, forms);
+/** "1 to 3, 7, and 9" */
+export function numbersInWords(numbers) {
+  const runs = [];
+  for (const n of numbers) { const run = runs[runs.length - 1]; if (run && run[1] === n - 1) run[1] = n; else runs.push([n, n]); }
+  return listed(runs.flatMap(([a, b]) => (a === b ? [String(a)] : b === a + 1 ? [String(a), String(b)] : [`${a} to ${b}`])));
+}
+const movements = (numbers) => `${numbers.length === 1 ? 'movement' : 'movements'} ${numbersInWords(numbers)}`;
+/** The marked movements of a form, each with its part of the lesson: "Taegeuk 3, part 1 (movements 1, 2, and 4), part 3 (movement 14)". */
+function markedParts(form, numbers) {
+  const parts = partsByNumber(form.id, form.moves).map((part) => [part.n, numbers.filter((n) => n >= part.first && n <= part.last)]).filter(([, own]) => own.length);
+  return parts.flatMap(([n, own], i) => [...(i ? [', '] : []), { href: `/${form.id}.html?part=${n}#player`, text: i ? `part ${n}` : `${shortName(form)}, part ${n}` }, ` (${movements(own)})`]);
+}
 const GROUP_WORDS = { counting: 'counting', commands: 'the commands', 'dojang-words': 'the words of the dojang', tenets: 'the tenets' };
 
-/** A task in words, as pieces: a text, a link { href, text }, or an explanation { text } that a long plan leaves out on paper. */
-export function taskWords({ k, f, p, w }, forms, aim = 'test') {
+/** The day before: where the list of things to bring is. */
+const PACK = { tournament: '/first-tournament.html#ft-s4', test: '/belt-test.html#bt-s4' };
+
+/** A task in words, as pieces: a text, a link { href, text }, or an explanation { text } that a long plan leaves out on paper.
+ *  marks: the movements somebody was not sure about, by form; without them the plan is not kept in this browser. */
+export function taskWords({ k, f, p, w }, forms, aim = 'test', marks = null) {
   const of = (id) => forms.find((x) => x.id === id), form = f.length ? of(f[0]) : null, name = form && shortName(form);
   const links = (href) => f.flatMap((id, i) => [...(i ? [', '] : []), { href: href(id), text: shortName(of(id)) }]), lesson = (id) => `/${id}.html?pose=1#player`, text = (id) => `/companions/${id}.html#test`;
+  const notSure = (before) => f.filter((id) => unsure(id).length).map((id, i) => `${i ? '; ' : `${before}Not sure last time: `}${shortName(of(id))}, ${movements(unsure(id))}`);
+  const unsure = (id) => (marks?.[id] || []).filter((n) => n <= of(id).moves), pack = PACK[aim] ? ['Then ', { href: PACK[aim], text: 'pack your things' }, ' and rest.'] : ['Then pack your things and rest.'];
   const like = aim === 'tournament' ? 'like the tournament' : aim === 'test' ? 'like a test' : 'like at a test';
   switch (k) {
     case 'learn': { const part = partsByNumber(form.id, form.moves)[p - 1]; return ['Learn ', { href: `/${form.id}.html?part=${p}#player`, text: `${name}, part ${p}` }, ` (movements ${part.first} to ${part.last})`]; }
     case 'join': return ['Repeat from memory', { text: ', then look up only what you forgot' }, ': ', p === 1 ? { href: `/${form.id}.html?part=1#player`, text: `${name}, part 1` } : { href: `/${form.id}.html?moves=1-${partsByNumber(form.id, form.moves)[p - 1].last}#player`, text: `${name}, parts 1 ${p === 2 ? 'and' : 'to'} ${p} together` }];
     case 'first': return ['First time the whole form, with the lesson and then without it: ', ...links(lesson)];
-    case 'whole': return ['Whole form from memory', { text: ', then look up only what you forgot' }, ': ', ...links(lesson)];
+    case 'whole': return ['Whole form from memory', { text: ', then look up only what you forgot' }, ': ', ...links(lesson), ...notSure('. ')];
     case 'self': return ['“Test yourself” with the text version: ', ...links(text)];
-    case 'check': return ['Find the gaps with “Test yourself”', { text: '. Mark every pose you are not sure about, and write down its movement number' }, ': ', ...links(text)];
-    case 'mend': return ['Practice the parts that had gaps', { text: '. Find them by the numbers you wrote down, under “Practice” in the lesson' }, ': ', ...links((id) => `/${id}.html#player`)];
+    case 'check': return ['Find the gaps with “Test yourself”', { text: '. Mark every pose you are not sure about, and write down its movement number' + (marks ? ', or press “Keep for my practice plan” below the poses' : '') }, ': ', ...links(text)];
+    case 'mend': return f.length === 1 && unsure(f[0]).length ? ['Practice what you were not sure about: ', ...markedParts(form, unsure(f[0]))] : ['Practice the parts that had gaps', { text: '. Find them by the numbers you wrote down, under “Practice” in the lesson' }, ': ', ...links((id) => `/${id}.html#player`)];
     case 'detail': return ['Slowly, with clean stances: ', { href: `/${form.id}.html?part=${p}#player`, text: `${name}, part ${p}` }];
     case 'theory': return ['Answer the ', { href: `/theory.html?org=${form.category}&form=${form.id}`, text: `theory questions for ${name}` }];
     case 'words': { const [org, group] = w.split(':'); return ['Practice the Korean words: ', { href: `/words.html?group=${group}&org=${org}`, text: GROUP_WORDS[group] }]; }
-    case 'trial': return [`Trial run, ${like}: `, ...links(lesson), f.length > 1 ? '. One after the other, in front of someone. If you slip, go on.' : '. Once, in front of someone. If you slip, go on.'];
+    case 'trial': return [`Trial run, ${like}: `, ...links(lesson), f.length > 1 ? '. One after the other, in front of someone. If you slip, go on.' : '. Once, in front of someone. If you slip, go on.', ...notSure(' ')];
     case 'draw': return [`Trial run, ${like}: `, { href: `/form-draw.html?list=own&forms=${f.join('.')}&n=2`, text: 'let the page draw two of your forms' }, '. Do them in front of someone. If you slip, go on.'];
-    case 'easy': return f.length ? ['Short and easy: ', ...links(lesson), '. Once, calmly. Then pack your things and rest.'] : ['Short and easy: one or two forms that you choose, once, calmly. Then pack your things and rest.'];
+    case 'easy': return f.length ? ['Short and easy: ', ...links(lesson), '. Once, calmly. ', ...pack] : ['Short and easy: one or two forms that you choose, once, calmly. ', ...pack];
     default: return [];
   }
 }
-/** The lines of a day. Parts that are looked at closely share one line, wherever they stand. */
-export function linesOf(tasks, forms, aim) {
-  const lines = [], close = [];
-  for (const task of tasks) {
-    const words = taskWords(task, forms, aim);
+/** The lines of a day. Parts that are looked at closely share one line, wherever they stand. A form with marked movements has a line of its own. */
+export function linesOf(tasks, forms, aim, marks) {
+  const lines = [], close = [], apart = (task) => (task.k === 'mend' && marks ? [...task.f.filter((id) => marks[id]).map((id) => [id]), task.f.filter((id) => !marks[id])].filter((f) => f.length).map((f) => ({ ...task, f })) : [task]);
+  const mended = tasks.filter((t) => t.k === 'mend').flatMap((t) => t.f);   // the day has a line for these already
+  for (const task of tasks.flatMap(apart)) {
+    const words = taskWords(task, forms, aim, marks && task.k === 'whole' ? { ...marks, ...Object.fromEntries(mended.map((id) => [id, null])) } : marks);
     if (task.k !== 'detail') lines.push(words);
     else if (close.length) close.push(' and ', ...words.slice(1));
     else { close.push(...words); lines.push(close); }
@@ -374,8 +466,9 @@ export function linesOf(tasks, forms, aim) {
 }
 export const plainWords = (pieces) => pieces.map((piece) => piece.text ?? piece).join('');
 
-/** The choice in one line: "Belt test on Saturday, February 6 · 9 forms · 4 days a week, up to 20 minutes". start: the first of the four weeks without a date. */
-export function choiceWords({ forms, aim, date, days, minutes, from }, start = from) {
-  const count = sorted(forms).length;
-  return `${aim === 'none' ? `Four weeks from ${dayWords(start, { month: 'long', day: 'numeric' })}, no date yet` : `${AIMS[aim]} on ${dayWords(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}`} · ${count === 1 ? '1 form' : `${count} forms`} · ${days.length} days a week, up to ${minutes} minutes`;
+/** The choice in one line: "Belt test on Saturday, February 6 · 9 forms · 4 days a week, up to 20 minutes". start: the first of the four weeks without a date.
+ *  all: the list of forms, if the title of the plan (planTitle) stands above the line. The form is then named in one of the two. */
+export function choiceWords({ forms, aim, date, days, minutes, from, name }, start = from, all = null) {
+  const count = sorted(forms).length, which = all && name ? formsTitle({ forms }, all) : count > 1 ? `${count} forms` : all ? '' : '1 form';
+  return `${aim === 'none' ? `Four weeks from ${dayWords(start, { month: 'long', day: 'numeric' })}, no date yet` : `${AIMS[aim]} on ${dayWords(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}`}${which && ` · ${which}`} · ${days.length} days a week, up to ${minutes} minutes`;
 }

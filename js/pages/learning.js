@@ -5,7 +5,7 @@ import {learningCard,studiedTime,openLabel,savingBusy,readyToSave} from '../lib/
 import {learningUrl,studiedDate,sortLearning,formToRevisit} from '../lib/learning-model.js';
 import {h} from '../lib/dom.js';
 import {keepFocus,findKey,setHidden,setDisabled} from '../lib/focus-keep.js';
-import {createPlanStore,localDay,dayWords,linesOf,plainWords,planOf,whereNow} from '../lib/practice-plan.js';
+import {createPlanStore,localDay,dayWords,linesOf,plainWords,planOf,planTitle,whereNow} from '../lib/practice-plan.js';
 const $=id=>document.getElementById(id),service=getLearningService();
 const VIEWS={all:'All learning',saved:'Saved forms',progress:'In progress',practised:'Practiced'};
 const ORDERS={recent:'Last studied first',longest:'Longest ago first'};
@@ -21,15 +21,18 @@ function renderNext(records){
   h('a',{class:'btn btn-primary btn-sm','data-fk':'next','aria-label':`${openLabel(record)}: ${form.name}`,href:learningUrl(form.id,record)},openLabel(record))]:[])),{fallback:()=>$('learning-summary')});
  box.hidden=!form;
 }
-/** What the practice plan of this browser says for today, if there is one and its day is still to come. The page only reads it. */
+/** What the practice plans of this browser say for today, if there are any and their day is still to come. The page only reads them. */
 function renderPlan(){
- const box=$('learning-plan'),today=localDay(),plan=createPlanStore().load();if(!box)return;
- const ahead=plan&&!(plan.choice.date&&plan.choice.date<=today),now=ahead?whereNow(planOf(plan,forms),today):{},session=now.today||now.next;
- const words=session&&(session===now.today?session.done?'Done for today.':`About ${session.minutes} minutes:`:`No practice today. Next: ${dayWords(session.day)}.`);
- box.replaceChildren(...(session?[h('h2',{id:'learning-plan-title'},'Today’s practice'),h('p',{},words),
-  session===now.today&&!session.done?h('ul',{},linesOf(session.tasks,forms,plan.choice.aim).map(line=>h('li',{},plainWords(line)))):'',
-  h('a',{class:'btn btn-primary btn-sm',href:'/practice-plan.html'},'Open my plan')]:[]));
- box.hidden=!session;
+ const box=$('learning-plan'),today=localDay();if(!box)return;
+ const plans=createPlanStore().all().filter(({plan})=>!(plan.choice.date&&plan.choice.date<=today))
+  .map(({id,plan})=>{const now=whereNow(planOf(plan,forms),today);return {id,plan,now,session:now.today||now.next};}).filter(({session})=>session).sort((a,b)=>a.session.day<b.session.day?-1:a.session.day>b.session.day?1:a.id-b.id),several=plans.length>1;
+ box.replaceChildren(...(plans.length?[h('h2',{id:'learning-plan-title'},'Today’s practice'),...plans.flatMap(({id,plan,now,session},i)=>{
+  const name=planTitle(plan.choice,forms),words=session===now.today?session.done?'Done for today.':`About ${session.minutes} minutes:`:`No practice today. Next: ${dayWords(session.day)}.`;
+  return [several?h('p',{style:i?{'margin-top':'20px'}:{}},h('strong',{},name)):'',h('p',{},words),
+   session===now.today&&!session.done?h('ul',{},linesOf(session.tasks,forms,plan.choice.aim,plan.marks||{}).map(line=>h('li',{},plainWords(line)))):'',
+   h('a',{class:'btn btn-primary btn-sm',href:several?`/practice-plan.html?plan=${id}`:'/practice-plan.html','aria-label':several?`Open my plan: ${name}`:null},'Open my plan')];
+ })]:[]));
+ box.hidden=!plans.length;
 }
 function render(){
  const state=snapshot,records=new Map(state.records.map(row=>[row.form_id,row])),all=forms.filter(form=>records.has(form.id));
