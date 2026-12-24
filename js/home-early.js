@@ -38,6 +38,9 @@
     if (next.id) link.dataset.form = next.id; else link.removeAttribute('data-form');
   }
 
+  // A practice plan is kept in this browser: the line that leads to it is there from the beginning (js/pages/home.js says what comes next).
+  try { if (localStorage.getItem('tkdflow.practicePlan.v1')) root.classList.add('has-plan'); } catch { /* no storage, no plan */ }
+
   const places = started();
   if (places.length) {
     root.classList.add('continuing');   // the button waits for its words (css/home.css)

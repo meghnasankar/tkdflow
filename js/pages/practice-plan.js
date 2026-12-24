@@ -43,6 +43,8 @@ function tick(session, key, words) {
     input({ type: 'checkbox', disabled: session.kept, 'data-fk': key }, (e) => checkOff(session.day, e.target.checked, key), session.done), h('span', {}, words));
 }
 
+/** A day that was checked off in the box before its date. It stays there, checked, so that a second press takes back this day and does not check off the next one. */
+let early = '';
 function renderToday(view, plan) {
   const { choice } = view, now = whereNow(plan, today), parts = [];
   const block = (title, session, ticked) => [h('h3', {}, title), h('p', { class: 'pp-small' }, minutes(session)), tasksOf(session, choice.aim), ticked && !got && tick(session, 'today', 'Done')];
@@ -50,9 +52,11 @@ function renderToday(view, plan) {
   else if (choice.date && choice.date < today) parts.push(h('h3', {}, 'The day has passed'), h('p', {}, 'Make a new plan when you know what comes next. It takes the place of this one.'));
   else {
     if (now.today) parts.push(...block(now.today.done ? 'Today’s practice is done' : 'Today', now.today, true));
-    if (now.next && !now.today) parts.push(h('p', {}, got ? 'No practice today.' : 'No practice today. If you want to begin earlier, do this and check it off.'), ...block(`Next: ${dayWords(now.next.day)}`, now.next, true));
+    const ahead = !now.today && !got && plan.sessions.find((s) => s.day === early && s.day > today && s.done && !s.kept);
+    if (ahead) parts.push(...block(`Done ahead of time: ${dayWords(ahead.day)}`, ahead, true));
+    if (now.next && !now.today && !ahead) parts.push(h('p', {}, got ? 'No practice today.' : 'No practice today. If you want to begin earlier, do this and check it off.'), ...block(`Next: ${dayWords(now.next.day)}`, now.next, true));
     else if (now.next) parts.push(h('p', { class: 'pp-next' }, `Next: ${dayWords(now.next.day)}`));
-    else if (!now.today && !now.missed) parts.push(h('h3', {}, plan.sessions.length ? 'All days are done' : 'No practice days'), plan.sessions.length ? h('p', {}, choice.date ? 'Change the plan to go on, or delete it.' : 'Make a new plan to go on. It takes the place of this one.') : null);
+    else if (!now.today && !now.missed && !ahead) parts.push(h('h3', {}, plan.sessions.length ? 'All days are done' : 'No practice days'), plan.sessions.length ? h('p', {}, choice.date ? 'Change the plan to go on, or delete it.' : 'Make a new plan to go on. It takes the place of this one.') : null);
     if (now.missed && !got) parts.push(h('div', { class: 'pp-missed' },
       h('p', {}, `${now.missed === 1 ? 'One practice day is' : `${now.missed} practice days are`} not checked off. If you did practice, check ${now.missed === 1 ? 'it' : 'them'} off below. ${choice.date ? 'If not, spread the rest over the days that are left.' : 'If not, go on from today. The plan is then four weeks long again.'}`),
       h('button', { type: 'button', class: 'btn btn-primary', 'data-fk': 'spread', on: { click: spread } }, choice.date ? 'Spread the rest again' : 'Go on from today')));
@@ -70,7 +74,7 @@ function renderFit({ choice }, { left, partly, late, sessions }) {
     partly && h('p', {}, `Of ${shortName(of(partly.id))}, only ${partly.to === 1 ? 'part 1 fits' : `parts 1 ${partly.to === 2 ? 'and' : 'to'} ${partly.to} fit`}.`),
     late && h('p', {}, `There is time to learn the parts of ${shortName(of(late))}, but you do the whole form for the first time on the day before.`),
     left.length ? h('p', {}, `There is no room for ${names}.`) : null,
-    h('p', {}, 'That is no reason to rush. Ask your instructor which form counts most, and practice that one first.', more ? ' More days or minutes also help: press “Change the plan”.' : ' You can also take out a form that can wait.')]);
+    h('p', {}, 'That is no reason to rush. Ask your instructor which form counts most, and practice that one first.', more ? h('span', { class: 'pp-press' }, ' More days or minutes also help: press “Change the plan”.') : ' You can also take out a form that can wait.')]);
 }
 
 function renderWeeks(view, plan) {
@@ -83,7 +87,7 @@ function renderWeeks(view, plan) {
     return h('details', { class: 'pp-week', open: openWeeks.has(week), 'data-week': week, on: { toggle: (e) => { if (e.target.open) openWeeks.add(week); else openWeeks.delete(week); } } },
       h('summary', { 'data-fk': `week:${week}` }, h('h3', {}, `Week ${week}`), h('span', {}, `${dayWords(start, { month: 'short', day: 'numeric' })} to ${dayWords(end, { month: 'short', day: 'numeric' })}`), !got && h('span', { class: 'pp-week-done' }, `${done} of ${days.length} done`)),
       h('ol', { class: 'pp-days-list' }, days.map((s, i) => h('li', { class: s.done ? 'pp-day is-done' : 'pp-day' },
-        h('div', { class: 'pp-day-head' }, got ? h('strong', {}, short(s.day)) : tick(s, `day:${s.kept ? `kept-${week}-${i}` : s.day}`, [short(s.day), h('span', { class: 'sr-only' }, ', done')]), h('span', { class: 'pp-small' }, minutes(s))),
+        h('div', { class: 'pp-day-head' }, got ? [h('span', { class: 'pp-box', 'aria-hidden': 'true' }), h('strong', {}, short(s.day))] : tick(s, `day:${s.kept ? `kept-${week}-${i}` : s.day}`, [short(s.day), h('span', { class: 'sr-only' }, ', done')]), h('span', { class: 'pp-small' }, minutes(s))),
         tasksOf(s, view.choice.aim)))));
   }));
 }
@@ -131,6 +135,7 @@ function latest() {
 }
 const OTHER = 'The plan was changed in another tab. This is the new one.';
 function checkOff(day, on, key) {
+  if (key === 'today') early = on ? day : '';
   if (latest()) keep(setDone(mine, day, on)); else say(OTHER);
   redraw(key);
 }
@@ -164,11 +169,18 @@ function renderAim() {
 }
 const sayDays = () => { $('pp-days-said').textContent = `${draft.days.length} days a week`; };
 
+/** How the list says what is chosen: this form alone, or with all before it in its style. Nothing, if the forms are another mixture. */
+function asInList() {
+  const ids = forms.map((f) => f.id).filter((id) => draft.forms[id]), last = of(ids[ids.length - 1]);
+  if (ids.length < 2) return { id: last?.id || '', reach: 'one' };
+  const style = forms.filter((f) => f.category === last.category), upTo = style.slice(0, style.indexOf(last) + 1);
+  return upTo.length === ids.length && upTo.every((f) => draft.forms[f.id]) ? { id: last.id, reach: 'all' } : { id: '', reach: 'one' };
+}
 function fillSetup() {
-  const over = mine && isOver(mine, today, forms), chosen = Boolean(mine && Object.keys(draft.forms).length);
-  $('pp-form').value = ''; $('pp-problem').textContent = '';
-  $('pp-single').open = chosen; $('pp-replaces').hidden = !chosen; $('pp-form').setAttribute('aria-describedby', chosen ? 'pp-replaces' : '');   // the list takes the place of what is chosen: whoever wants to add a form needs the boxes
-  for (const box of boxes('pp-reach')) box.checked = box.value === 'one';
+  const over = mine && isOver(mine, today, forms), list = asInList(), chosen = Boolean(Object.keys(draft.forms).length) && !list.id;
+  $('pp-form').value = list.id; $('pp-problem').textContent = '';
+  $('pp-single').open = chosen; $('pp-replaces').hidden = !chosen; $('pp-form').setAttribute('aria-describedby', chosen ? 'pp-replaces' : '');   // here the list cannot show what is chosen, and takes its place: whoever wants to add a form needs the boxes
+  for (const box of boxes('pp-reach')) box.checked = box.value === list.reach;
   for (const box of boxes('pp-aim')) box.checked = box.value === draft.aim;
   for (const box of boxes('pp-days')) box.checked = draft.days.includes(Number(box.value));
   for (const box of boxes('pp-minutes')) box.checked = Number(box.value) === draft.minutes;

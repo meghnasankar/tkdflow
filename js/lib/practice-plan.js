@@ -129,7 +129,7 @@ function carryOut(f, { k, p }, day) {
   if (k === 'detail') { f.details++; return; }
   if (k === 'draw') return;
   f.seen = day;
-  if (k === 'learn') { f.learned = Math.max(f.learned, Math.min(p, f.parts)); f.due = day + 1; }
+  if (k === 'learn') { if (p <= f.learned + 1) f.learned = Math.max(f.learned, Math.min(p, f.parts)); f.due = day + 1; }   // a part after a missed one does not count for the missed one: both come again
   else if (k === 'join') f.due = day + 1;
   else if (k === 'check') { f.steps = Math.max(f.steps, 1); f.due = day + 1; }
   else if (k === 'mend') { if (f.steps < 2) f.due = day + 1; f.steps = 2; f.mends++; f.mended = day; }   // later times do not move the whole form to another day
@@ -265,6 +265,13 @@ export function planOf(plan, forms) {
 export function whereNow({ sessions }, today) {
   const open = sessions.filter((s) => !s.done);
   return { today: sessions.find((s) => !s.kept && s.day === today) || null, next: open.find((s) => s.day > today) || null, missed: open.filter((s) => s.day < today).length };
+}
+/** One line about a kept plan, for the home page: what comes next. */
+export function nextWords(plan, forms, today) {
+  const now = whereNow(planOf(plan, forms), today);
+  if (isOver(plan, today, forms) || !(now.today || now.next)) return 'My practice plan is over: make the next one';
+  if (!now.today) return `My practice plan: next on ${dayWords(now.next.day, { weekday: 'short', month: 'short', day: 'numeric' })}`;
+  return now.today.done ? 'My practice plan: done for today' : `My practice plan: today, about ${now.today.minutes} minutes`;
 }
 
 export const setDone = (plan, day, on) => ({ ...plan, done: on ? [...new Set([...plan.done, day])].sort() : plan.done.filter((d) => d !== day) });

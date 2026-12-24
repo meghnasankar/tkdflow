@@ -36,6 +36,7 @@ html { scroll-behavior: auto; }   /* a link to a word goes there at once: on a p
 .gl-list-short .gl-entry { padding-left: 10px; }   /* so that “Hana” and its button still fit in half of a small phone */
 @media (min-width: 861px) { .gl-list-short { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); } }
 .gl-entry.is-said { border-color: var(--navy); background: var(--off-white); box-shadow: 0 0 0 2px var(--navy); }
+@media (forced-colors: active) { .gl-entry.is-said { outline: 3px solid CanvasText; } }
 /* “Hear all ten” stands beside the heading and makes its line no higher: it reaches up, where nothing stands, and not down onto the links. */
 .gl-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 8px; }
 .gl-heading .hear { gap: 6px; margin: -14px 0 -4px; padding: 4px 12px 4px 10px; }

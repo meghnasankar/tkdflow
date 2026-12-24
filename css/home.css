@@ -19,6 +19,9 @@
 .hero-firsts ul { display: flex; flex-wrap: wrap; gap: 0 18px; list-style: none; }
 .hero-firsts a { display: inline-flex; align-items: center; min-height: 44px; color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 /* Beginner hub link under the hero actions. */
+.hero-plan { display: none; margin-bottom: 8px; }
+.has-plan .hero-plan { display: block; }   /* js/home-early.js */
+.hero-plan a { display: inline-flex; align-items: center; min-height: 44px; color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .hero-start { margin: 0 0 40px; max-width: 600px; color: rgba(255,255,255,.82); font-size: .98rem; }
 .hero-start + .hero-start { margin-top: -28px; }
 .hero-start a { color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

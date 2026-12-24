@@ -484,11 +484,11 @@ p  { color: var(--gray-600); }
   .footer-col ul li { display: flex; margin-bottom: 0; }
   .footer-col ul li a { flex: 1; display: flex; align-items: center; min-height: 44px; line-height: 1.3; }
 }
-/* The header menu: at 940px (58.75em) and below the links fold into the menu button (js/site.js closes it above that width).
+/* The header menu: at 956px (59.75em) and below the links fold into the menu button (js/site.js closes it above that width).
    Six links (without “Home”) and two account buttons need up to 915px on one line, so the fold sits above that. The widths are in em of
    the header's own letters: larger letters need more room, and the menu then folds in a wider window. */
 .navbar { container: header / inline-size; }
-@container header (max-width: 58.75em) {
+@container header (max-width: 59.75em) {
   .nav-toggle { display: inline-flex; margin-left: auto; }
   .site-nav { position: static; width: 0; margin-left: -12px; }   /* no room for the gap before an empty box */
   .nav-links {
@@ -529,7 +529,7 @@ p  { color: var(--gray-600); }
 /* Narrow desktop (941–1160px, or wider with larger letters): the full header is shown but space is tight.
    Hide the decorative Korean logotype and trim padding so nav labels and
    account buttons stay on one line. The menu (≤940px) is unaffected. */
-@container header (min-width: 58.76em) and (max-width: 72.5em) {
+@container header (min-width: 59.76em) and (max-width: 72.5em) {
   /* Signed-in members have eight items (six links without “Home”, My profile, Log out): about
      900px with these sizes, measured, so the row fits from 941px with room for
      fallback fonts before the web fonts load. Labels stay visible. */
@@ -543,7 +543,7 @@ p  { color: var(--gray-600); }
 }
 /* The same three sets of rules for browsers without container queries (Safari 15, Chrome 104, Firefox 109). */
 @supports not (container-type: inline-size) {
-  @media (max-width: 58.75em) {
+  @media (max-width: 59.75em) {
     .nav-toggle { display: inline-flex; margin-left: auto; }
     .site-nav { position: static; width: 0; margin-left: -12px; }   /* no room for the gap before an empty box */
     .nav-links {
@@ -565,7 +565,7 @@ p  { color: var(--gray-600); }
     .nav-note { display: none; }
     .nav-links a:not(.btn) { padding: 6px 14px; }
   }
-  @media (min-width: 58.76em) and (max-width: 72.5em) {
+  @media (min-width: 59.76em) and (max-width: 72.5em) {
     .navbar-logo { font-size: 1.25rem; gap: 8px; }
     .navbar-logo .logo-icon { width: 34px; height: 34px; }
     .navbar-logo .kr { display: none; }
@@ -725,7 +725,7 @@ p  { color: var(--gray-600); }
    ============================================ */
 @media print {
   body:not([data-paper]) { background: #fff; }
-  body:not([data-paper]) :is(.skip-link, .navbar, .footer, .btn, button:not(.move-row), select, input, textarea, label, fieldset, .search-bar, .cta-banner) { display: none !important; }
+  body:not([data-paper]) :is(.skip-link, .navbar, .footer, .btn, button:not(.move-row), select, input, textarea, label, fieldset, .search-bar, .cta-banner, .on-screen, .gl-groups, .lesson-test-ways, details:not([open]):not(.tf-group)) { display: none !important; }   /* a closed part would be a heading with nothing under it; in the finder those headings are the list of techniques */
   body:not([data-paper]) main, body:not([data-paper]) main * { background: none !important; color: #000 !important; box-shadow: none !important; }
   body:not([data-paper]) .page-hero { padding: 0 0 12pt; }
   body:not([data-paper]) :is(.section, .section-sm) { padding-top: 10pt; padding-bottom: 10pt; }   /* the wide spaces of the screen would fill sheets */
@@ -733,6 +733,8 @@ p  { color: var(--gray-600); }
   body:not([data-paper]) :is(main, main > :last-child, main > :last-child > :last-child) { margin-bottom: 0 !important; padding-bottom: 0 !important; }   /* nor make an empty last one */
   body:not([data-paper]) :is(li, table, tr, figure, article, .card, .info-section, dl > div, .pair-card, .gl-entry, .founder-teaser, .content-note, .notice, .status-panel, .pcard, .section-header, h1, h2, h3, h4, details:not([open])) { break-inside: avoid; page-break-inside: avoid; }
   body:not([data-paper]) :is(h1, h2, h3, h4, summary, .section-label, .section-header, .section-top, .style-header) { break-after: avoid; page-break-after: avoid; }
+  body:not([data-paper]) .gl-note { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+  body:not([data-paper]) .pr-main li a { min-height: 0; padding: 2pt 0; }
   body:not([data-paper]) .section-label { display: block; padding: 0; margin-bottom: 4pt; }   /* the small line above a heading: a box within a line may be parted from it */
   /* Safari cuts the cells of a grid and of a flex box wherever a sheet ends, but keeps blocks whole, and boxes that stand in a line like words. So
      the lists of cards are blocks on paper, and cards that stand side by side are such boxes. */
@@ -756,4 +758,7 @@ p  { color: var(--gray-600); }
 }
 
 /* On every page, also on one with a print style of its own: a word cannot be heard on paper. */
-@media print { .hear, .hear-failed, .hear-note { display: none !important; } }
+@media print { .hear, .hear-failed, .hear-note, .gl-hear { display: none !important; } }
+/* Where a sheet is from (js/site.js), and the official page of an event: on paper the name of a link says nothing. */
+.paper-address { display: none; }
+@media print { .paper-address { display: block; margin-top: 10pt; font-size: 9pt; color: #000; } .ep-event h4 a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; font-size: 8.5pt; overflow-wrap: anywhere; } }

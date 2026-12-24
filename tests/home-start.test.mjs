@@ -8,6 +8,7 @@ import {parseInto} from './helpers/mini-html.mjs';
 import {renderHomeEarly} from '../scripts/sync-layout.mjs';
 import {lessonPoses} from '../scripts/build-technique-index.mjs';
 import {GUEST_KEY,learningRecord} from '../js/lib/learning-model.js';
+import {STORAGE_KEY} from '../js/lib/practice-plan.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const forms=JSON.parse(read('data/forms.json')),HOME=read('index.html'),MAIN=HOME.slice(HOME.indexOf('<main'),HOME.indexOf('</main>')+7).replace(/<noscript>[^]*?<\/noscript>/g,'');
@@ -55,6 +56,15 @@ test('somebody who has started a lesson goes on where the lesson stopped, with t
   const p=open(storage(kept(...records)));
   try{assert.deepEqual(p.button(),[text,href]);assert.equal(p.waiting,true,'the button is not seen with other words before');assert.equal(p.waitsStill(),false,'but it is shown');assert.equal(p.watching(),false);}finally{p.restore();}
  }
+});
+
+test('a kept practice plan has its line from the beginning, and nobody else sees one',()=>{
+ const css=read('css/home.css'),plan=MAIN.match(/<p class="hero-plan"><a href="\/practice-plan\.html" id="hero-plan">([^<]+)<\/a><\/p>/);assert.ok(plan);
+ assert.match(css,/\.hero-plan \{ display: none;/);assert.match(css,/\.has-plan \.hero-plan \{ display: block; \}/);assert.ok(MAIN.indexOf('hero-plan')<MAIN.indexOf('hero-firsts'));
+ for(const [store,has] of [[storage({}),false],[storage({'tkdflow.practicePlan.v1':'{}'}),true],[refused,false]]){
+  const p=open(store);try{assert.equal(p.doc.documentElement.classList.contains('has-plan'),has);assert.deepEqual(p.button(),STRANGER);}finally{p.restore();}
+ }
+ assert.equal(STORAGE_KEY,'tkdflow.practicePlan.v1');assert.match(read('js/pages/home.js'),/if \(!document\.documentElement\.classList\.contains\('has-plan'\)\) return;/,'nobody else loads its code');
 });
 
 test('without a place to go on from, or when the browser does not say, the page is the one for a stranger',()=>{

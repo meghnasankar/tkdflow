@@ -37,7 +37,7 @@ export function initNav(root = document) {
   root.querySelector('.navbar')?.addEventListener('focusout', (e) => {
     if (e.relatedTarget && toggle.getAttribute('aria-expanded') === 'true' && !e.relatedTarget.closest('.navbar')) setOpen(false);
   });
-  const wide = window.matchMedia('(min-width: 58.76em)');   // 941px, or more with larger letters: the header menu folds below it (styles.css)
+  const wide = window.matchMedia('(min-width: 59.76em)');   // 957px, or more with larger letters: the header menu folds below it (styles.css)
   wide.addEventListener?.('change', (e) => { if (e.matches) setOpen(false); });
   return { setOpen };
 }
@@ -172,6 +172,12 @@ export function watchAccountNav(win = window, render = renderAccountNav, cfg = A
   return () => { win.removeEventListener('storage', onStorage); win.removeEventListener('pageshow', onShow); win.removeEventListener(SESSION_EVENT, onSession); stopAge(); };
 }
 
+/** On paper: where the sheet is from. A page with a print style of its own says it itself. */
+function initPaperAddress() {
+  const address = document.querySelector('link[rel="canonical"]')?.getAttribute('href');
+  if (address && !document.body.dataset.paper) document.body.append(h('p', { class: 'container paper-address' }, address));
+}
+
 function initYear() {
   const year = String(new Date().getFullYear());
   document.querySelectorAll('[data-current-year]').forEach((el) => { el.textContent = year; });
@@ -197,3 +203,4 @@ renderAccountNav();
 watchAccountNav();
 watchSignInLinks();
 initYear();
+initPaperAddress();

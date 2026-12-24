@@ -118,7 +118,7 @@ test('word list: complete without JavaScript, and each word says whose it is',()
  const page=read('glossary.html'),entry=id=>{const at=page.indexOf(`<article class="gl-entry" id="${id}"`);return page.slice(at,page.indexOf('</article>',at));};
  for(const t of data.terms)assert.ok(entry(t.id).includes(`<span class="gl-org">${t.itf?'WT and ITF':t.org==='itf'?'ITF':'WT'}</span>`),t.id);
  assert.match(entry('charyeot'),/<div class="gl-face" data-face="wt">[^]*In ITF schools: Charyot<[^]*<div class="gl-face" data-face="itf" hidden>[^]*Charyot[^]*In WT schools: Cha-ryeot</);
- assert.match(page,/There is no ATA list here: we found none that is open to everyone\. ATA students get their words from their school\./);
+ assert.match(page,/There is no ATA list here: we found none that is open to everyone\. The commands and numbers are ordinary Korean words, so you may hear the same ones in an ATA class, perhaps spelled differently\. Ask your school\./);
  assert.match(page,/<fieldset class="gl-style" id="gl-style" hidden>/,'the choice appears only with JavaScript');
  for(const org of ['wt','itf'])for(const g of groupWords(data,org))assert.ok(page.includes(`href="/words.html?group=${g.id}&amp;org=${org}">Practice these ${g.terms.length} `),`${org}, ${g.id}`);
 });

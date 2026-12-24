@@ -48,5 +48,17 @@ function cta() {
   }, () => ({ configured: accountsConfigured(), signupEnabled: ACCOUNTS.signupEnabled })));
 }
 
+/** Whoever keeps a practice plan reads here what comes next. The line itself is there from the beginning (js/home-early.js), so nothing moves. */
+async function plan() {
+  if (!document.documentElement.classList.contains('has-plan')) return;
+  try {
+    const [{ createPlanStore, localDay, nextWords }, data] = await Promise.all([import('../lib/practice-plan.js'), loadJSON('/data/forms.json', { validate: validateForms })]);
+    const kept = createPlanStore().load();
+    if (kept) $('hero-plan').textContent = nextWords(kept, data.filter((f) => f.lessonUrl), localDay());
+    else document.documentElement.classList.remove('has-plan');   // it cannot be read
+  } catch { /* “Open my practice plan” is right too */ }
+}
+
 forms();
 cta();
+plan();

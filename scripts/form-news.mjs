@@ -63,7 +63,8 @@ function stanceOf({ pose, stance }, style, i) {
 const wordLink = (term) => (term?.plain || term?.term.includes(' ') ? { href: `/glossary.html#${term.id}`, text: term.plain ? 'meaning' : 'ITF name' } : null);
 /** Where to read how it is done, or what the word means; the pages in techniques/ describe the WT way. */
 function moreOf(move, style) {
-  const page = style === 'wt' && basics.find((t) => (move.stance ? t.stance === move.stance : bare(t.hangul) === move.key));
+  const key = move.key === '얼굴막기' ? '올려막기' : move.key;   // face block, rising block: two names of the high block
+  const page = style === 'wt' && basics.find((t) => (move.stance ? t.stance === move.stance : bare(t.hangul) === key));
   if (page) return { href: `/techniques/${page.slug}.html`, text: 'step by step' };
   const names = STANCE_NAMES[style][move.stance];
   const term = names ? glossaryTerm(style, names.at(-1), names.at(-2)) : glossaryTerm(style, move.korean, move.korean) || glossaryTerm(style, move.key, null);
@@ -138,5 +139,5 @@ export const newsLine = (form) => {
   return `${newsTitle(form)}: ${line}.${numbers ? ` ${numbers[0]}${numbers[1].map(({ name }) => name).join(' and the ')}${numbers[2]}` : ''}`;
 };
 const ORG = { wt: 'WT', itf: 'ITF', ata: 'Songahm' };
-export const newsIntro = (form) => (form.first ? `It is the first ${ORG[form.category]} form, so everything in it is new. Each name opens its pose in this lesson.`
-  : `These come here for the first time in the ${ORG[form.category]} forms. Each name opens its pose in this lesson.`);
+export const newsIntro = (form) => (form.first ? `It is the first ${ORG[form.category]} form, so everything in it is new. <span class="on-screen">Each name opens its pose in this lesson.</span>`
+  : `These come here for the first time in the ${ORG[form.category]} forms. <span class="on-screen">Each name opens its pose in this lesson.</span>`);

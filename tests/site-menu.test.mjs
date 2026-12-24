@@ -43,12 +43,12 @@ test('“Home” and the words beside “Practice” are in the folded menu only
   assert.equal(last(always, '.nav-note', 'display'), 'none');
   const kinds = [[css, (width) => `@container header (${width})`], [`\n${older}`, (width) => `  @media (${width})`]];
   for (const [sheet, head] of kinds) {
-    const folded = inside(sheet, head('max-width: 58.75em')), large = inside(sheet, head('max-width: 16em'));
-    assert.equal(last(folded, home, 'display'), 'block', head('max-width: 58.75em'));
+    const folded = inside(sheet, head('max-width: 59.75em')), large = inside(sheet, head('max-width: 16em'));
+    assert.equal(last(folded, home, 'display'), 'block', head('max-width: 59.75em'));
     assert.equal(last(folded, '.nav-note', 'display'), 'inline');
     // 16em: a phone of 390 px from letters of 25 px on, one of 320 px from 20 px on.
     assert.equal(last(large, '.nav-note', 'display'), 'none', head('max-width: 16em'));
-    assert.ok(sheet.indexOf(head('max-width: 16em')) > sheet.indexOf(head('max-width: 58.75em')), 'after the rules it changes');
+    assert.ok(sheet.indexOf(head('max-width: 16em')) > sheet.indexOf(head('max-width: 59.75em')), 'after the rules it changes');
     assert.equal(last(large, home, 'display'), undefined, 'Home stays');
   }
 });

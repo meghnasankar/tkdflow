@@ -32,15 +32,15 @@ test('the first screen of the home page has the first lesson, then one way for e
  assert.deepEqual(links(ways).map(l=>[l.href,l.text]),[['forms.html','All forms by belt'],['belt-test.html','My belt test'],['start-here.html#sh-path-parent','I’m a parent'],['start-here.html#sh-path-teacher','I teach a class']]);
 });
 
-test('Start here has a path for the one who teaches: list, large view, names, sheets, clock and events',()=>{
+test('Start here has a path for the one who teaches: a class before its belt test, list, a lesson for all to see, names, sheets, clock and events',()=>{
  const path=read('start-here.html').match(/<h3 id="sh-path-teacher"[^]*?<\/ol>/)[0];
- assert.deepEqual(links(path.replaceAll('href="#','href="/start-here.html#')).map(l=>l.href),['school-forms.html','start-here.html#sh-tool-full','start-here.html#sh-tool-one','move-quiz.html','companions.html','scoreboard.html','competitions.html']);
+ assert.deepEqual(links(path.replaceAll('href="#','href="/start-here.html#')).map(l=>l.href),['practice-plan.html','theory.html','belts.html','school-forms.html','forms.html','start-here.html#sh-tool-full','move-quiz.html','companions.html','scoreboard.html','competitions.html']);
 });
 
 test('on Start here a link that names a lesson tool leads to that tool, clear of the header, not to the top of the long list',()=>{
  const html=read('start-here.html'),tools=new Map([...html.match(/<dl class="sh-tools">[^]*?<\/dl>/)[0].matchAll(/<div(?: id="([^"]+)")?><dt>([^<]+)<\/dt>/g)].map(m=>[m[2].toLowerCase(),m[1]]));
  const named=[...html.match(/<div class="sh-paths">[^]*?<\/section>/)[0].matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/g)].filter(m=>[...tools.keys()].some(t=>m[2].toLowerCase().includes(t)));
- assert.deepEqual(named.map(m=>m[2]),['One move at a time','part by part','Full screen','One move at a time']);
+ assert.deepEqual(named.map(m=>m[2]),['One move at a time','part by part']);
  for(const [,to,text] of named)assert.equal(to,tools.get(text.toLowerCase()),text);
  assert.ok(Number(/\.sh-tools div\[id\] \{ scroll-margin-top: (\d+)px; \}/.exec(read('css/start.css'))[1])>69);
 });
@@ -66,7 +66,7 @@ test('each lesson leads to what a belt test asks besides the form, with this for
  for(const f of forms.filter(f=>existsSync(new URL(`../${f.id}.html`,import.meta.url)))){
   const html=read(`${f.id}.html`),line=html.match(/<p class="lesson-test-ways">[^]*?<\/p>/)[0];
   assert.equal(line,renderTestWays(f),f.id);
-  const want=[`belt-test.html?form=${f.id}`,...(f.category==='ata'?[]:[`words.html?org=${f.category}`,`theory.html?form=${f.id}`])];
+  const want=[`belt-test.html?form=${f.id}#bt-plan`,...(f.category==='ata'?[]:[`words.html?org=${f.category}`,`theory.html?form=${f.id}`])];
   assert.deepEqual(links(line).map(l=>l.href),want,f.id);
  }
 });

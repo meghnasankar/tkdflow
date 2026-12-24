@@ -79,7 +79,7 @@
 #pp-kept { margin-top: 10px; }
 .pp-copy-box { display: grid; gap: 4px; margin-top: 10px; }
 .pp-copy-box[hidden] { display: none; }
-.pp-paper { display: none; }
+.pp-paper, .pp-box { display: none; }
 
 .pp-text h3 { margin: 26px 0 6px; }
 .pp-text p { color: var(--gray-600); line-height: 1.7; }
@@ -90,6 +90,10 @@ ol.pp-list { list-style: decimal; }
 @media (max-width: 480px) { .pp-actions .btn { flex: 1 1 100%; } }
 
 /* One or two sheets for the refrigerator: two columns, black on white, links as plain words. */
+/* After a reload the browser goes back to the old place, and then the plan is drawn above the text that stands there: the page must not follow that text down. */
+.pp-text, .footer { overflow-anchor: none; }
+/* With a contrast theme the background goes, and with it the sign of what is chosen. */
+@media (forced-colors: active) { .pp-pick input:checked + span { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; } }
 @media print {
   @page { margin: 12mm; }
   .page-hero, .pp-first, .pp-note, .pp-got, .pp-today, .pp-said, .pp-tools, .pp-main .pp-setup, .pp-text, .pp-copy-box, #pp-copied, #pp-kept, .pp-week-done, .navbar, .footer, .skip-link { display: none !important; }
@@ -98,7 +102,7 @@ ol.pp-list { list-style: decimal; }
   .pp-main h2 { margin: 0 0 2pt; font-size: 15pt; }
   .pp-main :focus { outline: 0; }
   .pp-plan p, .pp-plan h3, .pp-plan li, .pp-plan a, .pp-plan span, .pp-day.is-done .pp-tasks, .pp-day.is-done .pp-tasks a { color: #000; }
-  .pp-fit { margin: 4pt 0; padding: 4pt 6pt; border: 1px solid #000; background: none; }
+  .pp-fit { margin: 4pt 1px; padding: 4pt 6pt; border: 1px solid #000; background: none; }
   .pp-fit h3 { font-size: 10pt; } .pp-fit p { margin: 0; }
   #pp-weeks { columns: 2; column-gap: 8mm; margin-top: 4pt; }
   #pp-weeks.pp-many { columns: 3; column-gap: 5mm; font-size: 7.3pt; line-height: 1.17; }
@@ -115,4 +119,11 @@ ol.pp-list { list-style: decimal; }
   .pp-plan .pp-small { font-size: 8pt; }
   .pp-tasks a { padding: 0; font-weight: 600; text-decoration: none; }
   .pp-paper { display: block; margin-top: 4pt; }
+  .pp-press { display: none; }
+  .pp-box { display: inline-block; width: 11pt; height: 11pt; margin-right: 5pt; border: 1px solid #000; }   /* a plan somebody sent: to check off with a pencil */
+  .pp-many .pp-box { width: 9pt; height: 9pt; }
+  /* No plan yet: the general one goes on paper, black on white. */
+  body:has(#pp-plan[hidden]) :is(.page-hero, .pp-first, .pp-text) { display: block !important; }
+  body:has(#pp-plan[hidden]) .page-hero { padding: 0; background: none; } body:has(#pp-plan[hidden]) .page-hero .container { padding: 0; }
+  body:has(#pp-plan[hidden]) :is(.page-hero, .pp-first, .pp-text), body:has(#pp-plan[hidden]) :is(.page-hero, .pp-first, .pp-text) * { color: #000 !important; }
 }

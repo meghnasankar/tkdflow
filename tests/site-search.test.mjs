@@ -190,6 +190,9 @@ const ASKED={
  'taekwondo for girls':'/first-class.html#fc-women','taekwondo for women':'/first-class.html#fc-women','how to wash a dobok':'/first-class.html#fc-wash','wash belt':'/first-class.html#fc-wash',
  'difference between taekwondo and karate':'/history.html#hi-karate','what does kihap mean':'/glossary.html#kihap','what does poomsae mean':'/glossary.html#poomsae','what is taekwondo':'/history.html',
  'tenth form':'/keumgang.html','form 10':'/keumgang.html','9th form':'/koryo.html','how many movements does koryo have':'/koryo.html','kihap koryo':'/koryo.html','kihap taegeuk 5':'/taegeuk-5.html',
+ // a test, a class, the price, somebody older
+ 'for parents':'/start-here.html','yellow belt test':'/belt-test.html','green belt test':'/belt-test.html','color belt test':'/belt-test.html','class plan':'/practice-plan.html','lesson plan':'/practice-plan.html','8 week plan':'/practice-plan.html',
+ 'how much is a belt test':'/first-class.html#fc-cost','how much is a uniform':'/first-class.html#fc-cost',seniors:'/first-class.html#fc-late','bad knees':'/first-class.html#fc-late','what is a gup':'/glossary.html#geup','up chagi':'/glossary.html#ap-chagi',
  // by ear, and British spelling
  'kyong nay':'/glossary.html#kyeong-rye',sabumnim:'/glossary.html#sabeom',sabeomnim:'/glossary.html#sabeom','sah bum nim':'/glossary.html#sabeom',kwanjangnim:'/first-class.html#fc-call','kwan jang nim':'/first-class.html#fc-call','colour belt meaning':'/belt-test.html#bt-itf-colors','belt colours in order':'/belts.html',
  'turn around':'/glossary.html#dwiro-dora','class commands':'/glossary.html#g-commands',
