@@ -4,12 +4,13 @@ import {driveStart,isDeliberate,IMPACT} from './technique-timing.js';
 import {framingPoints} from './camera-rig.js';
 import {loadJSON} from '../lib/data.js';
 
-/* The way to the technique (a step, a turn) at about its own pace, the technique itself at half speed, then the finished pose stands. */
+/* The way to the technique (a step, a turn) at about its own pace, the technique itself at half speed, then the finished pose stands. After a jump
+   the landing is at half speed too (`until`). */
 export const PACE=Object.freeze({approach:1.7,slowDown:2,hold:1.4,slow:4});
 /** Seconds on the screen → seconds of the movement. `finish` is when the finished pose is reached, `length` one time through. */
-export function timeline({duration,drive,impact=IMPACT,slow=false}){
+export function timeline({duration,drive,impact=IMPACT,until=impact,slow=false}){
  if(slow){const finish=Math.min(PACE.slow,duration);return {finish,length:finish+PACE.hold,at:s=>Math.min(1,Math.max(0,s)/finish)*duration};}
- const go=drive*duration,land=impact*duration,a=Math.min(go,PACE.approach),b=a+(land-go)*PACE.slowDown,finish=b+duration-land;
+ const go=drive*duration,land=until*duration,a=Math.min(go,PACE.approach),b=a+(land-go)*PACE.slowDown,finish=b+duration-land;
  return {finish,length:finish+PACE.hold,at(s){return s<=0?0:s<a?s/a*go:s<b?go+(s-a)/PACE.slowDown:Math.min(duration,land+s-b);}};
 }
 
@@ -29,7 +30,7 @@ export async function loadClip({form,n,turn=0},read){
  const motion=await lessonMotion(form,read),index=n-1,{start,duration}=motion.CHAPTERS[index],plan=motion.referencePlans[index];
  const pose=motion.movementSampler(index),sample=t=>pose(start+t),slow=isDeliberate(plan);
  return {id:`${form}:${n}`,duration,sample,framing:framingPoints(sample,duration),facing:plan.after.facing,turn,
-  time:timeline({duration,slow,drive:driveStart(duration,1,!!plan.kick,IMPACT)})};
+  time:timeline({duration,slow,...(plan.leap?{drive:IMPACT+plan.leap.times.gather/duration,until:IMPACT+plan.leap.times.rest/duration}:{drive:driveStart(duration,1,!!plan.kick,IMPACT)})})};
 }
 /** Camera angles: where a question starts, and the three buttons. A few degrees beside the exact front an arm that points at you still shows.
  *  The side is the one the question starts from, so that the button only goes on turning. */

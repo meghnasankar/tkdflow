@@ -453,7 +453,8 @@
           "type": "side-kick",
           "side": "right",
           "phase": 0,
-          "heading": 0
+          "heading": 0,
+          "hands": "hinge"
         },
         {
           "type": "low-side-block",

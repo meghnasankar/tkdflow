@@ -14,8 +14,8 @@
    "picture": "1e33080ba2db6a00b11544d3c824daf95593ad8e2c1368b9ee3723b6c72c164c"
   },
   "horse-stance": {
-   "inputs": "2f713da360ff89bac6e7802903eb59183cf3b912742b2e916500b43f8c003da6",
-   "picture": "9a97ccf5e89376ce4069942fe0a33a3afbee490febe685a9f69fd7b9599c0dfe"
+   "inputs": "9c828016f4531a8584ddd91478e95e7db0a0e10b407b73c72ba7b11fac4da11b",
+   "picture": "75160d75a59fde05328849ee7acf1cff743a9c75ec4b639dcb276a6427a78d2b"
   },
   "tiger-stance": {
    "inputs": "47357e4c3891ea2a8efe99a335bc1735cbfbe29578d9a0ec0228d1b5d948eab6",
@@ -62,16 +62,20 @@
    "picture": "24866ada39462e2e8400b99d131587ac395c3fd6baa719df8095c2179e2c6a43"
   },
   "backfist": {
-   "inputs": "faa7691edc98212d2b5edab59351d681faeea30d52d0754c1b2eb5d8ad23d4b8",
-   "picture": "c1989a57905cbed85c59bbb7885f9c5e4bd20cbdb46af1d2e3a67cc22f4fed8b"
+   "inputs": "2694b9af6e41b3e89e82c5c4f01e677f8e10bac4551d6797f7edd3486a0c8ed8",
+   "picture": "fced1b05e28b900d3b19afd443b4716fd4ea3e1b1cacbd58e27f3ae59bc47055"
   },
   "elbow-strike": {
-   "inputs": "62a707e76fdaa43e767e0ca9df4b6aa7c9ae9710d7dcccdc3f7e4397f6814cb5",
-   "picture": "0db75fd429e7c4913aa192eb3e80669b1ee16d39e93355cfa2a690c85431a770"
+   "inputs": "f429b0b5fc468774d87782fc9b49a9644dd039bb2d157d7bfc7725f68544778d",
+   "picture": "f373ca1d14a5951ae5ee0ea62cf35431d46602bf77284fb059dfd88f82eda276"
   },
   "front-kick": {
    "inputs": "68624ccab239c4672bea3530056a739369c215b4effc54c62fb47778287ea457",
    "picture": "9f14598e7aa63ddde435131f51ea782f878072c0689a19e131a80ce8eee1d92e"
+  },
+  "jump-front-kick": {
+   "inputs": "83be0e637893c2db34bd12b2b87238a992682d155c8285b44736ec6fdf9251c1",
+   "picture": "26de40fbf12fe717635021280d796828c12899cbe39f04343bb023caf5d24fa4"
   },
   "side-kick": {
    "inputs": "c2be99e3f669c9e17a138152937954ec313896e7674776013aa4733892de09d1",

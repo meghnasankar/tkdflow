@@ -105,7 +105,7 @@ test('page: a whole round with four answers; the focus is on the new text and th
   p.start('kicks');
   assert.equal(p.active(),p.$('wp-word'));assert.equal(p.$('wp-ask').textContent,'What does it mean?');
   const first=p.current();
-  assert.match(p.$('wp-word').textContent,/^Word 1 of 7 · Kicks: /);
+  assert.match(p.$('wp-word').textContent,/^Word 1 of 8 · Kicks: /);
   assert.equal(p.$('wp-word').querySelector('.wp-ko').getAttribute('lang'),'ko');
   p.wrong(first).click();
   assert.equal(p.active().className,'wp-verdict');
@@ -114,7 +114,7 @@ test('page: a whole round with four answers; the focus is on the new text and th
   assert.match(p.choice(first.id).className,/is-correct/);assert.match(p.choice(first.id).textContent,/\(correct answer\)$/);
   assert.equal(p.$('wp-answers').querySelectorAll('.is-wrong').length,1);assert.match(p.$('wp-answers').querySelector('.is-wrong').textContent,/\(your answer\)$/);
   assert.deepEqual(JSON.parse(p.storage.getItem(STORE_KEY)),[first.id],'kept at once, not only at the end');
-  for(let i=1;i<7;i++){p.press('Next word');assert.equal(p.active(),p.$('wp-word'));const t=p.current();assert.ok(kicks.includes(t));p.choice(t.id).click();assert.match(p.active().textContent,/^Correct\. /);}
+  for(let i=1;i<8;i++){p.press('Next word');assert.equal(p.active(),p.$('wp-word'));const t=p.current();assert.ok(kicks.includes(t));p.choice(t.id).click();assert.match(p.active().textContent,/^Correct\. /);}
   p.press('Next word');assert.equal(p.current(),first,'the word not known comes again');assert.match(p.$('wp-word').textContent,/^Again: 1 word left/);
   p.choice(first.id).click();p.press('Finish');
   assert.equal(p.$('wp-round').hidden,true);assert.equal(p.active().tagName,'H2');assert.equal(p.active().textContent,'That was the last word');
@@ -186,8 +186,8 @@ test('page: the second tap of a double tap never presses what has just appeared 
  performance.now=()=>now;
  try{
   p.start('kicks');now+=1000;
-  tap(p.choice(p.current().id));now+=150;tap(button('Next word'));assert.match(p.$('wp-word').textContent,/^Word 1 of 7/,'the explanation stays');
-  now+=500;tap(button('Next word'));assert.match(p.$('wp-word').textContent,/^Word 2 of 7/);
+  tap(p.choice(p.current().id));now+=150;tap(button('Next word'));assert.match(p.$('wp-word').textContent,/^Word 1 of 8/,'the explanation stays');
+  now+=500;tap(button('Next word'));assert.match(p.$('wp-word').textContent,/^Word 2 of 8/);
   now+=150;tap(p.$('wp-end'));assert.equal(p.$('wp-round').hidden,false,'the practice goes on');
   tap(p.wrong(p.current()));assert.equal(p.$('wp-result').textContent,'','no answer by accident');assert.equal(p.storage.getItem(STORE_KEY),null);
   p.choice(p.current().id).click();assert.match(p.active().textContent,/^Correct\. /,'a key is never held back');

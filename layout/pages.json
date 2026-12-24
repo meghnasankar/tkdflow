@@ -211,6 +211,15 @@
       "description": "Learn the taekwondo front kick (Ap-chagi) step by step: knee up first, then the foot goes straight forward, ball of the foot first. With a 3D figure."
     },
     {
+      "file": "techniques/jump-front-kick.html",
+      "card": "basics",
+      "key": "forms",
+      "path": "/techniques/jump-front-kick.html",
+      "sitemap": true,
+      "title": "How to do a jump front kick in taekwondo — TKDflow",
+      "description": "Learn the taekwondo jump front kick step by step: one kick, a jump, and a second kick before the first foot is down again. With a 3D figure."
+    },
+    {
       "file": "techniques/side-kick.html",
       "card": "basics",
       "key": "forms",

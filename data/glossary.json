@@ -422,6 +422,7 @@
       "note": "Chagi means kicking.",
       "words": [
         "ap-chagi",
+        "dubaldangseong-chagi",
         "dollyeo-chagi",
         "yeop-chagi",
         "dwi-chagi",
@@ -5166,6 +5167,30 @@
       "example": {
         "href": "/techniques.html?q=front%20kick",
         "label": "Front kicks in the lessons"
+      }
+    },
+    {
+      "id": "dubaldangseong-chagi",
+      "term": "Dubaldangseong-chagi",
+      "hangul": "두발당성차기",
+      "english": "Flying kick",
+      "lesson": "Front kick",
+      "plain": "One jump with two kicks to the front, first one foot, then the other.",
+      "pages": [
+        16
+      ],
+      "find": [
+        "dubal dangsang",
+        "jump front kick",
+        "jumping front kick"
+      ],
+      "elsewhere": {
+        "text": "In the ITF lessons here “front kick” is one kick, without a jump:",
+        "word": "apcha-busigi"
+      },
+      "example": {
+        "href": "/taegeuk-8.html?pose=5",
+        "label": "Taegeuk Pal Jang, pose 5: Left front kick"
       }
     },
     {

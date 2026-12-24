@@ -303,7 +303,8 @@
           "type": "side-kick",
           "side": "right",
           "phase": 0,
-          "heading": -90
+          "heading": -90,
+          "hands": "hinge"
         },
         {
           "type": "elbow-strike",

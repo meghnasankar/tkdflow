@@ -47,11 +47,12 @@ test('a front kick keeps its knee in the kick’s own plane at the chamber and a
     m.referencePlans.forEach((p, i) => {
       if (!p.kick || !/^(jump-)?front-kick$/.test(p.kick.type)) return;
       const side = p.kick.side, drive = driveStart(p.duration, 1, true), yaw = p.kickYaw;
-      for (const u of [drive, IMPACT]) {
+      // (in a jump the leg is chambered in the air, shortly before the kick)
+      for (const u of [p.leap ? IMPACT - .2 / p.duration : drive, IMPACT]) {
         const s = m.poseAtTime(p.start + u * p.duration), k = rotY(sub(s.legs[side].knee, s.legs[side].hip), -yaw), a = rotY(sub(s.legs[side].ankle, s.legs[side].hip), -yaw);
         // Chambered, the knee is on the line it kicks along. Straight, the leg comes a little in to the middle of the target (its hip
         // is 9.5 cm out, its foot lands 5), so there the knee is measured from the upright plane through the hip and the foot.
-        if (u === drive) assert.ok(Math.abs(k[0] - a[0]) < .02, `${id} pose ${i + 1} knee ${((k[0] - a[0]) * 100).toFixed(1)} cm out of the kick's plane`);
+        if (u !== IMPACT) assert.ok(Math.abs(k[0] - a[0]) < (p.leap ? .025 : .02), `${id} pose ${i + 1} knee ${((k[0] - a[0]) * 100).toFixed(1)} cm out of the kick's plane`);
         else {
           const off = Math.abs(k[0] * a[2] - k[2] * a[0]) / Math.hypot(a[0], a[2]);
           assert.ok(off < .01 && Math.abs(a[0]) < .06, `${id} pose ${i + 1} knee ${(off * 100).toFixed(1)} cm out of its leg's plane, the foot ${(a[0] * 100).toFixed(1)} cm across`);

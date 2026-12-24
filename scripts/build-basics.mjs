@@ -43,7 +43,7 @@ function stances(forms) {
 export function posesOf(technique, index = buildTechniqueIndex()) {
   const forms = index.forms.filter((f) => f.style === 'wt'), group = index.groups.find((g) => g.key === technique.technique);
   const found = technique.stance ? stances(forms).get(technique.stance) : new Map((group?.forms || []).map((f) => [f.id, f.rows.map((r) => r.n)]));
-  return forms.map((form) => ({ form, poses: (found?.get(form.id) || []).filter((n) => !technique.except?.[form.id]?.includes(n)) })).filter((f) => f.poses.length);
+  return forms.map((form) => ({ form, poses: (found?.get(form.id) || []).filter((n) => !technique.except?.[form.id]?.includes(n) && (!technique.only || technique.only[form.id]?.includes(n))) })).filter((f) => f.poses.length);
 }
 
 /* ── the page ── */
@@ -89,7 +89,7 @@ export function renderPage(t, data, index = buildTechniqueIndex()) {
 <p class="bt-back"><a href="/${LIST}#basics">All basic techniques</a></p>
 <h1>${esc(t.name)}</h1>
 <p class="bt-names">${names(t)}</p>
-<p class="bt-care">Learn it with an instructor: slowly, with free space around you, and not against another person.${t.care ? ` ${esc(t.care)}` : ''}</p>
+<p class="bt-care">Learn it with an instructor${t.look ? ', ' : ': slowly, '}with free space around you, and not against another person.${t.care ? ` ${esc(t.care)}` : ''}</p>
 </div></div>
 <div class="container bt-main">
 <div class="bt-side">
@@ -113,7 +113,7 @@ export function renderPage(t, data, index = buildTechniqueIndex()) {
 ${section('use', 'What it is', `<p>${esc(t.use.text)}</p>\n<p class="hear-note" id="bt-hear-note" hidden>Your device reads the Korean name. Press again to hear it more slowly. Your instructor may say it a little differently.</p>`)}${
   section('steps', 'Step by step', `${list(t.steps.map((s) => `<strong>${esc(s.name)}.</strong> ${esc(s.text)}`), 'ol')}\n<p>Then practice it on the other side too. This is how WT (Kukkiwon) schools do it. Other styles can do it differently: ask your instructor.</p>`)}${
   t.part ? section(t.part.id, esc(t.part.name), `${list(t.part.steps.map((s) => esc(s.text)), 'ol')}\n<p>${esc(t.part.check.text)}</p>`) : ''}${
-  section('check', 'Check yourself', `<p>${t.group === 'kicks' ? 'Do it slowly' : 'Stand still at the end'} and look in a mirror.</p>\n${list(t.check.map((c) => esc(c.text)))}`)}${
+  section('check', 'Check yourself', `<p>${t.look ? esc(t.look) : `${t.group === 'kicks' ? 'Do it slowly' : 'Stand still at the end'} and look in a mirror.`}</p>\n${list(t.check.map((c) => esc(c.text)))}`)}${
   section('mistakes', 'Common mistakes', list(t.mistakes.map((m) => esc(m.text))))}${
   t.schools.length ? section('schools', 'Names and differences', t.schools.map((s) => `<p>${esc(s.text)}</p>`).join('\n')) : ''}${
   section('where', 'Where it comes in the WT forms', whereItComes(t, index))}${

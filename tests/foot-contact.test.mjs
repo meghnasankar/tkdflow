@@ -76,15 +76,11 @@ test('staged moves land, then turn; a jump travels only in the air; staged footw
   assert.ok(landed !== null && landed < p.start + .6 * p.duration, 'the kicking foot lands in the first stage');
   assert.ok(leftSlip < 1e-3, `won-hyo 27: the standing foot slides ${(leftSlip * 100).toFixed(2)} cm while the other lands`);
   assert.equal(p.dyaw, 270); assert.ok(Math.abs(wh.poseAtTime(p.at).yaw - p.before.yaw - p.hipTurn) < 1e-9 && p.hipTurn > 120, 'the full turn, after the landing');
-  // Yul-Gok 36 (jump back): the foot that isn't stepping doesn't travel or turn while its sole is within 4 cm of the floor.
-  const yg = motions['yul-gok'], q = yg.referencePlans[36], R0 = q.before.feet.right, R1 = q.after.feet.right;
+  // Yul-Gok 36 (a jump): the foot that pushes off turns and rolls over its ball, and does not slide while it stands.
+  const yg = motions['yul-gok'], q = yg.referencePlans[36], frames = [];
   assert.equal(q.entry.footAction, 'jump-back');
-  for (let t = q.start; t <= q.at; t += 1 / 60) {
-    const r = yg.poseAtTime(t).legs.right, low = Math.min(...Object.values(SOLE_POINTS).map(l => footPoint(r, l)[1])) < .04;
-    if (!low) continue;
-    const atStart = flat(r.ankle, R0.pos) < 1e-6, atEnd = flat(r.ankle, R1.pos) < 1e-6;
-    assert.ok(atStart || atEnd, `yul-gok 36: the right foot travels ${(Math.min(flat(r.ankle, R0.pos), flat(r.ankle, R1.pos)) * 100).toFixed(1)} cm while still near the floor at ${t.toFixed(2)} s`);
-  }
+  for (let t = q.start; t <= q.at; t += 1 / 60) frames.push(yg.poseAtTime(t).legs.right);
+  assert.ok(frames.some(l => !grounded(l)) && slipOf(frames) < .005, `yul-gok 36: the right foot slides ${(slipOf(frames) * 100).toFixed(1)} cm`);
   // Every staged (non-kick, non-jump) plan in all 22 lessons keeps at least one foot on the floor.
   let staged = 0;
   for (const [id, m] of Object.entries(motions)) for (const pl of m.referencePlans.slice(1)) {

@@ -10,7 +10,8 @@ A technique has a page only if the figure does what the official texts say, from
 - What could teach something wrong should have two texts. A mistake is only listed if a text names it.
 - `figure` is a pose of a lesson and the side it is seen from, in degrees from the front.
 - `care` is the last sentence of the line under the heading. Every kick needs one: what to kick (the air, or your own hand if that is the target), and nobody near.
-- `except` are poses that have the name in the lessons but are another movement (an outward strike, a pressing block).
+- `except` are poses that have the name in the lessons but are another movement (an outward strike, a pressing block). `only` is the other way round: the few poses of a group that a page is about (the jump front kick among the front kicks). `also` links the page from another group of the finder too, with a few words on what differs: Songahm 3 has a “jump front kick” of its own.
+- `look` is said above the list “Check yourself” instead of the mirror, for a move that can’t be done slowly. The line under the heading then leaves out “slowly” too.
 
 ## Add or change a page
 
@@ -39,6 +40,7 @@ The figure follows one of the texts. An instructor should know the other one.
 | Horse stance | Two foot lengths between the feet (guidelines, page 6; Korea Taekwondo Association, page 38) | About one and a half shoulder widths (German cards, page 3) |
 | Front kick | The standing foot turns out by 45 degrees while the leg goes out (the least the German cards allow, page 4) | 45 to 90 degrees (the same page); it turns, without a number (World Taekwondo Federation, Poomsae Scoring Guidelines, page 33). The page names both |
 | Side kick | The standing foot turns by 140 degrees | 180 degrees (German cards, page 5); its toes point backward, without a number (guidelines, page 35). The page names the first |
+| Jump front kick | The first kick is at the height of the trunk or higher, the second one higher (Korea Taekwondo Association, page 53; German cards, page 12) | The first kick is a low one, a feint (Kukkiwon’s Technical Terminology, page 16). The page names both |
 | Roundhouse kick | The standing foot turns by 135 degrees, the least that is more backward than sideways | Its toes point backward (guidelines, page 34). The Kukkiwon’s own demonstration turns it by about 90 to 100 degrees |
 
 The middle punch shows the second of two punches (Taegeuk 3, pose 5), without a step. In the poses with a step the other arm is stretched out toward the target first, as both texts want it. Taegeuk 3 (13, 15) and Taegeuk 8 (3, 15) are the exception: the front foot only slides on after a block, and the arm that blocked stays bent. In Taegeuk 3 it costs points when it is stretched out (Korea Taekwondo Association, page 46).
@@ -47,8 +49,9 @@ The middle punch shows the second of two punches (Taegeuk 3, pose 5), without a 
 
 | Technique | What the text says | What the figure does |
 | --- | --- | --- |
-| Jump front kick (Taegeuk 8, poses 4 and 5, and pose 28 after the front kick of pose 27) | The second kick follows before the first foot touches the floor (Korea Taekwondo Association, pages 53 and 54; the Kukkiwon’s Technical Terminology, page 16, has both kicks in one jump, the first one low). In poses 4 and 5 the first kick is at the height of the trunk or higher, the second at the height of the face, and the landing is about one step forward (page 53). The heights are also in the German cards (pages 12 and 13) | The first foot comes down flat between the two kicks and stands. Only then the figure hops and the second leg stretches. An instructor should look at it |
 | Assisted block | No text was found that gives its steps | |
+
+The jump front kick stood in this table until December 2026: the first foot came down flat between the two kicks. Now she jumps while it is still up (`js/animation/leap.js`; `tests/jumps.test.mjs` measures the flight and the landing). What no text says is which foot lands first and how; the page tells it as something the figure does. An instructor should look at it.
 
 The high punch follows the texts now (the elbow brushes the side; Korea Taekwondo Association, page 44, German cards, page 4) and could have a page. `tests/arm-ways.test.mjs` measures the ways of the hands in all WT lessons.
 

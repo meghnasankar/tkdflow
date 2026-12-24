@@ -136,13 +136,13 @@
     {
       "lessonId": "taegeuk-8",
       "cues": 40,
-      "duration": 224.95315,
-      "audio_duration": 224.993719,
-      "bytes": 2700896,
-      "sha256": "5378380d2f3ed976727b5ccc52e4ca9eb7716599b5e241eeb22f481f0dff1004",
+      "duration": 225.534081,
+      "audio_duration": 225.574082,
+      "bytes": 2707792,
+      "sha256": "8f30803181650ed12cfe03cb0f2d596be5ac4a48eed3e518a3cb7018071c8e01",
       "effects": {
-        "bytes": 675439,
-        "sha256": "715345e30a3cabc7596a5d4dbe190504bd84d6188ce64e443d96d84d44207372",
+        "bytes": 677163,
+        "sha256": "52c08ba938492b2a5630788896ad0561d0691589ea32a6cffb7d7ac8cfe712ad",
         "events": 38,
         "kihaps": 2
       }

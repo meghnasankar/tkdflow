@@ -125,10 +125,11 @@ export function renderMeaning(group, terms, styleOf) {
   return `<p class="tf-word">${label}: ${[found.filter((t) => !t.hand), found.filter((t) => t.hand)].filter((part) => part.length).map((part) => either(part.map(link))).join(' with ')}</p>\n`;
 }
 
-/** The line that links a group to the pages that say how to do it, step by step (layout/basics.json), or nothing. */
+/** The line that links a group to the pages that say how to do it, step by step (layout/basics.json), or nothing. A page can belong to a second
+ *  group (`also`) that has its name in another style; the words there say what differs. */
 function renderHowTo(group, techniques) {
-  const found = techniques.filter((t) => t.technique === group.key);
-  return found.length ? `<p class="tf-word">Step by step: ${found.map((t) => `<a href="/techniques/${t.slug}.html">How to do ${esc(withArticle(t.name.toLowerCase()))}</a>`).join(' · ')}</p>\n` : '';
+  const found = techniques.filter((t) => t.technique === group.key || t.also?.[group.key]);
+  return found.length ? `<p class="tf-word">Step by step: ${found.map((t) => `<a href="/techniques/${t.slug}.html">How to do ${esc(withArticle(t.name.toLowerCase()))}</a>${t.also?.[group.key] ? ` (${esc(t.also[group.key])})` : ''}`).join(' · ')}</p>\n` : '';
 }
 
 export function renderGroups(index) {

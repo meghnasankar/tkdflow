@@ -26,7 +26,7 @@ test('entries use the sources’ spellings and Hangul, each with a page or an en
   naeryeo-makgi:내려막기 an-makgi:안막기 bakkat-makgi:바깥막기 ollyeo-makgi:올려막기 sonnal-bakkat-makgi:손날_바깥막기 hecheo-makgi:헤쳐막기 jumeok:주먹 deungjumeok:등주먹 sonnal:손날
   batangson:바탕손 palgup:팔굽 yeop-jireugi:옆지르기 sonnal-an-chigi:손날_안치기 dwi-chagi:뒤차기 naeryeo-chagi:내려차기 an-chagi:안차기 bakkat-chagi:바깥차기 eolgul:얼굴 momtong:몸통
   arae:아래 oreun:오른 wen:왼 poomsae:품새 gyeorugi:겨루기 gyeokpa:격파 junbi-jase:준비자세 seogi:서기 makgi:막기 jireugi:지르기 chigi:치기 chagi:차기 ap-chagi:앞차기
-  dollyeo-chagi:돌려차기 yeop-chagi:옆차기
+  dollyeo-chagi:돌려차기 yeop-chagi:옆차기 dubaldangseong-chagi:두발당성차기
   hecheo-santeul-makgi:헤쳐_산틀막기 jageun-doljjeogwi:작은_돌쩌귀 keun-doljjeogwi:큰_돌쩌귀 bojumeok-junbi:보주먹준비 bawi-milgi:바위밀기 tong-milgi:통밀기 hwangso-makgi:황소막기
   santeul-makgi:산틀막기 oesanteul-makgi:외산틀막기 geumgang-makgi:금강막기 geumgang-bakkat-makgi:금강_바깥막기 geumgang-ap-jireugi:금강_앞지르기 gawi-makgi:가위막기 eotgeoreo-makgi:엇걸어막기
   geodeureo-makgi:거들어막기 kkeureo-olligi:끌어올리기 pyojeok-jireugi:표적지르기 danggyeo-jireugi:당겨지르기 jeocheo-jireugi:젖혀지르기 chetdari-jireugi:쳇다리지르기 jebipum-chigi:제비품치기
@@ -212,12 +212,14 @@ test('page: search by Korean, romanized or English words, shared in the address'
  const p=await page('?org=wt'),GROUPS=data.groups.filter(g=>g.words.some(id=>WT.some(t=>t.id===id))).length;
  try{
   assert.equal(p.$('gl-search').hidden,false);assert.equal(p.searching(),false);assert.equal(p.$('gl-summary').textContent,`${WT.length} WT / Kukkiwon words.`);
-  for(const q of ['앞차기','front kick','ap chagi','KICK FRONT'])
+  for(const q of ['앞차기','ap chagi'])
    {p.type(q);assert.deepEqual(p.shown(),['ap-chagi'],q);}
+  for(const q of ['front kick','KICK FRONT'])   // the lessons call the two kicks in one jump front kicks too
+   {p.type(q);assert.deepEqual(p.shown(),['ap-chagi','dubaldangseong-chagi'],q);}
   p.type('kick');assert.deepEqual(p.shown(),['chagi',...data.groups.find(g=>g.id==='kicks').words.filter(id=>WT.some(t=>t.id===id))]);
   assert.deepEqual(p.groups(),['g-training','g-kicks'],'groups without a match go');
   assert.deepEqual(p.links(),['#g-training','#g-kicks'],'and so do the links to them');assert.equal(p.searching(),true,'the introduction steps aside');
-  assert.equal(p.location.search,'?q=kick&org=wt');assert.equal(p.$('gl-summary').textContent,`8 of ${WT.length} WT / Kukkiwon words match “kick”.${rest(8)}`);
+  assert.equal(p.location.search,'?q=kick&org=wt');assert.equal(p.$('gl-summary').textContent,`9 of ${WT.length} WT / Kukkiwon words match “kick”.${rest(8)}`);
   for(const [q,id] of [['grasp chamber','jageun-doljjeogwi'],['Large hinge','keun-doljjeogwi'],['large hinge','keun-doljjeogwi'],['돌쩌귀 큰','keun-doljjeogwi'],['knee break','mureup-nulleo-kkeokgi']]){p.type(q);assert.deepEqual(p.shown(),[id],q);}
   // A name comes before an explanation, and an English word is matched from its start: “low” is not in “swallow”.
   for(const [q,...ids] of [['low block','naeryeo-makgi','hecheo-makgi','eotgeoreo-makgi'],['high block','ollyeo-makgi','geodeureo-makgi'],['outside block','bakkat-makgi'],['아래막기','naeryeo-makgi'],['eolgul makgi','ollyeo-makgi'],

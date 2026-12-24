@@ -2025,6 +2025,115 @@
    "still": "The figure stands on the left leg. The right leg is stretched to the front at the height of the belly, with the toes pulled back."
   },
   {
+   "slug": "jump-front-kick",
+   "group": "kicks",
+   "name": "Jump front kick",
+   "hangul": "두발당성 앞차기",
+   "roman": "Dubaldangseong-ap-chagi",
+   "glossary": "dubaldangseong-chagi",
+   "lesson": "front kick",
+   "technique": "front kick",
+   "only": {
+    "taegeuk-8": [
+     5,
+     28
+    ]
+   },
+   "also": {
+    "jump front kick": "two kicks in one jump, as in Taegeuk 8"
+   },
+   "figure": {
+    "form": "taegeuk-8",
+    "pose": 5,
+    "turn": 60
+   },
+   "care": "Learn the front kick without a jump first. Jump only on a floor that isn’t slippery, with lots of room and nothing hard near you. Kick into the air with nobody near you, and don’t snap the knee straight.",
+   "shows": "The figure starts with the first kick already out. It jumps off the left leg, kicks with the left foot in the air, and lands on the right foot. It stops with the left leg still stretched.",
+   "description": "Learn the taekwondo jump front kick step by step: one kick, a jump, and a second kick before the first foot is down again. With a 3D figure.",
+   "find": [
+    "jumping front kick",
+    "double front kick",
+    "flying kick",
+    "flying front kick",
+    "dubaldangseong chagi",
+    "dubal dangsang ap chagi",
+    "twio ap chagi",
+    "ttwieo ap chagi",
+    "jump kick"
+   ],
+   "use": {
+    "text": "You kick to the front with both feet, one after the other, in one jump. The second kick comes before the first foot is back on the floor.",
+    "from": "kkw 16, kta 53 54"
+   },
+   "steps": [
+    {
+     "name": "First kick",
+     "text": "Kick to the front with your right foot, at the height of your trunk or higher.",
+     "from": "kta 53, dtu 12"
+    },
+    {
+     "name": "Jump",
+     "text": "Don’t put the right foot down. Jump while it is still in the air.",
+     "from": "kta 53 54"
+    },
+    {
+     "name": "Second kick",
+     "text": "In the air, kick to the front with your left foot. This kick is the higher one.",
+     "from": "kta 53, dtu 12, kkw 16"
+    },
+    {
+     "name": "Distance",
+     "text": "Come down about one step in front of the place where you jumped.",
+     "from": "kta 53"
+    },
+    {
+     "name": "Landing",
+     "text": "The figure lands on its right foot, with the ball of the foot first, and bends the knee. It stops before the left foot comes down.",
+     "from": "figure"
+    }
+   ],
+   "look": "Ask your instructor to watch you from the side.",
+   "check": [
+    {
+     "text": "The first foot doesn’t touch the floor before the second kick.",
+     "from": "kta 53 54"
+    },
+    {
+     "text": "Both kicks can be seen.",
+     "from": "dtu 12"
+    },
+    {
+     "text": "The second kick is higher than the first.",
+     "from": "kta 53, dtu 12, kkw 16"
+    }
+   ],
+   "mistakes": [
+    {
+     "text": "The first kick is lower than the trunk.",
+     "from": "kta 53"
+    },
+    {
+     "text": "The head tips far back.",
+     "from": "kta 45"
+    }
+   ],
+   "schools": [
+    {
+     "text": "The Kukkiwon’s book of terms calls it Dubaldangseong-chagi, “flying kick.” In that book the first kick is a low one that tricks the other person. For Taegeuk 8 the Korean tournament rules and the German cards want it higher.",
+     "from": "kkw 16, kta 53, dtu 12"
+    },
+    {
+     "text": "In competitions the second kick goes to the height of the face, and a high jump is welcome. The official texts we found give no height for beginners. Ask your instructor how high to jump and kick.",
+     "from": "kta 53 54"
+    },
+    {
+     "text": "The second time in Taegeuk 8 (poses 27 and 28), the left foot kicks first, and this first kick is already as high as the head.",
+     "from": "dtu 13"
+    }
+   ],
+   "still": "The figure stands on the right leg after the jump. The left leg is stretched to the front, with the foot at the height of the chin."
+  },
+  {
    "slug": "side-kick",
    "group": "kicks",
    "name": "Side kick",

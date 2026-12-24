@@ -23,7 +23,8 @@ test('the belt ends swing clear of a kicking or lifted leg and never snap: at mo
     plans.forEach((plan, i) => {
       if (!i || !(plan.kick || ['left', 'right'].some(s => plan.before.feet[s].pos[1] > .15 || plan.after.feet[s].pos[1] > .15))) return;
       const from = m.CHAPTERS[i].start, to = Math.min(m.DURATION, m.CHAPTERS[i].at ?? m.CHAPTERS[i + 1]?.start ?? m.DURATION); moves++;
-      const most = beltTurn(m, from, to); assert.ok(most <= 30, `${id} pose ${i + 1}: a belt end turns ${most.toFixed(0)}° in one frame`);
+      const most = beltTurn(m, from, to); assert.ok(most <= (plan.leap ? 60 : 30),   // (in a jump the thigh under it comes up at the body's real pace)
+        `${id} pose ${i + 1}: a belt end turns ${most.toFixed(0)}° in one frame`);
     });
   }
   assert.ok(moves > 110, `${moves} kicks and lifted legs`);

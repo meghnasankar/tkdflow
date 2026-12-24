@@ -173,6 +173,28 @@ test('front, side and roundhouse kick: the knee comes first, the foot goes its w
   const shoulder = figure('front-kick', 1).left.shoulder[1]; assert.ok(front.foot(1)[1] > 1 && front.foot(1)[1] < shoulder - 0.2, 'at the height of the belly'); assert.ok(round.foot(1)[1] > figure('roundhouse-kick', 1).left.shoulder[1], 'at the height of the face');
 });
 
+test('the jump front kick: the first foot stays up, the second one kicks higher in the air, and the landing is a step ahead on the ball of the foot', () => {
+  const { form, pose } = bySlug('jump-front-kick').figure, motion = motionOf(form), { duration } = motion.CHAPTERS[pose - 1], sample = motion.movementSampler(pose - 1), { start } = motion.CHAPTERS[pose - 1];
+  const way = Array.from({ length: 321 }, (_, k) => { const p = sample(start + k / 320 * duration); return { right: p.legs.right, left: p.legs.left, hips: p.pelvis[1] }; }), last = way.at(-1), top = way.findIndex((p) => p.left.ankle[1] > 1.5);
+  assert.ok(way[0].right.ankle[1] > 1 && way[0].left.ankle[1] < 0.1, 'it starts with the first kick already out'); assert.ok(way.slice(0, top).every((p) => p.right.ankle[1] > 0.2), 'the right foot is not put down before the second kick');
+  assert.ok(way.slice(0, top + 1).some((p) => p.left.ankle[1] > 0.2 && p.right.ankle[1] > 0.2), 'both feet are in the air'); assert.ok(last.left.ankle[1] > way[0].right.ankle[1] + 0.3, 'the second kick is the higher one');
+  const land = way.findIndex((p, k) => k > top && p.right.ankle[1] < 0.13), step = Math.hypot(last.right.ankle[0] - way[0].left.ankle[0], last.right.ankle[2] - way[0].left.ankle[2]);
+  assert.ok(land > top && way[land].right.pitch > 3, 'the ball of the foot first'); assert.ok(step > 0.25 && step < 0.6, `about one step: ${step.toFixed(2)} m`); assert.ok(last.left.ankle[1] > 1, 'it stops before the left foot comes down');
+  assert.ok(Math.min(...way.slice(land).map((p) => p.hips)) < last.hips - 0.05, 'the knee bends');
+  assert.deepEqual(posesOf(bySlug('jump-front-kick')).map((f) => [f.form.id, f.poses]), [['taegeuk-8', [5, 28]]]);
+  assert.match(read('techniques/jump-front-kick.html'), /Ask your instructor to watch you from the side\./); assert.match(read('techniques/jump-front-kick.html').match(/<p class="bt-care">(.*)<\/p>/)[1], /isn’t slippery, with lots of room and nothing hard near you/);
+});
+
+test('a page tells you to learn the move slowly only if it can be done slowly: a jump can’t', () => {
+  for (const t of techniques) assert.equal(/slowly/.test(read(pageFile(t)).match(/<p class="bt-care">(.*)<\/p>/)[1]), t.slug !== 'jump-front-kick', t.slug);
+});
+
+test('the finder leads to the page from its group, and to the jump front kick also from the one of Songahm 3, which says what differs', () => {
+  const html = read('techniques.html'), group = (id) => html.split(`id="t-${id}"`)[1].split('</details>')[0], link = 'href="/techniques/jump-front-kick.html"';
+  assert.ok(group('front-kick').includes(`${link}>How to do a jump front kick</a></p>`));
+  assert.ok(group('jump-front-kick').includes(`${link}>How to do a jump front kick</a> (two kicks in one jump, as in Taegeuk 8)</p>`));
+});
+
 test('every kick page says at the top what to kick, and that nobody is near: the air, or your own hand if that is the target', () => {
   const kicks = techniques.filter((t) => t.group === 'kicks'); assert.ok(kicks.length >= 4);
   for (const t of kicks) {
@@ -217,7 +239,7 @@ test('the ways to a page: the finder, the glossary, the overview and the search'
     if (t.technique) { const group = finder.slice(finder.indexOf(`id="t-${t.technique.replaceAll(' ', '-')}"`)); assert.ok(group.slice(0, group.indexOf('</details>')).includes(link), t.technique); }
   }
   const first = (q) => searchSite(site, q).groups.find((g) => g.id === 'pages').items[0].href;
-  for (const [asked, slug] of [['low block', 'low-block'], ['how to do a low block', 'low-block'], ['arae makgi', 'low-block'], ['아래막기', 'low-block'], ['momtong makgi', 'inward-block'], ['cat stance', 'tiger-stance'], ['crescent kick', 'target-kick'], ['ap seogi', 'walking-stance'], ['how to do a front kick', 'front-kick'], ['ap chagi', 'front-kick'], ['yeop chagi', 'side-kick'], ['dollyeo chagi', 'roundhouse-kick']]) assert.equal(first(asked), `/techniques/${slug}.html`, asked);
+  for (const [asked, slug] of [['low block', 'low-block'], ['how to do a low block', 'low-block'], ['arae makgi', 'low-block'], ['아래막기', 'low-block'], ['momtong makgi', 'inward-block'], ['cat stance', 'tiger-stance'], ['crescent kick', 'target-kick'], ['ap seogi', 'walking-stance'], ['how to do a front kick', 'front-kick'], ['how to do a jump front kick', 'jump-front-kick'], ['flying kick', 'jump-front-kick'], ['ap chagi', 'front-kick'], ['yeop chagi', 'side-kick'], ['dollyeo chagi', 'roundhouse-kick']]) assert.equal(first(asked), `/techniques/${slug}.html`, asked);
   for (const [asked, group] of [['how to do a low block', 'pages'], ['How do I do a front stance?', 'pages'], ['low block', 'pages'], ['ap gubi', 'pages'], ['block', 'techniques']]) assert.equal(searchSite(site, asked).groups[0].id, group, asked);
   for (const [asked, slug] of [['high block', 'high-block'], ['how to do an elbow strike', 'elbow-strike'], ['eolgul makgi', 'high-block'], ['바깥막기', 'outward-block'], ['bakkat makgi', 'outward-block'], ['knifehand block', 'knifehand-block'], ['double knifehand block', 'double-knifehand-block'], ['spearhand', 'spearhand-thrust'], ['backfist', 'backfist'], ['palgup dollyeo chigi', 'elbow-strike']]) assert.equal(first(asked), `/techniques/${slug}.html`, asked);
   // The lists of poses and of texts are no answer of their own, and the index has to stay small.
