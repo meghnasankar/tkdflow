@@ -191,3 +191,11 @@ test('on paper the lists of cards are no grids, because Safari cuts those wherev
   for (const s of ['.forms-grid', '.form-scroll', '.gl-list', '.tb-list', '.sh-glossary']) { assert.ok(inLine.includes(`${s} > *`), s); assert.ok(generalWith('orphans: 1; widows: 1').includes(s), `${s}: a row is one line`); }
   assert.ok(generalWith('padding-bottom: 0 !important').includes('main > :last-child'), 'the space below the last words would be an empty sheet');
 });
+
+test('a sheet of a page without a print style of its own says at its end where it is from; an event shows its official page', () => {
+  const site = read('js/site.js'), css = read('styles.css');
+  assert.match(site, /if \(!document\.body\.dataset\.paper\) document\.body\.append\?\.\(h\('p', \{ class: 'container paper-address' \}, `https:\/\/tkdflow\.com\$\{window\.location\?\.pathname \|\| '\/'\}`\)\);/);
+  assert.match(css, /\n\.paper-address \{ display: none; \}\n@media print \{ \.paper-address \{ display: block;[^}]*\} \.ep-event h4 a\[href\^="http"\]::after \{ content: " \(" attr\(href\) "\)";/, 'not on the screen');
+  for (const words of ['.on-screen', '.gl-groups', '.lesson-test-ways', 'details:not([open]):not(.tf-group)']) assert.ok(general.includes(words), `${words} stays off the paper`);
+  assert.match(read('koryo.html'), /<span class="on-screen">Each name opens its pose in this lesson\.<\/span>/);
+});

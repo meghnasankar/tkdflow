@@ -174,8 +174,7 @@ export function watchAccountNav(win = window, render = renderAccountNav, cfg = A
 
 /** On paper: where the sheet is from. A page with a print style of its own says it itself. */
 function initPaperAddress() {
-  const address = document.querySelector('link[rel="canonical"]')?.getAttribute('href');
-  if (address && !document.body.dataset.paper) document.body.append(h('p', { class: 'container paper-address' }, address));
+  if (!document.body.dataset.paper) document.body.append?.(h('p', { class: 'container paper-address' }, `https://tkdflow.com${window.location?.pathname || '/'}`));
 }
 
 function initYear() {
