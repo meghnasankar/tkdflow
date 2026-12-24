@@ -21,6 +21,15 @@
       "description": "New to taekwondo forms? First steps for new students, parents and returning learners: how WT, ITF and ATA differ, and how to find and study your form."
     },
     {
+      "file": "practice.html",
+      "key": "practice",
+      "path": "/practice.html",
+      "sitemap": true,
+      "name": "Practice and guides",
+      "title": "Taekwondo practice: words, belts and belt tests — TKDflow",
+      "description": "Practice taekwondo beside the forms: Korean words, basic moves, belts in order, belt test plan and theory questions, and tools for a class."
+    },
+    {
       "file": "forms.html",
       "card": "forms",
       "key": "forms",
@@ -239,7 +248,7 @@
     },
     {
       "file": "school-forms.html",
-      "key": "forms",
+      "key": "practice",
       "path": "/school-forms.html",
       "sitemap": true,
       "name": "My school’s forms",
@@ -249,7 +258,7 @@
     {
       "file": "form-draw.html",
       "card": "form-draw",
-      "key": "forms",
+      "key": "practice",
       "path": "/form-draw.html",
       "sitemap": true,
       "name": "Draw a form",
@@ -259,7 +268,7 @@
     {
       "file": "practice-plan.html",
       "card": "practice-plan",
-      "key": "forms",
+      "key": "practice",
       "path": "/practice-plan.html",
       "sitemap": true,
       "name": "Practice plan for a test or tournament",
@@ -278,7 +287,7 @@
     {
       "file": "glossary.html",
       "card": "glossary",
-      "key": "forms",
+      "key": "practice",
       "path": "/glossary.html",
       "sitemap": true,
       "name": "Taekwondo words explained",
@@ -288,7 +297,7 @@
     {
       "file": "words.html",
       "card": "words",
-      "key": "forms",
+      "key": "practice",
       "path": "/words.html",
       "sitemap": true,
       "name": "Practice the words",
@@ -885,7 +894,7 @@
     {
       "file": "first-class.html",
       "card": "first-class",
-      "key": "forms",
+      "key": "practice",
       "path": "/first-class.html",
       "sitemap": true,
       "title": "Your first taekwondo class and choosing a school — TKDflow",
@@ -894,7 +903,7 @@
     {
       "file": "belts.html",
       "card": "belts",
-      "key": "forms",
+      "key": "practice",
       "path": "/belts.html",
       "sitemap": true,
       "name": "Taekwondo belts in order",
@@ -904,7 +913,7 @@
     {
       "file": "belt-test.html",
       "card": "belt-test",
-      "key": "forms",
+      "key": "practice",
       "path": "/belt-test.html",
       "sitemap": true,
       "title": "Get ready for a taekwondo belt test — TKDflow",
@@ -913,7 +922,7 @@
     {
       "file": "theory.html",
       "card": "theory",
-      "key": "forms",
+      "key": "practice",
       "path": "/theory.html",
       "sitemap": true,
       "name": "Theory questions for your belt test",
@@ -953,7 +962,7 @@
     {
       "file": "move-quiz.html",
       "card": "move-quiz",
-      "key": "move-quiz",
+      "key": "practice",
       "path": "/move-quiz.html",
       "sitemap": true,
       "title": "Which taekwondo move is this? A quiz in 3D — TKDflow",
@@ -962,7 +971,7 @@
     {
       "file": "scoreboard.html",
       "card": "scoreboard",
-      "key": "scoreboard",
+      "key": "practice",
       "path": "/scoreboard.html",
       "sitemap": true,
       "name": "Round timer and scoreboard for taekwondo sparring",
@@ -1201,7 +1210,7 @@
     },
     {
       "file": "learning.html",
-      "key": "forms",
+      "key": "practice",
       "path": "/learning.html",
       "sitemap": false,
       "noindex": true,

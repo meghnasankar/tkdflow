@@ -55,8 +55,8 @@ const COMPANIONS = { name: 'Print a form', path: '/companions.html' };
 /** The section a page belongs to, with the name and the address it has in the header; "About" is only in the footer. */
 function section(page) {
   if (page.key === 'about') return { name: 'About', path: '/about.html' };
-  const link = read('layout/header.html').match(new RegExp(`<li><a href="([^"]+)" data-nav="${page.key}">([^<]+)</a>`));
-  return link && page.key !== 'home' ? { name: link[2], path: link[1] } : null;
+  const link = read('layout/header.html').match(new RegExp(`<li><a href="([^"]+)" data-nav="${page.key}">([^<]+)<`));
+  return link && page.key !== 'home' ? { name: link[2].trim(), path: link[1] } : null;
 }
 
 export function structuredData(page, html) {
@@ -97,7 +97,8 @@ export function renderHeader(page) {
   return read('layout/header.html').trimEnd().replace(/<a ([^>]*?)data-nav="([a-z0-9-]+)"([^>]*)>/g, (m, pre, key, post) => {
     if (key !== page.key) return m;
     const isLogo = /navbar-logo/.test(pre + post);
-    if (isLogo) return m; // the logo is not a nav item
+    // On the home page the name says so: in a wide header it stands for the entry “Home”. It does not look like a marked entry.
+    if (isLogo) return `<a ${pre}data-nav="${key}"${post} aria-current="page">`;
     return `<a ${pre}data-nav="${key}"${post} class="active" aria-current="page">`;
   });
 }
@@ -150,6 +151,13 @@ function renderNews(form) {
   return `<h3 id="new-in-form">${newsTitle(form)}</h3>\n<p>${newsIntro(form)}</p>\n<dl class="form-news">\n${kinds.join('\n')}\n</dl>`;
 }
 
+/** From a lesson to what a belt test asks besides the form. ATA has no word list and no theory questions here, so its lessons lead to the plan only. */
+export function renderTestWays(form) {
+  const words = form.category === 'ata' ? [] : [[`/words.html?org=${form.category}`, 'Korean words'], [`/theory.html?form=${form.id}`, 'theory']];
+  const ways = [[`/belt-test.html?form=${form.id}`, 'plan'], ...words].map(([href, text]) => `<a href="${href}">${text}</a>`);
+  return `<p class="lesson-test-ways">Belt test: ${ways.join(' ')}</p>`;
+}
+
 /** What the shared lesson parts say about one form. */
 function lessonValues(form, page) {
   const parts = partsOf(form.id, lessonPoses(form).map(({ pose }) => pose)), { previous, next } = neighbors(form), library = `/forms.html?org=${form.category}`, org = form.organization;
@@ -162,6 +170,7 @@ function lessonValues(form, page) {
     line: esc(lessonLine(form)),
     meaning: renderMeaning(form, page),
     news: renderNews(form),
+    testWays: renderTestWays(form),
     beltTitle: esc(beltLine(form)[0]),
     belt: esc(beltLine(form)[1]),
     level: esc(form.difficultyLabel),

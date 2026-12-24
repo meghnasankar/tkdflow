@@ -17,7 +17,7 @@ options, SMTP, applied SQL) are owner records, kept in the dated sections at the
 | Path | What it is |
 |---|---|
 | `*.html` | Pages. Shared head/header/footer are stamped in from `layout/`, and the 23 lesson pages also get their player, pose list, help section and links to other forms from `layout/lesson-*.html`, and the line with the typical belt from `data/forms.json`. What the name of a form means, its sign, the line on the floor and the number of an ITF pattern, with the sources, stand in `data/form-notes.json`, after the `description` in `data/forms.json`. “New in this form” is worked out by `scripts/form-news.mjs` from the lessons and the Korean names: do not write it by hand. The line with a video of a person comes from `data/form-videos.json` (`docs/form-videos.md`) |
-| `layout/pages.json` | Page titles, descriptions, canonical URLs, sitemap/noindex flags (rules: `docs/search-engines.md`) |
+| `layout/pages.json` | Page titles, descriptions, canonical URLs, sitemap/noindex flags (rules: `docs/search-engines.md`; where a new page gets its links: `docs/site-map.md`) |
 | `styles.css`, `css/*.css` | Global and page styles (no inline styles — CSP forbids them). The block “On paper” in `styles.css` prints every page; a page whose own styles have an `@media print` part carries `<body data-paper="own">` and is left alone by it (`tests/print.test.mjs`) |
 | `js/site.js` | Navigation + account link, loaded on every page (works without Supabase) |
 | `js/load-check.js` | On the lessons, the referee page and the quiz: says so, and offers a reload, when the page’s own script did not arrive. On the lessons it also asks early for the large files the lesson is about to need (`data-early` on its script tag) |

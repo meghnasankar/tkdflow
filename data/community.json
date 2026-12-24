@@ -64,7 +64,7 @@
       "id": "companions",
       "category": "Forms & curriculum",
       "kind": "Lesson companion",
-      "title": "Read or print any lesson as text",
+      "title": "Print a form, or read it",
       "body": "Every form lesson as a picture chart and as text: each pose with its count, turn, kihap and spoken instruction, linked to the lesson paused on it.",
       "url": "companions.html",
       "tags": [
@@ -184,8 +184,8 @@
       "id": "school-forms",
       "category": "Forms & curriculum",
       "kind": "Personal organizer",
-      "title": "Write down your school’s forms",
-      "body": "List your school’s own belt or level names in your order with the forms for each, then print it. Saved only in your browser; no account needed.",
+      "title": "My school’s forms: a list to share or print",
+      "body": "List your school’s own belt or level names in your order with the forms for each, then send it as a link or QR code, or print it. Saved only in your browser; no account needed.",
       "url": "school-forms.html",
       "tags": [
         "Private",
@@ -197,7 +197,7 @@
       "category": "Forms & curriculum",
       "kind": "Study guide",
       "title": "Watch official videos of the forms and Olympic sparring",
-      "body": "Twenty whole forms performed by a person, on the channels of the Kukkiwon and ITF HQ, and videos that explain forms and Olympic sparring.",
+      "body": "Whole forms performed by a person, on the channels of the Kukkiwon and ITF HQ, and videos that explain forms and Olympic sparring.",
       "url": "videos.html",
       "tags": [
         "Forms",
@@ -257,7 +257,7 @@
       "category": "Competitions",
       "kind": "Practice",
       "title": "Referee practice in a 3D arena",
-      "body": "Watch 16 sparring exchanges and decide what the scoreboard should show under World Taekwondo’s November 2026 rules or AAU youth and Grassroot rules, then see which official decides it and why.",
+      "body": "Watch sparring exchanges and decide what the scoreboard should show under World Taekwondo’s November 2026 rules or AAU youth and Grassroot rules, then see which official decides it and why.",
       "url": "referee.html",
       "tags": [
         "Sparring",

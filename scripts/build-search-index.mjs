@@ -34,8 +34,8 @@ const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
 const json = (f) => JSON.parse(read(f));
 export const FILE = 'data/search-index.json';
 
-/** Pages that are no answer: the start page only leads to the others, and the lessons and their text versions are found as forms. */
-const LEFT_OUT = ['index.html', '404.html', 'forum.html', 'search.html'];
+/** Pages that are no answer: the start page and the list of all practice pages only lead to the others, and the lessons and their text versions are found as forms. */
+const LEFT_OUT = ['index.html', 'practice.html', '404.html', 'forum.html', 'search.html'];
 
 /** Lists of the lessons: every form's name stands there, and the answer is the lesson itself. Only what comes before the list counts. */
 const LISTS = ['companions.html'];

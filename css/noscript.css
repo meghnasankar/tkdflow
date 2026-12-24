@@ -1,6 +1,6 @@
 /* Loaded from inside <noscript> only (forms library, home page, lesson answers): what only a script fills or answers steps aside, and the
    plain text beside it says where to read. The lessons have their own (lesson-noscript.css). */
-.org-tabs, .forms-layout > :is(.toolbar, .filters-toggle, .filter-and-sort), #hero-stats, #featured-forms, #faq-status { display: none; }
+.org-tabs, .forms-layout > :is(.toolbar, .filters-toggle, .filter-and-sort), #featured-forms, #faq-status { display: none; }
 .forms-layout { display: block; }
 .plain-note { margin-bottom: 16px; color: var(--navy); }
 .plain-note a, .plain-forms a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }

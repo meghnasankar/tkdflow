@@ -1,0 +1,14 @@
+/* Practice and guides: every tool and guide in one or two screens of a phone. Links only, readable without JavaScript. */
+.pr-hero a { color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.pr-main { display: grid; gap: 14px 40px; padding-top: 20px; padding-bottom: 40px; }
+.pr-main h2 { font-size: 1.05rem; padding-bottom: 4px; border-bottom: 2px solid var(--red); }
+.pr-main ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5em), 1fr)); gap: 0 16px; margin: 0; padding: 0; list-style: none; }   /* two beside each other on a phone, one with very large letters */
+.pr-main li { display: flex; border-bottom: 1px solid var(--gray-200); }
+.pr-main li a { flex: 1; display: flex; align-items: center; min-height: 44px; padding: 4px 0; font-size: .95rem; line-height: 1.3; font-weight: 600; color: var(--red-dark); overflow-wrap: anywhere; }
+.pr-main li a:hover { text-decoration: underline; }
+@media (max-width: 860px) { .page-hero.pr-hero { padding: 24px 0 20px; } .pr-hero .section-label { display: none; } }
+@media (min-width: 700px) {
+  .pr-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; padding-top: 36px; padding-bottom: 64px; }
+  .pr-main ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 1000px) { .pr-main { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

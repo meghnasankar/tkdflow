@@ -1,0 +1,39 @@
+# Which page leads where
+
+A short map for whoever adds or renames a page. `tests/ways.test.mjs` checks the rules in it.
+
+## The ways in
+
+| Who | On the home page | Then |
+|---|---|---|
+| New student | the red button (first WT form), or the first form of ITF or ATA below it | the lesson; below its player the line “Belt test: plan, Korean words, theory” with this form chosen |
+| Student before a belt test | “My belt test” | the plan, theory questions, words |
+| Parent | “I’m a parent” (`/start-here.html#sh-path-parent`) | help at home, belt test, first tournament guide |
+| Teacher | “I teach a class” (`/start-here.html#sh-path-teacher`) | My school’s forms, large view, move quiz, text versions, round timer, events |
+| Someone who comes back | the same red button says “Continue …” | the lesson at the saved move |
+
+## The lists
+
+- **Header** (`layout/header.html`): sections only. “Home” is shown in the folded menu; in the wide header the logo leads there (its name for a screen reader ends in “home”, and it is marked as the current page there), because the row has no room for more. The words beside “Practice” are shown in the folded menu only. Measure at 941 px with a member signed in before you add an entry.
+- **Practice** (`practice.html`): every page beside the lessons, grouped by what it is for. It is a list of links and nothing else.
+- **Footer** (`layout/footer.html`): every page that search engines may list, and My learning. Lessons, text versions, technique pages and event pages stand in their own lists: `forms.html`, `companions.html`, `techniques.html`, `competitions.html`.
+- **Explore TKDflow** (`index.html`): six cards, three or four links each. Only what people ask for most.
+- **Learning resources** (`data/community.json`): the pages for learners with one sentence each. The search page calls it “All the guides and tools”.
+
+## A new page needs
+
+1. its entry in `layout/pages.json`. The `key` is the section that the header marks: `practice` for words, belts, tests and class tools;
+2. one line in `practice.html`, in the group it belongs to;
+3. one line in `layout/footer.html`;
+4. one card in `data/community.json`;
+5. `npm run sync`.
+
+A link that names a part of a page leads to that part, not to the section around it. On Start here the lesson tools have addresses for this (`#sh-tool-full`).
+
+A card on the home page or a line in the lesson only if most visitors need it: the home page must not grow on a phone.
+
+## Names
+
+Use one name for one page in every list: “My school’s forms”, “Video gallery”. The home page may say what one does there instead (“Look up a Korean word”).
+
+The sheets and text versions are “Print a form” in every list; on their own page the title says “Print a form, or read it”. In running text one of them is “the text version” of a form.

@@ -19,13 +19,13 @@ const kept=(...records)=>({[GUEST_KEY]:JSON.stringify({version:1,records})});
 function storage(content){const s={...content};for(const [name,value] of Object.entries({getItem:k=>Object.hasOwn(s,k)?s[k]:null,setItem:(k,v)=>{s[k]=String(v);}}))Object.defineProperty(s,name,{value});return s;}
 const refused=new Proxy({},{get(){throw new DOMException('no','SecurityError');},ownKeys(){throw new DOMException('no','SecurityError');}});
 
-function open(store){
+function open(store,main=MAIN){
  const env=installDom({url:'https://tkdflow.com/'}),{doc}=env,on={};let watch=null;
  doc.currentScript={dataset:{forms:DATA}};
  class Observer{constructor(f){this.f=f;}observe(){watch=this;}disconnect(){watch=null;}}
  new Function('document','localStorage','MutationObserver','addEventListener',read('js/home-early.js'))(doc,store,Observer,(type,f)=>{on[type]=f;});
  const waiting=doc.documentElement.classList.contains('continuing');
- watch?.f();parseInto(doc,doc.body,MAIN);watch?.f();
+ watch?.f();parseInto(doc,doc.body,main);watch?.f();
  const $=id=>doc.getElementById(id),button=()=>[$('hero-main').textContent,$('hero-main').getAttribute('href')];
  return {...env,$,on,waiting,button,waitsStill:()=>doc.documentElement.classList.contains('continuing'),watching:()=>Boolean(watch)};
 }
@@ -85,6 +85,16 @@ test('“Continue learning” further down does not name that form again; its ca
   store.setItem(GUEST_KEY,kept(rows[1])[GUEST_KEY]);const said=Object.assign(p.event('storage'),{key:GUEST_KEY});p.on.storage(said);p.win.dispatchEvent(said);await settle();
   assert.equal(p.$('hero-main').dataset.form,'koryo');assert.deepEqual(cards(),[]);assert.equal(p.$('home-learning').hidden,true);
  }finally{globalThis.fetch=web;p.restore();}
+});
+
+test('the empty cards stand there as soon as the section after them begins, before anything below can be drawn',()=>{
+ const store=storage(kept(row('won-hyo',7,{studied_at:'2026-12-22T10:00:00Z'}),row('koryo',5)));
+ const from=MAIN.indexOf('id="home-learning"'),next=MAIN.indexOf('<section',from),cards=p=>p.$('home-learning-cards')?.children.length;
+ // The page as far as the browser has read it: with the opening tag of the next section, and nothing of what is in it or below it.
+ const p=open(store,MAIN.slice(0,MAIN.indexOf('>',next)+1)+'</section></main>');
+ try{assert.equal(cards(p),1);assert.equal(p.$('home-learning').hidden,false);assert.equal(p.watching(),false);}finally{p.restore();}
+ // Before that, the list itself may not be complete yet.
+ const q=open(store,MAIN.slice(0,next)+'</main>');try{assert.equal(cards(q),0);assert.equal(q.watching(),true);}finally{q.restore();}
 });
 
 test('what the script knows about each lesson is what the lesson has: every pose leads to its own movement',()=>{

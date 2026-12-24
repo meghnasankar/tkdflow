@@ -47,7 +47,7 @@
       if (!filled && document.querySelector('.hero-firsts')) { filled = true; show(places[0]); root.classList.remove('continuing'); }
       // The other forms come with the script of the page: until then, empty cards keep their place, so that nothing below is pushed down.
       const list = document.getElementById('home-learning-cards');
-      if (!list || !document.getElementById('featured-forms')) return;
+      if (!list || !document.getElementById('explore')) return;   // the section after it
       watch.disconnect();
       for (let i = 0; i < cards; i++) { const card = document.createElement('div'); card.className = 'learning-card is-coming'; list.append(card); }
       document.getElementById('home-learning').hidden = !cards;

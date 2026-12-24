@@ -18,18 +18,19 @@
 .hero-firsts p { color: inherit; }
 .hero-firsts ul { display: flex; flex-wrap: wrap; gap: 0 18px; list-style: none; }
 .hero-firsts a { display: inline-flex; align-items: center; min-height: 44px; color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 20px 40px; }
-.hero-stat { display: flex; flex-direction: column-reverse; }
-.hero-stat dd { font-size: 1.8rem; font-weight: 900; color: white; line-height: 1.1; }
-.hero-stat dt { font-size: 0.82rem; color: rgba(255,255,255,.75); text-transform: uppercase; letter-spacing: 0.06em; }
+/* Beginner hub link under the hero actions. */
+.hero-start { margin: 0 0 40px; max-width: 600px; color: rgba(255,255,255,.82); font-size: .98rem; }
+.hero-start + .hero-start { margin-top: -28px; }
+.hero-start a { color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.hero-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.4em), 1fr)); gap: 8px; max-width: 600px; margin: 4px 0 20px; list-style: none; }
+.hero-ways a { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid rgba(255,255,255,.45); border-radius: var(--radius-sm); background: rgba(255,255,255,.12); color: white; font-weight: 700; font-size: .95rem; line-height: 1.25; text-align: center; }
+.hero-ways a:hover { background: rgba(255,255,255,.22); }
 
-.styles-strip { background: var(--off-white); border-bottom: 1px solid var(--gray-200); }
-.strip-title { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gray-600); text-align: center; margin-bottom: 14px; }
-.style-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.style-chips { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 14px; list-style: none; }
 .style-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; background: white; border: 2px solid var(--red); padding: 8px 20px; border-radius: 40px; font-size: .9rem; font-weight: 700; color: var(--red-dark); transition: var(--transition); }
 .style-chip:hover { background: var(--red-light); }
 
-.section-top { margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+.section-top { margin-bottom: 16px; }
 .form-scroll { display: flex; gap: 18px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x proximity; }
 .form-scroll > li { flex: 0 0 210px; scroll-snap-align: start; list-style: none; }
 .form-mini-card { display: block; height: 100%; background: white; border: 1px solid var(--gray-200); border-radius: var(--radius); overflow: hidden; transition: var(--transition); }
@@ -43,13 +44,19 @@
 .form-mini-body .go { display: block; margin-top: 8px; font-size: .8rem; font-weight: 700; color: var(--red-dark); }
 
 .alt { background: var(--off-white); }
-.feature-item { padding: 24px; border-radius: var(--radius); background: white; border: 1px solid var(--gray-200); list-style: none; }
-.feature-item h3 { margin: 10px 0 6px; font-size: 1.1rem; }
-.feature-item p { font-size: .9rem; }
-.feature-link { display: inline-block; margin-top: 12px; font-size: .88rem; font-weight: 700; color: var(--red-dark); }
+.feature-list { margin-top: 20px; gap: 16px; }
+@media (min-width: 600px) and (max-width: 1024px) { .feature-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.feature-item { padding: 16px 20px 8px; border-radius: var(--radius); background: white; border: 1px solid var(--gray-200); list-style: none; }
+.feature-item h3 { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; }
+.feature-item h3 .icon { flex: none; width: 24px; height: 24px; color: var(--red-dark); }
+.feature-item p { margin-top: 8px; font-size: .9rem; }
+.feature-links { margin-top: 6px; list-style: none; }
+.feature-links li + li { border-top: 1px solid var(--gray-100); }
+.feature-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; line-height: 1.3; font-weight: 700; color: var(--red-dark); }
+.feature-links .feature-link { display: flex; }
 .feature-link:hover { text-decoration: underline; }
-.feature-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; }
-.feature-links .feature-link { margin-top: 0; padding: 4px 0; }
+.feature-all { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 20px; }
+.feature-all p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
 
 .cta-banner { background: linear-gradient(135deg, var(--navy), #1a2a3a); border-radius: var(--radius-lg); padding: 48px 56px; display: flex; justify-content: space-between; align-items: center; gap: 32px; }
 .cta-banner h2 { color: white; margin-bottom: 10px; }
@@ -61,8 +68,16 @@
   .cta-banner-actions { flex-direction: row; flex-wrap: wrap; }
 }
 @media (max-width: 480px) {
-  .hero-content { padding: 32px 16px 48px; }
+  /* The first button, the three first forms and the four other ways in fit on the first screen. */
+  .hero-content { padding: 20px 16px 32px; }
+  .hero-eyebrow, .hero h1 { margin-bottom: 12px; }
+  .hero-sub { margin-bottom: 20px; }
   .hero-actions .btn { width: 100%; }
+  .hero-firsts, .hero-firsts ul { gap: 0 10px; }
+  .hero-firsts, .hero-ways { margin-bottom: 8px; }
+  .hero-firsts a { font-size: .9rem; }
+  .hero-start { margin-bottom: 12px; }
+  .hero-start + .hero-start { margin: 0; }
 }
 /* Large letters on a phone (150 % of the usual size, or Safari's own zoom): the first button comes before the sentence, so that the first
    screen has one. The sentence has no link, so the order of the Tab key stays the one that is seen. */
@@ -78,11 +93,6 @@
 .founder-teaser { border-left: 4px solid var(--red); padding: 8px 0 8px 24px; max-width: 760px; }
 .founder-teaser h2 { margin-bottom: 8px; }
 .founder-teaser p { font-size: 1.02rem; }
-
-/* Beginner hub link under the hero actions. */
-.hero-start { margin: 0 0 40px; max-width: 600px; color: rgba(255,255,255,.82); font-size: .98rem; }
-.hero-start + .hero-start { margin-top: -28px; }
-.hero-start a { color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Cards of “Continue learning” that are still on their way (js/home-early.js): about as high as the real ones,
    and the line above them has its room too. */
