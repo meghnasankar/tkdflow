@@ -240,10 +240,10 @@ test('the site search answers with a place’s page when the place is named, and
  for(const q of ['tournaments','taekwondo events','events','what to bring','new','south'])assert.ok(!pages(q).some(href=>href.startsWith('/events/')),q);
  assert.equal(pages('events by state')[0],'/competitions.html');
  // Without a word for events the question is what the organization is: first what explains it, then its tournaments.
- for(const [q,first,after] of [['what is itf','/start-here.html#sh-style-itf','itf-vienna'],['itf','/start-here.html#sh-style-itf','itf-vienna'],['what is wt','/start-here.html#sh-style-wt','world-taekwondo'],['what is ata','/start-here.html#sh-style-ata','ata'],['aau','/first-tournament.html#ft-org-aau-title','aau'],['usa taekwondo','/first-tournament.html#ft-org-usatkd-title','usa-taekwondo']]){
+ for(const [q,first,after] of [['what is itf','/start-here.html#sh-style-itf','itf-vienna'],['itf','/start-here.html#sh-style-itf','itf-vienna'],['what is wt','/start-here.html#sh-style-wt','world-taekwondo'],['world taekwondo','/start-here.html#sh-style-wt','world-taekwondo'],['what is ata','/start-here.html#sh-style-ata','ata'],['aau','/first-tournament.html#ft-org-aau-title','aau'],['usa taekwondo','/first-tournament.html#ft-org-usatkd-title','usa-taekwondo']]){
   assert.equal(pages(q)[0],first,q);assert.ok(pages(q).includes(`/events/${after}.html`),q);
  }
- for(const [q,want] of Object.entries({'itf tournament':'itf-','itf competition':'itf-','wt events':'world-taekwondo','ata calendar':'ata','ata tourn':'ata','world taekwondo':'world-taekwondo'}))assert.ok(pages(q)[0].startsWith(`/events/${want}`),q);
+ for(const [q,want] of Object.entries({'itf tournament':'itf-','itf competition':'itf-','wt events':'world-taekwondo','ata calendar':'ata','ata tourn':'ata','world taekwondo tournaments':'world-taekwondo'}))assert.ok(pages(q)[0].startsWith(`/events/${want}`),q);
 });
 
 test('an item says what can be entered, until when it is cheapest, and leads to the checklists of its organization; the visitor’s day takes away what is over',async()=>{

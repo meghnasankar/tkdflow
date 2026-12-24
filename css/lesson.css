@@ -3,13 +3,22 @@
 .page-hero.lesson-top { padding: 0 0 11px; }
 .lesson-top .container { display: grid; justify-items: start; }
 .page-hero.lesson-top .back-link { align-items: center; min-height: 44px; margin: 0; }
-.lesson-ways { display: flex; flex-wrap: wrap; justify-self: stretch; column-gap: 24px; }
+/* The way back, the meaning and the sheet to print stand in one row, so that the player stays where it is. “This form” goes to a second line, which
+   is not seen, where the row has no room for it (narrow phones, large letters); a screen reader says all of it. */
+.page-hero.lesson-top .lesson-ways { display: flex; flex-wrap: wrap; column-gap: 24px; width: 100%; max-width: none; margin: 0; }
+.page-hero.lesson-top .lesson-ways .lesson-print {
+  display: flex; flex: 1 1 2.6em; flex-wrap: wrap; justify-content: flex-end; gap: 0; min-width: 44px; min-width: max(44px, 2.4em); max-width: 8em; height: 44px; height: max(44px, 1.6em);
+  line-height: 44px; line-height: max(44px, 1.6em); overflow: hidden;
+}
+.lesson-print-what { white-space: pre; }
+.lesson-ways .back-link + .back-link { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 34em) { .page-hero.lesson-top .lesson-ways .lesson-print { flex: 0 0 auto; max-width: none; } }   /* em: with large letters there is less room */
 .page-hero.lesson-top h1 { margin: 0; line-height: 1.15; }
 .page-hero.lesson-top .lesson-line { margin: 3px 0 0; font-size: .87rem; line-height: 1.45; text-wrap: balance; }
 /* From 360 px on, “Taegeuk Sam Jang 태극 3장” and the line below it stay on one line each. */
 @media (max-width: 374px) {
   .page-hero.lesson-top h1 { font-size: 1.7rem; }
-  .lesson-ways { column-gap: 8px; }
+  .page-hero.lesson-top .lesson-ways { column-gap: 8px; }
   .page-hero.lesson-top .lesson-line { font-size: .84rem; }
 }
 @media (min-width: 961px) {
@@ -693,4 +702,3 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
 .judged-from, .judged-books { color: var(--gray-600); font-size: .9rem; overflow-wrap: anywhere; }
 .judged-books { margin-top: 4px; padding-left: 1.2em; list-style: disc; }
 .lesson-study .lesson-judged { display: none; }
-@media print { .lesson-judged:not([open]) { display: none; } }

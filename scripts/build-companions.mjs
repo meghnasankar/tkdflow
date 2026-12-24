@@ -54,7 +54,17 @@ const sideways = (plans) => plans.flatMap(({ after }, i) => (Math.cos((after.yaw
 export const pictureNote = (kicks) => PICTURE_NOTE + (kicks.length
   ? ` In the side kick${kicks.length > 1 ? 's' : ''} (pose${kicks.length > 1 ? 's' : ''} ${kicks.join(', ').replace(/, (\d+)$/, ' and $1')}) the body is turned away: there the arrow is the way the kick goes.` : '');
 /* Only on paper, when the browser's own print command came before the pictures (js/lib/print-chart.js). */
-const LACKS = 'Not all pictures were loaded, so here are only the words. For the picture chart, press the button “Print this companion” on the page. It gets the pictures first.';
+const LACKS = 'Not all pictures were loaded, so here are only the words. For the sheet with pictures, press the button “Print this sheet” on the page. It gets the pictures first.';
+/** The bold number before each name on paper: the movement’s number, as on every other sheet of the form. The poses of the lesson are not counted there. */
+const paperNumber = (label) => ({ 'Ready position': 'Start', Return: 'End' })[label] || label.replace(/^Movements? /, '');
+/** What stands above the poses on paper instead of the notes of the page, whose numbers are those of the poses. */
+function paperNotes(rows, kicks) {
+  const part = rows.map((r) => r.no).find((no) => /\(1\)$/.test(no));
+  return {
+    all: `The bold number is the number of the movement.${part ? ` “${part}” is the first part of movement ${parseInt(part, 10)}.` : ''} Left and right are the performer’s own.`,
+    pictures: `Each picture shows the end of a move. The arrow is the way your stance faces: ↑ is the way you face at the start, and ← is to your left.${kicks.length ? ' In most side kicks the arrow is the way the kick goes.' : ''}`,
+  };
+}
 /** The way the stance faces after a pose, as on the floor pattern: the top is the way faced at the start. */
 export const wayArrow = (facing) => ['↑', '↖', '←', '↙', '↓', '↘', '→', '↗'][((Math.round(facing / 45) % 8) + 8) % 8];
 
@@ -141,6 +151,7 @@ export function companion(form) {
   const cues = JSON.parse(read(`data/narration/${form.id}.json`)).cues;
   if (cues.length !== poses.length) throw new Error(`${form.id}: ${cues.length} cues for ${poses.length} poses`);
   const parts = partsOf(form.id, poses);
+  const label = (pose, i) => officialLabel(pose) || (i === 0 ? 'Ready position' : i === poses.length - 1 ? 'Return' : '');
   return {
     id: form.id, name: form.name, korean: form.koreanName, category: form.category, floor: floorMap(floorPlan({ poses, plans })), style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
     count: lessonCount(form), references: lessonReferences(form),
@@ -148,7 +159,7 @@ export function companion(form) {
     namesNote: namesNote(form), words: glossaryWords(form, poses),
     rows: poses.map((pose, i) => ({
       n: i + 1, part: parts.find((part) => part.poses[0] === i) || null, name: pose.name, names: nameLine(pose),
-      label: officialLabel(pose) || (i === 0 ? 'Ready position' : i === poses.length - 1 ? 'Return' : ''),
+      label: label(pose, i), no: paperNumber(label(pose, i)),
       turn: turnText(cues[i].turn), kihap: !!pose.kihap, say: cues[i].text,
       picture: `/${pictureFile(form.id, i + 1)}`, way: wayArrow(plans[i].after.facing),
     })),
@@ -167,7 +178,7 @@ const PAPER_ROW = 6;
 const pages = (s) => (s.pdfPages ? ` (PDF pages ${s.pdfPages[0]}–${s.pdfPages.at(-1)})` : '');
 
 export function renderCompanion(c) {
-  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${r.part ? partLine(c, r.part) : ''}${figure(r)}<p class="cp-head"><a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>`
+  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${r.part ? partLine(c, r.part) : ''}${figure(r)}<p class="cp-head"><b class="cp-no">${esc(r.no)}</b> <a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>`
     + (r.names.length ? ` <span class="cp-ko">${r.names.map(({ text, lang }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : esc(text))).join('')}</span>` : '') + '</p>'
     + `<p class="cp-meta"${r.n > 5 * PAPER_ROW && r.n % PAPER_ROW === 1 ? ` data-form="${esc(c.name)}"` : ''}><span class="cp-count">${esc(r.label)}</span>${r.turn ? ` <span class="cp-turn">${esc(r.turn)}</span>` : ''}${r.kihap ? ' <span class="cp-kihap">Kihap</span>' : ''}</p>`
     + `<p class="cp-say">${esc(r.say)}</p></li>`).join('\n');
@@ -175,19 +186,22 @@ export function renderCompanion(c) {
   const screen = c.category === 'itf' ? '' : ' cp-screen';
   // The Danish book is a reference for the movements too: it stands in one list only.
   const nameList = c.nameSources.filter((s) => !c.references.sources.some(({ url }) => url === s.url));
+  const paper = paperNotes(c.rows, c.sideways);
   const sources = c.references.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>${pages(s)}</li>`).join('\n');
-  return `<div class="page-hero cp-hero"><div class="container">
-<p class="section-label on-dark">Read and print companion</p>
+  return `<div class="page-hero cp-hero prints-chart" id="large"><div class="container">
+<p class="section-label on-dark">Read or print</p>
 <h1>${esc(c.name)} <span class="kr-title" lang="ko">${esc(c.korean)}</span></h1>
 <p class="cp-meta-line">${esc(c.style)} · ${c.rows.length} study poses · ${countPhrase(c.count)}</p>
 <p class="cp-meta-line">${esc(c.belt)}. Schools differ.</p>
-<p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All companions</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this companion</button></p>
 <fieldset class="cp-paper" id="cp-paper" hidden><legend>On paper</legend>
 <label for="cp-paper-pictures"><input type="radio" id="cp-paper-pictures" name="cp-paper" value="pictures" checked> With pictures</label>
+<label for="cp-paper-large"><input type="radio" id="cp-paper-large" name="cp-paper" value="large"> Large print</label>
 <label for="cp-paper-words"><input type="radio" id="cp-paper-words" name="cp-paper" value="words"> Words only</label></fieldset>
+<p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All sheets</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this sheet</button></p>
 </div></div>
 <div class="container cp-main prints-chart">
-<p class="cp-note"><span class="cp-note-counts">${esc(NOTE)}</span> ${esc(NOTE_SIDES)} <span id="cp-note-link">${esc(NOTE_LINK)}</span></p>
+<p class="cp-note cp-page-note"><span class="cp-note-counts">${esc(NOTE)}</span> ${esc(NOTE_SIDES)} <span id="cp-note-link">${esc(NOTE_LINK)}</span></p>
+<p class="cp-note cp-paper-note">${esc(paper.all)} <span class="cp-paper-pictures">${esc(paper.pictures)}</span></p>
 <p class="cp-print-url">Lesson: https://tkdflow.com${c.lessonUrl}</p>
 <p class="cp-lacks">${esc(LACKS)}</p>
 <p class="cp-about${screen}">${[esc(c.about), c.word && esc(`${c.word.term} ${c.word.text}`), c.sign && `Sign: ${esc(c.sign)}.`, c.line && `Line on the floor: ${lineSign(c.line)}, ${esc(c.line.text)}`].filter(Boolean).join(' ')}</p>
@@ -226,7 +240,7 @@ export function renderIndexList(list) {
   return ['wt', 'itf', 'ata'].map((style) => {
     const items = list.filter((c) => c.category === style).map((f) => {
       const c = companion(f);
-      return `<li><a href="/${pageFile(c.id)}">${esc(c.name)}</a> <span lang="ko">${esc(c.korean)}</span> <span class="cp-index-meta">${c.rows.length} study poses · <a href="${c.lessonUrl}">lesson</a></span></li>`;
+      return `<li><a href="/${pageFile(c.id)}">${esc(c.name)}</a> <span lang="ko">${esc(c.korean)}</span> <span class="cp-index-meta">${c.rows.length} study poses · <a href="${c.lessonUrl}">lesson</a> · <a href="/${pageFile(c.id)}#large">large print</a></span></li>`;
     }).join('\n');
     return `<section class="cp-index-group" aria-labelledby="cp-${style}"><h2 id="cp-${style}">${esc(STYLE[style])}</h2>\n<ul class="cp-index" role="list">\n${items}\n</ul></section>`;
   }).join('\n');
@@ -238,7 +252,7 @@ const skeleton = (marker) => `<!DOCTYPE html>
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/companion.css">
 <script type="module" src="/js/pages/companion.js"></script>
-</head><body data-page="forms">
+</head><body data-page="forms" data-paper="own">
 <!-- layout:header -->
 <!-- /layout:header -->
 <main id="main" tabindex="-1">

@@ -680,3 +680,40 @@ p  { color: var(--gray-600); }
   .floor-map text { forced-color-adjust: none; fill: CanvasText; }
   .floor-map .floor-word { fill: Canvas; }
 }
+
+/* ============================================
+   ON PAPER
+   For every page that has no print styles of its own. A page that has them says so with <body data-paper="own">, and nothing here touches it.
+   The text of the page and its lists; what can only be pressed stays away.
+   ============================================ */
+@media print {
+  body:not([data-paper]) { background: #fff; }
+  body:not([data-paper]) :is(.skip-link, .navbar, .footer, .btn, button:not(.move-row), select, input, textarea, label, fieldset, .search-bar, .cta-banner) { display: none !important; }
+  body:not([data-paper]) main, body:not([data-paper]) main * { background: none !important; color: #000 !important; box-shadow: none !important; }
+  body:not([data-paper]) .page-hero { padding: 0 0 12pt; }
+  body:not([data-paper]) :is(.section, .section-sm) { padding-top: 10pt; padding-bottom: 10pt; }   /* the wide spaces of the screen would fill sheets */
+  body:not([data-paper]) .content-section { margin-bottom: 18pt; }
+  body:not([data-paper]) :is(main, main > :last-child, main > :last-child > :last-child) { margin-bottom: 0 !important; padding-bottom: 0 !important; }   /* nor make an empty last one */
+  body:not([data-paper]) :is(li, table, tr, figure, article, .card, .info-section, dl > div, .pair-card, .gl-entry, .founder-teaser, .content-note, .notice, .status-panel, .pcard, .section-header, h1, h2, h3, h4, details:not([open])) { break-inside: avoid; page-break-inside: avoid; }
+  body:not([data-paper]) :is(h1, h2, h3, h4, summary, .section-label, .section-header, .section-top, .style-header) { break-after: avoid; page-break-after: avoid; }
+  body:not([data-paper]) .section-label { display: block; padding: 0; margin-bottom: 4pt; }   /* the small line above a heading: a box within a line may be parted from it */
+  /* Safari cuts the cells of a grid and of a flex box wherever a sheet ends, but keeps blocks whole, and boxes that stand in a line like words. So
+     the lists of cards are blocks on paper, and cards that stand side by side are such boxes. */
+  body:not([data-paper]) :is(.grid-3, .forms-layout, .forms-grid, .form-scroll, .gl-list, .tb-list, .pair-cards, .route-cards, .sh-paths, .sh-path ol, .sh-styles, .sh-steps, .sh-tools, .sh-list, .sh-glossary, .sh-sources, .ep-events, .ss-list, .tf-notes, .tf-groups, .mq-list, .sb-list, .bt-main, .bt-text ol, .bt-text ul, .help-main, .preview-layout) { display: block; overflow: visible; }
+  body:not([data-paper]) :is(.grid-3, .pair-cards, .route-cards, .sh-paths, .sh-path ol, .sh-styles, .sh-steps, .sh-tools, .sh-list, .sh-sources, .ep-events, .ss-list, .tf-notes, .tf-groups, .mq-list, .sb-list, .bt-text ol, .bt-text ul, .help-main) > * { margin-bottom: 7pt; }
+  body:not([data-paper]) main { orphans: 2; widows: 2; }
+  body:not([data-paper]) :is(.forms-grid, .form-scroll, .gl-list, .tb-list, .sh-glossary) { orphans: 1; widows: 1; }   /* a row of them counts as one line of text */
+  body:not([data-paper]) :is(.forms-grid, .form-scroll, .gl-list, .tb-list, .sh-glossary) > * { display: inline-block; vertical-align: top; width: 48%; margin: 0 .8% 9pt 0; }
+  body:not([data-paper]) :is(.forms-grid, .form-scroll) > * { width: 32%; }
+  body:not([data-paper]) .gl-list-short > * { width: 23.5%; }
+  body:not([data-paper]) .hero { min-height: 0; }
+  body:not([data-paper]) :is(.page-hero .section-label, [aria-labelledby="cta-title"], .filter-and-sort, .preview-layout > aside, .bt-canvas, .bt-wait) { display: none !important; }   /* the headings of what can only be pressed, and the moving figure: its picture is printed */
+  body:not([data-paper]) .bt-still[hidden] { display: block !important; }
+  body:not([data-paper]) .bt-figure { width: 70mm; height: 70mm; }
+  /* A lesson: what the form is and its whole list of poses, also from Study view. The moving figure has its own sheets (companions/). */
+  .lesson-ways, .player-card, .lesson-learning, .lesson-video, .move-panel-link, .lesson-neighbors, .lesson-help, .lesson-end, .lesson-judged:not([open]) { display: none !important; }
+  .lesson-layout, .lesson-top, .move-panel, .info-section { display: block !important; }
+  .lesson-study, .move-panel, .move-list { max-height: none !important; overflow: visible !important; }
+  .move-list { columns: 2; column-gap: 8mm; }
+  .move-panel { margin-bottom: 12pt; }
+}

@@ -182,7 +182,8 @@ function besideName(form, said) {
   return null;
 }
 /** On paper: every lesson has a picture chart and a text to read and print. */
-const ON_PAPER = /\b(?:pdfs?|print(?:able|outs?|ed|ing|s)?|worksheets?|handouts?|charts?|posters?)\b/gi;
+const ON_PAPER = /\b(?:(?:in )?(?:larger?|big(?:ger)?)[ -](?:print|letters|type|font|text)|companions?|(?:print(?:able)? )?sheets?|pdfs?|print(?:able|outs?|ed|ing|s)?|worksheets?|handouts?|charts?|posters?)\b/gi;
+const LARGE = /\b(?:larger?|big(?:ger)?)[ -](?:print|letters|type|font|text)\b/i;
 /** The forms that “taegeuk 1 pdf” or “printable koryo” asks for, or null. */
 function onPaper(site, text) {
   const bare = text.replace(ON_PAPER, ' ').replace(/\s+/g, ' ').trim(), ids = bare && bare !== text ? exactNameMatches(site.forms, bare) : null;
@@ -237,12 +238,12 @@ function firstWith({ forms }, asked) {
     note: `For the first time in the ${form.organization} forms here, at pose ${pose}` }));
 }
 function lessons(site, asked) {
-  const { forms } = site, printed = onPaper(site, asked.text);
+  const { forms } = site, printed = onPaper(site, asked.text), large = LARGE.test(asked.text);
   const judged = judgedForm(site, asked.text);
   if (judged) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: judged, rank: 0, title: `${judged.name}: what judges look at`, ko: judged.koreanName, href: `/${judged.lessonUrl}#judged`,
     note: 'What counts at a tournament, and the usual mistakes', more: { href: `/${judged.lessonUrl}`, text: 'Open the lesson' } }]);
-  if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${form.name}: picture chart and text`, ko: form.koreanName, href: `/companions/${form.id}.html`,
-    note: 'Every pose with its picture and its words, to read or print', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
+  if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${form.name}: ${large ? 'large print' : 'picture chart and text'}`, ko: form.koreanName, href: `/companions/${form.id}.html${large ? '#large' : ''}`,
+    note: large ? 'Big letters and pictures, to print' : 'Every pose with its picture and its words, to read or print, also in large print', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
   const told = [...aboutForm(site, asked), ...firstWith(site, asked)], only = told.length === 1 ? new Set([told[0].form.id]) : null;
   if (told.length > 1) return group('lessons', 'Form lessons', told);
   const q = only ? told[0].form.name : asked.text, exact = exactNameMatches(forms, q), item = (form, rank) => ({ kind: 'lesson', form, rank, title: form.name, ko: form.koreanName, href: `/${form.lessonUrl || `forms.html?q=${encodeURIComponent(form.name)}`}`,

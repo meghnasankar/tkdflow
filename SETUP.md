@@ -18,7 +18,7 @@ options, SMTP, applied SQL) are owner records, kept in the dated sections at the
 |---|---|
 | `*.html` | Pages. Shared head/header/footer are stamped in from `layout/`, and the 23 lesson pages also get their player, pose list, help section and links to other forms from `layout/lesson-*.html`, and the line with the typical belt from `data/forms.json`. What the name of a form means, its sign, the line on the floor and the number of an ITF pattern, with the sources, stand in `data/form-notes.json`, after the `description` in `data/forms.json`. “New in this form” is worked out by `scripts/form-news.mjs` from the lessons and the Korean names: do not write it by hand. The line with a video of a person comes from `data/form-videos.json` (`docs/form-videos.md`) |
 | `layout/pages.json` | Page titles, descriptions, canonical URLs, sitemap/noindex flags (rules: `docs/search-engines.md`) |
-| `styles.css`, `css/*.css` | Global and page styles (no inline styles — CSP forbids them) |
+| `styles.css`, `css/*.css` | Global and page styles (no inline styles — CSP forbids them). The block “On paper” in `styles.css` prints every page; a page whose own styles have an `@media print` part carries `<body data-paper="own">` and is left alone by it (`tests/print.test.mjs`) |
 | `js/site.js` | Navigation + account link, loaded on every page (works without Supabase) |
 | `js/load-check.js` | On the lessons, the referee page and the quiz: says so, and offers a reload, when the page’s own script did not arrive. On the lessons it also asks early for the large files the lesson is about to need (`data-early` on its script tag) |
 | `scripts/pack-avatar.mjs` | Packs the performer (`assets/animation/avatar-v2.*`) into the smaller files that visitors download (`avatar-v3.*`); `--check` says whether they are up to date |
@@ -67,7 +67,7 @@ npm run check
 ```
 
 This verifies that the generated files are current (stamped layout and sitemap,
-read and print companions, technique index, quiz moves, pictures of the poses; each has a `--check` drift mode)
+the sheets to read and print (`companions/`), technique index, quiz moves, pictures of the poses; each has a `--check` drift mode)
 and runs every test:
 script syntax, no inline scripts/handlers/styles or raw HTML injection, no
 `href="#"` or dead local links, labels/accessible names, metadata,

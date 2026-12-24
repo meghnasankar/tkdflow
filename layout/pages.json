@@ -170,9 +170,9 @@
       "key": "forms",
       "path": "/companions.html",
       "sitemap": true,
-      "name": "Read and print companions for every lesson",
+      "name": "Print or read a form",
       "title": "Printable taekwondo forms: picture charts and text — TKDflow",
-      "description": "Read or print every form as a picture chart or as text: each pose with its count, turn and kihap. For WT poomsae, ITF patterns and ATA forms."
+      "description": "Print or read every form: a chart with pictures, large print or the words only, with each count, turn and kihap. WT poomsae, ITF patterns, ATA forms."
     },
     {
       "file": "school-forms.html",

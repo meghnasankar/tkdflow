@@ -56,7 +56,7 @@ const ALSO_ASKED = {
   'start-here.html': ['beginner', 'new student', 'parents', 'for kids', 'help', 'finding your form'],
   'start-here.html#sh-styles': ['difference between WT and ITF', 'difference between WT ITF ATA', 'kinds of taekwondo', 'which style is right for me', 'styles of taekwondo'],
   // Who types only the name of an organization wants to know what it is, not the words it uses.
-  'start-here.html#sh-style-wt': ['wt', 'kukkiwon'], 'start-here.html#sh-style-itf': ['itf'], 'start-here.html#sh-style-ata': ['ata'],
+  'start-here.html#sh-style-wt': ['wt', 'kukkiwon', 'world taekwondo'], 'start-here.html#sh-style-itf': ['itf'], 'start-here.html#sh-style-ata': ['ata'],
   'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'search for a form', 'search by style, belt and difficulty'],
   'techniques.html': ['techniques', 'kicks', 'blocks', 'strikes', 'punches', 'moves'],
   'techniques/middle-punch.html#bt-fist-title': ['how to make a fist', 'make a fist', 'how to hold a fist', 'where does the thumb go', 'clench a fist'],
@@ -67,7 +67,7 @@ const ALSO_ASKED = {
   'move-quiz.html': ['name the move', 'which move is this', 'move quiz', 'technique quiz', 'quiz', 'test yourself', 'practice names', 'learn the names of moves', 'game'],
   'form-draw.html': ['random poomsae', 'random form', 'poomsae draw', 'random poomsae generator', 'form generator', 'which form will be drawn', 'which poomsae will be drawn', 'draw lots', 'compulsory poomsae', 'surprise me'],
   'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'itf words', 'itf terminology', 'itf korean words', 'vocabulary quiz', 'vocabulary test'],
-  'companions.html': ['print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'chart', 'poomsae chart', 'forms chart', 'pattern chart', 'picture chart', 'wall chart', 'poster', 'poomsae poster', 'test yourself', 'quiz'],
+  'companions.html': ['print', 'print a form', 'large print', 'large print forms', 'larger print', 'big print', 'big letters', 'bigger letters', 'large letters', 'large type', 'large font', 'big font', 'companion', 'companions', 'sheet', 'sheets', 'form sheet', 'print a sheet', 'sheet to print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'chart', 'poomsae chart', 'forms chart', 'pattern chart', 'picture chart', 'wall chart', 'poster', 'poomsae poster', 'test yourself', 'quiz'],
   'school-forms.html': ['my school', 'curriculum', 'for teachers', 'for instructors', 'for coaches', 'send a list to students', 'qr code'],
   'videos.html': ['videos', 'youtube', 'movies', 'video gallery'],
   'videos.html#vg-tokyo-2020': ['olympics', 'olympic taekwondo', 'olympic final', 'olympic sparring video'],

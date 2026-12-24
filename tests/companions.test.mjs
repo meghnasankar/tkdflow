@@ -20,8 +20,8 @@ const main=html=>html.slice(html.indexOf('<main'),html.indexOf('</main>'));
 const namesOf=f=>namesFile(f.category)&&JSON.parse(read(namesFile(f.category).slice(1)));
 const posesOf=f=>withNames(f.id==='taegeuk-1'?T1:createFormMotion(JSON.parse(read(`data/lessons/${f.id}.json`))).POSES,namesOf(f),f.id);
 const cuesOf=f=>JSON.parse(read(`data/narration/${f.id}.json`)).cues;
-const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)">(?:<p class="cp-part">.*?<\/p>)?<p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><a href="([^"]+)">Pose (\d+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-ko">(.*?)<\/span>(?=<\/p>))?<\/p><p class="cp-meta"(?: data-form="[^"]*")?><span class="cp-count">([^<]*)<\/span>(?: <span class="cp-turn">([^<]*)<\/span>)?( <span class="cp-kihap">Kihap<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
- .map(m=>({id:Number(m[1]),href:m[2],n:Number(m[3]),name:unescape(m[4]),korean:m[5]?unescape(m[5]):'',label:unescape(m[6]),turn:m[7]?unescape(m[7]):'',kihap:Boolean(m[8]),say:unescape(m[9])}));
+const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)">(?:<p class="cp-part">.*?<\/p>)?<p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><b class="cp-no">([^<]+)<\/b> <a href="([^"]+)">Pose (\d+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-ko">(.*?)<\/span>(?=<\/p>))?<\/p><p class="cp-meta"(?: data-form="[^"]*")?><span class="cp-count">([^<]*)<\/span>(?: <span class="cp-turn">([^<]*)<\/span>)?( <span class="cp-kihap">Kihap<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
+ .map(m=>({id:Number(m[1]),no:m[2],href:m[3],n:Number(m[4]),name:unescape(m[5]),korean:m[6]?unescape(m[6]):'',label:unescape(m[7]),turn:m[8]?unescape(m[8]):'',kihap:Boolean(m[9]),say:unescape(m[10])}));
 
 test('every companion and the index are exactly what the generator builds; npm run check enforces it',()=>{
  for(const [file,content] of outputs())assert.ok(read(file)===content,`${file} is stale: run npm run sync`);
@@ -41,6 +41,7 @@ test('every row matches its lesson: pose link, name, count label, turn, kihap an
    assert.deepEqual(parsePoseParam(new URL(r.href,'https://tkdflow.com').search,poses.length),{index:i,problem:null},`${where}: the lesson accepts the link and opens pose ${n}`);
    assert.equal(r.name,pose.name,`${where}: name`);
    assert.equal(r.label,officialLabel(pose)??(i===0?'Ready position':'Return'),`${where}: count label`);
+   assert.equal(r.no,/^Movements? /.test(r.label)?r.label.replace(/^Movements? /,''):i===0?'Start':'End',`${where}: the number that stands first on paper`);
    assert.equal(r.kihap,Boolean(pose.kihap),`${where}: kihap`);
    assert.equal(r.turn,cue.turn?`${cue.turn.side==='left'?'↶':'↷'} Turn ${cue.turn.side} ${cue.turn.degrees}°`:'',`${where}: turn`);
    assert.equal(r.say,cue.text,`${where}: spoken text, verbatim`);
@@ -116,8 +117,8 @@ test('pages work without JavaScript; the Print button is hidden until the script
   assert.doesNotMatch(html,/<script(?![^>]*\bsrc=)(?! type="application\/ld\+json">)|\son[a-z]+=|\sstyle=/,`${file}: no inline script, handler or style`);
   const scripts=[...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]).filter(s=>s!=='/js/site.js');
   assert.deepEqual(scripts,file===INDEX?[]:['/js/pages/companion.js']);
-  assert.ok(Buffer.byteLength(html)<54000,`${file}: compact page (${Buffer.byteLength(html)} bytes)`);   // Koryo with 52 poses, their Korean names and what judges look at; about 10 KB on the line
-  if(file!==INDEX)assert.match(html,/<button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this companion<\/button>/);
+  assert.ok(Buffer.byteLength(html)<56000,`${file}: compact page (${Buffer.byteLength(html)} bytes)`);   // Koryo with 52 poses, their Korean names and what judges look at; about 10 KB on the line
+  if(file!==INDEX)assert.match(html,/<button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this sheet<\/button>/);
  }
  const button={hidden:true,listeners:{},addEventListener(t,f){this.listeners[t]=f;}};
  let printed=0;
@@ -173,11 +174,11 @@ test('every lesson links its own companion and the reading guide; the keyboard h
  assert.equal(playerKeyAction({key:'Home',target:null}),'first');assert.equal(playerKeyAction({key:'End',target:null}),'last');
  assert.match(read('js/lib/lesson-player.js'),/first\(\) \{ this\.select\(0, 'first'\); \}/,'Home selects the first pose');
  assert.match(read('js/lib/lesson-player.js'),/last\(\) \{ this\.select\(this\.count - 1, 'last'\); \}/,'End selects the last pose');
- assert.ok(read('forms.html').includes('<li><a href="/companions.html">Text and print companions</a></li>'),'the library’s tool row links the companions');
+ assert.ok(read('forms.html').includes('<li><a href="/companions.html">Print a form</a></li>'),'the library’s tool row links the sheets');
  const hub=read('start-here.html');
- assert.ok(hub.includes('<a href="/companions.html">Read and print companions</a>'));
+ assert.ok(hub.includes('<a href="/companions.html">Print a form</a>'));
  assert.ok(hub.includes('Home and End to jump to the first and last pose'));
- assert.ok(read('layout/footer.html').includes('<li><a href="/companions.html">Read and print companions</a></li>'));
+ assert.ok(read('layout/footer.html').includes('<li><a href="/companions.html">Print a form</a></li>'));
  assert.equal(JSON.parse(read('data/community.json')).posts.find(p=>p.id==='companions').url,'companions.html');
 });
 

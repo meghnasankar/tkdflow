@@ -22,8 +22,8 @@ test('above the player stand only the way back with the link to the meaning besi
  assert.equal(forms.length,23);
  for(const f of forms){
   const page=main(read(f.lessonUrl)),top=page.slice(page.indexOf('class="page-hero'),page.search(/<div class="lesson-layout[ "]/));
-  assert.deepEqual([...top.matchAll(/<(a|h1|p|ul|dl|button)\b/g)].map(m=>m[1]),['a','a','h1','p'],f.id);
-  assert.match(top,/<div class="lesson-ways"><a [^>]*href="\/forms\.html">[^<]+<\/a> <a [^>]*href="#about-form">What it means<\/a><\/div>/,`${f.id}: both on one line, so the player stays where it is`);
+  assert.deepEqual([...top.matchAll(/<(a|h1|p|ul|dl|button)\b/g)].map(m=>m[1]),['a','a','a','h1','p'],f.id);
+  assert.match(top,/<div class="lesson-ways"><a [^>]*href="\/forms\.html">[^<]+<\/a> <a [^>]*href="#about-form">What it means<\/a> <a [^>]*href="\/companions\/[a-z0-9-]+\.html">Print<span [^>]*> this form<\/span><\/a><\/div>/,`${f.id}: all three on one line, so the player stays where it is`);
   const line=/<p class="lesson-line">([^<]+)<\/p>/.exec(top)[1].split(' · ');
   assert.equal(line.at(-1),`${f.moves} movements`,f.id);
   if(f.first)assert.equal(line.at(-2).toLowerCase(),f.first.title.toLowerCase(),f.id);

@@ -145,10 +145,11 @@ const skeleton = () => `<!DOCTYPE html>
 <!-- layout:head -->
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/basic.css">
+<link rel="stylesheet" href="/css/basic-print.css" media="print">
 <!-- basic-script -->
 <!-- /basic-script -->
 <script type="module" src="/js/pages/basic.js"></script>
-</head><body data-page="forms">
+</head><body data-page="forms" data-paper="own">
 <!-- layout:header -->
 <!-- /layout:header -->
 <main id="main" tabindex="-1">

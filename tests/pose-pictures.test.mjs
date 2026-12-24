@@ -60,7 +60,7 @@ test('the figure fills the picture, and it is never the same picture twice in a 
   for (const id of Object.keys(OWN_SIDE)) assert.ok(list.some((p) => `${p.form}:${p.n}` === id), `${id} is a pose`);
 });
 
-const rowOf = /<li id="pose-(\d+)">(?:<p class="cp-part">.*?<\/p>)?<p class="cp-fig" aria-hidden="true"><img src="([^"]+)" width="(\d+)" height="(\d+)" loading="lazy" alt=""><span>(.)\uFE0E<\/span><\/p><p class="cp-head">/gu;
+const rowOf = /<li id="pose-(\d+)">(?:<p class="cp-part">.*?<\/p>)?<p class="cp-fig" aria-hidden="true"><img src="([^"]+)" width="(\d+)" height="(\d+)" loading="lazy" alt=""><span>(.)\uFE0E<\/span><\/p><p class="cp-head"><b class="cp-no">/gu;
 const ARROWS = { 0: '↑', 45: '↖', 90: '←', 135: '↙', 180: '↓', [-135]: '↘', [-90]: '→', [-45]: '↗' };
 
 test('each text version has the picture of each pose beside its words, loaded late, with its room kept free, and silent for a screen reader', () => {
@@ -110,7 +110,7 @@ function open(id = 'koryo') {
   env.win.print = () => { page.printed++; };
   page.load = (img, type = 'load') => { img.complete = true; img.naturalWidth = 320; img.dispatchEvent(env.event(type)); };
   page.fire = (type) => env.win.dispatchEvent(env.event(type));
-  page.choose = (words) => { $('#cp-paper-words').checked = words; $('#cp-paper-pictures').checked = !words; $('#cp-paper').dispatchEvent(env.event('change')); };
+  page.choose = (kind) => { for (const each of ['pictures', 'large', 'words']) $(`#cp-paper-${each}`).checked = each === kind; $('#cp-paper').dispatchEvent(env.event('change')); };
   return page;
 }
 
@@ -143,13 +143,13 @@ test('the print command of the browser cannot wait: while pictures are missing i
   p.load(p.images[0]); p.fire('beforeprint');
   assert.ok(is('prints-chart') && !is('lacks-pictures'), 'all there: the chart');
   p.fire('afterprint');
-  p.images[0].naturalWidth = 0; p.choose(true); p.fire('beforeprint');
+  p.images[0].naturalWidth = 0; p.choose('words'); p.fire('beforeprint');
   assert.ok(!is('prints-chart') && !is('lacks-pictures'), '“Words only” was the choice, so nothing is missing');
-  p.fire('afterprint'); p.choose(false); chart.classList.add('is-test'); p.fire('beforeprint');
+  p.fire('afterprint'); p.choose('pictures'); chart.classList.add('is-test'); p.fire('beforeprint');
   assert.ok(!is('lacks-pictures'), 'the test sheet has no pictures');
   const css = read('css/companion.css'), print = css.slice(css.indexOf('@media print'));
-  assert.match(css.slice(0, css.indexOf('@media print')), /\.cp-lacks \{ display: none; \}/); assert.match(print, /\.lacks-pictures \.cp-lacks \{ display: block;/);
-  assert.match(p.$('.cp-lacks').textContent, /press the button “Print this companion”/); assert.equal(p.button.textContent, 'Print this companion');
+  assert.match(css.slice(0, css.indexOf('@media print')), /\.cp-lacks,[^{}]*\{ display: none; \}/); assert.match(print, /\.lacks-pictures \.cp-lacks \{ display: block;/);
+  assert.match(p.$('.cp-lacks').textContent, /press the button “Print this sheet”/); assert.equal(p.button.textContent, 'Print this sheet');
   p.env.restore();
 });
 
@@ -177,17 +177,17 @@ test('“Words only” prints at once, loads no picture and takes the chart away
   assert.ok(p.$('#cp-paper').hidden, 'without a script there is no choice: the chart is printed');
   assert.ok(chart.classList.contains('prints-chart'));
   choosePaper(p.$('#cp-paper')); assert.ok(!p.$('#cp-paper').hidden);
-  p.choose(true); assert.ok(!chart.classList.contains('prints-chart'));
+  p.choose('words'); assert.ok(!chart.classList.contains('prints-chart'));
   printPage(p.button); assert.equal(p.printed, 1); assert.ok(p.images.every((img) => img.loading !== 'eager'));
-  p.choose(false); assert.ok(chart.classList.contains('prints-chart'));
+  p.choose('pictures'); assert.ok(chart.classList.contains('prints-chart'));
   assert.equal(fetchPictures(chart).length, 52);
   p.env.restore();
 });
 
 test('the chart on paper: six fixed columns that no browser cuts, black words, and the choice keeps its room before the script runs', () => {
-  const css = read('css/companion.css'), print = css.slice(css.indexOf('@media print')), CHART = '.prints-chart:not(.is-test)';
+  const css = read('css/companion.css'), print = css.slice(css.indexOf('@media print')), CHART = '.cp-main.prints-chart:not(.is-test)';
   const rule = (selector) => { const at = print.indexOf(`  ${selector} {`); assert.ok(at > 0, selector); return print.slice(at, print.indexOf('}', at)); };
-  const li = rule(`${CHART} .cp-poses li`), mm = (text, name) => Number(new RegExp(`${name}: (?:0 )?([\\d.]+)mm`).exec(text)[1]);
+  const li = rule(`${CHART} .cp-poses li[id]`), mm = (text, name) => Number(new RegExp(`${name}: (?:0 )?([\\d.]+)mm`).exec(text)[1]);
   assert.match(li, /display: inline-block/); assert.match(rule('.cp-poses li'), /break-inside: avoid/);
   assert.match(rule(`${CHART} .cp-poses`), /display: block;.*orphans: 1; widows: 1/, 'a last row may stand alone, so no sheet stays half empty');
   const side = Number(/@page \{ margin: \d+mm (\d+)mm; \}/.exec(print)[1]), column = mm(li, 'width') + 2 * mm(li, 'margin') + 0.8;   // the space between two poses
@@ -214,7 +214,7 @@ test('on paper each turn stands with its pose, and a second sheet names the form
 });
 
 test('on the page the arrow stands below the picture, where it covers no foot', () => {
-  const css = read('css/companion.css'), rule = /\.cp-fig span \{([^}]*)\}/.exec(css)[1];
+  const whole = read('css/companion.css'), css = whole.slice(0, whole.indexOf('@media print')), rule = /\.cp-fig span \{([^}]*)\}/.exec(css)[1];
   assert.match(rule, /display: block/); assert.doesNotMatch(rule, /position|margin/);
   assert.doesNotMatch(css.replace(rule, ''), /\.cp-fig span \{[^}]*position: absolute/);
 });

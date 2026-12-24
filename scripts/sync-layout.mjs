@@ -50,7 +50,7 @@ export function socialCard(page) {
 /* What search engines read about a page as data (docs/search-engines.md): the way to it from its section of the site, and on the start page the
    site's name and publisher. The policy against inline scripts does not concern this block: a browser never runs a script element of this type. */
 const PUBLISHER = { '@type': 'Organization', name: 'TKDflow', url: `${manifest.origin}/`, logo: `${manifest.origin}/favicon.svg` };
-const COMPANIONS = { name: 'Read and print companions', path: '/companions.html' };
+const COMPANIONS = { name: 'Print a form', path: '/companions.html' };
 
 /** The section a page belongs to, with the name and the address it has in the header; "About" is only in the footer. */
 function section(page) {
