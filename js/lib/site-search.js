@@ -279,7 +279,7 @@ const lessonItem = (form, rank) => ({ kind: 'lesson', form, rank, title: titleOf
 function lessons(site, asked) {
   const { forms } = site, printed = onPaper(site, asked.text), large = LARGE.test(asked.text);
   const judged = judgedForm(site, asked.text);
-  if (judged) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: judged, rank: 0, title: `${titleOf(judged)}: what judges look at`, ko: judged.koreanName, href: `/${judged.lessonUrl}#judged`,
+  if (judged) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: judged, rank: 0, title: `${titleOf(judged)}: common mistakes, and what judges look at`, ko: judged.koreanName, href: `/${judged.lessonUrl}#judged`,
     note: 'What counts at a tournament, and the usual mistakes', more: { href: `/${judged.lessonUrl}`, text: 'Open the lesson' } }]);
   const named = namesOnPaper(site, asked.text);
   if (named) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: named, rank: 0, title: `${titleOf(named)}: names only`, ko: named.koreanName, href: `/companions/${named.id}.html#names`,

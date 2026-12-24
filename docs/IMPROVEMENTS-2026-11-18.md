@@ -8342,3 +8342,168 @@ Four reviews (code, facts, screens, paper) and three walks through the site (a f
 
 - A remote and a pause until a key is pressed for a whole class, "From behind" in the large view, and the Korean name there.
 - Tried on real phones, tablets, a TV and with a real remote; read by an instructor (order and minutes of "Practice now", back kick and axe kick, the 17 ITF names in Korean letters).
+
+## 24 December 2026 — Release 13: quicker to begin, and for a class
+
+The numbers are those of the site review of 22 December. Each part was built, then tried and reviewed again before it was put together.
+
+### The player in front of a class
+
+- **Wait for me.** Whoever chose “Wait for me” under “After each move”, or “One move at a time”, and then pressed “Do it with me” got “Wait 4 seconds” instead. The choice now stays. The large view plays one move, stands still and says “Press for the next move”. A press on the picture, Play, Next, the right arrow, Space on Play or Page Down of a remote plays the next one. A movement chosen from the list is played at once. After the last move of a part the next press begins the part again.
+- **Change it in the large view.** The picture there has a button “Wait for me”, pressed or not. If she stands waiting when it is turned off, she goes on. The pause from before comes back. The change holds for this visit; nothing new is kept in the browser.
+- **The words that say she waits** stand in the line between the picture and the name, not over the picture: after a move her feet show the stance.
+- **A remote plays the move.** In full screen, Page Down jumped to the finished position of the next movement. Now it plays the movement and stops at its end. Page Up goes back as before. Next, Previous and the arrow keys do in full screen what they did.
+- **The black key of a remote.** In full screen and in the large view “.” makes the screen dark, and so does B once Page Up or Page Down was used on this page. The lesson pauses. A small line says how to go back. Any key or press makes the screen light again and does nothing else. Without a remote B stays a key of the camera.
+- **The large view says more.** Above the name stands a turn (“Turn left 90°”), below it the Korean name in our letters (in ITF lessons the ITF's). With the first movement of a part that repeats it says “Repeats movements 7 to 12”. The English name gives up at most a fifth of its size. Where there is no room, the Korean name is left out first and the turn last. The Songahm lessons have no Korean name because no source for it was found.
+- **From behind.** A button on the picture of the large view does the same as “Always behind her”. Pressed again, it goes back to the side from before.
+- **Back to the day.** The large view that was opened from “Learn it part by part” closes to the button of that day, so the day can be checked off. The Back button of a phone does the same.
+- **One red button.** Play below the picture is plain, with the same place and size, as long as “Play lesson” lies on the picture.
+
+Size of the English name in pixels, before and after, for five movements each of Taegeuk 2 and Chon-Ji (smallest and largest):
+
+| Screen | Taegeuk 2 before | after | Chon-Ji before | after |
+|---|---|---|---|---|
+| 390 x 664 | 81 | 70 to 77 | 60 to 81 | 51 to 69 |
+| 320 x 568 | 67 | 57 to 62 | 48 to 67 | 41 to 56 |
+| 844 x 390 | 93 to 94 | 79 to 94 | 70 to 94 | 62 to 76 |
+| 820 x 1180 | 157 to 169 | 133 to 159 | 117 to 169 | 105 to 137 |
+| 1280 x 800 | 173 to 209 | 164 to 185 | 129 to 209 | 113 to 170 |
+
+- **Checked.** Looked at in Chrome at 320, 390, 768, 844 and 1280 pixels, and with larger letters at 320, 390 and 750 pixels: no sideways scrolling.
+- **Open.** Nobody has tried it with a real remote, on a phone or a TV, in Safari or Firefox, or with a screen reader. Start here still describes Page Down as “go to the next movement” and does not name “Wait for me”, “From behind” or the dark screen.
+
+### The lesson page around the player, and the printed sheet
+
+#### What is new
+- **Learn it part by part** stands right below the player's buttons, on a ground of its own, before the floor pattern and the tips. Below it, seen without opening anything, is the second way: "A test soon? Make a practice plan", with this form chosen. The plan is closed at first: opened, it is about 1,140 px long at 360 px, more than one screen, and would push the list of movements away.
+- **Tips for using the player** is one closed line with four short points instead of two gray paragraphs. No fact was dropped. The line about keys stands below it where a mouse is likely. On a phone or tablet it is hidden, and a connected keyboard shows it over the picture while the player has the focus, as before.
+- **"All 20 movements"** lands on the heading of the list. "Test yourself", the two quizzes and the line for the belt test are then in sight, and the list begins on the same screen. The old address `#move-list` still works.
+- **"What judges look at" is now "Common mistakes, and what judges look at"**, in the lesson and in the text version. The address is still `#judged`. The line "Belt test:" above the list has a link "common mistakes" that opens it.
+- **A code to scan on the printed sheets**, at the top right: with pictures, large print, words only and names only. It holds the address of the lesson. The test sheet to fill in has none.
+
+#### For whoever works here next
+- `scripts/build-companions.mjs` draws the codes into `assets/qr/<form>.svg`. The file leaves out the empty edge above and at the right, because the margin of the paper is that edge. Do not use these files on a screen without adding it.
+- The code is 16 mm wide, so that it takes room from two lines of the notes only. The sentence about the arrow on paper became shorter to make up for it. A larger code gave Koryo and Taebaek a third sheet on Letter.
+- Nothing may reach into the margin of the paper: Chrome then prints the whole page smaller.
+
+#### Checked
+- Number of sheets before and after, in Chrome: 23 forms, five kinds of sheet, Letter and A4, 230 prints, no difference. The fullest first sheets (Koryo and Taebaek with pictures, Letter) keep 3 mm free, as before.
+- The codes of all 23 forms were read back from pictures of the printed A4 sheets by the reader of the operating system, and four other sheets on Letter.
+- The links and buttons with real presses at 320, 360, 390, 768 and 1280 px, and sideways at 844 x 390 and 750 x 292.
+
+#### Not checked
+- No real phone, printer, Safari or Firefox. Nobody has scanned a code from paper.
+
+### Call the moves in the order of a form, and the two quizzes in class
+
+#### What is new
+- **The whole form, in order.** "Call the moves" has a fourth choice. Every movement comes once, from the first to the last, at the pace that is chosen. Left and right are said, and the turn before the name ("Turn left, Left low block"). Then the page says that the form is over and offers it "Once more". It works for all 23 forms.
+- **Only the count.** For a form in its order, the voice can count in Korean instead of saying the names. The number is large on the screen, with the name of the movement below it. Two movements in one stance (Taegeuk 1, movements 5 and 6) are counted together.
+- **Mixed is said.** "Moves of my form, mixed", and "mixed" beside the first moves and the short pieces.
+- **A remote for slides.** Page Down and Page Up go on and back in the drill. In "Which move is this?" and "What comes next?", Page Down goes to the next question once the answer is shown, and does nothing before that.
+- **As a step of "Practice now".** The page is headed with the step ("Stances, 2 minutes"). Start is on the first screen, and the choice is folded under "Change something". With other settings than those of the step, the page has its own name again.
+- **Kicks for a beginner.** `/drill.html?set=first&part=kick` begins with the front kick, gives 8 seconds a move, and has the target kick only if somebody ticks it. In all first moves, the running screen says "Low is fine." under a kick.
+- **Which move is this?** The answers have the numbers 1 to 4 on every screen, as "What comes next?" has. On a tablet or a TV the names grow with the window; in a wide window they stand one below the other.
+
+#### Where it is
+- `data/drill.json`: `order` (each movement with its techniques, poses, sides and turns), `others` (what is never called alone, and the second Korean name of some ITF moves), `numbers` where they are not simply 1, 2, 3. `orderOf` in `scripts/build-drill.mjs` makes them from the lessons and the text versions.
+- `js/lib/drill.js`: `inOrder`, `koreanCount`, `usualPace`.
+- `js/pages/drill.js`: `stepHere` and `drawStep` read the kept practice and the line that is in the page.
+
+#### Decisions
+- After ten the count goes on as Koreans count (yeol hana, seumul, seoreun). The page says that a school may begin again at "hana".
+- In our letters the two parts stand apart ("Yeol net"); in Hangul it is one word (열넷).
+- A jump in a form is called when the form is called in its order. In the mixed sets it still has to be chosen.
+- In all first moves together, the target kick is still there. Only the set with the kicks alone leaves it out.
+- An old link to the kicks without a time now gives 8 seconds instead of 6. A time that somebody chose stays.
+- The minutes are not offered for a form in its order: it ends when it is over.
+
+#### Sources
+- One to ten: the word list, with its sources.
+- Twenty (스물) and thirty (서른): Korean-English Learners' Dictionary of the National Institute of Korean Language, https://krdict.korean.go.kr
+- 11 to 19 as 열 and the number in one word: https://en.wikipedia.org/wiki/Korean_numerals. The dictionary showed no entry for 열하나, so for 21 to 29 and 31 to 38 we follow the same pattern.
+
+#### Checked
+- Tests: each movement of all 23 forms is there once, with the poses, sides and turns of its lesson.
+- Pictures in Chrome at 320, 390, 768 and 1280 px, some also at 844 x 390, 750 x 292, 1024 x 768 and 1920 x 1080.
+
+#### Open
+- No real voice was heard: whether the turn, the name and the Korean name fit into 4 seconds is not known. The voice is not cut off; the move then takes longer.
+- No Korean speaker has read the numbers above ten.
+- No real remote, TV, phone or Safari was used.
+- A kihap is not called or shown in the form in its order.
+
+### Warm-up, Practice now and the practice plan: quicker to begin
+
+- **Start on the first screen of the warm-up.** The page began with a long health warning, and “Next” of the practice line was the only thing to press. Now one line stands above the choice of length: stop if something hurts, tell an adult, and “Ill, injured or pregnant? Read this first” with a link. The whole warning follows right below Start, before the steps, under a heading that says whom it concerns. No fact was taken out.
+- **“Easier” on the running screen.** Every step shows its easier way in small letters above “Next”. The sentence for the mat is a little smaller for it; the picture is as large as before.
+- **One bright button at the end.** During a practice “Next step” is the filled button after the warm-up and has the focus; “Close” is outlined, and “For after practice” is away, because cooling down is a step of its own. After Call the moves, What comes next? and Which move is this? the other red buttons are outlined during a practice too (one rule in `styles.css`). Without a practice nothing changed.
+- **5 minutes.** Practice now has a fourth length: the 3-minute warm-up and one exercise of 2 minutes (the form or its part, or the blocks). There is no step for cooling down: with a third step no exercise would have enough time. The page says so and asks for a slow walk at the end.
+- **“How much of it?”** is there only when a form is chosen.
+- **Below the 3-minute warm-up:** “Not active for a long time? Take the 6-minute warm-up”. It stays step 1 of the practice.
+- **Below the steps:** “Practice like this on several days a week? Make a plan”, unless this browser has a plan.
+- **The practice plan is for everybody.** Its name is now “Practice plan, day by day”, and the first sentence says for a belt test, a tournament, or just for yourself. The address is the same. The picture for shared links has the new words. A new plan says that the phone’s calendar can remind you; the line goes away once a day is checked off. The file itself has no alarm, so the line says that the reminder is set in the calendar.
+- **The list on the practice page** has the words “game” and “quiz”.
+
+Where it is: `js/lib/today.js` (steps), `js/pages/practice.js`, `js/today-line.js` (`data-next` marks the link that leads on), `css/warm-up.css`.
+
+Checked in Chrome: 320, 390, 768 and 1280 px, 844 x 390 and 750 x 292 for the warm-up, and letters at 200 % at 320 px. The printed sheet is still one page, Letter and A4, both lengths.
+
+Still open: at 750 x 292 Start is on the first screen, but during a practice, with the line above, only its upper edge is. Nobody has used it on a real phone or with a screen reader, and no calendar app has opened the file for this change.
+
+### Home, Start here, first class and belt test: for who comes back, for parents, and where to look for a school
+
+- **Start here has four short buttons at the top:** I'm new, I'm coming back, I'm a parent, I teach. On a phone the cards are far apart, and the one for returning people was the fourth. The button "Choose your path" in the list below is gone, because these four do its work.
+- **The card "I'm coming back to training" says where to begin:** Taegeuk 1, Chon-Ji or Songahm 1, slowly; ten minutes with Practice now; why it is not too late; where to look for a school; forms with few kicks. It also says that Palgwe forms are not here, and that the Kukkiwon's list of forms has Taegeuk 1 to 8 before the black belt forms and no Palgwe forms. Source: both pages of the Kukkiwon's list of poomsae, read on December 24, 2026. That some schools still teach Palgwe rests on USA Taekwondo's rules for traditional poomsae, which was in the sources of the page before.
+- **Home:** a third line, "Back after years? Where to begin again", stands below "Not in a school yet?". One line under the first forms says "WT has Olympic sparring. Not sure? Ask your teacher." At 390 x 664 the four other ways in are still on the first screen. At 360 x 640 the lower two of them are cut by the line that now takes two rows.
+- **Home, "Go to a tournament":** "Sparring: what gives points" takes the place of "Draw a form", which stays in the list of the Practice page and in the footer.
+- **Careful knees** (`first-class.html#fc-knees`, folded, below "What can I expect at 40 or older?"): the forms without a kick, with two and with four, the two forms with jump kicks and the one with a jump without a kick. A test counts them in the lessons again. It says that few kicks does not mean easy for every knee, because stances bend the knee too. The advice is marked as general and without a source.
+- **Where can I look for a school?** (`first-class.html#fc-find`): the club list of USA Taekwondo, the school locator of ATA, the national associations of one ITF and the member organizations of another, and the federations of Britain and Australia as examples. It says what each one lists and that TKDflow has not checked the schools. The part is not on the two printed sheets.
+- **Parents:** Start here names three things to print for the wall. "How to help at home" leads to Practice now and to the warm-up.
+- **Belt test checklist:** without a chosen form it offers the forms of the practice plan in this browser (the plan for the same occasion first, the hardest form first, at most three), or else the lesson that was started last, and says where it knows them from. Nothing is chosen until the button is pressed. With an account the places in the lessons are not read here, as on the home page. Nothing new is kept.
+- **"Do the whole form without the lesson"** in step 3 leads to the list of points and mistakes in the lesson of the chosen form. It is not a step of its own: one more line made the checklist for any form two sheets of paper.
+- **Search:** "school near me" and "classes near me" still say that TKDflow has no list, and now show where to look as the first answer.
+
+Not done, and open:
+
+- AAU has a club finder too, but its page let us in only after a check for robots, so it was not read and is not named.
+- The page "Schools" of ITF America stayed empty when it was opened, so it is not named.
+- For Britain and Australia, the pages that lead to the finders were read; the finders behind them were not tried.
+
+### Search, forms library, words, and small doors
+
+#### What a visitor sees
+- **Search, several words by ear.** "daebi maki" and "palmok daebi maki" ask "Did you mean daebi makgi?" and "Did you mean palmok daebi makgi?".
+- **Search, whole wishes.** "Belt test in three weeks" and "my tournament is in 10 days" lead to the practice plan first, then to the guide. "Belt test tomorrow" leads to the checklist first. "Exercise every other day" and "train 3 times a week" lead to the practice plan. "Mistakes" also says that every form has its own and gives "Koryo mistakes" as an example.
+- **Search, plain English words.** "Sparring", "belt" and "uniform" show pages first, then the Korean words. "Gyeorugi" and "dobok" still show the word first.
+- **Search, nothing has all the words.** "Kitchen wall" shows the nearest answers and says which word they leave out.
+- **Forms library.** Nothing found with only a search no longer blames filters. It offers all forms of each style. If filters are the reason, it says how many forms there are without them. "Toy gay" says that Toi-Gye is not in the library yet.
+- **Practice the words.** "I don't know" is a third answer. The page says which words it then uses. After the choice the next part comes into view. "Listen first: count to ten" shows the words with loudspeakers before the first question; every other group has such a list too.
+- **Basic techniques.** Four buttons (Kicks, Blocks, Punches and strikes, Stances) stand under the heading.
+- **My learning.** The box with the link says that it holds what is here now, and to make it on the day of the change. The part for a file says when it is needed.
+- **My school's forms.** "Share this list" brings its panel into view if it opens below the edge of the screen.
+- **Test yourself.** The bar says "Begin" at first, and "Not sure: 0" instead of "Your list: 0".
+
+#### For whoever works here next
+- `js/lib/site-search.js`: `beforeDate` (a date before a test or tournament), `HOW_OFTEN`, `bySound`, `nearestWish` (used by the search page only after the events are known), and the rule for plain English words in `leaders`.
+- Homework, photos, uniform and sparring needed words in `ALSO_ASKED`; the rest are rules.
+- "I don't know" is not kept as a choice: the question comes again on the next visit. It clears a style that was kept before.
+- That the numbers and most commands are the same words in WT and ITF is checked against the word list by a test (10 of 10 numbers, 11 of 13 commands).
+
+#### Checked
+- In Chrome at 320, 390, 768 and 1280 px (My school's forms at 1024 and 1280 px, the box with the link at 390 px). Letters at 200 %: Practice the words and Test yourself at 390 px, the basic techniques at 320 px.
+
+#### Not checked
+- No real phone, no Safari, no screen reader, no phone held sideways.
+
+### Tournament guide and events: the day, the paper, and searches that find nothing
+
+- **The day itself.** "On the day" stands among the chips at the top of the guide, and "How the day goes" begins with a link to the checklist for the day.
+- **How early to arrive.** The invitation has the time. The guide adds the times that its rule books name: ATA 30 to 45 minutes for color belts, AAU at least 30 minutes for sport poomsae, USA Taekwondo's first call 30 minutes before. These were already on the page with their sources.
+- **Beside the ring.** The open text now says first: do not call out instructions. At ATA events the first time brings a warning, and from the second time on the opponent gets a point; cheering is welcome (ATA's tournament rules, as already told in the part about ATA). The guide has no rule about filming, says so, and sends parents to the organizer.
+- **What gives points** at Olympic-style sparring is a small table. The line for children and for teens with a color belt follows it, then the two finer points. No fact was changed.
+- **Printing.** "Print all checklists" prints the checklists only, with one line at the end that says where the sources are: 5 sheets instead of 13 with all four organizations, 3 to 4 with one. "Print bag and day" prints what to pack and the day on one sheet, with room for the time, the ring and a meeting point. Measured as PDF from Chrome on Letter and A4, for all four, for each one, and for a school's own tournament.
+- **Events without a result.** The page names what was not found. For a ZIP code it says that the list has none and asks for a state or a city. For "beginner" it leads to "May a beginner enter?" in the guide. "Include all dates" is offered only where it finds something.
+- **Filters.** "What do you want to enter?" (sparring, forms, breaking), Country and State come first. Year and Organization are under "More filters" and count there. Old addresses work. An address with only an organization or a year does not unfold "More filters": the label says how many are active, and the choice stands above the list.
+- **Notes for the keepers of the list.** Three listings say that an organizer's own pages contradict each other. Cards and calendar files now begin such a note with "The organizer's own pages do not agree: ask before you sign up" and leave out how the list deals with it. The data did not change.
+- **Open.** Printing was not tried in Safari or on a phone. The three listings need an answer from ATA and AAU: Sandusky (Class A or B), AAU Nationals 2027 and AAU Team Trials 2027 (place). A few other notes are written in the language of the list, such as "detailsKey 27543" and "Calendar window: TBD".
