@@ -6611,3 +6611,546 @@ Four rounds of reviews read the pages as first-time visitors would, tried them o
 Left as they are: a hand that brushes the belly of the jacket for a moment in the high block of Taegeuk 2 and Jitae, fists that touch the other sleeve for a tenth of a second, and a small slit in the seat of the trousers in some front kicks. "Above your head" in nine spoken sentences about the high block goes further than the Korean rules ("in front of the forehead"); it needs new voice lines.
 
 The table of differences between our figure and the rules was written before the kicks and the arms were worked over. The spearhands of Taegeuk 4 and the elbow strikes in it are settled.
+
+## 24 December 2026 — Release 8: a practice plan, large print, Korean words to hear
+
+The numbers are those of the site review of 22 December. Each part was built, then tried and reviewed again before it was put together.
+
+### About this form: what it means, what is new in it, and the sources in one line
+
+#### What the forms mean
+
+- Each of the 23 lessons now says what its name means, in short sentences for a belt test. The eight Taegeuk forms say what their sign stands for and how to move because of it. The six black belt forms say what the name means and what the line on the floor is: 士 scholar (Koryo), 山 mountain (Keumgang), 工 craftsman, whose strokes stand for heaven, people and earth (Taebaek), 一 one (Pyongwon), 十 ten (Sipjin), and the Korean vowel ㅗ (Jitae). The Taegeuk forms share 王, king.
+- The eight Taegeuk forms also say what the word itself means: “source of all things.” It is taken from the glossary, which has it from the Standard Korean Language Dictionary, and the word links to that entry.
+- The text stands in one place, `data/form-notes.json`, after the first sentence in `data/forms.json`. The lesson, the text version, the theory questions, the comparison and the search take it from there. The separate sentence about Koryo in the file of the theory questions is gone.
+- Sources: Kukkiwon's own page about each of the 14 forms, and the two official books of the Danish Taekwondo Federation from 1999. The Korean Encyclopedia of Korean Culture (article 팔괘) is the source for "joy" (Taegeuk 2) and "stillness" (Taegeuk 7), which Kukkiwon does not say.
+- Some older words had no source and were replaced: "infinity" (Taegeuk 8), "lightness and precision" (Taebaek), "dominance and grace" (Pyongwon). The short label of Taegeuk 8 is now "Earth & Life". It is also painted on the library picture, so that one line of text was painted again. The preview picture for shared links was made again from it.
+- The floor lines of the Taegeuk forms, Koryo and Pyongwon come only from the Danish federation's books.
+- 工 (Taebaek): the Danish book translates it as “craftsman,” and Korean dictionaries of Chinese characters do the same (장인 공). Kukkiwon explains the three strokes. The lesson says both.
+- ATA: its sheets print "Pine Tree and Rock" under the name Songahm, and its page about Songahm Taekwondo explains the star with eight points and the start facing east. What pine tree and rock stand for was found only on the site of one ATA school, so it is left out.
+- The text of the six ITF patterns is unchanged.
+- The theory questions have a new kind for the black belt forms: what the line on the floor looks like. Every answer gives what the character means, and the explanation has the rest.
+
+#### What is new in a form
+
+- "New in this form" is worked out from the lessons by `scripts/form-news.mjs`. A WT technique is told apart by its official Korean name, because one English name in the lessons can cover two techniques. ITF and ATA go by the groups of the technique finder. Left and right are one, and a known block in a new stance is not new. The first form of a style has "The techniques of this form".
+- Every name opens its pose without loading the page again. Beside it is a link to the step-by-step page (WT only) or to the word in the glossary, where there is one.
+- No form is without something new, so the sentence for that case was not needed. The build stops if it ever happens.
+
+#### Compared with official texts
+
+- **ATA, sheets of 2024:** the same lists, with two differences. Our Songahm 1 also has the high punch. The sheets count their numbered kinds of front kick (#2, #3) as separate kicks; ours are one front kick, and the jump front kick of Songahm 3.
+- **Taegeuk, Danish book of 1999:** it names a selection. It lists the middle inward block again in Taegeuk 2 and the turning elbow strike again in Taegeuk 8; in our lessons they come first in Taegeuk 1 and Taegeuk 5. In Taegeuk 5 it names the side kick together with a punch; the side kick itself is in Taegeuk 4.
+- **Black belt forms, Danish book of 1999:** all techniques it names are in our lists, with two exceptions that come earlier in our lessons: the outward backfist (book: Taebaek, lessons: Taegeuk 7) and the low knifehand block (book: Sipjin, lessons: Koryo). Our lists have some more, such as the turning side kick (Pyongwon), the assisted backfist (Sipjin) and the low side block (Jitae).
+- **ITF, New Zealand syllabus sheets:** the main new techniques of Do-San, Won-Hyo, Yul-Gok and Joong-Gun agree. The sheets also list exercises that are not in the patterns, and teach some kicks before the pattern that has them.
+
+#### Where it stands
+
+- A link “What it means” stands beside “Back to the forms library” at the top of all 23 lessons and leads to “About this form.” On a phone that part is about four screens down. The link takes no height: the player stays where it was, also at 320 px. With letters at 200 % on a phone it has a line of its own.
+- Lesson: under "About this form". Text version: one paragraph for the meaning and one for what is new. Comparison: one row, "New in it", with two names and how many more.
+- Paper: some forms would have needed one more sheet, so the new parts are not printed. The number of sheets was compared for A4 and Letter.
+- "Sources for this lesson" is one line that opens. It holds the movement references, the sources of the name and those of the Korean names. Each has an address (`#movement-references`, `#name-sources`, `#move-names-sources`), and a link to it opens the line. Without a script the line opens by a press.
+- Taegeuk 1 had a small table of its own with trigram, techniques and kihap. The first two are now in the shared parts; the kihap is marked in the list of poses.
+
+#### Search
+
+- "what does koryo mean", "meaning of taegeuk 4", "koryo floor line", "what is new in taegeuk 5" and "which form has the first knifehand block" lead to the right part first. The last one gives one form for each style, at the pose.
+
+- “trigram” and “gwae” find the eight Taegeuk forms, in the site search and in the forms library, although the descriptions say “sign” now. The name of a sign with one of these words finds its form: “jin trigram” is Taegeuk 4. “The 8 trigrams” are all eight.
+- In the text version the character on the floor says its language, as in the lesson, so that a screen reader can read it as Chinese or Korean.
+
+#### Checked
+
+- In a browser: 320, 390 and 402 px wide, a phone held sideways, a low window, a tablet and a desktop, and letters at 200 %. No sideways scrolling. A link into the folded sources, a changed address on the page, a press on a technique, and Back.
+- New tests in `tests/about-form.test.mjs` and one in `tests/lesson-page.test.mjs`. The repairs were undone for a moment, and the tests failed each time.
+- Tests that describe changed behavior were adapted: what stands above the player (now also the link to the meaning), ITF notes, addresses of headings, the reference of Taegeuk 1, the camera note (now in all 23 lessons), the comparison row, the answer about Koryo, two library searches ("con ji" and "all") and the spelling of the signs.
+
+#### Open
+
+- For the owner: read the 17 new texts once.
+- “what does taegeuk mean” lists the eight lessons first, which now have the answer, and the glossary entry below them.
+- The spelling “Geon” for the sign Keon stands in the glossary, but the searches do not know it.
+- The text version of Koryo is close to its size limit in the tests (48,000 bytes).
+
+### Sheets to print and read
+
+#### Large print
+
+- Every sheet page (`/companions/<form>.html`) has a third choice, “Large print”, between “With pictures” and “Words only”. Pictures are 46.5 mm high, three stand in a row, and number, name and turn have 16 points. A form takes 3 to 6 sheets.
+- The arrow stands at the edge of its own picture, more than 10 mm nearer to it than to the next one. KIHAP stands below the picture with the other words. Before, both stood between two pictures, and a reader could take them for part of the next move.
+- The first sheet says “Sheet 1 of 3” beside the name of the form. Every other sheet begins with a line such as “Songahm 2 · Sheet 2 of 3”. The rows are shared out so that no sheet has a single one.
+- The number of the movement now stands first and bold on all three kinds of sheet. The number of the study pose is no longer printed, because it is a different number. A line at the top says what the bold number, the arrow and left and right mean.
+- The choice stands above the Print button, so that readers, the Tab key and screen readers come to it first. A link that ends in `#large` opens the page with “Large print” chosen. Otherwise the choice is kept exactly as before. Without scripts there is no choice, as before: the chart with six in a row is printed.
+- In the chart with six in a row, forms of 31 to 36 poses had one row alone on the second sheet. One more row goes with it now. The letters of this chart are 8 points instead of 7.5.
+
+#### Larger letters
+
+- On paper, “Words only” used to enlarge only the headings and the line with the count when a reader had set larger letters. Now everything grows. With letters at 200 % the words about the floor pattern stand below the map, not in a narrow column beside it. The sources stay together, so no last sheet has a single line.
+- On the screen nothing on a card is cut at 150 % and 200 %. The arrow below the picture kept its small size; it grows too now.
+
+#### The way there
+
+- The links are called “Print a form” (footer, home page, forms library, start page). The list is called “Print a form, or read it” and names the three choices. Each form in it has a link “large print”, which opens the sheet with that choice made.
+- Every lesson has the link “Print this form” in the row of “Back to the forms library”. The player stays where it was at all widths checked, with one exception: at a width of 402 px with letters at 200 % it begins 45 px lower, because “Back to the forms library” needs a second line. On the narrowest phones and with large letters the link shows “Print”; a screen reader still says all of it.
+- The search leads to the list for “large print”, “larger print”, “big letters”, “bigger letters”, “large font”, “print”, “sheet”, “PDF” and also for the old word “companion”. “Songahm 2 large print” has the answer “Songahm 2: large print”, which opens the sheet with large print chosen. The answer for “songahm 2 sheet” says that there is large print, too.
+
+#### Which foot is in front
+
+- In large print the feet and the front foot can be seen in Songahm 1 to 3, Taegeuk 1 to 3 and Chon-Ji, also in gray for Songahm 2, including its back stances (1, 10, 12, 21 and 23). No picture was drawn anew.
+
+#### Every other page on paper
+
+- Pages without a print style of their own print without header, footer, buttons and fields. Cards, boxes, tables and list items are not cut in two, and the small line above a heading stays with it. A lesson prints its name, all its poses and the part about the form, also from Study view.
+- Safari's engine cuts the cards of a grid wherever a sheet ends. On paper the lists of cards are therefore plain blocks, and small cards stand side by side like words in a line. The forms library prints three cards in a row and needs 6 sheets instead of 8 on Letter. The empty last sheet of the home page is gone. A page about a basic technique prints the picture of the end of the move in place of the moving figure.
+- Pages with a print style of their own carry `data-paper="own"` on the body and are not touched. A test compares this mark with the styles of each page, so a new page with print styles needs the mark.
+
+#### What was checked
+
+- All 23 forms, printed to PDF in all three ways on Letter and A4; “Words only” also with letters at 150 % and 200 %. Page counts and the last sheet were read for each. The fullest large sheet is 241 mm high; Letter has room for 259.
+- Looked at as pictures, sheet by sheet: large print of Taegeuk 1, Koryo, Songahm 2, Yul-Gok, Sipjin, Songahm 1 and 3, Taegeuk 2 to 4 and Chon-Ji, each on at least one of the two papers, and a selection of the charts and of “Words only”. No picture was cut.
+- After the arrow and KIHAP were moved, the height of every large sheet of all 23 forms was measured again, and Songahm 2, Koryo and Sipjin were looked at again on paper size, sheet by sheet.
+- The engine of Safari printed large print of two forms and these ordinary pages: home, forms library, start page, founder, glossary, techniques, one basic technique, community, events, events in Ohio, form draw, search and one lesson. No card was cut in those that were looked at (home, forms library, start page, glossary, techniques, community and events).
+- The pages with print styles of their own were compared point by point with prints from before, on both papers. Belt test, belts, first class, first tournament, my school’s forms and theory are identical. History, videos and the two referee pages differ only in one line of their printed footer, where the link has its new name.
+- Screens from 320 to 1280 px, at 100 % and 200 %: nothing is wider than the screen.
+- Each new test was seen to fail with its change undone.
+
+#### Open
+
+- Safari's engine does not keep a heading together with what follows. On some sheets of the glossary, the forms library and the start page a heading is the last thing on the sheet, and its cards begin on the next one. Chrome keeps them together.
+- That engine also prints the poses of a lesson in one column, on 3 sheets. Chrome prints two columns on 2 sheets.
+- On Letter, the last sheet of the founder page and of the scoreboard page has only one short paragraph.
+- No paper printer, iPhone or real Safari was tried, and no person who needs large print has used the sheets.
+- History, videos and the two referee pages still print their header and footer, as before.
+- Two tests failed before this work and still do: the order of two steps in the sync command, and the search for “usa taekwondo”.
+
+### Practice plan for a test or tournament (/practice-plan.html)
+
+Before this, the site had a plan for one form (belt test page) and the parts of one form (lesson). Nobody could plan several forms until a date.
+
+- **Choosing.** One form, all forms up to it, the list from My school's forms (only shown if this browser has one), or single forms. Each form is "New", "Has gaps" or "I know it". With "All forms up to it", the last one starts as new and the others as known. Then the day (belt test, tournament, or no date yet: four weeks), 2 to 6 days of the week, and 10, 20 or 30 minutes. The visitor picks the days themselves, not only how many, because the plan has dates.
+- **The plan.** New forms come part by part, the parts so far are repeated from memory on the next practice day, and the first whole run comes after the last part. A form with gaps begins with "Test yourself". The parts with gaps then come on three practice days if there are enough, before words and slow practice fill the time. The marks of "Test yourself" are gone when the tab is closed, so the plan says to write down the movement numbers. Known forms come back after 3, 7, 14 and 21 days. About a sixth of the days at the end, at least two, bring nothing new. Then a trial run, and a short, easy day before the date. The links open the lesson at the part, "Test yourself", "Draw a form" with these forms, the theory questions and the words.
+- **Minutes.** A whole lesson plays for 1:48 (Taegeuk 1) to 4:50 (Koryo), much longer than the form takes. Only the first whole run has time for the whole lesson: its length plus at least one minute. The tasks that repeat a form or its parts say "from memory, then look up only what you forgot", and the page explains this. A test compares the numbers with the recordings.
+- **Too little time.** The last new form is left out until the rest fits. The page says which forms have no room and advises asking the instructor which one counts most. Example: 23 new forms in one week leaves only Taegeuk 1.
+- **Doing it.** "Today" is on top. Each day has a box. "Spread the rest again" puts what is left on the remaining days, and what was learned does not come back as new. Changing the choices keeps the days that are done. Without a date, the button says "Go on from today", and four new weeks begin. The line on top names their first day.
+- **Changing.** The boxes for single forms are open, and a line says that the list above them takes the place of the chosen forms.
+- **After the day.** "Make a new plan" begins at week 1 without the old days. Forms that were learned in the old plan are set to "I know it".
+- **What is kept.** One plan in this browser. The privacy part of About says so. A copied link holds the forms, how well they are known, the date, the days and the minutes, but no name and no checkmarks. A plan from a link replaces nothing until somebody presses "Use this plan". The links in the lessons and on the belt test and tournament pages open the visitor's own plan if there is one. A form that is not in it yet is added to the choices, and nothing changes before "Change my plan".
+- **My learning** shows "Today's practice" when there is a plan.
+- **On paper.** Two columns with a box for each day. Long plans use small letters (7.3 pt) and leave out the explanations. Twelve weeks with 6 days a week and 30 minutes take two pages on Letter and on A4 with 14 or 23 known forms, with 13 forms with gaps, and with 8 new and 5 known forms. With 14 forms that are all new it is three pages.
+- **Calendar file.** All-day entries for the days still to come and one for the test. They do not change with the plan, and the page says so.
+- **Ways to it.** Belt test page (keeps the chosen form), tournament guide, one line in the folded "Learn it part by part" box of each lesson, footer, Learning resources and search.
+- **Search.** The new page name made the search offer "plan" for "plane". A word that only has an added "e" is no longer taken for a misspelling.
+
+#### Sources
+
+- Weinstein, Madan and Sumeracki (2018), Teaching the science of learning, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5780548/ : spreading practice and trying to remember both have strong support. It is about school learning and gives no best distance.
+- Lee and Genovese (1988), Distribution of practice in motor skill acquisition, https://doi.org/10.1080/02701367.1988.10609373 : breaks between tries helped people learn movements. It is about breaks between tries, not about days. The link leads to the publisher, where the full text may cost money.
+
+The numbers of days, the minutes and the parts are our own choice. The page says so, and that nobody has tested this plan with taekwondo forms.
+
+#### Checked
+
+- Widths 320, 360, 390, 402, 750, 768, 844, 1024 and 1280: nothing sticks out, and buttons are at least 44 px high. Letters at 200 % on 320.
+- Mouse, Tab key through the choices, refused storage, no JavaScript, Letter and A4 as PDF, no script errors on the plan page. All in Chrome's engine.
+- A change from another tab was checked by sending the browser's message by hand, not with two real tabs: that attempt ran into the time limit.
+- After a second look: a link with an own plan, a plan whose day has passed, and a plan without a date, on 320, 390, 750 and 1280 wide. Nothing sticks out.
+- For each repair after the second look, taking it out made a test fail.
+- For eleven features, taking them out for a moment made a test fail. Two of these needed a better test first.
+
+#### Open
+
+- Not tried in Safari or Firefox, on a real phone, with a screen reader, or in a calendar app.
+- An instructor should look at the distances and the minutes. The minutes for doing a form from memory, for "Test yourself" and for the questions are estimates that nobody has timed with students.
+- The days are worked out from the choices each time. If the rules change later, plans people already have change too. Their checkmarks stay with the dates.
+- After missed days the week numbers can jump (week 1, then week 3), because they count calendar weeks.
+
+### The names of the ATA sheets in the Songahm lessons
+
+Songahm 1, 2 and 3 now name each movement as ATA's form sheet names it. Where our usual word is another one, it stands after it, smaller and in parentheses: “Left double outer forearm block (assisted block)”. The voice, the animation and the sentence of each pose are unchanged.
+
+#### Sources, read December 24, 2026
+
+- ATA's form sheets for Songahm 1, 2 and 3 (“last update: 1.8.24”). Their addresses were already in the sources of each lesson. Only names and numbers were taken, no sentences and no drawings.
+- For the numbers of the kicks: ATA's manual for kids' classes (February 2023), a first-level curriculum of ATA, and ATA's tournament rules for 2026–2027, plus three web searches.
+
+#### 1. The names in the data
+
+- A movement has the new field `sheetName` where the sheet uses other words than we do, apart from side and section. That is 45 of the 69 movements. The note `sheet` in each lesson file says where it is from.
+- Our word → the sheet's: middle or high punch → reverse punch (10 movements) or punch (6); roundhouse kick → #2 round kick (6); front kick → #2, #3 or #4 front kick (6); backfist → backfist strike (4); assisted block → double outer forearm block (3); side kick → #3 side kick (2); jump front kick → #3 jump front kick (2); inner forearm outward block → inner forearm block (2); outside block → outer forearm block (2); spearhand → vertical spearhand strike (2).
+- A plain “Punch” on the sheet reads “Left punch (middle punch)” or “Left punch (high punch)”. So every name without parentheses is the sheet's, and every name in parentheses is ours.
+- “Vertical spearhand strike” is the name on the first page of the sheet of Songahm 3, in the list of new strikes and for movements 9 and 10. The table on its last page leaves out “strike”. The lesson has the whole name.
+- The ready pose at the start and the end is no numbered movement. It keeps our name “ready stance”; the sheet says “natural ready position”.
+- All 69 movements were compared one by one: side, stance, section, ki-hap and order agree with the lessons. No animation needs a change.
+- The sheet of Songahm 3 disagrees with itself twice, and the lesson was right to follow the other place. Movement 18: the table says left, the first page says right; the lesson has right. Movement 27: the table says middle for a knifehand low block, but low for the same block in movement 5; the lesson has it low.
+- ATA calls our horse stance “middle stance”, and names a back stance by the rear leg. The steps are the same.
+
+#### 2. Where the names are shown
+
+- Decision: the sheet's name first, ours after it. A student has the sheet in hand and looks for its word. Our word stays because the other lessons and the finder use it, and the voice says some of our words.
+- Shown in the player, “All poses”, the text version, both printed sheets, the technique finder (the group keeps our name, the poses have the sheet's), the shared text of a pose, the label for screen readers, the floor pattern and “Which move is this?”.
+- A short note above the poses says whose names these are. It also says that the voice tells you what to do and often leaves out the name, and which of our words it does say: “horse stance” for the middle stance, and in Songahm 2 and 3 “roundhouse kick” for the round kick. The voice never says “assisted block”, “outside block”, “middle punch” or “high punch” in these lessons, so the note does not promise it.
+- The quiz shows “Double outer forearm block (assisted block)” and so on in ATA questions, also in the verdict and the list of missed moves. The number of a kick is left out there, because one move alone does not show it. A punch reads “Middle punch (punch or reverse punch)”. No wrong answer is true under either name.
+- Phone: the first name fits one line at 390 px. The second goes on the same line or moves down as a whole. The box and the buttons below did not move in any pose at 320, 360, 390, 402, 750×292, 768, 1024 and 1280 px.
+
+#### 3. What “#2” means
+
+No ATA text was found that says it, so the site does not explain it. The note says so and sends the student to the instructor.
+
+#### 4. Search
+
+- Tried and found in the site search, the technique finder and the forms library: double outer forearm block, outer forearm block, round kick, reverse punch, twin low block, knifehand low block, double knifehand block, #2 front kick, side kick #3, vertical spearhand strike, middle stance.
+- The site search says what a name stands for: “ATA's name for our ‘assisted block’”.
+- In the finder “#2” is the number of a kick: “#2 front kick” gives the two poses of Songahm 1. Beside the name of a form it stays the number of the form: “Songahm #2”, “Taegeuk Il Jang #1”.
+- Without the # sign, “2 front kick” still also gives Taegeuk 2 and Songahm 2 in the finder, as before.
+- “Middle stance” leads to the 12 ATA poses whose spoken instruction says “horse stance”. The finder and the site search say that it is ATA's name for our “horse stance”. As with every stance, the finder shows them only with “Also search spoken instructions” on; the links from the other two searches turn it on.
+- A search for “punch” gets no answer of its own for the six plain punches of ATA, because it asks for every punch. In the finder the groups “High punch” and “Middle punch” now come first for it.
+- “Low block #2” finds nothing in the finder, because a number with # belongs to a kick or a form. “Songahm 2 low block” works.
+
+#### 5. Segments
+
+- Each sheet has eight segments. They now stand in “All poses”, in the text version and on both printed sheets, only for the ATA forms. On the picture chart the words stand beside the head of the figure.
+- First movements: Songahm 1: 1, 3, 5, 7, 10, 12, 14, 16. Songahm 2: 1, 4, 6, 10, 13, 15, 17, 21. Songahm 3: 1, 3, 7, 11, 15, 19, 23, 25.
+- Compared with the practice parts that are being made separately. Songahm 2 (1, 6, 10, 17) and Songahm 3 (1, 7, 11, 19, 23) begin their parts where a segment begins. Songahm 1 (1, 6, 9, 15) does not: 6, 9 and 15 lie inside segments 3, 4 and 7. Parts from 1, 5, 10 and 14 would fit the sheet.
+
+#### 6. About this form
+
+Unchanged. The statement “Pine Tree & Rock” agrees with the title of all three sheets.
+
+#### Checked
+
+- `tests/ata-names.test.mjs` is new. It holds the tables of the three sheets and compares every movement, the names on the pages, the note with the words of the voice, the searches and the quiz answers. More cases are in the tests of the first screen and of the quiz page. Each group was seen to fail with the old code or with a wrong name.
+- Three tests were adapted because the text version now has a second name and a segment line, and because an ATA pose no longer contains the name of its group.
+- Printed as PDF on Letter and A4: the picture charts stay one page, the words three, four and four pages, as before.
+- With letters at 200 % nothing is cut off. The box of a pose with two long names is then up to 70 px taller than before.
+- The share pictures did not change, only their descriptions (“Right #3 side kick”).
+
+#### Open
+
+- In the quiz a punch has our word first, “High punch (punch or reverse punch)”, while the other ATA answers have the sheet's word first. It is true as it stands. With the sheet's word first, a middle and a high punch would begin with the same words, and “reverse” only at the right answer would give it away.
+- `tests/pose-pictures.test.mjs` has one failing case (the order of two steps in the check command). It failed before this work too.
+- When the practice parts are joined with this, an ATA form would have “Part” and “Segment” lines at the same places, on the chart in the same corner. One of the two should give way.
+- When the Korean names are joined with this, both add something behind the name of a pose.
+
+### The site's search answers what beginners ask
+
+#### What a visitor notices
+
+- **Korean names.** "Low block in Korean", "palm block Korean" or "Korean word for bow" now shows the word first, with the way WT schools and ITF schools say it. "Koryo Korean names" opens the list of all poses in that lesson, where each move has its Korean name. The Songahm lessons say that no source for Korean names was found. If the glossary has no entry for a word, the search says so and leads to the glossary. It does not say so while the last word may still be unfinished, or for a word that asks for a list ("techniques in Korean"). "10 in Korean" shows both words for ten; "1 to 10 in Korean" and numbers above ten lead to the list of numbers. "Commands in Korean" and "moves in Korean" lead to the lists as before. "Teacher", "school", "gym" and "begin" in Korean find Sabeom, Dojang and Shi-jak; these words by themselves answer as before. "How to say", "how to pronounce" and "pronunciation" lead to the glossary. "Korean", "Korean words", "Korean stances", "Korean commands" and "Korea Open" answer as before.
+- **Who founded taekwondo.** The answer is now a short part of the history page. The ITF names General Choi Hong Hi; the Kukkiwon's history names no single founder and tells of the Five Kwans. A second short text gives the days on which the ITF, the Kukkiwon and World Taekwondo were founded; "when was the ITF founded" leads there. The page of the site's founder still comes first for "founder", "Meghna" and "who made this site".
+- **Step by step first.** "Front stance", "low block", "ap gubi" or "arae makgi" shows the page that teaches it as the first answer. This is also so for "inward block", "an makgi", "an chagi" and "crescent kick". "Kick", "punch" or "stance" alone still shows the list. "Belt order" and "belts" show the belts page first. Other pages that contain the words stand further down as "More pages and guides". In the technique finder, the link to the step-by-step page stands above the results for a stance too.
+- **A word that only ITF uses** ("Niunja Sogi", "sitting stance") still shows the word first, because the step-by-step page shows the WT way.
+- **Parents and beginners.** New short texts: What is a form? and What does "chamber" mean? (Start here); How often and how long to practice at home, and What to practice at home (belt test page); How long does it take from one belt to the next? (belts page); How do I wash the uniform and the belt?, and Is taekwondo for girls and women too? (first class page); Who founded taekwondo?, and What is the difference between taekwondo and karate? (history page).
+- **Getting started.** "How to get started in taekwondo" leads to Start here. "How did taekwondo get started" still asks for the history.
+- **The head of a school.** The first class page now names the title Kwanjang, or Kwanjangnim. "Kwan" and "kwans" lead to the history of the Five Kwans first.
+- **Facts about one form.** "How many movements does Koryo have" shows "Koryo: 30 movements". "Kihap Koryo" shows the movements with the kihap. This works for WT and ATA forms; for the six ITF patterns the lessons mark no kihap, and the answer says so. "Form 10" shows Keumgang and says that this is counted on from Taegeuk 8.
+- **Spelling.** "Sabumnim", "kyong nay", "kwanjangnim", "belt colours", "practise at home" and "self defence" find the answer at once.
+- **Turn around.** The glossary has Dwiro-dora among the commands, also in the word practice. Its entry says that it is a general Korean command, also used in military drill. The label on it still says WT, because the data knows only "ITF" and "not only ITF".
+
+#### Sources of the new texts
+
+- Founder: the ITF's "Our history" and the Kukkiwon's "History of Taekwondo", both already used on the page.
+- Karate: Nippon.com, "Karate" (it began in Okinawa). One source; the statement is only about the place.
+- Founding days: the ITF's "Our history", the Kukkiwon's introduction and World Taekwondo's annual report, the same sources as in the timeline.
+- Kwanjang: Stanford Taekwondo's word list (head of a school or program) and the Standard Korean Language Dictionary (the head of an institution whose name ends in "-gwan").
+- Time between belts: British Taekwondo, Gradings (about every three months); Deutsche Taekwondo Union, examination rules of September 12, 2026, page 49; ITF Deutschland, examination rules, page 2. Both ask for six months before the last color grade and then at least one year before the black belt. The ITF rules allow one skip, from the 10th to the 8th grade, so "at least four months" to the yellow belt is said only of the WT rules.
+- Practice on several days: Smith and Scarf, 2017, a review of studies. No official number of minutes or days was found, and the text says so.
+- Washing: National Athletic Trainers' Association, position statement on skin diseases, 2010 (wash practice clothes every day). No good source was found for washing a belt, so the text says to ask the school.
+- Women: World Taekwondo competition rules, November 1, 2026, Article 5 (four Olympic weight classes each).
+- Turn around: Standard Korean Language Dictionary (the command, and a half turn to the right) and the English-Korean dictionary of WordReference ("about-face"). A list of commands of a school group in Australia has it too.
+- "What is a form?" and "chamber" are explained in our own words, without a source. No federation's definition of "chamber" was found.
+
+#### How it was checked
+
+- The first three answers to 459 questions, before and after, stand in questions-before-after.md; 234 are different. A review found answers that had got worse (numbers, commands, moves and the founding of the ITF); these are repaired. About 960 questions were then compared with the version before the repair, and the differences were read.
+- Speed with the processor four times slower, measured while the computer was busy: 24 questions took about 135 thousandths of a second on average, before the whole change about 157. The slowest are wishes without a word of their own ("commands in Korean", "thank you in Korean"), with 270 to 290; before about 205 to 235.
+- The index is 80 KB compressed; the limit is 88 KB.
+- Seen in the browser at 320, 360, 390, 402, 768, 1024 and 1280 pixels wide and in two low landscape sizes. Nothing is wider than the screen.
+- The new tests fail with the old search, and those of the repair fail with the version before it. The tests that belong to the changed files pass. The whole suite was not run to its end.
+
+#### Tests that were changed because the task changes the behavior
+
+- site-search and search-page: "front kick" and "back stance" lead to the step-by-step page first.
+- basics: "low block" shows the page first; "block" still shows the techniques.
+- event-pages: the pages of organizations may now stand under "More pages and guides".
+- history: Nippon.com is an allowed source. glossary: the Korean letters of the new word.
+- itf-words had one failure before this work ("niunja" led to the finder and not to the word). It passes now without a change to the test.
+
+#### Open
+
+- "Low block in Korean" says "Downward block", the Kukkiwon's English name for it. A Korean speaker could look at the order of the two WT names.
+- "When was World Taekwondo founded" still leads to the history of the organizations, which gives the year; "when was WT founded" leads to the day.
+- "Tornado kick in Korean", "hello in Korean" and "thank you in Korean" have no word in the glossary.
+- If other areas add an explanation of "chamber" or more technique pages, the words for the search in scripts/build-search-index.mjs should be looked at once more. New technique pages are found by themselves.
+
+### Hear a Korean word
+
+Visitors before a belt test, parents and an instructor looked for a way to hear the Korean words. The site still has no recordings of them. Instead, a button with a loudspeaker lets the visitor's own device read the word, if it has a Korean voice.
+
+- **Only a voice on the device.** `js/lib/say-korean.js` uses a Korean voice only if the browser marks it as part of the device (`localService`). An online voice is never used, because the browser would send the word to a company. If there are several voices, a downloaded better one comes first and the robot-like ones come last.
+- **What a press does.** The first press reads the word, the second reads it more slowly, and a press while it speaks stops it. A second tap within 0.4 seconds is ignored, because children double tap and would stop the word before they hear it. Another word, another part of the page, or leaving or hiding the page stops it too. If the voice does not start within two seconds or reports an error, the button goes back and a line says “The voice did not start. Try again.” It goes with the next press on any word. If a browser never reports the end, the button goes back after a time that is longer than the word can take.
+- **A word right after another.** A word that cuts another one off waits a tenth of a second. Without this pause, Safari's engine sometimes told the late end of the old word to the new one: the button went back, and the page took the word for heard. With the real voice this came in 2 of 8 tries before, and in none of 44 with the pause. If a word still “ends” without a beginning, it is asked for once more, and then the page says that the voice did not start. The next press after another word is always at the normal pace.
+- **The slow pace is 0.5, not 0.6.** Measured in Chrome on a Mac for 거들어막기: 1.14 seconds at 0.85, 1.25 at both 0.7 and 0.6, 1.35 at 0.5. The Korean voice there changes its pace only in steps, and 0.6 could hardly be told from the normal pace. Other voices may become clearly slower.
+- **What is read.** Always the Korean letters. Words with a single letter or a figure are written out for the voice in one place: 니은자서기, 기역자찌르기, 디귿자막기, 일보, 이보 and 삼보맞서기, 태극 일장 to 팔장. All 201 different words were turned into sound files with one Korean voice and measured: none is silent, and none is unusually long for its number of syllables. Nobody who speaks Korean has listened to them.
+- **Word list.** A button in the corner of each card, one after each of the four names under “Also called” (Arae-makgi, Momtong-makgi, Eolgul-makgi and Kaljaebi; three of them are the names used in the lessons), and “Hear all” beside “Counting to ten”, which marks the word that is read. The list did not get longer: on a 390 px phone the whole page is about 285 px shorter than before with both styles, and at 320 px the list of WT words is the same within 5 px. For that, the cards lost one pixel of space above and below, and numbers stand in five columns on a computer. The four other names add nothing on a phone or tablet and 47 px at 1280 px. While a word is read, a dark disc of 28 px stands behind the sign, smaller than the 44 px to press, so that it does not cover the end of the word beside it.
+- **Practice the words.** A button with each answer, and a third direction, “Hear it in Korean”: the word is not written until it is answered. The word is spoken when the button is pressed, not by itself, so that a screen reader and the voice do not speak at the same time. With the answer, the word is written in the heading and in the explanation (or on the card), and its button stands beside “Next word”: on a phone the page scrolls down to there, and the heading can be behind the header.
+- **Cards on a phone held sideways.** The answer on a turned card stood partly behind the header (this was so before). Now the answer comes into view first; with a long explanation, the buttons are a short scroll below it.
+- **Theory questions.** With the answer to a question about a word, a number or a tenet. The keys 1 and 2 work as before. Here and in the practice, the line about the voice is shown only while there is a button to press.
+- **Technique pages (14) and “Your first taekwondo class”.** A button beside the Korean name and beside each of the ten words. On a 320 px phone the list of ten words is 66 px longer than before; on 360 and 390 px it is 15 px shorter.
+- **Lessons were left out on purpose.** They have a spoken guide of their own, their page is full, and the words of the techniques can be heard in the word list.
+- **Without a Korean voice** there is no button. One line in the word list says so and where a voice can usually be added. Without JavaScript nothing is promised. The place for the line is kept free while the page looks for a voice, so nothing jumps; where there is no voice, a small gap can remain. On the technique pages a voice that is found only after some seconds brings the button and the line too.
+- **Honest words.** Each of these pages says once that the device reads the word and that an instructor may say it a little differently. “Said like …” stays.
+- **Privacy text.** It says that a voice on the device reads the word, that only voices listed as part of the device are used, that TKDflow does not send the word anywhere, and that nothing is stored.
+- **Search.** “Pronunciation”, “pronounce” and similar words now lead to the word list.
+
+#### Checked
+
+- `tests/say-korean.test.mjs` (17 tests) and `tests/words.test.mjs`. 27 changes that break the behavior were tried, one at a time, and each makes a test fail.
+- Chrome without a window on a Mac has the computer's voices, nine Korean ones among them. The words were really spoken there with the volume at zero: start, end, stop, second press and counting to ten were seen in the browser's own messages. Nobody listened. The engine of Safari was tried on the same Mac with its real Korean voice, also silent.
+- “Hear it in Korean” in three groups, with four answers and with cards, at 320, 360, 390, 402, 750 x 292, 844 x 390 and 1280 px: after every answer the written word was in view. The button to hear it was in view too, except below a long card at 750 x 292.
+- The pages at 320, 390 and 1280 px with and without a Korean voice; the word list, the first class page and one technique page also at 360, 402, 750 x 292, 768, 844 x 390 and 1024 px: no sideways scrolling, buttons at least 44 px, none on top of a link. Letters at 200 % at 390 px.
+
+#### To try on a real iPhone and a real Android phone
+
+1. Word list: do the buttons come, and within a second? Does the first press speak?
+2. Is the second press slower, and is the word still clear?
+3. Press another word while one is read, several times: does the second one speak each time, and only once?
+4. “Hear all”: do all ten come, one after the other, on one press?
+5. Lock the phone or change the app while it counts: does it stop, and does a press work afterward?
+6. iPhone with the ring switch on silent: is there sound? If not, the button looks as if it plays and nothing is heard.
+7. Android with Korean not downloaded: do buttons appear, and what happens on a press? Then in flight mode: does the word still come? This shows whether the voice really lives on the phone.
+8. With VoiceOver and TalkBack: is the word heard clearly after the press?
+9. A better Korean voice downloaded on the iPhone: is it used?
+10. In the browser inside another app: no button, or one that works?
+11. Someone who speaks Korean listens to ㄴ자서기, ㄱ자찌르기, ㄷ자막기, 3보맞서기, 태극 6장 and the counting.
+
+### Every page is found by the people it is for
+
+Checked and changed on December 24, 2026. The rules and the map are in `docs/site-map.md`; `tests/ways.test.mjs` checks them.
+
+#### Four first visits on a phone (390 × 664)
+
+"Presses" are counted from the home page. Pictures side by side: `four-paths.png`.
+
+| Who | Before | After | What this person did not learn before |
+|---|---|---|---|
+| White belt, ten years old | red button: 1 press to the first lesson | the same, 1 press; the Korean words of the style are 1 press more, from the lesson | that the lesson has words, theory and a test plan that go with it |
+| Parent, first tournament | "Start here" (below the first screen), then 3.5 screens down to the tournament guide: 2 presses | "I'm a parent" (first screen), then the guide on the next screen without scrolling: 2 presses | how to help at home |
+| Adult before a belt test | a card almost 5 screens down: 1 press to the plan, 2 to the theory questions | "My belt test" (first screen): 1 press to the plan; theory questions 3 presses by the menu without scrolling | that theory questions, words and belts exist, unless they scrolled to that card |
+| Teacher, class tonight | nothing on the home page or in the menu said "teacher"; the way was the menu, then the search: 2 presses to an empty search field | "I teach a class" (first screen): 2 presses to the round timer, the school list, the large view or the text versions | the school list, the round timer, "Which move is this?" |
+
+#### What changed
+
+- **Home page.** The first screen keeps the red button ("Continue …" for those who come back) and the first form of each style. Below them stand four short ways: All forms by belt, My belt test, I'm a parent, I teach a class. "Explore TKDflow" comes next and has six cards by purpose with three or four links each. Said twice before and now once: the way to the forms library, the three styles, and a row of numbers. The page is about 950 px shorter on a phone.
+- **Menu.** One new entry, "Practice", with a new page that lists everything beside the lessons in five groups. It is a list of links, not a new feature. The entry is marked on the words, quiz, belt, test, theory, draw, school list, timer, first class and My learning pages. To make room, "Home" is no longer written in the wide header; the logo leads there. The folded menu still has "Home". For a screen reader the name of the logo now ends in "home", and on the home page it is marked as the current page. "Home" was not put back at 1280 px: a guest has 102 px free there, a member who is logging out only 42 px, and the entry needs about 70 px. With very large letters (from 25 px on a phone 390 px wide) the short words beside "Practice" are left out and the entries stand closer, so the whole menu fits on a 390 × 664 screen at 200 %.
+- **Footer.** Every page that is to be found is in it, in five groups. On a phone two links stand side by side, and the footer is about 240 px shorter.
+- **Start here.** A fourth path, "I teach a class". The parent's path names how to help at home. "Full screen", "One move at a time" and "part by part" lead to the explanation of exactly that tool, not to the top of the long list of tools. Shorter sentences elsewhere, so the page did not grow.
+- **"Page not found"** leads to Practice and guides instead of to one lesson.
+- **Learning resources.** Two counts that can become wrong were taken out (how many videos, how many sparring exchanges).
+- **Lessons.** One line below the player, in the list of poses: "Belt test: plan, Korean words, theory", with this form chosen. ATA lessons name the plan only, because there is no ATA word list and there are no ATA theory questions.
+- **One name.** Every link to the list of a school says "My school's forms". The videos are "Video gallery" in every list. The last line of Practice says "Learning resources, with short descriptions", the name in the footer; it no longer claims to have everything, because My learning has no card there. The text versions still have two names (see Open).
+
+#### Checked
+
+- Page heights at 390 and 320 px: every page measured is shorter than before (home −955/−989, Start here −12/−122, lessons about −200/−180, others about −240).
+- Widths 320, 360, 390, 402 × 680, 750 × 292, 768, 844 × 390, 941, 1024, 1161, 1280: nothing scrolls sideways. Not every page at every width.
+- Header row at 941 px and wider, for guests and for the long "Logging out…" button (built into the page for the measurement, not a real sign-in): one row.
+- Letters at 200 % by the browser's own setting at 320, 390 and 1280: nothing is cut on home, Practice, Start here and a lesson.
+- Keyboard on home and Practice: every stop is visible and below the header. Links in lists are at least 44 px high on a phone; the links in the lesson line are 31 px, like the lines around them.
+- No layout shift on the home page above 0.0002, for a new visitor and for one who comes back. Without JavaScript and with storage refused, the ways are there.
+
+- The links to single lesson tools, pressed at 390, 320 and 1280 px: the tool stands 84 px from the top, clear of the header.
+- The open menu at 390 and 402 px with letters at 200 %: it ends at 597 px. At 320 × 568 with 200 % it ends at 626 px and scrolls inside itself.
+- Tests now also notice when "Home" is missing in the folded menu or shown in the wide one (with and without container queries), and when the room for "Continue learning" is kept too late.
+
+#### Not checked
+
+- Only one browser engine was used. Safari and Firefox were not opened.
+- The four visits were walked through as a check, not by real visitors. Nobody was asked.
+
+#### Where the coming pages get their line
+
+- "Compare your video with a lesson" (`/my-video.html`): `practice.html`, group "Your forms".
+- "Practice plan for a test or tournament" (`/practice-plan.html`): `practice.html`, group "Belts and tests", after "Belt test plan".
+- Both also need a line in the footer group "Practice" and a card in `data/community.json`. Their `key` in `layout/pages.json` is `practice`.
+- Large print belongs to the text versions and needs no line of its own.
+- "Print a form": change "Read and print companions" (footer, page list and the constant in `scripts/sync-layout.mjs`), "Read or print a form" (home page, Practice, Start here) and "Read or print any lesson as text" (Learning resources).
+
+#### Open
+
+- The text versions are "Read and print companions" in the footer and on their own page, and "Read or print a form" in the other lists, until they become "Print a form" everywhere.
+- One test of the site search failed before this change and still fails: the question "world taekwondo" should bring the tournaments of World Taekwondo first and brings a part of the tournament guide. The search was not part of this work.
+- On a small phone (320 × 568) the four ways are just below the first screen.
+
+### Lessons: what belongs to the pose on the screen (December 24, 2026)
+
+#### What changed
+
+**1. Words of the buttons**
+- "One move at a time" now says "Stops after each move. “Next move” plays the next one." A screen reader hears the same words after each move. The button reads "Next move" there. Start here names it the same way.
+- A press on the small step while the lesson plays changes the picture and stops the voice and the sounds. That was already so; now a test holds it.
+- "Effects: on" stays. The word stands in the help, the settings and several pages; to change it is a task of its own.
+
+**2. From a pose to its explanation**
+- Below the instruction there is one line with links: "Low block step by step", "Walking stance step by step". WT poses lead to our technique pages, or to the word list ("Small hinge meaning") where there is no page. ITF poses lead only to ITF words. At most 3 in 100 poses of WT and ITF have no link.
+- An ITF pose leads to the word for just that technique: "Elbow strike" to Ap Palkup Taerigi, "Spearhand" to Sun Sonkut Tulgi, the bending ready stance on one leg to Guburyo Sogi. Where the word list has the ITF's name but no explanation, the link reads "ITF name" and not "meaning". A backfist has no link, because the word list has only the general word "strike" for it. "New in this form" and the text versions use the same words.
+- Koryo 30 and 38 ("Grasp chamber") have no link. The small hinge comes with the side kick after this pose. The note in the word list now says so too.
+- ATA lessons have no such links: we have no page and no word for the ATA way, and the WT pages would teach another way.
+- The links are made from the data by the code behind "New in this form". New technique pages are linked by themselves after `npm run sync`.
+- The line has the same height for every pose, so nothing below it moves. It is not inside the part that a screen reader reads out. "Back" from a linked page returns to the pose, also while a part of the form is practiced. A jump to the list or to the judges' points after that leaves the pose on the screen as it is. A link opened in a new tab changes nothing in the lesson.
+- "Chamber" is explained in that line on every pose where the voice says it.
+- "More about this pose" no longer repeats the name and the instruction. If nothing is left, the part is not shown. While the lesson plays it keeps its height, so the page does not jump. It has a link "What judges look at here" if there is a point for this pose. The link goes to that very point, which is marked with a color.
+- The sign for a turn (a bent arrow) is gone, in the lessons and the text versions. "Korean:" stands before the Korean name. On a phone it is left out where two moves are named at once, because the line would get too long.
+
+**3. What the hands do** (in "More about this pose", with the pages of the sources)
+- Koryo 1, 30 and 38; Sipjin 33, 36 and 39. Jitae 16 keeps its sentence, which already says it.
+- Both texts ask for the small hinge together with the kick only at the two front kicks before the fork punches (Sipjin 33 and 36). At Sipjin 39 the lesson says just that.
+- The spoken sentences and the movements were not changed.
+
+**4. The list of poses**
+- "All 52 poses" (with the number of the form) stands at the end of the line with the links, on phones and upright tablets. On wide screens the list is beside the player, and the link is not shown. A press on a row leads back to the picture, as before.
+
+**5. Start button**
+- "Play lesson" now stands at the foot of the picture, over the legs. Her hands are free in all 23 lessons. The button is as large as before (60 px, 52 px in small windows).
+- On a phone held sideways the rows below the picture stand closer together, so that the name of the pose is seen together with Play. The links stay above the second row of buttons there: with them below the name, Tab would jump down and up again.
+- The line "voice is off" moved to the top right corner of the picture, because it pushed the button up over the hands.
+
+#### Spoken sentences that should be recorded again some day
+
+| Form, pose | The voice says | What is wrong |
+| --- | --- | --- |
+| Koryo 1 | "open hands in front of your chest" | The fingertips end at the height of the upper lip, in the rules and in the figure |
+| Koryo 30, 38 | "Set a cross stance." | Nothing about the hands: they stay where the punch ended |
+| Sipjin 33, 36, 39 | "Draw your hands in to prepare the next technique." | It is a small hinge: both fists at one side, one above the other. At 33 and 36 both texts want it together with the kick; the lesson shows it before |
+| Jitae 16 | "Draw your hands in to prepare the next technique." | It does not say where the fists go |
+
+#### Sources
+
+- Korea Taekwondo Association, Competition Rules, 2026 (in Korean), pages 38, 55 and 63.
+- German Taekwondo Union, Poomsae Cards, May 2025 (in German), pages 14 and 23.
+
+#### What was checked
+
+- New tests: `tests/pose-more.test.mjs` (15) and one in `tests/lesson-first-screen.test.mjs`. For each repair the change was undone for a moment, and the test failed each time.
+- Back from a technique page was tried in a browser that brings the page back from its memory, and in one that loads it again.
+- Tests changed on purpose, because the behavior changed: `lesson-play-start` (no sign for a turn, place of the start button and of the voice line, the new line in the tab order), `practice` and `player-settings` (new words), `companions` (no sign for a turn).
+- In the browser: all poses of all 23 lessons at 320, 360, 390, 402, 481, 600 and 768 px: the line has one height at each size, no word runs over another, and nothing scrolls sideways. Five lessons at 750 × 292, 844 × 390, 1024 and 1280. Letters at 200 % at 320, 390 and 768 px. From pose to list and back, and to a technique page and back, at 390, 768 and 750 × 292.
+- With letters at 200 % on a phone, the line takes more rows and its height changes from pose to pose. Nothing overlaps.
+
+#### Shared files
+
+`layout/lesson-player.html`, `scripts/sync-layout.mjs`, `scripts/form-news.mjs`, `scripts/form-notes.mjs` (how an ITF word is found), `scripts/form-judging.mjs` (each point has a place to link to), `js/lib/lesson-nav.js` (the address on the way out), `data/glossary.json` (one note), `scripts/build-companions.mjs` (the sign), `start-here.html` (one sentence), `SETUP.md` (one row), `docs/basic-techniques.md`. The lesson pages, text versions and the search index are generated: after joining, run `npm run sync`.
+
+#### Open
+
+- "Chamber" in Start here and in the search comes with the area "ask"; it is not in this folder.
+- The word list has no explanation yet for four ITF techniques of the lessons: knife-hand strike, front elbow strike, straight fingertip thrust and front snap kick. It has no word for the ITF backfist. Both need sources.
+- ATA lessons need words of their own before their poses can link anywhere.
+- The sentences in the table need a new recording.
+- "Effects: on" could become "Sounds: on".
+
+### Practice on the mat, without touching the phone
+
+#### What changed
+
+**A pause after each move.** Under "More" there is a new choice, "Next move": "Without a stop", "When I press Play", or "After 2, 4 or 8 seconds". It is the longer form of the switch "One move at a time" beside Play, and the two always agree. With a pause chosen, the switch reads "One move, 4 s pause". No row of buttons was added. The pause begins when the sentence and the sounds of the move are over. The poses of a combination stay together, as with "One move at a time". The pause has its full length at every speed. Voice and effects are silent in it.
+
+**3-2-1 before it starts.** "Count 3-2-1 first", also under "More", shows large numbers on the picture. With the voice on there is a short beep for each number, the same tone as in the round timer. With a pause after each move it is on unless somebody turns it off. It can also be turned on for playing without pauses. It counts when the learner presses Play, also after a pause, because the learner then has to walk back. "Replay move" does not count. The line "The voice is off, as last time." waits until the countdown is over, so the number does not cover it. The number gets its size again when the picture changes its size.
+
+**A view for the mat.** Play with a pause opens a large view over the whole window: the picture, the number and the name of the move in letters as large as they fit, and a line that gets shorter during the pause. Four buttons are left: Previous, Pause, Next and "Show all controls". A press on the picture or on the words pauses, and another press goes on. Dragging the picture still turns the camera. "Show all controls" or Escape goes back to the page, or to full screen if the lesson was there before. The screen lock that keeps a phone awake holds through the countdown and the pauses.
+
+- Somebody who opened the large view with "Practice this part", or from the plan "Learn it part by part", finds the player and Pause on the screen after closing it, not the list far below.
+- The keyboard goes to Pause when the large view covers the button that was pressed, so the space bar pauses at once.
+- While the lesson stands still, a screen reader hears the number and name of the move that Previous or Next leads to. While it plays, the name is not read out over the voice.
+
+**On the usual page** a thin line at the upper edge of the picture shows how much of the pause is left. It is there when a pause is chosen while the lesson plays already, and after "Show all controls". The large view opens with Play, and Start here says so.
+
+**Again.** "Practice" has a new choice, "Repeat the whole form". A part, chosen movements and one repeated move work with the pause too. After the last move there is first the chosen pause and then the way back of 6 seconds (3 at double speed; 2 for a single move). In that time the large view says "End. Go back to where it starts." and then where it begins again. "The whole form" stops at the end.
+
+**Previous and Next** go by a whole movement while the lesson goes on by itself, and it plays on from there without counting.
+
+**Scrolling the page with a finger that starts on the time line** leaves the lesson where it was. It goes on without counting and without opening the large view. A countdown counts on, a pause begins again, and movements chosen with "From … to …" stay chosen (before, they were lost).
+
+**Settings.** The pause and the countdown are kept in the browser with the other player settings. About says so. "Repeat the whole form" is not kept, like the other choices under "Practice".
+
+**Where it is explained.** Start here has an entry "Hands-free" under "Lesson tools", its entry "One move at a time" says that a chosen pause makes the lesson go on by itself, and the tips below each lesson have one sentence. The search finds it with "hands free", "practice without touching", "pause between moves" and "countdown".
+
+**"More" in full screen** has two more fields. It now opens upward there, because there is more room above. On phones held sideways it still opens downward. All its buttons are on the screen at the 18 sizes that were measured, with "From … to …" open. At 568 × 320 the empty edge of the box reaches 4 px below the screen.
+
+#### What was checked
+
+With a stopwatch in the page (one look every 20 milliseconds), each from the beginning to the end:
+
+| Form | Voice | Speed | Pause chosen | Pauses | Measured |
+|---|---|---|---|---|---|
+| Taegeuk 1 | on | 1× | 4 s | 17 | 4.00 to 4.02 s |
+| Taegeuk 1 | on | 0.5× | 2 s | 17 | 2.00 to 2.02 s |
+| Taegeuk 1 | off | 1× | 8 s | 16 | 7.98 to 8.02 s |
+| Taegeuk 1 | off | 0.5× | 4 s | 16 | 4.00 to 4.02 s |
+| Won-Hyo | on | 1× | 2 s | 29 | 2.00 to 2.02 s |
+| Won-Hyo | on | 0.5× | 4 s | 29 | 4.00 to 4.02 s |
+| Won-Hyo | off | 1× | 4 s | 28 | 3.98 to 4.02 s |
+| Won-Hyo | off | 0.5× | 2 s | 28 | 2.00 to 2.02 s |
+
+The countdown took 2.98 to 3.00 seconds. No sentence was cut off, the voice was never heard in another move, and nothing was heard in a pause or in the countdown. After these runs the clock got one small repair (the message on the way back came too late). Three runs after it gave the same picture: Taegeuk 1 at 1× with and without the voice, and Won-Hyo at 2× with the voice.
+
+- Real presses: pause and go on in the countdown, in a move and in the pause; a drag; Previous; the space bar; Escape. A page that reports itself as hidden pauses and stays paused. This was simulated, not done with a second tab.
+- The large view at 320 × 568, 390 × 664, 402 × 680, 402 × 714, 568 × 320, 750 × 292, 768 × 1024, 1280 × 720 and 1920 × 1080, and turned from upright to sideways while it plays. Letters at 200 % and a lesson without the 3D figure work too.
+- Seen at a tenth of its size (`tenth-of-the-size.png`), number and name can be read at all six sizes of the task. This was judged on the small picture enlarged three times, not by a person two meters away. On a phone the letters are about 60 px high for the longer names.
+- Parts of the new behavior were taken out for a moment (15 trials), and a test failed each time. One trial first went unnoticed (the beep with the voice off); the test was extended and now notices it.
+
+- After a review, these were tried again with real presses, keys and touches at 390 × 664 and 1280 × 720: closing the large view after "Practice this part" and from the plan (Pause at 350 to 402 px of 664), the space bar and Escape, Next while paused, a swipe that starts on the time line, the countdown with the voice off, and closing the large view in the countdown. The line on the usual page was looked at at 390 × 664, 750 × 292 and 1280 × 720 and in full screen. "3-2-1" stays in one piece at 320, 360, 568, 750 and 1280 px. Each repair was taken out for a moment (13 trials), and a test failed each time. The runs in the table are from before these repairs; the lengths of the pauses were not changed.
+
+#### Changed tests
+
+The lists of the choices under "Practice" and of the fields behind "More", the quoted words in the tips, the sentence about the settings on Start here, and the sentence in the privacy text name the new things. The test for Start here reads the names of the buttons without the markup inside them.
+
+#### Open
+
+- What a screen reader says in the large view was read from the page (which text changes in which announced place), not heard with a real one.
+- On a phone held sideways the page can be scrolled so that Pause is on the screen and the upper edge of the picture is not. The line for the pause is then out of sight.
+- On a page 320 px wide the circle of the countdown touches a corner of the button "Voice". The word on it can be read, and the button works.
+- Not tried on a real iPhone or Android phone. Safari lets a sound begin after the countdown only if the press itself has started it once. The lesson does that, and a test holds it, but only a phone can show that it works. The same goes for keeping the screen awake: a test holds the request, not what a phone does with it.
+- The page "My lesson questions" (lesson-help.html) got no sentence: it lists private questions and does not explain the player. The sentence stands in the tips below each lesson instead.
+- The large view adds no step to the browser history, so the browser's own Back button does not close it. This was read from the code, not tried.
+- On a page 320 or 375 px wide and low, full screen with "From … to …" scrolls by about 35 px. It did so before.
+- 2, 4 and 8 seconds were given. Whether they suit children and beginners has to be tried in a class.
+
+### Repairs after the reviews, and what the search was asked
+
+Four reviews (facts, paper, menu and ways, code) and two visits, one as a teacher before a belt test and one as somebody who comes back after a week, read the joined pages.
+
+**Practice plan**
+
+- A new form always gets its first run as a whole before the trial run. Of 22,080 plans that were tried, 2,994 had it the other way around before; none has now. If the first whole run falls on the last day, the page says so.
+- On a day without practice the next one can be checked off early. The box then shows that day, checked, and a second press takes back that day. `early` in `js/pages/practice-plan.js` holds it; it is not kept in the browser.
+- A part that was missed comes again, also when the part after it is already checked off (`carryOut` in `js/lib/practice-plan.js`).
+- The page stays at its place after a reload: the text below the plan is no anchor for the browser (`overflow-anchor` in `css/practice-plan.css`).
+- Each entry of the calendar file has a code of its plan in its id. Two plans in the calendar of a family no longer share entries. The same plan saved twice still does.
+- The list shows the form that is chosen, alone or with all before it. In contrast themes the chosen boxes can be seen. A plan on paper has a box to check for each day, also one that somebody sent.
+
+**Ways**
+
+- The home page has one line back to a plan that was made on this device: what to do today, or the next day.
+- Start here names the first steps for parents and teachers: practice plan, theory questions, belts, a lesson on a TV or projector, a form to print.
+- The ATA belts come first and their sources below them.
+- The menu folds at 956 px instead of 940, so that “Logging out...” still fits beside it. The widths are in em (`59.75em`), in `styles.css` twice and in `js/site.js`.
+
+**Search**
+
+- “Moves of Taegeuk 4” leads to the list of its movements, “Koryo movement 5” to this movement, “Koryo pose 20” to the pose.
+- The names of our technique pages find the same technique in the lessons: “target kick” the lessons’ crescent kick, “down block” the low blocks. `scripts/build-technique-index.mjs` writes them to `js/lib/technique-names.js`.
+- Words that visitors typed: class plan, lesson plan, yellow belt test, how much is a belt test, for parents, seniors, bad knees, up chagi. They stand in `ALSO_ASKED` in `scripts/build-search-index.mjs` and in the table of `tests/site-search.test.mjs`.
+
+**On paper**
+
+- The first class page is two sheets again, also on Letter. History and the list of all forms print in black and without the menu.
+- A page without print rules of its own says at its end where it is from (`.paper-address`, made by `js/site.js`). A page of events for one place shows the address of each official page.
+- A closed part does not print, and neither do sentences that only make sense on the screen (`class="on-screen"`). The lists of the technique finder are the exception: their headings are the content.
+
+**Facts**
+
+- History says that the ITF calls General Choi the father of taekwondo. The timeline keeps “The ITF names General Choi Hong Hi as its founder”.
+- “New in this form” has ATA’s own words, such as middle stance, and says when ATA’s sheet counts a kick as new because of its number (the #3 front kick in Songahm 2, #4 in Songahm 3).
+- We found no list of ATA words that is open to everyone. The glossary says so, and that the commands are ordinary Korean words.
+
+**Left open:** the calendar file was not opened in a real calendar app. In very full plans (many forms in few days) a form “with gaps” may never come as a whole, and the page does not say so. The Korean voice was tried with a stand-in voice only.

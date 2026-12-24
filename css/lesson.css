@@ -498,6 +498,7 @@ body:not(.lesson-study) .progress-line { flex-basis: 7rem; }
 .form-news ul { list-style: none; padding: 0; }
 .form-news li { line-height: 1.45; }
 .form-news a { display: inline-block; padding: 4px 0; }
+.form-news-also { margin-top: 10px; }
 .form-news .form-news-more { margin-left: 8px; font-size: .85rem; font-weight: 400; color: var(--gray-600); }
 
 .lesson-all-sources { margin-top: 18px; border-top: 1px solid var(--gray-200); }
