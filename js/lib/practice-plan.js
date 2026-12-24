@@ -102,8 +102,8 @@ const WORDS = { wt: ['counting', 'commands', 'dojang-words'], itf: ['counting', 
 const MOST_LINES = 5;
 /** Tasks that several forms share on one line. */
 const TOGETHER = ['first', 'whole', 'self', 'check', 'mend'];
-/** So many new parts on one day, for the minutes somebody has: more would not stay. */
-const MOST_NEW = { 10: 1, 20: 2, 30: 3 };
+/** So many new parts on one day, for the minutes somebody has: more would not stay, also with half an hour. */
+const MOST_NEW = { 10: 1, 20: 2, 30: 2 };
 /** After so many days a form may come back early, on a day that would otherwise have no form at all. */
 const RESTED = 2;
 
@@ -144,8 +144,9 @@ function nextFor(f) {
   return f.runs % 2 ? 'self' : 'whole';   // from memory, and the next time with "Test yourself"
 }
 
-/** One way through all days for these forms. */
+/** One way through all days for these forms. `late`: a new form that is done as a whole for the first time on the day before the test. */
 function run(entries, { parts, orgs, kept, days, minutes, dated, aim }) {
+  let late = null;
   const forms = standing(entries, parts, orgs, kept, days[0]), quiet = days.length - quietDays(days.length), said = new Map();
   for (const { t } of kept) for (const { k, w } of t) if (k === 'words') said.set(w, (said.get(w) || 0) + 1);
   const sessions = days.map((day, i) => {
@@ -168,13 +169,17 @@ function run(entries, { parts, orgs, kept, days, minutes, dated, aim }) {
     const close = () => { const f = forms.filter((x) => complete(x) && x.steps > 1).sort((a, b) => a.details - b.details || a.place - b.place)[0]; if (f && room('detail')) add('detail', f, { p: f.details % f.parts + 1 }); };
 
     if (easy || trial) {
-      if (!ready.length) joins.forEach(repeat);
-      else if (ready.length <= (easy ? 2 : 3) && ready.length * TAKES.whole <= minutes) {
-        tasks.push({ k: easy ? 'easy' : 'trial', f: ready.map((f) => f.id), m: ready.length * TAKES.whole });
-        ready.forEach((f) => carryOut(f, { k: 'whole' }, day));
-      } else if (easy) tasks.push({ k: 'easy', f: [], m: TAKES.whole * 2 });
-      else { tasks.push({ k: 'draw', f: ready.filter((f) => f.seen !== null).map((f) => f.id), m: TAKES.draw });   // only forms that were practiced
-        left -= TAKES.draw; for (const f of longestAgo(ready)) if (room('whole')) add('whole', f); }
+      // A form that is only known in parts comes first: nobody should do it as a whole for the first time in front of others.
+      const apart = ready.filter((f) => nextFor(f) === 'first');
+      (ready.length ? apart : joins).forEach(repeat);
+      const able = ready.filter((f) => !apart.includes(f) || f.runs), fresh = able.filter((f) => f.state === 'new'), fits = (list, most) => list.length > 0 && list.length <= most && list.length * TAKES.whole <= left;
+      const show = (k, list) => { tasks.push({ k, f: list.map((f) => f.id), m: list.length * TAKES.whole }); list.forEach((f) => carryOut(f, { k: 'whole' }, day)); };
+      if (easy && apart.length) late = apart[0].id;
+      else if (easy && ready.length) { const calm = [able, fresh].find((list) => fits(list, 2)); if (calm) show('easy', calm); else tasks.push({ k: 'easy', f: [], m: TAKES.whole * 2 }); }
+      else if (fits(able, 3)) show('trial', able);
+      else if (able.length && left >= TAKES.draw) { tasks.push({ k: 'draw', f: able.filter((f) => f.seen !== null).map((f) => f.id), m: TAKES.draw });   // only forms that were practiced
+        left -= TAKES.draw; for (const f of longestAgo(able)) if (f.seen !== day && room('whole')) add('whole', f); }
+      else if (fits(fresh, 3)) show('trial', fresh);
       return { day, tasks };
     }
     if (i >= quiet) {   // nothing new: what was started, then every form that waited longest
@@ -206,7 +211,7 @@ function run(entries, { parts, orgs, kept, days, minutes, dated, aim }) {
     close();
     return { day, tasks };
   });
-  return { sessions: sessions.filter((s) => s.tasks.length), forms };
+  return { sessions: sessions.filter((s) => s.tasks.length), forms, late };
 }
 
 /**
@@ -214,12 +219,12 @@ function run(entries, { parts, orgs, kept, days, minutes, dated, aim }) {
  * @param {object} choice
  * @param {{start?: string, kept?: {d: string, t: object[]}[], forms: {id: string, moves: number, category: string}[]}} options start: from this day on (after days were
  *   missed); kept: what was done before it
- * @returns {{sessions: {day: string, tasks: object[], minutes: number}[], left: string[], partly: {id: string, to: number}|null}}
- *   left: forms for which there is no time; partly: the one new form of which only the first parts fit
+ * @returns {{sessions: {day: string, tasks: object[], minutes: number}[], left: string[], partly: {id: string, to: number}|null, late: string|null}}
+ *   left: forms for which there is no time; partly: the one new form of which only the first parts fit; late: the new form that comes together only on the last day
  */
 export function workOut(choice, { start = choice.from, kept = [], forms }) {
   const all = sorted(choice.forms), of = new Map(forms.map((f) => [f.id, f])), days = practiceDays(choice, start);
-  if (!days.length) return { sessions: [], left: [], partly: null };
+  if (!days.length) return { sessions: [], left: [], partly: null, late: null };
   const from = { parts: Object.fromEntries(all.map(([id]) => [id, partsByNumber(id, of.get(id).moves)])), orgs: Object.fromEntries(all.map(([id]) => [id, of.get(id).category])), kept, days, minutes: choice.minutes, dated: choice.aim !== 'none', aim: choice.aim };
   /* A form that cannot be learned to its end helps nobody at a test, and takes the time from the others. So the last new form waits until all
      the rest fits. The only new form stays, as far as it goes, if nothing else suffers. */
@@ -231,13 +236,14 @@ export function workOut(choice, { start = choice.from, kept = [], forms }) {
     if (fresh.length === 1 && open.length === 1 && open[0].id === fresh[0][0] && open[0].learned) break;
     const out = fresh[fresh.length - 1][0];
     taken = taken.filter(([id]) => id !== out);
-    if (!taken.length) return { sessions: [], left: all.map(([id]) => id), partly: null };
+    if (!taken.length) return { sessions: [], left: all.map(([id]) => id), partly: null, late: null };
   }
   const half = result.forms.find((f) => !complete(f)), seen = new Set(result.forms.filter((f) => f === half || (complete(f) && f.seen !== null)).map((f) => f.id));
   return {
     sessions: result.sessions.map(({ day, tasks }) => ({ day: dayText(day), tasks, minutes: tasks.reduce((n, t) => n + t.m, 0) })),
     left: all.map(([id]) => id).filter((id) => !seen.has(id)),
     partly: half ? { id: half.id, to: half.learned } : null,
+    late: result.late,
   };
 }
 

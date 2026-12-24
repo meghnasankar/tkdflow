@@ -38,7 +38,7 @@ test('the parts by number are those of the lessons', () => {
 test('for every choice: parts in order and before the first whole run, nothing new at the end, never longer than chosen, only on chosen days', () => {
   for (const c of choices()) {
     const { sessions, left, partly } = workOut(c, { forms }), name = JSON.stringify(c), learned = {}, seen = new Set();
-    assert.deepEqual(workOut(c, { forms }), { sessions, left, partly }, 'the same plan for the same choice');
+    assert.deepEqual(workOut(c, { forms }), { sessions, left, partly, late: null }, 'the same plan for the same choice');
     const all = practiceDays(c, c.from), calm = all.slice(-(all.length < 3 ? 1 : Math.min(6, Math.max(2, Math.round(all.length / 6)))));   // a sixth of the days, at least two
     sessions.forEach((s, i) => {
       assert.ok(s.minutes <= c.minutes && s.minutes > 0 && s.minutes === s.tasks.reduce((n, t) => n + t.m, 0), `${name} ${s.day}`);
@@ -58,6 +58,20 @@ test('for every choice: parts in order and before the first whole run, nothing n
     if (partly) assert.equal(learned[partly.id], partly.to);
     if (c.date && sessions.length) assert.ok(sessions[sessions.length - 1].day === addDays(c.date, -1) && sessions[sessions.length - 1].minutes <= 6, `${name}: the day before is there, and short`);
   }
+});
+
+test('nobody does a new form as a whole for the first time in front of others: the first whole run comes before the trial run, the draw and the last day', () => {
+  // Every form alone and with all forms before it, two or four practice days a week, for three days up to six weeks ahead.
+  let plans = 0;
+  for (const f of forms) for (const over of [{}, all('known', ids.slice(0, ids.indexOf(f.id)).filter((id) => of(id).category === f.category))]) for (const days of [[1, 3, 5, 6], [2, 4]]) for (const minutes of [10, 20, 30]) for (let ahead = 3; ahead <= 42; ahead += 3) {
+    const c = choice({ forms: { ...over, [f.id]: 'new' }, date: addDays(FROM, ahead), days, minutes }), { sessions, left, partly, late } = workOut(c, { forms }), tasks = sessions.flatMap((s) => s.tasks), name = JSON.stringify(c);
+    if (tasks.filter((t) => t.k === 'learn').length < partsByNumber(f.id, f.moves).length) { assert.ok(partly || left.includes(f.id), name); continue; }
+    const first = tasks.findIndex((t) => t.k === 'first' && t.f.includes(f.id)), show = tasks.findIndex((t) => ['trial', 'draw', 'easy'].includes(t.k));
+    assert.ok(first >= 0, `${name}: the whole form has no day`); assert.ok(show < 0 || first < show || late === f.id, `${name}: ${tasks.map((t) => t.k)}`); plans += 1;
+  }
+  assert.ok(plans > 1000, String(plans));
+  // Also with half an hour: at most two new parts on one day.
+  for (const c of choices()) for (const s of workOut(c, { forms }).sessions) assert.ok(s.tasks.filter((t) => t.k === 'learn').length <= (c.minutes === 10 ? 1 : 2), s.day);
 });
 
 test('the last sixth of the days brings nothing new, however tight the time is', () => {
@@ -130,8 +144,8 @@ test('too little time: what cannot be learned to its end waits, what is known st
   assert.deepEqual(work({ forms: { koryo: 'new' }, date: '2026-12-31', minutes: 10 }).partly, { id: 'koryo', to: 2 });
   const oneDay = work({ forms: { koryo: 'new', 'taegeuk-8': 'known' }, date: '2026-12-25' });
   assert.deepEqual(oneDay.sessions.map((s) => [s.day, s.tasks.map((t) => [t.k, t.f])]), [[FROM, [['easy', ['taegeuk-8']]]]]); assert.deepEqual(oneDay.left, ['koryo']);
-  assert.deepEqual(work({ forms: { koryo: 'new' }, date: '2026-12-25' }), { sessions: [], left: ['koryo'], partly: null });
-  assert.deepEqual(work({ date: '2026-12-01' }), { sessions: [], left: [], partly: null }, 'a day that has passed');
+  assert.deepEqual(work({ forms: { koryo: 'new' }, date: '2026-12-25' }), { sessions: [], left: ['koryo'], partly: null, late: null });
+  assert.deepEqual(work({ date: '2026-12-01' }), { sessions: [], left: [], partly: null, late: null }, 'a day that has passed');
   const long = work({ date: '2027-12-01' }); assert.equal(long.sessions[0].day >= addDays('2027-12-01', -84), true, 'at most twelve weeks');
 });
 
@@ -344,7 +358,7 @@ test('without JavaScript the general plan is there, and nothing that does not wo
   for (const id of ['pp-plan', 'pp-setup']) assert.match(main, new RegExp(`id="${id}"[^>]* hidden>`));
   assert.match(main, /<noscript>[^]*?href="#pp-general"/); assert.match(main, /Your instructor’s plan comes first/);
   const general = main.slice(main.indexOf('id="pp-general"')); assert.ok((general.match(/<li>/g) || []).length >= 7);
-  for (const url of ['https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5780548/', 'https://doi.org/10.1080/02701367.1988.10609373']) assert.ok(general.includes(`href="${url}"`));
+  for (const url of ['https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5780548/', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5476736/']) assert.ok(general.includes(`href="${url}"`));
   assert.deepEqual([...main.slice(main.indexOf('id="pp-form"'), main.indexOf('</select>')).matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]), ids);
 });
 

@@ -84,6 +84,14 @@ test('ATA’s own sheets name the same new blocks, strikes, kicks and stances',(
  const SHEETS={'songahm-1':['High block','Low block','Inner forearm block','Reverse punch','Punch','Knifehand strike','Front kick','Side kick','Front stance','Horse stance','Parallel stance'],
   'songahm-2':['Double outer forearm block','Twin low block','Outer forearm block','Backfist strike','Round kick','Back stance'],'songahm-3':['Double knifehand block','Knifehand low block','Knifehand high block','Vertical spearhand strike','Jump front kick']};
  for(const [id,list] of Object.entries(SHEETS))assert.deepEqual(newIn(by(id)).map(i=>i.name).sort(),list.sort(),id);
+ // A known kick with another number is a new kick on the sheets too: the page and the text version say so. And ATA's word stands beside our name of the stance.
+ for(const [id,kick] of [['songahm-1',''],['songahm-2','#3 front kick'],['songahm-3','#4 front kick']]){
+  const said=about(by(id)).match(/<p class="form-news-also">([^]*?)<\/p>/)?.[1]||'',text=plain(read(`companions/${id}.html`));
+  assert.equal(plain(said).trim(),kick&&`ATA’s sheet also counts the ${kick} as new.`,id);assert.equal(text.includes('ATA’s sheet also counts'),Boolean(kick),id);
+  if(kick){const pose=Number(said.match(/\?pose=(\d+)#player/)[1]);assert.ok(lessonPoses(by(id))[pose-1].pose.name.endsWith(kick),id);}
+ }
+ assert.match(about(by('songahm-1')),/>Horse stance<\/a> <span>\(ATA: middle stance\)<\/span>/);assert.match(read('companions/songahm-1.html'),/horse stance \(ATA: middle stance\)/);
+ for(const f of forms.filter(f=>f.category!=='ata'))assert.ok(!about(f).includes('form-news-also'),f.id);
 });
 
 test('every link beside a technique leads to a page or a word that is there',()=>{

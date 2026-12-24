@@ -31,30 +31,31 @@ const KINDS = [['Stances', /\bstance\b/i], ['Kicks', /\bkicks?\b/i], ['Blocks', 
 export const kindOf = (name) => KINDS.find(([, words]) => words.test(name))[0];
 const sentence = (s) => s.charAt(0).toUpperCase() + s.slice(1), bare = (s) => s.replace(/^(?:왼|오른|left|right)\s+/i, '');
 
+const itfWord = (word) => (word ? `ITF: ${word}` : '');
 /** The techniques of one pose: [what tells them apart, our name, the Korean name, the ITF’s word]. */
 function movesOf({ pose, techniques }, style, i) {
   if (style === 'wt') {
     const names = pose.name.split(' + '), korean = pose.korean.split(' · ').filter(Boolean).map(bare);
     return korean.filter((ko) => !(i === 0 && READY[ko]?.[0] === 'parallel' && ko !== '통밀기준비')).map((ko, n) => {
       const key = SAME[ko] || ko;
-      return { key, name: WORDS[key] || sentence(bare(korean.length === names.length ? names[n] : pose.name)), korean: ko, itf: '' };
+      return { key, name: WORDS[key] || sentence(bare(korean.length === names.length ? names[n] : pose.name)), korean: ko, also: '' };
     });
   }
   // “Annun Sogi” alone: the ITF names only the stance there. A bending ready stance is a stance, and counts as that.
   if (i === 0 || (style === 'itf' && /\bSogi\b/.test(pose.roman))) return [];
   // The lessons use the names of ATA's form sheets. “Reverse punch” and “punch” are two techniques there, at whatever height; the number of a kick
   // does not make it another kick.
-  if (style === 'ata') { const name = sentence(bare(pose.name).replace(/^#\d /, '')); return [{ key: name, name, korean: '', itf: '' }]; }
-  return techniques.map((key) => ({ key, name: sentence(techniques.length > 1 ? key : bare(pose.name)), korean: pose.roman, itf: pose.itf.split(', ')[0].replace(/^L-stance$/, '') }));
+  if (style === 'ata') { const name = sentence(bare(pose.name).replace(/^#\d /, '')); return [{ key: name, name, korean: '', also: '' }]; }
+  return techniques.map((key) => ({ key, name: sentence(techniques.length > 1 ? key : bare(pose.name)), korean: pose.roman, also: itfWord(pose.itf.split(', ')[0].replace(/^L-stance$/, '')) }));
 }
 function stanceOf({ pose, stance }, style, i) {
   const [key, words] = i === 0 ? READY[style === 'itf' ? pose.roman : pose.korean] : [stance];
   if (!key) return [];
   const known = STANCE_NAMES[style][key], ours = style === 'itf' && key === 'crane' ? 'bending ready stance' : known?.[0] || `${key} stance`;
-  // The ITF’s own word for it, where it is another one: “L-stance”.
-  const other = style === 'itf' && key !== 'crane' ? known?.slice(1).find((name) => /-stance$| stance$/i.test(name)) : '';
+  // The word of the ITF or of ATA for it, where it is another one: “L-stance”, “middle stance”.
+  const other = style === 'itf' && key !== 'crane' ? itfWord(known?.slice(1).find((name) => /-stance$| stance$/i.test(name))) : style === 'ata' && key === 'horse' ? 'ATA: middle stance' : '';
   // Each ready stance has a name of its own, but the feet are what counts: after it a closed stance is not new.
-  return [{ key: `stance:${key}`, name: sentence(words || ours), stance: key, itf: other || '' }, ...(words && key !== 'parallel' ? [{ key: words, name: words, stance: key, itf: '' }] : [])];
+  return [{ key: `stance:${key}`, name: sentence(words || ours), stance: key, also: other }, ...(words && key !== 'parallel' ? [{ key: words, name: words, stance: key, also: '' }] : [])];
 }
 
 /** The link to a word. Some ITF words of the glossary have no explanation: such an entry gives the ITF's name of the technique, and one that is only
@@ -99,11 +100,11 @@ export function explains(form, poses, index) {
   return [...moves.map((move) => [move, word(move)]), ...stances].filter(([, more]) => more).map(([{ name }, more]) => ({ name, ...more }));
 }
 
-const all = new Map();
+const all = new Map(), numbered = new Map();
 for (const style of new Set(forms.map((f) => f.category))) {
-  const seen = new Set();
+  const seen = new Set(), kicks = new Set();
   for (const form of forms.filter((f) => f.category === style)) {
-    const poses = lessonPoses(form), items = [];
+    const poses = lessonPoses(form), items = [], known = new Set(seen);
     poses.forEach((shown, i) => {
       if (i === poses.length - 1) return;   // back to the ready stance
       for (const move of [...stanceOf(shown, style, i), ...movesOf(shown, style, i)]) {
@@ -115,15 +116,27 @@ for (const style of new Set(forms.map((f) => f.category))) {
     });
     if (!items.length) throw new Error(`${form.id}: nothing new, and the pages have no words for that`);
     all.set(form.id, items);
+    // On ATA's sheets a known kick with another number is a new kick too: “#3 front kick” in Songahm 2.
+    numbered.set(form.id, poses.flatMap(({ pose }, i) => {
+      const kick = pose.name.match(/#\d .+/)?.[0];
+      if (!kick || kicks.has(kick)) return [];
+      kicks.add(kick);
+      return known.has(sentence(kick.replace(/^#\d /, ''))) ? [{ name: kick, href: `/${form.lessonUrl}?pose=${i + 1}#player` }] : [];
+    }));
   }
 }
-/** [{ name, itf, kind, pose, href, more }], in the order of the form. */
+/** [{ name, also, kind, pose, href, more }], in the order of the form. */
 export const newIn = (form) => all.get(form.id);
 /** The same by kind, in the order in which a class goes through them. */
 export const newByKind = (form) => KINDS.map(([kind]) => [kind, newIn(form).filter((item) => item.kind === kind)]).filter(([, items]) => items.length);
 export const newsTitle = (form) => (form.first ? 'The techniques of this form' : 'New in this form');
+/** ATA's sheets count a kick with another number as new, our list does not: [before, the kicks with their poses, after], or null. */
+export const newNumbers = (form) => (numbered.get(form.id).length ? ['ATA’s sheet also counts the ', numbered.get(form.id), ' as new.'] : null);
 /** For the text version: “low block, front kick (ITF: …)”. */
-export const newsLine = (form) => `${newsTitle(form)}: ${newByKind(form).flatMap(([, items]) => items).map(({ name, itf }) => name.charAt(0).toLowerCase() + name.slice(1) + (itf ? ` (ITF: ${itf})` : '')).join('; ')}.`;
+export const newsLine = (form) => {
+  const numbers = newNumbers(form), line = newByKind(form).flatMap(([, items]) => items).map(({ name, also }) => name.charAt(0).toLowerCase() + name.slice(1) + (also ? ` (${also})` : '')).join('; ');
+  return `${newsTitle(form)}: ${line}.${numbers ? ` ${numbers[0]}${numbers[1].map(({ name }) => name).join(' and the ')}${numbers[2]}` : ''}`;
+};
 const ORG = { wt: 'WT', itf: 'ITF', ata: 'Songahm' };
 export const newsIntro = (form) => (form.first ? `It is the first ${ORG[form.category]} form, so everything in it is new. Each name opens its pose in this lesson.`
   : `These come here for the first time in the ${ORG[form.category]} forms. Each name opens its pose in this lesson.`);

@@ -47,7 +47,7 @@ function ofForm(form, all, called) {
   const add = (kind, topic, q) => out.push({ id: `${form.id}:${kind}`, kind, topic: `${form.id}:${topic}`, form: form.id, ...q });
 
   add('count', 'count', { ask: `How many movements does ${name} have?`, answer: text(String(form.moves)), why: `${form.name} has ${form.moves} movements.`, link: lesson,
-    wrong: (random) => three([...new Set(others.map((f) => f.moves))].filter((n) => n !== form.moves), random).map((n) => text(String(n))) });
+    wrong: (random) => three([...new Set(others.map((f) => f.moves))].filter((n) => n !== form.moves && n !== ALSO_COUNTED[form.id]), random).map((n) => text(String(n))) });
   if (form.sign) {
     const { sign } = form, why = sign.why.replace('Its sign', `The sign of ${form.name}`), link = { href: `/glossary.html?org=wt#${sign.at}`, text: 'Read it in the word list' };
     const apart = others.filter((f) => f.sign && !SIGNS_ALIKE.some((pair) => pair.includes(f.id) && pair.includes(form.id)));
@@ -88,6 +88,8 @@ function ofForm(form, all, called) {
   }
   return out;
 }
+/** Whoever counts every technique of this form comes to another number (the lesson tells it), so that is never a wrong answer. */
+const ALSO_COUNTED = { 'taegeuk-1': 20 };
 /* The signs of these forms stand for things too close to each other (light, water), or their names are written almost the same (Geon and Gon). */
 const SIGNS_ALIKE = [['taegeuk-1', 'taegeuk-3'], ['taegeuk-2', 'taegeuk-6'], ['taegeuk-1', 'taegeuk-8']];
 const PEOPLE = ['dan-gun', 'won-hyo'], LIVES = ['do-san', 'joong-gun'];

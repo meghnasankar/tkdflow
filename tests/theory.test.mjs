@@ -48,7 +48,7 @@ test('a wrong answer is clearly wrong: counted again from the lessons, the forms
   each((form, questions) => {
     for (const q of questions.filter((x) => x.ways.includes('choose'))) for (let n = 0; n < 12; n++) {
       const { options, right } = askAs(q, 'choose', random), wrong = options.filter((_, i) => i !== right).map((o) => o.text), good = options[right].text, own = by.get(q.form);
-      if (q.kind === 'count') { assert.equal(Number(good), library.find((f) => f.id === q.form).moves); assert.ok(!wrong.includes(good)); }
+      if (q.kind === 'count') { assert.equal(Number(good), library.find((f) => f.id === q.form).moves); assert.ok(!wrong.includes(good)); if (q.form === 'taegeuk-1') assert.ok(!wrong.includes('20'), 'whoever counts every technique comes to 20'); }
       if (q.kind === 'kihap') {
         const true_ = rowsOf.get(q.form).filter((r) => r.kihap).map((r) => number(r.label)[0]); assert.deepEqual(number(good), true_, q.id);
         for (const w of wrong) { assert.equal(number(w).length, true_.length); assert.ok(number(w).every((m) => m > 1 && m <= own.moves && true_.every((k) => Math.abs(k - m) > 1)), `${q.id}: ${w}`); }

@@ -61,13 +61,14 @@ function renderToday(view, plan) {
 }
 
 /** Kindly, what does not fit, and what to do first. */
-function renderFit({ choice }, { left, partly, sessions }) {
+function renderFit({ choice }, { left, partly, late, sessions }) {
   const box = $('pp-fit'), names = together(listed(left.map((id) => shortName(of(id))))), more = choice.days.length < DAYS_A_WEEK.most || choice.minutes < 30;
   const over = choice.date && choice.date <= today;
-  box.hidden = Boolean(over) || (!left.length && !partly);
+  box.hidden = Boolean(over) || (!left.length && !partly && !late);
   replaceChildren(box, box.hidden ? null : [
     h('h3', {}, sessions.length ? 'Not everything fits' : 'There is not enough time to learn this'),
     partly && h('p', {}, `Of ${shortName(of(partly.id))}, only ${partly.to === 1 ? 'part 1 fits' : `parts 1 ${partly.to === 2 ? 'and' : 'to'} ${partly.to} fit`}.`),
+    late && h('p', {}, `There is time to learn the parts of ${shortName(of(late))}, but you do the whole form for the first time on the day before.`),
     left.length ? h('p', {}, `There is no room for ${names}.`) : null,
     h('p', {}, 'That is no reason to rush. Ask your instructor which form counts most, and practice that one first.', more ? ' More days or minutes also help: press “Change the plan”.' : ' You can also take out a form that can wait.')]);
 }

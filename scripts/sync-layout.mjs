@@ -19,7 +19,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { partsOf } from '../js/lib/form-parts.js';
 import { typicalBelt, beltLine, usualBelt, aboutName, nameSources, nameTitle, namesNote, floorLine, lineSign, signOf, seriesWord, sheetNote } from './form-notes.mjs';
-import { newByKind, newsTitle, newsIntro } from './form-news.mjs';
+import { newByKind, newNumbers, newsTitle, newsIntro } from './form-news.mjs';
 import { lessonReferences } from './build-companions.mjs';
 import { renderLessonVideo, renderFormVideos } from './form-videos.mjs';
 import { renderLessonJudged, renderGuideJudged } from './form-judging.mjs';
@@ -147,9 +147,10 @@ function renderMeaning(form, page) {
 }
 /** Each new technique leads to its pose in this lesson, and to the page or the word that explains it. */
 function renderNews(form) {
-  const item = ({ name, itf, href, more }) => `<li><a href="${href}">${esc(name)}</a>${itf ? ` <span>(ITF: ${esc(itf)})</span>` : ''}${more ? ` <a class="form-news-more" href="${more.href}" aria-label="${esc(name)}: ${more.text}">${more.text}</a>` : ''}</li>`;
+  const item = ({ name, also, href, more }) => `<li><a href="${href}">${esc(name)}</a>${also ? ` <span>(${esc(also)})</span>` : ''}${more ? ` <a class="form-news-more" href="${more.href}" aria-label="${esc(name)}: ${more.text}">${more.text}</a>` : ''}</li>`;
   const kinds = newByKind(form).map(([kind, items]) => `  <div><dt>${kind}</dt><dd><ul>\n${items.map((i) => `    ${item(i)}`).join('\n')}\n  </ul></dd></div>`);
-  return `<h3 id="new-in-form">${newsTitle(form)}</h3>\n<p>${newsIntro(form)}</p>\n<dl class="form-news">\n${kinds.join('\n')}\n</dl>`;
+  const numbers = newNumbers(form), also = numbers && `\n<p class="form-news-also">${numbers[0]}${numbers[1].map(({ name, href }) => `<a href="${href}">${esc(name)}</a>`).join(' and the ')}${numbers[2]}</p>`;
+  return `<h3 id="new-in-form">${newsTitle(form)}</h3>\n<p>${newsIntro(form)}</p>\n<dl class="form-news">\n${kinds.join('\n')}\n</dl>${also || ''}`;
 }
 
 /** From a lesson to what a belt test asks besides the form. ATA has no word list and no theory questions here, so its lessons lead to the plan only. */
