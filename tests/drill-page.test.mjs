@@ -123,6 +123,15 @@ test('a voice that begins and never ends takes little more time than the words n
   const p = await begin(t, { needs: null, url: '/drill.html?pace=4' }); p.pass(63); const calls = p.calls().filter((x) => x.lang === 'en-US'); assert.ok(calls.length >= 6, `${calls.length} moves in a minute`);
 });
 
+test('the settings that most people leave alone are folded, and their line says what is set; Start comes right after the choice of moves', async (t) => {
+  const p = await page(t), now = () => p.text('dr-set-now'); p.pass(3.2); assert.equal(now(), 'English and Korean, 6 seconds a move, 5 minutes');
+  assert.ok(html.indexOf('id="dr-set"') < html.indexOf('id="dr-start"') && !/<details[^>]*id="dr-set"[^>]* open/.test(html)); const folded = html.match(/<details class="dr-moves dr-set"[^]*?<\/details>/)[0];
+  for (const id of ['dr-say-both', 'dr-pace', 'dr-minutes', 'dr-sides', 'dr-next-on', 'dr-light']) assert.ok(folded.includes(`id="${id}"`), id); for (const id of ['dr-voice', 'dr-safe', 'dr-few']) assert.ok(!folded.includes(`id="${id}"`), `${id} is always in sight`);
+  const change = (id, value) => { p.set(id, value); p.$(id).dispatchEvent(p.env.event('change', { bubbles: true })); };
+  change('dr-say-ko', true); change('dr-minutes', '0'); change('dr-sides-called', true); change('dr-light', true); assert.equal(now(), 'Korean, 6 seconds a move, until i stop it, left and right called, light screen'.replace(' i ', ' I '));
+  const q = await page(t, { url: '/drill.html?set=runs&form=koryo&pace=8&minutes=2&say=en&sides=called' }); q.pass(3.2); assert.equal(q.text('dr-set-now'), 'English, 8 seconds a move, 2 minutes', 'a piece of a form has its sides already');
+});
+
 test('the second tap of a double tap neither pauses the drill that has just begun nor presses what stands there after it; keys are never held back', async (t) => {
   const p = await page(t); p.pass(3.2); const tap = (id) => { const e = p.env.event('click', { bubbles: true, detail: 1 }); e.detail = 1; p.$(id).dispatchEvent(e); };
   p.start(); p.pass(.15); tap('dr-see'); assert.notEqual(p.phase(), 'paused'); p.pass(.5); tap('dr-see'); assert.equal(p.phase(), 'paused', 'a tap on purpose does'); tap('dr-pause'); assert.notEqual(p.phase(), 'paused');

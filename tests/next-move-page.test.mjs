@@ -118,7 +118,7 @@ test('large letters: nothing limits the height of the answers, so the turn at th
 
 test('in a tall window the answers are not stretched into empty cards', () => {
   for (const [width, height] of [[640, 900], [660, 900], [700, 700], [744, 1026], [767, 1000], [768, 1024], [1280, 1000]]) {
-    const ask = styled('.nm-ask', width, height); assert.match(styled('.nm-answers', width, height)['grid-template-columns'], /repeat\(3/);
+    const ask = styled('.nm-ask', width, height); assert.match(styled('.nm-answers', width, height)['grid-template-columns'], /repeat\(auto-fit, minmax\(min\(100%, max\(30%, 6\.5em\)\), 1fr\)\)/, 'three beside each other, and fewer before a word breaks');
     assert.equal(ask['align-content'], 'start', `${width} x ${height}`); assert.doesNotMatch(ask['grid-template-rows'], /fr/, `${width} x ${height}`);
   }
   assert.match(styled('.nm-round', 430, 932)['min-height'], /^min\(.*, 46rem\)$/, 'below each other they share the height, up to a limit that grows with the letters');

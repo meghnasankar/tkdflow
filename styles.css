@@ -764,6 +764,11 @@ p  { color: var(--gray-600); }
   .lesson-layout, .lesson-top, .move-panel, .info-section { display: block !important; }
   .lesson-study, .move-panel, .move-list { max-height: none !important; overflow: visible !important; }
   .move-list { columns: 2; column-gap: 8mm; }
+  body:not([data-paper]) :is(.nm-setup, .dr-setup, .fm-setup, .mq-setup, .nm-wait, .dr-wait, .fm-wait, .fm-ways) { display: none !important; }   /* a choice that only a screen can take */
+  body:not([data-paper]) :is(.nm-room, .dr-room, .fm-room, .mq-room) { min-height: 0; margin: 0; }
+  body:not([data-paper]) .fm-list { display: block; }
+  body:not([data-paper]) .fm-list li { display: inline-block; vertical-align: top; width: 48%; margin: 0 .8% 8pt 0; padding-top: 4pt; break-inside: avoid; page-break-inside: avoid; }
+  body:not([data-paper]) .fm-list .mp-two { max-width: 62mm; margin: 3pt 0; }
   .move-list .kihap-meaning { display: none; }   /* one line more, and the list of some forms would begin on a second sheet */
   .move-panel { margin-bottom: 12pt; }
 }

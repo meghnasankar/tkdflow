@@ -90,7 +90,13 @@ function drawChoice(anew = true) {
   $('dr-turns-name').textContent = runs ? 'Not called' : 'By turns'; $('dr-turns-note').textContent = runs ? 'The sides are as in the form' : 'The picture changes sides each time';
   $('dr-pace-note').textContent = runs ? `A piece of two moves gets ${secondsFor(choice.pace, 2)} seconds, a piece of three ${secondsFor(choice.pace, 3)}.` : '';
   if (anew) drawMoves();
+  $('dr-set-now').textContent = settingsLine();
   drawCount(); drawVoice();
+}
+/** What stands in the folded settings, so that nobody has to open them to know. */
+function settingsLine() {
+  const text = (id) => [...$(id).querySelectorAll('option')].find((option) => option.value === $(id).value)?.textContent.replace(/^U/, 'u');
+  return [{ both: 'English and Korean', en: 'English', ko: 'Korean' }[choice.say], `${text('dr-pace')} a move`, text('dr-minutes'), choice.sides === 'called' && choice.set !== 'runs' && 'left and right called', choice.next && 'next move shown', choice.screen === 'light' && 'light screen'].filter(Boolean).join(', ');
 }
 
 /* ── The voice ── */

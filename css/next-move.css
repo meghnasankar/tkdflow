@@ -85,7 +85,7 @@
 /* Wider: the three answers in a row, the picture above the words. */
 @media (min-width: 640px) {
   .nm-ask { grid-template-rows: auto; align-content: start; }   /* as high as the words: no empty cards in a tall window */
-  .nm-answers { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; align-items: stretch; }
+  .nm-answers { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(30%, 6.5em)), 1fr)); grid-auto-rows: auto; align-items: stretch; }   /* very large letters: one below the other, before a word breaks */
   .nm-answer { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0; align-items: start; padding: 0; text-align: center; }
   .nm-answer img { position: static; width: 100%; height: clamp(120px, 27vh, 300px); }
   .nm-words { grid-column: 1; padding: 8px 8px 10px; }

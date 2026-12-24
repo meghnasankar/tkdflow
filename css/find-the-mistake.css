@@ -41,7 +41,7 @@
 .fm-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: min(100%, max(300px, (100vh - var(--top) - var(--words)) * 1.6)); margin: 0 auto; }
 .fm-pick { position: relative; display: grid; grid-template-rows: auto minmax(1.7rem, auto); min-width: 0; padding: 0; border: 3px solid var(--gray-300); border-radius: var(--radius-sm); overflow: hidden; background: var(--white); color: var(--navy); font: inherit; text-align: center; touch-action: manipulation; }
 .fm-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; background: #d3dde6; color: var(--navy); font-size: .88rem; }
-.fm-key { position: absolute; left: 6px; top: 6px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--white); color: var(--navy); font-size: min(.9rem, 16px); font-weight: 700; line-height: 1; }
+.fm-key { position: absolute; z-index: 1; left: 6px; top: 6px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--white); color: var(--navy); font-size: min(.9rem, 16px); font-weight: 700; line-height: 1; }
 .fm-mark { display: grid; place-items: center; padding: 2px 4px; font-size: .92rem; font-weight: 700; line-height: 1.25; }
 .fm-pick[data-mark="right"] { border-color: #1E7B3A; background: #E7F6EC; color: #14532D; }
 .fm-pick[data-mark="wrong"] { border-color: #991B1B; border-style: dashed; background: #FFF0F0; color: #991B1B; }

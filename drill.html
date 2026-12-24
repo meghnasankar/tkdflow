@@ -83,13 +83,13 @@
     <div class="dr-field" id="dr-part-field"><label for="dr-part">Which first moves?</label><select id="dr-part"></select></div>
     <div class="dr-field" id="dr-form-field" hidden><label for="dr-form">Which form?</label><select id="dr-form"></select></div>
     <details class="dr-moves" id="dr-moves"><summary id="dr-moves-title">Add or take out single moves</summary><div id="dr-moves-list"></div></details>
+    <details class="dr-moves dr-set" id="dr-set"><summary id="dr-set-title">Voice, time, sides: <span id="dr-set-now">English and Korean, 6 seconds a move, 5 minutes</span></summary><div class="dr-set-in">
     <fieldset class="dr-row">
      <legend>How should they be called?</legend>
      <div class="dr-choice"><input type="radio" name="say" id="dr-say-both" value="both" checked><label for="dr-say-both">English and Korean</label></div>
      <div class="dr-choice"><input type="radio" name="say" id="dr-say-en" value="en"><label for="dr-say-en">English</label></div>
      <div class="dr-choice"><input type="radio" name="say" id="dr-say-ko" value="ko"><label for="dr-say-ko">Korean</label></div>
     </fieldset>
-    <p class="dr-voice" id="dr-voice" role="status"></p>
     <div class="dr-pair">
      <div class="dr-field"><label for="dr-pace">Time for each move</label><select id="dr-pace" aria-describedby="dr-pace-note"><option value="4">4 seconds</option><option value="6" selected>6 seconds</option><option value="8">8 seconds</option><option value="12">12 seconds</option></select><p class="dr-small" id="dr-pace-note"></p></div>
      <div class="dr-field"><label for="dr-minutes">How long</label><select id="dr-minutes"><option value="2">2 minutes</option><option value="5" selected>5 minutes</option><option value="10">10 minutes</option><option value="0">Until I stop it</option></select></div>
@@ -103,6 +103,8 @@
      <div class="dr-check"><input type="checkbox" id="dr-next-on"><label for="dr-next-on">Show what comes next</label></div>
      <div class="dr-check"><input type="checkbox" id="dr-light"><label for="dr-light">Light screen, for a bright room</label></div>
     </div>
+    </div></details>
+    <p class="dr-voice" id="dr-voice" role="status"></p>
     <p class="dr-safe" id="dr-safe"><strong>Before you start:</strong> <a href="/warm-up.html">warm up</a>, make sure there is room to kick on all sides, and stop if something hurts.</p>
     <div class="dr-buttons"><button type="submit" class="btn btn-primary btn-lg" id="dr-start" aria-describedby="dr-safe">Start</button> <button type="button" class="btn btn-secondary" id="dr-copy">Copy a link to this drill</button></div>
     <p class="dr-few" id="dr-few" role="status"></p>
