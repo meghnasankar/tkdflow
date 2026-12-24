@@ -46,7 +46,9 @@ sameAs.set('gi', ['gi', 'uniform', 'dobok']);   // not the other way round: “u
 
 /** British spelling, read as the one the pages have. The names of events keep theirs: searchEvents asks for what was typed first. */
 const BRITISH = [[/colour/gi, 'color'], [/\bcentre/gi, 'center'], [/\b(de|of)fence/gi, '$1fense'], [/\bpractis/gi, 'practic'], [/\bgrey/gi, 'gray'], [/\bfavourit/gi, 'favorit'], [/\blicence/gi, 'license'],
-  [/\borganis/gi, 'organiz'], [/\bmemoris/gi, 'memoriz'], [/\bjudgement/gi, 'judgment'], [/\bprogramme\b/gi, 'program']];
+  [/\borganis/gi, 'organiz'], [/\bmemoris/gi, 'memoriz'], [/\bjudgement/gi, 'judgment'], [/\bprogramme\b/gi, 'program'],
+  // And two words of parents: “my daughter is nervous” is the question about a child, and a bout is a match.
+  [/\b(my|our|his|her) (?:little |young |younger |older )?(?:son|daughter|kids?|boy|girl|grandson|granddaughter|grandchild)\b/gi, '$1 child'], [/\bbout(s?)\b/gi, (all, s) => (s ? 'matches' : 'match')]];
 const american = (text) => BRITISH.reduce((said, [british, ours]) => said.replace(british, ours), text);
 /** Words that ask how something began. Beside them “taekwondo” tells what is meant: its founder is not the one of this site. */
 const BEGAN = new Set(['founder', 'founders', 'founded', 'found', 'inventor', 'invented', 'creator', 'created', 'began', 'begun', 'started', 'origin', 'origins']);
@@ -281,7 +283,7 @@ function lessons(site, asked) {
     note: `The name of every move in order${named.category === 'ata' ? '' : ', in English and Korean'}, to print`, more: { href: `/${named.lessonUrl}`, text: 'Open the lesson' } }]);
   if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${titleOf(form)}: ${large ? 'large print' : 'picture chart and text'}`, ko: form.koreanName, href: `/companions/${form.id}.html${large ? '#large' : ''}`,
     note: large ? 'Big letters and pictures, to print' : 'Every movement with its picture and its words, to read or print, also in large print', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
-  const fact = formFact(site, asked, (form) => lessonItem(form, 0)) || countedOn(site, asked, (form) => lessonItem(form, 0));
+  const fact = placeIn(site, asked, (form) => lessonItem(form, 0)) || formFact(site, asked, (form) => lessonItem(form, 0)) || countedOn(site, asked, (form) => lessonItem(form, 0));
   if (fact) return { ...group('lessons', 'Form lessons', fact), told: true };
   const told = [...aboutForm(site, asked), ...firstWith(site, asked)], only = told.length === 1 ? new Set([told[0].form.id]) : null;
   if (told.length > 1) return group('lessons', 'Form lessons', told);
@@ -465,6 +467,67 @@ function countedOn(site, asked, lesson) {
   return form?.lessonUrl ? [{ ...lesson(form), note: `Only Taegeuk 1 to 8 have a number. Counted on, ${titleOf(form)} is the ${nth(n)} WT form.` }] : null;
 }
 
+/* ── a place in a form, in other words than “movement 12” ── */
+
+/** “After movement 12”, “before the 5th move”, “movement 12, what is next”. */
+const BESIDE_MOVE = /\b(after|before|follows) (?:the )?(?:(?:movement|move|step|number) |#)?(\d{1,2})(?:st|nd|rd|th)?(?: (?:movement|move|step))?\b|\b(?:movement|move|step) (\d{1,2})\b(?=.*\bnext\b)/i;
+const AROUND_NEXT = /\b(?:what|which|comes?|goes|go|is|do(?![\s-]*san)|does|i|you|we|next|movement|move|step|the|a|in|of|for|on|right|form|pattern|poomsae|tul)\b/gi;
+/** “Middle of Taegeuk 4”, “second half of Koryo”, “Koryo part 2”: the parts are those of the lesson. */
+const SOME_PART = /\b(?:part|section) (\d)\b|\b(first|second|third|fourth|fifth|sixth|last|final) (part|section|half)\b|\b(middle|beginning|ending)\b|\b(start|end)(?: of\b|$)/i;
+const AROUND_PART = /\b(?:i|we|always|keep|forget|forgot|forgetting|remember|can['’]?t|cannot|stuck|get|lost|am|at|in|from|of|the|only|just|practice|learn|repeat|show|play|me|my|how|to|does|do(?![\s-]*san)|go|goes|movements?|moves?|form|pattern|poomsae|tul)\b/gi;
+const PLAYS = 'The lesson opens there, and Play repeats it';
+/** The first and the last movement of what is asked for, and its name. */
+function partOf({ parts, moves }, [, digit, ordinal, piece, place, edge]) {
+  const ends = [...parts.slice(1).map((first) => first - 1), moves], some = (n) => ({ part: n, first: parts[n - 1], last: ends[n - 1], name: `part ${n}` });
+  if (/half/i.test(piece)) {
+    if (!/^(?:first|second|last)$/i.test(ordinal)) return null;
+    const second = parts.slice(1).sort((a, b) => Math.abs(a - 1 - moves / 2) - Math.abs(b - 1 - moves / 2))[0];   // where a part begins, not in the middle of one
+    return /first/i.test(ordinal) ? { first: 1, last: second - 1, name: 'the first half' } : { first: second, last: moves, name: 'the second half' };
+  }
+  if (/middle/i.test(place)) return { first: parts[1], last: ends.at(-2), name: 'the middle' };
+  if (/^(?:last|final)$/i.test(ordinal) || /^end/i.test(place || edge)) return some(parts.length);
+  const n = digit ? Number(digit) : ordinal ? ORDINALS.indexOf(ordinal.toLowerCase()) + 1 : 1;
+  return n > 0 && n <= parts.length ? some(n) : null;
+}
+/** The lesson at the place that is asked for, or null. */
+function placeIn(site, { text }, lesson) {
+  const at = (form, query, title, note = PLAYS) => [{ ...lesson(form), title: `${titleOf(form)}: ${title}`, href: `/${form.lessonUrl}?${query}#player`, note }];
+  const beside = BESIDE_MOVE.exec(text);
+  if (beside) {
+    const [said, way, one, other] = beside, form = oneForm(site, text.replace(said, ' '), AROUND_NEXT), n = Number(one || other);
+    if (!form || n < 1 || n > form.moves) return null;
+    if (/before/i.test(way)) return n > 1 ? at(form, `moves=${n - 1}-${n}`, `movement ${n - 1} comes before movement ${n}`) : at(form, 'pose=1', 'the ready position comes before movement 1', 'The lesson opens there.');
+    return n < form.moves ? at(form, `moves=${n}-${n + 1}`, `movement ${n + 1} comes after movement ${n}`) : at(form, `moves=${n}-${n}`, `movement ${n} is the last one`, 'After it you go back to the ready position.');
+  }
+  const piece = SOME_PART.exec(text), whole = piece && oneForm(site, text.replace(piece[0], ' '), AROUND_PART), part = whole && partOf(whole, piece);
+  if (part) return at(whole, part.part ? `part=${part.part}` : `moves=${part.first}-${part.last}`, `${part.name}, movements ${part.first} to ${part.last}`);
+  // “Koryo 12 to 15”, “Koryo moves 12-15”.
+  const [, whose, from, to] = /^(.*?\S)(?: (?:movements?|moves?|steps?))? #?(\d{1,2}) ?(?:-|–|to|until|through) ?(\d{1,2})$/i.exec(text) || [], some = whose && oneForm(site, whose, /(?!)/);
+  if (some && Number(from) > 0 && Number(from) < Number(to) && Number(to) <= some.moves) return at(some, `moves=${Number(from)}-${Number(to)}`, `movements ${Number(from)} to ${Number(to)}`);
+  // “Koryo 12”: the name is whole without the number, so that is a movement. “Taegeuk 4” is a form, and “Taegeuk 1 to 8” are eight.
+  const [, name, digits] = /^(?!.*(?: (?:to|and|or|until|through|vs)|[-–,&]) \d+$)(.*\S) #?(\d{1,2})$/i.exec(text) || [], form = name && oneForm(site, name, /(?!)/), n = Number(digits);
+  if (form && n > form.moves) return [{ ...lesson(form), note: `There is no movement ${n}: this form has ${form.moves}.` }];
+  return form && n > 0 ? at(form, `moves=${n}-${n}`, `movement ${n}`) : null;
+}
+/** “What comes after a low block”, “next move after movement 12”: in one form its list has the answer, and without a form nobody can know. Then the
+ *  page that asks for the order comes first, with a word about how to ask. Null: something else comes after something. */
+const NEXT_AFTER = /^(?:what|which|(?:the )?next|(?:the )?(?:move|movement|step))\b.*\bafter (.+)$/i;
+function nextAfter(site, { text }, options) {
+  const thing = NEXT_AFTER.exec(text.replace(/[?.!]+$/, ''))?.[1];
+  if (!thing) return null;
+  const [said, , n] = BESIDE_MOVE.exec(text) || [], numbered = said && /move|step/i.test(text) && !text.replace(said, ' ').replace(AROUND_NEXT, ' ').replace(/[^\p{L}\p{N}]/gu, '');
+  const told = said ? null : techniqueFor(site.forms, thing), form = told && new URLSearchParams(told.href.split('?')[1]).get('form');
+  if (!numbered && !told) return null;
+  if (form) {
+    const f = site.forms.find(({ id }) => id === form), item = { ...lessonItem(f, 0), title: `${titleOf(f)}: all ${f.moves} movements in order`, href: `/${f.lessonUrl}#moves-title`, note: `Look for “${told.words}” in the list. The line below it is what comes next` };
+    return { groups: [group('lessons', 'Form lessons', [item])], total: 1, note: null, empty: false };
+  }
+  const example = numbered ? (Number(n) < 30 ? `Koryo after movement ${n}` : 'Koryo after movement 12') : `What comes after ${told.words} in Taegeuk 1`;
+  return { ...lookUp(site, 'what comes next', options), note: ['Every form has its own order. Write the name of the form too, for example ', { text: example, q: example }, '.'] };
+}
+/** “20 minutes”, “I only have half an hour”: somebody has this much time, and the practice plan asks for it. */
+const TIME_ONLY = /^(?:(?:i|we|have|['’]?ve|got|only|just|a|for|in|with|practice|training|what|can|do|to) ?)*(?:[5-9]|\d\d|five|ten|fifteen|twenty|thirty|half an|an)[ -]?(?:min|mins|minutes?|hours?)(?: (?:a|per|day|every|practice|training|session|only|free|long|plan|of|time))*[?.]*$/i;
+
 /* ── the order of the groups ── */
 
 /** The pages that come before the other groups. “Low block” asks for the page that shows it step by step, and “belt order” for the belts, not for the
@@ -563,6 +626,12 @@ function lookUp(site, q, { accounts = true } = {}) {
   const asked = readAsked(q, site.spokenNames);
   if (asked.wholes.every((whole) => whole.length < (/^[a-z0-9]/.test(whole) ? 2 : 1))) return { asked, groups: [], total: 0, note: null, empty: true };
   if (ADULT_AGE.test(asked.text)) return { ...lookUp(site, 'too old', { accounts }), asked };
+  if (TIME_ONLY.test(asked.text)) return { ...lookUp(site, 'practice plan', { accounts }), asked };
+  // “Movement 12” of which form?
+  const alone = /^(?:the )?(?:movement|move|step) #?(\d{1,2})$/i.exec(asked.text)?.[1], one = alone && `Koryo ${Number(alone) <= 30 ? Number(alone) : 12}`;
+  if (alone) return { ...lookUp(site, 'all forms', { accounts }), note: ['Every form has its own numbers. Write the name of the form too, for example ', { text: one, q: one }, '.'], asked };
+  const next = nextAfter(site, asked, { accounts });
+  if (next) return { ...next, asked };
   const none = NO_PAGE.find(([pattern, , word]) => pattern.test(asked.text) && !(word && site.words.some((w) => w.names.some((name) => name.whole === word))));
   if (none) return { asked, groups: [], total: 0, note: [none[1]], known: true };
   // “Tournaments” asks for the calendar, not for the page of each state: those answer only when their place is named.

@@ -70,7 +70,6 @@
 .cp-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: .86rem; color: var(--gray-600); margin-top: 2px; }
 .cp-kihap { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--red-dark); }
 .cp-say { margin-top: 6px; line-height: 1.6; }
-@media screen { .cp-meta:empty { display: none; } }   /* a pose without a turn or a kihap */
 
 /* "Test yourself" (js/lib/test-yourself.js). The heading's row is as high as the button from the start, so nothing moves when it appears. */
 .cp-poses-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 44px; margin-bottom: 10px; scroll-margin-top: 90px; }
@@ -273,6 +272,20 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main.prints-large:not(.is-test) .cp-segment { font-size: 14pt; }
   .cp-main.prints-large:not(.is-test) .cp-part ~ .cp-head { margin-top: 5.4mm; }
   .cp-main.prints-large:not(.is-test) .cp-sheet-note { font-size: 14pt; }
+
+  /* Large print with all the words: one column, no pictures, and nothing below 14 points. In rem, as “Words only”: 1.5rem is 18 points, and more for a reader
+     who has chosen larger letters. */
+  .cp-hero.prints-large-words .cp-meta-line { display: none; }
+  .cp-hero.prints-large-words h1 { font-size: 1.85rem; }
+  .cp-main.prints-large-words:not(.is-test) > :not(.cp-note):not(.cp-print-url):not(.cp-poses) { display: none; }
+  .cp-main.prints-large-words:not(.is-test) :is(.cp-paper-note, .cp-print-url, .cp-sheet-note) { font-size: 1.17rem; line-height: 1.25; }
+  .cp-main.prints-large-words:not(.is-test) .cp-poses { font-size: 1.5rem; line-height: 1.25; }
+  .cp-main.prints-large-words:not(.is-test) .cp-poses li[id] { margin: 0; padding: 2.5mm 0; }
+  .cp-main.prints-large-words:not(.is-test) :is(.cp-head, .cp-meta, .cp-say) { font-size: inherit; line-height: inherit; }
+  .cp-main.prints-large-words:not(.is-test) .cp-ko { display: block; margin: 0; font-size: 1.17rem; }
+  .cp-main.prints-large-words:not(.is-test) .cp-poses li[id]:last-of-type { break-before: avoid; }   /* “Return to ready” is never alone on a sheet */
+  .cp-main.prints-large-words:not(.is-test) .cp-say { margin-top: .5mm; }
+  .cp-main.prints-large-words:not(.is-test) .cp-part { font-size: 1.17rem; }
 
   /* Names only, for the wall or the mat: number, English name and Korean name in three columns. The script finds the largest letters with which
      the form fits on one sheet (namesSheets in js/lib/print-chart.js reckons with these heights and widths). */

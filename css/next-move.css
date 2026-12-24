@@ -60,7 +60,9 @@
 }
 .nm-answer img { position: absolute; left: 0; top: 0; width: 84px; background: #e3e9ee; }
 .nm-words { grid-column: 2; padding: 6px 0; font-weight: 700; }
-.nm-key { display: none; }
+/* The number is for a class too: everybody calls it out, also where there is no keyboard. */
+.nm-key { position: absolute; z-index: 1; top: 6px; left: 6px; min-width: 28px; padding: 2px 6px; border-radius: 6px; background: var(--white); color: var(--navy); font-size: 1.05rem; font-weight: 700; line-height: 1.35; text-align: center; }
+@media (max-width: 639px) { .nm-key { top: 2px; left: 2px; min-width: 24px; padding: 0 5px; } }   /* beside her, not on her */
 @media (hover: hover) { .nm-answer:hover { border-color: var(--navy); } }
 .nm-keys { display: none; font-size: .88rem; }
 .nm-keys kbd { padding: 1px 6px; border: 1px solid var(--gray-300); border-radius: 6px; background: var(--gray-50); color: var(--navy); font: 700 .82rem var(--font); }
@@ -101,7 +103,6 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .nm-keys { display: block; }
-  .nm-key { display: block; position: absolute; z-index: 1; top: 6px; left: 6px; min-width: 24px; padding: 2px 6px; border-radius: 6px; background: var(--white); color: var(--navy); font-size: .88rem; font-weight: 700; text-align: center; }
 }
 /* A phone held sideways: the move that was just done stands beside the answers. */
 @media (min-width: 640px) and (max-height: 599px) {
@@ -122,4 +123,6 @@
 .nm-after { display: block; color: var(--gray-600); font-size: .92rem; }
 .nm-missed a, .nm-ways a { display: inline-block; padding: 6px 0; }
 .nm-buttons { display: grid; gap: 12px; max-width: 360px; margin: 20px 0; }
+.nm-plan p { margin-top: 8px; } .nm-plan .btn { width: 100%; max-width: 360px; } .nm-plan a { color: var(--red-dark); font-weight: 600; text-decoration: underline; display: inline-block; padding: 6px 0; }
+.nm-plan:not(:empty) { margin-bottom: 20px; }
 .nm-ways a { display: block; width: fit-content; }

@@ -3,6 +3,7 @@
 import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
 import { sayLost } from '../lib/lost-files.js';
+import { offerPlan } from '../lib/plan-marks.js';
 import { addressOf, answer, asked, formsOf, fromAddress, inWords, knownAtOnce, lastStudied, linkWords, makeRound, missed, moveAt, picture, placeWords, poseLink, question, ROUND, STYLES, stepLink, total, usable } from '../lib/next-move.js';
 
 const $ = (id) => document.getElementById(id);
@@ -83,8 +84,18 @@ function drawResult() {
   $('nm-again').textContent = round.only || way === 'start' ? 'Again' : 'Again, other questions';
   for (const id of ['nm-again', 'nm-on']) $(id).className = 'btn btn-secondary btn-lg';
   if (!again.length) $(part ? 'nm-on' : 'nm-again').className = 'btn btn-primary btn-lg';
+  drawPlan(f, again);
   const open = part ? `?part=${part}#player` : '';
   replaceChildren($('nm-ways'), h('a', { href: f.url + open }, part ? `Part ${part} of ${f.name} in the lesson` : `The lesson: ${f.name}`), h('a', { href: `/move-quiz.html?form=${f.id}` }, 'Practice the names: which move is this?'));
+}
+
+/** The missed movements for the practice plan, if this browser keeps one with this form. A round asks for a part of a form, so they are added to what the plan has. */
+let planFor = '', toPlan = null;
+function drawPlan(f, again) {
+  const place = $('nm-plan');
+  if (planFor !== f.id) { planFor = f.id; replaceChildren(place); toPlan = offerPlan(f.id, { result: place, add: true }); }
+  place.hidden = !again.length;
+  toPlan(again.map((n) => moveAt(f, n).numbers[0]).filter(Boolean), true);   // the return to ready has no number
 }
 
 /* ── One part of the page at a time ── */

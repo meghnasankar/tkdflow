@@ -154,6 +154,12 @@ test('Start leads through all ten steps, says each one once, sounds at each chan
   assert.deepEqual([...p.$('wu-over').querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')]), [['What to practice now', '/practice.html#pr-now'], ['For after practice', '#wu-after']]);
   p.$('wu-close').click(); assert.equal(p.dialog.open, false); p.$('wu-start').click(); assert.equal(p.text('wu-name'), 'March in place'); assert.equal(p.$('wu-over').hidden, true);
 });
+test('“Once more” at the end begins again in the open view, with the same choice', async (t) => {
+  const p = await page(t); p.choose('wu-short'); p.$('wu-start').click(); p.pass(LEAD + totalOf(steps) + 1); assert.equal(p.$('wu-over').hidden, false);
+  let opened = 0; p.dialog.showModal = () => { opened++; }; const said = p.said.length; p.$('wu-more').click(); await settle(1);
+  assert.equal(opened, 0, 'a view that is open cannot be opened again'); assert.equal(p.dialog.open, true); assert.equal(p.$('wu-over').hidden, true); assert.equal(p.$('wu-tools').hidden, false); assert.equal(p.doc.activeElement.id, 'wu-pause'); assert.equal(p.text('wu-clock'), '3'); assert.equal(p.held(), 1);
+  p.pass(LEAD + .4); assert.equal(p.text('wu-count'), 'Step 1 of 6'); assert.equal(p.said.length, said + 1);
+});
 test('the second tap of a double tap and an Enter that is held down do not pause what has just begun', async (t) => {
   const p = await page(t), tap = (el) => { const e = p.env.event('click', { bubbles: true }); e.detail = 1; el.dispatchEvent(e); };
   p.$('wu-start').click(); p.pass(.2); tap(p.$('wu-words')); assert.equal(p.text('wu-pause'), 'Pause'); assert.equal(p.held(), 1);

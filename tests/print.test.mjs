@@ -21,7 +21,7 @@ function open(id, hash = '') {
   env.doc.body.append(main);
   parseInto(env.doc, main, html.slice(html.indexOf('<!-- companion -->'), html.indexOf('<!-- /companion -->')));
   const $ = (s) => env.doc.querySelector(s), has = (s, name) => $(s).classList.contains(name);
-  const choose = (kind) => { for (const each of ['pictures', 'large', 'words', 'names']) $(`#cp-paper-${each}`).checked = each === kind; $('#cp-paper').dispatchEvent(env.event('change')); };
+  const choose = (kind) => { for (const each of ['pictures', 'large', 'large-words', 'words', 'names']) $(`#cp-paper-${each}`).checked = each === kind; $('#cp-paper').dispatchEvent(env.event('change')); };
   return { env, $, has, choose, all: (s) => env.doc.querySelectorAll(s) };
 }
 
@@ -38,9 +38,9 @@ test('the rows of a form are shared out so that no sheet has a single one', () =
 
 test('“Large print” stands among the choices on every sheet page, and prints the chart larger', () => {
   for (const f of forms) {
-    const labels = [...read(`companions/${f.id}.html`).matchAll(/<input type="radio" id="cp-paper-(\w+)" name="cp-paper"[^>]*>\s*([^<]+)</g)].map((m) => [m[1], m[2].trim()]);
-    assert.deepEqual(labels, [['pictures', 'With pictures'], ['large', 'Large print, with pictures'], ['words', 'Words only'], ['names', 'Names only']], f.id);
-    assert.match(read(`companions/${f.id}.html`), /<span class="cp-paper-help">“Words only” has the instruction for each movement\. For a sheet to fill in, press “Test yourself” below\.<\/span><\/fieldset>/, f.id);
+    const labels = [...read(`companions/${f.id}.html`).matchAll(/<input type="radio" id="cp-paper-([\w-]+)" name="cp-paper"[^>]*>\s*([^<]+)</g)].map((m) => [m[1], m[2].trim()]);
+    assert.deepEqual(labels, [['pictures', 'With pictures'], ['large', 'Large print, with pictures'], ['large-words', 'Large print, words only'], ['words', 'Words only'], ['names', 'Names only']], f.id);
+    assert.match(read(`companions/${f.id}.html`), /<span class="cp-paper-help">The sheets with “words only” have the instruction for each movement\. For a sheet to fill in, press “Test yourself” below\.<\/span><\/fieldset>/, f.id);
   }
   const p = open('koryo');
   choosePaper(p.$('#cp-paper')); assert.ok(p.has('.cp-main', 'prints-chart') && !p.has('.cp-main', 'prints-large'));
@@ -49,6 +49,18 @@ test('“Large print” stands among the choices on every sheet page, and prints
   p.$('.cp-main').classList.remove('is-test'); p.choose('large'); assert.ok(p.has('.cp-hero', 'prints-large'));
   p.choose('words'); for (const part of ['.cp-main', '.cp-hero']) assert.ok(!p.has(part, 'prints-chart') && !p.has(part, 'prints-large'), part);
   p.env.restore();
+});
+
+test('“Large print, words only”: 18 points and more, one column, no picture to wait for, and every instruction', () => {
+  const p = open('koryo'); let printed = 0; globalThis.window.print = () => { printed += 1; };
+  try {
+    choosePaper(p.$('#cp-paper')); p.choose('large-words');
+    for (const part of ['.cp-main', '.cp-hero']) assert.ok(p.has(part, 'prints-large-words') && !['chart', 'large', 'names'].some((kind) => p.has(part, `prints-${kind}`)), part);
+    printPage(p.$('[data-print]')); assert.equal(printed, 1, 'at once'); p.choose('words'); assert.ok(!p.has('.cp-main', 'prints-large-words'));
+  } finally { p.env.restore(); }
+  const large = '.cp-main.prints-large-words:not(.is-test)';
+  assert.match(ruleIn(print, `${large} .cp-poses`), /font-size: 1\.5rem/); for (const [, size] of print.matchAll(/prints-large-words[^{]*\{[^}]*font-size: ([\d.]+)rem/g)) assert.ok(size * 12 >= 14, `${size}rem`);
+  assert.match(ruleIn(print, `${large} > :not(.cp-note):not(.cp-print-url):not(.cp-poses)`), /display: none/);
 });
 
 /* ── names only ── */

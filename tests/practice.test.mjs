@@ -16,7 +16,7 @@ import {tickClock} from '../js/lib/lesson-audio.js';
 import {movesOf,moveAt,moveName,moveWindow,moveDone,practicePart,smallStep,PART_REST,PAUSES,COUNT} from '../js/lib/practice.js';
 import {createHandsFree,largest} from '../js/lib/hands-free.js';
 import {createLessonAudio} from '../js/lib/lesson-audio.js';
-import {partsOf} from '../js/lib/form-parts.js';
+import {partAt,partsOf} from '../js/lib/form-parts.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const forms=JSON.parse(read('data/forms.json')).filter(f=>f.lessonUrl);
@@ -270,6 +270,15 @@ test('a part repeats from its start to its end, at every speed, with and without
    assert.deepEqual(p.said.filter(t=>/^Repeating/.test(t)),[`Repeating part ${number}, ${part.words}.`],'heard once');assert.equal(p.$('lesson-offer').hidden,true);
   }finally{await p.stop();}
  }
+});
+
+test('“Practice the order: what comes next?” asks for the part that is chosen here, also by a link',async()=>{
+ const link=p=>p.env.doc.querySelectorAll('.move-panel-link a').find(a=>/^Practice the order/.test(a.textContent)).getAttribute('href');
+ let p=await page('koryo');try{
+  assert.equal(link(p),'/next-move.html?form=koryo');p.change('practice','part-2');assert.equal(link(p),'/next-move.html?form=koryo&part=2');
+  p.change('practice','all');assert.equal(link(p),'/next-move.html?form=koryo&part=all');p.change('practice','on');assert.equal(link(p),'/next-move.html?form=koryo');
+ }finally{await p.stop();}
+ for(const [search,part] of [['?part=3',3],['?moves=12-12',partAt(partsOf('koryo',lesson('koryo').poses),movesOf(lesson('koryo').poses)[12].first).n]]){p=await page('koryo',{search});try{assert.equal(link(p),`/next-move.html?form=koryo&part=${part}`,search);}finally{await p.stop();}}
 });
 
 test('a part ends when something else is chosen: another part, the whole form, a pose of another part; within the part it goes on from there',async()=>{

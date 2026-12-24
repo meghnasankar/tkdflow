@@ -388,6 +388,15 @@ test('page: the sheet is ready before the button is pressed, and new questions b
   p.select('th-form', 'won-hyo'); assert.match(p.text('th-sheet'), /Won-Hyo/); assert.ok(p.doc.documentElement.classList.contains('th-paper')); p.start(); assert.ok(!p.doc.documentElement.classList.contains('th-paper'), 'in a round the browser prints the round');
 });
 
+test('page: on paper the last sheet of a list has at least three questions: they are one box with the address below them', async (t) => {
+  for (const f of forms) {
+    const p = await open(t, `?org=${f.org}&form=${f.id}&all=1`), list = p.$('th-all-list'), end = list.querySelector('.th-all-end'), asks = (el) => el.querySelectorAll('dt').map((dt) => dt.textContent);
+    assert.equal(list.children.at(-1), end, f.id); assert.ok(asks(end).length >= 3 && asks(end).length <= 5, `${f.id}: ${asks(end).length}`); assert.ok(end.querySelector('#th-all-foot'), f.id);
+    const { total, topics } = allQuestions(questionsFor(data, glossary, f.org, f.id), forms); assert.equal(asks(list).length, total, f.id);
+    assert.deepEqual(asks(end), asks(list).slice(-asks(end).length), 'in the same order'); assert.equal(list.querySelectorAll('h3').length, topics.length, `${f.id}: each heading once`);
+  }
+});
+
 test('page: a sheet with many lines to write on is set closer, so that its questions stay on one page', async (t) => {
   const p = await open(t, '?org=itf&form=yul-gok'); let full = 0;
   for (let n = 0; n < 60; n++) { const list = p.$('th-sheet').querySelector('ol'), lines = p.$('th-sheet').querySelectorAll('.th-line').length; assert.ok(lines <= 16, String(lines)); assert.equal(list.classList.contains('is-full'), lines > 12); if (lines > 12) full += 1; p.$('th-mix').click(); }
@@ -411,7 +420,7 @@ test('page: “All … questions and answers” is a link to an address one can 
   // Safari does not keep a heading with what follows it, so the heading and its first question are one box that no sheet ends in.
   p = await open(t, '?org=itf&form=do-san&all=1'); const heads = p.$('th-all-list').querySelectorAll('h3'); assert.ok(heads.length > 5);
   for (const head of heads) { assert.equal(head.parentNode.className, 'th-all-top'); assert.equal(head.parentNode.querySelectorAll('dt').length, 1, head.textContent); }
-  assert.match(css, /\.th-all-top \{ break-inside: avoid; \}/); assert.match(css.slice(css.indexOf('@media print')), /\.th-all \.th-buttons \{ display: none; \}/);
+  assert.match(css, /\.th-all-top, \.th-all-end \{ break-inside: avoid; \}/); assert.match(css.slice(css.indexOf('@media print')), /\.th-all \.th-buttons \{ display: none; \}/);
 });
 
 test('page: files that do not arrive are named, with a way to load them again', async (t) => {

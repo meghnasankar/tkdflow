@@ -111,6 +111,16 @@ test('only the names: the rest stays readable, a tap anywhere on the row shows t
   p.env.restore();
 });
 
+test('all the words: only the picture stays, so nothing tells the name; the choice “only the names” says what still does', async () => {
+  const p = await open(); p.toggle.click(); p.choose('words');
+  assert.deepEqual(p.sees(2), []); assert.ok(visible(p.$('#pose-2 .cp-fig')), 'the picture is there'); assert.equal(p.saved().hide, 'words');
+  assert.ok(p.$('.cp-main').classList.contains('hides-all'), 'the sheet of paper has no pictures: only numbers and lines');
+  p.button(2).click(); assert.deepEqual(p.sees(2), ['.cp-name', '.cp-say', '.cp-turn']); assert.deepEqual(p.sees(3), []);
+  p.choose('all'); assert.ok(!visible(p.$('#pose-3 .cp-fig')));
+  assert.match(p.$('label[for="cp-hide-names"]').textContent, /the instruction stays, and it tells a part of the answer/); assert.match(p.$('#cp-test').textContent, /The sheet itself has no pictures/);
+  p.env.restore();
+});
+
 test('the picture alone is a hint for the next pose: a second press takes it away, the next pose has none, and showing the pose shows both', async () => {
   const p = await open(), hint = p.$('#cp-hint'), next = p.$('#cp-next'), picture = (n) => visible(p.$(`#pose-${n} .cp-fig`));
   p.toggle.click();
@@ -314,6 +324,7 @@ test('starting the test brings its heading to the top, so that the explanation i
 test('saved data that is broken or from another lesson is dropped', () => {
   for (const text of [null, '', '{', '[]', '7', 'null']) assert.deepEqual(parseSaved(text, 20), { on: false, hide: 'all', shown: new Set(), unsure: new Set(), last: 0 }, String(text));
   assert.deepEqual(parseSaved('{"on":true,"shown":[1,99,"2",0],"unsure":"3","last":21}', 20), { on: true, hide: 'all', shown: new Set([1]), unsure: new Set(), last: 0 });
+  for (const hide of ['all', 'words', 'names']) assert.equal(parseSaved(JSON.stringify({ hide }), 20).hide, hide, 'the choice is there again after a reload'); assert.equal(parseSaved('{"hide":"x"}', 20).hide, 'all');
   assert.equal(nextHidden(3, new Set([3]), 2), 1, 'from the front again');
   assert.equal(nextHidden(3, new Set([1, 2, 3]), 0), 0);
 });

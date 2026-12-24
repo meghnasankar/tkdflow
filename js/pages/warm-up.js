@@ -114,7 +114,7 @@ function start() {
   changed = performance.now();
   now = steps(); shown = ''; step = null;
   tone.allow(); callFigure();
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
   run = createRun(now, clock.now);
   view?.rest(false); setPaused(false); $('wu-pause').focus();
   stopTimer(); timer = setInterval(tick, 200);
@@ -124,7 +124,7 @@ function ended() {
   changed = performance.now();
   run = null; stopTimer(); lock.hold(false); view?.rest(true); $('wu-said').textContent = '';
 }
-$('wu-start').addEventListener('click', start);
+for (const id of ['wu-start', 'wu-more']) $(id).addEventListener('click', start);   // “Once more” begins again in the open view
 $('wu-pause').addEventListener('click', () => { tone.allow(); setPaused(!run.paused); });
 $('wu-skip').addEventListener('click', () => { tone.allow(); run.next(); tick(); });
 $('wu-back').addEventListener('click', () => { tone.allow(); run.back(); tick(); });

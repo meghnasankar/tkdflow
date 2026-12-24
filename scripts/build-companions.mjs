@@ -137,8 +137,9 @@ const testHead = (id) => `<div class="cp-poses-head" id="test"><h2 id="cp-poses-
 <p>Say or do the next move. Then tap its line to see it. Need a hint? “Picture” shows the next one without its words.</p>
 <fieldset><legend>What to hide</legend>
 <label for="cp-hide-all"><input type="radio" id="cp-hide-all" name="cp-hide" value="all" checked> Everything: picture, name, instruction, turn and kihap</label>
-<label for="cp-hide-names"><input type="radio" id="cp-hide-names" name="cp-hide" value="names"> Only the names</label></fieldset>
-<p class="cp-test-print"><button type="button" class="btn btn-secondary" data-print hidden>Print the test sheet</button> <span>While the test is on, the page prints as a sheet to fill in, for one learner or a class: an empty line for each picture.</span></p>
+<label for="cp-hide-words"><input type="radio" id="cp-hide-words" name="cp-hide" value="words"> All the words: only the picture stays</label>
+<label for="cp-hide-names"><input type="radio" id="cp-hide-names" name="cp-hide" value="names"> Only the names: the instruction stays, and it tells a part of the answer</label></fieldset>
+<p class="cp-test-print"><button type="button" class="btn btn-secondary" data-print hidden>Print the test sheet</button> <span>While the test is on, the page prints as a sheet to fill in, for one learner or a class: an empty line for each picture. The sheet itself has no pictures.</span></p>
 <p class="cp-test-plan">Is a belt test coming up? <a href="/belt-test.html?form=${id}#bt-plan">Open the checklist for this form</a></p>
 <p class="cp-test-plan">With answers to choose from: <a href="/next-move.html?form=${id}">What comes next?</a></p>
 </div>
@@ -216,7 +217,7 @@ export function renderCompanion(c) {
   const firstKihap = c.rows.find((r) => r.kihap);
   const rows = c.rows.map((r) => `<li id="pose-${r.n}">${partLine(c, r)}${figure(r)}<p class="cp-head"><b class="cp-no">${numberMarkup(r.no)}</b> <a href="${c.lessonUrl}?pose=${r.n}#player">${esc(r.label)}</a> <span class="cp-name"${countOf(c.rows, r)}>${esc(r.name)}</span>${r.also ? ` <span class="cp-also">(${esc(r.also)})</span>` : ''}`
     + (r.names.length ? ` <span class="cp-ko">${r.names.map(({ text, lang, own }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : own ? `<b class="cp-own">${esc(text)}</b>` : esc(text))).join('')}</span>` : '') + '</p>'
-    + `<p class="cp-meta">${[r.turn && `<span class="cp-turn">${esc(r.turn)}</span>`, r.kihap && '<span class="cp-kihap">Kihap</span>', r === firstKihap && `<span class="cp-meaning">${KIHAP}</span>`].filter(Boolean).join(' ')}</p>`
+    + [[r.turn && `<span class="cp-turn">${esc(r.turn)}</span>`, r.kihap && '<span class="cp-kihap">Kihap</span>', r === firstKihap && `<span class="cp-meaning">${KIHAP}</span>`].filter(Boolean).join(' ')].map((meta) => (meta ? `<p class="cp-meta">${meta}</p>` : '')).join('')
     + `<p class="cp-say">${esc(r.say)}</p></li>`).join('\n');
   // With these a form or two would need one sheet of paper more. The ITF patterns had the text about the name before, and have the room for it.
   const screen = c.category === 'itf' ? '' : ' cp-screen';
@@ -232,9 +233,10 @@ export function renderCompanion(c) {
 <fieldset class="cp-paper" id="cp-paper" hidden><legend>On paper</legend>
 <label for="cp-paper-pictures"><input type="radio" id="cp-paper-pictures" name="cp-paper" value="pictures" checked> With pictures</label>
 <label for="cp-paper-large"><input type="radio" id="cp-paper-large" name="cp-paper" value="large"> Large print, with pictures</label>
+<label for="cp-paper-large-words"><input type="radio" id="cp-paper-large-words" name="cp-paper" value="large-words"> Large print, words only</label>
 <label for="cp-paper-words"><input type="radio" id="cp-paper-words" name="cp-paper" value="words"> Words only</label>
 <label for="cp-paper-names"><input type="radio" id="cp-paper-names" name="cp-paper" value="names"> Names only</label>
-<span class="cp-paper-help">“Words only” has the instruction for each movement. For a sheet to fill in, press “Test yourself” below.</span></fieldset>
+<span class="cp-paper-help">The sheets with “words only” have the instruction for each movement. For a sheet to fill in, press “Test yourself” below.</span></fieldset>
 <p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All sheets</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this sheet</button></p>
 </div></div>
 <div class="container cp-main prints-chart">

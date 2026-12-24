@@ -10,7 +10,7 @@ const imagesOf = (chart) => [...chart.querySelectorAll('.cp-fig img')];
 const isThere = (img) => img.complete && img.naturalWidth > 0, hasFailed = (img) => img.complete && !img.naturalWidth;
 
 /* While the test is on, the page prints as a sheet to fill in, without pictures. */
-const wantsChart = (chart) => !!chart && !chart.classList.contains('is-test') && !['words', 'names'].some((kind) => document.querySelector(`#cp-paper-${kind}`)?.checked);
+const wantsChart = (chart) => !!chart && !chart.classList.contains('is-test') && !['words', 'large-words', 'names'].some((kind) => document.querySelector(`#cp-paper-${kind}`)?.checked);
 
 /** A chart needs its pictures. One or two that cannot be loaded leave an empty place; with more, or while some are still on their way, the
     words are the better print. */
@@ -102,12 +102,12 @@ function firstPoses(poses, kind, noted) {
   return sheetRows(poses, kind, noted).map((rows) => { const first = next; next += rows * LAYOUT[kind].row; return first; });
 }
 
-/** The choice beside the Print button: “With pictures”, “Large print”, “Words only” or “Names only”. */
+/** The choice beside the Print button: “With pictures”, “Large print” with pictures or with all the words, “Words only” or “Names only”. */
 export function choosePaper(paper) {
   const chart = document.querySelector('.cp-main'), hero = document.querySelector('.cp-hero'), chosen = (kind) => paper.querySelector(`#cp-paper-${kind}`).checked, count = chart.querySelectorAll('.cp-poses li[id]').length;
   const print = (...kinds) => {
     const sheet = chart.classList.contains('is-test');   // the head of the sheet to fill in is not the head of a chart
-    for (const name of ['chart', 'large', 'names']) {
+    for (const name of ['chart', 'large', 'large-words', 'names']) {
       chart.classList.toggle(`prints-${name}`, kinds.includes(name));
       hero.classList.toggle(`prints-${name}`, kinds.includes(name) && !sheet);
     }
@@ -115,7 +115,7 @@ export function choosePaper(paper) {
   const apply = () => {
     if (chosen('large') && !hero.querySelector('.cp-on-large')) markSheets(chart, 'large', firstPoses(count, 'large', !!chart.querySelector('.cp-sheet-note')));
     if (chosen('names') && !hero.querySelector('.cp-on-names')) markNames(chart);
-    if (chosen('names')) print('names'); else print(!chosen('words') && 'chart', chosen('large') && 'large');
+    if (chosen('names')) print('names'); else if (chosen('large-words')) print('large-words'); else print(!chosen('words') && 'chart', chosen('large') && 'large');
     chart.classList.remove('lacks-pictures');
   };
   // The second sheet of a chart says which form it belongs to, and begins a row earlier where the last row would stand alone.

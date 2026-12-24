@@ -60,7 +60,7 @@ const FIRST={
  'front kick':'pages /techniques/front-kick.html',kick:'techniques /techniques.html?q=front+kick','back stance':'pages /techniques/back-stance.html',chagi:'words /glossary.html#chagi',
  timer:'pages /scoreboard.html',scoreboard:'pages /scoreboard.html',referee:'pages /referee-guide.html',tournaments:'pages /competitions.html',videos:'pages /videos.html',print:'pages /companions.html',beginner:'pages /start-here.html',glossary:'pages /glossary.html',
  ages:'pages /about.html#age-policy','how old':'pages /about.html#age-policy',privacy:'pages /about.html#privacy',contact:'pages /about.html#contact','delete my account':'pages /about.html#delete-account',password:'pages /auth.html','sign up':'pages /auth.html',account:'pages /auth.html',
- 'breaking boards':'words /glossary.html#gyeokpa','practice sheet':'pages /companions.html','for teachers':'pages /school-forms.html','how long is a round':'pages /scoreboard.html','slow motion':'pages /start-here.html#sh-tools',
+ 'breaking boards':'words /glossary.html#gyeokpa','practice sheet':'pages /companions.html','for teachers':'pages /school-forms.html','how long is a round':'pages /scoreboard.html#sb-rules','slow motion':'pages /start-here.html#sh-tools',
  uniform:'words /glossary.html#dobok','high section':'words /glossary.html#eolgul','korean numbers':'pages /glossary.html#g-counting','count to 10 in korean':'pages /glossary.html#g-counting',flashcards:'pages /words.html','what to bring':'pages /first-tournament.html#ft-parents-bring',cost:'pages /first-tournament.html#ft-parents-cost','how much does it cost':'pages /first-tournament.html#ft-parents-cost','entry fee':'pages /first-tournament.html#ft-parents-cost',
  'is it safe':'pages /first-tournament.html#ft-parents-safe','is taekwondo safe':'pages /first-tournament.html#ft-parents-safe','is it safe for kids':'pages /first-tournament.html#ft-parents-safe','is taekwondo dangerous':'pages /first-tournament.html#ft-parents-safe',hurt:'pages /first-tournament.html#ft-parents-safe','kicked in the head':'pages /first-tournament.html#ft-parents-safe',concussion:'pages /first-tournament.html#ft-parents-concussion',
  'sparring gear':'pages /first-tournament.html#ft-s4-gear','what to pack':'pages /first-tournament.html#ft-s4','first sparring match':'pages /first-tournament.html#ft-match',hogu:'words /glossary.html#hogu','body protector':'words /glossary.html#hogu',headgear:'words /glossary.html#meori-bohodae','head kick allowed':'pages /first-tournament.html#ft-parents-safe','am i allowed to kick to the head':'pages /first-tournament.html#ft-parents-safe',
@@ -203,7 +203,34 @@ const ASKED={
  'what does the referee say':'/referee-guide.html#rg-commands','referee commands':'/referee-guide.html#rg-commands','referee calls':'/referee-guide.html#rg-commands','what does the referee shout':'/referee-guide.html#rg-commands',
  scared:'/first-tournament.html#ft-match-nervous',nervous:'/first-tournament.html#ft-match-nervous',afraid:'/first-tournament.html#ft-match-nervous','my child is scared':'/first-tournament.html#ft-match-nervous',cup:'/first-tournament.html#ft-s4-gear',
  'turn around':'/glossary.html#dwiro-dora','class commands':'/glossary.html#g-commands',
+ // a place in a form, what comes next, paper, the clock, and a parent beside the ring
+ 'what comes after movement 12':'/next-move.html','next move after low block':'/next-move.html','blank sheet':'/companions.html','middle of taegeuk 4':'/taegeuk-4.html?moves=5-14#player',
+ 'loop':'/start-here.html#sh-tools','repeat a part':'/start-here.html#sh-tools','my daughter is nervous':'/first-tournament.html#ft-match-nervous','nervous before a tournament':'/first-tournament.html#ft-match-nervous',
+ 'how long is a bout':'/first-tournament.html#ft-match-olympic-win','quiz':'/move-quiz.html','20 minutes':'/practice-plan.html','koryo 12':'/koryo.html?moves=12-12#player',
+ 'empty sheet':'/companions.html','sheet to fill in':'/companions.html','fill in the blanks':'/companions.html','write down the moves':'/companions.html',
+ 'test sheet':'/companions.html','exam questions':'/theory.html','slower':'/start-here.html#sh-tools','speed':'/start-here.html#sh-tools',
+ 'no sound':'/start-here.html#sh-tools','turn off the voice':'/start-here.html#sh-tools','from behind':'/start-here.html#sh-tools','see it from the back':'/start-here.html#sh-tools',
+ 'count out loud':'/start-here.html#sh-tools','order of the moves':'/next-move.html','names of the moves':'/move-quiz.html','phone to tv':'/start-here.html#sh-tv',
+ 'cast from android':'/start-here.html#sh-tv','starting again':'/start-here.html#sh-path-returning','back after 20 years':'/start-here.html#sh-path-returning','what should i do today':'/practice-plan.html',
+ 'no time':'/practice-plan.html','how long to learn a form':'/practice-plan.html','5 minute warm up':'/warm-up.html','stretch before practice':'/warm-up.html',
+ 'practice without a partner':'/drill.html','coach chair':'/first-tournament.html#ft-parents-ring','who can sit in the coach chair':'/first-tournament.html#ft-parents-ring','can i coach my child':'/first-tournament.html#ft-parents-ring',
+ 'video review':'/first-tournament.html#ft-parents-ring','local tournament rules':'/first-tournament.html#ft-levels-local','small tournament':'/first-tournament.html#ft-levels-local','taegeuk 4 12':'/taegeuk-4.html?moves=12-12#player',
+ 'what comes after movement 12 in koryo':'/koryo.html?moves=12-13#player','what comes before movement 5 in taegeuk 2':'/taegeuk-2.html?moves=4-5#player','second half of koryo':'/koryo.html?moves=16-30#player','last part of koryo':'/koryo.html?part=6#player',
+ 'end of taegeuk 3':'/taegeuk-3.html?part=4#player','beginning of taegeuk 5':'/taegeuk-5.html?part=1#player','my son is nervous':'/first-tournament.html#ft-match-nervous','what comes after low block in taegeuk 1':'/taegeuk-1.html#moves-title',
+ 'how long is a round for kids':'/scoreboard.html#sb-rules','half an hour':'/practice-plan.html','large print with words':'/companions.html','koryo 40':'/koryo.html',
+ 'koryo move 12 to 15':'/koryo.html?moves=12-15#player','koryo 12-15':'/koryo.html?moves=12-15#player','last move of koryo':'/koryo.html?moves=30-30#player','chon-ji 3':'/chon-ji.html?moves=3-3#player',
+ 'taegeuk 1 to 8':'/taegeuk-1.html','songahm 2':'/songahm-2.html','movement 12':'/forms.html','nervous before a belt test':'/belt-test.html',
+ 'middle of a form':'/start-here.html#sh-tools',
 };
+test('a place in a form: only a movement it has, and who names no form is asked for it',()=>{
+ const item=q=>find(q).groups[0]?.items[0],note=q=>(find(q).note||[]).map(p=>p.text||p).join('');
+ assert.match(item('koryo 12').title,/^Koryo: movement 12$/);assert.equal(item('koryo 40').note,'There is no movement 40: this form has 30.');
+ assert.match(item('what comes after movement 30 in koryo').title,/movement 30 is the last one/);assert.match(item('before movement 1 in koryo').href,/\?pose=1#player$/);
+ for(const q of ['what comes after movement 12','next move after low block','movement 12'])assert.match(note(q),/^Every form has its own .*Write the name of the form too, for example /,q);
+ for(const q of ['taegeuk 1 to 8','taegeuk 1 and 2','taegeuk 4','koryo 2024'])assert.doesNotMatch(item(q).href,/moves=/,q);
+ // Every part that the search names is one that the lesson opens.
+ for(const f of index.forms.filter(f=>f.lessonUrl)){assert.equal(f.parts[0],1,f.id);assert.ok(f.parts.every((n,i)=>!i||n>f.parts[i-1])&&f.parts.at(-1)<=f.moves,f.id);}
+});
 test('what beginners and parents ask leads to the place with the answer, first of all',()=>{
  for(const [q,want] of Object.entries(ASKED)){const g=find(q).groups[0];assert.equal(g?.items[0].href,want,q);}
 });

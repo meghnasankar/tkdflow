@@ -86,7 +86,7 @@
 .th-all h2 { margin-bottom: 8px; font-size: 1.6rem; }
 .th-all .th-buttons { margin: 14px 0 8px; }
 .th-all h3 { margin: 26px 0 4px; font-size: 1.2rem; }
-.th-all-top { break-inside: avoid; }
+.th-all-top, .th-all-end { break-inside: avoid; }
 .th-all dl { margin: 0; }
 .th-all dl div { padding: 9px 0; border-bottom: 1px solid var(--gray-200); overflow-wrap: anywhere; break-inside: avoid; }
 .th-all dt { color: var(--gray-800); }

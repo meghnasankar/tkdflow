@@ -21,7 +21,7 @@ export function parseSaved(text, count) {
   try { saved = JSON.parse(text); } catch { /* treated as nothing saved */ }
   const numbers = (list) => new Set(Array.isArray(list) ? list.filter((n) => Number.isInteger(n) && n >= 1 && n <= count) : []);
   return {
-    on: saved?.on === true, hide: saved?.hide === 'names' ? 'names' : 'all',
+    on: saved?.on === true, hide: ['names', 'words'].includes(saved?.hide) ? saved.hide : 'all',
     shown: numbers(saved?.shown), unsure: numbers(saved?.unsure), last: [...numbers([saved?.last])][0] || 0,
   };
 }
@@ -100,13 +100,14 @@ export function setUpTest(toggle) {
 
   /* Everything hidden gets the hidden attribute: nobody finds it, with eyes, a screen reader or the search of the browser. */
   function paintRow(n) {
-    const { on } = state, shown = !on || state.shown.has(n), rest = shown || state.hide === 'names';
+    // “Only the names” leaves the instruction, which says much of the answer; “All the words” leaves only the picture.
+    const { on } = state, shown = !on || state.shown.has(n), rest = shown || state.hide === 'names', picture = rest || state.hide === 'words';
     const button = part(n, 'pose-btn'), actions = part(n, 'row-actions');
     row(n).querySelector('.cp-head a').hidden = on;
     part(n, 'head').hidden = !shown;
-    part(n, 'fig').hidden = !rest && n !== hinted;
+    part(n, 'fig').hidden = !picture && n !== hinted;
     part(n, 'say').hidden = !rest;
-    part(n, 'meta').hidden = !rest || (on && !part(n, 'turn') && !part(n, 'kihap'));
+    if (part(n, 'meta')) part(n, 'meta').hidden = !rest;   // only a pose with a turn or a kihap has this line
     if (!button) return;
     button.hidden = !on;
     actions.hidden = !on || !shown;
@@ -134,7 +135,7 @@ export function setUpTest(toggle) {
     if (hinted !== n) hinted = 0;
     if (on && !part(1, 'pose-btn')) rows.forEach((_, i) => addControls(i + 1));
     main.classList.toggle('is-test', on);
-    main.classList.toggle('hides-all', on && state.hide === 'all');
+    main.classList.toggle('hides-all', on && state.hide !== 'names');   // for the sheet of paper, which has no pictures
     rows.forEach((li, i) => { paintRow(i + 1); li.classList.toggle('is-next', on && i + 1 === n); });
     toggle.textContent = on ? 'Stop the test' : 'Test yourself';
     heroPrint.textContent = on ? 'Print the test sheet' : printLabel;
@@ -148,8 +149,8 @@ export function setUpTest(toggle) {
       const [, movement, rest] = /^(movements? )?(.*)$/.exec(n === 1 ? 'the start' : n === count ? 'the end' : spoken(n));
       next.replaceChildren(`${n === state.last + 1 ? 'Show' : 'Go to'} `, movement ? h('span', { class: 'cp-word', text: movement }) : '', rest);
     } else next.textContent = unsure.size ? 'See your list' : 'Finish';
-    // With only the names hidden every picture is there already.
-    hint.hidden = !n || state.hide === 'names';
+    // With only the words or the names hidden every picture is there already.
+    hint.hidden = !n || state.hide !== 'all';
     hint.setAttribute('aria-pressed', String(!!n && n === hinted));
     if (on && n) part(n, 'fig').querySelector('img').loading = 'eager';   // the next answer is there when it is asked for
     toList.textContent = `Your list: ${unsure.size}`; toList.disabled = !unsure.size;   // an empty list is no place to go: it would look like an answer
@@ -191,7 +192,7 @@ export function setUpTest(toggle) {
     state.shown.add(n);
     state.last = n;
     paint();
-    const rest = state.hide === 'all' ? [words(n, 'turn').replace(/^\W+/, ''), words(n, 'kihap')].filter(Boolean).map((t) => ` ${t}.`).join('') + ` ${words(n, 'say')}` : '';
+    const rest = state.hide !== 'names' ? [words(n, 'turn').replace(/^\W+/, ''), words(n, 'kihap')].filter(Boolean).map((t) => ` ${t}.`).join('') + ` ${words(n, 'say')}` : '';
     status.textContent = `${labels[n - 1]}: ${words(n, 'name')}.${rest}`;
     bringIntoView(n);
   }

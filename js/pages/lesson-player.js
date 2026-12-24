@@ -208,6 +208,8 @@ function showChoice(){
  $('practice').value=practice;
  for(const id of ['range-from','range-to']){$(id).parentNode.hidden=practice!=='range';if(own)$(id).value=String(own[id.slice(6)]);}
  const bar=$('part-bar'),some=area();bar.hidden=!some||!!some.whole;
+ // “Practice the order” asks for the part that is practiced here.
+ const order=[...document.querySelectorAll('.move-panel-link a')].find(a=>a.getAttribute('href').startsWith('/next-move.html'));if(order)order.setAttribute('href',`/next-move.html?form=${LESSON.id}${some?`&part=${some.whole?'all':partAt(parts,moves[some.from].first).n}`:''}`);
  if(!bar.hidden){const at=n=>(n/DURATION).toFixed(4);bar.style.setProperty('--part-from',at(moveWindow(MOTION,moves[some.from],sounds).start));bar.style.setProperty('--part-to',at(moveWindow(MOTION,moves[some.to],sounds).stop));}
 }
 function setPractice(value,cause='part'){

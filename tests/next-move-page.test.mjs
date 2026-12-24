@@ -7,13 +7,14 @@ import { parseInto } from './helpers/mini-html.mjs';
 import { asked, formsOf, inWords, moveAt, stepLink } from '../js/lib/next-move.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const html = read('next-move.html'), forms = formsOf(JSON.parse(read('data/next-move.json'))), KEY = 'tkdflow.next-move.v1';
+const html = read('next-move.html'), forms = formsOf(JSON.parse(read('data/next-move.json'))), KEY = 'tkdflow.next-move.v1', PLAN = 'tkdflow.practicePlan.v1';
 const until = async (ok, what) => { for (let i = 0; i < 1000; i++) { if (ok()) return; await new Promise((done) => setTimeout(done, 5)); } assert.fail(`never happened: ${what}`); };
 
 let close = null;
-async function page(t, { url = '/next-move.html', session = {}, state = null, storage = true, missing = false } = {}) {
+async function page(t, { url = '/next-move.html', session = {}, plan = null, state = null, storage = true, missing = false } = {}) {
   close?.();
   const env = installDom({ url: `https://tkdflow.com${url}`, session }), { doc, win } = env, asked = [];
+  if (plan) globalThis.localStorage.setItem(PLAN, JSON.stringify(plan));
   parseInto(doc, doc.body, html.slice(html.indexOf('<main'), html.indexOf('</main>') + 7));
   const saved = ['history', 'fetch', 'scrollTo', 'Image'].map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]);
   close = () => { close = null; env.restore(); for (const [name, d] of saved) if (d) Object.defineProperty(globalThis, name, d); else delete globalThis[name]; };
@@ -99,6 +100,24 @@ test('the end leads on: the next part, and after the last one the whole form, mi
 test('keys: 1 to 3 answer, Enter goes on; a button that has the focus is not pressed twice', async (t) => {
   const p = await begin(t, { url: '/next-move.html?form=taegeuk-1&part=1' }); p.key('4'); assert.equal(p.item().picked, undefined);
   p.key(String(p.item().options.indexOf(2) + 1)); assert.equal(p.item().picked, 2); p.key('Enter', p.$('nm-next')); assert.equal(p.round().at, 0); p.key('Enter'); assert.equal(p.round().at, 1);
+});
+
+test('the numbers 1, 2, 3 stand on the pictures of every screen, so that a class can call them out', async (t) => {
+  const p = await begin(t, { url: '/next-move.html?form=taegeuk-1&part=1' }); assert.deepEqual(p.buttons().map((b) => b.querySelector('.nm-key').textContent), ['1', '2', '3']);
+  assert.doesNotMatch(css, /\.nm-key \{[^}]*display: none/); assert.match(css.slice(0, css.indexOf('@media (hover: hover) and (pointer: fine)')), /\.nm-key \{[^}]*font-size: 1\.05rem/);
+});
+
+const planOf = (form, marks) => ({ version: 1, choice: { forms: { [form]: 'new' }, aim: 'none', date: '', days: [1, 3], minutes: 20, from: '2026-12-24' }, start: '2026-12-24', kept: [], done: [], ...(marks && { marks: { [form]: marks } }) });
+const toPlan = (p) => p.doc.querySelector('.cp-to-plan'), keptMarks = () => JSON.parse(globalThis.localStorage.getItem(PLAN)).marks;
+test('missed places go into the practice plan with one press, never by themselves, and the marks that are there stay', async (t) => {
+  const p = await begin(t, { url: '/next-move.html?form=taegeuk-3&part=2', plan: planOf('taegeuk-3', [2, 19]) }), form = forms.find((f) => f.id === 'taegeuk-3'), number = moveAt(form, p.item().n).numbers[0];
+  p.answer(false); p.press('nm-next'); p.finish(); await until(() => toPlan(p), 'the button is there');
+  assert.deepEqual(keptMarks(), { 'taegeuk-3': [2, 19] }, 'nothing without the press'); assert.equal(toPlan(p).textContent, 'Keep for my practice plan'); p.press(toPlan(p));
+  assert.deepEqual(keptMarks(), { 'taegeuk-3': [2, number, 19].sort((a, b) => a - b) }); assert.match(p.$('nm-plan').querySelector('[role="status"]').textContent, /^Kept in your practice plan: movements 2/);
+});
+test('nothing missed, no plan, or a plan with other forms: nothing is offered, and no marks are taken out', async (t) => {
+  let p = await begin(t, { url: '/next-move.html?form=taegeuk-3&part=2', plan: planOf('taegeuk-3', [2]) }); p.finish(); await until(() => toPlan(p), 'loaded'); assert.ok(p.$('nm-plan').hidden && toPlan(p).hidden); assert.deepEqual(keptMarks(), { 'taegeuk-3': [2] });
+  for (const plan of [null, planOf('koryo')]) { p = await begin(t, { url: '/next-move.html?form=taegeuk-3&part=2', plan }); p.answer(false); p.press('nm-next'); p.finish(); await new Promise((done) => setTimeout(done, 60)); assert.equal(toPlan(p), null); assert.equal(p.$('nm-plan').children.length, 0); }
 });
 
 test('the second tap of a double tap does not answer the next question', async (t) => {
