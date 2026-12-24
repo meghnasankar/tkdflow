@@ -1,4 +1,4 @@
-/* "Practice plan for a test or tournament" (practice-plan.html): which form comes on which day. No page in this file, tested in Node.
+/* "Practice plan, day by day" (practice-plan.html): which form comes on which day. No page in this file, tested in Node.
 
    A choice says which forms, how well each is known, the day of the test, the days of the week and the minutes. The plan is worked out from it again
    each time, so the same choice always gives the same plan, and only the choice and what is done has to be kept.

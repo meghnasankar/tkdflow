@@ -45,7 +45,7 @@
       <ul class="nav-links" id="site-nav">
         <li><a href="/" data-nav="home">Home</a></li>
         <li><a href="/forms.html" data-nav="forms">Forms Library</a></li>
-        <li><a href="/practice.html" data-nav="practice" class="active" aria-current="page">Practice <span class="nav-note">Words, belts, tests, class tools</span></a></li>
+        <li><a href="/practice.html" data-nav="practice" class="active" aria-current="page">Practice <span class="nav-note">Games, words, belts, class tools</span></a></li>
         <li><a href="/community.html" data-nav="community">Community</a></li>
         <li><a href="/competitions.html" data-nav="events">Events</a></li>
         <li><a href="/referee-guide.html" data-nav="referee">Referee training</a></li>
@@ -64,8 +64,8 @@
   <h2 id="pr-today-title" tabindex="-1">Practice now</h2>
   <div class="pt-plan" id="pt-plan" hidden><h3>Your practice plan</h3></div>
   <form class="pt-make" id="pt-make" action="/practice.html" autocomplete="off">
-   <p class="pt-lead" id="pt-lead">Choose, and get four to six steps, one after the other.</p>
-   <fieldset class="pt-row"><legend>How long?</legend><label class="pt-pick" for="pt-10"><input type="radio" name="pt-minutes" id="pt-10" value="10" autocomplete="off"><span>10 minutes</span></label><label class="pt-pick" for="pt-20"><input type="radio" name="pt-minutes" id="pt-20" value="20" autocomplete="off" checked><span>20 minutes</span></label><label class="pt-pick" for="pt-30"><input type="radio" name="pt-minutes" id="pt-30" value="30" autocomplete="off"><span>30 minutes</span></label></fieldset>
+   <p class="pt-lead" id="pt-lead">Choose, and get your steps, one after the other.</p>
+   <fieldset class="pt-row"><legend>How long?</legend><label class="pt-pick" for="pt-5"><input type="radio" name="pt-minutes" id="pt-5" value="5" autocomplete="off"><span><b>5</b> minutes</span></label><label class="pt-pick" for="pt-10"><input type="radio" name="pt-minutes" id="pt-10" value="10" autocomplete="off"><span><b>10</b> minutes</span></label><label class="pt-pick" for="pt-20"><input type="radio" name="pt-minutes" id="pt-20" value="20" autocomplete="off" checked><span><b>20</b> minutes</span></label><label class="pt-pick" for="pt-30"><input type="radio" name="pt-minutes" id="pt-30" value="30" autocomplete="off"><span><b>30</b> minutes</span></label></fieldset>
    <p class="pt-field"><label for="pt-form">Which form?</label>
     <select id="pt-form">
       <option value="">I have no form yet</option>
@@ -99,15 +99,17 @@
        <option value="songahm-3">Songahm 3</option>
       </optgroup>
     </select></p>
-   <p class="pt-field" id="pt-part-field"><label for="pt-part" id="pt-part-label">How much of it?</label><select id="pt-part" disabled><option value="0">Stances, blocks and kicks</option></select></p>
+   <p class="pt-field" id="pt-part-field" hidden><label for="pt-part" id="pt-part-label">How much of it?</label><select id="pt-part" disabled><option value="0">Stances, blocks and kicks</option></select></p>
    <p class="pt-start"><button type="submit" class="btn btn-primary" id="pt-put" disabled>Show the steps</button></p>
   </form>
   <div class="pt-open" id="pt-open" hidden>
    <p class="pt-about" id="pt-about" role="status"></p>
    <p class="pt-buttons"><a class="btn btn-primary" id="pt-go" href="/warm-up.html"></a> <button type="button" class="btn btn-secondary" id="pt-other">Choose something else</button></p>
    <ol class="pt-steps" id="pt-steps" role="list"></ol>
+   <p class="pt-small" id="pt-calm" hidden>Five minutes are too short for a cool-down step. At the end, walk slowly until you breathe calmly.</p>
    <p class="pt-small">Make sure that there is room to kick, and stop if something hurts. The minutes are a guide. You decide when to go on to the next step.</p>
    <p class="pt-small" id="pt-kept"></p>
+   <p class="pt-small pt-often" id="pt-often">Practice like this on several days a week? <a href="/practice-plan.html">Make a plan</a></p>
   </div>
  </section>
  <script src="/js/today-line.js"></script>
@@ -117,12 +119,12 @@
   <section aria-labelledby="pr-now">
    <h2 id="pr-now">Exercises</h2>
    <ul>
-    <li><a href="/warm-up.html">Warm up: six minutes, step by step</a></li>
+    <li><a href="/warm-up.html">Warm up: three or six minutes, with a clock</a></li>
     <li><a href="/forms.html">Form lessons: whole, or part by part</a></li>
-    <li><a href="/next-move.html">What comes next? For a form you have seen a few times</a></li>
+    <li><a href="/next-move.html">What comes next? A game with pictures of a form</a></li>
     <li><a href="/drill.html">Call the moves: a voice calls kicks and blocks, you do them</a></li>
-    <li><a href="/find-the-mistake.html">Find the mistake: see what right looks like (WT)</a></li>
-    <li><a href="/move-quiz.html">Which move is this? Learn the names</a></li>
+    <li><a href="/find-the-mistake.html">Find the mistake: a game with two pictures (WT)</a></li>
+    <li><a href="/move-quiz.html">Which move is this? A quiz about the names</a></li>
    </ul>
   </section>
   <section aria-labelledby="pr-words">
@@ -140,7 +142,7 @@
    <ul>
     <li><a href="/belts.html">Belts in order</a></li>
     <li><a href="/belt-test.html">Belt test checklist</a></li>
-    <li><a href="/practice-plan.html">Practice plan: what to do on which day</a></li>
+    <li><a href="/practice-plan.html">Practice plan: for a test, a tournament or yourself</a></li>
     <li><a href="/theory.html">Theory questions</a></li>
     <li><a href="/form-draw.html">Draw a form</a></li>
    </ul>
@@ -157,12 +159,12 @@
   <section aria-labelledby="pr-class">
    <h2 id="pr-class">For a class</h2>
    <ul>
+    <li><a href="/start-here.html#sh-path-teacher">A form together on a TV, one press for each move</a></li>
     <li><a href="/school-forms.html">My school’s forms: a list to share</a></li>
     <li><a href="/practice-plan.html">A practice plan for each belt, to print or send</a></li>
     <li><a href="/theory.html#th-print-title">Theory questions to print, with answers</a></li>
     <li><a href="/warm-up.html#wu-steps">A warm-up for the wall, to print</a></li>
     <li><a href="/scoreboard.html">Round timer and scoreboard</a></li>
-    <li><a href="/start-here.html#sh-path-teacher">I teach a class: first steps</a></li>
     <li><a href="/referee.html">Referee practice</a></li>
    </ul>
   </section>

@@ -15,11 +15,13 @@ const memory = (init = {}) => { const m = new Map(Object.entries(init)); return 
 const choices = forms.flatMap((form) => [0, ...partsFor(form.id).map(({ n }) => n)].map((part) => ({ form: { id: form.id, name: form.name }, part })));
 
 /* ── the steps ── */
-test('every practice has four to six steps whose minutes add up, begins with the warm-up and ends with cooling down', () => {
+test('every practice has steps whose minutes add up and begins with the warm-up; from 10 minutes on it has four to six and ends with cooling down', () => {
   for (const minutes of LENGTHS) for (const choice of [{}, ...choices]) {
     const { steps } = makePractice({ minutes, ...choice }, DAY), what = `${minutes} ${choice.form?.id} ${choice.part}`;
-    assert.ok(steps.length >= 4 && steps.length <= 6, what); assert.equal(steps.reduce((sum, step) => sum + step.minutes, 0), minutes, what);
-    assert.match(steps[0].href, /^\/warm-up\.html\?length=(short|full)$/); assert.equal(steps.at(-1).href, '/warm-up.html#wu-after');
+    if (minutes === 5) { assert.equal(steps.length, 2, what); assert.equal(steps[0].href, '/warm-up.html?length=short'); assert.doesNotMatch(steps[1].href, /warm-up/, 'the warm-up and one exercise'); }
+    else { assert.ok(steps.length >= 4 && steps.length <= 6, what); assert.equal(steps.at(-1).href, '/warm-up.html#wu-after'); }
+    assert.equal(steps.reduce((sum, step) => sum + step.minutes, 0), minutes, what);
+    assert.match(steps[0].href, /^\/warm-up\.html\?length=(short|full)$/);
     assert.ok(steps.every((step) => step.minutes > 0 && !step.done && existsSync(new URL(`..${step.href.split(/[?#]/)[0]}`, import.meta.url))), what);
     assert.equal(new Set(steps.map((step) => step.name)).size, steps.length, `${what}: no name twice`);
   }
@@ -87,9 +89,9 @@ test('the forms to choose are those with a lesson, after “I have no form yet�
 test('choose, get the steps, begin: the step is kept as open, and on coming back the page shows what is done', async () => {
   const storage = memory(); let p = await page('/practice.html', storage, { script: 'practice' });
   try {
-    assert.equal(p.$('pr-today').hidden, false); assert.ok(p.$('pt-open').hidden && !p.$('pt-make').hidden && p.$('pt-plan').hidden); assert.equal(p.$('pt-part').disabled, true);
+    assert.equal(p.$('pr-today').hidden, false); assert.ok(p.$('pt-open').hidden && !p.$('pt-make').hidden && p.$('pt-plan').hidden); assert.equal(p.$('pt-part-field').hidden, true, 'without a form there is nothing to divide');
     p.$('pt-form').value = 'taegeuk-2'; p.$('pt-form').dispatchEvent(p.event('change', { bubbles: true }));
-    assert.equal(p.$('pt-part').disabled, false); assert.equal(p.$('pt-part').value, '1');
+    assert.equal(p.$('pt-part-field').hidden, false); assert.equal(p.$('pt-part').disabled, false); assert.equal(p.$('pt-part').value, '1');
     p.$('pt-20').checked = true; p.$('pt-make').dispatchEvent(p.event('submit', { bubbles: true }));
     assert.ok(!p.$('pt-open').hidden && p.$('pt-make').hidden); assert.equal(words(p.$('pt-about')), 'Taegeuk 2, part 1: 5 steps, 20 minutes.'); assert.equal(p.$('pt-steps').children.length, 5);
     assert.equal(words(p.$('pt-go')), 'Begin with step 1: Warm up'); assert.equal(p.$('pt-go').getAttribute('href'), '/warm-up.html?length=full'); assert.deepEqual(p.kept(), makePractice(TWO, DAY));
@@ -102,6 +104,23 @@ test('choose, get the steps, begin: the step is kept as open, and on coming back
     p.$('pt-other').click(); assert.equal(storage.getItem(TODAY_KEY), null); assert.ok(p.$('pt-open').hidden && !p.$('pt-make').hidden);
   } finally { p.done(); }
 });
+test('the choice of a part is there from the beginning only if this browser knows a form, so that nothing moves while the page loads', async () => {
+  for (const [storage, hidden] of [[memory(), true], [memory({ 'tkdflow.learning.browser.v1': '[]' }), false], [null, true]]) { const p = await page('/practice.html', storage); try { assert.equal(p.$('pt-part-field').hidden, hidden); assert.equal(p.$('pr-today').hidden, false); } finally { p.done(); } }
+});
+test('5 minutes: two steps, why nothing cools down, and for the short warm-up the way to the longer one, which stays step 1', async () => {
+  const storage = memory(); let p = await page('/practice.html', storage, { script: 'practice' });
+  const show = (minutes) => { p.$(`pt-${minutes}`).checked = true; for (const other of LENGTHS) if (other !== minutes) p.$(`pt-${other}`).checked = false; p.$('pt-make').dispatchEvent(p.event('submit', { bubbles: true })); };
+  try {
+    show(5); assert.equal(words(p.$('pt-about')), 'Blocks: 2 steps, 5 minutes.'); assert.equal(p.$('pt-calm').hidden, false); assert.match(words(p.$('pt-calm')), /walk slowly/);
+    p.$('pt-other').click(); show(20); assert.equal(p.$('pt-calm').hidden, true); assert.equal(p.$('pt-steps').querySelector('.pt-longer'), null, 'that is the 6-minute warm-up already');
+    p.$('pt-other').click(); show(10); assert.equal(p.$('pt-calm').hidden, true);
+    const longer = p.$('pt-steps').children[0].querySelector('.pt-longer a'); assert.equal(longer.getAttribute('href'), '/warm-up.html?length=full'); assert.equal(p.$('pt-steps').querySelectorAll('.pt-longer').length, 1);
+    assert.equal(p.$('pt-often').hidden, false); assert.equal(p.$('pt-often').querySelector('a').getAttribute('href'), '/practice-plan.html');
+  } finally { p.done(); }
+  // The longer warm-up is the same step; the minutes of the short one would be wrong there.
+  p = await page('/warm-up.html?length=full', storage); try { assert.match(words(p.line()), /^Step 1 of 5: Warm up\. Next: /); } finally { p.done(); }
+  p = await page('/warm-up.html?length=short', storage); try { assert.match(words(p.line()), /^Step 1 of 5: Warm up, 3 minutes\. Next: /); } finally { p.done(); }
+});
 test('a browser that keeps nothing still shows the steps, and says so', async () => {
   const p = await page('/practice.html', null, { script: 'practice' });
   try { p.$('pt-20').checked = true; p.$('pt-make').dispatchEvent(p.event('submit', { bubbles: true })); assert.equal(p.$('pt-steps').children.length, 5); assert.match(words(p.$('pt-kept')), /does not keep the steps/); } finally { p.done(); }
@@ -113,7 +132,8 @@ test('whoever has a practice plan sees first what it has for today, and its form
   try {
     for (let i = 0; i < 40 && !p.$('pt-plan').querySelector('ul'); i++) await settle(5);
     assert.equal(p.$('pt-plan').hidden, false); assert.match(words(p.$('pt-plan')), /^Your plan for today: about \d+ minutes/); assert.equal(p.$('pt-plan').querySelector('a').getAttribute('href'), '/practice-plan.html');
-    assert.equal(p.$('pt-form').value, 'taegeuk-3'); assert.match(words(p.$('pt-lead')), /^Or a short practice without the plan/);
+    assert.equal(p.$('pt-form').value, 'taegeuk-3'); assert.equal(p.$('pt-part-field').hidden, false);
+    p.$('pt-20').checked = true; p.$('pt-make').dispatchEvent(p.event('submit', { bubbles: true })); assert.equal(p.$('pt-often').hidden, true, 'there is a plan already'); p.$('pt-other').click(); assert.match(words(p.$('pt-lead')), /^Or a short practice without the plan/);
   } finally { p.done(); }
 });
 
@@ -133,6 +153,14 @@ test('it says which step this is and what comes next; “Next” marks this one 
   } finally { p.done(); }
   p = await page('/taegeuk-2.html?part=1', practiceIn(TWO, { at: 1 }));
   try { p.line().querySelector('button').onclick(); assert.equal(p.line(), null); assert.equal(p.kept().left, true); assert.equal(p.kept().steps.length, 5, 'the steps stay on practice.html'); } finally { p.done(); }
+});
+test('at the end of the warm-up the way to the next step is the bright button, and only during a practice', async () => {
+  const p = await page('/warm-up.html?length=full', practiceIn(TWO)), css = read('css/warm-up.css');
+  try {
+    assert.ok(p.$('wu-to-practice').hasAttribute('data-next')); p.line().querySelector('button').onclick(); assert.ok(!p.$('wu-to-practice').hasAttribute('data-next'), 'after leaving, Close is it again');
+  } finally { p.done(); }
+  assert.match(css, /\.wu-button\[data-next\] \{[^}]*background: var\(--white\)/); assert.match(css, /\.wu-button\[data-next\] ~ \.wu-pause \{[^}]*background: none/);
+  assert.match(read('styles.css'), /\.today-end\[data-today="end"\]:not\(\[hidden\]\) ~ \* \.btn-primary \{ background: var\(--white\)/, 'the other exercises too');
 });
 test('the warm-up page is two steps: the address and the open step say which', async () => {
   let p = await page('/warm-up.html?length=full', practiceIn(TWO));

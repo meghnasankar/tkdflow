@@ -1,4 +1,4 @@
-/* "Practice plan for a test or tournament" (practice-plan.html). What comes on which day is worked out in js/lib/practice-plan.js; here are the choices,
+/* "Practice plan, day by day" (practice-plan.html). What comes on which day is worked out in js/lib/practice-plan.js; here are the choices,
    the plan on the page, and what happens when somebody checks off a day or missed some. The page shows one plan. This browser keeps up to six,
    for the groups of a teacher or for two children; with two or more, a list stands above. A plan that came with a link is only shown: it is not kept before
    somebody presses "Use this plan", and then it stands beside the others. It has the days of the one who sent it, because the paper has them too. */
@@ -171,6 +171,7 @@ function renderPlan() {
   $('pp-another').hidden = Boolean(got) || unsaved || !$('pp-plans').hidden || store.state === 'refused' || isOver(mine, today, forms) || !store.free();
   $('pp-change').textContent = mine && isOver(mine, today, forms) ? 'Make a new plan' : 'Change the plan';
   $('pp-calendar').hidden = !plan.sessions.some((s) => !s.done && s.day >= today);
+  $('pp-remind').hidden = Boolean(got) || $('pp-calendar').hidden || plan.sessions.some((s) => s.done);   // for a new plan: whoever has practiced with it knows the button
   $('pp-print').hidden = !plan.sessions.length;
   $('pp-kept').textContent = got ? '' : store.state === 'refused' || unsaved ? 'This browser does not keep your plan. The checkmarks are gone when you leave this page. Copy the link or print the plan.'
     : 'The plan and its checkmarks are kept only in this browser, which can keep six plans. Safari may delete them if you do not visit TKDflow for a week. The link holds the forms, how well you know them, the first day, the date, the days, the minutes, the name, if you gave one, and the movements you marked in “Test yourself”. It has no checkmarks. Everyone who has the link can read what it holds.';

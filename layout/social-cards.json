@@ -165,9 +165,9 @@
    }
   },
   "practice-plan": {
-   "alt": "TKDflow: Practice plan. For a test or tournament, day by day. The figure of the lessons punches, beside a calendar page with one day marked.",
-   "inputsSha256": "bf89e1369e6d36c173fc5b9d62d978cac90d875bdd637c0a055062670807b838",
-   "imageSha256": "7410b57c6574578c8c1fbe3abb7eff089bdec285a3f30e750f568faf50c86a81",
+   "alt": "TKDflow: Practice plan. For a test, or just for yourself. The figure of the lessons punches, beside a calendar page with one day marked.",
+   "inputsSha256": "574952278157dbb44ceeb47675c2e35812421ac1e0b23c6d026bef5b80bb8874",
+   "imageSha256": "1acefb49a507a8eaa4e94eace9f626ccdc18b83c3add725346ac32d0d7d5b52a",
    "edges": {
     "left": 732,
     "top": 81,

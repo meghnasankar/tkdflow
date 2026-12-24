@@ -20,6 +20,10 @@ Major flags are for major championships/circuits, particularly ATU Nationals, AA
 
 `cheapestUntil` is the last day of the lowest entry fee, where the organizer's flyer or packet names an earlier day than the last one. The card then says "Cheapest until Feb 28, last day Mar 29, 2027", and the state page says it too; after that day both name only the last day. It has to be before `registrationDeadline`. Write no prices, and leave the field out when it is not clear whether an even lower fee came first (as for Canada Open 2027). A test in `tests/events.test.mjs` lists the events that have it: add a new one there after reading its flyer.
 
+### Pages that do not agree
+
+Where an organizer’s own pages contradict each other, say so in `notes` with the words "pages disagree", "conflict between" or "the conflict is unresolved", and name what each page says. The card and the calendar file then begin with "The organizer’s own pages do not agree: ask before you sign up", and leave out what is written only for the keepers of the list: "(checked …)", "Location stays To be announced …" and "Class B follows the event-specific page; the conflict is unresolved" (`readable` in `js/lib/events.js`).
+
 ### What a card promises
 
 "You can enter" stands before the disciplines only for a tournament, open or championship of `level` local or unspecified whose disciplines are listed (`disciplinesTitle` in `js/lib/events.js`). Everything else has the neutral word "Disciplines": team trials, national and international championships, Grand Prix events, cups, games and World Taekwondo’s opens can ask for an invitation, an earlier result, a black belt or a national team. If one of them is open to all belts, say so in `notes`, as for the American Opens.

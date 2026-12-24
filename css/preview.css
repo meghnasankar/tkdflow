@@ -44,7 +44,8 @@
 .example-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
 /* events */
-.event-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; align-items: end; }
+.event-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; margin-bottom: 18px; align-items: end; }
+.event-filters > .filter-field { grid-column: span 2; }   /* the search box: two of the four columns, and the two menus beside it */
 .event-filters .search-bar { padding-block: 0; }   /* as tall as the menus and buttons beside it */
 .event-fields { display: contents; }   /* the fields are cells of the same grid as the search box */
 .place-fields { display: contents; }
@@ -79,7 +80,7 @@
   .event-advanced:not([open]) { grid-column: auto; }   /* one row with "Major championships only" and the two buttons */
 }
 @media (min-width: 1200px) {   /* State beside Country, in the same row */
-  .event-filters.with-state { grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr)); }
+  .event-filters.with-state { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 861px) and (max-width: 1199px) {   /* too narrow for five: no field moves, State stands under Country, and "More filters" takes the room beside it */
   .event-filters.with-state { grid-auto-flow: row dense; }
@@ -101,7 +102,7 @@
   .event-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .event-filters > .filter-field { flex: 1 1 10rem; }   /* with enlarged text the button goes under the box */
   .event-fields { display: grid; flex: 0 0 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }
-  .event-fields > :nth-child(3), .event-fields > :nth-child(5) { grid-column: 1 / -1; }   /* Country; Major championships only */
+  .event-fields > :nth-child(-n+4) { grid-column: 1 / -1; }   /* the long choices need the whole width; the two buttons stay side by side */
   .place-fields { display: flex; flex-wrap: wrap; gap: 12px; }   /* State beside Country, or under it where the two are too narrow */
   .place-fields > .filter-field { flex: 1 1 11.75rem; }
   .filters-toggle[aria-expanded="false"] + .event-fields { display: none; }
@@ -204,11 +205,9 @@
 .more-said { display: block; margin-top: 4px; }
 @media(max-width:860px){.events-hero{padding:16px 0 12px;}.major-shortcuts{margin:12px 0 8px;}}
 @media(max-width:860px){.advanced-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,18.5rem),1fr));}}   /* wide enough for “Patterns / traditional forms (112)” */
-@media(max-width:560px){
-  .event-fields > :nth-child(-n+5) { grid-column: 1 / -1; }   /* "All organizations (273)" needs the whole width; the two buttons stay side by side */
-}
 
 .empty-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+#events-list > .status-panel { margin-bottom:16px; }
 /* Keyboard continuity: focused cards, results and the opened discussion stay
    clear of the sticky header when the browser scrolls them into view. */
 .event-card,.discussion-card,#events-summary,#forum-summary,.topic-detail h2 { scroll-margin-top:90px; }

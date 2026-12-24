@@ -134,3 +134,4 @@ a.form-card-visual:focus-visible { outline: 3px solid var(--gold); outline-offse
   .page-hero .hero-tools { column-gap: 16px; }   /* the six links stand in one row at 1280 px */
   .forms-layout { padding-top: 20px; }
 }
+#forms-grid .status-actions .btn { min-height: 44px; }   /* nothing found: the ways on, one below the other on a phone */

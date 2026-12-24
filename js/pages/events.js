@@ -3,7 +3,7 @@
    Back/Forward) reuse unchanged cards and option nodes, so keyboard focus and
    an open select survive. Focus moves only after an explicit Show more or
    Search, or when what had it is gone. */
-import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,isOver,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes,eventPage,cheapestUntil,disciplinesTitle,linkName,regionName,STATE_WORDS,asksNearby,daysInWords,LABELS,LEARNING,NO_DATE,disciplineName} from '../lib/events.js';
+import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,isOver,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes,eventPage,cheapestUntil,disciplinesTitle,linkName,regionName,STATE_WORDS,asksNearby,daysInWords,LABELS,LEARNING,NO_DATE,disciplineName,missedBy} from '../lib/events.js';
 import {validateEvents} from '../lib/validators.js';
 import {loadInto,showEmpty} from '../lib/data.js';
 import {h,replaceChildren,safeHref} from '../lib/dom.js';
@@ -206,7 +206,7 @@ function render() {
   key,label:value===true?FIELD_LABELS[key]:`${key==='state'?STATE_WORDS[filters.country][0]:FIELD_LABELS[key]}: ${key==='status'?{all:'All dates',past:'Past events',announced:NO_DATE}[value]:LABELS[key]?.[value]||value}`,
  }));
  renderFilterChips($('events-active-filters'),selections,key=>set({[key]:DEFAULT_FILTERS[key]}),clear,$('events-summary'));
- const advanced=['region','kind','style','level','type','month'].filter(key=>filters[key]!==DEFAULT_FILTERS[key]).length;
+ const advanced=['year','organization','region','kind','style','level','month'].filter(key=>filters[key]!==DEFAULT_FILTERS[key]).length;
  $('event-filter-count').textContent=advanced?`(${advanced} active)`:'';
  // A discipline finds only the events whose official pages state it. Say how many others there are, and offer them.
  const open=unstatedCount(pool,filters,now,statuses),one=open===1,offer=$('ev-unstated'),nearby=asksNearby(filters.q),when=daysInWords(filters.q,now,list.length>0);
@@ -220,9 +220,23 @@ function render() {
  drawList(now);
  if(needsTicking(doc.events,now))ticker.start();else ticker.stop();
 }
+/** What was not found, and what may help. */
+function nothingFound(nearby,inSaved,elsewhere){
+ const q=filters.q.trim(),missed=missedBy(q),asked=`Nothing found for “${q}”`;
+ if(nearby)return 'This page doesn’t know where you are. Type a state, a city or a country instead of “near me”.';
+ if(missed==='zip')return `${asked}. The list has no ZIP codes. Type a state or a city, for example Ohio or Orlando.`;
+ if(missed==='beginner')return `${asked}. The list doesn’t say which events take beginners. Often they may enter: search for a state or a city, and ask the organizer.`;
+ if(inSaved)return `None of your saved events match this combination. Remove a selection above${elsewhere?', or look among all events':''}.`;
+ const others=Object.keys(DEFAULT_FILTERS).some(key=>!['q','status'].includes(key)&&filters[key]!==DEFAULT_FILTERS[key]);
+ if(!q)return `No events match this combination. Remove a selection above${elsewhere?' or try all dates':''}.`;
+ if(others)return `${asked} with the filters you chose. Remove a filter above${elsewhere?', or try all dates':''}.`;
+ return elsewhere?`${asked} among these dates. Try all dates.`:`${asked}. Check the spelling, or type a state, a city or a country.`;
+}
 /** The cards of what was found, or what to do if that is nothing. */
 function drawList(now){
  const saved=store.read(),inSaved=filters.status==='saved',nearby=asksNearby(filters.q);
+ // With all dates there may be no more: then the button would only lead to the same words.
+ const missed=missedBy(filters.q),elsewhere=!list.length&&!nearby&&filters.status!=='all'&&filterEvents(doc.events,{...filters,status:'all'},now).length>0;
  const container=$('events-list'),previous=[...container.children].filter(n=>n.dataset?.event);
  // Both branches run inside keepFocus: if the focused card leaves the list (a
  // status change under a filter, even down to no results), focus moves to the
@@ -232,8 +246,8 @@ function drawList(now){
   if(list.length)reconcile(container,[...list.slice(0,limit).map(e=>cachedCard(e,now,saved)),...(list.length>limit?[moreButton(list.length-limit)]:[])]);
   else if(inSaved&&!saved.size)showEmpty(container,'Press “Save” on an event to find it here again.',
    h('div',{class:'empty-actions'},h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':'events:upcoming',on:{click:()=>set({...DEFAULT_FILTERS})}},'See upcoming events')));
-  else showEmpty(container,nearby?'This page doesn’t know where you are. Type a state, a city or a country instead of “near me”.':inSaved?'None of your saved events match this combination. Remove a selection above, or look among all events.':'No events match this combination. Remove a selection above or try all dates.',
-   h('div',{class:'empty-actions'},filters.status!=='all'&&!nearby?h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':'events:all-dates',on:{click:()=>set({status:'all'})}},inSaved?'Look among all events':'Include all dates'):null,
+  else showEmpty(container,nothingFound(nearby,inSaved,elsewhere),missed==='beginner'?h('a',{href:'/first-tournament.html#ft-parents-beginner',class:'text-link','data-fk':'events:beginner'},'May a beginner enter?'):null,
+   h('div',{class:'empty-actions'},elsewhere?h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':'events:all-dates',on:{click:()=>set({status:'all'})}},inSaved?'Look among all events':'Include all dates'):null,
     h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':'events:clear',on:{click:clear}},'Clear search and filters')));
  },{fallback:saved=>{
   const id=saved.key.split(':')[1],at=Math.max(0,previous.findIndex(n=>n.dataset.event===id));
@@ -283,7 +297,7 @@ function setup() {
  $('events-reviewed').textContent=`Official sources last checked ${fmt(doc.lastReviewed)}. Scheduled updates: Sundays at 7 p.m. Eastern.`;
  $('events-coverage').textContent=doc.note;
  $('events-overview').textContent=`${doc.events.length} official-source listings · ${new Set(doc.events.filter(e=>e.countryCode).map(e=>e.countryCode)).size} countries · ${doc.years.join('–')}`;
- if(['region','kind','style','level','type','month'].some(k=>filters[k]!==DEFAULT_FILTERS[k]))document.querySelector('.event-advanced').open=true;
+ if(['region','kind','style','level','month'].some(k=>filters[k]!==DEFAULT_FILTERS[k]))document.querySelector('.event-advanced').open=true;   // not for an organization or a year: many links bring one, the label says how many are active, and the events would move down
  if(early&&(typed.trim()||filters.q)){set({q:typed},{replaceUrl:true});followTyping($('events-summary'),$('event-filters'));}   // also in the address, for a reload and for Back
  else{syncInputs();render();}
  if(location.hash==='#by-place')$('by-place').scrollIntoView({behavior:'instant'});   // the cards have just pushed it down, and Safari does not follow

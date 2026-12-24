@@ -479,6 +479,11 @@ async function calendarOf(p) {
   URL.createObjectURL = (blob) => { file = blob; return 'blob:plan'; }; URL.revokeObjectURL = () => {};
   try { p.$('pp-calendar').click(); return parseCalendar(await file.text()).events; } finally { URL.createObjectURL = make; URL.revokeObjectURL = drop; }
 }
+test('a new plan says that the calendar can remind; once a day is done, and beside a plan that somebody sent, the line is away', async () => {
+  let p = await open('?new=taegeuk-2', { today: FROM });
+  try { p.$('pp-date').value = '2027-02-20'; submit(p); assert.equal(p.$('pp-remind').hidden, false); assert.match(p.text('pp-remind'), /calendar can remind you\. Press “Calendar file”/); p.tick('day:2026-12-24'); assert.equal(p.$('pp-remind').hidden, true); } finally { p.done(); }
+  p = await open(addressOf(yellow), { today: FROM }); try { assert.equal(p.$('pp-remind').hidden, true); } finally { p.done(); }
+});
 test('the calendar entries of a plan keep their marks when the plan is changed; another plan has others', async () => {
   const storage = memory(), uids = async (p) => (await calendarOf(p)).filter((e) => /practice, about/.test(e.SUMMARY)).map((e) => e.UID), left = (a, b) => a.filter((uid) => !b.includes(uid)).length;
   let p = await open('?new=taegeuk-2', { storage, today: FROM }), first;

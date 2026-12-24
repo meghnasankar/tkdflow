@@ -60,7 +60,7 @@ test('“Large print, words only”: 18 points and more, one column, no picture 
   } finally { p.env.restore(); }
   const large = '.cp-main.prints-large-words:not(.is-test)';
   assert.match(ruleIn(print, `${large} .cp-poses`), /font-size: 1\.5rem/); for (const [, size] of print.matchAll(/prints-large-words[^{]*\{[^}]*font-size: ([\d.]+)rem/g)) assert.ok(size * 12 >= 14, `${size}rem`);
-  assert.match(ruleIn(print, `${large} > :not(.cp-note):not(.cp-print-url):not(.cp-poses)`), /display: none/);
+  assert.match(ruleIn(print, `${large} > :not(.cp-note):not(.cp-print-url):not(.cp-code):not(.cp-poses)`), /display: none/);
 });
 
 /* ── names only ── */
@@ -77,7 +77,7 @@ test('“Names only” prints the list of the names and nothing of the chart, an
     assert.ok(p.has('.cp-main', 'prints-names') && !p.has('.cp-main', 'lacks-pictures')); printPage(p.$('[data-print]')); assert.equal(printed, 1, 'at once');
     p.choose('pictures'); assert.ok(!p.has('.cp-main', 'prints-names') && p.has('.cp-main', 'prints-chart'));
   } finally { p.env.restore(); }
-  assert.match(ruleIn(print, `${NAMES} > :not(.cp-paper-note):not(.cp-print-url):not(.cp-sheet-note):not(.cp-poses)`), /display: none/);
+  assert.match(ruleIn(print, `${NAMES} > :not(.cp-paper-note):not(.cp-print-url):not(.cp-sheet-note):not(.cp-code):not(.cp-poses)`), /display: none/);
   assert.match(ruleIn(print, `${NAMES} :is(.cp-sheet-more, .cp-part, .cp-meta, .cp-say)`), /display: none/);
   assert.match(ruleIn(print, '.cp-hero.prints-names .cp-on-names'), /display: block/);
   assert.match(ruleIn(print, `${NAMES} .cp-poses`), /font-size: var\(--names-size/); assert.match(ruleIn(print, `${NAMES} .cp-poses .cp-on-names`), /display: block;.*break-before: page/);

@@ -19,7 +19,7 @@ function records() {
 const has = (id) => [...$('pt-form').querySelectorAll('option')].some((option) => option.value === id);
 function fillParts() {
   const id = $('pt-form').value, select = $('pt-part');
-  select.disabled = !id;
+  $('pt-part-field').hidden = select.disabled = !id;   // without a form there is nothing to divide
   if (!id) { replaceChildren(select, h('option', { value: '0' }, 'Stances, blocks and kicks')); select.value = '0'; return; }
   replaceChildren(select, partsFor(id).map(({ n, first, last }) => h('option', { value: String(n) }, `Part ${n}: movements ${first} to ${last}`)), h('option', { value: '0' }, 'The whole form'));
   select.value = String(nextPart(id, { record: records().find((record) => record.form_id === id), days: createDaysStore().read(id) }));
@@ -53,7 +53,9 @@ function draw() {
   }
   replaceChildren($('pt-steps'), steps.map((step, i) => h('li', { class: step.done ? 'is-done' : i === at ? 'is-next' : null },
     h('span', { class: 'pt-number', 'aria-hidden': 'true' }, step.done ? '✓' : String(i + 1)),
-    h('div', {}, h('p', {}, h('a', { href: step.href, on: { click: () => open(i) } }, together(step.name)), h('span', { class: 'pt-minutes' }, ` ${step.minutes} ${step.minutes === 1 ? 'minute' : 'minutes'}`), step.done && h('span', { class: 'pt-done' }, ' Done')), h('p', { class: 'pt-small' }, step.how)))));
+    h('div', {}, h('p', {}, h('a', { href: step.href, on: { click: () => open(i) } }, together(step.name)), h('span', { class: 'pt-minutes' }, ` ${step.minutes} ${step.minutes === 1 ? 'minute' : 'minutes'}`), step.done && h('span', { class: 'pt-done' }, ' Done')), h('p', { class: 'pt-small' }, step.how),
+      !step.done && step.href === '/warm-up.html?length=short' && h('p', { class: 'pt-small pt-longer' }, 'Not active for a long time? ', h('a', { href: '/warm-up.html?length=full', on: { click: () => open(i) } }, 'Take the 6-minute warm-up'))))));
+  $('pt-calm').hidden = practice.minutes !== 5; $('pt-often').hidden = planned;
   $('pt-kept').textContent = unsaved ? 'This browser does not keep the steps. They are gone when you leave this page, so open each step in a new tab.' : 'The steps are kept in this browser until the end of the day.';
 }
 
@@ -77,7 +79,7 @@ async function plan() {
         h('p', {}, h('a', { class: due ? 'btn btn-primary btn-sm' : 'pt-plan-link', href: href(id) }, due ? 'Open today’s practice' : 'Open my plan', several && h('span', { class: 'sr-only' }, `: ${planTitle(one.choice, forms)}`))));
     }));
     const due = plans.some(({ now }) => now.today && !now.today.done);
-    $('pt-lead').textContent = due ? 'Or a short practice without the plan: choose, and get four to six steps, one after the other.' : 'Choose, and get four to six steps, one after the other.';
+    $('pt-lead').textContent = due ? 'Or a short practice without the plan: choose, and get your steps, one after the other.' : 'Choose, and get your steps, one after the other.';
     // The form of today's plan, if nobody has studied another one here and nothing was chosen meanwhile.
     const first = plans.find(({ now }) => now.today), ids = first?.now.today.tasks.flatMap((task) => task.f) || [], forToday = ids.find((id) => first.one.choice.forms[id] !== 'known') || ids[0];
     if (forToday && !touched && !$('pt-form').value) choose(forToday);

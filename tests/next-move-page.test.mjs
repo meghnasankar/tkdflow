@@ -102,6 +102,15 @@ test('keys: 1 to 3 answer, Enter goes on; a button that has the focus is not pre
   p.key(String(p.item().options.indexOf(2) + 1)); assert.equal(p.item().picked, 2); p.key('Enter', p.$('nm-next')); assert.equal(p.round().at, 0); p.key('Enter'); assert.equal(p.round().at, 1);
 });
 
+test('a remote for slides shows the answer, and the next press goes on; what was shown does not count and does not come again', async (t) => {
+  const p = await begin(t, { url: '/next-move.html?form=taegeuk-1&part=1' }), all = p.round().items.length; p.key('PageDown'); assert.equal(p.round().at, 0);
+  assert.equal(p.item().picked, p.item().n); assert.equal(p.item().shown, true); assert.match(p.$('nm-verdict').textContent, /^This comes next: /); assert.equal(p.$('nm-told').hidden, false);
+  p.key('PageDown', p.$('nm-next')); assert.equal(p.round().at, 1);
+  p.key('1'); p.key('PageDown', p.$('nm-next')); assert.equal(p.round().at, 2, 'after an answer it goes on at once');
+  const p2 = await begin(t, { url: '/next-move.html?form=taegeuk-1&part=1' }); for (let i = 0; i < all * 2; i++) p2.key('PageDown'); assert.equal(p2.$('nm-result').hidden, false);
+  assert.equal(p2.$('nm-result-title').textContent, 'The end of the round'); assert.equal(p2.$('nm-result-text').textContent, 'Now do it standing up, without looking.'); assert.equal(p2.$('nm-missed').hidden, true);
+});
+
 test('the numbers 1, 2, 3 stand on the pictures of every screen, so that a class can call them out', async (t) => {
   const p = await begin(t, { url: '/next-move.html?form=taegeuk-1&part=1' }); assert.deepEqual(p.buttons().map((b) => b.querySelector('.nm-key').textContent), ['1', '2', '3']);
   assert.doesNotMatch(css, /\.nm-key \{[^}]*display: none/); assert.match(css.slice(0, css.indexOf('@media (hover: hover) and (pointer: fine)')), /\.nm-key \{[^}]*font-size: 1\.05rem/);

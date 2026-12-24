@@ -91,13 +91,14 @@ $('ft-reset').addEventListener('click',()=>{
  if(!confirm(`Clear your checkmarks for ${contextLabel(ctx)}? Checkmarks for other views stay.`))return;
  store.set(contextKey(ctx),[]);render();
 });
-// On paper a closed fold would be a gap that nobody sees.
-let opened=[];
-window.addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('.ft-fold')].filter(fold=>!fold.open);for(const fold of opened)fold.open=true;});
-window.addEventListener('afterprint',()=>{for(const fold of opened)fold.open=false;opened=[];});
 window.addEventListener('hashchange',unfold);
 $('main').addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]');if(link&&link.hash===location.hash)unfold();});   // the same link again, after the fold was closed
-$('ft-print').addEventListener('click',()=>window.print());
+/* Two things to print: all checklists, or the bag and the day on one sheet. The small one holds until the reader does something on the page
+   again, and not only until "afterprint": a phone says that too early, and draws the sheets once more when the paper is changed. */
+const printsDay=on=>document.body.classList.toggle('prints-day',on);
+for(const type of ['pointerdown','keydown'])document.addEventListener(type,()=>printsDay(false),true);
+$('ft-print').addEventListener('click',()=>{printsDay(false);window.print();});
+$('ft-print-day').addEventListener('click',()=>{printsDay(true);window.print();});
 $('ft-copy').addEventListener('click',async()=>{
  const url=`${location.origin}${location.pathname}${contextQuery(ctx)}#ft-checklist`;
  try{await navigator.clipboard.writeText(url);$('ft-copy-status').textContent='Link copied. It opens this organization and discipline; checkmarks are not shared.';}

@@ -137,6 +137,17 @@ const NOTES = {
   wt: 'The spellings are those of the word list. Your school may use others.',
   itf: 'There is more than one ITF federation, and they spell some words in different ways. The list of your own school decides.',
 };
+/** The chosen words with their meanings, to read and to hear before the first question. They are written when somebody opens the list. */
+function learnFirst() {
+  const box = $('wp-first'), group = [...groups, ...belts].find((g) => g.id === $('wp-group').value);
+  hush();
+  box.hidden = !group;   // all the words at once are the word list, which has its own page
+  $('wp-first').querySelector('summary').textContent = $('wp-group').value === 'counting' ? `${voice ? 'Listen' : 'Read'} first: count to ten` : 'New to these words? Learn them first';
+  if (!group || !box.open) return;
+  const spoken = group.terms.filter((t) => t.hangul);
+  replaceChildren($('wp-first-words'), voice && spoken.length > 1 ? h('p', {}, hearButton(spoken.map((t) => t.hangul), { name: 'all of them', text: 'Hear all of them' })) : null,
+    h('ul', { class: 'wp-first-list', role: 'list' }, group.terms.map((t) => h('li', {}, hear(t), h('span', {}, h('strong', {}, korean(t)), ' ', english(t))))));
+}
 /** Takes the words of one style, and says so under the title. A group that both styles have stays chosen. */
 function useStyle(next, group = $('wp-group').value) {
   org = next;
@@ -153,9 +164,18 @@ function useStyle(next, group = $('wp-group').value) {
   $('wp-spelling').textContent = NOTES[org];
   document.querySelector('.wp-back a').href = `/glossary.html?org=${org}`;   // the list opens with the same words
   $('wp-rest').hidden = false;
-  setup();
+  $('wp-any').hidden = true;
+  learnFirst(); setup();
 }
 const choose = (id) => { useStyle(id); saveStyle(storage(), id); share(); };
+/** “I don’t know”: the words that both styles have, in the spelling of WT. It is no answer to keep: the question stands there again next time. */
+function chooseAny() { useStyle('wt'); $('wp-org-any').checked = true; $('wp-any').hidden = false; saveStyle(storage(), ''); share(); }
+/** What the choice brings stands below the screen of a phone: enough of it comes into view to be noticed, and the pressed choice stays in view. */
+function bringRest(pressed) {
+  const header = document.querySelector('.navbar')?.offsetHeight || 0, calm = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+  const by = Math.min($('wp-rest').getBoundingClientRect().top - window.innerHeight * 0.4, pressed.closest('label').getBoundingClientRect().top - header - 12);
+  if (by > 0) window.scrollBy({ top: by, behavior: calm ? 'auto' : 'smooth' });
+}
 /** The other style's short list, from a button beside the list: the choice of the style stands far above it, and the list of the style chosen last looks
  *  like the only one. The list stays where it is on the screen, though the text above it changes. */
 const otherStyle = () => Object.keys(STYLES).find((id) => id !== org);
@@ -185,14 +205,16 @@ async function init() {
   const address = new URLSearchParams(location.search), group = address.get('group'), style = styleOf(address.get('org') ?? '', group);
   // Nothing says which words this visitor needs: the first question stands alone, and no word of the wrong style can come.
   if (style) useStyle(style, group);
-  for (const id of Object.keys(STYLES)) $(`wp-org-${id}`).addEventListener('change', () => choose(id));
-  $('wp-group').addEventListener('change', share);
+  for (const id of Object.keys(STYLES)) $(`wp-org-${id}`).addEventListener('change', (e) => { choose(id); bringRest(e.target); });
+  $('wp-org-any').addEventListener('change', (e) => { chooseAny(); bringRest(e.target); });
+  $('wp-group').addEventListener('change', () => { share(); learnFirst(); });
+  $('wp-first').addEventListener('toggle', learnFirst);
   $('wp-setup').addEventListener('submit', (e) => { e.preventDefault(); if (!org) return; const g = [...groups, ...belts].find((x) => x.id === $('wp-group').value); start(g ? g.terms : all); });
   $('wp-saved-only').addEventListener('click', press(() => start(saved())));
   $('wp-saved-clear').addEventListener('click', press(() => { list.clear(all.map((t) => t.id)); setup(); $('wp-cleared').hidden = false; $('wp-cleared').focus(); }));
   $('wp-end').addEventListener('click', press(finish));
   // The choice “Hear it” stands there from the start where the voice is found in time, so that nothing moves; a late one still brings it.
-  await Promise.race([new Promise((known) => { onKoreanVoice((found) => { voice = found; $('wp-hear').hidden = !found; known(); }); }), new Promise((go) => { setTimeout(go, 500); })]);
+  await Promise.race([new Promise((known) => { onKoreanVoice((found) => { voice = found; $('wp-hear').hidden = !found; if (org) learnFirst(); known(); }); }), new Promise((go) => { setTimeout(go, 500); })]);
   $('wp-app').hidden = false; $('wp-room').classList.remove('wp-wait');
   if (location.hash === '#short-list') $('short-list').scrollIntoView();   // what stands above it has just grown
 }

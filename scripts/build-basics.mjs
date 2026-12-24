@@ -168,6 +168,9 @@ export function renderOverview(data, index = buildTechniqueIndex()) {
   // What a beginner needs stands first, by kind. The rest has a list of its own, in the order in which the forms bring it.
   const order = index.forms.map((f) => f.id), later = data.techniques.filter((t) => t.later).map((t) => [t, firstForm(t, index)]).sort(([, a], [, b]) => order.indexOf(a.id) - order.indexOf(b.id));
   return `<p>Each page shows one technique again and again, says how to do it step by step, and lists what to check in a mirror. For the other techniques, use the list above: it leads to the lessons that show them.</p>
+<ul class="tb-jump" role="list" aria-label="Go to">
+${['kicks', 'blocks', 'hands', 'stances'].map((id) => `<li><a class="btn btn-secondary btn-sm" href="#basics-${id}">${esc(data.groups.find((g) => g.id === id).name)}</a></li>`).join('\n')}
+</ul>
 <nav aria-label="Basic techniques">
 ${[...data.groups.map((g) => group(g.name, data.techniques.filter((t) => t.group === g.id && !t.later && !isOwn(t)).map((t) => card(t)), g.id)), group(data.sparring, data.techniques.filter(isOwn).map((t) => card(t, 'No form in our lessons has it'))), group(data.later, later.map(([t, form]) => card(t, t.when?.card || `First in ${nameOf(form)}`)))].join('\n')}
 </nav>`;

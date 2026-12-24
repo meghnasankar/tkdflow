@@ -17,6 +17,7 @@
 .hero-firsts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-bottom: 12px; color: rgba(255,255,255,.82); font-size: .98rem; }
 .hero-firsts p { color: inherit; }
 .hero-firsts ul { display: flex; flex-wrap: wrap; gap: 0 18px; list-style: none; }
+.hero-firsts .hero-wt { width: 100%; font-size: .88rem; }
 .hero-firsts a { display: inline-flex; align-items: center; min-height: 44px; color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 /* Beginner hub link under the hero actions. */
 .hero-plan { display: none; margin-bottom: 8px; }
@@ -81,6 +82,7 @@
   .hero-firsts, .hero-firsts ul { gap: 0 10px; }
   .hero-firsts, .hero-ways { margin-bottom: 8px; }
   .hero-firsts a { font-size: .9rem; }
+  .hero-firsts .hero-wt { margin-top: -6px; font-size: .84rem; }
   .hero-start { margin-bottom: 12px; }
   .hero-start + .hero-start { margin: 0; }
 }

@@ -9,6 +9,7 @@
   if (own) {   // what is kept is drawn by js/pages/practice.js; its room is there from the beginning
     try {
       const kept = localStorage.getItem(KEY);
+      document.getElementById('pt-part-field').hidden = !localStorage.getItem('tkdflow.learning.browser.v1');   // then a form is chosen already
       if (kept && JSON.parse(kept).day === today()) own.classList.add('has-open');
       else if (localStorage.getItem('tkdflow.practicePlan.v1')) document.getElementById('pt-plan').hidden = false;
     } catch { /* no storage, or not readable: there is only the choice */ }
@@ -60,11 +61,13 @@
     line?.remove(); line = null;
     if (here < 0) return;
     if (opened && all.at !== here) { all.at = here; save(all); }
-    const { name, minutes } = all.steps[here], next = make('a', 'today-go'), to = lead(next, all, here), last = to === 'Finish', leave = make('button', 'today-leave', 'Leave');
+    const { name, minutes, href } = all.steps[here], length = new URLSearchParams(location.search).get('length'), next = make('a', 'today-go'), to = lead(next, all, here), last = to === 'Finish', leave = make('button', 'today-leave', 'Leave');
     next.append(last ? to : make('span', '', 'Next'), last ? '' : make('span', 'sr-only', ` step: ${to}`));
     leave.type = 'button'; leave.append(make('span', 'sr-only', ' the practice'));
     leave.onclick = () => { const now = read(); if (now) save({ ...now, left: true }); draw(); fill(); document.getElementById('main')?.focus({ preventScroll: true }); };
-    const words = make('p', 'today-words', make('span', '', `Step ${here + 1} of ${all.steps.length}: ${name}${/[?]$/.test(name) ? '' : ','} ${minutes}\u00a0${minutes === 1 ? 'minute' : 'minutes'}. `), make('span', 'today-then', last ? 'This is the last step.' : `Next: ${to}${/[?.!]$/.test(to) ? '' : '.'}`));
+    // Whoever takes the long warm-up instead of the short one is not told the minutes of the short one.
+    const time = length && !href.includes(`length=${length}`) ? (/[?]$/.test(name) ? ' ' : '. ') : `${/[?]$/.test(name) ? '' : ','} ${minutes}\u00a0${minutes === 1 ? 'minute' : 'minutes'}. `;
+    const words = make('p', 'today-words', make('span', '', `Step ${here + 1} of ${all.steps.length}: ${name}${time}`), make('span', 'today-then', last ? 'This is the last step.' : `Next: ${to}${/[?.!]$/.test(to) ? '' : '.'}`));
     line = make('nav', 'today-line', make('div', 'container', words, next, leave));
     line.setAttribute('aria-label', 'Your practice');
     script.after(line);
@@ -74,7 +77,7 @@
      a section that is a step itself. Under the player of a lesson this file puts one, because a part repeats there until somebody stops it. The warm-up and a
      lesson that has played to its end show a link already: during a practice it leads to the next step. */
   const texts = (link) => (link.children.length ? [...link.children] : [link]), before = new Map(), LINKS = {
-    'wu-to-practice': (link, to, last) => { link.textContent = last ? 'Finish the practice' : `Next step: ${to}`; },
+    'wu-to-practice': (link, to, last) => { link.setAttribute('data-next', ''); link.textContent = last ? 'Finish the practice' : `Next step: ${to}`; },
     'lesson-offer': (link, to, last) => { link.children[0].textContent = last ? 'This was the last step' : 'Next step'; link.children[1].textContent = last ? 'Finish the practice' : to; },
   };
   function fill() {
@@ -93,7 +96,7 @@
       const link = document.getElementById(id);
       if (!link) continue;
       if (!before.has(id)) before.set(id, { href: link.getAttribute('href'), words: texts(link).map((el) => el.textContent) });
-      if (here < 0) { const old = before.get(id); link.setAttribute('href', old.href); texts(link).forEach((el, i) => { el.textContent = old.words[i]; }); link.onclick = null; continue; }
+      if (here < 0) { const old = before.get(id); link.setAttribute('href', old.href); texts(link).forEach((el, i) => { el.textContent = old.words[i]; }); link.onclick = null; link.removeAttribute('data-next'); continue; }
       const to = lead(link, all, here);
       say(link, to, to === 'Finish');
     }

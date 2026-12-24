@@ -17,6 +17,7 @@ import {movesOf,moveAt,moveName,moveWindow,moveDone,practicePart,smallStep,PART_
 import {createHandsFree,largest} from '../js/lib/hands-free.js';
 import {createLessonAudio} from '../js/lib/lesson-audio.js';
 import {partAt,partsOf} from '../js/lib/form-parts.js';
+import {withNames} from '../js/lib/move-names.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const forms=JSON.parse(read('data/forms.json')).filter(f=>f.lessonUrl);
@@ -112,7 +113,7 @@ test('while a repeated movement rests, voice and effects are silent and the cloc
 
 /* ── the real lesson page ── */
 const FAKE_VIEW=`import {createCameraRig} from ${JSON.stringify(new URL('../js/animation/camera-rig.js',import.meta.url).href)};
-export function createLessonView(canvas,opts){const t=globalThis.__practice;t.opts=opts;const rig=createCameraRig({framing:t.framing,side:opts.side});
+export function createLessonView(canvas,opts){const t=globalThis.__practice;t.opts=opts;const rig=createCameraRig({framing:t.framing,side:opts.side,facing:()=>0});
  return {draw(){},camera:{rig,changed(reason){opts.requestFrame();opts.onCamera(rig.state,reason);}},setView(){},get ready(){return true;},destroy(){}};}`;
 register('data:text/javascript,'+encodeURIComponent(`export async function resolve(s,c,next){
  const fake=code=>({url:'data:text/javascript,'+encodeURIComponent(code),shortCircuit:true});
@@ -122,7 +123,7 @@ register('data:text/javascript,'+encodeURIComponent(`export async function resol
 const framing={whole:{points:[[0,0,0],[.6,1.8,.4],[-.6,.4,-.5]],targetY:.9},arms:{points:[[0,1,0],[.3,1.8,.3]],targetY:1.35},feet:{points:[[0,0,0],[.4,.5,.3]],targetY:.3}};
 
 /** A lesson page whose frames come one by one from `run()`, 50 ms apart, with a voice that keeps the same time. */
-async function page(id='koryo',{search='',voice=true,late=false,before=()=>{}}={}){
+async function page(id='koryo',{search='',voice=true,late=false,before=()=>{},poses=lesson(id).poses}={}){
  const env=installDom({url:`https://tkdflow.com/${id}.html${search}`}),html=read(`${id}.html`),l=lesson(id);
  parseInto(env.doc,env.doc.body,html.slice(html.indexOf('<main'),html.indexOf('</main>')+7));before(env);
  const post=[],tell=(el,name)=>{const send=()=>el.dispatchEvent(env.event(name));if(late)post.push(send);else send();};   // `late`: as in a browser, a sound says a moment later that it plays or stands still
@@ -133,7 +134,7 @@ async function page(id='koryo',{search='',voice=true,late=false,before=()=>{}}={
   Object.defineProperty(el,'currentTime',{configurable:true,get:now,set(v){from=v;since=clock;}});
   Object.assign(el,{readyState:4,playbackRate:1,paused:true,ended:false,seeking:false,muted:false,duration:NaN,load(){},play(){since=clock;el.paused=false;tell(el,'play');return Promise.resolve();},pause(){if(el.paused)return;from=now();el.paused=true;tell(el,'pause');}});}
  const t=globalThis.__practice={framing},{mountLesson}=await import(`../js/pages/lesson-player.js?practice=${Math.random()}`);
- await mountLesson({POSES:l.poses,LESSON:l.LESSON,MOTION:l.base});
+ await mountLesson({POSES:poses,LESSON:l.LESSON,MOTION:l.base});
  for(let i=0;!t.opts;i++){assert.ok(i<2000,'the view is made a moment after the page');await new Promise(r=>setTimeout(r,2));}
  const $=i=>env.doc.getElementById(i),click=x=>$(x).dispatchEvent(env.event('click',{bubbles:true})),change=(x,v)=>{$(x).value=String(v);$(x).dispatchEvent(env.event('change',{bubbles:true}));};
  const key=(k,o={})=>{const e=env.event('keydown',{key:k,bubbles:true,...o});e.target=$('player-region');$('player-region').dispatchEvent(e);};
@@ -698,4 +699,116 @@ test('the list of movements on a phone says how many there are, opens to its ful
   p.click('btn-all-moves');assert.equal(button.textContent,'Show all 18 movements');assert.equal(list.classList.contains('is-whole'),false);
  }finally{await p.stop();}
  assert.match(read('css/lesson.css'),/\.move-list\.is-whole \{[^}]*max-height: none/);assert.match(read('css/lesson-noscript.css'),/\.move-list-all/,'without a script the list is whole anyway');
+});
+
+/* ── the large view in front of a class: “Wait for me”, a remote that plays the move, the black key, “From behind”, the small lines ── */
+const inMat=(p,cls)=>p.$('player-region').querySelector(`.${cls}`),shownIn=(p,cls)=>{const el=inMat(p,cls);return el.hidden?'':el.textContent;},moveNow=p=>moveAt(p.moves,p.pose()-1);
+const ended=p=>p.run(()=>!p.playing(),40);
+
+test('“Do it with me” keeps “Wait for me”: one move for each press on the picture, Play, Next, the arrow or Page Down, and the words say that it waits',async()=>{
+ const p=await page('taegeuk-1',{voice:false});try{
+  p.change('next-move','0');p.click('btn-with-me');assert.ok(matOn(p)&&p.playing());assert.equal(p.$('next-move').value,'0','the choice stays');assert.equal(p.player.restingAt,null,'no countdown');assert.equal(shownIn(p,'mat-waits'),'');
+  await ended(p);assert.equal(moveNow(p),1);near(p.time(),p.win(1).stop,'the end of the move');await frames(p,200);assert.equal(moveNow(p),1,'she stands there');assert.equal(shownIn(p,'mat-waits'),'Press for the next move');assert.equal(paused(p).hidden,true,'nothing lies over her feet');
+  let n=1;for(const [how,go] of Object.entries({picture:()=>press(p),play:()=>p.click('btn-play'),next:()=>p.click('btn-next'),arrow:()=>tell(p,'ArrowRight'),remote:()=>tell(p,'PageDown')})){
+   n++;go();await frames(p,2);assert.ok(p.playing(),how);near(p.time()-.1,p.win(n).start,`${how}: from the beginning of movement ${n}`);await ended(p);near(p.time(),p.win(n).stop,`${how}: to its end`);}
+  tell(p,'PageUp');assert.equal(moveNow(p),n-1);assert.equal(p.playing(),false);await frames(p,1);assert.equal(shownIn(p,'mat-waits'),'Press to see this move');
+  goToList(p).querySelectorAll('.goto-row')[3].dispatchEvent(p.env.event('click',{bubbles:true}));assert.ok(p.playing(),'a movement from the list is shown too');near(p.time(),p.win(3).start,'movement 3');
+ }finally{await p.stop();}
+});
+
+test('“Wait for me” in the large view changes how it goes on, for this visit only, and gives the pause back that was there before',async()=>{
+ const p=await page('taegeuk-1',{voice:false,before:()=>localStorage.setItem(SETTINGS,'{"pause":8,"step":false,"count":false}')}),pressed=()=>p.$('mat-pace').getAttribute('aria-pressed');try{
+  p.click('btn-with-me');await frames(p,1);assert.equal(pressed(),'false');p.click('mat-pace');await frames(p,1);assert.equal(pressed(),'true');assert.ok(p.playing(),'in the middle of a move nothing jumps');await ended(p);assert.equal(moveNow(p),1);
+  p.click('mat-pace');await frames(p,1);assert.equal(pressed(),'false');assert.equal(p.$('next-move').value,'8');assert.ok(p.playing()&&moveNow(p)===2,'she stood waiting: now she goes on');
+  await p.run(()=>p.player.restingAt==='wait');p.click('mat-pace');assert.equal(p.playing(),false,'in the pause: the move is over, and she waits');assert.deepEqual(settingsNow(),{pause:8,step:false,count:false,voice:false});
+ }finally{await p.stop();}
+});
+
+test('a part at the instructor’s own pace: after its last move the next press begins it again, also with a remote; the large view says once what is repeated',async()=>{
+ const p=await page('taegeuk-1',{voice:false});try{
+  p.change('practice','part-2');p.change('next-move','0');p.click('btn-with-me');await frames(p,1);const part=partsOf('taegeuk-1',lesson('taegeuk-1').poses)[1];
+  assert.equal(shownIn(p,'mat-round'),`Repeats ${part.words}`);await ended(p);tell(p,'PageDown');await frames(p,1);assert.equal(shownIn(p,'mat-round'),'','only with the first movement');
+  while(moveNow(p)<part.to){await ended(p);tell(p,'PageDown');await frames(p,1);}await ended(p);assert.equal(shownIn(p,'mat-waits'),'Press for part 2 again');
+  tell(p,'PageDown');await frames(p,1);assert.ok(p.playing());assert.equal(moveNow(p),part.from);assert.equal(p.$('practice').value,'part-2');
+ }finally{await p.stop();}
+});
+
+test('in full screen Page Down plays the next movement and stops at its end; Next and the arrows show its picture as before',async()=>{
+ const p=await page('taegeuk-1',{voice:false});try{
+  p.click('study-view');tell(p,'PageDown');await frames(p,2);assert.ok(p.playing());near(p.time()-.1,p.win(1).start,'from its beginning');await ended(p);near(p.time(),p.win(1).stop,'to its end');assert.equal(matOn(p),false);
+  tell(p,'ArrowRight');assert.equal(p.playing(),false);assert.equal(moveNow(p),2);p.click('btn-next');assert.equal(p.playing(),false);assert.equal(moveNow(p),3);
+  tell(p,'PageUp');assert.equal(moveNow(p),2);assert.equal(p.playing(),false);p.click('btn-play');await p.run(()=>p.time()>p.win(4).start);assert.ok(p.playing(),'Play goes through the whole form as before');
+  p.click('btn-last');const at=p.time();tell(p,'PageDown');assert.equal(p.time(),at,'after the last there is none');
+ }finally{await p.stop();}
+});
+
+test('the black key of a remote: “.”, and B once Page Up or Page Down was used; any key or press makes it light and does nothing else',async()=>{
+ const p=await page('taegeuk-1',{voice:false}),dark=()=>!p.env.doc.querySelector('.dark-screen').hidden,behind=()=>p.$('camera-status').textContent;try{
+  tell(p,'.');assert.equal(dark(),false,'not on the page');p.click('study-view');tell(p,'b',{target:p.$('player-region')});assert.equal(dark(),false,'B is a key of the camera');
+  tell(p,'.');assert.equal(dark(),true);assert.match(p.env.doc.querySelector('.dark-screen').textContent,/Press any key/);const at=p.pose();tell(p,'Shift');assert.equal(dark(),true);tell(p,'PageDown');assert.equal(dark(),false);assert.equal(p.pose(),at,'the key only makes it light');
+  tell(p,'PageDown');await frames(p,3);tell(p,'b',{target:p.$('player-region')});assert.equal(dark(),true);assert.equal(p.playing(),false,'nobody speaks in the dark');tell(p,'b');assert.equal(dark(),false);assert.equal(p.playing(),false);
+  tell(p,'B',{shiftKey:true});assert.equal(dark(),false,'Shift with B stays with the camera');tell(p,'.');p.env.doc.querySelector('.dark-screen').dispatchEvent(p.env.event('click',{bubbles:true}));assert.equal(dark(),false);
+  tell(p,'.');tell(p,'Escape');assert.equal(dark(),false);assert.ok(studyOn(p),'Escape too only makes it light');
+  tell(p,'.');tell(p,'.',{repeat:true});assert.equal(dark(),true,'the key may be held a little too long');const down=p.env.event('mousedown',{bubbles:true,cancelable:true});p.env.doc.querySelector('.dark-screen').dispatchEvent(down);assert.ok(down.defaultPrevented,'the focus stays where it was');tell(p,'PageDown');assert.equal(dark(),false);
+ }finally{await p.stop();}
+});
+
+test('the large view names the turn and the Korean name; an ATA lesson, whose Korean names are not known, has no empty line',async()=>{
+ for(const id of ['taegeuk-1','chon-ji','songahm-1']){const style=id==='chon-ji'?'itf':'wt',poses=id==='songahm-1'?lesson(id).poses:withNames(lesson(id).poses,JSON.parse(read(`data/names-${style}.json`)),id),p=await page(id,{voice:false,poses});try{
+  p.click('study-view');p.click('btn-with-me');const row=n=>goToList(p).querySelectorAll('.goto-row')[n].dispatchEvent(p.env.event('click',{bubbles:true}));
+  for(let n=1;n<6;n++){row(n);const pose=lesson(id).poses[p.pose()-1],turn=/Turn (left|right) \d+°/.exec(p.$('move-counter').textContent)?.[0]??'';assert.equal(shownIn(p,'mat-turn'),turn,`${id} ${n}`);
+   const said=p.$('move-korean').textContent,named=shownIn(p,'mat-korean');if(id==='songahm-1')assert.equal(named,'');else assert.ok(named&&said.includes(named.split(' · ')[0]),`${id} ${n}: ${named}`);assert.ok(inMat(p,'mat-name').textContent.endsWith(pose.name));}
+ }finally{await p.stop();}}
+});
+
+test('the small lines take at most a fifth of the size of the name, and the Korean name goes first where there is no room',()=>{
+ const env=installDom();try{
+  const make=()=>env.doc.createElement('div'),region=make(),picture=make(),controls=make();env.doc.body.append(region);region.append(picture,controls);
+  const mat=createHandsFree({region,picture,controls,onPress(){},onClose(){}}),q=c=>region.querySelector(`.${c}`),px=c=>parseFloat(q(c).style.fontSize);let room=200;
+  Object.defineProperty(q('mat-words'),'clientHeight',{get:()=>room});Object.defineProperty(q('mat-words'),'clientWidth',{get:()=>300});
+  for(const [c,lines] of [['mat-name',2],['mat-turn',1],['mat-korean',1],['mat-round',1]]){Object.defineProperty(q(c),'offsetHeight',{get:()=>q(c).hidden?0:px(c)*lines});Object.defineProperty(q(c),'scrollWidth',{get:()=>100});}
+  const whole=()=>['mat-name','mat-turn','mat-korean','mat-round'].reduce((sum,c)=>sum+q(c).offsetHeight,0);
+  mat.show(true);mat.say('3','Right low block');assert.equal(px('mat-name'),100);
+  mat.say('3','Right low block',{turned:'Turn right 180°',named:'Najunde Makgi'});assert.ok(px('mat-name')>=80&&px('mat-turn')>=15);assert.ok(!q('mat-turn').hidden&&!q('mat-korean').hidden&&whole()<=room);
+  room=80;mat.say('4','Right low block',{turned:'Turn right 180°',named:'Najunde Makgi'});assert.ok(px('mat-name')>=32&&whole()<=room);assert.equal(q('mat-korean').hidden,true);assert.equal(q('mat-turn').hidden,false,'without the turn the move cannot be done');
+  mat.say(null,'Go back');assert.equal(q('mat-turn').hidden,true);assert.equal(px('mat-name'),40);
+ }finally{env.restore();}
+});
+
+test('“From behind” in the large view is “Always behind her”, and pressed again it gives the side back; at the end the next form has its corner',async()=>{
+ const p=await page('taegeuk-1',{voice:false,before:()=>localStorage.setItem(SETTINGS,'{"side":"right side"}')}),both=()=>[p.$('mat-behind'),p.env.doc.querySelector('[data-camera="behind-her"]')].map(b=>b.getAttribute('aria-pressed'));try{
+  p.click('btn-with-me');assert.deepEqual(both(),['false','false']);p.click('mat-behind');assert.deepEqual(both(),['true','true']);assert.equal(settingsNow().side,'behind-her');assert.ok(p.playing(),'she goes on');
+  p.click('mat-behind');assert.deepEqual(both(),['false','false']);assert.equal(settingsNow().side,'right side');
+  p.player.seek(p.win(p.moves.length-2).start+.1);p.click('btn-play');await p.run(()=>!p.playing(),90);assert.equal(p.$('lesson-offer').hidden,false);assert.equal(p.$('mat-behind').hidden,true);
+ }finally{await p.stop();}
+});
+
+test('a day of “Learn it part by part”: the large view goes back to the button of that day, with End and with Back; opened from the player it goes back to the player',async()=>{
+ for(const close of [p=>inMat(p,'mat-close').click(),p=>p.env.win.history.back()]){
+  const p=await hands({},'taegeuk-1',{voice:false}),{doc}=p.env,wrap=doc.querySelector('.canvas-wrap'),day=p.$('days-list').querySelectorAll('[data-practice]')[1];try{
+   p.env.win.innerHeight=664;wrap.rect={top:-900,bottom:-600,height:300};p.$('btn-play').rect={top:-590,bottom:-540};
+   day.dispatchEvent(p.env.event('click',{bubbles:true}));assert.ok(matOn(p)&&p.playing());doc.scrolls.length=0;close(p);await new Promise(r=>setTimeout(r,60));
+   assert.equal(matOn(p),false);assert.equal(p.playing(),false);assert.equal(doc.activeElement,day);assert.ok(doc.scrolls.length&&doc.scrolls.every(s=>s.element===day));
+   p.click('btn-play');assert.ok(matOn(p));doc.scrolls.length=0;inMat(p,'mat-close').click();await new Promise(r=>setTimeout(r,60));assert.ok(!doc.scrolls.some(s=>s.element===day),'the day is over');
+  }finally{await p.stop();}
+ }
+});
+
+test('at the end of the form a remote begins it again, as the words in the large view say',async()=>{
+ const p=await page('taegeuk-1',{voice:false});try{
+  p.change('next-move','0');p.click('btn-with-me');await ended(p);for(let i=0;i<30&&!p.player.atEnd;i++){tell(p,'PageDown');await ended(p);}
+  assert.ok(p.player.atEnd);await frames(p,1);assert.equal(shownIn(p,'mat-waits'),'The end. Press to begin again.');
+  tell(p,'PageDown');await frames(p,1);assert.ok(p.playing());assert.ok(moveNow(p)<=1,'from the beginning');
+ }finally{await p.stop();}
+});
+
+test('after “Wait for me” in the large view a day of the plan opens the large view as well, and leads back to its button; without it the part plays on the page',async()=>{
+ for(const large of [true,false]){
+  const p=await page('taegeuk-1',{voice:false}),day=p.$('days-list').querySelectorAll('[data-practice]')[1];try{
+   if(large){p.click('btn-with-me');p.click('mat-pace');await ended(p);inMat(p,'mat-close').click();await new Promise(r=>setTimeout(r,60));assert.equal(matOn(p),false);}
+   else p.change('next-move','0');
+   day.dispatchEvent(p.env.event('click',{bubbles:true}));assert.equal(matOn(p),large);assert.ok(p.playing());assert.equal(p.$('next-move').value,'0');
+   if(large){inMat(p,'mat-close').click();await new Promise(r=>setTimeout(r,60));assert.equal(p.env.doc.activeElement,day);}
+  }finally{await p.stop();}
+ }
 });

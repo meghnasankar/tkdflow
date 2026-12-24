@@ -88,3 +88,15 @@ test('the picture has the empty edge of four squares, and its path covers exactl
  for(const [,x,y,w,back] of path.matchAll(/M(\d+) (\d+)h(\d+)v1h-(\d+)z/g)){assert.equal(w,back);for(let i=0;i<+w;i++)drawn[y-4][x-4+i]+=1;}
  assert.deepEqual(drawn,code);
 });
+
+test('the code on the printed sheets of each form is the address of its lesson, and only paper shows it',()=>{
+ const file=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8'),forms=JSON.parse(file('data/forms.json')).filter(f=>f.lessonUrl),css=file('css/companion.css');
+ for(const f of forms){
+  // The squares are read out of the drawing itself; it leaves out the empty edge above and at the right, where the margin of the paper is.
+  const svg=file(`assets/qr/${f.id}.svg`),side=Number(svg.match(/viewBox="0 4 (\d+) \1"/)[1]),size=side-4,code=Array.from({length:size},()=>Array(size).fill(0));
+  for(const [,x,y,wide] of svg.matchAll(/M(\d+) (\d+)h(\d+)v1h-\3z/g))for(let i=0;i<Number(wide);i++)code[y-4][Number(x)-4+i]=1;
+  assert.equal(read(code).text,`https://tkdflow.com/${f.lessonUrl}`,f.id);
+  const page=file(`companions/${f.id}.html`);assert.equal(page.split(`<img class="cp-code" src="/assets/qr/${f.id}.svg"`).length,2,f.id);
+ }
+ const at=css.indexOf('\n@media print');assert.match(css.slice(0,at),/\.cp-code[^{}]*\{ display: none; \}/);assert.match(css.slice(at),/\.cp-main:not\(\.is-test\) > \.cp-code \{ display: block;/,'not on the sheet to fill in');
+});

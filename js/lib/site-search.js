@@ -10,6 +10,7 @@
    firstWith). The events come later and always below. */
 import { normalize, plain, applyState, exactNameMatches, matchRank, firstForms, firstItfForm, nth, readQuery, saysStyle, SMALL_WORDS, STYLE_TERMS, SIGN_WORDS, signName, DEFAULT_STATE, BELTS, CARDINALS } from './catalog.js';
 import { answerFor, wording, techniqueFor, letterDistance, soundKey } from './did-you-mean.js';
+import { nearest } from './sounds-alike.js';
 import { ALL_OF_A_KIND } from './move-names.js';
 import { numberName, titleOf } from './form-name.js';
 import { pictureWords, placeIndex, placeText } from './saved-place.js';
@@ -39,10 +40,12 @@ const single = (word) => { let one = singles.get(word); if (one === undefined) s
 const SAME = [
   ['uniform', 'dobok'], ['tournament', 'competition'], ['kid', 'child', 'children'], ['yell', 'shout', 'kihap'], ['sparring', 'gyeorugi', 'kyorugi', 'kyeorugi'],
   ['cost', 'price', 'fee'], ['login', 'signin'], ['signup', 'register'], ['email', 'mail'], ['headgear', 'helmet'], ['delete', 'deletion'], ['tie', 'tied'],
+  ['hurt', 'pain', 'ache', 'sore'],
   ['center', 'centre'],   // the search reads British spelling as American (below), but the name of a place keeps its own
 ];
 const sameAs = new Map(SAME.flatMap((group) => group.map((word) => [word, group])));
 sameAs.set('gi', ['gi', 'uniform', 'dobok']);   // not the other way round: “uniform” is no question about the ITF word Guk Gi, self-control
+sameAs.set('returning', ['returning', 'return', 'back']);   // nor here: “back” is a side of the body too
 
 /** British spelling, read as the one the pages have. The names of events keep theirs: searchEvents asks for what was typed first. */
 const BRITISH = [[/colour/gi, 'color'], [/\bcentre/gi, 'center'], [/\b(de|of)fence/gi, '$1fense'], [/\bpractis/gi, 'practic'], [/\bgrey/gi, 'gray'], [/\bfavourit/gi, 'favorit'], [/\blicence/gi, 'license'],
@@ -276,7 +279,7 @@ const lessonItem = (form, rank) => ({ kind: 'lesson', form, rank, title: titleOf
 function lessons(site, asked) {
   const { forms } = site, printed = onPaper(site, asked.text), large = LARGE.test(asked.text);
   const judged = judgedForm(site, asked.text);
-  if (judged) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: judged, rank: 0, title: `${titleOf(judged)}: what judges look at`, ko: judged.koreanName, href: `/${judged.lessonUrl}#judged`,
+  if (judged) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: judged, rank: 0, title: `${titleOf(judged)}: common mistakes, and what judges look at`, ko: judged.koreanName, href: `/${judged.lessonUrl}#judged`,
     note: 'What counts at a tournament, and the usual mistakes', more: { href: `/${judged.lessonUrl}`, text: 'Open the lesson' } }]);
   const named = namesOnPaper(site, asked.text);
   if (named) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: named, rank: 0, title: `${titleOf(named)}: names only`, ko: named.koreanName, href: `/companions/${named.id}.html#names`,
@@ -381,9 +384,10 @@ function asksForForms(q) {
 }
 
 /** What TKDflow has no page about, though people ask for it and single words of the question stand somewhere. The
- *  second says nothing any more once the glossary has that word. */
+ *  second says nothing any more once the glossary has that word. The fourth is a question that TKDflow can answer
+ *  instead: where to look for a school. */
 const NO_PAGE = [
-  [/\b(?:class|classes|schools?|dojangs?|dojos?|gyms?|clubs?)\b.*\b(?:near|nearby|close to)\b/i, 'TKDflow has no list of schools or classes near you.'],
+  [/\b(?:class|classes|schools?|dojangs?|dojos?|gyms?|clubs?)\b.*\b(?:near|nearby|close to)\b/i, 'TKDflow has no list of schools or classes near you.', '', 'find a school'],
   [/\bcount(?:ing)?\b.*\bkorean\b|\bkorean\b.*\b(?:numbers?|count(?:ing)?)\b|\bnumbers?\b.*\bkorean\b/i, 'TKDflow has no page with the Korean numbers.', 'hana'],
 ];
 
@@ -528,6 +532,22 @@ function nextAfter(site, { text }, options) {
 /** “20 minutes”, “I only have half an hour”: somebody has this much time. “Practice now” and the practice plan ask for it. */
 const TIME_ONLY = /^(?:(?:i|we|have|['’]?ve|got|only|just|a|for|in|with|practice|training|what|can|do|to) ?)*(?:[5-9]|\d\d|five|ten|fifteen|twenty|thirty|half an|an)[ -]?(?:min|mins|minutes?|hours?)(?: (?:a|per|day|every|practice|training|session|only|free|long|plan|of|time))*[?.]*$/i;
 
+/** “Exercise every other day”, “train twice a week”: the practice plan asks on which days, and a part for parents says how often. */
+const HOW_OFTEN = /^(?!.*\bhow\b).*\b(?:practic\w+|exercis\w+|train(?:ing)?|work ?outs?)\b.*\b(?:every (?:other|second|third) day|(?:once|twice|(?:\d|two|three|four|five|six) (?:times|days)) (?:a|per|every|each) week)\b/i;
+/** “Belt test in three weeks”, “my tournament is in 10 days”: whoever has a date gets the plan for the days until then, and after it what the rest asks for.
+ *  “Tournaments in two weeks” and “tournament next month” ask for the calendar. */
+const DAYS_LEFT = /\b(?:in|within|only|have) (?:about |only )?(?:\d{1,2}|an?|one|two|three|four|five|six|seven|eight|nine|ten|a few|a couple of) (?:days?|weeks?|months?)(?: (?:left|time|away|from now))?\b|\b(?:\d{1,2}|an?|one|two|three|four|five|six|seven|eight|nine|ten) (?:days?|weeks?|months?) (?:left |away )?(?:until|till|to|before|left|away)\b/i;
+const SOON = /\b(?:tomorrow|soon|(?:next|this) (?:week|month|weekend|(?:mon|tues|wednes|thurs|fri|satur|sun)day))\b/i;
+const THE_TEST = /^(?:(?:i|we|have|is|my|our|the|a|an|there|got|how|to|prepare|preparing|ready|get|for|until|next|first|1st|white|yellow|orange|green|blue|purple|brown|red|black|color|belt|dan|poom|promotion|taekwondo) )*(?:(test|exam|grading)|tournament|competition)(?: is)?$/i;
+function beforeDate(site, { text }, options) {
+  const days = DAYS_LEFT.exec(text), said = days || SOON.exec(text), rest = said && text.replace(said[0], ' ').replace(/[?!.,]+/g, ' ').replace(/\s+/g, ' ').trim(), [thing, test] = (rest && THE_TEST.exec(rest)) || [];
+  if (!thing || (!test && !days)) return null;
+  const pages = (q) => lookUp(site, q, options).groups.filter((g) => g.id === 'pages').flatMap((g) => g.items);
+  const plan = pages('practice plan').filter((item) => item.href === '/practice-plan.html'), about = pages(test ? 'belt test' : 'tournament guide').filter((item) => item.href !== '/practice-plan.html' && item.rank < 2);
+  const items = days ? [...plan, ...about] : [...about, ...plan];
+  return items.length ? { groups: [{ id: 'pages', title: 'Pages and guides', total: items.length, best: 0, items, all: null }], total: items.length, note: null, empty: false } : null;
+}
+
 /* ── the order of the groups ── */
 
 /** The pages that come before the other groups. “Low block” asks for the page that shows it step by step, and “belt order” for the belts, not for the
@@ -539,6 +559,9 @@ function leaders(groups, asked, question) {
   // So does a name that the lessons use themselves (“crescent kick”), and one that is not the ITF word's own (“inward block” for Anuro).
   const own = ({ word }) => nameRank([word.term, word.english].map(nameOf), asked) === 0;
   const onlyItf = !others.some((g) => g.id === 'techniques' && g.best === 0) && others.some((g) => g.items.some((item) => item.rank === 0 && item.itf && own(item)));
+  // “Sparring” and “belt” are plain English: who types them wants to read about it, and the Korean word for it comes after the pages. (“Dobok” and “kihap” ask for the word.)
+  const spoken = others.find((g) => g.id === 'words' && g.best === 0), english = spoken?.items.every(({ rank, word }) => rank > 0 || nameRank([word.term, word.hangul, word.itf, word.alias].filter(Boolean).map(nameOf), asked) > 0);
+  if (!several && english && others.every((g) => g === spoken || g.best > 0) && items[0]?.rank === 0 && items.some((item) => item.typed)) return items.filter((item) => item.rank === 0 || (item.titled && item.rank < 3));
   return items.filter((item) => (item.rank === 0 ? (item.step ? item.own || !onlyItf : question || several || item.titled || (item.typed && (asked.text.includes(' ') || others.every((g) => g.best > 0))))
     : item.titled && several && item.rank < 3 && others.every((g) => g.best > item.rank)));
 }
@@ -622,18 +645,26 @@ function inKorean(site, { words: said, sure }, asked, options) {
   return answer([page('glossary')], better ? ['Did you mean ', { text: `${better} in Korean`, q: `${better} in Korean` }, '?']
     : [`We found no entry for “${said}” in the glossary. You can look through all its words.`]);
 }
+/** Every lesson has a part with the mistakes in its form, and only its name leads there (judgedForm). */
+const ANY_MISTAKES = /^(?:common|typical|usual)?(?:mistakes?|errors?)$/, MISTAKES_NOTE = ['Every form has its own usual mistakes. Write the name of the form too, for example ', { text: 'Koryo mistakes', q: 'Koryo mistakes' }, '.'];
 function lookUp(site, q, { accounts = true } = {}) {
   const asked = readAsked(q, site.spokenNames);
   if (asked.wholes.every((whole) => whole.length < (/^[a-z0-9]/.test(whole) ? 2 : 1))) return { asked, groups: [], total: 0, note: null, empty: true };
   if (ADULT_AGE.test(asked.text)) return { ...lookUp(site, 'too old', { accounts }), asked };
   if (TIME_ONLY.test(asked.text)) return { ...lookUp(site, 'what should i practice today', { accounts }), asked };
+  const dated = beforeDate(site, asked, { accounts });
+  if (dated) return { ...dated, asked };
+  if (HOW_OFTEN.test(asked.text)) {
+    const [plan, often] = ['practice plan', 'how often should i practice'].map((q) => lookUp(site, q, { accounts }).groups.find((g) => g.id === 'pages')?.items || []), items = [...plan.slice(0, 1), ...often.filter((item) => item.rank < 4 && item.href !== plan[0]?.href)];
+    if (items.length) return { asked, groups: [{ id: 'pages', title: 'Pages and guides', total: items.length, best: 0, items, all: null }], total: items.length, note: null, empty: false };
+  }
   // “Movement 12” of which form?
   const alone = /^(?:the )?(?:movement|move|step) #?(\d{1,2})$/i.exec(asked.text)?.[1], one = alone && `Koryo ${Number(alone) <= 30 ? Number(alone) : 12}`;
   if (alone) return { ...lookUp(site, 'all forms', { accounts }), note: ['Every form has its own numbers. Write the name of the form too, for example ', { text: one, q: one }, '.'], asked };
   const next = nextAfter(site, asked, { accounts });
   if (next) return { ...next, asked };
   const none = NO_PAGE.find(([pattern, , word]) => pattern.test(asked.text) && !(word && site.words.some((w) => w.names.some((name) => name.whole === word))));
-  if (none) return { asked, groups: [], total: 0, note: [none[1]], known: true };
+  if (none) return { ...(none[3] ? lookUp(site, none[3], { accounts }) : { groups: [], total: 0 }), asked, note: [none[1]], known: true };
   // “Tournaments” asks for the calendar, not for the page of each state: those answer only when their place is named.
   const names = (page) => page.place.some((name) => wordsOf(name).every((word) => word === 'taekwondo' || asked.words.some((a) => isWord(word, a, true))));
   const pages = site.pages.filter((page) => (accounts || !page.account) && (!page.place || names(page)));
@@ -650,7 +681,7 @@ function lookUp(site, q, { accounts = true } = {}) {
   const counts = (item) => item.rank <= last && !(told?.sure && item.rank > 0 && item.rank < 4) && (asked.tells || !item.rank);
   if (!asked.tells) groups = groups.filter((g) => g.id !== 'lessons');
   groups = groups.map((g) => { const items = g.items.filter(counts); return { ...g, items, total: items.length }; }).filter((g) => g.total);
-  return { asked, groups: inOrder(groups, asked), total: groups.reduce((n, g) => n + g.total, 0), note: answer && asked.tells ? wording(answer) : null, empty: !asked.tells && !groups.length };
+  return { asked, groups: inOrder(groups, asked), total: groups.reduce((n, g) => n + g.total, 0), note: answer && asked.tells ? wording(answer) : asked.wholes.some((whole) => ANY_MISTAKES.test(whole)) ? MISTAKES_NOTE : null, empty: !asked.tells && !groups.length };
 }
 
 /* ── nothing found ── */
@@ -690,7 +721,30 @@ export function betterSpelling(site, asked, options) {
     return near || word;
   });
   const q = words_.join(' ');
-  return changed && searchSite(site, q, options).total ? q : null;
+  if (changed && searchSite(site, q, options).total) return q;
+  return bySound(site, asked, names, options);
+}
+/** “Palmok daebi maki”: each word is one that the site has, so none is wrong by itself, but no name has them together. A whole name that sounds like it is
+ *  meant, as in the glossary; or each word in the spelling that most names have (“arae maki” is “arae makgi”). */
+function bySound(site, asked, names, options) {
+  if (asked.telling.length < 2 || !asked.telling.every((word) => /^[a-z]+$/.test(word))) return null;
+  const typed = asked.telling.join(' '), whole = nearest(site.words.flatMap((w) => w.names.map(({ words }) => ({ names: [words.join(' ')] }))), typed)[0]?.names[0];
+  const usual = asked.telling.map((word) => { const sound = soundKey(word); return names.filter(([other]) => soundKey(other) === sound).sort((a, b) => b[1] - a[1])[0]?.[0] || word; }).join(' ');
+  return [whole, usual].find((q) => q && q !== typed && searchSite(site, q, options).total) || null;
+}
+/** What is nearest to a whole wish that no page has in these words: the same without the words that the site does not know (“kitchen wall”), or without
+ *  one of three or more (“exercise every other day”). Only a name counts, and the note says which word was left out. Null: nothing is near. */
+export function nearestWish(site, asked, options) {
+  const { known } = vocabulary(site), words = [...new Set(asked.telling)], heard = words.filter((word) => known.has(word) || known.has(single(word)) || sameAs.has(single(word)));
+  const tries = heard.length < words.length ? [heard] : words.length > 2 && words.length < 6 ? words.map((_, i) => words.filter((__, j) => j !== i)) : [];
+  let best = null;
+  for (const some of tries.filter((list) => list.length && list.length * 2 >= words.length)) {
+    const found = searchSite(site, some.join(' '), options), rank = found.groups[0]?.best;
+    if (!found.known && !found.note && rank < 4 && !(best?.rank <= rank)) best = { rank, found, without: words.filter((word) => !some.includes(word)) };
+  }
+  if (!best) return null;
+  const groups = best.found.groups.map((g) => { const items = g.items.filter((item) => item.rank < 4 && !item.last); return { ...g, items, total: items.length, all: null }; }).filter((g) => g.total);
+  return { ...best.found, asked, groups, total: groups.reduce((n, g) => n + g.total, 0), note: [`No page has all of these words. These answers leave out ${listed(best.without.map((word) => `“${word}”`))}.`] };
 }
 /** The single words of a search that find something by themselves. */
 export function singleWords(site, asked, options) {

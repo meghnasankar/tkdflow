@@ -47,7 +47,7 @@
       <ul class="nav-links" id="site-nav">
         <li><a href="/" data-nav="home">Home</a></li>
         <li><a href="/forms.html" data-nav="forms">Forms Library</a></li>
-        <li><a href="/practice.html" data-nav="practice" class="active" aria-current="page">Practice <span class="nav-note">Words, belts, tests, class tools</span></a></li>
+        <li><a href="/practice.html" data-nav="practice" class="active" aria-current="page">Practice <span class="nav-note">Games, words, belts, class tools</span></a></li>
         <li><a href="/community.html" data-nav="community">Community</a></li>
         <li><a href="/competitions.html" data-nav="events">Events</a></li>
         <li><a href="/referee-guide.html" data-nav="referee">Referee training</a></li>
@@ -74,9 +74,11 @@
     <fieldset class="wp-field wp-style" id="wp-style"><legend>Which words does your school use?</legend>
      <label class="wp-radio" for="wp-org-wt"><input type="radio" name="wp-org" id="wp-org-wt" value="wt"> WT / Kukkiwon</label>
      <label class="wp-radio" for="wp-org-itf"><input type="radio" name="wp-org" id="wp-org-itf" value="itf"> ITF</label>
+     <label class="wp-radio" for="wp-org-any"><input type="radio" name="wp-org" id="wp-org-any" value="any"> I don’t know</label>
     </fieldset>
     <p class="wp-note wp-ata">There is no ATA list here: we found none that is open to everyone. The commands and numbers are ordinary Korean words, so you may hear the same ones in an ATA class, perhaps spelled differently. Ask your school.</p>
     <div id="wp-rest" hidden>
+    <p class="wp-note wp-any" id="wp-any" hidden>That is fine. The numbers and most commands are the same Korean words in WT and ITF schools. For other words, this page now uses the ones of WT / Kukkiwon schools. Ask your instructor which style your school teaches.</p>
     <div class="wp-saved" id="wp-saved" hidden>
      <h2>Words you didn’t know</h2>
      <p id="wp-saved-words"></p>
@@ -85,6 +87,7 @@
     <p class="wp-cleared" id="wp-cleared" tabindex="-1" hidden>The list is empty.</p>
     <h2>Choose your words</h2>
     <p class="wp-field"><label class="wp-label" for="wp-group">Words</label><select id="wp-group"></select></p>
+    <details class="wp-first" id="wp-first"><summary>New to these words? Learn them first</summary><div id="wp-first-words"></div></details>
     <p class="wp-note wp-belts" id="wp-belts" hidden>You can also choose the new words for one belt, from white to blue. They follow the <a href="https://tkddigitallibrary.co.nz/wp-content/uploads/2020/08/Syllabus-Check-Sheets.pdf">grading sheets of International Taekwon-Do New Zealand</a>. Your school may ask for other words.</p>
     <fieldset class="wp-field"><legend>Direction</legend>
      <label class="wp-radio" for="wp-way-ko"><input type="radio" name="wp-way" id="wp-way-ko" value="ko" checked> Korean to English</label>

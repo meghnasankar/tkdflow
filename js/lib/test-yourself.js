@@ -144,7 +144,8 @@ export function setUpTest(toggle) {
     $('cp-note-link').hidden = on;   // no pose has its link during the test
     choices.forEach((c) => { c.checked = c.value === state.hide; });
     // A pose that does not follow the last one is out of sight: the button first goes there, so that the student sees the question before the answer.
-    if (n) {
+    if (n === 1 && !state.shown.size) next.textContent = 'Begin';
+    else if (n) {
       // On a narrow phone three buttons share one row: there the word “movement” is only heard (css/companion.css).
       const [, movement, rest] = /^(movements? )?(.*)$/.exec(n === 1 ? 'the start' : n === count ? 'the end' : spoken(n));
       next.replaceChildren(`${n === state.last + 1 ? 'Show' : 'Go to'} `, movement ? h('span', { class: 'cp-word', text: movement }) : '', rest);
@@ -153,7 +154,7 @@ export function setUpTest(toggle) {
     hint.hidden = !n || state.hide !== 'all';
     hint.setAttribute('aria-pressed', String(!!n && n === hinted));
     if (on && n) part(n, 'fig').querySelector('img').loading = 'eager';   // the next answer is there when it is asked for
-    toList.textContent = `Your list: ${unsure.size}`; toList.disabled = !unsure.size;   // an empty list is no place to go: it would look like an answer
+    toList.textContent = `Not sure: ${unsure.size}`; toList.disabled = !unsure.size;   // an empty list is no place to go: it would look like an answer
 
     result.hidden = !on && !unsure.size;
     $('cp-result-text').textContent = (on && !n ? 'You have seen every movement. ' : '') + (unsure.size

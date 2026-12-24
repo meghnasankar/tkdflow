@@ -123,7 +123,21 @@ export function entryNote(ev) {
 }
 /** An event's own notes, without the "ATA Class A.": the badge and the entry note say it better. */
 export function otherNotes(ev) {
-  return entryNote(ev) ? String(ev.notes || '').replace(/^ATA Class [A-C]+\+?\.\s*/, '') : ev.notes || '';
+  return readable(entryNote(ev) ? String(ev.notes || '').replace(/^ATA Class [A-C]+\+?\.\s*/, '') : ev.notes || '');
+}
+/** Some notes were written for whoever keeps the list: that two pages of an organizer do not agree, and what the list does about it. A visitor
+ *  first needs to know what to do; what the list does about it is left out. */
+const DISAGREE = /\bpages disagree\b|\bconflict between\b|\bconflict is unresolved\b/i;
+const FOR_KEEPERS = [/\s*Class [A-C] follows the event-specific page; the conflict is unresolved\./, /\s*Location stays To be announced[^.]*\./, /\s*\(checked \d{4}-\d\d-\d\d\)/];
+export function readable(notes) {
+  if (!DISAGREE.test(notes)) return notes;
+  return `The organizer’s own pages do not agree: ask before you sign up. ${FOR_KEEPERS.reduce((text, words) => text.replace(words, ''), notes)}`;
+}
+
+/** Why a search found nothing, where it can be told: the list has no ZIP codes, and it does not say who may enter as a beginner. */
+export function missedBy(query) {
+  if (/(?:^|\s)\d{5}(?:-\d{4})?(?=[\s,.]|$)/.test(query)) return 'zip';
+  return /\b(?:beginners?|novices?|first[ -](?:time|tournament)s?|white belts?)\b/i.test(query) ? 'beginner' : '';
 }
 
 /** Instead of dates, for an event that was announced without them. */

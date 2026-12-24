@@ -146,7 +146,7 @@ test('a fold-out for phones cannot lose its links: only a browser that can show 
 });
 
 test('competitions.html: title, shortcuts, dates, search box, filters, count, events, and the blue note last',()=>{
- inOrder(eventsPage,['<h1>','class="events-guide-link"','class="tabs"','class="major-shortcuts"','id="event-filters"','id="ev-q"','id="ev-filters-toggle"','id="ev-year"','id="ev-clear"','id="events-summary"','id="ev-unstated"','id="events-active-filters"','id="events-list"','id="events-reviewed"','id="events-notice"']);
+ inOrder(eventsPage,['<h1>','class="events-guide-link"','class="tabs"','class="major-shortcuts"','id="event-filters"','id="ev-q"','id="ev-filters-toggle"','id="ev-type"','id="ev-country"','id="ev-state"','id="ev-year"','id="ev-organization"','id="ev-clear"','id="events-summary"','id="ev-unstated"','id="events-active-filters"','id="events-list"','id="events-reviewed"','id="events-notice"']);
  // Its three parts stand one under the other on phones, and its links are underlined.
  assert.match(eventsPage.slice(eventsPage.indexOf('id="events-notice"')),/<p id="events-overview">[^]*?<\/p>\s*<p>[^]*?<\/p>\s*<details class="calendar-coverage">/);
  assert.match(css.events,/\n\.events-notice \{ flex-direction: column;/);assert.doesNotMatch(css.events,/\.events-notice \{[^}]*flex-direction: row/);
@@ -176,9 +176,10 @@ test('events page: with very large letters a date tab goes to the next row as a 
 test('phones: each filter has the width its longest choice needs',()=>{
  // Two in a row left "All organizations (273)" and "All years" cut off at 320 to 430 pixels. The two buttons, the last two fields, still fit side by side.
  const fields=eventsPage.slice(eventsPage.indexOf('id="ev-fields"'),eventsPage.indexOf('</form>')).split(/\n {10}(?=<)/).slice(1);
- ['ev-year','ev-organization','ev-country','event-advanced','ev-major','ev-this-month','ev-clear'].forEach((name,i)=>assert.match(fields[i],new RegExp(`(?:id|class)="${name}"`),`field ${i+1}`));
- assert.equal(fields.length,7);
- assert.match(css.events,/@media\(max-width:560px\)\{[^@]*\n  \.event-fields > :nth-child\(-n\+5\) \{ grid-column: 1 \/ -1; \}/);
+ ['ev-type','ev-country','event-advanced','ev-major','ev-this-month','ev-clear'].forEach((name,i)=>assert.match(fields[i],new RegExp(`(?:id|class)="${name}"`),`field ${i+1}`));
+ assert.equal(fields.length,6);assert.match(fields[0],/<label for="ev-type">What do you want to enter\?<\/label>/);
+ for(const id of ['ev-year','ev-organization'])assert.ok(fields[2].includes(`id="${id}"`),`${id} is under “More filters”`);
+ assert.match(css.events,/@media \(max-width: 860px\) \{[^@]*\n  \.event-fields > :nth-child\(-n\+4\) \{ grid-column: 1 \/ -1; \}/);
  // Under “More filters”, too: three columns cut off “Patterns / traditional forms (112)” up to 860 pixels.
  assert.match(css.events,/\n@media\(max-width:860px\)\{\.advanced-grid\{grid-template-columns:repeat\(auto-fill,minmax\(min\(100%,18\.5rem\),1fr\)\);\}\}/);
 });

@@ -1,7 +1,7 @@
 import {mountLessonLearning} from '../lib/learning-ui.js';
 import {mountLessonHelp} from '../lib/lesson-help-ui.js';
 import {LessonTimeline,replayWindow} from '../animation/lesson-timeline.js';
-import {framingInSlices,directionName,BEHIND_HER} from '../animation/camera-rig.js';
+import {framingInSlices,directionName,BEHIND_HER,SIDES} from '../animation/camera-rig.js';
 import {officialLabel,fullName,poseDescription,poseUrl,poseLinkProblemText,handlePlayerKey,timelineKeyStep,slideKey,createPoseHistory,createStudyHistory,createLifecyclePause,copyText,copyStatusText,sharePose} from '../lib/lesson-nav.js';
 import {ofTotal,placeName} from '../lib/place-words.js';
 import {h,replaceChildren} from '../lib/dom.js';
@@ -12,7 +12,7 @@ import {createLessonAudio,tickClock} from '../lib/lesson-audio.js';
 import {nameLine} from '../lib/move-names.js';
 import {createScreenLock} from '../lib/screen-lock.js';
 import {movesOf,moveAt,moveName,moveWindow,moveDone,practicePart,smallStep,COUNT} from '../lib/practice.js';
-import {createHandsFree} from '../lib/hands-free.js';
+import {createHandsFree,createDarkScreen} from '../lib/hands-free.js';
 import {createGoTo} from '../lib/go-to.js';
 import {createBeep} from '../lib/count-beep.js';
 import {partsOf,partAt,stretch,partQuery,linkedPart,fromHere} from '../lib/form-parts.js';
@@ -96,8 +96,10 @@ const startOverlay=$('lesson-start'),startButton=$('btn-start');
 const INSPECT_CAUSES=new Set(['select','next','prev','first','last','seek','frame']);
 let startDismissed=false,viewReady=false;
 function offerStart(){if(startOverlay)startOverlay.hidden=startDismissed||!viewReady||!!startButton?.disabled;}
+/** While the large button is there, or still to come, the Play below the picture is plain (the class is in the page from the start): two red buttons made people ask which one to press. */
+function onePlay(){$('player-region').classList.remove('has-start');}
 function dismissStart(){
- if(startDismissed)return;startDismissed=true;if(!startOverlay)return;
+ if(startDismissed)return;startDismissed=true;onePlay();if(!startOverlay)return;
  handFocus(startOverlay);startOverlay.hidden=true;
 }
 // The bar's Play and Replay wait for the performer (on a slow connection the voice ran on over an empty view); if the 3D view can't
@@ -118,12 +120,12 @@ function performerReady(){$('character-loading').hidden=true;viewReady=true;play
 function noPerformer(reason){
  // Its files did not arrive: a reload helps, and the loading line says so. Anything else is a browser that can't show 3D.
  if(reason?.lost)sayLost($('character-loading'),'The performer did not download. You can still read every movement below.');else{$('character-loading').hidden=true;$('lesson-fallback').hidden=false;}
- playable(true);canvas.hidden=true;$('player-region').classList.add('no-view');sayQuiet();cameraControls().forEach(control=>{control.disabled=true;});if(startButton)startButton.disabled=true;if(startOverlay)startOverlay.hidden=true;
+ playable(true);onePlay();canvas.hidden=true;$('player-region').classList.add('no-view');sayQuiet();cameraControls().forEach(control=>{control.disabled=true;});if(startButton)startButton.disabled=true;if(startOverlay)startOverlay.hidden=true;
 }   // (clean-main port of the Play change to animation-unavailable.js: never offer "Play lesson" for an animation that can't play)
 /* ── camera: focus buttons, camera buttons and keys; announced once it settles ── */
-function cameraControls(){return document.querySelectorAll('[data-lesson-focus],[data-camera]');}
+function cameraControls(){return document.querySelectorAll('[data-lesson-focus],[data-camera],#mat-behind');}
 let cameraNote=null;
-function sayBehindHer(state){document.querySelector('[data-camera="behind-her"]')?.setAttribute('aria-pressed',String(!!state.behindHer));}
+function sayBehindHer(state){mat.behind(!!state.behindHer);document.querySelector('[data-camera="behind-her"]')?.setAttribute('aria-pressed',String(!!state.behindHer));}
 function cameraChanged(state,reason){
  document.querySelectorAll('[data-lesson-focus]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lessonFocus===state.focus)));
  sayBehindHer(state);
@@ -132,6 +134,13 @@ function cameraChanged(state,reason){
  clearTimeout(cameraNote);cameraNote=setTimeout(()=>{const el=$('camera-status');if(el&&view?.camera)el.textContent=view.camera.rig.label();},350);
 }
 function cameraAction(action){const cam=view?.camera;if(!cam||!applyCameraAction(cam.rig,action))return false;cam.changed('action');return true;}
+/** “From behind” in the large view is “Always behind her”. A second press goes back to the side from before: there are no other buttons for the camera. */
+let sideBefore=null;
+function fromBehind(){
+ const rig=view?.camera?.rig;if(!rig)return;
+ if(!rig.state.behindHer){sideBefore=kept.side;cameraAction({type:'behind-her'});return;}
+ rig.stand(sideBefore in SIDES?sideBefore:'front-left');view.camera.changed('action');
+}
 let studyScroll=0;
 /* “Full screen” (Study view in this file and in the stylesheet): the player fills the window. Its button lies on the picture, in the lower corner on the
    page and in the upper one in full screen, where it leads out again. The two buttons for the sound stand with the other controls there: on the small
@@ -149,14 +158,14 @@ function showAllMoves(on){
  if(!on){showInList(player.index);button.scrollIntoView({block:'nearest'});}listEnd();
 }
 function showStudy(on){
- goTo.close();
+ goTo.close();screen.light();
  if(on)studyScroll=scrollY;document.body.classList.toggle('lesson-study',on);
  if(on)$('study-sound').append(voiceButton,effectsButton);else{canvas.after(voiceButton);$('btn-replay-move').after(effectsButton);}
  $('study-word').textContent=on?'Leave full screen':'Full screen';if(!on){window.scrollTo({top:studyScroll,behavior:'instant'});showInList(player.index);}requestFrame();
 }
 /* Back on a phone leaves full screen, not the lesson: full screen has an entry of its own in the history of the browser (createStudyHistory). */
 const inStudy=()=>document.body.classList.contains('lesson-study');
-const studyHistory=createStudyHistory({win:window,isOn:inStudy,onChange:on=>{if(on===inStudy())return;if(mat.on)mat.show(false);showStudy(on);sayHandsFree();}});
+const studyHistory=createStudyHistory({win:window,isOn:inStudy,onChange:on=>{if(on===inStudy())return;if(mat.on)mat.show(false);showStudy(on);sayHandsFree();if(!on)backToDay();}});
 function setStudy(on){if(on===inStudy())return;if(on)studyHistory.enter();showStudy(on);if(!on)studyHistory.leave();}
 /* ── status line: deep-link problems and copy results ── */
 let status = { kind: null, pose: null };
@@ -172,7 +181,8 @@ const MANUAL_CAUSES = new Set(['part', 'next', 'prev', 'first', 'last', 'select'
 function offerNext(on){
  const link=$('lesson-offer');if(link.hidden===!on)return;
  if(!on)handFocus(link);
- link.hidden=!on;$('btn-with-me').hidden=on;   // (it has the same corner)
+ if(on)handFocus($('mat-behind'));
+ link.hidden=!on;$('btn-with-me').hidden=$('mat-behind').hidden=on;   // (they have the same corner)
 }
 /* The map of the floor (js/lib/floor-view.js) is loaded and drawn when it is first opened, so it costs the start of the lesson nothing. */
 const floorBox=$('lesson-floor');
@@ -199,7 +209,7 @@ const namesOf=pose=>nameLine(pose).map(({text,lang})=>h('span',{lang},text));
    What is practiced holds for this visit only: a player that repeats without being asked would look broken. “One move at a time” goes with
    each of them, has a switch of its own beside Play, and is kept for the next visit. */
 const moves=movesOf(POSES),parts=partsOf(LESSON.id,POSES),sounds={cues:narration?.cues||[],effects:narration?.effects||[]};
-let practice='on',own=null,step=kept.step===true,pause=kept.pause||0,chosen=false;   // own: the movements somebody chose; pause: the seconds after which the next move comes by itself, or 0; chosen: the pose was picked or restored, not played to
+let practice='on',own=null,step=kept.step===true,pause=kept.pause||0,pauseBefore=0,chosen=false;   // own: the movements somebody chose; pause: the seconds after which the next move comes by itself, or 0; chosen: the pose was picked or restored, not played to
 const here=()=>({moves,motion:MOTION,sounds,index:player.index,time:player.time,chosen});
 /** “Repeat the whole form”: like a part, from the ready position (without the voice there is nothing to hear in it) to the return to it. */
 const whole=()=>({whole:true,words:'the whole form',from:voice.enabled?0:1,to:moves.length-1,poses:[0,POSES.length-1]});
@@ -240,9 +250,10 @@ function holdRule(){
 }
 function setStep(on,keep=true){step=on;if(keep)settings.keep('step',on);holdRule();sayPractice();sayRest();requestFrame();}
 /** “After each move”, under “More”: go on, wait for a press, or go on by itself after some seconds. The first of them is what the switch beside Play turns off. */
-function setNext(value){if(value!=='on'){pause=Number(value);settings.keep('pause',pause);}setStep(value!=='on');}
+function setNext(value){if(pause)pauseBefore=pause;if(value!=='on'){pause=Number(value);settings.keep('pause',pause);}setStep(value!=='on');}
 /* ── hands-free (js/lib/hands-free.js): a countdown before Play, a pause after each movement, and a view that can be read from the mat ── */
-const mat=createHandsFree({region:$('player-region'),picture:canvas.parentNode,controls:$('btn-play').parentNode,onPress:()=>togglePlayback(),onClose:()=>closeMat()}),beep=createBeep();
+const mat=createHandsFree({region:$('player-region'),picture:canvas.parentNode,controls:$('btn-play').parentNode,onPress:()=>togglePlayback(),onClose:()=>closeMat(),onPace:()=>setPace(),onBehind:()=>fromBehind()}),beep=createBeep(),
+ screen=createDarkScreen({onDark(){player.pause();}});
 /** Whoever practices without touching the phone also needs the time to get into place, unless the countdown was turned off. */
 const counts=()=>kept.count??mode()==='wait';
 function setCount(on){kept.count=on;settings.keep('count',on);sayPractice();}
@@ -254,22 +265,38 @@ function begin(part){
  if(mat.on&&!$('player-region').contains(document.activeElement))$('btn-play').focus({preventScroll:true});   // (“Practice this part” is behind the large view now)
 }
 /* “Do it with me”: hands-free at once, with the pause that was chosen last. It is the choice under “More”, made and started with one press; that choice
-   shows it. It holds for this visit: whoever tried it once finds “Play lesson” as it was in the next lesson. */
+   shows it. Whoever has chosen “Wait for me” there, or “One move at a time”, keeps that: a class at the instructor's own pace, with a press for each move.
+   It holds for this visit: whoever tried it once finds “Play lesson” as it was in the next lesson. */
 const USUAL_PAUSE=4;
 function doItWithMe(){
  if(mode()==='wait'&&player.playing)openMat();
- else{player.pause();pause||=USUAL_PAUSE;setStep(true,false);begin(partFrom(false));}
+ else{player.pause();if(!step){pause||=USUAL_PAUSE;setStep(true,false);}openMat();begin(partFrom(false));}
  if(mat.on)$('btn-play').focus({preventScroll:true});   // the large view hides the button that was pressed: without this the space bar would do nothing
 }
+/** “Wait for me” in the large view: she waits for a press after each move, or goes on by herself after the pause that was there before. If she stands waiting, she goes on at once. */
+function setPace(){
+ const waiting=!pause&&!player.playing&&moveDone(here())&&!player.atEnd;
+ if(pause){pauseBefore=pause;pause=0;}else pause=pauseBefore||kept.pause||USUAL_PAUSE;
+ setStep(true,false);if(waiting)togglePlayback();
+}
 let fromPage=false;   // the large view was opened from the page, not from full screen
-function openMat(){if(mat.on)return;fromPage=!inStudy();if(fromPage)setStudy(true);mat.show(true,fromPage);}
-function closeMat(){const inside=$('player-region').contains(document.activeElement);mat.show(false);if(fromPage){player.pause();setStudy(false);showView(true,0);}sayHandsFree();requestFrame();if(inside)$('btn-play').focus({preventScroll:true});}   // (it may have been opened from the list of poses, far below the player)
+let wasLarge=false;   // in this visit
+function openMat(){if(mat.on)return;wasLarge=true;fromPage=!inStudy();if(fromPage)setStudy(true);mat.show(true,fromPage);}
+function closeMat(){const inside=$('player-region').contains(document.activeElement);mat.show(false);if(fromPage){player.pause();setStudy(false);if(!day)showView(true,0);}sayHandsFree();requestFrame();if(inside)$('btn-play').focus({preventScroll:true});backToDay();}   // (it may have been opened from the list of poses, far below the player)
+/* A day of “Learn it part by part” is checked off after it: the large view goes back to the button of that day, not to the player far above it. */
+let day=null;
+function backToDay(){
+ if(!day)return;const button=day;day=null;player.pause();
+ button.focus({preventScroll:true});button.scrollIntoView({block:'center',behavior:'instant'});
+}
 /** On every frame: the number of the countdown, with its beep, and how much of the pause is left. */
 function sayHandsFree(){
  const at=player.playing?player.restingAt:null;
  if(mat.count(at==='lead'?Math.ceil(player.lead):null)&&voice.enabled)beep.beep();
  mat.left(at&&at!=='lead'?player.restLeft:0);
- mat.wait(player.playing?'':player.atEnd&&!chosen?'The end. Press the picture to begin again.':'Paused. Press the picture to go on.');
+ const own=step&&!pause;   // “Wait for me”: its words stand below the picture, because she waits after every move and her feet are to be seen
+ mat.wait(player.playing||own?'':player.atEnd&&!chosen?'The end. Press the picture to begin again.':'Paused. Press the picture to go on.');
+ mat.pace(own,!own||player.playing?'':player.atEnd&&!chosen&&!scope()?'The end. Press to begin again.':moveDone(here())?scope()&&moveAt(moves,player.index)===scope().to?`Press for ${practiced()} again`:'Press for the next move':chosen?'Press to see this move':'Paused. Press to go on.');
 }
 const chooseMoves=({from,to})=>stretch(POSES,moves,from,to);
 function setRange(end){
@@ -283,12 +310,13 @@ function follow(index){
  practice=some.n?`part-${partAt(parts,index).n}`:'on';showChoice();
 }
 /** “Practice this part”, in the list of poses and in the plan: it plays at once, and the page goes to the player. */
-function practiceNow(value){
+function practiceNow(value,button=null){
  const [,from,to]=/^moves-(\d+)-(\d+)$/.exec(value)||[];
  if(from)own=linkedPart(partQuery({first:from,last:to}),{parts,poses:POSES}).range,own=chooseMoves(own);
  player.pause();if(value==='on')player.select(0,'part');
- setPractice(from?'range':value);if(!$('btn-play').disabled)begin(practice==='on'&&!step?{start:0}:partFrom(false));
- showView(true);
+ setPractice(from?'range':value);if(step&&wasLarge&&!$('btn-play').disabled)openMat();   // at her own pace too, for whoever chose “Wait for me” there
+ if(!$('btn-play').disabled)begin(practice==='on'&&!step?{start:0}:partFrom(false));
+ day=mat.on?button:null;showView(true);
 }
 /** A link to a part (js/lib/form-parts.js) chooses it; the page then stands at its first pose. Without one, a link to a part that was open before is over. */
 let byLink=false;
@@ -320,7 +348,9 @@ function sayRest(){
  const some=area(),at=some&&player.playing?player.restingAt:null,note=$('part-rest');
  canvas.classList.toggle('is-back',at==='start');
  put('part-rest',at==='end'?'End. Go back to where it starts.':at==='start'?`Once more, from ${moveName(POSES,moves[some.from])}.`:'');note.hidden=!note.textContent;
- const pose=POSES[player.index];mat.say(note.hidden?pose.official?.join('–'):null,note.hidden?pose.name:note.textContent);   // (on the way back the large view says where to go)
+ const pose=POSES[player.index],round=scope(),first=round&&moveAt(moves,player.index)===round.from;
+ // On the way back the large view says where to go. What is repeated it says once in each round, with the first movement.
+ if(note.hidden)mat.say(pose.official?.join('–'),pose.name,{turned:turnWords(player.index),named:pose.roman,again:first?`Repeats ${some?.words??practiced()}`:''});else mat.say(null,note.textContent);
 }
 /* While something repeats, choosing another movement goes on with that one, or, outside the movements somebody chose, with the form from there. */
 function choose(act){const on=flows()&&player.playing;act();if(on)player.playPart(partFrom(false));}
@@ -328,11 +358,27 @@ function choose(act){const on=flows()&&player.playing;act();if(on)player.playPar
 const goToMove=(n,cause='select')=>{const to=moves[n];if(to)choose(()=>player.select(to.first,cause));};
 const goTo=createGoTo({
  entries:moves.map(({first,last},n)=>({label:POSES[first].official?.join('–')??(n?'E':'R'),name:POSES.slice(first,last+1).map(pose=>fullName(pose)).filter((name,i,all)=>name!==all[i-1]).map((name,i)=>i?name.replace(/^(Left|Right|Both) /,word=>word.toLowerCase()):name).join(', then ')})),
- current:()=>moveAt(moves,player.index),onPick:n=>goToMove(n),
+ current:()=>moveAt(moves,player.index),onPick:n=>{if(ownPace())playMove(n,'select');else goToMove(n);},
 });
 const goToLine=goTo.opener('in-study'),goToSign=goTo.opener('in-mat');$('move-counter').before(goToLine);canvas.after(goToSign);
+/** The large view at the instructor's own pace: every way to go on shows the next move. */
+const ownPace=()=>mat.on&&mode()==='step';
+/** Shows one movement, and stops at its end. */
+function playMove(n,cause='next'){
+ const to=moves[n];if(!to)return;
+ player.select(to.first,cause);
+ const {start,stop}=moveWindow(MOTION,to,sounds);player.playPart({start,stop:n===moves.length-1?null:stop});
+}
+/** Page Down of a remote: a class wants to see how the next movement is done, not another picture. What repeats or goes on by itself goes on with it. */
+function playNext(){
+ const n=moveAt(moves,player.index),some=scope();
+ if(mat.on&&ownPace()&&!some&&player.atEnd&&!chosen){togglePlayback();return;}   // “The end. Press to begin again.”
+ if(flows()&&(player.playing||mat.on)){goToMove(n+1,'next');if(!player.playing&&moves[n+1])player.playPart(partFrom(false));}
+ else playMove(ownPace()&&some&&n>=some.to?some.from:n+1);
+}
 /* Previous and Next: a pose; while something repeats or goes on by itself, a movement, so that nobody has to press through the poses of a combination. */
 function go(way){
+ if(ownPace()){if(way==='next')playNext();else goToMove(moveAt(moves,player.index)-1,way);return;}
  if(!flows()){player[way]();return;}
  const to=moves[moveAt(moves,player.index)+(way==='next'?1:-1)];
  if(to)choose(()=>player.select(to.first,way));
@@ -350,6 +396,8 @@ function sayPlace(){
    (Safari gives a pressed button no focus: a focus that goes nowhere says nothing.) */
 const tools=$('lesson-tools');
 function closeTools(){if(!tools.open)return false;const inside=tools.contains(document.activeElement);tools.open=false;if(inside)tools.querySelector('summary').focus({preventScroll:true});return true;}
+/** “Turn left 90°”, before a movement that begins with a turn. */
+function turnWords(index){const turn=narration?.cues[index]?.turn||turnFact(MOTION.referencePlans?.[index],MOTION.referencePlans?.[index-1]);return turn?`Turn ${turn.side} ${turn.degrees}°`:'';}
 /* ── one render function for every state change ── */
 let previousIndex=-1,previousPlaying=null;
 const poseMore=createPoseMore(document,{onLeave:()=>poseHistory.keep(place().url)});
@@ -367,7 +415,7 @@ function render({index,playing,cause,time}) {
   screenLock.hold(playing);
   loadEffects();voice.update({time,playing:sounding(),rate:player.rate});effects.update({time,playing:sounding(),rate:player.rate});
   if(index!==previousIndex)floor?.mark(index);
-  const pose=POSES[index],label=officialLabel(pose),turn=narration?.cues[index]?.turn||turnFact(MOTION.referencePlans?.[index],MOTION.referencePlans?.[index-1]),changed=index!==previousIndex;
+  const pose=POSES[index],label=officialLabel(pose),turn=turnWords(index),changed=index!==previousIndex;
   canvas.setAttribute('aria-label',poseDescription(pose,index));
   canvas.dataset.playing=String(playing);
   $('lesson-progress').value=String(time);
@@ -376,7 +424,7 @@ function render({index,playing,cause,time}) {
   if (changed || previousPlaying!==playing || (cause!=='tick'&&cause!=='rate')) {
     if(status.kind==='problem'&&MANUAL_CAUSES.has(cause))setStatus('');
     if((status.kind==='copy'||status.kind==='copy-failed')&&status.pose!==place().url)setStatus('');
-    put('move-counter',`${label?ofTotal(label,TOTAL):index?'End':'Ready'}${turn?` · Turn ${turn.side} ${turn.degrees}°`:''}${slowNote(pose.desc)}`);
+    put('move-counter',`${label?ofTotal(label,TOTAL):index?'End':'Ready'}${turn?` · ${turn}`:''}${slowNote(pose.desc)}`);
     put(goToLine,$('move-counter').textContent);put(goToSign,label?ofTotal(officialLabel({official:pose.official}),TOTAL):index?'End':'Ready');
     putName(pose);
     if(changed){const names=namesOf(pose),said=nodes=>nodes.map(n=>n.textContent??n).join('');if(said(names)!==said([...$('move-korean').childNodes]))replaceChildren($('move-korean'),...names);$('move-korean').classList.toggle('has-two',(pose.korean||'').includes(' · '));}   // the same name twice (Koryo 3 and 4) is said once
@@ -470,7 +518,17 @@ const keyboardPlayer={prev:()=>go('prev'),next:()=>go('next'),first:()=>choose((
 /** A remote sends its keys to the page if no button has the focus, so the whole page listens in full screen and in the large view. */
 function onSlideKey(e) {
   const way=inStudy()&&!goTo.open?slideKey(e):null;if(!way)return false;
-  e.preventDefault();goToMove(moveAt(moves,player.index)+(way==='next'?1:-1),way);return true;
+  e.preventDefault();const page=e.key.startsWith('Page');remote||=page;
+  if(way==='next'&&(page||ownPace()))playNext();else goToMove(moveAt(moves,player.index)+(way==='next'?1:-1),way);
+  return true;
+}
+/* The key for a black screen: “.” on some remotes and B on others. B is also a key of the camera, so it counts only after the remote has shown itself with Page Up
+   or Page Down. This listens before everything else: the key that makes the screen light again does nothing else. */
+let remote=false;
+function onDarkKey(e) {
+  if(screen.on){if(['Shift','Control','Alt','Meta'].includes(e.key))return;e.preventDefault();e.stopPropagation();if(!e.repeat)screen.light();return;}   // (the key that made it dark may be held a little too long)
+  if(!inStudy()||goTo.open||e.defaultPrevented||e.isComposing||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  if(e.key==='.'||(remote&&e.key.toLowerCase()==='b')){e.preventDefault();e.stopPropagation();screen.dark();}
 }
 function onRegionKey(e) {
   if(onSlideKey(e))return;
@@ -567,6 +625,7 @@ function init() {
   $('next-move').addEventListener('change', (e) => setNext(e.target.value));
   $('btn-count').addEventListener('click', () => setCount(!counts()));
   for(const id of ['next-move','btn-count'])$(id).disabled=false;
+  document.addEventListener('keydown',onDarkKey,{capture:true});
   $('player-region').addEventListener('keydown', onRegionKey);
   $('frame-prev').addEventListener('click',()=>{player.seek(smallStep(MOTION,player.time,-1),'frame');showView(false,1500);});   // pressed several times in a row
   $('frame-next').addEventListener('click',()=>{player.seek(smallStep(MOTION,player.time,1),'frame');showView(false,1500);});

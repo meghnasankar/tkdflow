@@ -80,6 +80,8 @@
 .tb-basics { margin-top: 40px; scroll-margin-top: 84px; }
 .tb-basics h2 { margin-bottom: 8px; font-size: clamp(1.3rem, 3vw, 1.6rem); }
 .tb-basics > p { max-width: 720px; color: var(--gray-600); }
+.tb-basics .tb-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.tb-jump a { min-height: 44px; }
 .tb-basics h3 { margin: 20px 0 8px; scroll-margin-top: 84px; font-size: 1.05rem; }
 .tb-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .tb-list a { display: flex; align-items: center; gap: 12px; height: 100%; padding: 6px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); line-height: 1.35; }

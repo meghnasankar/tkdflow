@@ -4,7 +4,7 @@ import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
 import { sayLost } from '../lib/lost-files.js';
 import { offerPlan } from '../lib/plan-marks.js';
-import { addressOf, answer, asked, formsOf, fromAddress, inWords, knownAtOnce, lastStudied, linkWords, makeRound, missed, moveAt, picture, placeWords, poseLink, question, ROUND, STYLES, stepLink, total, usable } from '../lib/next-move.js';
+import { addressOf, answer, asked, formsOf, fromAddress, inWords, knownAtOnce, shownOnly, lastStudied, linkWords, makeRound, missed, moveAt, picture, placeWords, poseLink, question, ROUND, STYLES, stepLink, total, usable } from '../lib/next-move.js';
 
 const $ = (id) => document.getElementById(id);
 const STORE = 'tkdflow.next-move.v1', SHOWN = 1600;   // ms that a right answer stays, if the round goes on by itself
@@ -47,9 +47,9 @@ function ask() {
 }
 /** After an answer the right move stands there large. */
 function tell() {
-  const { n, picked } = item(), move = moveAt(form(), n), good = picked === n;
+  const { n, picked, shown } = item(), move = moveAt(form(), n), good = picked === n;
   replaceChildren($('nm-told-picture'), image(n));
-  replaceChildren($('nm-verdict'), h('span', { class: `nm-sign ${good ? 'is-right' : 'is-wrong'}` }, good ? 'Yes' : 'No, this comes next'), h('span', { class: 'sr-only' }, ': '),
+  replaceChildren($('nm-verdict'), h('span', { class: `nm-sign ${good ? 'is-right' : 'is-wrong'}` }, shown ? 'This comes next' : good ? 'Yes' : 'No, this comes next'), h('span', { class: 'sr-only' }, ': '),
     h('span', { class: 'nm-move' }, nameLines(move)), move.kihap && [h('span', { class: 'sr-only' }, ', '), h('span', { class: 'nm-kihap' }, 'Kihap')], h('span', { class: 'sr-only' }, '.'));
   replaceChildren($('nm-more'), !good && [h('p', {}, move.say), h('p', { class: 'nm-chosen' }, `You chose: ${inWords(moveAt(form(), picked))}. This question comes again.`),
     h('p', {}, h('a', { href: poseLink(form(), n) }, `See it in ${form().name}`))]);
@@ -59,11 +59,13 @@ function tell() {
 }
 function draw() { if (item().picked) tell(); else ask(); }
 function focusOn(target) { changed = performance.now(); scrollTo(0, 0); target.focus({ preventScroll: true }); }
-function choose(picked) {
+/** An answer; or `shown`, by a remote for slides: the class has called it out, and nobody pressed a picture. */
+function choose(picked, shown = false) {
   if (item().picked) return;
   const good = picked === item().n;
+  if (shown) item().shown = true;
   answer(round, form(), picked); save(); tell(); focusOn($('nm-verdict')); ahead(round.items[round.at + 1]);
-  if (good && round.auto) timer = setTimeout(next, SHOWN);
+  if (good && round.auto && !shown) timer = setTimeout(next, SHOWN);
 }
 function next() {
   clearTimeout(timer);
@@ -74,9 +76,9 @@ function next() {
 
 /* ── The end ── */
 function drawResult() {
-  const again = missed(round), all = total(round), { part, way } = round.choice, f = form(), more = part && part < f.parts.length;
-  $('nm-result-title').textContent = `You knew ${knownAtOnce(round)} of ${all} at once`;
-  $('nm-result-text').textContent = again.length ? linkWords(f, again) : 'You knew the order. Now do it standing up, without looking.';
+  const again = missed(round), shown = shownOnly(round), all = total(round) - shown, { part, way } = round.choice, f = form(), more = part && part < f.parts.length;
+  $('nm-result-title').textContent = all ? `You knew ${knownAtOnce(round)} of ${all} at once` : 'The end of the round';
+  $('nm-result-text').textContent = again.length ? linkWords(f, again) : `${shown ? '' : 'You knew the order. '}Now do it standing up, without looking.`;
   replaceChildren($('nm-missed'), again.map((n) => h('li', {}, h('span', { class: 'nm-step', 'aria-hidden': 'true' }, image(n - 1, { loading: 'lazy' }), h('span', {}, '→'), image(n, { loading: 'lazy' })),
     h('span', {}, h('span', { class: 'nm-after' }, n === 2 ? 'At the start:' : `After ${inWords(moveAt(f, n - 1))}:`), ' ', h('a', { href: stepLink(f, n) }, inWords(moveAt(f, n)))))));
   $('nm-missed').hidden = $('nm-only').hidden = !again.length;
@@ -153,6 +155,7 @@ function listen() {
   document.addEventListener('keydown', (event) => {
     if ($('nm-round').hidden || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     if (/^[1-3]$/.test(event.key) && !item().picked) choose(item().options[event.key - 1]);
+    else if (event.key === 'PageDown') { event.preventDefault(); if (item().picked) next(); else choose(item().n, true); }   // what a remote for slides sends: the answer, then the next question
     else if (event.key === 'Enter' && item().picked && !event.target.closest?.('a, button')) { event.preventDefault(); next(); }   // a button does it by itself
   });
 }

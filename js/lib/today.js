@@ -1,10 +1,10 @@
-/* “Practice now” (practice.html): four to six steps for 10, 20 or 30 minutes. Each step is a page of this site with its settings in the address. The practice is kept in
+/* “Practice now” (practice.html): two steps for 5 minutes, four to six for 10, 20 or 30. Each step is a page of this site with its settings in the address. The practice is kept in
    this browser for the day; js/today-line.js reads it on the pages of its steps. No page in this file, tested in Node. */
 import { PART_STARTS } from './form-parts.js';
 import { PLACES } from './form-places.js';
 
 export const TODAY_KEY = 'tkdflow.today.v1';
-export const LENGTHS = Object.freeze([10, 20, 30]);
+export const LENGTHS = Object.freeze([5, 10, 20, 30]);
 
 /** For each picture of a form the number of its movement; 0 for the ready position. */
 const numbersOf = (id) => PLACES[id].split('|').map((place) => Number(/^\d+/.exec(place)?.[0] || 0));
@@ -32,8 +32,10 @@ const cool = (minutes) => ({ name: 'Cool down', minutes, href: '/warm-up.html#wu
 const FIRST = { stance: ['Stances', 'A voice calls the stances of WT, and a picture shows each one.'], block: ['Blocks', 'The same with the blocks. Slow and clean is better than fast.'], kick: ['Kicks', 'The same with the kicks. Kick only as high as you can stand well.'] };
 const first = (part, minutes) => ({ name: FIRST[part][0], minutes, href: `/drill.html?set=first&part=${part}&minutes=${minutes}`, how: FIRST[part][1] });
 
-/** The steps for somebody without a form: stances, blocks and kicks. */
+/** The steps for somebody without a form: stances, blocks and kicks. Five minutes are the short warm-up and one exercise: a third step would leave nothing
+    enough time, so the page asks for a slow walk at the end instead. */
 const withoutForm = (minutes) => ({
+  5: [WARM.short, first('block', 2)],
   10: [WARM.short, first('stance', 2), first('block', 2), first('kick', 2), cool(1)],
   20: [WARM.full, first('stance', 2), first('block', 5), first('kick', 5), cool(2)],
   30: [WARM.full, first('stance', 5), first('block', 5), first('kick', 5), { name: 'Which move is this?', minutes: 6, href: '/move-quiz.html', how: 'Learn the names. One or two rounds.' }, cool(3)],
@@ -47,13 +49,14 @@ function withForm(minutes, { id, name }, part) {
   const again = (n) => (part > 1 ? { name: `${name}, parts 1 ${part === 2 ? 'and' : 'to'} ${part}`, minutes: n, href: `/${id}.html?moves=1-${at.last}`, how: 'Put together what you know so far. Try it from memory first.' }
     : { ...learn(n), name: `${title}, once more`, how: 'From memory now. Look only at what you forgot.' });
   return {
+    5: [WARM.short, learn(2)],
     10: [WARM.short, learn(3), next(2), cool(2)],
     20: [WARM.full, learn(6), calls(2), next(3), cool(3)],
     30: [WARM.full, learn(8), calls(5), next(3), again(5), cool(3)],
   }[minutes];
 }
 /** @param {{minutes: number, form?: {id: string, name: string}|null, part?: number}} choice @param {string} day */
-export const makePractice = ({ minutes, form = null, part = 0 }, day) => ({ v: 1, day, minutes, about: form ? `${form.name}${part ? `, part ${part}` : ''}` : 'Stances, blocks and kicks', at: 0, steps: (form ? withForm(minutes, form, part) : withoutForm(minutes)).map((step) => ({ ...step, done: false })) });
+export const makePractice = ({ minutes, form = null, part = 0 }, day) => ({ v: 1, day, minutes, about: form ? `${form.name}${part ? `, part ${part}` : ''}` : minutes === 5 ? 'Blocks' : 'Stances, blocks and kicks', at: 0, steps: (form ? withForm(minutes, form, part) : withoutForm(minutes)).map((step) => ({ ...step, done: false })) });
 
 const PAGE = /^\/[a-z\d-]+\.html(?:[?#][\w=&#.-]*)?$/;
 const usable = (step) => step && ['name', 'how'].every((key) => typeof step[key] === 'string') && Number.isInteger(step.minutes) && PAGE.test(step.href);

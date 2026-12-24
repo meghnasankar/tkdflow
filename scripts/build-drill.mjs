@@ -1,5 +1,5 @@
 /* Writes data/drill.json, what "Call the moves" (drill.html) can call: the basic techniques of techniques.html, and for every lesson its
-   techniques, each once, and its short runs of two or three moves. All names are the lessons' own (scripts/form-news.mjs tells which poses
+   techniques, each once, its short runs of two or three moves, and the whole form in its order. All names are the lessons' own (scripts/form-news.mjs tells which poses
    are the same technique), and a run is always a piece of the form as it stands there.
 
    Usage: node scripts/build-drill.mjs           rewrite the file
@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { lessonPoses, slug } from './build-technique-index.mjs';
 import { basics, isOwn, motionOf } from './build-basics.mjs';
+import { companion } from './build-companions.mjs';
 import { kindOf, movesOf } from './form-news.mjs';
 import { titleOf } from '../js/lib/form-name.js';
 
@@ -91,6 +92,43 @@ function eachOnce(calls) {
   for (const { n, moves } of calls) for (const { key, ...move } of moves) if (!seen.has(key)) seen.set(key, { id: idOf(move.name), n, ...move });
   return [...seen.values()];
 }
+/** The whole form: each movement once, as [[[which, pose, side, turn], …], …]. `which` counts through the moves of the form and then through `others`:
+ *  what is never called alone (a hinge, a ready stance on one leg), and the ITF's other Korean name of a move (Baro and Bandae). The turn is in
+ *  degrees to the left, as the text version of the form has it. A step without a name, such as Koryo's hands before the side kick, is left out
+ *  where the movement has something else to call. */
+export function orderOf(form, calls, moves) {
+  const { rows } = companion(form), poses = lessonPoses(form), others = [], movements = new Map();
+  const sameName = (a, b) => a.id === b.id && a.ko === b.ko && a.roman === b.roman;
+  calls.forEach((call, i) => {
+    if (!call.number) return;   // the ready position before the first movement and after the last
+    if (!movements.has(call.number)) movements.set(call.number, []);
+    movements.get(call.number).push({ ...call, turn: turnOf(rows[i].turn), pose: poses[i].pose });
+  });
+  const which = (move) => {
+    const at = [...moves, ...others].findIndex((other) => sameName(other, move));
+    return at >= 0 ? at : moves.length + others.push(move) - 1;
+  };
+  const order = [...movements].map(([, parts]) => {
+    const steps = []; let turn = 0;
+    const add = (part, move) => { steps.push([which({ id: idOf(move.name), ...move, key: undefined, side: undefined }), part.n, move.side[0] || '', turn]); turn = 0; };
+    for (const part of parts) {
+      turn = turn || part.turn;
+      if (!part.again) for (const move of part.moves) add(part, move);
+    }
+    if (!steps.length) for (const part of parts) add(part, stillOf(part.pose, form.category));
+    return steps.map(([at, n, side, degrees]) => (degrees ? [at, n, side, degrees] : side ? [at, n, side] : [at, n]));
+  });
+  return { others, order, numbers: [...movements.keys()].map((number) => number.split(',').map(Number)) };
+}
+const turnOf = (words) => { const [, side, degrees] = /^Turn (left|right) (\d+)°$/.exec(words) || []; return side ? (side === 'left' ? 1 : -1) * degrees : 0; };
+/** A movement in which nothing is blocked, struck or kicked: it has the name that the lesson gives the pose. */
+function stillOf({ name, korean, roman }, style) {
+  const side = sideOf(korean) || sideOf(name), bare = (s) => s.replace(/^(?:left|right|왼|오른) |^(?:Wen|Oreun)-|^(?:Wen|Orun) /i, '');
+  // Of a measuring punch the ITF names only the stance.
+  if (/\bSogi$/.test(roman) && !/stance/i.test(name)) { korean = ''; roman = ''; }
+  return { name: sentence(bare(name)), also: '', ko: bare(korean), roman: roman ? sentence(bare(roman)) : '', side, jump: false, kind: KINDS[kindOf(name)] };
+}
+
 /** Leaves out what is empty: the page takes a missing word for none. */
 const lean = (o) => Object.fromEntries(Object.entries(o).filter(([, value]) => value));
 
@@ -107,7 +145,9 @@ export function buildDrill() {
       const id = steps.map((step) => step.id).join('+');
       if (!runs.has(id)) runs.set(id, { id: String(run[0].n), steps });   // the other side of the same run is the same run
     }
-    return { id: form.id, name: titleOf(form), style, moves: moves.map(lean), runs: [...runs.values()] };
+    const { others, order, numbers } = orderOf(form, calls, moves), single = numbers.every(([n, more], i) => n === i + 1 && !more);
+    // The numbers are only there where they are not simply 1, 2, 3 …: Taegeuk 1 has two movements in one stance.
+    return { id: form.id, name: titleOf(form), style, moves: moves.map(lean), runs: [...runs.values()], others: others.map(lean), order, ...(single ? {} : { numbers }) };
   });
   const lessonsMoves = new Map(forms.filter((f) => f.style === 'wt').flatMap((f) => f.moves).map((move) => [move.ko, move.id]));
   const { techniques, groups } = basics(), KIND = { stances: 'stance', blocks: 'block', hands: 'hand', kicks: 'kick' };

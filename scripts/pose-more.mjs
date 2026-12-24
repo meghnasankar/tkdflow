@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { lessonPoses } from './build-technique-index.mjs';
 import { explains } from './form-news.mjs';
-import { judgedPoints, judgedPlace, sourceLine, JUDGED_TITLE } from './form-judging.mjs';
+import { judgedPoints, judgedPlace, sourceLine } from './form-judging.mjs';
 
 const json = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const notes = json('data/pose-notes.json').forms;
@@ -56,7 +56,7 @@ export function renderPoseMore(form) {
     if (chamber) add(2, `span|<b>${chamber[0]}:</b> ${chamber[1]}`, index);
     if (more) add(3, `div|<p>${esc(more.text)}</p>${more.from ? `<p class="move-from">Where this is written: ${sourceLine(more.from)}</p>` : ''}`, index);
     const place = judgedPlace(judged, index + 1);
-    if (place) add(4, `div|<p><a href="#${place}">${JUDGED_TITLE} here</a></p>`, index);
+    if (place) add(4, `div|<p><a href="#${place}">What judges look at here</a></p>`, index);
   });
   return kinds.flatMap((kind) => [...kind]).map(([html, poses]) => {
     const [, tag, attrs, inner] = /^(\w+)([^|]*)\|([^]*)$/.exec(html);

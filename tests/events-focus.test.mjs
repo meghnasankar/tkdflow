@@ -630,3 +630,21 @@ test('ATA and ATU have their full names on the card and in the filter; an event 
  try{for(const card of env.cards()){assert.match(card.textContent,/No date yet/);assert.match(card.textContent,/no date yet|No date yet/);assert.doesNotMatch(card.textContent,/TBA|[Dd]ates to be announced/);}assert.ok(env.cards().length>0);}finally{await cleanup(env);}
  for(const file of ['competitions.html','js/pages/events.js','js/pages/search.js','js/lib/saved-events.js','scripts/build-event-pages.mjs'])assert.doesNotMatch(readFileSync(new URL(`../${file}`,import.meta.url),'utf8'),/Dates TBA|[Dd]ates to be announced/,file);
 });
+
+test('nothing found: the page says what was not found and what may help, and offers all dates only where they have more',async()=>{
+ const at=async(search,then)=>{const env=await page({search});try{assert.equal(env.cards().length,0,search);await then(env,env.list.textContent);}finally{await cleanup(env);}};
+ await at('?q=43215',(env,text)=>{assert.match(text,/Nothing found for “43215”\. The list has no ZIP codes\. Type a state or a city/);assert.equal(env.key('events:all-dates'),undefined);assert.ok(env.key('events:clear'));});
+ await at('?q=beginner',(env,text)=>{assert.match(text,/doesn’t say which events take beginners/);assert.equal(env.key('events:beginner').getAttribute('href'),'/first-tournament.html#ft-parents-beginner');assert.equal(env.key('events:all-dates'),undefined);});
+ assert.match(readFileSync(new URL('../first-tournament.html',import.meta.url),'utf8'),/<h3 id="ft-parents-beginner">May a beginner enter\?<\/h3>/);
+ await at('?q=xyzzy',(env,text)=>{assert.match(text,/Nothing found for “xyzzy”\. Check the spelling/);assert.doesNotMatch(text,/combination|all dates/);});
+ await at('?q=xyzzy&country=United+States',(env,text)=>assert.match(text,/with the filters you chose\. Remove a filter above\./));
+ // Over already: all dates have it, and the button leads there.
+ await at('?month=2026-02',(env,text)=>{assert.match(text,/No events match this combination\. Remove a selection above or try all dates\./);env.key('events:all-dates').click();assert.ok(env.cards().length>0);});
+});
+
+test('year and organization count among “More filters”, the discipline does not; an address with an organization works and leaves them folded',async()=>{
+ const count=async search=>{const env=await page({search});try{return [env.doc.getElementById('event-filter-count').textContent,Boolean(env.doc.querySelector('.event-advanced').open),env.doc.getElementById('ev-organization').value,env.doc.getElementById('ev-type').value];}finally{await cleanup(env);}};
+ assert.deepEqual(await count('?organization=AAU&year=2027&type=sparring'),['(2 active)',false,'AAU','sparring']);
+ assert.deepEqual(await count('?type=sparring&country=United+States'),['',false,'all','sparring']);
+ assert.deepEqual(await count('?level=national&organization=AAU'),['(2 active)',true,'AAU','all']);
+});

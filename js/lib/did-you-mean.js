@@ -1,7 +1,7 @@
 /* "Did you mean Taegeuk Il Jang?": what the forms library says when a search
    finds no form's name. It asks, with a link, or says what the library has or
    lacks; the search itself is never changed. Three answers are possible:
-     { missing, sure } a form that exists but is not in the library yet
+     { missing, sure } a form that exists but is not in the library
      { range, forms }  what the library has of a style, for a number (“Taegeuk 9”)
                        or a kind (“ITF black belt patterns”) that is not there
      { forms, series } the closest names, or a whole numbered series
@@ -22,7 +22,7 @@ export { letterDistance, soundKey };
  *  (So-San is one letter from Do-San), and other common spellings. A form that is added to the library must leave this list; a test checks that. */
 export const NOT_HERE = Object.freeze({
   Palgwe: ['palgwae', 'palgue', '팔괘'],
-  'Toi-Gye': ['toigae', 'toegye', 'toygye', '퇴계'], 'Hwa-Rang': ['화랑'], 'Choong-Moo': ['chungmu', 'choongmu', 'chungmoo', '충무'],
+  'Toi-Gye': ['toygay', 'toigay', 'toigae', 'toegye', 'toygye', '퇴계'], 'Hwa-Rang': ['화랑'], 'Choong-Moo': ['chungmu', 'choongmu', 'chungmoo', '충무'],
   'Kwang-Gae': ['gwanggae', 'kwangae', '광개'], 'Po-Eun': ['포은'], 'Ge-Baek': ['gaebaek', 'gyebaek', 'kaebaek', 'kyebaek', 'gebek', '계백'], 'Eui-Am': ['uiam', '의암'],
   'Choong-Jang': ['chungjang', '충장'], Juche: ['joochae', '주체'], 'Ko-Dang': ['godang', '고당'], 'Sam-Il': ['삼일'], 'Yoo-Sin': ['yusin', 'yooshin', 'yushin', '유신'],
   'Choi-Yong': ['choeyong', '최영'], 'Yon-Gae': ['yeongae', '연개'], 'Ul-Ji': ['eulji', '을지'], 'Moon-Moo': ['munmu', '문무'], 'So-San': ['seosan', '서산'],
@@ -107,7 +107,7 @@ export function answerFor(forms, q) {
 
 /** An answer in words: a list of texts and links, where a link is the { text } to show and the search ({ q }) it makes. */
 export function wording(told) {
-  if (told.missing) return [told.sure ? `${told.missing} is not in the library yet.` : `Did you mean ${told.missing}? It is not in the library yet.`];
+  if (told.missing) return [told.sure ? `${told.missing} is not in the library.` : `Did you mean ${told.missing}? It is not in the library.`];
   const { forms, range, series } = told, listed = (category) => {
     const counted = countedForms(forms, category).length, others = range ? forms.filter((f) => f.category === category).length - counted : 0;
     if (category === 'itf') return { text: `the first ${counted} ITF patterns`, q: 'ITF patterns' };

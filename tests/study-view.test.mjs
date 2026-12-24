@@ -75,9 +75,9 @@ test('the line in the rest never lies over her feet: below them where the pictur
 });
 
 test('the line about the keys: on the page where a keyboard is likely, else for a screen reader and for a connected keyboard, without moving anything',()=>{
- const touch=block('@media not all and (hover: hover) and (pointer: fine)'),away=rule(touch,'.player-keys'),shown=rule(touch,'.player-region:focus-visible .player-keys');
+ const touch=block('@media not all and (hover: hover) and (pointer: fine)'),away=rule(touch,'.player-keys'),shown=rule(touch,'.player-region:focus-visible ~ .player-keys');
  assert.match(away,/position: absolute; width: 1px; height: 1px;[^]*overflow: hidden; clip-path: inset\(50%\);/);assert.doesNotMatch(away,/display: none|visibility/,'a screen reader still finds it');
  assert.match(shown,/width: auto; height: auto;[^]*clip-path: none;/);assert.doesNotMatch(shown,/position: (static|relative)/,'it lies over the view: nothing below moves');
- assert.match(rule(touch,'.player-region'),/position: relative/);
+ assert.match(rule(touch,'.player-card'),/position: relative/);
  for(const {lessonUrl} of JSON.parse(read('data/forms.json')))assert.match(read(lessonUrl),/id="player-region" tabindex="0" role="group" aria-labelledby="player-title" aria-describedby="player-keys">/,lessonUrl);
 });

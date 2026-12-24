@@ -416,7 +416,8 @@ $('sp-share-open').addEventListener('click', () => {
   $('sp-share-open').setAttribute('aria-expanded', 'true');
   $('sp-share-send').hidden = typeof navigator.share !== 'function';
   refreshShare();
-  focusTarget($('sp-share-title'));
+  // The panel opens below the buttons, often below the edge of the screen: then it comes up, or nothing would seem to happen.
+  focusTarget($('sp-share-title'), { scroll: $('sp-share').getBoundingClientRect().bottom > window.innerHeight });
 });
 $('sp-share-print').addEventListener('change', refreshShare);
 $('sp-share-copy').addEventListener('click', async () => {

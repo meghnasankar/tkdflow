@@ -57,12 +57,26 @@ test('the tips for beginners are the same in every lesson and name things that a
  const tips=new Set();
  for(const f of forms){
   const page=read(f.lessonUrl),note=/<div class="lesson-view-note">[^]*?<\/div>/.exec(page)[0];tips.add(note.replaceAll(f.id,'ID'));
-  const words=plain(note),quoted=[...words.matchAll(/“([^”]+)”/g)].map(m=>m[1]);assert.deepEqual(quoted,['One move at a time','Always behind her','Practice','Full screen','Do it with me','More','Always behind her'],f.id);
-  for(const q of quoted)assert.ok(page.includes(`>${q}</span></button>`)||page.includes(`>${q}</button>`)||page.includes(`<span>${q}</span>`)||page.includes(`for="practice">${q}`)||page.includes(`<summary>${q}</summary>`),q);
+  const words=plain(note),quoted=[...words.matchAll(/“([^”]+)”/g)].map(m=>m[1]);assert.deepEqual(quoted,['One move at a time','Always behind her','Practice','Do it with me','More','Wait for me','Always behind her','Full screen'],f.id);
+  for(const q of quoted)assert.ok(page.includes(`>${q}</span></button>`)||page.includes(`>${q}</button>`)||page.includes(`<span>${q}</span>`)||page.includes(`for="practice">${q}`)||page.includes(`<summary>${q}</summary>`)||page.includes(`<option value="0">${q}</option>`),q);
   assert.match(note,new RegExp(`href="/companions/${f.id}\\.html"`));assert.ok(page.includes('>Full screen</span></button>')&&page.includes('data-camera="behind"'));
   assert.doesNotMatch(plain(main(page)),/source-based|3D study lesson/,f.id);
  }
  assert.equal(tips.size,1);
+});
+
+test('right below the buttons of the player stand the plan part by part and the way to a plan with a date; the tips are folded and come later',()=>{
+ for(const f of forms){
+  const page=read(f.lessonUrl),card=page.slice(page.indexOf('id="player"'),page.indexOf('<!-- /layout:lesson-player -->')),at=s=>{const i=card.indexOf(s);assert.ok(i>0,`${f.id}: ${s}`);return i;};
+  const between=card.slice(at('data-camera="behind-her"'),at('<div class="lesson-learn">'));assert.equal(plain(between.slice(between.indexOf('>')+1)),'Always behind her',`${f.id}: nothing to read between the last button and the plan`);
+  const learn=card.slice(at('<div class="lesson-learn">'),at('<details class="lesson-floor"'));
+  assert.match(learn,/<details class="lesson-days" id="learn-days">\s*<summary>/,'closed at first: opened it is longer than the screen of a phone');
+  const days=learn.slice(0,learn.indexOf('</details>')),after=learn.slice(learn.indexOf('</details>'));assert.ok(!days.includes('practice-plan.html'));
+  assert.ok(after.includes(`<a href="/practice-plan.html?new=${f.id}">`),`${f.id}: the second way is seen without opening the first`);
+  assert.match(card,/<details class="lesson-tips">\s*<summary>[^<]+<\/summary>\s*<div class="lesson-view-note">/);assert.ok(at('class="lesson-tips"')>at('class="lesson-floor"'));
+ }
+ for(const part of ['learn','tips'])assert.match(css,new RegExp(`\\.lesson-study \\.lesson-${part} \\{ display: none; \\}`),'not in full screen');
+ const without=read('css/lesson-noscript.css');for(const part of ['.lesson-learn','.lesson-tips','.player-keys'])assert.ok(without.includes(part),`${part}: of no use without the player`);
 });
 
 /* The rules for one selector on a page of a given size, the last one that fits counts. */

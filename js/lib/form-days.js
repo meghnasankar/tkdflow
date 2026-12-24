@@ -19,7 +19,7 @@ export function createDaysStore(source = () => globalThis.localStorage) {
   };
 }
 
-/** `onPractice(value)` gets what a button of the plan says: “part-2”, “moves-1-12” or “on” (the whole form). */
+/** `onPractice(value)` gets what a button of the plan says: “part-2”, “moves-1-12” or “on” (the whole form), and the button. */
 export function mountFormDays({ id, onPractice, store = createDaysStore() }) {
   const list = document.getElementById('days-list'), boxes = [...list.querySelectorAll('input')], done = store.read(id);
   const early = boxes.some((box) => box.checked);   // (checked before this script had arrived: it counts)
@@ -35,6 +35,6 @@ export function mountFormDays({ id, onPractice, store = createDaysStore() }) {
   for (const box of boxes) box.checked ||= done.includes(Number(box.getAttribute('value')));
   list.addEventListener('change', keep);
   for (const button of list.querySelectorAll('button')) button.disabled = false;
-  list.addEventListener('click', (e) => { const button = e.target.closest?.('[data-practice]'); if (button) onPractice(button.dataset.practice); });
+  list.addEventListener('click', (e) => { const button = e.target.closest?.('[data-practice]'); if (button) onPractice(button.dataset.practice, button); });
   if (early) keep(); else say();
 }

@@ -73,6 +73,23 @@ test('no group and no answer of a practice mixes the styles',()=>{
  assert.equal(inStyle(byId.get('poom'),'itf'),null);assert.equal(inStyle(byId.get('tul'),'wt'),null);
 });
 
+test('practice: “I don’t know” opens the words of both styles, says which it uses, and is no answer that is kept',async()=>{
+ // What the page says: the numbers, and most commands, are the same words in Korean letters.
+ const same=id=>{const [wt,itf]=['wt','itf'].map(org=>groupWords(data,org).find(g=>g.id===id).terms.map(t=>t.hangul));return [wt.filter(w=>itf.includes(w)).length,wt.length];};
+ assert.deepEqual(same('counting'),[10,10]);const [both,all]=same('commands');assert.ok(both>all*.7,`${both} of ${all}`);
+ const p=await open('words.html');
+ try{
+  const moved=[];p.win.scrollBy=o=>moved.push(o);p.win.innerHeight=600;p.$('wp-rest').rect={top:640,bottom:1200,left:0,right:300,width:300,height:560};p.$('wp-org-any').closest('label').rect={top:420,bottom:464,left:0,right:300,width:300,height:44};
+  p.choose('wp-org-any');
+  assert.equal(p.$('wp-rest').hidden,false);assert.equal(p.$('wp-any').hidden,false);assert.equal(p.$('wp-org-any').checked,true);assert.equal(p.storage.getItem('tkdflow.wordStyle.v1'),null,'the question comes again next time');assert.equal(p.$('wp-group').value,'counting');
+  assert.equal(moved.length,1,'what the choice brings comes into view');assert.equal(moved[0].top,400);
+  // Before the first question: the words themselves.
+  const first=p.$('wp-first');assert.equal(first.hidden,false);assert.match(first.querySelector('summary').textContent,/first: count to ten$/);
+  first.open=true;first.dispatchEvent(p.event('toggle'));assert.equal(first.querySelectorAll('li').length,10);assert.match(first.querySelector('li').textContent,/Hana 하나.*One/);
+  p.choose('wp-org-itf');assert.equal(p.$('wp-any').hidden,true);assert.match(first.querySelectorAll('li')[1].textContent,/Dool/,'the list goes with the style');
+ }finally{p.restore();}
+});
+
 test('practice: the first question is the style; the choice is in the address and is remembered',async()=>{
  const p=await open('words.html');
  try{

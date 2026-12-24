@@ -48,7 +48,7 @@
       <ul class="nav-links" id="site-nav">
         <li><a href="/" data-nav="home">Home</a></li>
         <li><a href="/forms.html" data-nav="forms">Forms Library</a></li>
-        <li><a href="/practice.html" data-nav="practice" class="active" aria-current="page">Practice <span class="nav-note">Words, belts, tests, class tools</span></a></li>
+        <li><a href="/practice.html" data-nav="practice" class="active" aria-current="page">Practice <span class="nav-note">Games, words, belts, class tools</span></a></li>
         <li><a href="/community.html" data-nav="community">Community</a></li>
         <li><a href="/competitions.html" data-nav="events">Events</a></li>
         <li><a href="/referee-guide.html" data-nav="referee">Referee training</a></li>
@@ -78,23 +78,25 @@
    <form class="dr-setup" id="dr-setup" hidden>
     <fieldset class="dr-sets">
      <legend>What should be called?</legend>
-     <div class="dr-choice"><input type="radio" name="set" id="dr-set-first" value="first" checked><label for="dr-set-first"><strong>First moves</strong> <span>The basic moves of WT</span></label></div>
-     <div class="dr-choice"><input type="radio" name="set" id="dr-set-form" value="form"><label for="dr-set-form"><strong>Moves of my form</strong> <span>Each move of one form</span></label></div>
-     <div class="dr-choice"><input type="radio" name="set" id="dr-set-runs" value="runs"><label for="dr-set-runs"><strong>Two or three in a row</strong> <span>Short pieces of one form</span></label></div>
+     <div class="dr-choice"><input type="radio" name="set" id="dr-set-first" value="first" checked><label for="dr-set-first"><strong>First moves</strong> <span>The basic moves of WT, mixed</span></label></div>
+     <div class="dr-choice"><input type="radio" name="set" id="dr-set-order" value="order"><label for="dr-set-order"><strong>The whole form, in order</strong> <span>Each movement once, named or counted</span></label></div>
+     <div class="dr-choice"><input type="radio" name="set" id="dr-set-form" value="form"><label for="dr-set-form"><strong>Moves of my form, mixed</strong> <span>In any order</span></label></div>
+     <div class="dr-choice"><input type="radio" name="set" id="dr-set-runs" value="runs"><label for="dr-set-runs"><strong>Two or three in a row</strong> <span>Short pieces of one form, mixed</span></label></div>
     </fieldset>
     <div class="dr-field" id="dr-part-field"><label for="dr-part">Which first moves?</label><select id="dr-part"></select></div>
     <div class="dr-field" id="dr-form-field" hidden><label for="dr-form">Which form?</label><select id="dr-form"></select></div>
     <details class="dr-moves" id="dr-moves"><summary id="dr-moves-title">Add or take out single moves</summary><div id="dr-moves-list"></div></details>
-    <details class="dr-moves dr-set" id="dr-set"><summary id="dr-set-title">Voice, time, sides: <span id="dr-set-now">English and Korean, 6 seconds a move, 5 minutes</span></summary><div class="dr-set-in">
+    <details class="dr-moves dr-set" id="dr-set"><summary id="dr-set-title">Voice, time and more: <span id="dr-set-now">English and Korean, 6 seconds a move, 5 minutes</span></summary><div class="dr-set-in">
     <fieldset class="dr-row">
      <legend>How should they be called?</legend>
      <div class="dr-choice"><input type="radio" name="say" id="dr-say-both" value="both" checked><label for="dr-say-both">English and Korean</label></div>
      <div class="dr-choice"><input type="radio" name="say" id="dr-say-en" value="en"><label for="dr-say-en">English</label></div>
      <div class="dr-choice"><input type="radio" name="say" id="dr-say-ko" value="ko"><label for="dr-say-ko">Korean</label></div>
+     <div class="dr-choice" id="dr-count-choice" hidden><input type="radio" name="say" id="dr-say-count" value="count"><label for="dr-say-count"><strong>Only the count</strong> <span>Hana, dul, set …</span></label></div>
     </fieldset>
     <div class="dr-pair">
      <div class="dr-field"><label for="dr-pace">Time for each move</label><select id="dr-pace" aria-describedby="dr-pace-note"><option value="4">4 seconds</option><option value="6" selected>6 seconds</option><option value="8">8 seconds</option><option value="12">12 seconds</option></select><p class="dr-small" id="dr-pace-note"></p></div>
-     <div class="dr-field"><label for="dr-minutes">How long</label><select id="dr-minutes"><option value="2">2 minutes</option><option value="5" selected>5 minutes</option><option value="10">10 minutes</option><option value="0">Until I stop it</option></select></div>
+     <div class="dr-field" id="dr-minutes-field"><label for="dr-minutes">How long</label><select id="dr-minutes"><option value="2">2 minutes</option><option value="5" selected>5 minutes</option><option value="10">10 minutes</option><option value="0">Until I stop it</option></select></div>
     </div>
     <fieldset class="dr-row dr-two" id="dr-sides">
      <legend>Left and right</legend>
@@ -116,8 +118,9 @@
   <section class="content-section dr-about" aria-labelledby="dr-about-title">
    <h2 id="dr-about-title">Good to know</h2>
    <ul class="dr-list">
-    <li>A tap on the picture stops the drill for a moment. On a keyboard, the space bar does the same, the arrow keys go back and on, and <kbd>Esc</kbd> ends it.</li>
-    <li>Every move of your set comes once before one comes again.</li>
+    <li>A tap on the picture stops the drill for a moment. On a keyboard, the space bar does the same, the arrow keys go back and on, and <kbd>Esc</kbd> ends it. A remote for slides goes back and on too.</li>
+    <li>“The whole form, in order” goes from the first movement to the last, once. In the other sets the moves are mixed: every one comes once before one comes again.</li>
+    <li>The Korean count goes on after ten: 11 is “yeol hana” (ten, one; ITF: “yol hana”), 20 is “seumul” and 30 is “seoreun.” Your school may begin again at “hana.”</li>
     <li>No sound? Turn up the volume, and turn off silent mode on your phone.</li>
     <li>The names are read by a voice of your own device. The words are not sent anywhere.</li>
     <li>In class, open this page on the TV or projector. The words grow with the screen.</li>
@@ -137,6 +140,7 @@
    <p class="dr-count" id="dr-count" aria-hidden="true" hidden></p>
   </div>
   <p class="dr-coming" id="dr-coming" hidden></p>
+  <p class="dr-low" id="dr-low" hidden>Low is fine.</p>
   <div class="dr-line" aria-hidden="true"><span id="dr-line"></span></div>
   <p class="dr-state" id="dr-state"></p>
   <p class="dr-mute" id="dr-mute" hidden></p>

@@ -3,30 +3,30 @@
 <!-- layout:head -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taekwondo practice plan for a test or tournament — TKDflow</title>
-<meta name="description" content="Choose your taekwondo forms and the day of your belt test or tournament. Get a day-by-day practice plan to check off, print or add to a calendar.">
+<title>Taekwondo practice plan, day by day — TKDflow</title>
+<meta name="description" content="A taekwondo practice plan for a belt test, a tournament, or just for yourself. Choose your forms and days, then check them off, or print the plan.">
 <link rel="canonical" href="https://tkdflow.com/practice-plan.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TKDflow">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Taekwondo practice plan for a test or tournament — TKDflow">
-<meta property="og:description" content="Choose your taekwondo forms and the day of your belt test or tournament. Get a day-by-day practice plan to check off, print or add to a calendar.">
+<meta property="og:title" content="Taekwondo practice plan, day by day — TKDflow">
+<meta property="og:description" content="A taekwondo practice plan for a belt test, a tournament, or just for yourself. Choose your forms and days, then check them off, or print the plan.">
 <meta property="og:url" content="https://tkdflow.com/practice-plan.html">
 <meta property="og:image" content="https://tkdflow.com/assets/social/practice-plan.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TKDflow: Practice plan. For a test or tournament, day by day. The figure of the lessons punches, beside a calendar page with one day marked.">
+<meta property="og:image:alt" content="TKDflow: Practice plan. For a test, or just for yourself. The figure of the lessons punches, beside a calendar page with one day marked.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tkdflow.com/assets/social/practice-plan.jpg">
-<meta name="twitter:image:alt" content="TKDflow: Practice plan. For a test or tournament, day by day. The figure of the lessons punches, beside a calendar page with one day marked.">
+<meta name="twitter:image:alt" content="TKDflow: Practice plan. For a test, or just for yourself. The figure of the lessons punches, beside a calendar page with one day marked.">
 <meta name="theme-color" content="#0D1B2A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <script type="module" src="/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Practice","item":"https://tkdflow.com/practice.html"},{"@type":"ListItem","position":2,"name":"Practice plan for a test or tournament","item":"https://tkdflow.com/practice-plan.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Practice","item":"https://tkdflow.com/practice.html"},{"@type":"ListItem","position":2,"name":"Practice plan, day by day","item":"https://tkdflow.com/practice-plan.html"}]}</script>
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/content.css">
 <link rel="stylesheet" href="/css/practice-plan.css">
@@ -48,7 +48,7 @@
       <ul class="nav-links" id="site-nav">
         <li><a href="/" data-nav="home">Home</a></li>
         <li><a href="/forms.html" data-nav="forms">Forms Library</a></li>
-        <li><a href="/practice.html" data-nav="practice" class="active" aria-current="page">Practice <span class="nav-note">Words, belts, tests, class tools</span></a></li>
+        <li><a href="/practice.html" data-nav="practice" class="active" aria-current="page">Practice <span class="nav-note">Games, words, belts, class tools</span></a></li>
         <li><a href="/community.html" data-nav="community">Community</a></li>
         <li><a href="/competitions.html" data-nav="events">Events</a></li>
         <li><a href="/referee-guide.html" data-nav="referee">Referee training</a></li>
@@ -60,7 +60,7 @@
 </header>
 <!-- /layout:header -->
 <main id="main" tabindex="-1">
- <div class="page-hero pp-hero"><div class="container"><h1>Practice plan for a test or tournament</h1><p>For a belt test, a tournament, or just for yourself, without a date. Choose your forms, and the page spreads the practice over the days.</p></div></div>
+ <div class="page-hero pp-hero"><div class="container"><h1>Practice plan, day by day</h1><p>For a belt test, a tournament, or just for yourself, without a date. Choose your forms, and the page spreads the practice over the days.</p></div></div>
 
  <div class="container content-narrow pp-main">
   <p class="pp-first"><strong>Your instructor’s plan comes first.</strong> This one is for the days in between, at home. <a href="/warm-up.html">Warm up</a> first, and make sure that there is room to kick. If something hurts, stop and tell your instructor.</p>
@@ -87,6 +87,7 @@
    <p class="pp-said" id="pp-said" role="status"></p>
    <div class="pp-today" id="pp-today"></div>
    <div class="pp-actions pp-tools" id="pp-tools"><button type="button" class="btn btn-secondary" id="pp-print">Print the plan</button> <button type="button" class="btn btn-secondary" id="pp-copy">Copy link</button> <button type="button" class="btn btn-secondary" id="pp-calendar">Calendar file</button> <button type="button" class="btn btn-secondary" id="pp-change">Change the plan</button> <button type="button" class="btn btn-secondary" id="pp-another">Make another plan</button> <button type="button" class="btn btn-secondary" id="pp-delete">Delete the plan</button></div>
+   <p class="pp-small pp-remind" id="pp-remind" hidden>Your phone’s calendar can remind you. Press “Calendar file”, open the file, and set a reminder in your calendar.</p>
    <div class="pp-link" id="pp-link">
     <p class="pp-small" id="pp-copied" role="status"></p>
     <p class="pp-copy-box" id="pp-copy-box" hidden><label for="pp-url">Link to this plan</label><input type="text" id="pp-url" readonly></p>

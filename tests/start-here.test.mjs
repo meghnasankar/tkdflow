@@ -87,7 +87,7 @@ test('lesson tools described are the controls the lesson player actually has',()
  for(const w of ['One move at a time','Practice this part','Small step back','Small step forward','First pose','Last pose','Replay move','Full screen','Leave full screen','Learn it part by part','Next move','After each move','Count 3-2-1 first','Show all controls','Do it with me','Behind the start','Always behind her','Show all'])assert.ok(tools.includes(w)&&(lesson.includes(w)||lesson.replace(/<\/?span[^>]*>/g,'').includes(w)||read('js/pages/lesson-player.js').includes(w)||read('js/lib/hands-free.js').includes(w)),w);
  assert.match(tools,/One move at a time With this switch on, the player waits in the finished move until you press “Next move,”[^.]*\. If you chose 2, 4 or 8 seconds under “After each move,” it goes on by itself \(see Hands-free\)\./);
  assert.match(tools,/Press “Do it with me” in the upper corner of the picture\. The figure shows one move and stands still for 4 seconds/);assert.match(read('js/pages/lesson-player.js'),/USUAL_PAUSE=4\b/);assert.match(tools,/set “After each move” under “More” to 2, 4 or 8 seconds\. Play then waits/,'the large view opens with Play too');
- assert.match(plain(section('sh-paths')),/Do a form together: press “Do it with me”/);
+ assert.match(plain(section('sh-paths')),/Do a form together, also on a TV: choose a form and open its lesson\. Press “Do it with me” in the upper corner of the picture, then “Wait for me”\. Now each press shows one move, also Page Down of a remote for slides\./);
  assert.match(tools,/The player opens the next lesson with the speed, the voice, the effects, One move at a time, the pause after a move, the countdown and the side you used last\. This browser keeps them/);
  assert.match(tools,/“Test yourself: say the next move” above each lesson’s list of movements/);assert.match(lesson,/>Test yourself: say the next move<\/a>/);
  const keys=[...lesson.match(/<p class="player-keys"[^]*?<\/p>/)[0].matchAll(/<kbd>([^<]+)<\/kbd>/g)].map(m=>m[1]);
@@ -184,4 +184,16 @@ test('styles: each card first says in open text what the organization is, how it
  for(const [,href,name] of part.matchAll(/<a href="(https:[^"]*(?:[Rr]ules|Rules)[^"]*)">([^<]*)<\/a>/g))assert.match(name,/^(?:WT|ATA|itftkd\.sport,|itf-tkd\.org,) rules of /,href);
  assert.match(section('sh-sources'),/ata-tournament-rules-for-2026-2027\/">[^\n]*traditional sparring/,'the source says that the document has the sparring rules');
  assert.doesNotMatch(plain(part),/\bbest\b|better than|traditional than|inferior/i,'no ranking');
+});
+
+test('four short buttons at the top lead to the four kinds of people; who comes back is told where to begin, and about Palgwe',()=>{
+ const who=main.match(/<nav class="sh-who"[^]*?<\/nav>/)[0],to=[...who.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(to,['sh-path-student','sh-path-returning','sh-path-parent','sh-path-teacher']);for(const id of to)assert.match(main,new RegExp(`<h3 id="${id}"`));
+ assert.ok(main.indexOf('class="sh-who"')<main.indexOf('class="sh-toc"'));
+ const card=id=>main.slice(main.indexOf(`<h3 id="${id}"`),main.indexOf('</article>',main.indexOf(`<h3 id="${id}"`))),back=card('sh-path-returning');
+ const first=back.slice(0,back.indexOf('<p>'));for(const f of forms.filter(x=>x.first))assert.ok(first.includes(`href="/${f.lessonUrl}"`),f.id);
+ assert.match(plain(back),/Palgwe forms\? They are not here\./);assert.match(back,/href="https:\/\/www\.kukkiwon\.or\.kr\/[^"]+">Kukkiwon’s list of forms/);assert.ok(!forms.some(f=>/palgwe/i.test(f.name)));
+ for(const href of ['/practice.html#pr-today','/first-class.html#fc-late','/first-class.html#fc-find','/first-class.html#fc-knees'])assert.ok(back.includes(`href="${href}"`),href);
+ for(const href of ['/companions.html','/warm-up.html#wu-steps','/theory.html#th-print-title'])assert.ok(card('sh-path-parent').includes(`href="${href}"`),href);
+ for(const [file,id] of [['first-class.html','fc-late'],['first-class.html','fc-find'],['first-class.html','fc-knees'],['practice.html','pr-today'],['warm-up.html','wu-steps'],['theory.html','th-print-title']])assert.ok(read(file).includes(`id="${id}"`),`${file}#${id}`);
 });

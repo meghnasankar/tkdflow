@@ -26,7 +26,7 @@ test('the menu closes when the focus goes on to the page, stays while it moves i
 
 test('“My learning” stands in the folded menu for somebody who has begun or saved a form, and for nobody else', async (t) => {
   const { env, nav, menu } = await header(t), mine = () => menu.querySelectorAll('.nav-mine'), again = () => { nav.setOpen(false); nav.setOpen(true); };
-  const names = () => menu.querySelectorAll('a').map((a) => a.textContent.trim().split(' Words')[0]);
+  const names = () => menu.querySelectorAll('a').map((a) => a.textContent.trim().split(' Games')[0]);
   again(); assert.equal(mine().length, 0, 'a new visitor');
   localStorage.setItem(GUEST_KEY, 'not JSON'); again(); assert.equal(mine().length, 0);
   localStorage.setItem(GUEST_KEY, JSON.stringify({ version: 1, records: [] })); again(); assert.equal(mine().length, 0, 'everything taken away again');
@@ -37,7 +37,7 @@ test('“My learning” stands in the folded menu for somebody who has begun or 
 });
 
 test('on the page “My learning” only its own entry is the page itself; Practice is the part of the site', async (t) => {
-  const { nav, menu } = await header(t, '/learning.html'), current = () => menu.querySelectorAll('a').filter((a) => a.getAttribute('aria-current')).map((a) => `${a.textContent.trim().split(' Words')[0]}: ${a.getAttribute('aria-current')}`);
+  const { nav, menu } = await header(t, '/learning.html'), current = () => menu.querySelectorAll('a').filter((a) => a.getAttribute('aria-current')).map((a) => `${a.textContent.trim().split(' Games')[0]}: ${a.getAttribute('aria-current')}`);
   assert.deepEqual(current(), ['Practice: page'], 'without the entry');
   localStorage.setItem(GUEST_KEY, JSON.stringify({ version: 1, records: [{ form_id: 'koryo', saved: true }] })); nav.setOpen(true);
   assert.deepEqual(current(), ['Practice: true', 'My learning: page']);
