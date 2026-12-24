@@ -86,6 +86,15 @@
    "slug": "walking-stance",
    "group": "stances",
    "name": "Walking stance",
+   "called": "Walking stance (WT)",
+   "elsewhere": {
+    "text": "In ITF, “walking stance” is another, longer stance.",
+    "from": "itfnz 4",
+    "link": {
+     "href": "/techniques.html?q=walking+stance&style=itf",
+     "text": "See it in the ITF lessons"
+    }
+   },
    "hangul": "앞서기",
    "roman": "Ap-seogi",
    "glossary": "ap-seogi",
@@ -96,7 +105,7 @@
     "turn": 60
    },
    "shows": "The figure takes one step forward with the right foot and punches at the same time. Here, only the legs matter.",
-   "description": "Learn the taekwondo walking stance (Ap-seogi) step by step: how long the step is, where the feet point and what to check in a mirror. With a 3D figure.",
+   "description": "Learn the WT walking stance (Ap-seogi) of taekwondo step by step: how long the step is, where the feet point and what to check. With a 3D figure.",
    "find": [
     "short stance",
     "apseogi",
@@ -2269,6 +2278,7 @@
     "yeopchagi",
     "yop chagi",
     "yup chagi",
+    "side piercing kick",
     "kick to the side",
     "blade kick"
    ],
@@ -2468,6 +2478,10 @@
    "slug": "target-kick",
    "group": "kicks",
    "name": "Target kick",
+   "elsewhere": {
+    "text": "The lessons call it crescent kick. Kukkiwon uses that name for another kick.",
+    "from": "kkw 14 21"
+   },
    "hangul": "표적차기",
    "roman": "Pyojeok-chagi",
    "glossary": "an-chagi",

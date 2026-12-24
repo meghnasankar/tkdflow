@@ -6,7 +6,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildTechniqueIndex,renderPage,indexStats} from '../scripts/build-technique-index.mjs';
-import {selectView,findView,summaryText,parseFinderState,finderQuery,createFinderController,shouldReplaceInput,ROW_LIMIT,OPEN_LIMIT,MAX_QUERY} from '../js/lib/technique-finder.js';
+import {selectView,findView,summaryText,parseFinderState,finderQuery,createFinderController,shouldReplaceInput,ROW_LIMIT,MAX_QUERY} from '../js/lib/technique-finder.js';
 import {createFormMotion} from '../js/animation/form-motion.js';
 import {POSES as T1} from '../js/lessons/taegeuk-1-data.js';
 import {officialLabel} from '../js/lib/lesson-nav.js';
@@ -154,17 +154,17 @@ test('style and form filters narrow honestly',()=>{
 
 test('URL state is validated, shareable and never carries pose numbers',()=>{
  const f=index.forms;
- assert.deepEqual(parseFinderState('?q=low%20block&style=itf&form=chon-ji',f),{q:'low block',style:'itf',form:'chon-ji',cues:false});
- assert.deepEqual(parseFinderState('?style=tkd&form=nope',f),{q:'',style:'',form:'',cues:false},'unknown values are ignored');
- assert.deepEqual(parseFinderState('?style=itf&form=koryo',f),{q:'',style:'itf',form:'',cues:false},'a form outside the style is dropped');
+ assert.deepEqual(parseFinderState('?q=low%20block&style=itf&form=chon-ji',f),{q:'low block',style:'itf',form:'chon-ji',cues:false,kind:''});
+ assert.deepEqual(parseFinderState('?style=tkd&form=nope',f),{q:'',style:'',form:'',cues:false,kind:''},'unknown values are ignored');
+ assert.deepEqual(parseFinderState('?style=itf&form=koryo',f),{q:'',style:'itf',form:'',cues:false,kind:''},'a form outside the style is dropped');
  assert.equal(parseFinderState('?q='+'x'.repeat(200),f).q.length,MAX_QUERY);
- for(const s of [{q:'side kick',style:'wt',form:'koryo',cues:false},{q:'',style:'',form:'',cues:false},{q:'아래막기',style:'',form:'',cues:false}])
+ for(const s of [{q:'side kick',style:'wt',form:'koryo',cues:false,kind:''},{q:'',style:'',form:'',cues:false,kind:''},{q:'아래막기',style:'',form:'',cues:false,kind:''}])
   assert.deepEqual(parseFinderState(finderQuery(s),f),s,'round trip');
- assert.equal(finderQuery({q:'  ',style:'',form:'',cues:false}),'');
- assert.doesNotMatch(finderQuery({q:'x',style:'wt',form:'koryo',cues:false}),/pose/);
+ assert.equal(finderQuery({q:'  ',style:'',form:'',cues:false,kind:''}),'');
+ assert.doesNotMatch(finderQuery({q:'x',style:'wt',form:'koryo',cues:false,kind:''}),/pose/);
 });
 
-test('rendering is bounded: long lists are capped per form until “Show all”, and only so many groups open',()=>{
+test('rendering is bounded: long lists are capped per form until “Show all”, and only a single group opens',()=>{
  const big=index.groups.flatMap(g=>g.forms.map(f=>({g:g.key,f:f.id,n:f.rows.length}))).sort((a,b)=>b.n-a.n)[0];
  assert.ok(big.n>ROW_LIMIT,'some technique repeats more than the cap in one form');
  const capped=view(big.g).groups.find(g=>g.key===big.g).forms.find(f=>f.id===big.f);
@@ -172,8 +172,9 @@ test('rendering is bounded: long lists are capped per form until “Show all”,
  const all=view(big.g,'','',{expanded:new Set([`${big.g}|${big.f}`])}).groups.find(g=>g.key===big.g).forms.find(f=>f.id===big.f);
  assert.equal(all.shown.length,big.n);assert.equal(all.hidden,0);
  const broad=view('block');
- assert.ok(broad.groups.length>OPEN_LIMIT);
- assert.equal(broad.groups.filter(g=>g.open).length,OPEN_LIMIT);
+ assert.ok(broad.groups.length>40);
+ for(const several of [broad,view('low block'),view('','','koryo')])assert.equal(several.groups.filter(g=>g.open).length,0,'several are closed, so that all of them can be seen');
+ assert.deepEqual(view('swallow').groups.map(g=>g.open),[true],'the only one is open');
  assert.equal(view('').groups.filter(g=>g.open).length,0,'nothing opens without a search');
 });
 
@@ -181,7 +182,7 @@ test('readable without JavaScript: every result is a plain link, controls appear
  assert.match(main,/<form class="tf-controls" id="tf-controls" action="\/techniques\.html" method="get" role="search" aria-label="Find a technique" hidden>/);
  const groups=main.slice(main.indexOf('<!-- technique-index -->'),main.indexOf('<!-- /technique-index -->'));
  assert.doesNotMatch(groups,/\shidden\b|style=|<script/,'no result is hidden or styled inline');
- assert.equal((groups.match(/<details class="tf-group" id="t-[a-z0-9-]+"><summary>/g)||[]).length,index.groups.length);
+ assert.equal((groups.match(/<details class="tf-group" id="t-[a-z0-9-]+"(?: data-kind="[a-z]+")?(?: data-practice="[a-z0-9=. -]+")?><summary>/g)||[]).length,index.groups.length);
  for(const id of ['tf-q','tf-style','tf-form'])assert.match(main,new RegExp(`<label for="${id}">`),`${id} is labelled`);
  assert.match(main,/<p class="tf-summary" id="tf-summary" role="status">/);
  assert.equal((groups.match(/<ul aria-label="[^"]+: where it comes">/g)||[]).length,index.groups.reduce((n,g)=>n+g.forms.length,0),'every pose list names its form');
@@ -264,25 +265,25 @@ test('Back/Forward cancels a pending keystroke so a late timer cannot overwrite 
  w.back();                              // the visitor presses Back first
  assert.equal(w.pending(),0,'the pending keystroke was cancelled');
  w.flush();
- assert.deepEqual(c.state,{q:'low block',style:'',form:'',cues:false});
+ assert.deepEqual(c.state,{q:'low block',style:'',form:'',cues:false,kind:''});
  assert.equal(renders.at(-1).q,'low block');
  assert.equal(w.win.location.search,'?q=low+block','the restored entry was not rewritten');
 });
 
 test('a conflicting or invalid link is normalised without adding history',()=>{
  const {c,w}=controllerWith('?style=itf&form=koryo&extra=1');
- assert.deepEqual(c.state,{q:'',style:'itf',form:'',cues:false});
+ assert.deepEqual(c.state,{q:'',style:'itf',form:'',cues:false,kind:''});
  assert.deepEqual(w.log,[['replace','?style=itf']]);
- c.choose({form:'chon-ji',cues:false});
- assert.deepEqual(c.state,{q:'',style:'itf',form:'chon-ji',cues:false});
+ c.choose({form:'chon-ji',cues:false,kind:''});
+ assert.deepEqual(c.state,{q:'',style:'itf',form:'chon-ji',cues:false,kind:''});
  c.choose({style:'wt'});
- assert.deepEqual(c.state,{q:'',style:'wt',form:'',cues:false},'changing style drops a form from another style');
- c.choose({q:'',style:'',form:'',cues:false});
+ assert.deepEqual(c.state,{q:'',style:'wt',form:'',cues:false,kind:''},'changing style drops a form from another style');
+ c.choose({q:'',style:'',form:'',cues:false,kind:''});
  assert.equal(w.win.location.search,'');
 });
 
 test('choosing a style or form right after typing keeps the freshest typed words',()=>{
- for(const [choice,expected] of [[{style:'wt'},{q:'side kick',style:'wt',form:'',cues:false}],[{form:'koryo',cues:false},{q:'side kick',style:'',form:'koryo',cues:false}]]){
+ for(const [choice,expected] of [[{style:'wt'},{q:'side kick',style:'wt',form:'',cues:false,kind:''}],[{form:'koryo',cues:false,kind:''},{q:'side kick',style:'',form:'koryo',cues:false,kind:''}]]){
   const {c,w,renders}=controllerWith('');
   c.type('side');c.type('side kick');                  // still inside the debounce
   c.choose(choice);                                     // the select change arrives first
@@ -298,10 +299,10 @@ test('choosing a style or form right after typing keeps the freshest typed words
 test('Clear and submit win over pending text; Back discards pending text for later choices too',()=>{
  const cleared=controllerWith('?q=low+block&style=wt');
  cleared.c.type('front kick');
- cleared.c.choose({q:'',style:'',form:'',cues:false});           // Clear while a keystroke is pending
- assert.deepEqual(cleared.c.state,{q:'',style:'',form:'',cues:false});
+ cleared.c.choose({q:'',style:'',form:'',cues:false,kind:''});           // Clear while a keystroke is pending
+ assert.deepEqual(cleared.c.state,{q:'',style:'',form:'',cues:false,kind:''});
  cleared.w.flush();
- assert.deepEqual(cleared.c.state,{q:'',style:'',form:'',cues:false},'the pending words do not come back');
+ assert.deepEqual(cleared.c.state,{q:'',style:'',form:'',cues:false,kind:''},'the pending words do not come back');
  assert.equal(cleared.w.win.location.search,'');
 
  const submitted=controllerWith('');
@@ -315,7 +316,7 @@ test('Clear and submit win over pending text; Back discards pending text for lat
  back.w.back();                                         // Back while the words are pending
  assert.equal(back.c.pending,null);
  back.c.choose({style:'itf'});                          // a later choice must not resurrect them
- assert.deepEqual(back.c.state,{q:'low block',style:'itf',form:'',cues:false});
+ assert.deepEqual(back.c.state,{q:'low block',style:'itf',form:'',cues:false,kind:''});
 });
 
 test('the search box is rewritten only when the restored query really differs',()=>{
@@ -355,15 +356,16 @@ test('collapsed groups show a decorative expand/collapse indicator and keep nati
  assert.doesNotMatch(read('js/pages/techniques.js'),/keydown|keyup|keypress|preventDefault\(\)[^;]*summary/,'Enter and Space toggle groups natively');
 });
 
-test('the search comes first, then the ways to the basic techniques and a collapsed “About this list”',()=>{
+test('the search comes first, then the four kinds and a collapsed “About this list”',()=>{
  const at=s=>{const i=main.indexOf(s);assert.ok(i>0,s);return i;};
- const hero=at('<h1>Find a technique</h1>'),stats=at('<p class="tf-summary"'),ways=at('<nav class="tf-links"'),
+ const hero=at('<h1>Find a technique</h1>'),stats=at('<p class="tf-summary"'),ways=at('<nav class="tf-kinds"'),
   controls=at('<form class="tf-controls"'),about=at('<details class="tf-about">'),results=at('<h2 id="tf-results-title">Techniques</h2>');
  assert.ok(hero<controls&&controls<ways&&ways<about&&about<results&&results<stats,'hero, search, ways, about, results with their number');
  assert.equal(main.match(/\d+ techniques from all/g).length,1,'the page says its counts once');
- const row=[...main.slice(ways,main.indexOf('</nav>',ways)).matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)];
- assert.ok(row.length>=5&&row.length<=7,'a short row');assert.equal(row.at(-1)[1],'#basics','the last one leads to all of them, below the list');
- for(const [,href,name] of row.slice(0,-1))assert.ok(read(href.slice(1)).includes(`<h1>${name}`),`${href} is the page of the ${name}`);
+ const row=[...main.slice(ways,main.indexOf('</nav>',ways)).matchAll(/<a href="#basics-([a-z]+)" data-kind="([a-z]+)"><img src="\/([^"]+)"[^>]* loading="lazy" alt=""><span>([^<]+)<\/span><\/a>/g)];
+ assert.deepEqual(row.map(([,,kind,,name])=>[kind,name]),[['kicks','Kicks'],['blocks','Blocks'],['hands','Punches and strikes'],['stances','Stances']]);
+ for(const [,anchor,kind,file] of row){assert.equal(anchor,kind);assert.ok(main.includes(`<h3 id="basics-${kind}">`),'without the script it leads to the pages of this kind');assert.ok(readFileSync(new URL('../'+file,import.meta.url)).length<8000,file);}
+ assert.match(main.slice(about,results),/<a href="#basics">All basic techniques<\/a>/);
  const panel=main.slice(about,main.indexOf('</details>',about));
  assert.match(panel,/^<details class="tf-about">\s*<summary>About this list<\/summary>/,'collapsed by default, native summary');
  for(const t of [/The number is the movement\./,/The ready positions at the beginning and the end of a lesson are not in the list\./,/Turns are not in the list/,/may not be the same/,/Each lesson page says where they are from\./])assert.match(panel,t);

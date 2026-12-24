@@ -52,6 +52,7 @@ test('before the page is drawn, a small script keeps the place of the search box
  const classes=search=>{const env=installDom({url:`https://tkdflow.com/techniques.html${search}`});try{new Function('document','location',early)(env.doc,env.location);return env.doc.documentElement.className;}finally{env.restore();}};
  for(const search of ['','?q=','?q=%20','?cues=1','?pose=3'])assert.equal(classes(search),'script-on',search);
  for(const search of ['?q=low+block','?style=itf','?form=koryo&cues=1'])assert.equal(classes(search),'script-on searching',search);
+ assert.equal(classes('?kind=kicks'),'script-on by-kind','a kind alone keeps what stands above the kinds, so that nothing moves under the finger');
  for(const file of ['techniques.html','glossary.html']){   // not as a module and not deferred: those run after the page has been drawn
   const head=read(file).split('</head>')[0];assert.ok(head.includes('<script src="/js/search-early.js"></script>'),file);
  }
@@ -115,8 +116,8 @@ test('a stance or technique with its own page: the link to it stands above the r
   for(const [q,want] of [['ap gubi','front-stance'],['뒷굽이','back-stance'],['how to do a horse stance','horse-stance'],['walking stances','walking-stance']]){await p.type(q);assert.equal(how(),`/techniques/${want}.html`,q);}
   // Found by another name, so that its own group doesn't come first: “an” before a vowel, as in the built files.
   for(const [q,want] of [['wedging block','How to do an opening block'],['front stance','How to do a front stance']]){await p.type(q);assert.equal(p.$('tf-how').textContent,`Step by step: ${want}`);}
-  // A technique has the link in its own group, which is the first one.
-  await p.type('low block');assert.equal(how(),null);assert.ok(p.$('tf-groups').children[0].querySelector('.tf-word a[href="/techniques/low-block.html"]'));
+  // A technique has the link in its own group. That one is the first, but closed beside others: the link stands above it until it is opened alone.
+  await p.type('low block');assert.equal(how(),'/techniques/low-block.html');await p.type('double uppercut');assert.equal(how(),null);await p.type('low block');assert.ok(p.$('tf-groups').children[0].querySelector('.tf-word a[href="/techniques/low-block.html"]'));
   for(const q of ['stance','front','front stance koryo','punch','kick','']){await p.type(q);assert.equal(how(),null,q);}
  }finally{p.done();}
  assert.ok(html.indexOf('id="tf-summary"')<html.indexOf('id="tf-how" hidden')&&html.indexOf('id="tf-how"')<html.indexOf('id="tf-groups"'));

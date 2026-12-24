@@ -563,6 +563,7 @@ export const OTHER_NAMES = Object.freeze({
   'roundhouse elbow': 'elbow strike',
   'scattered block': 'opening block',
   'sewo jjireugi': 'spearhand',
+  'side piercing kick': 'side kick',
   'single knifehand block': 'knifehand block',
   'sonkal taerigi': 'knifehand strike',
   'sonnal chigi': 'knifehand strike',

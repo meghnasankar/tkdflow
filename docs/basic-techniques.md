@@ -13,6 +13,7 @@ A technique has a page only if the figure does what the official texts say, from
 - `except` are poses that have the name in the lessons but are another movement (an outward strike, a pressing block). `only` is the other way round: the few poses of a group that a page is about (the jump front kick among the front kicks). `also` links the page from another group of the finder too, with a few words on what differs: Songahm 3 has a “jump front kick” of its own.
 - `look` is said above the list “Check yourself” instead of the mirror, for a move that can’t be done slowly. The line under the heading then leaves out “slowly” too.
 - `later: true` is for a technique that no beginner needs (first in Taegeuk 5 or later). It stands under "For the later forms" in the overview, in the order of the forms, and its page says when it comes. The form is worked out from the lessons; the dan of each black-belt form is in `scripts/build-basics.mjs`. If an earlier form has a variant with a name of its own (the low opening block of Taegeuk 6), `when` says so instead, on the page and on its card.
+- `called` is the name in headings, lists and the title where another organization has something else of that name: “Walking stance (WT)”. `elsewhere` is then the sentence under the heading that says so, with its source, and a `link` if the lessons have the other one. `name` stays the plain name: the search, the glossary and “Call the moves” use it.
 - `find` are other names people type. A name that begins with the name of a form ("Keumgang makki") works in the search, but the technique finder reads it as "in Keumgang".
 
 ## Add or change a page
@@ -94,3 +95,7 @@ A new page needs nothing more than `npm run sync`: the poses then link to it by 
 `data/pose-notes.json` has our own text for a pose, mostly what the hands do while the voice only names the step. `poses` are the pose numbers of the lesson, `from` the texts behind it with their pages, as in `data/form-judging.json`. An empty text means that the description only repeats what is said. Write only what the figure does too.
 
 The word "chamber" is explained on every pose where the voice says it.
+
+## Ways from a page to practice
+
+Each page links to “Call the moves” with only this move (`/drill.html?only=front-kick`; for a form of another style `?set=form&form=dan-gun&only=rising-block`) and, where it has pairs, to “Find the mistake” with only these (`/find-the-mistake.html?move=front-kick`). The cross stance and the crane stance have no first link: the drill does not call them. In “Find a technique” an opened entry has the same links. `tests/technique-kinds.test.mjs` follows every one of them.

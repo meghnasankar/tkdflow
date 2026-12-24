@@ -32,7 +32,7 @@ test('the pages, their entries and the overview are what the data file says', ()
 test('every technique has its name three times, four to six steps, three or four points for the mirror, and its mistakes', () => {
   for (const t of techniques) {
     const html = region(read(pageFile(t)));
-    assert.match(t.hangul, /^[가-힣 ]+$/); assert.ok(html.includes(`<h1>${t.name}</h1>`) && html.includes(`<span lang="ko">${t.hangul}</span> · ${t.roman}`), t.slug);
+    assert.match(t.hangul, /^[가-힣 ]+$/); assert.ok(html.includes(`<h1>${t.called || t.name}</h1>`) && html.includes(`<span lang="ko">${t.hangul}</span> · ${t.roman}`), t.slug);
     assert.ok(t.steps.length >= 4 && t.steps.length <= 6 && t.check.length >= 3 && t.check.length <= 4 && t.mistakes.length, t.slug);
     assert.ok(html.indexOf('Learn it with an instructor') < html.indexOf('id="bt-figure"') && html.indexOf('id="bt-figure"') < html.indexOf('Step by step'), 'care, figure, steps');
     for (const { text } of saidOf(t)) assert.ok(html.replaceAll('&quot;', '"').includes(text), `${t.slug}: ${text}`);
@@ -299,7 +299,7 @@ test('it is “a low block” and “an elbow strike” in every place that name
 });
 
 test('what a beginner needs stands first; the techniques of the later forms have a list of their own, in the order of the forms', () => {
-  const finder = read('techniques.html'), overview = finder.slice(finder.indexOf('<!-- basics -->'), finder.indexOf('<!-- /basics -->')), parts = overview.split('<h3>').slice(1);
+  const finder = read('techniques.html'), overview = finder.slice(finder.indexOf('<!-- basics -->'), finder.indexOf('<!-- /basics -->')), parts = overview.split(/<h3[^>]*>/).slice(1);
   assert.deepEqual(parts.map((part) => part.split('</h3>')[0]), [...data.groups.map((g) => g.name), 'For the later forms']);
   const slugs = (part) => [...part.matchAll(/href="\/techniques\/([\w-]+)\.html"/g)].map(([, slug]) => slug), late = techniques.filter((t) => t.later);
   data.groups.forEach((g, i) => assert.deepEqual(slugs(parts[i]), techniques.filter((t) => t.group === g.id && !t.later).map((t) => t.slug)));

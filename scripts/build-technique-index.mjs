@@ -67,6 +67,11 @@ export function lessonPoses(form) {
   }));
 }
 
+/** The kind of a technique, as on techniques.html, or '' for ready positions, grabs and other moves. The same words tell it in form-news.mjs, which
+ *  needs this file. */
+const KIND_WORDS = [['kicks', /\bkicks?\b/], ['blocks', /\b(?:block|guard)\b/], ['hands', /punch|strike|fist|spearhand|uppercut|elbow/]];
+export const kindOfGroup = (key) => KIND_WORDS.find(([, words]) => words.test(key))?.[0] || '';
+
 /** Plain data model shared by the generator and the tests. */
 export function buildTechniqueIndex(forms = JSON.parse(read('data/forms.json'))) {
   const lessons = forms.filter((f) => f.lessonUrl);
@@ -95,7 +100,7 @@ export function buildTechniqueIndex(forms = JSON.parse(read('data/forms.json')))
     })),
     lessons: lessonsOut,
     groups: [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([key, byForm]) => ({
-      key,
+      key, kind: kindOfGroup(key),
       forms: [...byForm].sort(([a], [b]) => order.get(a) - order.get(b)).map(([id, rows]) => ({ id, rows })),
     })),
   };
@@ -133,14 +138,35 @@ function renderHowTo(group, techniques) {
   return found.length ? `<p class="tf-word">Step by step: ${found.map((t) => `<a href="/techniques/${t.slug}.html">How to do ${esc(withArticle(t.name.toLowerCase()))}</a>${t.also?.[group.key] ? ` (${esc(t.also[group.key])})` : ''}`).join(' · ')}</p>\n` : '';
 }
 
+/** Names that mean something else elsewhere. The sources are in the glossary (Daebi Makgi) and in layout/basics.json (the target kick). */
+const NOT_THE_SAME = {
+  'knifehand block': 'In the ITF patterns this is a <a href="/glossary.html#daebi-makgi">guarding block</a>: one hand blocks, and the other guards the body.',
+  'crescent kick': 'Kukkiwon uses “crescent kick” for another kick, Bandal-chagi. This one is its target kick.',
+};
+
+/** Where “Call the moves” and “Find the mistake” have a technique, for js/pages/techniques.js, which makes the links of it: “wt=front-kick
+ *  itf=do-san.front-kick mistake=front-kick”. Written out for every style, the links would make the page a tenth longer. */
+export function practiceOf(group, styleOf, drill, techniques, pairs) {
+  const id = slug(group.key), out = [];
+  for (const style of Object.keys(STYLE)) for (const f of group.forms.filter((one) => styleOf(one.id) === style)) {
+    const { moves } = drill.forms.find((one) => one.id === f.id), alone = new Set(f.rows.filter((r) => !r.name.includes(' + ')).map((r) => r.n));
+    const move = moves.find((m) => m.id === id) || moves.find((m) => alone.has(m.n));
+    if (move) { out.push(style === 'wt' ? `wt=${move.id}` : `${style}=${f.id}.${move.id}`); break; }
+  }
+  const page = techniques.find((t) => t.technique === group.key && !t.only && pairs.some((p) => p.technique === t.slug));
+  return [...out, ...(page ? [`mistake=${page.slug}`] : [])].join(' ');
+}
+
 export function renderGroups(index) {
+  const drill = JSON.parse(read('data/drill.json')), { pairs } = JSON.parse(read('layout/mistakes.json'));
   const terms = JSON.parse(read('data/glossary.json')).terms, { techniques } = JSON.parse(read('layout/basics.json'));
   const forms = new Map(index.forms.map((f) => [f.id, f]));
   return index.groups.map((g) => {
     const poses = g.forms.reduce((n, f) => n + f.rows.length, 0);
-    return `<details class="tf-group" id="t-${slug(g.key)}"><summary><span class="tf-name">${esc(sentence(g.key))}</span> `
+    const practice = practiceOf(g, (id) => forms.get(id).style, drill, techniques, pairs);
+    return `<details class="tf-group" id="t-${slug(g.key)}"${g.kind && ` data-kind="${g.kind}"`}${practice && ` data-practice="${practice}"`}><summary><span class="tf-name">${esc(sentence(g.key))}</span> `
       + `<span class="tf-count">${timesWords(poses)} · ${g.forms.length} form${g.forms.length === 1 ? '' : 's'}</span></summary>\n`
-      + renderMeaning(g, terms, (id) => forms.get(id).style) + renderHowTo(g, techniques)
+      + renderMeaning(g, terms, (id) => forms.get(id).style) + renderHowTo(g, techniques) + (NOT_THE_SAME[g.key] ? `<p class="tf-word">${NOT_THE_SAME[g.key]}</p>\n` : '')
       + g.forms.map((f) => {
         const form = forms.get(f.id);
         return `<div class="tf-form" data-form="${f.id}"><p class="tf-form-name">${esc(form.title)} <span>${STYLE[form.style]}</span></p><ul aria-label="${esc(form.title)}: where it comes">`

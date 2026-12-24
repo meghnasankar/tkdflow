@@ -25,7 +25,7 @@
   .bt-text .mp-two figcaption { padding-top: .3mm; font-size: 7.5pt; line-height: 1.2; }
   .bt-text .mp-two :is(.mp-wrong, .mp-right) strong { color: #000; }
   .bt-text .mp-text { display: none; }
-  .mp-more { display: none; }
+  .mp-more, .bt-drill, .bt-elsewhere a { display: none; }
   /* The middle punch has the longest sheet. Its pair, the bent wrist, stands in the free space beside “How to make a fist”. */
   [aria-labelledby="bt-fist-title"] ~ [aria-labelledby="bt-mistakes-title"] { position: relative; }
   .bt-text [aria-labelledby="bt-fist-title"] ~ section .mp-two { position: absolute; right: 0; bottom: calc(100% + 7mm); width: 35mm; }

@@ -25,9 +25,15 @@ export function choiceFrom(given, data) {
 /** The choice in the address, or null without one. */
 export function fromAddress(search, data) {
   const params = new URLSearchParams(search), given = Object.fromEntries(params);
-  if (!Object.keys(USUAL).some((name) => params.has(name))) return null;
+  if (![...Object.keys(USUAL), 'only'].some((name) => params.has(name))) return null;
   for (const name of LISTS) given[name] = (given[name] || '').split('.');
-  return choiceFrom({ ...given, next: given.next === '1' }, data);
+  const choice = choiceFrom({ ...given, next: given.next === '1' }, data);
+  return given.only ? justOne(choice, given.only, data) : choice;
+}
+/** `only=front-kick`: the page of a technique links to a drill of this one move. The page itself writes the long form, so what is changed there counts. */
+function justOne(choice, id, data) {
+  const moves = movesFor(data, choice), { own, more } = moves;
+  return [...own, ...more].some((move) => move.id === id) ? own.reduce((so, move) => put(moves, so, move.id, move.id === id), put(moves, choice, id, true)) : choice;
 }
 /** Only what differs from the usual choice, and only what counts for this set. */
 export function toAddress(choice) {
