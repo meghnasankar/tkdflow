@@ -12,7 +12,7 @@
    A search for a technique or a stance gets a link to the technique finder
    instead, and only when a lesson has one of that name. */
 import { normalize, plain, SMALL_WORDS, saysStyle, readQuery, countedForms, exactNameMatches, matchesQuery, matchRank, firstForms } from './catalog.js';
-import { TECHNIQUES, KOREAN_NAMES, STANCES } from './technique-names.js';
+import { TECHNIQUES, KOREAN_NAMES, OTHER_NAMES, STANCES } from './technique-names.js';
 import { spelled, asOne } from './move-names.js';
 
 /** Real forms that are not in the library, so that a search for one is not answered with a form that merely sounds alike
@@ -152,12 +152,16 @@ export function wording(told) {
 }
 
 const inWords = (names) => Object.entries(names).map(([name, lessons]) => ({ words: name.split(/[\s-]+/).map(spelled), lessons: lessons.split(' ') }));
-// A Korean name in our letters has to be typed in whole words: “do son” is Do-San, and not the beginning of Sonkal.
-const KNOWN = [...inWords(TECHNIQUES), ...inWords(KOREAN_NAMES).map((name) => ({ ...name, strict: true }))], HELD = inWords(STANCES);
+/** Another name (“target kick”) with the lessons of the one it is for. */
+const others = (names) => Object.fromEntries(Object.entries(OTHER_NAMES).filter(([, ours]) => names[ours]).map(([name, ours]) => [name, names[ours]]));
+const strictly = (names, how) => inWords(names).map((name) => ({ ...name, strict: true, ...how }));
+// A Korean name in our letters has to be typed in whole words: “do son” is Do-San, and not the beginning of Sonkal. Another name counts only as a whole, in its own order.
+const KNOWN = [...inWords(TECHNIQUES), ...strictly(KOREAN_NAMES), ...strictly(others(TECHNIQUES), { whole: true })], HELD = [...inWords(STANCES), ...strictly(others(STANCES), { whole: true })];
 /** The names that have every asked word: as a word, its beginning or a longer part (“hand” in “knifehand”), or as whole words written together
  *  (“frontkick”). “Gup” is not in “pulling uppercut”, and one letter is no beginning (“l stance”). */
 const has = (word, w) => (w.length > 1 ? word.startsWith(w) : word === w) || ((w.length > 3 || !/^[a-z]+$/.test(w)) && word.includes(w));
-const named = (names, asked) => names.filter(({ words, strict }) => asked.every((w) => words.some((word, i) => (strict ? word === w : has(word, w)) || words.slice(i).some((_, j) => words.slice(i, i + j + 1).join('') === w))));
+const named = (names, asked) => names.filter(({ words, strict, whole }) => (whole ? words.join(' ') === asked.join(' ')
+  : asked.every((w) => words.some((word, i) => (strict ? word === w : has(word, w)) || words.slice(i).some((_, j) => words.slice(i, i + j + 1).join('') === w)))));
 const aside = (w) => SMALL_WORDS.has(normalize(w)) || saysStyle(normalize(w)) || /^(?:left|right)$/i.test(w);   // “which form has a left side kick”
 const HELD_WHOLE = new Set(HELD.map(({ words }) => words.join('')));
 const holds = (asked) => asked.some((w) => ['stance', 'sogi', '서기'].includes(w)) || asOne(asked, HELD_WHOLE).some((w) => HELD_WHOLE.has(w));   // “apgubi” says it by itself, and so does “ap gubi”

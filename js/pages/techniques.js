@@ -6,7 +6,7 @@
    data/technique-cues.json, fetched once (bounded and shape-checked) when the
    visitor asks to also search spoken instructions; until it is in, results and
    the summary say they are named techniques only. */
-import { createFinderController, selectView, summaryText, pageFor, shouldReplaceInput, cuesProblem, prepareCues, DEFAULT_FINDER, CUES_URL, CUES_MAX_LENGTH } from '../lib/technique-finder.js';
+import { createFinderController, findView, summaryText, pageFor, shouldReplaceInput, cuesProblem, prepareCues, DEFAULT_FINDER, CUES_URL, CUES_MAX_LENGTH } from '../lib/technique-finder.js';
 import { readNameLine } from '../lib/move-names.js';
 import { h } from '../lib/dom.js';
 import { loadJSON } from '../lib/data.js';
@@ -125,7 +125,7 @@ function apply() {
   // same result link if a move (not a hide) would otherwise drop it.
   const active = document.activeElement;
   const hadFocus = active && active !== document.body && container.contains(active);
-  const view = selectView(model, state, { expanded, cues: cueIndex });
+  const view = findView(model, state, { expanded, cues: cueIndex });
   const shown = new Set(view.groups.map((g) => g.key));
   // Order: exact group-name match first, otherwise the static alphabetical order.
   const order = view.filtered ? [...view.groups.map((g) => groupEls.get(g.key).details), ...staticOrder.filter((d) => !shown.has(d.querySelector('.tf-name').textContent.toLowerCase()))] : staticOrder;

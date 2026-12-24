@@ -6,8 +6,8 @@ import {readFileSync} from 'node:fs';
 import {applyState,DEFAULT_STATE,exactNameMatches,matchesQuery,normalize,readQuery,matchRank} from '../js/lib/catalog.js';
 import {answerFor,wording,techniqueIn,techniqueFor,finderFor,letterDistance,soundKey,NOT_HERE} from '../js/lib/did-you-mean.js';
 import {buildTechniqueIndex,renderNames,NAMES} from '../scripts/build-technique-index.mjs';
-import {selectView,parseFinderState,prepareCues} from '../js/lib/technique-finder.js';
-import {TECHNIQUES,KOREAN_NAMES,STANCES} from '../js/lib/technique-names.js';
+import {selectView,findView,parseFinderState,prepareCues} from '../js/lib/technique-finder.js';
+import {TECHNIQUES,KOREAN_NAMES,STANCES,OTHER_NAMES} from '../js/lib/technique-names.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const forms=JSON.parse(read('data/forms.json'));
@@ -293,6 +293,20 @@ test('a technique with a style or a form beside it: the link opens the finder th
  for(const q of ['taegeuk front kick','itf front kick','koryo front kick','which itf pattern has a side kick'])assert.equal(said(q),'',q);
  assert.equal(said('hwa rang side kick'),'Hwa-Rang is not in the library yet.');
  for(const q of ['','koryo','taegeuk 1','itf patterns','which form','koryo zzzz','the','song'])assert.equal(techniqueFor(forms,q),null,q);
+});
+
+test('another name of a technique leads to it too: “target kick” is “crescent kick” in the lessons',()=>{
+ const index=buildTechniqueIndex(),model={forms:index.forms,groups:index.groups.map(g=>({key:g.key,forms:g.forms.map(f=>({id:f.id,rows:f.rows}))}))};
+ const opened=({href})=>findView(model,parseFinderState(href.replace('/techniques.html',''),model.forms)),in_=view=>[...new Set(view.groups.flatMap(g=>g.forms.map(f=>f.id)))];
+ for(const [name,ours] of Object.entries(OTHER_NAMES)){
+  const lessons=TECHNIQUES[ours]||STANCES[ours];assert.ok(lessons,`${name}: ${ours}`);assert.ok(!TECHNIQUES[name]&&!STANCES[name]&&!KOREAN_NAMES[name],`${name} is a name of its own`);
+  assert.ok(opened(techniqueFor(forms,name)).groups.length,name);
+  // Beside a form, the finder shows this form and says the lessons' word where it needed it.
+  const id=lessons.split(' ')[0],form=forms.find(f=>f.id===id),link=techniqueFor(forms,`${form.name} ${name}`),view=opened(link);
+  assert.equal(link.place,` in ${form.name}`,`${form.name} ${name}`);assert.deepEqual(in_(view),[id],`${form.name} ${name}`);if(!selectView(model,{q:name,style:'',form:id,cues:false}).groups.length)assert.equal(view.meant,ours,name);
+ }
+ assert.deepEqual(in_(opened(techniqueFor(forms,'taegeuk 7 target kick'))),['taegeuk-7']);assert.equal(techniqueIn('chop'),'','a part of another name says too little');
+ assert.equal(OTHER_NAMES['short stance'],undefined,'WT’s walking stance is short, the ITF’s is long');
 });
 
 test('search terms stay in the catalogue’s own order of closeness',()=>{

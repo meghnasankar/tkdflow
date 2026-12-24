@@ -224,7 +224,7 @@ function judgedForm(site, text) {
 const ABOUT = [
   { words: ['line', 'lines', 'floor', 'diagram', 'yeonmuseon'], sign: 'line', says: 'the line on the floor', at: 'about-form' },
   { words: ['new', 'introduced', 'techniques', 'moves', 'time'], sign: 'new', says: 'what is new in it', at: 'new-in-form' },
-  { words: ['learn', 'learning', 'memorize', 'memorizing', 'remember', 'remembering', 'forget', 'practice', 'practicing', 'plan', 'part', 'parts', 'piece', 'fast', 'faster', 'quickly', 'long', 'take', 'takes', 'days', 'weeks', 'best', 'way'], says: 'learn it part by part', at: 'learn-days',
+  { words: ['learn', 'learning', 'memorize', 'memorizing', 'remember', 'remembering', 'forget', 'practice', 'practicing', 'plan', 'part', 'parts', 'piece', 'step', 'steps', 'by', 'fast', 'faster', 'quickly', 'long', 'take', 'takes', 'days', 'weeks', 'best', 'way'], says: 'learn it part by part', at: 'learn-days',
     note: 'A plan for some days: one part again and again, then the next' },
   { words: ['mean', 'means', 'meaning', 'stand', 'stands', 'represent', 'represents', 'symbolize', 'symbolizes', 'symbol', ...SIGN_WORDS, 'named', 'after'], says: 'what it means', at: 'about-form' },
 ];
@@ -407,16 +407,34 @@ function oneForm(site, text, beside) {
 const OF_MOVES = /\b(?:all|of|the|for|in|movements?|moves?|poses?|names?|words?|terms?|techniques?)\b/gi;
 const HOW_MANY = /\bhow many (?:movements?|moves|steps|poses|techniques)\b|\bnumber of (?:movements|moves|steps)\b|\S\s+(?:movements|moves)$/i, KIHAP = /\b(?:kihaps?|kiaps?|kiais?|yells?|shouts?)\b/i;
 const AROUND = /\b(?:how|many|number|of|movements?|moves?|steps|poses|techniques|does|do(?![\s-]*san)|did|is|are|has|have|had|there|the|in|for|on|at|where|when|which|what|you|i|we|with|to|a|form|pattern|poomsae|kihaps?|kiaps?|kiais?|yells?|shouts?)\b/gi;
+/** “Koryo movement 5”, “the last move of Koryo”: one of them. */
+const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'last'];
+const ONE_MOVE = new RegExp(`\\b(?:movement|move|step|(pose)) (?:number |no\\.? ?|#)?(\\d{1,2})\\b|\\b(?:(\\d{1,2})(?:st|nd|rd|th)|(${ORDINALS.join('|')})) (?:movement|move|step|(pose))\\b`, 'i');
+/** “Moves of Taegeuk 4” and “Taegeuk 4 step by step”: all of them. */
+const ALL_MOVES = /\b(?:movements|moves|steps|poses|techniques|sequence)\b|\bstep[ -]by[ -]step\b/i;
+const AROUND_ALL = new RegExp(`\\bstep[ -]by[ -]step\\b|\\b(?:all|each|every|list|names?|order|sequence|written|words)\\b|${AROUND.source}`, 'gi');
 const listed = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
 /** “How many movements does Koryo have” and “kihap Taegeuk 5”: the lesson, with the answer beside its name. */
 function formFact(site, asked, lesson) {
   const count = HOW_MANY.test(asked.text), yell = KIHAP.test(asked.text);
-  if (!count && !yell) return null;
+  if (!count && !yell) return movesOf(site, asked, lesson);
   const form = oneForm(site, asked.text, AROUND);
-  if (!form) return null;
+  if (!form) return count ? movesOf(site, asked, lesson) : null;
   const at = (form.kihap || []).map(([movement, name]) => `movement ${movement} (${name})`), item = lesson(form);
   if (count && !yell) return [{ ...item, title: `${form.name}: ${form.moves} movements` }];
   return at.length ? [{ ...item, note: `Kihap at ${listed(at)}` }] : [{ ...item, note: `${item.note}. The lesson marks no kihap: ask your instructor where your school has one.` }];
+}
+/** One movement or pose of a form, or all its movements in order. */
+function movesOf(site, { text }, lesson) {
+  const [said, before, ...rest] = ONE_MOVE.exec(text) || [], [digits, counted, word, after] = rest;
+  if (!said && (!ALL_MOVES.test(text) || /\b(?:learn|memori|remember|practic)/i.test(text))) return null;   // “learn Koryo step by step” asks for the plan
+  const form = oneForm(site, said ? text.replace(said, ' ') : text, AROUND_ALL);
+  if (!form) return null;
+  const item = lesson(form), last = /^last$/i.test(word), n = last ? form.moves : Number(digits || counted) || ORDINALS.indexOf(word?.toLowerCase()) + 1;
+  if (said && (before || after) && !last) return [{ ...item, title: `${form.name}: pose ${n}`, href: `${item.href}?pose=${n}#player`, note: 'The lesson opens at this pose' }];
+  if (said && n > 0 && n <= form.moves) return [{ ...item, title: `${form.name}: movement ${n}${last ? ', the last one' : ''}`, href: `${item.href}?moves=${n}-${n}#player`, note: 'The lesson opens at this movement, and Play repeats it' }];
+  return [{ ...item, title: `${form.name}: ${said ? '' : 'all '}${form.moves} movements${said ? '' : ' in order'}`, href: `${item.href}#moves-title`,
+    note: `The list beside the player has each one with its English${form.category === 'ata' ? '' : ' and Korean'} name` }];
 }
 const COUNTED = ['ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth'];
 /** “Form 10” with no style: WT's forms, counted on from Taegeuk 8. */

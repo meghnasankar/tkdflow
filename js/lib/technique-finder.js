@@ -19,7 +19,7 @@
    Without the data (loading, failed) results stay named-technique only. */
 import { normalize } from './catalog.js';
 import { spelled, inLetters, asOne, ALL_OF_A_KIND } from './move-names.js';
-import { STANCE_NAMES } from './technique-names.js';
+import { STANCE_NAMES, OTHER_NAMES } from './technique-names.js';
 
 export const STYLES = Object.freeze(['wt', 'itf', 'ata']);
 export const DEFAULT_FINDER = Object.freeze({ q: '', style: '', form: '', cues: false });
@@ -217,6 +217,26 @@ export function pageFor(pages, q) {
   return !asked || ALL_OF_A_KIND.has(one) ? null : pages.find(({ names }) => names.some((name) => [asked, one].includes(normalize(name)))) || null;
 }
 
+/** What people also write for a word of the lessons. */
+const SAID_OTHERWISE = [[/\bx[ -]?block\b/i, 'cross block'], [/\bscissors\b/i, 'scissor'], [/\bpalm[ -]?heel\b/i, 'palm'], [/\bswallow form\b/i, 'swallow'], [/\bflying\b/i, 'jump']];
+const wordByWord = (text) => ` ${text.split(/[\s-]+/).map(spelled).filter(Boolean).join(' ')} `;
+const OTHERS = Object.entries(OTHER_NAMES).map(([name, ours]) => [wordByWord(name), ours]).sort(([a], [b]) => b.length - a.length);
+/** The searches with the lessons' own words for this one: [what to look for, the lessons' name]. “Taegeuk 7 target kick” is their “crescent kick”. */
+function inOurWords(q) {
+  const text = wordByWord(q), [name, ours] = OTHERS.find(([other]) => text.includes(other)) || [];
+  return [...(name ? [[text.replace(name, ` ${ours} `).trim(), ours]] : []), ...SAID_OTHERWISE.filter(([word]) => word.test(q)).map(([word, own]) => q.replace(word, own)).map((other) => [other, other])];
+}
+/** selectView(), and a second try for a search that finds nothing. `meant` is then the name that the lessons have. */
+export function findView(model, state, options) {
+  const view = selectView(model, state, options);
+  if (view.groups.length || !state.q.trim()) return view;
+  for (const [q, meant] of inOurWords(state.q.trim())) {
+    const found = selectView(model, { ...state, q }, options);
+    if (found.groups.length) return { ...found, meant };
+  }
+  return view;
+}
+
 /** Polite live summary. `cueStatus` ('idle' | 'loading' | 'ready' | 'error')
  *  only matters when the visitor asked for spoken instructions: until the data
  *  is in, the text says the results are named techniques only. */
@@ -225,7 +245,7 @@ export function summaryText(view, state, totals, cueStatus = 'idle') {
   const searching = Boolean(state.cues && state.q.trim() && !view.exactForms.length);
   // ATA's sheets have a name of their own for one stance (the column “Stance”).
   const [ours, sheet] = Object.values(STANCE_NAMES.ata).find(([, name]) => name && askedStance(state.q)?.includes(spelled(name))) || [];
-  const stance = sheet ? ` “${sheet}” is ATA’s name for our “${ours}”.` : '';
+  const stance = (sheet ? ` “${sheet}” is ATA’s name for our “${ours}”.` : '') + (view.meant ? ` The lessons call it “${view.meant}”.` : '');
   const namesOnly = searching && cueStatus !== 'ready'
     ? (cueStatus === 'error' ? ' Named techniques only: spoken instructions could not load.' : ' Named techniques only for now: spoken instructions are loading.')
     : '';

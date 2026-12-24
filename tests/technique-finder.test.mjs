@@ -6,7 +6,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildTechniqueIndex,renderPage,indexStats} from '../scripts/build-technique-index.mjs';
-import {selectView,parseFinderState,finderQuery,createFinderController,shouldReplaceInput,ROW_LIMIT,OPEN_LIMIT,MAX_QUERY} from '../js/lib/technique-finder.js';
+import {selectView,findView,summaryText,parseFinderState,finderQuery,createFinderController,shouldReplaceInput,ROW_LIMIT,OPEN_LIMIT,MAX_QUERY} from '../js/lib/technique-finder.js';
 import {createFormMotion} from '../js/animation/form-motion.js';
 import {POSES as T1} from '../js/lessons/taegeuk-1-data.js';
 import {officialLabel} from '../js/lib/lesson-nav.js';
@@ -26,6 +26,15 @@ const namesOf=f=>namesFile(f.category)&&JSON.parse(read(namesFile(f.category).sl
 const actual=new Map(lessons.map(f=>[f.id,withNames(f.id==='taegeuk-1'?T1:createFormMotion(JSON.parse(read(`data/lessons/${f.id}.json`))).POSES,namesOf(f),f.id)]));
 const links=[...main.matchAll(/<li(?: data-stance="[a-z-]+")?><a href="\/([a-z0-9-]+)\.html\?pose=(\d+)#player">Pose (\d+) · ([^<]+)<\/a>( <span class="tf-ref">([^<]+)<\/span>)?( <span class="tf-ko">(.*?)<\/span>(?= <span|<\/li>))?/g)]
  .map(m=>({form:m[1],n:Number(m[2]),shown:Number(m[3]),name:decode(m[4]),ref:m[6]?decode(m[6]):null,korean:m[8]?decode(m[8].replace(/<[^>]+>/g,'')):''}));
+
+test('a search that finds nothing is made again with the lessons’ own word, and the line says so',()=>{
+ const found=(q,more={})=>{const state={q,style:'',form:'',cues:false,...more};return {...findView(model,state),line:summaryText(findView(model,state),state,{})};};
+ assert.equal(view('target kick').groups.length,0);
+ const kick=found('target kick');assert.deepEqual(kick.groups.map(g=>g.key),['crescent kick']);assert.equal(kick.line,'2 study poses in 1 form, 1 technique group matching “target kick”. The lessons call it “crescent kick”.');
+ assert.deepEqual(found('Target-Kick',{form:'taegeuk-7'}).groups.map(g=>g.key),['crescent kick']);assert.equal(found('target kick',{form:'koryo'}).line,'No study poses match.');
+ for(const [q,key] of [['down block','low block'],['face block','high block'],['x-block','cross low block'],['scissors block','scissor block'],['palm heel strike','palm strike'],['swallow form strike','swallow strike'],['long stance','back']])if(key!=='back')assert.equal(found(q).groups[0]?.key,key,q);else assert.ok(found(q).groups.length>9,q);
+ for(const q of ['front kick','axe kick','zzzz','']){const plain=view(q),same=found(q);assert.deepEqual([same.poses,same.meant],[plain.poses,undefined],q);}   // found as it is, or not here at all
+});
 
 test('the committed index is exactly what the generator builds from today’s lesson data',()=>{
  assert.equal(renderPage(html),html,'techniques.html is stale: run npm run sync');

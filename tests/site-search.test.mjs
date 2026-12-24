@@ -8,6 +8,8 @@ import {MAX_QUERY,betterSpelling,indexProblem,koreanFor,prepareSite,searchEvents
 import {applyState,stateFromParams} from '../js/lib/catalog.js';
 import {parseFinderState,selectView} from '../js/lib/technique-finder.js';
 import {buildTechniqueIndex} from '../scripts/build-technique-index.mjs';
+import {linkedPart} from '../js/lib/form-parts.js';
+import {createFormMotion} from '../js/animation/form-motion.js';
 import * as events from '../js/lib/events.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8'),json=p=>JSON.parse(read(p));
@@ -227,6 +229,20 @@ test('the answer to a question about the founding of an organization shows its d
  const said=q=>find(q).groups[0].items[0].excerpt.map(p=>p.text).join('');
  assert.match(said('when was the itf founded'),/ITF was founded on March 22, 1966/);
  assert.match(json(FILE).pages.find(p=>p.url==='/first-class.html').parts.find(p=>p.at==='fc-call').text,/Kwanjangnim/);
+});
+
+test('a question about the moves of a form leads to them: the list beside the player, one movement or one pose',()=>{
+ const said=q=>{const r=find(q);assert.equal(r.total,1,q);assert.equal(r.note,null,q);return r.groups[0].items[0];};
+ for(const q of ['moves of taegeuk 4','names of the moves in taegeuk 4','taegeuk 4 steps','taegeuk 4 step by step','all moves of taegeuk 4','taegeuk 4 techniques in order','list of the movements of taegeuk 4','how to do taegeuk 4 step by step']){
+  const item=said(q);assert.equal(item.href,'/taegeuk-4.html#moves-title',q);assert.equal(item.title,'Taegeuk Sa Jang: all 20 movements in order',q);assert.match(item.note,/English and Korean name$/);
+ }
+ for(const form of index.forms.filter(f=>f.lessonUrl))assert.equal(find(`moves of ${form.name}`).groups[0].items[0].note.includes('Korean'),form.category!=='ata',form.name);   // no source for the Korean names of ATA's moves
+ for(const [q,at,title] of [['koryo movement 5','?moves=5-5','movement 5'],['5th move of koryo','?moves=5-5','movement 5'],['the first move of koryo','?moves=1-1','movement 1'],['what is the last move of koryo','?moves=30-30','movement 30, the last one'],['koryo pose 20','?pose=20','pose 20'],['pose #20 of koryo','?pose=20','pose 20']])
+  assert.deepEqual([said(q).href,said(q).title],[`/koryo.html${at}#player`,`Koryo: ${title}`],q);
+ // Such a link opens the lesson at the movement: the player knows it.
+ const {POSES}=createFormMotion(json('data/lessons/koryo.json'));for(const n of [1,5,30])assert.ok(linkedPart(`?moves=${n}-${n}`,{parts:[],poses:POSES}).range,`movement ${n}`);
+ assert.equal(said('koryo movement 45').title,'Koryo: 30 movements','there is no such movement');
+ assert.equal(first('learn koryo step by step'),'lessons /koryo.html#learn-days');assert.equal(first('new moves in taegeuk 5'),'lessons /taegeuk-5.html#new-in-form');assert.equal(first('moves in korean'),'pages /glossary.html#g-form-moves');
 });
 
 test('a fact about one form stands beside its name: the movements and the kihap, as the lesson has them',()=>{
