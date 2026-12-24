@@ -11,7 +11,7 @@ const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), h
 const KEY = 'tkdflow.drill.v1', real = { setTimeout, clearTimeout, setInterval, clearInterval };
 const turn = async () => { for (let i = 0; i < 8; i++) await new Promise((done) => setImmediate(done)); };
 
-let close = null;
+let close = null, hook = null;   // hook: what stands in the page before its script runs
 /** `voices`: the languages of the device; `needs`: ms until a word is over; `starts: false`: the voice never begins, `dead`: only those of these languages don't. */
 async function page(t, { url = '/drill.html', voices = ['en-US', 'ko-KR'], needs = 700, starts = true, dead = [], kept = null, storage = true, local = true, missing = false } = {}) {
   close?.();   // one page at a time, and each leaves the globals as they were
@@ -38,6 +38,7 @@ async function page(t, { url = '/drill.html', voices = ['en-US', 'ko-KR'], needs
     pushState(s) { spots[place].y = api.y; spots.splice(place + 1); spots.push({ ...spots[place] }); steps.splice(place + 1); steps.push(s); place++; }, replaceState(s, _t, to) { steps[place] = s; if (to) address = to; }, back() { place--; const spot = spots[place]; win.dispatchEvent(env.event('popstate', { state: steps[place] })); add(() => { if (spot.mode === 'auto') api.y = spot.y; }, 5); } });
   if (!storage) Object.defineProperty(globalThis, 'localStorage', { get() { throw new Error('refused'); }, configurable: true });
   parseInto(doc, doc.body, html.slice(html.indexOf('<main'), html.indexOf('</main>') + 7));
+  hook?.(env);
   const $ = (id) => doc.getElementById(id);
   for (const id of ['dr-end-title', 'dr-setup']) $(id).scrollIntoView = () => { api.y = id; };   // where the window stands: a number, or what was brought into it
   for (const select of ['dr-pace', 'dr-minutes']) $(select).value = select === 'dr-pace' ? '6' : '5';
@@ -219,4 +220,46 @@ test('the ways to the page: Practice, footer, community card, Find a technique, 
   for (const file of ['practice.html', 'layout/footer.html', 'techniques.html', 'start-here.html', 'practice-plan.html']) assert.match(file.startsWith('layout/') ? read(file) : read(file).replace(/<footer[^]*<\/footer>/, ''), /<a href="\/drill\.html">Call the moves/, file);
   assert.match(read('start-here.html').match(/id="sh-path-teacher"[^]*?<\/ol>/)[0], /\/drill\.html/); assert.match(read('techniques.html').match(/<ul class="tf-notes">[^]*?<\/ul>/)[0], /\/drill\.html/);
   assert.match(read('data/community.json'), /"url": "drill\.html"/);
+});
+
+const down = (p, n) => { for (let i = 0; i < n; i++) p.key('PageDown'); };
+test('the whole form, in order: each movement with its number and its turn, then the page says that the form is over and offers it once more', async (t) => {
+  const p = await page(t); p.pass(3.2); p.set('dr-set-order', true); assert.ok(p.$('dr-moves').hidden && p.$('dr-minutes-field').hidden && p.$('dr-sides').hidden && !p.$('dr-form-field').hidden && !p.$('dr-count-choice').hidden);
+  assert.equal(p.text('dr-few'), '18 movements, about 2 minutes.'); assert.equal(p.address(), '/drill.html?set=order'); assert.doesNotMatch(p.text('dr-set-now'), /5 minutes/);
+  p.start(); p.pass(3.3); assert.match(p.text('dr-state'), /^Movement 1 of 18 · /); assert.match(p.text('dr-names'), /^Turn left 90°Left low block/); assert.equal(p.calls()[0].text, 'Turn left, Left low block');
+  down(p, 4); assert.match(p.text('dr-state'), /^Movements 5–6 of 18/); p.pass(200);
+  assert.ok(!p.open()); assert.equal(p.text('dr-end-title'), 'The form is over'); assert.equal(p.said.at(-1).text, 'Return to ready. The form is over'); assert.equal(p.text('dr-again'), 'Once more');
+  assert.deepEqual(p.$('dr-called').querySelectorAll('li').map((li) => Number(li.getAttribute('value'))), [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18]);
+  p.press('dr-again'); assert.ok(p.open()); p.pass(4); p.press('dr-stop'); assert.equal(p.text('dr-end-title'), 'Ended at movement 1 of 18');
+  p.press('dr-change'); p.set('dr-set-form', true); p.start(); p.pass(4); p.press('dr-stop'); assert.equal(p.text('dr-again'), 'Again');
+});
+
+test('only the count: Korean numbers, large, with the name below; without a Korean voice a tone; another set calls names again', async (t) => {
+  const p = await begin(t, { url: '/drill.html?set=order&form=taegeuk-1&say=count' }); p.pass(3.3); assert.deepEqual(p.said.map((x) => x.text), ['준비', '하나']); down(p, 11);
+  assert.match(p.text('dr-names'), /^14 Yeol net열넷Right front kick/); p.pass(120); assert.equal(p.said.at(-1).text, '바로'); assert.ok(p.said.every((x) => x.lang === 'ko-KR'));
+  p.press('dr-change'); p.set('dr-set-form', true); assert.ok(p.$('dr-say-both').checked && p.$('dr-count-choice').hidden);
+  const q = await begin(t, { url: '/drill.html?set=order&form=songahm-1&say=count', voices: ['en-US'] }); assert.match(q.text('dr-voice'), /no Korean voice, so the number is shown/); q.pass(3.4); assert.deepEqual(q.calls(), []); assert.equal(q.tones(), 4);
+});
+
+test('Page Down and Page Up, which a remote for slides sends, go on and back', async (t) => {
+  const p = await begin(t); p.pass(3.3); const first = p.text('dr-names'); assert.ok(p.key('PageDown').defaultPrevented); assert.notEqual(p.text('dr-names'), first); p.key('PageUp'); assert.equal(p.text('dr-names'), first);
+});
+
+test('as a step of “Practice now” the page is headed with the step, Start comes before the choice, and the choice is folded', async (t) => {
+  const { makePractice } = await import('../js/lib/today.js'), kept = JSON.stringify({ ...makePractice({ minutes: 20 }, '2026-12-24'), at: 1 });
+  const step = async (url, line = true) => {
+    // js/today-line.js has put its line there before this script runs
+    const { parseInto: into } = await import('./helpers/mini-html.mjs'); hook = (env) => { globalThis.localStorage.setItem('tkdflow.today.v1', kept); if (line) into(env.doc, env.doc.body, '<nav class="today-line"></nav>'); };
+    const p = await page(t, { url }); hook = null; p.pass(3.2); return p;
+  };
+  const p = await step('/drill.html?set=first&part=stance&minutes=2'), heading = p.doc.querySelector('.dr-hero h1'), form = p.$('dr-setup'), all = p.$('dr-change-all'), order = form.children.map((el) => el.id || el.className);
+  assert.equal(heading.textContent, 'Stances, 2 minutes'); assert.deepEqual(order, ['dr-safe', 'dr-buttons', 'dr-few', 'dr-voice', 'dr-change-all']); assert.ok(!all.open); assert.ok(all.contains(p.$('dr-set-first')) && all.contains(p.$('dr-pace')) && all.contains(p.$('dr-copy')));
+  p.start(); p.pass(4); p.press('dr-stop'); p.press('dr-change'); assert.ok(all.open, 'the choice is unfolded for the focus'); p.set('dr-part', 'block'); assert.equal(heading.textContent, 'Call the moves', 'with another choice it is not that step any more');
+  for (const other of [await step('/drill.html'), await step('/drill.html?set=first&part=stance&minutes=2', false)]) { assert.equal(other.doc.querySelector('.dr-hero h1').textContent, 'Call the moves'); assert.equal(other.$('dr-change-all'), null); }
+});
+
+test('kicks: more time as soon as they are chosen, a time that somebody chose stays, and one line says that low is fine', async (t) => {
+  const p = await page(t); p.pass(3.2); p.set('dr-part', 'kick'); assert.equal(p.$('dr-pace').value, '8'); assert.match(p.text('dr-few'), /^3 moves/); p.start(); p.pass(3.3);
+  assert.match(p.text('dr-names'), /^Front kick/); assert.ok(!p.$('dr-low').hidden && !p.$('dr-low').classList.contains('is-quiet')); p.key('Escape'); p.press('dr-change'); p.set('dr-part', 'block'); assert.equal(p.$('dr-pace').value, '6'); p.start(); assert.ok(p.$('dr-low').hidden); p.key('Escape');
+  p.set('dr-pace', '12'); p.set('dr-part', 'kick'); assert.equal(p.$('dr-pace').value, '12');
 });

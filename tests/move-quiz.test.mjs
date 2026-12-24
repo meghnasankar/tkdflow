@@ -165,7 +165,11 @@ test('only the last few lessons stay in memory, and one that did not arrive is a
 
 test('on a projector or a TV the answers are written for the back of the room', () => {
   const css = read('css/move-quiz.css'), big = css.match(/@media \(min-width: 1500px\) and \(min-height: 840px\) and \(orientation: landscape\) \{([^]*?)\n\}/)?.[1] || '';
-  const size = (rule) => Number(big.split(`${rule} {`)[1]?.split('}')[0].match(/font-size: ([\d.]+)rem/)?.[1]);
-  assert.ok(size('.mq-name') >= 1.9, 'the answers'); assert.ok(size('.mq-line > *') >= 2, 'the question');
+  const grows = css.match(/@media \(min-width: 768px\) and \(min-height: 600px\) \{([^]*?)\n@media/)[1];
+  // clamp(least, min(share of the width, share of the height), most), in rem of 16 px
+  const size = (rule, w, h) => { const [least, vw, vh, most] = grows.split(`${rule} {`)[1].match(/font-size: clamp\(([\d.]+)rem, min\(([\d.]+)vw, ([\d.]+)vh\), ([\d.]+)rem\)/).slice(1).map(Number); return Math.min(most * 16, Math.max(least * 16, Math.min(vw * w / 100, vh * h / 100))); };
+  assert.ok(size('.mq-name', 1920, 1080) >= 30, 'the answers'); assert.ok(size('.mq-line > *', 1920, 1080) >= 32, 'the question');
+  assert.ok(size('.mq-name', 1024, 768) >= 22, 'a tablet in front of a class'); assert.ok(size('.mq-key', 1024, 768) > size('.mq-name', 1024, 768));
+  assert.doesNotMatch(big, /\.mq-(?:name|key) \{/, 'nothing takes that back on a TV');
   assert.ok(css.indexOf(big) > css.indexOf('@media (min-width: 1000px)'), 'it comes after the rule for laptops, which would win otherwise');
 });

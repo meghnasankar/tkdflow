@@ -103,6 +103,16 @@ test('keys: 1 to 4 answer, Enter goes on, and a pressed button does not count tw
   p.key('Enter', p.$('mq-next')); assert.equal(p.round().at, 0, 'the button does that by itself'); p.key('Enter'); assert.equal(p.round().at, 1);
 });
 
+test('a remote for slides goes to the next question once the answer is shown, and not before', async (t) => {
+  const p = await begin(t); await drawn(p); assert.ok(!p.key('PageDown')?.defaultPrevented); assert.equal(p.round().at, 0);
+  p.key('1'); p.key('PageDown', p.$('mq-next')); assert.equal(p.round().at, 1, 'also while Next has the focus');
+});
+
+test('the four answers have the numbers 1 to 4 on every screen, so that a class can call them out', async (t) => {
+  const p = await begin(t); assert.deepEqual(p.buttons().map((b) => b.querySelector('.mq-key').textContent), ['1', '2', '3', '4']);
+  assert.doesNotMatch(read('css/move-quiz.css'), /\.mq-key \{[^}]*display: none/);
+});
+
 test('after a round that was left, the focus is on the first choice, which is on the screen', async (t) => {
   const p = await begin(t, { url: '/move-quiz.html?style=wt' }); await drawn(p);
   p.press('mq-leave'); await new Promise((done) => setTimeout(done, 5));

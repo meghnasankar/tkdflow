@@ -6,16 +6,20 @@ import { numberName } from './form-name.js';
 export const STORE = 'tkdflow.drill.v1';
 export const PACES = [4, 6, 8, 12], MINUTES = [2, 5, 10, 0];   // seconds for a move; 0 minutes: until it is stopped
 const ONE_OF = {
-  set: ['first', 'form', 'runs'], part: ['all', 'stance', 'block', 'hand', 'kick'], say: ['en', 'both', 'ko'], sides: ['turns', 'called'], screen: ['dark', 'light'],
+  set: ['first', 'order', 'form', 'runs'], part: ['all', 'stance', 'block', 'hand', 'kick'], say: ['en', 'both', 'ko', 'count'], sides: ['turns', 'called'], screen: ['dark', 'light'],
 };
 export const USUAL = Object.freeze({ set: 'first', part: 'all', form: 'taegeuk-1', without: [], with: [], say: 'both', pace: 6, minutes: 5, sides: 'turns', next: false, screen: 'dark' });
 const NUMBERS = { pace: PACES, minutes: MINUTES };
+/** Kicks need a stand that is safe before the next one comes, so they begin with more time than the other sets. */
+export const usualPace = ({ set, part }) => (set === 'first' && part === 'kick' ? 8 : USUAL.pace);
 const LISTS = ['without', 'with'], ID = /^[a-z0-9-]{1,60}$/;
 
 /** A whole choice out of what an address or the browser's storage has: what is not known there is the usual one. */
 export function choiceFrom(given, data) {
   const choice = { ...USUAL };
   for (const [name, all] of Object.entries(ONE_OF)) if (all.includes(given?.[name])) choice[name] = given[name];
+  choice.pace = usualPace(choice);
+  if (choice.say === 'count' && choice.set !== 'order') choice.say = USUAL.say;   // only a form in its order can be counted
   for (const [name, all] of Object.entries(NUMBERS)) if (given?.[name] !== undefined && given[name] !== '' && all.includes(Number(given[name]))) choice[name] = Number(given[name]);
   if (data.forms.some((form) => form.id === given?.form)) choice.form = given.form;
   for (const name of LISTS) { const list = given?.[name]; if (Array.isArray(list)) choice[name] = [...new Set(list.filter((id) => typeof id === 'string' && ID.test(id)))]; }
@@ -37,8 +41,8 @@ function justOne(choice, id, data) {
 }
 /** Only what differs from the usual choice, and only what counts for this set. */
 export function toAddress(choice) {
-  const params = new URLSearchParams(), skip = choice.set === 'first' ? ['form'] : ['part'];
-  for (const [name, usual] of Object.entries(USUAL)) {
+  const params = new URLSearchParams(), skip = { first: ['form'], order: ['part', 'without', 'with', 'minutes', 'sides'] }[choice.set] || ['part'];
+  for (const [name, usual] of Object.entries({ ...USUAL, pace: usualPace(choice) })) {
     const value = LISTS.includes(name) ? choice[name].join('.') : name === 'next' ? (choice.next ? '1' : '') : String(choice[name]);
     if (!skip.includes(name) && value !== String(LISTS.includes(name) || name === 'next' ? '' : usual)) params.set(name, value);
   }
@@ -66,21 +70,36 @@ export function movesFor(data, choice) {
       return { id: run.id, name: steps.map((step, i) => (i ? small(step.name) : step.name)).join(', '), form: shortName(form), jump: steps.some((step) => step.jump), run: true, steps };
     }) };
   }
+  if (choice.set === 'order') return { style, form, more: [], own: inOrder(form) };
   const first = data.first.map(fromFirst), part = (move) => choice.part === 'all' || move.kind === choice.part;
-  const own = choice.set === 'first' ? first.filter(part) : form.moves.map((move) => fromForm(form, move)), more = new Map();
+  // Among the kicks alone, the target kick has to be chosen: somebody without a form should not have to kick at the height of the head.
+  const kicks = choice.set === 'first' && choice.part === 'kick', ready = (move) => (kicks && move.id === LATER_KICK ? { ...move, later: true } : move);
+  const own = choice.set === 'first' ? first.filter(part).map(ready) : form.moves.map((move) => fromForm(form, move)), more = new Map();
   // Never another style: its words, and often its moves, are different ones.
   for (const move of [...(style === 'wt' ? [...first, ...(data.extra || []).map(fromFirst)] : []), ...data.forms.filter((f) => f.style === style).flatMap((f) => f.moves.map((m) => fromForm(f, m)))]) {
     if (!more.has(move.id) && !own.some((m) => m.id === move.id)) more.set(move.id, move);
   }
-  return { style, form: choice.set === 'first' ? null : form, own, more: [...more.values()] };
+  return { style, form: choice.set === 'first' ? null : form, own, more: [...more.values()], begin: kicks ? 'front-kick' : '' };
 }
+const LATER_KICK = 'crescent-kick';   // “Target kick” on its page
+/** Every movement of a form once, from the first to the last. Its left and right and its turns belong to it. */
+function inOrder(form) {
+  const all = [...form.moves, ...form.others], SIDES = { l: 'left', r: 'right' };
+  return form.order.map((movement, i) => {
+    const steps = movement.map(([at, n, side, turn = 0]) => ({ ...all[at], n, side: SIDES[side], turn: turnWords(turn), img: poseOf(form, n), href: linkTo(form, n) }));
+    return { id: `movement-${i + 1}`, name: steps.map((step, j) => (j ? small(step.name) : step.name)).join(', '), form: shortName(form), numbers: form.numbers?.[i] || [i + 1], run: true, steps };
+  });
+}
+const turnWords = (degrees) => (degrees ? `Turn ${degrees > 0 ? 'left' : 'right'} ${Math.abs(degrees)}°` : '');
+/** Only called if somebody has chosen it. */
+const asked = (move) => move.jump || move.later;
 /** The moves that will be called. */
 export function chosen({ own, more }, choice) {
-  return [...own.filter((move) => (move.jump ? choice.with.includes(move.id) : !choice.without.includes(move.id))), ...more.filter((move) => choice.with.includes(move.id))];
+  return [...own.filter((move) => (asked(move) ? choice.with.includes(move.id) : !choice.without.includes(move.id))), ...more.filter((move) => choice.with.includes(move.id))];
 }
 /** The choice after one move was ticked or unticked. */
 export function put(moves, choice, id, on) {
-  const off = (list) => list.filter((other) => other !== id), usual = moves.own.some((move) => move.id === id && !move.jump);
+  const off = (list) => list.filter((other) => other !== id), usual = moves.own.some((move) => move.id === id && !asked(move));
   return { ...choice, without: usual && !on ? [...off(choice.without), id] : off(choice.without), with: !usual && on ? [...off(choice.with), id] : off(choice.with) };
 }
 
@@ -99,24 +118,44 @@ export function namesOf(step, side, style) {
 }
 /** What the voice reads for a call, in order: { lang, text }. A language that has no name for one of the moves is not read at all: half a call helps nobody. */
 export function wordsOf(entry, say) {
+  if (say === 'count') return [{ lang: 'ko', text: entry.numbers.map((n) => koreanCount(n).ko).join(', ') }];
   const names = entry.steps.map((step) => step.names), words = [];
-  if (say !== 'ko' || names.every((name) => !name.roman)) words.push({ lang: 'en', text: names.map((name) => name.en).join(', ') });
+  if (say !== 'ko' || names.every((name) => !name.roman)) words.push({ lang: 'en', text: entry.steps.map(({ turn }, i) => (turn ? `${sayTurn(turn)}, ` : '') + names[i].en).join(', ') });
   if (say !== 'en' && names.every((name) => name.ko)) words.push({ lang: 'ko', text: names.map((name) => name.ko).join(', ') });
   return words;
 }
+
+/** “Turn left” is a quarter turn, as in a class; any other says how far. */
+const sayTurn = (turn) => turn.replace(/ 90°$/, '').replace('°', ' degrees');
+
+/** The numbers of a class, as in data/glossary.json; the ITF writes some of them in its own way. After ten Korean goes on with “ten one”, and it has
+    words of its own for twenty and thirty (https://krdict.korean.go.kr: 스물, 서른). In Hangul that is one word; in our letters the two stand apart. */
+const ONES = ['하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉'], TENS = ['', '열', '스물', '서른'];
+const ROMAN = {
+  wt: [['Hana', 'Dul', 'Set', 'Net', 'Daseot', 'Yeoseot', 'Ilgop', 'Yeodeol', 'Ahop'], ['', 'Yeol', 'Seumul', 'Seoreun']],
+  itf: [['Hana', 'Dool', 'Set', 'Net', 'Dasot', 'Yosot', 'Ilgop', 'Yodul', 'Ahop'], ['', 'Yol', 'Seumul', 'Seoreun']],
+};
+/** @param {number} n 1 to 39: no form here has more movements */
+export function koreanCount(n, style = 'wt') {
+  const ten = Math.floor(n / 10), one = n % 10, [ones, tens] = ROMAN[style] || ROMAN.wt;
+  return { ko: TENS[ten] + (one ? ONES[one - 1] : ''), roman: [tens[ten], one && (ten ? small(ones[one - 1]) : ones[one - 1])].filter(Boolean).join(' ') };
+}
+export const movementWords = (numbers) => (numbers.length > 1 ? `Movements ${numbers[0]}–${numbers[numbers.length - 1]}` : `Movement ${numbers[0]}`);
 
 /** Seconds for a call: half as much again for each further move in a row. */
 export const secondsFor = (pace, moves) => pace * (1 + (moves - 1) / 2);
 
 /* ── Which move comes next ── */
-/** Every move once before one comes again, and never the same twice in a row unless it is the only one. */
-export function createBag(items, random = Math.random) {
+/** Every move once before one comes again, and never the same twice in a row unless it is the only one. `begin` is the id of the very first one. */
+export function createBag(items, random = Math.random, begin = '') {
   let left = [], last = null;
   return () => {
     if (!left.length) {
       left = [...items];
       for (let i = left.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [left[i], left[j]] = [left[j], left[i]]; }
       if (left.length > 1 && left[0] === last) left.push(left.shift());
+      const first = last === null ? left.findIndex((item) => begin && item.id === begin) : -1;
+      if (first > 0) left.unshift(...left.splice(first, 1));
     }
     last = left.shift();
     return last;
@@ -126,7 +165,7 @@ export function createBag(items, random = Math.random) {
 function createSides(choice, style, random) {
   const turn = new Map(), other = { left: 'right', right: 'left' };
   return (move) => {
-    const called = choice.sides === 'called', name = (step, side) => ({ ...step, side, names: namesOf(step, called ? side : '', style) });
+    const called = choice.sides === 'called' || choice.set === 'order', name = (step, side) => ({ ...step, side, names: namesOf(step, called ? side : '', style) });
     if (move.run) return { ...move, steps: move.steps.map((step) => name(step, step.side)) };
     const [step] = move.steps;
     if (!step.side) return { ...move, steps: [name(step, '')] };
@@ -143,19 +182,19 @@ const COUNT = 3000, AFTER = 2000, LATE = 3000;
 
 /**
  * @param {object} o
- * @param {object[]} o.moves what is called, @param {object} o.choice, @param {string} o.style
+ * @param {object[]} o.moves what is called, @param {string} [o.begin] the id of the move that comes first, @param {object} o.choice, @param {string} o.style
  * @param {(entry: object, done: () => void) => void} o.call reads the words, and says when it is through; @param {() => void} o.hush stops them
  * @param {(state: object) => void} o.show draws the state after each change and each tick
  * @param {(ended: {finished: boolean}) => void} o.over
  */
-export function createDrill({ moves, choice, style, call, hush, show, over, random = Math.random }) {
-  const draw = createBag(moves, random), sides = createSides(choice, style, random), fresh = () => ({ ...sides(draw()), called: false });
-  const line = [fresh(), fresh()];   // all moves so far, and the one that comes
+export function createDrill({ moves, choice, style, begin: opening = '', call, hush, show, over, random = Math.random }) {
+  const whole = choice.set === 'order', draw = createBag(moves, random, opening), sides = createSides(choice, style, random), fresh = (move = draw()) => ({ ...sides(move), called: false });
+  const line = whole ? moves.map((move) => fresh(move)) : [fresh(), fresh()];   // all moves so far, and the one that comes; a form in its order is there from the start
   let at = 0, phase = 'ready', left = COUNT, total = 0, time = 0, last = 0, speaking = 0, runs = 0;
   const timeFor = (entry) => 1000 * secondsFor(choice.pace, entry.steps.length);
   const state = () => ({
     phase, entry: line[at], coming: line[at + 1], number: at + 1, count: phase === 'count' ? Math.max(1, Math.ceil(left / 1000)) : 0,
-    share: phase === 'count' ? 1 : Math.max(0, Math.min(1, left / time)), seconds: Math.max(0, Math.ceil(left / 1000)), total, toGo: choice.minutes ? Math.max(0, choice.minutes * 60000 - total) : null,
+    share: phase === 'count' ? 1 : Math.max(0, Math.min(1, left / time)), seconds: Math.max(0, Math.ceil(left / 1000)), total, toGo: choice.minutes && !whole ? Math.max(0, choice.minutes * 60000 - total) : null,
   });
   const quiet = () => { speaking = 0; hush(); };
   function begin() {
@@ -166,7 +205,8 @@ export function createDrill({ moves, choice, style, call, hush, show, over, rand
   function end(finished) { if (phase === 'over') return; phase = 'over'; quiet(); over({ finished }); }
   /** Another move. While the drill rests it is only shown. */
   function go(to) {
-    at = to; if (at + 1 >= line.length) line.push(fresh());
+    if (whole && to >= line.length) { end(true); return; }   // the form is over
+    at = to; if (!whole && at + 1 >= line.length) line.push(fresh());
     quiet();
     if (phase === 'move') begin(); else { time = timeFor(line[at]); left = phase === 'count' ? COUNT : time; }
     show(state());
@@ -187,7 +227,7 @@ export function createDrill({ moves, choice, style, call, hush, show, over, rand
       }
       if (left <= 0) {
         if (phase === 'count') begin();
-        else if (choice.minutes && total >= choice.minutes * 60000) { end(true); return; }   // the last move has its full time
+        else if (!whole && choice.minutes && total >= choice.minutes * 60000) { end(true); return; }   // the last move has its full time
         else { go(at + 1); return; }
       }
       show(state());

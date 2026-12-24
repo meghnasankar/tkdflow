@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { FILE, NOT_CALLED, buildDrill, render } from '../scripts/build-drill.mjs';
 import { lessonPoses } from '../scripts/build-technique-index.mjs';
-import { STORE, USUAL, choiceFrom, chosen, clock, createBag, createDrill, fromAddress, movesFor, put, tally, toAddress, wordsOf } from '../js/lib/drill.js';
+import { STORE, USUAL, choiceFrom, chosen, clock, createBag, createDrill, fromAddress, koreanCount, movesFor, put, tally, toAddress, wordsOf } from '../js/lib/drill.js';
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const data = JSON.parse(read(FILE)), basics = JSON.parse(read('layout/basics.json')), forms = JSON.parse(read('data/forms.json')).filter((f) => f.lessonUrl);
@@ -23,7 +23,8 @@ test('the first moves are the four groups of Find a technique, without those for
   const all = listOf({ set: 'first' }), { more } = movesFor(data, choose({}));
   for (const later of basics.techniques.filter((t) => t.later && t.group !== 'stances')) assert.ok(more.some((m) => m.ko === later.hangul), `${later.name} can be added`);
   assert.equal(all.length, beginners.length - 1); assert.ok(!all.some((m) => m.jump || /jump/i.test(m.name)));
-  for (const kind of ['stance', 'block', 'hand', 'kick']) { const some = listOf({ set: 'first', part: kind }); assert.ok(some.length >= 4 && some.every((m) => m.kind === kind), kind); }
+  // Of the four kicks the target kick has to be chosen.
+  for (const kind of ['stance', 'block', 'hand', 'kick']) { const some = listOf({ set: 'first', part: kind }); assert.ok(some.length >= 3 && some.every((m) => m.kind === kind), kind); }
 });
 
 test('the back kick and the axe kick are in no ready set, can be added in a WT drill, and only there', () => {
@@ -145,7 +146,7 @@ function make(more = {}, { voice = 500, random = () => .4 } = {}) {
   const choice = choose({ set: 'form', pace: 4, minutes: 2, ...more }), moves = movesFor(data, choice), log = [], shown = [];
   let now = 0, talk = null, ended = null;
   const drill = createDrill({
-    moves: chosen(moves, choice), choice, style: moves.style, random, show: (s) => shown.push(s), over: (how) => { ended = how; },
+    moves: chosen(moves, choice), begin: moves.begin, choice, style: moves.style, random, show: (s) => shown.push(s), over: (how) => { ended = how; },
     call: (entry, done) => { log.push({ at: now, entry }); talk = voice === null ? null : { at: now + voice, done }; }, hush: () => { talk = null; },
   });
   const pass = (seconds, step = 100) => { for (const end = now + seconds * 1000; now < end && !ended;) { now += step; if (talk && now >= talk.at) { const { done } = talk; talk = null; done(); } drill.tick(now); } };
@@ -225,4 +226,55 @@ test('every picture and every page that the drill leads to is there', () => {
   }
   for (const file of seen) assert.ok(existsSync(new URL(`..${file}`, import.meta.url)), file);
   assert.equal(clock(61000), '1:01');
+});
+
+test('the whole form, in order: every movement once, in the poses, sides and turns that the lesson has', () => {
+  const asked = JSON.parse(read('data/next-move.json')).forms;
+  for (const form of forms) {
+    const poses = lessonPoses(form), own = listOf({ set: 'order', form: form.id }), rows = asked.find((f) => f.id === form.id).moves, last = Math.max(...rows.flatMap((row) => row[4]));
+    assert.deepEqual(own.flatMap((entry) => entry.numbers), Array.from({ length: last }, (_, i) => i + 1), `${form.id}: 1 to ${last}, none twice`);
+    const steps = own.flatMap((entry) => entry.steps); assert.ok(steps.every((step, i) => !i || step.n >= steps[i - 1].n), `${form.id} goes forward`);
+    for (const { numbers, steps: some } of own) {
+      assert.ok(some.length && some.every((step) => step.name && existsSync(new URL(`..${step.img}`, import.meta.url))), `${form.id} ${numbers}`);
+      const of = rows.map((row, i) => [row, i + 1]).filter(([row]) => String(row[4]) === String(numbers));
+      assert.deepEqual(some.map((step) => step.turn).filter(Boolean), of.map(([row]) => row[3]).filter(Boolean), `${form.id} ${numbers}: its turns`);
+      for (const step of some) {
+        const { pose } = poses[step.n - 1]; assert.ok(of.some(([, n]) => n === step.n));
+        if (step.side) assert.match(`${pose.name} ${pose.korean}`.toLowerCase(), step.side === 'left' ? /left|왼/ : /right|오른/, `${form.id} ${numbers}`);
+        if (form.category === 'itf' && step.roman) assert.ok(pose.roman.endsWith(step.roman), `${form.id} ${numbers}: ${step.roman}`);
+      }
+    }
+  }
+  assert.ok(listOf({ set: 'order', form: 'taegeuk-8' }).some((entry) => entry.steps.some((step) => step.jump)), 'a jump belongs to its form');
+  assert.deepEqual(listOf({ set: 'order' })[4].steps.map((step) => `${step.turn} ${step.side} ${step.id}`), ['Turn left 90° left low-block', ' right middle-punch']);
+});
+
+test('the whole form ends by itself after its last movement, however long it takes; Next at the last one ends it too', () => {
+  const p = make({ set: 'order', form: 'yul-gok' }); p.drill.start(0); p.pass(400);
+  assert.deepEqual(p.ended, { finished: true }); assert.equal(p.log.length, 38); assert.ok(p.now() > 150000, 'the two minutes of the other sets do not count');
+  assert.deepEqual(p.log.flatMap(({ entry }) => entry.numbers), Array.from({ length: 38 }, (_, i) => i + 1)); assert.equal(p.shown.at(-1).coming, undefined);
+  assert.match(p.log[0].entry.steps[0].names.en, /^Left /, 'left and right belong to the form, whatever was chosen for the other sets');
+  const q = make({ set: 'order' }); q.drill.start(0); q.pass(4); for (let i = 0; i < 15; i++) q.drill.next(); assert.equal(q.ended, null); q.drill.next(); assert.deepEqual(q.ended, { finished: true });
+});
+
+test('the voice says the turn before the name, or only counts in Korean; only a form in its order can be counted', () => {
+  const p = make({ set: 'order' }); p.drill.start(0); p.pass(100); const [one, , three, , five] = p.log.map((x) => x.entry);
+  assert.deepEqual(wordsOf(one, 'both').map((w) => w.text), ['Turn left, Left low block', '왼 아래막기']); assert.equal(wordsOf(three, 'en')[0].text, 'Turn right 180 degrees, Right low block');
+  assert.deepEqual(wordsOf(one, 'count'), [{ lang: 'ko', text: '하나' }]); assert.equal(wordsOf(five, 'count')[0].text, '다섯, 여섯', 'two movements in one stance');
+  assert.equal(choose({ set: 'form', say: 'count' }).say, 'both'); const choice = choose({ set: 'order', form: 'do-san', say: 'count', pace: 4 });
+  assert.equal(toAddress(choice), '?set=order&form=do-san&say=count&pace=4'); assert.deepEqual(fromAddress(toAddress(choice), data), choice);
+});
+
+test('Korean numbers: one to ten as in the word list, and on to 38 with yeol, seumul and seoreun', () => {
+  const { groups, terms } = JSON.parse(read('data/glossary.json')), words = groups.find((g) => g.id === 'counting').words.map((id) => terms.find((term) => term.id === id));
+  words.forEach((word, i) => { assert.deepEqual(koreanCount(i + 1), { ko: word.hangul, roman: word.term }); assert.equal(koreanCount(i + 1, 'itf').roman, word.itf.term || word.term); });
+  assert.deepEqual([11, 14, 20, 25, 30, 38].map((n) => koreanCount(n).ko), ['열하나', '열넷', '스물', '스물다섯', '서른', '서른여덟']); assert.deepEqual([11, 20, 38].map((n) => koreanCount(n).roman), ['Yeol hana', 'Seumul', 'Seoreun yeodeol']);
+});
+
+test('kicks for a beginner: the front kick first, more time, and the target kick only if it is chosen', () => {
+  const kicks = choose({ part: 'kick' }), moves = movesFor(data, kicks); assert.equal(fromAddress('?set=first&part=kick', data).pace, 8); assert.equal(toAddress(fromAddress('?set=first&part=kick&pace=6', data)), '?part=kick&pace=6');
+  assert.deepEqual(chosen(moves, kicks).map((m) => m.id), ['front-kick', 'side-kick', 'roundhouse-kick']);
+  const more = put(moves, kicks, 'crescent-kick', true); assert.deepEqual(more.with, ['crescent-kick']); assert.equal(chosen(moves, more).length, 4); assert.deepEqual(put(moves, more, 'crescent-kick', false), kicks);
+  for (const at of [0, .3, .6, .99]) { const p = make({ set: 'first', part: 'kick', with: ['crescent-kick'] }, { random: () => at }); p.drill.start(0); p.pass(40); assert.equal(p.log[0].entry.id, 'front-kick'); assert.equal(new Set(p.log.slice(0, 4).map((x) => x.entry.id)).size, 4); }
+  assert.ok(chosen(movesFor(data, choose({})), choose({})).some((m) => m.id === 'crescent-kick'), 'all first moves are as they were');
 });

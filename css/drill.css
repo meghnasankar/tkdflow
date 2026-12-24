@@ -4,7 +4,7 @@
 .dr-page p a, .dr-called a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 .dr-page kbd { display: inline-block; padding: 1px 6px; border: 1px solid var(--gray-300); border-radius: 6px; background: var(--gray-50); color: var(--navy); font: 700 .85rem var(--font); }
 /* Room for the choice, which the script shows, so that the text below does not jump down. Without scripts nothing comes. */
-.dr-room { min-height: 572px; margin-bottom: 40px; }
+.dr-room { min-height: 635px; margin-bottom: 40px; }
 .dr-note { margin-bottom: 20px; padding: 14px 16px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); }
 .dr-setup { display: grid; gap: 18px; padding: 20px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50); scroll-margin-top: 84px; }
 .dr-setup > * { min-width: 0; }
@@ -13,7 +13,8 @@
 .dr-field select { width: 100%; min-height: 48px; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font-size: 1rem; }
 /* As many columns as the longest word leaves room for: with very large letters one below the other. */
 .dr-sets, .dr-row, .dr-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(56px + 5.6em, 30%)), 1fr)); gap: 8px; }
-.dr-two, .dr-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(56px + 6em, 40%)), 1fr)); }
+/* Four sets: two and two. */
+.dr-sets, .dr-two, .dr-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(56px + 6em, 40%)), 1fr)); }
 .dr-setup :is(.dr-sets, .dr-row) legend { grid-column: 1 / -1; }
 .dr-choice, .dr-check { display: flex; align-items: center; gap: 10px; min-height: 48px; }
 .dr-choice { padding: 0 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); }
@@ -48,12 +49,16 @@
 .dr-list { display: grid; gap: 10px; margin: 16px 0; padding-left: 20px; color: var(--gray-600); line-height: 1.6; list-style: disc; }
 @media (max-width: 560px) { .dr-sets { grid-template-columns: minmax(0, 1fr); } .dr-row:not(.dr-two) .dr-choice:first-of-type { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .page-hero.dr-hero { padding: 18px 0 16px; } .dr-hero .section-label { display: none; } .dr-page { padding-top: 14px; } .dr-setup { gap: 16px; padding: 14px 12px; } }
-@media (max-width: 1000px) { .dr-room { min-height: 610px; } }
-@media (max-width: 560px) { .dr-room { min-height: 806px; } }
-@media (max-width: 480px) { .dr-room { min-height: 782px; } }
-@media (max-width: 374px) { .dr-room { min-height: 830px; } }
-@media (max-width: 340px) { .dr-room { min-height: 851px; } }
+@media (max-width: 640px) { .dr-room { min-height: 695px; } }
+@media (max-width: 560px) { .dr-room { min-height: 870px; } }
+@media (max-width: 480px) { .dr-room { min-height: 846px; } }
+@media (max-width: 374px) { .dr-room { min-height: 887px; } }
+@media (max-width: 340px) { .dr-room { min-height: 969px; } }
 @media (scripting: none) { .dr-room { min-height: 0; } .dr-wait { display: none; } }
+
+/* As a step of “Practice now” (js/today-line.js puts its line before the page): what it is and Start are on the first screen, the choice is folded below. */
+.today-line ~ main .dr-hero p { display: none; }
+.today-line ~ main .dr-room { min-height: 330px; }
 
 /* ── The drill ── */
 .dr-open, .dr-open body { background: var(--navy); overscroll-behavior: contain; }
@@ -87,6 +92,11 @@
 .dr-names .dr-second { display: block; color: var(--soft); }
 .dr-names [lang="ko"] { font-family: var(--font-kr); word-break: keep-all; }
 .dr-steps .dr-second { font-size: .5em; }
+.dr-names .dr-turn { color: inherit; font-weight: 700; }
+/* The number of a movement, large, and its name as a help below it */
+.dr-names .dr-number { line-height: 1.08; } .dr-number strong span { display: inline-block; white-space: nowrap; }
+.dr-under { margin-top: .3em; font-size: .5em; font-weight: 600; line-height: 1.25; }
+.dr-low { font-size: min(max(1rem, 2.6vh), 5vw); font-weight: 600; text-align: center; } .dr-low.is-quiet { visibility: hidden; }
 .dr-count { grid-area: 1 / 1; place-self: center; z-index: 1; display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; background: var(--navy); color: var(--white); font-size: min(16vh, 26vw); font-weight: 800; }
 .dr-count[hidden] { display: none; }
 .dr-mute { color: var(--soft); font-size: min(max(1rem, 2.2vh), 5vw); text-align: center; }

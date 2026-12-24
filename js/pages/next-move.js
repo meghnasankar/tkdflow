@@ -153,6 +153,7 @@ function listen() {
   document.addEventListener('keydown', (event) => {
     if ($('nm-round').hidden || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     if (/^[1-3]$/.test(event.key) && !item().picked) choose(item().options[event.key - 1]);
+    else if (event.key === 'PageDown' && item().picked) { event.preventDefault(); next(); }   // what a remote for slides sends
     else if (event.key === 'Enter' && item().picked && !event.target.closest?.('a, button')) { event.preventDefault(); next(); }   // a button does it by itself
   });
 }

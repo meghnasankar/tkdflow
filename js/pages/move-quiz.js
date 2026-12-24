@@ -229,6 +229,7 @@ function listen() {
     if ($('mq-quiz').hidden || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     const item = round.items[round.at], name = /^[1-4]$/.test(event.key) && item.options[event.key - 1];
     if (name) answer(name);
+    else if (event.key === 'PageDown' && item.picked) { event.preventDefault(); next(); }   // what a remote for slides sends
     else if (event.key === 'Enter' && item.picked && !event.target.closest?.('a, button')) { event.preventDefault(); next(); }   // a button does it by itself
   });
 }

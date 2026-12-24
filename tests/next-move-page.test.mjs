@@ -102,6 +102,11 @@ test('keys: 1 to 3 answer, Enter goes on; a button that has the focus is not pre
   p.key(String(p.item().options.indexOf(2) + 1)); assert.equal(p.item().picked, 2); p.key('Enter', p.$('nm-next')); assert.equal(p.round().at, 0); p.key('Enter'); assert.equal(p.round().at, 1);
 });
 
+test('a remote for slides goes to the next question once the answer is shown, and not before', async (t) => {
+  const p = await begin(t, { url: '/next-move.html?form=taegeuk-1&part=1' }); p.key('PageDown'); assert.equal(p.round().at, 0);
+  p.key('1'); p.key('PageDown', p.$('nm-next')); assert.equal(p.round().at, 1);
+});
+
 test('the numbers 1, 2, 3 stand on the pictures of every screen, so that a class can call them out', async (t) => {
   const p = await begin(t, { url: '/next-move.html?form=taegeuk-1&part=1' }); assert.deepEqual(p.buttons().map((b) => b.querySelector('.nm-key').textContent), ['1', '2', '3']);
   assert.doesNotMatch(css, /\.nm-key \{[^}]*display: none/); assert.match(css.slice(0, css.indexOf('@media (hover: hover) and (pointer: fine)')), /\.nm-key \{[^}]*font-size: 1\.05rem/);

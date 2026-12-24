@@ -3,12 +3,13 @@
 import { createBeep } from '../lib/count-beep.js';
 import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
-import { STORE, choiceFrom, chosen, clock, createDrill, fromAddress, movesFor, put, secondsFor, small, tally, toAddress, wordsOf } from '../lib/drill.js';
+import { STORE, choiceFrom, chosen, clock, createDrill, fromAddress, koreanCount, movementWords, movesFor, put, secondsFor, small, tally, toAddress, usualPace, wordsOf } from '../lib/drill.js';
 import { largest } from '../lib/hands-free.js';
 import { copyText } from '../lib/lesson-nav.js';
 import { sayLost } from '../lib/lost-files.js';
 import { hasVoice, hush, onKoreanVoice, say } from '../lib/say-korean.js';
 import { createScreenLock } from '../lib/screen-lock.js';
+import { TODAY_KEY } from '../lib/today.js';
 
 const $ = (id) => document.getElementById(id);
 const STYLES = { wt: 'WT / Kukkiwon', itf: 'ITF', ata: 'ATA' }, RATE = { ko: .85, en: .95 };
@@ -39,14 +40,15 @@ function readChoice() {
   const now = { set: picked('set'), say: picked('say'), sides: picked('sides'), part: $('dr-part').value, form: $('dr-form').value, pace: $('dr-pace').value, minutes: $('dr-minutes').value,
     next: $('dr-next-on').checked, screen: $('dr-light').checked ? 'light' : 'dark' };
   const same = ['set', 'part', 'form'].every((name) => now[name] === choice[name]);
+  if (!same && Number(now.pace) === usualPace(choice)) now.pace = usualPace(now);   // who has not chosen a time gets the usual one of the new set
   choice = choiceFrom({ ...now, without: same ? choice.without : [], with: same ? choice.with : [] }, data);
-  drawChoice(!same); keep();
+  putChoice(); drawChoice(!same); keep(); notTheStep();
 }
 
 function moveBox(move, on) {
   const id = `dr-move-${move.id}`, box = h('input', { type: 'checkbox', id, checked: on });
   box.checked = on;
-  box.addEventListener('change', () => { choice = put(moves, choice, move.id, box.checked); drawCount(); keep(); });
+  box.addEventListener('change', () => { choice = put(moves, choice, move.id, box.checked); drawCount(); keep(); notTheStep(); });
   const words = move.run ? '' : [move.ko && h('span', { lang: 'ko' }, move.ko), move.ko && move.roman ? ' · ' : '', move.roman];
   return h('div', { class: 'dr-check' }, box, h('label', { for: id }, move.name, move.jump && h('em', {}, ' jump'), words && h('span', { class: 'dr-small' }, words)));
 }
@@ -56,6 +58,8 @@ function groupsOf(list, on) {
     .map(([name, some]) => h('fieldset', { class: 'dr-group' }, h('legend', {}, name), some.map((move) => moveBox(move, on.has(move.id)))));
 }
 function drawMoves() {
+  $('dr-moves').hidden = choice.set === 'order';   // a form in its order has all its movements
+  if (choice.set === 'order') { replaceChildren($('dr-moves-list')); return; }
   const on = new Set(chosen(moves, choice).map((move) => move.id)), jumps = moves.own.some((move) => move.jump);
   replaceChildren($('dr-moves-list'),
     jumps && h('p', { class: 'dr-small' }, 'Jumps are off until you choose them.'),
@@ -70,13 +74,15 @@ function differs(list) {
 function drawCount() {
   const list = chosen(moves, choice), n = list.length, runs = choice.set === 'runs', what = runs ? ['piece', 'pieces'] : ['move', 'moves'], now = differs(list);
   replaceChildren($('dr-moves-title'), runs ? 'Choose single pieces' : 'Add or take out single moves', now && [': ', h('span', { class: 'dr-now' }, now)]);
-  $('dr-few').textContent = n ? `${n} ${what[n > 1 ? 1 : 0]} in this drill.` : `Choose at least one ${what[0]} first.`;
+  $('dr-few').textContent = choice.set === 'order' ? `${lastNumber()} movements, about ${Math.max(1, Math.round(list.reduce((s, move) => s + secondsFor(choice.pace, move.steps.length), 0) / 60))} minutes.`.replace(' 1 minutes', ' 1 minute') : n ? `${n} ${what[n > 1 ? 1 : 0]} in this drill.` : `Choose at least one ${what[0]} first.`;
   $('dr-start').disabled = !n;
 }
+const lastNumber = () => moves.own[moves.own.length - 1].numbers.slice(-1)[0];
 /** One sentence about what the device or the names can't do. */
 function voiceLine() {
   const { style } = moves, ko = hasVoice('ko'), en = hasVoice('en'), steps = chosen(moves, choice).flatMap((move) => move.steps);
   const tone = 'the words are shown and a short tone sounds';
+  if (choice.say === 'count') return ko ? '' : 'This device has no Korean voice, so the number is shown and a short tone sounds.';
   if (style === 'ata' && choice.say !== 'en') return en ? 'Our Songahm lessons have English names only, so the calls are in English.' : `This device has no English voice of its own, so ${tone}.`;
   if (choice.say === 'en') return en ? '' : `This device has no English voice of its own, so ${tone}.`;
   if (choice.say === 'ko') return !ko ? `This device has no Korean voice, so ${tone}.` : steps.some((step) => !step.ko) ? 'Some of these moves have no Korean spelling that the voice can read. They are shown, and a short tone sounds.' : '';
@@ -91,9 +97,10 @@ const drawVoice = () => { const text = voicesKnown ? voiceLine() : ''; if ($('dr
 function drawChoice(anew = true) {
   if (anew) moves = movesFor(data, choice);
   $('dr-part-field').hidden = choice.set !== 'first'; $('dr-form-field').hidden = choice.set === 'first';
-  const runs = choice.set === 'runs';   // a piece of a form has its sides already
+  const runs = choice.set === 'runs', order = choice.set === 'order';   // a piece of a form has its sides already
+  $('dr-count-choice').hidden = !order; $('dr-minutes-field').hidden = $('dr-sides').hidden = order;
   $('dr-turns-name').textContent = runs ? 'Not called' : 'By turns'; $('dr-turns-note').textContent = runs ? 'The sides are as in the form' : 'The picture changes sides each time';
-  $('dr-pace-note').textContent = runs ? `A piece of two moves gets ${secondsFor(choice.pace, 2)} seconds, a piece of three ${secondsFor(choice.pace, 3)}.` : '';
+  $('dr-pace-note').textContent = runs ? `A piece of two moves gets ${secondsFor(choice.pace, 2)} seconds, a piece of three ${secondsFor(choice.pace, 3)}.` : order ? `A movement with two moves in it gets ${secondsFor(choice.pace, 2)} seconds, with three ${secondsFor(choice.pace, 3)}.` : '';
   if (anew) drawMoves();
   $('dr-set-now').textContent = settingsLine();
   drawCount(); drawVoice();
@@ -101,7 +108,8 @@ function drawChoice(anew = true) {
 /** What stands in the folded settings, so that nobody has to open them to know. */
 function settingsLine() {
   const text = (id) => [...$(id).querySelectorAll('option')].find((option) => option.value === $(id).value)?.textContent.replace(/^U/, 'u');
-  return [{ both: 'English and Korean', en: 'English', ko: 'Korean' }[choice.say], `${text('dr-pace')} a move`, text('dr-minutes'), choice.sides === 'called' && choice.set !== 'runs' && 'left and right called', choice.next && 'next move shown', choice.screen === 'light' && 'light screen'].filter(Boolean).join(', ');
+  const order = choice.set === 'order';
+  return [{ both: 'English and Korean', en: 'English', ko: 'Korean', count: 'only the count, in Korean' }[choice.say], `${text('dr-pace')} a move`, !order && text('dr-minutes'), choice.sides === 'called' && !order && choice.set !== 'runs' && 'left and right called', choice.next && 'next move shown', choice.screen === 'light' && 'light screen'].filter(Boolean).join(', ');
 }
 
 /* ── The voice ── */
@@ -122,7 +130,7 @@ function read(words, onEnd) {
 }
 /** One line in the drill while a voice that the device has is left alone. */
 function drawMute() {
-  const langs = (moves.style === 'ata' || choice.say === 'en' ? ['en'] : choice.say === 'ko' ? ['ko'] : ['en', 'ko']).filter(hasVoice), rest = langs.filter((lang) => !lost(lang)), NAME = { en: 'English', ko: 'Korean' };
+  const langs = (onlyKorean() ? ['ko'] : moves.style === 'ata' || choice.say === 'en' ? ['en'] : ['en', 'ko']).filter(hasVoice), rest = langs.filter((lang) => !lost(lang)), NAME = { en: 'English', ko: 'Korean' };
   $('dr-mute').hidden = rest.length === langs.length;
   $('dr-mute').textContent = $('dr-mute').hidden ? '' : rest.length ? `The ${NAME[langs.find(lost)]} voice did not start. Only the ${NAME[rest[0]]} name is called.` : 'The voice did not start. A tone sounds instead.';
 }
@@ -133,10 +141,12 @@ function call(entry, done) {
   read(words, (how) => { if (how === 'failed') { beep.beep(); tell(entry); } done(); });
 }
 const tell = (entry) => { $('dr-said').textContent = entry.steps.map(({ names }) => [names.en, names.roman].filter(Boolean).join(', ')).join('; '); };
+/** What the page itself says (“Ready”) is Korean where nothing else is called. */
+const onlyKorean = () => choice.say === 'count' || (choice.say === 'ko' && moves.style !== 'ata');
 /** Said in the press on Start or “Go on”: Safari lets a page speak only after a press that asked for it. */
 function sayReady() {
   missed = { en: 0, ko: 0 }; drawMute();
-  const words = canSay(choice.say === 'ko' && moves.style !== 'ata' ? [{ lang: 'ko', text: '준비' }] : [{ lang: 'en', text: 'Ready' }]);
+  const words = canSay(onlyKorean() ? [{ lang: 'ko', text: '준비' }] : [{ lang: 'en', text: 'Ready' }]);
   if (words.length) read(words, () => {});
   return words.length > 0;
 }
@@ -146,11 +156,18 @@ let counted = 0, beeps = false;
 /** “Low block, middle punch” */
 const inOneLine = (names) => names.map((name, i) => (i && !/^[A-Z] /.test(name) ? name[0].toLowerCase() + name.slice(1) : name)).join(', ');
 const pictureOf = (step) => h('img', { src: step.img, alt: '', class: step.mirrored ? 'dr-mirrored' : null });
-function nameLines({ names, name }) {
+function nameLines({ names, turn }) {
   const korean = names.ko && h('span', { lang: 'ko' }, names.ko), english = [names.en, names.also && h('span', { class: 'dr-also' }, ` (${names.also})`)];
   // The language that is called stands first and largest.
   const [big, ...rest] = choice.say === 'ko' && names.roman ? [names.roman, korean, english] : [english, names.roman, korean];
-  return h('li', {}, h('strong', {}, big), rest.filter((line) => line && line.length !== 0).map((line) => h('span', { class: 'dr-second' }, line)));
+  // Where the voice only counts, the number is large and the name is a help below it.
+  if (choice.say === 'count') return h('li', {}, turn && h('span', { class: 'dr-turn' }, `${turn}: `), english);
+  return h('li', {}, turn && choice.set === 'order' && h('span', { class: 'dr-second dr-turn' }, turn), h('strong', {}, big), rest.filter((line) => line && line.length !== 0).map((line) => h('span', { class: 'dr-second' }, line)));
+}
+/** “14 Yeol net”, and the same in Korean letters */
+function numberLines(numbers) {
+  const counts = numbers.map((n) => koreanCount(n, moves.style));
+  return h('p', { class: 'dr-number' }, h('strong', {}, h('span', {}, numbers.join(', ')), ' ', h('span', {}, counts.map(({ roman }) => roman).join(', '))), h('span', { class: 'dr-second', lang: 'ko' }, counts.map(({ ko }) => ko).join(', ')));
 }
 function fit() {
   const box = $('dr-words'), names = $('dr-names');
@@ -162,10 +179,14 @@ function drawEntry({ entry, coming }) {
   shown = entry;
   $('dr-see').dataset.many = String(entry.steps.length);
   replaceChildren($('dr-pictures'), entry.steps.map(pictureOf));
-  replaceChildren($('dr-names'), h('ol', { class: entry.steps.length > 1 ? 'dr-steps' : null, role: 'list' }, entry.steps.map(nameLines)));
-  for (const step of coming.steps) new Image().src = step.img;   // the next picture is there when its name is called
+  const count = choice.say === 'count';
+  replaceChildren($('dr-names'), count && numberLines(entry.numbers), h('ol', { class: count ? 'dr-under' : entry.steps.length > 1 ? 'dr-steps' : null, role: 'list' }, entry.steps.map(nameLines)));
+  // A short word for those who think that a kick has to be high. Its room is kept while other moves are called, so that nothing jumps.
+  $('dr-low').hidden = choice.set !== 'first' || !chosen(moves, choice).some((move) => move.kind === 'kick');
+  $('dr-low').classList.toggle('is-quiet', entry.steps[0].kind !== 'kick');
+  for (const step of coming?.steps || []) new Image().src = step.img;   // the next picture is there when its name is called
   $('dr-coming').hidden = !choice.next;
-  if (choice.next) $('dr-coming').textContent = `Next: ${inOneLine(coming.steps.map(({ names }) => (choice.say === 'ko' && names.roman) || names.en))}`;
+  if (choice.next) $('dr-coming').textContent = !coming ? 'Next: back to ready' : `Next: ${inOneLine(coming.steps.map(({ names }) => (choice.say === 'ko' && names.roman) || names.en))}`;
   fit();
 }
 const calm = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -180,7 +201,7 @@ function show(state) {
   const share = calm?.matches && phase === 'move' ? Math.min(1, state.seconds / secondsFor(choice.pace, entry.steps.length)) : state.share;
   $('dr-line').style.transform = `scaleX(${share.toFixed(4)})`;
   const time = toGo === null ? clock(total) : `${clock(toGo)} left`;
-  const text = [resting ? 'Paused' : count ? 'Get ready' : `Move ${state.number}`, entry.form, time].filter(Boolean).join(' · ');
+  const text = [resting ? 'Paused' : count ? 'Get ready' : entry.numbers ? `${movementWords(entry.numbers)} of ${lastNumber()}` : `Move ${state.number}`, (count || !entry.numbers) && entry.form, time].filter(Boolean).join(' · ');
   if ($('dr-state').textContent !== text) $('dr-state').textContent = text;
   if (saidPhase === phase) return;
   saidPhase = phase; board.dataset.phase = phase;
@@ -203,7 +224,7 @@ function open() {
   history.scrollRestoration = 'manual';
   history.pushState({ drill: true }, '');   // the browser's Back ends the drill, not the visit
   window.scrollTo?.(0, 0);
-  drill = createDrill({ moves: list, choice, style: moves.style, call, hush, show, over: close });
+  drill = createDrill({ moves: list, choice, begin: moves.begin, style: moves.style, call, hush, show, over: close });
   drill.start(performance.now());
   ticking = setInterval(() => drill.tick(performance.now()), 100);
   $('dr-board-title').focus({ preventScroll: true });
@@ -212,7 +233,8 @@ function goOn() { beep.allow(); beeps = !sayReady(); drill.goOn(performance.now(
 function toggle() { if (!running()) return; if (drill.state.phase === 'paused') goOn(); else drill.pause(); }
 function close({ finished }) {
   changed = performance.now(); clearInterval(ticking); lock.hold(false);
-  const called = drill.called, words = canSay(choice.say === 'ko' && moves.style !== 'ata' ? [{ lang: 'ko', text: '그만' }] : [{ lang: 'en', text: 'Stop' }]);
+  // “Baro” is the word for going back to the ready position at the end of a form (data/glossary.json).
+  const order = choice.set === 'order', called = drill.called, words = canSay(onlyKorean() ? [{ lang: 'ko', text: order ? '바로' : '그만' }] : [{ lang: 'en', text: order ? 'Return to ready. The form is over' : 'Stop' }]);
   if (finished) { if (words.length) read(words, () => {}); else beep.beep(); }   // nobody looks at the phone when it is over
   document.documentElement.classList.remove('dr-open', 'dr-light');
   $('dr-board').hidden = true; $('dr-page').hidden = false;
@@ -223,10 +245,20 @@ function drawEnd(called, finished) {
   const n = called.length, runs = choice.set === 'runs', what = runs ? (n === 1 ? 'piece' : 'pieces') : n === 1 ? 'move' : 'moves';
   $('dr-room').hidden = n > 0; $('dr-end').hidden = !n;
   if (!n) { $('dr-start').focus(); return; }
+  $('dr-again').textContent = choice.set === 'order' ? 'Once more' : 'Again';
+  if (choice.set === 'order') { drawFormEnd(called, finished); return; }
   $('dr-end-title').textContent = `${n} ${what} called`;
   $('dr-end-time').textContent = `${finished ? 'Done' : 'Ended early'}. Your time: ${clock(drill.state.total)}. Tap a name to see how it goes.`;
   replaceChildren($('dr-called'), tally(called).map(({ entry, times }) => h('li', {},
     entry.steps.map(({ name, href }, i) => [i ? ', ' : '', h('a', { href }, i ? name[0].toLowerCase() + name.slice(1) : name)]), times > 1 ? ` ${times} times` : '')));
+  toTop($('dr-end-title'));
+}
+function drawFormEnd(called, finished) {
+  const last = called[called.length - 1].numbers.slice(-1)[0];
+  $('dr-end-title').textContent = finished ? 'The form is over' : `Ended at movement ${last} of ${lastNumber()}`;
+  $('dr-end-time').textContent = `${called[0].form}. Your time: ${clock(drill.state.total)}. Tap a name to see how it goes.`;
+  // Each line has the number of its movement: two of them can be done in one stance.
+  replaceChildren($('dr-called'), called.map(({ numbers, steps }) => h('li', { value: numbers[0] }, steps.map(({ names, href }, i) => [i ? ', ' : '', h('a', { href }, i ? small(names.en) : names.en)]))));
   toTop($('dr-end-title'));
 }
 function toTop(title) { title.focus({ preventScroll: true }); title.scrollIntoView?.({ block: 'start' }); }
@@ -237,7 +269,7 @@ function wire() {
   $('dr-setup').addEventListener('change', (e) => { if (!e.target.closest('#dr-moves')) readChoice(); });
   $('dr-setup').addEventListener('submit', (e) => { e.preventDefault(); open(); });
   $('dr-again').addEventListener('click', open);
-  $('dr-change').addEventListener('click', () => { history.scrollRestoration = 'auto'; $('dr-end').hidden = true; $('dr-room').hidden = false; $('dr-set-' + choice.set).focus({ preventScroll: true }); $('dr-setup').scrollIntoView?.({ block: 'start' }); });
+  $('dr-change').addEventListener('click', () => { history.scrollRestoration = 'auto'; $('dr-end').hidden = true; $('dr-room').hidden = false; if ($('dr-change-all')) $('dr-change-all').open = true; $('dr-set-' + choice.set).focus({ preventScroll: true }); $('dr-setup').scrollIntoView?.({ block: 'start' }); });
   $('dr-copy').addEventListener('click', async () => {
     const link = new URL(`/drill.html${toAddress(choice)}`, location.href).href, { ok } = await copyText(link, { clipboard: navigator.clipboard });
     $('dr-few').textContent = ok ? 'Link copied. It opens the page with your choices.' : `The browser did not copy the link. You can copy it from here: ${link}`;
@@ -249,7 +281,7 @@ function wire() {
   $('dr-stop').addEventListener('click', () => drill.end());
   document.addEventListener('keydown', (e) => {
     if (!running() || e.ctrlKey || e.metaKey || e.altKey) return;
-    const act = { Escape: () => drill.end(), ' ': toggle, ArrowLeft: () => drill.back(), ArrowRight: () => drill.next() }[e.key];
+    const act = { Escape: () => drill.end(), ' ': toggle, ArrowLeft: () => drill.back(), ArrowRight: () => drill.next(), PageUp: () => drill.back(), PageDown: () => drill.next() }[e.key];   // a remote for slides sends the last two
     if (!act || (e.key === ' ' && e.target.closest?.('button'))) return;   // a button that has the focus is pressed by the space bar itself
     e.preventDefault(); if (!e.repeat) act();
   });
@@ -259,6 +291,25 @@ function wire() {
   window.addEventListener('pagehide', () => { if (running()) drill.pause(); });
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe($('dr-words'));
 }
+
+/* ── A step of “Practice now” ── */
+/** The step that this address is, if js/today-line.js has put its line under the header. Only with the settings of the step: with others its name would be wrong. */
+function stepHere() {
+  if (!document.querySelector('.today-line')) return null;
+  try { const { steps, at } = JSON.parse(localStorage.getItem(TODAY_KEY)); return steps[at].href === location.pathname + location.search ? steps[at] : null; } catch { return null; }
+}
+let asStep = false, title = '';
+/** Everything is chosen already: the page says what the step is, Start comes first, and the choice is folded below it. */
+function drawStep({ name, minutes }) {
+  const form = $('dr-setup'), heading = document.querySelector('.dr-hero h1'), first = [$('dr-safe'), $('dr-start').parentNode, $('dr-few'), $('dr-voice')], all = [...form.children].filter((el) => !first.includes(el));
+  asStep = true; title = heading.textContent; heading.textContent = `${name}, ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`;
+  const box = h('details', { class: 'dr-moves dr-set', id: 'dr-change-all' }, h('summary', {}, 'Change something'), h('div', { class: 'dr-set-in' }, all, h('div', {}, $('dr-copy'))));
+  for (const el of [...first, box]) form.append(el);
+}
+/** With another choice it is no longer that step, so the page has its own name again. */
+function notTheStep() { if (asStep) { asStep = false; document.querySelector('.dr-hero h1').textContent = title; } }
+const step = stepHere();
+if (step) drawStep(step);
 
 const problemOf = (json) => (json && [json.groups, json.first, json.forms].every((list) => Array.isArray(list) && list.length) && json.forms.every((form) => form.moves && form.runs) ? null : 'no moves');
 async function begin() {
