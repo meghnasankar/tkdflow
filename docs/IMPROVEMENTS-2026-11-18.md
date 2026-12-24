@@ -7653,3 +7653,329 @@ Seven reviews read and used this release before it was published: the facts agai
 - The search needs every word of a question. "My daughter is nervous" finds nothing, "nervous" does.
 - The link to a plan carries no checkmarks. If somebody changed a plan after some days were done, a person who opens the link gets nearly the same days, not always the same tasks.
 - Nobody tried these pages in Safari 15.4, Firefox, with a screen reader or on a real phone, and no code was read with a camera from real paper.
+
+## 24 December 2026 — Release 10: plain words, one number for each movement, large letters, a TV
+
+The numbers are those of the site review of 22 December. Each part was built, then tried and reviewed again before it was put together.
+
+The parts came one after the other. "One number for one place in a form" changed some of the new sentences of "Plain words" again: where both name a place in a form, the pages now say what stands in the second part. The third part is written with the words of its time; "pose" in it is a picture of a movement.
+
+### Plain words
+
+The site now uses one name for each thing, says how many movements a form has before it says how many poses a lesson has, and no longer uses words that only its makers know. Facts, sources, privacy, ages and moderation text are as they were. No new fact was added, so there is no new source.
+
+#### What changed
+
+- **One name for the Taegeuk forms.** “Taegeuk 1 (Il Jang)” stands in headings, cards, lists, buttons, search results and share pictures. One small file makes the name. The Korean name stays beside it. The names in the data did not change, so addresses, saved lists and links work as before, and the search still finds “Taegeuk Il Jang”.
+- **Movements first.** A text version says “30 movements in 52 poses”, and each pose there, in Find a technique and in the line under the player starts with the movement: “Movement 2 (1) · Pose 3”. In a text version these numbers stand on a small line of their own, so that the name below stays in one piece. Only “Test yourself” starts with the pose, because its button says “Show pose 3”. One sentence says why there are more poses than movements. The notes that Taegeuk 1 is counted as 18 or 20 are still there.
+- **Kihap** is explained once on a page, where it comes first: “kihap (a short shout)”. This is so in the list of a lesson, in a text version and in Find a technique, there at the first one in an open group. It is not printed on paper.
+- **Search.** “Movement” or “move” finds no pose by its number. In the search of the whole site “catalog” still leads to the Forms library.
+- **Find a technique** starts with one short sentence. A row of links leads to the step-by-step pages.
+- **The sources of a lesson** have plain titles: “to compare” instead of “crosscheck” or “laterality”.
+- **A list of words** is in `docs/words.md`. A test finds the old words in all pages and in the texts of the scripts.
+
+#### Old and new sentences, by page
+
+#### All Taegeuk pages, lists and cards
+
+| Old | New |
+|---|---|
+| Taegeuk Il Jang (and 2 to 8 in the same way) | Taegeuk 1 (Il Jang) |
+| Line under the name: Taegeuk 7 · WT · usually red belt · 25 movements | WT · usually red belt · 25 movements |
+| Taegeuk 1 · first WT form · 18 movements | First WT form · 18 movements |
+| Share picture: Form 1, Taegeuk Il Jang | Taegeuk 1 (Il Jang) |
+
+#### Home
+
+| Old | New |
+|---|---|
+| Explore TKDflow | What you can do here |
+| Loading featured forms… | Loading the forms… |
+| Explore full-body animations, discussion guides and the worldwide events calendar. All learning resources are free to browse. | Study the 3D lessons, read the guides, or find an event. All of it is free. |
+| Button: Project status | About TKDflow |
+
+#### Forms library
+
+| Old | New |
+|---|---|
+| A catalog of WT/Kukkiwon poomsae, ITF patterns and ATA Songahm forms. | WT/Kukkiwon poomsae, ITF patterns and ATA Songahm forms. |
+| 23 forms cataloged across 3 styles · 23 interactive lessons so far. | 23 forms in 3 styles, each with a 3D lesson. |
+| Sort: Curriculum order | Belt order |
+| The forms catalog is empty right now. | The list of forms is empty right now. |
+
+#### Lessons
+
+| Old | New |
+|---|---|
+| How to read poses, counts and directions | How to read poses and directions |
+| Movement references | The movements |
+| Reference edition: DTaF 1999 reference edition. | This lesson follows: The poomsae book of the Danish Taekwondo Federation, 1999. |
+| Original 3D visualization of the referenced movement sequence. Source videos and illustrations have not been copied. Camera directions, such as front or left side, are measured from the starting stance. | The 3D figure is our own work. No video or drawing was copied from a source. The sides of the view, such as front or left, are measured from the starting stance. |
+| Frontline Martial Arts own teaching notes, supplementary cross-check | Frontline Martial Arts: the school’s own teaching notes (to compare) |
+| Elite Martial Arts Centers own Sipjin curriculum, explicit laterality and pivot cross-check | Elite Martial Arts Centers: Sipjin (to compare left, right and turns) |
+| Springwater own Jitae curriculum, corroboration of lifted right leg only | Springwater Taekwondo: Jitae (only for the lifted right leg) |
+| NP/Intrepid Dan-Gun numbered curriculum crosscheck (and the other four ITF forms) | NP/Intrepid: the school’s numbered movements of Dan-Gun (to compare) |
+| Southbury Taekwon-Do school movement crosscheck; … source crosscheck for counts 18/27; … curriculum timing crosscheck | Southbury Taekwon-Do: Do-San (to compare); Joong-Gun (to compare movements 18 and 27); Yul-Gok (to compare the timing) |
+| Your study position is saved when you use the lesson controls. | Your place is saved when you use the lesson controls. |
+| This animation could not load. Reload the page to try again, or use the movement references below. | This animation could not load. Reload the page to try again, or read the text version. |
+| kihap | kihap (a short shout), the first time |
+| Line under the buttons: Pose 21 of 52 · Movement 11 (3) | Movement 11 (3) · Pose 21 of 52 |
+
+#### Text versions and their list
+
+| Old | New |
+|---|---|
+| 52 study poses · 30 movements | 30 movements in 52 poses |
+| Pose numbers count the lesson’s study poses. “Movement” gives the number of the movement in the form. | A movement can have several poses, and the ready position has two: one at the start and one at the end. |
+| Each pose links to the lesson, paused on that pose. | Each pose links to the lesson. |
+| Pose 3 Right side kick, with “Movement 2 (1)” below | Movement 2 (1) · Pose 3, with “Right side kick” below |
+| Link in the list: How to read poses, counts and directions | How to read poses and directions |
+| List: Koryo, 52 study poses | Koryo, 30 movements |
+
+#### Find a technique
+
+| Old | New |
+|---|---|
+| Look up a stance, or a block, strike or kick by the name each TKDflow lesson gives its poses, and open the lesson paused on that pose. | Find a stance, block, strike or kick, and open the lesson at that pose. |
+| Link at the end: How to read poses, counts and directions | How to read poses and directions |
+| Pose numbers are each lesson’s study poses, not official movement counts. Each link opens the lesson paused on that pose. | (gone) |
+| Links: Basic techniques, step by step; Which move is this? Practice the names | Step by step: Front stance, Low block, Middle punch, Front kick, Roundhouse kick, All basic techniques. “Which move is this?” is now in “About this list”. |
+| About this index | About this list |
+| Names follow each lesson’s own pose labels. The index covers the techniques those labels name; turns are not indexed. Groups are by wording only: techniques with similar names in different styles are listed separately and are not claimed to be the same. | Names are those of the lessons. Turns are not in the list. Two techniques with similar names in different styles stand apart, because they may not be the same. |
+| Study poses, not official counts. Results are the animation’s study poses, numbered as in each lesson. One counted movement can be split into several poses, so each pose also shows the number of its movement, as the lesson does. | Poses and movements. One movement of a form can have several poses in the lesson. Each line has the number of the pose and the number of its movement, as in the lesson. |
+| Spoken instructions are optional. With “Also search spoken instructions” checked, a search also looks in each pose’s spoken instruction, word for word … | Check “Also search spoken instructions” to find words that the voice says in a lesson, such as “chamber” or “turn left”. The instruction then stands under the pose. |
+| 91 techniques in 702 study poses, from all 23 lessons. | 91 techniques in 702 poses, from all 23 lessons. |
+| 26 study poses in 10 forms, 3 technique groups matching “side kick”. | 26 poses in 10 forms, 3 techniques matching “side kick”. |
+| No study poses match. | No poses match. |
+| Pose 28 · Right crescent kick, Movement 21 (1) | Movement 21 (1) · Right crescent kick, Pose 28 |
+
+#### Compare two forms
+
+| Old | New |
+|---|---|
+| Choose two forms to see their style, series, typical belt or level and lesson counts side by side, with links to each lesson. | Choose two forms to see their style, typical belt and number of movements side by side, with a link to each lesson. |
+| Study poses | Poses in the lesson |
+| The forms catalog couldn’t load. | The list of forms couldn’t load. |
+| Link: How lessons count poses | How to read poses and directions |
+
+#### Start here
+
+| Old | New |
+|---|---|
+| Animation poses, official counts and directions | Poses, movements and directions |
+| Poses are not the official count | Why a lesson has more poses than movements |
+| Each lesson splits the form into study poses. Pose numbers include the ready and return positions, and one counted movement can become two poses: a kick and the punch that follows it, for example. … Taegeuk Il Jang is commonly counted as 18 movements; its animation has 20 poses. | Taegeuk 2 has 18 movements; its lesson has 25 poses. The ready position has a pose at the start and one at the end, and five of the movements have two poses: one for the kick and one for the punch after it. … (Taegeuk 1 did not add up: two of its poses show two movements each.) |
+| Study pose: One step of a TKDflow animation. Not the same as an official movement count. | Pose: One step of a TKDflow lesson. A movement of the form can have several poses. |
+| Taegeuk Il Jang is also written Taegeuk 1 | Taegeuk 1 is also Taegeuk Il Jang |
+| sort by Curriculum order | sort by Belt order |
+| Compare two forms shows their style, series, typical belt or level and lesson counts side by side. | Compare two forms shows their style, typical belt and number of movements side by side. |
+| Each lesson lists its own movement references. | Each lesson lists its own sources. |
+| Practical advice on this page is TKDflow editorial guidance. | Practical advice on this page is TKDflow’s own. |
+
+#### About (top part only)
+
+| Old | New |
+|---|---|
+| TKDflow is a free taekwondo forms catalog and training resource, created by Meghna Sankar to make taekwondo education clearer and easier to explore. | TKDflow is a free website for learning taekwondo forms. Meghna Sankar created it to make taekwondo clearer and easier to learn. |
+| Forms library — a searchable catalog of WT/Kukkiwon, ITF and ATA forms. | Forms library — find a WT/Kukkiwon, ITF or ATA form by name, belt or style. |
+| 3D form lessons — source-based, step-through animations across the catalog. | 3D form lessons — a 3D figure shows every form in the library, one pose at a time. Each lesson names its sources. |
+| The guides help students explore forms and understand how curricula vary between schools. | The guides help students study their forms and understand how teaching differs between schools. |
+
+#### Founder
+
+| Old | New |
+|---|---|
+| Explore the forms library and Community for discussions and learning resources. | See the forms library, and Community for discussions and learning resources. |
+| Catalog | Find a form |
+| Study lesson: An animated, step-through study aid with Korean terms, speed control and links to any pose. | First lesson: A 3D lesson, one pose at a time, with Korean words, a choice of speed and a link to every pose. |
+| Explore discussions about forms, technique and competitions, alongside practical learning resources. | Discussions about forms, technique and competitions, and practical learning resources. |
+
+#### Community and lesson questions
+
+| Old | New |
+|---|---|
+| Ask questions, compare curricula and explore learning resources for your taekwondo journey. | Ask questions, compare what schools teach, and find guides and other learning resources. |
+| Explore a question about forms, technique or competitions. | Choose a question about forms, technique or competitions. |
+| Find a form and study its movement sequence | Find a form and learn it step by step |
+| … open each lesson paused on the exact study pose. | … open each lesson paused on that pose. |
+| Lesson companion | Print or read |
+| … series, typical belt or level and lesson counts together | … typical belt or level and number of movements together |
+| … so others can understand the movement or curriculum you mean. | … so others can understand what you mean. |
+| Pose numbers count the animation’s poses, not the form’s official movements. | Pose numbers are those of the lesson, not the numbers of the movements. |
+| Animation pose 5 of 25 | Pose 5 of 25 |
+
+#### My learning
+
+| Old | New |
+|---|---|
+| Your private saved taekwondo forms and lesson study positions. (description) | Your private list of saved taekwondo forms, and where you stopped in each lesson. |
+| “Practiced” is your own study mark. It is not a belt award or assessment of skill. | “Practiced” is a mark that you set yourself. It is not a belt or a grade. |
+| Clear your study position and practiced mark for …? Your saved-form choice will stay. | Clear your place and the practiced mark for …? A saved form stays saved. |
+| Button: Explore forms | Find a form |
+| Your form catalog could not load. | The list of forms could not load. |
+
+#### Events, First tournament, Video gallery, Belt test
+
+| Old | New |
+|---|---|
+| Explore 2026 and 2027 tournaments worldwide. | Tournaments all over the world in 2026 and 2027. |
+| General advice on this page is TKDflow editorial guidance, not an organizer requirement. | General advice on this page is TKDflow’s own. It is not a rule of an organizer. |
+| Links to what judges look at: Taegeuk Il Jang | Taegeuk 1 |
+| Chon-Ji, a reference performance | Chon-Ji, the whole form |
+| the other is Taegeuk Pal Jang, number 8 | the other is Taegeuk 8 (Pal Jang) |
+
+#### What was checked
+
+- The new test fails on the site as it was before (five of its six parts; the sixth checks the test itself) and passes now. The tests of the pages that changed pass. For each later repair, the new test fails without it. One older test asked for the old sentence about the sides of the view; it now asks for the new one. The whole set of tests was not run here.
+- Pages were looked at on phones of 320, 360 and 390 pixels, on a phone held sideways, on tablets and at 1280 pixels. Nothing scrolls sideways, also not with letters twice as large on the smallest phone. The name of every Taegeuk lesson that was measured stays on one line from 360 pixels on; for this its letters are a little smaller on phones.
+- Eight forms were printed to a file in all three ways on A4 and Letter: the same number of sheets as before.
+- Page heights on a phone of 390 pixels: every text version is shorter than before, from 11 pixels (Taegeuk 2) to 504 (Koryo). Home is 51 shorter, Find a technique 69, Start here 5, and most lessons 5 or 6. A few pages are a little taller: About 27, the lessons of Taegeuk 3 and Taegeuk 6 18 each, a search for “side kick” in Find a technique 5. At 320 pixels every text version is 354 to 1788 pixels shorter, because the picture is a little narrower there and the names no longer break. About is 27 taller and the lesson of Koryo 25.
+- On a phone held sideways (844 pixels wide) the links to the form before and after it fit into one row again.
+- Four forms were printed again in all three ways on Letter after the last change to the text versions: the same number of sheets as before.
+
+#### Open
+
+- The Community category “Forms & curriculum” keeps its name, because the name is part of an address.
+- The form that moderators use on the lesson questions page still says “Animation pose number” and “official movement counts”. It belongs to the accounts.
+- The privacy text on the About page says “study positions” and “animation pose”. It was left as it is on purpose.
+
+### One number for one place in a form
+
+What people read is the number of the movement. A movement with more than one picture says which one in a word: "Movement 10 (kick)", "Movement 10 (punch)". Two pictures with the same word are counted: "Movement 4 (punch 1 of 2)". The number of the pose stays in addresses, anchors and stored places.
+
+#### Places: before and after
+
+| Place | Before | After |
+| --- | --- | --- |
+| Lesson, counter line | Pose 12 of 25 · Movement 10 (1) · Turn left 90° | Movement 10 of 18 (kick) · Turn left 90° |
+| Lesson, counter line at the start and the end | Pose 1 of 25 / Pose 25 of 25 | Ready / End |
+| Lesson, link to the list and heading of the list | All 25 poses / All poses | All 18 movements / All movements |
+| Lesson, sentence over the list | The lesson shows 25 poses for the 18 movements: … | 18 movements in 25 pictures: … |
+| Lesson, numbers in the list | movement numbers, "R" and "E" | stay (they are the movement already) |
+| Lesson, slider and picture for screen readers | pose 12: Left front kick | movement 10 (kick): Left front kick |
+| Lesson, announcements | Paused on pose 12: Left front kick. | Paused on movement 10 (kick): Left front kick. |
+| Lesson, link and buttons for sharing | Link to pose 12 / Copy pose link / Share this pose | Link to movement 10 (kick) / Copy movement link / Share this movement |
+| Lesson, large view for the mat | 10 | stays (the movement already) |
+| Lesson, What judges look at | Poses 9 and 12 | Movements 8 (kick) and 10 (kick) |
+| Lesson, a link that does not work | … so the lesson starts at pose 1 | … so the lesson starts at the beginning |
+| Lesson, private question | Attached: Animation pose 12 of 25 … Pose numbers count … | Attached: movement 10 (kick) … |
+| Lesson, "Previous pose", "More about this pose" | | stays: how somebody stands, no number |
+| Home page, red button | Continue Taegeuk 2, movement 10 | stays |
+| Home page and My learning, cards | Last studied today: pose 12 of 25 | Last studied today: movement 10 of 18 (kick) |
+| Forms library | 18 movements | stays |
+| Text version, head | 25 study poses · 18 movements | 18 movements in 25 pictures |
+| Text version, line of a pose | Pose 12 … Movement 10 (1) | Movement 10 (kick) (the link to the lesson) |
+| Text version, note on the two numbers | Pose numbers count the lesson's study poses … | one sentence on the word in parentheses |
+| Text version, "What judges look at" and side kicks | Poses 9 and 12 / pose 10 | Movements 8 (kick) and 10 (kick) / movement 8 (kick) |
+| Picture chart, large print | 8 (1), 8 (2) | 8 (kick), 8 (punch) |
+| Test yourself, test sheet | Pose 12 Movement 10 (1) / Show pose 12 | Movement 10 (picture 1 of 2), because the word would tell the answer / Show movement 10 (1 of 2); on a phone Show 10 (1 of 2) |
+| List of the text versions | 25 study poses | 18 movements |
+| Technique finder | Pose 12 · Left front kick, Movement 10 (1) / 78 poses | Movement 10 (kick) · Left front kick / 78 times |
+| Pages of the basic techniques | Pose 9, Pose 12 | Movements 8 (kick), 10 (kick) |
+| Site search | at pose 6 / 78 poses in 18 lessons | at movement 5 / 78 times in 18 lessons |
+| Site search, a pose that the form does not have ("Taegeuk 2 pose 30") | pose 30. It opens there. | 18 movements, with the link to their list |
+| Community, two discussion guides | The pose-link button lets you share the exact study pose / add a pose link | The button “Copy movement link” lets you share the exact place / add a link to it |
+| Community, cards of the learning resources | the exact study pose; tag Study poses; each pose with its count; pose link | paused at each movement that uses it; tag Movements; each movement with its picture; a link to the movement |
+| Community and profile, private questions | a question about a lesson pose | a question about a movement |
+| Lesson, when the 3D view cannot load | The pose descriptions, movement list and pose links are still available | The descriptions, the list of movements and their links are still available |
+| Compare two forms | Study poses 25 | Pictures in the lesson 25 |
+| Lesson questions and answers | Animation pose 12 of 25 / Open pose 12 | Movement 10 (kick) / Open movement 10 (kick) |
+| Practice plan | Mark every pose …, and write down its movement number | Mark every movement you are not sure about, and write down its number |
+| start-here.html | Poses are not the official count / Study pose | What is a movement? / Movement |
+| Move quiz, theory | links to the lesson, no pose number | stays |
+
+#### Why
+
+A lesson had two numbers for one place. Pose 12 of Taegeuk 2 is movement 10, and both stood side by side in the lesson, the text versions and the search. In class only the movement is counted.
+
+#### How it works
+
+- The word is the last word of the first technique in the name of the pose: "Left front kick" gives "kick". Five words say too little alone and get a second one, such as "knee break". Before, only Taegeuk 1 had words; the other forms had (1) and (2).
+- Pages that do not load a lesson (My learning, search, questions) read the names of the places from a small table of 5 KB. It is made from the lessons with the text versions, and the usual check finds it when it is old.
+- Addresses with ?pose=12, the anchors #pose-12 and the stored places are as before. The narration names no numbers and is unchanged.
+- "Pose" stays where it means how somebody stands: Previous pose, First pose, More about this pose.
+- The finder counts "times", because a picture is not a movement: "Found 68 times in 20 forms".
+- Taegeuk 1 keeps the sentence that schools count it as 18 or 20.
+- The large view for the mat shows the number of the movement and the name of the technique. The name already tells the kick from the punch, so no word was added.
+- The form in which moderators write an answer still asks for the number of the picture, because that is what is stored. A line under it says which movement it is.
+- The database still has the first wording of the two discussion guides. The page shows them in the new words, in the same way as it already did for two guides with British spelling. Nothing in the database was changed, and posts of members are never touched.
+
+#### What was checked
+
+- All 23 forms: every place has its own name, a word stands only where a movement has several pictures, and the last number is the number of movements.
+- No page shows the number of a pose, and every old address and anchor is still there.
+- The cards and guides of the Community, the pages around them and the search index no longer use the old words, also when a guide comes from the database.
+- In the browser: the Community at 320 and 390 and the search at 320 and 390, with nothing wider than the screen; the lesson at 320, 390, 402, 750 by 292, 844, 768, 1024 and 1280, with letters at 200 % at 320, in full screen and in the view for the mat. Nothing is wider than the screen, and the counter line with the longest usual words stays on one line at 320.
+- The bar of "Test yourself" got a second row with the longer words. It now has one row from 320 up, for every pose of three forms. With letters at 200 % it is lower than before (138 instead of 211 pixels at 320), and it keeps its height from pose to pose.
+- Paper: picture chart, large print, words only and test sheet of all 23 forms need as many pages as before, on both paper sizes.
+
+#### Open
+
+- On the small picture chart "2 (punch 1 of 2)" takes two lines under its picture. It is readable and needs no extra page.
+- The private question to moderators was not tried with an account. Its words are covered by tests.
+- The privacy page still says that an "animation pose" is stored, because that is exactly what is stored.
+- The seed file for the discussion guides has the old wording of two guides. The owner can change it, and the stored guides, at a good moment; visitors see the new words already.
+- The tests that need the local database could not run, because the package is not installed in this folder.
+
+### Large letters, full screen, sheets to print, My learning
+
+What visitors with weak eyes, teachers with a tablet and people who come back to a lesson had trouble with. Nothing about accounts or about how saving works was changed.
+
+#### The lesson
+
+- **The way out of full screen is always seen.** "Full screen" is now one button in a corner of the picture (44 px or more). In full screen it stands in the upper left corner with a cross and the words "Leave full screen", at every size and letter size, and it does not scroll away. Escape works as before. On a page only 195 px wide (Safari enlarged to 200 %) the buttons show only their signs, so that her head stays free; a screen reader still hears the words. The same holds for the voice button on phones up to 380 px wide with enlarged letters, where “Voice: on” covered her head in most poses.
+- **Back closes only full screen.** Opening full screen adds one entry to the history of the browser. Back takes it away and keeps the move that was reached. The poses chosen before follow after that, and Forward opens full screen again. Closing with the button or Escape removes the entry, so no Back is needed twice. If a browser refuses the entry, full screen still works and Back leaves the lesson, as it did before.
+- **Large letters: the words stay under the figure.** The order of the page is now the same at 100 % and at 200 %: figure, Play, name and instruction. With large letters the picture stays at the top of the screen, smaller, while the words are read. Shift+Tab stops below this picture, on the page and in full screen, so the control with the focus is always seen. On a phone held sideways the screen is too low for a picture that stays; there the order stays as it was. The gray line about the pace is now the last thing under "More". The button for the sound effects is there too.
+- **Full screen on a tablet.** Held sideways, from 960 px wide and 561 px high, a tablet has the view for a class: the performer on the left as high as the screen, the name, the Korean name and the instruction in large letters beside her. At 1024 × 768 the picture is 742 px high (393 before) and the name 33 px (14 before). Upright, at 768 × 1024, the name is 29 px (14 before) and the picture a little larger. With enlarged letters the name grows to 32 px and the instruction to 24 px, and the box keeps room for the longest words, so Play does not move from pose to pose. The price: at 150 % the picture is 435 px high there, less than before this change (545 to 593), because the words are much larger.
+- **The picture no longer lies over the buttons.** "Full screen" moved into the picture. At 390 × 664 no figure reaches its corner in any of the 748 poses.
+- **Messages on the low picture.** With large letters the line about a voice that is off is short (“The voice is off. Turn it on”), and “Play lesson” stands beside “Full screen”. On a page 195 px wide the link to the next form stands below the two corner buttons, over the whole width; the line about the voice is left out there, and the crossed-out sign says it. “Floor pattern” stays on the picture at 1024 × 768 with letters of 200 %.
+- **After "Continue".** The large button says "Go on from movement 10" and stands at the lower edge of the picture. It says "Play lesson" again at the ready position and after the last move.
+
+#### Sheets to print
+
+- **"Large print, with pictures".** Names and turns have 18 points (16 before), "Part", "Segment" and the notes 14, and there are 6.5 mm between two columns. "Part" and "Segment" stand below the picture; in the larger letters they would have run over her head. The first sheet gets one row less where that costs no sheet more.
+- The American Council of the Blind asks for 18 points in the text of large print (https://www.acb.org/large-print-guidelines, read on 24 December 2026). It also asks for one column on a page and another typeface. Our sheet has three columns of pictures, so the site does not say that it follows the guideline. Only docs/pose-pictures.md names it.
+- **Number of sheets.** All 23 forms were printed to files on A4 and on Letter; the numbers are the same on both, except where two are given.
+
+| All 23 forms together | Before | After |
+| --- | --- | --- |
+| Large print | 93 | 94 (Songahm 2 has 4 instead of 3) |
+| Test sheet, everything hidden | 43 on A4, 45 on Letter | 23, one for each form |
+| Test sheet, only the names hidden | 76 on A4, 83 on Letter | 47 |
+| With pictures, six in a row | 36 | 36 |
+
+- **Test sheet.** It begins with a line for name and date. Every form fits on one sheet; forms with more than 25 poses have two columns. No line is lower than 7 mm. With "Only the names" hidden the instruction is printed as well, so a form takes 1 to 3 sheets, and none has only a few lines.
+- **Test sheet with enlarged letters.** If a reader has set the letters of the browser to 19 px or more, they stay large on paper. The poses then stand in one column in the order of the form, with every label on one line. At 200 % Koryo takes 3 sheets and Taegeuk 2 takes 2; with the instructions they take 5 and 3.
+
+#### My learning
+
+- The saved and begun forms stand right under the heading. Today's practice, the suggestion, the filters, the order and the line about saving follow below. A press on a filter brings the forms back into view. The heading above them says what is shown, for example “Saved forms (3)”, and gets the focus; “Choose another list” beside it leads back to the filters. A new order also brings the forms into view, but not when it was chosen with the keyboard. If something went wrong, the message and Retry stand above the forms. So does the line that this browser cannot keep anything.
+- The new sentence, also on the page of all forms: "Your saved forms are kept on this device only. Sign in to see them on other devices too."
+
+#### What was checked
+
+- All 748 poses in full screen at 320 × 568, 360 × 640, 390 × 664, 402 × 680, 667 × 375, 750 × 292, 844 × 390, 768 × 1024, 820 × 1180, 960 × 600, 960 × 680, 960 × 740, 1024 × 768, 1112 × 834, 1180 × 690, 1194 × 834, 1199 × 800, 1200 × 800 and 1280 × 720: nothing overlaps and Play does not move. Play was also measured in all poses with letters of 106, 112, 125, 150 and 200 % at 768 × 1024, of 112, 125 and 150 % at 820 × 1180, and of 200 % at 1024 × 768. Tab and Shift+Tab through the controls at 195, 320, 390 and 768 px with large letters. Letters of 125, 150 and 200 %, forced colors, keyboard (Tab, Enter, Space, Escape), a browser without the 3D view, hands-free.
+- Back, Forward, five quick presses, a reload in full screen, and the return to the same place on the page, in Chrome; Back and Forward also in Safari's engine.
+- The sheets in Chrome (all forms) and in Safari's engine (some long and short forms), looked at as pictures.
+- Each new test fails when its change is taken back. New: tests/full-screen.test.mjs; more in the tests for print, test-yourself, learning and learning-focus.
+- Tests that described what was changed on purpose were adapted: study-view, lesson-page, start-here, practice, lesson-play-start, lesson-first-screen, print, move-names, replay-move, learning, learning-focus.
+
+#### Open
+
+- At 390 × 664 with letters of 200 % “Voice: on” touches her head or a hand in 40 of the 748 poses (55 before). The words were kept there because the button is easier to understand with them.
+- The test sheet with enlarged letters was printed to files in Chrome only.
+- At 320 × 568 the controls in full screen scroll a little (32 px), as before.
+- At 960 × 600 with the floor pattern open, the controls beside the picture scroll.
+- In browsers without `:has()` (Firefox before 121) the letters do not get smaller when the floor pattern is open; the controls then scroll more.
+- Not tried on a real iPhone or iPad, nor on a printer.
+
+### Small things that visitors stumbled over
+
+- **A lesson on a TV or projector** (start-here.html). Visitors looked for it and found nothing. Two ways without a cable are described in one sentence each, with a link to the steps of the maker: [Apple, AirPlay and screen mirroring](https://support.apple.com/en-us/102661) and [Google, casting from Chrome](https://support.google.com/chrome/answer/3228332). They were read on 24 December 2026 and not tried with a TV.
+- **Parents** find their three guides (first class, belt test, first tournament) at the top of their part of start-here.html.
+- **One practice plan.** Two pages were called a plan. The page about the belt test is now a checklist everywhere, also in the menu at the foot of the page, in the search and on its share picture; "plan" means the page that plans the days.
+- **Paper.** The second and later sheets of a picture chart begin with the name of the form. The captions are shorter, so that five rows still fit on a sheet. The sources stand on a chart once.
+- **Links to sheets lead to the sheets.** "Theory questions to print" opens the part of the page where they are printed.
+- **"Movement", not "pose", where a place in a form is meant**, also in the practice plan, the theory questions and the help texts. "Pose" stays in the names of the buttons that go from one picture to the next, and in addresses.
+- **The label above a page title** has 10 pixels of space below it. It is a paragraph, and the rule for the text under the title had put it right onto the title on some twenty pages. No page is higher than before.
+- The step-by-step pages and the theory questions name forms like all other pages.
