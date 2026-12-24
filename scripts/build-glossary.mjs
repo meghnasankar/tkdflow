@@ -21,7 +21,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
        english     what the source calls it in English
        lesson      what the lessons call it, where that is another name (“High block” for the source's “Upward block”)
        plain       one or two sentences that explain it, or null
-       alias       another Korean name for the same technique, from the same pages: term, hangul, english
+       alias       another Korean name for the same technique, from the same pages: term, hangul, english; `lessons` if it is the one the lessons have
        spellings   other ways to write `term` in English letters, shown on the page
        find        spellings and names that only the search knows
        note        one more fact, with a source and page of its own
@@ -73,7 +73,7 @@ function face(t, data, tag, other) {
   return `<h3><span class="gl-term">${esc(t.term)}</span>${t.hangul ? ` <span class="gl-ko" lang="ko">${esc(t.hangul)}</span>` : ''}</h3>
 <p class="gl-en">${esc(t.english)} <span class="gl-org">${tag}</span></p>${line('also', t.lesson && `In the lessons: ${esc(t.lesson)}`)
   }${line('plain', t.plain && esc(t.plain).replace(/[\u3131-\u318E\uAC00-\uD7A3]+/g, '<span lang="ko">$&</span>'))
-  }${line('also', t.alias && `Also called: ${esc(t.alias.term)} <span lang="ko">${esc(t.alias.hangul)}</span> (${esc(t.alias.english)})`)
+  }${line('also', t.alias && `Also called: ${esc(t.alias.term)} <span lang="ko">${esc(t.alias.hangul)}</span>${t.alias.english ? ` (${esc(t.alias.english)})` : ''}${t.alias.lessons ? ', the name in the lessons' : ''}`)
   }${line('also', t.spellings && `Also spelled: ${esc(t.spellings.join(', '))}`)
   }${line('also', other)
   }${line('also', apart && `${esc(t.elsewhere.text)} <a href="#${esc(apart.id)}">${esc(apart.term)}</a>`)

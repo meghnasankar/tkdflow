@@ -22,6 +22,9 @@ export function inStyle(t, org) {
   return t.itf ? { ...t, pages: [], refs: [], alias: undefined, note: undefined, spellings: undefined, elsewhere: undefined, example: null, ...t.itf } : null;
 }
 
+/** Another Korean name for the same technique is right too, and a student who learned it in a lesson has to see that. */
+export const alsoCalled = (t) => (t.alias ? `Also called ${t.alias.term}${t.alias.lessons ? ', the name in the lessons' : ''}.` : '');
+
 /** The groups of data/glossary.json in their order, each with its words; with a style only that style's words, and no empty group. A word that no
     group names still has a place: the last group. */
 export function groupWords(data, org = '') {

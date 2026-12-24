@@ -136,12 +136,30 @@ test('some answers in full, as a grading sheet has them', () => {
   is('itf', 'chon-ji', 'tenets:all', 'Name the five tenets of Taekwon-Do.', 'Courtesy; Integrity; Perseverance; Self-control; Indomitable spirit');
   is('wt', 'koryo', 'koryo:kihap', 'On which movements of Koryo do you shout the kihap?', 'Movements 11 and 30');
   is('wt', 'koryo', 'koryo:test', 'Which form is always part of the Kukkiwon’s test for the 2nd poom or dan?', 'Koryo');
-  is('wt', 'koryo', 'koryo:meaning', 'What does the name Koryo stand for?', 'The Goryeo Kingdom, and the seonbae: upright, learned fighters');
+  is('wt', 'koryo', 'koryo:meaning', 'What does the name Koryo stand for?', 'The Goryeo Kingdom');
   is('itf', 'do-san', 'do-san:first', 'What is the first technique of Do-San?', 'Side block (in the lessons: Outside block)');
   is('itf', 'dan-gun', 'dan-gun:first', 'What is the first technique of Dan-Gun?', 'Guarding block (in the lessons: Knifehand block)');
   is('itf', 'yul-gok', 'yul-gok:last', 'What is the last technique of Yul-Gok?', 'Double forearm block (in the lessons: Assisted block)');
   is('wt', 'taegeuk-3', 'taegeuk-3:sign', 'What does the sign of Taegeuk 3 (Sam Jang) stand for?', 'Fire');
   is('wt', 'taegeuk-1', 'counting:all', 'Count from 1 to 10 in Korean.', 'Hana, Dul, Set, Net, Daseot, Yeoseot, Ilgop, Yeodeol, Ahop, Yeol');
+});
+
+test('another Korean name for the same technique is right too: on the screen, in the explanation and on paper', () => {
+  const both = 'Naeryeo-makgi, or Arae-makgi (in the lessons)', q = find('wt', 'taegeuk-1', 'word:naeryeo-makgi:ko'), said = askAs(q, 'say'), chosen = askAs(q, 'choose');
+  assert.deepEqual([answerText(said.answers), answerText(said.full), answerText(chosen.full)], [both, both, both]);
+  assert.deepEqual(said.answers[0].or, { text: 'Arae-makgi', ko: '아래막기', note: ' (in the lessons)' });
+  // Among four answers a longer one would give itself away: each has one name, and the other one comes with the explanation.
+  assert.equal(chosen.options[chosen.right].text, 'Naeryeo-makgi'); assert.ok(chosen.options.every((o) => !o.or));
+  assert.match(chosen.why, /Also called Arae-makgi, the name in the lessons\.$/); assert.doesNotMatch(said.why, /Also called/, 'the answer has just said it');
+  assert.match(askAs(find('wt', 'taegeuk-1', 'word:naeryeo-makgi:en'), 'say').why, /Also called Arae-makgi, the name in the lessons\.$/);
+  assert.equal(answerText(askAs(find('wt', 'taegeuk-1', 'word:an-makgi:ko'), 'say').answers), 'An-makgi, or Momtong-makgi');
+  assert.equal(answerText(askAs(find('wt', 'koryo', 'word:ageumson-ap-chigi:ko'), 'say').answers), 'Ageumson-ap-chigi, or Kaljaebi (in the lessons)');
+});
+
+test('a command is asked as a command, and no name that means two words is asked from English', () => {
+  assert.equal(find('wt', 'taegeuk-1', 'word:ba-ro:ko').ask, 'Which command means “Return”?'); assert.equal(find('wt', 'taegeuk-1', 'word:ba-ro:en').ask, 'What does the command “Ba-ro” mean?');
+  // The lessons call ITF's side block an outside block, and ITF has another block of that name.
+  assert.equal(find('itf', 'do-san', 'word:bakkat-makgi:ko'), undefined); assert.ok(find('itf', 'do-san', 'word:bakkat-makgi:en')); assert.ok(find('itf', 'do-san', 'word:yop-makgi:ko'));
 });
 
 /* ---------- where the facts come from ---------- */

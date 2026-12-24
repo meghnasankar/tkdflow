@@ -2,7 +2,7 @@
    (scripts/build-theory.mjs) and the word list (data/glossary.json), so a fact that is corrected there corrects its question.
    Also here: which questions make a round, their four answers, and the sheet for paper. No page in this file. */
 import { clash, title } from './move-quiz.js';
-import { choicesFor, groupWords, shuffle, tooClose } from './word-practice.js';
+import { alsoCalled, choicesFor, groupWords, shuffle, tooClose } from './word-practice.js';
 
 export const ROUND = 10;
 /** What is asked, in the order of a grading sheet. The page doesn't show these; the tests use them to see that each comes up. */
@@ -27,6 +27,8 @@ const english = (t) => ({ text: t.lesson ? `${t.english} (in the lessons: ${t.le
 /* A figure in the Hangul (3보맞서기 for “Sambo Matsogi”) tells which “three” is right, so it waits for the answer, as on the word page. */
 const figured = (t) => /\d/.test(t.hangul || ''), hangul = (t) => (figured(t) ? undefined : t.hangul || undefined);
 const korean = (t) => ({ text: t.term, ko: hangul(t) });
+/** “Naeryeo-makgi, or Arae-makgi (in the lessons)”: both are right. Among four answers to choose from, each has one name. */
+const names = (t) => ({ ...korean(t), or: t.alias && { text: t.alias.term, ko: t.alias.hangul, note: t.alias.lessons ? ' (in the lessons)' : '' } });
 /** What a style calls a technique of its lessons, as a word of the list. In ITF the word that has the lessons' name beside its own comes first: what the
     lessons call an outside block is a side block there, and “outside block” is another one. */
 function techniqueIn(terms, org) {
@@ -100,17 +102,18 @@ function otherPlaces(on, moves, random) {
 /* ── the words, and what is asked of everybody ── */
 function ofWords(groups, every, org, levels) {
   const out = [], times = new Map();
-  for (const t of groups.flatMap((g) => g.terms)) times.set(t.english, (times.get(t.english) || 0) + 1);
+  const heard = groups.flatMap((g) => g.terms), again = new Set(heard.map((t) => t.lesson).filter(Boolean));   // the lessons' name of one word can be the name of another
+  for (const t of heard) times.set(t.english, (times.get(t.english) || 0) + 1);
   /* A group with only a few words so far takes its wrong answers from its later words and, if that is not enough, from the group nearest to it, not from numbers and commands. */
   const words = (id) => every.find((g) => g.id === id)?.terms || [], enough = (terms) => terms.length >= 6;
   const beside = (g) => (enough(g.terms) ? g.terms : enough(words(g.id)) ? words(g.id) : [...words(g.id), ...words(NEAREST[g.id])]);
   for (const group of groups) for (const t of group.terms) {
     const near = [{ terms: beside(group) }, ...groups.filter((g) => g !== group)];
     const link = { href: `/glossary.html?org=${org}#${t.id}`, text: 'Read it in the word list' }, q = { kind: 'word', topic: `word:${t.id}`, level: levels[t.id], link, late: figured(t) ? t.hangul : undefined };
-    const why = `${t.term} means “${t.english}.”${t.lesson ? ` In the lessons: “${t.lesson}.”` : ''}${t.plain ? ` ${t.plain}` : ''}`, others = (show) => (random) => choicesFor(t, near, random).filter((c) => c !== t).map(show);
-    out.push({ ...q, id: `word:${t.id}:en`, ask: `What does “${t.term}” mean?`, ko: hangul(t), answer: english(t), why, wrong: others(english) });
-    // “One” is both Hana and Il: from English to Korean such a word would have two right answers.
-    if (times.get(t.english) === 1) out.push({ ...q, id: `word:${t.id}:ko`, ask: `What is “${t.english}” in Korean?`, answer: korean(t), why, wrong: others(korean) });
+    const why = `${t.term} means “${t.english}.”${t.lesson ? ` In the lessons: “${t.lesson}.”` : ''}${t.plain ? ` ${t.plain}` : ''}`, whole = [why, alsoCalled(t)].filter(Boolean).join(' '), others = (show) => (random) => choicesFor(t, near, random).filter((c) => c !== t).map(show);
+    out.push({ ...q, id: `word:${t.id}:en`, ask: group.id === 'commands' ? `What does the command “${t.term}” mean?` : `What does “${t.term}” mean?`, ko: hangul(t), answer: english(t), why: whole, wrong: others(english) });
+    // “One” is both Hana and Il: from English to Korean such a word would have two right answers. So would ITF's “Outside block”: the lessons give that name to its side block.
+    if (times.get(t.english) === 1 && !(org === 'itf' && again.has(t.english))) out.push({ ...q, id: `word:${t.id}:ko`, ask: group.id === 'commands' ? `Which command means “${t.english}”?` : `What is “${t.english}” in Korean?`, answer: names(t), why, choose: { answer: korean(t), full: names(t), why: whole }, wrong: others(korean) });
   }
   return out;
 }
@@ -151,8 +154,8 @@ export function questionsFor(data, glossary, org, formId) {
     `full` the answer for the list at the end, where nothing can be given away any more. */
 export function askAs(q, way, random = Math.random) {
   if (way !== 'choose') return { id: q.id, ask: q.ask, ko: q.ko, answers: q.list || [q.answer], full: q.list || [q.answer], why: q.why, late: q.late, link: q.link };
-  const { ask, answer } = { ask: q.ask, answer: q.answer, ...q.choose }, options = shuffle([answer, ...q.wrong(random)], random);
-  return { id: q.id, ask, ko: q.ko, answers: [answer], options, right: options.indexOf(answer), full: [q.choose?.full || answer], why: q.why, late: q.late, link: q.link };
+  const { ask, answer, why } = { ask: q.ask, answer: q.answer, why: q.why, ...q.choose }, options = shuffle([answer, ...q.wrong(random)], random);
+  return { id: q.id, ask, ko: q.ko, answers: [answer], options, right: options.indexOf(answer), full: [q.choose?.full || answer], why, late: q.late, link: q.link };
 }
 
 /* How many of a round's ten come from where. What one of them lacks (the first form has none before it) the others fill. An ITF grading asks more that is
@@ -237,4 +240,6 @@ export function makeSheet(questions, { number, size }) {
   return makeRound(questions, { way: 'say', size }, seeded(number)).map((q) => ({ ...askAs(q, 'say'), lines: q.lines }));
 }
 export const sheetNumber = (random = Math.random) => 1000 + Math.floor(random() * 9000);
-export const answerText = (answers) => answers.map((a) => a.text).join(answers.length > 1 && answers.some((a) => a.text.includes(' ')) ? '; ' : ', ');
+/** An answer in one line: “Naeryeo-makgi, or Arae-makgi (in the lessons)”. */
+const oneLine = ({ text: said, or }) => (or ? `${said}, or ${or.text}${or.note}` : said);
+export const answerText = (answers) => answers.map(oneLine).join(answers.length > 1 && answers.some((a) => a.text.includes(' ')) ? '; ' : ', ');

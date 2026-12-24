@@ -48,7 +48,7 @@ export function namesNote(form) {
   const plain = (ko) => ko.split(' · ').map((name) => name.replace(/^(?:왼|오른) /, ''));
   const used = poses.flatMap(([ko]) => plain(ko)).map((ko) => names.names[ko][1]);
   return {
-    text: `The Korean names and their spelling are those of Kukkiwon’s book of technical terms, or of the other texts below. ${poses.length < json('/data/form-facts.json').forms[form.id].studyPoses ? 'A pose without one has no name in them that is certain. ' : ''}${school}`,
+    text: `The Korean names and their spelling are those of Kukkiwon’s book of technical terms, or of the other texts below. ${poses.length < json('/data/form-facts.json').forms[form.id].studyPoses ? 'A pose without one has no name in them that is certain. ' : ''}${names.explained[form.id] ? `${names.explained[form.id]} ` : ''}${school}`,
     sources: Object.entries(names.sources).filter(([key]) => used.some((source) => source.includes(key))).map(([, source]) => source),
   };
 }

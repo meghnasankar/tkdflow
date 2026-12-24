@@ -17,6 +17,6 @@
  "notTenets": ["Speed", "Victory", "Flexibility", "Luck"],
  "notInOath": ["To win every match", "To earn a black belt in three years", "To learn a new pattern every month", "To break a board at every test"],
  "names": {
-  "koryo": { "stands": "The Goryeo Kingdom, and the seonbae: upright, learned fighters", "text": "The Kukkiwon says that the form stands for the seonbae: people who were strong in martial arts, upright and learned.", "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1356&menuLevel=3&menuNo=72" }
+  "koryo": { "stands": "The Goryeo Kingdom", "text": "The Kukkiwon says that the form stands for the seonbae: people who were strong in martial arts, upright and learned.", "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1356&menuLevel=3&menuNo=72" }
  }
 }

@@ -18,7 +18,7 @@ const press = (fn) => (e) => { if (!e.detail || performance.now() - changed > 40
 const button = (label, kind, click) => h('button', { type: 'button', class: `btn btn-${kind}`, on: { click: press(click) } }, label);
 /** The sentence that explains; Hangul that would have given the answer away stands at its end. */
 const explained = ({ why, late }) => [why, late && [' In Korean letters: ', h('span', { class: 'th-ko', lang: 'ko' }, late), '.']];
-const written = ({ text, ko }) => [text, ko && [' ', h('span', { class: 'th-ko', lang: 'ko' }, ko)]];
+const written = ({ text, ko, or }) => [text, ko && [' ', h('span', { class: 'th-ko', lang: 'ko' }, ko)], or && [', or ', written(or), or.note]];
 
 /* ── The choice ── */
 const formsOf = (style) => data.forms.filter((f) => f.org === style), formId = () => $('th-form').value, formNow = () => data.forms.find((f) => f.id === formId());
@@ -106,7 +106,7 @@ function pick(i) {
     b.append(h('span', { class: 'sr-only' }, n === here.right ? ' (right answer)' : ' (your answer)'));
   });
   /* The answer is named once. “Outside block” in the explanation does not name “Side block.” */
-  const answer = here.options[here.right].text, why = q.why.toLowerCase(), found = why.indexOf(answer.toLowerCase()), said = found >= 0 && !/[a-z\d]/.test(why.charAt(found - 1));
+  const full = askAs(q, 'choose'), answer = here.options[here.right].text, why = full.why.toLowerCase(), found = why.indexOf(answer.toLowerCase()), said = found >= 0 && !/[a-z\d]/.test(why.charAt(found - 1));
   const verdict = h('p', { class: 'th-verdict', tabindex: '-1' }, h('strong', { class: good ? 'is-right' : 'is-wrong' }, good ? 'Right.' : 'Not this one.'), good || said ? '' : ` The answer is “${answer}.”`, ' ', explained(q), good ? '' : ' This question comes again.');
   replaceChildren($('th-after'), verdict, place(q), h('p', { class: 'th-buttons' }, button(nextLabel(), 'primary btn-lg', next)));
   reveal(verdict, $('th-after'));

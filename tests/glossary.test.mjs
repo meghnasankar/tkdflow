@@ -52,7 +52,10 @@ test('entries use the sources’ spellings and Hangul, each with a page or an en
   // The spelling in English letters and the Hangul name the same kind of technique.
   for(const [end,ko] of Object.entries({chagi:'차기',makgi:'막기',seogi:'서기',jireugi:'지르기',chigi:'치기',sogi:'서기',jirugi:'찌르기',taerigi:'때리기',tulgi:'뚫기',matsogi:'맞서기'}))if(t.id.endsWith(`-${end}`))assert.ok(t.hangul.endsWith(ko),t.id);
  }
- assert.deepEqual(data.terms.filter(t=>t.alias).map(t=>[t.id,t.alias.term,t.alias.hangul,t.alias.english]),[['naeryeo-makgi','Arae-makgi','아래막기','low block'],['an-makgi','Momtong-makgi','몸통막기','trunk block'],['ollyeo-makgi','Eolgul-makgi','얼굴막기','face block']],'the other names the source gives');
+ assert.deepEqual(data.terms.filter(t=>t.alias).map(t=>[t.id,t.alias.term,t.alias.hangul,t.alias.english]),[['naeryeo-makgi','Arae-makgi','아래막기','low block'],['an-makgi','Momtong-makgi','몸통막기','trunk block'],['ollyeo-makgi','Eolgul-makgi','얼굴막기','face block'],['ageumson-ap-chigi','Kaljaebi','칼재비',undefined]],'the other names the source gives');
+ // `lessons`: the lessons have this name and not the entry's own (data/names-wt.json).
+ const inLessons=new Set(Object.values(JSON.parse(read('data/names-wt.json')).poses).flatMap(poses=>Object.values(poses)).flatMap(([ko])=>ko.split(' · ').map(name=>name.replace(/^(?:왼|오른) /,''))));
+ for(const t of data.terms.filter(x=>x.alias))assert.equal(t.alias.lessons===true,inLessons.has(t.alias.hangul)&&!inLessons.has(t.hangul),`${t.id}: ${t.alias.term} in the lessons`);
  assert.match(data.source.edition,/2011/);assert.doesNotMatch(JSON.stringify(data.source),/latest/i,'labelled by its vintage');
  assert.equal(new URL(data.source.url).hostname,'research.kukkiwon.or.kr');
  for(const s of Object.values(data.sources))assert.equal(new URL(s.url).protocol,'https:');
@@ -75,7 +78,7 @@ test('one glossary: no word stands there twice, each is in one group, and each f
  // “also” was the lessons' name in one version and a list of spellings in the other, and “groups” of a word were the technique finder's.
  const text=x=>typeof x==='string'&&x.trim()===x&&x!=='',list=x=>Array.isArray(x)&&x.length>0&&x.every(text)&&new Set(x).size===x.length,ids=new Set(data.terms.map(t=>t.id));
  const other=x=>Object.entries(x).every(([name,value])=>/^(?:term|hangul|english|refs)$/.test(name)?FIELDS[name](value):name==='lesson'||name==='plain'||name==='example'?value===null||FIELDS[name](value):false);
- const FIELDS={org:x=>x==='itf',itf:x=>other(x)&&x.refs.length>0,elsewhere:x=>text(x.text)&&ids.has(x.word),id:text,term:text,hangul:text,english:text,lesson:text,plain:x=>x===null||text(x),pages:Array.isArray,refs:Array.isArray,note:x=>text(x.text)&&!!data.sources[x.source]&&x.page>0,alias:x=>text(x.term)&&text(x.hangul)&&text(x.english),
+ const FIELDS={org:x=>x==='itf',itf:x=>other(x)&&x.refs.length>0,elsewhere:x=>text(x.text)&&ids.has(x.word),id:text,term:text,hangul:text,english:text,lesson:text,plain:x=>x===null||text(x),pages:Array.isArray,refs:Array.isArray,note:x=>text(x.text)&&!!data.sources[x.source]&&x.page>0,alias:x=>text(x.term)&&text(x.hangul)&&(x.english===undefined||text(x.english))&&(x.lessons===undefined||x.lessons===true),
   spellings:list,find:list,near:x=>list(x)&&x.every(id=>ids.has(id)),hand:x=>x===true,techniques:list,example:x=>x===null||(text(x.href)&&text(x.label))};
  const guide=read('scripts/build-glossary.mjs').split('*/').find(part=>part.includes('The fields of data/glossary.json'));
  for(const name of Object.keys(FIELDS))if(name!=='id')assert.ok(guide.includes(`  ${name}  `)||guide.includes('`'+name+'`'),`${name} is described`);
@@ -181,7 +184,7 @@ test('the page is generated from the data, complete without JavaScript',()=>{
  const html=renderGlossary(data);
  // Search results and shared links show the description: it names no number of words, which would soon be wrong.
  assert.doesNotMatch(JSON.parse(read('layout/pages.json')).pages.find(p=>p.file==='glossary.html').description,/\d/);
- assert.match(html,/Also called: Arae-makgi <span lang="ko">아래막기<\/span> \(low block\)/);
+ assert.match(html,/Also called: Arae-makgi <span lang="ko">아래막기<\/span> \(low block\), the name in the lessons<\/p>/);assert.match(html,/Also called: Kaljaebi <span lang="ko">칼재비<\/span>, the name in the lessons<\/p>/);
  assert.match(read('css/glossary.css'),/\.gl-ko \{[^}]*word-break: keep-all;/,'a Korean word is not split at the end of a line');
  for(const t of data.terms){
   assert.match(html,new RegExp(`<article class="gl-entry" id="${t.id}"`));

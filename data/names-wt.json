@@ -10,6 +10,9 @@
     "WTF guidelines": {"title": "World Taekwondo Federation: Poomsae Scoring Guidelines for International Referees (PDF)", "url": "https://d17nlwiklbtu7t.cloudfront.net/983/document/Poomsae_scoring_guidelines.pdf"},
     "DTU cards 2025": {"title": "German Taekwondo Union: Poomsae cards, 2025 (PDF, in German)", "url": "https://www.dtu.de/fileadmin/user_upload/Poomsae_Cards_2025.pdf"}
   },
+  "explained": {
+    "taegeuk-1": "Bandae-jireugi is a punch with the fist on the side of your front foot, and baro-jireugi with the other fist. The other lessons just say jireugi, punch."
+  },
   "stances": {
     "front": {"ko": "앞굽이", "name": "Apgubi", "also": ["Forward stance"], "source": "Kukkiwon 2011 p. 61"},
     "back": {"ko": "뒷굽이", "name": "Dwitgubi", "source": "Kukkiwon 2011 p. 62"},

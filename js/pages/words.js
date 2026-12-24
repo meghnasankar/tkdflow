@@ -3,7 +3,7 @@
    After each press the focus goes to the text that is new, so a screen reader reads it once and no live region is needed. */
 import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
-import { STYLES, choicesFor, createList, createRound, groupWords, saveStyle, savedStyle } from '../lib/word-practice.js';
+import { STYLES, alsoCalled, choicesFor, createList, createRound, groupWords, saveStyle, savedStyle } from '../lib/word-practice.js';
 
 const $ = (id) => document.getElementById(id);
 const storage = () => { try { return window.localStorage; } catch { return null; } };
@@ -23,7 +23,7 @@ const side = (t, isKorean) => (isKorean ? korean(t) : english(t));
 /** The same in a question and its answers. Hangul with a figure in it (“태극 4장”) would tell which “Taegeuk 4” is right, so it waits for the answer. */
 const asked = (t, isKorean) => side(isKorean && /\d/.test(t.hangul) ? { ...t, hangul: null } : t, isKorean);
 /** “Ap-chagi means “Front kick.”” and, where there is one, the sentence that explains it. */
-const meaning = (t) => `${t.term} means “${t.english}.”${t.lesson ? ` In the lessons: “${t.lesson}.”` : ''}${t.plain ? ` ${t.plain}` : ''}`;
+const meaning = (t) => [`${t.term} means “${t.english}.”`, t.lesson && `In the lessons: “${t.lesson}.”`, t.plain, alsoCalled(t)].filter(Boolean).join(' ');
 
 /** Show one of the three parts and put the focus on its new text, with the part's top in view. */
 function show(part, target) {
@@ -86,7 +86,7 @@ function pick(pressed) {
 }
 
 function turn() {
-  const t = round.term, answer = h('div', { class: 'wp-back-side', tabindex: '-1' }, h('p', { class: 'wp-term' }, side(t, way === 'en')), t.plain ? h('p', {}, t.plain) : null);
+  const t = round.term, answer = h('div', { class: 'wp-back-side', tabindex: '-1' }, h('p', { class: 'wp-term' }, side(t, way === 'en')), t.plain ? h('p', {}, t.plain) : null, t.alias ? h('p', {}, alsoCalled(t)) : null);
   replaceChildren($('wp-answers'), answer);
   const say = (knew) => () => { record(knew); next(); };
   replaceChildren($('wp-result'), h('p', { class: 'wp-actions' }, button('I knew it', 'primary', say(true)), button('Not yet', 'secondary', say(false))));
