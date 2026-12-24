@@ -164,6 +164,17 @@
     "bottom": 553
    }
   },
+  "practice-plan": {
+   "alt": "TKDflow: Practice plan. For a test or tournament, day by day. The figure of the lessons punches, beside a calendar page with one day marked.",
+   "inputsSha256": "bf89e1369e6d36c173fc5b9d62d978cac90d875bdd637c0a055062670807b838",
+   "imageSha256": "7410b57c6574578c8c1fbe3abb7eff089bdec285a3f30e750f568faf50c86a81",
+   "edges": {
+    "left": 732,
+    "top": 81,
+    "right": 871,
+    "bottom": 558
+   }
+  },
   "belts": {
    "alt": "TKDflow: Taekwondo belts in order. WT, ITF and ATA, white to black. The figure of the lessons in ready stance beside six belts: white, yellow, green, blue, red and black.",
    "inputsSha256": "002230e0e4ae8bf3e16d1f18f4c30fd0056485de59d1a3cd5c0f309719f6e013",

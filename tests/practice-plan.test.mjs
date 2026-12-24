@@ -1,0 +1,367 @@
+/* The practice plan for several forms until a date: what comes on which day, days that were missed, the address, what the browser keeps, the calendar file and the page. */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { installDom, settle } from './helpers/mini-dom.mjs';
+import { parseInto } from './helpers/mini-html.mjs';
+import { parseCalendar } from './helpers/ics.mjs';
+import { lessonPoses } from '../scripts/build-technique-index.mjs';
+import { partsOf } from '../js/lib/form-parts.js';
+import { readAddress as readDraw } from '../js/lib/form-draw.js';
+import { planCalendar } from '../js/lib/practice-calendar.js';
+import { prepareSite, searchSite } from '../js/lib/site-search.js';
+import { AIMS, LESSON_SECONDS, afterwards, choiceWords, isOver, linesOf, MINUTES, STATES, STORAGE_KEY, USUAL, addDays, addressOf, choiceProblem, createPlanStore, dayNumber, isDay, localDay, newPlan, partsByNumber, plainWords, planOf, practiceDays, readAddress, readPlan, setDone, spreadAgain, taskWords, whereNow, workOut } from '../js/lib/practice-plan.js';
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'), json = (p) => JSON.parse(read(p));
+const forms = json('data/forms.json'), ids = forms.map((f) => f.id), of = (id) => forms.find((f) => f.id === id);
+const FROM = '2026-12-24', all = (state, list = ids) => Object.fromEntries(list.map((id) => [id, state])), WT = ids.slice(0, 8);
+const choice = (over = {}) => ({ forms: { koryo: 'new', ...all('known', WT) }, aim: 'test', date: '2027-02-06', days: [1, 3, 5, 6], minutes: 20, from: FROM, ...over });
+const work = (over, options = {}) => workOut(choice(over), { forms, ...options });
+const RUNS = ['first', 'whole', 'self', 'trial', 'easy', 'draw'], whole = (t) => ['first', 'whole', 'self', 'trial'].includes(t.k);
+const memory = (init = {}) => { const data = new Map(Object.entries(init)); return { data, getItem: (k) => (data.has(k) ? data.get(k) : null), setItem: (k, v) => { data.set(k, String(v)); }, removeItem: (k) => { data.delete(k); } }; };
+
+/** Many different choices, the same ones each time. */
+function* choices() {
+  let seed = 7; const next = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; };
+  for (let i = 0; i < 260; i++) {
+    const count = [1, 1, 2, 4, 9, 23][next(6)], list = [...ids].sort(() => next(3) - 1).slice(0, count), days = [0, 1, 2, 3, 4, 5, 6].sort(() => next(3) - 1).slice(0, 2 + next(5)).sort();
+    const aim = Object.keys(AIMS)[next(3)];
+    yield choice({ forms: Object.fromEntries(list.map((id) => [id, STATES[next(3)]])), aim, date: aim === 'none' ? '' : addDays(FROM, 1 + next(90)), days, minutes: MINUTES[next(3)] });
+  }
+}
+
+test('the parts by number are those of the lessons', () => {
+  for (const f of forms) assert.deepEqual(partsByNumber(f.id, f.moves), partsOf(f.id, lessonPoses(f).map(({ pose }) => pose)).map(({ n, first, last }) => ({ n, first, last })), f.id);
+});
+
+test('for every choice: parts in order and before the first whole run, nothing new at the end, never longer than chosen, only on chosen days', () => {
+  for (const c of choices()) {
+    const { sessions, left, partly } = workOut(c, { forms }), name = JSON.stringify(c), learned = {}, seen = new Set();
+    assert.deepEqual(workOut(c, { forms }), { sessions, left, partly }, 'the same plan for the same choice');
+    const all = practiceDays(c, c.from), calm = all.slice(-(all.length < 3 ? 1 : Math.min(6, Math.max(2, Math.round(all.length / 6)))));   // a sixth of the days, at least two
+    sessions.forEach((s, i) => {
+      assert.ok(s.minutes <= c.minutes && s.minutes > 0 && s.minutes === s.tasks.reduce((n, t) => n + t.m, 0), `${name} ${s.day}`);
+      assert.ok(s.tasks.length <= (c.minutes === 30 ? 7 : 6), `${name}: ${s.tasks.length} lines`);
+      const dayBefore = c.date && s.day === addDays(c.date, -1);
+      assert.ok(c.days.includes(new Date(`${s.day}T12:00:00Z`).getUTCDay()) || dayBefore, name);
+      assert.ok(s.day >= c.from && (!c.date || s.day < c.date), name);
+      if (i) assert.ok(s.day > sessions[i - 1].day);
+      for (const t of s.tasks) {
+        for (const id of t.f) { assert.ok(c.forms[id] && !left.includes(id), `${name}: ${id}`); seen.add(id); }
+        if (t.k === 'learn') { assert.equal(c.forms[t.f[0]], 'new'); assert.equal(t.p, (learned[t.f[0]] || 0) + 1, name); learned[t.f[0]] = t.p; assert.ok(!calm.includes(dayNumber(s.day)), `${name}: new on ${s.day}`); }
+        if (t.k === 'join' || (t.k === 'detail' && c.forms[t.f[0]] === 'new')) assert.ok(t.p <= learned[t.f[0]], name);
+        if (RUNS.includes(t.k)) for (const id of t.f) if (c.forms[id] === 'new') assert.equal(learned[id], partsByNumber(id, of(id).moves).length, `${name}: ${id} as a whole before all its parts`);
+      }
+    });
+    for (const id of Object.keys(c.forms)) assert.ok(seen.has(id) || left.includes(id), `${name}: nothing is said about ${id}`);
+    if (partly) assert.equal(learned[partly.id], partly.to);
+    if (c.date && sessions.length) assert.ok(sessions[sessions.length - 1].day === addDays(c.date, -1) && sessions[sessions.length - 1].minutes <= 6, `${name}: the day before is there, and short`);
+  }
+});
+
+test('the last sixth of the days brings nothing new, however tight the time is', () => {
+  for (let days = 22; days <= 80; days += 1) for (const count of [5, 10, 14]) {
+    const c = choice({ forms: all('new', ids.slice(0, count)), date: addDays(FROM, days), minutes: 20, days: [1, 2, 3, 4, 5, 6] }), dates = practiceDays(c, FROM), calm = dates.slice(-Math.min(6, Math.max(2, Math.round(dates.length / 6))));
+    for (const s of workOut(c, { forms }).sessions) assert.ok(!s.tasks.some((t) => t.k === 'learn') || !calm.includes(dayNumber(s.day)), `${days} days, ${count} forms: new on ${s.day}`);
+  }
+});
+
+test('a new part comes again on the next practice day; the whole form after a day and then at growing distances', () => {
+  const { sessions } = work({ forms: { koryo: 'new', ...all('known', WT) } });
+  sessions.forEach((s, i) => { for (const t of s.tasks) if (t.k === 'learn') assert.ok(sessions[i + 1].tasks.some((x) => (x.k === 'join' && x.p === t.p) || (x.k === 'first' && x.f.includes('koryo'))), s.day); });
+  const runs = (id) => sessions.filter((s) => s.tasks.some((t) => whole(t) && t.f.includes(id))).map((s) => dayNumber(s.day)), gaps = (list) => list.slice(1).map((d, i) => d - list[i]);
+  const learned = dayNumber(sessions.filter((s) => s.tasks.some((t) => t.k === 'learn')).pop().day);
+  assert.equal(runs('koryo')[0] - learned, 2, 'the first whole run: the practice day after the last part');
+  const known = gaps(runs('taegeuk-1')).slice(0, 3);
+  assert.ok(known[0] >= 3 && known[1] >= known[0] && known[2] >= known[0], String(known));
+});
+
+test('a form with gaps: find them, practice them the next time, then the whole form', () => {
+  const { sessions } = work({ forms: { 'taegeuk-3': 'gaps' }, aim: 'tournament', date: '2027-01-07', minutes: 10 }), kinds = sessions.map((s) => s.tasks.filter((t) => t.k !== 'words').map((t) => t.k));
+  assert.deepEqual([kinds[0], kinds[1], kinds[2][0]], [['check'], ['mend'], 'whole']);
+  assert.deepEqual(kinds.slice(-2), [['trial'], ['easy']]);
+});
+
+test('the parts with gaps come on three days, before anything that only fills the time, and the student is told to write down what to look for', () => {
+  const plan = { forms: { 'taegeuk-3': 'gaps' }, aim: 'tournament', date: '2027-01-07', minutes: 10 }, { sessions } = work(plan), at = (list, k) => list.flatMap((s, i) => (s.tasks.some((t) => t.k === k) ? [i] : []));
+  assert.deepEqual(at(sessions, 'mend'), [1, 2, 3]); assert.deepEqual(at(sessions, 'whole').slice(0, 1), [2], 'the first whole run stays where it was');
+  const total = (k) => sessions.flatMap((s) => s.tasks).filter((t) => t.k === k).reduce((n, t) => n + t.m, 0); assert.ok(total('mend') > total('words'), `${total('mend')} and ${total('words')} minutes`);
+  // The marks of “Test yourself” are gone when the tab is closed, so the next day needs the numbers on paper.
+  const words = (k) => plainWords(taskWords({ k, f: ['taegeuk-3'], m: 5 }, forms)); assert.match(words('check'), /write down its movement number/); assert.match(words('mend'), /the numbers you wrote down/);
+  // What was done counts after the days are spread again.
+  let kept = newPlan(choice(plan)); for (const s of sessions.slice(0, 3)) kept = setDone(kept, s.day, true);
+  assert.equal(planOf(spreadAgain(kept, '2026-12-29', forms), forms).sessions.filter((s) => !s.done).flatMap((s) => s.tasks).filter((t) => t.k === 'mend').length, 1);
+  // Practicing the parts again does not bring the whole form back sooner.
+  const often = work({ ...plan, days: [1, 2, 3, 4, 5, 6], minutes: 20 }).sessions.filter((s) => s.tasks.some(whole)).map((s) => dayNumber(s.day)); assert.ok(often[1] - often[0] >= 3, String(often));
+  // Several forms with gaps, and time for them: each one three times, never twice on a day.
+  const many = work({ forms: all('gaps', WT.slice(0, 3)) }).sessions.map((s) => s.tasks.filter((t) => t.k === 'mend').flatMap((t) => t.f)); for (const ids of many) assert.equal(new Set(ids).size, ids.length);
+  for (const id of WT.slice(0, 3)) assert.equal(many.flat().filter((x) => x === id).length, 3, id);
+});
+
+test('the minutes hold beside the real length of the lessons', () => {
+  assert.deepEqual(Object.keys(LESSON_SECONDS).sort(), [...ids].sort());
+  const minutesOf = (over, k) => work(over).sessions.flatMap((s) => s.tasks).filter((t) => t.k === k && t.f.length === 1).map((t) => t.m), lengths = [];
+  for (const f of forms) {
+    const { duration, chapters } = json(`data/narration/${f.id}.json`), over = { forms: { [f.id]: 'new' }, date: '2027-03-06' }; lengths.push(duration);
+    assert.ok(Math.abs(LESSON_SECONDS[f.id] - duration) < 1, `${f.id}: ${duration}`);
+    const [first] = minutesOf(over, 'first'); assert.ok(first * 60 >= duration + 60 && first <= 10, `${f.id}: the lesson once and a minute without it, in ${first} minutes`);
+    for (const { poses: [from, to] } of partsOf(f.id, lessonPoses(f).map(({ pose }) => pose))) {   // a part with the lesson twice, and as long without it
+      const part = (chapters[to + 1]?.start ?? duration) - chapters[from].start; assert.ok(minutesOf(over, 'learn')[0] * 60 >= part * 4 && minutesOf(over, 'detail')[0] * 60 >= part * 2, `${f.id}: ${part}`);
+    }
+  }
+  // Nobody has time to play whole lessons for the forms that are repeated: the words say what to look at instead.
+  for (const task of [{ k: 'whole', f: ['koryo'] }, { k: 'join', f: ['koryo'], p: 5 }]) assert.match(plainWords(taskWords(task, forms)), /from memory, then look up only what you forgot: /);
+  assert.deepEqual([Math.min(...lengths), Math.max(...lengths)].map((s) => Math.round(s / 60)), read('practice-plan.html').match(/A whole lesson plays for about (\d) to (\d) minutes/).slice(1).map(Number));
+});
+
+test('a plan is over when its day has come, or without a date when all is checked off; what was learned in it is known for the next one', () => {
+  const finish = (plan) => planOf(plan, forms).sessions.reduce((p, s) => setDone(p, s.day, true), plan), plan = finish(newPlan(choice({ forms: { koryo: 'new', 'taegeuk-3': 'gaps', 'taegeuk-1': 'known' } })));
+  assert.deepEqual(['2027-02-05', '2027-02-06', '2027-06-01'].map((day) => isOver(plan, day, forms)), [false, true, true]);
+  const open = newPlan(choice({ aim: 'none', date: '' })); assert.deepEqual([isOver(open, '2027-06-01', forms), isOver(finish(open), FROM, forms)], [false, true]);
+  assert.deepEqual(afterwards(plan, forms), { koryo: 'known', 'taegeuk-1': 'known', 'taegeuk-3': 'known' });
+  assert.deepEqual(afterwards({ ...plan, done: plan.done.slice(0, 2) }, forms), { koryo: 'new', 'taegeuk-1': 'known', 'taegeuk-3': 'gaps' }, 'two days are not enough');
+});
+
+test('too little time: what cannot be learned to its end waits, what is known stays, and the page can say so', () => {
+  const week = work({ forms: all('new'), date: '2026-12-31' });
+  assert.equal(week.sessions.length, 4); assert.equal(week.left.length, 22); assert.ok(!week.left.includes('taegeuk-1'), 'the first form of the list is learned');
+  const known = work({ forms: all('known'), date: '2026-12-31' }); assert.ok(known.left.length > 0 && known.left.length < 12);
+  assert.deepEqual(work({ forms: { koryo: 'new' }, date: '2026-12-31', minutes: 10 }).partly, { id: 'koryo', to: 2 });
+  const oneDay = work({ forms: { koryo: 'new', 'taegeuk-8': 'known' }, date: '2026-12-25' });
+  assert.deepEqual(oneDay.sessions.map((s) => [s.day, s.tasks.map((t) => [t.k, t.f])]), [[FROM, [['easy', ['taegeuk-8']]]]]); assert.deepEqual(oneDay.left, ['koryo']);
+  assert.deepEqual(work({ forms: { koryo: 'new' }, date: '2026-12-25' }), { sessions: [], left: ['koryo'], partly: null });
+  assert.deepEqual(work({ date: '2026-12-01' }), { sessions: [], left: [], partly: null }, 'a day that has passed');
+  const long = work({ date: '2027-12-01' }); assert.equal(long.sessions[0].day >= addDays('2027-12-01', -84), true, 'at most twelve weeks');
+});
+
+test('days of the calendar: leap day, change of the clocks, other time zones', () => {
+  assert.ok(isDay('2028-02-29') && !isDay('2027-02-29') && !isDay('2027-13-01') && !isDay('2027-2-1') && !isDay(null) && !isDay('1999-01-01'));
+  assert.equal(addDays('2028-02-28', 1), '2028-02-29'); assert.equal(addDays('2027-03-13', 1), '2027-03-14'); assert.equal(addDays('2027-03-14', 1), '2027-03-15');
+  const leap = work({ from: '2028-02-14', date: '2028-03-11', days: [2, 5] }).sessions.map((s) => s.day); assert.ok(leap.includes('2028-02-29')); assert.equal(new Set(leap).size, leap.length);
+  // The same choice in three places of the world, over the change of the clocks on March 14 and 28.
+  const code = `import {workOut,localDay} from './js/lib/practice-plan.js';import {readFileSync} from 'node:fs';const forms=JSON.parse(readFileSync('data/forms.json'));
+    console.log(JSON.stringify([workOut(${JSON.stringify(choice({ from: '2027-03-01', date: '2027-04-03' }))},{forms}),localDay(new Date('2027-03-14T11:30:00Z'))]))`;
+  const at = (TZ) => JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', code], { cwd: new URL('..', import.meta.url), env: { ...process.env, TZ }, encoding: 'utf8' }));
+  const [york, auckland, honolulu] = ['America/New_York', 'Pacific/Auckland', 'Pacific/Honolulu'].map(at);
+  assert.deepEqual(york[0], auckland[0]); assert.deepEqual(york[0], honolulu[0]); assert.deepEqual([york[1], auckland[1], honolulu[1]], ['2027-03-14', '2027-03-15', '2027-03-14']);
+});
+
+test('missed days: the rest is spread over the days that are left, and nothing that was learned comes as new', () => {
+  let plan = newPlan(choice()); const before = planOf(plan, forms).sessions;
+  for (const s of before.slice(0, 3)) plan = setDone(plan, s.day, true);
+  const today = '2027-01-10'; assert.equal(whereNow(planOf(plan, forms), today).missed, before.filter((s) => s.day < today).length - 3);
+  plan = spreadAgain(plan, today, forms); const after = planOf(plan, forms);
+  assert.equal(whereNow(after, today).missed, 0); assert.equal(after.sessions.filter((s) => s.done).length, 3);
+  assert.deepEqual(after.sessions.filter((s) => !s.done).flatMap((s) => s.tasks).filter((t) => t.k === 'learn').map((t) => t.p), [4, 5, 6]);
+  assert.ok(after.sessions.filter((s) => !s.done).every((s) => s.day >= today && s.day < '2027-02-06'));
+  assert.deepEqual(after.left, []); assert.deepEqual(readPlan(JSON.stringify({ version: 1, ...plan })), plan, 'it survives the storage');
+  // Done today, and a day done early: both count, and the new plan begins tomorrow.
+  const first = planOf(plan, forms).sessions.find((s) => !s.done); plan = setDone(plan, first.day, true);
+  const again = spreadAgain(plan, first.day, forms); assert.equal(again.start, addDays(first.day, 1)); assert.equal(again.kept.length, 4);
+  const early = spreadAgain(setDone(newPlan(choice()), before[2].day, true), FROM, forms); assert.equal(early.kept[0].d, FROM); assert.equal(early.start, addDays(FROM, 1));
+  assert.deepEqual(planOf(spreadAgain(newPlan(choice()), '2027-03-01', forms), forms).sessions, [], 'after the day nothing is left');
+  assert.ok(planOf(spreadAgain(newPlan(choice({ aim: 'none', date: '' })), '2027-03-01', forms), forms).sessions.length > 10, 'without a date, four weeks from today');
+});
+
+test('the address gives the same choice back; anything else in it is left out', () => {
+  for (const c of choices()) { const asked = readAddress(addressOf(c), FROM); assert.deepEqual(asked, { choice: c, whole: true, over: false }); }
+  assert.equal(addressOf(choice()), `?new=koryo&known=${WT.join('.')}&for=test&date=2027-02-06&days=1356&minutes=20&from=2026-12-24`);
+  assert.equal(readAddress('', FROM), null); assert.equal(readAddress('?new=nonsense.constructor.__proto__', FROM), null);
+  const plain = readAddress('?new=koryo', FROM); assert.equal(plain.whole, false); assert.deepEqual(plain.choice, { forms: { koryo: 'new' }, aim: 'test', date: '', days: [...USUAL.days], minutes: 20, from: FROM });
+  assert.equal(readAddress('?for=tournament', FROM).choice.aim, 'tournament');
+  for (const bad of ['days=9', 'days=0123456', 'days=11', 'minutes=9999', 'minutes=-10', 'for=constructor', 'date=2027-02-30', 'date=<b>', 'from=9999-99-99']) {
+    const { choice: c } = readAddress(`?known=koryo&date=2027-02-06&from=${FROM}&${bad}`.replace(/(date=2027-02-06&)(.*date=)/, '$2').replace(/from=2026-12-24&(from=)/, '$1'), FROM);
+    assert.ok(MINUTES.includes(c.minutes) && c.days.length >= 2 && c.days.length <= 6 && Object.hasOwn(AIMS, c.aim) && (c.date === '' || isDay(c.date)) && c.from === FROM, bad);
+  }
+  assert.doesNotThrow(() => readAddress(`?new=${'koryo.'.repeat(1e5)}`, FROM));
+  assert.equal(readAddress(addressOf(choice()), '2027-01-05').choice.from, '2027-01-05', 'a plan that has begun begins today for whoever opens it');
+  const over = readAddress(addressOf(choice()), '2027-02-06'); assert.deepEqual([over.whole, over.over, over.choice.date], [false, true, '']);
+  assert.deepEqual(['2026-12-23', FROM, '2028-06-01', '', '2027-01-01'].map((date) => choiceProblem(choice({ date }), FROM)), ['past', 'today', 'far', 'date', '']);
+  assert.equal(choiceProblem(choice({ forms: {} }), FROM), 'forms'); assert.equal(choiceProblem(choice({ days: [1] }), FROM), 'days');
+});
+
+test('storage: refused, full, broken', () => {
+  const plan = setDone(newPlan(choice()), '2026-12-25', true), good = memory(), store = createPlanStore(() => good);
+  assert.ok(store.save(plan)); assert.deepEqual(store.load(), plan); assert.ok(store.clear()); assert.equal(store.load(), null); assert.equal(store.state, 'ok');
+  const refused = createPlanStore(() => { throw new Error('refused'); }); assert.equal(refused.load(), null); assert.equal(refused.save(plan), false); assert.equal(refused.state, 'refused');
+  const full = createPlanStore(() => ({ getItem: () => null, setItem() { throw new Error('full'); } })); assert.equal(full.load(), null); assert.equal(full.save(plan), false); assert.equal(full.state, 'refused');
+  const whole = JSON.parse(JSON.stringify({ version: 1, ...plan }));
+  for (const text of ['', '{', 'null', '[]', '{"version":2}', JSON.stringify({ ...whole, start: 'x' }), JSON.stringify({ ...whole, choice: { ...whole.choice, forms: { x: 'new' } } }), JSON.stringify({ ...whole, choice: { ...whole.choice, minutes: 1e9 } })]) {
+    const broken = createPlanStore(() => memory({ [STORAGE_KEY]: text })); assert.equal(broken.load(), null, text); assert.equal(broken.state, 'broken', text);
+  }
+  const odd = readPlan(JSON.stringify({ ...whole, done: ['2026-12-25', 5, null, '<b>'], kept: [{ d: '2026-12-24', t: [{ k: 'learn', f: ['koryo'], p: 99, m: 5 }, { k: 'whole', f: ['koryo', 'x'], m: 3 }, { k: '__proto__', f: [], m: 1 }] }, null] }));
+  assert.deepEqual([odd.done, odd.kept], [['2026-12-25'], [{ d: '2026-12-24', t: [{ k: 'whole', f: ['koryo'], m: 3 }] }]]);
+  assert.doesNotThrow(() => planOf(odd, forms));
+});
+
+test('every link of every task leads to something that exists', () => {
+  const groups = json('data/glossary.json').groups.map((g) => g.id), draws = json('data/form-draws.json'), kinds = new Set();
+  for (const c of choices()) for (const s of workOut(c, { forms }).sessions) for (const t of s.tasks) {
+    kinds.add(t.k); const pieces = taskWords(t, forms, c.aim); assert.ok(plainWords(pieces).length > 10); assert.doesNotMatch(plainWords(pieces), /undefined|null|!/);
+    for (const { href } of pieces.filter((p) => p.href)) {
+      const url = new URL(href, 'https://tkdflow.com'), file = url.pathname.slice(1); assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), href);
+      if (url.hash === '#player') assert.match(read(file), /id="player"/);
+      if (url.searchParams.has('part')) assert.match(read(file), new RegExp(`value="part-${url.searchParams.get('part')}"`), href);
+      if (url.searchParams.has('group')) assert.ok(groups.includes(url.searchParams.get('group')), href);
+      if (file === 'form-draw.html') { const asked = readDraw(url.search, draws, ids); assert.deepEqual([asked.list, asked.count, asked.forms.length], ['own', 2, t.f.length]); }
+    }
+  }
+  assert.deepEqual([...kinds].sort(), ['check', 'detail', 'draw', 'easy', 'first', 'join', 'learn', 'mend', 'self', 'theory', 'trial', 'whole', 'words']);
+});
+
+test('parts looked at closely share one line of the day', () => {
+  const lines = linesOf([{ k: 'detail', f: ['koryo'], p: 1, m: 4 }, { k: 'whole', f: ['taegeuk-1'], m: 3 }, { k: 'detail', f: ['taegeuk-2'], p: 3, m: 4 }], forms, 'test').map(plainWords);
+  assert.deepEqual(lines, ['Slowly, with clean stances: Koryo, part 1 and Taegeuk 2, part 3', 'Whole form from memory, then look up only what you forgot: Taegeuk 1']);
+});
+
+test('the calendar file has the days still to come and the test', () => {
+  const plan = planOf(setDone(newPlan(choice()), '2026-12-25', true), forms), { events } = parseCalendar(planCalendar(plan, choice(), forms, '2026-12-25', new Date('2026-12-25T10:00:00Z')));
+  assert.equal(events.length, plan.sessions.length); assert.equal(events[0].start, '2026-12-26'); assert.equal(events[events.length - 1].start, '2027-02-06');
+  assert.equal(planCalendar({ sessions: [] }, choice(), forms, FROM), null);
+});
+
+/* ---------- the page ---------- */
+const html = read('practice-plan.html'), main = html.slice(html.indexOf('<main'), html.indexOf('</main>') + 7);
+let run = 0;
+async function open(query = '', { storage = memory(), confirm = () => true, today } = {}) {
+  const env = installDom({ url: `https://tkdflow.com/practice-plan.html${query}`, fetch: async (url) => new Response(read(String(url).slice(1))) }), before = ['localStorage', 'confirm', 'navigator', 'Date'].map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]);
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, get: () => { if (storage) return storage; throw new DOMException('refused', 'SecurityError'); } });
+  globalThis.confirm = confirm; Object.defineProperty(globalThis, 'navigator', { configurable: true, value: {} });
+  if (today) { const Real = Date; globalThis.Date = class extends Real { constructor(...a) { super(...(a.length ? a : [`${today}T12:00:00`])); } static now() { return new Real(`${today}T12:00:00`).getTime(); } }; }
+  parseInto(env.doc, env.doc.body, main);
+  await import(`../js/pages/practice-plan.js?run=${++run}`); await settle(6);
+  const $ = (id) => env.doc.getElementById(id), fire = (el, type = 'change') => el.dispatchEvent(env.event(type, { bubbles: true }));
+  return { ...env, $, fire, storage, kept: () => readPlan(storage.getItem(STORAGE_KEY)), tick: (key) => { const box = env.doc.querySelector(`[data-fk="${key}"]`); box.checked = !box.checked; fire(box); }, text: (id) => $(id).textContent.replace(/\u00a0/g, ' '),
+    done: () => { env.restore(); for (const [k, d] of before) if (d) Object.defineProperty(globalThis, k, d); else delete globalThis[k]; } };
+}
+
+test('the page: choose, make the plan, check off, miss days, spread again', async () => {
+  const storage = memory(); let p = await open('', { storage, today: FROM });
+  try {
+    assert.ok(p.$('pp-plan').hidden && !p.$('pp-setup').hidden);
+    p.$('pp-setup').dispatchEvent(p.event('submit', {})); assert.match(p.text('pp-problem'), /Choose at least one form/);
+    p.$('pp-form').value = 'koryo'; p.fire(p.$('pp-form')); assert.match(p.text('pp-count'), /^1 form chosen/);
+    for (const v of ['one', 'all']) p.$(`pp-reach-${v}`).checked = v === 'all'; p.fire(p.$('pp-reach-all')); assert.match(p.text('pp-count'), /^9 forms chosen/);
+    p.$('pp-setup').dispatchEvent(p.event('submit', {})); assert.match(p.text('pp-problem'), /Choose the date/); assert.ok(p.doc.activeElement === p.$('pp-date'));
+    for (const day of [1, 3]) { p.$(`pp-day-${day}`).checked = false; p.fire(p.$(`pp-day-${day}`)); }
+    p.$('pp-day-5').checked = false; p.fire(p.$('pp-day-5')); assert.equal(p.$('pp-day-5').checked, true, 'at least two days stay'); assert.match(p.text('pp-days-said'), /at least two/);
+    for (const day of [1, 3]) { p.$(`pp-day-${day}`).checked = true; p.fire(p.$(`pp-day-${day}`)); }
+    p.$('pp-date').value = '2027-02-06'; p.$('pp-setup').dispatchEvent(p.event('submit', {}));
+    assert.ok(!p.$('pp-plan').hidden && p.$('pp-setup').hidden); assert.ok(p.doc.activeElement === p.$('pp-plan-title'));
+    assert.equal(p.text('pp-sum'), 'Belt test on Saturday, February 6, 2027 · 9 forms · 4 days a week, up to 20 minutes'); assert.deepEqual(p.kept(), newPlan(choice()));
+    assert.match(p.text('pp-today'), /No practice today.*Next: Friday, December 25/); assert.equal(p.location.search, '', 'the address says nothing about the plan');
+  } finally { p.done(); }
+  p = await open('', { storage, today: '2026-12-25' });
+  try { assert.match(p.text('pp-today'), /^Today/); p.tick('today'); assert.match(p.text('pp-today'), /^Today’s practice is done/); assert.deepEqual(p.kept().done, ['2026-12-25']); assert.equal(p.doc.querySelector('[data-fk="day:2026-12-25"]').checked, true, 'the list shows it too'); } finally { p.done(); }
+  p = await open('', { storage, today: '2027-01-04' });
+  try {
+    assert.match(p.text('pp-today'), /5 practice days are not checked off/); p.doc.querySelector('[data-fk="spread"]').click();
+    assert.doesNotMatch(p.text('pp-today'), /not checked off/); assert.match(p.text('pp-said'), /spread over the days that are left/); assert.equal(p.kept().start, '2027-01-04'); assert.equal(p.kept().kept.length, 1);
+    assert.match(p.text('pp-today'), /Koryo, part 2/, 'part 1 is learned');
+    // Changed choices keep what is done.
+    p.$('pp-change').click(); p.$('pp-minutes-30').checked = true; p.fire(p.$('pp-minutes-30')); p.$('pp-date').value = '2027-02-06'; p.$('pp-setup').dispatchEvent(p.event('submit', {}));
+    assert.equal(p.kept().choice.minutes, 30); assert.equal(p.kept().kept.length, 1);
+    p.$('pp-delete').click(); assert.equal(storage.getItem(STORAGE_KEY), null); assert.ok(!p.$('pp-setup').hidden);
+  } finally { p.done(); }
+});
+
+test('the page: a plan from a link replaces nothing by itself', async () => {
+  const own = newPlan(choice({ forms: { 'do-san': 'new' } })), storage = memory({ [STORAGE_KEY]: JSON.stringify({ version: 1, ...own }) }), asked = []; let p = await open(addressOf(choice()), { storage, today: FROM, confirm: (t) => { asked.push(t); return asked.length > 1; } });
+  try {
+    assert.equal(p.text('pp-plan-title'), 'A plan somebody sent you'); assert.equal(p.doc.querySelectorAll('#pp-plan input[type="checkbox"]').length, 0); assert.deepEqual(p.kept(), own);
+    p.$('pp-got-use').click(); assert.deepEqual(p.kept(), own, 'the visitor said no'); p.$('pp-got-use').click(); assert.deepEqual(p.kept(), newPlan(choice())); assert.equal(p.location.search, ''); assert.equal(p.text('pp-plan-title'), 'Your plan');
+  } finally { p.done(); }
+  p = await open('?new=yul-gok', { storage: memory(), today: FROM });
+  try { assert.ok(!p.$('pp-setup').hidden); assert.match(p.text('pp-count'), /^1 form/); assert.equal(p.$('pp-new-yul-gok').checked, true); } finally { p.done(); }
+});
+
+test('the page: a link that names a form or a purpose leaves the own plan as it is', async () => {
+  const own = setDone(newPlan(choice()), '2026-12-25', true), text = JSON.stringify({ version: 1, ...own }), go = (query, today = '2026-12-26', storage = memory({ [STORAGE_KEY]: text })) => open(query, { storage, today });
+  for (const query of ['?new=koryo', '?for=tournament', addressOf(choice({ from: '2026-10-01', date: '2026-12-01' }))]) {
+    const p = await go(query); try { assert.ok(!p.$('pp-plan').hidden && p.$('pp-setup').hidden, query); assert.match(p.text('pp-sum'), /9 forms/); assert.match(p.text('pp-said'), /own plan|already have a plan/); assert.equal(p.storage.getItem(STORAGE_KEY), text); } finally { p.done(); }
+  }
+  let p = await go('?new=keumgang');
+  try {
+    assert.ok(!p.$('pp-setup').hidden); assert.match(p.text('pp-over'), /already have a plan\. Keumgang is added/); assert.match(p.text('pp-count'), /^10 forms chosen/); assert.equal(p.$('pp-date').value, '2027-02-06'); assert.equal(p.$('pp-known-taegeuk-4').checked, true);
+    p.$('pp-setup').dispatchEvent(p.event('submit', {})); assert.deepEqual(p.kept().choice.forms, { ...own.choice.forms, keumgang: 'new' }); assert.equal(p.kept().kept.length, 1, 'what is done stays');
+  } finally { p.done(); }
+  p = await go('?new=keumgang', '2027-02-10'); try { assert.match(p.text('pp-count'), /^1 form chosen/, 'the old plan is over: the link begins a new one'); assert.equal(p.text('pp-setup-title'), 'Make a new plan'); } finally { p.done(); }
+});
+
+test('the page: after the day of the plan a new one begins without the old days', async () => {
+  let plan = newPlan(choice()); for (const s of planOf(plan, forms).sessions) plan = setDone(plan, s.day, true);
+  const p = await open('', { storage: memory({ [STORAGE_KEY]: JSON.stringify({ version: 1, ...plan }) }), today: '2027-06-01' });
+  try {
+    assert.match(p.text('pp-today'), /The day has passed.*takes the place of this one/); assert.equal(p.text('pp-change'), 'Make a new plan'); p.$('pp-change').click();
+    assert.equal(p.$('pp-known-koryo').checked, true, 'Koryo was learned'); assert.equal(p.$('pp-date').value, ''); assert.equal(p.text('pp-make'), 'Make my plan');
+    p.$('pp-form').value = 'keumgang'; p.fire(p.$('pp-form')); p.$('pp-date').value = '2027-07-01'; p.$('pp-setup').dispatchEvent(p.event('submit', {}));
+    assert.deepEqual([p.kept().start, p.kept().kept, p.kept().done], ['2027-06-01', [], []]); assert.match(p.text('pp-weeks'), /^Week 1Jun/); assert.doesNotMatch(p.text('pp-weeks'), /Dec/); assert.equal(p.text('pp-change'), 'Change the plan');
+  } finally { p.done(); }
+});
+
+test('the page: without a date the days go on from today, and the words say so', async () => {
+  const p = await open('', { storage: memory({ [STORAGE_KEY]: JSON.stringify({ version: 1, ...setDone(newPlan(choice({ aim: 'none', date: '' })), '2026-12-25', true) }) }), today: '2027-01-18' });
+  try {
+    assert.match(p.text('pp-sum'), /^Four weeks from December 24, no date yet/); assert.match(p.text('pp-today'), /go on from today\. The plan is then four weeks long again/); assert.doesNotMatch(p.text('pp-today'), /days that are left/);
+    const button = p.doc.querySelector('[data-fk="spread"]'); assert.equal(button.textContent, 'Go on from today'); button.click();
+    assert.match(p.text('pp-said'), /four weeks long, from Monday, January 18/); assert.match(p.text('pp-sum'), /^Four weeks from January 18, no date yet/); assert.equal(planOf(p.kept(), forms).sessions.at(-1).day <= '2027-02-14', true);
+  } finally { p.done(); }
+  assert.match(choiceWords(choice({ aim: 'none', date: '' })), /^Four weeks from December 24/);
+});
+
+test('the page: whoever changes a plan finds the boxes for single forms open, and reads what the list does', async () => {
+  const p = await open('', { storage: memory({ [STORAGE_KEY]: JSON.stringify({ version: 1, ...newPlan(choice()) }) }), today: FROM });
+  try {
+    p.$('pp-change').click(); assert.ok(p.$('pp-single').open && !p.$('pp-replaces').hidden); assert.equal(p.$('pp-form').getAttribute('aria-describedby'), 'pp-replaces');
+    p.$('pp-one-keumgang').checked = true; p.fire(p.$('pp-one-keumgang')); assert.match(p.text('pp-count'), /^10 forms chosen/);
+    p.$('pp-delete').click(); assert.ok(!p.$('pp-single').open && p.$('pp-replaces').hidden, 'nothing is chosen in a first plan');
+  } finally { p.done(); }
+});
+
+test('on paper a long plan leaves out the explanations, so that two sheets are enough', async () => {
+  const p = await open(addressOf(choice()), { today: FROM });
+  try { assert.ok([...p.doc.querySelectorAll('.pp-aside')].some((el) => el.textContent === ', then look up only what you forgot')); } finally { p.done(); }
+  const css = read('css/practice-plan.css'); assert.match(css.slice(css.indexOf('@media print')), /\.pp-many \.pp-aside \{ display: none; \}/);
+});
+
+test('the page: refused storage, another tab, and a kept plan that cannot be read', async () => {
+  let p = await open(addressOf(choice()), { storage: null, today: FROM });
+  try { p.$('pp-got-use').click(); assert.match(p.text('pp-kept'), /does not keep your plan/); p.tick('day:2026-12-25'); assert.equal(p.doc.querySelector('[data-fk="day:2026-12-25"]').checked, true); p.tick('day:2026-12-26'); assert.equal(p.doc.querySelector('[data-fk="day:2026-12-25"]').checked, true, 'the first checkmark is still there'); assert.match(p.location.search, /^\?new=koryo/, 'a reload finds the choices'); } finally { p.done(); }
+  const storage = memory({ [STORAGE_KEY]: JSON.stringify({ version: 1, ...newPlan(choice()) }) }); p = await open('', { storage, today: FROM });
+  try {
+    storage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, ...setDone(newPlan(choice()), '2026-12-25', true) })); p.tick('day:2026-12-26'); assert.deepEqual(p.kept().done, ['2026-12-25', '2026-12-26'], 'the checkmark of the other tab stays');
+    const other = newPlan(choice({ minutes: 10 })); storage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, ...other })); p.tick('day:2026-12-28'); assert.deepEqual(p.kept(), other); assert.match(p.text('pp-said'), /changed in another tab/);
+  } finally { p.done(); }
+  // Full: the browser still has the old plan, but what is on the page counts.
+  const full = memory({ [STORAGE_KEY]: JSON.stringify({ version: 1, ...newPlan(choice()) }) }); full.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; p = await open('', { storage: full, today: FROM });
+  try { p.tick('day:2026-12-25'); p.tick('day:2026-12-26'); assert.deepEqual(['25', '26'].map((d) => p.doc.querySelector(`[data-fk="day:2026-12-${d}"]`).checked), [true, true]); assert.match(p.text('pp-kept'), /does not keep your plan/); } finally { p.done(); }
+  const broken = memory({ [STORAGE_KEY]: '{' }); p = await open('', { storage: broken, today: FROM });
+  try { assert.match(p.text('pp-over'), /cannot be read/); assert.equal(broken.getItem(STORAGE_KEY), '{'); } finally { p.done(); }
+});
+
+test('without JavaScript the general plan is there, and nothing that does not work', () => {
+  for (const id of ['pp-plan', 'pp-setup']) assert.match(main, new RegExp(`id="${id}"[^>]* hidden>`));
+  assert.match(main, /<noscript>[^]*?href="#pp-general"/); assert.match(main, /Your instructor’s plan comes first/);
+  const general = main.slice(main.indexOf('id="pp-general"')); assert.ok((general.match(/<li>/g) || []).length >= 7);
+  for (const url of ['https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5780548/', 'https://doi.org/10.1080/02701367.1988.10609373']) assert.ok(general.includes(`href="${url}"`));
+  assert.deepEqual([...main.slice(main.indexOf('id="pp-form"'), main.indexOf('</select>')).matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]), ids);
+});
+
+test('ways to the page', () => {
+  const link = (page, href) => assert.ok(read(page).includes(`href="${href}"`), `${page}: ${href}`);
+  link('belt-test.html', '/practice-plan.html'); link('first-tournament.html', '/practice-plan.html?for=tournament'); link('koryo.html', '/practice-plan.html?new=koryo'); link('about.html', '/practice-plan.html');
+  assert.ok(json('data/community.json').posts.some((post) => post.url === 'practice-plan.html'));
+  const site = prepareSite(json('data/search-index.json'));
+  for (const q of ['practice plan', 'how to learn a form in two weeks', 'plan for black belt test', 'learn all taegeuk forms']) assert.match(searchSite(site, q).groups.find((g) => g.id === 'pages')?.items[0].href || '', /^\/practice-plan\.html/, q);
+});
+
+test('the page: the list of my school, up to a level; its last level is new, the ones before are known', async () => {
+  const school = JSON.stringify({ version: 1, rev: 1, levels: [{ label: 'White belt', forms: [{ lesson: 'chon-ji' }] }, { label: 'Yellow belt', forms: [{ lesson: 'dan-gun' }, { name: 'Our own form' }] }] }), storage = memory({ 'tkdflow.schoolForms.v1': school });
+  let p = await open('', { storage, today: FROM });
+  try {
+    assert.equal(p.$('pp-school').hidden, false); assert.match(p.text('pp-level'), /White belt \(1 form\).*Yellow belt \(2 forms\)/);
+    p.$('pp-level').value = '1'; p.$('pp-take').click(); assert.equal(p.$('pp-known-chon-ji').checked, true); assert.equal(p.$('pp-new-dan-gun').checked, true); assert.equal(storage.getItem('tkdflow.schoolForms.v1'), school, 'only read');
+  } finally { p.done(); }
+  p = await open('', { today: FROM }); try { assert.equal(p.$('pp-school').hidden, true); } finally { p.done(); }
+});

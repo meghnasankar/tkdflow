@@ -43,6 +43,8 @@ test('the list has every form of the library, by style, and every link of every 
   if(kind==='lesson')assert.match(read(file),/id="player"/);
  }
  assert.equal(planLink('other',forms[0]),null);
+ // The practice plan for several forms opens for the same day: a test or a tournament.
+ for(const [form,tournament,href] of [[{},false,''],[{},true,'?for=tournament'],[forms[0],false,`?new=${forms[0].id}`],[forms[0],true,`?for=tournament&new=${forms[0].id}`]])assert.equal(planLink('weeks',form,[],tournament).href,`/practice-plan.html${href}`);
  // "Draw a form" opens with the black belt test that always has the form, else with the visitor's forms up to this one; with one form there is nothing to draw.
  const draws=JSON.parse(read('data/form-draws.json')),tests=draws.groups.find(g=>g.id==='kukkiwon').lists,list=forms.map(f=>({id:f.id,name:f.name,org:f.category}));
  assert.deepEqual(BLACK_BELT_TEST,Object.fromEntries(tests.filter(l=>l.always&&l.always!=='taegeuk-8'&&ids.includes(l.always)).map(l=>[l.always,l.id])));

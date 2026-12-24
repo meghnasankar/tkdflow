@@ -407,6 +407,7 @@ export function betterSpelling(site, asked, options) {
       // Every short word is near some other: there a letter may be missing or two swapped, but none is another one (“hana” is not “hand”).
       if (short && (d > 1 || (other.length === word.length ? [...other].sort().join('') !== [...word].sort().join('') : other.length < word.length) || (word.length < 4 && sounds !== sound))) return null;
       if (d > 1 && letterDistance(sound, sounds) > 1) return null;                   // “breathing” is not “breaking”
+      if (word === `${other}e`) return null;                                         // “plane” is not “plan”: the e makes another word
       return d <= allowed ? { other, d, n } : !short && sounds === sound ? { other, d: 1.5, n } : null;
     }).filter(Boolean).sort((a, b) => a.d - b.d || b.n - a.n)[0]?.other || withoutIng(word, known);
     if (near) changed = true;

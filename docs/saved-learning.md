@@ -16,6 +16,8 @@ Cards, the box above the player and the suggestion on My learning read `studied_
 
 My learning sorts by the study date, or by the last change for a form that was only saved; forms without a usable date come last in both orders. The choice is in the address as `sort=longest`, next to `view`. The suggestion needs two forms with a study date, takes the saved or practiced form that was left longest, and stays away when that one was studied today. It is a suggestion only: no streaks, counts of days or goals.
 
+Above it, “Today’s practice” shows what the practice plan of this browser says for today (`docs/practice-plan.md`). The page only reads that plan. Without a plan, or once its day has come, the box stays away.
+
 Bookmark, pose and practice updates are independent patches. Concurrent pending changes are coalesced while retaining newer intentions; owner identity is checked by each write. Failed saves remain visibly unsynced until retried. Account-to-account conflicts use the last successful server write for that field; this is not a real-time shared editing system.
 
 Browser saves are not automatically uploaded at sign-in. An explicit My learning action copies saved choices and missing progress into the account, preserving existing account study positions. Browser-only records remain separate.

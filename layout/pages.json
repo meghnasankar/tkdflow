@@ -257,6 +257,16 @@
       "description": "Let the page draw one or two forms from the official poomsae list for your belt, age or black belt test, as at a tournament, or from your own list."
     },
     {
+      "file": "practice-plan.html",
+      "card": "practice-plan",
+      "key": "forms",
+      "path": "/practice-plan.html",
+      "sitemap": true,
+      "name": "Practice plan for a test or tournament",
+      "title": "Taekwondo practice plan for a test or tournament — TKDflow",
+      "description": "Choose your taekwondo forms and the day of your belt test or tournament. Get a day-by-day practice plan to check off, print or add to a calendar."
+    },
+    {
       "file": "compare.html",
       "key": "forms",
       "path": "/compare.html",

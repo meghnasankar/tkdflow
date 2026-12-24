@@ -1,0 +1,118 @@
+/* Practice plan. Builds on content.css; on paper only the plan remains, with a box for each day. */
+.page-hero.pp-hero { padding: 20px 0 16px; }
+.pp-hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
+.pp-hero p { max-width: none; margin-top: 6px; font-size: .98rem; }
+.content-narrow.pp-main { padding-top: 16px; }
+.pp-main h2 { margin-bottom: 10px; font-size: clamp(1.4rem, 3vw, 1.85rem); }
+.pp-main h3 { font-size: 1.1rem; }
+.pp-first { margin-bottom: 14px; }
+.pp-small { font-size: .9rem; color: var(--gray-600); }
+/* These say changes to a screen reader, so they stay on the page while they are empty; only their distance goes. */
+.pp-main .pp-said:empty, .pp-main .pp-problem:empty, .pp-main .pp-small:empty { margin-top: 0; }
+.pp-note { margin: 0 0 16px; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--gray-100); color: var(--gray-800); }
+/* Room for the choices while the forms load, so that the text below does not come into view and go away again. */
+@media (scripting: enabled) { .pp-wait { min-height: 620px; } .pp-wait.load-failed { min-height: 0; } }
+@media (scripting: none) { .pp-wait { display: none; } }
+.pp-note a, .pp-tasks a, .pp-school a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+
+/* The choices: large answers side by side, one press each. */
+.pp-setup { margin-bottom: 40px; }
+.pp-step { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--gray-200); display: grid; gap: 12px; }
+.pp-field { display: grid; gap: 4px; min-width: 0; }
+.pp-field[hidden] { display: none; }
+.pp-field label { font-weight: 700; color: var(--navy); }
+.pp-field select, .pp-field input, .pp-copy-box input { width: 100%; max-width: 26rem; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background-color: var(--white); color: var(--navy); }
+.pp-field input[type="date"] { -webkit-appearance: none; appearance: none; max-width: 14rem; }
+.pp-row { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; border: 0; }
+.pp-row legend { padding: 0 0 6px; font-weight: 700; color: var(--navy); }
+.pp-pick { position: relative; display: flex; min-width: 44px; cursor: pointer; }
+.pp-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pp-pick > span { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 6px 14px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--gray-800); font-weight: 600; text-align: center; }
+.pp-pick input:checked + span { border-color: var(--navy); background: var(--navy); color: var(--white); }
+.pp-pick input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
+.pp-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(44px, 2.7em), 1fr)); gap: 6px 4px; max-width: 26rem; }
+.pp-days legend { grid-column: 1 / -1; }
+.pp-days .pp-pick > span { padding: 6px 2px; }
+.pp-states { display: grid; gap: 14px; }
+.pp-states:empty { display: none; }
+.pp-state .pp-pick { flex: 1 1 auto; max-width: 10rem; }
+.pp-school { display: grid; gap: 8px; justify-items: start; padding: 12px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--off-white); }
+.pp-school[hidden] { display: none; }
+.pp-school .pp-field { width: 100%; }
+.pp-single summary { min-height: 44px; padding: 10px 0; font-weight: 700; color: var(--navy); cursor: pointer; }
+.pp-ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); column-gap: 12px; min-width: 0; margin-bottom: 12px; border: 0; }
+.pp-ticks legend { font-weight: 700; color: var(--navy); }
+.pp-ticks label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.pp-ticks input, .pp-check input { flex: none; width: 22px; height: 22px; accent-color: var(--red-dark); }
+.pp-problem { margin-top: 16px; font-weight: 700; color: var(--red-dark); }
+.pp-over { padding: 12px 16px; border-left: 3px solid var(--gold); background: var(--gold-light); color: #713F12; }
+.pp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/* The plan: today on top. */
+.pp-plan { margin-bottom: 48px; }
+.pp-main #pp-plan-title, .pp-main #pp-setup-title { scroll-margin-top: 84px; }
+.pp-sum { font-weight: 600; color: var(--gray-800); }
+.pp-got, .pp-fit { margin-top: 14px; padding: 14px 16px; border-left: 3px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--gold-light); }
+.pp-got p, .pp-fit p, .pp-fit h3 { color: #713F12; }
+.pp-fit p { margin-top: 6px; }
+.pp-today { scroll-margin-top: 84px; margin-top: 14px; padding: 16px; border: 2px solid var(--navy); border-radius: var(--radius); background: var(--white); }
+.pp-today h3 { font-size: 1.25rem; }
+.pp-today > p + h3 { margin-top: 10px; }
+.pp-next { margin-top: 6px; }
+.pp-missed { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--gray-200); }
+.pp-missed .btn { margin-top: 10px; }
+.pp-said { margin-top: 12px; font-weight: 700; color: var(--navy); }
+.pp-check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding-right: 12px; font-weight: 700; color: var(--navy); cursor: pointer; }
+.pp-tasks { display: grid; gap: 6px; margin: 6px 0; padding-left: 20px; list-style: disc; color: var(--gray-800); overflow-wrap: anywhere; }
+.pp-tasks a, .pp-text a, .pp-note a { padding: 3px 0; }   /* 24 px for a finger */
+.pp-week { margin-top: 10px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); }
+.pp-week summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-height: 48px; padding: 11px 16px; color: var(--gray-600); cursor: pointer; list-style: none; }
+.pp-week summary::-webkit-details-marker { display: none; }
+.pp-week summary::before { content: ""; flex: none; width: .5em; height: .5em; border: solid var(--red-dark); border-width: 0 2px 2px 0; transform: translateY(-.15em) rotate(-45deg); }
+.pp-week[open] summary::before { transform: translateY(-.25em) rotate(45deg); }
+.pp-week-done { margin-left: auto; font-size: .9rem; }
+.pp-days-list { list-style: none; padding: 0 16px; }
+.pp-day { padding: 6px 0 10px; border-top: 1px solid var(--gray-200); }
+.pp-day-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 44px; }
+.pp-day.is-done .pp-tasks, .pp-day.is-done .pp-tasks a { color: var(--gray-500); }
+.pp-tools + .pp-small { margin-top: 10px; }
+#pp-kept { margin-top: 10px; }
+.pp-copy-box { display: grid; gap: 4px; margin-top: 10px; }
+.pp-copy-box[hidden] { display: none; }
+.pp-paper { display: none; }
+
+.pp-text h3 { margin: 26px 0 6px; }
+.pp-text p { color: var(--gray-600); line-height: 1.7; }
+.pp-text p + p { margin-top: 10px; }
+.pp-list { display: grid; gap: 8px; margin: 10px 0; padding-left: 22px; list-style: disc; color: var(--gray-600); line-height: 1.65; }
+ol.pp-list { list-style: decimal; }
+.pp-list strong { color: var(--gray-800); }
+@media (max-width: 480px) { .pp-actions .btn { flex: 1 1 100%; } }
+
+/* One or two sheets for the refrigerator: two columns, black on white, links as plain words. */
+@media print {
+  @page { margin: 12mm; }
+  .page-hero, .pp-first, .pp-note, .pp-got, .pp-today, .pp-said, .pp-tools, .pp-main .pp-setup, .pp-text, .pp-copy-box, #pp-copied, #pp-kept, .pp-week-done, .navbar, .footer, .skip-link { display: none !important; }
+  .content-narrow.pp-main { max-width: none; padding: 0; }
+  .pp-plan { margin: 0; font-size: 9pt; line-height: 1.3; color: #000; }
+  .pp-main h2 { margin: 0 0 2pt; font-size: 15pt; }
+  .pp-main :focus { outline: 0; }
+  .pp-plan p, .pp-plan h3, .pp-plan li, .pp-plan a, .pp-plan span, .pp-day.is-done .pp-tasks, .pp-day.is-done .pp-tasks a { color: #000; }
+  .pp-fit { margin: 4pt 0; padding: 4pt 6pt; border: 1px solid #000; background: none; }
+  .pp-fit h3 { font-size: 10pt; } .pp-fit p { margin: 0; }
+  #pp-weeks { columns: 2; column-gap: 8mm; margin-top: 4pt; }
+  #pp-weeks.pp-many { columns: 3; column-gap: 5mm; font-size: 7.3pt; line-height: 1.17; }
+  .pp-many .pp-aside { display: none; }   /* said on the page; without it the longest plans need a third sheet */
+  .pp-many .pp-tasks { padding-left: 16pt; } .pp-many .pp-day { padding: .5pt 0; } .pp-many .pp-check input { width: 9pt; height: 9pt; } .pp-many .pp-week h3 { font-size: 9pt; } .pp-plan .pp-many .pp-small { font-size: 7pt; }
+  .pp-week { margin: 0 0 4pt; border: 0; }
+  .pp-week summary { min-height: 0; padding: 3pt 0 1pt; break-after: avoid; } .pp-week summary::before { display: none; }
+  .pp-week h3 { font-size: 11pt; }
+  .pp-days-list { padding: 0; }
+  .pp-day { padding: 2pt 0; border-color: #999; break-inside: avoid; }
+  .pp-day-head, .pp-check { min-height: 0; } .pp-check { gap: 5pt; }
+  .pp-check input { width: 11pt; height: 11pt; accent-color: #000; }
+  .pp-tasks { gap: 0; margin: 1pt 0 0; padding-left: 24pt; }
+  .pp-plan .pp-small { font-size: 8pt; }
+  .pp-tasks a { padding: 0; font-weight: 600; text-decoration: none; }
+  .pp-paper { display: block; margin-top: 4pt; }
+}

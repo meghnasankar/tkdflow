@@ -628,6 +628,7 @@ p  { color: var(--gray-600); }
 .learning-next { padding:16px 20px; border:1px solid var(--gray-200); border-radius:var(--radius); margin:18px 0; background:var(--white); }
 .learning-next h2 { font-size:1.1rem; }
 .learning-next p { margin:6px 0 12px; }
+.learning-next ul { display:grid; gap:4px; margin:0 0 12px; padding-left:20px; list-style:disc; }
 .save-form { display:inline-flex; align-items:center; justify-content:center; gap:5px; }
 .save-form.is-saved .icon { fill:var(--red-light); }
 .form-card-footer { flex-wrap:wrap; gap:8px; }

@@ -63,3 +63,5 @@ export function feedCalendar({title,events},lastReviewed){
  return file(['NAME:'+name,'X-WR-CALNAME:'+name,'REFRESH-INTERVAL;VALUE=DURATION:P1D','X-PUBLISHED-TTL:P1D'],
   [...events].sort(order).flatMap(ev=>entries(ev,now,compact(ev.lastChecked||lastReviewed)+'T000000Z',FEED)));
 }
+/* For the practice plan (js/lib/practice-calendar.js): the same all-day entries and the same file. */
+export {entry as calendarEntry,file as calendarFile,stampOf,download as downloadCalendar};
