@@ -69,6 +69,7 @@
    <ol>
     <li><a href="#ft-parents">For parents</a></li>
     <li><a href="#ft-checklist">Checklists</a></li>
+    <li data-discipline="forms"><a href="#ft-ring">In the ring</a></li>
     <li><a href="#ft-levels">How events differ</a></li>
     <li><a href="#ft-organizations">Organizations</a></li>
     <li><a href="#ft-disciplines">Forms or sparring</a></li>
@@ -89,29 +90,32 @@
     <li><a href="#ft-parents-day">How the day goes</a></li>
     <li><a href="#ft-parents-beginner">May a beginner enter?</a></li>
    </ul>
+   <p class="ft-choice" id="ft-parents-choice" hidden><span id="ft-parents-choice-text"></span> <a href="#ft-checklist">Change the choice</a></p>
 
    <h3 id="ft-parents-cost">What it costs</h3>
-   <p>In the four examples below, read in December 2026, one entry costs $109 to $225, and a ticket for an adult $15 to $25. These parts can add up:</p>
+   <!-- data-chosen: words for one organization, shown only when it is chosen; "all" is for no choice. Without a script the same facts stand in the folds. -->
+   <p><span data-chosen="all">In the five examples below, read in December 2026, one entry costs $55 to $225, and a ticket for an adult $10 to $25.</span><span data-chosen="ata" hidden><strong>At ATA,</strong> the school or host of each tournament sets the price. Most event pages do not show it, so ask your school. We found <a href="https://atamartialarts.com/media/shvgyl1e/schedule-cordry.pdf">one price list</a>, from a regional tournament in Tennessee in February 2026: $55 for traditional forms and sparring together, and $20 for each further event. A ticket for a spectator was $10. Whoever signed up on the day paid $15 more.</span><span data-chosen="usatkd" hidden><strong>At USA Taekwondo,</strong> one division costs $160 at the Florida championship in February 2027, and $225 at the American Open East in May, a bigger event. A ticket for an adult is $20 to $25.</span><span data-chosen="aau" hidden><strong>At AAU,</strong> one event costs $109 to $149 at the Ohio qualifier in April 2027. Who signs up early pays less. Each further event is $30, and a ticket is $15 to $20.</span><span data-chosen="atu" hidden><strong>At the ATU Nationals</strong> in May 2026, forms or sparring cost $120 in April, and $130 from May 1. A ticket was $20 to $25. The prices for 2027 were not out when we looked.</span> These parts can add up:</p>
    <ul class="ft-list">
-    <li>the entry fee. It often covers one thing to compete in, such as forms or sparring. Each further one costs extra;</li>
-    <li>a membership of the organization. One year in USA Taekwondo costs $60 for one person, and both USA Taekwondo events below require it. One AAU flyer gives $20 for a child (<a href="https://image.aausports.org/dnn/tkd/AAU%20GEORGIA%20STATE%20Taekwondo%20Championship.pdf">Georgia 2027</a>);</li>
-    <li>tickets for the family, gear for sparring, and travel.</li>
+    <li>The entry fee. It often covers one thing to compete in, such as forms or sparring. Each further one costs extra.</li>
+    <li>A membership of the organization. <span data-org="usatkd">One year in USA Taekwondo costs $60 for one person, and both USA Taekwondo events below require it.</span> <span data-org="aau">One AAU flyer gives $20 for a child (<a href="https://image.aausports.org/dnn/tkd/AAU%20GEORGIA%20STATE%20Taekwondo%20Championship.pdf">Georgia 2027</a>).</span><span data-chosen="ata" hidden>Only ATA members may compete. Your school can say what the membership costs.</span><span data-chosen="atu" hidden>ATU has one of its own. Ask what it costs.</span></li>
+    <li>Tickets for the family, gear for sparring, and travel.</li>
    </ul>
    <p>Signing up early is often cheaper. Ask first whether you get money back if your child cannot go.</p>
-   <details class="ft-fold" id="ft-parents-prices"><summary>What four events cost</summary>
+   <details class="ft-fold" id="ft-parents-prices"><summary>What five events cost</summary>
    <p>These prices are from the organizers’ own flyers and packets. We read them on December 24, 2026.</p>
    <ul class="ft-list">
     <li><strong><a href="https://image.aausports.org/dnn/tkd/2027%20Ohio%20District%20Qualifier%20pg%202.pdf">AAU Ohio District Qualifier</a>, April 3, 2027:</strong> $109 for one event until February 28, $129 until March 21, and $149 until March 29. Each further event is $30. Tickets are $15 ahead and $20 at the door.</li>
     <li><strong><a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt8058a57cf6791b81/6b201f35f31439de43841549/FL_Info_Packet.pdf">USA Taekwondo Florida State Championship</a>, February 14, 2027:</strong> $135, and $25 for each division, so $160 for one. Tickets are $25.</li>
     <li><strong><a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt352f0111b0193188/6b2adb0417e4b79edad939f5/2027_American_Open_East_Information_Packet_-_Event_Colors.pdf">USA Taekwondo American Open East</a>, May 7–9, 2027, a bigger event:</strong> $195, and $30 for each division, so $225 for one, before a $5 card fee. A one-day ticket for an adult is $20 before April 15, then $25.</li>
     <li><strong><a href="https://storage.googleapis.com/mailerlite-uploads-prod/1358458/9skn6kz5FfhhjjpiErxu64zlAjKpUhAhIxRqoNcr.pdf">ATU Nationals</a>, May 2026, already over:</strong> $120 for forms or sparring before May 1, then $130. Tickets were $20 online and $25 at the door.</li>
+    <li><strong><a href="https://atamartialarts.com/media/shvgyl1e/schedule-cordry.pdf">ATA The Forge 9</a>, a regional tournament in Tennessee, February 2026, already over:</strong> $55 for traditional forms and sparring, or $45 when weapons or combat sparring is the first event. Each further event was $20, and a team event $75. From the third person in a family on, it was half price. Tickets were $10. Signing up on the day cost $15 more.</li>
    </ul>
-    <p>The two USA Taekwondo events and the ATU Nationals give no refunds. We found no prices for ATA’s regional tournaments on its public pages. Ask your school.</p>
+    <p>The two USA Taekwondo events and the ATU Nationals give no refunds. Most pages of coming ATA tournaments show no entry price: ask your school.</p>
    </details>
 
    <h3 id="ft-parents-bring">What to bring</h3>
-   <p>For forms: the uniform and the belt. For sparring: protective gear too. Ask what you must bring yourself: at the AAU Georgia championship, color belts bring all of their own gear.</p>
-   <p>Bring proof of membership and an ID. For the weigh-in in Florida, a copy of the birth certificate is enough for a child without an ID. Pack water and snacks. <a href="#ft-s4">See the packing list</a></p>
+   <p>For forms: the uniform and the belt. For sparring: protective gear too. Ask what you must bring yourself. <span data-org="aau">At the AAU Georgia championship, color belts bring all of their own gear.</span></p>
+   <p><span data-chosen="ata" hidden>ATA wants a clean white ATA uniform with the ATA patch (white belts do not need the patch) and no jewelry. Print your registration form and bring it.</span> Bring proof of membership and an ID. <span data-org="usatkd">For the weigh-in in Florida, a copy of the birth certificate is enough for a child without an ID.</span> Pack water and snacks. <a href="#ft-s4">See the packing list</a></p>
 
    <h3 id="ft-parents-safe">Is it safe?</h3>
    <p><strong>Forms have no contact.</strong> Your child shows a set pattern, and judges score it.</p>
@@ -120,16 +124,16 @@
     <caption>Contact to the head: children and teens with color belts</caption>
     <thead><tr><th scope="col">Whose rules</th><th scope="col">Ages 6–&#8288;11</th><th scope="col">Ages 12–&#8288;17</th></tr></thead>
     <tbody>
-     <tr><th scope="row">USA Taekwondo</th><td>Not allowed</td><td>Light only</td></tr>
-     <tr><th scope="row">AAU Olympic-style</th><td>Light only</td><td>Light only</td></tr>
-     <tr><th scope="row">AAU Grassroot</th><td>Not allowed</td><td>Not allowed</td></tr>
-     <tr><th scope="row">AAU point sparring</th><td colspan="2">Allowed where the headgear covers the head, light only, with hands and feet. In continuous point sparring, anywhere on the head</td></tr>
-     <tr><th scope="row">ATU Nationals 2026</th><td>Not allowed</td><td>Light only</td></tr>
-     <tr><th scope="row">ATA point sparring</th><td colspan="2">Allowed where the headgear covers the head, light to moderate, with feet only</td></tr>
+     <tr data-org="usatkd"><th scope="row">USA Taekwondo</th><td>Not allowed</td><td>Light only</td></tr>
+     <tr data-org="aau"><th scope="row">AAU Olympic-style</th><td>Light only</td><td>Light only</td></tr>
+     <tr data-org="aau"><th scope="row">AAU Grassroot</th><td>Not allowed</td><td>Not allowed</td></tr>
+     <tr data-org="aau"><th scope="row">AAU point sparring</th><td colspan="2">Allowed where the headgear covers the head, light only, with hands and feet. In continuous point sparring, anywhere on the head</td></tr>
+     <tr data-org="atu"><th scope="row">ATU Nationals 2026</th><td>Not allowed</td><td>Light only</td></tr>
+     <tr data-org="ata"><th scope="row">ATA point sparring</th><td colspan="2">Allowed where the headgear covers the head, light to moderate, with feet only</td></tr>
     </tbody>
    </table></div>
-   <p class="ft-ref"><a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt5089793bfec99d7c/6b0d93669d4b522ca649394a/USATKD_Kyorugi_Modified_Head_Contact_Rules_11302026.pdf">USA Taekwondo head contact rules</a>, from January 1, 2027, pp. 2–10; <a href="https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing">AAU handbook</a>, pp. 59–61, 73 and 80; ATU packet, p. 7; <a href="https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/">ATA rules</a>, point sparring</p>
-   <p>At USA Taekwondo, full head contact starts at 12 for some black belts, and at 17 for color belts who enter the Senior division.</p>
+   <p class="ft-ref"><span data-org="usatkd"><a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt5089793bfec99d7c/6b0d93669d4b522ca649394a/USATKD_Kyorugi_Modified_Head_Contact_Rules_11302026.pdf">USA Taekwondo head contact rules</a>, from January 1, 2027, pp. 2–10.</span> <span data-org="aau"><a href="https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing">AAU handbook</a>, pp. 59–61, 73 and 80.</span> <span data-org="atu">ATU packet, p. 7.</span> <span data-org="ata"><a href="https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/">ATA rules</a>, point sparring.</span></p>
+   <p data-org="usatkd">At USA Taekwondo, full head contact starts at 12 for some black belts, and at 17 for color belts who enter the Senior division.</p>
    <p>A helmet does not prevent every concussion: “There is no ‘concussion-proof’ helmet,” says the <a href="https://www.cdc.gov/heads-up/media/pdfs/youthsports/parents_eng.pdf">CDC’s sheet for parents</a>. Ask the organizer which head rule your child’s division has and where the medical staff will be.</p>
    <div class="ft-signs">
     <h4 id="ft-parents-concussion">After a hit: signs of a concussion</h4>
@@ -149,30 +153,31 @@
    </details>
 
    <h3 id="ft-parents-day">How the day goes</h3>
-   <p>Keep the whole day free. The plans we read say when it starts, often at 9:00 a.m., but not when it ends. Your child’s own time may come late: the American Open posts the final times the night before. Be early, and expect to wait.</p>
-   <details class="ft-fold"><summary>Three real plans</summary>
+   <p>Keep the whole day free. <span data-chosen="all">The plans we read say when it starts, often at 9:00 a.m., but not when it ends. Your child’s own time may come late: the American Open posts the final times the night before.</span><span data-chosen="ata" hidden>At the four ATA regional tournaments that we looked at, the doors open at 7:00 a.m., and the opening ceremony is between 7:45 and 8:30. Groups are called by age and belt. <strong>Beginners can be first:</strong> <a href="https://atamartialarts.com/media/shvgyl1e/schedule-cordry.pdf">in Tennessee</a>, white, orange and yellow belts from age 8 were called at 8:00 a.m., before the ceremony. ATA Tigers, the youngest, were called between 8:00 and 9:45. The other color belts up to age 12 had times between 9:30 a.m. and 1:30 p.m., and older ones usually later. ATA’s <a href="https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/">rules</a> say that color belts come 30 to 45 minutes before their time, unless the event says something else. Two flyers do: <a href="https://atamartialarts.com/media/mhwfewp3/2025-evansville-tournament-1.pdf">one</a> wants you there two hours before, <a href="https://atamartialarts.com/media/kelniiq1/updated-flyer-mccraine.png">the other</a> no more than 15 minutes before. So follow yours.</span><span data-chosen="usatkd" hidden>The plans say when the day starts, but not when it ends. Your child’s own time may come late: the American Open posts the final times the night before.</span><span data-chosen="aau" hidden>At the two AAU events below, competition starts at 8:45 or 9:00 a.m. The plans do not say when it ends. In Ohio sparring comes first, and in Georgia forms come before sparring.</span><span data-chosen="atu" hidden>At the ATU Nationals in 2026, forms started at 9:00 a.m. and sparring at 11:00. From 2:00 p.m. it went on until every division was done.</span> Be early, and expect to wait.</p>
+   <details class="ft-fold"><summary>Four real plans</summary>
    <ul class="ft-list">
     <li><strong>AAU Ohio:</strong> doors open at 8:00 a.m. and competition starts at 9:00. Sparring is first, then forms. Breaking goes on all day. The order can change.</li>
     <li><strong>AAU Georgia:</strong> breaking, weapons and “color belt sport” at 8:45 a.m. (ask what that includes), forms at 10:45, Olympic-style sparring for color belts at 11:00, point sparring at 2:30 p.m. The times can change.</li>
     <li><strong>ATU Nationals 2026:</strong> forms at 9:00 a.m., sparring at 11:00, a ceremony at 1:00 p.m., then on from 2:00 until every division was done.</li>
+    <li><strong><a href="https://atamartialarts.com/media/04rj23ft/2abacf76-30ea-45d0-9834-0522efaa6e13-update.jpeg">ATA Kentucky</a>, January 23, 2027:</strong> the registration desk opens at 7:00 a.m. At 8:00 black belts up to age 17 and ATA Tigers are called to their rings. They compete right after the opening ceremony at 8:30. From 9:30 the other color belts are called by age, ages 8 and under first. Ages 15 and older follow at 11:30. They are first called to <strong>staging</strong>: there you are sorted into groups, and each group gets a number. When your number is called, you hear which ring to go to.</li>
    </ul>
    </details>
-   <p><strong>A weigh-in</strong> is only for sparring. It can be the day before: in Florida it is on Saturday from 10 a.m. to noon, and the matches are on Sunday.</p>
+   <p data-org="usatkd aau atu"><strong>A weigh-in</strong> is only for sparring. It can be the day before. <span data-org="usatkd">In Florida it is on Saturday from 10 a.m. to noon, and the matches are on Sunday.</span></p>
 
    <h3 id="ft-parents-beginner">May a beginner enter?</h3>
    <p>Often yes, also at an event that is called a qualifier or a championship. Your child’s instructor can say whether now is a good time.</p>
    <ul class="ft-list">
-    <li><strong>AAU:</strong> yes. Every age group has a Novice division for white, yellow and orange belts. A district qualifier is a first step toward the national championships, and we found no earlier result that you need for it. <span class="ft-ref">Handbook, pp. 7 and 9</span></li>
-    <li><strong>USA Taekwondo:</strong> in Florida, athletes enter at the belt that is in their member profile. The lists for forms and for head contact start at yellow belt, so ask about white belts. <span class="ft-ref">Florida packet, p. 6; <a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt5089793bfec99d7c/6b0d93669d4b522ca649394a/USATKD_Kyorugi_Modified_Head_Contact_Rules_11302026.pdf">head contact rules</a>, p. 10; <a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltef58111bc05dfda6/6b229b5f81cc6bf75032c59a/USATKD_Traditional_Poomsae_Rules.pdf">traditional poomsae rules</a>, p. 12</span></li>
-    <li><strong>ATU:</strong> the 2026 Nationals were open from age 4. The Grassroots lists start at yellow belt too: ask about white belts. <span class="ft-ref">Packet, pp. 3, 6 and 7</span></li>
-    <li><strong>ATA:</strong> only for ATA members who train at an ATA school and whose instructor agrees. White belts may enter, and Recreational divisions are for students who want a first experience.</li>
+    <li data-org="aau"><strong>AAU:</strong> yes. Every age group has a Novice division for white, yellow and orange belts. A district qualifier is a first step toward the national championships, and we found no earlier result that you need for it. <span class="ft-ref">Handbook, pp. 7 and 9</span></li>
+    <li data-org="usatkd"><strong>USA Taekwondo:</strong> in Florida, athletes enter at the belt that is in their member profile. The lists for forms and for head contact start at yellow belt, so ask about white belts. <span class="ft-ref">Florida packet, p. 6; <a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt5089793bfec99d7c/6b0d93669d4b522ca649394a/USATKD_Kyorugi_Modified_Head_Contact_Rules_11302026.pdf">head contact rules</a>, p. 10; <a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltef58111bc05dfda6/6b229b5f81cc6bf75032c59a/USATKD_Traditional_Poomsae_Rules.pdf">traditional poomsae rules</a>, p. 12</span></li>
+    <li data-org="atu"><strong>ATU:</strong> the 2026 Nationals were open from age 4. The Grassroots lists start at yellow belt too: ask about white belts. <span class="ft-ref">Packet, pp. 3, 6 and 7</span></li>
+    <li data-org="ata"><strong>ATA:</strong> only for ATA members who train at an ATA school and whose instructor agrees. White belts may enter, and Recreational divisions are for students who want a first experience.</li>
    </ul>
   </section>
 
   <section class="content-section ft-checklist-section" id="ft-checklist" aria-labelledby="ft-check-title">
    <p class="section-label">Checklists</p>
    <h2 id="ft-check-title">Step-by-step checklists</h2>
-   <p class="ft-to-parents">For parents: <a href="#ft-parents-cost">what it costs</a>, <a href="#ft-parents-safe">is it safe?</a>, <a href="#ft-parents-day">how the day goes</a></p>
+   <p class="ft-to-parents">For parents: <a href="#ft-parents-cost">what it costs</a>, <a href="#ft-parents-safe">is it safe?</a>, <a href="#ft-parents-day">how the day goes</a>. <span data-discipline="forms">For you: <a href="#ft-ring">what you do in the ring</a>, <a data-to="plan" href="/belt-test.html?for=tournament#bt-plan">a plan for your form</a></span></p>
    <form class="ft-context" id="ft-context" action="/first-tournament.html" method="get" hidden>
     <h3 class="ft-context-title">Which event is it?</h3>
     <div class="ft-context-fields">
@@ -191,7 +196,7 @@
        <option value="sparring">Sparring</option>
       </select></div>
     </div>
-    <p class="field-help" id="ft-context-help">The parts below follow your choice too. The page address updates, so you can share or bookmark it.</p>
+    <p class="field-help" id="ft-context-help">The rest of the page follows your choice too. The page address updates, so you can share or bookmark it.</p>
    </form>
    <noscript><p class="field-help">All organizations and both disciplines are shown. Turn on JavaScript to filter the guide and keep checklist checkmarks.</p></noscript>
    <p class="ft-print-context" id="ft-print-context">Showing guidance for all four organizations, forms and sparring.</p>
@@ -281,6 +286,89 @@
    </section>
   </section>
 
+  <section class="content-section" id="ft-ring" aria-labelledby="ft-ring-title" data-discipline="forms">
+   <p class="section-label">Forms</p>
+   <h2 id="ft-ring-title">What you do in the ring</h2>
+   <p><strong>Before and after your form:</strong> if you are not sure what to do, stand still and wait for the judge. <strong>During your form:</strong> do not stop. Go on with the next move you know.</p>
+   <details class="ft-fold" id="ft-ring-ata" data-org="ata"><summary>At an ATA tournament</summary>
+    <ol class="ft-steps">
+     <li><strong>Line up.</strong> Your whole group bows to the judges. The center judge checks that everyone is in the right group and says what each judge looks at.</li>
+     <li><strong>Listen for your name.</strong> At regional tournaments the judge draws the names, so nobody knows the order before. The judge may also say who is “on deck”. That means: you are next.</li>
+     <li><strong>Your name is called.</strong> Answer “Yes, sir” or “Yes, ma’am”, and run to the middle of the ring.</li>
+     <li><strong>Stand at attention and wait.</strong> The judges tell you what to do. The rules do not say whether you bow again here or say the name of your form. Ask your instructor how to do that.</li>
+     <li><strong>Begin when the judge gives the command.</strong> Nobody counts for you. You do the form at your own speed.</li>
+     <li><strong>Hold the last move</strong> until the judge tells you to return to the ready position.</li>
+     <li><strong>Stay until the judge lets you go.</strong> The first three wait at the side, and then get their scores together. Everyone after them gets the scores right after the form. If only two or three compete, there are no scores: each judge points to the one who was best.</li>
+     <li><strong>You may be called again.</strong> With four or more in the ring, two or more can have the same score for first, second or third place. Then they do their forms once more, one at a time. Do the same form as before. If you do a different one, you lose the tie.</li>
+     <li><strong>After the last event of your ring,</strong> everyone lines up. You get a pin, and third, second and first place get medals. The judges shake your hand, and all bow.</li>
+    </ol>
+    <h3 id="ft-ring-ata-forget">If you forget a move at an ATA tournament</h3>
+    <ul class="ft-list">
+     <li><strong>Go on with the next move you know.</strong> You have one try (a second one is only for a tie), but no time limit. Leaving out one or two moves or turning the wrong way does not make the form unfinished, but the center judge may give a lower score.</li>
+     <li><strong>If you are stuck, the center judge may help you</strong> with words or show you the moves, so that you can finish in front of everyone.</li>
+     <li><strong>In a Recreational division</strong> an unfinished form costs nothing. <strong>In a Champion division</strong> the center judge gives 0 if you leave out four or more moves in a row, stop and do not go on, or needed help to finish. The other two judges still give you points.</li>
+     <li>Not sure that you know your form? ATA’s rules say that you should then talk with your instructor about a Recreational division.</li>
+    </ul>
+    <p class="ft-ref"><a href="https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/">ATA tournament rules 2026–2027</a>, “Ring Procedures” and “Traditional Form Competition Procedures”</p>
+   </details>
+   <details class="ft-fold" id="ft-ring-usatkd" data-org="usatkd atu"><summary>At USA Taekwondo and World Taekwondo events</summary>
+    <p data-org="atu"><strong>ATU:</strong> we found no page where ATU describes these steps. Its 2026 packet says that ATU’s own rules and changed World Taekwondo rules apply. The steps below are USA Taekwondo’s, so ask the organizer what is different.</p>
+    <p>One person, the coordinator, gives the commands in Korean. In the rules we found nothing that you have to say yourself.</p>
+    <ol class="ft-steps">
+     <li><strong>Before:</strong> your name is called three times, starting 30 minutes before. Someone checks your uniform. Then you wait beside the ring with your coach.</li>
+     <li><strong>“Chool-jeon” (enter):</strong> walk to your place in the ring. Your coach stays behind. Whoever is not there now is out.</li>
+     <li><strong>“Cha-ryeot” (attention), “Kyeong-rye” (bow):</strong> bow to the judges.</li>
+     <li><strong>“Joon-bi” (ready), “Shi-jak” (start):</strong> now do your form.</li>
+     <li><strong>“Bah-roh” (back to ready), then “Shi-ah” (stand at ease):</strong> the form is over. Stay in your place.</li>
+     <li><strong>“Pyo-chul”:</strong> the scores are shown, or the judges show who was better.</li>
+     <li><strong>“Cha-ryeot”, “Kyeong-rye”:</strong> bow to the judges again.</li>
+     <li><strong>“Tuae-jahng” (exit):</strong> go out.</li>
+    </ol>
+    <p>If two athletes go in together, one is called “Chung” (blue) and the other “Hong” (red). If you show two forms, you go out between them, and there is no bow before the second. World Taekwondo uses the same commands, with small differences at the end.</p>
+    <h3 id="ft-ring-usatkd-forget">If you forget a move in poomsae</h3>
+    <p>Go on. Where points are given, stopping for three seconds or longer costs 0.3, and starting again costs 0.6.</p>
+    <p class="ft-ref"><a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt6408541822f2137a/6b05a22f32e090392a98e689/USATKD_Poomsae_Rules.pdf">USA Taekwondo poomsae rules</a>, Art. 13, pp. 23–25; Art. 16.1.2, p. 29. <a href="https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltef58111bc05dfda6/6b229b5f81cc6bf75032c59a/USATKD_Traditional_Poomsae_Rules.pdf">Traditional poomsae rules</a>, Art. 11, pp. 14–15. <a href="https://www.worldtaekwondo.org/att_file/documents/Poomsae%20Competition%20Rules%20and%20Interpretation%20(In%20force%20as%20of%20September%2030%202024).pdf">World Taekwondo poomsae rules</a>, Art. 13, pp. 20–21</p>
+   </details>
+   <details class="ft-fold" id="ft-ring-aau" data-org="aau"><summary>At an AAU event</summary>
+    <p>Go to the waiting area (staging) when your division is called. Whoever misses the “final call” can be disqualified.</p>
+    <h3 id="ft-ring-aau-two">Combined forms, two at a time</h3>
+    <ol class="ft-steps">
+     <li><strong>Line up</strong> at the back of the ring. The whole division bows. The referee checks which form you do.</li>
+     <li><strong>“Chung” (blue) or “Hong” (red):</strong> the referee calls two of you this way. Go to your mark.</li>
+     <li><strong>“Char-yeot” (attention), “Kyeong-rye” (bow):</strong> face each other and bow to each other.</li>
+     <li><strong>Turn to the front</strong> and go to your starting place when the referee tells you.</li>
+     <li><strong>“Joon-bi” (ready), “Shi-jak” (begin):</strong> both of you do your forms at the same time.</li>
+     <li><strong>The referee calls you back.</strong> Bow to each other again.</li>
+     <li><strong>“Judges, call”:</strong> the judges show who was better, and the referee names the winner.</li>
+    </ol>
+    <h3 id="ft-ring-aau-one">Combined forms, one at a time with scores</h3>
+    <p>When you are called, go to the referee quickly. Say your name and the name of your form, but not your school or your instructor. Step back quickly, and begin when you feel ready. After the last move, go back to the ready position by yourself.</p>
+    <h3 id="ft-ring-aau-sport">Sport poomsae</h3>
+    <p>Check in at least 30 minutes before the start. The commands are the ones that USA Taekwondo and World Taekwondo use: “Chool-jeon” (enter), “Cha-ryeot” (attention), “Kyeong-rye” (bow), “Joon-bi” (ready), “Shi-jak” (start), “Ba-ro” (back to ready) and “Tuae-jang” (exit).</p>
+    <h3 id="ft-ring-aau-forget">If you forget a move at an AAU event</h3>
+    <ul class="ft-list">
+     <li><strong>Combined forms:</strong> go on. If you leave out a whole part because you forgot it, it counts as if you did not finish. Then the other athlete wins, unless he or she left something out too.</li>
+     <li><strong>Sport poomsae:</strong> when you are alone in the ring, you may start again once, which costs 0.6. Side by side there is no new start, and each forgotten move is a big mistake.</li>
+    </ul>
+    <p class="ft-ref"><a href="https://drive.google.com/file/d/1POLryUPZUwdIX03Texak8eYgY9vKfxx2/view?usp=sharing">AAU Taekwondo handbook</a>, pp. 6, 32, 46–47 and 76–78</p>
+   </details>
+   <details class="ft-fold" id="ft-ring-itf" data-chosen="all"><summary>At an ITF event</summary>
+    <p>More than one organization is called ITF. These points are from the rules that one of them (itftkd.sport) made for its World Championships and World Cups. At a local event, ask what is different.</p>
+    <ol class="ft-steps">
+     <li><strong>Stay near your ring.</strong> You are called to the red or the blue side. Whoever does not come within one minute is out.</li>
+     <li><strong>Walk straight to your starting place,</strong> without stopping and without stamping.</li>
+     <li><strong>Bow</strong> to the jury, and to the other competitor.</li>
+     <li><strong>Say the name of your pattern.</strong></li>
+     <li><strong>Stand in the ready position of that pattern,</strong> and begin at “Sijak”.</li>
+     <li><strong>Do not yell.</strong> In ITF patterns that costs points.</li>
+     <li><strong>Bow again</strong> at the end, and walk out without stopping.</li>
+    </ol>
+    <p><strong>If you forget a move:</strong> at these world events, a missing move or a stop of more than two seconds gives 0 for the pattern.</p>
+    <p class="ft-ref"><a href="https://itftkd.sport/wp-content/uploads/2026/01/Official-ITF-Rules-of-Competition-Version-2026-1.pdf">ITF rules of competition, version 2026-1</a>, T22 and T24, p. 25; p. 66; glossary, p. 134</p>
+   </details>
+   <p>Practice the whole way before the event, from your name to the last bow. <a data-to="plan" href="/belt-test.html?for=tournament#bt-plan">A plan for the weeks before</a></p>
+  </section>
+
   <section class="content-section" id="ft-levels" aria-labelledby="ft-levels-title">
    <p class="section-label">Events</p>
    <h2 id="ft-levels-title">How tournaments differ</h2>
@@ -350,14 +438,14 @@
 <details class="ft-fold"><summary>Who may enter, how to register, gear and more</summary>
      <ul>
       <li><strong>Who may enter:</strong> you need a current ATA membership, you train regularly at an ATA-licensed school or club, and your instructor agrees. Only one tournament in a weekend is allowed.</li>
-      <li><strong>Which kind of event:</strong> Class C is an in-school tournament, only for students of the school owner or owners who hold it. Classes A and B are regional tournaments. National and world events are bigger.</li>
+      <li><strong>Which kind of event:</strong> Class C is an in-school tournament, only for students of the school owner or owners who hold it. Classes A and B are regional tournaments, which ATA schools hold around the country. A Class A event is usually larger and gives more points. National and world events (Class AA and AAA) are bigger.</li>
       <li><strong>How to register:</strong> every student who competes needs an account at <a href="https://www.ataezsignup.com/">ATAezsignup</a>; ask your instructor how to make it. Then you sign up there yourself or with your instructor. For a regional tournament, sign up by <strong>8:00 a.m. Central Time on the Wednesday before</strong>. After that you can still sign up at the event, at a higher price.</li>
       <li><strong>Recreational or Champion:</strong> a Recreational division is for students who first want some tournament experience. A Champion division is a higher level and can earn points toward titles. Choose with your instructor; the choice counts for the whole tournament. ATA Tigers, the youngest students, hear what they did well instead of getting a score.</li>
       <li><strong>What is judged:</strong> traditional forms, traditional weapons, combat weapons sparring, point sparring or one-steps (short set exchanges with a partner), and creative and Xtreme forms and weapons. You do not have to enter them all. One-steps are for white, orange and yellow belts, who may do point sparring too. For a creative or Xtreme event you must also enter the traditional event that goes with it: forms for forms, weapons for weapons. A point sparring match lasts up to two minutes, and the first to five points wins.</li>
       <li><strong>What you need:</strong> a clean white ATA uniform with the ATA patch (white belts do not need the patch), and no jewelry. Medical bracelets and required religious medals are allowed. For sparring: ATA hand pads, foot pads and headgear with a face shield, a black ATA chest protector, a mouthpiece, and a groin protector for boys and men. Color belts wear red or black gear.</li>
       <li><strong>For families:</strong> nobody may coach from the side, except in the team sparring events. That includes parents. The first time brings a warning. From the second time on, the opponent gets a point, and the person who coached must leave the ring area. If that person stays, the competitor is disqualified. Cheering is welcome.</li>
      </ul>
-     <p>The rules do not give the schedule or the fee of each event. The school or host decides those, so look at the event page or ask your instructor.</p>
+     <p>The rules do not give the schedule or the fee of each event. The school or host decides those, so look at the event page or ask your instructor. <a href="#ft-parents-cost">One price list that we found</a></p>
 </details>
      <p class="ft-org-links"><a href="https://atamartialarts.com/events/first-time-competitor/">ATA’s page for first-time competitors</a> · <a href="https://atamartialarts.com/events/tournament-faqs/">ATA tournament questions and answers</a> (mostly about national events) · <a href="/competitions.html?organization=ATA&amp;status=all">ATA events on TKDflow</a></p>
     </article>
@@ -367,11 +455,13 @@
   <section class="content-section" id="ft-disciplines" aria-labelledby="ft-disc-title">
    <p class="section-label">Disciplines</p>
    <h2 id="ft-disc-title">Forms or sparring?</h2>
+   <p><strong>Forms:</strong> you show a set pattern, and judges score it. <strong>Sparring:</strong> you have matches against an opponent, in protective gear. Many first-time competitors enter one of the two. Ask your instructor which one suits you.</p>
+   <details class="ft-fold"><summary>More about both</summary>
    <div class="pair-cards">
     <div class="pair-card" data-discipline="forms"><h3 id="ft-disciplines-forms">Forms</h3><p>You perform a set pattern while judges score it under the event’s rules. Some organizations run <strong>traditional forms</strong> (patterns from your style; AAU says combined forms) and <strong>sport poomsae</strong> (a separate WT-style ruleset) as different events, so check which one your division is. Divisions are usually grouped by age and rank, and the allowed forms can depend on your division and round.</p><p><a href="#ft-judged">How forms are judged</a> · <a href="/forms.html">Study forms in the TKDflow library</a></p></div>
     <div class="pair-card" data-discipline="sparring"><h3 id="ft-disciplines-sparring">Sparring</h3><p>You compete in scored matches against an opponent under the event’s rules, wearing the protective equipment the event requires. Formats differ: some organizations offer point, continuous-point and Olympic-style sparring as separate events. Divisions can also depend on weight and experience, and there may be a weigh-in.</p><p><a href="/referee-guide.html#rg-winning">How a round and a match are won in Olympic-style sparring (World Taekwondo and AAU)</a></p></div>
    </div>
-   <p class="content-note">Many first-time competitors enter one discipline. Ask your instructor which one suits you.</p>
+   </details>
    <p>See how Olympic-style sparring is scored in the <a href="/referee-guide.html">referee guide</a>, then call exchanges yourself in the <a href="/referee.html">3D referee practice</a>. For official round times, use the <a href="/scoreboard.html">round timer and scoreboard</a>.</p>
   </section>
 
@@ -495,12 +585,12 @@
     <p>Lessons on this site: <a href="/songahm-1.html">Songahm 1</a>, <a href="/songahm-2.html">Songahm 2</a> and <a href="/songahm-3.html">Songahm 3</a>.</p>
    </section>
 
-   <p>ITF events have rules of their own for patterns. We have not read them for this guide, so ask the organizer what the judges look at.</p>
+   <p data-chosen="all">ITF events have rules of their own for patterns. See <a href="#ft-ring-itf">what you do in the ring there</a>, and ask the organizer what the judges look at.</p>
 
    <h3 id="ft-judged-practice">What this means for practice</h3>
-   <p>These tips are ours, drawn from the rules above. Your instructor knows you better.</p>
+   <p>These tips are ours, drawn from the rules above. Your instructor knows you better. <a data-to="plan" href="/belt-test.html?for=tournament#bt-plan">Make a plan for your form</a></p>
    <ul class="ft-list ft-tips">
-    <li><strong>Go on after a slip.</strong> In USA Taekwondo poomsae and AAU sport poomsae, a small slip costs 0.1 and a new start costs 0.6. ATA gives you one try.</li>
+    <li><strong>Go on after a slip.</strong> <span data-org="usatkd aau">In USA Taekwondo poomsae and AAU sport poomsae, a small slip costs 0.1 and a new start costs 0.6.</span> <span data-org="ata">ATA gives you one try, and in a Champion division the center judge gives 0 if you stop and do not go on.</span></li>
     <li><strong>Learn the order until you do not have to stop and think.</strong> Then you can work on how the form looks.</li>
     <li><strong>Look where you are going, and yell at the right move.</strong> Both are easy to forget when you are nervous.</li>
     <li><strong>Show slow and fast, relaxed and strong.</strong> A form done all in one speed loses points for presentation.</li>
@@ -511,7 +601,7 @@
   <section class="content-section" id="ft-questions" aria-labelledby="ft-q-title">
    <p class="section-label">Ask</p>
    <h2 id="ft-q-title">Questions to ask</h2>
-   <details class="ft-fold"><summary>Ten questions for your instructor and the organizer</summary>
+   <details class="ft-fold"><summary>Eleven questions for your instructor and the organizer</summary>
    <div class="pair-cards">
     <div class="pair-card"><h3 id="ft-questions-coach">Your coach or instructor</h3><ul class="ft-list">
      <li>Is this event a good first step for me?</li>
@@ -519,13 +609,14 @@
      <li>Which equipment do I need, and is any of it provided?</li>
      <li>Will you be coaching at the event, and do you need a coach registration?</li>
      <li>What should I practice before the event?</li>
+     <li>How do I go in, bow, begin and finish?</li>
     </ul></div>
     <div class="pair-card"><h3 id="ft-questions-organizer">The event organizer</h3><ul class="ft-list">
      <li>Which membership, if any, is required, and by when?</li>
      <li>How is age counted for divisions?</li>
      <li>What is the refund or division-change policy?</li>
      <li>When are check-in and any weigh-in, and what should I bring?</li>
-     <li>What are the rules for spectators and for guardians of minors?</li>
+     <li>Where may families sit, may we film, and who may go with a child?</li>
     </ul></div>
    </div>
    </details>
@@ -558,7 +649,7 @@
    <p class="section-label">Sources</p>
    <h2 id="ft-src-title">Sources and limits</h2>
    <details class="ft-fold"><summary>All official pages, and when we read them</summary>
-   <p>Organization facts on this page come from these official pages and documents, last checked on December 23, 2026. AAU’s own website could not be opened that day, so the three AAU web pages below were last read on November 17, 2026; the handbook was read in December. The part for parents, with the flyers, packets and CDC pages, was read on December 24, 2026. Editions are noted where known; examples from one event or edition are not rules for others.</p>
+   <p>Organization facts on this page come from these official pages and documents, last checked on December 23, 2026. AAU’s own website could not be opened that day, so the three AAU web pages below were last read on November 17, 2026; the handbook was read in December. The part for parents, with the flyers, packets and CDC pages, was read on December 24, 2026, and so were the rules about what you do in the ring. Editions are noted where known; examples from one event or edition are not rules for others.</p>
    <ul class="ft-sources">
     <li data-org="usatkd"><a href="https://www.usatkd.org/athlete-how-to-register-for-an-event">USA Taekwondo: athlete — how to register for an event</a> · Sport:80 registration and SafeSport for athletes 18+</li>
     <li data-org="usatkd"><a href="https://www.usatkd.org/coach-how-to-register-for-an-event">USA Taekwondo: coach — how to register for an event</a> · separate coach registration and discipline course</li>
@@ -582,7 +673,10 @@
     <li data-org="ata"><a href="https://atamartialarts.com/events/tournament-rules/ata-tournament-rules-for-2026-2027/">ATA tournament rules 2026–2027</a> · ATA’s page with the rules; the season ends on April 24, 2027</li>
     <li data-org="ata"><a href="https://atamartialarts.com/events/first-time-competitor/">ATA: first-time competitor</a> · videos about what to wear, what to bring and how to register</li>
     <li data-org="ata"><a href="https://atamartialarts.com/events/tournament-faqs/">ATA: tournament questions and answers</a> · mostly about national events</li>
+    <li class="ft-read-here" data-org="ata">Flyers of ATA regional tournaments, on ATA’s site: <a href="https://atamartialarts.com/media/shvgyl1e/schedule-cordry.pdf">Tennessee, February 2026 (PDF)</a>, with prices; <a href="https://atamartialarts.com/media/mhwfewp3/2025-evansville-tournament-1.pdf">Indiana, September 2025 (PDF)</a>; <a href="https://atamartialarts.com/media/04rj23ft/2abacf76-30ea-45d0-9834-0522efaa6e13-update.jpeg">Kentucky, January 2027 (picture)</a>; <a href="https://atamartialarts.com/media/kelniiq1/updated-flyer-mccraine.png">Alabama, February 2027 (picture)</a> · examples of single events</li>
     <li data-org="ata"><a href="https://www.ataezsignup.com/">ATAezsignup</a> · where ATA students register</li>
+    <li class="ft-read-here" data-org="usatkd atu" data-discipline="forms"><a href="https://www.worldtaekwondo.org/att_file/documents/Poomsae%20Competition%20Rules%20and%20Interpretation%20(In%20force%20as%20of%20September%2030%202024).pdf">World Taekwondo Poomsae Competition Rules (PDF)</a> · in force since September 30, 2024</li>
+    <li class="ft-read-here" data-chosen="all"><a href="https://itftkd.sport/wp-content/uploads/2026/01/Official-ITF-Rules-of-Competition-Version-2026-1.pdf">International Taekwon-Do Federation: Official ITF Rules of Competition, version 2026-1 (PDF)</a> · for its World Championships and World Cups</li>
     <li>Centers for Disease Control and Prevention (CDC), HEADS UP: <a href="https://www.cdc.gov/heads-up/signs-symptoms/index.html">signs and symptoms of concussion</a>, <a href="https://www.cdc.gov/heads-up/response/index.html">what to do</a>, and a <a href="https://www.cdc.gov/heads-up/media/pdfs/youthsports/parents_eng.pdf">sheet for parents (PDF)</a></li>
    </ul>
 </details>

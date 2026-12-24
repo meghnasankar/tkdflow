@@ -154,7 +154,8 @@ test('every ATA listing says who can enter, Class C as its event page does, the 
  for(const e of classC){assert.match(entryNote(e),/students can compete only if their school’s owner is hosting or co-hosting it/,e.id);assert.doesNotMatch(otherNotes(e),/^ATA Class C/,`${e.id}: not said twice`);assert.ok(e.notes.endsWith(otherNotes(e)),`${e.id}: the rest of its notes is kept`);}
  for(const e of data.events)if(!classC.includes(e)){
   if(e.organization!=='ATA'){assert.equal(entryNote(e),'',e.id);assert.equal(otherNotes(e),e.notes||'',e.id);continue;}
-  assert.equal(entryNote(e),'Only for students of ATA schools.',e.id);assert.doesNotMatch(otherNotes(e),/^ATA Class/,`${e.id}: not said twice`);assert.ok((e.notes||'').endsWith(otherNotes(e)),e.id);
+  const says={'Class A':'Class A is a regional tournament, usually a larger one, only for students of ATA schools.','Class B':'Class B is a regional tournament, only for students of ATA schools.'};
+  assert.equal(entryNote(e),says[e.organiserClass]||'Only for students of ATA schools.',e.id);assert.doesNotMatch(otherNotes(e),/^ATA Class/,`${e.id}: not said twice`);assert.ok((e.notes||'').endsWith(otherNotes(e)),e.id);
  }
  assert.equal(entryNote({...classC[0],organization:'AAU'}),'','another organization’s Class C is not ATA’s');
 });
@@ -471,7 +472,7 @@ test('the 2027 ATU National Championships uses the confirmed May dates and suppo
   assert.deepEqual(atu.eventTypes, ['poomsae', 'sparring', 'breaking']);
   const found = (f) => filterEvents(data.events, f, REVIEW_DATE).some((e) => e.id === atu.id);
   assert.ok(found({ organization: 'ATU', year: '2027' }), 'in the default upcoming view for ATU 2027');
-  assert.ok(!found({ status: 'announced', organization: 'ATU' }), 'removed from Dates TBA');
+  assert.ok(!found({ status: 'announced', organization: 'ATU' }), 'removed from “No date yet”');
   assert.ok(found({ q: 'duluth ATU' }), 'searchable by place and organizer');
   assert.ok(found({ major: true, organization: 'ATU', year: '2027' }), 'flagged as a major championship');
   assert.ok(found({ month: '2027-05' }), 'listed in May');

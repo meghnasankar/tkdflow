@@ -3,7 +3,7 @@
    Back/Forward) reuse unchanged cards and option nodes, so keyboard focus and
    an open select survive. Focus moves only after an explicit Show more or
    Search, or when what had it is gone. */
-import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,isOver,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes,eventPage,cheapestUntil,disciplinesTitle,linkName,regionName,STATE_WORDS,asksNearby,daysInWords,LABELS,LEARNING,disciplineName} from '../lib/events.js';
+import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,isOver,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes,eventPage,cheapestUntil,disciplinesTitle,linkName,regionName,STATE_WORDS,asksNearby,daysInWords,LABELS,LEARNING,NO_DATE,disciplineName} from '../lib/events.js';
 import {validateEvents} from '../lib/validators.js';
 import {loadInto,showEmpty} from '../lib/data.js';
 import {h,replaceChildren,safeHref} from '../lib/dom.js';
@@ -17,7 +17,7 @@ import {SITE} from '../config.js';
 import {keepFocus,findKey,focusTarget,setHidden} from '../lib/focus-keep.js';
 import {fillBox,filtersButton,followTyping,sayCount,showCount} from '../lib/search-view.js';
 const $=id=>document.getElementById(id);
-const STATUS={past:'Past',ongoing:'Happening now',upcoming:'Upcoming',announced:'Dates to be announced',cancelled:'Canceled',postponed:'Postponed'};
+const STATUS={past:'Past',ongoing:'Happening now',upcoming:'Upcoming',announced:NO_DATE,cancelled:'Canceled',postponed:'Postponed'};
 const SELECT_KEYS=['year','organization','country','region','kind','style','level','type'];
 const ALL_LABELS={year:'All years',organization:'All organizations',country:'All countries',region:'All regions',kind:'All event formats',style:'All styles',level:'All levels',type:'All disciplines'};
 const FIELD_LABELS={year:'Year',organization:'Organization',country:'Country',region:'Region',kind:'Format',style:'Style',level:'Level',type:'Discipline',month:'Month',q:'Search',status:'Dates',major:'Major championships only',unstated:'Including disciplines not stated'};
@@ -65,7 +65,7 @@ function goneCard(ev,now){
   h('div',{class:'event-footer'},h('div',{class:'event-links'},h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':`event:${ev.id}:save`,'aria-label':`Remove ${ev.name} from your saved events`,on:{click:()=>{store.remove([ev.id]);render();}}},'Remove'),
    href&&!over?leaves(href,linkName(href),{class:'btn btn-secondary btn-sm','data-fk':`event:${ev.id}:official`}):null))));
 }
-const datesOf=ev=>ev.start?(ev.start===ev.end?fmt(ev.start):`${fmt(ev.start)} – ${fmt(ev.end)}`):`${ev.year?`${ev.year} · `:''}dates to be announced`;
+const datesOf=ev=>ev.start?(ev.start===ev.end?fmt(ev.start):`${fmt(ev.start)} – ${fmt(ev.end)}`):ev.year?`${ev.year} · no date yet`:NO_DATE;
 /** Word, sign and state of the button. It is changed in place, so that it keeps the focus and a finger's second press. */
 function showSaved(button,ev,saved){
  if(!button||button.getAttribute('aria-pressed')===String(saved))return;
@@ -83,7 +83,7 @@ function card(ev,now,change){
   h('div',{class:'strip','aria-hidden':'true'}),h('div',{class:'event-body'},
    h('div',{class:'example-meta'},h('span',{class:`badge ${status==='past'?'badge-muted':'badge-navy'}`},STATUS[status]),
     ev.major?h('span',{class:'badge badge-gold'},icon('trophy'),' Major event'):null,
-    h('span',{class:'badge badge-muted'},ev.organization||LABELS.style[ev.style]),
+    h('span',{class:'badge badge-muted'},LABELS.organization[ev.organization]||ev.organization||LABELS.style[ev.style]),
     h('span',{class:'badge badge-muted'},ev.organiserClass||LABELS.level[ev.level]||ev.level)),
    h('h3',{'data-fk':href?null:`event:${ev.id}:title`},href?leaves(href,ev.name,{'data-fk':`event:${ev.id}:title`}):ev.name),
    h('p',{class:'event-location'},h('span',{'aria-hidden':'true'},`${flag(ev.countryCode)} `),ev.location),
@@ -199,11 +199,11 @@ function render() {
  const statusCounts=eventFacetCounts(doc.events,filters,'status',now,statuses);
  document.querySelectorAll('[data-status]').forEach(button=>{
   button.setAttribute('aria-pressed',String(button.dataset.status===filters.status));
-  const key=button.dataset.status,label={upcoming:'Upcoming',past:'Past',announced:'Dates TBA',all:'All dates'}[key];
+  const key=button.dataset.status,label={upcoming:'Upcoming',past:'Past',announced:NO_DATE,all:'All dates'}[key];
   if(label)replaceChildren(button,label,key==='past'?h('span',{class:'tab-rest'},' events'):null,` (${statusCounts[key]||0})`);
  });
  const selections=Object.entries(filters).filter(([key,value])=>value!==DEFAULT_FILTERS[key]&&value!=='saved'&&String(value).trim()).map(([key,value])=>({
-  key,label:value===true?FIELD_LABELS[key]:`${key==='state'?STATE_WORDS[filters.country][0]:FIELD_LABELS[key]}: ${key==='status'?{all:'All dates',past:'Past events',announced:'Dates TBA'}[value]:LABELS[key]?.[value]||value}`,
+  key,label:value===true?FIELD_LABELS[key]:`${key==='state'?STATE_WORDS[filters.country][0]:FIELD_LABELS[key]}: ${key==='status'?{all:'All dates',past:'Past events',announced:NO_DATE}[value]:LABELS[key]?.[value]||value}`,
  }));
  renderFilterChips($('events-active-filters'),selections,key=>set({[key]:DEFAULT_FILTERS[key]}),clear,$('events-summary'));
  const advanced=['region','kind','style','level','type','month'].filter(key=>filters[key]!==DEFAULT_FILTERS[key]).length;

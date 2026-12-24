@@ -1,4 +1,5 @@
-/* Belt test plan: the form that was asked for, and where each step of the plan leads. Pure logic, tested in Node. */
+/* Belt test plan: the form that was asked for, and where each step of the plan leads. The same plan serves a tournament (?for=tournament).
+   Pure logic, tested in Node. */
 import {createChecklistStore} from './tournament-guide.js';
 
 export const STORAGE_KEY='tkdflow.beltTestPlan.v1';
@@ -10,9 +11,17 @@ export function formFromSearch(search,ids){
  const asked=(new URLSearchParams(search).get('form')||'').trim().toLowerCase();
  return ids.includes(asked)?asked:'';
 }
-export const formQuery=id=>id?`?form=${encodeURIComponent(id)}`:'';
+/** True for the plan before a tournament, which has its own steps for the ring and none for the other parts of a belt test. */
+export const forTournament=search=>new URLSearchParams(search).get('for')==='tournament';
+/** The style asked for without a form (?org=ata), or ''. Only ATA: it is the one organization of the tournament guide whose forms are one style here. */
+export const styleFromSearch=search=>new URLSearchParams(search).get('org')==='ata'?'ata':'';
+/** A form says its style itself, so the address names one of the two. */
+export function formQuery(id,tournament=false,style=''){
+ const asked=[tournament?'for=tournament':'',id?`form=${encodeURIComponent(id)}`:style==='ata'?'org=ata':''].filter(Boolean).join('&');
+ return asked?`?${asked}`:'';
+}
 /** The address that is printed: on paper there are no links, and a plan printed from a test copy must lead to the site too. */
-export const printedAddress=id=>`https://tkdflow.com/belt-test.html${formQuery(id)}`;
+export const printedAddress=(id,tournament,style)=>`https://tkdflow.com/belt-test.html${formQuery(id,tournament,style)}`;
 
 /** The Kukkiwon black belt test that always has this form (data/form-draws.json: "always"). Taegeuk 8 is left out: for the 1st poom it is drawn like the others.
     Sipjin is not here: no test always has it. */
@@ -25,9 +34,26 @@ function drawLink({id,name,org},forms){
  return upTo.length>1?{href:`/form-draw.html?list=own&forms=${upTo.join('.')}`,text:`Let the page draw one of your forms up to ${name}`}:null;
 }
 
-/** Address and words of a link in the plan for one form; null for a kind that is not known. The other forms are only needed for the kind "draw". */
+const AT_TOURNAMENT='tournament:';
+/** The name under which a plan keeps its checkmarks: a form can have one plan for a belt test and one for a tournament. */
+export const planKey=(id,tournament)=>(tournament?AT_TOURNAMENT:'')+(id||ANY);
+/** The plan that a name stands for: {id, tournament}. */
+export function planOf(key){
+ const tournament=key.startsWith(AT_TOURNAMENT),id=tournament?key.slice(AT_TOURNAMENT.length):key;
+ return {id:id===ANY?'':id,tournament};
+}
+
+/** Address and words of a link in the plan for one form, or for a style without a form ({org}); null for a kind that is not known or needs a form.
+    The other forms are only needed for the kind "draw". */
 export function planLink(kind,form,forms=[]){
- const {id,name}=form;
+ const {id,name,org}=form;
+ // Of the three styles only ATA is also one organization of the tournament guide.
+ const guide=`/first-tournament.html${org==='ata'?'?org=ata':''}`;
+ const general={
+  guide:{href:guide,text:'first tournament guide'},
+  ring:{href:`${guide}#ft-ring${org==='itf'?'-itf':''}`,text:'What you do in the ring'},
+ }[kind];
+ if(general||!id)return general||null;
  if(kind==='draw')return drawLink(form,forms);
  return {
   lesson:{href:`/${id}.html#player`,text:`${name} lesson`},
@@ -39,4 +65,4 @@ export function planLink(kind,form,forms=[]){
  }[kind]||null;
 }
 
-export const createPlanStore=(source,{known,ids})=>createChecklistStore(source,{known,key:STORAGE_KEY,isContext:key=>key===ANY||ids.includes(key)});
+export const createPlanStore=(source,{known,ids})=>createChecklistStore(source,{known,key:STORAGE_KEY,isContext:key=>['',...ids].some(id=>key===planKey(id)||key===planKey(id,true))});

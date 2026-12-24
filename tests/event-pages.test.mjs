@@ -146,7 +146,7 @@ test('canceled and postponed events say so; a postponed one waits for its new da
  const events=make(5,inState('TX')),[a,b]=events;a.status='cancelled';b.status='postponed';
  const html=renderPlace(named('Texas'),places,{...doc,events}),{coming}=eventsOn(html),item=ev=>coming.find(x=>x.name===ev.name);
  assert.match(item(a).text,/Canceled/);assert.match(item(b).text,/Postponed/);assert.ok(item(b).text.includes(`Was planned for ${dateWords(b.start)}`));
- assert.equal(item(b).day,undefined);assert.ok(html.indexOf(b.name)>html.indexOf('<h3>Dates to be announced</h3>'));
+ assert.equal(item(b).day,undefined);assert.ok(html.indexOf(b.name)>html.indexOf('<h3>No date yet</h3>'));
  assert.match(html,/lists 5 taekwondo events in Texas/);assert.match(html,/\b3 of them were still/,'neither is counted as coming');
 });
 
@@ -253,9 +253,19 @@ test('an item says what can be entered, until when it is cheapest, and leads to 
  const [ata,aau]=await items('2027-02-28');
  assert.match(aau.text,/You can enter: Sparring, Traditional forms/);assert.match(aau.text,/Cheapest until February 28, 2027\. Last day to register: March 29, 2027/);assert.match(aau.text,/Cup\s↗/);
  assert.ok(aau.links.includes('/first-tournament.html?org=aau#ft-checklist'));assert.match(aau.text,/Checklist for this AAU event/);
- assert.match(ata.text,/Only for students of ATA schools\./);assert.ok(ata.links.includes('/first-tournament.html?org=ata#ft-checklist'));
+ assert.match(ata.text,/Class B is a regional tournament, only for students of ATA schools\./);assert.match(ata.text,/ATA \(American Taekwondo Association\) · Class B/);assert.ok(ata.links.includes('/first-tournament.html?org=ata#ft-checklist'));
  // Team trials are not for everybody: no "You can enter", and no checklist for a first tournament.
  const trials=eventsOn(`<main>${renderPlace(place,places,{...doc,events:[make1({kind:'Selection',level:'national'})]})}</main>`);assert.match(JSON.stringify(trials),/Disciplines: Sparring/);assert.doesNotMatch(JSON.stringify(trials),/You can enter|Checklist for/);
  const later=(await items('2027-03-01'))[1].text;assert.doesNotMatch(later,/Cheapest/);assert.match(later,/Last day to register: March 29, 2027/);
- for(const item of await items('2027-04-04')){assert.match(item.text,/Disciplines: Sparring/);assert.doesNotMatch(item.text,/You can enter|Checklist for|Only for students|Songahm Cup\s?↗/);}
+ for(const item of await items('2027-04-04')){assert.match(item.text,/Disciplines: Sparring/);assert.doesNotMatch(item.text,/You can enter|Checklist for|[Oo]nly for students|Songahm Cup\s?↗/);}
+});
+
+test('the page of an organization begins with the way to its checklists; ATA and ATU have their full names once',()=>{
+ for(const [name,org] of [['ATA','ata'],['AAU','aau'],['USATKD','usatkd']]){
+  const main=read(file(named(name))).split('<div class="container ep-main">')[1];
+  assert.match(main,new RegExp(`^\\n<p class="ep-first">First tournament\\? <a href="/first-tournament\\.html\\?org=${org}#ft-checklist">Checklists for [^<]+ events</a></p>`),name);
+ }
+ for(const name of ['WT','ITF (itftkd.sport)','Ohio'])assert.doesNotMatch(read(file(named(name))),/ep-first/,`${name}: the guide has no checklist of it`);
+ const ata=read(file(named('ATA')));assert.match(ata,/also called the American Taekwondo Association/);assert.doesNotMatch(ata,/ATA \(American/,'not again at each of its events');
+ for(const place of places.filter(p=>p.kind==='state'))for(const {text} of eventsOn(read(file(place))).coming)assert.doesNotMatch(text,/\n(?:ATA|ATU) ·/,place.name);
 });

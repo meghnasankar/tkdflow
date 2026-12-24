@@ -104,6 +104,7 @@ const ALSO_ASKED = {
   'first-class.html#fc-uniform': ['put on a dobok', 'how to wear a dobok'],
   'first-class.html#fc-belt': ['how to tie a taekwondo belt', 'how to tie', 'tie a belt', 'tie my belt', 'tie a black belt', 'belt knot', 'tying a belt'],
   'first-tournament.html': ['tournament guide', 'competition guide', 'how to compete'],
+  'first-tournament.html#ft-ring': ['in the ring', 'enter the ring', 'what do i say to the judges', 'what happens in the ring', 'what happens when they call me', 'what if i forget my form', 'forget my form', 'forgot my form at a tournament'],
   'first-tournament.html#ft-judged': ['poomsae scoring', 'forms scoring', 'poomsae rules', 'poomsae judging'],
   'first-tournament.html#ft-parents-cost': ['cost', 'costs', 'price', 'fees', 'entry fee', 'tournament cost', 'how much does it cost', 'how much does a tournament cost'],
   'first-tournament.html#ft-parents-bring': ['what to bring', 'what to bring to a tournament'],

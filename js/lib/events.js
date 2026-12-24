@@ -95,6 +95,8 @@ export const STATE_WORDS = { 'United States': ['State', 'All states'], Canada: [
 
 /** The words for the codes in the list, on the cards and on the pages of the places. */
 export const LABELS = {
+  // Two organizations with almost the same letters. The others are known by the name in the list.
+  organization: { ATA: 'ATA (American Taekwondo Association)', ATU: 'ATU (American Taekwondo United)' },
   style: { wt: 'WT / Kukkiwon', itf: 'ITF', ata: 'ATA', open: 'Open / all styles' },
   level: { local: 'Local / regional', national: 'National', international: 'International', unspecified: 'Level not specified' },
   type: { poomsae: 'Poomsae', patterns: 'Patterns / traditional forms', sparring: 'Sparring', para: 'Para taekwondo', breaking: 'Breaking', 'special-techniques': 'Special techniques', 'power-test': 'Power test' },
@@ -111,16 +113,21 @@ export function eventPage(ev, now = new Date()) {
 
 /** Who may enter, where the organizer limits it. ATA's tournament rules let only its members compete who train at an ATA-licensed school, in
  *  every class. They keep a Class C event to the students of one school owner, or of owners who combine their schools for it; its event
- *  pages say "only school owner students can compete in this tournament". */
+ *  pages say "only school owner students can compete in this tournament". What the classes are says the same rule page: A and B are regional
+ *  tournaments, and A is expected to be larger. */
 export function entryNote(ev) {
   if (ev.organization !== 'ATA') return '';
   if (ev.organiserClass === 'Class C') return 'Class C is an in-school tournament: students can compete only if their school’s owner is hosting or co-hosting it. Ask your school before planning.';
-  return 'Only for students of ATA schools.';
+  const kind = { 'Class A': 'a regional tournament, usually a larger one', 'Class B': 'a regional tournament' }[ev.organiserClass];
+  return kind ? `${ev.organiserClass} is ${kind}, only for students of ATA schools.` : 'Only for students of ATA schools.';
 }
 /** An event's own notes, without the "ATA Class A.": the badge and the entry note say it better. */
 export function otherNotes(ev) {
   return entryNote(ev) ? String(ev.notes || '').replace(/^ATA Class [A-C]+\+?\.\s*/, '') : ev.notes || '';
 }
+
+/** Instead of dates, for an event that was announced without them. */
+export const NO_DATE = 'No date yet';
 
 /** What people learn at, and do not compete in. */
 export const LEARNING = ['Seminar', 'Course', 'Camp', 'Congress'];
