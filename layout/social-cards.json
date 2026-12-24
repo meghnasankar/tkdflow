@@ -246,6 +246,17 @@
     "bottom": 554
    }
   },
+  "next-move": {
+   "alt": "TKDflow: What comes next? Learn the order of a form. The figure of the lessons blocks low, beside a stack of cards with a question mark and the words “Next move”.",
+   "inputsSha256": "925e2fe3d581ac99d585a0e1328cbd7c3a3f75f78c6fdd60f33ad023c41a29c1",
+   "imageSha256": "9e4f44cb2f778a9cef3f800194e63aaa27838954a9c3c60d0adf0c8b77d62187",
+   "edges": {
+    "left": 688,
+    "top": 80,
+    "right": 917,
+    "bottom": 550
+   }
+  },
   "form-draw": {
    "alt": "TKDflow: Draw a form. Practice for tournaments and tests. The figure of the lessons in the ready stance of Koryo, beside a stack of cards with the name Koryo (고려).",
    "inputsSha256": "5d1eba71d58dce2a33727d36dad6b547d2ab61b7d2564f5ac992cea729edb360",

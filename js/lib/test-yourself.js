@@ -2,7 +2,7 @@
    fails. No score. The marks and the state of the test stay in this tab (sessionStorage) and are never sent. */
 import { h } from './dom.js';
 import { offerPlan } from './plan-marks.js';
-import { placeName } from './place-words.js';
+import { placeName, testLabels } from './place-words.js';
 
 const TOP = 80;   // the sticky header (69px) and a little air
 
@@ -38,12 +38,6 @@ export function scrollNeeded(pose, after, floor) {
 export function lineUp(before, pose, room) {
   if (pose.bottom - before.top <= room) return ['before', 'start'];
   return ['pose', pose.bottom - pose.top <= room ? 'end' : 'start'];
-}
-
-/** The labels as the test shows them: “Movement 14 (kick)” would tell the answer, so it becomes “Movement 14 (picture 1 of 2)”. */
-export function testLabels(labels) {
-  const bases = labels.map((text) => text.replace(/ \([^)]+\)$/, ''));
-  return labels.map((text, i) => (bases[i] === text ? text : `${bases[i]} (picture ${i - bases.indexOf(bases[i]) + 1} of ${bases.filter((base) => base === bases[i]).length})`));
 }
 
 const $ = (id) => document.getElementById(id);

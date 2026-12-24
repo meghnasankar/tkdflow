@@ -173,6 +173,7 @@ function drawResult() {
   $('mq-result-text').textContent = wrong.length ? 'Look at these again:' : 'You named every one.';
   replaceChildren($('mq-missed'), wrong.map((item) => { const q = questions.get(item.id); return h('li', {}, h('a', { href: lessonLink(q.move) }, `${title(inOneLine(q.answer, q.move.style))}, in ${q.move.formName}`), h('span', {}, `You chose ${withArticle(inOneLine(item.picked, q.move.style))}.`)); }));
   $('mq-missed').hidden = $('mq-retry').hidden = !wrong.length;
+  $('mq-order').href = `/next-move.html${forms.some((f) => f.id === round.choice.forms) ? `?form=${round.choice.forms}` : ''}`;
   $('mq-new').className = `btn btn-lg ${wrong.length ? 'btn-secondary' : 'btn-primary'}`;
 }
 function retry() {

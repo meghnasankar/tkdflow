@@ -2,7 +2,7 @@
    the question and all four answers are on the screen together. */
 .page-hero.mq-hero { padding: 28px 0 24px; }
 .mq-page { padding-top: 24px; }
-.mq-page a, .mq-links a, .mq-missed a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.mq-page a, .mq-links a, .mq-missed a, .mq-order a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 /* Room for the choice, which the script shows, so that the text below does not jump down. Without scripts nothing comes. */
 .mq-room { min-height: 452px; margin-bottom: 40px; }
 .mq-note, .mq-resume { margin-bottom: 20px; padding: 14px 16px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); }

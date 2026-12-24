@@ -73,6 +73,7 @@ const ALSO_ASKED = {
   'glossary.html#g-tenets': ['tenets', 'tenets of taekwondo', 'five tenets', 'itf tenets'],
   'glossary.html#g-counting': ['korean numbers', 'numbers in korean', 'count to ten', 'count to 10'],
   'move-quiz.html': ['name the move', 'which move is this', 'move quiz', 'technique quiz', 'quiz', 'test yourself', 'practice names', 'learn the names of moves', 'game'],
+  'next-move.html': ['what comes next', 'next move', 'order of moves', 'learn the order', 'memorize a form'],
   'form-draw.html': ['random poomsae', 'random form', 'poomsae draw', 'random poomsae generator', 'form generator', 'which form will be drawn', 'which poomsae will be drawn', 'draw lots', 'compulsory poomsae', 'surprise me'],
   'practice-plan.html': ['practice plan', 'class plan', 'lesson plan', '8 week plan', 'plan for my class', 'practice schedule', 'training plan', 'study plan', 'weekly plan', 'how to learn a form in two weeks', 'learn a form in two weeks', 'learn a form fast', 'plan for black belt test', 'plan for belt test', 'learn all taegeuk forms', 'learn all eight taegeuk forms', 'how to remember a form', 'forgot my form', 'prepare for a tournament'],
   'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'itf words', 'itf terminology', 'itf korean words', 'vocabulary quiz', 'vocabulary test', 'word list', 'korean words pdf'],

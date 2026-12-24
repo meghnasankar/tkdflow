@@ -137,6 +137,7 @@ const testHead = (id) => `<div class="cp-poses-head" id="test"><h2 id="cp-poses-
 <label for="cp-hide-names"><input type="radio" id="cp-hide-names" name="cp-hide" value="names"> Only the names</label></fieldset>
 <p class="cp-test-print"><button type="button" class="btn btn-secondary" data-print hidden>Print the test sheet</button> <span>While the test is on, the page prints as a sheet to fill in: the name of the form, and an empty line for each picture. An instructor can hand it out to a class.</span></p>
 <p class="cp-test-plan">Is a belt test coming up? <a href="/belt-test.html?form=${id}#bt-plan">Open the plan for this form</a></p>
+<p class="cp-test-plan">Would you like answers to choose from? <a href="/next-move.html?form=${id}">What comes next?</a></p>
 </div>
 <p class="cp-sheet">Write down each move. Then check it with the lesson.</p>
 <p class="sr-only" id="cp-status" role="status"></p>`;

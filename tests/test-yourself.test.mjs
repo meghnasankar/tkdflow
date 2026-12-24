@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
 import { addDays, localDay } from '../js/lib/practice-plan.js';
-import { nextHidden, parseSaved, scrollNeeded, lineUp, testLabels } from '../js/lib/test-yourself.js';
+import { nextHidden, parseSaved, scrollNeeded, lineUp } from '../js/lib/test-yourself.js';
+import { testLabels } from '../js/lib/place-words.js';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const lessons = JSON.parse(read('data/forms.json')).filter((f) => f.lessonUrl).map((f) => f.id);

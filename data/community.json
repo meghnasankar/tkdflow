@@ -121,6 +121,18 @@
       ]
     },
     {
+      "id": "next-move",
+      "category": "Forms & curriculum",
+      "kind": "Practice",
+      "title": "What comes next?",
+      "body": "Learn the order of a form: you see one move and pick the one that follows from three pictures. Part by part, or mixed.",
+      "url": "next-move.html",
+      "tags": [
+        "All lessons",
+        "Quiz"
+      ]
+    },
+    {
       "id": "form-draw",
       "category": "Forms & curriculum",
       "kind": "Practice",
