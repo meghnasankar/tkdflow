@@ -100,7 +100,9 @@ test('every lesson has the part as one closed line, with links to its poses, and
   const html=read(form.lessonUrl),part=renderLessonJudged(form);
   assert.ok(html.includes(part),`${form.id}: run npm run sync`);
   assert.ok(html.indexOf('id="judged"')>html.indexOf('id="about-form"'),form.id);assert.equal(html.split('id="judged"').length,2);
-  assert.match(part,/^<details class="lesson-judged" id="judged"><summary><h2>What judges look at<\/h2><\/summary>/);
+  assert.match(part,/^<details class="lesson-judged" id="judged"><summary><h2>Common mistakes, and what judges look at<\/h2><\/summary>/);
+  assert.match(part,/<b>Mistake:<\/b>/,`${form.id}: the heading promises mistakes`);
+  const ways=html.match(/<p class="lesson-test-ways">[^]*?<\/p>/)[0];assert.ok(ways.includes('<a href="#judged">common mistakes</a>'),`${form.id}: and the line for the belt test leads there`);
   for(const p of data.forms[form.id]?.points||[])for(const n of p.poses)assert.ok(part.includes(`href="/${form.lessonUrl}?pose=${n}#player"`),`${form.id} ${n}`);
   // Whose rules, by name and with a link, before the first point.
   const top=part.slice(0,part.indexOf('<ul')),used=new Set(judgedPoints(form).flatMap(p=>judgedSources(p.from).map(([id])=>id)));

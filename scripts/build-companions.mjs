@@ -3,6 +3,7 @@
    Builds the read-and-print lesson companions from the real lesson sources:
    - /companions/<lesson>.html for each of the lessons in data/forms.json
    - the lesson list in /companions.html
+   - /assets/qr/<lesson>.svg, the lesson's address as a code to scan on the printed sheets
    Rows use exactly what each lesson already shows or speaks: the study pose
    names (Taegeuk Il Jang's hand-authored POSES; createFormMotion() POSES for
    the others), officialLabel() movement labels, kihap marks, the narration cue's
@@ -34,6 +35,7 @@ import { LOOK, pictureFile } from './pose-picture-look.mjs';
 import { beltLine, aboutName, nameSources, nameTitle, signOf, floorLine, lineSign, seriesWord, moveNames, namesNote, glossaryTerm, sheetNote } from './form-notes.mjs';
 import { newIn, newsLine } from './form-news.mjs';
 import { withNames, nameLine } from '../js/lib/move-names.js';
+import { qrCode, qrPath } from '../js/lib/qr.js';
 import { renderCompanionJudged } from './form-judging.mjs';
 
 const ROOT = new URL('..', import.meta.url);
@@ -65,11 +67,11 @@ const LACKS = 'Not all pictures were loaded, so here are only the words. For the
 /** “8 (kick)” with the word by itself: the list of the names leaves it out, because the name beside it says it. */
 const numberMarkup = (no) => esc(no).replace(/ \([^)]*\)$/, '<span class="cp-no-word">$&</span>');
 const paperNumber = (label) => ({ 'Ready position': 'Start', Return: 'End' })[label] || shortLabel(label);
-/** What stands above the pictures on paper instead of the notes of the page. */
+/** What stands above the pictures on paper instead of the notes of the page: in few words, because the code to scan takes room beside it. */
 function paperNotes(rows, kicks) {
   return {
     all: `The bold number is the number of the movement.${partOf(rows) ? ' A movement with more than one technique has its number more than once.' : ''} Left and right are the performer’s own.`,
-    pictures: `Each picture shows the end of a move. The arrow is the way your stance faces: ↑ is the way you face at the start, and ← is to your left.${kicks.length ? ' In most side kicks the arrow is the way the kick goes.' : ''}`,
+    pictures: `Each picture shows the end of a move. The arrow is the way your stance faces: ↑ as at the start, ← to your left.${kicks.length ? ' In most side kicks the arrow is the way the kick goes.' : ''}`,
   };
 }
 /** Above the names on paper: why some of the Korean ones are missing, or say less than the English one beside them. */
@@ -169,6 +171,15 @@ export function glossaryWords(form, poses) {
   return [...found].map(([id, name]) => [name, id]);
 }
 
+/** The address of a lesson as a code to scan, for its printed sheets. A file of its own: written into the page it would be 4 KB that only paper needs.
+ *  The empty edge of four squares is there at the left and below. Above and at the right it is the margin of the paper (css/companion.css). */
+export const lessonAddress = (form) => `https://tkdflow.com/${form.lessonUrl}`;
+export const codeFile = (id) => `assets/qr/${id}.svg`;
+export function renderCode(form) {
+  const { size, path } = qrPath(qrCode(lessonAddress(form)));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 4 ${size - 4} ${size - 4}" shape-rendering="crispEdges"><path d="${path}"/></svg>\n`;
+}
+
 /** One lesson's companion as plain data (used by the renderer and the tests). */
 export function companion(form) {
   const { poses, plans } = lessonMotion(form);
@@ -240,6 +251,7 @@ export function renderCompanion(c) {
 <p class="cp-actions"><a class="btn btn-secondary btn-sm" href="${c.lessonUrl}">Open the full lesson</a> <a class="btn btn-secondary btn-sm" href="/lesson-faq.html?lesson=${c.id}">Lesson answers</a> <a class="btn btn-secondary btn-sm" href="/companions.html">All sheets</a> <button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this sheet</button></p>
 </div></div>
 <div class="container cp-main prints-chart">
+<img class="cp-code" src="/${codeFile(c.id)}" width="33" height="33" alt="">
 <p class="cp-note cp-page-note">${partNote(c.rows) && `<span class="cp-note-counts">${esc(partNote(c.rows))}</span> `}${esc(NOTE_SIDES)} <span id="cp-note-link">${esc(NOTE_LINK)}</span></p>
 <p class="cp-note cp-paper-note">${esc(paper.all)} <span class="cp-paper-pictures">${esc(paper.pictures)}</span>${gaps && `<span class="cp-paper-gaps">${esc(gaps)}</span>`}</p>
 <p class="cp-print-url">Lesson: https://tkdflow.com${c.lessonUrl}</p>
@@ -328,6 +340,7 @@ export function outputs() {
   const current = (file, marker) => (existsSync(new URL(file, ROOT)) ? read(file) : skeleton(marker));
   return [
     ...list.map((f) => [pageFile(f.id), fill(current(pageFile(f.id), 'companion'), 'companion', renderCompanion(companion(f)), pageFile(f.id))]),
+    ...list.map((f) => [codeFile(f.id), renderCode(f)]),
     [INDEX, fill(read(INDEX), 'companion-index', renderIndexList(list), INDEX)],
     [FACTS, renderFacts(list)],
     [PLACES, renderPlaces(list)],

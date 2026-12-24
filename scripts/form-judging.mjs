@@ -1,4 +1,4 @@
-/* “What judges look at”: the part of a lesson page (scripts/sync-layout.mjs), of its text version (scripts/build-companions.mjs) and of the
+/* “Common mistakes, and what judges look at”: the part of a lesson page (scripts/sync-layout.mjs), of its text version (scripts/build-companions.mjs) and of the
    first-tournament guide, all from data/form-judging.json. docs/form-judging.md says how a point gets into that file. */
 import { readFileSync } from 'node:fs';
 import { numberName } from '../js/lib/form-name.js';
@@ -7,7 +7,8 @@ import { officialLabel } from '../js/lib/place-words.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/form-judging.json', import.meta.url), 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-export const JUDGED_TITLE = 'What judges look at';
+/** The heading in a lesson and its text version. The mistakes come first: a student before a belt test looks for them, and took “judges” for a matter of tournaments. */
+export const JUDGED_TITLE = 'Common mistakes, and what judges look at';
 const GUIDE = '/first-tournament.html';
 
 /** “kta 55, dtu 14 15” → [['kta', [55]], ['dtu', [14, 15]]] */

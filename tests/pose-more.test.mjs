@@ -112,9 +112,11 @@ test('a pose with a point of the judges leads to that very point; one without do
 });
 
 test('below the instruction one press leads to the list of poses, with the number of movements, where the list is not beside the player',()=>{
- for(const {f,page,poses} of LESSONS){assert.ok(page.includes(`<a class="pose-all" href="#move-list">All ${f.moves} movements</a>`),f.id);assert.ok(page.indexOf('class="pose-all"')>page.indexOf('id="voice-instruction"')&&page.indexOf('class="pose-all"')<page.indexOf('id="practice"'),f.id);assert.equal(page.split('id="move-list"').length,2);}
+ for(const {f,page,poses} of LESSONS){assert.ok(page.includes(`<a class="pose-all" href="#moves-title">All ${f.moves} movements</a>`),f.id);assert.ok(page.indexOf('class="pose-all"')>page.indexOf('id="voice-instruction"')&&page.indexOf('class="pose-all"')<page.indexOf('id="practice"'),f.id);assert.equal(page.split('id="move-list"').length,2);}
  assert.match(css,/@media \(min-width: 961px\) \{ \.pose-line > \.pose-all \{ display: none; \} \}/);assert.match(css,/@media\(max-width:960px\)\{ \.lesson-layout \{ grid-template-columns: minmax\(0,1fr\)/);
  assert.ok(parseFloat(/\.move-list \{ scroll-margin-top: (\d+)px/.exec(css)[1])>69,'and not under the header');
+ // It lands on the heading, so that the ways to test yourself, which stand between the heading and the list, are seen and not hidden by the header.
+ for(const {f,page} of LESSONS){const at=s=>{const i=page.indexOf(s);assert.ok(i>0,`${f.id}: ${s}`);return i;},ways=[`/companions/${f.id}.html#test`,`/move-quiz.html?form=${f.id}`,`/next-move.html?form=${f.id}`,'class="lesson-test-ways"'].map(at);assert.ok(ways.every(w=>w>at('id="moves-title"')&&w<at('id="move-list"')),f.id);}
 });
 
 /* Where her hands are in the picture (0 = top, 1 = bottom), at the start of the form, as the camera first stands; the button is measured from the foot. */
@@ -182,7 +184,7 @@ test('back from such a page, a jump to a heading leaves the pose that is on the 
   p.pose(33);const was=win.location.href;
   for(const key of ['metaKey','ctrlKey','shiftKey'])link().dispatchEvent(p.env.event('click',{bubbles:true,cancelable:true,[key]:true}));assert.equal(win.location.href,was,'the lesson stays where it is');
   p.click(link());assert.match(win.location.search,/pose=33/);   // the browser brings this very page back
-  p.pose(40);for(const hash of ['#move-list','#judged-34']){jump(hash);assert.equal(p.player.index,39,hash);}
+  p.pose(40);for(const hash of ['#move-list','#moves-title','#judged-34']){jump(hash);assert.equal(p.player.index,39,hash);}
   win.history.pushState(null,'','/koryo.html?pose=5#player');win.dispatchEvent(p.env.event('popstate',{}));assert.equal(p.player.index,4,'a link to another pose still goes there');
  }finally{await p.stop();}
 });

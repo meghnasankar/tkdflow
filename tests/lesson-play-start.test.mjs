@@ -507,7 +507,7 @@ test('stylesheet: only the start button takes pointer events, the target is larg
 
 test('Study view: its six rows give the view, the first of them, all the room that is left',()=>{
  assert.match(css,/\.lesson-study \.player-region \{[^}]*grid-template-rows: minmax\(min\(140px, 25svh\), 1fr\) repeat\(5,auto\);/);
- const html=read('koryo.html'),region=html.slice(html.indexOf('id="player-region"'),html.indexOf('<audio'));
- const children=[...region.matchAll(/\n {8}<(div|p|h2) class="([^"]+)"/g)].map(m=>m[2].split(' ')[0]).filter(c=>!/sr-only|player-keys|lesson-view-note|pose-line/.test(c));   // (the last three are not shown there)
+ const html=read('koryo.html'),region=html.slice(html.indexOf('id="player-region"'),html.indexOf('<div class="lesson-learn">'));
+ const children=[...region.matchAll(/\n {8}<(div|p|h2) class="([^"]+)"/g)].map(m=>m[2].split(' ')[0]).filter(c=>!/sr-only|pose-line/.test(c));   // (the last one is not shown there; the plan, the tips and the keys stand below the region)
  assert.deepEqual(children,['canvas-wrap','progress-wrap','lesson-controls','move-info','lesson-more','lesson-view-toolbar'],'the view is the first (flexible) row');
 });
