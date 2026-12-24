@@ -16,6 +16,8 @@ One name for each thing, on every page. The words are chosen for a ten-year-old 
 | Belt order | curriculum order | How the Forms library is sorted at first. |
 | The movements; This lesson follows | movement references, reference edition | The sources of a lesson. |
 | to compare | crosscheck, laterality, corroboration | Why a second source is in the list. |
+| checklist | belt test plan | The steps before a belt test or a tournament, to check off (`belt-test.html`). |
+| practice plan | schedule | What to practice on which day (`practice-plan.html`). |
 | My learning | study space, dashboard | Saved forms and the place in each lesson. |
 | your place | study position | Where you stopped in a lesson. |
 | Full screen, One move at a time, After each move, Practice, Learn it part by part | other names for the same buttons | The buttons of the player. |

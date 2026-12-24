@@ -27,7 +27,7 @@
       "sitemap": true,
       "name": "Practice and guides",
       "title": "Taekwondo practice: words, belts and belt tests — TKDflow",
-      "description": "Taekwondo practice besides the forms: Korean words, basic moves, belts in order, a belt test plan, theory questions, and tools for a class."
+      "description": "Taekwondo practice besides the forms: Korean words, basic moves, belts in order, a belt test checklist, theory questions, and tools for a class."
     },
     {
       "file": "forms.html",
@@ -1016,7 +1016,7 @@
       "path": "/belt-test.html",
       "sitemap": true,
       "title": "Get ready for a taekwondo belt test — TKDflow",
-      "description": "What a taekwondo belt test usually has, a step-by-step plan with a checklist for your form, what to do on the test day, and answers for parents."
+      "description": "What a taekwondo belt test usually has, a step-by-step checklist for your form, what to do on the test day, and answers for parents."
     },
     {
       "file": "theory.html",

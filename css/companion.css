@@ -204,6 +204,7 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main.prints-chart:not(.is-test) .cp-fig { display: block !important; }
   .cp-main.prints-chart:not(.is-test) > :not(.cp-note):not(.cp-print-url):not(.cp-poses) { display: none; }
   .cp-main.prints-chart:not(.is-test) .cp-say { display: none; }
+  .cp-main:is(.prints-chart, .prints-names):not(.is-test) .cp-no-word { display: none; }   /* “8 (kick)”: the name beside it says it, and a second line of text would push a row to the next sheet */
   /* The Korean names would need a second sheet for some forms: they are on the printout with the words. */
   .cp-main.prints-chart:not(.is-test) .cp-ko { display: none; }
   /* Safari prints everything 7 % larger as long as nothing is wider than the paper: then the last picture of a row had no room. A row says how wide it is. */
@@ -227,7 +228,6 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main.prints-chart:not(.is-test) .cp-sheet-note { font-size: inherit; line-height: inherit; }
   .cp-main.prints-chart:not(.is-test) .cp-sheet-more { display: none; }
   .cp-main.prints-chart:not(.is-test) .cp-part.is-right { left: auto; right: 2.2mm; }
-  .cp-main.prints-chart:not(.is-test) .cp-meta[data-form]::after { content: attr(data-form); flex: 0 0 100%; font-style: italic; }   /* a second sheet says which form it belongs to */
 
   /* Large print, for a reader who holds the sheet at arm's length: three in a row and three rows on a sheet at most. The script gives each sheet
      its first line (js/lib/print-chart.js), and a sheet begins there. The fullest sheet of all forms is 241 mm high; Letter has 259. */
@@ -246,7 +246,6 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main.prints-large:not(.is-test) .cp-segment { font-size: 11pt; }
   .cp-main.prints-large:not(.is-test) .cp-part.is-right { right: 20.5mm; }   /* at the edge of the picture: beside it is the arrow */
   .cp-main.prints-large:not(.is-test) .cp-sheet-note { font-size: 12pt; }
-  .cp-main.prints-large:not(.is-test) .cp-meta[data-form]::after { display: none; }
 
   /* Names only, for the wall or the mat: number, English name and Korean name in three columns. The script finds the largest letters with which
      the form fits on one sheet (namesSheets in js/lib/print-chart.js reckons with these heights and widths). */
@@ -262,7 +261,6 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
   .cp-main.prints-names:not(.is-test) .cp-poses li[id] { margin: 0; padding: calc(.03em + var(--names-air, 0mm)) 0; border-bottom: .2mm solid #777; }
   .cp-main.prints-names:not(.is-test) .cp-head { display: flex; min-width: 0; font-weight: 400; }
   .cp-main.prints-names:not(.is-test) .cp-no { flex: 0 0 var(--names-number, 6em); margin: 0; font-size: inherit; }
-  .cp-main.prints-names:not(.is-test) .cp-no-word { display: none; }   /* the name beside it says “kick” or “punch” */
   .cp-main.prints-names:not(.is-test) .cp-name { flex: 0 0 var(--names-column, 18em); font-weight: 700; }
   .cp-main.prints-names:not(.is-test) :is(.cp-ko, .cp-also) { flex: 1 1 0; margin: 0; font-size: inherit; font-weight: 400; }
   .cp-main.prints-names:not(.is-test) .cp-ko [lang] { line-height: 0; }   /* the Korean font sits lower than the other: without this it makes each row higher */

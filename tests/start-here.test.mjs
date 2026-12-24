@@ -134,7 +134,9 @@ test('readable without JavaScript: no page script, hidden content or JS-only not
 test('organization facts are sourced, dated and official; guidance makes no endorsement claim',()=>{
  const sources=section('sh-sources');
  assert.match(plain(sources),/checked on November 18, 2026/);
- const external=[...main.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1]);
+ // The steps for a TV are those of the makers of the devices: help, not a source of what the guide says about taekwondo.
+ const help=[...section('sh-tools').matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1]);assert.deepEqual(help.map(u=>new URL(u).hostname),['support.apple.com','support.google.com']);
+ const external=[...main.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1]).filter(u=>!help.includes(u));
  assert.ok(external.length>=5);
  for(const url of external){
   assert.match(url,/^https:\/\//);

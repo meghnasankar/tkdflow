@@ -116,8 +116,9 @@ export function choosePaper(paper) {
     if (chosen('names')) print('names'); else print(!chosen('words') && 'chart', chosen('large') && 'large');
     chart.classList.remove('lacks-pictures');
   };
-  // The rows of a chart fill the sheets by themselves. Only where the last row would stand alone does the second sheet begin a row earlier.
-  if (Math.ceil(count / LAYOUT.chart.row) % LAYOUT.chart.rows === 1) markSheets(chart, 'chart', firstPoses(count, 'chart'));
+  // The second sheet of a chart says which form it belongs to, and begins a row earlier where the last row would stand alone.
+  const first = firstPoses(count, 'chart');
+  if (first.length > 1) markSheets(chart, 'chart', first);
   paper.addEventListener('change', apply);
   // The print command of the browser itself does not wait. Asking for the pictures here would be too late, and Safari then prints blank sheets.
   window.addEventListener('beforeprint', () => {

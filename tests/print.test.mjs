@@ -116,14 +116,17 @@ test('each sheet in large print says which form it is and how many sheets there 
   }
 });
 
-test('the chart with six in a row begins its second sheet earlier only where the last row would stand alone', () => {
+test('the second sheet of a chart says which form it belongs to, and begins a row earlier where the last row would stand alone', () => {
   for (const f of forms) {
     const p = open(f.id); choosePaper(p.$('#cp-paper'));
-    const poses = p.all('.cp-poses li[id]').length, alone = poses > 30 && poses <= 36;
-    assert.deepEqual([...p.all('.cp-sheet-line.cp-on-chart')].map((li) => li.textContent), alone ? [`${titleOf(f)} · Sheet 2 of 2`] : [], `${f.id}: ${poses}`);
+    const list = [...p.$('.cp-poses').children], poses = p.all('.cp-poses li[id]').length, lines = p.all('.cp-sheet-line.cp-on-chart');
+    assert.deepEqual(lines.map((li) => `${li.textContent}, ${list[list.indexOf(li) + 1].id}`), poses > 30 ? [`${titleOf(f)} · Sheet 2 of 2, pose-${sheetRows(poses, 'chart')[0] * 6 + 1}`] : [], `${f.id}: ${poses}`);
     p.env.restore();
   }
   assert.match(ruleIn(print, '.cp-main.prints-chart:not(.is-test):not(.prints-large) .cp-poses .cp-on-chart'), /display: block;.*break-before: page/);
+  // “2 (kick 1 of 2) Right side kick” took three lines below a picture, and then only four rows fit on a sheet of Letter: printed and looked at with all 23 forms.
+  assert.match(ruleIn(print, '.cp-main:is(.prints-chart, .prints-names):not(.is-test) .cp-no-word'), /display: none/);
+  assert.match(read('companions/koryo.html'), /<b class="cp-no">2<span class="cp-no-word"> \(kick 1 of 2\)<\/span><\/b>/); assert.match(read('companions/koryo.html'), /A movement with more than one technique has its number more than once\./);
 });
 
 test('large print: pictures at least 4.5 cm high, three in a row, number, name and turn in 16 points or more, and three rows fit on a sheet', () => {

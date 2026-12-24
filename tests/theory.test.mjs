@@ -304,6 +304,12 @@ test('page: the address chooses style and form, else the style of the word pages
   for (const query of ['', '?org=ata', '?org=constructor&form=<b>', '?form=songahm-1']) { p = await open(t, query, { refused: query !== '' }); assert.ok(p.$('th-rest').hidden && !p.$('th-setup').hidden && !p.$('th-first').hidden, query); p.start(); assert.ok(p.$('th-round').hidden, 'nothing starts without a style'); }
 });
 
+test('page: a link to the sheets waits for the style, and then leads to them once', async (t) => {
+  const p = await open(t, '#th-print-title'), to = () => p.doc.scrolls.filter((s) => s.element === p.$('th-print-title')).length;
+  assert.equal(to(), 0, 'nothing is there yet'); p.choose('th-org-itf'); assert.equal(to(), 1); p.choose('th-org-wt'); assert.equal(to(), 1);
+  assert.match(read('practice.html'), /href="\/theory\.html#th-print-title"/);
+});
+
 test('page: say it, then look; what was not known comes again and is listed with its link', async (t) => {
   const p = await open(t, '?org=itf&form=do-san'); p.start();
   assert.ok(!p.$('th-round').hidden && p.$('th-room').hidden && p.$('th-about').hidden); assert.equal(p.text('th-place'), 'Question 1 of 10'); assert.equal(p.doc.activeElement, p.$('th-question')); assert.equal(p.actions().length, 0);
