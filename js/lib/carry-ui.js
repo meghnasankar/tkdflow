@@ -46,6 +46,7 @@ export function showCarry(box, forms) {
     };
     replaceChildren(box, title,
       h('p', {}, `The ${link ? 'link' : 'file'} holds this, with the names and dates:`), lines(parts.map((part) => part.text)),
+      h('p', {}, `It holds what is here now, and not what you do later. Make it on the day you change ${link ? 'phones' : 'devices'}.`),
       h('p', { class: 'carry-own' }, `Everyone who has the ${link ? 'link' : 'file'} can read it. Send it only to yourself.`),
       code && h('figure', { class: 'carry-code' }, codePicture(code, 'carry-code-svg', 'QR code with your link'), h('figcaption', {}, 'Point the camera of the other phone or tablet at this code. Open the link in the browser that you use there.')),
       !code && h('p', {}, link ? 'This is too much for a QR code that a phone can read. Send yourself the link or a file.' : 'This is too much for a link. Save it as a file, and send the file to yourself.'),

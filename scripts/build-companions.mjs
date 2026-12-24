@@ -148,7 +148,7 @@ const testHead = (id) => `<div class="cp-poses-head" id="test"><h2 id="cp-poses-
 <p class="cp-sheet cp-sheet-who"><span>Name</span> <span>Date</span></p>
 <p class="cp-sheet">Write down each move. Then check it with the lesson.</p>
 <p class="sr-only" id="cp-status" role="status"></p>`;
-const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" class="btn btn-primary" id="cp-next">Show the start</button> <button type="button" class="btn btn-secondary" id="cp-hint" aria-pressed="false">Picture</button> <button type="button" class="btn btn-secondary" id="cp-to-list" disabled>Your list: 0</button></div>
+const TEST_END = `<div class="cp-bar" id="cp-bar" hidden><button type="button" class="btn btn-primary" id="cp-next">Begin</button> <button type="button" class="btn btn-secondary" id="cp-hint" aria-pressed="false">Picture</button> <button type="button" class="btn btn-secondary" id="cp-to-list" disabled>Not sure: 0</button></div>
 <section class="cp-result" id="cp-result" aria-labelledby="cp-result-title" hidden>
 <h2 id="cp-result-title" tabindex="-1">What you marked “Not sure”</h2>
 <p id="cp-result-text"></p>

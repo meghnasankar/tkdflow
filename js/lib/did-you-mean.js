@@ -22,7 +22,7 @@ export { letterDistance, soundKey };
  *  (So-San is one letter from Do-San), and other common spellings. A form that is added to the library must leave this list; a test checks that. */
 export const NOT_HERE = Object.freeze({
   Palgwe: ['palgwae', 'palgue', '팔괘'],
-  'Toi-Gye': ['toigae', 'toegye', 'toygye', '퇴계'], 'Hwa-Rang': ['화랑'], 'Choong-Moo': ['chungmu', 'choongmu', 'chungmoo', '충무'],
+  'Toi-Gye': ['toygay', 'toigay', 'toigae', 'toegye', 'toygye', '퇴계'], 'Hwa-Rang': ['화랑'], 'Choong-Moo': ['chungmu', 'choongmu', 'chungmoo', '충무'],
   'Kwang-Gae': ['gwanggae', 'kwangae', '광개'], 'Po-Eun': ['포은'], 'Ge-Baek': ['gaebaek', 'gyebaek', 'kaebaek', 'kyebaek', 'gebek', '계백'], 'Eui-Am': ['uiam', '의암'],
   'Choong-Jang': ['chungjang', '충장'], Juche: ['joochae', '주체'], 'Ko-Dang': ['godang', '고당'], 'Sam-Il': ['삼일'], 'Yoo-Sin': ['yusin', 'yooshin', 'yushin', '유신'],
   'Choi-Yong': ['choeyong', '최영'], 'Yon-Gae': ['yeongae', '연개'], 'Ul-Ji': ['eulji', '을지'], 'Moon-Moo': ['munmu', '문무'], 'So-San': ['seosan', '서산'],

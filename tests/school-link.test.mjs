@@ -210,6 +210,8 @@ test('page: “Share this list” gives a link and a code of the list as it is n
   p.$('sp-share-open').click();assert.equal(p.shown('sp-share'),false);assert.equal(p.text('sp-share-none'),'Nothing to share yet: add a level first.');
   const add=label=>{p.$('sp-level-name').value=label;p.$('sp-add-level').dispatchEvent(p.event('submit',{bubbles:true}));};
   add('White');p.$('sp-share-open').click();
+  assert.equal(p.doc.scrolls.length,0,'the panel is in view: nothing moves');p.$('sp-share-open').click();
+  p.win.innerHeight=600;p.$('sp-share').rect={top:560,bottom:1100,left:0,right:300,width:300,height:540};p.$('sp-share-open').click();assert.equal(p.doc.scrolls.at(-1)?.element,p.$('sp-share-title'),'it opened below the edge of the screen');
   assert.equal(p.shown('sp-share'),true);assert.equal(p.$('sp-share-open').getAttribute('aria-expanded'),'true');assert.equal(p.text('sp-share-none'),'');assert.equal(p.$('sp-share-send').hidden,true,'no share sheet in this browser');
   assert.match(p.text('sp-share'),/Everyone who has the link can read the list/);
   const labels=()=>readListHash(new URL(p.$('sp-share-link').value).hash).list.levels.map(l=>l.label),view=()=>p.$('sp-code-picture').querySelector('svg').getAttribute('viewBox');

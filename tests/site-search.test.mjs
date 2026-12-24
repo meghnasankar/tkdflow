@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {gzipSync} from 'node:zlib';
 import {readFileSync} from 'node:fs';
 import {FILE,expected,namesOf,partsOf} from '../scripts/build-search-index.mjs';
-import {MAX_QUERY,betterSpelling,indexProblem,koreanFor,prepareSite,searchEvents,searchSite,singleWords} from '../js/lib/site-search.js';
+import {MAX_QUERY,betterSpelling,indexProblem,koreanFor,nearestWish,prepareSite,searchEvents,searchSite,singleWords} from '../js/lib/site-search.js';
 import {applyState,stateFromParams} from '../js/lib/catalog.js';
 import {parseFinderState,selectView} from '../js/lib/technique-finder.js';
 import {buildTechniqueIndex} from '../scripts/build-technique-index.mjs';
@@ -61,7 +61,7 @@ const FIRST={
  timer:'pages /scoreboard.html',scoreboard:'pages /scoreboard.html',referee:'pages /referee-guide.html',tournaments:'pages /competitions.html',videos:'pages /videos.html',print:'pages /companions.html',beginner:'pages /start-here.html',glossary:'pages /glossary.html',
  ages:'pages /about.html#age-policy','how old':'pages /about.html#age-policy',privacy:'pages /about.html#privacy',contact:'pages /about.html#contact','delete my account':'pages /about.html#delete-account',password:'pages /auth.html','sign up':'pages /auth.html',account:'pages /auth.html',
  'breaking boards':'words /glossary.html#gyeokpa','practice sheet':'pages /companions.html','for teachers':'pages /school-forms.html','how long is a round':'pages /scoreboard.html#sb-rules','slow motion':'pages /start-here.html#sh-tools',
- uniform:'words /glossary.html#dobok','high section':'words /glossary.html#eolgul','korean numbers':'pages /glossary.html#g-counting','count to 10 in korean':'pages /glossary.html#g-counting',flashcards:'pages /words.html','what to bring':'pages /first-tournament.html#ft-parents-bring',cost:'pages /first-tournament.html#ft-parents-cost','how much does it cost':'pages /first-tournament.html#ft-parents-cost','entry fee':'pages /first-tournament.html#ft-parents-cost',
+ uniform:'pages /first-class.html#fc-wear','high section':'words /glossary.html#eolgul','korean numbers':'pages /glossary.html#g-counting','count to 10 in korean':'pages /glossary.html#g-counting',flashcards:'pages /words.html','what to bring':'pages /first-tournament.html#ft-parents-bring',cost:'pages /first-tournament.html#ft-parents-cost','how much does it cost':'pages /first-tournament.html#ft-parents-cost','entry fee':'pages /first-tournament.html#ft-parents-cost',
  'is it safe':'pages /first-tournament.html#ft-parents-safe','is taekwondo safe':'pages /first-tournament.html#ft-parents-safe','is it safe for kids':'pages /first-tournament.html#ft-parents-safe','is taekwondo dangerous':'pages /first-tournament.html#ft-parents-safe',hurt:'pages /first-tournament.html#ft-parents-safe','kicked in the head':'pages /first-tournament.html#ft-parents-safe',concussion:'pages /first-tournament.html#ft-parents-concussion',
  'sparring gear':'pages /first-tournament.html#ft-s4-gear','what to pack':'pages /first-tournament.html#ft-s4','first sparring match':'pages /first-tournament.html#ft-match',hogu:'words /glossary.html#hogu','body protector':'words /glossary.html#hogu',headgear:'words /glossary.html#meori-bohodae','head kick allowed':'pages /first-tournament.html#ft-parents-safe','am i allowed to kick to the head':'pages /first-tournament.html#ft-parents-safe',
  'in the ring':'pages /first-tournament.html#ft-ring','what if i forget my form':'pages /first-tournament.html#ft-ring',
@@ -308,7 +308,7 @@ test('a fact about one form stands beside its name: the movements and the kihap,
 test('the page of a technique comes first only for its name: one word, one form or a word that only ITF has still find the list, the lesson or the word',()=>{
  for(const q of ['kick','kicks','punch','block','stance','strike'])assert.equal(find(q).groups[0].id,'techniques',q);
  assert.equal(first('front stance koryo'),'techniques /techniques.html?q=front+stance&form=koryo');assert.equal(first('koryo'),'lessons /koryo.html');assert.equal(first('white belt'),'lessons /taegeuk-1.html');
- assert.equal(first('niunja sogi'),'words /glossary.html#niunja-sogi');assert.equal(first('uniform'),'words /glossary.html#dobok');assert.equal(first('sparring'),'words /glossary.html#gyeorugi');
+ assert.equal(first('niunja sogi'),'words /glossary.html#niunja-sogi');for(const q of ['dobok','gyeorugi'])assert.equal(first(q),`words /glossary.html#${q}`);
  // What else the pages say stands below the techniques and words, and no answer is there twice.
  const groups=find('low block').groups,ids=groups.map(g=>g.id);assert.deepEqual(ids.slice(0,3),['pages','techniques','words']);assert.ok(ids.indexOf('more')>2);assert.equal(groups[0].total,1);
  for(const q of [...Object.keys(ASKED),...Object.keys(FIRST)]){const all=find(q).groups.filter(g=>g.id!=='community').flatMap(g=>g.items.map(i=>i.href));assert.equal(new Set(all).size,all.length,q);const seen=find(q).groups.map(g=>g.id);assert.equal(new Set(seen).size,seen.length,q);}
@@ -387,4 +387,35 @@ test('who looks for practice without touching the phone finds the lesson tools o
 
 test('who asks how long a match is gets the short answer, and the table of the official rounds with it',()=>{
  for(const q of ['how long does a match last','match length','how many rounds'])assert.deepEqual(group(q,'pages').items.slice(0,2).map(i=>i.href),['/first-tournament.html#ft-match-olympic-win','/scoreboard.html#sb-rules'],q);
+});
+
+test('several words, each as it sounds: the whole name is offered, as in the glossary',()=>{
+ const better=q=>{const found=find(q);assert.equal(found.total,0,q);return betterSpelling(site,found.asked);};
+ assert.equal(better('daebi maki'),'daebi makgi');assert.equal(better('palmok daebi maki'),'palmok daebi makgi');
+ for(const q of ['daebi makgi','palmok daebi makgi'])assert.equal(first(q),'words /glossary.html#daebi-makgi',q);
+ for(const q of ['purple elephant','referee whistle tricks','jungle gym'])assert.equal(better(q),null,`${q}: nothing sounds like it`);
+});
+
+test('whole wishes: the best answer of the site comes first',()=>{
+ const want={'belt test in three weeks':'/practice-plan.html','my tournament is in 10 days':'/practice-plan.html','belt test tomorrow':'/belt-test.html','exercise every other day':'/practice-plan.html','train 3 times a week':'/practice-plan.html',
+  'returning after a break':'/start-here.html#sh-path-returning','knee pain':'/first-class.html#fc-late',homework:'/practice-plan.html','take photos':'/belt-test.html#bt-parents-see',mistakes:'/first-tournament.html#ft-judged','common mistakes':'/first-tournament.html#ft-judged',
+  sparring:'/first-tournament.html#ft-match','sparring rules':'/referee-guide.html',game:'/move-quiz.html',counting:'/glossary.html#g-counting',belt:'/belts.html'};
+ for(const [q,href] of Object.entries(want))assert.equal(first(q),`pages ${href}`,q);
+ assert.equal(find('belt test in three weeks').groups[0].items[1].href,'/belt-test.html','and the checklist after the plan');
+ // A date beside something else is another question, and so is more than one tournament.
+ assert.equal(first('koryo in two weeks'),'lessons /koryo.html#learn-days');assert.notEqual(first('tournament next month'),'pages /practice-plan.html');
+ assert.equal(first('how often should i practice'),'pages /belt-test.html#bt-parents-often');
+ assert.match(noted('mistakes'),/Write the name of the form too, for example Koryo mistakes/);assert.equal(noted('koryo mistakes'),'');
+});
+
+test('a plain English word asks for the pages first, a Korean one for the word',()=>{
+ for(const q of ['sparring','belt','uniform']){const ids=find(q).groups.map(g=>g.id);assert.equal(ids[0],'pages',q);assert.ok(ids.includes('words'),q);}
+ for(const q of ['gyeorugi','matsogi','tti','dobok','kihap'])assert.equal(find(q).groups[0].id,'words',q);
+});
+
+test('a wish that no page has in these words: the nearest answers, and which word they leave out',()=>{
+ const near=q=>nearestWish(site,find(q).asked);
+ const wall=near('kitchen wall');assert.equal(wall.groups[0].items[0].href,'/companions.html');assert.equal(wall.note.join(''),'No page has all of these words. These answers leave out “kitchen”.');
+ assert.equal(wall.total,wall.groups.reduce((n,g)=>n+g.items.length,0));
+ for(const q of ['jungle gym','korean new year party','zzzz qqqq'])assert.equal(near(q),null,q);
 });

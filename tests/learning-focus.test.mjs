@@ -503,9 +503,10 @@ test('Library: clearing on a phone with the filters unfolded keeps the page wher
 });
 
 test('Library search: a form that is not here, a number no style has, and a technique each get their own answer',async()=>{
- for(const [search,answer,buttons] of [['?q=toi+gye',' Toi-Gye is not in the library yet.',['Clear search and filters']],['?q=Taegeuk+9',' The library has Taegeuk 1 to 8.',['Clear search and filters']],['?q=kicks','',['Clear search and filters','See every movement for “kick”']],
-  ['?q=back+stance','',['Clear search and filters','See every movement for “back stance”']],
-  ['?q=taegeuk+front+kick','',['Clear search and filters','See every movement for “front kick” in the Taegeuk forms']],['?q=which+itf+pattern+has+a+roundhouse+kick','',['Clear search and filters','See every movement for “roundhouse kick”']],['?q=tong+il',' Tong-Il is not in the library yet.',['Clear search and filters']],['?q=you+shin',' Did you mean Yoo-Sin? It is not in the library yet.',['Clear search and filters']],['?q=zzzz','',['Clear search and filters']]]){
+ const STYLES=['All WT / Kukkiwon forms (14)','All ITF forms (6)','All ATA / Songahm forms (3)','Clear search'];
+ for(const [search,answer,buttons] of [['?q=toi+gye',' Toi-Gye is not in the library yet.',STYLES],['?q=Taegeuk+9',' The library has Taegeuk 1 to 8.',STYLES],['?q=kicks','',['See every movement for “kick”',...STYLES]],
+  ['?q=back+stance','',['See every movement for “back stance”',...STYLES]],
+  ['?q=taegeuk+front+kick','',['See every movement for “front kick” in the Taegeuk forms',...STYLES]],['?q=which+itf+pattern+has+a+roundhouse+kick','',['See every movement for “roundhouse kick”',...STYLES]],['?q=tong+il',' Tong-Il is not in the library yet.',STYLES],['?q=you+shin',' Did you mean Yoo-Sin? It is not in the library yet.',STYLES],['?q=zzzz','',STYLES],['?q=toy+gay',' Toi-Gye is not in the library yet.',STYLES]]){
   const p=await library({search}),$=id=>p.doc.getElementById(id);
   try{
    assert.equal($('results-summary').textContent.replace(/^.*?”\./,''),answer,search);assert.deepEqual($('forms-grid').querySelectorAll('button,a').map(b=>b.textContent.trim()),buttons,search);
@@ -513,6 +514,20 @@ test('Library search: a form that is not here, a number no style has, and a tech
    assert.equal($('technique-hint').hidden,true,`${search}: the finder is offered once, in the empty list`);
   }finally{await done(p);}
  }
+});
+
+test('Library: nothing found says whether the words or the filters are the reason, and leads on',async()=>{
+ const click=async(p,text)=>{[...p.doc.getElementById('forms-grid').querySelectorAll('button')].find(b=>b.textContent===text).dispatchEvent(p.event('click',{bubbles:true}));await settle(2);};
+ let p=await library({search:'?q=zzzz'});
+ try{
+  assert.match(p.doc.getElementById('forms-grid').textContent,/no form with the name “zzzz”/);assert.doesNotMatch(p.doc.getElementById('forms-grid').textContent,/filter/i,'no filter was set');
+  await click(p,'All ITF forms (6)');assert.equal(p.location.search,'?org=itf');assert.match(p.doc.getElementById('results-summary').textContent,/^Showing 6 of/);assert.equal(p.doc.activeElement.id,'results-summary','the button is gone, the count has the focus');
+ }finally{await done(p);}
+ p=await library({search:'?q=koryo&org=itf'});
+ try{
+  assert.match(p.doc.getElementById('forms-grid').textContent,/No forms match “koryo” and these filters together\. Without the filters there is 1 form\./);
+  await click(p,'Search all forms');assert.equal(p.location.search,'?q=koryo');assert.match(p.doc.getElementById('results-summary').textContent,/^Showing 1 of/);
+ }finally{await done(p);}
 });
 
 test('Library: an older browser on a wide screen cannot unfold the links by its styles alone, so the script does it, and only there',async()=>{

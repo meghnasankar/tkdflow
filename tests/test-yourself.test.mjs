@@ -149,7 +149,7 @@ test('the picture alone is a hint for the next pose: a second press takes it awa
 
 /* Widths measured in the site's font, in em: the bar has to hold them in one row, whatever the numbers are, or “Not sure” moves under the thumb. */
 test('the bar keeps room for the longest labels from the start, and its three buttons stand in one row from 320 px on', () => {
-  // Widths of the longest labels in em, with their borders, measured in a browser: “Show 24 (3 of 3)”, with “movement” on a wider screen, “Picture”, “Your list: 52”.
+  // Widths of the longest labels in em, with their borders, measured in a browser: “Show 24 (3 of 3)”, with “movement” on a wider screen, “Picture”, “Not sure: 52”.
   const css = readFileSync(new URL('../css/companion.css', import.meta.url), 'utf8'), LABEL = { next: 8.1, wide: 13.7, hint: 3.75, 'to-list': 6.1 };
   const reserved = (id) => [...css.matchAll(new RegExp(`#cp-${id} \\{ min-width: calc\\(([\\d.]+)em \\+ 2 \\* var\\(--side\\)\\)`, 'g'))].map((m) => Number(m[1])), [wide, next] = reserved('next'), [list] = reserved('to-list');
   assert.ok(wide >= LABEL.wide && next >= LABEL.next && list >= LABEL['to-list'], `${wide} ${next} ${list}`);
@@ -198,10 +198,10 @@ test('the lower button goes through all hidden poses and keeps the focus; at the
 test('marked poses are listed with the lesson link, can be gone through alone, and the list never tells a hidden name', async () => {
   const p = await open(), next = p.$('#cp-next');
   p.toggle.click();
-  assert.deepEqual([p.$('#cp-to-list').textContent, p.$('#cp-to-list').disabled], ['Your list: 0', true], 'an empty list cannot be pressed');
+  assert.deepEqual([p.$('#cp-to-list').textContent, p.$('#cp-to-list').disabled], ['Not sure: 0', true], 'an empty list cannot be pressed');
   for (const n of [5, 3]) { p.button(n).click(); p.mark(n).click(); }
   assert.equal(p.mark(3).getAttribute('aria-pressed'), 'true');
-  assert.equal(p.$('#cp-to-list').textContent, 'Your list: 2');
+  assert.equal(p.$('#cp-to-list').textContent, 'Not sure: 2');
   assert.equal(p.$('#cp-to-list').disabled, false);
   const items = () => p.$('#cp-unsure').children.map((li) => [li.querySelector('a').getAttribute('href'), li.textContent]);
   assert.deepEqual(items(), [['/koryo.html?pose=3#player', 'Movement 2 (kick 1 of 2) · Right side kick'], ['/koryo.html?pose=5#player', 'Movement 2 (strike) · Right knifehand strike']]);
@@ -423,7 +423,7 @@ test('the link in each lesson opens the text version ready for the test: every p
   const p = await open('koryo', { hash: '#test', referrer: 'https://tkdflow.com/koryo.html' });
   assert.ok(visible(p.$('#cp-test')) && visible(p.$('#cp-bar')));
   for (let n = 1; n <= p.count; n++) assert.deepEqual(p.sees(n), [], `pose ${n}`);
-  assert.equal(p.$('#cp-next').textContent, 'Show the start');
+  assert.equal(p.$('#cp-next').textContent, 'Begin');
   assert.equal(p.toggle.textContent, 'Stop the test');
   same(p.env.doc.activeElement, p.toggle, 'the keyboard starts at the heading of the poses');
   p.env.restore();
@@ -438,10 +438,10 @@ test('the link goes on with a test that is not finished, starts a finished one a
   assert.deepEqual(p.env.doc.scrolls.map((s) => s.element.id), ['pose-2'], 'with the pose before it, and the browser does not jump back up to the heading');
   p.env.restore();
   p = await open('koryo', { ...link, session: saved({ shown: Array.from({ length: 52 }, (_, i) => i + 1), last: 52 }) });
-  assert.deepEqual([p.$('#cp-next').textContent, p.$('#cp-to-list').textContent], ['Show the start', 'Your list: 1']);
+  assert.deepEqual([p.$('#cp-next').textContent, p.$('#cp-to-list').textContent], ['Begin', 'Not sure: 1']);
   p.env.restore();
   p = await open('koryo', { ...link, session: saved({ on: false }) });
-  assert.equal(p.$('#cp-next').textContent, 'Show the start', 'after an earlier test was stopped');
+  assert.equal(p.$('#cp-next').textContent, 'Begin', 'after an earlier test was stopped');
   p.env.restore();
   for (const type of ['reload', 'back_forward']) {
     p = await open('koryo', { ...link, type, session: saved({ on: false }) });

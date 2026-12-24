@@ -283,6 +283,9 @@ test('the ways to a page: the finder, the glossary, the overview and the search'
     assert.ok(read(pageFile(t)).includes(`/glossary.html#${t.glossary}`));
     if (t.technique) { const group = finder.slice(finder.indexOf(`id="t-${t.technique.replaceAll(' ', '-')}"`)); assert.ok(group.slice(0, group.indexOf('</details>')).includes(link), t.technique); }
   }
+  const jumps = [...overview.slice(0, overview.indexOf('<nav')).matchAll(/href="#(basics-[a-z]+)"[^>]*>([^<]+)</g)];
+  assert.deepEqual(jumps.map(([, , name]) => name), ['Kicks', 'Blocks', 'Punches and strikes', 'Stances'], 'the kinds, before the long list');
+  for (const [, id, name] of jumps) assert.ok(overview.includes(`<h3 id="${id}">${name}</h3>`), id);
   const first = (q) => searchSite(site, q).groups.find((g) => g.id === 'pages').items[0].href;
   for (const [asked, slug] of [['low block', 'low-block'], ['how to do a low block', 'low-block'], ['arae makgi', 'low-block'], ['아래막기', 'low-block'], ['momtong makgi', 'inward-block'], ['cat stance', 'tiger-stance'], ['crescent kick', 'target-kick'], ['ap seogi', 'walking-stance'], ['how to do a front kick', 'front-kick'], ['how to do a jump front kick', 'jump-front-kick'], ['flying kick', 'jump-front-kick'], ['ap chagi', 'front-kick'], ['yeop chagi', 'side-kick'], ['dollyeo chagi', 'roundhouse-kick']]) assert.equal(first(asked), `/techniques/${slug}.html`, asked);
   for (const [asked, group] of [['how to do a low block', 'pages'], ['How do I do a front stance?', 'pages'], ['low block', 'pages'], ['ap gubi', 'pages'], ['block', 'techniques']]) assert.equal(searchSite(site, asked).groups[0].id, group, asked);

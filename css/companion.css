@@ -107,7 +107,7 @@
 .cp-bar { position: sticky; bottom: 0; z-index: 5; --side: 12px; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding: 8px 0; background: var(--white); border-top: 1px solid var(--gray-200); }
 .cp-bar .btn { flex: 1 1 auto; padding: 12px var(--side); touch-action: manipulation; }   /* quick taps are taps, not a zoom */
 .cp-bar .btn-primary { flex-grow: 3; gap: .3em; box-shadow: none; }
-/* Room for “Show movement 24 (3 of 3)” and “Your list: 52” from the start: the bar must not get a second row on the way, or the next tap hits another button. */
+/* Room for “Show movement 24 (3 of 3)” and “Not sure: 52” from the start: the bar must not get a second row on the way, or the next tap hits another button. */
 #cp-next { min-width: calc(13.8em + 2 * var(--side)); }
 #cp-to-list { min-width: calc(6.4em + 2 * var(--side)); }
 @media (max-width: 26em) { .cp-bar { --side: 6px; } }

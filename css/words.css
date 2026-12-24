@@ -26,6 +26,13 @@
   fieldset.wp-field { display: flex; flex-wrap: wrap; column-gap: 28px; }
   .wp-field legend { width: 100%; margin-bottom: 0; }
 }
+.wp-setup .wp-any { margin: 0 0 20px; padding: 10px 14px; border-left: 4px solid var(--gray-300); background: var(--off-white); color: var(--gray-800); }
+.wp-first { margin: -4px 0 18px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); }
+.wp-first summary { display: list-item; min-height: 44px; padding: 10px 14px; font-weight: 700; color: var(--navy); cursor: pointer; }
+.wp-first > div { padding: 0 14px 10px; }
+.wp-first-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.wp-first-list li { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 0; border-bottom: 1px solid var(--gray-200); overflow-wrap: anywhere; }
+.wp-first-list li > span { min-width: 0; }
 .wp-setup .wp-ata { margin: 0 0 20px; }
 .wp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
 .wp-setup .wp-belts { margin: -6px 0 18px; }

@@ -4,7 +4,7 @@
    nothing moves when they arrive.
    The address keeps the words (?q=), so that a link can be shared and Back works. Typing replaces the address and adds nothing to the history;
    a link to another search (“Did you mean Koryo?”) adds one step. */
-import { INDEX_URL, MAX_QUERY, SHOWN, indexProblem, prepareSite, searchSite, searchEvents, betterSpelling, singleWords, readAsked } from '../lib/site-search.js';
+import { INDEX_URL, MAX_QUERY, SHOWN, indexProblem, prepareSite, searchSite, searchEvents, betterSpelling, nearestWish, singleWords, readAsked } from '../lib/site-search.js';
 import { loadJSON, showError } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
 import { focusTarget } from '../lib/focus-keep.js';
@@ -114,7 +114,13 @@ function render() {
 }
 /** The parts that depend on the events too: they arrive later, and only what comes after the other answers changes then. */
 function finish() {
-  const events = comingEvents(), nothing = !found.total && !events?.total, settled = found.known || !['idle', 'loading'].includes(calendarState);
+  const events = comingEvents(), settled = found.known || !['idle', 'loading'].includes(calendarState);
+  // A whole wish that nothing answers, not even an event: what is nearest to it, unless a word is only misspelled.
+  if (settled && !found.known && !found.note && !found.total && !events?.total && !events?.nearby && !betterSpelling(site, found.asked, options())) {
+    const near = nearestWish(site, found.asked, options());
+    if (near) { found = near; replaceChildren(results, ...found.groups.map((g) => groupBox(g, g.items.map(card)))); }
+  }
+  const nothing = !found.total && !events?.total;
   renderEvents(events);
   summary.textContent = countText(events);
   const content = found.note ? found.note.map((part) => (part.text ? searchLink(part.q, part.text) : part)) : nothing && settled && !events?.nearby ? help() : null;

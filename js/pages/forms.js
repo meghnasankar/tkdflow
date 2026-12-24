@@ -140,6 +140,22 @@ function suggested({ text, q }) {
   } } }, text);
 }
 
+/** Nothing found: say whether the words or the filters are the reason, and offer the way on that fits it. */
+function showNone(grid, q, technique) {
+  const button = (text, patch) => h('button', { type: 'button', class: 'btn btn-secondary btn-sm', on: { click: () => {
+    setState({ ...DEFAULT_STATE, sort: state.sort, ...patch });
+    focusTarget($('results-summary')); showCount($('results-summary'), $('search-form'));   // the button is gone now
+  } } }, text);
+  const clear = (text) => h('button', { type: 'button', class: 'btn btn-secondary btn-sm', on: { click: clearAll } }, text);
+  const finder = technique ? h('a', { class: 'btn btn-secondary btn-sm', href: technique.href }, `See every movement for “${technique.words}”${technique.place}`) : null;
+  const filtered = !isDefaultState({ ...state, q: '', sort: DEFAULT_STATE.sort }), others = q && filtered ? applyState(forms, { ...DEFAULT_STATE, q }).length : 0;
+  if (!q) showEmpty(grid, `No forms match these filters.${RANGE[state.org] ? ` ${RANGE[state.org]}` : ''}`, clear('Clear filters'));
+  else if (others) showEmpty(grid, `No forms match “${q}” and these filters together. Without the filters ${others === 1 ? 'there is 1 form' : `there are ${others} forms`}.`, button('Search all forms', { q }), clear('Clear search and filters'), finder);
+  // A name that is not here, or a wrong spelling: the lists are short enough to look for it.
+  else showEmpty(grid, technique ? `No form here mentions “${q}”.` : `We found no form with the name “${q}”. You can look through all the forms of a style.`,
+    finder, ...ORGS.filter((o) => o.id !== 'all').map((o) => button(`All ${o.label} forms (${forms.filter((f) => f.category === o.id).length})`, { org: o.id })), clear('Clear search'));
+}
+
 function renderResults() {
   const results = applyState(forms, state);
   const grid = $('forms-grid');
@@ -176,9 +192,7 @@ function renderResults() {
     hint.hidden = !hint.textContent;
   }
   if (!results.length) {
-    showEmpty(grid, `No forms match these filters.${!q && RANGE[state.org] ? ` ${RANGE[state.org]}` : ''}`,
-      h('button', { type: 'button', class: 'btn btn-secondary btn-sm', on: { click: clearAll } }, 'Clear search and filters'),
-      technique ? h('a', { class: 'btn btn-secondary btn-sm', href: technique.href }, `See every movement for “${technique.words}”${technique.place}`) : null);
+    showNone(grid, q, technique);
     return;
   }
   // Series groups only for the plain curriculum view: a ranked search or a chosen
