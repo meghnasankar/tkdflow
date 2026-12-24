@@ -16,6 +16,7 @@ export function initNav(root = document) {
   if (!toggle || !menu) return null;
 
   const setOpen = (open, { focusToggle = false } = {}) => {
+    if (open) showLearningEntry(menu);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.querySelector('.sr-only').textContent = open ? 'Close menu' : 'Open menu';
     menu.classList.toggle('open', open);
@@ -40,6 +41,21 @@ export function initNav(root = document) {
   const wide = window.matchMedia('(min-width: 59.76em)');   // 957px, or more with larger letters: the header menu folds below it (styles.css)
   wide.addEventListener?.('change', (e) => { if (e.matches) setOpen(false); });
   return { setOpen };
+}
+
+/* “My learning” in the folded menu, for somebody who saved or began a form in this browser, or who is signed in. It is made when the menu opens,
+   so it is right however the page was reached. The wide header has no room for it (styles.css). */
+const LEARNING_KEY = 'tkdflow.learning.browser.v1';   // GUEST_KEY of lib/learning-model.js, which not every page needs
+function hasLearning() {
+  try { return hasStoredSession() || JSON.parse(localStorage.getItem(LEARNING_KEY)).records.length > 0; } catch { return false; }
+}
+function showLearningEntry(menu) {
+  const there = menu.querySelector('.nav-mine'), wanted = hasLearning();
+  if (there && !wanted) there.remove();
+  if (there || !wanted) return;
+  const here = window.location.pathname === '/learning.html';
+  menu.querySelector('[data-nav="practice"]')?.closest('li').after(h('li', { class: 'nav-mine' },
+    h('a', { href: '/learning.html', class: here ? 'active' : null, 'aria-current': here ? 'page' : null }, 'My learning')));
 }
 
 /** Header account link. Never shows member data — just where to go.

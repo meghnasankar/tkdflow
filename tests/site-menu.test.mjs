@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
+import { GUEST_KEY } from '../js/lib/learning-model.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
@@ -21,6 +22,25 @@ test('the menu closes when the focus goes on to the page, stays while it moves i
   nav.setOpen(true); assert.ok(open());
   leave(toggle, links[0]); assert.ok(open()); leave(links[0], links[1]); assert.ok(open()); leave(links[1], null); assert.ok(open(), 'only the window was left');
   leave(links.at(-1), outside); assert.ok(!open()); assert.ok(!menu.classList.contains('open')); assert.match(toggle.textContent, /Open menu/);
+});
+
+test('“My learning” stands in the folded menu for somebody who has begun or saved a form, and for nobody else', async (t) => {
+  const { env, nav, menu } = await header(t), mine = () => menu.querySelectorAll('.nav-mine'), again = () => { nav.setOpen(false); nav.setOpen(true); };
+  const names = () => menu.querySelectorAll('a').map((a) => a.textContent.trim().split(' Words')[0]);
+  again(); assert.equal(mine().length, 0, 'a new visitor');
+  localStorage.setItem(GUEST_KEY, 'not JSON'); again(); assert.equal(mine().length, 0);
+  localStorage.setItem(GUEST_KEY, JSON.stringify({ version: 1, records: [] })); again(); assert.equal(mine().length, 0, 'everything taken away again');
+  localStorage.setItem(GUEST_KEY, JSON.stringify({ version: 1, records: [{ form_id: 'koryo', saved: true }] })); again(); again();
+  assert.equal(mine().length, 1); assert.equal(mine()[0].querySelector('a').getAttribute('href'), '/learning.html');
+  assert.deepEqual(names().slice(2, 5), ['Practice', 'My learning', 'Community']);
+  localStorage.removeItem(GUEST_KEY); again(); assert.equal(mine().length, 0);
+});
+
+test('in a wide header there is no room for “My learning”: only the folded menu shows it', () => {
+  const css = read('styles.css').replace(/\/\*[^]*?\*\//g, ''), older = inside(css, '@supports not (container-type: inline-size)');
+  assert.equal(last(css.slice(css.indexOf('\n.navbar {'), css.indexOf('@container')), '.nav-mine', 'display'), 'none');
+  assert.equal(last(inside(css, '@container header (max-width: 59.75em)'), '.nav-mine', 'display'), 'block');
+  assert.equal(last(inside(`\n${older}`, '  @media (max-width: 59.75em)'), '.nav-mine', 'display'), 'block');
 });
 
 test('the names in the header stay on one line; in the menu of a phone long ones may take two', () => {
