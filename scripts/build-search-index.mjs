@@ -165,7 +165,7 @@ const ALSO_ASKED = {
   'referee.html': ['referee training', 'referee game', 'referee quiz'],
   'scoreboard.html': ['timer', 'round timer', 'interval timer', 'stopwatch', 'clock', 'score', 'scoreboard', 'score keeper'],
   'scoreboard.html#sb-rules': ['how long is a round', 'round length', 'round times', 'how long is a round for kids', 'how long does a match last', 'how long is a match', 'match length', 'how many rounds', 'official rounds'],
-  'learning.html': ['saved forms', 'bookmarks', 'favorites', 'my progress'],
+  'learning.html': ['saved forms', 'bookmarks', 'favorites', 'my progress', 'new phone', 'other phone', 'tablet', 'transfer', 'move my data', 'backup'],
   'lesson-faq.html': ['faq', 'questions', 'answers'],
   'lesson-help.html': ['ask a question'],
   'community.html': ['forum', 'discussions', 'chat'],

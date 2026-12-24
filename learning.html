@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="/styles.css">
 <script type="module" src="/js/site.js"></script>
 <!-- /layout:head -->
+<link rel="stylesheet" href="/css/learning.css">
 <script type="module" src="/js/pages/learning.js"></script>
 </head><body data-page="practice">
 <!-- layout:header -->
@@ -58,8 +59,10 @@
 <!-- /layout:header -->
 <main id="main" tabindex="-1">
  <div class="page-hero"><div class="container"><p class="section-label on-dark">Your forms</p><h1>My learning</h1><p>Keep the forms you want to study, and go on where you stopped.</p></div></div>
- <div class="container learning-main">
-  <section class="learning-list" aria-labelledby="learning-list-title"><div class="learning-chosen"><h2 class="sr-only" id="learning-list-title" tabindex="-1">Your forms</h2><button id="learning-other" class="text-link" type="button" hidden>Choose another list</button></div><div id="learning-cards" class="learning-grid"></div></section>
+ <div class="container learning-main is-coming">
+  <noscript><p>This page needs JavaScript, which is off in this browser. You can still browse every form in the <a href="/forms.html">forms library</a>.</p></noscript>
+  <section id="learning-got" class="carry-box" aria-labelledby="learning-got-title" hidden></section>
+  <section class="learning-list" aria-labelledby="learning-list-title"><div class="learning-chosen"><h2 class="sr-only" id="learning-list-title" tabindex="-1">Your forms</h2><button id="learning-other" class="text-link" type="button" hidden>Choose another list</button></div><p id="learning-said" class="sr-only" role="status"></p><div id="learning-cards" class="learning-grid" aria-busy="true"><p class="status-panel status-loading">Loading…</p></div></section>
   <div id="learning-tools" hidden>
   <section id="learning-plan" class="learning-next" aria-labelledby="learning-plan-title" hidden></section>
   <section id="learning-next" class="learning-next" aria-label="A form to go back to" hidden></section>
@@ -72,6 +75,14 @@
   <p id="learning-status" class="learning-storage-note" role="status">Loading your learning…</p>
   <div class="learning-card-actions"><button id="learning-refresh" class="btn btn-secondary btn-sm" type="button">Refresh</button><button id="learning-retry" class="btn btn-secondary btn-sm" type="button" hidden>Retry</button><a class="text-link" href="/auth.html" id="learning-sign-in">Sign in for account saves</a><a class="text-link" href="/lesson-help.html">My lesson questions</a></div>
   </div>
+  <section id="learning-carry" class="learning-carry" aria-labelledby="learning-carry-title">
+   <h2 id="learning-carry-title">On another phone or computer</h2>
+   <p>Your practice plans, saved events and checkmarks are kept in this browser only. Without an account, your forms are too. Another phone does not know them: take them along. Safari may delete them if you do not visit TKDflow for a week.</p>
+   <button id="learning-carry-open" class="btn btn-secondary btn-sm" type="button" aria-expanded="false" aria-controls="learning-carry-box">Take this to another phone or computer</button>
+   <p id="learning-carry-said" class="carry-said" role="status"></p>
+   <div id="learning-carry-box" class="carry-box" role="group" aria-labelledby="learning-carry-open" hidden></div>
+   <details class="carry-file"><summary>I have a file from another phone or computer</summary><label for="learning-carry-file">Choose the file tkdflow-my-learning.txt</label><input type="file" id="learning-carry-file" accept=".txt,text/plain"></details>
+  </section>
   <div id="learning-import" class="notice notice-info" hidden><p>Browser-only saves are separate from your account. You can add this browser’s saved forms and missing progress; existing account progress stays. Progress is dated the day you add it.</p><button id="learning-import-button" class="btn btn-secondary btn-sm" type="button">Add browser saves to my account</button></div>
  </div>
 </main>

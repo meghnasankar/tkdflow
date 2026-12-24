@@ -18,11 +18,29 @@ My learning sorts by the study date, or by the last change for a form that was o
 
 The saved and begun forms stand right under the heading of the page. Today’s practice, the suggestion, the filters, the order and the line about where the forms are kept follow below. A press on a filter brings the forms into view again. The heading above them then says what is shown (“Saved forms (3)”) and gets the focus, and “Choose another list” beside it leads back to the filters. Another order also brings the forms into view, but not when it was chosen with the keyboard: arrow keys may change it step by step. If something went wrong, or if the browser keeps nothing, the message stands above the forms.
 
+Until the forms are there, the page shows only “Loading…” in their place (`is-coming`), and everything below comes with them. So nothing jumps on a slow phone.
+
 Above the suggestion, “Today’s practice” shows what the practice plans of this browser say for today (`docs/practice-plan.md`). With several plans each has its name, and the next day comes first. The page only reads them. Without a plan, or once its day has come, the box stays away.
 
 Bookmark, pose and practice updates are independent patches. Concurrent pending changes are coalesced while retaining newer intentions; owner identity is checked by each write. Failed saves remain visibly unsynced until retried. Account-to-account conflicts use the last successful server write for that field; this is not a real-time shared editing system.
 
 Browser saves are not automatically uploaded at sign-in. An explicit My learning action copies saved choices and missing progress into the account, preserving existing account study positions. Browser-only records remain separate.
+
+## Taken off, and Undo
+
+A form that a press takes off the list that is shown leaves a line in its place, as high as its card, with “Undo”. The line is read out once (`#learning-said`) and gets the focus if the card had it. It goes with the next press on anything, and when another account signs in; there is no clock. In the browser Undo puts back the record with its old dates. An account writes the time itself: there Undo sends only what the last press changed, so after “Clear progress” the study date becomes today.
+
+## To another phone or computer
+
+“Take this to another phone or computer” on My learning makes a link that holds what this browser keeps: `https://tkdflow.com/learning.html#take=1.<letters>.<check>`. Browsers do not send the part after the “#” to a server. The page shows the link as a QR code (version 20 at most, as in `docs/school-links.md`), to copy and, where the browser can, to send. A link of more than 1,900 characters is not made; then, and when there is no code, the same letters go into the file `tkdflow-my-learning.txt`.
+
+- `js/lib/carry.js`: what goes along, writing, reading, checking and putting together. `js/lib/carry-ui.js`: the two boxes on the page, loaded only when they are needed. Tests: `tests/carry.test.mjs`, `tests/carry-page.test.mjs`.
+- **What goes along** is the list `TAKEN`; what stays, with the reason, is `LEFT`. A new name in the browser's storage fails a test until it stands in one of the two. Settings of the device, rounds that end with the tab and everything of the account stay.
+- **Letters**: base64url of bytes, and the same check as in the link of a school's list. The bytes are one value: numbers, days, lists, named entries, and frequent words by their number in `WORDS`. The order of `WORDS` and of `LESSON_CODES` must never change; new words come at the end. A test opens a link from December 24, 2026.
+- **Events, words and referee scenes** go along as a short code of their id. The other side finds the name and the address in the site's own files. So a link by a stranger cannot bring in an event with another name or address. What the site no longer has is counted and said.
+- **Reading**: everything is untrusted. `tidy()` rebuilds each part with the checks of its own page (known forms only, limits for number and length, names cleaned as in the practice plan). A study date later than tomorrow is dropped, because it would win for ever. Names are put on the page as text only.
+- **Asking**: the page first says what the link holds. Nothing is kept before “Add to this device”. Afterwards the address no longer holds the data; if the browser refused to keep something, the link stays.
+- **Putting together** never deletes. Of two places in a form the one studied later counts; saved and practiced marks stay. Checkmarks, days and words are put together. The same plan is there once: with the checkmarks of both sides, or in its later state if only one side went on with it. If both went on in different ways, both are kept. There is room for six plans; the page says which did not fit. Levels of a school with the same name get the forms they lack. A referee answer that is here stays.
 
 ## Parts of a form and the plan for some days
 
