@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   zonedToUtc, eventStatus, registrationState, filterEvents, overlapsMonth, currentMonth, countdownParts, createTicker, eventRecordProblem,
   needsTicking, isCalendarDate, eventFacetCounts, eventStatuses, eventFiltersFromParams, eventFiltersToParams, DEFAULT_FILTERS,
-  matchesEventQuery,daysInWords, asksNearby, regionName, entryNote, otherNotes, unstatedCount, eventPage, cheapestUntil, linkName, disciplinesTitle,
+  matchesEventQuery,daysInWords, asksNearby, regionName, entryNote, otherNotes, unstatedCount, missedBy, eventPage, cheapestUntil, linkName, disciplinesTitle,
 } from '../js/lib/events.js';
 import { validateEvents } from '../js/lib/validators.js';
 
@@ -153,9 +153,9 @@ test('every ATA listing says who can enter, Class C as its event page does, the 
  const classC=data.events.filter(e=>e.organization==='ATA'&&e.organiserClass==='Class C');assert.ok(classC.length>=30);
  for(const e of classC){assert.match(entryNote(e),/students can compete only if their school’s owner is hosting or co-hosting it/,e.id);assert.doesNotMatch(otherNotes(e),/^ATA Class C/,`${e.id}: not said twice`);assert.ok(e.notes.endsWith(otherNotes(e)),`${e.id}: the rest of its notes is kept`);}
  for(const e of data.events)if(!classC.includes(e)){
-  if(e.organization!=='ATA'){assert.equal(entryNote(e),'',e.id);assert.equal(otherNotes(e),e.notes||'',e.id);continue;}
+  if(e.organization!=='ATA'){assert.equal(entryNote(e),'',e.id);if(!/disagree|conflict/i.test(e.notes))assert.equal(otherNotes(e),e.notes||'',e.id);continue;}
   const says={'Class A':'Class A is a regional tournament, usually a larger one, only for students of ATA schools.','Class B':'Class B is a regional tournament, only for students of ATA schools.'};
-  assert.equal(entryNote(e),says[e.organiserClass]||'Only for students of ATA schools.',e.id);assert.doesNotMatch(otherNotes(e),/^ATA Class/,`${e.id}: not said twice`);assert.ok((e.notes||'').endsWith(otherNotes(e)),e.id);
+  assert.equal(entryNote(e),says[e.organiserClass]||'Only for students of ATA schools.',e.id);assert.doesNotMatch(otherNotes(e),/^ATA Class/,`${e.id}: not said twice`);if(!/unresolved/.test(e.notes))assert.ok((e.notes||'').endsWith(otherNotes(e)),e.id);
  }
  assert.equal(entryNote({...classC[0],organization:'AAU'}),'','another organization’s Class C is not ATA’s');
 });
@@ -562,4 +562,19 @@ test('a link to an event says what opens, and the words before the disciplines f
  for(const over of [{kind:'Selection'},{kind:'Cup'},{kind:'Championship',level:'national'},{kind:'Championship',level:'international'},{kind:'Open',level:'international'},{kind:'Open',eventTypes:[]}])assert.equal(disciplinesTitle(ev(over),false),'Disciplines',JSON.stringify(over));
  const title=id=>disciplinesTitle(data.events.find(e=>e.id===id),false),named=name=>data.events.find(e=>e.name===name&&e.start>'2027').id;
  assert.equal(title('aau-ohio-district-qualifier-2027'),'You can enter');for(const name of ['U.S. National Taekwondo Team Trials','Heraklion 2027 World Taekwondo Cadet Championships'])assert.equal(title(named(name)),'Disciplines',name);
+});
+
+test('where an organizer’s own pages do not agree, a visitor first reads what to do, and nothing about how the list is kept',()=>{
+ const told=data.events.filter(e=>/^The organizer’s own pages do not agree: ask before you sign up\. /.test(otherNotes(e)));
+ assert.deepEqual(told.map(e=>e.id).sort(),data.events.filter(e=>/disagree|conflict/i.test(e.notes||'')).map(e=>e.id).sort());
+ for(const e of told){assert.doesNotMatch(otherNotes(e),/unresolved|follows the event-specific|stays To be announced|\(checked/,e.id);assert.ok(otherNotes(e).length>90,`${e.id}: what the pages say is still there`);}
+ const note={organization:'AAU',notes:'AAU pages disagree (checked 2026-11-29): one says Houston, TX; another Des Moines, IA. Location stays To be announced until AAU resolves it.'};
+ assert.equal(otherNotes(note),'The organizer’s own pages do not agree: ask before you sign up. AAU pages disagree: one says Houston, TX; another Des Moines, IA.');
+ assert.equal(otherNotes({organization:'AAU',notes:'The schedule conflicts with nothing.'}),'The schedule conflicts with nothing.');
+});
+
+test('a ZIP code and “beginner” are recognized; a year, a date and a name are not',()=>{
+ for(const q of ['43215','43215-1234','Columbus 43215','events near 90210, CA'])assert.equal(missedBy(q),'zip',q);
+ for(const q of ['beginner','Beginners Ohio','first tournament','novice'])assert.equal(missedBy(q),'beginner',q);
+ for(const q of ['','2027','Ohio','April 2027','World Championships','1234567'])assert.equal(missedBy(q),'',q);
 });

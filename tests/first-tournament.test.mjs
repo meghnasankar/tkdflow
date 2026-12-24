@@ -282,7 +282,6 @@ test('the page is useful without JavaScript and filters/print are enhancements',
  const css=read('css/tournament.css'),print=css.slice(css.indexOf('@media print'));
  for(const hiddenPart of ['header','footer','.page-hero','.ft-context','.ft-actions','#ft-glossary'])assert.ok(print.includes(hiddenPart),`print hides ${hiddenPart}`);
  assert.match(print,/\[hidden\] \{ display: none !important; \}/,'print shows only the chosen context');
- assert.match(print,/#ft-sources a\[href\^="http"\]::after \{ content: " \(" attr\(href\) "\)"/,'printed source links show their address');
  assert.match(main,/id="ft-print-context">Showing guidance for all four organizations, forms and sparring\./);
 });
 
@@ -296,7 +295,7 @@ test('the guide uses no account, personal data, network or cloud service',()=>{
  assert.match(page,/history\.replaceState\(null,'',`\$\{location\.pathname\}\$\{contextQuery\(ctx\)\}\$\{location\.hash\}`\)/,'shareable URL without reloading');
  assert.match(page,/window\.addEventListener\('popstate'/);
  assert.match(page,/addEventListener\('storage'/,'other tabs stay in sync');
- assert.match(page,/\$\('ft-print'\)\.addEventListener\('click',\(\)=>window\.print\(\)\)/);
+ assert.match(page,/\$\('ft-print'\)\.addEventListener\('click',\(\)=>\{printsDay\(false\);window\.print\(\);\}\)/);
  assert.match(page,/checkmarks are not shared/,'copied links share the view, not personal ticks');
  assert.doesNotMatch(html,/<input(?![^>]*type="checkbox")[^>]*>/,'no text fields: no personal data is collected');
 });
@@ -562,20 +561,19 @@ test('page: the choice stands under the yellow note, above the list of parts tha
  for(const org of Object.keys(ORGS))await opened(`?org=${org}`,(env,$)=>assert.equal($('ft-context').querySelectorAll('.field-help').filter(p=>!p.hidden).length,1,org));
 });
 
-test('page: a link to a folded part opens it, and paper has every fold open',async()=>{
+test('page: a link to a folded part opens it',async()=>{
  const folds=main.match(/<details class="ft-fold"/g);assert.ok(folds.length>=8);assert.doesNotMatch(main,/<details class="ft-fold"[^>]* open/);
  const open=env=>env.doc.querySelectorAll('.ft-fold').filter(f=>f.open).length;
  await opened('',env=>{
   assert.equal(open(env),0);
-  env.win.dispatchEvent(env.event('beforeprint'));assert.equal(open(env),folds.length);env.win.dispatchEvent(env.event('afterprint'));assert.equal(open(env),0,'and closes them again');
  });
  for(const address of ['#ft-traditional','#ft-org-atu-title','#ft-judged-ata','#ft-glossary','#ft-sources','#ft-parents-prices'])await opened(address,env=>{assert.equal(open(env),1,address);assert.equal(env.doc.scrolls.length,1,`${address}: the page has grown`);});
  await opened('#ft-parents',env=>assert.equal(open(env),0));await opened('#%E0%A4%A',env=>assert.equal(open(env),0,'a broken address does no harm'));
 });
 
-test('without a script, a closed fold keeps its line on paper; the table about the head scrolls in a frame instead of breaking its words',()=>{
+test('the printed parts have no fold that could stay closed on paper; the table about the head scrolls in a frame instead of breaking its words',()=>{
  const css=read('css/tournament.css'),print=css.slice(css.indexOf('@media print'));
- const hides=[...print.matchAll(/([^{}]*summary[^{}]*)\{[^}]*display:\s*none/g)].map(m=>m[1].trim());assert.deepEqual(hides,['.ft-fold[open] > summary'],'only the line of an open fold goes');
+ assert.doesNotMatch(part('id="ft-checklist"','  </section>\n\n'),/<details/);assert.ok(print.includes('#ft-checklist'));
  assert.match(main,/<div class="table-frame"><table class="ft-table" id="ft-parents-head">/);assert.doesNotMatch(css,/\.ft-parents \.ft-table \{[^}]*overflow-wrap/);
 });
 
@@ -652,7 +650,6 @@ test('page: the steps of the chosen organization are open, one list and not five
   $('ft-org').value='all';$('ft-org').dispatchEvent(env.event('change',{bubbles:true}));assert.deepEqual(state(env),{ata:false,usatkd:false,aau:false,itf:false});
  });
  assert.match(read('css/tournament.css').split('@media print')[1],/#ft-ring/,'the printed checklist does not grow');
- assert.match(read('css/tournament.css').split('@media print')[1],/\.ft-read-here \{ display: none/);assert.equal(html.split('<li class="ft-read-here"').length-1,4,'nor its list of sources');
 });
 
 test('the guide leads to the plan for the weeks before, and says what the classes of ATA tournaments are',()=>{
@@ -705,8 +702,8 @@ test('the first sparring match: the steps in their order with the referee’s wo
  // The points are those of the referee guide's table.
  const points=[...read('referee-guide.html').split('<caption>Valid points')[1].split('</table>')[0].matchAll(/<tr><td>([^<]+)<\/td><td>(\d)/g)].map(m=>[m[1],m[2]]);
  assert.deepEqual(points.slice(0,4),[['Punch to the chest protector','1'],['Kick to the chest protector','2'],['Kick to the head','3'],['Turning kick to the chest protector','4']]);
- assert.match(plain(olympic),/Chest protector \(hogu\): a punch gives 1 point, a kick 2, and a turning kick, such as a back kick, 4\./);
- assert.match(olympic,/Kick to the head:<\/strong> 3 points, where it is allowed\.[^]*?light only or not allowed, depending on the event\. At 33 or older it is light only at USA Taekwondo and some other events\. <a href="#ft-parents-head">See the table<\/a>\. With light contact, a turning kick gives 3 too\./,'beside the points of the kick');
+ assert.match(plain(olympic),/Punch to the chest protector \(hogu\)1 Kick to the chest protector2 Turning kick to the chest protector, such as a back kick4 Kick to the head, where it is allowed3/);
+ assert.match(olympic,/<\/table>\s*<p><strong>Under 12, or a teen with a color belt\?<\/strong> Contact to the head is light only, or not allowed\. It depends on the event: <a href="#ft-parents-head">see the table<\/a>\.<\/p>\s*<p>With light contact, a turning kick to the head gives 3 too\. From age 33 on, contact to the head is light only at USA Taekwondo and some other events\./,'beside the points of the kick');
  // Art. 3.1 of USA Taekwondo's head contact rules names two more groups than the table for children and teens; the ATU packet (p. 7) has the older one too.
  assert.match(main,/<p data-org="usatkd">At USA Taekwondo, full head contact starts at 12[^<]*In the Grass Roots divisions, black belts aged 12 to 14 have light contact only\. So does everybody from age 33 on\.<\/p>/);
  assert.match(main,/<p data-org="atu">At the ATU Nationals 2026, everybody from age 33 on had light contact only, and so did color belts aged 18 to 32\.<\/p>/);
@@ -718,7 +715,7 @@ test('the first sparring match: the steps in their order with the referee’s wo
  assert.deepEqual([...aau.matchAll(/#([\w-]+)">([^<]+)</g)].map(m=>[m[2],guide.match(new RegExp(`<h[23] id="${m[1]}(?:-title)?">([^<]+)<`))[1]]),[['the rounds and ties','What AAU does differently'],['contact to the head','AAU youth and Grassroot divisions']]);
  order(plain(ata),'a judge checks that you are wearing all the gear','Yes, ma’am','“Break”','five points','two minutes','more points win','next point wins','jumping kick 2','2 points, jumping 3','A hand to the head','second time, you are out','The medical team');
  for(const style of [olympic,ata])assert.match(style,/<p class="ft-ref"><a href="https:/);
- for(const s of plain(match).split(/(?<=[.:?])\s/))assert.ok(s.split(' ').length<=26,`short sentences: ${s}`);
+ for(const s of plain(match.replace(/<table[^]*?<\/table>/g,'')).split(/(?<=[.:?])\s/))assert.ok(s.split(' ').length<=26,`short sentences: ${s}`);
  assert.doesNotMatch(plain(match),/!/);
  for(const [from,to] of [['class="ft-toc"','</nav>'],['class="ft-to-parents"','</p>']])assert.match(part(from,to),/data-discipline="sparring">[^]*?href="#ft-match"/);
 });
@@ -851,4 +848,35 @@ test('page: what was chosen before the script had come stays chosen, also agains
    assert.match($('ft-progress').textContent,{ata:/ATA Martial Arts/,atu:/American Taekwondo United · Sparring/,aau:/AAU Taekwondo/}[want.get('org')]);
   }finally{env.restore();}
  }
+});
+
+/* ── the day, the paper, the ring (release 13) ── */
+test('the day itself: a way from the top of the page and from “How the day goes” to the list for the day',()=>{
+ assert.match(main,/<h3 id="ft-s5">[^]*?Competition day<\/h3>/);
+ assert.match(part('class="ft-toc"','</nav>'),/<li><a href="#ft-s5">On the day<\/a><\/li>/);
+ assert.match(part('id="ft-parents-day"','</p>'),/<a href="#ft-s5">checklist for the day<\/a>/);
+});
+
+test('page: how early to be there, in the words of the chosen organization, and beside the ring what a parent has to know without opening anything',async()=>{
+ await opened('',env=>assert.match(seen(env,'ft-parents-day'),/the invitation or the plan has the time[^]*30 to 45 minutes[^]*AAU wants everybody in sport poomsae to check in at least 30 minutes/));
+ await opened('?org=aau',env=>{const day=seen(env,'ft-parents-day');assert.match(day,/AAU’s rule is at least 30 minutes/);assert.doesNotMatch(day,/\bATA\b/);});
+ for(const [org,ata] of [['',true],['?org=ata',true],['?org=usatkd',false]])await opened(org,env=>{
+  const ring=seen(env,'ft-parents-ring');assert.match(ring,/do not call out what your child should do/);assert.match(ring,/May you film\? This guide has no rule about it\. Ask the organizer/);
+  assert.equal(/At ATA events[^]*the opponent gets a point\. Cheering is welcome\./.test(ring),ata,org);
+ });
+});
+
+test('page: “Print bag and day” leaves steps 4 and 5 on the paper, and whatever the reader does next brings all five back',async()=>{
+ await opened('',(env,$)=>{
+  const printed=[];globalThis.window.print=()=>printed.push(env.doc.body.classList.contains('prints-day'));
+  $('ft-print-day').click();assert.ok(env.doc.body.classList.contains('prints-day'),'a phone may draw the sheet later');
+  env.win.dispatchEvent(env.event('afterprint'));assert.ok(env.doc.body.classList.contains('prints-day'));
+  $('ft-print').click();$('ft-print-day').click();assert.deepEqual(printed,[true,false,true]);
+  env.doc.dispatchEvent(env.event('keydown'));assert.ok(!env.doc.body.classList.contains('prints-day'),'Ctrl and P print all of them');
+ });
+ const print=read('css/tournament.css').split('@media print')[1];
+ for(const id of ['#ft-sources','#ft-organizations','.ft-notice','.ft-source'])assert.ok(print.split('{ display: none')[0].includes(id),`${id} is not on paper`);
+ assert.match(print,/\.prints-day #ft-checklist > [^{]*:not\(\[aria-labelledby="ft-s4"\]\):not\(\[aria-labelledby="ft-s5"\]\) \{ display: none; \}/);
+ assert.match(main,/<\/section>\s*<p class="ft-paper">Every source, with its link: https:\/\/tkdflow\.com\/first-tournament\.html#ft-sources<\/p>/,'one line at the end');
+ assert.match(read('css/tournament.css'),/@media screen \{ \.ft-print-context, \.ft-paper \{ display: none; \} \}/);
 });

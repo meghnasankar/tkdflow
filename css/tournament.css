@@ -74,6 +74,9 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 #ft-match .ft-ref { margin: 4px 0; color: var(--gray-500); font-size: .85rem; line-height: 1.5; }
 #ft-match a { padding-block: 3px; color: var(--red-dark); font-weight: 600; text-decoration: underline; }   /* 24 px for a finger */
 #ft-parents-head { scroll-margin-top: 90px; }   /* links lead to the table itself: clear of the header */
+.ft-points th { font-weight: 400; }
+.ft-points thead th { font-weight: 700; }
+.ft-points td { width: 5em; font-weight: 700; }
 .ft-gear .field-help { margin-bottom: 6px; }
 .ft-gear .field-help a { padding-block: 3px; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 
@@ -108,7 +111,7 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 .ft-elsewhere { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .ft-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .ft-print-context { font-weight: 700; color: var(--navy); }
-@media screen { .ft-print-context { display: none; } }   /* the line above the buttons says the same */
+@media screen { .ft-print-context, .ft-paper { display: none; } }   /* the line above the buttons says the same */
 
 .ft-stage { margin-top: 20px; }
 .ft-stage h3 { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; margin-bottom: 8px; }
@@ -139,21 +142,37 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
   .ft-actions .btn { flex: 1 1 100%; }
 }
 
-/* Print: the chosen context's checklist with its context line and source links. */
+/* Print: the checklists of the chosen context and nothing else, with one line that says where the sources are. "Print bag and day" leaves
+   steps 4 and 5 (the script sets the class): one sheet of Letter or A4, also with all four organizations, which is the longest. */
 @media print {
-  header, footer, .skip-link, .page-hero, .ft-toc, .ft-context, .ft-actions, .ft-elsewhere, #ft-storage, #ft-copy-status,
-  #ft-parents, .ft-to-parents, #ft-choice, #ft-levels, #ft-ring, #ft-match, #ft-disciplines, #ft-judged, #ft-questions, #ft-glossary, .ft-notice + .ft-toc { display: none !important; }
+  header, footer, .skip-link, .page-hero, .ft-toc, .ft-context, .ft-actions, .ft-elsewhere, #ft-storage, #ft-copy-status, .ft-tools .field-help,
+  #ft-parents, .ft-to-parents, #ft-choice, #ft-levels, #ft-ring, #ft-match, #ft-organizations, #ft-disciplines, #ft-judged, #ft-questions, #ft-glossary, #ft-sources, .ft-notice, .ft-source { display: none !important; }
   body { background: #fff; color: #000; }
   .ft-main { padding: 0; max-width: none; }
-  .ft-read-here { display: none !important; }   /* sources of parts that are not printed */
-  .ft-notice { border: 1px solid #000; background: none; color: #000; }
   .ft-items li { break-inside: avoid; border-color: #999; }
   .ft-items input { accent-color: #000; }
-  .ft-gear .ft-items { display: block; }   /* the pieces of gear side by side, so that the list needs no more paper than before. No grid, because Safari cuts those where a sheet ends */
-  .ft-gear .ft-items li { display: inline-grid; width: 49%; margin-bottom: 6px; vertical-align: top; }
-  .ft-stage { break-inside: avoid-page; }
-  .ft-fold[open] > summary { display: none; }   /* the script opens the folds for the print; without it, a closed one still says what is missing */
-  .ft-org, .ft-tools { border-color: #999; background: none; }
-  #ft-checklist a[href^="http"]::after, #ft-organizations a[href^="http"]::after, #ft-sources a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; font-size: .8em; word-break: break-all; }
+  .ft-items { display: block; }   /* no grid, because Safari cuts those where a sheet ends */
+  .ft-items li { margin-bottom: 4px; padding: 5px 10px; }
+  .ft-gear .ft-items li { display: inline-grid; width: 49%; vertical-align: top; }   /* the pieces of gear side by side: less paper */
+  .ft-stage h3, .ft-gear h4, .ft-gear .field-help, .ft-stage > p { break-after: avoid; }
+  .ft-stage h3 { display: block; }   /* a flex box may be parted from its list */
+  .ft-tools { border-color: #999; background: none; }
+  .ft-main .ft-paper { margin-top: 10pt; font-size: 9pt; }
+  .prints-day .ft-main .ft-paper { margin: 3pt 0; }
+  .ft-paper-title, .ft-paper-day { display: none; }
+  .prints-day .ft-main .ft-paper-title { display: block; color: #000; font-size: 14pt; font-weight: 800; }
+  .prints-day #ft-checklist > :not(.ft-print-context):not(.ft-paper):not([aria-labelledby="ft-s4"]):not([aria-labelledby="ft-s5"]) { display: none; }
+  .prints-day #ft-checklist { margin: 0; padding: 0; font-size: 9pt; }
+  .prints-day .ft-print-context { font-size: 9pt; }
+  .prints-day .ft-main .ft-paper-day { display: block; margin: 10pt 0 4pt; }
+  .ft-paper-day span { display: inline-block; width: 19%; margin-right: 1.5%; border-bottom: 1px solid #000; }
+  .prints-day .ft-stage { margin-top: 5pt; }
+  .prints-day .ft-stage h3 { margin-bottom: 3pt; font-size: 11pt; }
+  .prints-day .ft-step, .prints-day .ft-stage > p, .prints-day .ft-gear .field-help { display: none; }
+  .prints-day .ft-gear h4 { margin: 3pt 0 2pt; font-size: 9.5pt; }
+  .prints-day .ft-items li { display: inline-grid; grid-template-columns: 11pt minmax(0, 1fr); column-gap: 4pt; width: 49%; margin: 0 0 1pt; padding: 1.5pt 3pt; border: 0; vertical-align: top; }
+  .prints-day .ft-items input { width: 10pt; height: 10pt; margin: 1pt 0 0; }
+  .prints-day .ft-item-label { font-size: 9.5pt; line-height: 1.25; }
+  .prints-day .ft-item-label .badge { display: none; }
   [hidden] { display: none !important; }
 }
