@@ -6594,3 +6594,20 @@ If a pose is added or taken out of a lesson, the numbers in the file have to mov
 - No instructor has read the points. The Korean and German texts were put into our own English words; a reader of Korean should look at them once.
 - Which of the lines in the table to correct first is for the owner to decide. The two kicks of Taegeuk 8 and the height of the second kick in Koryo are the easiest to see.
 - "What do examiners look for" leads to the rules for tournaments, because we have no source for what examiners look at in a belt test. The part now says so at its start and links to the page about belt tests.
+
+### Repaired after the reviews
+
+Four rounds of reviews read the pages as first-time visitors would, tried them on small windows, with the keyboard, with large letters and in forced colors, compared the facts with their sources and watched the movements frame by frame.
+
+- **Two Korean names for one block.** The low and the high block have two names in the sources. The word list, the theory questions, the word practice and the pages of both blocks now name both.
+- **A way out of the part.** While a part repeats, the list of movements, the next buttons and a link to one pose lead out of it where they have to. "Replay move" plays the move once. When a part starts, Pause can be seen: on laptops and tablets it could be hidden behind the picture that stays at the top.
+- **Words.** "Part" means a part of a form everywhere; a movement of several moves is no longer called one.
+- **Blocks are fast when they are heard.** A block that passes a high place on its way was fastest half a second before its end and crept while its swish was heard. Each half of the way now takes as long as its path is long, as far as the arms stay clear of each other.
+- **The foot on the floor.** In a front kick it began to turn while the knee was still coming up, which the Korean rules call a mistake. It now turns while the lower leg goes out, as the page of the front kick says.
+- **Pages of the techniques.** Print rules, larger letters, links that name the style, ways to the next page. On the page of the high block a note about the Korean rules stood under the mistakes; it is a note now.
+- **Theory questions.** Wrong answers that gave the right one away were replaced, and the answer scrolls into sight with large letters.
+- **Searches** whose first answer had become worse than before: "how to punch", "how to kick", "olympics", "print belts".
+
+Left as they are: a hand that brushes the belly of the jacket for a moment in the high block of Taegeuk 2 and Jitae, fists that touch the other sleeve for a tenth of a second, and a small slit in the seat of the trousers in some front kicks. "Above your head" in nine spoken sentences about the high block goes further than the Korean rules ("in front of the forehead"); it needs new voice lines.
+
+The table of differences between our figure and the rules was written before the kicks and the arms were worked over. The spearhands of Taegeuk 4 and the elbow strikes in it are settled.
