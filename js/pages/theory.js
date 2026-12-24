@@ -6,7 +6,7 @@ import { h, replaceChildren } from '../lib/dom.js';
 import { sayLost } from '../lib/lost-files.js';
 import { hearButton, hush, onKoreanVoice } from '../lib/say-korean.js';
 import { STYLES, saveStyle, savedStyle } from '../lib/word-practice.js';
-import { answerText, answered, askAs, isDone, keptRound, makeSheet, mark, missedOf, placeOf, questionsFor, sheetNumber, shortName, startRound, scrollFor } from '../lib/theory.js';
+import { allQuestions, answerText, answered, askAs, isDone, keptRound, makeSheet, mark, missedOf, placeOf, questionsFor, sheetNumber, shortName, startRound, scrollFor } from '../lib/theory.js';
 
 const $ = (id) => document.getElementById(id);
 const storage = () => { try { return window.localStorage; } catch { return null; } };
@@ -32,7 +32,10 @@ function useStyle(next, form = '') {
   $(`th-org-${org}`).checked = true; $('th-rest').hidden = false; $('th-first').hidden = true;
   useForm();
 }
-function useForm() { questions = questionsFor(data, glossary, org, formId()); mixSheet(); }
+function useForm() {
+  questions = questionsFor(data, glossary, org, formId()); mixSheet();
+  $('th-all-link').href = `${address()}&all=1`; $('th-all-link').textContent = `All ${allQuestions(questions, data.forms).total} questions and answers`;
+}
 /** The address names what is chosen, so that it can be sent to a class. */
 const address = () => `${location.pathname}?org=${org}&form=${formId()}`;
 function share() { history.replaceState(history.state, '', address()); }
@@ -41,6 +44,20 @@ function fromAddress() {
   const params = new URLSearchParams(location.search), form = data.forms.find((f) => f.id === params.get('form')), asked = params.get('org')?.trim().toLowerCase();
   const style = Object.hasOwn(STYLES, asked) ? asked : form?.org || savedStyle(storage());
   if (style) useStyle(style, form?.id);
+}
+
+/* ── All of them, to read ──
+   An address of its own (…&all=1), so that Back leads to the practice and an instructor can send it. */
+const inFull = (answers) => (answers.some((a) => a.text.includes(' ')) && answers.length > 1 ? h('ul', {}, answers.map((a) => h('li', {}, written(a)))) : answers.map((a, i) => [i ? ', ' : '', written(a)]));
+function readAll() {
+  const { total, topics } = allQuestions(questions, data.forms), title = `${shortName(formNow())}: all ${total} questions and answers`;
+  document.title = `${title} | TKDflow`; $('th-room').hidden = $('th-about').hidden = $('th-sheet').hidden = true; $('th-all').hidden = false;
+  $('th-all-title').textContent = title; $('th-all-style').textContent = `${STYLES[org]}, ${formNow().usual}.`; $('th-all-back').href = address();
+  const rows = (list) => h('dl', {}, list.map((q) => h('div', {}, h('dt', {}, written({ text: q.ask, ko: q.ko })), h('dd', {}, inFull(q.answers)))));
+  // A heading and its first question are one box, which no sheet ends in: Safari does not keep a heading with what follows it.
+  replaceChildren($('th-all-list'), topics.map(({ title: topic, questions: [first, ...more] }) => h('section', {}, h('div', { class: 'th-all-top' }, h('h3', {}, topic), rows([first])), more.length ? rows(more) : null)));
+  $('th-all-foot').textContent = `https://tkdflow.com/theory.html?org=${org}&form=${formId()}&all=1`;
+  $('th-all-print').addEventListener('click', () => window.print());
 }
 
 /* ── One part of the page at a time ── */
@@ -179,7 +196,9 @@ function restore() {
 async function init() {
   const isTheory = (d) => (d?.version === 1 && Array.isArray(d.forms) && d.forms.length ? null : 'not the list of facts'), isWords = (d) => (Array.isArray(d?.terms) && Array.isArray(d?.groups) ? null : 'no words');
   try { [data, glossary] = await Promise.all([loadJSON('/data/theory.json', { validate: isTheory }), loadJSON('/data/glossary.json', { validate: isWords })]); } catch { sayLost($('th-wait'), 'The questions did not arrive.'); return; }
-  $('th-wait').hidden = true; $('th-setup').hidden = $('th-sheet').hidden = false;
+  $('th-wait').hidden = true;
+  if (new URLSearchParams(location.search).get('all') === '1') { fromAddress(); if (org) { readAll(); return; } }
+  $('th-setup').hidden = $('th-sheet').hidden = false;
   listen();
   onKoreanVoice((found) => { voice = found; });
   if (!restore()) { fromAddress(); root.classList.toggle('th-paper', !!org); }

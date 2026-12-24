@@ -23,7 +23,7 @@ html { scroll-behavior: auto; }   /* a link to a word goes there at once: on a p
 .script-on:not(.show-sources) .gl-entry:not(:target) :is(.gl-meta, .gl-note-source) { display: none; }
 .script-on .gl-summary:empty::before { content: "\00a0"; }   /* the same for the line with the count */
 .gl-intro { color: var(--gray-600); margin-bottom: 12px; }
-.gl-practice { margin: 0 0 16px; }
+.gl-practice { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
 /* About the voice: one of two lines. Which one is known a moment later, so the place is as high as the longer one. */
 .gl-hear { display: grid; font-size: .92rem; color: var(--gray-600); }
 .script-on .gl-hear[hidden] { display: grid !important; visibility: hidden; }
@@ -44,7 +44,7 @@ html { scroll-behavior: auto; }   /* a link to a word goes there at once: on a p
 @media (min-width: 861px) {   /* a laptop: the button beside the two paragraphs, so that the groups stand on the first screen */
   #gl-about { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; align-items: start; }
   #gl-about .gl-intro, .gl-hear { grid-column: 1; }
-  #gl-about .gl-practice { grid-area: 1 / 2 / span 2; }
+  #gl-about .gl-practice { flex-direction: column; grid-area: 1 / 2 / span 2; }
 }
 /* With a search in the address, the whole list would be drawn first and then replaced by the words found. It waits for the script, but not for
    longer than four seconds: if the script does not arrive, the words are there to read. */

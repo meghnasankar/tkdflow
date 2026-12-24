@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { installDom, settle } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
-import { KINDS, ROUND, answerText, answered, askAs, isDone, keptRound, makeRound, makeSheet, mark, missedOf, placeOf, questionsFor, seeded, startRound, scrollFor } from '../js/lib/theory.js';
+import { KINDS, ROUND, allQuestions, answerText, answered, askAs, isDone, keptRound, makeRound, makeSheet, mark, missedOf, placeOf, questionsFor, seeded, startRound, scrollFor } from '../js/lib/theory.js';
 import { clash } from '../js/lib/move-quiz.js';
 import { groupWords, tooClose } from '../js/lib/word-practice.js';
 import { buildTheory, outputs } from '../scripts/build-theory.mjs';
@@ -256,6 +256,20 @@ test('a sheet has as many answers as questions, and its number brings the same s
   assert.notDeepEqual(makeSheet(questionsFor(data, glossary, 'itf', 'do-san'), { number: 1, size: 10 }), makeSheet(questionsFor(data, glossary, 'itf', 'do-san'), { number: 2, size: 10 }));
 });
 
+test('all questions of a belt to read: each one once with its answer, by topic, and nothing left out', () => {
+  each((form, questions) => {
+    const { total, topics } = allQuestions(questions, forms), rows = topics.flatMap((t) => t.questions), ids = rows.map((q) => q.id), org = groupWords(glossary, form.org);
+    assert.equal(rows.length, total); assert.equal(new Set(ids).size, total, form.id); assert.equal(new Set(topics.map((t) => t.title)).size, topics.length);
+    assert.equal(topics[0].questions.every((q) => q.id.startsWith(`${form.id}:`)), true, `${form.id}: the own form comes first`);
+    assert.ok(topics.every((t) => t.title && t.questions.length) && rows.every((q) => q.ask && q.answers.length && q.answers.every((a) => a.text)), form.id);
+    for (const q of questions.filter((x) => x.ways.includes('say'))) assert.ok(ids.includes(q.id) || (q.kind === 'word' && ids.includes(q.id.replace(/:ko$/, ':en'))) || (q.kind === 'counting' && ids.includes('counting:all')), `${form.id}: ${q.id}`);
+    for (const t of topics) for (const q of t.questions.filter((x) => x.id.startsWith('word:'))) assert.ok(org.find((g) => g.title === t.title).terms.some((w) => `word:${w.id}:en` === q.id), `${q.id} stands under its own heading`);
+  });
+  const itf = allQuestions(questionsFor(data, glossary, 'itf', 'chon-ji'), forms).topics;
+  for (const title of ['Chon-Ji', 'Tenets and student oath', 'Belt colors', 'History', 'Counting to ten']) assert.ok(itf.some((t) => t.title === title), title);
+  assert.ok(itf.flatMap((t) => t.questions).some((q) => /\d/.test(q.ko || '')), 'Hangul with a figure in it is shown: here it gives nothing away');
+});
+
 /* ---------- the page ---------- */
 const html = read('theory.html'), main = html.slice(html.indexOf('<main'), html.indexOf('</main>') + 7); let run = 0;
 async function open(t, query = '', { state = null, style = '', lost = false, refused = false } = {}) {
@@ -366,6 +380,26 @@ test('page: a sheet with many lines to write on is set closer, so that its quest
   assert.ok(full > 0); assert.match(read('css/theory.css'), /\.is-full \.th-line/);
 });
 
+test('page: “All … questions and answers” is a link to an address one can send, which opens the list alone', async (t) => {
+  let p = await open(t, '?org=itf&form=do-san'); const total = allQuestions(questionsFor(data, glossary, 'itf', 'do-san'), forms).total, link = () => p.$('th-all-link').href;
+  assert.equal(p.text('th-all-link'), `All ${total} questions and answers`); assert.equal(link(), '/theory.html?org=itf&form=do-san&all=1'); assert.ok(p.$('th-all').hidden && !p.$('th-setup').hidden);
+  assert.ok(main.indexOf('id="th-start"') < main.indexOf('id="th-all-link"'), 'the practice stays first');
+  p.select('th-form', 'chon-ji'); assert.equal(link(), '/theory.html?org=itf&form=chon-ji&all=1'); assert.notEqual(p.text('th-all-link'), `All ${total} questions and answers`);
+  p = await open(t, '?org=itf&form=do-san&all=1');
+  assert.ok(!p.$('th-all').hidden && ['th-room', 'th-about', 'th-round', 'th-done', 'th-sheet'].every((id) => p.$(id).hidden)); assert.equal(p.text('th-all-title'), `Do-San: all ${total} questions and answers`); assert.match(p.doc.title, /^Do-San: all /);
+  const rows = p.$('th-all-list').querySelectorAll('dt'); assert.equal(rows.length, total); assert.equal(p.$('th-all-list').querySelectorAll('dd').length, total);
+  assert.ok(p.$('th-all-list').querySelectorAll('dd').every((d) => d.textContent.trim())); assert.match(p.text('th-all-list'), /How many movements does Do-San have\?24/); assert.ok(p.$('th-all-list').querySelector('[lang]'));
+  assert.equal(p.$('th-all-back').href, '/theory.html?org=itf&form=do-san'); assert.equal(p.text('th-all-foot'), 'https://tkdflow.com/theory.html?org=itf&form=do-san&all=1'); assert.deepEqual(p.writes, []); assert.equal(p.state(), null);
+  assert.ok(!p.doc.documentElement.classList.contains('th-paper'), 'the sheet with lines is not what prints here'); p.$('th-all-print').click(); assert.equal(p.printed, 1);
+  p = await open(t, '?all=1'); assert.ok(p.$('th-all').hidden && !p.$('th-setup').hidden, 'without a style the page asks for it');
+  p = await open(t, '?all=1', { style: 'wt' }); assert.match(p.text('th-all-title'), /^Taegeuk 1 \(Il Jang\): all \d+/);
+  const css = read('css/theory.css'); assert.match(css, /\.th-all dl div \{[^}]*break-inside: avoid/, 'no question is parted from its answer');
+  // Safari does not keep a heading with what follows it, so the heading and its first question are one box that no sheet ends in.
+  p = await open(t, '?org=itf&form=do-san&all=1'); const heads = p.$('th-all-list').querySelectorAll('h3'); assert.ok(heads.length > 5);
+  for (const head of heads) { assert.equal(head.parentNode.className, 'th-all-top'); assert.equal(head.parentNode.querySelectorAll('dt').length, 1, head.textContent); }
+  assert.match(css, /\.th-all-top \{ break-inside: avoid; \}/); assert.match(css.slice(css.indexOf('@media print')), /\.th-all \.th-buttons \{ display: none; \}/);
+});
+
 test('page: files that do not arrive are named, with a way to load them again', async (t) => {
   const p = await open(t, '?org=itf', { lost: true }); assert.ok(p.$('th-setup').hidden && !p.$('th-wait').hidden); assert.match(p.text('th-wait'), /did not arrive/); assert.ok(p.$('th-wait').classList.contains('load-failed'));
   assert.match(main, /<noscript>[^]*companions\.html[^]*glossary\.html/, 'without scripts the answers can still be read');
@@ -373,7 +407,7 @@ test('page: files that do not arrive are named, with a way to load them again', 
 
 test('the ways to the page: belt test, words, moves, the foot of each page, and the search', async () => {
   const { prepareSite, searchSite } = await import('../js/lib/site-search.js'), site = prepareSite(JSON.parse(read('data/search-index.json')));
-  for (const q of ['theory test', 'theory questions', 'grading questions', 'belt test questions', 'itf theory']) assert.ok(searchSite(site, q).groups.some((g) => g.items.slice(0, 3).some((i) => i.href === '/theory.html')), q);
+  for (const q of ['theory test', 'theory questions', 'grading questions', 'belt test questions', 'itf theory', 'all theory questions', 'theory answers']) assert.ok(searchSite(site, q).groups.some((g) => g.items.slice(0, 3).some((i) => i.href === '/theory.html')), q);
   for (const file of ['words.html', 'move-quiz.html', 'belt-test.html']) assert.match(read(file).split('<main')[1].split('</main>')[0], /href="\/theory\.html/, file);
   assert.match(read('layout/footer.html'), /href="\/theory\.html"/); assert.match(read('sitemap.xml'), /theory\.html/);
   assert.match(read('about.html'), /this browser remembers it\. <a href="\/theory\.html">The theory questions<\/a> use the same choice/, 'the privacy text names the page');

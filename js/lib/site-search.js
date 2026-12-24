@@ -201,13 +201,21 @@ function besideName(form, said) {
 }
 /** On paper: every lesson has a picture chart and a text to read and print. */
 const ON_PAPER = /\b(?:(?:in )?(?:larger?|big(?:ger)?)[ -](?:print|letters|type|font|text)|companions?|(?:print(?:able)? )?sheets?|pdfs?|print(?:able|outs?|ed|ing|s)?|worksheets?|handouts?|charts?|posters?)\b/gi;
+const ITS_MOVES = /\b(?:(?:all|of|the) )*(?:moves?|movements?|techniques?)\b/gi;
 const LARGE = /\b(?:larger?|big(?:ger)?)[ -](?:print|letters|type|font|text)\b/i;
-/** The forms that “taegeuk 1 pdf” or “printable koryo” asks for, or null. */
+/** The forms that “taegeuk 1 pdf”, “printable koryo” or “koryo moves chart” asks for, or null. */
 function onPaper(site, text) {
-  const bare = text.replace(ON_PAPER, ' ').replace(/\s+/g, ' ').trim(), ids = bare && bare !== text ? exactNameMatches(site.forms, bare) : null;
+  if (text.search(ON_PAPER) < 0) return null;
+  const bare = text.replace(ON_PAPER, ' ').replace(ITS_MOVES, ' ').replace(/\s+/g, ' ').trim().replace(/^(?:of|for) (?:the )?/i, ''), ids = bare ? exactNameMatches(site.forms, bare) : null;
   const forms = ids ? site.forms.filter((form) => ids.has(form.id) && form.lessonUrl) : [];
   return forms.length && forms.length < 9 ? forms : null;   // “printable forms” and “poomsae pdf” ask for the page that has them all
 }
+/** “Taegeuk 4 names list”, “list of moves koryo pdf”: the names of one form to print. A question without a word for paper has the list in the lesson, and
+ *  one for large print or a chart wants the moves with their pictures, unless it says “names” or “list”. */
+const WITH_PICTURES = new RegExp(`${LARGE.source}|\\b(?:charts?|posters?)\\b`, 'i'), NAMES_OR_LIST = /\b(?:names?|lists?)\b/i;
+const NAMES_LIST = /\bnames\b.*\blist\b|\blist\b.*\bnames\b/i, OF_NAMES = /\b(?:names?|moves?|movements?|techniques?)\b/i;
+const AROUND_NAMES = new RegExp(`${ON_PAPER.source}|\\b(?:names?|techniques?|lists?|all|its|and|korean|english|order)\\b|\\b(?:of|the|for|in|to|with|movements?|moves?|form|pattern|poomsae)\\b`, 'gi');
+const namesOnPaper = (site, text) => (NAMES_LIST.test(text) || (OF_NAMES.test(text) && text.search(ON_PAPER) >= 0 && (NAMES_OR_LIST.test(text) || !WITH_PICTURES.test(text))) ? oneForm(site, text, AROUND_NAMES) : null);
 /** What a judge or an examiner sees: every lesson has a part about it. */
 const JUDGED = /\b(?:mistakes?|errors?|judg(?:es?|ed|ing)|examiners?|deductions?|differences?|criteria|scor(?:es?|ed|ing))\b/gi;
 const AROUND_JUDGED = /\b(?:common|typical|usual|frequent|what|do|does|are|is|the|in|on|at|of|for|to|with|how|looks?|looking|points?|poomsae|form|pattern)\b|\?/gi;
@@ -266,6 +274,9 @@ function lessons(site, asked) {
   const judged = judgedForm(site, asked.text);
   if (judged) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: judged, rank: 0, title: `${judged.name}: what judges look at`, ko: judged.koreanName, href: `/${judged.lessonUrl}#judged`,
     note: 'What counts at a tournament, and the usual mistakes', more: { href: `/${judged.lessonUrl}`, text: 'Open the lesson' } }]);
+  const named = namesOnPaper(site, asked.text);
+  if (named) return group('lessons', 'Form lessons', [{ kind: 'lesson', form: named, rank: 0, title: `${named.name}: names only`, ko: named.koreanName, href: `/companions/${named.id}.html#names`,
+    note: `The name of every move in order${named.category === 'ata' ? '' : ', in English and Korean'}, to print`, more: { href: `/${named.lessonUrl}`, text: 'Open the lesson' } }]);
   if (printed) return group('lessons', 'Form lessons', printed.map((form) => ({ kind: 'lesson', form, rank: 0, title: `${form.name}: ${large ? 'large print' : 'picture chart and text'}`, ko: form.koreanName, href: `/companions/${form.id}.html${large ? '#large' : ''}`,
     note: large ? 'Big letters and pictures, to print' : 'Every pose with its picture and its words, to read or print, also in large print', more: { href: `/${form.lessonUrl}`, text: 'Open the lesson' } })));
   const fact = formFact(site, asked, (form) => lessonItem(form, 0)) || countedOn(site, asked, (form) => lessonItem(form, 0));
@@ -434,7 +445,7 @@ function movesOf(site, { text }, lesson) {
   if (said && (before || after) && !last) return [{ ...item, title: `${form.name}: pose ${n}`, href: `${item.href}?pose=${n}#player`, note: 'The lesson opens at this pose' }];
   if (said && n > 0 && n <= form.moves) return [{ ...item, title: `${form.name}: movement ${n}${last ? ', the last one' : ''}`, href: `${item.href}?moves=${n}-${n}#player`, note: 'The lesson opens at this movement, and Play repeats it' }];
   return [{ ...item, title: `${form.name}: ${said ? '' : 'all '}${form.moves} movements${said ? '' : ' in order'}`, href: `${item.href}#moves-title`,
-    note: `The list beside the player has each one with its English${form.category === 'ata' ? '' : ' and Korean'} name` }];
+    note: `The list beside the player has each one with its English${form.category === 'ata' ? '' : ' and Korean'} name`, more: said ? item.more : { href: `/companions/${form.id}.html#names`, text: 'Print the names' } }];
 }
 const COUNTED = ['ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth'];
 /** “Form 10” with no style: WT's forms, counted on from Taegeuk 8. */
@@ -552,7 +563,7 @@ function lookUp(site, q, { accounts = true } = {}) {
     lessons(site, asked), techniques(site, asked), words(site, asked), group('pages', 'Pages and guides', places(pages, asked)),
     group('community', 'Discussion guides', places(site.guides, asked), { href: link('/community.html', asked.telling.join(' ')), text: 'in the discussions' }),
   ].filter(Boolean);
-  const said = onPaper(site, asked.text) || judgedForm(site, asked.text) || groups[0]?.told ? null : answerFor(site.forms, asked.text), told = (said?.range || (said?.series && groups.length && readQuery(asked.text).series)) && !asksForForms(asked.text) ? null : said;
+  const said = onPaper(site, asked.text) || namesOnPaper(site, asked.text) || judgedForm(site, asked.text) || groups[0]?.told ? null : answerFor(site.forms, asked.text), told = (said?.range || (said?.series && groups.length && readQuery(asked.text).series)) && !asksForForms(asked.text) ? null : said;
   const direct = groups[0]?.items[0]?.kind === 'about';   // the question has its answer: nothing was misspelled
   const answer = direct ? null : told?.sure || !groups.some((g) => g.best < 2 && g.id !== 'lessons') ? told : null;
   // Beside a good answer, words that only happen to stand in the same text say nothing: “stances … back out” for “back stance”. And the name of a

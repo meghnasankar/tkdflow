@@ -117,7 +117,7 @@ function ofWords(groups, every, org, levels) {
   const beside = (g) => (enough(g.terms) ? g.terms : enough(words(g.id)) ? words(g.id) : [...words(g.id), ...words(NEAREST[g.id])]);
   for (const group of groups) for (const t of group.terms) {
     const near = [{ terms: beside(group) }, ...groups.filter((g) => g !== group)];
-    const link = { href: `/glossary.html?org=${org}#${t.id}`, text: 'Read it in the word list' }, q = { kind: 'word', say: [t, t.alias].filter((x) => x?.hangul).map(spoken), topic: `word:${t.id}`, level: levels[t.id], link, late: figured(t) ? t.hangul : undefined };
+    const link = { href: `/glossary.html?org=${org}#${t.id}`, text: 'Read it in the word list' }, q = { kind: 'word', heading: group.title, say: [t, t.alias].filter((x) => x?.hangul).map(spoken), topic: `word:${t.id}`, level: levels[t.id], link, late: figured(t) ? t.hangul : undefined };
     const why = `${t.term} means “${t.english}.”${t.lesson ? ` In the lessons: “${t.lesson}.”` : ''}${t.plain ? ` ${t.plain}` : ''}${noted(t)}`, whole = [why, alsoCalled(t)].filter(Boolean).join(' '), others = (show) => (random) => choicesFor(t, near, random).filter((c) => c !== t).map(show);
     out.push({ ...q, id: `word:${t.id}:en`, ask: group.id === 'commands' ? `What does the command “${t.term}” mean?` : `What does “${t.term}” mean?`, ko: hangul(t), answer: english(t), why: whole, wrong: others(english) });
     // “One” is both Hana and Il: from English to Korean such a word would have two right answers. So would ITF's “Outside block”: the lessons give that name to its side block.
@@ -128,7 +128,7 @@ function ofWords(groups, every, org, levels) {
 const NEAREST = { 'form-blocks': 'blocks', 'taegeuk-forms': 'training' };
 function ofCounting(groups, org) {
   const words = groups.find((g) => g.id === 'counting').terms, link = { href: `/glossary.html?org=${org}#g-counting`, text: 'See the numbers in the word list' }, why = `You count: ${words.map((t) => t.term.toLowerCase()).join(', ')}.`;
-  const base = { kind: 'counting', topic: 'counting', why, link };
+  const base = { kind: 'counting', heading: groups.find((g) => g.id === 'counting').title, topic: 'counting', why, link };
   return [{ ...base, id: 'counting:all', ask: 'Count from 1 to 10 in Korean.', say: [{ name: 'all ten', ko: words.map((t) => t.hangul) }], list: words.map(korean), lines: 3 },
     ...words.slice(1).map((t, i) => ({ ...base, id: `counting:${t.id}`, say: [spoken(t)], ask: `You count in Korean. What comes after “${words[i].term}”?`, answer: korean(t), wrong: (random) => three(words.filter((w) => w !== t && w !== words[i]), random).map(korean) }))];
 }
@@ -203,6 +203,18 @@ export function makeRound(questions, { way = 'say', size = ROUND, missed = [], a
   }
   for (const q of [...pool.filter((x) => x.group !== 'all'), ...pool]) if (chosen.length < size && free(q)) take(q);
   return [...chosen.slice(0, first), ...shuffle(chosen.slice(first), random)];
+}
+
+/* ── all of them, to read ── */
+const HEADINGS = { tenets: 'Tenets and student oath', oath: 'Tenets and student oath', colors: 'Belt colors', history: 'History' };
+/** Every question once with its answer, by topic: the form, the forms before it, what is asked of everybody, and the words by their groups. A word stands there
+    in one direction, and what works only with four answers to choose from is left out. */
+export function allQuestions(questions, forms) {
+  const topics = new Map(), asked = questions.filter((q) => q.ways.includes('say') && !(q.kind === 'word' && q.id.endsWith(':ko')) && !(q.kind === 'counting' && q.id !== 'counting:all'));
+  const titleOf = (q) => (q.form ? shortName(forms.find((f) => f.id === q.form)) : q.heading || HEADINGS[subjectOf(q)]);
+  const place = { own: 0, earlier: 1, all: 2, word: 3 }, order = (q) => (q.kind === 'counting' ? 3 : place[q.group]);
+  for (const q of [...asked].sort((a, b) => order(a) - order(b))) topics.set(titleOf(q), [...(topics.get(titleOf(q)) || []), { id: q.id, ask: q.ask, ko: q.ko || q.late, answers: q.list || [q.answer] }]);
+  return { total: asked.length, topics: [...topics].map(([title, list]) => ({ title, questions: list })) };
 }
 
 /* ── a round under way: plain data, so that the browser's history can keep it ──

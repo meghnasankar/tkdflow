@@ -11,7 +11,7 @@ const storage = () => { try { return window.localStorage; } catch { return null;
 const validate = (d) => (Array.isArray(d?.terms) && Array.isArray(d?.groups) && d.terms.length ? null : 'no words');
 const count = (n) => `${n} ${n === 1 ? 'word' : 'words'}`;
 
-let data = null, org = '', groups = [], all = [], list = null, round = null, way = 'ko', how = 'pick', voice = false, changed = -Infinity;
+let data = null, org = '', groups = [], all = [], list = null, round = null, way = 'ko', how = 'pick', voice = false, changed = -Infinity, other = null;
 
 /** New text brings new buttons to where the last one was. The second tap of a double tap must not press them: it could end the
     practice or answer a word nobody has read. Keys (detail 0) never land on a button by accident. */
@@ -32,6 +32,7 @@ const meaning = (t) => [`means “${t.english}.”`, t.lesson && `In the lessons
 function show(part, target) {
   hush();
   for (const id of ['wp-setup', 'wp-round', 'wp-done']) $(id).hidden = id !== part;
+  $('short-list').hidden = part !== 'wp-setup';   // it has the answers, and a round that has ended prints its own words
   changed = performance.now();
   target.focus({ preventScroll: true });
   const box = $(part).getBoundingClientRect(), header = document.querySelector('.navbar')?.offsetHeight || 0;
@@ -143,14 +144,28 @@ function useStyle(next, group = $('wp-group').value) {
   replaceChildren($('wp-group'), ...groups.map((g) => h('option', { value: g.id }, `${g.title} (${g.terms.length})`)), h('option', { value: 'all' }, `All ${STYLES[org]} words (${all.length})`));
   $('wp-group').value = group === 'all' || groups.some((g) => g.id === group) ? group : groups[0].id;
   $(`wp-org-${org}`).checked = true;
+  for (const id of Object.keys(STYLES)) $(`wp-sheet-${id}`).hidden = id !== org;
+  if (!other) { other = button('', 'secondary', turnList); $('wp-print').append(other); }
+  other.textContent = `Show the ${otherStyle().toUpperCase()} list`;
   $('wp-which').textContent = `Words of ${STYLES[org]} schools.`;
   $('wp-spelling').textContent = NOTES[org];
   document.querySelector('.wp-back a').href = `/glossary.html?org=${org}`;   // the list opens with the same words
   $('wp-rest').hidden = false;
   setup();
 }
+const choose = (id) => { useStyle(id); saveStyle(storage(), id); share(); };
+/** The other style's short list, from a button beside the list: the choice of the style stands far above it, and the list of the style chosen last looks
+ *  like the only one. The list stays where it is on the screen, though the text above it changes. */
+const otherStyle = () => Object.keys(STYLES).find((id) => id !== org);
+function turnList() {
+  const top = other.getBoundingClientRect().top;
+  choose(otherStyle()); changed = performance.now();
+  window.scrollBy(0, other.getBoundingClientRect().top - top);
+  const title = $(`wp-sheet-${org}`).querySelector('h3');
+  title.setAttribute('tabindex', '-1'); title.focus({ preventScroll: true });
+}
 /** The address names what is chosen, so that it can be sent to a class. */
-function share() { history.replaceState(null, '', `${location.pathname}?group=${$('wp-group').value}&org=${org}`); }
+function share() { history.replaceState(null, '', `${location.pathname}?group=${$('wp-group').value}&org=${org}${location.hash}`); }
 /** An address from before there were ITF words names only a group. One that only one style has says which it is; for the others it is the style chosen
  *  last, or WT, whose words these links meant. */
 function styleOf(asked, group) {
@@ -161,13 +176,14 @@ function styleOf(asked, group) {
 
 async function init() {
   $('wp-nojs').hidden = true;
+  $('wp-print').hidden = false; $('wp-print').querySelector('button').addEventListener('click', () => window.print());
   try { data = await loadJSON('/data/glossary.json', { validate }); }
-  catch { $('wp-load-error').hidden = false; return; }
+  catch { $('wp-load-error').hidden = false; $('wp-room').classList.remove('wp-wait'); return; }
   list = createList(storage(), data.terms.map((t) => t.id));
   const address = new URLSearchParams(location.search), group = address.get('group'), style = styleOf(address.get('org') ?? '', group);
   // Nothing says which words this visitor needs: the first question stands alone, and no word of the wrong style can come.
   if (style) useStyle(style, group);
-  for (const id of Object.keys(STYLES)) $(`wp-org-${id}`).addEventListener('change', () => { useStyle(id); saveStyle(storage(), id); share(); });
+  for (const id of Object.keys(STYLES)) $(`wp-org-${id}`).addEventListener('change', () => choose(id));
   $('wp-group').addEventListener('change', share);
   $('wp-setup').addEventListener('submit', (e) => { e.preventDefault(); if (!org) return; const g = groups.find((x) => x.id === $('wp-group').value); start(g ? g.terms : all); });
   $('wp-saved-only').addEventListener('click', press(() => start(saved())));
@@ -175,6 +191,7 @@ async function init() {
   $('wp-end').addEventListener('click', press(finish));
   // The choice “Hear it” stands there from the start where the voice is found in time, so that nothing moves; a late one still brings it.
   await Promise.race([new Promise((known) => { onKoreanVoice((found) => { voice = found; $('wp-hear').hidden = !found; known(); }); }), new Promise((go) => { setTimeout(go, 500); })]);
-  $('wp-app').hidden = false;
+  $('wp-app').hidden = false; $('wp-room').classList.remove('wp-wait');
+  if (location.hash === '#short-list') $('short-list').scrollIntoView();   // what stands above it has just grown
 }
 init();

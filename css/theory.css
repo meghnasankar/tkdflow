@@ -2,9 +2,9 @@
    part of the page and shows only in print. */
 .page-hero.th-hero { padding: 28px 0 24px; }
 .th-main { padding-top: 24px; padding-bottom: 48px; }
-.th-main a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.th-main a:not(.btn) { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 /* Room for the choice, which the script shows, so that the text below does not jump down. Without scripts nothing comes. */
-@media (scripting: enabled) { .th-room { min-height: 660px; } }
+@media (scripting: enabled) { .th-room { min-height: 730px; } }
 @media (scripting: none) { .th-wait { display: none; } }
 .th-box { padding: 14px 16px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); }
 .th-setup, .th-rest { display: grid; gap: 18px; }
@@ -82,8 +82,20 @@
 .th-was { font-weight: 700; }
 .th-next { display: grid; gap: 12px; max-width: 360px; margin-top: 20px; }
 
+/* ── All questions with their answers ── the answer below its question, or beside it where there is room */
+.th-all h2 { margin-bottom: 8px; font-size: 1.6rem; }
+.th-all .th-buttons { margin: 14px 0 8px; }
+.th-all h3 { margin: 26px 0 4px; font-size: 1.2rem; }
+.th-all-top { break-inside: avoid; }
+.th-all dl { margin: 0; }
+.th-all dl div { padding: 9px 0; border-bottom: 1px solid var(--gray-200); overflow-wrap: anywhere; break-inside: avoid; }
+.th-all dt { color: var(--gray-800); }
+.th-all dd { margin: 0; color: var(--navy); font-weight: 700; }
+.th-all dd ul { margin: 0; padding-left: 1.1em; list-style: disc; }
+@media (min-width: 640px) { .th-all dl div { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } }
+
 /* ── On paper ── */
-.th-sheet { display: none; }
+.th-sheet, .th-all-foot { display: none; }
 @media print {
   @page { margin: 14mm; }
   body { background: #fff; }
@@ -101,4 +113,9 @@
   .th-sheet .is-full li { padding-bottom: 2mm; } .th-sheet .is-full .th-line { height: 7.5mm; }   /* still one page for the questions */
   .th-sheet-answers { break-before: page; } .th-sheet-answers ol { margin-top: 5mm; } .th-sheet-answers li { padding-bottom: 2mm; }
   .th-sheet-foot { margin-top: 4mm; font-size: 9pt; }
+  .th-main { max-width: none; padding: 0; }
+  .th-all .th-buttons { display: none; }
+  .th-all { font-size: 10.5pt; line-height: 1.25; } .th-all [lang] { line-height: 0; } .th-all-foot { display: block; margin-top: 4mm; font-size: 9pt; } .th-all h2 { font-size: 16pt; } .th-all h3 { margin: 5mm 0 0; font-size: 12.5pt; } .th-all :is(h2, h3, p, dt, dd, strong) { color: #000; }
+  .th-all dl div { display: block; padding: 1.2mm 0; border-color: #999; }   /* Safari cuts the cells of a grid where a sheet ends, but no block with two boxes in one line */
+  .th-all :is(dt, dd) { display: inline-block; width: 52%; padding-right: 4mm; vertical-align: top; } .th-all dd { width: 48%; padding-right: 0; }
 }

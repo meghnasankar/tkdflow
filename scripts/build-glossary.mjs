@@ -1,15 +1,17 @@
 /* Glossary of lesson words: renders data/glossary.json into glossary.html, so the
-   page is complete without JavaScript and can't drift from the data.
-     node scripts/build-glossary.mjs           write the section
-     node scripts/build-glossary.mjs --check   fail if glossary.html is stale */
+   page is complete without JavaScript and can't drift from the data. The short word list
+   of words.html is made here too, from the same words.
+     node scripts/build-glossary.mjs           write both
+     node scripts/build-glossary.mjs --check   fail if one of the pages is stale */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { withArticle } from '../js/lib/move-quiz.js';
 import { STYLES, groupWords, inStyle } from '../js/lib/word-practice.js';
+import { wordLevels } from './build-theory.mjs';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
-export const PAGE = 'glossary.html';
+export const PAGE = 'glossary.html', LIST_PAGE = 'words.html';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /* The fields of data/glossary.json. Each has one meaning, here and for every other reader (js/lib/word-practice.js, build-technique-index.mjs):
@@ -152,18 +154,45 @@ ${list(true)}
 </section>`;
 }
 
-export function expected() {
-  const html = read(PAGE), data = JSON.parse(read('data/glossary.json'));
-  const re = /(<!-- glossary -->)[\s\S]*?(<!-- \/glossary -->)/;
-  if (!re.test(html)) throw new Error(`${PAGE}: missing <!-- glossary --> markers`);
-  return html.replace(re, (m, open, close) => `${open}\n${renderGlossary(data)}\n${close}`);
+/** The groups of the short list, which is one sheet of paper for each style: what a beginner hears and does in class. The groups with “more” of
+    something in the forms are left out, and what only the forms have. For ITF the grading sheets say when a word is learned (build-theory.mjs): there
+    the list ends with the second pattern. For WT we have no such source, so it has the groups as they are. */
+export const SHORT = ['commands', 'counting', 'dojang-words', 'training', 'stances', 'blocks', 'hands', 'kicks'];
+/** Where the second column begins, so that both are about as long. The page says it itself, because Safari makes no columns on paper. */
+const SECOND = { wt: 'stances', itf: 'training' };
+const LAST_PATTERN = 1;   // Dan-Gun, counted from 0
+export function shortWords(data, org) {
+  const levels = wordLevels(data, JSON.parse(read('data/forms.json')).filter((f) => f.lessonUrl))[org], all = groupWords(data, org);
+  return SHORT.map((id) => all.find((g) => g.id === id)).map((g) => ({ ...g, terms: org === 'wt' ? g.terms : g.terms.filter((t) => levels[t.id] <= LAST_PATTERN) }));
+}
+export function renderShortLists(data) {
+  const korean = (t) => `${esc(t.term)}${t.hangul ? ` <span lang="ko">${esc(t.hangul)}</span>` : ''}`;
+  const row = (t) => `<div><dt>${korean(t)}${t.alias ? `, or ${korean(t.alias)}` : ''}</dt><dd>${esc(t.english)}${t.lesson ? ` (${esc(t.lesson)})` : ''}</dd></div>`;
+  return Object.entries(STYLES).map(([org, name]) => {
+    const groups = shortWords(data, org), second = SHORT.indexOf(SECOND[org]), group = (g) => `<h4>${esc(g.title)}</h4>\n<dl>\n${g.terms.map(row).join('\n')}\n</dl>`;
+    return `<div class="wp-sheet" id="wp-sheet-${org}">
+<h3>${esc(name)}: ${groups.reduce((n, g) => n + g.terms.length, 0)} words</h3>
+<div class="wp-columns">
+${[groups.slice(0, second), groups.slice(second)].map((some) => `<div class="wp-column">\n${some.map(group).join('\n')}\n</div>`).join('\n')}
+</div>
+</div>`;
+  }).join('\n');
 }
 
+function fill(page, marker, content) {
+  const html = read(page), re = new RegExp(`(<!-- ${marker} -->)[\\s\\S]*?(<!-- /${marker} -->)`);
+  if (!re.test(html)) throw new Error(`${page}: missing <!-- ${marker} --> markers`);
+  return html.replace(re, (m, open, close) => `${open}\n${content}\n${close}`);
+}
+const glossary = () => JSON.parse(read('data/glossary.json'));
+export const expected = () => fill(PAGE, 'glossary', renderGlossary(glossary()));
+export const expectedList = () => fill(LIST_PAGE, 'short-list', renderShortLists(glossary()));
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const now = read(PAGE), next = expected();
+  const stale = [[PAGE, expected()], [LIST_PAGE, expectedList()]].filter(([page, next]) => read(page) !== next), names = stale.map(([page]) => page).join(', ');
   if (process.argv.includes('--check')) {
-    if (now !== next) { console.error(`${PAGE} is out of date (run: npm run sync)`); process.exit(1); }
+    if (names) { console.error(`${names} out of date (run: npm run sync)`); process.exit(1); }
     console.log('Glossary is in sync.');
-  } else if (now !== next) { writeFileSync(new URL(PAGE, ROOT), next); console.log(`Updated: ${PAGE}`); }
-  else console.log('Nothing to update.');
+  } else for (const [page, next] of stale) writeFileSync(new URL(page, ROOT), next);
+  if (!process.argv.includes('--check')) console.log(names ? `Updated: ${names}` : 'Nothing to update.');
 }
