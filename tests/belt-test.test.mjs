@@ -216,13 +216,13 @@ test('rules have their source, schools decide, and nothing is promised',()=>{
  assert.equal((text.match(/hurts/g)||[]).length,1);
 });
 
-/* Two steps use the study tools of the lessons: the choice “Practice”, and #test, which opens a text version with the test on. Where the
-   lessons have the choice, both tests below run and must pass. While they are skipped, the page must not go live. */
-const practice=read('yul-gok.html').match(/<select[^>]* id="practice"[^]*?<\/select>/)?.[0],waiting=practice?false:'the study tools are not in the lessons here yet';
+/* Two steps use the study tools of the lessons: the switch “One move at a time”, and #test, which opens a text version with the test on. Where the
+   lessons have it, both tests below run and must pass. While they are skipped, the page must not go live. */
+const practice=read('yul-gok.html').match(/<button[^>]* id="btn-step"[^]*?<\/button>/)?.[0],waiting=practice?false:'the study tools are not in the lessons here yet';
 
-test('the plan names the lesson’s “Practice” choice and its button as the lessons do',{skip:waiting},()=>{
- assert.match(text,/set Practice to “Stop after each move”[^]*?press “Next move”/);
- assert.match(practice,/>Stop after each move</);assert.match(read('js/pages/lesson-player.js'),/'Next move'/);
+test('the plan names the lesson’s switch and its button as the lessons do',{skip:waiting},()=>{
+ assert.match(text,/turn on “One move at a time”[^]*?press “Next move”/);
+ assert.match(practice,/>One move at a time</);assert.match(read('js/pages/lesson-player.js'),/'Next move'/);
 });
 
 test('“Test yourself” in the plan opens the text version with the test already on',{skip:waiting},async()=>{

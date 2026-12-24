@@ -85,7 +85,7 @@ function updateTime(t) {
   $('rf-scrub').value = String(Math.round(t / current.duration * 1000));
 }
 
-/* Focus mode: the practice area fills the window and the rest of the page is hidden (as the lesson Study view
+/* Focus mode: the practice area fills the window and the rest of the page is hidden (as the lesson's full screen
    does). Escape or the toggle leaves it, restoring the scroll position and returning focus to the toggle. */
 export function setFocusMode(on) {
   const b = $('rf-focus');

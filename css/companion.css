@@ -32,6 +32,10 @@
 
 .cp-poses { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .cp-poses li { padding: 12px 14px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); overflow-wrap: anywhere; scroll-margin-top: 90px; }
+/* Where a part of the form begins: a line above its first pose. While the test is on it is away, like the other links to the lesson. */
+.cp-part { margin: -4px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--gray-200); font-size: .9rem; font-weight: 700; color: var(--navy); }
+.cp-part a { display: inline-block; padding: 2px 0; color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; }
+.is-test .cp-part { display: none; }
 /* The picture of the pose, beside its words. The words are boxes of their own: next to the picture as long as they have room there (very large
    letters: below it), and never wrapped around it. */
 .cp-fig { float: left; position: relative; width: 96px; margin: 0 14px 0 0; }
@@ -126,7 +130,8 @@
   .cp-floor { display: grid; grid-template-columns: 85mm minmax(0, 1fr); column-gap: 8mm; break-inside: avoid; page-break-inside: avoid; margin-bottom: 10pt; }   /* the map stays on the first sheet */
   .cp-floor h2 { grid-column: 1 / -1; }
   .cp-floor-words { margin-top: 0; font-size: 10pt; }
-  .cp-head a, .cp-sources a, .cp-floor-words a { color: #000; text-decoration: none; }
+  .cp-part { float: right; margin: 0 0 0 8pt; padding: 0; border: 0; font-size: 10pt; }   /* at the end of the first line: lines of their own would cost some forms a sheet */
+  .cp-part, .cp-part a, .cp-head a, .cp-sources a, .cp-floor-words a { color: #000; text-decoration: none; }
   .cp-poses-head { display: block; min-height: 0; margin: 8px 0 10px; break-after: avoid; page-break-after: avoid; }
   /* While the test is on: a sheet to fill in, also for the poses already shown. */
   .is-test .cp-note, .is-test .cp-about, .is-test .cp-sources, .is-test .cp-head, .is-test .cp-row-actions, .is-test.hides-all .cp-meta, .is-test.hides-all .cp-say, .cp-pose-btn::after { display: none !important; }
@@ -161,6 +166,10 @@
   .prints-chart:not(.is-test) .cp-head, .prints-chart:not(.is-test) .cp-meta { min-width: 0; font-size: inherit; }
   .prints-chart:not(.is-test) .cp-head { display: block; }
   .prints-chart:not(.is-test) .cp-meta { margin-top: 0; gap: 0 4pt; }
+  /* On the picture, where the wall is: a line of its own would cost some forms a sheet. */
+  .prints-chart:not(.is-test) .cp-poses li { position: relative; }
+  .prints-chart:not(.is-test) .cp-part { float: none; position: absolute; z-index: 1; top: .5mm; left: 1mm; margin: 0; font-size: 8pt; line-height: 1; }
+  .prints-chart:not(.is-test) .cp-part-moves { display: none; }
   .prints-chart:not(.is-test) .cp-turn { order: 1; }   /* “Movement 10 KIHAP” is one line, with the turn between them it would be three */
   .prints-chart:not(.is-test) .cp-meta[data-form]::after { content: attr(data-form); order: 2; flex: 0 0 100%; font-style: italic; }   /* a second sheet says which form it belongs to */
 }

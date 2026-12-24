@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { partsOf } from '../js/lib/form-parts.js';
 import { typicalBelt, beltLine, usualBelt, aboutName, nameSources, namesNote } from './form-notes.mjs';
 import { renderLessonVideo, renderFormVideos } from './form-videos.mjs';
 import { lessonPoses } from './build-technique-index.mjs';
@@ -126,9 +127,17 @@ export function posesNote(form, page) {
   return `The lesson shows ${studyPoses} poses for the ${form.moves} movements: ${studyPoses > form.moves + 2 ? `a movement with more than one part has a pose for each part, and ${ends}` : ends}.`;
 }
 
+/** The plan under the player: a part a day, each time with the parts before it, and the whole form on the last day. */
+function renderDays(parts) {
+  const day = (n, words, buttons) => `<li><label class="days-check" for="day-${n}"><input type="checkbox" id="day-${n}" value="${n}" autocomplete="off"> <span>Day ${n}<span class="sr-only"> done</span></span></label>\n  <div class="days-work"><p>${words}</p>\n  ${buttons.map(([value, text]) => `<button type="button" class="btn btn-secondary btn-sm" data-practice="${value}" disabled>${text}</button>`).join('\n  ')}</div></li>`;
+  return [...parts.map((part) => day(part.n, `${part.name}: ${part.words}`, [[`part-${part.n}`, `Practice part ${part.n}`],
+    ...(part.n > 1 ? [[`moves-1-${part.last}`, `Parts 1 ${part.n === 2 ? 'and' : 'to'} ${part.n} together`]] : [])])),
+  day(parts.length + 1, 'The whole form', [['on', 'Play the whole form']])].join('\n');
+}
+
 /** What the shared lesson parts say about one form. */
 function lessonValues(form, page) {
-  const { previous, next } = neighbors(form), library = `/forms.html?org=${form.category}`, org = form.organization;
+  const parts = partsOf(form.id, lessonPoses(form).map(({ pose }) => pose)), { previous, next } = neighbors(form), library = `/forms.html?org=${form.category}`, org = form.organization;
   const link = (rel, f) => f && `<li><a rel="${rel}" href="/${f.lessonUrl}"><span>${rel === 'prev' ? 'Previous' : 'Next'} form:</span> ${esc(f.name)}</a></li>`;
   return {
     id: form.id,
@@ -144,6 +153,9 @@ function lessonValues(form, page) {
     hasNames: namesFile(form.category) ? ' has-names' : '',   // the player keeps room for the line with the Korean name
     posesNote: esc(posesNote(form, page)),
     moreForms: [link('prev', previous), link('next', next), `<li><a href="${library}">Choose another form</a></li>`].filter(Boolean).join('\n'),
+    partOptions: parts.map((part) => `<option value="part-${part.n}">${part.name}: ${part.words.replace(/^movements? /, '')}</option>`).join('\n'),
+    dayCount: String(parts.length + 1),
+    days: renderDays(parts),
     // Offered over the view when the lesson has played to its end.
     offerHref: next ? `/${next.lessonUrl}#player` : library,
     offerNote: next ? 'Next form' : `Last ${esc(org)} form here`,

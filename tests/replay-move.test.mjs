@@ -91,10 +91,10 @@ test('R replays inside the player only, once per press, never with modifiers or 
  assert.equal(n,1,'a held key does not restart the replay');
 });
 
-test('all 23 lesson pages offer Replay move in the playback controls, the R hint and a separate status',()=>{
+test('all 23 lesson pages offer Replay move behind “More”, the R hint and a separate status',()=>{
  for(const {url} of lessons){
-  const html=read(url),from=html.indexOf('<div class="lesson-more"'),controls=html.slice(from,html.indexOf('</div>',from));
-  assert.match(controls,/<button type="button" class="lesson-ctrl lesson-replay" id="btn-replay-move" disabled><span aria-hidden="true">↺<\/span><span class="replay-label">Replay move<\/span><\/button>/,url);
+  const html=read(url),from=html.indexOf('<details class="lesson-tools"'),controls=html.slice(from,html.indexOf('</details>',from));
+  assert.match(controls,/<button type="button" class="lesson-ctrl lesson-tool lesson-replay" id="btn-replay-move" disabled><span aria-hidden="true">↺<\/span><span class="replay-label">Replay move<\/span><\/button>/,url);
   assert.match(html,/<kbd>R<\/kbd> replay the current move once/,url);
   assert.match(html,/<span class="sr-only" id="replay-status" role="status"><\/span>/,url);
   assert.notEqual(html.indexOf('id="replay-status"'),html.indexOf('id="voice-status"'));
@@ -108,7 +108,7 @@ test('Study view keeps every playback control, with the Replay move label visibl
  // (The bar's row layout and target sizes are checked in lesson-play-start.test.mjs.)
  const css=read('css/lesson.css'),block=q=>{const start=css.indexOf(q);assert.ok(start>=0,q);return css.slice(start,css.indexOf('\n}\n',start));};
  const cells=(['controls','more'].map(name=>read('koryo.html').match(new RegExp(`<div class="lesson-${name}"[^]*?\\n {8}</div>`))[0]).join('').match(/<button |<label /g)||[]).length;
- assert.equal(cells,10,'all ten playback controls are in the two groups');
+ assert.equal(cells,13,'Previous, Play, Next and the switch; Practice, From, To, Speed and the five behind “More”');
  for(const q of ['@media(max-width:400px){','@media(min-width:560px) and (max-height:560px){']){
   assert.doesNotMatch(block(q),/replay-label[^{]*\{[^}]*(clip-path|width: 1px|display: none)/,`${q} keeps the Replay move label visible`);
  }

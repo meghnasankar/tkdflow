@@ -45,9 +45,9 @@ export function mountLessonLearning({id,title,count,player}) {
  // The line with a video of a person stands between the two, also for the keyboard and for a screen reader.
  const layout=document.querySelector('.lesson-layout'),card=layout.querySelector('.lesson-video')||layout.querySelector('.player-card');if(card)card.after(holder);else layout.prepend(holder);layout.classList.add('has-learning');
  let interacted=false,ready=false,generation=null,lastStored=null,storedOn='',offerAgain=false,note=null;
- const explicitPose=new URLSearchParams(location.search).has('pose');
+ const explicitPose=['pose','part','moves'].some(name=>new URLSearchParams(location.search).has(name));
  const observe=({index,cause})=>{
-  if(['init','resume','link','rate','tick'].includes(cause))return;
+  if(['init','resume','link','part-link','rate','tick'].includes(cause))return;
   interacted=true;
   if(index===lastStored&&storedOn===today())return;   // the same pose on another day is studying it again
   if(service.update(id,{last_pose:index,pose_count:count})){lastStored=index;storedOn=today();}

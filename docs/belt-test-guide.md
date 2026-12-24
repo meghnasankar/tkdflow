@@ -19,7 +19,7 @@ A public, static page for students and parents before a belt test. It uses the f
 - **What the ITF belt colors stand for** comes from `data/belts.json` and is the same text as on the belts page (`docs/belts-guide.md`). Do not edit it in `belt-test.html`; run `npm run sync`.
 - **A new lesson:** add its form to the list in `belt-test.html`. The test compares the list with `data/forms.json`.
 - **A step:** give it an id of its own that was never used before, because the id is what the browser keeps. `data-org` (`wt`, `itf`, `ata`) limits it to a style. A link with `data-to` changes with the form; the kinds are in `js/lib/belt-test.js`.
-- **The study tools of the lessons:** two steps need them, so the page must not go live before them. One step names the choice “Practice”, “Stop after each move” and the button “Next move”. The other links to `#test`, which opens the text version with “Test yourself” already on. Two tests in `tests/belt-test.test.mjs` are skipped as long as the lessons do not have the choice, and run by themselves once they do. Before publishing, check that this file reports no skipped test.
+- **The study tools of the lessons:** two steps need them, so the page must not go live before them. One step names the switch “One move at a time” and the button “Next move”. The other links to `#test`, which opens the text version with “Test yourself” already on. Two tests in `tests/belt-test.test.mjs` are skipped as long as the lessons do not have the switch, and run by themselves once they do. Before publishing, check that this file reports no skipped test.
 - **The date in the yellow box** is the day on which all sources were read. Change it only after reading them again.
 
 ## Sources and what they were used for

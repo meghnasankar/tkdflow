@@ -60,7 +60,7 @@ test('the figure fills the picture, and it is never the same picture twice in a 
   for (const id of Object.keys(OWN_SIDE)) assert.ok(list.some((p) => `${p.form}:${p.n}` === id), `${id} is a pose`);
 });
 
-const rowOf = /<li id="pose-(\d+)"><p class="cp-fig" aria-hidden="true"><img src="([^"]+)" width="(\d+)" height="(\d+)" loading="lazy" alt=""><span>(.)\uFE0E<\/span><\/p><p class="cp-head">/gu;
+const rowOf = /<li id="pose-(\d+)">(?:<p class="cp-part">.*?<\/p>)?<p class="cp-fig" aria-hidden="true"><img src="([^"]+)" width="(\d+)" height="(\d+)" loading="lazy" alt=""><span>(.)\uFE0E<\/span><\/p><p class="cp-head">/gu;
 const ARROWS = { 0: '↑', 45: '↖', 90: '←', 135: '↙', 180: '↓', [-135]: '↘', [-90]: '→', [-45]: '↗' };
 
 test('each text version has the picture of each pose beside its words, loaded late, with its room kept free, and silent for a screen reader', () => {

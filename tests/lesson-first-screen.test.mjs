@@ -56,9 +56,9 @@ test('the tips for beginners are the same in every lesson and name things that a
  const tips=new Set();
  for(const f of forms){
   const page=read(f.lessonUrl),note=/<div class="lesson-view-note">[^]*?<\/div>/.exec(page)[0];tips.add(note.replaceAll(f.id,'ID'));
-  const words=plain(note),quoted=[...words.matchAll(/“([^”]+)”/g)].map(m=>m[1]);assert.deepEqual(quoted,['Stop after each move','Repeat this move'],f.id);
-  for(const q of quoted)assert.ok(page.includes(`>${q}</option>`),q);
-  assert.match(note,new RegExp(`href="/companions/${f.id}\\.html"`));assert.ok(page.includes('>Study view</button>')&&page.includes('data-camera="behind"'));
+  const words=plain(note),quoted=[...words.matchAll(/“([^”]+)”/g)].map(m=>m[1]);assert.deepEqual(quoted,['One move at a time','Practice','Full screen'],f.id);
+  for(const q of quoted)assert.ok(page.includes(`>${q}</span></button>`)||page.includes(`for="practice">${q}`),q);
+  assert.match(note,new RegExp(`href="/companions/${f.id}\\.html"`));assert.ok(page.includes('>Full screen</span></button>')&&page.includes('data-camera="behind"'));
   assert.doesNotMatch(plain(main(page)),/source-based|3D study lesson/,f.id);
  }
  assert.equal(tips.size,1);
@@ -124,7 +124,7 @@ test('a link to “About this form” stays there while the list of poses arrive
 
 /* ── Share this pose ── */
 test('sharing hands over the lesson, the move and the link; closing the sheet is no error',async()=>{
- const what={title:'Koryo',pose:{name:'Right side kick'},index:11,url:'https://tkdflow.com/koryo.html?pose=12#player'},sent=[];
+ const what={title:'Koryo',words:'pose 12',say:'pose 12: Right side kick',url:'https://tkdflow.com/koryo.html?pose=12#player'},sent=[];
  assert.equal(await sharePose(what,{share:async d=>{sent.push(d);}}),'shared');
  assert.equal(sent[0].url,what.url);assert.match(sent[0].title,/Koryo/);assert.match(sent[0].text,/Koryo, pose 12: Right side kick/);
  const fails=name=>({share:()=>Promise.reject(Object.assign(new Error(name),{name}))});
@@ -167,7 +167,7 @@ test('a screen reader hears the name, the instruction and the description of a p
  }finally{await p.stop();}
 });
 
-test('in Study view the voice button stands beside “Effects on”, where it covers nothing, and goes back to the picture after it',async()=>{
+test('in Study view the voice button stands beside “Effects: on”, where it covers nothing, and goes back to the picture after it',async()=>{
  const p=await lesson({});try{
   const row=()=>p.$('study-view').parentNode.querySelectorAll('button').map(b=>b.id),voice=p.$('voice-toggle'),onPicture=()=>!!voice.closest('.canvas-wrap');
   assert.ok(onPicture());p.click('study-view');assert.deepEqual(row(),['voice-toggle','effects-toggle','study-view']);

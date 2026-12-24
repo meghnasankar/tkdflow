@@ -20,7 +20,7 @@ const main=html=>html.slice(html.indexOf('<main'),html.indexOf('</main>'));
 const namesOf=f=>namesFile(f.category)&&JSON.parse(read(namesFile(f.category).slice(1)));
 const posesOf=f=>withNames(f.id==='taegeuk-1'?T1:createFormMotion(JSON.parse(read(`data/lessons/${f.id}.json`))).POSES,namesOf(f),f.id);
 const cuesOf=f=>JSON.parse(read(`data/narration/${f.id}.json`)).cues;
-const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)"><p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><a href="([^"]+)">Pose (\d+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-ko">(.*?)<\/span>(?=<\/p>))?<\/p><p class="cp-meta"(?: data-form="[^"]*")?><span class="cp-count">([^<]*)<\/span>(?: <span class="cp-turn">([^<]*)<\/span>)?( <span class="cp-kihap">Kihap<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
+const rowsOf=html=>[...main(html).matchAll(/<li id="pose-(\d+)">(?:<p class="cp-part">.*?<\/p>)?<p class="cp-fig"[^>]*>.*?<\/p><p class="cp-head"><a href="([^"]+)">Pose (\d+)<\/a> <span class="cp-name">([^<]*)<\/span>(?: <span class="cp-ko">(.*?)<\/span>(?=<\/p>))?<\/p><p class="cp-meta"(?: data-form="[^"]*")?><span class="cp-count">([^<]*)<\/span>(?: <span class="cp-turn">([^<]*)<\/span>)?( <span class="cp-kihap">Kihap<\/span>)?<\/p><p class="cp-say">([^<]*)<\/p><\/li>/g)]
  .map(m=>({id:Number(m[1]),href:m[2],n:Number(m[3]),name:unescape(m[4]),korean:m[5]?unescape(m[5]):'',label:unescape(m[6]),turn:m[7]?unescape(m[7]):'',kihap:Boolean(m[8]),say:unescape(m[9])}));
 
 test('every companion and the index are exactly what the generator builds; npm run check enforces it',()=>{

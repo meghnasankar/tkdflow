@@ -1,4 +1,4 @@
-/* What the lesson player remembers in this browser (speed, voice, effects, the side of the camera), and that a wrong value, a browser
+/* What the lesson player remembers in this browser (speed, voice, effects, one move at a time, the side of the camera), and that a wrong value, a browser
    that refuses storage or a second open lesson does no harm. The page part runs the real lesson page in the small test DOM. */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,10 +15,10 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const store=(start={})=>{const m=new Map(Object.entries(start));return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v))};};
 const framing={whole:{points:[[0,0,0],[.6,1.8,.4],[-.6,.4,-.5]],targetY:.9},arms:{points:[[0,1,0],[.3,1.8,.3]],targetY:1.35},feet:{points:[[0,0,0],[.4,.5,.3]],targetY:.3}};
 
-test('the four settings are kept one by one, and what an older version or another hand left there is ignored',()=>{
+test('the five settings are kept one by one, and what an older version or another hand left there is ignored',()=>{
  const s=store(),mine=createPlayerSettings(()=>s);assert.deepEqual(mine.read(),{});
  mine.keep('speed',.5);mine.keep('side','back');assert.deepEqual(mine.read(),{speed:.5,side:'back'});
- for(const bad of ['','nonsense','null','7','[]','"x"','{"speed":3,"voice":"no","effects":1,"side":"above","last":4}','{"speed":"0.5","side":"toString"}'])assert.deepEqual(createPlayerSettings(()=>store({[SETTINGS_KEY]:bad})).read(),{},bad);
+ for(const bad of ['','nonsense','null','7','[]','"x"','{"speed":3,"voice":"no","effects":1,"side":"above","last":4}','{"speed":"0.5","side":"toString"}','{"step":"on"}'])assert.deepEqual(createPlayerSettings(()=>store({[SETTINGS_KEY]:bad})).read(),{},bad);
  assert.deepEqual(createPlayerSettings(()=>store({[SETTINGS_KEY]:'{"speed":9,"voice":false}'})).read(),{voice:false},'a good value beside a bad one stays');
 });
 
@@ -67,41 +67,50 @@ async function open(settings={},{search='',ready=true}={}){
 
 test('a lesson opens with the speed, voice, effects and side of the last visit, and with the usual ones the first time',async()=>{
  let p=await open();try{
-  assert.deepEqual([p.player.rate,p.$('speed').value,p.$('voice-toggle').textContent,p.$('effects-toggle').textContent,p.side()],[1,'1','Voice on','Effects on','front-left']);
+  assert.deepEqual([p.player.rate,p.$('speed').value,p.$('voice-toggle').textContent,p.$('effects-toggle').textContent,p.side()],[1,'1','Voice: on','Effects: on','front-left']);
   assert.equal(p.$('voice-off').hidden,true);assert.equal(p.kept(),null,'looking around keeps nothing');
  }finally{await p.stop();}
  p=await open({speed:.5,voice:false,effects:false,side:'back'});try{
-  assert.deepEqual([p.player.rate,p.$('speed').value,p.$('voice-toggle').textContent,p.$('voice-toggle').getAttribute('aria-pressed'),p.$('effects-toggle').textContent,p.$('effects-toggle').getAttribute('aria-pressed'),p.side()],[.5,'0.5','Voice off','false','Effects off','false','back']);
+  assert.deepEqual([p.player.rate,p.$('speed').value,p.$('voice-toggle').textContent,p.$('voice-toggle').getAttribute('aria-pressed'),p.$('effects-toggle').textContent,p.$('effects-toggle').getAttribute('aria-pressed'),p.side()],[.5,'0.5','Voice: off','false','Effects: off','false','back']);
   p.click('btn-play');assert.ok(p.player.playing);assert.deepEqual([p.$('lesson-audio').paused,p.$('lesson-effects').paused],[true,true],'and nothing is heard');
  }finally{await p.stop();}
- for(const odd of ['{"speed":5,"voice":"off","side":"up"}','broken',false]){p=await open(odd);try{assert.deepEqual([p.player.rate,p.$('voice-toggle').textContent,p.side()],[1,'Voice on','front-left'],String(odd));p.speed(2);p.camera('behind');assert.deepEqual([p.player.rate,p.side()],[2,'back'],'and it can be used');}finally{await p.stop();}}
+ for(const odd of ['{"speed":5,"voice":"off","side":"up"}','broken',false]){p=await open(odd);try{assert.deepEqual([p.player.rate,p.$('voice-toggle').textContent,p.side()],[1,'Voice: on','front-left'],String(odd));p.speed(2);p.camera('behind');assert.deepEqual([p.player.rate,p.side()],[2,'back'],'and it can be used');}finally{await p.stop();}}
 });
 
-test('each choice is kept when it is made: speed, voice, effects, From behind, turning the camera and Reset; the practice choice is not',async()=>{
+test('each choice is kept when it is made: speed, voice, effects, One move at a time, From behind, turning the camera and Reset; the practice choice is not',async()=>{
  const p=await open();try{
   p.speed(.25);assert.deepEqual(p.kept(),{speed:.25});p.click('voice-toggle');p.click('effects-toggle');assert.deepEqual(p.kept(),{speed:.25,voice:false,effects:false});
+  p.click('btn-step');assert.equal(p.kept().step,true);assert.equal(p.$('btn-step').getAttribute('aria-checked'),'true');
   p.camera('behind');assert.equal(p.kept().side,'back');p.camera('left');assert.notEqual(p.kept().side,'back');assert.equal(p.kept().side,p.side());
   p.camera('reset');assert.equal(p.kept().side,'front-left','the front is remembered too');
   p.$('practice').value='repeat';p.$('practice').dispatchEvent(p.env.event('change',{bubbles:true}));p.click('btn-next');
-  assert.deepEqual(Object.keys(p.kept()).sort(),['effects','side','speed','voice'],'and nothing else');
+  assert.deepEqual(Object.keys(p.kept()).sort(),['effects','side','speed','step','voice'],'and nothing else');
+ }finally{await p.stop();}
+});
+
+test('One move at a time holds in the next lesson too: the switch is on, and Play stops after a move',async()=>{
+ const p=await open({step:true});try{
+  assert.equal(p.$('btn-step').getAttribute('aria-checked'),'true');assert.equal(p.$('practice-note').textContent,'Stops after each move. Play goes on with the next one.');
+  p.click('btn-play');p.player.advance(1e3);assert.equal(p.player.playing,false);assert.ok(p.player.time<koryo.CHAPTERS[2].at*2);assert.equal(p.$('play-label').textContent,'Next move');
+  p.click('btn-step');assert.equal(p.kept().step,false);assert.equal(p.$('play-label').textContent,'Play');
  }finally{await p.stop();}
 });
 
 test('“Go on without it” is about a slow connection today, not a wish for the next lesson',async()=>{
- const p=await open();try{p.click('btn-play');p.click('btn-without-voice');assert.equal(p.$('voice-toggle').textContent,'Voice off');assert.equal(p.kept(),null);}finally{await p.stop();}
+ const p=await open();try{p.click('btn-play');p.click('btn-without-voice');assert.equal(p.$('voice-toggle').textContent,'Voice: off');assert.equal(p.kept(),null);}finally{await p.stop();}
 });
 
 test('a voice that is off from the last visit says so over the view, once to a screen reader, and can be turned on right there',async()=>{
  let p=await open({voice:false},{ready:false});try{
   assert.equal(p.$('voice-off').hidden,true,'not over a figure that is still loading');p.t.ready=true;p.t.opts.onReady();
   assert.equal(p.$('voice-off').hidden,false);assert.match(p.$('voice-off').textContent,/The voice is off, as last time\./);assert.equal(p.$('voice-status').textContent,'The voice is off, as last time.');
-  p.$('btn-voice-on').focus();p.click('btn-voice-on');assert.equal(p.$('voice-off').hidden,true);assert.equal(p.$('voice-toggle').textContent,'Voice on');assert.equal(p.kept().voice,true);
+  p.$('btn-voice-on').focus();p.click('btn-voice-on');assert.equal(p.$('voice-off').hidden,true);assert.equal(p.$('voice-toggle').textContent,'Voice: on');assert.equal(p.kept().voice,true);
   assert.equal(p.$('voice-status').textContent,'','and nobody reads that it is off');
   assert.ok(p.env.doc.activeElement===p.$('btn-play'),'the keyboard goes on from Play');
  }finally{await p.stop();}
  p=await open({voice:false});try{
   p.click('btn-play');assert.equal(p.$('voice-off').hidden,false,'still there as she starts');p.player.advance(koryo.CHAPTERS[1].at*4);assert.equal(p.$('voice-off').hidden,true,'gone with the next pose');
-  p.click('voice-toggle');assert.equal(p.$('voice-toggle').textContent,'Voice on');assert.equal(p.$('voice-status').textContent,'','also when it is turned on later, in the bar');
+  p.click('voice-toggle');assert.equal(p.$('voice-toggle').textContent,'Voice: on');assert.equal(p.$('voice-status').textContent,'','also when it is turned on later, in the bar');
  }finally{await p.stop();}
  p=await open({voice:false},{search:'?pose=7'});try{assert.equal(p.player.index,6,'a link to a pose opens that pose');assert.equal(p.$('voice-off').hidden,true,'and nothing lies over it');}finally{await p.stop();}
 });
@@ -115,6 +124,6 @@ test('a voice that is off and cannot load is not offered',async()=>{
 
 test('About tells what the player keeps in the browser',()=>{
  const about=read('about.html'),privacy=about.slice(about.indexOf('id="privacy"'));
- assert.match(privacy,/The lesson player keeps your speed, whether the voice and the effects are on, and the side you look from in this browser, so that the next lesson opens the same way\./);
+ assert.match(privacy,/The lesson player keeps your speed, whether the voice, the effects and “One move at a time” are on, and the side you look from in this browser, so that the next lesson opens the same way\./);
  assert.match(privacy,/These also stay in this browser and are not uploaded:/);assert.match(about,/<p>Last updated: December 24, 2026\.<\/p>/);
 });

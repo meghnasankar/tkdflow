@@ -147,7 +147,7 @@ test('with large letters the player’s buttons keep their words whole, and none
  assert.match(rule('.lesson-camera-pad button'),/font-size: min\(1\.05rem, 22px\)/,'a sign does not outgrow its button');
  assert.match(rule('.lesson-study .lesson-actions'),/repeat\(2,minmax\(min-content,1fr\)\)/,'Study view');
  // The time line: 54 px were left of it at 320 px. It keeps 7 rem, or the time goes below it; the time has room for “289.99 / 290.12 s” (13.54 ch as drawn) from the start, so that the line keeps its length while it plays.
- assert.match(rule('body:not(.lesson-study) .progress-wrap'),/flex-wrap: wrap/);assert.match(rule('body:not(.lesson-study) #lesson-progress'),/flex-basis: 7rem/);
+ assert.match(rule('body:not(.lesson-study) .progress-wrap'),/flex-wrap: wrap/);assert.match(rule('body:not(.lesson-study) .progress-line'),/flex-basis: 7rem/);
  assert.ok(Number(/min-width: ([\d.]+)ch/.exec(rule('.lesson-clock'))?.[1])>=13.54);
 });
 test('the links above and below the poses stand one to a line, with no dot left hanging',async()=>{
@@ -228,8 +228,8 @@ test('while the voice loads, a line says so after a second, once, and the lesson
   assert.ok(shown.find(s=>s[1])[0]>=950,`shown after ${shown.find(s=>s[1])[0].toFixed(0)} ms`);assert.equal(p.time(),0,'the figure waits');assert.equal(status.textContent,'Loading the voice. You can go on without it.');
   const go=p.$('btn-without-voice');go.focus();p.click(go);assert.ok(await until(()=>p.time()>0),'it goes on');
   assert.equal(note.hidden,true);assert.equal(p.playing(),true);assert.equal(said,1,'heard once');assert.equal(status.textContent,'');
-  assert.equal(p.$('voice-toggle').textContent,'Voice off');assert.equal(p.$('voice-toggle').disabled,false,'and can be switched on again');assert.equal(p.env.doc.activeElement,p.$('btn-play'));
-  p.arrive();p.click(p.$('voice-toggle'));assert.equal(p.$('voice-toggle').textContent,'Voice on');await wait(1200);assert.equal(note.hidden,true);
+  assert.equal(p.$('voice-toggle').textContent,'Voice: off');assert.equal(p.$('voice-toggle').disabled,false,'and can be switched on again');assert.equal(p.env.doc.activeElement,p.$('btn-play'));
+  p.arrive();p.click(p.$('voice-toggle'));assert.equal(p.$('voice-toggle').textContent,'Voice: on');await wait(1200);assert.equal(note.hidden,true);
  }finally{clearInterval(watch);await p.stop();}
 });
 

@@ -39,9 +39,9 @@ test('Study view in a low window: the longest name and instruction fit between t
  const inside=(1200-26-buttons)/2+buttons-2*20;   // the smallest such window, without the card's edges and the padding of the rows
  const basis=s=>16*Number(/flex: 1 1 ([\d.]+)rem/.exec(rule(low,`.lesson-study ${s}`))[1]);
  assert.ok(basis('.lesson-focus-switch')+basis('.lesson-camera-pad')+10<=inside,'the camera buttons stand in one row');
- assert.ok(44+172+44+2*6+2*20<=buttons,'Previous, Play and Next stand beside the time');assert.ok(4*44+126+4*6<=inside,'the step buttons and Replay move in one row');
+ assert.ok(44+138+44+72+3*6+2*18<=buttons,'Previous, Play, Next and the switch stand beside the time');
  const row=s=>/grid-area: (\d) \//.exec(rule(low,`.lesson-study ${s}`))[1];assert.deepEqual(['.lesson-controls','.move-info','.lesson-more','.lesson-view-toolbar'].map(row),['1','2','3','4']);
- // the buttons beside the time, the step buttons, Speed and Practice and the line below them, sound and camera; the words need 221 px at most (Taebaek, pose 10, as drawn)
+ // the buttons beside the time, Practice, Speed and More and the line below them, sound and camera; the words need 221 px at most (Taebaek, pose 10, as drawn)
  assert.ok((4+56+4)+(4+44+6+44+6+22+4)+(6+44+6+50+12)+221<=561-26,'everything fits the lowest window');
 });
 
@@ -52,6 +52,24 @@ test('Study view on phones and tablets keeps its own rules: nothing of the wide 
   if(!i)return part;let depth=0,at=part.indexOf('{');do{depth+=part[at]==='{'?1:part[at]==='}'?-1:0;at+=1;}while(depth&&at<part.length);return part.slice(at);
  }).join('');
  assert.ok(!/--u/.test(others),'the sizes that grow with the screen are used on wide screens only');
+});
+
+test('Study view: “More” and “From … to …” leave every control on the screen of a small phone and in a low window (heights measured in a browser)',()=>{
+ const three=/@media \(min-width: (\d+)px\) \{ \.lesson-study \.lesson-tools-box \{ grid-template-columns: repeat\((\d), minmax\(0, 1fr\)\); max-width: ([\d.]+)rem; \} \}/.exec(css);
+ assert.ok(three&&Number(three[1])<=560&&three[2]==='3','two rows of buttons instead of three, on a phone held sideways and on a tablet');
+ const small=block('@media(max-width:345px)'),px=(text,selector,name)=>Number(new RegExp(`${name}: ([\\d.]+)`).exec(rule(text,selector))[1]);
+ const speed=px(small,'.lesson-study .lesson-more .speed-select','min-width'),number=px(small,'.lesson-study .lesson-more .range-label .speed-select','min-width'),gap=px(small,'.lesson-study .lesson-pace','column-gap'),practice=16*px(small,'.lesson-study .lesson-pace > .practice-label','flex-basis');
+ assert.ok(number>=44&&practice>=44&&practice+2*number+speed+60+4*gap<=320-12-2-20,'320 px: Practice, From, To, Speed and More in one row, each wide enough for a thumb');
+ const tight=/@media\(min-width:560px\) and \(max-width:(\d+)px\) and \(max-height:560px\)\{ \.lesson-study \.player-region \{ grid-template-columns: minmax\(0,1fr\) 304px; \}/.exec(css);assert.ok(Number(tight[1])>=667,'667 px: the switch fits beside Next');
+ assert.ok(css.includes('@media(orientation:landscape) and (min-width:560px) and (max-height:345px)'),'667 x 331, a small iPhone in Safari, has the lowest rows');
+});
+
+test('the line in the rest never lies over her feet: below them where the picture is high, beside her head where it is low',()=>{
+ assert.match(rule(css.slice(0,css.indexOf('.lesson-waiting.lesson-rest')+200),'.lesson-waiting.lesson-rest'),/bottom: 3px/);
+ for(const [query,selector] of [['@media (max-height: 560px)','.lesson-waiting.lesson-rest'],['@media (max-width: 560px)','.lesson-study .lesson-waiting.lesson-rest']]){
+  const at=css.indexOf(`${query} { ${selector} {`);assert.ok(at>0,query);assert.match(css.slice(at,css.indexOf('}',at)),/top: 8px; bottom: auto; left: auto; margin: 0; max-width: calc\(50% - 38px\)/,query);
+ }
+ assert.ok(read('js/pages/lesson-player.js').match(/at==='end'\?'([^']+)'/)[1].length<=32,'short enough for one line on a phone');
 });
 
 test('the line about the keys: on the page where a keyboard is likely, else for a screen reader and for a connected keyboard, without moving anything',()=>{

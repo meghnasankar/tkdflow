@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { createFormMotion } from '../js/animation/form-motion.js';
 import { POSES as TAEGEUK_1 } from '../js/lessons/taegeuk-1-data.js';
 import * as TAEGEUK_1_MOTION from '../js/animation/taegeuk-1-motion.js';
+import { partsOf, partQuery } from '../js/lib/form-parts.js';
 import { officialLabel } from '../js/lib/lesson-nav.js';
 import { floorPlan } from '../js/lib/floor-plan.js';
 import { floorMap, drawing } from '../js/lib/floor-map.js';
@@ -138,13 +139,14 @@ export function companion(form) {
   const { poses, plans } = lessonMotion(form);
   const cues = JSON.parse(read(`data/narration/${form.id}.json`)).cues;
   if (cues.length !== poses.length) throw new Error(`${form.id}: ${cues.length} cues for ${poses.length} poses`);
+  const parts = partsOf(form.id, poses);
   return {
     id: form.id, name: form.name, korean: form.koreanName, category: form.category, floor: floorMap(floorPlan({ poses, plans })), style: STYLE[form.category], lessonUrl: `/${form.lessonUrl}`,
     count: lessonCount(form), references: lessonReferences(form),
     belt: beltLine(form).join(': '), about: aboutName(form), nameSources: nameSources(form), sideways: sideways(plans),
     namesNote: namesNote(form), words: glossaryWords(form, poses),
     rows: poses.map((pose, i) => ({
-      n: i + 1, name: pose.name, names: nameLine(pose),
+      n: i + 1, part: parts.find((part) => part.poses[0] === i) || null, name: pose.name, names: nameLine(pose),
       label: officialLabel(pose) || (i === 0 ? 'Ready position' : i === poses.length - 1 ? 'Return' : ''),
       turn: turnText(cues[i].turn), kihap: !!pose.kihap, say: cues[i].text,
       picture: `/${pictureFile(form.id, i + 1)}`, way: wayArrow(plans[i].after.facing),
@@ -156,13 +158,15 @@ export const lessons = () => JSON.parse(read('data/forms.json')).filter((f) => f
 
 /* The words beside the picture say all that it shows, so a screen reader passes over it. \uFE0E: an iPhone draws some of these arrows as blue pictures. */
 const figure = ({ picture, way }) => `<p class="cp-fig" aria-hidden="true"><img src="${picture}" width="${LOOK.width}" height="${LOOK.height}" loading="lazy" alt=""><span>${way}\uFE0E</span></p>`;
+/** Above the first pose of a part (js/lib/form-parts.js): its name, and the way to the lesson that repeats it. On the chart it stands on the picture. */
+const partLine = (c, part) => `<p class="cp-part"><a href="${c.lessonUrl}${partQuery(part)}#player">Part ${part.n}</a><span class="cp-part-moves">: ${part.words}</span></p>`;
 /* On paper six poses stand in a row and five rows on the first sheet. From the sixth row on the first pose says which form it is: a second sheet has
    no title, and not every browser can print one there. */
 const PAPER_ROW = 6;
 const pages = (s) => (s.pdfPages ? ` (PDF pages ${s.pdfPages[0]}–${s.pdfPages.at(-1)})` : '');
 
 export function renderCompanion(c) {
-  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${figure(r)}<p class="cp-head"><a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>`
+  const rows = c.rows.map((r) => `<li id="pose-${r.n}">${r.part ? partLine(c, r.part) : ''}${figure(r)}<p class="cp-head"><a href="${c.lessonUrl}?pose=${r.n}#player">Pose ${r.n}</a> <span class="cp-name">${esc(r.name)}</span>`
     + (r.names.length ? ` <span class="cp-ko">${r.names.map(({ text, lang }) => (lang ? `<span lang="${lang}">${esc(text)}</span>` : esc(text))).join('')}</span>` : '') + '</p>'
     + `<p class="cp-meta"${r.n > 5 * PAPER_ROW && r.n % PAPER_ROW === 1 ? ` data-form="${esc(c.name)}"` : ''}><span class="cp-count">${esc(r.label)}</span>${r.turn ? ` <span class="cp-turn">${esc(r.turn)}</span>` : ''}${r.kihap ? ' <span class="cp-kihap">Kihap</span>' : ''}</p>`
     + `<p class="cp-say">${esc(r.say)}</p></li>`).join('\n');

@@ -9,7 +9,7 @@
 .lesson-help-note { color: var(--gray-600); margin-bottom: 10px; }
 .lesson-help-links { margin-top: 16px; font-size: .92rem; }
 .lesson-help-links a, .faq-source a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
-/* Study view keeps the fitted player alone on screen. */
+/* Full screen (.lesson-study) keeps the fitted player alone on screen. */
 .lesson-study .lesson-help { display: none; }
 
 .lesson-help-form { display: grid; gap: 8px; }
