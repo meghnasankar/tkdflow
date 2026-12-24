@@ -193,6 +193,17 @@ export function timelineKeyStep(e) {
   return { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -5, PageUp: 5 }[e.key] ?? null;
 }
 
+/**
+ * Full screen and the large view: the keys of a remote for slides (Page Down and Page Up) and the arrow keys go to the next and the previous movement.
+ * A remote sends its keys to whatever has the focus, so a list that was used last does not keep Page Down; the arrow keys belong to it and to the
+ * time line, as everywhere. Shift with an arrow is a pose, as on the page.
+ */
+export function slideKey(e) {
+  if (!e || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return null;
+  const way = { PageDown: 'next', PageUp: 'prev', ArrowRight: 'next', ArrowLeft: 'prev' }[e.key] ?? null;
+  return way && e.key.startsWith('Arrow') && NATIVE_KEY_TAGS.has(e.target?.tagName) ? null : way;
+}
+
 /** Handle a scoped player key, consuming repeats without toggling repeatedly. */
 export function handlePlayerKey(e, region, player) {
   const action = playerKeyAction(e, region);

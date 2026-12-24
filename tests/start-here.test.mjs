@@ -79,14 +79,15 @@ test('lesson tools described are the controls the lesson player actually has',()
  const focus=[...lesson.matchAll(/data-lesson-focus="[a-z]+"[^>]*>([^<]+)</g)].map(m=>m[1]);
  assert.deepEqual(focus,['Whole body','Armwork','Footwork']);
  assert.ok(tools.includes('1, 2 or 3 for '+focus.slice(0,2).join(', ')+' or '+focus[2]),'focus keys and names match the lesson');
- const pad=[...lesson.matchAll(/data-camera="[a-z]+" aria-label="([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(pad,['Move camera left','Move camera right','Raise camera','Lower camera','Zoom out','Zoom in','Reset camera','From behind the performer']);
- assert.match(tools,/move left or right \(each press goes to the next side\), raise or lower, and zoom out or in\. From behind shows [^.]*, and Reset goes back to the front\./);
+ const pad=[...lesson.matchAll(/data-camera="[a-z-]+"(?: aria-pressed="false")? aria-label="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(pad,['Move camera left','Move camera right','Raise camera','Lower camera','Zoom out','Zoom in','Reset camera','Behind the start: from behind the place where she begins','Always behind her, also when she turns']);
+ assert.match(tools,/move left or right \(each press goes to the next side\), raise or lower, and zoom out or in\. [^]*Behind the start shows [^.]*\. Always behind her turns the camera with the performer[^.]*\. Reset goes back to the front\./);
  const ways=[...lesson.match(/<select [^>]*id="practice"[^]*?<\/select>/)[0].matchAll(/<option [^>]*>([^<]+)</g)].map(m=>m[1]);
  assert.deepEqual(ways,['The whole form','Repeat the whole form','Part 1: 1 to 6','Part 2: 7 to 12','Part 3: 13 to 18','Repeat this move','From … to …']);for(const w of ['The whole form','Repeat the whole form','Part 1, Part 2','Repeat this move','From … to …'])assert.ok(tools.includes(w),`${w} is explained`);
- for(const w of ['One move at a time','Practice this part','Small step back','Small step forward','First pose','Last pose','Replay move','Full screen','Leave full screen','Learn it part by part','Next move','After each move','Count 3-2-1 first','Show all controls'])assert.ok(tools.includes(w)&&(lesson.includes(w)||lesson.replace(/<\/?span[^>]*>/g,'').includes(w)||read('js/pages/lesson-player.js').includes(w)||read('js/lib/hands-free.js').includes(w)),w);
+ for(const w of ['One move at a time','Practice this part','Small step back','Small step forward','First pose','Last pose','Replay move','Full screen','Leave full screen','Learn it part by part','Next move','After each move','Count 3-2-1 first','Show all controls','Do it with me','Behind the start','Always behind her','Show all'])assert.ok(tools.includes(w)&&(lesson.includes(w)||lesson.replace(/<\/?span[^>]*>/g,'').includes(w)||read('js/pages/lesson-player.js').includes(w)||read('js/lib/hands-free.js').includes(w)),w);
  assert.match(tools,/One move at a time With this switch on, the player waits in the finished move until you press “Next move,”[^.]*\. If you chose 2, 4 or 8 seconds under “After each move,” it goes on by itself \(see Hands-free\)\./);
- assert.match(tools,/set “After each move” to 2, 4 or 8 seconds, then press Play\./,'the large view opens with Play');
+ assert.match(tools,/Press “Do it with me” in the upper corner of the picture\. The figure shows one move and stands still for 4 seconds/);assert.match(read('js/pages/lesson-player.js'),/USUAL_PAUSE=4\b/);assert.match(tools,/set “After each move” under “More” to 2, 4 or 8 seconds\. Play then waits/,'the large view opens with Play too');
+ assert.match(plain(section('sh-paths')),/Do a form together: press “Do it with me”/);
  assert.match(tools,/The player opens the next lesson with the speed, the voice, the effects, One move at a time, the pause after a move, the countdown and the side you used last\. This browser keeps them/);
  assert.match(tools,/“Test yourself: say the next move” above each lesson’s list of movements/);assert.match(lesson,/>Test yourself: say the next move<\/a>/);
  const keys=[...lesson.match(/<p class="player-keys"[^]*?<\/p>/)[0].matchAll(/<kbd>([^<]+)<\/kbd>/g)].map(m=>m[1]);
@@ -109,9 +110,9 @@ test('directions are explained relative to the performer, never as a mirror that
  const reading=plain(section('sh-reading'));
  assert.match(reading,/performer’s own left and right/);
  assert.match(reading,/At the ready position, a camera behind the performer shows the form facing the way you would/);
- assert.match(reading,/does not mirror or follow the way they face/);
+ assert.match(reading,/does not mirror or follow the way they face\. Only the button Always behind her makes the camera turn with them/);
  assert.doesNotMatch(text,/faces the same way you do|their left is your left/,'no claim that a camera behind always matches the viewer');
- assert.match(read('taegeuk-1.html'),/The camera stays where you put it when the performer turns\. Left and right are the performer’s own\./,'matches the lesson’s own note');
+ assert.match(read('taegeuk-1.html'),/The camera stays where you put it when the performer turns\. Only “Always behind her” turns with her\. Left and right are the performer’s own\./,'matches the lesson’s own note');
 });
 
 test('account, age and posting statements match the age policy',()=>{

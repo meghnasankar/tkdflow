@@ -619,3 +619,82 @@ test('hands-free is offered under “More” on all 23 pages, off until the less
   assert.match(box,/<span>Count <span>3-2-1<\/span> first<\/span><\/button>/,lessonUrl);}
  assert.match(read('css/lesson.css'),/#btn-count span span \{ white-space: nowrap; \}/,'3-2-1 is not broken in two');
 });
+
+/* ── “Do it with me”, the list behind “Movement 10 of 18”, and a remote for slides ── */
+const SETTINGS='tkdflow.player.v1',settingsNow=()=>JSON.parse(localStorage.getItem(SETTINGS)??'null'),studyOn=p=>p.env.doc.body.classList.contains('lesson-study');
+const goToList=p=>p.env.doc.querySelector('dialog.goto'),signs=p=>['in-study','in-mat'].map(name=>p.env.doc.querySelector(`.goto-open.${name}`));
+const tell=(p,k,o={})=>{const target=o.target??p.env.doc.body,e=p.env.event('keydown',{key:k,bubbles:true,cancelable:true,...o});e.target=target;target.dispatchEvent(e);return e;};
+
+test('“Do it with me”: one press gives the large view, the countdown and 4 seconds after each move; “After each move” shows it, and the next lesson opens as before',async()=>{
+ const p=await page('taegeuk-1');try{
+  assert.equal(p.$('btn-with-me').disabled,false);p.click('btn-with-me');
+  assert.ok(matOn(p)&&p.playing());assert.equal(p.player.restingAt,'lead');assert.equal(p.player.lead,COUNT);assert.equal(p.$('lesson-start').hidden,true);
+  assert.equal(p.$('next-move').value,'4');assert.equal(p.$('btn-step').textContent.trim(),'One move, 4 s pause');assert.equal(settingsNow(),null,'tried once, not chosen for good');
+  await p.run(()=>p.player.restingAt==='wait');let s=0;while(p.player.resting){await frames(p,1);s+=.05;}near(s,4,'the pause');assert.ok(p.playing(),'and on by itself');
+  await p.run(()=>p.time()>p.win(1).start+.3);const at=p.time();tell(p,'Escape');assert.equal(matOn(p),false);p.click('btn-with-me');assert.ok(matOn(p)&&p.playing());near(p.time(),at,'while it runs, it only brings the large view back');
+  p.change('next-move','8');assert.equal(settingsNow().pause,8,'a pause that is chosen is kept');
+ }finally{await p.stop();}
+});
+
+test('“Do it with me” takes the pause that was chosen last, goes on from the movement on the screen, and practices the part that is chosen',async()=>{
+ let p=await page('taegeuk-1',{before:()=>localStorage.setItem(SETTINGS,'{"pause":8,"step":false}')});try{
+  p.tap(6);assert.equal(moveAt(p.moves,p.pose()-1),5);p.click('btn-with-me');assert.equal(p.$('next-move').value,'8');near(p.time(),p.win(5).start,'the movement on the screen, from its beginning');assert.deepEqual(settingsNow(),{pause:8,step:false});
+ }finally{await p.stop();}
+ p=await page('taegeuk-1');try{p.change('practice','part-2');p.click('btn-with-me');assert.equal(p.$('practice').value,'part-2');near(p.time(),p.win(6).start,'part 2');assert.match(p.note(),/^Waits 4 seconds after each move, then goes on by itself\. Repeats /);}finally{await p.stop();}
+});
+
+test('“Do it with me” is on the picture of all 23 lessons, off until she is there, and away while the link to the next form has its corner',async()=>{
+ for(const {lessonUrl} of forms){const html=read(lessonUrl),wrap=html.slice(html.indexOf('<div class="canvas-wrap">'),html.indexOf('<div class="progress-wrap">'));assert.match(wrap,/<button type="button" class="lesson-with-me" id="btn-with-me" disabled><span>Do it with me<\/span>/,lessonUrl);}
+ const p=await page('taegeuk-1',{voice:false});try{
+  p.click('btn-last');p.player.seek(p.win(p.moves.length-2).start);p.click('btn-play');await p.run(()=>!p.playing(),90);assert.equal(p.$('lesson-offer').hidden,false);assert.equal(p.$('btn-with-me').hidden,true);
+  p.click('btn-first');assert.equal(p.$('btn-with-me').hidden,false);
+ }finally{await p.stop();}
+});
+
+test('the list behind “Movement 10 of 18”: every movement with its number and name; a press goes there; Escape, Close and a press beside it close only the list',async()=>{
+ const p=await page('taegeuk-1');try{
+  const [line,sign]=signs(p),list=goToList(p),rows=list.querySelectorAll('.goto-row');assert.equal(rows.length,p.moves.length);
+  assert.deepEqual([0,1,5,rows.length-1].map(n=>rows[n].querySelector('.move-num').textContent),['R','1','5–6','E']);assert.match(rows[1].textContent,/Left low block/);
+  p.click('study-view');assert.ok(studyOn(p));const open=el=>el.dispatchEvent(p.env.event('click',{bubbles:true}));
+  open(line);assert.equal(!!list.open,true);assert.equal(p.env.doc.activeElement,rows[0],'the present movement has the focus');assert.equal(rows[0].getAttribute('aria-current'),'step');
+  open(rows[9]);assert.equal(!!list.open,false);assert.equal(moveAt(p.moves,p.pose()-1),9);assert.equal(line.textContent,p.$('move-counter').textContent);assert.match(line.textContent,/^Movement 10 of 18/);
+  for(const close of [()=>tell(p,'Escape'),()=>open(list),()=>open(list.querySelector('.goto-close'))]){open(line);assert.equal(!!list.open,true);assert.equal(rows[9].getAttribute('aria-current'),'step');close();assert.equal(!!list.open,false);assert.ok(studyOn(p),'full screen stays');}
+  open(line);open(list.querySelector('.goto-box'));assert.equal(!!list.open,true,'a press inside keeps it');
+  tell(p,'Escape');tell(p,'Escape');assert.equal(studyOn(p),false,'the next Escape leaves full screen');
+  p.click('btn-with-me');await p.run(()=>!p.player.resting);open(sign);open(rows[3]);assert.ok(matOn(p)&&p.playing(),'she goes on from there');near(p.time(),p.win(3).start,'movement 3');assert.equal(sign.textContent,'Movement 3 of 18');
+ }finally{await p.stop();}
+ const css=read('css/lesson.css');assert.match(css,/\.goto-open \{[^}]*display: none/,'nothing new on the page itself');
+});
+
+test('a remote for slides: in full screen and in the large view its keys and the arrows go by movement; on the page they do what they did',async()=>{
+ const p=await page('taegeuk-1'),at=()=>moveAt(p.moves,p.pose()-1);try{
+  assert.equal(tell(p,'PageDown').defaultPrevented,false,'the page scrolls');assert.equal(at(),0);p.key('ArrowRight');assert.equal(p.pose(),1);assert.ok(p.time()>0&&p.time()<.1,'a tiny step');p.click('btn-first');
+  p.click('study-view');tell(p,'PageDown');assert.equal(at(),1);tell(p,'ArrowRight');assert.equal(at(),2);p.key('ArrowRight');assert.equal(at(),3);
+  tell(p,'PageUp');assert.equal(at(),2);p.key('ArrowLeft');assert.equal(at(),1);assert.equal(tell(p,'PageDown').defaultPrevented,true,'and nothing scrolls');assert.equal(at(),2);
+  p.change('practice','on');tell(p,'PageDown',{target:p.$('practice')});assert.equal(at(),3,'also after a list was used');tell(p,'ArrowRight',{target:p.$('practice')});assert.equal(at(),3,'whose arrow keys stay its own');tell(p,'PageDown',{ctrlKey:true});assert.equal(at(),3);
+  signs(p)[0].dispatchEvent(p.env.event('click',{bubbles:true}));tell(p,'PageDown');assert.equal(at(),3,'nothing moves behind the open list');tell(p,'Escape');
+  p.click('btn-with-me');assert.ok(matOn(p));tell(p,'PageDown');assert.equal(at(),4);assert.ok(p.playing(),'and she goes on with it');tell(p,'ArrowLeft');assert.equal(at(),3);
+  p.click('btn-last');tell(p,'PageDown');assert.equal(at(),p.moves.length-1,'after the last there is none');
+ }finally{await p.stop();}
+});
+
+test('beside “From … to …” there is a second Play for what was chosen: the picture that stays at the top may lie over the first',async()=>{
+ const p=await page('taegeuk-1');try{
+  const near2=p.$('btn-play-part');assert.equal(near2.hidden,true,'not with the whole form');p.change('practice','range');p.change('range-from',3);p.change('range-to',5);
+  assert.equal(near2.hidden,false);assert.match(near2.textContent.trim(),/^Play movements 3 to 6$/);near2.focus();p.click('btn-play-part');
+  assert.ok(p.playing());near(p.time(),p.win(3).start,'from the first of them');assert.equal(near2.hidden,true);assert.equal(p.env.doc.activeElement,p.$('btn-play'),'the keyboard goes on from Pause');
+  p.click('btn-play');assert.equal(near2.hidden,false);
+ }finally{await p.stop();}
+ for(const {lessonUrl} of forms)assert.match(read(lessonUrl),/id="practice-note"[^]{0,40}<\/p>\s*<button type="button" class="lesson-play-part" id="btn-play-part" hidden>/,lessonUrl);
+});
+
+test('the list of movements on a phone says how many there are, opens to its full length, and fades at its lower edge while there is more',async()=>{
+ for(const {lessonUrl,moves} of forms)assert.ok(read(lessonUrl).includes(`id="btn-all-moves" aria-expanded="false" aria-controls="move-list">Show all ${moves} movements</button>`),lessonUrl);
+ const p=await page('taegeuk-1');try{
+  const list=p.$('move-list'),button=p.$('btn-all-moves');Object.defineProperties(list,{clientHeight:{configurable:true,value:420},scrollHeight:{configurable:true,value:1447}});
+  list.scrollTop=0;list.dispatchEvent(p.env.event('scroll'));assert.equal(list.parentNode.classList.contains('at-end'),false);list.scrollTop=1027;list.dispatchEvent(p.env.event('scroll'));assert.equal(list.parentNode.classList.contains('at-end'),true);
+  p.click('btn-all-moves');assert.equal(button.getAttribute('aria-expanded'),'true');assert.equal(button.textContent,'Show fewer movements');assert.ok(list.classList.contains('is-whole'));
+  p.click('btn-all-moves');assert.equal(button.textContent,'Show all 18 movements');assert.equal(list.classList.contains('is-whole'),false);
+ }finally{await p.stop();}
+ assert.match(read('css/lesson.css'),/\.move-list\.is-whole \{[^}]*max-height: none/);assert.match(read('css/lesson-noscript.css'),/\.move-list-all/,'without a script the list is whole anyway');
+});

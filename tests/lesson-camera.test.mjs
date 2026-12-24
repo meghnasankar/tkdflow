@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {register} from 'node:module';
 import {installDom,settle} from './helpers/mini-dom.mjs';
 import {parseInto} from './helpers/mini-html.mjs';
-import {createCameraRig,framingPoints,focusPoints,basis,wrap,LIMITS,DEFAULT_CAMERA,FOV} from '../js/animation/camera-rig.js';
+import {createCameraRig,framingPoints,focusPoints,basis,wrap,LIMITS,DEFAULT_CAMERA,FIRST_STEP,FOV} from '../js/animation/camera-rig.js';
 import {cameraKeyAction,applyCameraAction,attachCameraInput,BUTTON_ACTIONS,TURN_STEP} from '../js/animation/camera-input.js';
 import {playerKeyAction} from '../js/lib/lesson-nav.js';
 import {createFormMotion} from '../js/animation/form-motion.js';
@@ -231,7 +231,10 @@ test('turning, tilting and playback never change the distance: no zoom pumping',
  const a=rig.place([0,1,0]),b=rig.place([2.5,.7,-1.2]);
  assert.equal(a.distance,b.distance);assert.equal(a.target[1],b.target[1],'a crouch or jump never moves the aim');
  assert.deepEqual([b.target[0],b.target[2]],[2.5,-1.2],'the camera follows where the performer stands');
- rig.zoomBy(1.25);run(rig);assert.ok(Math.abs(rig.current.distance-d/1.25)<1e-9,'only zoom changes distance');
+ // The first step goes as near as the whole form fits (its own test below), and each one after it is a real step from there.
+ rig.zoomBy(FIRST_STEP);run(rig);const near=rig.current.distance;assert.ok(near<d,'only zoom changes distance');
+ rig.zoomBy(FIRST_STEP);run(rig);assert.ok(Math.abs(rig.current.distance-near/FIRST_STEP)<1e-9);
+ rig.zoomBy(1/FIRST_STEP/FIRST_STEP);run(rig);assert.equal(rig.current.distance,d,'and back');
 });
 
 test('key and button moves ease without jumps or overshoot, take the short way round, and stop asking for frames',()=>{
@@ -298,7 +301,7 @@ test('camera keys and playback keys never overlap',()=>{
 
 test('every camera button maps to one action, and each action changes the rig',()=>{
  for(const [name,action] of Object.entries(BUTTON_ACTIONS)){
-  const rig=createCameraRig({framing:tiny});if(name==='reset'){rig.turn(30);rig.zoomBy(2);}
+  const rig=createCameraRig({framing:tiny,facing:()=>0});if(name==='reset'){rig.turn(30);rig.zoomBy(2);}
   const before=JSON.stringify(rig.state);assert.equal(applyCameraAction(rig,action),true);assert.notEqual(JSON.stringify(rig.state),before,name);
  }
  assert.equal(applyCameraAction(createCameraRig({framing:tiny}),{type:'nope'}),false);
@@ -339,21 +342,21 @@ test('two fingers pinch-zoom without turning; a cancelled touch, lost capture or
 });
 
 const lessons=forms.map(f=>f.lessonUrl);
-test('all 23 lesson pages offer three focus buttons, eight labelled camera buttons, a camera status and the camera keys',()=>{
+test('all 23 lesson pages offer three focus buttons, nine labelled camera buttons, a camera status and the camera keys',()=>{
  assert.equal(lessons.length,23);
  for(const url of lessons){
   const html=read(url);
   assert.doesNotMatch(html,/data-lesson-view=/,`${url}: the fixed view buttons are gone`);
   const focus=[...html.matchAll(/<button type="button" data-lesson-focus="([a-z]+)" aria-pressed="(true|false)">([^<]+)<\/button>/g)].map(m=>[m[1],m[2],m[3]]);
   assert.deepEqual(focus,[['whole','true','Whole body'],['arms','false','Armwork'],['feet','false','Footwork']],url);
-  const pad=[...html.matchAll(/<button type="button" data-camera="([a-z]+)" aria-label="([^"]+)" title="[^"]+\(([^)]+)\)">/g)];
+  const pad=[...html.matchAll(/<button type="button" data-camera="([a-z-]+)"(?: aria-pressed="false")? aria-label="([^"]+)" title="[^"]+\(([^)]+)\)">/g)];
   assert.deepEqual(pad.map(m=>m[1]).sort(),Object.keys(BUTTON_ACTIONS).sort(),url);
-  for(const m of pad){const action=cameraKeyAction(key(m[3]==='-'?'-':m[3].toLowerCase()));assert.ok(action,`${url}: ${m[2]} names a real key`);}
+  for(const m of pad){const shift=m[3].startsWith('Shift+'),action=cameraKeyAction(key(shift?m[3].slice(6):m[3].toLowerCase(),{shiftKey:shift}));if(shift)assert.deepEqual(action,BUTTON_ACTIONS[m[1]]);assert.ok(action,`${url}: ${m[2]} names a real key`);}
   assert.match(html,/role="group" aria-label="Camera focus"/);assert.match(html,/role="group" aria-label="Move the camera"/);
   assert.match(html,/<span class="sr-only" id="camera-status" role="status"><\/span>/,url);
   const hint=html.match(/<p class="player-keys"[^]*?<\/p>/)[0];
   for(const k of ['A','D','W','S','+','-','0','B','1','2','3'])assert.match(hint,new RegExp(`<kbd>${k.replace('+','\\+')}</kbd>`),`${url} hint ${k}`);
-  assert.match(html,/Drag the picture to look from any side\. The camera stays where you put it when the performer turns\. Left and right are the performer’s own\./);
+  assert.match(html,/Drag the picture to look from any side\. The camera stays where you put it when the performer turns\. Only “Always behind her” turns with her\. Left and right are the performer’s own\./);
  }
 });
 
@@ -406,6 +409,6 @@ test('on the real lesson page, the focus and camera buttons work, drags are not 
   assert.equal(p.$('camera-status').textContent,'','a drag in progress is not read out');
   p.t.opts.onError();
   const controls=p.env.doc.querySelectorAll('[data-lesson-focus],[data-camera]');
-  assert.equal(controls.length,11);assert.ok(controls.every(c=>c.disabled),'no dead buttons once the 3D view fails');
+  assert.equal(controls.length,12);assert.ok(controls.every(c=>c.disabled),'no dead buttons once the 3D view fails');
  }finally{await settle(2);p.env.restore();}
 });

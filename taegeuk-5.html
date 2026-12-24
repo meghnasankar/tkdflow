@@ -99,6 +99,7 @@
             </div>
             <div class="lesson-waiting" id="voice-off" hidden><span>The voice is off<span class="voice-off-when">, as last time</span>.</span> <button type="button" id="btn-voice-on">Turn it on</button></div>
           </div>
+          <button type="button" class="lesson-with-me" id="btn-with-me" disabled><span>Do it with me</span> <span class="with-me-how">with pauses</span></button>
           <div class="lesson-waiting" id="voice-waiting" hidden><span>Loading the voice…</span> <button type="button" id="btn-without-voice">Go on without it</button></div>
           <p class="lesson-waiting lesson-rest" id="part-rest" hidden></p>
           <a class="lesson-offer" id="lesson-offer" href="/taegeuk-6.html#player" hidden><span class="lesson-offer-note">Next form</span> <span class="lesson-offer-name">Taegeuk 6 (Yuk Jang)</span></a>
@@ -179,6 +180,7 @@
               </div>
             </details>
             <p class="speed-note" id="practice-note" hidden></p>
+            <button type="button" class="lesson-play-part" id="btn-play-part" hidden><svg class="ctrl-sign" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg><span>Play</span></button>
           </div>
         </div>
 
@@ -198,16 +200,17 @@
               <button type="button" data-camera="out" aria-label="Zoom out" title="Zoom out (-)"><span aria-hidden="true">⊖</span></button>
               <button type="button" data-camera="in" aria-label="Zoom in" title="Zoom in (+)"><span aria-hidden="true">⊕</span></button>
               <button type="button" data-camera="reset" aria-label="Reset camera" title="Reset camera (0)">Reset</button>
-              <button type="button" data-camera="behind" aria-label="From behind the performer" title="From behind (B)">From behind</button>
+              <button type="button" data-camera="behind" aria-label="Behind the start: from behind the place where she begins" title="Behind the start (B)">Behind the start</button>
+              <button type="button" data-camera="behind-her" aria-pressed="false" aria-label="Always behind her, also when she turns" title="Always behind her (Shift+B)">Always behind her</button>
             </div>
           </div>
         </div>
 
         <div class="lesson-view-note">
-          <p>New to this form? Turn on “One move at a time”, slow it down, and look from behind. Then choose a part under “Practice”: it repeats until you stop it. “Full screen” shows only the figure and its buttons, and the <a href="/companions/taegeuk-5.html">text version</a> has every move in words. Do you practice away from the screen? Under “More”, choose after how many seconds the next move comes by itself. The name of each move then fills the picture in large letters.</p>
-          <p>Drag the picture to look from any side. The camera stays where you put it when the performer turns. Left and right are the performer’s own.</p>
+          <p>New to this form? Turn on “One move at a time”, slow it down, and look from behind. “Always behind her” turns the camera with her, so that you can copy her. Then choose a part under “Practice”: it repeats until you stop it. “Full screen” shows only the figure and its buttons, and the <a href="/companions/taegeuk-5.html">text version</a> has every move in words. Do you practice away from the screen? “Do it with me” counts 3-2-1, shows a move, waits until you have done it, and goes on by itself. The name of each move is then in large letters. Under “More” you choose how long it waits.</p>
+          <p>Drag the picture to look from any side. The camera stays where you put it when the performer turns. Only “Always behind her” turns with her. Left and right are the performer’s own.</p>
         </div>
-        <p class="player-keys" id="player-keys">Keys (with the player selected): <kbd>←</kbd> <kbd>→</kbd> go back or on by a tiny step (Shift for a pose), <kbd>Home</kbd> <kbd>End</kbd> first/last pose, <kbd>Space</kbd> or <kbd>K</kbd> play/pause, <kbd>R</kbd> replay the current move once. Camera: <kbd>A</kbd> <kbd>D</kbd> move around (Shift for the next side), <kbd>W</kbd> <kbd>S</kbd> raise or lower, <kbd>+</kbd> <kbd>-</kbd> zoom, <kbd>0</kbd> reset, <kbd>B</kbd> from behind, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> whole body, armwork or footwork.</p>
+        <p class="player-keys" id="player-keys">Keys (with the player selected): <kbd>←</kbd> <kbd>→</kbd> go back or on by a tiny step (Shift for a pose), <kbd>Home</kbd> <kbd>End</kbd> first/last pose, <kbd>Space</kbd> or <kbd>K</kbd> play/pause, <kbd>R</kbd> replay the current move once. Camera: <kbd>A</kbd> <kbd>D</kbd> move around (Shift for the next side), <kbd>W</kbd> <kbd>S</kbd> raise or lower, <kbd>+</kbd> <kbd>-</kbd> zoom, <kbd>0</kbd> reset, <kbd>B</kbd> behind the start (Shift for always behind her), <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> whole body, armwork or footwork. In full screen <kbd>←</kbd> <kbd>→</kbd> or <kbd>Page Up</kbd> <kbd>Page Down</kbd>, as a remote for slides sends them, go to the previous or next movement.</p>
         </div>
 
         <details class="lesson-days" id="learn-days">
@@ -310,6 +313,7 @@
         <p class="lesson-test-ways">Belt test: <a href="/belt-test.html?form=taegeuk-5#bt-plan">checklist</a> <a href="/words.html?org=wt">Korean words</a> <a href="/theory.html?form=taegeuk-5">theory</a></p>
         <p class="move-panel-link"><a href="/companions/taegeuk-5.html">Text version with pictures, to read or print</a></p>
         <ol class="move-list" id="move-list"></ol>
+        <p class="move-list-all"><button type="button" id="btn-all-moves" aria-expanded="false" aria-controls="move-list">Show all 20 movements</button></p>
         <p class="move-panel-link"><a href="/start-here.html#sh-reading">How to read movements and directions</a></p>
         <p class="move-panel-link"><a href="/techniques.html">Find a technique across all form lessons</a></p>
       </section>

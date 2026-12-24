@@ -22,7 +22,7 @@ One name for each thing, on every page. The words are chosen for a ten-year-old 
 | your place | study position | Where you stopped in a lesson. |
 | Test yourself: say the next move | which move comes next? | The text version with everything covered. In a sentence “Test yourself” is enough. |
 | What comes next? | Test yourself | The page with three pictures to choose from. |
-| Full screen, One move at a time, After each move, Practice, Learn it part by part | other names for the same buttons | The buttons of the player. |
+| Do it with me, Full screen, One move at a time, After each move, Practice, Behind the start, Always behind her, Learn it part by part | other names for the same buttons | The buttons of the player. |
 
 ## Words that need a few more words
 

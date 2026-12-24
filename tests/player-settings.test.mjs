@@ -39,7 +39,7 @@ test('the camera can start on each side it has a name for; From behind and Reset
 
 /* ── the real lesson page ── */
 const FAKE_VIEW=`import {createCameraRig} from ${JSON.stringify(new URL('../js/animation/camera-rig.js',import.meta.url).href)};
-export function createLessonView(canvas,opts){const t=globalThis.__kept;t.opts=opts;const rig=createCameraRig({framing:t.framing,side:opts.side});
+export function createLessonView(canvas,opts){const t=globalThis.__kept;t.opts=opts;const rig=createCameraRig({framing:t.framing,side:opts.side,facing:()=>0});
  return t.view={draw(){},camera:{rig,changed(reason){opts.requestFrame();opts.onCamera(rig.state,reason);}},setView(){},get ready(){return t.ready;},destroy(){}};}`;
 register('data:text/javascript,'+encodeURIComponent(`export async function resolve(s,c,next){
  const fake=code=>({url:'data:text/javascript,'+encodeURIComponent(code),shortCircuit:true});
@@ -86,6 +86,14 @@ test('each choice is kept when it is made: speed, voice, effects, One move at a 
   p.$('practice').value='repeat';p.$('practice').dispatchEvent(p.env.event('change',{bubbles:true}));p.click('btn-next');
   assert.deepEqual(Object.keys(p.kept()).sort(),['effects','side','speed','step','voice'],'and nothing else');
  }finally{await p.stop();}
+});
+
+test('“Always behind her” is a side like the others: the button says that it is on, the next lesson opens with it, and a turn ends it',async()=>{
+ let p=await open();const pressed=()=>p.env.doc.querySelector('[data-camera="behind-her"]').getAttribute('aria-pressed');try{
+  assert.equal(pressed(),'false');p.camera('behind-her');assert.equal(p.kept().side,'behind-her');assert.equal(pressed(),'true');assert.equal(p.side(),'back');
+ }finally{await p.stop();}
+ p=await open({side:'behind-her'});try{assert.equal(pressed(),'true');assert.equal(p.t.view.camera.rig.state.behindHer,true);p.camera('right');assert.equal(pressed(),'false');assert.equal(p.kept().side,p.side());p.camera('reset');assert.equal(p.kept().side,'front-left');}finally{await p.stop();}
+ assert.deepEqual(cameraKeyAction({key:'B',shiftKey:true,target:null}),BUTTON_ACTIONS['behind-her']);
 });
 
 test('One move at a time holds in the next lesson too: the switch is on, and Play stops after a move',async()=>{

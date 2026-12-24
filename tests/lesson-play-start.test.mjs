@@ -337,7 +337,7 @@ test('choosing a pose in the list brings the view back when it is out of sight, 
 });
 
 /* ── markup and stylesheet ── */
-const PRIMARY=['btn-prev','btn-play','btn-next','btn-step'],SECONDARY=['practice','range-from','range-to','speed','next-move','btn-count','btn-first','btn-last','frame-prev','frame-next','btn-replay-move','effects-toggle'];
+const PRIMARY=['btn-prev','btn-play','btn-next','btn-step'],SECONDARY=['practice','range-from','range-to','speed','next-move','btn-count','btn-first','btn-last','frame-prev','frame-next','btn-replay-move','effects-toggle','btn-play-part'];
 const groupOf=(html,name)=>html.match(new RegExp(`<div class="lesson-${name}"[^]*?\\n {8}</div>`))[0];
 test('all 23 lesson pages: start button over the view; time and Play follow the view, then the current move, then the tools; DOM order is the visual order',async()=>{
  assert.equal(forms.length,23);
@@ -355,13 +355,13 @@ test('all 23 lesson pages: start button over the view; time and Play follow the 
   assert.match(wrap,/<button type="button" id="voice-toggle"|<button [^>]*id="voice-toggle"/,`${url}: the voice can be switched off on the picture`);
   assert.match(groupOf(html,'controls'),/id="btn-play" aria-label="Play" disabled><svg class="ctrl-sign sign-play"[^>]*aria-hidden="true"[^]*?<\/svg><svg class="ctrl-sign sign-pause"[^>]*aria-hidden="true"[^]*?<\/svg><span id="play-label">Play<\/span>/,`${url}: Play keeps its visible label, and is off until the performer is there`);
  }
- // Keyboard order on a real page: Tab reaches the voice, full screen, the start button, the time slider, then the buttons in the order they are seen.
+ // Keyboard order on a real page: Tab reaches the voice, full screen, the start button, “Do it with me”, the time slider, then the buttons in the order they are seen.
  const env=installDom({url:'https://tkdflow.com/koryo.html'}),html=read('koryo.html');
  try{
   parseInto(env.doc,env.doc.body,html.slice(html.indexOf('<main'),html.indexOf('</main>')+7));
   const region=env.doc.getElementById('player-region');
   const tab=region.querySelectorAll('button,select,input,a').filter(e=>!e.closest('.lesson-view-toolbar, #character-loading, #voice-waiting, #voice-off, #lesson-offer, .pose-line')).map(e=>e.id);   // (From and To only show with “From … to …”, the eight of “More” when it is open; a reload link shows only while loading, and the other three only while the voice loads, while it is off from the last visit, and at the end)
-  assert.deepEqual(tab.slice(0,4+PRIMARY.length+SECONDARY.length),['voice-toggle','study-view','btn-start','lesson-progress',...PRIMARY,...SECONDARY]);
+  assert.deepEqual(tab.slice(0,5+PRIMARY.length+SECONDARY.length),['voice-toggle','study-view','btn-start','btn-with-me','lesson-progress',...PRIMARY,...SECONDARY]);
  }finally{env.restore();}
 });
 
@@ -384,7 +384,9 @@ test('stylesheet: Play/Pause stays labeled and large in every layout, Study view
  const HIDES=/clip-path|clip:|width: 1px|display: none|visibility: hidden|font-size: 0|opacity: 0\b/;
  // (of Play's two signs only the one that fits is drawn)
  const signs='.lesson-play:not([aria-pressed="true"]) .sign-pause, .lesson-play[aria-pressed="true"] .sign-play';assert.equal(prop(RULES.find(r=>r.selector===signs),'display'),'none');
- for(const r of RULES.filter(r=>r.selector!==signs&&!/\[hidden\]$/.test(r.selector)&&/play-label|lesson-play|replay-label|speed-label|#btn-|#frame-/.test(r.selector)))
+ // (the second Play, beside “From … to …”, is for the page alone: full screen has one that is never far)
+ const second='.lesson-play-part[hidden], .lesson-study .lesson-play-part';
+ for(const r of RULES.filter(r=>r.selector!==signs&&r.selector!==second&&!/\[hidden\]$/.test(r.selector)&&/play-label|lesson-play|replay-label|speed-label|#btn-|#frame-/.test(r.selector)))
   assert.doesNotMatch(r.body,HIDES,`${r.media||'all'} ${r.selector}: never visually hidden`);
  const playHeights=RULES.filter(r=>/(^|[ ,])\.lesson-play( |,|$)/.test(r.selector)&&prop(r,'height')).map(r=>[r.media||'all',atLeast(prop(r,'height'))]);
  assert.ok(playHeights.some(([m])=>m===SHORT),'short landscape Study sets its own Play height');
@@ -459,7 +461,8 @@ test('“Play lesson” and the line about a voice that is off share the view: t
  const at=s=>RULES.find(r=>r.selector===s&&!r.media);
  assert.match(at('.lesson-over').body,/grid-template: minmax\(0,1fr\) auto \//);assert.equal(prop(at('.lesson-start'),'grid-row'),'2');
  const line=at('.lesson-over > .lesson-waiting'),offer=at('.lesson-offer');
- for(const name of ['top','right','max-width'])assert.equal(prop(line,name),prop(offer,name),`${name}: where the link to the next form stands at the end, so she is not covered`);
+ for(const name of ['right','max-width'])assert.equal(prop(line,name),prop(offer,name),`${name}: where the link to the next form stands at the end, so she is not covered`);
+ const button=at('.lesson-with-me');assert.ok(parseFloat(prop(line,'top'))>=parseFloat(prop(button,'top'))+parseFloat(prop(button,'min-height')),'below “Do it with me”, which has the corner');
  assert.equal(prop(line,'bottom'),'auto');assert.equal(prop(line,'left'),'auto');
  assert.match(prop(at('.lesson-over > .lesson-waiting'),'font-size'),/^min\(.+, 19px\)$/,'with letters at 200 % both still fit the lowest view');
 });

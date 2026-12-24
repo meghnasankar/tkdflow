@@ -1,12 +1,13 @@
 /* Camera keys and pointer gestures for the lesson view. No renderer here. */
-export const TURN_STEP=15,TILT_STEP=10,ZOOM_STEP=1.25;
+import {FIRST_STEP} from './camera-rig.js';
+export const TURN_STEP=15,TILT_STEP=10,ZOOM_STEP=FIRST_STEP;
 const NATIVE=new Set(['INPUT','SELECT','TEXTAREA']);
 const FOCUS_KEYS={'1':'whole','2':'arms','3':'feet'};
 
 /**
  * Map a keydown in the player to a camera action, or null. Arrows, Home, End,
  * Space, K and R stay with playback. Ctrl, Cmd, Alt and IME input are never taken,
- * and native fields keep their keys. Shift with A or D turns to the next named side.
+ * and native fields keep their keys. Shift with A or D turns to the next named side, and with B it stays behind the performer.
  */
 export function cameraKeyAction(e){
  if(!e||e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return null;
@@ -17,10 +18,10 @@ export function cameraKeyAction(e){
  if(typeof key!=='string'||key.length!==1)return null;
  const k=key.toLowerCase();
  if(k==='a'||k==='d'){const dir=k==='a'?-1:1;return e.shiftKey?{type:'turn-next',dir}:{type:'turn',degrees:dir*TURN_STEP};}
+ if(k==='b')return {type:e.shiftKey?'behind-her':'behind'};
  if(e.shiftKey)return null;
  if(k==='w'||k==='s')return {type:'tilt',degrees:k==='w'?TILT_STEP:-TILT_STEP};
  if(k==='0')return {type:'reset'};
- if(k==='b')return {type:'behind'};
  if(FOCUS_KEYS[k])return {type:'focus',focus:FOCUS_KEYS[k]};
  return null;
 }
@@ -34,13 +35,14 @@ export function applyCameraAction(rig,action){
   case 'zoom':rig.zoomBy(action.factor);return true;
   case 'reset':rig.reset();return true;
   case 'behind':rig.stand('back');return true;
+  case 'behind-her':return rig.stayBehind();
   case 'focus':return rig.setFocus(action.focus);
   default:return false;
  }
 }
 
 /* The camera buttons: one press for each change, so dragging is never required. */
-export const BUTTON_ACTIONS=Object.freeze({left:{type:'turn-next',dir:-1},right:{type:'turn-next',dir:1},up:{type:'tilt',degrees:TILT_STEP},down:{type:'tilt',degrees:-TILT_STEP},in:{type:'zoom',factor:ZOOM_STEP},out:{type:'zoom',factor:1/ZOOM_STEP},reset:{type:'reset'},behind:{type:'behind'}});
+export const BUTTON_ACTIONS=Object.freeze({left:{type:'turn-next',dir:-1},right:{type:'turn-next',dir:1},up:{type:'tilt',degrees:TILT_STEP},down:{type:'tilt',degrees:-TILT_STEP},in:{type:'zoom',factor:ZOOM_STEP},out:{type:'zoom',factor:1/ZOOM_STEP},reset:{type:'reset'},behind:{type:'behind'},'behind-her':{type:'behind-her'}});
 
 /**
  * Drag to turn (a full canvas width is 180°, a full height 90°), two fingers
