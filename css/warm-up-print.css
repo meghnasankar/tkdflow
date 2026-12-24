@@ -1,0 +1,24 @@
+/* The warm-up on paper: one sheet for the wall of a school or of a room. It has the steps in the chosen length (without how each one feels, for the room), when to stop, and the stretches for after practice. */
+@media print {
+  @page { margin: 10mm; }
+  .navbar, .footer, .skip-link, .wu-go, .wu-run, .wu-paper-tools, #wu-why, #wu-sources, .wu-feel { display: none !important; }
+  body, main, .wu-main { background: #fff !important; color: #000 !important; }
+  .page-hero.wu-hero { padding: 0; background: none; }
+  .wu-hero .container, .content-narrow.wu-main { max-width: none; padding: 0 .4mm; }
+  .wu-hero h1 { color: #000; font-size: 25pt; line-height: 1.05; }
+  .wu-hero p, #wu-steps-title, #wu-sum { display: none; }
+  .wu-main { display: flex; flex-direction: column; font-size: 9.4pt; line-height: 1.28; }
+  .wu-care { order: 2; margin: 2.5mm 0 0; padding: 1.5mm 0 0; border: 0; border-top: .3mm solid #000; border-radius: 0; background: none; color: #000; font-size: 8.6pt; line-height: 1.28; }
+  .wu-main .content-section { margin: 0; }
+  #wu-after { order: 1; }
+  .wu-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; margin: 2.5mm 0; }
+  .wu-step { flex-wrap: nowrap; gap: 3mm; padding: 1.6mm; border: .3mm solid #777; border-radius: 2mm; break-inside: avoid; }
+  .wu-step img { width: 27mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wu-step h3 { color: #000; font-size: 12.5pt; line-height: 1.1; }
+  .wu-step p, .wu-step .wu-time, .wu-say, .wu-step strong { color: #000; }
+  .wu-step p { margin-top: .7mm; font-size: 9.6pt; line-height: 1.27; }
+  #wu-after h2 { margin: 0 0 .8mm; color: #000; font-size: 13pt; }
+  #wu-after p, .wu-stretches, .wu-stretches strong { color: #000; font-size: 9pt; line-height: 1.28; }
+  .wu-stretches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4mm; margin-top: 1mm; padding: 0; list-style: none; }
+  .wu-address { display: block; order: 3; color: #000; margin-top: 2mm; font-size: 9pt; font-weight: 700; }
+}

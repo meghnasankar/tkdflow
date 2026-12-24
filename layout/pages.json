@@ -375,6 +375,15 @@
       "description": "Choose your taekwondo forms and the day of your belt test or tournament. Get a day-by-day practice plan to check off, print or add to a calendar."
     },
     {
+      "file": "warm-up.html",
+      "key": "practice",
+      "path": "/warm-up.html",
+      "sitemap": true,
+      "name": "Warm up",
+      "title": "Taekwondo warm-up: 6 minutes, step by step — TKDflow",
+      "description": "Warm up for taekwondo at home: ten easy steps with a clock and a moving figure, from marching to slow, low kicks. Also in 3 minutes, or on paper."
+    },
+    {
       "file": "compare.html",
       "key": "forms",
       "path": "/compare.html",

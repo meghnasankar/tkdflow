@@ -6,6 +6,7 @@ import {readFileSync} from 'node:fs';
 import {register} from 'node:module';
 import {installDom,settle} from './helpers/mini-dom.mjs';
 import {parseInto} from './helpers/mini-html.mjs';
+import {changesAtOnce,measured} from './helpers/letter-size.mjs';
 import {createFormMotion} from '../js/animation/form-motion.js';
 import {narratedMotion} from '../js/animation/narrated-motion.js';
 import * as T1 from '../js/animation/taegeuk-1-motion.js';
@@ -438,6 +439,19 @@ test('the name in the large view is fitted again when its room changes, not only
   mat.show(true);mat.say('16','Right twin forearm block');assert.equal(name.style.fontSize,'100px');
   assert.equal(seen?.el,words,'it watches the room for the words');room=120;seen.fn();assert.equal(name.style.fontSize,'60px');
  }finally{if(before)globalThis.ResizeObserver=before;else delete globalThis.ResizeObserver;env.restore();}
+});
+
+test('with reduced motion too, the name in the large view is as large as it fits, move after move',()=>{
+ const env=installDom(),css=read('css/lesson.css');try{
+  const make=()=>env.doc.createElement('div'),region=make(),picture=make(),controls=make();env.doc.body.append(region);region.append(picture,controls);
+  const mat=createHandsFree({region,picture,controls,onPress(){},onClose(){}}),words=region.querySelector('.mat-words'),name=region.querySelector('.mat-name');
+  Object.defineProperty(words,'clientHeight',{get:()=>200});Object.defineProperty(words,'clientWidth',{get:()=>378});
+  // The number inside the name has its own transition: without its own rule it would keep its old size.
+  const size=measured(name,378,changesAtOnce(css,'.mat-name')&&changesAtOnce(css,'.mat-name *'));mat.show(true);
+  for(const [number,text] of [['','Ready stance'],['1','Left low block'],['2','Right side kick'],['3','Right middle punch']]){
+   mat.say(number,text);size.settle();assert.ok(name.offsetHeight<=200&&name.scrollWidth<=378,`${text}: not cut off (${size.wanted()} px)`);assert.ok(size.wanted()>40,`${text}: large (${size.wanted()} px)`);
+  }
+ }finally{env.restore();}
 });
 
 test('a sound that begins after the countdown is started once in the press itself, unheard; that reports nothing to the lesson',async()=>{

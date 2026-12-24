@@ -48,7 +48,7 @@ const basics = new Map(json('layout/basics.json').techniques.map((t) => [`techni
 
 /** Parts that are no answer: their words are only the frame of what a script shows there, or a list of videos with the name of an organization above
  *  it. Who asks “what is ITF” wants the page that explains it. */
-const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title', 'competitions.html#by-place', 'techniques.html#tb-title', ...['wt', 'itf', 'ata'].map((style) => `videos.html#whole-forms-${style}`),
+const NO_TEXT = ['techniques.html#tf-results-title', 'referee.html#rf-evidence-title', 'competitions.html#by-place', 'techniques.html#tb-title', 'warm-up.html#wu-sources', ...['wt', 'itf', 'ata'].map((style) => `videos.html#whole-forms-${style}`),
   // The list of poses and the list of texts of every technique's page: the finder has the poses, and the texts are nearly the same ones each time.
   ...[...basics.keys()].flatMap((file) => [`${file}#bt-where-title`, `${file}#bt-sources-title`])];
 
@@ -77,6 +77,7 @@ const ALSO_ASKED = {
   'drill.html': ['drill', 'call out moves', 'kicking drill', 'drill at home', 'random moves'],
   'find-the-mistake.html': ['spot the mistake', 'mistake quiz', 'beginner mistakes', 'what am i doing wrong', 'right or wrong'],
   'form-draw.html': ['random poomsae', 'random form', 'poomsae draw', 'random poomsae generator', 'form generator', 'which form will be drawn', 'which poomsae will be drawn', 'draw lots', 'compulsory poomsae', 'surprise me'],
+  'warm-up.html': ['stretching', 'stretches', 'warming up', 'cool down', 'exercises before practice'],
   'practice-plan.html': ['practice plan', 'class plan', 'lesson plan', '8 week plan', 'plan for my class', 'practice schedule', 'training plan', 'study plan', 'weekly plan', 'how to learn a form in two weeks', 'learn a form in two weeks', 'learn a form fast', 'plan for black belt test', 'plan for belt test', 'learn all taegeuk forms', 'learn all eight taegeuk forms', 'how to remember a form', 'forgot my form', 'prepare for a tournament'],
   'words.html': ['practice korean words', 'learn korean words', 'flashcards', 'flash cards', 'word quiz', 'itf words', 'itf terminology', 'itf korean words', 'vocabulary quiz', 'vocabulary test', 'word list', 'korean words pdf'],
   'companions.html': ['print', 'print a form', 'large print', 'large print forms', 'larger print', 'big print', 'big letters', 'bigger letters', 'large letters', 'large type', 'large font', 'big font', 'companion', 'companions', 'sheet', 'sheets', 'form sheet', 'print a sheet', 'sheet to print', 'printable', 'pdf', 'printable forms', 'print forms', 'forms pdf', 'printable poomsae', 'poomsae pdf', 'patterns pdf', 'text version', 'practice sheet', 'worksheet', 'handout', 'handout for students', 'download', 'chart', 'poomsae chart', 'forms chart', 'pattern chart', 'picture chart', 'wall chart', 'poster', 'poomsae poster', 'test yourself', 'quiz'],

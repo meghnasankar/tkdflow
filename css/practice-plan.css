@@ -13,7 +13,7 @@
 /* Room for the choices while the forms load, so that the text below does not come into view and go away again. */
 @media (scripting: enabled) { .pp-wait { min-height: 620px; } .pp-wait.load-failed { min-height: 0; } }
 @media (scripting: none) { .pp-wait { display: none; } }
-.pp-note a, .pp-tasks a, .pp-school a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.pp-first a, .pp-note a, .pp-tasks a, .pp-school a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 
 /* The choices: large answers side by side, one press each. */
 .pp-setup { margin-bottom: 40px; }
@@ -75,7 +75,7 @@
 .pp-said { margin-top: 12px; font-weight: 700; color: var(--navy); }
 .pp-check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding-right: 12px; font-weight: 700; color: var(--navy); cursor: pointer; }
 .pp-tasks { display: grid; gap: 6px; margin: 6px 0; padding-left: 20px; list-style: disc; color: var(--gray-800); overflow-wrap: anywhere; }
-.pp-tasks a, .pp-text a, .pp-note a { padding: 3px 0; }   /* 24 px for a finger */
+.pp-tasks a, .pp-text a, .pp-note a, .pp-first a { padding: 3px 0; }   /* 24 px for a finger */
 .pp-week { margin-top: 10px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); }
 .pp-week summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-height: 48px; padding: 11px 16px; color: var(--gray-600); cursor: pointer; list-style: none; }
 .pp-week summary::-webkit-details-marker { display: none; }

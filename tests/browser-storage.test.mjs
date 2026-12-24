@@ -15,6 +15,7 @@ const TOLD={
  'tkdflow.beltTestPlan.v1':/Checkmarks in the belt test plan and in the first tournament checklists stay in this browser/,
  'tkdflow.tournamentChecklist.v1':/Checkmarks in the belt test plan and in the first tournament checklists stay in this browser/,
  'tkdflow.practicePlan.v1':/The practice plan keeps your forms, how well you know them, the date, your practice days and what you checked off in this browser/,
+ 'tkdflow.warmUp.v1':/The warm-up page keeps in this browser whether you chose the long or the short version/,
  'tkdflow.schoolForms.v1':/My school’s forms keeps your list in this browser/,
  'tkdflow.player.v1':/The lesson player keeps your speed, whether the voice, the effects and “One move at a time” are on, the pause after each move, whether it counts 3-2-1 first, and the side you look from in this browser/,
  'tkdflow.drill.v1':/Call the moves keeps what you chose there in this browser: the moves, the language, the times, the sides and how the screen looks/,

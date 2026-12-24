@@ -1,0 +1,45 @@
+{
+ "note": "Written by scripts/render-warm-up-stills.mjs: do not edit. The pose each still picture of the warm-up was made from, and the picture itself.",
+ "pictures": {
+  "march": {
+   "inputs": "f88d12808387c27b43a186049c284b2b78c7480c955381a06f19ab575ef4a6ed",
+   "picture": "7aeb5d4073484c618fa01771ca792c646a2e8771119d1d80409e8e6a3271332c"
+  },
+  "jog": {
+   "inputs": "da883567b8fc0b2b665ebad1ce30eb859b6317a3f2627391c8c596b864793f62",
+   "picture": "b4235ec0adc80f5759cf87fa857591e3b535687f08536fe6c387d85257106ca3"
+  },
+  "arms": {
+   "inputs": "b187763ecda3411dfffc12cf0b7f34f3c93fb85b77260e096ea649f727dc7acd",
+   "picture": "9adb3de75d0c69e5d69f65dc6e669eaa85ada44b5d6888c398024262fd783ec0"
+  },
+  "heels": {
+   "inputs": "ef4dde027493efad8d34662ac5b1c4b30118e544800aca1872ecc78e5d8ef877",
+   "picture": "975240601018b91b784ff000ffb88eb0f1d764b44a61ea7943f16e7a501fd626"
+  },
+  "knees": {
+   "inputs": "73bd4257545895f6969e7175a2bf7b5d1c5d974bb77d134888eb6a2752b8dd86",
+   "picture": "5a920e8d2c00c681c3eee593f9adf96016e0b7b7859e6fd16deb4a79192918c8"
+  },
+  "hips": {
+   "inputs": "b4dce10da925421b7b029ca3821c607ce9f473eaf1d629d2a97647b790a53bff",
+   "picture": "6719df2151e7e8eb41ac0288ae92e411f9fb53433d86e8ff7a87cb429c8269fb"
+  },
+  "bends": {
+   "inputs": "0f9a93c5f6d4f283be83b5307474b42cbeda2ab824ca23eb259a1e11ca05e1e7",
+   "picture": "42cfdd279e9ac6c26a1d96e2962917057de2e5d45e3d9605dbf6d7c9619b1341"
+  },
+  "swings": {
+   "inputs": "3456241f48ba533b1d4a16956dba2de8900c8c6ce163e799ba85ef2f71f73e6c",
+   "picture": "c6fe092917512efe4f3bf0e0f99f1aeb731c35a1c416c6dc2263d1eeba71e938"
+  },
+  "kicks": {
+   "inputs": "3ae40ba6ad12dfc6d3abcd5e3c4367dbedffa9b3f5ce86b429db41b654d00bcf",
+   "picture": "21747ade18f6d8d3366dc753c457f7b9856a27a3896215f848394239c0cf7895"
+  },
+  "stances": {
+   "inputs": "956b35d0f1c26be29c53de888ae883dc389c6cf1a007253546f06deff5cbd5a8",
+   "picture": "46fd38df28ffb001afa9ff3350ae03918f614de7f14a9be964d319587ef5de42"
+  }
+ }
+}
