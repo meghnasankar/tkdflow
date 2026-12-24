@@ -56,6 +56,7 @@ const ALSO_ASKED = {
   'start-here.html#sh-style-wt': ['wt', 'kukkiwon'], 'start-here.html#sh-style-itf': ['itf'], 'start-here.html#sh-style-ata': ['ata'],
   'forms.html': ['forms', 'poomsae', 'patterns', 'tul', 'hyung', 'kata', 'all forms', 'lessons', 'animations', 'forms by belt', 'forms for my belt', 'next belt', 'search for a form', 'search by style, belt and difficulty'],
   'techniques.html': ['techniques', 'kicks', 'blocks', 'strikes', 'punches', 'moves'],
+  'techniques/middle-punch.html#bt-fist-title': ['how to make a fist', 'make a fist', 'how to hold a fist', 'where does the thumb go', 'clench a fist'],
   'start-here.html#sh-tools': ['slow motion', 'turn the camera', 'lesson controls', 'full screen', 'big screen', 'study view', 'repeat a part', 'loop', 'part by part', 'one move at a time', 'step by step', 'learn a form in a week'],
   'glossary.html': ['glossary', 'dictionary', 'korean words', 'korean terms', 'terminology', 'vocabulary', 'itf words', 'itf terminology'],
   'glossary.html#g-tenets': ['tenets', 'tenets of taekwondo', 'five tenets', 'itf tenets'],

@@ -100,6 +100,8 @@
   .bt-text :is(ol, ul) { gap: .8mm; margin-bottom: 1.5mm; }
   .bt-text :is(p, li, strong) { color: #000; }
   .bt-text li { break-inside: avoid; }
+  /* What to check and the usual mistakes, side by side: short lines, and the whole page stays on one sheet. */
+  .bt-text section:is([aria-labelledby="bt-check-title"], [aria-labelledby="bt-mistakes-title"]) { display: inline-block; width: 48%; margin-right: 1.5%; vertical-align: top; }
   .bt-text a { color: #000; font-weight: inherit; text-decoration: none; }
   .bt-address { display: block; margin-top: 3.5mm; font-weight: 700; }
 }

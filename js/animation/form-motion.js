@@ -613,7 +613,9 @@ function buildMotion(form){
    const airborne=sides.some(s=>before.feet[s].pos[1]>RAISED),lands=airborne&&!kick&&sides.every(s=>after.feet[s].pos[1]<RAISED);   // a raised foot comes down in it
    plans.push({index,start,at,duration,before,after,actions,...(lands?{lands}:airborne?{onOneLeg:true}:{}),...(first?{first,kind:'combo'}:{}),stamp,swap,moving,support,kick,kickYaw,opens,level,stoodYaw,dyaw,hipTurn,arms,coil:kick?0:first?coilOf(first.actions,first.arms):coilOf(actions,arms),touch,footStages,returning:false,step:(g===0||airborneBefore)&&moving!==null&&entry.footAction!=='stay',entry});
    // A rising elbow strike (palgup olligi) is named as one, apart from the turning elbow strike into the palm.
-   const names=actions.map(a=>a.label||sentence(`${a.side&&a.side!=='both'?a.side+' ':''}${a.type==='elbow-strike'&&a.mode==='rising'?'rising elbow strike':a.type==='assisted-block'&&(a.height==='low'||a.level==='low')?'low assisted block':techniqueWords(a.type)}`)),note=noteOf(entry,g);
+   // A scissor block has the name of the arm that blocks outward, as its spoken instruction does.
+   const sideOfName=a=>a.type==='scissor-block'&&a.middleSide?a.middleSide:a.side;
+   const names=actions.map(a=>a.label||sentence(`${a.side&&a.side!=='both'?sideOfName(a)+' ':''}${a.type==='elbow-strike'&&a.mode==='rising'?'rising elbow strike':a.type==='assisted-block'&&(a.height==='low'||a.level==='low')?'low assisted block':techniqueWords(a.type)}`)),note=noteOf(entry,g);
    POSES.push({name:entry.label&&groups.length===1?entry.label:names.join(' + '),korean:entry.korean||'',desc:(note||`${kick?/jump/.test(kick.type)?'Both feet off the floor':`Standing on the ${support} leg`:`${sentence(techniqueWords(entry.stance||'front'))} stance${stepsBack(plans.at(-1))?', stepping back':''}`}. ${names.join(' and ')}.`)+paceNote(entry,duration),official:[entry.n],subpose:groups.length>1?String(g+1):null,dir:['↑','↖','←','↙','↓','↘','→','↗'][((Math.round(yaw/45)%8)+8)%8],kihap:actions.some(a=>a.kihap)||!!entry.kihap&&g===groups.length-1});
    before=after;time=at;
   }

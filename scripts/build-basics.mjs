@@ -54,7 +54,7 @@ const names = (t) => `<span lang="ko">${esc(t.hangul)}</span> · ${esc(t.roman)}
 /** “kta 41 42, wtf 16” → [['kta', [41, 42]], ['wtf', [16]]] */
 export const sourcesOf = (from) => (!from || from === 'figure' ? [] : from.split(', ').map((part) => { const [id, ...pages] = part.split(' '); return [id, pages.map(Number)]; }));
 /** Everything a page says that has a text behind it. */
-export const saidOf = (t) => [t.use, ...t.steps, ...t.check, ...t.mistakes, ...t.schools];
+export const saidOf = (t) => [t.use, ...t.steps, ...(t.part ? [...t.part.steps, t.part.check] : []), ...t.check, ...t.mistakes, ...t.schools];
 /** The texts behind the whole page, with all their pages, in the order of layout/basics.json. */
 export function allSources(t, data) {
   const pages = new Map();
@@ -64,7 +64,8 @@ export function allSources(t, data) {
   }
   return Object.keys(data.sources).filter((id) => pages.has(id)).map((id) => ({ ...data.sources[id], id, pages: [...pages.get(id)].sort((a, b) => a - b) }));
 }
-const sourceLine = (s) => `${esc(s.publisher)}, <cite>${esc(s.title)}</cite>${s.note ? ` (${esc(s.note)})` : ''}, ${s.pages.length > 1 ? 'pages' : 'page'} ${s.pages.map((n) => (
+const sourceLine = (s) => s.web ? `${esc(s.publisher)}, <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><cite>${esc(s.title)}</cite></a>${s.note ? ` (${esc(s.note)})` : ''}`   // a web page has no page numbers
+  : `${esc(s.publisher)}, <cite>${esc(s.title)}</cite>${s.note ? ` (${esc(s.note)})` : ''}, ${s.pages.length > 1 ? 'pages' : 'page'} ${s.pages.map((n) => (
   // A booklet counts its pages without the cover: there the link opens the file at its start.
   `<a href="${esc(s.url)}${s.printed ? '' : `#page=${n}`}" target="_blank" rel="noopener noreferrer">${n}</a>`)).join(', ')}`;
 
@@ -110,6 +111,7 @@ export function renderPage(t, data, index = buildTechniqueIndex()) {
 <div class="bt-text">
 ${section('use', 'What it is', `<p>${esc(t.use.text)}</p>`)}${
   section('steps', 'Step by step', `${list(t.steps.map((s) => `<strong>${esc(s.name)}.</strong> ${esc(s.text)}`), 'ol')}\n<p>Then practice it on the other side too. This is how WT (Kukkiwon) schools do it. Other styles can do it differently: ask your instructor.</p>`)}${
+  t.part ? section(t.part.id, esc(t.part.name), `${list(t.part.steps.map((s) => esc(s.text)), 'ol')}\n<p>${esc(t.part.check.text)}</p>`) : ''}${
   section('check', 'Check yourself', `<p>${t.group === 'kicks' ? 'Do it slowly' : 'Stand still at the end'} and look in a mirror.</p>\n${list(t.check.map((c) => esc(c.text)))}`)}${
   section('mistakes', 'Common mistakes', list(t.mistakes.map((m) => esc(m.text))))}${
   t.schools.length ? section('schools', 'Names and differences', t.schools.map((s) => `<p>${esc(s.text)}</p>`).join('\n')) : ''}${

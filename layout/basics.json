@@ -30,6 +30,13 @@
    "note": "in Danish",
    "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf"
   },
+  "tkb": {
+   "publisher": "Taekwondobase",
+   "title": "Guide to the basic punch, 2026",
+   "note": "in Korean",
+   "url": "https://taekwondobase.com/taekwondo-basic-punch-guide/",
+   "web": true
+  },
   "itfnz": {
    "publisher": "International Taekwon-Do New Zealand",
    "title": "Stances as performed in patterns, essay, 2011",
@@ -196,7 +203,7 @@
    "steps": [
     {
      "name": "Start",
-     "text": "Stand in the same stance with your left foot in front.",
+     "text": "Stand with your left foot in front. The figure starts in a front stance: steps 3 to 6 say how.",
      "from": "figure"
     },
     {
@@ -386,7 +393,7 @@
     "turn": 25
    },
    "shows": "The figure steps out to the side with the right foot and punches to that side. In this form it starts with crossed feet. Here, only the legs matter.",
-   "description": "Learn the taekwondo horse stance (Juchum-seogi) step by step: feet side by side, knees over the toes, back straight. With a 3D figure to turn.",
+   "description": "Learn the taekwondo horse stance (Juchum-seogi) step by step: feet wide apart, knees over the toes, back straight. With a 3D figure to turn.",
    "find": [
     "riding stance",
     "horse riding stance",
@@ -666,6 +673,10 @@
    ],
    "schools": [
     {
+     "text": "Kukkiwon’s book also calls it Naeryeo-makgi 내려막기, downward block.",
+     "from": "kkw 50"
+    },
+    {
      "text": "The first ITF pattern has a low block with the forearm too. The short form of its name there is Palmok Najunde Makgi.",
      "from": "itf1 2"
     }
@@ -766,7 +777,12 @@
      "from": "kta 42"
     }
    ],
-   "schools": [],
+   "schools": [
+    {
+     "text": "Kukkiwon’s book also calls it Momtong-makgi 몸통막기, trunk block.",
+     "from": "kkw 44"
+    }
+   ],
    "still": "The end of the block: the left forearm is upright in front of the middle of the body, the elbow is bent and the right fist is at the hip."
   },
   {
@@ -939,6 +955,32 @@
      "from": "dtu 2, kta 29"
     }
    ],
+   "part": {
+    "id": "fist",
+    "name": "How to make a fist",
+    "steps": [
+     {
+      "text": "Curl your four fingers, starting with the tips, until they lie in your palm.",
+      "from": "tkb, kkw 72"
+     },
+     {
+      "text": "Lay your thumb over your first two fingers, on the outside, and press.",
+      "from": "tkb"
+     },
+     {
+      "text": "Make one straight line from the back of your hand to your forearm.",
+      "from": "tkb, kta 44"
+     },
+     {
+      "text": "You hit with the front of the two big knuckles, those of your first two fingers.",
+      "from": "kkw 72, tkb"
+     }
+    ],
+    "check": {
+     "text": "To check it, press the fist slowly against a wall. Only the two big knuckles should touch.",
+     "from": "tkb"
+    }
+   },
    "check": [
     {
      "text": "The fist is in front of the middle of your body.",
@@ -963,7 +1005,7 @@
      "from": "kta 44"
     },
     {
-     "text": "The fist turns over before it starts, or only at the very end.",
+     "text": "The fist turns over before it starts.",
      "from": "kta 44"
     },
     {
@@ -1003,9 +1045,7 @@
     "koryo": [
      5,
      11,
-     45,
-     47,
-     49
+     45
     ],
     "taebaek": [
      10
@@ -1050,7 +1090,7 @@
     },
     {
      "name": "Way",
-     "text": "Swing the left hand in to the middle. It turns on the way. The right fist goes back to your hip.",
+     "text": "Swing the left hand in to the middle. It turns on the way, so that the palm faces up at the end. The right fist goes back to your hip.",
      "from": "kta 44, kkw 23"
     },
     {
@@ -1097,6 +1137,10 @@
     }
    ],
    "schools": [
+    {
+     "text": "In Koryo, both hands cross first. Koryo also has the strike the other way, from the inside to the outside: Sonnal-bakkat-chigi 손날 바깥치기.",
+     "from": "kta 56, kkw 24"
+    },
     {
      "text": "The official texts we found don’t say how high the hand starts. Ask your instructor.",
      "from": ""
@@ -1533,6 +1577,10 @@
     }
    ],
    "schools": [
+    {
+     "text": "Pyojeok means “target,” chagi means “kicking.” The swing itself is an inward kick: An-chagi 안차기 in the Korean glossary.",
+     "from": "kkw 12 21"
+    },
     {
      "text": "Kukkiwon uses the English words “crescent kick” for another kick, Bandal-chagi.",
      "from": "kkw 14 21"
