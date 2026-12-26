@@ -134,10 +134,22 @@ export function readable(notes) {
   return `The organizer’s own pages do not agree: ask before you sign up. ${FOR_KEEPERS.reduce((text, words) => text.replace(words, ''), notes)}`;
 }
 
-/** Why a search found nothing, where it can be told: the list has no ZIP codes, and it does not say who may enter as a beginner. */
-export function missedBy(query) {
-  if (/(?:^|\s)\d{5}(?:-\d{4})?(?=[\s,.]|$)/.test(query)) return 'zip';
-  return /\b(?:beginners?|novices?|first[ -](?:time|tournament)s?|white belts?)\b/i.test(query) ? 'beginner' : '';
+/** Why a search found nothing, where it can be told. The list has no ZIP codes and no prices. It does not say which belts or ages may enter or how
+ *  big an event is, and it has nothing for those who come to watch. These are the words that parents type for it. */
+const MISSED = [
+  ['zip', /(?:^|\s)\d{5}(?:-\d{4})?(?=[\s,.]|$)/g],
+  ['beginner', /\b(?:beginners?|novices?|no experience|first[ -](?:time|tournament|competition|event)s?|(?:white|yellow|orange|colou?r(?:ed)?)[ -]belts?)\b/gi],
+  ['age', /\b(?:kids?|child(?:ren)?(?:['’]?s)?|sons?|daughters?|toddlers?|teens?|teenagers?|youth|juniors?|adults?|boys?|girls?|(?:ages?|aged|under|over) \d+(?: ?(?:-|–|to) ?\d+)?|ages?(?: groups?)?|\d{1,2}[ -]?(?:years?|yrs?|yo)(?:[ -]olds?)?)\b/gi],
+  ['cost', /\b(?:free|cheap(?:er|est)?|costs?|prices?|fees?|how much)\b/gi],
+  ['size', /\bsmall(?:er)?\b/gi],
+  ['family', /\b(?:parents?|famil(?:y|ies)|spectators?|tickets?|watch(?:ing)?)\b/gi],
+];
+export const missedBy = query => MISSED.find(([, words]) => query.search(words) >= 0)?.[0] || '';
+/** The same search without those words, for a second try: "kids sparring Ohio" is "sparring Ohio". Empty if nothing else was asked. */
+export function withoutMissed(query) {
+  const words = MISSED.find(([key]) => key === missedBy(query))?.[1];
+  const rest = words ? query.replace(words, ' ').split(/\s+/).filter(word => word && !['for', 'with', 'my', 'and', 'of', 'a', 'an', 'old'].includes(word.toLowerCase())) : [];
+  return rest.some(word => !FILLERS.includes(word.toLowerCase())) ? rest.join(' ') : '';
 }
 
 /** Instead of dates, for an event that was announced without them. */
@@ -339,6 +351,8 @@ const askedWords = query => searchText(joined(query)).replace(/\btae ?kwon(?: ?d
 const NEARBY = /(?:^| )(?:(?:near|around|by|close to) me|nearby)(?= |$)/;
 /** "Tournaments near me": the page does not know where anyone is, and "me" is not Montenegro (ME) or Maine here. */
 export const asksNearby = query => NEARBY.test(askedWords(query));
+/** "Local tournaments" finds the local and regional events of every country, by the level on their cards. Whoever types only that means “near me”. */
+export const asksLocal = query => askedWords(query).split(' ').filter(word => !FILLERS.includes(word)).join() === 'local';
 const isOf = (ev, initials) => String(ev.organization || '').split(' ')[0] === initials;
 /** The search without its fillers. If nothing else is left, "tournaments" still means tournaments, and "taekwondo events" means all.
  *  "in" at the end is Indiana ("Columbus, IN"), unless only fillers stand before it: then a place is about to follow. */
@@ -505,4 +519,10 @@ export function eventRecordProblem(ev) {
     if (banned in ev) return `${ev.id}: "${banned}" must come from a verified source, not be hard-coded`;
   }
   return null;
+}
+/** The same for the whole file: what is wrong with it, or null. */
+export function validateEvents(d) {
+  if (!d || !Array.isArray(d.events)) return 'expected { events: [...] }';
+  if (!isCalendarDate(d.lastReviewed)) return 'lastReviewed must be a real date (YYYY-MM-DD)';
+  return d.events.map(eventRecordProblem).find(Boolean) || null;
 }

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
+import { px, styled } from './helpers/window-style.mjs';
 import { apart, fitting, makeRound, ROUND } from '../js/lib/find-the-mistake.js';
 import { mistakes, pictureFile } from '../scripts/mistake-pairs.mjs';
 import { output } from '../scripts/build-mistakes.mjs';
@@ -79,7 +80,8 @@ test('the ways to the page: practice, footer, the list of guides, near the head 
   for (const file of ['practice.html', 'techniques.html']) assert.ok(inside(file).includes(link), file);
   const finder = inside('techniques.html'); assert.ok(finder.indexOf(link) < finder.indexOf('id="basics"'));
   assert.ok(read('layout/footer.html').includes(link)); assert.ok(JSON.parse(read('data/community.json')).posts.some((p) => p.url === FILE));
-  assert.ok(inside('move-quiz.html').match(/id="mq-result"[^]*<\/section>/)[0].includes(link)); assert.match(main.match(/id="fm-result"[^]*<\/section>/)[0], /href="\/move-quiz\.html"/);
+  assert.ok(inside('move-quiz.html').match(/id="mq-result"[^]*<\/section>/)[0].includes(link)); assert.match(inside('move-quiz.html'), /href="\/find-the-mistake\.html">[^<]*\(WT\)<\/a>/, 'after a round with ITF or ATA forms the link says that this game is about WT');
+  assert.match(main.match(/id="fm-result"[^]*<\/section>/)[0], /href="\/move-quiz\.html"/);
   const asked = read('scripts/build-search-index.mjs').match(/'find-the-mistake\.html': \[([^\]]*)\]/)[1].split(','); assert.ok(asked.length <= 5);
 });
 
@@ -125,7 +127,7 @@ async function page(t, { session = {}, state = null, storage = true, group = 'al
     /** The pair on the screen, and where its right picture is, read from the pictures. */
     now() { const [a] = picks.map((b) => b.querySelector('img').getAttribute('src')), pair = pairs.find((p) => a.includes(`/${p.id}-`)); return { pair, right: a.endsWith('-right.webp') ? 0 : 1 }; },
     press(what) { const el = typeof what === 'string' ? $(what) : what; assert.ok(el && !el.hidden && !el.closest('[hidden]'), `${what} is on the page`); el.click(); },
-    answer(good = true) { const { right } = api.now(); api.press(picks[good ? right : 1 - right]); },
+    answer(good = true) { const { right } = api.now(); api.press(picks[good ? 1 - right : right]); },   // the question asks for the picture with the mistake
     key(key, target = doc.body, more = {}) { target.dispatchEvent(env.event('keydown', { bubbles: true, cancelable: true, key, target, ...more })); },
     start() { $('fm-setup').dispatchEvent(env.event('submit', { bubbles: true, cancelable: true })); },
   };
@@ -137,7 +139,7 @@ test('before the answer: two pictures of one pair, a question without a hint, an
   assert.deepEqual(p.asked, []); assert.ok(p.picks.every((b) => !b.querySelector('img').getAttribute('src')), 'no picture before Start');
   p.start(); const { pair } = p.now();
   assert.ok(p.$('fm-page').hidden && !p.$('fm-quiz').hidden); assert.equal(p.$('fm-count').textContent, 'Pair 1 of 8 · WT rules'); assert.equal(p.doc.activeElement, p.$('fm-question'));
-  assert.ok(p.$('fm-question').textContent.endsWith(`${pair.ask}. Which one is right?`));
+  assert.ok(p.$('fm-question').textContent.endsWith(`${pair.ask}. Where is the mistake?`));
   assert.deepEqual(p.picks.map((b) => b.querySelector('img').getAttribute('src').replace(/.*-(\w+)\.webp/, '$1')).sort(), ['right', 'wrong']);
   p.picks.forEach((b, i) => { assert.equal(b.querySelector('img').getAttribute('alt'), `Picture ${i + 1}. What is different is told after the answer.`); assert.equal(b.querySelector('.fm-mark').textContent, ''); });
   assert.equal(p.$('fm-said').textContent, ''); assert.ok(!p.$('fm-hint').hidden && p.$('fm-told').hidden); assert.match(p.$('fm-hint').textContent, /about looking/); assert.equal(p.$('fm-words').getAttribute('href'), `/techniques/${pair.technique}.html#bt-check-title`);
@@ -148,10 +150,10 @@ test('after the answer both stay: the mistake is marked and told, the right one 
   const p = await page(t); p.start();
   for (const good of [true, false]) {
     const { pair, right } = p.now(); p.answer(good); const said = p.$('fm-said').textContent;
-    assert.match(said, good ? /^Yes/ : /^This one has the mistake\. The other one is right\./); assert.ok(said.indexOf(pair.say.wrong) > 0 && said.indexOf(pair.say.right) > said.indexOf(pair.say.wrong), 'the right one last'); assert.ok(said.endsWith(pair.say.why));
+    assert.ok(said.startsWith(`${good ? 'Yes' : 'No'}, the mistake is in picture ${2 - right}.`), said); assert.equal(p.$('fm-said').querySelector('.fm-verdict').classList.contains('is-right'), good); assert.ok(said.indexOf(pair.say.wrong) > 0 && said.indexOf(pair.say.right) > said.indexOf(pair.say.wrong), 'the right one last'); assert.ok(said.endsWith(pair.say.why + (pair.say.elsewhere || '')), said);
     p.picks.forEach((b, i) => {
       const side = i === right ? 'right' : 'wrong'; assert.equal(b.dataset.mark, side); assert.equal(b.querySelector('.fm-mark').textContent, side === 'right' ? '✓ Right' : '✗ Mistake', 'not by color alone');
-      assert.ok(b.querySelector('img').getAttribute('src').endsWith(`${side}.webp`)); assert.ok(b.querySelector('img').getAttribute('alt').endsWith(pair.say[side])); assert.equal(b.getAttribute('aria-disabled'), 'true');
+      assert.ok(b.querySelector('img').getAttribute('src').endsWith(`${side}.webp`)); assert.equal(b.querySelector('img').getAttribute('alt'), `Picture ${i + 1}. ${side === 'right' ? 'Right' : 'The mistake'}: ${pair.say[side]}`); assert.equal(b.getAttribute('aria-disabled'), 'true');
     });
     assert.deepEqual(p.$('fm-links').querySelectorAll('a').map((a) => a.getAttribute('href')), [`/techniques/${pair.technique}.html`, `/${pair.form}.html?pose=${pair.pose}#player`]);
     assert.equal(p.doc.activeElement, p.$('fm-next')); const { picked, id } = p.round().items[p.round().at]; p.picks[1 - picked].click(); assert.equal(p.round().items.find((i) => i.id === id).picked, picked, 'the first answer counts');
@@ -171,9 +173,9 @@ test('1 and 2 answer, Enter goes on; not with Ctrl, not while a key is held, and
 test('the end lists what was missed, with the right picture and links, and no points; the missed ones or a new round follow', async (t) => {
   const p = await page(t, { group: 'kicks' }); assert.match(p.$('fm-few').textContent, /6 pairs of kicks/); p.start(); const missed = [];
   for (let i = 0; i < 6; i++) { const good = i !== 1 && i !== 4; if (!good) missed.push(p.now().pair); p.answer(good); assert.equal(p.$('fm-next').textContent, i < 5 ? 'Next' : 'Finish'); p.press('fm-next'); }
-  assert.ok(p.$('fm-quiz').hidden && !p.$('fm-result').hidden); assert.equal(p.doc.activeElement, p.$('fm-result-title'));
+  assert.ok(p.$('fm-quiz').hidden && !p.$('fm-result').hidden); assert.equal(p.doc.activeElement, p.$('fm-result-title')); assert.equal(p.$('fm-result-title').textContent, 'Look at these once more'); assert.match(p.$('fm-result-text').textContent, /^In these pairs you missed the mistake\./);
   const items = p.$('fm-missed').querySelectorAll('li'); assert.equal(items.length, 2); assert.doesNotMatch(p.$('fm-result').textContent.replace(/Taegeuk \d/g, ''), /\d/, 'no points');
-  items.forEach((li, i) => { assert.equal(li.querySelector('img').getAttribute('src'), `/assets/mistakes/${missed[i].id}-right.webp`); assert.ok(li.textContent.includes(missed[i].say.right)); assert.deepEqual(li.querySelectorAll('a').map((a) => a.getAttribute('href')), [`/techniques/${missed[i].technique}.html`, `/${missed[i].form}.html?pose=${missed[i].pose}#player`]); });
+  items.forEach((li, i) => { assert.equal(li.querySelector('img').getAttribute('src'), `/assets/mistakes/${missed[i].id}-right.webp`); assert.ok(li.textContent.includes(`${missed[i].say.right}The mistake was: ${missed[i].say.wrong}`), 'the right way comes first'); assert.deepEqual(li.querySelectorAll('a').map((a) => a.getAttribute('href')), [`/techniques/${missed[i].technique}.html`, `/${missed[i].form}.html?pose=${missed[i].pose}#player`]); });
   p.press('fm-retry'); assert.deepEqual(p.round().items.map((i) => i.id).sort(), missed.map((m) => m.id).sort()); p.answer(); p.press('fm-next'); p.answer(); p.press('fm-next');
   assert.equal(p.$('fm-result-title').textContent, 'You found every mistake'); assert.ok(p.$('fm-retry').hidden && p.$('fm-missed').hidden); p.press('fm-new'); assert.equal(p.round().items.length, 6); assert.equal(p.round().group, 'kicks');
 });
@@ -182,7 +184,7 @@ test('the second tap of a double tap never presses what has just appeared under 
   const p = await page(t), real = performance.now; let now = 1000; performance.now = () => now; t.after(() => { performance.now = real; });
   const tap = (el) => { const event = p.event('click'); Object.assign(event, { bubbles: true, detail: 1 }); return el.dispatchEvent(event); };
   p.start(); now += 150; tap(p.picks[0]); assert.equal(p.round().items[0].picked, null, 'Start twice answers nothing');
-  now += 500; tap(p.picks[1 - p.now().right]); assert.notEqual(p.round().items[0].picked, null, 'a tap on purpose does');
+  now += 500; tap(p.picks[p.now().right]); assert.notEqual(p.round().items[0].picked, null, 'a tap on purpose does');
   now += 150; tap(p.$('fm-next')); assert.equal(p.round().at, 0, 'the explanation stays'); now += 500; tap(p.$('fm-next')); assert.equal(p.round().at, 1);
   now += 150; tap(p.picks[0]); assert.equal(p.round().items[1].picked, null, 'Next twice answers nothing');
   for (let i = 1; i < 8; i++) { p.answer(); p.press('fm-next'); }
@@ -194,7 +196,7 @@ test('the second tap of a double tap never presses what has just appeared under 
 
 test('when the page has just loaded, with a round open or not, the first tap counts', async (t) => {
   const items = makeRound(pairs), real = performance.now; performance.now = () => 1000; t.after(() => { performance.now = real; });
-  const p = await page(t, { session: { [KEY]: JSON.stringify({ v: 1, round: { group: 'all', items, at: 0 } }) }, state: { round: true } });
+  const p = await page(t, { session: { [KEY]: JSON.stringify({ v: 2, round: { group: 'all', items, at: 0 } }) }, state: { round: true } });
   const event = p.event('click'); Object.assign(event, { bubbles: true, detail: 1 }); p.picks[0].dispatchEvent(event); assert.equal(p.round().items[0].picked, 0);
 });
 
@@ -212,7 +214,7 @@ test('after the missed ones were looked at again, the next round still has none 
       const play = (bad) => { for (let i = 0, all = p.round().items.length; i < all; i++) { p.answer(i >= bad); p.press('fm-next'); } };
       play(3); p.press('fm-retry'); play(1); p.press('fm-retry'); play(0); assert.match(p.$('fm-result-text').textContent, /The next one has other pairs/);
       // After a reload too, and from the choice as well as from the end.
-      if (n % 2) { p = await page(u, { session: { [KEY]: JSON.stringify({ v: 1, round: p.round() }) }, state: n % 4 === 1 ? { round: true } : null }); }
+      if (n % 2) { p = await page(u, { session: { [KEY]: JSON.stringify({ v: 2, round: p.round() }) }, state: n % 4 === 1 ? { round: true } : null }); }
       if (n % 4 === 3) p.start(); else p.press('fm-new');
       assert.equal(p.round().items.length, 8); assert.deepEqual(p.round().items.filter((i) => first.includes(i.id)), []);
     });
@@ -220,12 +222,51 @@ test('after the missed ones were looked at again, the next round still has none 
 });
 
 test('the round stays in this tab: after a reload it goes on, Back and Stop lead to the choice, and refused storage does no harm', async (t) => {
-  const p = await page(t); p.start(); p.answer(); p.press('fm-next'); const kept = JSON.stringify({ v: 1, round: p.round() });
+  const p = await page(t); p.start(); p.answer(); p.press('fm-next'); const kept = JSON.stringify({ v: 2, round: p.round() });
   p.press('fm-leave'); assert.ok(!p.$('fm-page').hidden && p.$('fm-quiz').hidden); assert.match(p.$('fm-resume-text').textContent, /pair 2 of 8/); p.press('fm-back'); assert.match(p.$('fm-count').textContent, /2 of 8/); p.back(); assert.ok(!p.$('fm-page').hidden);
   await t.test('reload within the round', async (u) => { const q = await page(u, { session: { [KEY]: kept }, state: { round: true } }); assert.ok(!q.$('fm-quiz').hidden); assert.match(q.$('fm-count').textContent, /2 of 8/); });
   await t.test('opened again', async (u) => { const q = await page(u, { session: { [KEY]: kept } }); assert.ok(q.$('fm-quiz').hidden && !q.$('fm-resume').hidden); });
-  await t.test('broken', async (u) => { const q = await page(u, { session: { [KEY]: '{"v":1,"round":{"items":[1]}}' }, state: { round: true } }); assert.ok(!q.$('fm-setup').hidden && q.$('fm-resume').hidden); });
+  await t.test('broken', async (u) => { const q = await page(u, { session: { [KEY]: '{"v":2,"round":{"items":[1]}}' }, state: { round: true } }); assert.ok(!q.$('fm-setup').hidden && q.$('fm-resume').hidden); });
   await t.test('refused', async (u) => { const q = await page(u, { storage: false }); q.start(); q.answer(); q.press('fm-next'); assert.match(q.$('fm-count').textContent, /2 of 8/); });
+});
+
+test('a round from the time when the question asked for the right picture goes on, and what was found then is found now', async (t) => {
+  const items = makeRound(pairs).map((item, i) => (i < 4 ? { ...item, picked: i === 1 ? 1 - item.right : item.right, ...(i === 2 && { shown: true }) } : item)), old = { group: 'all', items, at: 3, seen: items.map(({ id }) => id) };   // the second pair was missed, the third shown by a remote, the fourth is answered and still on the screen
+  const p = await page(t, { session: { [KEY]: JSON.stringify({ v: 1, round: old }) }, state: { round: true } });
+  assert.match(p.$('fm-count').textContent, /^Pair 4 of 8/); assert.match(p.$('fm-said').textContent, /^Yes, the mistake is in picture/); p.press('fm-next');
+  for (let i = 4; i < 8; i++) { p.answer(); p.press('fm-next'); }
+  assert.deepEqual(p.$('fm-missed').querySelectorAll('img').map((image) => image.getAttribute('src')), [`/assets/mistakes/${items[1].id}-right.webp`]);
+  // It is kept as a round of today, so a second reload does not turn it once more.
+  const { v, round } = JSON.parse(globalThis.sessionStorage.getItem(KEY)); assert.equal(v, 2); const q = await page(t, { session: { [KEY]: JSON.stringify({ v, round }) }, state: { round: true } }); assert.equal(q.$('fm-missed').querySelectorAll('li').length, 1);
+  const unknown = await page(t, { session: { [KEY]: JSON.stringify({ v: 3, round }) }, state: { round: true } }); assert.ok(!unknown.$('fm-setup').hidden && unknown.$('fm-resume').hidden, 'a round of another kind is left alone');
+});
+
+test('a remote shows the picture with the mistake, and says nothing about who found it', async (t) => {
+  const p = await page(t); p.start(); const { right } = p.now(); p.key('PageDown');
+  assert.equal(p.round().items[0].picked, 1 - right); assert.equal(p.round().items[0].shown, true); assert.ok(p.$('fm-said').textContent.startsWith(`The mistake is in picture ${2 - right}.`)); assert.equal(p.picks[1 - right].dataset.mark, 'wrong');
+  for (let i = 0; i < 40 && p.$('fm-result').hidden; i++) p.key('PageDown'); assert.equal(p.$('fm-result-title').textContent, 'The end of the round'); assert.ok(p.$('fm-missed').hidden);
+});
+
+test('a phone held sideways: in full screen the pictures are as large as outside of it, and after the answer the question makes room, so that Next stays in the window', async (t) => {
+  const css = read('css/find-the-mistake.css'), rules = (at, ...names) => Object.assign({}, ...names.map((name) => styled(css, name, at))), hidden = (at) => styled(css, '.fm-quiz.is-told h2', at);
+  for (const [width, height] of [[844, 390], [932, 430], [740, 360], [750, 292], [667, 375]]) {
+    const at = { width, height }, what = `${width} x ${height}`, on = rules(at, '.fm-picks'), full = rules(at, '.fm-picks', '.full-view .fm-picks'), vars = { ...rules(at, '.fm-quiz', '.full-view .fm-quiz') };
+    const usual = Math.min(px(on.width, at), px(on['max-width'], at)), large = px(full.width, at, vars), number = px(vars['--number'], at, vars);
+    assert.ok(large >= usual - 3, `${what}: ${large.toFixed()} px in full screen, ${usual.toFixed()} px outside of it`);
+    assert.ok((large - 8) / 2 * 5 / 4 + number * 1.2 + 14 <= height, `${what}: the numbers under the pictures are in the window`);
+    assert.equal(rules(at, '.fm-quiz h2', '.full-view .fm-quiz h2')['grid-column'], '2', `${what}: the question stands beside the pictures`);
+    assert.equal(hidden(at)['clip-path'], 'inset(50%)', what); assert.equal(hidden(at).display, undefined, 'a screen reader still has it');
+  }
+  const tiny = { width: 320, height: 568, letters: 32 }, big = px(rules(tiny, '.full-view .fm-quiz')['--big'], tiny), mark = px(rules(tiny, '.full-view .fm-mark')['font-size'], tiny, { '--big': `${big}px` });
+  assert.ok(5.5 * mark <= (tiny.width - 24 - 8) / 2 - 6, `“✗ Mistake” is 5.5 letters wide with its edges and fits under a picture: ${mark.toFixed(1)} px`);
+  for (const [width, height] of [[390, 664], [1024, 768], [1280, 720]]) assert.deepEqual(hidden({ width, height }), {}, `${width} x ${height}: there is room for it`);
+  const p = await page(t); p.start(); const told = () => p.$('fm-quiz').classList.contains('is-told'); assert.equal(told(), false); p.answer(); assert.equal(told(), true); p.press('fm-next'); assert.equal(told(), false);
+});
+
+test('the page asks for the mistake everywhere, as its name does, and says what the keys do', () => {
+  const said = [main, read('data/community.json'), read('layout/pages.json'), read('layout/social-cards.json'), read('js/pages/find-the-mistake.js'), read('move-quiz.html'), read('practice.html'), ...data.techniques.map((t) => read(pageFile(t)))];
+  for (const text of said) assert.doesNotMatch(text, /which (?:one )?is right|and one is right/i);
+  const keys = main.match(/<p class="fm-keys">[^]*?<\/p>/)[0].replace(/<[^>]+>/g, ''); for (const word of [/1 or 2 answers/, /Enter goes on/, /remote shows the answer, then goes on/, /back key shows the last answer again/]) assert.match(keys, word);
 });
 
 test('the button under the pairs shows and hides the whole list, and a picture that did not arrive can be loaded again', async (t) => {

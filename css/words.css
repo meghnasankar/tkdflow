@@ -3,12 +3,13 @@
 .wp-hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
 .wp-hero p { margin-top: 6px; font-size: .98rem; }
 .wp-hero .wp-which { font-weight: 700; }
+@media (max-height: 480px) { .page-hero.wp-hero { padding: 12px 0; } .wp-hero .section-label { display: none; } }   /* a phone held sideways: “Start” comes into view */
 .wp-main { padding-top: 16px; padding-bottom: 48px; }
 /* Room for the form while the words load, so that the footer does not move into view and away again. */
 @media (scripting: enabled) {
   .wp-main { min-height: 560px; }
   .wp-wait { min-height: 480px; }
-  .wp-wait ~ .wp-list { visibility: hidden; animation: wp-show 0s 4s forwards; }   /* the short list below the form does not jump: it is seen once the form is there, or after four seconds */
+  .wp-wait ~ :is(.wp-list, .wp-back) { visibility: hidden; animation: wp-show 0s 4s forwards; }   /* what stands below the form does not jump: it is seen once the form is there, or after four seconds */
 }
 @keyframes wp-show { to { visibility: visible; } }
 .wp-back { margin-bottom: 12px; }
@@ -26,15 +27,23 @@
   fieldset.wp-field { display: flex; flex-wrap: wrap; column-gap: 28px; }
   .wp-field legend { width: 100%; margin-bottom: 0; }
 }
-.wp-setup .wp-any { margin: 0 0 20px; padding: 10px 14px; border-left: 4px solid var(--gray-300); background: var(--off-white); color: var(--gray-800); }
-.wp-first { margin: -4px 0 18px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); }
-.wp-first summary { display: list-item; min-height: 44px; padding: 10px 14px; font-weight: 700; color: var(--navy); cursor: pointer; }
+.wp-setup .wp-any { margin: 0 0 20px; padding: 10px 14px; border-left: 4px solid var(--gray-300); background: var(--off-white); color: var(--gray-800); scroll-margin-bottom: 16px; }
+.wp-first, .wp-change { margin: -4px 0 18px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); }
+:is(.wp-first, .wp-change) summary { display: list-item; min-height: 44px; padding: 10px 14px; font-weight: 700; color: var(--navy); cursor: pointer; }
+.wp-ata { margin: -12px 0 16px; }
+.wp-ata summary { display: list-item; min-height: 44px; padding: 10px 0; color: var(--navy); cursor: pointer; }
+.wp-ata .wp-note { margin: 0 0 8px; }
 .wp-first > div { padding: 0 14px 10px; }
 .wp-first-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0 24px; margin: 0; padding: 0; list-style: none; }
 .wp-first-list li { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 0; border-bottom: 1px solid var(--gray-200); overflow-wrap: anywhere; }
 .wp-first-list li > span { min-width: 0; }
-.wp-setup .wp-ata { margin: 0 0 20px; }
+/* The words are chosen already (foldSettings in js/pages/words.js): the choices are closed below “Start”. */
+.wp-change { margin: 18px 0 0; }
+.wp-change > div { padding: 6px 14px 16px; }
+.wp-change ~ .wp-saved { margin: 24px 0 0; }
+.wp-room + .wp-back { margin-top: 20px; }
 .wp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
+.wp-go { margin-bottom: 24px; } .wp-with { align-self: center; color: var(--navy); font-weight: 700; }
 .wp-setup .wp-belts { margin: -6px 0 18px; }
 .wp-belts a { color: var(--red-dark); text-decoration: underline; }
 .wp-note { margin: 12px 0 0; font-size: .9rem; color: var(--gray-600); }
@@ -43,13 +52,17 @@
 .wp-place { display: block; font-size: .92rem; font-weight: 600; color: var(--gray-600); }
 .wp-term { display: block; font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 700; line-height: 1.3; color: var(--navy); }
 .wp-round h2 { margin: 0; }
+/* The loudspeaker of a Korean question stands right after the word, in its line. The one that asks by the sound alone has a line of its own. */
+.wp-round[data-way="ko"] :is(#wp-word, .wp-term, #wp-listen) { display: inline; }
+.wp-round[data-way="ko"] .wp-place { margin-bottom: 4px; }   /* room for the frame of the focus, which is around the word alone */
+.wp-round #wp-listen .hear { margin: -10px 0 -10px 4px; vertical-align: middle; }
 .wp-lesson { display: block; font-size: .92rem; font-weight: 400; color: var(--gray-600); }
 .wp-term .wp-lesson { font-size: 1rem; }
 .wp-again .wp-lesson { display: inline; }
 /* Korean in the device's own letters: a new card never waits for a font file. */
 .wp-ko { font-family: var(--font-kr); font-weight: 600; word-break: keep-all; }
 .wp-ask { margin: 4px 0 12px; color: var(--gray-600); }
-.wp-round #wp-listen .hear { margin: 10px 0 4px; }
+.wp-round[data-way="hear"] #wp-listen .hear { margin: 10px 0 4px; }
 .wp-actions .hear { border: 1px solid var(--gray-300); }
 .wp-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 10px; }
 .wp-choice { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 10px 14px; border: 2px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }

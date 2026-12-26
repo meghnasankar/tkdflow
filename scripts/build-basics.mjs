@@ -108,7 +108,7 @@ function mistakeLine(t, text) {
   const pair = mistakes().pairs.find((p) => p.page && p.technique === t.slug && p.mistake === text);
   return `${esc(text)}${pair ? `\n${twoPictures(pair)}` : ''}`;
 }
-const pairLink = (t) => `<p class="mp-more"><a href="/find-the-mistake.html?move=${t.slug}">Find the mistake: two pictures, and one is right</a></p>`;
+const pairLink = (t) => `<p class="mp-more"><a href="/find-the-mistake.html?move=${t.slug}">Find the mistake: a game with two pictures</a></p>`;
 
 /** The address of a drill with this technique alone, or '' for the two stances that “Call the moves” does not call. */
 export function drillLink(t, drill = JSON.parse(read('data/drill.json'))) {

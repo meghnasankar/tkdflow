@@ -35,6 +35,7 @@
 
 .fc-fold p, .fc-fold li, #fc-late > p { color: var(--gray-600); line-height: 1.65; }
 #fc-late > p + p { margin-top: 10px; }
+#fc-doctor { scroll-margin-top: 90px; }   /* coming-back.html leads here */
 .fc-fold > p + p { margin-top: 10px; }
 .fc-fold > ul { margin: 6px 0 12px; }
 

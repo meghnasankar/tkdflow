@@ -3,7 +3,8 @@
    Words from a link are put on the page as text only. */
 import { h, replaceChildren } from './dom.js';
 import { loadJSON } from './data.js';
-import { validateEvents, validateForms } from './validators.js';
+import { validateForms } from './validators.js';
+import { validateEvents } from './events.js';
 import { copyText } from './lesson-nav.js';
 import { focusTarget } from './focus-keep.js';
 import { qrCode } from './qr.js';
@@ -107,7 +108,7 @@ export async function askToAdd(box, read, { what, focus, account, close, added }
     add.setAttribute('aria-disabled', 'true'); said.textContent = 'Adding…';
     let lists;
     try { lists = await listsFor(data); } catch { add.removeAttribute('aria-disabled'); said.textContent = 'A part of the page did not load. Check your connection and press the button again.'; return; }
-    const results = addAll(data, lists), failed = results.some((r) => r.failed), more = results.some((r) => !r.failed && (r.added || r.updated)), left = results.some((r) => r.full || r.gone);
+    const results = addAll(data, lists), failed = results.some((r) => r.failed), more = results.some((r) => !r.failed && (r.added || r.updated)), left = results.some((r) => r.full || r.gone || r.other);
     show(title(failed ? 'Not everything was added' : more ? 'Added to this device' : left ? 'Nothing was added' : 'Everything is here already'),
       failed && h('p', {}, `This browser refuses to keep it, or has no room. The ${what} still holds everything: try it in another browser.`),
       lines(resultLines(results).map(({ name, href, text }) => [href ? h('a', { href }, name) : name, `: ${text}`])),

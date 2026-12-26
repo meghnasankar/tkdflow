@@ -13,7 +13,7 @@
    and declares its navigation key with <body data-page="…">.
    The 23 lesson pages also share the block on top, their player, the line with a video of a person (scripts/form-videos.mjs), the top of “All movements”, what is said about the form, the help section and the links
    to the forms before and after them (layout/lesson-*.html, in regions of the same names; the order is that of data/forms.json).
-   The forms library gets the plain list that is shown without JavaScript (“forms-plain”). */
+   The forms library gets the plain list that is shown without JavaScript (“forms-plain”), the home page its list of belts (“belt-options”). */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,6 +27,10 @@ import { renderLessonJudged, renderGuideJudged } from './form-judging.mjs';
 import { lessonPoses } from './build-technique-index.mjs';
 import { renderPoseMore } from './pose-more.mjs';
 import { namesFile } from '../js/lib/move-names.js';
+import { BELTS } from '../js/lib/belt-list.js';
+import { beltGroups, beltLabel, beltPage, otherForm } from '../js/lib/belt-choice.js';
+import { createBeltStore } from '../js/lib/my-belt.js';
+import { partsFor } from '../js/lib/today.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -52,7 +56,8 @@ export function socialCard(page) {
 /* What search engines read about a page as data (docs/search-engines.md): the way to it from its section of the site, and on the start page the
    site's name and publisher. The policy against inline scripts does not concern this block: a browser never runs a script element of this type. */
 const PUBLISHER = { '@type': 'Organization', name: 'TKDflow', url: `${manifest.origin}/`, logo: `${manifest.origin}/favicon.svg` };
-const COMPANIONS = { name: 'Print a form', path: '/companions.html' };
+/** The list where a page stands, if it is not the section itself. */
+const LISTS = { 'companions/': { name: 'Print a form', path: '/companions.html' }, 'belts/': { name: 'Belts in order', path: '/belts.html' } };
 
 /** The section a page belongs to, with the name and the address it has in the header; "About" is only in the footer. */
 function section(page) {
@@ -67,7 +72,7 @@ export function structuredData(page, html) {
   const top = section(page), h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html);
   if (!top || top.path === page.path || !h1) return null;   // one step alone is no trail
   const name = h1[1].replace(/<span[\s\S]*?<\/span>/g, '').replaceAll('&amp;', '&').trim();
-  const trail = [top, ...(page.file.startsWith('companions/') ? [COMPANIONS] : []), { name, path: page.path }];
+  const trail = [top, LISTS[/^\w+\//.exec(page.file)?.[0]], { name, path: page.path }].filter(Boolean);
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: trail.map((step, i) => ({ '@type': 'ListItem', position: i + 1, name: step.name, item: manifest.origin + step.path })) };
 }
@@ -147,12 +152,24 @@ function renderMeaning(form, page) {
   return [`<p>${esc(aboutName(form))}</p>`, word && `<p><a href="${word.href}">${word.term}</a> ${esc(word.text)}</p>`, page.about && `<p>${esc(page.about)}</p>`, signOf(form) && `<p><strong>Sign (gwae):</strong> ${esc(signOf(form))}</p>`,
     line && `<p><strong>Line on the floor:</strong> ${lineSign(line)}, ${esc(line.text)}</p>`].filter(Boolean).join('\n');
 }
-/** Each new technique leads to its pose in this lesson, and to the page or the word that explains it. */
-function renderNews(form) {
-  const item = ({ name, also, href, more }) => `<li><a href="${href}">${esc(name)}</a>${also ? ` <span>(${esc(also)})</span>` : ''}${more ? ` <a class="form-news-more" href="${more.href}" aria-label="${esc(name)}: ${more.text}">${more.text}</a>` : ''}</li>`;
+/** Each new technique leads to its pose in the lesson, and to the page or the word that explains it. The pages of the belts show the same list.
+    Five pages have another name for the move than the lessons (“Cat stance”, there “Tiger stance”): then the link says so. A longer form of the same name (“Spearhand thrust”) needs no word. */
+const alsoCalled = (name, called) => (called && !called.toLowerCase().split(' ').some((word) => !/^(stance|block|kick)$/.test(word) && name.toLowerCase().includes(word)) ? ` (${called.toLowerCase()})` : '');
+export function renderNewsList(form) {
+  const item = ({ name, also, href, more }) => `<li><a href="${href}">${esc(name)}</a>${also ? ` <span>(${esc(also)})</span>` : ''}${more ? ` <a class="form-news-more" href="${more.href}" aria-label="${esc(name)}: ${more.text}${alsoCalled(name, more.called)}">${more.text}${alsoCalled(name, more.called)}</a>` : ''}</li>`;
   const kinds = newByKind(form).map(([kind, items]) => `  <div><dt>${kind}</dt><dd><ul>\n${items.map((i) => `    ${item(i)}`).join('\n')}\n  </ul></dd></div>`);
   const numbers = newNumbers(form), also = numbers && `\n<p class="form-news-also">${numbers[0]}${numbers[1].map(({ name, href }) => `<a href="${href}">${esc(name)}</a>`).join(' and the ')}${numbers[2]}</p>`;
-  return `<h3 id="new-in-form">${newsTitle(form)}</h3>\n<p>${newsIntro(form)}</p>\n<dl class="form-news">\n${kinds.join('\n')}\n</dl>${also || ''}`;
+  return `<dl class="form-news">\n${kinds.join('\n')}\n</dl>${also || ''}`;
+}
+const renderNews = (form) => `<h3 id="new-in-form">${newsTitle(form)}</h3>\n<p>${newsIntro(form)}</p>\n${renderNewsList(form)}`;
+
+/** The belt of a form, as a link to the page that says what to learn for it (belts/). A form of two belts leads to the later one; where the words name
+ *  both, each has its own link. */
+export function renderBeltLine(form) {
+  const words = beltLine(form)[1], own = BELTS.filter((belt) => belt.page && belt.forms.includes(form.id)), link = (belt, text) => `<a href="${belt.page}">${esc(text)}</a>`;
+  const lead = form.first ? 'usually learned as a ' : '', named = words.slice(lead.length);
+  if (!(form.first?.belts.length > 1)) return lead + link(own.at(-1), named);
+  return lead + named.split(' or ').map((text) => link(own.find(({ color, stripe }) => !stripe && text.startsWith(color)), text)).join(' or ');
 }
 
 /** From a lesson to what a belt test asks: the mistakes in this form (lower on the same page), and what there is besides the form. ATA has no word list and no theory questions here, so its lessons lead to the checklist only. */
@@ -176,7 +193,7 @@ function lessonValues(form, page) {
     news: renderNews(form),
     testWays: renderTestWays(form),
     beltTitle: esc(beltLine(form)[0]),
-    belt: esc(beltLine(form)[1]),
+    belt: renderBeltLine(form),
     level: esc(form.difficultyLabel),
     moves: String(form.moves),
     hasNames: namesFile(form.category) ? ' has-names' : '',   // the player keeps room for the line with the Korean name
@@ -230,6 +247,23 @@ export function renderHomeEarly() {
   return `<script src="/js/home-early.js" data-forms="${esc(list.join(';'))}"></script>`;
 }
 
+/** What js/today-line.js has to know to write the first lines of “Practice now” before the page is drawn: how many parts each form has, and what stands below the
+ *  list of forms for a belt whose own form has no lesson here. */
+export function renderPracticeEarly() {
+  const parts = forms.map((f) => `${f.id}=${partsFor(f.id).length}`), belts = BELTS.map(({ id }) => [id, otherForm(createBeltStore(() => ({ getItem: () => JSON.stringify({ belt: id }) })).read())]).filter(([, words]) => words);
+  return ` <script src="/js/today-line.js" data-parts="${parts.join('|')}" data-belts="${esc(belts.map(([id, words]) => `${id}=${words.replace(/(Taegeuk|Songahm) (?=\d)/g, '$1\u00a0')}`).join('|'))}"></script>`;
+}
+
+/** The list “Which belt do you wear?” of the home page. It stands in the page, so that it has its place from the beginning, and js/home-early.js reads there
+    what a remembered belt is called, where it leads and which forms belong to it. */
+export function renderBeltOptions() {
+  const option = (belt) => `            <option value="${belt.id}" data-page="${esc(beltPage(belt))}" data-forms="${belt.forms.join(' ')}"${belt.later.length ? ` data-later="${esc(belt.later.join(', '))}"` : ''}>${esc(beltLabel(belt))}</option>`;
+  return `          <select id="hero-belt-list">
+            <option value="">Which belt do you wear?</option>
+${beltGroups().map(({ label, belts }) => `            <optgroup label="${esc(label)}">\n${belts.map(option).join('\n')}\n            </optgroup>`).join('\n')}
+          </select>`;
+}
+
 /** The forms library without JavaScript: a plain list, inside <noscript>. It leads to the text versions, because a lesson needs scripts itself. */
 export function renderPlainForms() {
   const groups = [['wt', 'WT / Kukkiwon poomsae'], ['itf', 'ITF patterns'], ['ata', 'ATA Songahm forms']].map(([style, title]) => {
@@ -245,10 +279,10 @@ ${groups.join('\n')}
         </noscript>`;
 }
 
-/** For search engines: the typical belt too, where the whole is short enough to be shown. */
+/** For search engines: the typical belt too, with its grade where the whole is still short enough to be shown. */
 export function lessonDescription(form, page) {
-  const longer = `${page.description} Typical belt: ${form.first?.belts.length > 1 ? form.first.belts.join(' or ') : typicalBelt(form)}.`;
-  return longer.length <= 155 ? longer : page.description;
+  const belt = typicalBelt(form);
+  return [belt, belt.replace(/ \(.*\)$/, '')].map((words) => `${page.description} Typical belt: ${words}.`).find((text) => text.length <= 155) || page.description;
 }
 
 /** Every page declares the site language (layout/pages.json "lang") on its <html> element. */
@@ -272,7 +306,8 @@ export function renderPage(page, html) {
   out = replaceRegion(out, 'header', renderHeader(page), page.file);
   out = replaceRegion(out, 'footer', renderFooter(), page.file);
   if (page.file === 'forms.html') out = replaceRegion(out, 'forms-plain', renderPlainForms(), page.file);
-  if (page.file === 'index.html') out = replaceRegion(out, 'home-early', renderHomeEarly(), page.file);
+  if (page.file === 'index.html') out = replaceRegion(replaceRegion(out, 'home-early', renderHomeEarly(), page.file), 'belt-options', renderBeltOptions(), page.file);
+  if (page.file === 'practice.html') out = replaceRegion(out, 'practice-early', renderPracticeEarly(), page.file);
   if (form) {
     // Without a video the row for its line would leave a gap below the player, so only a page that has one says so.
     const line = renderLessonVideo(form);

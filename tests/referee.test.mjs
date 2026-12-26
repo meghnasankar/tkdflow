@@ -242,7 +242,7 @@ test('Referee training is a top-navigation section: one header link to the guide
     const html = read(p.file), nav = html.slice(html.indexOf('<nav class="site-nav"'), html.indexOf('</nav>', html.indexOf('<nav class="site-nav"')));
     assert.equal((nav.match(/data-nav="referee"/g) || []).length, 1, p.file);
     assert.equal(/<a href="\/referee-guide\.html" data-nav="referee" class="active" aria-current="page">/.test(nav), p.key === 'referee', p.file);
-    if (p.key === 'referee') assert.match(html, /<body data-page="referee" data-paper="own">/, p.file);
+    if (p.key === 'referee') assert.match(html, /<body data-page="referee">/, p.file);
   }
   const guide = read('referee-guide.html'), hero = guide.slice(guide.indexOf('<div class="page-hero">'), guide.indexOf('</div></div>', guide.indexOf('<div class="page-hero">')));
   assert.match(hero, /<h1>[^<]+<\/h1>[\s\S]*<a class="btn btn-primary" href="\/referee\.html">Practice in the 3D arena<\/a>/);

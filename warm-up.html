@@ -67,7 +67,7 @@
  <div class="container content-narrow wu-main">
   <section class="wu-go" id="wu-go" aria-labelledby="wu-go-title">
    <h2 class="sr-only" id="wu-go-title">Do it with me</h2>
-   <p class="wu-stop"><strong>Stop if something hurts, and tell an adult.</strong> Ill, injured, pregnant, or no sport for a long time? <a href="#wu-care">Read this first</a>.</p>
+   <p class="wu-stop"><strong>Stop if something hurts. Children: tell an adult.</strong> Ill, injured, pregnant, or no sport for a long time? <a href="#wu-care">Read this first</a>.</p>
    <noscript><link rel="stylesheet" href="/css/warm-up-noscript.css"><p class="wu-note">The clock and the moving figure need JavaScript, which is off in this browser. All the steps are below, with their times.</p></noscript>
    <div class="wu-choice">
     <fieldset class="wu-lengths"><legend>How long?</legend>
@@ -75,20 +75,23 @@
      <label class="wu-pick" for="wu-short"><input type="radio" name="wu-length" id="wu-short" value="short" autocomplete="off"><span><strong>3 minutes</strong> 6 steps</span></label>
     </fieldset>
     <button type="button" class="btn btn-primary btn-lg" id="wu-start" disabled>Start</button>
+    <p class="wu-wall"><a href="#wu-print">Print it for the wall</a></p>
    </div>
-   <p class="wu-small" id="wu-about">Make room around you. Put your phone where you can see it and will not step on it. It counts 3, 2, 1. Then each step has its clock, and a soft tone tells you when to change. Tap anywhere to pause.</p>
+   <p class="wu-small" id="wu-about">Make room around you. Put your phone where you can see it and will not step on it. It counts 3, 2, 1. Then each step has its clock, and a soft tone tells you when to change. Tap anywhere to pause. A remote for slides goes to the next step and back, and its black key makes the screen dark.</p>
    <p class="wu-small wu-wait"><span data-load-failed="The clock could not load. You can do the steps below on your own."></span> <span class="load-late" id="wu-late"><span>“Start” does not work? </span><a href="">Reload the page</a></span></p>
   </section>
 
   <section class="wu-care" id="wu-care" aria-labelledby="wu-care-title">
    <h2 id="wu-care-title">Ill, injured, pregnant, or no sport for a long time?</h2>
    <p>Are you pregnant, or do you have a heart problem, asthma or another health problem? Were you injured or ill, or is it a long time since you did any sport? Then ask your doctor first, and start more slowly.</p>
+   <p id="wu-pregnant"><strong>If you are pregnant:</strong> Ask your doctor or midwife before you practice. Britain’s <a href="https://www.nhs.uk/best-start-in-life/pregnancy/exercising-in-pregnancy">NHS</a> and the <a href="https://womenshealth.gov/pregnancy/youre-pregnant-now-what/staying-healthy-and-safe">U.S. Office on Women’s Health</a> advise against sports in which your belly can be hit, and against those in which you can fall. The NHS names martial arts, so ask about forms too.</p>
    <p><strong>For everybody:</strong> Stop if something hurts, if your chest hurts, if you can’t catch your breath, or if you feel dizzy or unwell, and tell an adult or your instructor. Your instructor’s warm-up comes first.</p>
   </section>
 
   <section class="content-section" id="wu-steps" aria-labelledby="wu-steps-title">
-   <h2 id="wu-steps-title">The steps</h2>
+   <h2 id="wu-steps-title" tabindex="-1">The steps</h2>
    <p id="wu-sum">Ten steps, about six minutes. Go from one to the next without a break.</p>
+   <p class="wu-small" id="wu-no-kicks" hidden>The slow, low kicks are left out. <button type="button" class="btn btn-secondary btn-sm" id="wu-with-kicks">Put them back</button></p>
    <ol class="wu-list" id="wu-list" role="list">
     <li class="wu-step" data-step="march" data-seconds="45" data-short>
      <img src="/assets/warm-up/march.webp" alt="The figure marches: one knee is up, and the opposite arm swings forward." width="480" height="480" decoding="async">
@@ -194,6 +197,7 @@
     <li><strong>The sport itself, slowly, at the end of the warm-up; moving stretches before, held ones after:</strong> <a href="https://www.nemours.org/kidshealth/teens/articles/stretching.html">Nemours KidsHealth</a>. <strong>The order, 15 to 20 minutes for sports, and the newer studies:</strong> <a href="https://www.connecticutchildrens.org/growing-healthy/there-best-way-young-athletes-warm-sports">Connecticut Children’s</a>.</li>
     <li><strong>The stretches after practice, and how long to hold them:</strong> <a href="https://www.nhs.uk/live-well/exercise/how-to-stretch-after-exercising/">NHS</a>, <a href="https://www.orthoinfo.org/staying-healthy/fitness--exercise/warm-up-cool-down-and-be-flexible/">American Academy of Orthopaedic Surgeons</a> and <a href="https://www.cedars-sinai.org/health-topics/workouts-to-help-prevent-sports-injuries">Cedars-Sinai</a>.</li>
     <li><strong>When to ask a doctor:</strong> <a href="https://www.health.harvard.edu/staying-healthy/10-tips-for-exercising-safely/">Harvard Health</a> and <a href="https://familydoctor.org/exercise-seniors/">familydoctor.org</a>.</li>
+    <li><strong>If you are pregnant:</strong> <a href="https://www.nhs.uk/best-start-in-life/pregnancy/exercising-in-pregnancy">NHS</a>, which names martial arts, and <a href="https://womenshealth.gov/pregnancy/youre-pregnant-now-what/staying-healthy-and-safe">U.S. Office on Women’s Health</a>, which names kickboxing. Read on December 26, 2026.</li>
    </ul>
   </section>
   <p class="wu-address">https://tkdflow.com/warm-up.html</p>
@@ -206,8 +210,7 @@
    <div class="wu-figure" id="wu-figure"><img id="wu-still" alt="" width="480" height="480"><canvas id="wu-canvas" hidden></canvas></div>
    <p class="wu-clock" id="wu-clock"></p>
   </div>
-  <div class="wu-words" id="wu-words"><p class="wu-name" id="wu-name"></p><p class="wu-does" id="wu-does"></p></div>
-  <p class="wu-easy" id="wu-easy"></p>
+  <div class="wu-words" id="wu-words"><p class="wu-name" id="wu-name"></p><p class="wu-does" id="wu-does"></p><p class="wu-easy" id="wu-easy"></p></div>
   <p class="wu-next" id="wu-next"></p>
   <div class="wu-line" aria-hidden="true"><span id="wu-line"></span></div>
   <div class="wu-tools" id="wu-tools"><button type="button" class="wu-button" id="wu-back">Back</button><button type="button" class="wu-button wu-pause" id="wu-pause">Pause</button><button type="button" class="wu-button" id="wu-skip">Next</button></div>
@@ -228,6 +231,7 @@
         <ul>
           <li><a href="/start-here.html">Start here</a></li>
           <li><a href="/first-class.html">Your first class</a></li>
+          <li><a href="/coming-back.html">Back after years</a></li>
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/techniques.html#basics">Basic moves, step by step</a></li>

@@ -32,15 +32,15 @@ function open(store,main=MAIN){
 }
 const STRANGER=['Start with the first WT form: Taegeuk\u00a01','/taegeuk-1.html'];   // (the number is never alone on the second line)
 
-test('a stranger finds the first form of each style on the first screen, and the library',()=>{
+test('a stranger finds the first form of each style on the first screen, and the forms of every belt; the library comes below',()=>{
  const p=open(storage({}));
  try{
   assert.deepEqual(p.button(),STRANGER);assert.equal(p.waiting,false,'nothing waits');
   const links=p.doc.querySelector('.hero').querySelectorAll('a').map(a=>a.getAttribute('href'));
   for(const f of forms.filter(x=>x.first))assert.ok(links.includes(`/${f.lessonUrl}`),f.id);
-  for(const f of forms.filter(x=>x.first))assert.ok(links.lastIndexOf(`/${f.lessonUrl}`)<links.indexOf('/forms.html'),`${f.id}: right under the button, where a phone shows it without scrolling`);
+  for(const f of forms.filter(x=>x.first))assert.ok(links.lastIndexOf(`/${f.lessonUrl}`)<links.lastIndexOf('/belts.html'),`${f.id}: right under the button, where a phone shows it without scrolling`);
   assert.ok(p.button()[0].includes(forms.find(f=>`/${f.lessonUrl}`===p.button()[1]).first.title.replace('First','first')),'the button says of which style it is the first form');
-  assert.ok(links.includes('/forms.html')&&links.includes('/start-here.html'));assert.equal(p.$('home-learning').hidden,true);
+  assert.equal(p.$('hero-by-belt').getAttribute('href'),'/belts.html','the library names no belt on its first screen');assert.ok(links.includes('/start-here.html')&&MAIN.includes('href="/forms.html"'));assert.equal(p.$('home-learning').hidden,true);
  }finally{p.restore();}
 });
 
@@ -140,7 +140,7 @@ test('with several plans the line names the one that is still open and leads to 
 
 test('one line says what WT is, before the other ways in; who comes back and who asks about sparring have a way',()=>{
  const at=s=>{const i=MAIN.indexOf(s);assert.ok(i>0,s);return i;};
- assert.ok(at('id="hero-main"')<at('class="hero-wt"')&&at('class="hero-wt"')<at('class="hero-ways"')&&at('class="hero-ways"')<at('/start-here.html#sh-path-returning'));
+ assert.ok(at('id="hero-main"')<at('class="hero-wt"')&&at('class="hero-wt"')<at('class="hero-ways"')&&at('class="hero-ways"')<at('Back after years? <a href="/coming-back.html">'));
  assert.match(MAIN,/class="hero-wt">WT has Olympic sparring\. Not sure\? Ask your teacher\.</);
  assert.ok(MAIN.slice(at('id="explore"')).includes('href="/first-tournament.html#ft-match-olympic-points"'));assert.match(read('first-tournament.html'),/id="ft-match-olympic-points">What gives points</);
 });

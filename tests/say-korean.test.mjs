@@ -155,11 +155,14 @@ test('without a Korean voice on the device no page has a button, and the word li
  for(const file of pages){const html=read(file);assert.doesNotMatch(html,/class="hear[ "]/,file);assert.equal(html.match(/Your device reads/g).length,1,`${file}: said once`);assert.match(html,/id="[\w-]*hear[\w-]*" hidden>\s*(?:<p id="gl-hear-yes" hidden>)?Your device reads[^<]*Your instructor may say it a little differently\./,file);}
 });
 
-test('practice: the button comes with the answer, and “Hear it” asks by the sound alone',async t=>{
+test('practice: a Korean question has the button, one that asks for the Korean word only its answer, and “Hear it” asks by the sound alone',async t=>{
  const p=await open(t,'words.html','words',{query:'?org=wt&group=kicks'}),word=()=>p.$('wp-word').querySelector('.wp-term').textContent;
  const start=async way=>{for(const id of ['ko','en','hear'])p.$(`wp-way-${id}`).checked=id===way;await rest();p.$('wp-setup').dispatchEvent(p.event('submit',{bubbles:true}));await rest();};
- await start('ko');assert.equal(p.hear(p.$('wp-round')).length,0,'not before the answer');assert.ok(p.$('wp-hear-note').hidden,'no line about pressing again while there is nothing to press');const shown=word();
- p.$('wp-answers').querySelector('.wp-choice').click();assert.ok(!p.$('wp-hear-note').hidden);const [b]=p.hear(p.$('wp-result'));b.click();assert.ok(shown.endsWith(p.s.last.text),shown);assert.ok(shown.startsWith(b.getAttribute('aria-label').replace('Hear ','')));
+ await start('en');assert.equal(p.hear(p.$('wp-round')).length,0,'the Korean word is what the question asks for: not before the answer');assert.ok(p.$('wp-hear-note').hidden,'no line about pressing again while there is nothing to press');
+ p.$('wp-answers').querySelector('.wp-choice').click();assert.equal(p.hear(p.$('wp-round')).length,1);assert.ok(p.$('wp-result').contains(p.hear(p.$('wp-round'))[0]));await rest();p.$('wp-end').click();
+ await start('ko');const shown=word(),[loud,...more]=p.hear(p.$('wp-round'));assert.ok(loud&&!more.length);assert.ok(p.$('wp-word').nextElementSibling.contains(loud),'right after the word');assert.ok(!p.$('wp-word').contains(loud),'not in the heading, which is read out');
+ assert.ok(!p.$('wp-hear-note').hidden);loud.click();assert.ok(shown.endsWith(p.s.last.text),shown);assert.ok(shown.startsWith(loud.getAttribute('aria-label').replace('Hear ','')));assert.equal(loud.textContent,'','it says nothing more than the question');
+ p.$('wp-answers').querySelector('.wp-choice').click();assert.ok(!says(loud),'the answer stops the voice');assert.ok(!p.$('wp-hear-note').hidden);assert.equal(word(),shown);const [b]=p.hear(p.$('wp-result'));b.click();assert.ok(shown.endsWith(p.s.last.text),shown);assert.ok(shown.startsWith(b.getAttribute('aria-label').replace('Hear ','')));
  await rest();p.$('wp-end').click();assert.ok(!says(b),'the next part stops the voice');
  await start('hear');assert.ok(!p.$('wp-hear-note').hidden);const [ask]=p.hear(p.$('wp-round'));ask.click();const heard=p.s.last.text,t2=glossary.terms.find(x=>x.hangul===heard);
  assert.ok(t2);assert.ok(!p.$('wp-word').textContent.includes(heard)&&!p.$('wp-word').textContent.includes(t2.term)&&!p.$('wp-word').textContent.includes(t2.english),'neither the word nor its meaning is written');assert.equal(p.$('wp-ask').textContent,'What does it mean?');

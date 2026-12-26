@@ -30,6 +30,7 @@
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/content.css">
 <link rel="stylesheet" href="/css/move-quiz.css">
+<link rel="stylesheet" href="/css/full-view.css">
 <script defer src="/js/load-check.js" data-early="/data/move-quiz.json /js/animation/move-clip.js /js/animation/form-motion.js /js/animation/motion-math.js /js/animation/technique-timing.js /js/animation/arm-motion.js /js/animation/techniques.js /js/animation/torso.js /js/animation/stances.js /js/animation/leap.js /js/animation/camera-rig.js /js/animation/move-view.js /js/animation/camera-input.js /js/animation/stage.js /js/animation/avatar.js /js/animation/avatar-core.js /js/animation/avatar-geometry.js /js/animation/avatar-pack.js /js/animation/media.js /assets/animation/avatar-v3.json /assets/animation/avatar-v3.bin /vendor/three/three.module.js /vendor/three/three.core.js"></script>
 <script type="module" src="/js/pages/move-quiz.js"></script>
 </head><body data-page="practice">
@@ -69,7 +70,7 @@
    <div class="mq-note mq-wait" id="mq-wait" role="status"><span data-load-failed="The questions could not load.">Getting the questions ready…</span> <span class="load-late"><span data-load-failed="">This can take a minute on a slow connection. Still nothing after that? </span><a href="">Reload the page</a></span></div>
    <div class="mq-resume" id="mq-resume" hidden><p id="mq-resume-text"></p><button type="button" class="btn btn-secondary" id="mq-back">Go on with it</button></div>
    <form class="mq-setup" id="mq-setup" hidden>
-    <div class="mq-field"><label for="mq-forms">Which forms?</label><select id="mq-forms"></select></div>
+    <div class="mq-field"><label for="mq-forms">Which forms?</label><select id="mq-forms" aria-describedby="mq-form-say"></select></div>
     <fieldset class="mq-ask-for">
      <legend>What do you want to practice?</legend>
      <div class="mq-choice"><input type="radio" name="ask" id="mq-ask-all" value="all" checked><label for="mq-ask-all">Everything</label></div>
@@ -78,8 +79,9 @@
      <div class="mq-choice"><input type="radio" name="ask" id="mq-ask-kick" value="kick"><label for="mq-ask-kick">Kicks</label></div>
      <div class="mq-choice"><input type="radio" name="ask" id="mq-ask-stance" value="stance"><label for="mq-ask-stance">Stances</label></div>
     </fieldset>
-    <p class="mq-submit"><button type="submit" class="btn btn-primary btn-lg" id="mq-start">Start</button></p>
+    <div class="mq-submit fv-row"><button type="submit" class="btn btn-primary btn-lg" id="mq-start">Start</button><button type="button" class="btn btn-secondary btn-lg fv-start" id="mq-start-full"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="sign-full" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fv-word">Start in full screen</span></button></div>
     <p class="mq-few" id="mq-few" role="status"></p>
+    <p class="mq-form-say" id="mq-form-say"></p>
    </form>
   </div>
 
@@ -88,7 +90,7 @@
    <ul class="mq-list">
     <li>The names are the ones the lessons use. Your school may have another name for the same move.</li>
     <li>Left and right don’t matter here.</li>
-    <li>In class, everybody can call out the number of an answer. With a remote for slides, one press shows the answer, and the next press goes on. An answer that was shown this way does not count.</li>
+    <li>In class, “Full screen” makes the figure and the words large, and everybody can call out the number of an answer. With a remote for slides, one press shows the answer, and the next press goes on. At the end, one more press starts the next round. In full screen, the back key of the remote shows the last answer again. An answer that was shown this way does not count.</li>
     <li>Each question starts from the side where the move is easiest to see. Drag the figure, or use the buttons, to look from other sides.</li>
     <li>A move isn’t asked if the figure can’t show it clearly. If a move has two separate techniques, only its stance is asked.</li>
     <li>Some names are never shown side by side, because both could be right. A knifehand low block is a low block too.</li>
@@ -99,7 +101,7 @@
  </div>
 
  <section class="mq-quiz" id="mq-quiz" aria-labelledby="mq-question" hidden>
-  <div class="mq-bar"><p id="mq-count"></p><p id="mq-score"></p><button type="button" class="mq-leave" id="mq-leave">Stop</button></div>
+  <div class="mq-bar"><p id="mq-count"></p><p id="mq-score"></p><button type="button" class="fv-button" id="mq-full" data-full><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="sign-full" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path class="sign-close" d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="fv-word">Full screen</span></button><button type="button" class="mq-leave" id="mq-leave">Stop</button></div>
   <div class="mq-figure" id="mq-figure">
    <canvas class="mq-canvas" id="mq-canvas" role="img" aria-label="3D figure doing the move in question"></canvas>
    <p class="mq-loading" id="mq-loading" aria-hidden="true"></p>
@@ -121,13 +123,14 @@
  </section>
 
  <section class="container content-narrow mq-result" id="mq-result" aria-labelledby="mq-result-title" hidden>
+  <button type="button" class="fv-button fv-end" data-full="end"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="sign-close" d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="fv-word">Leave full screen</span></button>
   <h2 id="mq-result-title" tabindex="-1"></h2>
   <p id="mq-result-text"></p>
   <div class="today-end" data-today="end" hidden></div>
   <ol class="mq-missed" id="mq-missed"></ol>
   <p class="mq-order"><a id="mq-order" href="/next-move.html">Practice the order: what comes next?</a></p>
   <div class="mq-again"><button type="button" class="btn btn-primary btn-lg" id="mq-retry">Practice the missed ones</button><button type="button" class="btn btn-primary btn-lg" id="mq-new">New round</button><button type="button" class="btn btn-secondary btn-lg" id="mq-change">Change what to practice</button></div>
-  <p class="mq-other">You know the names. <a href="/find-the-mistake.html">Now find the mistake: two pictures, and one is right</a></p>
+  <p class="mq-other">Or train your eye. <a href="/find-the-mistake.html">Find the mistake: a game with two pictures (WT)</a></p>
  </section>
 </main>
 <!-- layout:footer -->
@@ -143,6 +146,7 @@
         <ul>
           <li><a href="/start-here.html">Start here</a></li>
           <li><a href="/first-class.html">Your first class</a></li>
+          <li><a href="/coming-back.html">Back after years</a></li>
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/techniques.html#basics">Basic moves, step by step</a></li>

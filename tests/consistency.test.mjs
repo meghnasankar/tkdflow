@@ -17,7 +17,7 @@ test('lesson copy describes the turnable camera, not fixed camera views', () => 
     assert.doesNotMatch(p.description, /camera views/, `${p.file} description`);
   }
   assert.doesNotMatch(read('data/community.json'), /camera views/);
-  for (const f of lessons) assert.match(read(f), /a camera you can turn to any side/, `${f} description`);
+  for (const f of lessons) assert.match(read(f), /a camera (?:you can turn|that turns) to any side/, `${f} description`);   // the shorter words where the description also names a long belt
   for (const f of lessons) {
     const m = mainOf(f);
     assert.match(m, /The sides of the view, such as front or left, are measured from the starting stance\./, f);

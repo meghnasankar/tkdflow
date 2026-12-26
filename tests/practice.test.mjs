@@ -11,9 +11,9 @@ import {createFormMotion} from '../js/animation/form-motion.js';
 import {narratedMotion} from '../js/animation/narrated-motion.js';
 import * as T1 from '../js/animation/taegeuk-1-motion.js';
 import {POSES,LESSON} from '../js/lessons/taegeuk-1-data.js';
-import {LessonTimeline,REST} from '../js/animation/lesson-timeline.js';
+import {LessonTimeline} from '../js/animation/lesson-timeline.js';
 import {tickClock} from '../js/lib/lesson-audio.js';
-import {movesOf,moveAt,moveName,moveWindow,moveDone,practicePart,smallStep,PART_REST,PAUSES,COUNT} from '../js/lib/practice.js';
+import {movesOf,moveAt,moveName,moveWindow,moveDone,practicePart,smallStep,PART_REST,REST,PAUSES,COUNT} from '../js/lib/practice.js';
 import {createHandsFree,largest} from '../js/lib/hands-free.js';
 import {createLessonAudio} from '../js/lib/lesson-audio.js';
 import {partAt,partsOf} from '../js/lib/form-parts.js';
@@ -147,7 +147,8 @@ async function page(id='koryo',{search='',voice=true,late=false,before=()=>{},po
   slide(v){$('lesson-progress').value=String(v);$('lesson-progress').dispatchEvent(env.event('input',{bubbles:true}));},
   /** Runs frames until `done()`; fails after `max` seconds of lesson time. */
   async run(done,max=60){for(let i=0;!done();i++){assert.ok(i<max*20,`nothing happened in ${max} s (at ${t.player.time.toFixed(2)} s)`);clock+=50;const due=frames;frames=[];for(const fn of due)fn(clock);await null;await null;for(const send of post.splice(0))send();}},
-  async stop(){if(p.playing())click('btn-play');await new Promise(r=>setTimeout(r,360));await settle(2);globalThis.fetch=web;env.restore();}};
+  // (A frame step brings the view back after 1.5 s only. “First” takes that back and does it after .35 s, so nothing is left to happen when the page is gone.)
+  async stop(){if(p.playing())click('btn-play');click('btn-first');await new Promise(r=>setTimeout(r,360));await settle(2);globalThis.fetch=web;env.restore();}};
  return p;
 }
 const near=(a,b,what)=>assert.ok(Math.abs(a-b)<.12,`${what}: ${a} instead of ${b}`);

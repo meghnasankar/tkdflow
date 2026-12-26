@@ -83,8 +83,8 @@
      <div class="dr-choice"><input type="radio" name="set" id="dr-set-form" value="form"><label for="dr-set-form"><strong>Moves of my form, mixed</strong> <span>In any order</span></label></div>
      <div class="dr-choice"><input type="radio" name="set" id="dr-set-runs" value="runs"><label for="dr-set-runs"><strong>Two or three in a row</strong> <span>Short pieces of one form, mixed</span></label></div>
     </fieldset>
-    <div class="dr-field" id="dr-part-field"><label for="dr-part">Which first moves?</label><select id="dr-part"></select></div>
-    <div class="dr-field" id="dr-form-field" hidden><label for="dr-form">Which form?</label><select id="dr-form"></select></div>
+    <div class="dr-field" id="dr-part-field"><label for="dr-part">Which first moves?</label><select id="dr-part"></select><p class="dr-small">ITF or ATA? Choose “Moves of my form, mixed”.</p></div>
+    <div class="dr-field" id="dr-form-field" hidden><label for="dr-form">Which form?</label><select id="dr-form" aria-describedby="dr-form-say"></select><p class="dr-small" id="dr-form-say"></p></div>
     <details class="dr-moves" id="dr-moves"><summary id="dr-moves-title">Add or take out single moves</summary><div id="dr-moves-list"></div></details>
     <details class="dr-moves dr-set" id="dr-set"><summary id="dr-set-title">Voice, time and more: <span id="dr-set-now">English and Korean, 6 seconds a move, 5 minutes</span></summary><div class="dr-set-in">
     <fieldset class="dr-row">
@@ -109,7 +109,7 @@
     </div>
     </div></details>
     <p class="dr-voice" id="dr-voice" role="status"></p>
-    <p class="dr-safe" id="dr-safe"><strong>Before you start:</strong> <a href="/warm-up.html">warm up</a>, make sure there is room to kick on all sides, and stop if something hurts.</p>
+    <p class="dr-safe" id="dr-safe"><strong>Before you start:</strong> <a href="/warm-up.html">warm up</a>, make sure there is <span id="dr-space">room to kick on all sides</span>, and stop if something hurts. <span class="dr-knees" id="dr-knees" hidden><a href="/first-class.html#fc-knees">Careful knees?</a> Stand higher and bend them less.</span></p>
     <div class="dr-buttons"><button type="submit" class="btn btn-primary btn-lg" id="dr-start" aria-describedby="dr-safe">Start</button> <button type="button" class="btn btn-secondary" id="dr-copy">Copy a link to this drill</button></div>
     <p class="dr-few" id="dr-few" role="status"></p>
    </form>
@@ -166,6 +166,7 @@
         <ul>
           <li><a href="/start-here.html">Start here</a></li>
           <li><a href="/first-class.html">Your first class</a></li>
+          <li><a href="/coming-back.html">Back after years</a></li>
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/techniques.html#basics">Basic moves, step by step</a></li>

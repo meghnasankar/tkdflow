@@ -25,6 +25,18 @@
       ]
     },
     {
+      "id": "coming-back",
+      "category": "Forms & curriculum",
+      "kind": "Study guide",
+      "title": "Back to taekwondo after years",
+      "body": "Does an old belt count, which forms do schools teach now, what is different in sparring, and how to begin again.",
+      "url": "coming-back.html",
+      "tags": [
+        "Adults",
+        "After a break"
+      ]
+    },
+    {
       "id": "forms",
       "category": "Forms & curriculum",
       "kind": "Study guide",
@@ -125,7 +137,7 @@
       "category": "Forms & curriculum",
       "kind": "Practice",
       "title": "Find the mistake",
-      "body": "Two pictures of one move: which one is right? Train your eye on stances, blocks, punches and kicks, by the rules of WT schools.",
+      "body": "Two pictures of one move: which one has the mistake? Train your eye on stances, blocks, punches and kicks, by the rules of WT schools.",
       "url": "find-the-mistake.html",
       "tags": [
         "Beginners",

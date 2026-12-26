@@ -2,6 +2,8 @@
 
 `/practice-plan.html` spreads one or more forms over the days before a belt test or a tournament, or over four weeks without a date.
 
+When the page opens with a plan, one that this browser keeps or one that somebody sent, the two paragraphs about making a plan are away. `js/plan-early.js` decides that before the page is drawn, so nothing moves. Above a plan that somebody sent stands only one short line about warming up.
+
 - `js/lib/practice-plan.js`: works out the plan; the address; what the browser keeps; the words of a task. No page in it.
 - `js/lib/practice-calendar.js`: the calendar file. `js/lib/plan-marks.js`: the way from “Test yourself” to the plan and back. `js/pages/practice-plan.js`: the page. My learning (`js/pages/learning.js`) only reads the plan.
 - Tests: `tests/practice-plan.test.mjs`.
@@ -24,6 +26,8 @@ The gaps, the minutes (`TAKES`) and the parts are our own choice. The two source
 The browser keeps up to six plans: for the groups of a teacher, or for two children on one phone. A plan is the choice (with the first day `from` and, if there is one, the `name`), the day from which it was last spread (`start`), the days done before that with their tasks (`kept`), the days checked off since (`done`), a short code for calendar files (`code`), and the movements that were not sure (`marks`). The plan that was open last stands alone under `tkdflow.practicePlan.v1`, as the only plan did before; the others stand under `tkdflow.practicePlan.more.v1`. So a plan from the time of one plan is read as it is, and a tab that is still open from then can write its plan without deleting the others. `createPlanStore().load()` gives the plan that was open last. `all()` gives all of them with their numbers (1 to 6), and `/practice-plan.html?plan=2` opens one. Every change reads both entries again and changes only its own plan, so two tabs do not undo each other. The days themselves are not kept: they are worked out again from the choice. **So a change of the rules changes the plans people already have.** Their checkmarks stay with the dates.
 
 **The first day.** A plan begins today unless another day is chosen under “Start on”. It cannot lie in the past, nor on or after the day of the test. A first day that is still to come stays when the plan is changed or spread again. It can be changed until it has come, also when a day was done early. After that, as soon as something is checked off, the field is gone: the plan goes on.
+
+**Without the day.** Nobody has to give a date. A belt test or a tournament without one is kept as a plan without a date that has a goal: `aim: 'none', goal: 'test'`, in a link `for=none&goal=test`. It has four weeks with the tasks and the words of its goal (`aimOf`). The line under the title says “Belt test, no date yet”, and “Add the date” opens the choices at the date box. With a date the goal becomes the aim again (`withGoal`). A page from before there were goals reads a plan without a date; `aim: 'test'` without a date would have been no plan at all for it. A date that is typed only half is asked for.
 
 **The name** has at most 40 characters and stands in the link after the “#” (`#name=Yellow%20belts`), because browsers do not send that part to a server. It comes from a stranger as easily as from a friend, so it is cleaned (`cleanName`) and only ever written as text.
 

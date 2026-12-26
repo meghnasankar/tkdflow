@@ -8510,7 +8510,7 @@ Not done, and open:
 
 ### Repaired after the reviews
 
-Three independent reviews (code and kept data; facts and words; screens and paper) and two pairs of visitors found nothing that had to stop the release. Repaired:
+Three independent reviews (code and kept data; facts and words; screens and paper) and two pairs of visitors found nothing that had to stop the release. (**Correction, December 26, 2026:** the "two pairs of visitors" were test walks. The reviewers went through the site in the place of a visitor, and no real visitors took part.) Repaired:
 
 - **Class view.** After "Wait for me", a day of "Learn it part by part" opens the large view again and leads back to its button. At the end of the form, Page Down begins it again, as the words on the screen say. A black key that is held a little too long no longer makes the screen light at once, and the space bar still works after the dark screen was ended with a press.
 - **The two question games with a remote.** An instructor could not show an answer with a remote. Now the first press of Page Down shows it and the second goes on, in "What comes next?" and "Which move is this?". What was shown that way does not count as known and does not come again.
@@ -8518,8 +8518,430 @@ Three independent reviews (code and kept data; facts and words; screens and pape
 - **Coming back after years.** The history page says that the WTF has used the name World Taekwondo since June 2017 (https://www.worldtaekwondo.org/wtnews/view.html?nid=29223), and Start here leads there. It also says that the new school decides about the old belt. "Is it too late to start?" says the same.
 - **Tournament guide.** The table has a turning kick to the head with full contact (6 points, as in the referee guide). "Beside the ring" names the exception for team sparring and that the person who coached must leave the ring area. All checklists print on 4 sheets of A4 and 5 of Letter.
 - **Belt test on paper.** One added sentence had pushed two lines onto a second Letter sheet. With a little less room between the rows the checklist is one sheet again, on A4 and Letter, for all forms that were tried (8 of 23).
+  - **Correction, December 26, 2026.** "8 of 23" was wrong. With the final spacing the sheet had been tried for any form and for four forms: Taegeuk 1, Koryo, Songahm 1 and Yul-Gok. Taegeuk 8 and Chon-Ji had been tried with slightly more room between the rows. That is 6 of 23. Since then the checklist was printed as a PDF in Chrome for any form and for all 23 forms, for a belt test and for a tournament, on A4 and on Letter. All 96 are one sheet. Not tried: Safari, Firefox, a phone and a real printer.
 - **Words.** "Find the mistake" now answers "This one has the mistake. The other one is right." The menu of a phone says that Practice has games. The checklist for a belt test leads to the forms by belt. A form that TKDflow does not have is "not in the library", without "yet". The note about the Korean count has the ITF spelling.
 - **Search.** "old belt", "WTF", "moo duk kwan", "game" and "tournament checklist print" find their pages.
 - **Drill as a step, on a phone held sideways.** Start is wholly on the first screen.
 
 Left for later: "Wait for me" is forgotten after a reload, on purpose; the header of the site stands above the question games on a TV; the words practice that is opened with a group has Start far down; Practice now always begins with 20 minutes; "Test yourself" of the text versions does not know a remote; the printed day sheet names no line for the coach.
+
+## 26 December 2026 — Release 14: begin with your belt
+
+A student knows the color of the belt, not the name of the form. This release lets a visitor begin with that. It has seven parts. Each was built and checked alone, then all were joined, and the joined site was reviewed again.
+
+What works together now:
+
+- Whoever says "This is my belt" on a belt page, on the home page, in My learning or on the belt test checklist finds that form on every practice page: Practice now, the plan, Call the moves, the games, the words, the theory questions and the forms library. The order is the same everywhere: the address, today’s form of a practice plan, the belt, what was practiced last (`docs/site-map.md`).
+- Links to a practice choose it: `practice.html?form=taegeuk-3&minutes=10&kicks=no#pr-today`. The start page, the first class page, the page for people who come back and the belt test checklist use that.
+- `js/lib/belt-list.js` is the one list of the belts. The pages of the belts, the lists on the home page, in My learning and on the belt test checklist, and the search read it.
+
+Not checked in any part: a real phone, Safari, Firefox, a real printer, a projector, a remote for slides and a screen reader. No instructor has read the new texts.
+
+### A page for each belt: "What do I need for the green belt?"
+
+- **What is new.** Every belt with a lesson has a page: 12 for WT, 6 for ITF, 3 for ATA (`belts/wt-green.html` and so on). It has the belt and its grade, what is usual, one main button to the lesson, what is new in the form, what to repeat, the ways to get ready for a test, what the form means, and the belts before and after. A student knows the color of the belt, not the name of the form. The answer was spread over six pages.
+- **No page claims a rule.** Each one says "usually" and ends the sentence with "Schools differ, so ask your instructor." The task said "most WT schools". Nobody has counted them, so the pages say "WT students usually learn".
+- **Three belts with one form.** Taegeuk 1 stands at white, white with a yellow stripe, and yellow. White begins with seven moves (its main button opens the walking stance), white with a yellow stripe has the form in three parts, and yellow has all techniques of the form.
+- **The poom belt and the black belt** both begin with Koryo. Only the poom page has "From poom to dan". Only the black belt page has Pyongwon, Sipjin and Jitae. Times and ages stay on `belts.html`.
+- **"This is my belt"** at the end of the page keeps the belt with `js/lib/my-belt.js`, says what that does, and offers "Forget it" and "My school uses another form for this belt". If another belt is kept, the page names it. If the browser refuses to store anything, the page says so, and its links work anyway. Without JavaScript the button is not there.
+- **`belts.html`.** The name of a belt opens its page, and the top says "Choose your belt". A belt without a lesson leads to ATA's sheet, ITF's table or the Kukkiwon's pages beside "no lesson here yet".
+- **Lessons.** The belt in "Typical belt" is a link. Taegeuk 1 has two links (white, yellow). The words are the same as before.
+- **Search.** "Green belt", "6th geup", "orange belt ata" and "what do I need for my blue belt" give the pages of the belts right behind the lessons, or first. "Purple belt" still opens `belts.html`. The new file `js/lib/belt-search.js` finds them by the list of the belts. They are not in the search index: it grew by 141 bytes packed (112,609 of 114,688), from the new words on `belts.html`.
+- **Paper.** One sheet for each page, Letter and A4, without the parts that only have links.
+
+**Sources.** The pages repeat what the site already had. One source is new in `data/belts.json`: the Kukkiwon's poomsae pages, for Chonkwon, Hansu and Ilyeo. Read on December 26: that list and its Chonkwon page (the meaning of the name, no list of movements), ITF's chapter on patterns (table on page 7, meanings on page 5) and ATA's sheet for Songahm 4 (all 31 moves). The web tool stored the two PDFs by itself in its own folder, outside the site.
+
+**Checked**
+
+- In headless Chrome, all 21 pages at nine sizes from 320 x 568 to 1280 x 800: nothing is wider than the screen and nothing jumps. The main button is on the first screen at eight of the nine sizes.
+- With real taps and keys: keep, forget, change from another belt, Back, reload, refused storage, Tab and Enter, and the ways from a lesson, the list and the search.
+- Looked at: pictures of the pages on phones, sideways, on a tablet and a wide screen, without JavaScript, with letters at 200 %, and on paper.
+- Tests on the final state: 79 test files, 1,386 passed, 0 failed (16 of them in the new file `tests/belt-pages.test.mjs`). This was not the whole suite; that ran after the parts were joined.
+- 18 changes were undone one by one in a copy, and a test noticed each.
+
+**Open**
+
+- On a phone held sideways with the bars of the browser (750 x 292) one has to scroll a little to the main button.
+- Not checked: Safari, Firefox, a real phone, a screen reader. The list of forms was changed by script, because a headless browser cannot open it.
+- No instructor has read the pages.
+
+### The site knows your belt
+
+Whoever has told the belt once does not look for the form again on each page.
+
+- **Home page.** Under the red button stands a quiet question, "Which belt do you wear?": a list with the 34 belts of WT / Kukkiwon, ITF and ATA, and the button "Show me what to learn". The belt is remembered as soon as it is chosen, and the red button follows at once ("Learn Taegeuk 3"). The list stays where it is, because with a keyboard every arrow key is a choice. The button below it opens the page of the belt. A belt without a page opens the list of its style in `belts.html`.
+- **With a belt** the place says "Your belt: green (WT)", "Change", "What this belt learns" and "Practice now", and the red button says "Learn Taegeuk 3". A started lesson still comes first ("Continue Taegeuk 2, movement 6"). With a practice plan, and neither a started lesson nor a belt, the red button has the form of the plan. Then "Learn Taegeuk 3" is a smaller way below it, but only if "Continue learning" does not show that form already.
+- **Belts without a lesson.** Red in ITF: "See the ITF forms with a lesson", and "Hwa-Rang: no lesson here yet." White in ITF: the first pattern, Chon-Ji, which comes with the next belt.
+- **Room on a phone.** The button and the line "Only this browser remembers your belt." come when a belt is chosen. The sentence under the title is shorter: "Watch each move in 3D, as slowly as you like." So the first screen is not fuller than before at 320 x 568 (the four ways below stand at the same place) and at 390 x 664 (20 pixels higher). At 360 x 640 they stand 27 pixels lower, at 1280 x 800 16 pixels.
+- **"All forms by belt"** opens `belts.html`, for somebody with a belt at the right style. The forms library names no belt on its first screen.
+- **My learning.** "Choose your belt", or "Your belt: green (WT)" with "Change" and "Forget it". The list and the question come only after a press. If the list of forms is empty, it offers "Learn Taegeuk 3 (Sam Jang)".
+- **Belt test.** Below "Which form will you show?" stands "Do you know only your belt?" with a second list. It sets the form, remembers the belt and says so. The page begins with the form of the address, then the practice plan, then the belt. It says why, if it was not the belt. For a belt whose form has no lesson it shows the steps for its style, without those that need a lesson (camo belt of ATA: 16 steps instead of 25). Without a belt nothing is chosen, as before. The checkmarks of each form stay.
+- **Theory questions.** Style and form begin with the belt, then with the style chosen before. ATA has no questions, so an ATA belt changes nothing.
+- **Forms library.** Above the list stands "Your belt, green (WT): Taegeuk 3", and the card of that form has the mark "Your belt". The order is the same. With a search the line goes away.
+- **Words.** A page says "usually learned with this belt" and never "your form is", because schools differ. The choice stays easy to change.
+- **The belt comes first.** Exercises begin with the form of the belt before the form of the last time, so the sentence of a belt page, "The practice pages now begin with Taegeuk 3", is true everywhere. For a belt whose form has no lesson they begin with the last form before it that has one.
+- **Another phone.** "Take this to another phone or computer" takes the belt along. Another belt on the other phone stays.
+- **Kept data.** No new storage key. The belt is not sent anywhere: the list of the home page has no name, so no browser puts the belt into an address.
+
+**Sources.** No new ones. Belts, forms and names come from the lists that the site already had.
+
+**Checked**
+
+- With real presses and keys in Chrome, at 390 x 664, 320 x 568 and 1280 x 800: 220 checks on the five pages, all right. Among them: choose, change, forget, Back, another tab, a browser that refuses to store.
+- Looked at pictures of the states at sizes from 320 x 568 to 1280 x 800, with letters at 200 %, and without JavaScript. Nothing is wider than the screen.
+- Over a slow line nothing moves on the home page, the belt test and the theory page because of the belt. In the library neither, after a correction: the line of the belt is there before the forms come.
+- 17 new tests in `tests/my-belt-pages.test.mjs`. 45 changes were undone one by one in a copy, and a test noticed each. For two of them I first had to add a check.
+- The search index grew by 60 bytes packed, to 112,528 of 114,688.
+- Three old tests were changed on purpose: "All forms by belt" now leads to `belts.html` (`home-start`, `ways`), and "Practice now" stands on the home page a second time, only for somebody with a belt (`today`).
+
+**Open**
+
+- On the smallest phone the longest names ("white with a yellow stripe") take two lines on My learning. The list below moves down a little when the line comes.
+- `belts.html` has no anchor for a single belt. A belt without a page therefore opens the top of its style.
+- Not checked: Safari, Firefox, a real phone, a screen reader. The opened list is drawn by the phone itself, and nobody has looked at it there.
+
+### Practice now keeps your choice, can leave out the kicks, and asks before a step counts as done
+
+- **What was wrong.** Whoever practices every day chose the same minutes and the same form again each day. “Start with ten minutes” led to a page with 20 minutes chosen. For careful knees there was no practice without kicks. And a step of a practice counted as done after two seconds: open “Stances”, press Start and End, go back.
+- **The choice stays.** The page begins with what was chosen the last time: the minutes, the form, how much of it, with or without kicks. For the form a link comes first, then what a practice plan has for today, then the belt that was chosen on this site, then the last practice, then the lesson studied last. Everything is easy to change. The steps of a day are still thrown away on the next day. The choice is kept in the entry that this browser had already, so there is no new one; the privacy part of the About page says it.
+- **“Same again”.** On a later day one line says “Last time: Taegeuk 3, part 1, 10 minutes”. One press puts the same practice together. Beside it stands “Next: part 2”: the same practice with the next part of the form, and after the last part “Next: the whole form”. The end of a practice says what comes the next time. The line is not there if nothing was practiced, beside a practice plan, or when a link chooses something.
+- **Links can choose.** `practice.html?form=koryo&minutes=10&kicks=no`, also with only one or two of the three. Anything else in the address is ignored. A link never throws away a practice that is still open: one line says “Still open: …” and has the button “Go on with it”.
+- **Without kicks.** One checkbox. Without a form, punches and strikes take the place of the kicks. The warm-up leaves out its slow, low kicks, and one press puts them back. The voice calls no kicks. A form stays as it is, and the page says how many kicks it has: “Taegeuk 3 has 6 kicks. Where one comes, only step, or kick low.” The numbers are counted in our lessons for all 23 forms, not typed by hand. There is no new health advice: the link “Careful knees?” leads to the part of the first class page that was there already.
+- **Ready choices.** The part about knees on the first class page has the link “Ten minutes without kicks”. “Start with ten minutes” on Start here leads to ten minutes.
+- **Done or not.** An exercise of Call the moves that was ended before its time is over stays open. The way on then says “Done. Next step: …”, for whoever says so, and the list of steps has the button “Mark as done”. A drill without a time limit has no early end. The games, the warm-up and the lessons show their end only when they have come to it, so nothing had to change there.
+- **Practice plan and Call the moves.** The plan now asks for “The form to learn or to show”, so it also fits somebody who practices alone. If nothing else is known, both pages begin with the form of the chosen belt, as a first guess.
+- **Left out: five minutes a day in the practice plan.** The rules of the plan do not work with so little time. We made 414 trial plans with five minutes: 138 had a fault, because with a new form only its first part was learned, and then the plan asked for weeks to put the parts together. With ten minutes none of the 414 had it.
+- **Search.** The search index grew by 114 bytes (112,582 of 114,688 allowed).
+- **Checked** in one browser, Chrome, with real presses at 390 × 664 (only the lists for the form and the part were set by a script): the links, the next day, an early end and a second try to the end, a practice plan, broken and refused storage, without scripts, only with keys, on paper. “Last time”, “Still open” and the steps were measured and looked at at 320, 402, 750, 768, 844 and 1280 wide, and with letters at 200 % at 320, 390 and 1280. Nothing jumps while the page loads. 43 single parts of the work were taken away one at a time, and each time a test failed.
+- **Open.**
+  - Not tried: Safari, Firefox, a real phone, and a screen reader.
+  - “Only step, or kick low” says how to go on with a form without the kick. No instructor has read it.
+  - Whoever presses “Next” through the whole warm-up has it marked as done.
+
+### The three games for a whole class, and word practice that is ready to start
+
+#### What a visitor sees
+- **Full screen in the three games.** "What comes next?", "Which move is this?" and "Find the mistake" have "Start in full screen" at the start and "Full screen" during a round. The header is gone. Question, pictures and answers fill the screen, and the numbers are large, so a class can call them. Escape, "Leave full screen" and Back lead to the same question. A computer also gets the browser's real full screen. Phones and tablets with a touch screen get the view only, made as in the lessons, because an iPhone has no real full screen for a page.
+- **A remote for slides** works as before: the first press shows the answer, the second goes on. In full screen, Page Up shows the answer before once more, and the arrow keys work too. "Find the mistake" had no remote and has one now. An answer shown this way does not count as right or wrong.
+- **"Which move is this?" no longer begins in the kick before.** 122 of the 700 clips began with a foot in the air. 106 of them now begin with both feet on the floor. The other 16 are moves that really begin on one leg: one-leg stances, kicks out of them, and a kick right after a kick. The end of each clip is the same picture as in the lesson.
+- **Turns in words.** "What comes next?" says "Quarter turn left", "Half turn right", "Three-quarter turn left" and "Full turn left". No common word fits 45° and 135°, so they are "Small turn left (45°)" and "More than a quarter turn left (135°)". The notes on the start page say what a quarter, a half and a three-quarter turn are in degrees. The lessons did not change.
+- **Practice the words, opened from "Practice these 10 words".** The first screen says "Counting to ten: 10 words", then "Listen first" and "Start". All the choices are closed under "Change something", with "Start" once more at their end. The three links to other pages come after that. Without a Korean voice on the device, the line says "Read first" or "New to these words? Learn them first".
+- **A loudspeaker beside the question** when the question is the Korean word. When the page asks for the Korean word, there is none before the answer.
+- **The belt.** "Which form?" in "What comes next?" and "Which forms?" in "Which move is this?" begin with the form of the visitor's belt. The two word pages begin with its style. An address and an earlier choice go before the belt. ATA has no word list, so there nothing changes.
+- **"Both" in the word list is remembered.** Without this, the style of the belt would come back at every visit. The privacy text says so.
+- **Home page.** "Learn the words and moves" has one more line: "Games: what comes next, find the mistake, which move is this?" It leads to the exercises in Practice, where all three stand on the first screen. The page is 45 px longer at 390 px and 60 px longer at 320 px, and not longer at 768 and 1280 px.
+- **Two small repairs on the way.** After a reload with an answer on the screen, "What comes next?" had lost its question count. It is there now. And "What comes next?" opened again in the same tab begins with the choice of the round that still waits there.
+
+#### For whoever works here next
+- `js/lib/full-view.js` and `css/full-view.css` are the view for all three games. Its history step and the keys of the remote come from the lessons (`js/lib/lesson-nav.js`). Sizes stand in the style file of each game under "Full screen, for a class".
+- `loadClip` in `js/animation/move-clip.js` has the choice `landed`. Only the quiz uses it. The pages of the basic techniques keep the whole movement, because their words say "The figure comes from a front kick" and the like.
+- To let the legs arrive before the hands, `movementSampler` in `js/animation/form-motion.js` takes a second time for the legs. Without the two choices every clip is what it was: all 748 movements of all lessons give the same numbers as before.
+- `turnWords` in `js/lib/next-move.js` makes the words from the degrees. The data keep the degrees.
+- `firstStyle` in `js/lib/word-practice.js` has the order: chosen before, then the belt.
+- "Find the mistake" has no question about a form, and its pairs follow WT rules only. So the belt changes nothing there.
+
+#### Checked
+- In Chrome with real presses: full screen of the three games at 1024×768, 1280×720, 1920×1080, 390×664, 844×390, 768×1024 and 320×568. Everything fits. Only at 320×568 the longest names and the answer of "Find the mistake" need a little scrolling. Letters at 200 % at 1280, 390 and 844 px: the page scrolls down, nothing runs over the side.
+- 24 steps in each game at 1280 and 390 px: into full screen, out by button, Escape and Back, forward, reload, remote, end of a round.
+- All 700 clips were measured. 15 of the worst were looked at before and after.
+- The word practice from the link to the end at 320, 390 and 1280 px, with a stand-in for the Korean voice. The belt pages with an ITF, a WT and an ATA belt, and with none.
+- 40 pieces of the change were taken out, one at a time. Each time a test failed.
+- Loading on a slow connection at 390 and 1280 px: nothing in the three games or in the word practice moves while the page builds up.
+- No new facts, so no new sources.
+
+#### Not checked
+- No real phone, no Safari, no Firefox, no projector, no real remote, no screen reader. The Korean voice of a real device was not heard with the new button.
+- Nobody has asked a child whether "Three-quarter turn" is clear.
+
+### The day of the tournament, for a parent
+
+**What a visitor sees**
+
+- **The day in order.** The tournament guide has one list for the day, from the door to the medals: arrive, check in, find the ring and the time, find the coach, warm up for forms, warm up for sparring, wait near the ring, compete, wait for the result, medals and home. That is ten points, and nine when only forms or only sparring is chosen. It replaces the old "Competition day". "How the day goes" in the part for parents now leads to it, and keeps only what the list cannot say: when the plans we read begin, how early to be there, and the real plans (five now, with USA Taekwondo Florida).
+- **What differs is marked.** With an organization chosen, a few words change: the AAU membership card, the check-in at the weigh-in in Florida, "staging" and the awards at the ring at ATA, and who gets a medal. Each of these facts also stands in a fold on the page.
+- **One page on paper.** "Print one page: bag and day" now stands in the row at the top, at the checklists, at "Pack your bag" and at the day. The paper has the order of the day and lines for the time, the ring, the meeting point, the coach and the coach's phone.
+- **No gear of four organizations on one paper.** Without a choice the paper has only what every event wants. It says so, and it names the pieces of gear to ask the coach about. At the bag the page asks "Which event is it?", and that leads to the choice.
+- **The first match a parent watches.** Three links in the part for parents: what scores, the referee's words, who wins. With ATA chosen there is one link to ATA's own points, because the referee guide explains Olympic-style sparring.
+- **Start here, for parents.** The first point has three lines: "A tournament is coming", "A belt test is coming", "Help at home".
+- **Events, when a search finds nothing.** "Beginner", "white belt", "first tournament" and "near me" already had an answer. New are "kids", "my child", "5 year old", "under 10", "yellow belt", "free", "how much", "small tournament", "parents", "tickets" and words like them. The page says what the list does not say, and leads to the part of the tournament guide that answers it. "Kids tournament Ohio" also offers "See 3 events for “tournament Ohio”". "Local tournament" finds local and regional events of every country, so the page says that these are not the ones nearby.
+
+**How early to be there, and filming**
+
+- ATA: color belts 30 to 45 minutes before their time (rules 2026–2027), and 10 to 15 minutes before at the ring (questions and answers, read on December 26, 2026).
+- AAU: at least 30 minutes before, for sport poomsae (handbook, November 1, 2026, p. 97).
+- USA Taekwondo: no time to arrive. The names are called for the first time 30 minutes before (sparring rules, Art. 10.1).
+- ATU: at the Nationals in 2026, 30 minutes before for forms and 15 minutes before for Grassroots sparring (packet, p. 5).
+- Filming by parents: nothing about it in the rules, packets and flyers of the four that we read, nor in ATA's code of conduct for parents and spectators. The page says that, and to ask the organizer.
+
+**Decisions**
+
+- The nine old points keep their names in the browser, so old checkmarks stay. Only "Medals, then home" is new.
+- The page did not grow. Without a choice it is 192 px shorter on a phone (390 px wide), and shorter in all 18 views that were measured (three widths, six choices). For that, some sentences that stood there twice were shortened.
+- No window asks for the event before printing. The question stands beside the button, and the paper is right without an answer.
+
+**Checked**
+
+- In a browser with real presses, on a phone (390 and 320 px wide) and a desktop (1280 px): all four print buttons with and without a choice, the question at the bag, the three links and ATA's link, checkmarks before and after a reload, an old checkmark, and the first button by keyboard. Without JavaScript the print buttons are away and the list is there.
+- Nothing is wider than the screen, and no button is lower than 44 px: 390x664, 320x568, 402x680, 844x390, 768x1024, 1280x800 and 750x292, each also with letters at 200 %.
+- The small paper is one page in 20 cases: the four organizations, the choice of a school and no choice, on A4 and Letter, some also with forms or sparring alone. All checklists have 5 pages, and 4 with one organization, as before.
+- In the events search, words were typed on a phone, and the offered button and link were pressed. More than a hundred words were tried on the list itself.
+- New tests for the order of the day, the old checkmarks, the words for each organization, the paper, the buttons, the links, the start page and the words of parents. Each was seen to fail when its change was undone for a moment.
+- Two old tests found that a shortened sentence had lost the names of three pages. The names are back.
+
+**Open**
+
+- Nobody has printed the paper from Safari or on a real printer. The pages were counted in PDFs from Chrome.
+- No parent and no instructor has read the order of the day. It was put together from the rules, packets and flyers that the page names, and "find the coach" and "choose a meeting point" are advice of our own.
+- One sentence about filming stands for all four organizations, because none of them says anything. A code of conduct of USA Taekwondo exists as a Word file; it was not opened.
+- Words that the events search still does not explain: "weapons", "special needs", "karate", "register", "today" and a plural like "seniors". They end in "Check the spelling, or type a state, a city or a country".
+
+### Back to taekwondo after years: a page of its own (`coming-back.html`)
+
+- **What it is.** Six buttons on the first screen lead to six short answers: my old belt, new names, the forms, sparring, begin again, ask the school. Three closed parts hold what fewer people need: a lost Kukkiwon certificate, what two ITF organizations want to see, and the year of each change in sparring. The page has a picture of its own for shared links.
+- **Why.** The answers stood on four pages or nowhere. Start here, the first class page, the history page and the belts page now have one line with a link instead. The line “Back after years?” on the home page, the practice list, the footer and the learning resources lead to the page too.
+- **Old belt.** The new school decides. We found no end date in the Kukkiwon’s test regulations (May 8, 2026) and rules (June 1, 2026), and the page says exactly that. Color belts come from the instructor of a school (Article 5). Two ITF organizations can accept a degree of another one, but do not have to. We found no ATA rule about it.
+- **Forms.** The Kukkiwon’s rules name Taegeuk 1 to 8 for color belts and no Palgwe. USA Taekwondo allows Palgwe in its event for traditional forms from January 1, 2027 (Article 8). A table says which forms have a lesson here and which do not.
+- **Sparring.** A table “In the 1990s / Now”, only about WT. Then: two studies in the journal Ido Movement for Culture (2015, 2023) and a guide to the Olympic Games of 2000. Now: the WT rules of November 1, 2026.
+- **Health.** No new advice. The page links to what the first class page says about asking a doctor and about careful knees.
+- **Search.** “Coming back”, “returning after a break” and “what has changed” lead to the page; “old belt”, “palgwe” and “old rules” lead to the right answer on it. “Change schools” and “keep my belt” still lead to the belts page. The index grew by 529 bytes (113,019 of 114,688 allowed), because only the first line of each answer on this page is in it.
+- **Checked.** Every button, every closed part and every way to the page with real presses at 390 × 664; pictures at 320, 390, 402, 750, 768, 844 and 1280 wide; letters at 200 % at 320 and 390; keyboard; without scripts; on paper (4 sheets, closed parts are left out). Seven new tests; each fails when what it guards is taken away. Four older test files were changed on purpose, because the answers moved to the new page.
+- **Open.**
+  - The year in which schools changed from Palgwe to Taegeuk: other pages name four different years, and no official paper was found. The page says so.
+  - No old rules of ITF or ATA and no official WT rule book of the 1980s or 1990s were found, so the column “In the 1990s” rests on studies and a guide.
+  - Nobody who trained in the 1980s or 1990s has read the page yet, and no instructor or organization has checked it.
+
+### Faster pages, a roomier search, and paper without waste
+
+**Loading.** 41 pages were opened with a processor four times slower and a slow connection (1.6 Mbit/s, 150 ms), as a phone of 390 x 664 and some also as a computer: 54 views, before and after. The account pages and the discussions were left out.
+
+- Pages that show no moving figure loaded the whole animation, file after file, because of one number: the two seconds between two rounds of a repeated movement. The number now stands with the practice rules. The lessons play as before.
+- The rules of the calendar were loaded wherever the list of forms is checked. Now only the event list and the practice plan load them from the start; the search and the part of My learning that takes everything to another device load them when they need them.
+- Measured side by side, before and after, at the same time on the same computer:
+
+| Page | Page ready (ms) | Downloaded (KB) |
+| --- | --- | --- |
+| My learning, 5 saved forms | 2,624 → 1,295 | 336 → 244 |
+| Practice | 2,375 → 1,191 | 212 → 134 |
+| Practice plan | 3,212 → 1,963 | 293 → 215 |
+| Belt test | 2,879 → 1,617 | 240 → 161 |
+| Call the moves | 2,506 → 1,404 | 251 → 174 |
+| Home page with a plan | 1,537 → 1,627 (no real difference) | 308 → 216 |
+
+- The first pictures of My learning were there after 2.1 seconds instead of 3.5.
+- **What moves while a page loads.** No page was above 0.05, and most were at 0. The word list moved by 0.033, because its heading needed one line in the substitute font and two in the right one. Headings now have a substitute of the right width: 0. Over 130 pages and 14 widths, ten titles took another number of lines in the substitute; now none does. For the last one, the title of the scoreboard, the letters are a little smaller on phones up to 400 px, because it filled its line to the last pixel. The event list moved by 0.013 on a phone, because the line with the count came later. Its place is kept free now: 0.
+- **My learning and the 0.24 of the last check.** This number could not be repeated, in about 40 states: first and later visits, back, several sizes, with and without a plan, large letters, a script that does not load. What does move: a filter in the address (0.028), and a browser that refuses to store anything (0.09), where the message is put above the list. Both were left as they are.
+
+**Search.**
+
+- The index needs 106,312 bytes instead of 112,468 (packed). 8,376 are free, before it was 2,220. The words for places stood in the index five times and are now made when the search starts. Lists of sources keep only their name.
+- The answers to 7,722 questions were compared. Five first answers changed, all on purpose: "ninth", "tenth", "10", "low block 5" and "Keon" (first what Taegeuk 1 means, then its lesson). The four answers that show first changed for no other question. Whoever finds a list of sources no longer sees a line of its text, only its name. For a few general words ("ready", "page", "questions") up to five pages no longer come far down in the list: only their waiting line, "Getting the questions ready…", had the word.
+- "Geon" finds Taegeuk 1, whose sign Keon is also written that way.
+- "10", "tenth" and "number 10" find Keumgang and say why: only Taegeuk 1 to 8 have a number, and counted on, it is the 10th WT form.
+- "Low block #2" finds the low block and says that only some kicks of the ATA forms are numbered.
+- "Kick", "block", "punch", "strike" and "stance": each technique in the answer now also leads to its page "How to do a front kick" and so on, if there is one.
+- "Film", "filming" and "can I film" find what the site says about it for a belt test and beside the ring. "Homework", "take photos" and "practice now" were already right.
+
+**Paper.** Printed as PDF, on A4 and Letter.
+
+- The videos, the referee guide and the referee practice printed the menu, the footer, pale letters and an empty last sheet. Now they print like the other pages. The history page was already right.
+
+| Page | Sheets before (A4, Letter) | Sheets now (A4, Letter) |
+| --- | --- | --- |
+| Word list | 27, 28 | 11, 12 |
+| Videos | 5, 5 | 3, 3 |
+| Referee guide | 11, 11 | 9, 9 |
+| Referee practice | 5, 5 | 2, 2 |
+
+- The word list prints like a dictionary: three words in a row, 9 point, lines instead of boxes. The links into the lessons are left out, because paper cannot open them. The short list to print is still offered at the top of the page.
+
+**Documents.**
+
+- The checklist for a belt test and for a tournament was printed for any form and for all 23 forms, on A4 and Letter: 96 prints, one sheet each. The notes of the last release said "8 of 23" were tried. That was wrong and is corrected there with a date.
+- The same notes named "two pairs of visitors". They were test walks by the reviewers. That is said there now.
+
+**Checked**
+
+- Chrome only. The search was typed letter by letter at 390 x 664 and 320 x 568, with real taps on the new link and back. In two lessons "Repeat this move" was chosen and Play was pressed. In Taegeuk 2 the clock was read: the movement runs to its end, rests about two seconds and begins again.
+- Letters at 200 % on practice, warm-up, "Call the moves" and the first tournament guide, 390 and 320 px wide: nothing is cut off or wider than the screen. This was checked as the pages open, not while a warm-up or a drill runs.
+- New tests: which files a page loads before it can start, the room in the index, the repaired questions, the header and footer on paper, the word list on paper. Each of them fails on the old state.
+
+**Open**
+
+- Not tried: Safari, Firefox, a real phone, a real printer.
+- The slowest pages are now the referee practice (3.3 seconds until ready, about 1.5 MB) and the lessons (2.7 to 2.8 seconds, about 1.1 MB). Nothing was changed there: they need the figure.
+- Two help pages for the lessons still move by 0.01 while they load, as before.
+- If the checklist of the belt test gets another line, count its sheets again.
+
+### Repairs after the reviews
+
+#### Games and warm-up in front of a class
+
+What changed for a visitor
+
+- **“Find the mistake” asks for the mistake.** The question is now “Front kick. Where is the mistake?”, and the picture with the mistake is the answer that counts. Before, the page was called “Find the mistake” but wanted the right picture. After the answer both pictures are marked, the mistake is told first and the right way last, so that the right picture is the one that stays in mind. A round that was open in a tab before the change goes on, and what was found then still counts as found.
+- **The end of a round with a remote for slides.** In all three games the forward key now starts the next round. The press that ends the last question cannot do that: the key only counts a second later, and a key that is held down does nothing. If the big button is below the window, the page scrolls first. The back key shows the last answer again. One sentence in the help says so.
+- **No more “0 right” for a whole class.** Once an answer was shown with the remote, the bar of “Which move is this?” only says which question it is. If some questions were answered and some shown, the end now says that the shown ones do not count. (After a round in which everything was shown, the end was true before too: “The end of the round”, without a number.)
+- **The warm-up knows the remote.** While the steps run, the forward and back keys go to the next step and the one before. The black key makes the screen dark and stops the clock; any key or a tap brings both back. The space bar still pauses. Before the start the keys belong to the browser.
+- **The easier way can be read from the mat.** It stands right under the instruction and is half as large, 29 to 45 pixels instead of 22 on a screen of 1280 by 720. The instruction gave up some of its size for it: 58 to 89 pixels there instead of 69 to 100. The step that lost most, “Low leg swings”, has 59 instead of 87. Name, picture and clock are as they were. On phones the easier way has 16 to 26 pixels instead of 16 or 17, and no instruction lost more than 9 pixels.
+- **The warm-up says “Stop if something hurts. Children: tell an adult.”**
+- **Phones held sideways, full screen.** The two pictures of “Find the mistake” were smaller in full screen than outside of it (167 against 226 pixels wide at 844 by 390). Now they are the same size, because the question stands beside them. After the answer the question makes room, and “Next” is in the window for all 24 pairs at five sizes of phones. A screen reader still has the question.
+- **Letters at 200 % on a phone, full screen.** Words no longer break in the middle, in the questions and at the end of a round.
+- **“What comes next?” for a class.** One line under the start buttons: choose the whole form, two teams can answer in turns, keep the points on paper.
+- **“What comes next?” as a step of “Practice now”.** Everything is chosen already, so the page says what it asks about, “Start” comes first, and the choices wait under “Change something”. On a phone of 402 by 680 “Start” was cut off at the lower edge. Without a practice, and without JavaScript, the page is as before.
+- **The link from “Which move is this?” to “Find the mistake” says “(WT)”,** because a round with ITF or ATA forms ends there too.
+
+Sources: none were needed. No fact about health, rules or dates was added.
+
+What was checked
+
+- A whole round in each game, and the warm-up from start to end, with real key presses in Chrome.
+- Pictures at the usual sizes of phones, tablets, computers and a projector, and with letters at 150 and 200 %.
+- For every repair the new test was seen to fail with the repair taken out.
+- One older test could fail by chance, before this work too, in about 4 of 100 runs: one of the 24 pairs has an extra last sentence that the test did not know. It knows it now, and 150 runs passed.
+
+What is open
+
+- On the page itself, not in full screen, “Next” is still partly below the edge of the two smallest phones held sideways: by up to 11 pixels for 4 of the 24 pairs at 750 by 292, by 17 pixels for one pair at 667 by 375.
+- With letters at 200 % on a phone, “Start” of “What comes next?” is still below the first screen when the page is a step of a practice. The title and its sentence fill it.
+- In a very low window (292 pixels) with letters at 200 %, one step of the warm-up has its instruction at 18 pixels. Before, the clock and the buttons left the window there.
+- Not tried: a real phone, a real remote, a screen reader, Safari and Firefox.
+
+#### One name for each belt, and paper
+
+What changed for a visitor
+
+- **One answer to “which belt has which form”.** The list of the belts said that yellow with a green stripe learns Taegeuk 2. The lesson, its printed sheet, the theory list, the library and the comparison said “yellow belt”, “green” for Taegeuk 4, “blue” for 6 and “Pre-Dan” for 8. Now all of them say the same as the list, with the grade: “yellow with a green stripe (7th geup)”. A test compares the words of every form with the list, for all three styles, so the two cannot differ again.
+- **The search finds both styles.** “Yellow belt green stripe” and “7th geup” show Taegeuk 2 and Do-San; before, only Do-San. “Red belt black stripe” shows Taegeuk 8. The ITF pattern for that belt, Choong-Moo, has no lesson here. “Blue belt” shows Taegeuk 5, Taegeuk 6 and Joong-Gun, as before. “Pre-dan” still finds Taegeuk 8. “What belt is taegeuk 8” is about that form only: its number is not taken for a grade.
+- **“Print a form” for a parent who knows only the belt.** Every row names the usual belt in full words. Above the list stands “Do you know only your belt?”. Choosing a belt shows its form and a button to its sheets. Nothing opens by itself. If the form has no lesson here, the page says so, links what the organization has, and names the last form that has sheets. A belt that this browser remembers is chosen already. The page changes nothing that is remembered.
+- **How many sheets each kind takes** stands at the top of that page: with pictures 1 or 2; large print with pictures 3 to 6; large print with words only about 3 to 8; words only about 3 to 6; the names alone 1, or 2 for Yul-Gok. The review had counted “with pictures 1, large print 3, names 1”. That is true for the short forms only.
+- **On a phone the head of “Print a form” is slimmer**, so the question about the belt stands on the first screen. This was not on the list of the task. Without it the question was below the first screen at 320 x 568 and with a phone held sideways.
+- **A link for a class or its parents.** Below the first box of every belt page: “Copy the link to this page”, and “Send link” where the browser can send. Both are quiet buttons. The red one is still the lesson. Where copying is not allowed, the address stands there to copy by hand.
+- **Belt pages on small screens.** “This is my belt” and “Forget it” are 8 px apart, not 4. With very large letters the picture stands above the words, so “Taegeuk” is no longer cut in two. On wide screens the page begins at the same edge as the list of the belts. That was one rule.
+- **The white belt of ITF** has no pattern and no page. Its row now says that the first pattern, Chon-Ji, comes with the next belt, and leads to “your first class”.
+
+Sources
+
+- Belts and grades come from the list that the site already has, with its papers. No new fact from outside was added.
+- What ATA’s sheets and ITF’s chapter on patterns contain is said in the words that the site already used for them. The papers were not read again.
+- The numbers of sheets were counted from printed files of all 23 forms, on Letter and on A4, made with Chrome.
+
+What was checked
+
+- There are 15 new tests. 14 of them fail on the old version of the site. The last one guards a side effect of the new words (the number of a form is not a grade); it fails when that rule is taken out. The repairs for small screens and large letters were also taken out one by one.
+- The tests of these pages and of everything that uses the words for the belts pass: 41 files, 792 tests. The whole suite was not run.
+- Pictures of “Print a form” and of the belt pages at 390 x 664, 320 x 568, 402 x 680, 844 x 390, 1280 x 720, 1280 x 800 and 1920 x 1080, and with letters at 200 %: “Print a form” at 320 and 390, a belt page at 320.
+- “Print a form”: the box of the belt has the same height for every belt, at 17 widths, also with large letters, so the list below does not move. While the page loads, the list stays where it is, also with a remembered belt. Only inside an answer a word can jump to another line when the font of the site arrives (7 of 385 cases: 35 answers at 11 widths). Choosing, Tab and Enter lead to the sheets.
+- A walk with the keyboard showed one more fault, which the tests could not see: the red button stayed on the next answer for a quarter of a second. It now leaves at once.
+- Belt pages: the answer to a press moves nothing on all 21 pages. No word is cut at 320, 360 and 390 px with letters at 200 %.
+- Paper: each belt page and each of the three lists still fits on one sheet, Letter and A4. The ITF list and four belt pages were compared with the old print and are the same.
+- Without JavaScript both pages are complete and have no empty places.
+- The search index grew by 54 bytes packed, from 107,309 to 107,363.
+
+What is open
+
+- The titles of the lessons for search engines name only the main color (“Taegeuk 2 (Yi Jang) poomsae steps for yellow belts”). They are at the limit of 60 characters. The description below the title has the stripe.
+- In the closed list of the theory page the name of the belt is cut on a phone (“Taegeuk 2 (Yi Jang), yellow belt, gre…”). The open list shows all of it.
+- “Large print, words only” is a fifth kind (3 to 8 sheets). It is on the page of each form, but not in the list at the top of “Print a form”.
+- The labels of ATA’s forms have no grade, as before.
+- Not tried in Safari, in Firefox or on a real phone. Nobody has listened to it with a screen reader. The share sheet itself was not opened. That a copied link is really in the clipboard was only checked in the tests, because the browser of the check did not allow reading it.
+- On a small phone the room for “Send link” is kept while the page loads. In a browser that cannot send, 52 px stay empty there.
+
+#### Pages to read
+
+- **Parents, belt test.** Whoever comes by “A belt test is coming” lands on “For parents”, which stands behind everything else on the page. Its first line now leads to what a test has, the checklist to print, the day before and the test day. Under “How often and how long to practice at home”: “You know the date? Make a practice plan.” With a form chosen, the plan begins with it. On Start here, “Something for the wall” names the practice plan first, and the warm-up link opens at its print button. The home card “Get ready for a belt test” has the line “Plan the days before your test”. Before a style is chosen, the theory page says that one can start or print the questions with answers.
+- **Teachers.** Start here says: “Send families the page of their belt”, and which belts have one, with My school’s forms for a school with an order of its own. The list “For a class” on Practice and the home card “Teach a class” follow the order of a class: warm up with a clock, “What comes next?” for the whole class, a form together on a TV, round timer, the page of a belt for families. The line about the TV opens the point on Start here that tells how (`#sh-class-tv`, a new address).
+- **First tournament.** “Discipline” is now “What will you or your child enter?”. With an organization chosen, the ITF part under “How forms are judged” and its link are hidden. All checklists on paper need one sheet less in 16 of the 18 choices on Letter and in 15 on A4, and in no choice more. No last sheet holds only the line with the address. The rows of “The day in order” have their upper line.
+- **Back after years.** The old belt begins with the color belt, then “You had a black belt? Who gave you the certificate?”; the facts and their sources are the same. One sentence above the table about sparring says that it begins with the rules of the 1990s. “Who should ask a doctor” opens that paragraph itself (`first-class.html#fc-doctor`; `#fc-late` still works). The first class page no longer says that everybody begins with a white belt. On paper the page is black and ends with its address.
+- **Palgwe.** Palgue, pal gwe, pal gwe sam jang, pal gye, palgae and more find what “palgwe” finds, and the first answer is the part about the forms of today. The page says that we found no official page that shows these forms, and to ask an instructor who still teaches them. “Hyong” finds what “hyung” finds.
+- **Pregnant.** Three sentences and two links in “Ask a doctor first” on the warm-up page: ask your doctor or midwife; what two health services say about sports in which the belly can be hit and in which one can fall; so ask about forms too. “Pregnant?” stands beside “Careful knees?” when “Without kicks” is checked. The search finds it for “pregnant” and “pregnancy”.
+- **Events.** The search field says “Event, place, month”. “February” finds 36 events in the whole list and 18 in the United States list.
+
+**Sources, read December 26, 2026**
+
+- NHS, Best Start in Life, [Exercising in pregnancy](https://www.nhs.uk/best-start-in-life/pregnancy/exercising-in-pregnancy) (no date on it): names martial arts among what to avoid because the belly can be hit, and warns of activities in which one can fall. A second NHS page, [Exercise in pregnancy](https://www.nhs.uk/pregnancy/keeping-well/exercise/) (reviewed September 24, 2026), says the same without naming martial arts; it is not linked.
+- U.S. Office on Women’s Health, [Staying healthy and safe](https://womenshealth.gov/pregnancy/youre-pregnant-now-what/staying-healthy-and-safe) (updated December 1, 2026): the same two points, with kickboxing as an example.
+- Not used: the page of ACOG did not open, and the CDC’s page says nothing about hits or falls.
+- Palgwe: three searches found private pages, books and apps only. One page of the Kukkiwon did not open, so “we found no official page” is what we know, not proof that there is none.
+
+**Checked**
+
+- 14 tests are new and 8 are changed. Each of the 22 fails without the repairs, tried once in a copy from before.
+- Pictures of 20 places at 390 × 664, 320 × 568, 402 × 680, 844 × 390 and 1280 × 800, some also at 1280 × 720 and 1920 × 1080, and all with letters at 200 %: nothing is wider than the window, and every link lands below the header. The new links were pressed.
+- Printed to files on A4 and Letter: the checklists in all 18 choices (the bag and the day stay one sheet in each), warm-up, belt test, first class, back after years, Practice, Start here and theory (as many sheets as before).
+- The search index grew by 193 bytes packed (107,309 to 107,502).
+
+**Left out or done in another way**
+
+- “My school’s forms” left the home card “Teach a class”, and “Referee practice” left the list “For a class”: a card has at most five lines and a list eight. Both stand in other lists.
+- On the home page “Send families the page of their belt, and more for teachers” leads to the teachers’ part of Start here, not straight to the belts. No two lines of the home cards may lead to the same place, and “See the belts in order” stands in the card about the test. The teachers’ part tells how to send the link, on the first screen.
+- “Then your new school decides which belt you wear”, not “about your old belt”: with “old” in it, the search for “too old” showed this sentence instead of the answer.
+- `js/lib/did-you-mean.js` is unchanged. It knew the spellings already; the answers were missing in the search. The forms library still says only “Palgwe is not in the library.”
+- The count “0 of 68 items checked” and the label “Checklists” are no longer on the printed checklists.
+
+**Open**
+
+- No doctor, midwife or instructor has read the sentences for whoever is pregnant.
+- Not tried: a real printer, printing from Safari or Firefox, a real phone, a screen reader.
+- Start here tells teachers to copy the link of a belt’s page. The button “Copy the link to this page” there comes from another area. Without it, the link is in the address bar.
+
+#### What is used every day
+
+What changed for a visitor
+
+- **The practice plan no longer refuses the first try.** “Belt test” is chosen from the start, so “Make my plan” without a date used to answer “Choose the date, or “No date”.” Now it makes a plan of four weeks. The plan keeps what it is for: “Belt test, no date yet · four weeks from December 26”. Beside “When you know the day:” the button “Add the date” leads back to the box, and days that are checked off stay.
+- **A date that is typed only half** is asked for, with what is missing: the month, the day and all four numbers of the year. A plan with a date works as before.
+- **A plan that somebody sent stands first.** “A plan somebody sent you: Green belts” is the first line under the title. Of the paragraphs about making a plan, only “Warm up first. If something hurts, stop.” stays.
+- **Stances in a practice without kicks.** The page says “make sure there is room around you”, and before “Start”: “Careful knees? Stand higher and bend them less.” While it runs, “Stand as high as you like.” stays under the picture. The sentence “stop if something hurts” already stands in the line above, so it is not said twice. The link that “Practice now” makes carries the sign for this (`&kicks=no`). Old links go on working.
+- **“Call the moves” for ITF and ATA.** With a remembered belt of ITF or ATA the page begins with “Moves of my form, mixed” and the form of that belt. An address goes before it. Everybody reads under the list: “ITF or ATA? Choose “Moves of my form, mixed”.” While the first moves run, the screen says “WT moves”.
+- **“Practice the words” begins with “Start”.** On phones of 390 by 664 and 402 by 680 the button was at 1262 pixels, on the second screen. Now it is at 495. The style that is used stands beside it, and the question about the school comes right after it. The three links stand at the end of the choices, with a second “Start” before them.
+- **A first visit to that page** can begin with counting at once, because the numbers are the same Korean words in WT and ITF schools. Before, there was no “Start” until the question about the school was answered. Now, as long as it is not answered, the list has the words of WT schools, and “WT / Kukkiwon words” beside “Start” says so.
+- **ATA schools** find their paragraph in one line to open, right at the question about the school. At the very end of the page they would not look for it.
+- **Round timer, “Clock only”.** The lowest row now stands in the window. At 1280 by 720 it ended at 736, now at 710. The same fault was there at 1366 by 768 and 1920 by 969, and is gone there too. The digits are about 7 % smaller at 1280 by 720, and about 16 % larger on a phone held sideways (844 by 390).
+- **Rounds and times:** one line more, “ITF or another school? Choose “Your own”.”
+
+Sources: none were needed. No fact about health, rules or dates was added. “Careful knees?” leads to the paragraph that the page about the first class already has.
+
+What was checked
+
+- Real presses in Chrome on all four pages: a plan without a date, the date added later, half a date, a sent plan, a practice step, a round of words and back, and the clock through a round, the injury time and the rest.
+- Pictures at 390 by 664, 320 by 568, 402 by 680, 844 by 390, 1280 by 800, for the clock also 1280 by 720, 1366 by 640 and 1920 by 1080, and with letters at 150 and 200 %. Nothing scrolls sideways.
+- Loading on a slow line: the plan that was sent, the words with a group in the address (0.048 before) and the drill do not move. On the round timer a few words of the notice above the form still settle by 0.005 or less when the letters of the site arrive.
+- 72 test files that read these pages. All pass. Four tests of the lessons ran out of their three seconds while the computer was very busy, and pass alone. This is not the whole suite.
+- Every new test was seen to fail with the old files.
+- The search index is 107,306 bytes packed, 107,309 before.
+
+What is open
+
+- On a phone held sideways (844 by 390) “Start” of the words is at 395, just below the first screen. It was at 854.
+- The line about knees comes only with the link from “Practice now”. Whoever opens “Stances” alone reads “room around you”, without that line. The same is true for a practice that was put together before this release.
+- “Open the words with the group from last time” was not done, because it needs a new key in the browser’s storage.
+- With a WT belt, a form that was chosen on this page on another day still goes before the belt, as before.
+- Not tried: a real phone, Safari, Firefox, a screen reader. The English voice did not start in the test browser, so nobody has listened to a drill.
+
+#### Read a second time
+
+After the repairs were joined, five independent readers went through them again. This is what changed because of them.
+
+- **The belt goes first everywhere, for WT too.** “Call the moves” began with the form of the last time if the belt was a WT belt. Now it begins with the form of the belt, like every other page. Whoever goes back to the form of the last time finds its moves as they were left. In “What comes next?” and “Which move is this?” only a round that is still open goes before the belt; one that is over counts as practiced last.
+- **“Practice now” stands still while it loads.** On a slow phone two things came late and pushed the button down: the sentence about a belt whose form has no lesson here, and the words of the second button. Now `js/today-line.js` writes both before the page is drawn. `npm run sync` puts into `practice.html` what it needs for that (`data-parts`, `data-belts`). The sentence about kicks has room for three lines on a small phone.
+- **A step of a practice needs less room only at its own address.** “What comes next?” and “Call the moves” fold their choice away when they are opened as a step. Opened from a lesson during the same practice they do not, and the page jumped. The line of the practice now has the class `is-step` at the address of the step, and the room follows that.
+- **The remote at the end of a round presses the button of the game.** If a practice was open in the same browser, it followed the link to the next step and left the full screen.
+- **The belt on another device.** The school’s own form for a belt goes along, and the text says so (“Belt: green (WT), with Taegeuk 4”). If nothing was added, the heading says that.
+- **Home page.** A practice plan whose date has come no longer decides what the red button says, and for a form that the plan marks as known it says “Practice Taegeuk 2 again”.
+- **Korean words.** A style that was taken from the belt changes with a new belt, also after the browser’s Back.
+- **Warm-up.** A double tap on the dark screen no longer leaves the clock paused. “Print it for the wall” stands beside Start and leads to the button far below.
+- **Practice plan.** “No date” is for a plan without a test or a tournament. Whoever does not know the day yet leaves the box empty and keeps “Add the date”. For a date that is half there, one text says what to do, and the other hint is gone while it is shown.
+- **The page of a belt for families.** The texts for teachers said “a link for each belt”. All 12 WT belts have a page, but only 6 of 11 ITF belts and 3 of 11 ATA belts, those whose form has a lesson. Now the texts say so.
+- **Search.** Everyday questions such as “training for kids” no longer show the advice for pregnant people, and every question about pregnancy still does. “Hyong” finds the forms in the library too. If the library finds nothing, it offers to search the whole website: for “palgwe” that has the answer. The hint of the calendar fits on the smallest phone: “Event, place, month”.
+- **Belts whose form has no lesson yet** (7 ITF and ATA belts). Part 2 of their belt test checklist was an empty heading; now it says to learn the moves in class. Each of these belts has its own checkmarks, so two children do not share one list, and the link for another phone takes them along. The forms library has a line for them too. Every list that begins with an earlier form says why: “Hwa-Rang has no lesson here yet. The last ITF form with a lesson is Joong-Gun.” Before, it said that Joong-Gun “comes before it”, which could be read as the next form to learn. Their belt leads to its own row in the list of all belts, and that row is marked.
+- **Theory questions for ATA.** Whoever had once chosen WT on the word pages got the WT questions with an ATA belt too. Now the page says that there are no ATA questions here. After the browser's Back, the page could show a chosen style with nothing below it, and pressing it did nothing. The words page had the same fault.
+- **An exercise opened from the menu during a practice** is the step that the line names, with the form of the practice. Before, the line said “Step 4 of 5” and the page had the form of the belt. A practice that is over no longer brings its line back.
+- **“Draw a form”** begins with the list of the told belt: a blue belt with the forms for blue belts. A black belt goes by age, so nothing is guessed there.
+- **“Print a form” and the belt test for white WT belts** say what the page of that belt says: some schools already start Taegeuk 1 with it. Before, they called it the usual form of this belt. The page also names all five kinds of sheets as the page of a form does (“Large print, words only” was missing), and for a belt without a lesson it says “The last form with sheets here is Songahm 3”.
+- **Forms library.** “White belt black stripe” finds the first forms again: no white belt here has that stripe, and the page was empty. The card of Taegeuk 8 says “Color Belt” like the seven before it; the search for “pre-dan” still finds it.
+- **Paper.** The lessons of Taegeuk 3 to 6 take two sheets on Letter, not three. The third had only the address on it. The home page prints without the question about the belt, which paper cannot answer, and its rows of links stand closer: four sheets, as before.
+- **Full screen on a phone held sideways, in every lesson.** Under “More” the box opened upward, and in low windows most of it stood above the screen, where no scrolling leads. At 844 by 340 (a phone with the bars of its browser) only two of the seven controls could be pressed, at 844 by 390 five. Now it opens downward there, and the page scrolls to it. All seven can be pressed at 19 sizes, with letters of 100 to 200 %.
+- **Full screen with enlarged letters.** The figure stays in sight while the buttons beside her scroll. Before, she went out of the window with them, although a rule wanted her to stay. With the box closed nothing else changed: the places of everything on the screen were compared in four lessons.
+- **Without JavaScript** the player that cannot work stays away in a low window too. There its dead buttons came back.
+
+Each of these has a test, except the number of sheets, which was counted from printed files of all 23 lessons on Letter and A4.

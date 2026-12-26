@@ -1,2 +1,4 @@
-/* Loaded from inside <noscript> only: without a script the choice of an organization and a discipline would change nothing. A line at the checklists says so. */
+/* Loaded from inside <noscript> only: without a script the choice of an organization and a discipline would change nothing, and the buttons
+   for the small sheet would not print it. A line at the checklists says so. */
 .ft-context { display: none; }
+.ft-toc-print, .ft-print-one { display: none; }

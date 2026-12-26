@@ -4,17 +4,21 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
-import { asked, formsOf, inWords, moveAt, stepLink } from '../js/lib/next-move.js';
+import { asked, formsOf, inWords, moveAt, stepLink, turnWords } from '../js/lib/next-move.js';
+import { BELT_KEY } from '../js/lib/my-belt.js';
+import { makePractice, TODAY_KEY } from '../js/lib/today.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const html = read('next-move.html'), forms = formsOf(JSON.parse(read('data/next-move.json'))), KEY = 'tkdflow.next-move.v1', PLAN = 'tkdflow.practicePlan.v1';
 const until = async (ok, what) => { for (let i = 0; i < 1000; i++) { if (ok()) return; await new Promise((done) => setTimeout(done, 5)); } assert.fail(`never happened: ${what}`); };
 
 let close = null;
-async function page(t, { url = '/next-move.html', session = {}, plan = null, state = null, storage = true, missing = false } = {}) {
+async function page(t, { url = '/next-move.html', session = {}, local = {}, plan = null, state = null, storage = true, missing = false, line = false } = {}) {
   close?.();
   const env = installDom({ url: `https://tkdflow.com${url}`, session }), { doc, win } = env, asked = [];
   if (plan) globalThis.localStorage.setItem(PLAN, JSON.stringify(plan));
+  for (const [key, value] of Object.entries(local)) globalThis.localStorage.setItem(key, JSON.stringify(value));
+  if (line) parseInto(doc, doc.body, '<nav class="today-line"></nav>');   // js/today-line.js has put its line there before the page's own script runs
   parseInto(doc, doc.body, html.slice(html.indexOf('<main'), html.indexOf('</main>') + 7));
   const saved = ['history', 'fetch', 'scrollTo', 'Image'].map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]);
   close = () => { close = null; env.restore(); for (const [name, d] of saved) if (d) Object.defineProperty(globalThis, name, d); else delete globalThis[name]; };
@@ -60,17 +64,33 @@ test('an address opens the form and the part, ready to start; Start asks for the
   assert.match(p.text('nm-before-words'), /You just did.*Left knifehand strike/); assert.equal(p.buttons().length, 3); assert.ok(p.$('nm-page').hidden && !p.$('nm-round').hidden);
 });
 
+test('“Which form?” begins with the form of the visitor’s belt; the address and an open round of this tab go before it, a round that is over and the form studied last come after it', async (t) => {
+  const studied = { 'tkdflow.learning.browser.v1': { version: 1, records: [{ form_id: 'koryo', saved: false, practised: false, last_pose: 3, pose_count: 20, studied_at: '2026-11-20T10:00:00Z', updated_at: '2026-11-20T10:00:00Z' }] } };
+  const belt = (id, form) => ({ [BELT_KEY]: { belt: id, ...(form && { form }) } }), items = [{ n: 3, options: moveAt(forms.find((f) => f.id === 'taegeuk-2'), 3).pairs[0].concat(3) }];
+  const kept = { [KEY]: JSON.stringify({ v: 1, round: { choice: { form: 'taegeuk-2', part: 2, way: 'mixed' }, items, at: 0, only: false } }) };
+  const over = { [KEY]: JSON.stringify({ v: 1, round: { choice: { form: 'taegeuk-2', part: 2, way: 'mixed' }, items: [{ ...items[0], picked: 3 }], at: 1, only: false } }) };
+  for (const [what, wants, options] of [
+    ['nothing known', 'taegeuk-1 1', {}], ['studied last', 'koryo 1', { local: studied }], ['the belt', 'dan-gun 1', { local: { ...studied, ...belt('itf-yellow') } }], ['another form of the school', 'taegeuk-4 1', { local: belt('wt-green', 'taegeuk-4') }],
+    ['a belt of ATA', 'songahm-1 1', { local: belt('ata-white') }], ['a belt whose form has no lesson: the last one before it', 'joong-gun 1', { local: { ...studied, ...belt('itf-red') } }], ['the address', 'do-san 1', { url: '/next-move.html?form=do-san', local: belt('itf-yellow') }],
+    ['the round of this tab', 'taegeuk-2 2', { session: kept, local: belt('itf-yellow') }], ['the address before that', 'do-san 1', { url: '/next-move.html?form=do-san', session: kept, local: belt('itf-yellow') }],
+    // A round that is over is one of the things practiced last: a belt goes before it, but the part and the way stay if it was with the form of this belt.
+    ['a round that is over', 'taegeuk-2 2', { session: over, local: studied }], ['the belt before that', 'dan-gun 1', { session: over, local: belt('itf-yellow') }], ['over, with the form of the belt', 'taegeuk-2 2', { session: over, local: belt('wt-yellow-green') }]]) {
+    const p = await page(t, options); await until(() => !p.$('nm-setup').hidden, 'the choice'); assert.equal(`${p.$('nm-form').value} ${p.$('nm-part').value}`, wants, what);
+    if (options.session) assert.ok(p.$('nm-way-mixed').checked === wants.startsWith('taegeuk-2'), what);
+  }
+});
+
 test('a screen reader is put on the question, which names the move before it; each answer has its full words, and the pictures have none', async (t) => {
   const p = await begin(t, { url: '/next-move.html?form=taegeuk-3&part=2' }), form = forms.find((f) => f.id === 'taegeuk-3');
   assert.equal(p.doc.activeElement, p.$('nm-question')); assert.equal(p.text('nm-question'), 'Question 1 of 6. You just did: Left knifehand strike. What comes next?');
   assert.equal(p.$('nm-before-words').closest('[aria-hidden="true"]') !== null, true, 'the same words are not read twice');
-  for (const b of p.buttons()) { const move = moveAt(form, Number(b.dataset.n)); assert.equal(b.querySelector('.nm-words').textContent, move.name + (move.turn ? `, ${move.turn}` : '')); assert.equal(b.querySelector('img').getAttribute('alt'), ''); }
+  for (const b of p.buttons()) { const move = moveAt(form, Number(b.dataset.n)); assert.equal(b.querySelector('.nm-words').textContent, move.name + (move.turn ? `, ${turnWords(move.turn)}` : '')); assert.equal(b.querySelector('img').getAttribute('alt'), ''); }
   assert.doesNotMatch(html.match(/<section class="nm-round"[^]*?<\/section>/)[0], /role="status"|aria-live/);
 });
 
 test('right: one word, the move, and Next; the page waits for the visitor', async (t) => {
   const p = await begin(t, { url: '/next-move.html?form=taegeuk-1&part=1' }); p.answer();
-  assert.match(p.text('nm-verdict'), /^Yes: Left low block, Turn left 90°\.$/); assert.equal(p.text('nm-more'), ''); assert.equal(p.doc.activeElement, p.$('nm-verdict')); assert.ok(p.$('nm-ask').hidden);
+  assert.match(p.text('nm-verdict'), /^Yes: Left low block, Quarter turn left\.$/); assert.equal(p.text('nm-more'), ''); assert.equal(p.doc.activeElement, p.$('nm-verdict')); assert.ok(p.$('nm-ask').hidden);
   await new Promise((done) => setTimeout(done, 1800)); assert.equal(p.round().at, 0); p.press('nm-next'); assert.equal(p.round().at, 1); assert.equal(p.doc.activeElement, p.$('nm-question'));
 });
 
@@ -189,6 +209,30 @@ test('without storage a round works; without the file the page says so; without 
   let p = await page(t, { storage: false }); await ready(p); p.start(); assert.equal(p.buttons().length, 3); p.key('1'); assert.ok(!p.$('nm-told').hidden);
   p = await page(t, { missing: true }); await until(() => /did not arrive/.test(p.text('nm-wait')), 'a message'); assert.ok(p.$('nm-setup').hidden);
   assert.match(html, /<noscript>[^]*href="\/companions\.html"[^]*<\/noscript>/); assert.match(html, /<form[^>]*id="nm-setup" hidden/); assert.match(read('js/load-check.js'), /#nm-wait/);
+});
+
+/** The parts of the choice in their order, and whether each stands in the fold. */
+const PARTS = ['nm-form', 'nm-part', 'nm-way-start', 'nm-auto', 'nm-length', 'nm-start'], inside = (el) => el.children.flatMap((child) => [child, ...inside(child)]);
+const order = (p) => inside(p.$('nm-setup')).filter(({ id }) => PARTS.includes(id)).map((el) => (el.closest('details') ? `(${el.id})` : el.id)).join(' ');
+test('as a step of “Practice now” Start comes first, with what is asked about, and the choice is folded below; everywhere else nothing changes', async (t) => {
+  const choice = { minutes: 20, form: { id: 'taegeuk-3', name: 'Taegeuk 3' }, part: 2 }, all = makePractice(choice, '2026-12-26'), at = all.steps.findIndex(({ href }) => href.startsWith('/next-move.html')), url = all.steps[at].href;
+  const open = async (options) => { const p = await page(t, options); await ready(p); return p; }, practice = (more = {}) => ({ [TODAY_KEY]: { ...all, at, ...more } });
+  const usual = 'nm-form nm-part nm-way-start nm-auto nm-start nm-length', p = await open({ url, local: practice(), line: true });
+  assert.equal(order(p), 'nm-length nm-start (nm-form) (nm-part) (nm-way-start) (nm-auto)'); assert.ok(!p.$('nm-fold').hasAttribute('open')); assert.equal(p.$('nm-fold').querySelector('summary').textContent, 'Change something');
+  assert.equal(p.text('nm-length'), '6 questions: Taegeuk 3 (Sam Jang), part 2, move by move.'); assert.equal(p.$('nm-form').value, 'taegeuk-3'); assert.equal(p.$('nm-part').value, '2');
+  // what is chosen in the fold is what the sentence says and what Start asks
+  p.$('nm-part').value = '0'; p.$('nm-way-mixed').checked = true; p.$('nm-setup').dispatchEvent(p.env.event('change', { bubbles: true })); assert.equal(p.text('nm-length'), '10 questions: Taegeuk 3 (Sam Jang), the whole form, mixed.');
+  p.start(); assert.deepEqual(p.round().choice, { form: 'taegeuk-3', part: 0, way: 'mixed' });
+  p.$('nm-resume').scrollIntoView = () => {}; p.press('nm-stop'); assert.equal(p.doc.activeElement, p.$('nm-start'), 'not on a field that is folded away');
+  for (const [what, options] of [['no practice', { url }], ['its line is not there: it was left', { url, local: practice({ left: true }) }], ['other settings than those of the step', { url: '/next-move.html?form=koryo&part=1', local: practice(), line: true }],
+    ['another step is open', { url, local: practice({ at: 0 }), line: true }], ['not readable', { url, local: { [TODAY_KEY]: 'x' }, line: true }]]) {
+    const other = await open(options); assert.equal(order(other), usual, what); assert.equal(other.$('nm-fold'), null, what); assert.match(other.text('nm-length'), /^\d+ questions\.$/, what);
+  }
+});
+
+test('beside the start for a class the page says what to choose and how two teams play', () => {
+  const box = html.match(/<form class="nm-setup"[^]*?<\/form>/)[0], line = /<p class="nm-class">([^<]*)<\/p>/.exec(box);
+  assert.ok(line.index > box.indexOf('id="nm-start-full"')); assert.match(line[1], /class.*the whole form, mixed.*[Tt]wo teams.*in turns.*on paper/, 'mixed: ten questions, while the whole form in its order can be “a long round”'); assert.match(html, /<option|id="nm-part"/);
 });
 
 test('the ways to it: practice, footer, resources, every lesson and text version with its form, and the end of “Which move is this?”', () => {

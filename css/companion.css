@@ -20,6 +20,26 @@
 .cp-paper input { flex: none; width: 20px; height: 20px; accent-color: var(--red); }
 .cp-main { max-width: 760px; padding-top: 24px; padding-bottom: 56px; }
 .cp-note { color: var(--gray-600); line-height: 1.6; margin-bottom: 20px; }
+/* companions.html: the kinds of sheets, each with how many it takes. */
+.cp-kinds { list-style: none; display: grid; gap: 2px 36px; margin: 8px 0; padding: 0; color: rgba(255,255,255,.86); line-height: 1.5; }
+.cp-kinds strong { color: var(--white); }
+@media (min-width: 700px) { .cp-kinds { grid-template-columns: max-content max-content; } }
+/* A parent often knows only the belt: on a phone the question about it stands on the first screen. */
+@media screen and (max-width: 480px), screen and (max-height: 480px) { .page-hero.cp-all-hero { padding: 18px 0 16px; } .cp-all-hero .section-label { display: none; } }
+/* “Do you know only your belt?” Its room is there before the script shows it. All answers lie in one place, so that it is as high as the longest one:
+   whichever is shown, the list below does not move. */
+.cp-belt { display: grid; gap: 10px 24px; margin-bottom: 20px; padding: 12px 16px 14px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--off-white); line-height: 1.6; }
+.cp-belt[hidden] { display: grid !important; visibility: hidden; }
+@media (scripting: none) { .cp-belt[hidden] { display: none !important; } }
+.cp-belt label { display: block; margin-bottom: 4px; font-weight: 700; color: var(--navy); }
+.cp-belt select { width: 100%; min-height: 44px; }
+.cp-belt-answer { display: grid; align-items: start; }
+.cp-belt-answer > * { grid-area: 1 / 1; min-width: 0; }
+.cp-belt-answer > [hidden] { display: block !important; visibility: hidden; }
+.cp-belt-answer .btn:not(:hover):not(:active) { transition: none; }   /* buttons fade, and this one would stand on the next answer for a quarter of a second */
+.cp-belt-answer p a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+.cp-belt-answer .btn { min-height: 44px; margin-top: 7px; }
+@media (min-width: 700px) { .cp-belt { grid-template-columns: 260px minmax(0, 1fr); } }
 .cp-print-url, .cp-code, .cp-lacks, .cp-paper-note, .cp-no, .cp-sheet-no, .cp-sheet-line { display: none; }   /* only on paper */
 .cp-about, .cp-news { line-height: 1.6; margin-bottom: 20px; }
 .cp-main h2 { font-size: clamp(1.25rem, 3vw, 1.5rem); margin: 8px 0 10px; }
@@ -140,21 +160,25 @@ ul.judged-points a + a::after, ul.judged-books a::after { content: ''; position:
 .cp-index-group { margin-top: 24px; }
 .cp-index { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .cp-index li { padding: 10px 12px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); overflow-wrap: anywhere; }
+.cp-index-belt { display: block; color: var(--gray-800); }
+.cp-index [lang="ko"] { word-break: keep-all; }   /* with large letters “태극 3장” breaks between the words only */
 .cp-index-meta { display: block; font-size: .86rem; color: var(--gray-600); }
+.cp-note-end { margin: 28px 0 0; }
 .cp-more { margin-top: 28px; color: var(--gray-600); }
 
 @media print {
   @page { margin: 10mm 14mm; }
-  .skip-link, .navbar, .footer, [data-print], .cp-actions, .cp-more, .cp-poses-head .btn, .cp-test, .cp-bar, .cp-result { display: none !important; }
+  .skip-link, .navbar, .footer, [data-print], .cp-actions, .cp-belt, .cp-more, .cp-poses-head .btn, .cp-test, .cp-bar, .cp-result { display: none !important; }
   /* In rem: a reader who has chosen larger letters gets larger ones on paper too, all of them. The charts below have fixed sizes, because their
      sheets are laid out for them; whoever wants those larger takes “Large print”. 1rem is 12pt. */
   body { background: #fff; color: #000; font-size: .917rem; }
   .page-hero, .cp-hero { background: none !important; color: #000; padding: 0 0 3pt; }
   .cp-index li { break-inside: avoid; page-break-inside: avoid; }
-  .cp-hero :is(h1, p, span, a) { color: #000 !important; }
+  .cp-hero :is(h1, p, span, a, li, strong) { color: #000 !important; }
   .cp-hero .container { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10pt; max-width: none; padding: 0; }
   .cp-hero .section-label { display: none; }
   .cp-hero h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+  .cp-kinds { flex: 1 0 100%; }
   .cp-hero .cp-meta-line { max-width: none; margin-top: 0; font-size: .75rem; line-height: 1.35; }
   .cp-main { max-width: none; padding: 0; }
   .cp-print-url { display: block; font-size: .75rem; margin-bottom: 6pt; }

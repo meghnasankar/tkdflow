@@ -6,7 +6,7 @@ export function shuffled(list, random = Math.random) {
   for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
   return out;
 }
-/** One pair in a round: `right` is the place of the right picture, 0 or 1, `picked` the place that was chosen. */
+/** One pair in a round: `right` is the place of the right picture, 0 or 1, `picked` the place that was chosen as the one with the mistake. */
 export const itemOf = (id, random = Math.random) => ({ id, right: random() < 0.5 ? 0 : 1, picked: null });
 
 /**
@@ -28,6 +28,8 @@ export function apart(list) {
   }
   return out;
 }
+/** A round from the time when the question was “Which one is right?”: the answer that was right then is the other picture now, and so is the one that was not. */
+export const turned = (old) => ({ ...old, items: old.items.map((item) => (item.picked === null ? item : { ...item, picked: 1 - item.picked })) });
 /** A round kept in the tab, if every part of it still makes sense, else null. */
 export function fitting(old, pairs) {
   const place = (n) => n === 0 || n === 1, known = new Set(pairs.map((p) => p.id));

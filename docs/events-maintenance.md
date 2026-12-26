@@ -76,6 +76,8 @@ The search box reads names, places, organizations and disciplines, and also days
 
 The line under the count says which days are shown (`daysInWords` in `js/lib/events.js`), or that there is no such day ("April 31"). It says nothing when no event is found and something else than days was asked for as well, because it would read as if nothing took place on those days. Not read: "weekend of March 20", "today" and "tomorrow".
 
+Some words of parents cannot be answered by the list, because it says nothing about them: who may enter (a beginner, a belt, an age), what it costs, how big an event is, and what there is for spectators. `MISSED` in `js/lib/events.js` has these words. When such a search finds nothing, the page says what the list does not say, and leads to the part of the first tournament guide that answers it (`ANSWERS` in `js/pages/events.js`). If there is more in the search ("kids sparring Ohio"), a button offers the events for the rest ("sparring Ohio"). A test fails when a price comes into the list, because the page says that it has none. "Local tournament" finds the local and regional events of every country, and the page says that these are not the ones nearby.
+
 ## Weekly process
 
 1. Read local instructions. Inspect `main` and the worktree before editing. The user's main checkout may contain unrelated pending work; publish from a clean independent release checkout, preserving that work.

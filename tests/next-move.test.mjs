@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { FILE, apart, buildNextMove, movesOf, render, sideOf, techniqueOf, wrongFor } from '../scripts/build-next-move.mjs';
 import { companion, lessonMotion, lessons } from '../scripts/build-companions.mjs';
 import { linkedPart, partsOf } from '../js/lib/form-parts.js';
-import { ROUND, addressOf, answer, asked, formsOf, fromAddress, inWords, knownAtOnce, lastStudied, linkWords, makeRound, missed, moveAt, picture, placeWords, poseLink, stepLink, total, usable } from '../js/lib/next-move.js';
+import { ROUND, addressOf, answer, asked, formsOf, fromAddress, inWords, knownAtOnce, lastStudied, linkWords, makeRound, missed, moveAt, picture, placeWords, poseLink, stepLink, total, turnWords, usable } from '../js/lib/next-move.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const data = JSON.parse(read(FILE)), forms = formsOf(data), formOf = (id) => forms.find((form) => form.id === id);
@@ -57,6 +57,18 @@ test('what may stand side by side: the other side and another direction, but not
   assert.ok(!apart(move('Left low block', 'Turn left 90°'), move('Low block + middle punch', 'Turn left 90°'), 'wt'), 'the second begins with the first');
   assert.ok(!apart(move('Left measuring punch'), move('Left middle punch'), 'itf')); assert.ok(!apart(move('Left inside block'), move('Left backfist'), 'wt'));
   assert.ok(!apart(move('Right #2 front kick'), move('Right #4 front kick'), 'ata')); assert.ok(!apart(move('Left punch', '', { also: 'middle punch' }), move('Left reverse punch', '', { also: 'middle punch' }), 'ata'));
+});
+
+test('turns are said in words that a child knows, in every form; only the two that have no such name keep their degrees, and answers side by side never sound the same', () => {
+  assert.deepEqual(['Turn left 90°', 'Turn right 180°', 'Turn left 270°', 'Turn right 360°', 'Turn right 45°', 'Turn left 135°', ''].map(turnWords),
+    ['Quarter turn left', 'Half turn right', 'Three-quarter turn left', 'Full turn right', 'Small turn right (45°)', 'More than a quarter turn left (135°)', '']);
+  assert.equal(inWords({ name: 'Left low block', also: '', turn: 'Turn left 90°' }), 'Left low block, quarter turn left');
+  let turns = 0;
+  for (const form of forms) for (const move of form.moves) {
+    if (move.turn) { turns++; assert.match(turnWords(move.turn), /^(Quarter|Half|Three-quarter|Full) turn (left|right)$|^(Small|More than a quarter) turn (left|right) \((45|135)°\)$/, `${form.id} ${move.n}: ${move.turn}`); }
+    for (const pair of move.pairs) { const said = [move.n, ...pair].map((n) => inWords(moveAt(form, n))); assert.equal(new Set(said).size, 3, `${form.id} ${move.n}: ${said.join(' | ')}`); }
+  }
+  assert.ok(turns > 200, `${turns} turns`);
 });
 
 test('wrong answers are mistakes that people make: the same move with the other side or another turn is offered wherever the form has it, unless that is the move just done', () => {

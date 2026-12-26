@@ -1,7 +1,7 @@
 /* Shape checks for the JSON content files. Used by the pages (to show a
-   clear error instead of a broken panel) and by `npm test`. */
+   clear error instead of a broken panel) and by `npm test`. The one for the events is in events.js: many pages check the forms, and the
+   calendar's own rules are ten times as much as this file. */
 import { formRecordProblem } from './catalog.js';
-import { eventRecordProblem, isCalendarDate } from './events.js';
 
 export function validateForms(d) {
   if (!Array.isArray(d)) return 'expected a list of forms';
@@ -25,10 +25,4 @@ export function validateCommunity(d) {
     }
   }
   return null;
-}
-
-export function validateEvents(d) {
-  if (!d || !Array.isArray(d.events)) return 'expected { events: [...] }';
-  if (!isCalendarDate(d.lastReviewed)) return 'lastReviewed must be a real date (YYYY-MM-DD)';
-  return d.events.map(eventRecordProblem).find(Boolean) || null;
 }

@@ -66,7 +66,7 @@ test('pages without the lesson’s data name the same places, from a table made 
 });
 
 test('no page shows the number of a pose beside the movement; addresses and anchors keep it', () => {
-  const pages = ['', 'companions/', 'techniques/'].flatMap((dir) => readdirSync(new URL('../' + (dir || '.'), import.meta.url)).filter((n) => n.endsWith('.html')).map((n) => dir + n));
+  const pages = ['', 'belts/', 'companions/', 'techniques/'].flatMap((dir) => readdirSync(new URL('../' + (dir || '.'), import.meta.url)).filter((n) => n.endsWith('.html')).map((n) => dir + n));
   assert.ok(pages.length > 80);
   for (const file of pages) assert.doesNotMatch(plain(read(file)), /\bposes? \d|\b\d+ (?:study |lesson )?poses\b/i, file);
   for (const f of forms) {

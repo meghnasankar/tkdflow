@@ -96,15 +96,16 @@ test('half of the word “green” finds the green belt forms, not the “degree
   const found = (q) => forms.filter((f) => matchesQuery(f, q)).map((f) => f.id), green = found('green');
   assert.deepEqual(green, ['taegeuk-3', 'taegeuk-4', 'won-hyo', 'yul-gok']);
   for (const q of ['gre', 'gree']) assert.deepEqual(found(q), green, q);
-  const dan = forms.filter((f) => /\bDan\b/.test(f.beltLabel)).map((f) => f.id);
+  const dan = forms.filter((f) => /\bDan\b/.test([f.beltLabel, ...f.tags].join(' '))).map((f) => f.id);   // Taegeuk 8 too: “Pre-Dan” is a tag on its card
   assert.ok(dan.length > 4);
   for (const q of ['deg', 'degre', 'degree']) assert.deepEqual(found(q), dan, q);
   for (const q of ['1st degree', '1stdegree', 'first degree', 'black belt 1st degree']) assert.deepEqual(found(q), found('1st dan'), q);
 });
 
-test('a grade typed letter by letter never empties the list on the way', () => {
+test('a grade or a stripe typed letter by letter never empties the list on the way', () => {
   const found = (q) => forms.filter((f) => matchesQuery(f, q)).map((f) => f.id);
-  for (const q of ['2nd degree', 'red degree', 'black degree', 'second degree', 'eighth kup', '8th kup', 'eighth geup', 'sixth keup form', '1st dan', '3rd dan poomsae']) {
+  for (const q of ['2nd degree', 'red degree', 'black degree', 'second degree', 'eighth kup', '8th kup', 'eighth geup', '7th geup', 'sixth keup form', '1st dan', '3rd dan poomsae',
+    'yellow belt green stripe', 'yellow belt with a green stripe', 'white belt yellow stripe', 'green belt with blue stripe', 'red belt black stripe', 'blue belts with a red stripe']) {
     const end = found(q);
     assert.ok(end.length, q);
     for (let n = 1; n <= q.length; n++) {

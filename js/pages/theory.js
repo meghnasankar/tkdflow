@@ -1,10 +1,12 @@
 /* "Theory questions for your belt test" (theory.html): the choice of style and form, a round of ten questions, its end, and the sheet for
    paper. js/lib/theory.js makes the questions and holds the rules; this file shows them.
    After each press the focus goes to the text that is new, so a screen reader reads it once and no live region is needed. */
+import { sayOtherForm } from '../lib/belt-choice.js';
 import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
 import { sayLost } from '../lib/lost-files.js';
 import { hearButton, hush, onKoreanVoice } from '../lib/say-korean.js';
+import { beltForm, beltStyle, followBelt } from '../lib/my-belt.js';
 import { STYLES, saveStyle, savedStyle } from '../lib/word-practice.js';
 import { allQuestions, answerText, answered, askAs, isDone, keptRound, makeSheet, mark, missedOf, placeOf, questionsFor, sheetNumber, shortName, startRound, scrollFor } from '../lib/theory.js';
 
@@ -25,27 +27,31 @@ const written = ({ text, ko, or }) => [text, ko && [' ', h('span', { class: 'th-
 /* ── The choice ── */
 const formsOf = (style) => data.forms.filter((f) => f.org === style), formId = () => $('th-form').value, formNow = () => data.forms.find((f) => f.id === formId());
 const wayNow = () => ($('th-way-choose').checked ? 'choose' : 'say');
-/** Takes a style, and its first form if the one asked for is not one of its own. */
+/** Takes a style, and the form asked for. If that is not one of its own: the form of the remembered belt, else the first one. */
 function useStyle(next, form = '') {
   org = next; const forms = formsOf(org);
   replaceChildren($('th-form'), forms.map((f) => h('option', { value: f.id }, `${shortName(f)}, ${f.usual}`)));
-  $('th-form').value = forms.some((f) => f.id === form) ? form : forms[0].id;
+  const has = (id) => forms.some((f) => f.id === id);
+  $('th-form').value = has(form) ? form : beltForm(has) || forms[0].id;
   $(`th-org-${org}`).checked = true; $('th-rest').hidden = false; $('th-first').hidden = true;
   useForm();
   if (paper) { paper = false; $('th-print-title').scrollIntoView(); }
 }
 function useForm() {
-  questions = questionsFor(data, glossary, org, formId()); mixSheet();
+  questions = questionsFor(data, glossary, org, formId()); mixSheet(); sayOtherForm($('th-form-say'), formId());
   $('th-all-link').href = `${address()}&all=1`; $('th-all-link').textContent = `All ${allQuestions(questions, data.forms).total} questions and answers`;
 }
 /** The address names what is chosen, so that it can be sent to a class. */
 const address = () => `${location.pathname}?org=${org}&form=${formId()}`;
 function share() { history.replaceState(history.state, '', address()); }
-/** The style and form of the address, else the style this browser remembers from the word pages. Nothing else can say it: then only the first question stands there. */
+/** The style and form of the address, else the style of the remembered belt, else the one this browser remembers from the word pages. Nothing else can say it:
+ *  then only the first question stands there. ATA has no questions here: with such a belt nothing is chosen, whatever was pressed on the word pages. */
 function fromAddress() {
-  const params = new URLSearchParams(location.search), form = data.forms.find((f) => f.id === params.get('form')), asked = params.get('org')?.trim().toLowerCase();
-  const style = Object.hasOwn(STYLES, asked) ? asked : form?.org || savedStyle(storage());
-  if (style) useStyle(style, form?.id);
+  const params = new URLSearchParams(location.search), form = data.forms.find((f) => f.id === params.get('form')), asked = params.get('org')?.trim().toLowerCase(), belt = beltStyle();
+  const style = Object.hasOwn(STYLES, asked) ? asked : form?.org || (belt ? (Object.hasOwn(STYLES, belt) ? belt : '') : savedStyle(storage()));
+  if (style) { useStyle(style, form?.id); return; }
+  for (const id of Object.keys(STYLES)) $(`th-org-${id}`).checked = false;   // after Back the browser can mark one again, and a marked one sends no change
+  if (belt === 'ata') $('th-first').textContent = 'There are no ATA questions here, only those of WT and ITF.';
 }
 
 /* ── All of them, to read ──
@@ -212,5 +218,6 @@ async function init() {
   listen();
   onKoreanVoice((found) => { voice = found; });
   if (!restore()) { fromAddress(); root.classList.toggle('th-paper', !!org); }
+  followBelt();
 }
 init();

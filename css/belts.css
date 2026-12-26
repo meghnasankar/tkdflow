@@ -1,4 +1,5 @@
-/* Taekwondo belts in order. Builds on content.css and tournament.css; on paper only the list of a style remains, one sheet for each. */
+/* Taekwondo belts in order (.bo-). Builds on content.css and tournament.css; on paper only the list of a style remains, one sheet for each.
+   Below it the pages of the single belts, belts/*.html (.bp-), which have only styles.css besides. */
 .page-hero.bo-hero { padding: 32px 0 26px; }
 .bo-hero h1 { font-size: min(clamp(1.7rem, 4vw, 2.5rem), 14.5vw); }   /* “Taekwondo” in one piece with very large letters */
 .bo-main { padding-top: 20px; }
@@ -22,6 +23,11 @@
 .bo-name strong { margin-right: 8px; color: var(--navy); font-size: 1.08rem; }
 .bo-grade { color: var(--gray-600); }
 .bo-form { color: var(--gray-600); line-height: 1.75; }
+/* The whole row opens the page of its belt, the name of the form its lesson: a finger needs more than one line of text. */
+.bo-list li { position: relative; scroll-margin-top: 90px; }
+@media screen { .bo-list li:target { background: var(--gold-light); box-shadow: -10px 0 var(--gold-light), 10px 0 var(--gold-light); } }   /* a link leads here for a belt without a page of its own */
+.bo-name a::after { content: ""; position: absolute; inset: 0; }
+.bo-form a { position: relative; z-index: 1; padding-block: 3px; }
 .content-section > .bo-under { margin-top: 10px; font-size: .95rem; }
 .bo-print { display: none; }
 [data-belts] .bo-print { display: block; margin-top: 14px; }
@@ -66,9 +72,123 @@
   .bo-tabs a { padding-inline: 6px; }
 }
 
+/* ── The page of one belt ── */
+.bp-hero { padding: 6px 0 14px; }
+.bp-hero h1 { font-size: min(clamp(1.6rem, 5vw, 2.6rem), 10vw); overflow-wrap: break-word; text-wrap: balance; }   /* 10vw: with letters at 200 % no word breaks on a small phone */
+.page-hero.bp-hero p { max-width: none; margin: 0; color: var(--white); }
+.bp-back a { display: inline-block; padding: 10px 0; color: var(--white); font-size: .92rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.page-hero.bp-hero .bp-belt { display: flex; align-items: center; gap: 14px; margin-top: 8px; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.bp-belt .bo-belt { flex: 0 0 min(9.5rem, 42%); }
+.bp-belt .bo-edge { stroke: var(--white); }   /* a black line would not show on the dark ground */
+
+.bp-main { max-width: 860px; padding-top: 14px; padding-bottom: 56px; line-height: 1.6; }   /* as wide as the list of the belts, so that both begin at the same edge */
+.bp-lead strong { white-space: nowrap; }   /* “Taegeuk 3” and “Joong-Gun” in one piece */
+.bp-main h2 { margin: 32px 0 8px; font-size: clamp(1.3rem, 3vw, 1.6rem); }
+.bp-main section > p + :is(p, ul), .bp-main section > :is(ul, ol, dl) + p { margin-top: 10px; }
+.bp-main a:where(:not(.btn)) { color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.bp-main p a:where(:not(.btn)) { padding-block: 3px; }
+.bp-main ul, .bp-main ol { margin: 0; padding: 0; list-style: none; }
+
+/* The form, or the first moves, with the one filled button of the page. */
+.bp-card { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); align-items: center; gap: 12px 16px; margin-top: 14px; padding: 14px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); box-shadow: var(--shadow-sm); }
+.bp-card img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.bp-main .bp-card h2 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
+.bp-card h2 span { color: var(--gray-600); font-size: .92rem; font-weight: 500; }
+.bp-card h2 > span { display: block; }
+.bp-card p { margin-top: 2px; color: var(--gray-600); font-size: .92rem; line-height: 1.4; }
+.bp-card .btn { grid-column: 1 / -1; justify-content: center; min-height: 48px; text-align: center; }
+.bp-main > section .bp-card, .bp-main > .bp-card ~ .bp-card { margin-top: 32px; }
+@media (max-width: 12.5em) { .bp-card { grid-template-columns: minmax(0, 1fr); } }   /* very large letters: beside the picture “Taegeuk” would be cut in two */
+.bp-main [lang="ko"] { word-break: keep-all; }
+
+/* The link to this page, for a class or its parents. Its room is there before the script shows it, and so is a line for what the press has done. */
+.bp-share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 -16px; line-height: 1.6; }
+.bp-share .btn { min-height: 44px; }
+.bp-share span { flex: 1 1 14em; min-height: 1.6em; color: var(--gray-600); overflow-wrap: anywhere; }   /* a long address, where copying is refused */
+@media screen { .bp-share[hidden] { display: flex !important; visibility: hidden; } }
+@media screen and (max-width: 24em) { .bp-share [hidden] { display: flex !important; visibility: hidden; } }   /* here the second button has a row of its own */
+@media (scripting: none) { .bp-share[hidden] { display: none !important; } }
+
+/* What is new, as in the lesson (css/lesson.css). */
+.form-news { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 10px 20px; }
+.form-news dt { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--gray-600); font-weight: 700; }
+.form-news li { line-height: 1.45; }
+.form-news a { display: inline-block; padding: 4px 0; }
+.bp-main .form-news .form-news-more { margin-left: 8px; font-size: .85rem; font-weight: 400; color: var(--gray-600); }
+
+/* The first moves, with their pictures. */
+.bp-moves { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(6.4rem, 100%), 1fr)); gap: 10px; }
+.bp-moves a { display: block; height: 100%; padding-bottom: 8px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); overflow: hidden; font-size: .92rem; line-height: 1.3; text-align: center; }
+.bp-moves img { display: block; width: 100%; height: auto; margin-bottom: 6px; }
+.bp-moves span { display: block; padding: 0 4px; }
+@media (min-width: 640px) { .bp-moves { grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); } }
+
+/* Links with a few words about what is behind them: each one a finger high, the words too. */
+.bp-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0 24px; }
+.bp-ways a { display: block; height: 100%; padding: 9px 0; border-bottom: 1px solid var(--gray-200); line-height: 1.4; }
+.bp-main .bp-ways a { text-decoration: none; }
+.bp-ways strong { display: block; text-decoration: underline; text-underline-offset: 2px; }
+.bp-ways span { color: var(--gray-600); font-weight: 400; font-size: .92rem; }
+.bp-parts li { padding: 9px 0; border-bottom: 1px solid var(--gray-200); line-height: 1.45; }
+.bp-parts a { display: inline-block; padding: 4px 0; }
+.bp-parts span { display: block; color: var(--gray-600); }
+
+/* The forms of the black belts. */
+.bp-forms li { display: grid; grid-template-columns: clamp(96px, 30%, 180px) minmax(0, 1fr); align-items: start; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--gray-200); }
+.bp-forms img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.bp-forms h3 { font-size: 1.05rem; line-height: 1.35; }
+.bp-forms h3 a { display: inline-block; padding: 3px 0; color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; }
+.bp-forms h3 span { color: var(--gray-600); font-weight: 500; }
+.bp-forms p { color: var(--gray-600); font-size: .95rem; }
+
+/* The belts before and after. */
+.bp-belts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 12px; }
+.bp-belts li { padding: 12px 14px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); }
+.bp-belts li > :is(a, div) { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 14px; line-height: 1.4; }
+.bp-main .bp-belts li > a { margin: -12px -14px; padding: 12px 14px; text-decoration: none; }
+.bp-belts li span { color: var(--gray-600); font-weight: 400; font-size: .92rem; }
+.bp-belts li > :is(a, div) > span > :is(strong, span) { display: block; }
+.bp-belts strong { color: var(--navy); font-size: 1rem; }
+.bp-belts a strong { color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; }
+.bp-belts .bp-way { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.bp-belts li > p { margin-top: 8px; font-size: .92rem; line-height: 1.6; }
+.bp-source { margin-top: 24px; font-size: .92rem; }
+
+/* “This is my belt”. The room is kept while the script is on its way, so that the end of the page does not jump. */
+.bp-mine { margin-top: 28px; padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--off-white); }
+.bp-main .bp-mine h2 { margin-top: 0; font-size: 1.15rem; }
+.bp-mine .btn { min-height: 44px; margin: 0 8px 8px 0; }
+.bp-mine summary { min-height: 44px; padding: 10px 0; color: var(--navy); font-weight: 600; cursor: pointer; }
+.bp-mine label { font-weight: 600; margin-right: 8px; }
+.bp-mine .select-input { width: auto; max-width: 100%; min-height: 44px; }
+@media screen and (scripting: enabled) { .bp-mine[hidden] { display: block !important; visibility: hidden; } }
+.bp-address { display: none; }   /* only on paper */
+
+@media (min-width: 640px) {
+  .bp-card { grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 24px; }
+  .bp-card img { grid-row: 1 / 3; }
+  .bp-card > div { align-self: end; }
+  .bp-card .btn { grid-column: 2; align-self: start; justify-self: start; }
+  .bp-main .bp-card h2 { font-size: 1.35rem; }
+  .bp-share { margin-bottom: 0; }   /* the words stand beside the buttons here */
+}
+/* A phone held sideways: the belt beside the heading, so that the button is still on the first screen. */
+@media (min-width: 640px) and (max-height: 430px) {
+  .bp-hero { padding: 0 0 8px; }
+  .bp-hero .container { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+  .bp-back { width: 100%; }
+  .bp-back a { padding: 8px 0 4px; }
+  .bp-hero h1 { font-size: 1.5rem; }
+  .page-hero.bp-hero .bp-belt { margin: 0; }
+  .bp-belt .bo-belt { flex-basis: 7rem; }
+  .bp-main { padding-top: 8px; }
+  .bp-card { grid-template-columns: 176px minmax(0, 1fr); row-gap: 8px; margin-top: 8px; padding: 10px; }
+  .bp-card[aria-labelledby="bp-first"] { grid-template-columns: 112px minmax(0, 1fr); }   /* its picture is a square */
+}
+
 @media print {
   @page { margin: 12mm; }
-  header, footer, .skip-link, .page-hero, .bo-tabs, .bo-help, .bo-questions, .bo-sources, .bo-style > :not(.bo-paper), [data-belts] .bo-print { display: none !important; }
+  header, footer, .skip-link, .bo-hero, .bo-tabs, .bo-help, .bo-questions, .bo-sources, .bo-style > :not(.bo-paper), [data-belts] .bo-print { display: none !important; }
   .bo-main { max-width: none; padding: 0; }
   .bo-style { margin: 0; color: #000; }
   .bo-style + .bo-style { break-before: page; page-break-before: always; }   /* without the script all three are printed: a sheet for each */
@@ -85,5 +205,42 @@
   .bo-form { font-size: 11pt; }
   .bo-none { display: none; }   /* on a wall, a form is a form: with or without a lesson here */
   .bo-belt { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .bo-address { display: block; margin-top: 8pt !important; font-weight: 700; }
+  .bo-address, .bp-address { display: block; margin-top: 8pt !important; font-weight: 700; }
+
+  /* The page of one belt, on one sheet: what to learn. What only leads to other pages stays on the screen. */
+  .bp-back, .bp-main .btn, .bp-screen, .bp-share, .bp-mine, .bp-source, .bp-main .on-screen, .bp-main .form-news-more, .bp-belts li > p { display: none !important; }
+  .page-hero.bp-hero { padding: 0; background: none; }
+  .bp-hero .container, .bp-main { max-width: none; padding: 0; }
+  .bp-hero h1, .page-hero.bp-hero .bp-belt { color: #000; }
+  .bp-hero h1 { font-size: 21pt; }
+  .page-hero.bp-hero .bp-belt { margin: 4pt 0 6pt; font-size: 12pt; }
+  .bp-belt .bo-belt { flex-basis: 34mm; }
+  .bp-belt .bo-edge { stroke: #000; }
+  .bp-main { font-size: 10pt; line-height: 1.4; }
+  .bp-main * { color: #000 !important; }
+  .bp-main a { font-weight: inherit !important; padding: 0 !important; }
+  .bp-main :is(a, strong) { text-decoration: none !important; }
+  .bp-main h2 { margin: 9pt 0 2pt; font-size: 13pt; break-after: avoid; }
+  .bp-main section { break-inside: avoid; }
+  .bp-main section > p + :is(p, ul), .bp-main section > :is(ul, ol, dl) + p { margin-top: 3pt; }
+  .bp-card { grid-template-columns: 34mm minmax(0, 1fr); gap: 0 6mm; margin-top: 6pt; padding: 0; border: 0; box-shadow: none; }
+  .bp-card img { grid-row: auto; }
+  .bp-card > div { align-self: center; }
+  .bp-main .bp-card h2 { font-size: 15pt; }
+  .bp-main > .bp-card ~ .bp-card { margin-top: 10pt; }
+  .form-news { display: block; columns: 3; column-gap: 6mm; margin-top: 3pt; }
+  .form-news > div { break-inside: avoid; padding-bottom: 4pt; }
+  .form-news dt { font-size: 8pt; }
+  .form-news li { line-height: 1.35; }
+  .bp-moves { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3mm; }
+  .bp-moves a { font-size: 9pt; }
+  .bp-parts li { padding: 2pt 0; border-color: #999; }
+  .bp-forms li { grid-template-columns: 22mm minmax(0, 1fr); gap: 0 5mm; padding: 3pt 0; border-color: #999; break-inside: avoid; }
+  .bp-forms p { font-size: 9.5pt; }
+  .bp-forms h3 { font-size: 11pt; }
+  .bp-forms :is(h3, h3 + p) { display: inline; }
+  .bp-forms h3 + p::before { content: " · "; }
+  .bp-belts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4mm; }
+  .bp-belts li { padding: 5pt 7pt; border-color: #999; }
+  .bp-main .bp-belts li > a { margin: 0; }
 }

@@ -1,7 +1,9 @@
 /* Practicing with the lesson player: which poses make up one movement, and what Play does when the player stops or waits after each movement,
    repeats one, or repeats a part of the form (js/lib/form-parts.js). Pure functions; the clock that carries it out is LessonTimeline (js/animation/lesson-timeline.js). */
-import { REST } from '../animation/lesson-timeline.js';
 
+/* Seconds between two rounds of a repeated movement, time to go back to where it began (a part takes longer: PART_REST below): shorter at a higher speed, never longer at a slower one.
+   It stands here and not with the clock: the practice plan, My learning and other pages without a figure read this file, and the clock would bring the whole animation with it. */
+export const REST = 2;
 export const PRACTICE = ['on', 'step', 'wait', 'repeat'];
 
 /**

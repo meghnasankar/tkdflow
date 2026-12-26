@@ -65,7 +65,7 @@ const wordLink = (term) => (term?.plain || term?.term.includes(' ') ? { href: `/
 function moreOf(move, style) {
   const key = move.key === '얼굴막기' ? '올려막기' : move.key;   // face block, rising block: two names of the high block
   const page = style === 'wt' && basics.find((t) => (move.stance ? t.stance === move.stance : bare(t.hangul) === key));
-  if (page) return { href: `/techniques/${page.slug}.html`, text: 'step by step' };
+  if (page) return { href: `/techniques/${page.slug}.html`, text: 'step by step', called: page.name };
   const names = STANCE_NAMES[style][move.stance];
   const term = names ? glossaryTerm(style, names.at(-1), names.at(-2)) : glossaryTerm(style, move.korean, move.korean) || glossaryTerm(style, move.key, null);
   return wordLink(term);

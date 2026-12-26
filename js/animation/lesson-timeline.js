@@ -6,10 +6,9 @@
    practices without touching the phone it first counts down (lead), and waits after each movement until the learner has done it. */
 import {CHAPTERS,DURATION,indexAtTime} from './taegeuk-1-motion.js';
 import {clamp} from './motion-math.js';
+import {REST} from '../lib/practice.js';
 /* The speeds offered. Above 1× because the spoken instructions draw a lesson out to about one and a half times the movements' own pace. */
 export const SPEEDS=[.25,.5,1,1.5,2];
-/* Seconds between two rounds of a repeated movement, time to go back to where it began (a part takes longer: PART_REST in js/lib/practice.js): shorter at a higher speed, never longer at a slower one. */
-export const REST=2;
 export class LessonTimeline{
  constructor(motion={CHAPTERS,DURATION,indexAtTime}){this.chapters=motion.CHAPTERS;this.duration=motion.DURATION;this.indexAtTime=motion.indexAtTime;this.count=this.chapters.length;this.time=0;this.index=0;this.rate=1;this.playing=false;this.free();this.listeners=new Set();}
  get atEnd(){return this.time>=this.duration;}

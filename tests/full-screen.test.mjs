@@ -151,6 +151,14 @@ test('the line about the pace is the last thing under “More”, with the sound
  assert.equal(value('.lesson-tools-box .speed-note','grid-column',[390,664]),'1 / -1');assert.equal(value('.lesson-actions:empty','display',[390,664]),'none','the empty row takes no room');
 });
 
+test('full screen on a phone held sideways: all of the box under “More” can be reached, and she stays in sight while the right side goes by',()=>{
+ // Upward, its first rows stood above the screen, up to 142 px on a phone 812 px wide: no scrolling leads there.
+ const box=screen=>['top','bottom'].map(name=>value('.lesson-study .lesson-tools-box',name,screen));
+ for(const screen of [[568,320],[667,375],[750,292],[812,325],[844,340],[844,390],[932,380],[800,400],[812,325,20],[844,340,24],[844,390,32],[932,430,20],[932,430,32]])assert.deepEqual(box(screen),['calc(100% - 6px)','auto'],screen.join(' × '));
+ for(const screen of [[932,430],[1280,500],[1366,768],[390,664],[768,1024]])assert.deepEqual(box(screen),['auto','calc(100% - 6px)'],`${screen.join(' × ')}: there is room above it`);
+ // A picture can stay only while the player goes on: the player has to be as high as its rows.
+ for(const screen of [[844,390],[844,390,24],[932,430,32],[1280,800,32],[1366,768]])assert.deepEqual(['height','min-height'].map(name=>value('.lesson-study:not(.lesson-mat) .player-region',name,screen)),['auto','100%'],screen.join(' × '));
+});
 test('Shift+Tab stops below the picture that stays at the top: on the page and in full screen, for every kind of control',()=>{
  const full='.lesson-study .player-region';
  for(const [screen,where,least] of [[[390,664],PAGE,69+318],[[390,664,32],PAGE,69+186],[[195,332],PAGE,69+100],[[390,664,32],full,200],[[320,568,32],full,171],[[768,1024,32],full,308],[[195,332],full,100]]){

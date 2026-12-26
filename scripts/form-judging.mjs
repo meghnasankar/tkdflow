@@ -105,7 +105,7 @@ ${bookList(wt, 'ft-list ft-ref')}
 <ul class="ft-chips ft-judged-forms">${lessons('wt')}</ul>
 </section>
 
-<section class="ft-judge" aria-labelledby="ft-judged-itf">
+<section class="ft-judge" data-chosen="all" aria-labelledby="ft-judged-itf">
 <h3 id="ft-judged-itf">At ITF events</h3>
 <p>There is more than one ITF, and each has its own rules. These points are from the tournament rules of two of them: ${whose(itf)}. The words are ours. Ask the organizer whose rules your event uses.</p>
 <details class="ft-fold"><summary>What judges look at in ITF patterns</summary>

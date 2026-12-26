@@ -1,6 +1,10 @@
 # Find the mistake: how to make a pair
 
-`/find-the-mistake.html` shows two pictures of one move: one right, one with a mistake that beginners often make. A pair is one entry in `layout/mistakes.json`. The rules are those of WT (Kukkiwon) schools.
+`/find-the-mistake.html` shows two pictures of one move: one right, one with a mistake that beginners often make. The game asks where the mistake is, as its name does: the picture with the mistake is the answer that counts, and after it both pictures say what is right and what is wrong. A pair is one entry in `layout/mistakes.json`. The rules are those of WT (Kukkiwon) schools.
+
+An open round stays in the tab as version 2: `picked` is the place that was pressed as the one with the mistake. Until December 26, 2026, the question asked for the right picture. A round from then (version 1) is turned around when it is read, so what was found then is still found.
+
+With a remote for slides, one press shows the answer and the next goes on. At the end of a round the same key presses the big button, in all three games (`atEnd` in `js/lib/full-view.js`): not within a second after the end came, and not while the key is held down. If the button is below the window, the page scrolls first. What was shown this way is nobody's answer: it is not counted, and no game says how many were right of it.
 
 ## What a pair needs
 

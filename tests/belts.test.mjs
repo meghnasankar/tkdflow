@@ -6,13 +6,14 @@ import {installDom} from './helpers/mini-dom.mjs';
 import {parseInto} from './helpers/mini-html.mjs';
 import {expected,parts,beltName,beltDrawing} from '../scripts/build-belts.mjs';
 import {prepareSite,searchSite} from '../js/lib/site-search.js';
+import {BELTS} from '../js/lib/belt-list.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const html=read('belts.html'),main=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7),css=read('css/belts.css');
 const data=JSON.parse(read('data/belts.json')),forms=JSON.parse(read('data/forms.json'));
 const plain=s=>s.replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').replace(/ ([.,:;)])/g,'$1').trim();
 const section=id=>{const at=main.indexOf(`id="${id}"`);assert.ok(at>0,id);return main.slice(at,main.indexOf('</section>',at));};
-const rows=org=>[...section(`bo-${org}`).split('<ol class="bo-list')[1].split('</ol>')[0].matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1]);
+const rows=org=>[...section(`bo-${org}`).split('<ol class="bo-list')[1].split('</ol>')[0].matchAll(/<li id="belt-[a-z-]+">(.*?)<\/li>/g)].map(m=>m[1]);
 const short=org=>rows(org).map(row=>[plain(row.match(/<strong>(.*?)<\/strong>/)[1]),plain(row.match(/bo-grade">(.*?)<\/span>/)[1])].join(', '));
 
 // Typed a second time from the papers of the organizations, not from data/belts.json.
@@ -28,10 +29,18 @@ test('each style has its belts from white to black, with the grade beside the na
 
 test('the form of each belt: the lessons that exist are linked, the others are named and marked',()=>{
  const learned=org=>rows(org).map(row=>plain(row.match(/bo-form">(.*?)<\/p>/)[1]));
- assert.deepEqual(learned('itf').slice(1,10),['Chon-Ji','Dan-Gun','Do-San','Won-Hyo','Yul-Gok','Joong-Gun','Toi-Gye (no lesson here yet)','Hwa-Rang (no lesson here yet)','Choong-Moo (no lesson here yet)'].map(f=>`Pattern: ${f}`));
- assert.deepEqual(learned('ata').slice(0,9),['Songahm 1','Songahm 2','Songahm 3',...['Songahm 4','Songahm 5','In Wha 1','In Wha 2','Choong Jung 1','Choong Jung 2'].map(f=>`${f} (no lesson here yet)`)].map(f=>`Form: ${f}`));
+ assert.deepEqual(learned('itf').slice(1,10),['Chon-Ji','Dan-Gun','Do-San','Won-Hyo','Yul-Gok','Joong-Gun',...['Toi-Gye','Hwa-Rang','Choong-Moo'].map(f=>`${f} (no lesson here yet: ITF’s table, PDF)`)].map(f=>`Pattern: ${f}`));
+ assert.deepEqual(learned('ata').slice(0,9),['Songahm 1','Songahm 2','Songahm 3',...['Songahm 4','Songahm 5','In Wha 1','In Wha 2','Choong Jung 1','Choong Jung 2'].map(f=>`${f} (no lesson here yet: ATA’s sheet, PDF)`)].map(f=>`Form: ${f}`));
  rows('wt').slice(2,10).forEach((row,i)=>assert.match(row,new RegExp(`href="/taegeuk-${i+1}\\.html">Taegeuk ${i+1} \\(`)));
  for(const name of data.styles.flatMap(s=>s.belts).flatMap(b=>b.later||[]))assert.ok(!forms.some(f=>f.name===name),`${name} has a lesson now: move it from “later” to “forms” in data/belts.json`);
+});
+
+test('a belt without a form says what to do: the row of the white ITF belt names the pattern that comes next and leads to the first class',()=>{
+ const white=rows('itf')[0];assert.equal(plain(white.match(/bo-form">(.*?)<\/p>/)[1]),'No pattern yet: punches and blocks in four directions. The first pattern, Chon-Ji, comes with the next belt. Begin with your first class.');
+ assert.deepEqual([...white.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['/chon-ji.html','/first-class.html']);
+ // On paper only the first sentence stays, so that the list still fits on one sheet: the row below names the pattern.
+ assert.match(white,/four directions\.<span class="bo-none"> The first pattern, [^]*first class<\/a>\.<\/span><\/p>/);assert.match(css.slice(css.indexOf('@media print')),/\.bo-none \{ display: none; \}/);
+ for(const org of ['wt','itf','ata'])for(const row of rows(org))if(row!==white)assert.doesNotMatch(row,/comes with the next belt/,org);
 });
 
 test('belts and forms agree with the library: every form stands beside the color that its card names',()=>{
@@ -41,14 +50,33 @@ test('belts and forms agree with the library: every form stands beside the color
   if(form.belt==='black'){assert.ok(at.some(b=>b.color==='black'),form.id);continue;}
   const colors=form.first?.belts||[form.belt];
   assert.deepEqual([...new Set(at.map(b=>b.color))],colors,form.id);
-  if(form.category==='itf'&&!form.first){const [name,grade]=[form.beltLabel.replace(/ Belt/g,'').replace(/, (\w+) Stripe/,' with a $1 stripe').replace(/ \(.*/,'').toLowerCase(),form.beltLabel.match(/\((.*)\)/)[1].toLowerCase()];
-   assert.equal(beltName(at[0]),name);assert.equal(at[0].grade,grade);}
  }
  assert.deepEqual(data.styles[0].belts.filter(b=>b.forms.includes('taegeuk-1')).map(beltName),['white','white with a yellow stripe','yellow'],'Taegeuk 1 is under White and Yellow');
 });
 
+/** The label of a form, made from the list of the belts: “Yellow Belt, Green Stripe (7th Geup)”; “White or Yellow Belt (10th to 8th Geup)” for a form of
+    several belts; and for a black belt its place in the list, as “3rd Dan+”. */
+function labelOf(style,id){
+ const at=style.belts.filter(b=>b.forms?.includes(id)),black=at.find(b=>b.color==='black'),capital=s=>s[0].toUpperCase()+s.slice(1);
+ if(black)return `${nth(black.forms.indexOf(id)+1)} Dan+`;
+ const colors=[...new Set(at.map(b=>capital(b.color)))].join(' or '),stripe=at.length===1&&at[0].stripe,[[from,unit],[to]]=[at[0],at.at(-1)].map(b=>b.grade.split(' '));
+ return `${colors} Belt${stripe?`, ${capital(stripe)} Stripe`:''} (${from}${to===from?'':` to ${to}`} ${capital(unit)})`;
+}
+test('“which belt has which form” has one answer: the label of every form, which the lesson, its sheets, the library and the lists show, is what the list of the belts says',()=>{
+ for(const style of data.styles)for(const form of forms.filter(f=>f.category===style.id)){
+  const label=labelOf(style,form.id);   // ATA counts grades too, but its labels have the color only
+  assert.equal(form.beltLabel,style.id==='ata'?label.replace(/ \(.*/,''):label,form.id);
+ }
+ assert.deepEqual(['taegeuk-1','taegeuk-2','taegeuk-8','jitae'].map(id=>labelOf(data.styles[0],id)),['White or Yellow Belt (10th to 8th Geup)','Yellow Belt, Green Stripe (7th Geup)','Red Belt, Black Stripe (1st Geup)','6th Dan+']);
+ // And each lesson leads from these words to the page of the same belt.
+ for(const style of data.styles)for(const form of forms.filter(f=>f.category===style.id&&!f.first&&f.belt!=='black')){
+  const belt=style.belts.find(b=>b.forms?.includes(form.id)),[,page,words]=/<strong>Typical belt:<\/strong> <a href="([^"]+)">([^<]+)<\/a>/.exec(read(form.lessonUrl));
+  assert.equal(page,`/belts/${[style.id,belt.color,belt.stripe].filter(Boolean).join('-')}.html`,form.id);assert.equal(words.replace(/ \(.*/,''),beltName(belt),form.id);
+ }
+});
+
 test('no belt is told by its color alone: each drawing has black edges, is hidden from screen readers, and has its name beside it',()=>{
- for(const org of ['wt','itf','ata'])for(const row of rows(org)){assert.match(row,/^<svg class="bo-belt"[^>]*aria-hidden="true"/);assert.match(row,/class="bo-edge"/);assert.match(row,/<strong>[A-Z]/);}
+ for(const org of ['wt','itf','ata'])for(const row of rows(org)){assert.match(row,/^<svg class="bo-belt"[^>]*aria-hidden="true"/);assert.match(row,/class="bo-edge"/);assert.match(row,/<strong>(?:<a [^>]*>)?[A-Z]/);}
  assert.match(css,/\.bo-edge \{[^}]*stroke: #000/);assert.match(css,/\.bo-stripe \{ stroke: #000/);
  for(const color of new Set(data.styles.flatMap(s=>[...s.belts,...(s.others||[]).flatMap(o=>o.belts)]).flatMap(b=>[b.color,b.stripe,b.half].filter(Boolean))))assert.match(css,new RegExp(`\\.bo-${color} \\{ fill: `),color);
  assert.equal((beltDrawing({color:'red',stripe:'black',stripes:3}).match(/bo-stripe/g)||[]).length,3);assert.equal(beltName({color:'red',stripe:'black',stripes:3}),'red with 3 black stripes');
@@ -80,7 +108,7 @@ test('the small belts of other federations have their names and grades too',()=>
  assert.deepEqual(small('denmark'),['White with a yellow stripe','Yellow','Orange','Green','Blue','Blue with a red stripe','Red','Red with a black stripe','Red with 2 black stripes','Red with 3 black stripes'].map((name,i)=>`${name} ${nth(10-i)} geup`));
  assert.deepEqual(small('germany'),['Blue with a brown stripe 3rd geup','Brown 2nd geup','Brown with a black stripe 1st geup']);
  assert.deepEqual(small('usa'),['Yellow 8th and 7th geup','Green 6th and 5th geup','Blue 4th and 3rd geup','Red 2nd and 1st geup']);
- assert.equal((main.match(/class="bo-belt"/g)||[]).length,(main.match(/<\/svg>(?:<div><p class="bo-name">)?<strong>[A-Z]/g)||[]).length,'no drawing without a name');
+ assert.equal((main.match(/class="bo-belt"/g)||[]).length,(main.match(/<\/svg>(?:<div><p class="bo-name">)?<strong>(?:<a [^>]*>)?[A-Z]/g)||[]).length,'no drawing without a name');
 });
 
 /** The text under a question, up to the next one. */
@@ -130,10 +158,10 @@ test('every link leads somewhere, and every outside address in the text is in th
 });
 
 /** Runs the page's script as the browser does: once in the head, before there is a page, and again when the page is read. */
-function open(address=''){
+function open(address='',belt=''){
  const env=installDom({url:`https://tkdflow.com/belts.html${address}`}),root=env.doc.documentElement,heard={},win={addEventListener:(type,fn)=>{heard[type]=fn;},print:()=>{win.printed=(win.printed||0)+1;}};
  const doc=Object.create(env.doc,{addEventListener:{value:(type,fn)=>{heard[type]=fn;}}});
- root.dataset||={};
+ root.dataset||={};if(belt)globalThis.localStorage.setItem('tkdflow.myBelt.v1',JSON.stringify({belt}));
  const moved=[],history={replaceState:(_s,_t,to)=>moved.push(to)};
  new Function('document','location','history','window',read('js/pages/belts.js'))(doc,env.location,history,win);
  const early=root.dataset.belts;
@@ -147,6 +175,14 @@ test('the address chooses the style before the page is drawn; a part of a style 
  for(const [address,style] of [['','wt'],['?org=itf','itf'],['?org=ATA','ata'],['?org=constructor','wt'],['?org=','wt'],['#bo-itf-colors','itf'],['?org=ata#bo-wt-black','wt'],['?org=ata#bo-questions','ata'],['#bo-water','wt']]){
   const page=open(address);try{assert.equal(page.early,style,address);assert.deepEqual(page.current(),[style],address);assert.equal(page.$('bo-said').textContent,'','nothing is announced on arrival');}finally{page.done();}
  }
+});
+
+test('every belt has a row of its own that a link can lead to; without a style in the address the list of the told belt comes first',()=>{
+ const html=read('belts.html');for(const belt of BELTS)assert.equal(html.split(`<li id="belt-${belt.id}">`).length,2,belt.id);
+ for(const [address,belt,style] of [['','itf-red','itf'],['','ata-camo','ata'],['','wt-green','wt'],['?org=wt','itf-red','wt'],['#bo-questions','itf-red','itf'],['#belt-ata-camo','itf-red','ata'],['?org=itf#belt-itf-red','','itf'],['','constructor','wt'],['','wt','wt']]){
+  const page=open(address,belt);try{assert.equal(page.early,style,`${address} ${belt}`);assert.deepEqual(page.current(),[style]);assert.deepEqual(page.moved,address.includes('#belt-')?[`/belts.html?org=${style}${address.slice(address.indexOf('#'))}`]:[],'the address says nothing about the told belt');}finally{page.done();}
+ }
+ assert.match(css,/@media screen \{ \.bo-list li:target \{/,'the row that a link leads to is marked');
 });
 
 test('a style that came from a place in the address stays when a link on the page names another place',()=>{
@@ -171,7 +207,7 @@ test('a tap changes the list, the address and one spoken sentence; a tap for a n
   for(const button of page.env.doc.querySelectorAll('.bo-print button'))button.dispatchEvent(page.env.event('click',{bubbles:true}));
   assert.equal(page.win.printed,3);
  }finally{page.done();}
- assert.doesNotMatch(read('js/pages/belts.js'),/localStorage|sessionStorage/,'nothing is stored');
+ assert.doesNotMatch(read('js/pages/belts.js'),/setItem|removeItem|sessionStorage/,'nothing is stored');
 });
 
 test('without the script all three lists are there, and nothing is offered that needs it',()=>{
@@ -184,6 +220,12 @@ test('on paper: title, list and address of a style, and a new sheet for each',()
  const print=css.slice(css.indexOf('@media print'));
  assert.match(print,/\.bo-style > :not\(\.bo-paper\)/);assert.match(print,/\.bo-style \+ \.bo-style \{ break-before: page/);
  for(const org of ['wt','itf','ata']){const part=section(`bo-${org}`);assert.match(part,new RegExp(`<h2 class="bo-paper"`));assert.match(part,/<ol class="bo-list bo-paper"/);assert.match(part,new RegExp(`bo-address bo-paper">https://tkdflow\\.com/belts\\.html\\?org=${org}<`));}
+});
+
+test('a finger opens the page of a belt anywhere in its row, and the name of the form its lesson',()=>{
+ const css=read('css/belts.css'),row=/<li id="belt-[a-z-]+">(?:(?!<\/li>).)*bo-name(?:(?!<\/li>).)*<\/li>/s.exec(read('belts.html'))[0];
+ assert.match(css,/\.bo-list li \{ position: relative; scroll-margin-top: 90px; \}[^]*?\n\.bo-name a::after \{ content: ""; position: absolute; inset: 0; \}\n\.bo-form a \{ position: relative; z-index: 1;/);
+ assert.ok((row.match(/<a /g)||[]).length<=2,'two links in a row at most: the belt and the form');
 });
 
 test('the ways to the page: Start here, first class, belt test, library, footer, sitemap and search',()=>{

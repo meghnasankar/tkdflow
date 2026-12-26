@@ -430,6 +430,26 @@ test('clock only: your own rounds, no points anywhere', async (t) => {
   p.press('sb-main'); assert.equal(p.text('sb-state'), 'Round 1 of 2: ready');
 });
 
+test('clock only: the lowest row stands in the window too, on a laptop, on a large screen, on a phone held sideways and with large letters', () => {
+  const css = read('css/scoreboard.css'), only = css.slice(css.indexOf('/* Clock only')), large = css.match(/\n@media \(min-width: 700px\) and \(min-height: 700px\) \{\n([^]*?)\n\}/)[1], of = (text, rule) => Number(text.match(rule)[1]);
+  assert.match(only, /--time: max\(48px, min\(38vw, var\(--h\) - var\(--beside\) - 1\.6rem - 1\.25 \* max\(1rem, 3\.4vh\)\)\);/);
+  assert.match(only, /\.sb-only \.sb-strip \{ height: auto; min-height: 1\.6rem;/); assert.match(only, /\.sb-only \.sb-state \{ font-size: max\(1rem, 3\.4vh\); \}/); assert.match(css, /\.sb-board p \{ color: inherit; line-height: 1\.25; \}/);
+  const height = (name) => of(css, new RegExp(`\\n\\.sb-${name} \\{[^}]*min-height: (\\d+)px`)), above = of(css, /\n\.sb-state \{ padding: (\d+)px/), rows = height('tool') + height('small') + above;
+  // What stands beside the time and does not grow with the letters: five rows with four gaps, and the edge.
+  const small = { beside: of(only, /\.sb-only \{ --beside: (\d+)px/), fixed: rows + height('main') + 4 * of(css, /\n\.sb-board \{[^}]*; gap: (\d+)px/) + 2 * of(css, /\n\.sb-board \{[^}]*; padding: (\d+)px/) };
+  const big = { beside: of(only, /@media \(min-width: 700px\) and \(min-height: 700px\) \{ \.sb-only \{ --beside: (\d+)px; \} \}/), fixed: rows + of(large, /\.sb-main \{ min-height: (\d+)px/) + 4 * of(large, /; gap: (\d+)px/) + 2 * of(large, /; padding: (\d+)px/) };
+  for (const letters of [16, 24, 32]) for (const [wide, high] of [[1280, 720], [1366, 768], [1366, 640], [1280, 749], [1280, 800], [1920, 1080], [1920, 969], [1024, 700], [844, 390], [740, 360], [402, 680], [320, 568]]) {
+    if (letters > 16 && high < 390) continue;   // there the time has its smallest size already, and the board can be moved
+    const { beside, fixed } = wide >= 700 && high >= 700 ? big : small, lines = 1.6 * letters + 1.25 * Math.max(letters, .034 * high), time = Math.max(48, Math.min(.38 * wide, high - beside - lines));
+    assert.ok(fixed + lines + time <= high, `${wide}x${high}, letters of ${letters} px: ${Math.round(fixed + lines + time)}`); assert.ok(time >= .3 * high || time === .38 * wide || high < 400, `${wide}x${high}: the time is still large, ${Math.round(time)}`);
+  }
+});
+
+test('under the rounds of USA Taekwondo and World Taekwondo one line says what another school chooses', async (t) => {
+  assert.match(html, /<option value="own">Your own<\/option>\s*<\/select>\s*<p class="sb-help" id="sb-times"><\/p>\s*<p class="sb-help">ITF or another school\? Choose “Your own”\.<\/p>/);
+  const p = await page(t); p.set('sb-preset', 'own'); assert.equal(p.$('sb-own').hidden, false, 'and there it is');
+});
+
 test('the full-screen button is there only where the browser can do it', async (t) => {
   const p = await page(t); assert.ok(p.$('sb-full').hidden);
   const q = await page(t, { full: true }); assert.equal(q.$('sb-full').hidden, false);

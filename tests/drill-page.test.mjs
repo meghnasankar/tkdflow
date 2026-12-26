@@ -66,7 +66,7 @@ test('one press starts the first moves: ready, three-two-one, then the name in b
   assert.ok(p.open() && p.$('dr-page').hidden); assert.equal(p.text('dr-count'), '3'); assert.equal(p.doc.activeElement.id, 'dr-board-title');
   p.pass(1.1); assert.equal(p.text('dr-count'), '2'); p.pass(2); assert.ok(p.$('dr-count').hidden); p.pass(1.5);
   assert.deepEqual(p.calls().map((x) => x.lang), ['en-US', 'ko-KR']); assert.ok(p.text('dr-names').includes(p.calls()[0].text) && p.text('dr-names').includes(p.calls()[1].text));
-  assert.match(p.$('dr-pictures').querySelector('img').getAttribute('src'), /^\/assets\/techniques\/[a-z-]+\.webp$/); assert.match(p.text('dr-state'), /^Move 1 · 4:5\d left$/); assert.equal(p.text('dr-said'), '', 'a screen reader does not talk over the voice');
+  assert.match(p.$('dr-pictures').querySelector('img').getAttribute('src'), /^\/assets\/techniques\/[a-z-]+\.webp$/); assert.match(p.text('dr-state'), /^Move 1 · WT moves · 4:5\d left$/); assert.equal(p.text('dr-said'), '', 'a screen reader does not talk over the voice');
   await turn(); assert.deepEqual(p.locks.map((x) => x.on), [true]); assert.equal(p.tones(), 0);
 });
 
@@ -200,7 +200,7 @@ test('storage refused, or the file with the moves lost: the page works, or says 
 });
 
 test('before Start one sentence about safety, tied to the button', () => {
-  assert.match(html, /id="dr-safe"[^>]*>(?:<[^>]+>)?Before you start:<\/strong> <a href="\/warm-up\.html">warm up<\/a>, make sure there is room to kick on all sides, and stop if something hurts\./); assert.match(html, /id="dr-start" aria-describedby="dr-safe"/);
+  assert.match(html, /id="dr-safe"[^>]*>(?:<[^>]+>)?Before you start:<\/strong> <a href="\/warm-up\.html">warm up<\/a>, make sure there is <span id="dr-space">room to kick on all sides<\/span>, and stop if something hurts\./); assert.match(html, /id="dr-start" aria-describedby="dr-safe"/);
   assert.ok(html.indexOf('id="dr-safe"') < html.indexOf('id="dr-start"'));
 });
 
@@ -256,6 +256,60 @@ test('as a step of “Practice now” the page is headed with the step, Start co
   assert.equal(heading.textContent, 'Stances, 2 minutes'); assert.deepEqual(order, ['dr-safe', 'dr-buttons', 'dr-few', 'dr-voice', 'dr-change-all']); assert.ok(!all.open); assert.ok(all.contains(p.$('dr-set-first')) && all.contains(p.$('dr-pace')) && all.contains(p.$('dr-copy')));
   p.start(); p.pass(4); p.press('dr-stop'); p.press('dr-change'); assert.ok(all.open, 'the choice is unfolded for the focus'); p.set('dr-part', 'block'); assert.equal(heading.textContent, 'Call the moves', 'with another choice it is not that step any more');
   for (const other of [await step('/drill.html'), await step('/drill.html?set=first&part=stance&minutes=2', false)]) { assert.equal(other.doc.querySelector('.dr-hero h1').textContent, 'Call the moves'); assert.equal(other.$('dr-change-all'), null); }
+});
+
+test('an end before the time is over is marked, so that a step of “Practice now” is not taken for done; a drill without a time has no early end', async (t) => {
+  const early = (p) => p.$('dr-end').querySelector('[data-today]').hasAttribute('data-early');
+  const p = await begin(t, { url: '/drill.html?set=first&part=stance&minutes=2' }); p.pass(4); p.press('dr-stop'); assert.match(p.text('dr-end-time'), /^Ended early/); assert.equal(early(p), true);
+  p.press('dr-again'); p.pass(200); assert.match(p.text('dr-end-time'), /^Done/); assert.equal(early(p), false, 'the second time to its end');
+  p.press('dr-change'); p.set('dr-minutes', '0'); p.start(); p.pass(20); p.press('dr-stop'); assert.equal(early(p), false, 'nobody has set a time: whoever ends it is through');
+  p.press('dr-change'); p.set('dr-set-order', true); p.start(); p.pass(4); p.press('dr-stop'); assert.match(p.text('dr-end-title'), /^Ended at movement 1 of/); assert.equal(early(p), true, 'the form has its own end, whatever time was chosen before');
+});
+test('“Which form?” begins with the belt that somebody has chosen on this site, also after a new belt; an address goes before it', async (t) => {
+  const { BELT_KEY } = await import('../js/lib/my-belt.js'), open = async (options, belt = 'wt-green') => { hook = () => { if (belt) globalThis.localStorage.setItem(BELT_KEY, JSON.stringify({ belt })); }; const p = await page(t, options); hook = null; return p.$('dr-form').value; };
+  assert.equal(await open({}), 'taegeuk-3'); assert.equal(await open({}, ''), 'taegeuk-1'); assert.equal(await open({ kept: { set: 'first', form: 'taegeuk-1', say: 'ko' } }), 'taegeuk-3', 'only the language was chosen there');
+  // The form of another day may be the one of the belt before: the page itself put it there.
+  assert.equal(await open({ kept: { set: 'form', form: 'taegeuk-1' } }), 'taegeuk-3'); assert.equal(await open({ kept: { set: 'first', form: 'koryo' } }), 'taegeuk-3'); assert.equal(await open({ kept: { set: 'form', form: 'koryo' } }, ''), 'koryo', 'without a belt the last one');
+  const few = (q) => Number(/\d+/.exec(q.text('dr-few'))[0]), all = few(await page(t, { kept: { set: 'form', form: 'taegeuk-3' } }));
+  hook = () => globalThis.localStorage.setItem(BELT_KEY, '{"belt":"wt-blue"}'); const p = await page(t, { kept: { set: 'form', form: 'taegeuk-3', say: 'ko', pace: 12, without: ['low-block'] } }); hook = null;
+  assert.equal(p.$('dr-form').value, 'taegeuk-5'); assert.ok(p.$('dr-set-form').checked && p.$('dr-say-ko').checked); assert.equal(p.$('dr-pace').value, '12'); assert.doesNotMatch(p.text('dr-moves'), /chosen/, 'what was taken out of the other form is no part of this one');
+  p.set('dr-form', 'taegeuk-3'); assert.equal(few(p), all - 1, 'back to the form of the last time: the move that was taken out is still out'); p.set('dr-form', 'taegeuk-2'); p.set('dr-form', 'taegeuk-3'); assert.equal(few(p), all - 1); p.set('dr-set-order', true); p.set('dr-set-form', true); assert.equal(few(p), all - 1);
+  assert.equal(await open({ url: '/drill.html?set=form' }), 'taegeuk-1', 'a link without a name means the first form'); assert.equal(await open({ url: '/drill.html?set=runs&form=do-san' }), 'do-san');
+});
+
+test('the first moves are WT moves: with an ITF or ATA belt the page begins with the form of that belt; an address, and what was changed in this tab, go before it', async (t) => {
+  const { BELT_KEY } = await import('../js/lib/my-belt.js');
+  const open = async (belt, options = {}) => { hook = () => { if (belt) globalThis.localStorage.setItem(BELT_KEY, JSON.stringify({ belt })); }; const p = await page(t, options); hook = null; p.pass(3.2); return p; };
+  const now = (p) => [['first', 'order', 'form', 'runs'].find((set) => p.$(`dr-set-${set}`).checked), p.$('dr-form').value];
+  for (const [belt, form] of [['itf-yellow', 'dan-gun'], ['ata-white', 'songahm-1']]) {
+    const p = await open(belt); assert.deepEqual(now(p), ['form', form], belt); assert.ok(p.$('dr-part-field').hidden && !p.$('dr-form-field').hidden); p.start(); p.pass(3.3); assert.match(p.text('dr-state'), form === 'dan-gun' ? /^Move 1 · Dan-Gun · / : /^Move 1 · Songahm 1 · /);
+  }
+  for (const belt of ['', 'wt-green']) assert.equal(now(await open(belt))[0], 'first', belt);
+  // The address of a step, a link, or what was changed here before the page was loaded again.
+  for (const [url, set] of [['/drill.html?set=first&part=stance&minutes=2', 'first'], ['/drill.html?set=first', 'first'], ['/drill.html?set=order&form=chon-ji', 'order']]) assert.equal(now(await open('itf-yellow', { url }))[0], set, url);
+  const p = await open('itf-yellow'); p.set('dr-set-first', true); assert.equal(now(await open('itf-yellow', { url: p.address(), kept: p.kept() }))[0], 'first');
+  // Of what was chosen on another day everything stays that the belt says nothing about.
+  const kept = { set: 'order', form: 'chon-ji', say: 'count', pace: 12, minutes: 2, screen: 'light' }, q = await open('itf-yellow', { kept }); assert.deepEqual(now(q), ['order', 'dan-gun']); assert.ok(q.$('dr-say-count').checked && q.$('dr-light').checked); assert.equal(q.$('dr-pace').value, '12');
+  const own = await open('itf-yellow', { kept: { set: 'form', form: 'dan-gun', without: ['low-block'] } }), all = await open('itf-yellow', { kept: { set: 'first', part: 'kick', pace: 8, without: ['front-kick'] } });
+  assert.match(own.text('dr-few'), /^5 moves/, 'a move that was taken out of this form stays out'); assert.match(all.text('dr-few'), /^6 moves/); assert.equal(all.$('dr-pace').value, '6', 'the longer time was the usual one of the kicks');
+  // For whoever has told no belt.
+  assert.match(html, /<select id="dr-part"><\/select><p class="dr-small">ITF or ATA\? Choose “Moves of my form, mixed”\.<\/p><\/div>/);
+});
+
+test('stances in a practice without kicks: room around you, one line for careful knees before Start, and beside every stance “Stand as high as you like”', async (t) => {
+  const { makePractice } = await import('../js/lib/today.js'), practice = makePractice({ minutes: 20, kicks: false }, '2026-12-24'), href = (name) => practice.steps.find((step) => step.name === name).href;
+  const open = async (url) => { const p = await page(t, { url }); p.pass(3.2); return p; }, safe = (p) => `${p.text('dr-space')}${p.$('dr-knees').hidden ? '' : ' + knees'}`;
+  const p = await open(href('Stances')); assert.equal(safe(p), 'room around you + knees'); assert.equal(p.text('dr-knees'), 'Careful knees? Stand higher and bend them less.');
+  assert.ok(p.$('dr-safe').contains(p.$('dr-knees')), 'a screen reader hears it with the button'); p.start();
+  const seen = new Set(); for (let i = 0; i < 24; i++) { p.pass(4); seen.add(p.text('dr-names')); assert.ok(!p.$('dr-low').hidden && !p.$('dr-low').classList.contains('is-quiet')); assert.equal(p.text('dr-low'), 'Stand as high as you like.'); }
+  assert.equal(seen.size, 5, 'all five stances'); p.key('Escape');
+  // Another time for each move does not change what it is; kicks do.
+  p.press('dr-change'); p.set('dr-pace', '8'); assert.equal(safe(p), 'room around you + knees'); assert.equal(safe(await open(p.address())), 'room around you + knees', 'loaded again');
+  const q = await open(href('Stances')); q.set('dr-part', 'kick'); assert.equal(safe(q), 'room to kick on all sides'); q.start(); q.pass(3.3); assert.equal(q.text('dr-low'), 'Low is fine.');
+  for (const name of ['Blocks', 'Punches and strikes']) { const other = await open(href(name)); assert.equal(safe(other), 'room around you', name); other.start(); other.pass(3.3); assert.ok(other.$('dr-low').hidden, name); }
+  // Whoever practices stances with kicks is not told to stand high, and a link from before says what it said.
+  const usual = await open('/drill.html?set=first&part=stance&minutes=2'); assert.equal(safe(usual), 'room around you'); usual.start(); usual.pass(3.3); assert.ok(usual.$('dr-low').hidden);
+  assert.equal(safe(await open('/drill.html')), 'room to kick on all sides'); assert.equal(safe(await open('/drill.html?set=form&form=chon-ji')), 'room around you', 'Chon-Ji has no kick'); assert.equal(safe(await open('/drill.html?set=runs&form=taegeuk-1')), 'room to kick on all sides');
 });
 
 test('kicks: more time as soon as they are chosen, a time that somebody chose stays, and one line says that low is fine', async (t) => {

@@ -3,8 +3,7 @@
    Back/Forward) reuse unchanged cards and option nodes, so keyboard focus and
    an open select survive. Focus moves only after an explicit Show more or
    Search, or when what had it is gone. */
-import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,isOver,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes,eventPage,cheapestUntil,disciplinesTitle,linkName,regionName,STATE_WORDS,asksNearby,daysInWords,LABELS,LEARNING,NO_DATE,disciplineName,missedBy} from '../lib/events.js';
-import {validateEvents} from '../lib/validators.js';
+import {DEFAULT_FILTERS,filterEvents,unstatedCount,eventStatus,isOver,registrationState,createTicker,needsTicking,currentMonth,eventStatuses,eventFacetCounts,eventFiltersFromParams,eventFiltersToParams,entryNote,otherNotes,eventPage,cheapestUntil,disciplinesTitle,linkName,regionName,STATE_WORDS,asksNearby,daysInWords,LABELS,LEARNING,NO_DATE,disciplineName,missedBy,withoutMissed,asksLocal,validateEvents} from '../lib/events.js';
 import {loadInto,showEmpty} from '../lib/data.js';
 import {h,replaceChildren,safeHref} from '../lib/dom.js';
 import {icon} from '../lib/icons.js';
@@ -213,19 +212,26 @@ function render() {
  if(!inSaved)sayCount($('events-summary'),`Showing ${Math.min(limit,list.length)} of ${list.length} matching event${list.length===1?'':'s'} · ${doc.events.length} listed in total.`,
   when?[' ',h('span',{class:'more-said'},when)]:null,
   open?[' ',h('span',{class:'more-said'},`${open} ${filters.unstated?'of these':`more event${one?'':'s'}`} ${one?'doesn’t say whether it has':'don’t say whether they have'} this discipline.`)]:null,
-  nearby&&list.length?[' ',h('span',{class:'more-said'},'They are not sorted by distance: this page doesn’t know where you are.')]:null);
+  nearby&&list.length?[' ',h('span',{class:'more-said'},'They are not sorted by distance: this page doesn’t know where you are.')]:null,
+  asksLocal(filters.q)&&list.length&&filters.country==='all'?[' ',h('span',{class:'more-said'},'“Local” finds the local and regional events of every country. For those near you, type your state or city.')]:null);
  offer.textContent=filters.unstated?`Leave ${one?'it':'them'} out`:`Include ${one?'it':'them'}`;
  setHidden(offer,!open,$('events-summary'));
  drawSaved(now);
  drawList(now);
  if(needsTicking(doc.events,now))ticker.start();else ticker.stop();
 }
+/** Where the first tournament guide answers what the list cannot. */
+const ANSWERS={beginner:['ft-parents-beginner','May a beginner enter?'],age:['ft-parents','A first tournament, for parents'],cost:['ft-parents-cost','What a tournament costs'],size:['ft-levels-local','At a small local tournament'],family:['ft-parents','A first tournament, for parents']};
 /** What was not found, and what may help. */
-function nothingFound(nearby,inSaved,elsewhere){
- const q=filters.q.trim(),missed=missedBy(q),asked=`Nothing found for “${q}”`;
+function nothingFound(nearby,inSaved,elsewhere,without){
+ const q=filters.q.trim(),missed=missedBy(q),asked=`Nothing found for “${q}”`,next=without?'Look without that word':'Search for a state or a city';
  if(nearby)return 'This page doesn’t know where you are. Type a state, a city or a country instead of “near me”.';
  if(missed==='zip')return `${asked}. The list has no ZIP codes. Type a state or a city, for example Ohio or Orlando.`;
- if(missed==='beginner')return `${asked}. The list doesn’t say which events take beginners. Often they may enter: search for a state or a city, and ask the organizer.`;
+ if(missed==='beginner')return `${asked}. The list doesn’t say which events take beginners. Often they may enter: ${next.toLowerCase()}, and ask the organizer.`;
+ if(missed==='age')return `${asked}. The list doesn’t say which ages may enter. ${next}, and ask the organizer.`;
+ if(missed==='cost')return `${asked}. The list has no prices. ${next}, then look at the organizer’s page.`;
+ if(missed==='size')return `${asked}. The list doesn’t say how big an event is. Ask your school about small tournaments near you.`;
+ if(missed==='family')return `${asked}. The list has nothing for spectators. The tournament guide has a part for parents.`;
  if(inSaved)return `None of your saved events match this combination. Remove a selection above${elsewhere?', or look among all events':''}.`;
  const others=Object.keys(DEFAULT_FILTERS).some(key=>!['q','status'].includes(key)&&filters[key]!==DEFAULT_FILTERS[key]);
  if(!q)return `No events match this combination. Remove a selection above${elsewhere?' or try all dates':''}.`;
@@ -237,6 +243,8 @@ function drawList(now){
  const saved=store.read(),inSaved=filters.status==='saved',nearby=asksNearby(filters.q);
  // With all dates there may be no more: then the button would only lead to the same words.
  const missed=missedBy(filters.q),elsewhere=!list.length&&!nearby&&filters.status!=='all'&&filterEvents(doc.events,{...filters,status:'all'},now).length>0;
+ // “Kids sparring Ohio”: without the word that the list cannot answer there may be some.
+ const rest=list.length||nearby?'':withoutMissed(filters.q),without=rest?filterEvents(doc.events,{...filters,q:rest},now).length:0;
  const container=$('events-list'),previous=[...container.children].filter(n=>n.dataset?.event);
  // Both branches run inside keepFocus: if the focused card leaves the list (a
  // status change under a filter, even down to no results), focus moves to the
@@ -246,8 +254,8 @@ function drawList(now){
   if(list.length)reconcile(container,[...list.slice(0,limit).map(e=>cachedCard(e,now,saved)),...(list.length>limit?[moreButton(list.length-limit)]:[])]);
   else if(inSaved&&!saved.size)showEmpty(container,'Press “Save” on an event to find it here again.',
    h('div',{class:'empty-actions'},h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':'events:upcoming',on:{click:()=>set({...DEFAULT_FILTERS})}},'See upcoming events')));
-  else showEmpty(container,nothingFound(nearby,inSaved,elsewhere),missed==='beginner'?h('a',{href:'/first-tournament.html#ft-parents-beginner',class:'text-link','data-fk':'events:beginner'},'May a beginner enter?'):null,
-   h('div',{class:'empty-actions'},elsewhere?h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':'events:all-dates',on:{click:()=>set({status:'all'})}},inSaved?'Look among all events':'Include all dates'):null,
+  else showEmpty(container,nothingFound(nearby,inSaved,elsewhere,without),!nearby&&ANSWERS[missed]?h('a',{href:`/first-tournament.html#${ANSWERS[missed][0]}`,class:'text-link','data-fk':`events:${missed}`},ANSWERS[missed][1]):null,
+   h('div',{class:'empty-actions'},without?h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':'events:rest',on:{click:()=>set({q:rest})}},`See ${without} event${without===1?'':'s'} for “${rest}”`):null,elsewhere?h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':'events:all-dates',on:{click:()=>set({status:'all'})}},inSaved?'Look among all events':'Include all dates'):null,
     h('button',{type:'button',class:'btn btn-secondary btn-sm','data-fk':'events:clear',on:{click:clear}},'Clear search and filters')));
  },{fallback:saved=>{
   const id=saved.key.split(':')[1],at=Math.max(0,previous.findIndex(n=>n.dataset.event===id));

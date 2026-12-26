@@ -69,12 +69,12 @@
 
    <form class="th-setup" id="th-setup" hidden>
     <fieldset class="th-pair"><legend>Which style is your school?</legend>
-     <div class="th-radio"><input type="radio" name="th-org" id="th-org-wt" value="wt"><label for="th-org-wt">WT / Kukkiwon</label></div>
-     <div class="th-radio"><input type="radio" name="th-org" id="th-org-itf" value="itf"><label for="th-org-itf">ITF</label></div>
+     <div class="th-radio"><input type="radio" name="th-org" autocomplete="off" id="th-org-wt" value="wt"><label for="th-org-wt">WT / Kukkiwon</label></div>
+     <div class="th-radio"><input type="radio" name="th-org" autocomplete="off" id="th-org-itf" value="itf"><label for="th-org-itf">ITF</label></div>
     </fieldset>
-    <p id="th-first">Then you choose your form and start.</p>
+    <p id="th-first">Choose the style and the form. Then you can start, or print the questions with answers.</p>
     <div class="th-rest" id="th-rest" hidden>
-     <div class="th-field"><label for="th-form">I am testing with</label><select id="th-form"></select></div>
+     <div class="th-field"><label for="th-form">I am testing with</label><select id="th-form" aria-describedby="th-form-say"></select><p class="th-form-say" id="th-form-say"></p></div>
      <fieldset class="th-pair"><legend>How do you want to practice?</legend>
       <div class="th-radio"><input type="radio" name="th-way" id="th-way-say" value="say" checked><label for="th-way-say">Say it, then look</label></div>
       <div class="th-radio"><input type="radio" name="th-way" id="th-way-choose" value="choose"><label for="th-way-choose">Choose from four answers</label></div>
@@ -156,6 +156,7 @@
         <ul>
           <li><a href="/start-here.html">Start here</a></li>
           <li><a href="/first-class.html">Your first class</a></li>
+          <li><a href="/coming-back.html">Back after years</a></li>
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/techniques.html#basics">Basic moves, step by step</a></li>

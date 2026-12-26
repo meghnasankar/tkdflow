@@ -152,6 +152,7 @@ main :is(a, button, input, select, textarea, summary, [tabindex]) { scroll-margi
 .info-section h2 { font-size: 1rem; margin-bottom: 12px; }
 .info-section h3 { font-size: .95rem; margin: 18px 0 4px; }
 .info-section p + p, .info-grid + p { margin-top: 10px; }
+.info-section > p a { padding-block: 3px; }   /* 24 px for a finger */
 .info-section .info-grid { margin-top: 14px; }
 .info-section a, .lesson-neighbors a { color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 /* The forms before and after this one: a list in the references box, and larger at the end of the page. */
@@ -237,16 +238,15 @@ body:not(.lesson-study) .sign-close, .lesson-study .sign-full { display: none; }
 .lesson-camera-pad :is([data-camera="reset"], [data-camera^="behind"]) { font-size: .74rem; }
 .lesson-camera-pad [data-camera^="behind"] { padding: 2px 1px; }
 .lesson-camera-pad [data-camera="behind-her"][aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
-/* On a phone page a row of four and a row of five, so that every button is wide enough for a thumb. */
+/* On a phone page the six signs in a row, and the three buttons with words below them: wide enough for a thumb, and for their words. */
 @media (max-width: 480px) {
-  body:not(.lesson-study) .lesson-camera-pad { grid-template-columns: repeat(20,minmax(0,1fr)); gap: 4px 0; }
-  body:not(.lesson-study) .lesson-camera-pad button { grid-column: span 4; margin-inline: 2px; }
-  body:not(.lesson-study) .lesson-camera-pad button:nth-child(-n+4) { grid-column: span 5; }
+  body:not(.lesson-study) .lesson-camera-pad { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  body:not(.lesson-study) .lesson-camera-pad button:nth-child(n+7) { grid-column: span 2; }
 }
-/* Enlarged letters on a phone: the six signs in a row, and the three buttons with words below them, each as wide as its longest word needs. */
+/* The same with enlarged letters, or on a small phone: each of the three as wide as its longest word needs. */
 @media (max-width: 24em) {
   body:not(.lesson-study) .lesson-camera-pad { display: flex; flex-wrap: wrap; gap: 4px; }
-  body:not(.lesson-study) .lesson-camera-pad button { flex: 1 1 14%; min-width: 24px; margin-inline: 0; padding-inline: 0; }
+  body:not(.lesson-study) .lesson-camera-pad button { flex: 1 1 14%; min-width: 24px; padding-inline: 0; }
   body:not(.lesson-study) .lesson-camera-pad :is([data-camera="reset"], [data-camera^="behind"]) { flex: 1 1 28%; min-width: min-content; padding: 4px; }
 }
 .lesson-camera-pad button:disabled, .lesson-focus-switch button:disabled { opacity: .55; }
@@ -555,6 +555,8 @@ body:not(.lesson-study) .canvas-wrap > .lesson-waiting { right: 60px; }   /* not
   .lesson-study .lesson-tools-box { top: calc(100% - 6px); bottom: auto; }
   .lesson-study .lesson-count { flex-direction: column; justify-content: center; gap: 1px; text-align: center; }
 }
+/* The wider ones too, where the box is higher than the room above it: its upper buttons were cut off, and no finger could reach them. Below it the page scrolls. */
+@media (min-width: 800px) and (max-height: 560px) and (max-height: 25.7em) { .lesson-study .lesson-tools-box { top: calc(100% - 6px); bottom: auto; } }
 @media (min-width: 700px) and (max-width: 799px) and (max-height: 360px) {
   .lesson-study .lesson-tools-box { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 4px; }
 }
@@ -712,6 +714,7 @@ body:not(.lesson-study) .canvas-wrap > .lesson-waiting { right: 60px; }   /* not
 }
 @media(min-width:800px) and (min-height:386px) and (max-height:560px){
  .lesson-study .player-region { grid-template-rows: auto auto minmax(min-content,1fr) auto auto; }
+ .lesson-study:not(.lesson-mat) .player-region { height: auto; min-height: 100%; }
  /* (where enlarged letters make the right side scroll, she stays in sight) */
  .lesson-study .canvas-wrap { grid-area: 1 / 1 / 6 / 2; position: sticky; top: 0; height: calc(100vh - 14px); height: calc(100svh - 14px); }
  .lesson-study .move-info { grid-area: 3 / 2; }
@@ -725,6 +728,7 @@ body:not(.lesson-study) .canvas-wrap > .lesson-waiting { right: 60px; }   /* not
    by a quarter, so that Play stays on the screen. */
 @media(min-width:960px) and (min-height:561px) and (orientation:landscape){
  .lesson-study .player-region { --u: 1px; --u: clamp(1px, min(.0732vw, .13vh), 3px); grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); grid-template-rows: auto auto minmax(min-content,1fr) auto auto; }
+ .lesson-study:not(.lesson-mat) .player-region { height: auto; min-height: 100%; }
  /* (where enlarged letters make the right side scroll, she stays in sight) */
  .lesson-study .canvas-wrap { grid-area: 1 / 1 / 6 / 2; position: sticky; top: 0; height: calc(100vh - 26px); height: calc(100svh - 26px); }
  .lesson-study .progress-wrap { grid-area: 1 / 2; padding: calc(12*var(--u)) calc(28*var(--u)) calc(4*var(--u)); }

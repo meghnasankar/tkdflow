@@ -14,7 +14,6 @@
 .fm-choice:focus-within { border-color: var(--focus); }
 .fm-choice input { flex: none; width: 22px; height: 22px; accent-color: var(--navy); }
 .fm-choice label { flex: 1; min-width: 0; padding: 10px 0; color: var(--navy); line-height: 1.3; cursor: pointer; }
-.fm-submit .btn { width: 100%; max-width: 360px; }
 .fm-few { min-height: 1.6em; font-size: .92rem; }
 .fm-facts, .fm-sources { display: grid; gap: 10px; margin: 16px 0; padding-left: 20px; color: var(--gray-600); line-height: 1.6; list-style: disc; }
 @media (max-width: 480px) { .page-hero.fm-hero { padding: 18px 0 16px; } .fm-hero .section-label { display: none; } .fm-page { padding-top: 14px; } .fm-setup { gap: 12px; padding: 14px 12px; } }
@@ -33,8 +32,8 @@
 /* ── A pair ── */
 .fm-open :is(.fm-hero, .footer) { display: none; }
 .fm-quiz { --top: 0px; --words: 330px; max-width: 760px; margin: 0 auto; padding: 6px 12px 16px; }
-.fm-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.fm-bar p { color: var(--navy); font-size: .92rem; font-weight: 600; line-height: 1.3; }
+.fm-bar { display: flex; align-items: center; gap: 8px; }
+.fm-bar p { flex: 1; color: var(--navy); font-size: .92rem; font-weight: 600; line-height: 1.3; }
 .fm-leave { min-width: 64px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font-size: .88rem; font-weight: 600; }
 .fm-quiz h2 { margin: 6px 0 8px; color: var(--navy); font-size: 1.12rem; line-height: 1.3; }
 /* As wide as the column, but never so tall that the words below leave the window. A picture is 4 wide and 5 high. */
@@ -73,6 +72,41 @@
   .fm-bar, .fm-quiz h2, .fm-after { grid-column: 2; }
   .fm-after { margin: 0; min-height: 0; }
 }
+
+/* ── Full screen, for a class (js/lib/full-view.js) ──
+   Read from the back of a room: the letters grow with the window, and with the letters that a visitor has chosen. The numbers that everybody calls stand large
+   under the pictures, where they cover nothing. */
+.full-view .fm-quiz { --window: 100vh; --big: max(1rem, min(3.3vw, 2.5vh)); --number: max(1.7rem, min(8vw, 5vh)); display: block; max-width: none; min-height: var(--window); padding: 8px max(12px, 1.4vw) 12px; }
+@supports (height: 100svh) { .full-view .fm-quiz { --window: 100svh; } }
+.full-view :is(.fm-leave, .fm-keys) { display: none; }
+.full-view .fm-bar p { font-size: max(.92rem, calc(var(--big) * .7)); }
+.full-view .fm-quiz h2 { margin: .35em 0; font-size: calc(var(--big) * 1.25); line-height: 1.15; }
+.full-view .fm-picks { width: auto; max-width: min(100%, max(300px, (var(--window) - 330px - var(--number)) * 1.6)); gap: max(8px, 1vw); }
+.full-view .fm-pick { display: flex; flex-wrap: wrap; align-content: flex-start; }   /* (in very large letters the mark goes below the number) */
+.full-view .fm-img { order: -1; flex: 0 0 100%; }
+.full-view .fm-key { position: static; flex: none; width: auto; min-width: 1.5em; height: auto; padding: .1em .3em; border-radius: 0; background: var(--navy); color: var(--white); font-size: var(--number); font-weight: 800; }
+.full-view .fm-mark { flex: 1 1 auto; place-items: center start; padding: 0 .3em; font-size: min(calc(var(--big) * 1.08), 7.6vw); }
+.full-view .fm-pick[data-mark="right"] .fm-key { background: #1E7B3A; } .full-view .fm-pick[data-mark="wrong"] .fm-key { background: #991B1B; }
+.full-view .fm-after { max-width: none; } .full-view .fm-hint p { font-size: max(.95rem, calc(var(--big) * .75)); }
+.full-view .fm-verdict { font-size: calc(var(--big) * 1.25); line-height: 1.2; } .full-view .fm-said p:not(.fm-verdict) { margin-top: .4em; font-size: var(--big); line-height: 1.3; }
+.full-view .fm-links a { font-size: max(.95rem, calc(var(--big) * .72)); } .full-view .fm-next { font-size: max(1.05rem, calc(var(--big) * .8)); }
+/* A wide window: the pictures on the left, as large as they can be, and what is said about them on the right. */
+@media (min-width: 560px) and (min-aspect-ratio: 1/1) {
+  .full-view .fm-quiz { --share: 64vw; --big: max(1rem, min(2.1vw, 3.6vh)); --number: max(1.7rem, min(5vw, 8.4vh)); display: grid; grid-template: auto auto minmax(0, 1fr) / auto minmax(0, 1fr); column-gap: max(16px, 2.4vw); }
+  .full-view .fm-bar, .full-view .fm-quiz h2 { grid-column: 1 / -1; grid-row: auto; }
+  .full-view .fm-picks { grid-column: 1; grid-row: 3; align-self: start; width: max(min(18.75em, 48vw), min(var(--share), (var(--window) - 92px - var(--number) * 1.25 - var(--big) * 2.2) * 1.6)); max-width: none; }
+  .full-view .fm-after { grid-column: 2; grid-row: 3; margin: 0; min-height: 0; } .full-view .fm-told { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 12px; margin-top: 14px; }
+}
+@media (min-width: 560px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) { .full-view .fm-quiz { --share: 70vw; } }   /* an older projector has height to spare */
+/* A phone held sideways has no height to spare: the question stands beside the pictures, so that they are at least as large as outside of full screen. */
+@media (min-width: 560px) and (min-aspect-ratio: 1/1) and (max-height: 479px) {
+  .full-view .fm-quiz { --share: 56vw; }
+  .full-view .fm-bar, .full-view .fm-quiz h2 { grid-column: 2; }
+  .full-view .fm-picks { grid-row: 1 / 4; width: min(var(--share), (var(--window) - 24px - var(--number) * 1.25) * 1.6); }
+  .full-view .fm-links { display: none; } .full-view .fm-told { margin-top: 6px; }
+}
+/* There the question makes room for the answer, so that Next stays in the window. A screen reader still has it. */
+@media (min-width: 560px) and (max-height: 479px) and (orientation: landscape) { .fm-quiz.is-told h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 /* ── The end of a round ── */
 .fm-result { padding-top: 32px; padding-bottom: 48px; }

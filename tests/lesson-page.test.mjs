@@ -31,6 +31,8 @@ const koryo=createFormMotion(JSON.parse(read('data/lessons/koryo.json')));
 async function lesson({id='koryo',wide=false}={}){
  const env=installDom({url:`https://tkdflow.com/${id}.html`});if(wide)env.win.matchMedia=q=>({matches:/min-width: 1200px/.test(q),addEventListener(){}});parseInto(env.doc,env.doc.body,main(read(`${id}.html`)));
  const web=globalThis.fetch;globalThis.fetch=async url=>({ok:true,status:200,text:async()=>read(String(url).slice(1))});
+ // What the page still wants to do later ends with it, as when a tab is closed: showView() looks at the page a third of a second after a press.
+ const clock=globalThis.setTimeout,later=new Set();globalThis.setTimeout=(work,ms,...rest)=>{const id=clock((...now)=>{later.delete(id);work(...now);},ms,...rest);later.add(id);return id;};
  Object.assign(globalThis,{requestAnimationFrame:fn=>setTimeout(()=>fn(performance.now()),4),cancelAnimationFrame:clearTimeout,HTMLButtonElement:globalThis.HTMLElement,scrollY:0,scrollTo(){}});env.win.scrollTo=()=>{};
  for(const name of ['lesson-audio','lesson-effects']){const el=env.doc.getElementById(name);let from=0,since=0;
   Object.defineProperty(el,'currentTime',{configurable:true,get:()=>from+(el.paused||el.readyState<3?0:(performance.now()-since)/1000),set(v){from=v;since=performance.now();}});
@@ -41,7 +43,7 @@ async function lesson({id='koryo',wide=false}={}){
  return {env,t,$,click,time,playing:()=>$('lesson-canvas').dataset.playing==='true',
   seek(v){const s=$('lesson-progress');s.value=String(v);s.dispatchEvent(env.event('input',{bubbles:true}));},
   arrive(){const a=$('lesson-audio');a.currentTime=a.currentTime;a.readyState=4;},
-  async stop(){if($('lesson-canvas').dataset.playing==='true')click($('btn-play'));await new Promise(r=>setTimeout(r,30));await settle(2);globalThis.fetch=web;env.restore();}};
+  async stop(){if($('lesson-canvas').dataset.playing==='true')click($('btn-play'));await new Promise(r=>setTimeout(r,30));await settle(2);globalThis.setTimeout=clock;later.forEach(clearTimeout);globalThis.fetch=web;env.restore();}};
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const until=async(ok,ms=4000)=>{const end=Date.now()+ms;while(!ok()){if(Date.now()>end)return false;await wait(5);}return true;};
@@ -147,6 +149,9 @@ test('with large letters the player’s buttons keep their words whole, and none
  for(const word of ['.lesson-actions button','.lesson-focus-switch button'])assert.match(rule(word),/min-width: min-content/,word);
  assert.match(rule('.lesson-camera-pad'),/minmax\(min-content,1\.5fr\)/,'Reset');
  assert.match(rule('.lesson-camera-pad button'),/font-size: min\(1\.05rem, 22px\)/,'a sign does not outgrow its button');
+ const phone=css.slice(css.indexOf('@media (max-width: 480px) {\n  body:not(.lesson-study) .lesson-camera-pad {'));
+ assert.match(phone,/^@media \(max-width: 480px\) \{\n[^\n]*\.lesson-camera-pad \{ grid-template-columns: repeat\(6,minmax\(0,1fr\)\); \}\n[^\n]*button:nth-child\(n\+7\) \{ grid-column: span 2; \}\n\}/,'on a phone the six signs stand in a row, and “Always behind her” has twice the room of a sign');
+ assert.deepEqual([...read('layout/lesson-player.html').matchAll(/<button type="button" data-camera="([^"]+)"/g)].map(m=>m[1]).slice(6),['reset','behind','behind-her'],'the last three are the ones with words');
  // Full screen has the same row, with “Voice” in it: a grid of three there cut “Leave full screen” off at 320 px.
  for(const own of css.split('\n').filter(l=>/\.lesson-study \.lesson-actions(?: button)? \{/.test(l)))assert.doesNotMatch(own,/display: grid|nowrap|min-width: 0/,own);
  // The time line: 54 px were left of it at 320 px. It keeps 7 rem, or the time goes below it; the time has room for “289.99 / 290.12 s” (13.54 ch as drawn) from the start, so that the line keeps its length while it plays.
@@ -171,6 +176,10 @@ test('without JavaScript a lesson says so, leads to its text version and says no
   const loading=env.doc.querySelectorAll('#main p, #main output').filter(e=>/^\s*Loading/.test(e.textContent));assert.ok(loading.length>=2);
   for(const e of loading)assert.ok(gone.split(', ').some(s=>e.closest(s)),`${e.id} is hidden`);
   assert.ok(!gone.split(', ').some(s=>env.doc.querySelector('.lesson-noscript').closest(s)),'the note itself is not');
+  // In a low window css/lesson.css gives the player a display of its own, with more in its selector: the dead buttons came back there.
+  const shown=[...read('css/lesson.css').matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([,names,body])=>/(^|;)\s*display:/.test(body)&&names.split(',').some(name=>/\.player-region\s*$/.test(name)));
+  assert.ok(shown.length>=1);for(const [,names,body] of shown)assert.doesNotMatch(body,/!important/,names.trim());
+  assert.match(read('css/lesson-noscript.css'),/\n\.player-region \{ display: none !important; \}/);
  }finally{env.restore();}
 });
 

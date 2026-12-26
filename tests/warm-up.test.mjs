@@ -6,6 +6,7 @@ import { register } from 'node:module';
 import { installDom, settle } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
 import { changesAtOnce, measured } from './helpers/letter-size.mjs';
+import { px, styled } from './helpers/window-style.mjs';
 import { LEAD, createRun, createTone, totalOf } from '../js/lib/warm-up.js';
 import { MOVES, warmUpClip } from '../js/animation/warm-up-moves.js';
 import { BODY, footAxes } from '../js/animation/motion-math.js';
@@ -70,9 +71,21 @@ test('after practice: three calm stretches of 20 seconds without bouncing; befor
   assert.match(plain(section('wu-sources')), /ourselves, from the pages below\. None of them has exactly this routine, and no doctor or physical therapist has checked it\./, 'who made it');
   assert.match(plain(main), /Make room around you\. Put your phone where you can see it and will not step on it/);
   // Start is on the first screen of a phone: the shortest warning and the way to the whole one stand above it, and the whole one before the steps.
-  assert.match(plain(stop), /Stop if something hurts, and tell an adult\. Ill, injured, pregnant, or no sport for a long time\? Read this first/); assert.match(stop, /href="#wu-care"/);
+  assert.match(plain(stop), /Stop if something hurts\. Children: tell an adult\. Ill, injured, pregnant, or no sport for a long time\? Read this first/); assert.match(stop, /href="#wu-care"/);
   assert.ok(main.indexOf('id="wu-start"') < main.indexOf('id="wu-care"') && main.indexOf('id="wu-care"') < main.indexOf('id="wu-steps"')); assert.match(care, /^Ill, injured, pregnant, or no sport for a long time\?/);
   assert.doesNotMatch(plain(main), /prevents? injur|protects? you|safe for everyone|!/i, 'no medical promise');
+});
+test('whoever is pregnant reads what two health services say, with both links, and gets no list of exercises from us; the sheet for the wall stays one sheet', () => {
+  const care = section('wu-care'), line = /<p id="wu-pregnant">([^]*?)<\/p>/.exec(care)[1], links = [...line.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(line.replace(/<[^>]+>/g, ''), 'If you are pregnant: Ask your doctor or midwife before you practice. Britain’s NHS and the U.S. Office on Women’s Health advise against sports in which your belly can be hit, and against those in which you can fall. The NHS names martial arts, so ask about forms too.');
+  assert.deepEqual(links, ['https://www.nhs.uk/best-start-in-life/pregnancy/exercising-in-pregnancy', 'https://womenshealth.gov/pregnancy/youre-pregnant-now-what/staying-healthy-and-safe']);
+  for (const url of links) assert.ok(section('wu-sources').includes(`href="${url}"`), url);
+  assert.ok(care.indexOf('Then ask your doctor first') < care.indexOf('id="wu-pregnant"') && care.indexOf('id="wu-pregnant"') < care.indexOf('For everybody:'));
+  assert.match(read('css/warm-up.css'), /#wu-pregnant, #wu-print \{ scroll-margin-top: 84px; \}/, 'a link lands on it, clear of the header');
+  assert.match(read('css/warm-up-print.css'), /\.wu-care h2, #wu-pregnant \{ display: none; \}/); assert.match(plain(care), /Are you pregnant, .*Then ask your doctor first/, 'which the paper keeps');
+  const site = prepareSite(JSON.parse(read('data/search-index.json')));
+  for (const q of ['pregnant', 'pregnancy', 'taekwondo pregnancy', 'taekwondo while pregnant', 'exercise during pregnancy', 'training while pregnant', 'can I train when pregnant']) assert.equal(searchSite(site, q).groups[0]?.items[0].href, '/warm-up.html#wu-care', q);
+  for (const q of ['training for kids', 'exercise for kids', 'during class']) assert.ok(!searchSite(site, q).groups.some((group) => group.items.some((item) => item.href === '/warm-up.html#wu-care')), `${q} is another question`);
 });
 test('the sources stand on the page as links', () => {
   const hosts = [...section('wu-sources').matchAll(/href="https:\/\/([^/"]+)/g)].map((m) => m[1]);
@@ -123,7 +136,7 @@ test('the tone is soft: rounded notes that swell and fade, two for a change and 
 async function page(t, { stored, refuse = false, query = '' } = {}) {
   const env = installDom({ url: `https://tkdflow.com/warm-up.html${query}` }), { doc } = env, $ = (id) => doc.getElementById(id);
   parseInto(doc, doc.body, main);
-  const before = ['navigator', 'performance', 'setInterval', 'clearInterval', 'AudioContext', 'localStorage'].map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]), realDate = Date.now;
+  const before = ['navigator', 'performance', 'setInterval', 'clearInterval', 'AudioContext', 'localStorage', 'getComputedStyle'].map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]), realDate = Date.now;
   const put = (k, value) => Object.defineProperty(globalThis, k, { value, configurable: true, writable: true });
   let now = 1e6, awake = 1e6, ticks = []; const locks = [], notes = [];
   put('performance', { now: () => awake }); Date.now = () => now;
@@ -195,6 +208,15 @@ test('a link can name the length, for a step of “Practice now”; the kept cho
 });
 test('the short length can be named too', async (t) => { const p = await page(t, { query: '?length=short' }); assert.equal(p.$('wu-short').checked, true); });
 test('a length that does not exist leaves the kept one', async (t) => { const p = await page(t, { stored: 'short', query: '?length=9' }); assert.equal(p.$('wu-short').checked, true); });
+test('a practice without kicks: the step with the slow, low kicks is left out, the numbers stay true, and one press puts it back', async (t) => {
+  const p = await page(t, { query: '?length=short&kicks=no' }), ids = () => p.doc.querySelectorAll('.wu-step').filter((s) => !s.hidden).map((s) => s.dataset.step), label = () => p.$('wu-full').nextElementSibling.textContent, time = () => p.doc.querySelectorAll('.wu-step').filter((s) => !s.hidden).reduce((sum, s) => sum + parseInt(s.querySelector('.wu-time').textContent, 10), 0);
+  assert.deepEqual(ids(), ['march', 'arms', 'heels', 'knees', 'hips', 'bends']); assert.equal(time(), 180); assert.match(p.text('wu-sum'), /^Six steps, three minutes/); assert.equal(p.$('wu-no-kicks').hidden, false); assert.equal(label(), '6 minutes 9 steps');
+  p.$('wu-start').click(); p.pass(LEAD + 180.5); assert.equal(p.text('wu-name'), 'Done'); assert.ok(!p.said.some((words) => /kick/i.test(words))); p.$('wu-close').click();
+  p.choose('wu-full'); assert.deepEqual(ids(), steps.map((s) => s.id).filter((id) => id !== 'kicks')); assert.match(p.text('wu-sum'), /^Nine steps, about six minutes/); assert.ok(time() >= 330 && time() <= 390, String(time()));
+  p.$('wu-with-kicks').click(); assert.equal(ids().length, 10); assert.match(p.text('wu-sum'), /^Ten steps/); assert.equal(label(), '6 minutes 10 steps'); assert.equal(p.$('wu-no-kicks').hidden, true); assert.equal(p.doc.activeElement, p.$('wu-steps-title'));
+  assert.equal(localStorage.getItem('tkdflow.warmUp.v1'), 'full', 'only the length is kept');
+  const usual = await page(t, { query: '?length=short' }); assert.equal(usual.$('wu-no-kicks').hidden, true); assert.ok(usual.doc.querySelectorAll('.wu-step').some((s) => !s.hidden && s.dataset.step === 'kicks'));
+});
 test('the kept choice is there again, and a refused storage does not stop the page', async (t) => {
   const p = await page(t, { stored: 'short' }); assert.equal(p.$('wu-short').checked, true); assert.match(p.text('wu-sum'), /^Six/);
 });
@@ -202,19 +224,59 @@ test('storage refused: Start still works', async (t) => {
   const p = await page(t, { refuse: true }); p.choose('wu-short'); p.$('wu-start').click(); assert.equal(p.dialog.open, true); assert.equal(p.text('wu-next'), 'Next: Arm circles');
 });
 
-test('with reduced motion too, name and sentence are as large as they fit, at every step', async (t) => {
+test('letters at 200 % on a small phone: the words get more of the window than usual, nothing is cut off, and the easier way is never larger than the sentence', async (t) => {
+  const small = { width: 320, height: 568 }, rows = (letters) => styled(read('css/warm-up.css'), '.wu-run[open]', { ...small, letters })['grid-template-rows'], least = (letters) => px(/minmax\((max\([^)]*\)|\d+px), 1fr\)/.exec(rows(letters))[1], { ...small, letters });
+  assert.equal(least(16), 160); assert.equal(least(32), 224, 'the picture gives up some of its height, down to 110 px'); assert.match(rows(32), /^auto minmax\(110px, 34%\)/);
+  for (const [wide, high] of [[296, least(32)], [351, 150]]) {   // upright, and a narrow strip as on a phone held sideways
+    const p = await page(t), box = p.$('wu-words'), ids = ['wu-name', 'wu-does', 'wu-easy']; for (const [key, value] of [['clientWidth', wide], ['clientHeight', high]]) Object.defineProperty(box, key, { configurable: true, get: () => value });
+    const [, does, easy] = ids.map((id) => measured(p.$(id), wide, true)); globalThis.getComputedStyle = (el) => ({ fontSize: el.style.fontSize || '22px' }); p.$('wu-start').click(); p.$('wu-skip').click();
+    for (const { id } of steps) {
+      const said = `${wide} x ${high}, ${id}: ${does.wanted()} and ${easy.wanted()} px`; assert.ok(ids.reduce((sum, one) => sum + p.$(one).offsetHeight, 2 * 8) <= high, `${said}: nothing is cut off`);
+      assert.ok(easy.wanted() <= does.wanted() && easy.wanted() >= 16, said); p.$('wu-skip').click();
+    }
+  }
+});
+
+/* The box between the clock and the buttons: on a phone, and on a computer or a TV of 1280 x 720. `least` is what the style sheet gives the easier way there. */
+for (const [where, wide, high, least, large, sentence] of [['a phone', 378, 285, 16, 36, 26], ['a large screen', 740, 430, 22, 70, 48]]) test(`with reduced motion too, name, sentence and the easier way are as large as they fit on ${where}, at every step`, async (t) => {
   const p = await page(t), css = read('css/warm-up.css'), box = p.$('wu-words'), get = (key, value) => Object.defineProperty(box, key, { configurable: true, get: () => value });
-  get('clientWidth', 378); get('clientHeight', 250);
-  const [name, does] = ['wu-name', 'wu-does'].map((id) => measured(p.$(id), 378, changesAtOnce(css, `.${id}`)));
+  get('clientWidth', wide); get('clientHeight', high); assert.equal(p.$('wu-easy').parentNode, box, 'right under the sentence, and measured with it');
+  const ids = ['wu-name', 'wu-does', 'wu-easy'], [name, does, easy] = ids.map((id) => measured(p.$(id), wide, changesAtOnce(css, `.${id}`)));
+  globalThis.getComputedStyle = (el) => ({ fontSize: el.style.fontSize || `${least}px` });
   p.$('wu-start').click();
   for (let i = 0; i < steps.length; i++) {
-    name.settle(); does.settle();   // the short transition is over; now what stands there is measured as it is
-    const high = p.$('wu-name').offsetHeight, low = p.$('wu-does').offsetHeight;
-    assert.ok(p.$('wu-name').scrollWidth <= 378 && p.$('wu-does').scrollWidth <= 378 && high + 8 + low <= 250, `${steps[i].id}: nothing is cut off (${name.wanted()} and ${does.wanted()} px)`);
-    assert.ok(name.wanted() > 36 && does.wanted() > 26, `${steps[i].id}: large (${name.wanted()} and ${does.wanted()} px)`);
+    for (const one of [name, does, easy]) one.settle();   // the short transition is over; now what stands there is measured as it is
+    const said = `${steps[i].id}: ${name.wanted()}, ${does.wanted()} and ${easy.wanted()} px`;
+    assert.ok(ids.every((id) => p.$(id).scrollWidth <= wide) && ids.reduce((sum, id) => sum + p.$(id).offsetHeight, 2 * 8) <= high, `${said}: nothing is cut off`);
+    assert.ok(name.wanted() > large && does.wanted() > sentence, `${said}: large`); assert.ok(easy.wanted() >= least && easy.wanted() >= does.wanted() / 2, `${said}: the easier way can be read from the mat`);
     if (!i) p.$('wu-skip').click();   // over 3-2-1
     p.$('wu-skip').click();
   }
+});
+
+/* ── a remote for slides, for a class ── */
+const keyOf = (p) => (key, more = {}) => p.doc.activeElement.dispatchEvent(p.env.event('keydown', { bubbles: true, cancelable: true, key, target: p.doc.activeElement, ...more }));   // false: the page has used it
+test('a remote goes to the next step and back while the steps run; the space bar goes on pausing, and before Start, at the end and with Ctrl the keys stay the browser’s', async (t) => {
+  const p = await page(t), key = keyOf(p); p.$('wu-full').focus(); for (const one of ['PageDown', 'ArrowRight', '.', 'b']) assert.equal(key(one), true, `${one} before Start`); assert.equal(p.dialog.open, false); assert.equal(p.doc.querySelector('.dark-screen').hidden, true);
+  p.$('wu-start').click(); p.pass(LEAD + 5); assert.equal(key('PageDown'), false); assert.equal(p.text('wu-name'), 'Easy jog in place'); assert.equal(p.text('wu-clock'), '30');
+  assert.equal(key('PageDown', { repeat: true }), false); assert.equal(p.text('wu-name'), 'Easy jog in place', 'a key held down goes one step only');
+  key('ArrowRight'); assert.equal(p.text('wu-name'), 'Arm circles'); key('PageUp'); assert.equal(p.text('wu-name'), 'Easy jog in place'); key('ArrowLeft'); assert.equal(p.text('wu-name'), 'March in place');
+  for (const more of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }]) assert.equal(key('PageDown', more), true); assert.equal(p.text('wu-name'), 'March in place'); assert.equal(key(' '), true, 'the space bar is the button’s'); assert.equal(p.doc.activeElement.id, 'wu-pause');
+  for (let i = 0; i < 10; i++) key('PageDown'); assert.equal(p.text('wu-name'), 'Done'); assert.equal(key('PageDown'), true); assert.equal(key('.'), true); assert.equal(p.doc.querySelector('.dark-screen').hidden, true);
+  assert.match(plain(main), /Tap anywhere to pause\. A remote for slides goes to the next step and back, and its black key makes the screen dark\./);
+});
+test('the black key makes the view dark and stops the clock; any key or press makes it light, does nothing else, and the clock goes on', async (t) => {
+  const p = await page(t), key = keyOf(p), sheet = p.doc.querySelector('.dark-screen'), dark = () => !sheet.hidden; assert.ok(p.dialog.contains(sheet), 'an open view lies above everything outside of it');
+  p.$('wu-start').click(); p.pass(LEAD + 5.1); const at = p.text('wu-clock');
+  for (const black of ['.', 'b', 'B']) {
+    assert.equal(key(black), false); assert.ok(dark()); assert.match(sheet.textContent, /Press any key or the screen to go back/); key(black, { repeat: true }); key('Shift'); assert.ok(dark(), 'held a little too long'); p.pass(10); assert.equal(p.text('wu-clock'), at, 'the clock stands');
+    assert.equal(key(black === '.' ? 'PageDown' : 'Escape'), false); assert.ok(!dark()); assert.equal(p.text('wu-name'), 'March in place'); assert.equal(p.dialog.open, true); assert.equal(p.text('wu-pause'), 'Pause', 'it goes on');
+  }
+  key('.'); sheet.click(); assert.ok(!dark()); assert.equal(p.text('wu-pause'), 'Pause', 'the press on the dark screen is no press on the view'); p.pass(1.2); assert.notEqual(p.text('wu-clock'), at);
+  const tap = (el) => el.dispatchEvent(p.env.event('click', { bubbles: true, cancelable: true, detail: 1 })); key('.'); tap(sheet); tap(p.dialog); assert.equal(p.text('wu-pause'), 'Pause', 'nor is the second one of a double tap'); p.pass(.5); tap(p.dialog); assert.equal(p.text('wu-pause'), 'Go on', 'a later one is'); tap(p.dialog); assert.equal(p.text('wu-pause'), 'Pause');
+  p.$('wu-pause').click(); key('.'); key('.'); assert.ok(!dark()); assert.equal(p.text('wu-pause'), 'Go on', 'what was paused before stays paused');
+  p.$('wu-pause').click(); key('.'); p.dialog.close(); assert.ok(!dark()); p.$('wu-start').click(); assert.ok(!dark()); assert.equal(p.text('wu-pause'), 'Pause');
+  const own = read('css/warm-up.css').replace(/\/\*[^]*?\*\//g, ''), lesson = read('css/lesson.css'), rule = (css) => css.match(/\n\.dark-screen \{[^}]*\}/)[0]; assert.equal(rule(own), rule(lesson), 'as in the lessons'); assert.match(own, /\.dark-screen\[hidden\] \{ display: none; \}/);
 });
 
 /* ── 3. the figure ── */
@@ -304,7 +366,8 @@ test('the view: large targets, visible focus, whole words, a phone on its side, 
 test('where the site says “warm up”, it leads here; and the search finds the page for what people type', () => {
   const own = (file) => { const page = read(file); return page.includes('<main') ? page.slice(page.indexOf('<main'), page.indexOf('</main>')) : page; };   // the footer has the link on every page
   for (const file of ['practice-plan.html', 'belt-test.html', 'first-class.html', 'start-here.html', 'first-tournament.html', 'practice.html', 'layout/footer.html']) assert.match(own(file), /href="\/warm-up\.html"/, file);
-  assert.match(read('practice.html'), /href="\/warm-up\.html#wu-steps"/); assert.ok(JSON.parse(read('data/community.json')).posts.some((p) => p.url === 'warm-up.html'));
+  assert.match(main, /id="wu-start"[^>]*>Start<\/button>\s*<p class="wu-wall"><a href="#wu-print">Print it for the wall<\/a><\/p>/, 'the first screen leads to the button far below');
+  assert.match(read('practice.html'), /<h2 id="pr-class">For a class<\/h2>\s*<ul>\s*<li><a href="\/warm-up\.html">Warm up together, with a clock, or print it for the wall<\/a>/); assert.ok(JSON.parse(read('data/community.json')).posts.some((p) => p.url === 'warm-up.html'));
   const site = prepareSite(JSON.parse(read('data/search-index.json')));
   for (const q of ['warm up', 'stretching', 'warming up', 'cool down']) assert.match(searchSite(site, q).groups.flatMap((g) => g.items).slice(0, 2).map((i) => i.href).join(' '), /\/warm-up\.html/, q);
 });

@@ -39,7 +39,7 @@ test('one number of movements for a form, wherever it is given, and nobody has t
   assert.match(main(read(f.lessonUrl)),new RegExp(`<dt>Movements</dt><dd>${f.moves}\\b`),f.id);
   assert.match(plain(main(read(`companions/${f.id}.html`))),new RegExp(` · ${f.moves} movements in ${facts[f.id].studyPoses} pictures\\b`),f.id);
  }
- const seen=['','companions/'].flatMap(dir=>readdirSync(new URL('../'+(dir||'.'),import.meta.url)).filter(n=>n.endsWith('.html')).map(n=>dir+n));assert.ok(seen.length>60);
+ const seen=['','belts/','companions/'].flatMap(dir=>readdirSync(new URL('../'+(dir||'.'),import.meta.url)).filter(n=>n.endsWith('.html')).map(n=>dir+n));assert.ok(seen.length>60);
  for(const file of [...seen,'js/lib/form-compare.js','layout/social-cards.json','data/search-index.json'])assert.doesNotMatch(read(file).replace(/\s+/g,' '),/reference counts?\b|counted separately|shown separately/i,file);
  const about=plain(main(read('taegeuk-1.html')));assert.match(about,/18 movements[^]*Count every technique, and there are 20\./,'Taegeuk 1 keeps both ways to count');
 });

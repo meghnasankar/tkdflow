@@ -1,0 +1,39 @@
+/* Back to taekwondo after years. Builds on content.css and tournament.css. */
+/* Six wide buttons of one size: two in a row on a phone, three on wider screens, one below the other with very large letters. */
+.cb-toc ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.1rem, 30%)), 1fr)); margin-bottom: 24px; }
+.cb-toc a { display: flex; justify-content: center; min-height: 48px; padding: 6px 8px; border-radius: var(--radius-sm); font-size: 1rem; text-align: center; }
+
+.cb-main .content-section { margin-bottom: 44px; }
+.cb-main .content-section > :is(.ft-list, .ft-steps) { gap: 10px; margin: 14px 0; line-height: 1.65; }
+.cb-fold :is(p, li) { color: var(--gray-600); line-height: 1.65; }
+.cb-fold > p + p { margin-top: 10px; }
+.cb-main li { overflow-wrap: anywhere; }   /* an address as a word, with very large letters */
+.cb-fold > ul { gap: 8px; margin: 6px 0 12px; }
+.cb-main .ft-steps strong, .cb-main .ft-list strong { color: var(--gray-800); }
+
+:where(.cb-main) a { padding-block: 3px; }   /* 24 px for a finger; buttons have their own */
+.cb-main .ft-table { min-width: 15em; }
+.cb-main .table-frame + p { margin-top: 12px; }
+.content-section > .cb-ref { font-size: .9rem; line-height: 1.6; }
+
+/* A phone held sideways: a lower title, so that the buttons stand on the first screen. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .page-hero { padding: 14px 0; }
+  .page-hero .section-label { display: none; }
+  .cb-main { padding-top: 14px; }
+}
+
+/* On paper: the title, the day of the sources and the answers. Parts that are closed on the screen stay away. (tournament.css prints a checklist and hides title and note.) */
+@media print {
+  @page { margin: 15mm; }
+  .page-hero { display: block !important; padding: 0; background: none; }
+  .page-hero .container, .cb-main { max-width: none; padding: 0; }
+  .page-hero .section-label, .cb-fold:not([open]) { display: none; }
+  .cb-main .ft-notice { display: block !important; margin: 6pt 0 12pt; padding: 0; border: 0; background: none; }
+  main * { color: #000 !important; }   /* links too: nobody can press them, and gray or red letters print pale */
+  .cb-main { font-size: 10.5pt; }
+  .cb-main :is(p, li, th, td, caption) { font-size: inherit; line-height: 1.45; }
+  .cb-main .content-section { margin-bottom: 14pt; }
+  .cb-main :is(h2, caption, summary) { break-after: avoid; }
+  .cb-main :is(li, tr, .ft-notice) { break-inside: avoid; }
+}

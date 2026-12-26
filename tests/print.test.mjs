@@ -201,7 +201,22 @@ test('the links to the sheets say what a visitor gets there', () => {
     const links = [...read(file).matchAll(/<a[^>]* href="\/companions\.html"[^>]*>(.*?)<\/a>/g)].map((m) => m[1]);
     assert.ok(links.length, file); for (const text of links) assert.match(text, /^Print a form/, file);
   }
-  assert.match(read('companions.html'), /<h1>Print a form, or read it<\/h1><p>[^<]*the chart with pictures, large print with big letters and pictures, the words only, or only the names of the moves in order\./);
+  assert.match(read('companions.html'), /<h1>Print a form, or read it<\/h1><p>Choose a form, then choose what to print:<\/p>\s*<ul class="cp-kinds" role="list">/);
+});
+
+test('“Print a form” names the kinds as the page of a form does, each with the sheets that it takes for all 23 forms', () => {
+  const said = [...read('companions.html').matchAll(/<li><strong>([^<]+):<\/strong> ([^<]+)<\/li>/g)].map(([, kind, sheets]) => [kind, sheets]);
+  assert.deepEqual(said, [['With pictures', '1 or 2 sheets of paper'], ['Large print, with pictures', '3 to 6 sheets'], ['Large print, words only', 'about 3 to 8 sheets'], ['Words only', 'about 3 to 6 sheets'], ['Names only', '1 sheet, or 2 for Yul-Gok']]);
+  assert.deepEqual(said.map(([kind]) => kind), [...read('companions/koryo.html').matchAll(/<input type="radio"[^>]* name="cp-paper"[^>]*> ([^<]+)<\/label>/g)].map(([, kind]) => kind), 'in the same order');
+  for (const [kind] of said) assert.ok(read('companions/koryo.html').includes(`> ${kind}</label>`), kind);
+  // The chart, the large print and the names have a fixed place for every line, so every browser prints as many sheets as the page has lines “Sheet 1 of 2”.
+  const count = Object.fromEntries(forms.map((f) => {
+    const p = open(f.id); p.$('.cp-poses').style.setProperty = () => {}; choosePaper(p.$('#cp-paper')); p.choose('large'); p.choose('names');
+    const sheets = ['chart', 'large', 'names'].map((kind) => 1 + p.all(`.cp-sheet-line.cp-on-${kind}`).length); p.env.restore(); return [f.id, sheets];
+  }));
+  const span = (i) => { const all = Object.values(count).map((sheets) => sheets[i]); return [Math.min(...all), Math.max(...all)]; };
+  assert.deepEqual([span(0), span(1)], [[1, 2], [3, 6]]); assert.deepEqual(Object.keys(count).filter((id) => count[id][2] !== 1), ['yul-gok']); assert.equal(count['yul-gok'][2], 2);
+  // Words flow, and each browser breaks the lines a little differently: counted on PDFs of all forms, for Letter and A4, and said with “about”.
 });
 
 test('the site search leads to the sheets for large print, big letters, sheets, printing and PDF', () => {
@@ -229,14 +244,46 @@ test('a page without a print style of its own prints without header, footer and 
   let own = 0;
   for (const page of pages) {
     const html = read(page.file), has = styles(html).some((f) => read(f).includes('@media print'));
-    assert.equal(/<body[^>]* data-paper="own"/.test(html), has, page.file); own += has;
+    assert.equal(/<body[^>]* data-paper="own"/.test(html), has, page.file); own += has && !page.file.startsWith('belts/');
   }
-  assert.ok(own > 23 && own < pages.length / 2, `${own}`);
+  assert.ok(own > 23 && own < pages.filter((page) => !page.file.startsWith('belts/')).length / 2, `${own}`);   // the pages of the belts share one style
   assert.match(read('companions/koryo.html'), /data-paper="own"/);
   const hidden = /body:not\(\[data-paper\]\) :is\(([^{]*)\) \{ display: none !important; \}/.exec(general)[1].split(', ');
   for (const s of ['.navbar', '.footer', '.skip-link', '.btn', 'button:not(.move-row)', 'input', 'select']) assert.ok(hidden.includes(s), s);
   // Nothing in this block may reach a page with a print style of its own, except the parts that only a lesson or the home page has.
   for (const [, s] of general.matchAll(/\n {2}([^{}\n/]+) \{/g)) for (const one of s.replace(/:is\(.*\)/, '').split(', ')) assert.match(one, /^(body:not\(\[data-paper\]\)|\.form-scroll|\.lesson-|\.player-card|\.move-|\.info-section)/, one);
+});
+
+test('no page prints the header and the footer of the site: a page with a print style of its own hides them itself', () => {
+  const printed = (css) => css.split(/(?=@media print)/).slice(1).join('').replace(/\/\*[^]*?\*\//g, ''), sheets = (html) => [...html.matchAll(/<link rel="stylesheet" href="\/([^"?]+)/g)].map((m) => m[1]).filter((f) => f !== 'styles.css');
+  let own = 0;
+  for (const file of [...pages.map((page) => page.file), 'companions/koryo.html', 'techniques/front-kick.html']) {
+    const html = read(file); if (!/<body[^>]* data-paper="own"/.test(html)) continue;
+    const gone = [...sheets(html).map((f) => printed(read(f))).join('\n').matchAll(/([^{}]+)\{[^{}]*display: none/g)].map(([, selector]) => selector).join(','); own += 1;
+    for (const part of [/(^|[\s,(])(\.navbar|header)\b/, /(^|[\s,(])(\.footer|footer)\b/, /\.skip-link/]) assert.match(gone, part, file);
+  }
+  assert.ok(own > 23, `${own}`);
+});
+
+test('the videos and the pages about refereeing print as text: nothing to filter, turn, play or jump with, and every video', () => {
+  const gone = [...general.matchAll(/body:not\(\[data-paper\]\) :is\(([^{]*)\) \{ display: none !important; \}/g)].map((m) => m[1]).join(', ').split(', ');
+  for (const [file, parts] of [['videos.html', ['vg-filters', 'vg-thumb', 'vg-jump']], ['referee.html', ['rf-bar-tools', 'rf-controls', 'rf-hint', 'rf-list']], ['referee-guide.html', ['rg-toc']]]) {
+    assert.match(read(file), /<body data-page="\w+">/, file);
+    for (const part of parts) { assert.match(read(file), new RegExp(`class="[^"]*\\b${part}\\b`), `${file}: ${part}`); assert.ok(gone.includes(`.${part}`), part); }
+  }
+  assert.match(general, /\.vg-card\[hidden\] \{ display: inline-block;/, 'also one that a filter hides on the screen');
+  // The long table may go on on the next sheet. “table” makes the rule as strong as the one that keeps tables whole.
+  assert.match(general, /\n {2}body:not\(\[data-paper\]\) table\.rg-table \{ break-inside: auto;/);
+  assert.ok(general.indexOf('table.rg-table {') > general.indexOf(':is(li, table, tr'), 'and it comes later');
+});
+
+test('the word list prints like a dictionary, three words in a row, not as the cards of the screen: 12 sheets instead of 28', () => {
+  const percent = (selector) => Number(/width: ([\d.]+)%/.exec(ruleIn(general, selector))[1]);
+  assert.ok(percent('body:not([data-paper]) .gl-list:not(.gl-list-short) > *') + .8 < 100 / 3); assert.ok(percent('body:not([data-paper]) .gl-list-short > *') + .8 < 25);
+  const entry = ruleIn(general, 'body:not([data-paper]) .gl-entry'), size = Number(/font-size: ([\d.]+)pt/.exec(entry)[1]);
+  assert.ok(size >= 9 && size < 10, 'small, but not too small to read'); assert.match(entry, /border: 0; border-top: \.5pt solid/);
+  assert.match(ruleIn(general, 'body:not([data-paper]) .gl-see'), /display: none/, 'paper cannot open a lesson');
+  assert.match(read('glossary.html'), /<a [^>]*href="\/words\.html#short-list"[^>]*>[^<]*Short list to print/, 'and the short list, two sheets, is offered above the words');
 });
 
 test('a printed lesson has its whole list of poses, also from Study view', () => {

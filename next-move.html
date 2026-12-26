@@ -30,6 +30,7 @@
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/content.css">
 <link rel="stylesheet" href="/css/next-move.css">
+<link rel="stylesheet" href="/css/full-view.css">
 <script defer src="/js/load-check.js" data-early="/data/next-move.json"></script>
 <script type="module" src="/js/pages/next-move.js"></script>
 </head><body data-page="practice">
@@ -69,7 +70,7 @@
    <div class="nm-note nm-wait" id="nm-wait" role="status"><span data-load-failed="The questions could not load.">Getting the questions ready…</span> <span class="load-late"><span data-load-failed="">This can take a minute on a slow connection. Still nothing after that? </span><a href="">Reload the page</a></span></div>
    <div class="nm-resume" id="nm-resume" hidden><p id="nm-resume-text"></p><button type="button" class="btn btn-secondary" id="nm-back">Go on with it</button></div>
    <form class="nm-setup" id="nm-setup" hidden>
-    <div class="nm-field"><label for="nm-form">Which form?</label><select id="nm-form"></select></div>
+    <div class="nm-field"><label for="nm-form">Which form?</label><select id="nm-form" aria-describedby="nm-form-say"></select></div>
     <div class="nm-field"><label for="nm-part">How much of it?</label><select id="nm-part"></select></div>
     <fieldset>
      <legend>How?</legend>
@@ -77,19 +78,21 @@
      <div class="nm-choice"><input type="radio" name="way" id="nm-way-mixed" value="mixed"><label for="nm-way-mixed">Mixed: in any order</label></div>
     </fieldset>
     <div class="nm-choice"><input type="checkbox" id="nm-auto"><label for="nm-auto">Go on by itself after a right answer</label></div>
-    <div class="nm-submit"><button type="submit" class="btn btn-primary btn-lg" id="nm-start">Start</button><p id="nm-length"></p></div>
+    <div class="nm-submit"><div class="fv-row"><button type="submit" class="btn btn-primary btn-lg" id="nm-start">Start</button><button type="button" class="btn btn-secondary btn-lg fv-start" id="nm-start-full"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="sign-full" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fv-word">Start in full screen</span></button></div><p id="nm-length"></p></div>
+    <p class="nm-class" id="nm-form-say"></p>
+    <p class="nm-class">For a class, choose the whole form, mixed. Two teams answer in turns: keep score on paper.</p>
    </form>
   </div>
 
   <section class="content-section nm-about" aria-labelledby="nm-about-title">
    <h2 id="nm-about-title">About the questions</h2>
    <ul class="nm-list">
-    <li>All three answers are moves of the same form. If the form turns, the turn is part of the answer.</li>
+    <li>All three answers are moves of the same form. If the form turns, the turn is part of the answer. A quarter turn is 90°, a half turn 180° and a three-quarter turn 270°.</li>
     <li>Left and right are your own. The pictures are taken from the side that shows the move best, so look at the words for the direction.</li>
     <li>Some movements have more than one picture, such as a kick and then a punch. Each picture is a question.</li>
     <li>Some moves come several times in a form. If a move could follow at another place, it is never shown as a wrong answer.</li>
     <li>A question that you missed comes again before the end of the round.</li>
-    <li>In class, everybody can call out the number of a picture. With a remote for slides, one press shows the answer, and the next press goes on. An answer that was shown this way does not count.</li>
+    <li>In class, “Full screen” makes the pictures and the words large, and everybody can call out the number of a picture. With a remote for slides, one press shows the answer, and the next press goes on. At the end, one more press starts the next round. In full screen, the back key of the remote shows the last answer again. An answer that was shown this way does not count.</li>
     <li>Your answers aren’t saved. A round stays in this tab until you close it. If you have a <a href="/practice-plan.html">practice plan</a> with this form, a button at the end can mark the missed movements in it.</li>
    </ul>
    <p>New to the form? Watch it first in <a href="/forms.html">its lesson</a>. To practice without answers to choose from, open a <a href="/companions.html">text version</a> and press “Test yourself”. <a href="/move-quiz.html">Which move is this?</a> asks for the names.</p>
@@ -97,7 +100,7 @@
  </div>
 
  <section class="nm-round" id="nm-round" aria-labelledby="nm-question" hidden>
-  <div class="nm-bar"><p><span id="nm-count"></span> <span class="nm-form-name" id="nm-form-name"></span></p><button type="button" class="nm-stop" id="nm-stop">Stop</button><div class="nm-progress" aria-hidden="true"><i id="nm-bar-fill"></i></div></div>
+  <div class="nm-bar"><p><span id="nm-count"></span> <span class="nm-form-name" id="nm-form-name"></span></p><button type="button" class="fv-button" id="nm-full" data-full><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="sign-full" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path class="sign-close" d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="fv-word">Full screen</span></button><button type="button" class="nm-stop" id="nm-stop">Stop</button><div class="nm-progress" aria-hidden="true"><i id="nm-bar-fill"></i></div></div>
   <div class="nm-ask" id="nm-ask">
    <div class="nm-before" aria-hidden="true"><div class="nm-picture" id="nm-before-picture"></div><div id="nm-before-words"></div></div>
    <h2 id="nm-question" tabindex="-1">What comes next?</h2>
@@ -111,6 +114,7 @@
  </section>
 
  <section class="container content-narrow nm-result" id="nm-result" aria-labelledby="nm-result-title" hidden>
+  <button type="button" class="fv-button fv-end" data-full="end"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="sign-close" d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="fv-word">Leave full screen</span></button>
   <h2 id="nm-result-title" tabindex="-1"></h2>
   <p id="nm-result-text"></p>
   <div class="today-end" data-today="end" hidden></div>
@@ -133,6 +137,7 @@
         <ul>
           <li><a href="/start-here.html">Start here</a></li>
           <li><a href="/first-class.html">Your first class</a></li>
+          <li><a href="/coming-back.html">Back after years</a></li>
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/techniques.html#basics">Basic moves, step by step</a></li>

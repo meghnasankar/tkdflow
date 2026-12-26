@@ -47,6 +47,7 @@
 .event-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; margin-bottom: 18px; align-items: end; }
 .event-filters > .filter-field { grid-column: span 2; }   /* the search box: two of the four columns, and the two menus beside it */
 .event-filters .search-bar { padding-block: 0; }   /* as tall as the menus and buttons beside it */
+@media (max-width: 340px) { .event-filters .search-bar input::placeholder { font-size: .85em; } }   /* its last word, “month”, is seen on the smallest phone too */
 .event-fields { display: contents; }   /* the fields are cells of the same grid as the search box */
 .place-fields { display: contents; }
 .filter-field { min-width: 0; }
@@ -124,6 +125,7 @@
 .event-guide .text-link { display: inline-block; padding-block: 11px; }   /* a finger's height */
 .event-links { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
 .event-links .btn, .event-change .btn, .saved-panel .btn, .whole-calendars .btn, .events-section .empty-actions .btn { min-height:44px; }
+.events-section .status-actions .text-link { display:inline-block; padding-block:12px; }   /* nothing found: the way to the guide, 44 px high */
 .save-event { min-width:92px; padding-inline:10px; gap:6px; }   /* as wide for "Save" as for "Saved": nothing moves under the finger */
 .save-event[aria-pressed="true"] { background:var(--red-light); }
 .save-event[aria-pressed="true"] .icon { fill:currentColor; }

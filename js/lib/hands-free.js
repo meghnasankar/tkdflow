@@ -106,11 +106,11 @@ export function createHandsFree({ region, picture, controls, onPress, onClose, o
 }
 
 /* The black key of a remote for slides: the whole screen dark, so that a class looks at its instructor. It says how it ends: the key may have been pressed by
-   accident. Any key and any press make it light again, and do nothing else. */
-export function createDarkScreen({ doc = document, onDark }) {
+   accident. Any key and any press make it light again, and do nothing else. `place` is for an open dialog: it lies above everything that is not inside it. */
+export function createDarkScreen({ doc = document, place = doc.body, onDark, onLight }) {
   const words = h('p', {}), sheet = h('div', { class: 'dark-screen', role: 'status', hidden: true, on: { click: () => light(), mousedown: (event) => event.preventDefault() } }, words);   // the focus stays where it was, or the space bar would do nothing afterwards
-  doc.body.append(sheet);
-  function light() { sheet.hidden = true; words.textContent = ''; }
+  place.append(sheet);
+  function light() { sheet.hidden = true; words.textContent = ''; onLight?.(); }
   return {
     get on() { return !sheet.hidden; },
     light,

@@ -6,7 +6,9 @@ import {learningUrl,studiedDate,sortLearning,formToRevisit} from '../lib/learnin
 import {titleOf} from '../lib/form-name.js';
 import {h} from '../lib/dom.js';
 import {keepFocus,findKey,setHidden,setDisabled} from '../lib/focus-keep.js';
-import {createPlanStore,localDay,dayWords,linesOf,plainWords,planOf,planTitle,whereNow} from '../lib/practice-plan.js';
+import {aimOf,createPlanStore,localDay,dayWords,linesOf,plainWords,planOf,planTitle,whereNow} from '../lib/practice-plan.js';
+import {createBeltStore} from '../lib/my-belt.js';
+import {showBelt} from './learning-belt.js';
 const $=id=>document.getElementById(id),service=getLearningService();
 const VIEWS={all:'All learning',saved:'Saved forms',progress:'In progress',practised:'Practiced'};
 const ORDERS={recent:'Last studied first',longest:'Longest ago first'};
@@ -30,7 +32,7 @@ function renderPlan(){
  box.replaceChildren(...(plans.length?[h('h2',{id:'learning-plan-title'},'Today’s practice'),...plans.flatMap(({id,plan,now,session},i)=>{
   const name=planTitle(plan.choice,forms),words=session===now.today?session.done?'Done for today.':`About ${session.minutes} minutes:`:`No practice today. Next: ${dayWords(session.day)}.`;
   return [several?h('p',{style:i?{'margin-top':'20px'}:{}},h('strong',{},name)):'',h('p',{},words),
-   session===now.today&&!session.done?h('ul',{},linesOf(session.tasks,forms,plan.choice.aim,plan.marks||{}).map(line=>h('li',{},plainWords(line)))):'',
+   session===now.today&&!session.done?h('ul',{},linesOf(session.tasks,forms,aimOf(plan.choice),plan.marks||{}).map(line=>h('li',{},plainWords(line)))):'',
    h('a',{class:'btn btn-primary btn-sm',href:several?`/practice-plan.html?plan=${id}`:'/practice-plan.html','aria-label':several?`Open my plan: ${name}`:null},'Open my plan')];
  })]:[]));
  box.hidden=!plans.length;
@@ -97,7 +99,10 @@ function render(){
  // which stands in its place; without it to the card there now, then the empty-state link, then the summary.
  keepFocus(cards,()=>{
   if(shown.length)cards.replaceChildren(...shown.map(form=>learningCard(form,records.get(form.id),state,cardService)));
-  else showEmpty(cards,state.mode==='unavailable'?'Retry to see your saved learning.':'Nothing here yet. Save a form in the library or use a lesson’s controls to begin.',h('a',{href:'/forms.html',class:'btn btn-primary btn-sm','data-fk':'learning:explore'},'Find a form'));
+  else{
+   const own=!all.length&&state.mode!=='unavailable'&&forms.find(f=>f.id===createBeltStore().read()?.form);   // whoever has told the belt does not have to look for the form
+   showEmpty(cards,state.mode==='unavailable'?'Retry to see your saved learning.':'Nothing here yet. Save a form in the library or use a lesson’s controls to begin.',own&&h('a',{href:`/${own.lessonUrl}`,class:'btn btn-primary btn-sm','data-fk':'learning:belt'},`Learn ${titleOf(own)}`),h('a',{href:'/forms.html',class:`btn ${own?'btn-secondary':'btn-primary'} btn-sm`,'data-fk':'learning:explore'},'Find a form'));
+  }
   if(gone&&byId.has(gone.row.form_id))gone=null;
   if(gone)cards.insertBefore(goneLine(),cards.children[gone.at]||null);
  },{fallback:saved=>{
@@ -110,6 +115,7 @@ function render(){
 }
 /* Taking everything along to another phone (js/lib/carry-ui.js, loaded when it is asked for): while the link is open it holds what is kept now. */
 let redrawCarry=null;
+const beltAgain=$('learning-belt')&&showBelt($('learning-belt'),()=>{render();redraw();});
 const redraw=()=>{if(redrawCarry&&!$('learning-carry-box').hidden)redrawCarry();},carryUi=()=>import('../lib/carry-ui.js');
 service.subscribe(state=>{snapshot=state;render();redraw();});
 /** “Undo” goes with the next press on something, not with a clock. The press that brought it is over when it gets here. */
@@ -142,7 +148,7 @@ function ask(what,read,focus){
  got.hidden=false;main.classList.add('is-asked');
  return carryUi().then(async ui=>ui.askToAdd(got,await read(ui),{what,focus,account:()=>service.snapshot().mode==='account',
   close(){clean();show();got.hidden=true;got.replaceChildren();$('learning-list-title').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});},
-  added({failed}){if(!failed)clean();show();service.reread();renderPlan();render();},
+  added({failed}){if(!failed)clean();show();service.reread();beltAgain?.();renderPlan();render();},
  })).catch(()=>{got.replaceChildren(h('h2',{id:'learning-got-title',tabindex:'-1'},'A part of the page did not load'),h('p',{},`Check your connection and load the page again. Nothing is lost: the ${what} still holds everything.`));show();});
 }
 const TAKE=/^#take=/;

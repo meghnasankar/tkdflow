@@ -1,13 +1,14 @@
 /* Round timer and scoreboard. First the page with the setup and the rules, then the board, which takes the whole window. */
 .page-hero.sb-hero { padding: 28px 0 24px; }
 .sb-hero h1 { font-size: min(clamp(1.6rem, 3.2vw, 2.2rem), 13vw); }   /* 13vw: "scoreboard" stays in one piece with very large letters */
+@media (max-width: 400px) { .sb-hero h1 { font-size: min(1.55rem, 13vw); } }   /* at 390 px the title filled its line to the last pixel: in the substitute font it took two, and the page moved when the right one came */
 .sb-page { padding-top: 24px; }
 .sb-purpose { margin: 0 0 20px; padding: 12px 16px; border-left: 3px solid var(--gold); background: var(--gold-light); color: #713F12; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
 .sb-page p a, .sb-check a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
 .sb-page kbd { display: inline-block; min-width: 1.9em; padding: 2px 6px; border: 1px solid var(--gray-300); border-radius: 6px; background: var(--gray-50); color: var(--navy); font: 700 .85rem var(--font); text-align: center; }
 
 /* Room for the setup, which the script shows, so that the text below does not jump down. Without scripts nothing comes. */
-.sb-room { min-height: 690px; margin-bottom: 48px; }
+.sb-room { min-height: 720px; margin-bottom: 48px; }
 .sb-nojs { padding: 14px 16px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); }
 .sb-resume { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 20px; padding: 14px 16px; border: 2px solid var(--navy); border-radius: var(--radius); }
 .sb-resume p { flex: 1 1 240px; color: var(--navy); font-weight: 600; }
@@ -48,9 +49,10 @@
 @media (max-width: 560px) {
   .sb-setup { padding: 16px 12px; }
   .sb-pair { grid-template-columns: minmax(0, 1fr); }
-  .sb-room { min-height: 960px; }
+  .sb-room { min-height: 988px; }
 }
 @media (max-width: 370px) { .sb-room { min-height: 1035px; } }
+@media (max-width: 340px) { .sb-room { min-height: 1090px; } }
 @media (scripting: none) { .sb-room { min-height: 0; } }
 
 /* ── The board ──
@@ -153,11 +155,13 @@
   .sb-strip { height: max(63px, 3.95rem); } .sb-strip p { -webkit-line-clamp: 4; }
 }
 
-/* Clock only: the time has the screen to itself. */
-.sb-only { --time: max(48px, min(38vw, var(--h) - 264px)); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto auto auto; grid-template-areas: "top top top" "clock clock clock" "strip strip strip" "main main main" "minus plus injury"; }
+/* Clock only: the time has the screen to itself. It is as large as the lines above and below it (1.6rem and 1.25 times the letters of .sb-state) and the
+   buttons with their gaps (--beside) leave room for, or the lowest row would stand below the window. */
+.sb-only { --beside: 198px; --time: max(48px, min(38vw, var(--h) - var(--beside) - 1.6rem - 1.25 * max(1rem, 3.4vh))); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto auto auto; grid-template-areas: "top top top" "clock clock clock" "strip strip strip" "main main main" "minus plus injury"; }
 .sb-only :is(.sb-side, .sb-undo) { display: none; }
 .sb-only .sb-strip { height: auto; min-height: 1.6rem; justify-content: center; text-align: center; }
 .sb-only .sb-state { font-size: max(1rem, 3.4vh); }
+@media (min-width: 700px) and (min-height: 700px) { .sb-only { --beside: 238px; } }
 
 .sb-dialog { width: min(94vw, 620px); max-height: 94vh; margin: auto; padding: 18px 16px; overflow: auto; overscroll-behavior: contain; border: 0; border-radius: var(--radius); color: var(--gray-800); background: var(--white); }
 .sb-dialog::backdrop { background: rgba(13, 27, 42, .6); }

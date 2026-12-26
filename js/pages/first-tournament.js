@@ -94,14 +94,16 @@ $('ft-reset').addEventListener('click',()=>{
 window.addEventListener('hashchange',unfold);
 $('main').addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]');if(link&&link.hash===location.hash)unfold();});   // the same link again, after the fold was closed
 /* Two things to print: all checklists, or the bag and the day on one sheet. The small one holds until the reader does something on the page
-   again, and not only until "afterprint": a phone says that too early, and draws the sheets once more when the paper is changed. */
-const printsDay=on=>document.body.classList.toggle('prints-day',on);
+   again, and not only until "afterprint": a phone says that too early, and draws the sheets once more when the paper is changed.
+   Its button stands at the top, at the checklists and at the two steps it prints. As long as nobody has said which organization it is, the
+   small sheet leaves out what only some of them want, and has a line with the pieces to ask the coach about (.prints-any). */
+const printsDay=on=>{document.body.classList.toggle('prints-day',on);document.body.classList.toggle('prints-any',on&&pageOrg(ctx.org)==='all');};
 for(const type of ['pointerdown','keydown'])document.addEventListener(type,()=>printsDay(false),true);
 $('ft-print').addEventListener('click',()=>{printsDay(false);window.print();});
-$('ft-print-day').addEventListener('click',()=>{printsDay(true);window.print();});
+for(const button of document.querySelectorAll('[data-print="day"]'))button.addEventListener('click',()=>{printsDay(true);window.print();});
 $('ft-copy').addEventListener('click',async()=>{
  const url=`${location.origin}${location.pathname}${contextQuery(ctx)}#ft-checklist`;
- try{await navigator.clipboard.writeText(url);$('ft-copy-status').textContent='Link copied. It opens this organization and discipline; checkmarks are not shared.';}
+ try{await navigator.clipboard.writeText(url);$('ft-copy-status').textContent='Link copied. It opens the page with what you have chosen; checkmarks are not shared.';}
  catch{$('ft-copy-status').textContent=`Copy this link: ${url}`;}
 });
 window.addEventListener('popstate',()=>{ctx=parseContext(location.search);render();});

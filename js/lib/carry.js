@@ -13,20 +13,23 @@ import { addForm, addLevel, countText, createPlannerStore, formCount, validateLe
 import { createChecklistStore } from './tournament-guide.js';
 import { createPlanStore as createBeltStore, planKey } from './belt-test.js';
 import { createDaysStore } from './form-days.js';
+import { beltWords, formWords } from './belt-choice.js';
+import { createBeltStore as createMyBelt } from './my-belt.js';
+import { BELTS } from './belt-list.js';
 import { createSavedStore } from './saved-events.js';
 import { STORE_KEY as WORDS_KEY, createList } from './word-practice.js';
 import { STORE_KEY as REFEREE_KEY, createProgress } from '../referee/progress.js';
 
 /** Every name under which the site keeps something, and whether it goes along (tests/carry.test.mjs: a new name needs a decision here). */
 export const TAKEN = Object.freeze(['tkdflow.learning.browser.v1', 'tkdflow.formDays.v1', 'tkdflow.practicePlan.v1', 'tkdflow.practicePlan.more.v1', 'tkdflow.savedEvents.v1',
-  'tkdflow.wordPractice.v1', 'tkdflow.refereePractice.v1', 'tkdflow.beltTestPlan.v1', 'tkdflow.tournamentChecklist.v1', 'tkdflow.schoolForms.v1']);
+  'tkdflow.wordPractice.v1', 'tkdflow.refereePractice.v1', 'tkdflow.beltTestPlan.v1', 'tkdflow.tournamentChecklist.v1', 'tkdflow.schoolForms.v1', 'tkdflow.myBelt.v1']);
 export const LEFT = Object.freeze({
   'tkdflow.player.v1': 'how this device plays a lesson: a tablet on a stand is set differently from a phone',
   'tkdflow.warmUp.v1': 'one choice, made again with one press',
   'tkdflow.wordStyle.v1': 'one choice, made again with one press',
   'tkdflow.drill.v1': 'the choices of one exercise; its page has a link of its own for them',
   'tkdflow.test-yourself.': 'gone with the tab; the marks that are kept for a practice plan go along with the plan',
-  'tkdflow.today.v1': 'the steps of one practice, thrown away the next day',
+  'tkdflow.today.v1': 'the steps of one practice, thrown away the next day, and what was chosen for it, made again with a few presses',
   'tkdflow.move-quiz.v1': 'a round in this tab',
   'tkdflow.next-move.v1': 'a round in this tab',
   'tkdflow.find-the-mistake.v1': 'a round in this tab',
@@ -41,7 +44,7 @@ export const LEFT = Object.freeze({
  *  new words come at the end, 64 at most. A word that is not here is written out. */
 const WORDS = ['forms', 'days', 'plans', 'events', 'words', 'referee', 'belt', 'tournament', 'school', 'choice', 'aim', 'date', 'minutes', 'from', 'name', 'start', 'kept', 'done', 'code', 'marks', 'apart',
   'k', 'f', 'm', 'p', 'w', 'd', 't', 'new', 'gaps', 'known', 'test', 'none', 'learn', 'join', 'first', 'whole', 'self', 'check', 'mend', 'detail', 'theory', 'draw', 'trial', 'easy',
-  'cancelled', 'postponed', 'any', 'all:both', 'all:forms', 'all:sparring'];
+  'cancelled', 'postponed', 'any', 'all:both', 'all:forms', 'all:sparring', 'wears'];
 const NUMBER = 0x80, WORD = 0x80, LESSON = 0xc0, NOTHING = 0xe0, NO = 0xe1, YES = 0xe2, LARGE = 0xe3, DAY = 0xe4, TEXT = 0xe5, LIST = 0xe6, THINGS = 0xe7;
 const FIRST_DAY = dayNumber('2000-01-01'), DEEPEST = 9;
 
@@ -92,7 +95,8 @@ export function unpack(bytes) {
 /* ---------- what goes along ---------- */
 
 const ITEM = /^[a-z0-9][a-z0-9-]{1,59}$/, VIEW = /^(all|school|usatkd|aau|atu|ata):(both|forms|sparring)$/;
-const BELT_VIEWS = new Set(['', ...FORM_IDS].flatMap((id) => [planKey(id), planKey(id, true)]));
+const BELT_IDS = [...FORM_IDS, ...BELTS.filter((belt) => !belt.forms.length).map((belt) => belt.id)];   // a belt whose form has no lesson has a checklist of its own
+const BELT_VIEWS = new Set(['', ...BELT_IDS].flatMap((id) => [planKey(id), planKey(id, true)]));
 const MOST = { items: 200, codes: 1000, day: 40 };
 /** Times are kept as minutes since saved learning began. */
 const BEGAN = Date.UTC(2026, 10, 1), MINUTE = 60000;
@@ -119,6 +123,8 @@ export function collect(source = () => globalThis.localStorage) {
   put('tournament', views(json('tkdflow.tournamentChecklist.v1')?.contexts, (key) => VIEW.test(key)));
   // A form is the name of a lesson, or a list with the visitor's own name in it.
   put('school', createPlannerStore(source).load().list.levels.map((l) => [l.label, ...l.forms.map((f) => (f.kind === 'lesson' ? f.lesson : [f.name]))]));
+  const belt = createMyBelt(source).read();
+  put('wears', belt ? [belt.id, ...(belt.form !== (belt.forms[0] || '') ? [belt.form] : [])] : []);
   return all;
 }
 
@@ -153,6 +159,7 @@ export function tidy(raw, now = new Date()) {
     referee: { right: right || [], wrong: (wrong || []).filter((n) => !right.includes(n)) },
     belt: views(raw?.belt, (key) => BELT_VIEWS.has(key)), tournament: views(raw?.tournament, (key) => VIEW.test(key)),
     school: (levels.length && validateLevels(levels).list) || { levels: [] },
+    wears: createMyBelt(() => ({ getItem: () => JSON.stringify({ belt: raw?.wears?.[0], form: raw?.wears?.[1] }) })).read(),   // a belt of the list, with a form of its style, or null
   };
 }
 
@@ -215,6 +222,7 @@ function parts(data, forms) {
     ['belt', ticks(data.belt), () => `Belt test checklist: ${many(ticks(data.belt), 'checkmark')}`],
     ['tournament', ticks(data.tournament), () => `First tournament checklists: ${many(ticks(data.tournament), 'checkmark')}`],
     ['school', levels.length, () => `My school’s forms: ${countText(levels.length, formCount(data.school))}`],
+    ['wears', data.wears ? 1 : 0, () => `Belt: ${beltWords(data.wears)}${data.wears.form === (data.wears.forms[0] || '') ? '' : `, with ${formWords(data.wears.form)}`}`],
   ].filter(([, n]) => n);
 }
 /** What is in it, a line for each part: [{ part, text }]. The names of plans are somebody's own words: they are put on the page as text only. */
@@ -290,11 +298,11 @@ export const needs = (data) => ({ events: data.events.length > 0, words: data.wo
 
 /**
  * Adds everything to what this browser keeps. lists: the site's own { events, words: ids, scenes: ids }.
- * @returns {{part: string, added: number, updated: number, same: number, full: number, gone: number, failed: boolean}[]}
- *   full: no room for it; gone: the site does not have it any more; failed: the browser did not keep it.
+ * @returns {{part: string, added: number, updated: number, same: number, full: number, gone: number, other: number, failed: boolean}[]}
+ *   full: no room for it; gone: the site does not have it any more; other: another belt is kept here, and it stays; failed: the browser did not keep it.
  */
 export function addAll(data, lists = {}, source = () => globalThis.localStorage) {
-  const results = [], report = (part, count, kept = true) => { if (Object.values(count).some(Boolean)) results.push({ part, added: 0, updated: 0, same: 0, full: 0, gone: 0, ...count, failed: !kept }); };
+  const results = [], report = (part, count, kept = true) => { if (Object.values(count).some(Boolean)) results.push({ part, added: 0, updated: 0, same: 0, full: 0, gone: 0, other: 0, ...count, failed: !kept }); };
   const storage = () => { try { return source(); } catch { return null; } };
 
   if (data.forms.length) {
@@ -346,7 +354,7 @@ export function addAll(data, lists = {}, source = () => globalThis.localStorage)
     }
     report('referee', count, kept);
   }
-  for (const [part, store] of [['belt', createBeltStore(source, { known: null, ids: FORM_IDS })], ['tournament', createChecklistStore(source)]]) {
+  for (const [part, store] of [['belt', createBeltStore(source, { known: null, ids: BELT_IDS })], ['tournament', createChecklistStore(source)]]) {
     const count = { added: 0, same: 0 }, last = store.last;
     let kept = true;
     for (const [key, items] of Object.entries(data[part])) {
@@ -361,15 +369,21 @@ export function addAll(data, lists = {}, source = () => globalThis.localStorage)
     const store = createPlannerStore(source), { list, count } = mergeSchool(store.load().list, data.school);
     report('school', count, !(count.added || count.updated) || store.save(list).saved);
   }
+  if (data.wears) {
+    // The same belt here with its usual form: the one that the school uses for it comes along.
+    const store = createMyBelt(source), mine = store.read(), { id, form, forms: [usual = ''] } = data.wears;
+    const same = mine?.id === id && (mine.form === form || form === usual), own = mine?.id === id && !same && mine.form === usual;
+    report('wears', { [!mine ? 'added' : own ? 'updated' : same ? 'same' : 'other']: 1 }, Boolean(mine && !own) || store.keep(id, form));
+  }
   return results;
 }
 
 const NAMES = { forms: ['Forms'], days: ['Learn it part by part'], plans: ['Practice plans', '/practice-plan.html'], events: ['Saved events', '/competitions.html?status=saved'], words: ['Korean words to practice', '/words.html'],
-  referee: ['Referee practice', '/referee.html'], belt: ['Belt test checklist', '/belt-test.html'], tournament: ['First tournament checklists', '/first-tournament.html'], school: ['My school’s forms', '/school-forms.html'] };
+  referee: ['Referee practice', '/referee.html'], belt: ['Belt test checklist', '/belt-test.html'], tournament: ['First tournament checklists', '/first-tournament.html'], school: ['My school’s forms', '/school-forms.html'], wears: ['Belt'] };
 /** One line for each part: { name, href, text }. */
-export const resultLines = (results) => results.map(({ part, added, updated, same, full, gone, failed }) => ({
+export const resultLines = (results) => results.map(({ part, added, updated, same, full, gone, other, failed }) => ({
   name: NAMES[part][0], href: NAMES[part][1],
-  text: failed ? 'this browser did not keep them' : [added && `${added} added`, updated && `${updated} brought up to date`, same && `${same} here already`,
+  text: part === 'wears' ? (failed ? 'this browser did not keep it' : added ? 'remembered here now' : updated ? 'the form that your school uses for it is remembered here now' : other ? 'not changed, because this browser has another one' : 'the same one is here already') : failed ? 'this browser did not keep them' : [added && `${added} added`, updated && `${updated} brought up to date`, same && `${same} here already`,
     full && (part === 'plans' ? `${full} not added: a browser keeps ${MOST_PLANS} plans. Delete one, then take them along again` : `${full} not added, or not all of it: the list here is full`),
     gone && `${gone} not added: no longer on TKDflow`].filter(Boolean).join(', '),
 }));
