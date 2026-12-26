@@ -9,6 +9,7 @@ A public, static page for two groups: a parent or adult who looks for a school, 
 - **Content:** ten questions for choosing a school, what to wear and bring, how a class goes, ten words, the uniform, the belt in six drawn steps, and the sources.
 - **Without JavaScript** everything is there except the print button (`js/pages/first-class.js`), which stays hidden.
 - **On paper** the page is two sheets, Letter and A4: before the class, and the class with the belt. The first sheet is nearly full on Letter. After a change to the text, print both sizes.
+- **Addresses that other pages use:** `#fc-doctor` is the paragraph “Ask a doctor first” itself; the page for people who come back leads there. `#fc-late` is the question “Is it too late to start?” around it. Its first sentence keeps new people apart from those who trained years ago: only who is new begins with a white belt for certain.
 - **Not there, on purpose:** names of schools as a recommendation, a ranking, prices of schools, legal or medical advice.
 
 ## The belt drawings

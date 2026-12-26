@@ -11,7 +11,8 @@ import { focusTarget } from '../lib/focus-keep.js';
 import { fillBox, followTyping, sayCount, showCount } from '../lib/search-view.js';
 import { nearest } from '../lib/sounds-alike.js';
 import { hearButton, hush, onKoreanVoice } from '../lib/say-korean.js';
-import { STYLES, saveStyle, savedStyle } from '../lib/word-practice.js';
+import { beltStyle, createBeltStore, followBelt } from '../lib/my-belt.js';
+import { BOTH, STYLES, firstStyle, saveStyle } from '../lib/word-practice.js';
 
 const $ = (id) => document.getElementById(id);
 const entries = [...document.querySelectorAll('.gl-entry')].map((el) => ({ el, orgs: (el.dataset.org || '').split(' '), names: `${el.dataset.names || ''}|${el.dataset.itf || ''}`.split('|'),
@@ -99,13 +100,13 @@ function apply(q, { write = true } = {}) {
   sayCount($('gl-summary'), summary(t, shown.length, others), ...(found.length ? [] : meant(t)));   // beside the count: a screen reader hears it with that
   $('gl-both').hidden = !others;
   $('gl-empty').hidden = found.length > 0;
-  if (write && location.pathname + location.search + location.hash !== address(t)) history.replaceState({ org }, '', address(t));
+  if (write && location.pathname + location.search + location.hash !== address(t)) history.replaceState(step(), '', address(t));
 }
 
 /** `keep`: the reader chose it here. A link from somewhere else shows a style without changing what this browser keeps. */
 function setStyle(next, { keep = true } = {}) {
   org = next;
-  if (keep) saveStyle(storage(), org);
+  if (keep) saveStyle(storage(), org || BOTH);
   showStyle();
 }
 /** A link to a word that the chosen style does not have leads to it all the same: both styles are shown, and each word says whose it is. */
@@ -115,8 +116,10 @@ function openTarget({ jump = false } = {}) {
   if (target.closest('[hidden]') && org) { setStyle('', { keep: false }); apply(field.value); jump = true; }
   if (jump) target.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
-/** Each step of the history keeps the style it showed: the address alone does not say it, because a style that this browser remembers is not in it. */
-const remember = () => { if (history.state?.org !== org) history.replaceState({ org }, '', location.href); };
+/** Each step of the history keeps the style it showed: the address alone does not say it, because a style that this browser remembers is not in it. The style of
+ *  the visitor's belt is kept beside it: with a belt of another style, what was shown before says nothing anymore. */
+const worn = () => beltStyle(createBeltStore(storage)), step = () => ({ org, ...(worn() && { belt: worn() }) }), sameBelt = () => (history.state?.belt || '') === worn();
+const remember = () => { if (history.state?.org !== org || !sameBelt()) history.replaceState(step(), '', location.href); };
 
 const field = $('gl-q');
 $('gl-search').hidden = false;
@@ -125,7 +128,7 @@ const sources = $('gl-show-sources'), showSources = () => document.documentEleme
 $('gl-from').hidden = false; sources.addEventListener('change', showSources); showSources();
 $('gl-style').hidden = false;
 $('gl-search').addEventListener('submit', (e) => e.preventDefault());
-const askedStyle = () => { const asked = new URLSearchParams(location.search).get('org'); return Object.hasOwn(STYLES, asked ?? '') ? asked : savedStyle(storage()); };
+const askedStyle = () => { const asked = new URLSearchParams(location.search).get('org'); return Object.hasOwn(STYLES, asked ?? '') ? asked : firstStyle(storage(), worn(), { hasBoth: true }); };
 const asked = () => new URLSearchParams(location.search).get('q') || '';
 field.addEventListener('input', () => { hush(); apply(field.value); followTyping($('gl-summary'), $('gl-search')); });
 $('gl-clear').addEventListener('click', () => { apply(''); field.focus(); });
@@ -136,7 +139,7 @@ window.addEventListener('popstate', () => {
   if (before !== undefined && before !== org) setStyle(before, { keep: false });
   apply(asked(), { write: false }); openTarget(); remember();
 });
-setStyle(history.state?.org ?? askedStyle(), { keep: false });
+setStyle((sameBelt() ? history.state?.org : null) ?? askedStyle(), { keep: false });
 apply(asked(), { write: false });
 document.documentElement.classList.add('gl-ready');   // a list that waited for the search (js/search-early.js) may be seen now
 openTarget({ jump: Boolean(org) });   // the words of the other style are gone from above it: the browser's own jump was to another place
@@ -161,3 +164,4 @@ onKoreanVoice((found) => {
   }
   countToTen();
 });
+followBelt();

@@ -14,7 +14,7 @@
      words       the glossary: { id, term, hangul, english, org, itf, names }; org is “ITF” or “WT” for a word that only
                    one style has, itf is ITF's spelling of a word of both, alias another name for it, and names are other spellings and the lessons' own names
      pages       { url, title, parts, place, organization }; `place` has the names of a page with the events of one place or organization: it is
-                 an answer only for a search that names it. `organization` is true for one of an organization. A part is a heading with the text under it: { at, above, title, also, text }. `at` is the id its
+                 an answer only for a search that names it (js/lib/site-search.js adds “tournaments”, “calendar” and such to each name). `organization` is true for one of an organization. A part is a heading with the text under it: { at, above, title, also, text }. `at` is the id its
                  link leads to, `above` the heading above one that has no id, `also` what else people type for it, and `text` has one line for
                  each paragraph, so that the search page can show the sentence that was found
      guides      the discussion guides, and the resources of the Community page that are no page of their own: { url, title, text }
@@ -28,6 +28,7 @@ import { pageFile, placeNames } from './build-event-pages.mjs';
 import { askedFor } from './form-videos.mjs';
 import { withArticle } from '../js/lib/move-quiz.js';
 import { STANCES, STANCE_NAMES } from '../js/lib/technique-names.js';
+import { SOURCES } from '../js/lib/site-search.js';
 import { PART_STARTS } from '../js/lib/form-parts.js';
 
 const ROOT = new URL('..', import.meta.url);
@@ -41,11 +42,14 @@ const LEFT_OUT = ['index.html', 'practice.html', '404.html', 'forum.html', 'sear
 /** The one part of that list that is an answer itself. */
 const PRACTICE_NOW = { url: '/practice.html#pr-today', title: 'Practice now: 5, 10, 20 or 30 minutes', parts: [{ at: '', title: '',
   also: ['practice now', 'practice', 'practice today', 'short practice', 'quick practice', 'what should i practice today', 'what to practice today', 'what should i do today', 'training', 'workout', 'home workout', 'train at home',
-    ...['5', 'five', '10', 'ten', '15', 'fifteen', '20', 'twenty', '30', 'thirty'].flatMap((n) => [`${n} minutes`, `${n} minute practice`]), 'half an hour', 'no time', 'i am bored'],
+    ...['5', 'five', '10', 'ten', '15', 'fifteen', '20', 'twenty', '30', 'thirty'].flatMap((n) => [`${n} minutes`, `${n} minute practice`]), 'half an hour', 'no time', 'i am bored', 'without kicks', 'practice without kicks', 'no kicks'],
   text: 'Choose 5, 10, 20 or 30 minutes, and get your steps, one after the other: warm up, your form or your first moves, and cool down.' }] };
 
 /** Lists of the lessons: every form's name stands there, and the answer is the lesson itself. Only what comes before the list counts. */
 const LISTS = ['companions.html'];
+
+/** Pages that put short answers together, each with a fold and a table below it: only the first line under a heading counts. */
+const FIRST_LINES = ['coming-back.html'];
 
 /** The pages with the events of one place: its name, and how people ask for it. The events themselves are searched in the list. */
 const places = new Map(json('layout/event-places.json').places.map((place) => [pageFile(place), { names: placeNames(place), organization: place.kind === 'organization' || undefined }]));
@@ -125,7 +129,7 @@ const ALSO_ASKED = {
   'belt-test.html#bt-itf-theory': ['itf theory', 'theory test', 'tenets', 'student oath', 'oath', 'taekwondo oath'],
   'belt-test.html#bt-itf-colors': ['what belt colors mean', 'meaning of belt colors', 'belt color meaning', 'color belt meaning', 'belt meaning', 'what belts mean', 'belt colors meaning', 'what color belts mean', ...['white', 'yellow', 'green', 'blue', 'red', 'black'].map((color) => `${color} belt meaning`)],
   'belt-test.html#bt-parents-again': ['fail a belt test', 'failed belt test'],
-  'belt-test.html#bt-parents-see': ['take photos', 'take pictures', 'can parents watch a belt test'],
+  'belt-test.html#bt-parents-see': ['take photos', 'take pictures', 'film', 'filming', 'can parents watch a belt test'],
   'belt-test.html#bt-parents-help': ['how to help at home', 'help my child practice', 'help my child', 'how can I help my child', 'help my kid practice', 'help child with taekwondo'],
   'belt-test.html#bt-parents-often': ['how often should I practice', 'how often to practice', 'how long should I practice', 'how much should I practice', 'how many times a week', 'practice every day', 'practice schedule', 'practice at home', 'practicing at home', 'taekwondo at home', 'home practice'],
   'belt-test.html#bt-parents-what': ['white belt practice', 'what to practice', 'what should I practice', 'beginner practice', 'practice at home', 'practicing at home', 'home practice'],
@@ -145,9 +149,12 @@ const ALSO_ASKED = {
   'first-class.html#fc-women': ['taekwondo for girls', 'taekwondo for women', 'can girls do taekwondo', 'girls', 'women', 'is taekwondo good for girls', 'female', 'ladies'],
   'first-class.html#fc-belt': ['how to tie a taekwondo belt', 'how to tie', 'tie a belt', 'tie my belt', 'tie a black belt', 'belt knot', 'tying a belt'],
   'first-tournament.html': ['tournament guide', 'competition guide', 'how to compete', 'tournament checklist', 'print tournament', 'tournament checklist print', 'print a tournament checklist'],
-  'first-tournament.html#ft-parents-ring': ['beside the mat', 'next to the mat', 'beside the ring', 'coach from the side', 'shout from the side', 'cheer', 'coach chair', 'who can sit in the coach chair', 'can i coach my child', 'can parents sit at the ring', 'video review', 'video replay', 'who can ask for a video review', 'protest'],
+  'first-tournament.html#ft-parents-ring': ['beside the mat', 'next to the mat', 'beside the ring', 'coach from the side', 'shout from the side', 'cheer', 'coach chair', 'who can sit in the coach chair', 'can i coach my child', 'can parents sit at the ring', 'film', 'filming', 'record a video', 'video review', 'video replay', 'who can ask for a video review', 'protest'],
   'first-tournament.html#ft-levels-local': ['local tournament', 'small tournament', 'local tournament rules', 'in-house tournament'],
-  'start-here.html#sh-path-returning': ['back after a break', 'back after 20 years', 'starting again', 'start again after years', 'coming back to taekwondo', 'what changed since the 1980s'],
+  'coming-back.html': ['coming back', 'back after a break', 'back after 20 years', 'starting again', 'start again after years', 'coming back to taekwondo', 'what changed since the 1980s', 'what has changed'],
+  'coming-back.html#cb-belt': ['old belt', 'does my old belt count', 'lost certificate'],
+  'coming-back.html#cb-forms': ['palgwe', 'old forms'],
+  'coming-back.html#cb-sparring': ['old rules', 'old sparring rules'],
   'first-tournament.html#ft-ring': ['in the ring', 'enter the ring', 'what do i say to the judges', 'what happens in the ring', 'what happens when they call me', 'what if i forget my form', 'forget my form', 'forgot my form at a tournament'],
   'first-tournament.html#ft-judged': ['poomsae scoring', 'forms scoring', 'poomsae rules', 'poomsae judging', 'what do judges look for', 'what do judges look at', 'what do examiners look for', 'poomsae deductions', 'deductions',
     'mistakes', 'common mistakes', 'typical mistakes', 'common mistakes in poomsae', 'poomsae mistakes', 'form mistakes', 'how to score higher in poomsae', 'how to improve my poomsae'],
@@ -160,6 +167,7 @@ const ALSO_ASKED = {
   'first-tournament.html#ft-parents-beginner': ['beginner tournament', 'white belt tournament', 'tournament for beginners', 'can a beginner compete', 'can a white belt compete'],
   'first-tournament.html#ft-s2': ['membership'],
   'first-tournament.html#ft-s4': ['packing list', 'what to pack', 'gear', 'equipment', 'uniform'],
+  'first-tournament.html#ft-s5': ['competition day', 'tournament day', 'day of the tournament'],
   'first-tournament.html#ft-s4-gear': ['sparring gear', 'cup', 'groin cup', 'athletic cup'],
   'first-tournament.html#ft-match': ['sparring', 'first sparring match', 'my first match'],
   'first-tournament.html#ft-match-olympic-win': ['how long does a match last', 'how long is a match', 'match length', 'length of a match', 'how long is a sparring match', 'how long does a sparring match last', 'how many rounds', 'number of rounds', 'how many minutes', 'who wins', 'who wins a match'],
@@ -247,10 +255,12 @@ export function partsOf(html, file) {
       else if (!INLINE.has(tag)) line();
     } else if (!skip && !stack.some((e) => e.tag === 'h1')) add(text);
   }
-  const waiting = /^Loading\b.*…/;   // what a page says until its script has the real words
+  const waiting = /^(?:Loading|Getting)\b.*…/;   // what a page says until its script has the real words
   return parts.map(({ at, above, title, lines }) => ({ at, above: tidy(above) || undefined, title: tidy(title),
     text: lines.map(tidy).filter((l) => /[\p{L}\p{N}]/u.test(l) && !waiting.test(l)).join('\n') }))
-    .filter((p, i) => !i || (p.text && !waiting.test(p.title)));
+    .filter((p, i) => !i || (p.text && !waiting.test(p.title)))
+    // A list of links has every word and answers nothing: the search puts it last, and its name is enough there. Those lists were a twentieth of the file.
+    .map((p, i) => (i && SOURCES.test(p.title) ? { ...p, text: '' } : p));
 }
 
 /** Every name of a glossary word beside its three main ones, whatever the field is called: a text, a list, or { term, hangul }. The names of
@@ -289,7 +299,7 @@ export function buildSearchIndex() {
   const forms = json('data/forms.json'), finder = buildTechniqueIndex(forms), kihap = kihapIn(finder), posts = json('data/community.json').posts, { pages } = json('layout/pages.json');
   const lessons = new Set(forms.map((f) => f.lessonUrl)), used = new Set();
   const also = (address) => { used.add(address); return ALSO_ASKED[address]; };
-  const shown = pages.filter((p) => !LEFT_OUT.includes(p.file) && !lessons.has(p.file) && !p.file.startsWith('companions/'));
+  const shown = pages.filter((p) => !LEFT_OUT.includes(p.file) && !lessons.has(p.file) && !/^(?:companions|belts)\//.test(p.file));   // the pages of the belts are found by js/lib/belt-search.js
   const index = {
     version: 1,
     forms: forms.map(({ id, name, koreanName, aliases, meaning, organization, category, series, belt, beltLabel, first, moves, difficulty, difficultyLabel, tags, description, lessonUrl }) => (
@@ -301,7 +311,7 @@ export function buildSearchIndex() {
     words: json('data/glossary.json').terms.map((t) => ({ id: t.id, term: t.term, hangul: t.hangul || undefined, english: t.english, org: t.org === 'itf' ? 'ITF' : t.itf ? undefined : 'WT', itf: t.itf?.term !== t.term ? t.itf?.term : undefined, alias: t.alias?.term, names: namesOf(t) })),
     pages: shown.map((page) => {
       const post = posts.find((p) => p.url === page.file), events = places.get(page.file), names = events?.names;
-      if (events) return { url: page.path, title: page.title.replace(/ [—|] TKDflow$/, ''), place: names, organization: events.organization, parts: [{ at: '', title: '', also: names.flatMap((name) => [name, `${name} tournaments`, `${name} events`, `${name} calendar`, `events in ${name}`]), text: page.description }] };
+      if (events) return { url: page.path, title: page.title.replace(/ [—|] TKDflow$/, ''), place: names, organization: events.organization, parts: [{ at: '', title: '', text: page.description }] };
       // What a page behind the sign-in shows depends on who looks: only its description counts.
       const [first, ...parts] = page.noindex ? [{ at: '', text: '' }] : partsOf(read(page.file), page.file).slice(0, LISTS.includes(page.file) ? 1 : undefined).filter((p) => !NO_TEXT.includes(`${page.file}#${p.at}`));
       const text = [...new Set([page.description, post?.body, ...first.text.split('\n')])].filter(Boolean).join('\n');
@@ -312,7 +322,7 @@ export function buildSearchIndex() {
         account: ['auth', 'profile'].includes(page.key) || undefined,
         parts: [{ at: '', title: '', also: [...(post ? [post.title] : []), ...(also(page.file) || basics.get(page.file) || [])], text },
           // Two headings may share an address (one of them has no id of its own): the words of this list belong to the first.
-          ...parts.map((p) => ({ ...p, also: seen.has(p.at) ? undefined : (seen.add(p.at), also(`${page.file}#${p.at}`)) }))],
+          ...parts.map((p) => ({ ...p, text: FIRST_LINES.includes(page.file) ? p.text.split('\n')[0] : p.text, also: seen.has(p.at) ? undefined : (seen.add(p.at), also(`${page.file}#${p.at}`)) }))],
       };
     }).concat(PRACTICE_NOW),
     guides: [...json('data/forum.json').topics.filter((t) => t.editorial).map((t) => ({ url: `/community.html?topic=${t.id}`, title: t.title, text: t.body.replace(/\n+/g, '\n') })),

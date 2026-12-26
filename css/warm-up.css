@@ -18,6 +18,8 @@
 .wu-pick input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
 .wu-choice .btn { min-height: 52px; min-width: 8.5rem; }
 .wu-go .wu-small { margin-top: 12px; }
+.wu-wall { display: flex; align-items: center; min-height: 52px; font-size: .92rem; }   /* beside Start, as high as the button */
+.wu-wall a { padding: 4px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .wu-wait:not(.load-failed *) { margin-top: 0; }
 .wu-stop { margin-bottom: 12px; color: var(--gray-800); line-height: 1.45; }
 .wu-stop a { padding: 3px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
@@ -25,6 +27,8 @@
 .wu-care h2 { margin-bottom: 6px; color: inherit; font-size: 1.1rem; line-height: 1.35; }
 .wu-care p { color: inherit; }
 .wu-care p + p { margin-top: 8px; }
+.wu-care a { padding: 3px 0; color: inherit; font-weight: 600; text-decoration: underline; }
+#wu-pregnant, #wu-print { scroll-margin-top: 84px; }   /* practice.html and start-here.html lead here */
 
 .wu-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 20px; list-style: none; counter-reset: wu; }
 .wu-step { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: flex-start; padding: 12px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); counter-increment: wu; }
@@ -44,14 +48,14 @@
 .wu-address { display: none; }
 @media (max-width: 760px) { .wu-list { grid-template-columns: minmax(0, 1fr); } }
 @media (orientation: landscape) and (max-height: 400px) { .page-hero.wu-hero { padding: 8px 0; } .content-narrow.wu-main { padding-top: 8px; } .wu-go { padding-top: 10px; } }   /* a phone on its side: Start is on the first screen there too */
-@media (max-width: 480px) { .wu-choice, .wu-choice .btn, .wu-lengths { width: 100%; min-width: 0; } .wu-pick { flex: 1 1 8rem; } .wu-pick > span { width: 100%; } }
+@media (max-width: 480px) { .wu-choice, .wu-choice .btn, .wu-lengths, .wu-wall { width: 100%; min-width: 0; } .wu-wall { min-height: 0; } .wu-pick { flex: 1 1 8rem; } .wu-pick > span { width: 100%; } }
 
 /* ── Do it with me ── The view fills the screen and is read from three meters away, with the phone on the floor: the clock, the name and the sentence are
    as large as the room allows (js/pages/warm-up.js), and everything beside them is small. */
 .wu-run { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; overflow: auto; overscroll-behavior: contain; background: var(--navy); color: var(--white);
   padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); touch-action: manipulation; }
-.wu-run[open] { display: grid; gap: 6px 12px; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(110px, 34%) minmax(130px, 1fr) auto auto auto auto;
-  grid-template-areas: "count end" "stage stage" "words words" "easy easy" "next next" "line line" "tools tools"; }
+.wu-run[open] { display: grid; gap: 6px 12px; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(110px, 34%) minmax(max(160px, 7rem), 1fr) auto auto auto;
+  grid-template-areas: "count end" "stage stage" "words words" "next next" "line line" "tools tools"; }
 .wu-run p { color: var(--white); }
 .wu-run::backdrop { background: var(--navy); }
 .wu-count { grid-area: count; align-self: center; line-height: 1.25; font-size: min(max(1.15rem, 2.8vw), 26px); font-weight: 700; }
@@ -64,9 +68,9 @@
 .wu-name { font-weight: 800; line-height: 1.04; letter-spacing: -.01em; }
 .wu-does { margin-top: 8px; font-weight: 600; line-height: 1.18; }
 /* styles.css gives everything a very short transition for reduced motion. The size of a letter would then still be the old one while fit() measures it. */
-.wu-name, .wu-does { transition: none !important; }
-/* Read by whoever holds the phone or stops for a moment: small, so that the picture and the sentence stay large. */
-.wu-easy { grid-area: easy; font-size: min(max(1rem, 2vw), 22px); line-height: 1.3; }
+.wu-name, .wu-does, .wu-easy { transition: none !important; }
+/* The smallest that it is; on a large screen fit() makes it larger, because it is for whoever stands on the mat and finds the step too hard. */
+.wu-easy { margin-top: 8px; font-size: min(max(1rem, 2vw), 22px); line-height: 1.22; }
 .wu-next { grid-area: next; font-size: min(max(1.15rem, 2.8vw), 26px); font-weight: 600; line-height: 1.3; }
 .wu-line { grid-area: line; height: 8px; overflow: hidden; border-radius: 4px; background: rgba(255,255,255,.25); }
 .wu-line span { display: block; width: 100%; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
@@ -79,23 +83,28 @@
 .wu-button[data-next] { flex-grow: 2; border-color: var(--white); background: var(--white); color: var(--navy); }   /* during a practice the way to the next step is the bright one */
 .wu-button[data-next] ~ .wu-pause { border-color: rgba(255,255,255,.6); background: none; color: var(--white); }
 .wu-button[data-next] ~ #wu-to-after { display: none; }   /* cooling down is a step of its own then */
-.wu-run.is-over .wu-words { grid-row: 1 / 6; grid-column: 1 / -1; }
+.wu-run.is-over .wu-words { grid-row: 1 / 5; grid-column: 1 / -1; }
 .wu-run.is-over .wu-line { visibility: hidden; }
+
+/* The black key of a remote for slides (js/lib/hands-free.js), as css/lesson.css has it for the lessons. */
+.dark-screen { position: fixed; z-index: 3000; inset: 0; display: grid; align-items: end; justify-items: center; padding: 24px; background: #000; cursor: pointer; }
+.dark-screen[hidden] { display: none; }
+.wu-run .dark-screen p { color: var(--gray-400); font-size: 1rem; text-align: center; }
 
 /* A phone on its side: the figure left, the words beside it, the buttons in a column at the right edge. */
 @media (orientation: landscape) and (max-height: 560px) {
-  .wu-run[open] { grid-template-columns: minmax(0, 34%) minmax(0, 1fr) auto; grid-template-rows: auto minmax(110px, 1fr) auto auto auto;
-    grid-template-areas: "stage count end" "stage words tools" "stage easy tools" "stage next tools" "line line tools"; }
+  .wu-run[open] { grid-template-columns: minmax(0, 34%) minmax(0, 1fr) auto; grid-template-rows: auto minmax(130px, 1fr) auto auto;
+    grid-template-areas: "stage count end" "stage words tools" "stage next tools" "line line tools"; }
   .wu-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 4px; }
   .wu-clock { font-size: min(17vw, 34vh); line-height: .95; }
   .wu-tools { flex-direction: column; flex-wrap: nowrap; padding-top: 0; }
   .wu-tools .wu-button { min-height: 44px; }
-  .wu-run.is-over .wu-words { grid-row: 1 / 5; grid-column: 1 / 3; }
+  .wu-run.is-over .wu-words { grid-row: 1 / 4; grid-column: 1 / 3; }
 }
 /* A large screen, for a class: the same as the phone on its side. */
 @media (min-width: 900px) and (min-height: 561px) {
-  .wu-run[open] { padding: 20px 28px; gap: 12px 28px; grid-template-columns: minmax(0, 40%) minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto auto auto auto;
-    grid-template-areas: "stage count end" "stage words words" "stage easy easy" "stage next next" "line line line" "tools tools tools"; }
+  .wu-run[open] { padding: 20px 28px; gap: 12px 28px; grid-template-columns: minmax(0, 40%) minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "stage count end" "stage words words" "stage next next" "line line line" "tools tools tools"; }
   .wu-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .wu-clock { font-size: min(16vw, 28vh); }
   .wu-tools { justify-content: center; }

@@ -53,4 +53,3 @@
 .vg-forms a { display: inline-block; padding: 10px 0; color: var(--red-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; font-variant-numeric: tabular-nums; }
 .vg-more { color: var(--gray-600); }
 @media (prefers-reduced-motion: reduce) { .vg-img { transition: none; } .vg-card:hover .vg-img { transform: none; } }
-@media print { .vg-filters, .vg-empty, .vg-thumb { display: none !important; } .vg-card[hidden] { display: flex; } }

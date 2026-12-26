@@ -17,6 +17,7 @@
 .sh-path ol, .sh-steps { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; color: var(--gray-600); line-height: 1.65; }
 .sh-path li a, .sh-steps a { white-space: normal; }
 .sh-path li p { margin-top: 8px; }
+#sh-class-tv { scroll-margin-top: 84px; }   /* index.html and practice.html lead here: clear of the header */
 .sh-style p { color: var(--gray-600); line-height: 1.7; }
 .sh-style p + p { margin-top: 10px; }
 .sh-more { margin-top: 4px; }

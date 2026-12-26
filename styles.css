@@ -605,6 +605,8 @@ p  { color: var(--gray-600); }
 #search-form, #event-filters { scroll-margin-top: 80px; }
 #forms-grid:empty, #forms-grid[aria-busy="true"], #events-list:empty, #events-list[aria-busy="true"] { min-height: 100vh; }   /* room for a list on its way, so what follows it does not show first and then jump */
 @media (scripting: none) { #forms-grid:empty, #events-list:empty { min-height: 0; } }   /* no list comes without scripts */
+#events-summary:empty { min-height: 1.6em; }   /* room for the count of the events, as high as its text: one line, and two on most phones. The list below stood higher until it came */
+@media (max-width: 408px) and (scripting) { #events-summary:empty { min-height: 3.2em; } }
 @media (max-width: 860px) {
   .filters-toggle { display: inline-flex; flex: none; min-height: 48px; padding: 8px 12px; }
   .search-bar input, .select-input { font-size: 1rem; }   /* an iPhone zooms the page in on a smaller field */
@@ -744,7 +746,7 @@ p  { color: var(--gray-600); }
   body:not([data-paper]) :is(li, table, tr, figure, article, .card, .info-section, dl > div, .pair-card, .gl-entry, .founder-teaser, .content-note, .notice, .status-panel, .pcard, .section-header, h1, h2, h3, h4, details:not([open])) { break-inside: avoid; page-break-inside: avoid; }
   body:not([data-paper]) :is(h1, h2, h3, h4, summary, .section-label, .section-header, .section-top, .style-header) { break-after: avoid; page-break-after: avoid; }
   body:not([data-paper]) .gl-note { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
-  body:not([data-paper]) .pr-main li a { min-height: 0; padding: 2pt 0; }
+  body:not([data-paper]) :is(.pr-main li a, .feature-link) { min-height: 0; padding: 2pt 0; }   /* rows of links as high as a finger on the screen */
   body:not([data-paper]) .section-label { display: block; padding: 0; margin-bottom: 4pt; }   /* the small line above a heading: a box within a line may be parted from it */
   /* Safari cuts the cells of a grid and of a flex box wherever a sheet ends, but keeps blocks whole, and boxes that stand in a line like words. So
      the lists of cards are blocks on paper, and cards that stand side by side are such boxes. */
@@ -755,18 +757,44 @@ p  { color: var(--gray-600); }
   body:not([data-paper]) :is(.forms-grid, .form-scroll, .gl-list, .tb-list, .sh-glossary) > * { display: inline-block; vertical-align: top; width: 48%; margin: 0 .8% 9pt 0; }
   body:not([data-paper]) :is(.forms-grid, .form-scroll) > * { width: 32%; }
   body:not([data-paper]) .gl-list-short > * { width: 23.5%; }
+  /* The word list as in a printed dictionary: three words in a row, small letters, a line instead of a box, and no way to a lesson, which paper cannot open. As cards like those on the screen it needed 28 sheets. */
+  body:not([data-paper]) .gl-list:not(.gl-list-short) > * { width: 31.8%; }
+  body:not([data-paper]) .gl-list > * { margin-bottom: 5pt; }
+  body:not([data-paper]) .gl-entry { padding: 2pt 0 0; border: 0; border-top: .5pt solid #888; border-radius: 0; font-size: 9pt; line-height: 1.35; }
+  body:not([data-paper]) .gl-entry h3 { padding: 0; font-size: 10.5pt; }
+  body:not([data-paper]) .gl-entry p { margin-top: 1pt; font-size: 9pt; line-height: 1.35; }
+  body:not([data-paper]) .gl-entry .gl-org { padding: 0 3pt; font-size: 7.5pt; line-height: 1.3; }
+  body:not([data-paper]) .gl-see { display: none; }
+  body:not([data-paper]) .gl-group { padding-top: 8pt; }
+  body:not([data-paper]) .gl-group h2 { font-size: 13pt; }
+  body:not([data-paper]) .gl-note { margin: 1pt 0 5pt; font-size: 9.5pt; }
   body:not([data-paper]) .hero { min-height: 0; }
-  body:not([data-paper]) :is(.page-hero .section-label, [aria-labelledby="cta-title"], .filter-and-sort, .preview-layout > aside, .bt-canvas, .bt-wait) { display: none !important; }   /* the headings of what can only be pressed, and the moving figure: its picture is printed */
+  body:not([data-paper]) :is(.page-hero .section-label, [aria-labelledby="cta-title"], .hero-belt, .filter-and-sort, .preview-layout > aside, .bt-canvas, .bt-wait) { display: none !important; }   /* the headings of what can only be pressed, and the moving figure: its picture is printed */
   body:not([data-paper]) .bt-still[hidden] { display: block !important; }
   body:not([data-paper]) .bt-figure { width: 70mm; height: 70mm; }
   /* A lesson: what the form is and its whole list of poses, also from Study view. The moving figure has its own sheets (companions/). */
   .lesson-ways, .player-card, .lesson-learning, .lesson-video, .move-panel-link, .lesson-neighbors, .lesson-help, .lesson-end, .lesson-judged:not([open]) { display: none !important; }
   .lesson-layout, .lesson-top, .move-panel, .info-section { display: block !important; }
   .lesson-layout { padding-bottom: 0 !important; }   /* the address follows, on the same sheet */
+  /* The box about the form a little closer: the address after it needs no sheet of its own then (Taegeuk 3 to 6 on Letter). */
+  body:not([data-paper]) #about-form { padding-block: 8pt 0; }
+  body:not([data-paper]) #about-form h2 { margin-bottom: 4pt; }
+  body:not([data-paper]) #about-form p + p { margin-top: 4pt; }
+  body:not([data-paper]) #about-form .info-grid { gap: 6pt 12px; margin-top: 8pt; }
+  body:not([data-paper])[data-form-id] > .paper-address { margin-top: 4pt; }
   .lesson-study, .move-panel, .move-list { max-height: none !important; overflow: visible !important; }
   .move-list { columns: 2; column-gap: 8mm; }
   body:not([data-paper]) :is(.nm-setup, .dr-setup, .fm-setup, .mq-setup, .nm-wait, .dr-wait, .fm-wait, .fm-ways, .pt-make, .pt.is-choice, .tf-kinds, .tf-all) { display: none !important; }   /* a choice that only a screen can take */
   body:not([data-paper]) :is(.nm-room, .dr-room, .fm-room, .mq-room) { min-height: 0; margin: 0; }
+  /* The videos and the two pages about refereeing: the text without what filters, turns, plays or jumps, and every video, also one that a filter hides. */
+  body:not([data-paper]) :is(.vg-filters, .vg-empty, .vg-thumb, .vg-jump, .rf-bar-tools, .rf-camera, .rf-controls, .rf-saved, .rf-hint, .rf-list, .rf-aside, .rg-toc) { display: none !important; }
+  body:not([data-paper]) :is(.vg-grid, .rg-commands) { display: block; orphans: 1; widows: 1; }
+  body:not([data-paper]) .vg-grid > *, body:not([data-paper]) .vg-card[hidden] { display: inline-block; vertical-align: top; width: 48%; margin: 0 .8% 9pt 0; }
+  body:not([data-paper]) :is(.vg-form, .vg-forms a) { padding: 0; }
+  body:not([data-paper]) .rg-commands div { display: inline-flex; gap: 6pt; vertical-align: top; width: 48%; min-height: 0; margin-right: .8%; padding: 2pt 0; break-inside: avoid; page-break-inside: avoid; }   /* no buttons on paper: word and meaning in one line */
+  body:not([data-paper]) .rg-commands dt { flex: 0 0 38%; }
+  body:not([data-paper]) :is(.rg-head, .rf-evidence) { break-inside: avoid; page-break-inside: avoid; }
+  body:not([data-paper]) table.rg-table { break-inside: auto; page-break-inside: auto; }   /* one is as long as a sheet, so only its rows stay whole: the text above it stood on a sheet of its own */
   body:not([data-paper]) .fm-list { display: block; }
   body:not([data-paper]) .fm-list li { display: inline-block; vertical-align: top; width: 48%; margin: 0 .8% 8pt 0; padding-top: 4pt; break-inside: avoid; page-break-inside: avoid; }
   body:not([data-paper]) .fm-list .mp-two { max-width: 62mm; margin: 3pt 0; }

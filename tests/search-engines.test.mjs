@@ -15,7 +15,7 @@ const titleOf = (p) => plain(/<title>([^<]*)<\/title>/.exec(p.head)[1]), meta = 
 const dataOf = (p) => [...p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
 test('no page is forgotten: every HTML file has its entry, and the sitemap has exactly the pages that are to be found', () => {
-  const files = ['', 'companions/', 'events/', 'techniques/'].flatMap((dir) => readdirSync(new URL(`../${dir}`, import.meta.url)).map((f) => dir + f)).filter((f) => f.endsWith('.html')).sort();
+  const files = ['', 'belts/', 'companions/', 'events/', 'techniques/'].flatMap((dir) => readdirSync(new URL(`../${dir}`, import.meta.url)).map((f) => dir + f)).filter((f) => f.endsWith('.html')).sort();
   assert.deepEqual(pages.map((p) => p.file).sort(), files);
   const inSitemap = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.deepEqual([...inSitemap].sort(), listed.map((p) => origin + p.path).sort());

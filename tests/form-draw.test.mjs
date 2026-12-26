@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { installDom, settle } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
-import { FIRST_LIST, OWN, addressOf, drawForms, drawsProblem, formsById, formsUpTo, inWords, listOf, progressWords, randomBelow, readAddress, readShown, sameIn } from '../js/lib/form-draw.js';
+import { FIRST_LIST, OWN, addressOf, drawForms, drawsProblem, formsById, formsUpTo, inWords, listForBelt, listOf, progressWords, randomBelow, readAddress, readShown, sameIn } from '../js/lib/form-draw.js';
 import { STORAGE_KEY } from '../js/lib/school-planner.js';
 import { titleOf } from '../js/lib/form-name.js';
+import { BELTS } from '../js/lib/belt-list.js';
 import { prepareSite, searchSite } from '../js/lib/site-search.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'), json = (p) => JSON.parse(read(p));
@@ -150,6 +151,13 @@ async function open(t, query, { state = null, saved = null, lost = false, refuse
   return env;
 }
 
+test('without a list in the address the draw begins with the color of the told belt; a list in the address and a belt without one change nothing', () => {
+  const first = (id) => listForBelt(data, BELTS.find((belt) => belt.id === id));
+  for (const [id, want] of [['wt-yellow', 'yellow'], ['wt-yellow-green', 'yellow'], ['wt-green-blue', 'green'], ['wt-blue-red', 'blue'], ['wt-red', 'red'], ['wt-red-black', 'red']]) assert.equal(first(id), `usatkd-${want}`, id);
+  for (const id of ['wt-white', 'wt-white-yellow', 'wt-poom', 'wt-black', 'itf-yellow', 'itf-red', 'ata-camo']) assert.equal(first(id), FIRST_LIST, id); assert.equal(listForBelt(data, null), FIRST_LIST);
+  assert.equal(readAddress('', data, ids, 'usatkd-blue').list, 'usatkd-blue'); assert.equal(readAddress('?list=wt-51', data, ids, 'usatkd-blue').list, 'wt-51'); assert.equal(readAddress('?list=old', data, ids, 'usatkd-blue').list, 'usatkd-blue');
+  assert.match(read('js/pages/form-draw.js'), /listForBelt\(data, createBeltStore\(\)\.read\(\)\)/);
+});
 test('page: one press draws two forms with name, Hangul, picture and links, and says it once', async (t) => {
   const env = await open(t, '?list=usatkd-green'), { $ } = env;
   assert.ok($('fd-wait').hidden && !$('fd-setup').hidden && !$('fd-panel').hidden); assert.deepEqual(env.cards(), []); assert.equal($('fd-said').textContent, '');

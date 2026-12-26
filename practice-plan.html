@@ -78,6 +78,8 @@
    <div class="pp-code" id="pp-code"></div>
    <h2 id="pp-plan-title" tabindex="-1">Your plan</h2>
    <p class="pp-sum" id="pp-sum"></p>
+   <p class="pp-warm" id="pp-warm" hidden><a href="/warm-up.html">Warm up</a> first. If something hurts, stop.</p>
+   <p class="pp-undated" id="pp-undated" hidden><span>When you know the day:</span> <button type="button" class="btn btn-secondary btn-sm" id="pp-add-date">Add the date</button></p>
    <p class="pp-blank" id="pp-blank">Name: <span></span></p>
    <p class="pp-paper" id="pp-paper">https://tkdflow.com/practice-plan.html</p>
    <div class="pp-got" id="pp-got" hidden>
@@ -103,7 +105,7 @@
    <p class="pp-over" id="pp-over" hidden></p>
    <p class="pp-actions" id="pp-separate-row" hidden><button type="button" class="btn btn-secondary" id="pp-separate">Make a separate plan</button></p>
    <section class="pp-step" aria-labelledby="pp-s1"><h3 id="pp-s1">1. Which forms?</h3>
-    <p class="pp-field"><label for="pp-form">The form you will show</label>
+    <p class="pp-field"><label for="pp-form">The form to learn or to show</label>
      <select id="pp-form">
        <option value="">Choose a form</option>
        <optgroup label="WT / Kukkiwon">
@@ -146,8 +148,8 @@
    <section class="pp-step" aria-labelledby="pp-s2"><h3 id="pp-s2">2. For which day?</h3>
     <fieldset class="pp-row" id="pp-aim"><legend class="sr-only">What is the plan for?</legend><label class="pp-pick" for="pp-aim-test"><input type="radio" name="pp-aim" id="pp-aim-test" value="test" autocomplete="off"><span>Belt test</span></label><label class="pp-pick" for="pp-aim-tournament"><input type="radio" name="pp-aim" id="pp-aim-tournament" value="tournament" autocomplete="off"><span>Tournament</span></label><label class="pp-pick" for="pp-aim-none"><input type="radio" name="pp-aim" id="pp-aim-none" value="none" autocomplete="off"><span>No date</span></label></fieldset>
     <p class="pp-field" id="pp-date-field"><label for="pp-date">Date</label><input type="date" id="pp-date" aria-describedby="pp-date-hint"></p>
-    <p class="pp-small" id="pp-date-hint" hidden>Press the box to choose the day.</p>
-    <p class="pp-small" id="pp-nodate" hidden>For yourself, or if you do not know the day yet. The plan is then four weeks long.</p>
+    <p class="pp-small" id="pp-date-hint" hidden>Press the box to choose the day. If you do not know it yet, leave the box empty. The plan is then four weeks long, and you can add the date later.</p>
+    <p class="pp-small" id="pp-nodate" hidden>For yourself, without a belt test or a tournament. The plan is then four weeks long.</p>
    </section>
    <section class="pp-step" aria-labelledby="pp-s3"><h3 id="pp-s3">3. When do you practice?</h3>
     <p class="pp-field" id="pp-from-field"><label for="pp-from">Start on</label><input type="date" id="pp-from" aria-describedby="pp-from-hint"></p>
@@ -200,6 +202,7 @@
         <ul>
           <li><a href="/start-here.html">Start here</a></li>
           <li><a href="/first-class.html">Your first class</a></li>
+          <li><a href="/coming-back.html">Back after years</a></li>
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/techniques.html#basics">Basic moves, step by step</a></li>

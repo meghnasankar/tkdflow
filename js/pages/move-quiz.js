@@ -1,24 +1,32 @@
 /* "Which move is this?" (move-quiz.html): the choice of what to practice, the round, and its end. The questions themselves are in
    js/lib/move-quiz.js, the figure in js/animation/move-view.js. The figure comes by itself while the choice is already there; if it is
    late or can't be shown, the lesson's words are the question. */
+import { sayOtherForm } from '../lib/belt-choice.js';
 import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
+import { createFullView } from '../lib/full-view.js';
 import { sayLost } from '../lib/lost-files.js';
+import { beltForm, followBelt } from '../lib/my-belt.js';
 import { KINDS, STYLES, clash, inOneLine, inWordsInstead, lessonLink, makeRound, moveShowing, movesOf, namesFor, optionsFor, questionsOf, title, withArticle } from '../lib/move-quiz.js';
 
 const $ = (id) => document.getElementById(id);
 const STORE = 'tkdflow.move-quiz.v1', FIRST = ['taegeuk-1', 'taegeuk-2', 'taegeuk-3'];
 const ASK = { blocks: 'block', strikes: 'hand', kicks: 'kick', stances: 'stance' };   // ?ask=
 let forms = [], moves = [], questions = new Map();   // question id → question
-let round = null, coming = null;   // the round being played; the one that Start will begin
+let round = null, coming = null, ended = -Infinity;   // the round being played; the one that Start will begin; when the end of a round came
 let view = null, figure = 'loading', shown = '', ahead = { id: '', clip: null };   // figure: loading, ready, or why it isn't there
+const heading = () => (!$('mq-quiz').hidden ? $('mq-question') : $('mq-result').hidden ? null : $('mq-result-title')), full = createFullView({ part: heading });
 
 /* ── What to practice ── */
 const choice = () => ({ forms: $('mq-forms').value, ask: [...document.querySelectorAll('input[name="ask"]')].find((radio) => radio.checked)?.value || 'all' });
 const formsOf = (value) => (value === 'first' ? FIRST : forms.filter((f) => f.id === value || f.style === value).map((f) => f.id));
-function choiceFromAddress() {
-  const params = new URLSearchParams(location.search), style = params.get('style'), form = params.get('form'), ask = params.get('ask');
-  return { forms: forms.some((f) => f.id === form) ? form : Object.hasOwn(STYLES, style) ? style : 'first', ask: Object.hasOwn(ASK, ask) ? ASK[ask] : 'all' };
+/** What the page begins with: what the address names, else the choice of the round that is open in this tab, else the form of the visitor's belt, else the choice
+    of the round played last in this tab or the first forms. An address that names only a kind means the first forms too: one form alone has few different kicks. */
+function firstChoice() {
+  const params = new URLSearchParams(location.search), style = params.get('style'), form = params.get('form'), ask = params.get('ask'), known = (id) => forms.some((f) => f.id === id);
+  const belt = beltForm(known);
+  if (round && !form && !style && !ask && (round.at < round.items.length || !belt || belt === round.choice.forms)) return round.choice;
+  return { forms: known(form) ? form : Object.hasOwn(STYLES, style) ? style : (!ask && belt) || 'first', ask: Object.hasOwn(ASK, ask) ? ASK[ask] : 'all' };
 }
 function addressOf({ forms: value, ask }) {
   const params = new URLSearchParams();
@@ -42,6 +50,7 @@ function plan() {
   const kind = (KINDS[ask] || '').toLowerCase(), one = !(value === 'first' || Object.hasOwn(STYLES, value));
   const none = filled && ![...questions.values()].some((q) => q.kind === ask && formsOf(value).includes(q.move.form));
   $('mq-few').textContent = !filled ? '' : none ? `${one ? 'This form has' : 'These forms have'} no ${kind}, so other moves are asked.` : wordsOnly() && (ask === 'kick' || ask === 'stance') ? `The words of the lessons name the ${kind}, so without the figure other moves are asked.` : `There are only a few different ${kind} in ${one ? 'this form' : 'these forms'}, so other moves are mixed in.`;
+  sayOtherForm($('mq-form-say'), value);
   if (!round || $('mq-quiz').hidden) prepare(items[0]);
 }
 
@@ -50,7 +59,7 @@ const turnOf = (q) => (q.kind === 'stance' ? q.move.stanceTurn : q.move.turn);
 /** Reads the lesson of a question and makes its movement, ahead of time. The movement needs no 3D library, so it is ready when that arrives. */
 function prepare(item) {
   if (!item || wordsOnly() || ahead.id === item.id) return;
-  const q = questions.get(item.id), clip = import('../animation/move-clip.js').then((lib) => lib.loadClip({ form: q.move.form, n: q.move.n, turn: turnOf(q) }));
+  const q = questions.get(item.id), clip = import('../animation/move-clip.js').then((lib) => lib.loadClip({ form: q.move.form, n: q.move.n, turn: turnOf(q), landed: true }));
   ahead = { id: item.id, clip };
   clip.then(warmUp, () => { if (ahead.clip === clip) ahead = { id: '', clip: null }; });
 }
@@ -115,11 +124,13 @@ function nameOf(choice, style) {
 }
 const answerOf = (item) => questions.get(item.id).answer;
 /** `shown`: a remote for slides showed the answer. Nobody knows who knew it, so it does not count. */
-const right = () => round.items.filter((item) => item.picked === answerOf(item) && !item.shown).length;
+const right = () => round.items.filter((item) => item.picked === answerOf(item) && !item.shown).length, wasShown = () => round.items.some((item) => item.shown);
+/** Once an answer was shown, a number of right ones would only say how few were pressed. */
+const sayScore = () => { $('mq-score').textContent = wasShown() ? '' : `${right()} right`; };
 function ask({ focus = false } = {}) {
   fitWords();
   const item = round.items[round.at], q = questions.get(item.id), { move } = q, total = round.items.length;
-  $('mq-count').textContent = `Question ${round.at + 1} of ${total}`; $('mq-score').textContent = `${right()} right`;
+  $('mq-count').textContent = `Question ${round.at + 1} of ${total}`; sayScore();
   replaceChildren($('mq-question'), h('span', { class: 'sr-only' }, `Question ${round.at + 1} of ${total}. `), q.kind === 'stance' ? 'Which stance is this?' : 'Which move is this?');
   const said = q.kind !== 'stance' && move.words;
   $('mq-words-text').textContent = said || move.line;
@@ -156,7 +167,7 @@ function chosen(item, q) {
 function answer(name, shown = false) {
   const item = round.items[round.at]; if (item.picked) return;
   if (shown) item.shown = true;
-  item.picked = name; save(); told(); $('mq-score').textContent = `${right()} right`;
+  item.picked = name; save(); told(); sayScore();
   $('mq-next').focus({ preventScroll: true });
   if (!round.words) prepare(round.items[round.at + 1]);
 }
@@ -166,13 +177,15 @@ function next() {
   save();
   if (round.at < round.items.length) ask({ focus: true }); else showPart('result', { focus: true });
 }
+/** Page Up of a remote, in full screen: the answer before is shown once more, for a class that was gone on with too soon. From the end of the round too. */
+function back() { if (round.at) { round.at -= 1; save(); showPart('quiz', { focus: true }); } }
 
 /* ── The end ── */
 const missed = () => round.items.filter((item) => item.picked !== answerOf(item));
 function drawResult() {
   const wrong = missed(), shown = round.items.filter((item) => item.shown).length, total = round.items.length - shown;
   $('mq-result-title').textContent = total ? `${right()} of ${total} right` : 'The end of the round';
-  $('mq-result-text').textContent = wrong.length ? 'Look at these again:' : shown ? 'Now look for these moves in the lessons.' : 'You named every one.';
+  $('mq-result-text').textContent = `${shown && total ? 'The answers that were shown don’t count. ' : ''}${wrong.length ? 'Look at these again:' : shown ? 'Now look for these moves in the lessons.' : 'You named every one.'}`;
   replaceChildren($('mq-missed'), wrong.map((item) => { const q = questions.get(item.id); return h('li', {}, h('a', { href: lessonLink(q.move) }, `${title(inOneLine(q.answer, q.move.style))}, in ${q.move.formName}`), h('span', {}, `You chose ${withArticle(inOneLine(item.picked, q.move.style))}.`)); }));
   $('mq-missed').hidden = $('mq-retry').hidden = !wrong.length;
   $('mq-order').href = `/next-move.html${forms.some((f) => f.id === round.choice.forms) ? `?form=${round.choice.forms}` : ''}`;
@@ -192,7 +205,7 @@ function showPart(part, { focus = false } = {}) {
   document.documentElement.classList.toggle('mq-open', part !== 'setup');
   $('mq-page').hidden = part !== 'setup'; $('mq-quiz').hidden = part !== 'quiz'; $('mq-result').hidden = part !== 'result';
   if (part === 'quiz') ask({ focus }); else view?.rest(true);
-  if (part === 'result') { drawResult(); if (focus) $('mq-result-title').focus({ preventScroll: true }); }
+  if (part === 'result') { drawResult(); if (focus) { ended = performance.now(); $('mq-result-title').focus({ preventScroll: true }); } }
   if (part === 'setup') {
     const running = round && round.at < round.items.length;
     $('mq-resume').hidden = !running; if (running) $('mq-resume-text').textContent = `You have a round open, at question ${round.at + 1} of ${round.items.length}.`;
@@ -205,7 +218,7 @@ const showRound = (options) => showPart(round.at < round.items.length ? 'quiz' :
 function begin(next) { round = next; save(); showRound({ focus: true }); }
 /* The round is a step of its own in the browser's history: Back closes it, and Back from a lesson opens it again. */
 function enter() { if (!history.state?.quiz) history.pushState({ quiz: true }, ''); }
-function leave() { if (history.state?.quiz) history.back(); else showPart('setup'); }
+function leave() { if (history.state?.study) history.go(-2); else if (history.state?.quiz) history.back(); else showPart('setup'); }   // (full screen is a step on top of the round)
 
 function save() { try { sessionStorage.setItem(STORE, JSON.stringify({ v: 1, round })); } catch { /* the round goes on without it */ } }
 /** The round this tab was in, if every part of it still makes sense. */
@@ -219,19 +232,22 @@ function saved() {
 
 function listen() {
   $('mq-setup').addEventListener('change', plan);
-  $('mq-setup').addEventListener('submit', (event) => { event.preventDefault(); history.replaceState(history.state, '', addressOf(coming.choice)); enter(); begin(coming); });
+  const go = () => { history.replaceState(history.state, '', addressOf(coming.choice)); enter(); begin(coming); };
+  $('mq-setup').addEventListener('submit', (event) => { event.preventDefault(); go(); });
+  $('mq-start-full').addEventListener('click', () => { go(); full.enter(); });
   $('mq-back').addEventListener('click', () => { putChoice(round.choice); enter(); showRound({ focus: true }); });
   $('mq-leave').addEventListener('click', leave); $('mq-change').addEventListener('click', leave);
   $('mq-next').addEventListener('click', next); $('mq-retry').addEventListener('click', retry); $('mq-new').addEventListener('click', newRound);
   $('mq-swap').addEventListener('click', () => { useWords(!round.words); $('mq-swap').focus({ preventScroll: true }); });
   $('mq-play').addEventListener('click', () => view?.play(!view.playing));
   $('mq-views').addEventListener('click', (event) => { const button = event.target.closest('button'); if (button) view?.look(button.dataset.view); });
-  addEventListener('popstate', () => { if (history.state?.quiz && round) showRound(); else showPart('setup', { focus: true }); });
+  addEventListener('popstate', () => { if (!history.state?.quiz || !round) showPart('setup', { focus: true }); else if (!heading()) showRound(); });   // (from full screen back to the page: the same question stands there)
   document.addEventListener('keydown', (event) => {
+    if (!$('mq-result').hidden) { full.atEnd(event, { section: $('mq-result'), since: ended, remote: wasShown(), back }); return; }
     if ($('mq-quiz').hidden || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-    const item = round.items[round.at], name = /^[1-4]$/.test(event.key) && item.options[event.key - 1];
+    const item = round.items[round.at], name = /^[1-4]$/.test(event.key) && item.options[event.key - 1], way = full.way(event);   // way: what a remote for slides sends: the answer, then the next question
     if (name) answer(name);
-    else if (event.key === 'PageDown') { event.preventDefault(); if (item.picked) next(); else answer(answerOf(item), true); }   // what a remote for slides sends: the answer, then the next question
+    else if (way) { event.preventDefault(); if (way === 'prev') back(); else if (item.picked) next(); else answer(answerOf(item), true); }
     else if (event.key === 'Enter' && item.picked && !event.target.closest?.('a, button')) { event.preventDefault(); next(); }   // a button does it by itself
   });
 }
@@ -240,11 +256,12 @@ async function start() {
   const valid = (data) => (data?.version === 1 && Array.isArray(data.forms) && data.forms.length ? null : 'not the list of moves');
   let data; try { data = await loadJSON('/data/move-quiz.json', { validate: valid, timeoutMs: 60000 }); } catch { sayLost($('mq-wait'), 'The questions did not arrive.'); return; }
   forms = data.forms; moves = movesOf(data); questions = new Map(questionsOf(moves).map((q) => [q.id, q]));
-  fillForms(); putChoice(choiceFromAddress()); listen();
+  fillForms(); round = saved(); putChoice(firstChoice()); listen();
   $('mq-wait').hidden = true; $('mq-setup').hidden = false;
-  round = saved();
   plan();
   if (round && history.state?.quiz) { putChoice(round.choice); showRound(); } else if (round) showPart('setup');
+  full.start();
   loadFigure();
 }
 start();
+followBelt();

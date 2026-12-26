@@ -126,6 +126,52 @@ test('page: a whole round with four answers; the focus is on the new text and th
  }finally{p.restore();}
 });
 
+test('page: opened with words already chosen: what they are, the words to look at and Start come first, and every choice waits under “Change something”',async()=>{
+ const storage=memory({[STORE_KEY]:'["hana"]'}),p=await page({search:'?group=counting&org=wt',storage}),form=()=>p.$('wp-setup').children.map(el=>el.id||el.querySelector('button')?.id||el.className),line=()=>p.$('wp-chosen').textContent;
+ const pick=v=>{p.$('wp-group').value=v;p.$('wp-group').dispatchEvent(p.event('change',{bubbles:true}));},settings=()=>p.$('wp-change');
+ try{
+  assert.deepEqual(form(),['wp-chosen','wp-first','wp-start','wp-change','wp-spelling','wp-saved','wp-cleared']);assert.equal(line(),'Counting to ten: 10 words');assert.equal(p.$('wp-first').querySelector('summary').textContent,'Read first: count to ten');
+  assert.ok(!settings().open);assert.equal(settings().querySelector('summary').textContent,'Change something');for(const id of ['wp-org-wt','wp-group','wp-way-en','wp-way-hear','wp-how-card','wp-any','wp-belts'])assert.ok(settings().contains(p.$(id)),id);
+  assert.deepEqual(p.$('wp-room').parentNode.children.map(el=>el.id||el.className),['wp-room','wp-back','wp-back','wp-back','short-list'],'the ways to other pages come after Start');assert.equal(p.doc.querySelector('.wp-back a').getAttribute('href'),'/glossary.html?org=wt');
+  p.press('Start');assert.match(p.$('wp-word').textContent,/^Word 1 of 10 · Counting to ten: /);p.press('End practice');
+  p.press('Choose other words');assert.ok(settings().open);assert.equal(p.active(),p.$('wp-group'));
+  pick('stances');assert.equal(line(),`Stances: ${groups.find(g=>g.id==='stances').terms.length} words`);assert.equal(p.location.search,'?group=stances&org=wt');pick('all');assert.equal(line(),`All WT / Kukkiwon words: ${all.length}`);assert.ok(p.$('wp-first').hidden);
+  pick('kicks');const [,last]=p.$('wp-setup').querySelectorAll('button').filter(b=>b.textContent==='Start');assert.equal(last.type,'submit');assert.equal(settings().querySelectorAll('button').at(-1),last,'at the end of the choices it can be pressed again');last.click();assert.match(p.$('wp-word').textContent,/^Word 1 of 8 · Kicks: /);
+ }finally{p.restore();}
+ assert.match(read('css/words.css'),/\.wp-wait ~ :is\(\.wp-list, \.wp-back\) \{ visibility: hidden; animation: wp-show 0s 4s forwards; \}/,'the ways that come after Start are not seen before the form is, so nothing moves');
+ const belt=await page({search:'?group=gup-9'});try{assert.equal(belt.$('wp-chosen').textContent,'9th gup: white, yellow stripe (20 words)','the name of a belt has a colon already');}finally{belt.restore();}
+ for(const search of ['?org=wt','','?group=nothing&org=wt','?group=tenets&org=wt','?group=nothing']){const q=await page({search});
+  try{assert.equal(q.$('wp-change'),null,search);assert.deepEqual(q.$('wp-room').parentNode.children.map(el=>el.id||el.className),['wp-room','wp-back','wp-back','wp-back','short-list'],search);
+   assert.deepEqual(q.$('wp-setup').children.map(el=>el.id||el.querySelector('button')?.id||el.className),['wp-words','wp-first','wp-start','wp-saved','wp-cleared','wp-style','wp-any','wp-ata','wp-belts','wp-field','wp-field','wp-actions','wp-spelling'],search);}finally{q.restore();}}
+});
+
+test('page: what to practice and “Start” come first, with the style named beside it; then the school, the other choices and “Start” once more, and the ways to other pages last',async()=>{
+ // It stands like that in the file: no script moves anything while the page loads.
+ const order=['id="wp-room"','id="wp-group"','id="wp-first"','id="wp-start"','id="wp-style"','class="wp-ata"','id="wp-way-ko"','id="wp-how-pick"','>Start</button></p>\n    <p class="wp-note" id="wp-spelling"','class="wp-back"','id="short-list"'].map(part=>mainHtml.indexOf(part));
+ assert.ok(order.every(at=>at>0),order.join());assert.deepEqual(order,[...order].sort((a,b)=>a-b));assert.doesNotMatch(read('js/pages/words.js'),/wp-room'\)\.(?:after|before|append|prepend)|linksGo/);
+ const p=await page({search:''}),beside=()=>p.$('wp-with').textContent;
+ try{
+  // Nobody has said which words the school uses: counting is the same in both styles, so a round can begin at once.
+  assert.equal(p.$('wp-start').getAttribute('aria-describedby'),'wp-with');assert.equal(p.$('wp-with').parentNode,p.$('wp-start').parentNode);
+  assert.equal(beside(),'WT / Kukkiwon words');assert.equal(p.$('wp-group').value,'counting');for(const id of ['wt','itf','any'])assert.equal(p.$(`wp-org-${id}`).checked,false,'a guess is no answer');
+  assert.equal(p.$('wp-which').textContent,'WT / Kukkiwon words and ITF words.');assert.ok(p.$('wp-saved').hidden);
+  p.press('Start');assert.match(p.$('wp-word').textContent,/^Word 1 of 10 · Counting to ten: /);p.press('End practice');p.press('Choose other words');assert.equal(p.active(),p.$('wp-group'));assert.equal(p.storage.m.size,0,'nothing is kept');
+  const itf=p.$('wp-org-itf');itf.checked=true;itf.dispatchEvent(p.event('change',{bubbles:true}));assert.equal(beside(),'ITF words');
+  // Whoever has changed something below finds “Start” there too.
+  p.$('wp-way-en').checked=true;const starts=p.$('wp-setup').querySelectorAll('button').filter(b=>b.textContent==='Start');assert.equal(starts.length,2);assert.equal(starts[1].type,'submit');starts[1].click();assert.equal(p.$('wp-ask').textContent,'What is it in Korean?');
+ }finally{p.restore();}
+ for(const [search,storage,text] of [['?org=itf',{},'ITF words'],['?group=kicks',{},'WT / Kukkiwon words'],['?group=gup-9',{},'ITF words'],['',{'tkdflow.wordStyle.v1':'itf'},'ITF words'],['',{'tkdflow.myBelt.v1':'{"belt":"itf-green"}'},'ITF words'],['',{'tkdflow.myBelt.v1':'{"belt":"ata-camo"}'},'WT / Kukkiwon words']]){
+  const q=await page({search,storage:memory(storage)});try{assert.equal(q.$('wp-with').textContent,text,`${search} ${JSON.stringify(storage)}`);}finally{q.restore();}
+ }
+ // Yesterday's list: right after “Start”, before the question about the school.
+ const q=await page({storage:memory({[STORE_KEY]:'["dul"]'})});try{assert.equal(q.$('wp-saved').hidden,false);assert.match(q.$('wp-saved-words').textContent,/^Dul\. /);}finally{q.restore();}
+});
+
+test('page: “Choose other words” brings the choice of the words into view, not the closed beginning above it',async()=>{
+ const p=await page({search:'?group=kicks&org=wt'});
+ try{globalThis.window.innerHeight=568;p.$('wp-words').rect={top:700,bottom:1300,left:0,right:300,width:300,height:600};p.press('Start');p.press('End practice');p.press('Choose other words');assert.equal(p.doc.scrolls.at(-1).element,p.$('wp-words'));}finally{p.restore();}
+});
+
 test('page: cards from English to Korean, ending early, and the list on the next visit',async()=>{
  const storage=memory(),p=await page({storage});let missed;
  try{

@@ -11,6 +11,10 @@ import {createFormMotion} from '../js/animation/form-motion.js';
 import {POSES as T1} from '../js/lessons/taegeuk-1-data.js';
 import {officialLabel,parsePoseParam,playerKeyAction} from '../js/lib/lesson-nav.js';
 import {withNames,nameLine,namesFile} from '../js/lib/move-names.js';
+import {BELTS} from '../js/lib/belt-list.js';
+import {BELT_KEY} from '../js/lib/my-belt.js';
+import {installDom} from './helpers/mini-dom.mjs';
+import {parseInto} from './helpers/mini-html.mjs';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const forms=JSON.parse(read('data/forms.json')).filter(f=>f.lessonUrl);
@@ -104,7 +108,7 @@ test('the index lists every lesson by style in curriculum order with its number 
   const group=html.slice(html.indexOf(`id="cp-${style}"`),html.indexOf('</section>',html.indexOf(`id="cp-${style}"`)));
   const ids=[...group.matchAll(/<li><a href="\/companions\/([a-z0-9-]+)\.html">/g)].map(m=>m[1]);
   assert.deepEqual(ids,forms.filter(f=>f.category===style).map(f=>f.id),style);
-  for(const id of ids)assert.match(group,new RegExp(`/companions/${id}\\.html">[^<]+</a> <span lang="ko">[^<]+</span> <span class="cp-index-meta">${forms.find(f=>f.id===id).moves} movements · `));
+  for(const id of ids)assert.match(group,new RegExp(`/companions/${id}\\.html">[^<]+</a> <span lang="ko">[^<]+</span> <span class="cp-index-belt">[^<]+</span> <span class="cp-index-meta">${forms.find(f=>f.id===id).moves} movements · `));
  }
  const manifest=JSON.parse(read('layout/pages.json')).pages,sitemap=read('sitemap.xml');
  for(const file of [INDEX,...forms.map(f=>`companions/${f.id}.html`)]){
@@ -120,7 +124,7 @@ test('pages work without JavaScript; the Print button is hidden until the script
   const html=read(file);
   assert.doesNotMatch(html,/<script(?![^>]*\bsrc=)(?! type="application\/ld\+json">)|\son[a-z]+=|\sstyle=/,`${file}: no inline script, handler or style`);
   const scripts=[...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]).filter(s=>s!=='/js/site.js');
-  assert.deepEqual(scripts,file===INDEX?[]:['/js/pages/companion.js']);
+  assert.deepEqual(scripts,[file===INDEX?'/js/pages/companions.js':'/js/pages/companion.js']);
   assert.ok(Buffer.byteLength(html)<56000,`${file}: compact page (${Buffer.byteLength(html)} bytes)`);   // Koryo with 52 poses, their Korean names and what judges look at; about 10 KB on the line
   if(file!==INDEX)assert.match(html,/<button type="button" class="btn btn-primary btn-sm" data-print hidden>Print this sheet<\/button>/);
  }
@@ -210,4 +214,95 @@ test('companion lists keep list semantics without duplicate visible numbering; p
  const blackSel=blackRule.split(',').map(x=>x.trim());
  for(const sel of ['.cp-main p','.cp-main h2','.cp-head','.cp-name','.cp-say','.cp-meta','.cp-turn','.cp-ko','.cp-kihap','.cp-sources','.cp-sources li','.cp-note','.cp-index li','.cp-index-meta'])
   assert.ok(blackSel.includes(sel),`${sel} prints black (global p and heading colours would otherwise show navy/grey)`);
+});
+
+/* ── “Print a form” for somebody who knows only the belt ── */
+
+test('every row of “Print a form” names the usual belt in full words, and above the list stands that schools differ',()=>{
+ const html=main(read(INDEX)),row=id=>new RegExp(`<li><a href="/companions/${id}\\.html">.*?<span class="cp-index-belt">([^<]+)</span>`).exec(html)?.[1];
+ // Some typed by hand, the way a parent says it.
+ for(const [id,belt] of Object.entries({'taegeuk-1':'White or yellow belt','taegeuk-2':'Yellow belt with a green stripe','taegeuk-5':'Blue belt','taegeuk-8':'Red belt with a black stripe',koryo:'Black belt, 1st dan or higher','chon-ji':'White belt with a yellow stripe','songahm-2':'Orange belt'}))assert.equal(row(id),belt);
+ // All others as in data/belts.json, where a belt is “Green with a blue stripe”.
+ for(const f of forms){
+  const belts=BELTS.filter(b=>b.forms.includes(f.id)).map(b=>b.name.replace(/^\w+/,'$& belt'));
+  if(f.belt==='black')assert.match(row(f.id),/^Black belt, \d\w\w dan or higher$/,f.id);else if(f.id!=='taegeuk-1')assert.deepEqual(belts,[row(f.id)],f.id);
+ }
+ assert.ok(html.indexOf('The belt below each form is the usual one. Schools differ.')<html.indexOf('<!-- companion-index -->'));
+});
+
+let visits=0;
+/** The page as the browser has it, with its script. `kept` is the belt that this browser remembers. */
+async function open(kept,{refused=false}={}){
+ const env=installDom({url:'https://tkdflow.com/companions.html'}),$=id=>env.doc.getElementById(id);
+ if(kept)globalThis.localStorage.setItem(BELT_KEY,JSON.stringify(kept));
+ if(refused)Object.defineProperty(globalThis,'localStorage',{get(){throw new Error('refused');},configurable:true});
+ parseInto(env.doc,env.doc.body,`${main(read(INDEX))}</main>`);
+ await import(`../js/pages/companions.js?visit=${++visits}`);
+ return {env,$,memory:()=>globalThis.localStorage.getItem(BELT_KEY),
+  shown:()=>{const all=$('cp-belt-answer').children.filter(e=>!e.hidden);assert.equal(all.length,1,'one answer at a time');return all[0];},
+  choose(id){$('cp-belt-list').value=id;$('cp-belt-list').dispatchEvent(env.event('change',{bubbles:true}));return this.shown();}};
+}
+const linksIn=el=>[...el.querySelectorAll('a')].map(a=>[a.getAttribute('href'),a.textContent]);
+
+test('a belt shows the form that is usually learned with it, and a button to its sheets; the page opens nothing by itself and remembers nothing',async()=>{
+ const p=await open();
+ try{
+  assert.equal(p.$('cp-belt').hidden,false,'shown by the script');assert.equal(p.$('cp-belt-list').value,'');assert.match(p.shown().textContent,/^You then see its form and can print it\. /);
+  assert.deepEqual(p.$('cp-belt-list').querySelectorAll('option').map(o=>o.value),['',...BELTS.map(b=>b.id)]);
+  assert.equal(p.$('cp-belt-answer').getAttribute('role'),'status','a screen reader hears the answer');
+  const text=p.choose('wt-yellow-green').textContent;assert.match(text,/^Taegeuk 2 \(Yi Jang\) is usually learned with this belt\./);
+  assert.deepEqual(linksIn(p.shown()),[['/companions/taegeuk-2.html','Print Taegeuk 2']]);
+  assert.match(p.choose('wt-poom').textContent,/^Koryo is usually the first form with this belt\./);
+  for(const belt of BELTS.filter(b=>b.forms.length)){
+   const name=linksIn(p.env.doc.querySelector(`.cp-index`)).concat(...p.env.doc.querySelectorAll('.cp-index').slice(1).map(linksIn)).find(([href])=>href===`/companions/${belt.forms[0]}.html`)[1];
+   assert.ok(p.choose(belt.id).textContent.startsWith(/^wt-white/.test(belt.id)?`Some schools already start ${name} with this belt.`:`${name} is usually `),belt.id);assert.equal(linksIn(p.shown())[0][0],`/companions/${belt.forms[0]}.html`,belt.id);
+  }
+  p.choose('');assert.match(p.shown().textContent,/^You then see/);
+  assert.equal(p.memory(),null);assert.equal(p.env.location.pathname,'/companions.html');
+ }finally{p.env.restore();}
+});
+
+test('a belt whose form has no lesson here: the page says so, names what the organization has, and the last form that has sheets',async()=>{
+ const p=await open(),list=read('belts.html');
+ try{
+  for(const belt of BELTS.filter(b=>!b.forms.length)){
+   const answer=p.choose(belt.id),links=linksIn(answer),sheets=links.filter(([href])=>href.startsWith('/companions/'));
+   assert.deepEqual(sheets,[belt.org==='itf'&&belt.id!=='itf-white'?['/companions/joong-gun.html','Joong-Gun']:belt.org==='itf'?['/companions/chon-ji.html','Chon-Ji']:['/companions/songahm-3.html','Songahm 3']],belt.id);
+   for(const name of belt.later)assert.ok(answer.textContent.includes(name),`${belt.id}: ${name}`);
+   if(belt.later.length){
+    assert.match(answer.textContent,/ha(?:s|ve) no lesson here yet\./,belt.id);
+    // The same address as in the row of this belt on belts.html.
+    const row=list.split(/<li id="belt-[a-z-]+">/).find(li=>li.startsWith('<svg')&&li.includes(`<strong>${belt.name}`)&&li.includes(belt.later.join(', ')));
+    assert.equal(links[0][0],/href="(https:[^"]+)"/.exec(row)[1],belt.id);assert.equal(links.length,2,belt.id);
+   }
+  }
+  assert.equal(p.choose('ata-camo').textContent,'Songahm 4 has no lesson here yet. ATA’s sheet for Songahm 4 (PDF) has every move. The last form with sheets here is Songahm 3.');
+  assert.match(p.choose('itf-black').textContent,/^Kwang-Gae, Po-Eun and Ge-Baek have no lesson here yet\..* explains their names, but not the movements\. The last form with sheets here is Joong-Gun\.$/);
+  assert.equal(p.choose('itf-white').textContent,'No pattern yet: punches and blocks in four directions. Chon-Ji comes with the next belt.');
+ }finally{p.env.restore();}
+});
+
+test('the belt that this browser remembers is chosen already, also with the form of the school, and stays as it was',async()=>{
+ for(const [kept,want,href] of [[{belt:'wt-blue'},/^Taegeuk 5 \(Oh Jang\) is usually learned with this belt\./,'/companions/taegeuk-5.html'],[{belt:'wt-blue',form:'taegeuk-4'},/^You chose Taegeuk 4 \(Sa Jang\) for this belt\./,'/companions/taegeuk-4.html'],
+  [{belt:'itf-red',form:'joong-gun'},/^You chose Joong-Gun for this belt\./,'/companions/joong-gun.html'],[{belt:'ata-camo'},/^Songahm 4 has no lesson here yet\./,'https://media.atamartialarts.com/media/11792/6th-grade-camo-belt-form-songahm-4final.pdf']]){
+  const p=await open(kept);
+  try{
+   assert.equal(p.$('cp-belt-list').value,kept.belt);assert.match(p.shown().textContent,want);assert.equal(linksIn(p.shown())[0][0],href);
+   // Another belt, and back: the form of the school again.
+   p.choose('ata-orange');assert.equal(linksIn(p.shown())[0][0],'/companions/songahm-2.html');assert.match(p.choose(kept.belt).textContent,want);
+   assert.equal(p.memory(),JSON.stringify(kept),'only looked at');
+  }finally{p.env.restore();}
+ }
+ const p=await open(null,{refused:true});try{assert.match(p.choose('wt-green').textContent,/^Taegeuk 3 /,'works without the storage');}finally{p.env.restore();}
+});
+
+test('nothing on “Print a form” moves: the question has its room before the script comes, and all answers lie in one place as high as the longest',()=>{
+ const css=read('css/companion.css'),html=main(read(INDEX));
+ assert.match(html,/<div class="cp-belt" id="cp-belt" hidden>/,'without the script it is not there');
+ assert.match(css,/\n\.cp-belt\[hidden\] \{ display: grid !important; visibility: hidden; \}\n@media \(scripting: none\) \{ \.cp-belt\[hidden\] \{ display: none !important; \} \}/);
+ assert.match(css,/\n\.cp-belt-answer \{ display: grid;/);assert.match(css,/\n\.cp-belt-answer > \* \{ grid-area: 1 \/ 1;/);assert.match(css,/\n\.cp-belt-answer > \[hidden\] \{ display: block !important; visibility: hidden; \}/);
+ assert.match(css.slice(css.indexOf('@media print')),/[ ,]\.cp-belt,[^{]*\{ display: none !important; \}/,'nothing to choose on paper');
+ assert.match(css,/\n\.cp-belt-answer \.btn:not\(:hover\):not\(:active\) \{ transition: none; \}/,'the button leaves with its answer: styles.css lets every property of a button fade');assert.match(read('styles.css'),/\n  transition: var\(--transition\);/);
+ // The question is there for somebody who does not know the name of a form: a phone shows it without scrolling.
+ assert.match(html,/<div class="page-hero cp-hero cp-all-hero">/);assert.match(css,/@media screen and \(max-width: 480px\), screen and \(max-height: 480px\) \{ \.page-hero\.cp-all-hero \{ padding: 18px 0 16px; \} \.cp-all-hero \.section-label \{ display: none; \} \}/);
 });

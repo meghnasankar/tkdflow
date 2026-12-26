@@ -3,7 +3,7 @@
   radial-gradient(circle at 85% 15%, rgba(200,16,46,.22), transparent 45%),
   radial-gradient(circle at 15% 85%, rgba(200,16,46,.12), transparent 40%),
   linear-gradient(135deg, var(--navy) 0%, #1a2a3a 55%, #2d1218 100%); }
-.hero-content { position: relative; z-index: 2; padding: 72px 24px; }
+.hero-content { position: relative; z-index: 2; width: 100%; max-width: 1002px; padding: 56px 24px 72px; }   /* the same width for everybody: with a belt, fewer words stand here */
 .hero-eyebrow {
   display: inline-block; background: rgba(255,107,129,.16); border: 1px solid rgba(255,107,129,.4);
   color: #FFC2CC; padding: 6px 14px; border-radius: 20px;
@@ -25,6 +25,27 @@
 .hero-plan { width: 0; min-width: 100%; }   /* as wide as the text around it: a long line does not make that wider */
 .hero-plan a { display: inline-flex; align-items: center; max-width: 100%; white-space: pre; font-size: min(1rem, 4vw); min-height: 44px; color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .hero-plan-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }   /* a long name is cut, so that the line stays one line and nothing below it moves */
+/* “Which belt do you wear?”, or the belt that this browser remembers (js/home-early.js). Quieter than the first button: the look of the ways below. */
+.hero-belt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 600px; margin-bottom: 12px; }
+.has-belt :is(.hero-firsts, #hero-belt-ask:not(.is-open)) { display: none; }
+.continuing.has-belt .hero-belt-known[hidden] { display: flex !important; visibility: hidden; }   /* its place, until the script has written the words */
+.hero-belt select:not([multiple]):not([size]), .hero-quiet { min-height: 48px; border: 1px solid rgba(255,255,255,.45); border-radius: var(--radius-sm); background-color: rgba(255,255,255,.12); color: white; font-weight: 700; }
+.hero-belt select:not([multiple]):not([size]) { flex: 1 1 15em; min-width: 0; max-width: 100%; padding-block: 8px; padding-left: 12px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.75 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E"); }
+@media (forced-colors: active) { .hero-belt select:not([multiple]):not([size]) { background-image: none; } }
+.hero-belt :is(option, optgroup) { background: var(--white); color: var(--navy); }   /* the opened list is the browser's own, on white */
+.hero-quiet { flex: 0 1 auto; padding: 8px 16px; font-size: .95rem; line-height: 1.25; }
+.hero-quiet:hover, .hero-belt select:not([multiple]):not([size]):hover { background-color: rgba(255,255,255,.22); }
+.hero-belt-note { width: 100%; color: rgba(255,255,255,.82); font-size: .88rem; }
+.hero-belt-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; width: 100%; color: white; font-weight: 700; }
+.hero-belt-line button { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 960px) {   /* the question, its button and the line about it in one row: what is below stays on the first screen */
+  #hero-belt-ask { max-width: none; }
+  #hero-belt-ask select:not([multiple]):not([size]) { flex: 0 0 390px; }
+  #hero-belt-ask .hero-belt-note { width: auto; margin-left: 8px; }
+}
+/* Two or three ways side by side, each as wide as its words need. */
+.hero-belt-ways.hero-ways { display: flex; width: 100%; margin: 0; }
+.hero-belt-ways li { flex: 1 1 auto; }
 .hero-start { margin: 0 0 40px; max-width: 600px; color: rgba(255,255,255,.82); font-size: .98rem; }
 .hero-start + .hero-start { margin-top: -28px; }
 .hero-start a { color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
@@ -74,11 +95,16 @@
   .cta-banner-actions { flex-direction: row; flex-wrap: wrap; }
 }
 @media (max-width: 480px) {
-  /* The first button, the three first forms and the four other ways in fit on the first screen. */
+  /* The first button, the question for the belt, the three first forms and the four other ways in fit on the first screen. */
+  .hero { align-items: flex-start; }   /* the page is higher than the screen: while it is still coming, nothing moves up */
   .hero-content { padding: 20px 16px 32px; }
   .hero-eyebrow, .hero h1 { margin-bottom: 12px; }
   .hero-sub { margin-bottom: 20px; }
-  .hero-actions .btn { width: 100%; }
+  .hero-actions .btn { width: 100%; padding-inline: 16px; }
+  .hero-belt { margin-bottom: 8px; }
+  .hero-belt select:not([multiple]):not([size]), .hero-quiet { width: 100%; flex: none; }
+  .hero-belt-ways a { padding-inline: 6px; }
+  .folds-belt #hero-belt-ask:not(.is-chosen):not(.is-open) :is(.hero-quiet, .hero-belt-note) { display: none; }
   .hero-firsts, .hero-firsts ul { gap: 0 10px; }
   .hero-firsts, .hero-ways { margin-bottom: 8px; }
   .hero-firsts a { font-size: .9rem; }
@@ -95,6 +121,8 @@
   .hero-eyebrow, .hero h1 { margin-bottom: 12px; }
   .hero-actions { width: 100%; }
   .hero-actions .btn { padding: 12px 16px; }
+  .hero-belt { width: 100%; }
+  .hero-belt-ways.hero-ways { flex-wrap: wrap; }
   /* The line of the plan may break here, and has its room from the beginning. */
   .hero-plan { min-height: 4.2em; line-height: 1.4; }
   .hero-plan a { display: inline-block; white-space: normal; font-size: 1rem; }

@@ -2,7 +2,7 @@
    some browser and screen-reader combinations; numbering stays in the text.
    Builds the read-and-print lesson companions from the real lesson sources:
    - /companions/<lesson>.html for each of the lessons in data/forms.json
-   - the lesson list in /companions.html
+   - the lesson list in /companions.html, and above it what to know for each belt without a lesson
    - /assets/qr/<lesson>.svg, the lesson's address as a code to scan on the printed sheets
    Rows use exactly what each lesson already shows or speaks: the study pose
    names (Taegeuk Il Jang's hand-authored POSES; createFormMotion() POSES for
@@ -14,7 +14,7 @@
    drawn by scripts/build-pose-pictures.mjs from the same pose.
 
    Only the regions between <!-- companion --> markers (and the index's
-   <!-- companion-index --> markers) are generated; a missing page is created
+   <!-- companion-index --> and <!-- companion-belts --> markers) are generated; a missing page is created
    with the shared layout markers, which scripts/sync-layout.mjs then fills.
 
    Usage: node scripts/build-companions.mjs           write pages
@@ -32,10 +32,13 @@ import { floorMap, drawing } from '../js/lib/floor-map.js';
 import { FLOOR_WORDS, readMap, BOOKS } from '../js/lib/floor-words.js';
 import { ORGS } from '../js/lib/catalog.js';
 import { LOOK, pictureFile } from './pose-picture-look.mjs';
-import { beltLine, aboutName, nameSources, nameTitle, signOf, floorLine, lineSign, seriesWord, moveNames, namesNote, glossaryTerm, sheetNote } from './form-notes.mjs';
+import { beltInFull, beltLine, aboutName, nameSources, nameTitle, signOf, floorLine, lineSign, seriesWord, moveNames, namesNote, glossaryTerm, sheetNote } from './form-notes.mjs';
+import { beltList, elsewhere } from './build-belts.mjs';
 import { newIn, newsLine } from './form-news.mjs';
 import { withNames, nameLine } from '../js/lib/move-names.js';
 import { qrCode, qrPath } from '../js/lib/qr.js';
+import { createBeltStore } from '../js/lib/my-belt.js';
+import { otherForm } from '../js/lib/belt-choice.js';
 import { renderCompanionJudged } from './form-judging.mjs';
 
 const ROOT = new URL('..', import.meta.url);
@@ -286,10 +289,26 @@ ${c.sheetNote ? '' : renderNames(c)}</div>`;
 export function renderIndexList(list) {
   return ['wt', 'itf', 'ata'].map((style) => {
     const items = list.filter((c) => c.category === style).map((f) => {
-      const c = companion(f);
-      return `<li><a href="/${pageFile(c.id)}">${esc(c.name)}</a> <span lang="ko">${esc(c.korean)}</span> <span class="cp-index-meta">${countPhrase(c.count)} · <a href="${c.lessonUrl}">lesson</a> · <a href="/${pageFile(c.id)}#large">large print</a> · <a href="/${pageFile(c.id)}#names">names only</a></span></li>`;
+      const c = companion(f), page = `/${pageFile(c.id)}`;
+      return `<li><a href="${page}">${esc(c.name)}</a> <span lang="ko">${esc(c.korean)}</span> <span class="cp-index-belt">${beltInFull(f)}</span> <span class="cp-index-meta">${countPhrase(c.count)} · <a href="${c.lessonUrl}">lesson</a> · <a href="${page}#large">large print</a> · <a href="${page}#names">names only</a></span></li>`;
     }).join('\n');
     return `<section class="cp-index-group" aria-labelledby="cp-${style}"><h2 id="cp-${style}">${esc(STYLE[style])}</h2>\n<ul class="cp-index" role="list">\n${items}\n</ul></section>`;
+  }).join('\n');
+}
+/** What js/pages/companions.js shows for a belt whose own form has no lesson, so no sheets: where the organization has something about it, and the form
+    with sheets that stands next to it, by the rule of js/lib/my-belt.js, so that every page says the same. */
+export function renderBeltNotes(list) {
+  const data = JSON.parse(read('data/belts.json')), records = data.styles.flatMap(({ belts }) => belts), all = beltList(data);
+  return all.flatMap((belt, i) => {
+    if (belt.forms.length) return [];
+    const { begin } = createBeltStore(() => ({ getItem: () => JSON.stringify({ belt: belt.id }) })).read(), next = all.findIndex(({ forms }) => forms.includes(begin)) > i;
+    const sheets = `<a href="/${pageFile(begin)}">${esc(titleOf(list.find((f) => f.id === begin)))}</a>`;
+    let words = `${esc(records[i].text)}.`;
+    if (belt.later.length) {
+      const [none] = otherForm({ ...belt, begin }).split('. '), { url, title, has } = elsewhere(belt.org, belt.later[0], data);
+      words = `${esc(none)}. <a href="${esc(url)}">${esc(title)}</a> ${esc(belt.later.length > 1 ? has.replace('its name', 'their names') : has)}`;
+    }
+    return `<p data-belt="${belt.id}" hidden>${words} ${next ? `${sheets} comes with the next belt.` : `The last form with sheets here is ${sheets}.`}</p>`;
   }).join('\n');
 }
 
@@ -341,7 +360,7 @@ export function outputs() {
   return [
     ...list.map((f) => [pageFile(f.id), fill(current(pageFile(f.id), 'companion'), 'companion', renderCompanion(companion(f)), pageFile(f.id))]),
     ...list.map((f) => [codeFile(f.id), renderCode(f)]),
-    [INDEX, fill(read(INDEX), 'companion-index', renderIndexList(list), INDEX)],
+    [INDEX, fill(fill(read(INDEX), 'companion-index', renderIndexList(list), INDEX), 'companion-belts', renderBeltNotes(list), INDEX)],
     [FACTS, renderFacts(list)],
     [PLACES, renderPlaces(list)],
   ];

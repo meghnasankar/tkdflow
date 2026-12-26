@@ -7,6 +7,8 @@ import { answerFor, wording, techniqueFor } from '../lib/did-you-mean.js';
 import {getLearningService,learningMessage} from '../lib/learning-service.js';
 import {saveFormButton} from '../lib/learning-ui.js';
 import {titleOf} from '../lib/form-name.js';
+import { beltPage, beltWords, formWords, otherForm } from '../lib/belt-choice.js';
+import {BELT_KEY,createBeltStore} from '../lib/my-belt.js';
 import {icon} from '../lib/icons.js';
 import {renderFilterChips} from '../lib/filter-chips.js';
 import { validateForms } from '../lib/validators.js';
@@ -29,6 +31,8 @@ let state = stateFromParams(location.search);
 let searchTimer;
 const learning=getLearningService();
 let learningState=learning.snapshot();
+const belts=createBeltStore();
+let belt=null;   // the belt that this browser remembers, with the form to begin with
 
 function setState(patch, { replaceUrl = false } = {}) {
   clearTimeout(searchTimer);
@@ -55,8 +59,11 @@ function difficultyDots(level, label) {
     h('span', { class: 'label', 'aria-hidden': 'true' }, label));
 }
 
+/** “Pre-Dan” is a word that people search for. On its card, Taegeuk 8 is a form for color belts like the seven before it. */
+const shownTag = (tag) => (tag === 'Pre-Dan' ? 'Color Belt' : tag.replace(/^⬛\s*/, ''));
 function card(f, heading = 'h3') {
-  const tags = f.tags.map((t, i) => h('span', { class: `badge ${safeClass(f.tagStyles?.[i], BADGE_CLASSES, 'badge-navy')}` }, t.startsWith('⬛') ? icon('belt') : null, t.replace(/^⬛\s*/,'')));
+  const mine = f.id === belt?.form ? [h('span', { class: 'badge badge-navy' }, 'Your belt')] : [];   // not a badge in the color of some belt
+  const tags = f.tags.map((t, i) => h('span', { class: `badge ${safeClass(f.tagStyles?.[i], BADGE_CLASSES, 'badge-navy')}` }, t.startsWith('⬛') ? icon('belt') : null, shownTag(t)));
   const action = f.lessonUrl
     ? h('a', { class: 'btn btn-gold btn-sm', href: f.lessonUrl, 'data-fk': `open:${f.id}` }, 'Open lesson', h('span', { class: 'sr-only' }, `: ${titleOf(f)}`))
     : h('span', { class: 'badge badge-muted' }, 'Lesson not available yet');
@@ -71,13 +78,13 @@ function card(f, heading = 'h3') {
   return h('article', { class: `form-card${f.lessonUrl ? ' has-lesson' : ''}` },
     visual,
     h('div', { class: 'form-card-body' },
-      h('div', { class: 'form-tag-row' }, ...tags),
+      h('div', { class: 'form-tag-row' }, ...tags, ...mine),
       h(heading, { class: 'form-card-title' }, titleOf(f)),
       h('p', { class: 'kr-name' }, h('span', { lang: 'ko' }, f.koreanName), f.meaning ? ` — ${f.meaning}` : ''),
       difficultyDots(f.difficulty, f.difficultyLabel),
       // The first form of a style says so: “Yellow Belt” alone tells a white belt that it is for later.
       f.first ? h('p', { class: 'first-line' }, h('strong', {}, f.first.title), ` · usually learned as a ${f.first.learned}`) : null,
-      h('p', { class: 'meta-line' }, f.first ? `${f.moves} movements` : `${f.moves} movements · ${f.beltLabel === 'Pre-Dan' ? 'Red Belt, the last before black' : f.beltLabel}`),
+      h('p', { class: 'meta-line' }, f.first ? `${f.moves} movements` : `${f.moves} movements · ${f.beltLabel}`),
       h('p', { class: 'description' }, f.description)),
     // (the organisation is already the card's first tag; the footer holds the two actions, side by side)
     h('div', { class: 'form-card-footer' }, h('div', { class: 'form-card-actions' }, action, saveFormButton(f,learning.get(f.id),learningState,learning))));
@@ -153,7 +160,17 @@ function showNone(grid, q, technique) {
   else if (others) showEmpty(grid, `No forms match “${q}” and these filters together. Without the filters ${others === 1 ? 'there is 1 form' : `there are ${others} forms`}.`, button('Search all forms', { q }), clear('Clear search and filters'), finder);
   // A name that is not here, or a wrong spelling: the lists are short enough to look for it.
   else showEmpty(grid, technique ? `No form here mentions “${q}”.` : `We found no form with the name “${q}”. You can look through all the forms of a style.`,
-    finder, ...ORGS.filter((o) => o.id !== 'all').map((o) => button(`All ${o.label} forms (${forms.filter((f) => f.category === o.id).length})`, { org: o.id })), clear('Clear search'));
+    finder, h('a', { class: 'btn btn-secondary btn-sm', href: `/search.html?q=${encodeURIComponent(q)}` }, 'Search the whole website'),   // “palgwe” or “belt test”: other pages can have an answer
+    ...ORGS.filter((o) => o.id !== 'all').map((o) => button(`All ${o.label} forms (${forms.filter((f) => f.category === o.id).length})`, { org: o.id })), clear('Clear search'));
+}
+
+/** Whoever has told the belt finds its form right above the list, which keeps its order, or reads that there is no lesson for it here yet. Who searches wants something else. */
+function showBelt(isListed) {
+  belt = belts.read();
+  const line = $('belt-line'), free = belt && !state.q.trim(), form = free && belt.form && isListed(belt.form) ? belt.form : '', without = free && isListed(belt.begin) ? otherForm(belt) : '';
+  if (!line) return;
+  replaceChildren(line, ...(form ? [`Your belt, ${beltWords(belt)}: `, h('a', { href: `/${form}.html`, 'data-fk': 'belt' }, formWords(form))] : without ? [`Your belt, ${beltWords(belt)}: ${without} `, h('a', { href: beltPage(belt), 'data-fk': 'belt' }, 'What this belt learns')] : []));
+  line.hidden = !form && !without;
 }
 
 function renderResults() {
@@ -174,6 +191,7 @@ function renderResults() {
   const why = [...(first ? ['WT / Kukkiwon schools usually start with ', h('a', { href: first.lessonUrl }, titleOf(first)), '. Some teach it to white belts, others to yellow belts, so it is under both colors here.'] : []),
     ...(tul ? [`${first ? ' ' : ''}ITF white belts (10th gup) learn single exercises first. The first pattern, `, h('a', { href: tul.lessonUrl }, tul.name), ', comes at the 9th gup.'] : [])];
   const starts = startingWith(forms, q, results);
+  showBelt((id) => results.some((f) => f.id === id));
   grid.closest('.forms-layout')?.classList.toggle('searching', Boolean(q));
   sayCount($('results-summary'), `Showing ${results.length} of ${forms.length} forms` +
     (q ? ` matching “${q}”` : '') + (results.length < 2 ? '' : ranksBySearch(state) ? (starts ? `, starting with ${starts}` : ', closest name matches first')
@@ -278,6 +296,9 @@ function setupControls() {
 }
 
 setupControls();
+// Another belt, chosen in another tab, or on the page before Back.
+window.addEventListener('storage',event=>{if(event.key===BELT_KEY)render();});
+window.addEventListener('pageshow',event=>{if(event.persisted)render();});
 $('forms-learning-retry').addEventListener('click',()=>learning.retry());
 // A focused Retry that is hidden once its retry starts hands focus to the status message.
 // On phones the line stands aside while someone searches (css/forms.css), but not when it says that a save failed or will not last.
@@ -292,6 +313,8 @@ learning.subscribe(snapshot=>{
   // The first save brings the line and the last “Unsave” takes it away: the card under the finger stays where it is.
   const moved=loaded&&Math.round(grid.getBoundingClientRect?.().top-top);if(moved)window.scrollBy({top:moved,behavior:'instant'});
 });
+// The line of the belt is there before the forms come, so that it does not push them down. Only a filter in the address waits for them.
+showBelt(() => isDefaultState({ ...state, org: DEFAULT_STATE.org, sort: DEFAULT_STATE.sort }) && [DEFAULT_STATE.org, belt.org].includes(state.org));
 loadInto($('forms-grid'), '/data/forms.json', {
   title: 'The forms library could not be loaded.',
   validate: validateForms,

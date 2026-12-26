@@ -1028,6 +1028,16 @@
       "description": "How to choose a taekwondo school, which costs to ask about, what to wear, what happens in your first class, ten words to know, and how to tie the belt."
     },
     {
+      "file": "coming-back.html",
+      "card": "coming-back",
+      "key": "practice",
+      "path": "/coming-back.html",
+      "sitemap": true,
+      "name": "Back to taekwondo after years",
+      "title": "Back to taekwondo after years: what is new — TKDflow",
+      "description": "You trained in the 1980s or 1990s? What your old belt counts for, which forms schools teach now, what changed in sparring, and how to begin again."
+    },
+    {
       "file": "belts.html",
       "card": "belts",
       "key": "practice",
@@ -1036,6 +1046,195 @@
       "name": "Taekwondo belts in order",
       "title": "Taekwondo belts in order: WT, ITF and ATA — TKDflow",
       "description": "All taekwondo belts in order from white to black for WT, ITF and ATA, with the form of each belt, what the ITF colors mean, and black belt grades and ages."
+    },
+    {
+      "file": "belts/wt-white.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/wt-white.html",
+      "sitemap": true,
+      "title": "Taekwondo white belt (WT): what to learn first — TKDflow",
+      "description": "What a white belt learns first in WT taekwondo: stances, blocks, the punch and the front kick, step by step, then Taegeuk 1. With a test checklist."
+    },
+    {
+      "file": "belts/wt-white-yellow.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/wt-white-yellow.html",
+      "sitemap": true,
+      "title": "White belt with a yellow stripe (WT): Taegeuk 1 — TKDflow",
+      "description": "White belt with a yellow stripe (9th geup) in WT taekwondo: learn Taegeuk 1 in three parts, see what is new in each, and get ready for the test."
+    },
+    {
+      "file": "belts/wt-yellow.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/wt-yellow.html",
+      "sitemap": true,
+      "title": "Taekwondo yellow belt (WT): what to learn — TKDflow",
+      "description": "Yellow belt (8th geup) in WT taekwondo: learn Taegeuk 1, with the walking stance, low block, middle punch and front stance. With a test checklist."
+    },
+    {
+      "file": "belts/wt-yellow-green.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/wt-yellow-green.html",
+      "sitemap": true,
+      "title": "Yellow belt with a green stripe (WT): Taegeuk 2 — TKDflow",
+      "description": "Yellow belt with a green stripe (7th geup) in WT taekwondo: learn Taegeuk 2, with the new high punch, and get ready for the test with a checklist."
+    },
+    {
+      "file": "belts/wt-green.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/wt-green.html",
+      "sitemap": true,
+      "title": "Taekwondo green belt (WT): what to learn — TKDflow",
+      "description": "Green belt (6th geup) in WT taekwondo: learn Taegeuk 3, with the new inward knifehand strike, back stance and knifehand block. With a test checklist."
+    },
+    {
+      "file": "belts/wt-green-blue.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/wt-green-blue.html",
+      "sitemap": true,
+      "title": "Green belt with a blue stripe (WT): Taegeuk 4 — TKDflow",
+      "description": "Green belt with a blue stripe (5th geup) in WT taekwondo: learn Taegeuk 4, with the new double knifehand block, spearhand, swallow strike and side kick."
+    },
+    {
+      "file": "belts/wt-blue.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/wt-blue.html",
+      "sitemap": true,
+      "title": "Taekwondo blue belt (WT): what to learn — TKDflow",
+      "description": "Blue belt (4th geup) in WT taekwondo: learn Taegeuk 5, with the new left stance, hammerfist, right stance and elbow strike. With a test checklist."
+    },
+    {
+      "file": "belts/wt-blue-red.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/wt-blue-red.html",
+      "sitemap": true,
+      "title": "Blue belt with a red stripe (WT): Taegeuk 6 — TKDflow",
+      "description": "Blue belt with a red stripe (3rd geup) in WT taekwondo: learn Taegeuk 6, with the new twisting knifehand high block and roundhouse kick."
+    },
+    {
+      "file": "belts/wt-red.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/wt-red.html",
+      "sitemap": true,
+      "title": "Taekwondo red belt (WT): what to learn — TKDflow",
+      "description": "Red belt (2nd geup) in WT taekwondo: learn Taegeuk 7, with the new cat stance, double knifehand low block, assisted palm block and closed stance."
+    },
+    {
+      "file": "belts/wt-red-black.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/wt-red-black.html",
+      "sitemap": true,
+      "title": "Red belt with a black stripe (WT): Taegeuk 8 — TKDflow",
+      "description": "Red belt with a black stripe (1st geup) in WT taekwondo: learn Taegeuk 8, with the new assisted block, double jump front kick and single mountain block."
+    },
+    {
+      "file": "belts/wt-poom.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/wt-poom.html",
+      "sitemap": true,
+      "title": "Taekwondo poom belt (WT): what to learn — TKDflow",
+      "description": "What young black belts learn in WT taekwondo: Koryo, Keumgang and Taebaek for the poom grades, what is new in Koryo, and what the tests ask for."
+    },
+    {
+      "file": "belts/wt-black.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/wt-black.html",
+      "sitemap": true,
+      "title": "Taekwondo black belt (WT): what to learn — TKDflow",
+      "description": "The black belt forms of WT taekwondo in order, from Koryo at 1st dan to Jitae at 6th dan: what is new in each, and what the dan tests ask for."
+    },
+    {
+      "file": "belts/itf-white-yellow.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/itf-white-yellow.html",
+      "sitemap": true,
+      "title": "White belt with a yellow stripe (ITF): Chon-Ji — TKDflow",
+      "description": "White belt with a yellow stripe (9th gup) in ITF taekwondo: learn the pattern Chon-Ji, with the walking stance, low block, middle punch and back stance."
+    },
+    {
+      "file": "belts/itf-yellow.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/itf-yellow.html",
+      "sitemap": true,
+      "title": "Taekwondo yellow belt (ITF): what to learn — TKDflow",
+      "description": "Yellow belt (8th gup) in ITF taekwondo: learn the pattern Dan-Gun, with the new knifehand block, high punch, twin forearm block and high block."
+    },
+    {
+      "file": "belts/itf-yellow-green.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/itf-yellow-green.html",
+      "sitemap": true,
+      "title": "Yellow belt with a green stripe (ITF): Do-San — TKDflow",
+      "description": "Yellow belt with a green stripe (7th gup) in ITF taekwondo: learn the pattern Do-San, with the new outside block, spearhand, backfist and wedging block."
+    },
+    {
+      "file": "belts/itf-green.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/itf-green.html",
+      "sitemap": true,
+      "title": "Taekwondo green belt (ITF): what to learn — TKDflow",
+      "description": "Green belt (6th gup) in ITF taekwondo: learn the pattern Won-Hyo, with the new knifehand inward strike, fixed stance, bending ready stance and side kick."
+    },
+    {
+      "file": "belts/itf-green-blue.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/itf-green-blue.html",
+      "sitemap": true,
+      "title": "Green belt with a blue stripe (ITF): Yul-Gok — TKDflow",
+      "description": "Green belt with a blue stripe (5th gup) in ITF taekwondo: learn the pattern Yul-Gok, with the new hooking block, elbow strike and twin knifehand block."
+    },
+    {
+      "file": "belts/itf-blue.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/itf-blue.html",
+      "sitemap": true,
+      "title": "Taekwondo blue belt (ITF): what to learn — TKDflow",
+      "description": "Blue belt (4th gup) in ITF taekwondo: learn the pattern Joong-Gun, with the new reverse knifehand block, rear-foot stance and upward palm block."
+    },
+    {
+      "file": "belts/ata-white.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/ata-white.html",
+      "sitemap": true,
+      "title": "Taekwondo white belt (ATA): what to learn — TKDflow",
+      "description": "White belt (9th grade) in ATA taekwondo: learn Songahm 1, with the front stance, high block, reverse punch and front kick. With a test checklist."
+    },
+    {
+      "file": "belts/ata-orange.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/ata-orange.html",
+      "sitemap": true,
+      "title": "Taekwondo orange belt (ATA): what to learn — TKDflow",
+      "description": "Orange belt (8th grade) in ATA taekwondo: learn Songahm 2, with the new back stance, double outer forearm block, round kick and twin low block."
+    },
+    {
+      "file": "belts/ata-yellow.html",
+      "card": "belts",
+      "key": "practice",
+      "path": "/belts/ata-yellow.html",
+      "sitemap": true,
+      "title": "Taekwondo yellow belt (ATA): what to learn — TKDflow",
+      "description": "Yellow belt (7th grade) in ATA taekwondo: learn Songahm 3, with the new double knifehand block, knifehand low block and knifehand high block."
     },
     {
       "file": "belt-test.html",
@@ -1121,7 +1320,7 @@
       "path": "/find-the-mistake.html",
       "sitemap": true,
       "title": "Find the mistake: taekwondo stances and kicks — TKDflow",
-      "description": "Two pictures of one taekwondo move: one is right, one has a mistake. Train your eye on WT (Kukkiwon) stances, blocks, punches and kicks."
+      "description": "Two pictures of one taekwondo move. Which one has the mistake? Train your eye on WT (Kukkiwon) stances, blocks, punches and kicks."
     },
     {
       "file": "scoreboard.html",
@@ -1193,7 +1392,7 @@
       "path": "/taegeuk-2.html",
       "sitemap": true,
       "title": "Taegeuk 2 (Yi Jang) poomsae steps for yellow belts — TKDflow",
-      "description": "Taegeuk 2 (Yi Jang) step by step: a free 3D lesson with spoken instructions and a camera you can turn to any side."
+      "description": "Taegeuk 2 (Yi Jang) step by step: a free 3D lesson with spoken instructions and a camera that turns to any side."
     },
     {
       "file": "taegeuk-3.html",
@@ -1241,7 +1440,7 @@
       "path": "/taegeuk-8.html",
       "sitemap": true,
       "title": "Taegeuk 8 (Pal Jang) poomsae steps for red belts — TKDflow",
-      "description": "Taegeuk 8 (Pal Jang) step by step: a free 3D lesson with spoken instructions, slow playback and a camera you can turn to any side."
+      "description": "Taegeuk 8 (Pal Jang) step by step: a free 3D lesson with spoken instructions and a camera you can turn to any side."
     },
     {
       "file": "chon-ji.html",

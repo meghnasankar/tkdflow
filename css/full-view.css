@@ -1,0 +1,32 @@
+/* “Full screen” of the games (js/lib/full-view.js): its buttons, and what steps aside. How large the pictures and letters become stands in the style of each game. */
+.fv-button {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 5px 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm);
+  background: var(--white); color: var(--navy); font-size: .88rem; font-weight: 600; line-height: 1.2; touch-action: manipulation;
+}
+.fv-button svg, .fv-start svg { flex: none; }
+@media (hover: hover) { .fv-button:hover { border-color: var(--navy); } }
+html:not(.full-view) :is(.sign-close, .fv-end), .full-view .sign-full { display: none; }
+.full-view :is(.navbar, .skip-link, .footer, .today-line) { display: none; }
+
+/* Start, and beside it the start for a class. */
+.fv-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px 12px; }
+.fv-row .btn-primary { flex: 1 1 160px; width: auto; max-width: 360px; }
+.fv-start { gap: 8px; }
+
+/* On a small screen the sign is enough, as on the picture of a lesson: a round has the window for itself there anyway. */
+@media (max-width: 767px) {
+  html:not(.full-view) .fv-button { padding: 0; }
+  html:not(.full-view) .fv-button .fv-word, .fv-start .fv-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .fv-start { padding-inline: 16px; }
+}
+
+.full-view .fv-button { font-size: max(.88rem, min(1.2vw, 2vh)); }
+@media (max-width: 479px) { .full-view .fv-word { width: 5.6em; text-align: left; } }   /* two short lines, as in a lesson: the other half of the bar says which question it is */
+
+/* The end of a round in full screen: the way out stands where it stood in the round. */
+.full-view .fv-end { float: right; margin: 0 0 12px 16px; }
+@media (max-width: 14em) { .full-view .fv-end { float: none; display: flex; width: fit-content; margin: 0 0 12px auto; } }   /* very large letters on a phone: in a line of its own, or the words beside it break in the middle */
+.full-view :is(.nm-result, .mq-result, .fm-result) { --big: max(1rem, min(2vw, 3.3vh)); max-width: min(1240px, 100%); padding-top: 12px; }
+.full-view :is(.nm-result, .mq-result, .fm-result) h2 { font-size: calc(var(--big) * 1.9); line-height: 1.15; }
+.full-view :is(.nm-result, .mq-result, .fm-result) :is(p, li, strong) { font-size: var(--big); line-height: 1.4; }
+.full-view :is(.nm-result, .mq-result, .fm-result) .btn { font-size: max(1rem, calc(var(--big) * .8)); }

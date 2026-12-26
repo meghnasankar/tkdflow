@@ -6,6 +6,8 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 .ft-toc ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; padding: 0; list-style: none; }
 .ft-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 7px 14px; border-radius: 20px; border: 1px solid var(--gray-300); color: var(--navy); font-weight: 600; font-size: .88rem; }
 .ft-toc a:hover { border-color: var(--red); color: var(--red-dark); }
+.ft-toc-print button { min-height: 44px; padding: 7px 14px; border: 1px solid var(--navy); border-radius: 20px; background: var(--navy); color: var(--white); font: inherit; font-weight: 600; font-size: .88rem; cursor: pointer; }
+.ft-toc-print button:hover { background: var(--navy-mid); }
 
 .ft-levels, .ft-glossary { display: grid; gap: 12px; margin-top: 12px; }
 .ft-levels div, .ft-glossary div { padding: 14px 16px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--white); }
@@ -15,7 +17,7 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 
 .ft-context { margin: 0 0 24px; padding: 16px; scroll-margin-top: 90px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50); }
 .ft-context-title { font-size: 1rem; margin-bottom: 10px; }
-.ft-context-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ft-context-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }   /* both lists in one line, also when a question takes two */
 .ft-context p { margin-top: 8px; }
 .ft-field { display: grid; gap: 4px; }
 .ft-field label { font-weight: 700; color: var(--navy); }
@@ -117,6 +119,7 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 .ft-stage h3 { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; margin-bottom: 8px; }
 .ft-step { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: var(--white); font-weight: 800; }
 .ft-items { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+@media screen { .ft-stage > p + .ft-items { margin-top: 8px; } }   /* a sentence above the list */
 /* Checkbox in the first column; the label (inline badge + text) and any source link
    share the second column, so a badge never becomes a narrow flex column. */
 .ft-items li { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; row-gap: 4px; align-items: start;
@@ -125,6 +128,22 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 .ft-item-label { grid-column: 2; display: block; min-width: 0; color: var(--gray-800); line-height: 1.55; cursor: pointer; }
 .ft-item-label .badge { display: inline-block; white-space: nowrap; margin-right: 4px; vertical-align: baseline; }
 .ft-source { grid-column: 2; justify-self: start; font-size: .85rem; }
+/* The day in order is one list, so its rows hang together. Its points are counted; one that is not for the chosen discipline does not count. */
+.ft-day { gap: 0; counter-reset: day; }
+.ft-day li { padding-block: 8px; border-top-width: 0; border-radius: 0; counter-increment: day; }
+.ft-day li:first-child { border-top-width: 1px; border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+.ft-day li:last-child { border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+.ft-day .ft-item-label::before { content: counter(day) ". "; font-weight: 700; color: var(--navy); }
+.ft-day strong { color: var(--navy); }
+.ft-print-one { margin-bottom: 10px; color: var(--gray-600); font-size: .9rem; line-height: 1.5; }
+.ft-print-one .btn { min-height: 44px; margin-right: 6px; }
+.ft-print-one a, .ft-watch a { padding-block: 4px; }   /* at least 24 px for a finger */
+.ft-print-one [data-chosen] { display: block; margin-top: 4px; }
+@media screen and (min-width: 641px) {   /* beside the heading where there is room */
+  [aria-labelledby="ft-s4"] > h3, [aria-labelledby="ft-s5"] > h3 { display: inline-flex; margin-right: 16px; vertical-align: middle; }
+  .ft-print-one { display: inline-block; margin-bottom: 4px; vertical-align: middle; }
+  .ft-print-one [data-chosen] { display: inline; }
+}
 .ft-list { list-style: disc; padding-left: 20px; color: var(--gray-600); display: grid; gap: 4px; }
 .ft-sources { list-style: disc; padding-left: 22px; display: grid; gap: 8px; color: var(--gray-600); overflow-wrap: anywhere; }
 
@@ -145,27 +164,38 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
 /* Print: the checklists of the chosen context and nothing else, with one line that says where the sources are. "Print bag and day" leaves
    steps 4 and 5 (the script sets the class): one sheet of Letter or A4, also with all four organizations, which is the longest. */
 @media print {
-  header, footer, .skip-link, .page-hero, .ft-toc, .ft-context, .ft-actions, .ft-elsewhere, #ft-storage, #ft-copy-status, .ft-tools .field-help,
+  header, footer, .skip-link, .page-hero, .ft-toc, .ft-context, .ft-actions, .ft-print-one, .ft-elsewhere, #ft-tools, .ft-tools .field-help,
   #ft-parents, .ft-to-parents, #ft-choice, #ft-levels, #ft-ring, #ft-match, #ft-organizations, #ft-disciplines, #ft-judged, #ft-questions, #ft-glossary, #ft-sources, .ft-notice, .ft-source { display: none !important; }
   body { background: #fff; color: #000; }
   .ft-main { padding: 0; max-width: none; }
   .ft-items li { break-inside: avoid; border-color: #999; }
   .ft-items input { accent-color: #000; }
   .ft-items { display: block; }   /* no grid, because Safari cuts those where a sheet ends */
-  .ft-items li { margin-bottom: 3px; padding: 4px 10px; }
+  .ft-items li { margin-bottom: 3px; padding: 3px 10px; }
+  .ft-stage { margin-top: 12px; }
+  .ft-item-label { line-height: 1.45; }
+  .ft-day li { margin: -1px 0 0; padding-block: 2px; border-top-width: 1px; }   /* its rows touch, as on the screen, and one that begins a sheet is closed too */
+  [aria-labelledby="ft-s5"] > p a, .ft-gear .field-help a, .ft-checklist-section > .section-label { display: none; }   /* ways that only the screen has, and a label that the title repeats */
+  .ft-step { width: auto; height: auto; background: none; color: #000; }   /* no disc on paper, where a white number would be pale */
   .ft-gear .ft-items li { display: inline-grid; width: 49%; vertical-align: top; }   /* the pieces of gear side by side: less paper */
+  .ft-gear .ft-items { orphans: 1; widows: 1; }   /* each row is a line, and one alone may end a sheet: else half a sheet stays empty */
   .ft-stage h3, .ft-gear h4, .ft-gear .field-help, .ft-stage > p { break-after: avoid; }
+  .ft-gear .field-help { break-inside: avoid; }
   .ft-stage h3 { display: block; }   /* a flex box may be parted from its list */
   .ft-tools { border-color: #999; background: none; }
-  .ft-main .ft-paper { margin-top: 10pt; font-size: 9pt; }
+  .ft-main .ft-paper { margin-top: 4pt; font-size: 9pt; }
   .prints-day .ft-main .ft-paper { margin: 3pt 0; }
-  .ft-paper-title, .ft-paper-day { display: none; }
+  .ft-paper-title, .ft-paper-day, .ft-main .ft-paper-any { display: none; }
   .prints-day .ft-main .ft-paper-title { display: block; color: #000; font-size: 14pt; font-weight: 800; }
   .prints-day #ft-checklist > :not(.ft-print-context):not(.ft-paper):not([aria-labelledby="ft-s4"]):not([aria-labelledby="ft-s5"]) { display: none; }
   .prints-day #ft-checklist { margin: 0; padding: 0; font-size: 9pt; }
   .prints-day .ft-print-context { font-size: 9pt; }
+  /* Without an organization the sheet has only what every event wants, and says which pieces to ask about: never the gear of four on one list. */
+  .prints-day.prints-any .ft-main .ft-paper-any { display: block; font-size: 9.5pt; }
+  .prints-day.prints-any .ft-print-context, .prints-day.prints-any .ft-items li[data-org] { display: none; }
   .prints-day .ft-main .ft-paper-day { display: block; margin: 10pt 0 4pt; }
   .ft-paper-day span { display: inline-block; width: 19%; margin-right: 1.5%; border-bottom: 1px solid #000; }
+  .ft-paper-day + .ft-paper-day span { width: 32%; }
   .prints-day .ft-stage { margin-top: 5pt; }
   .prints-day .ft-stage h3 { margin-bottom: 3pt; font-size: 11pt; }
   .prints-day .ft-step, .prints-day .ft-stage > p, .prints-day .ft-gear .field-help { display: none; }
@@ -174,5 +204,7 @@ html { scroll-behavior: auto; }   /* the links to its parts go there at once: on
   .prints-day .ft-items input { width: 10pt; height: 10pt; margin: 1pt 0 0; }
   .prints-day .ft-item-label { font-size: 9.5pt; line-height: 1.25; }
   .prints-day .ft-item-label .badge { display: none; }
+  .prints-day .ft-day li { width: 100%; }   /* an order is read from top to bottom */
+  .ft-day .ft-item-label::before, .ft-day strong { color: #000; }
   [hidden] { display: none !important; }
 }

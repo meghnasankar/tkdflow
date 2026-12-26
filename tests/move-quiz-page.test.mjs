@@ -6,8 +6,10 @@ import { readFileSync } from 'node:fs';
 import { register } from 'node:module';
 import { installDom } from './helpers/mini-dom.mjs';
 import { parseInto } from './helpers/mini-html.mjs';
-import { movesOf, namesFor, questionsOf } from '../js/lib/move-quiz.js';
+import { clash, movesOf, namesFor, questionsOf } from '../js/lib/move-quiz.js';
+import { BELT_KEY } from '../js/lib/my-belt.js';
 import { lessonMotion } from '../js/animation/move-clip.js';
+import { styled } from './helpers/window-style.mjs';
 
 register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s, c, next) {
   if (!/animation\\/move-view\\.js$/.test(s)) return next(s, c);
@@ -20,9 +22,10 @@ const KEY = 'tkdflow.move-quiz.v1';
 
 /** Opens the page. `view`: 'ready', 'late' (until page.arrive()), 'none' (no WebGL) or 'lost'. `state` and `session` are what a reload leaves. */
 let close = null;
-async function page(t, { url = '/move-quiz.html', view = 'ready', session = {}, state = null, storage = true, missing = () => false } = {}) {
+async function page(t, { url = '/move-quiz.html', view = 'ready', session = {}, belt = '', state = null, storage = true, missing = () => false } = {}) {
   await close?.(); for (const id of 'xyz') await lessonMotion(id, async () => ({}));   // the lessons kept from the page before make room
   const env = installDom({ url: `https://tkdflow.com${url}`, session }), { doc, win } = env;
+  if (belt) globalThis.localStorage.setItem(BELT_KEY, JSON.stringify({ belt }));
   parseInto(doc, doc.body, html.slice(html.indexOf('<main'), html.indexOf('</main>') + 7));
   const $ = (id) => doc.getElementById(id), saved = ['history', 'fetch', 'scrollTo', '__quizView'].map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]);
   const seen = { shown: [], calls: [], opts: null, ready: view === 'ready' };
@@ -104,9 +107,25 @@ test('keys: 1 to 4 answer, Enter goes on, and a pressed button does not count tw
 });
 
 test('a remote for slides shows the answer, and the next press goes on; what was shown does not count', async (t) => {
-  const p = await begin(t); await drawn(p); p.key('PageDown'); assert.equal(p.round().at, 0); assert.equal(p.item().shown, true); assert.match(p.$('mq-verdict').textContent, /^It’s an? /); assert.equal(p.$('mq-score').textContent, '0 right');
-  p.key('PageDown', p.$('mq-next')); assert.equal(p.round().at, 1, 'also while Next has the focus');
+  const p = await begin(t); await drawn(p); p.key('PageDown'); assert.equal(p.round().at, 0); assert.equal(p.item().shown, true); assert.match(p.$('mq-verdict').textContent, /^It’s an? /); assert.equal(p.$('mq-score').textContent, '', 'no “0 right” for a whole class');
+  p.key('PageDown', p.$('mq-next')); assert.equal(p.round().at, 1, 'also while Next has the focus'); assert.equal(p.$('mq-score').textContent, '', 'the next question has none either'); assert.match(p.$('mq-count').textContent, /^Question 2 of 10$/);
   for (let i = 0; i < 40 && p.$('mq-result').hidden; i++) p.key('PageDown'); assert.equal(p.$('mq-result').hidden, false); assert.equal(p.$('mq-result-title').textContent, 'The end of the round'); assert.equal(p.$('mq-missed').hidden, true);
+});
+
+test('the end of a round says only what is true: how many were right of those that were answered, and that the shown ones do not count', async (t) => {
+  const play = async (how) => { const p = await begin(t); await drawn(p); for (const [i, one] of how.entries()) { const before = how.slice(0, i); assert.equal(p.text('mq-score'), before.includes('shown') ? '' : `${before.filter((x) => x === 'right').length} right`); if (one === 'shown') p.key('PageDown'); else p.answer(one === 'right'); p.press('mq-next'); } return [p.text('mq-result-title'), p.text('mq-result-text'), p]; };
+  const right = Array(10).fill('right'), put = (at, one) => right.map((x, i) => (at.includes(i) ? one : x));
+  const [title, text, p] = await play(put([6, 8], 'shown')); assert.equal(title, '8 of 8 right'); assert.equal(text, 'The answers that were shown don’t count. Now look for these moves in the lessons.');
+  assert.doesNotMatch(p.text('mq-result'), /You know|You named/); assert.match(p.$('mq-result').querySelector('a[href="/find-the-mistake.html"]').textContent, /\(WT\)/, 'its rules are those of one style, whatever the round was about');
+  assert.deepEqual((await play(put([9], 'shown').map((x, i) => (i === 3 ? 'wrong' : x)))).slice(0, 2), ['8 of 9 right', 'The answers that were shown don’t count. Look at these again:']);
+  assert.deepEqual((await play(right)).slice(0, 2), ['10 of 10 right', 'You named every one.']);
+});
+
+test('on a low window beside the figure, after the answer only the pressed and the right name stay, so that “Next” is in the window; on others all four stay', () => {
+  const sheet = read('css/move-quiz.css'), other = (width, height) => styled(sheet, '.mq-answer[data-mark="other"]', { width, height }).display;
+  for (const [w, h] of [[667, 331], [750, 292], [812, 331]]) { assert.equal(other(w, h), 'none', `${w}x${h}`); assert.equal(styled(sheet, '.mq-next', { width: w, height: h })['align-self'], 'start', 'at the top of its row, beside two links'); }
+  for (const [w, h] of [[844, 390], [390, 664], [320, 568], [1280, 800], [331, 340]]) assert.notEqual(other(w, h), 'none', `${w}x${h}`);
+  assert.match(read('js/pages/move-quiz.js'), /'other'/, 'the mark that the style speaks of');
 });
 
 test('the four answers have the numbers 1 to 4 on every screen, so that a class can call them out', async (t) => {
@@ -139,6 +158,19 @@ test('the address chooses the forms and the kind, and a choice made here is in t
   p.set('mq-forms', 'wt'); p.start(); assert.equal(p.url(), '/move-quiz.html?style=wt&ask=stances'); assert.ok(p.round().items.every((item) => item.id.endsWith(':stance')));
   p = await page(t, { url: '/move-quiz.html?form=nothing&style=%3Cb%3E&ask=constructor' }); await usable(p); assert.equal(p.$('mq-forms').value, 'first'); assert.ok(p.$('mq-ask-all').checked);
   p.set('mq-forms', 'taegeuk-1'); assert.equal(p.text('mq-few'), ''); p.set('mq-ask-kick', true); assert.match(p.text('mq-few'), /kicks/, 'one kick in this form: the page says that others are mixed in');
+});
+
+test('“Which forms?” begins with the form of the visitor’s belt; an address and an open round of this tab go before it, a round that is over comes after it', async (t) => {
+  const item = { id: 'koryo:2', options: null }, q = questions.get('koryo:2'), others = [...new Set([...questions.values()].filter((x) => x.kind === q.kind && x.answer !== q.answer).map((x) => x.answer))].filter((name) => !clash(name, q.answer, 'wt')).slice(0, 3);
+  item.options = [q.answer, ...others]; const session = { [KEY]: JSON.stringify({ v: 1, round: { choice: { forms: 'wt', ask: 'kick' }, items: [item], at: 0, words: false } }) };
+  const over = (forms) => ({ [KEY]: JSON.stringify({ v: 1, round: { choice: { forms, ask: 'kick' }, items: [{ ...item, picked: q.answer }], at: 1, words: false } }) });
+  for (const [what, wants, options] of [
+    ['nothing known', 'first all', {}], ['the belt', 'joong-gun all', { belt: 'itf-blue' }], ['a belt of ATA', 'songahm-1 all', { belt: 'ata-white' }], ['a belt whose form has no lesson: the last one before it', 'joong-gun all', { belt: 'itf-red' }],
+    ['the address', 'koryo all', { url: '/move-quiz.html?form=koryo', belt: 'itf-blue' }], ['a style in the address', 'wt all', { url: '/move-quiz.html?style=wt', belt: 'itf-blue' }], ['only a kind in the address', 'first kick', { url: '/move-quiz.html?ask=kicks', belt: 'itf-blue' }],
+    ['the round of this tab', 'wt kick', { session, belt: 'itf-blue' }], ['a round that is over', 'wt kick', { session: over('wt') }], ['the belt before that', 'joong-gun all', { session: over('wt'), belt: 'itf-blue' }],
+    ['over, with the form of the belt', 'joong-gun kick', { session: over('joong-gun'), belt: 'itf-blue' }]]) {
+    const p = await page(t, { ...options }); await usable(p); assert.equal(`${p.$('mq-forms').value} ${['all', 'block', 'hand', 'kick', 'stance'].find((id) => p.$(`mq-ask-${id}`).checked)}`, wants, what);
+  }
 });
 
 test('Back from a lesson finds the round as it was; Back from the round leads to the choice, which offers to go on', async (t) => {

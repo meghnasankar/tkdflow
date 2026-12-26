@@ -10,7 +10,8 @@ import { join, extname } from 'node:path';
 import { manifest, renderPage, renderSitemap } from '../scripts/sync-layout.mjs';
 import { renderTeaser } from '../scripts/build-event-pages.mjs';
 import { ACCOUNTS } from '../js/config.js';
-import { validateForms, validateForum, validateCommunity, validateEvents } from '../js/lib/validators.js';
+import { validateForms, validateForum, validateCommunity } from '../js/lib/validators.js';
+import { validateEvents } from '../js/lib/events.js';
 import { publicKeyProblem, findPrivilegedKeys } from '../js/lib/key-check.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -84,7 +85,10 @@ test('homepage Explore section offers each learner task once, including the newe
   assert.equal(cards.length, 6, 'six task cards');
   const hrefs = [...section.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(hrefs).size, hrefs.length, 'no destination is offered twice');
-  for (const href of ['/forms.html', '/techniques.html', '/companions.html', '/learning.html', '/school-forms.html', '/community.html', '/lesson-faq.html', '/competitions.html', '/first-tournament.html']) assert.ok(hrefs.includes(href), `Explore links to ${href}`);
+  for (const href of ['/forms.html', '/techniques.html', '/companions.html', '/learning.html', '/community.html', '/lesson-faq.html', '/competitions.html', '/first-tournament.html', '/warm-up.html', '/next-move.html', '/scoreboard.html']) assert.ok(hrefs.includes(href), `Explore links to ${href}`);
+  // “My school’s forms” is in the teachers’ part of Start here, to which “Teach a class” leads: the card has five lines, in the order of a class.
+  assert.ok(hrefs.includes('/start-here.html#sh-path-teacher'));
+  assert.match(read('start-here.html').match(/<h3 id="sh-path-teacher"[^]*?<\/ol>/)[0], /href="\/school-forms\.html"/);
   for (const card of cards) assert.match(card, /<use href="\/assets\/icons\.svg#[a-z]+"><\/use>/, 'each card has a sprite icon');
   const events = cards.filter((c) => c.includes('href="/competitions.html"'));
   assert.equal(events.length, 1);
@@ -274,7 +278,10 @@ test('until Inter has arrived a built-in font stands in for it at the same width
   const faces = [...read('css/fonts.css').matchAll(/@font-face \{([^}]+)\}/g)].map(([, body]) => Object.fromEntries([...body.matchAll(/([a-z-]+):\s*([^;]+);/g)].map(([, k, v]) => [k, v])));
   const standIns = faces.filter((face) => face['font-family'] === "'Inter stand-in'");
   const latin = faces.find((face) => face['font-family'] === "'Inter'" && face['unicode-range'].startsWith('U+0000-00FF'));
-  assert.deepEqual(standIns.map((face) => face['font-weight']), ['400 500', '600 900']);
+  assert.deepEqual(standIns.map((face) => face['font-weight']), ['400 500', '600 700', '800 900']);
+  // Headings are drawn at 800, where Inter is wider than at 600 and 700: with one width for all, some of them broke into a line fewer until Inter came.
+  const [, bold, heading] = standIns.map((face) => parseFloat(face['size-adjust']));
+  assert.ok(heading > bold + 1 && heading < bold + 3, 'the headings have a width of their own');
   for (const face of standIns) {
     assert.match(face.src, /^local\('Arial/, 'nothing to download');
     assert.doesNotMatch(face.src, /url\(/);

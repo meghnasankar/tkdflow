@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {gzipSync} from 'node:zlib';
 import {readFileSync} from 'node:fs';
 import {FILE,expected,namesOf,partsOf} from '../scripts/build-search-index.mjs';
-import {MAX_QUERY,betterSpelling,indexProblem,koreanFor,nearestWish,prepareSite,searchEvents,searchSite,singleWords} from '../js/lib/site-search.js';
+import {MAX_QUERY,SOURCES,betterSpelling,indexProblem,koreanFor,nearestWish,prepareSite,searchEvents,searchSite,singleWords} from '../js/lib/site-search.js';
 import {applyState,stateFromParams} from '../js/lib/catalog.js';
 import {parseFinderState,selectView} from '../js/lib/technique-finder.js';
 import {buildTechniqueIndex} from '../scripts/build-technique-index.mjs';
@@ -25,6 +25,8 @@ test('the index is made from the site as it is now, is small, and is what the pa
  const size=gzipSync(read(FILE),{level:9}).length;assert.ok(size<112*1024,`${size} bytes compressed`);   // Only the search page loads it, once; Vercel sends it about a sixth smaller (Brotli): half a second on a slow phone line. It was 96 KiB before the pages for the later techniques; the tournament guide alone is a sixth of it.
  assert.equal(indexProblem(index),null);assert.ok(indexProblem({})&&indexProblem(null)&&indexProblem({...index,pages:null}),'something else is refused');
  assert.doesNotMatch(read(FILE),/[\w.+-]+@[\w-]+\.\w/,'no mail address for collectors');
+ // The pages of the belts say what the lessons and belts.html already say, and the file is nearly full. js/lib/belt-search.js finds them by the list of the belts (tests/belt-pages.test.mjs).
+ assert.ok(!index.pages.some(page=>page.url.startsWith('/belts/')));
 });
 
 test('every place the index leads to exists, and is not hidden',()=>{
@@ -161,6 +163,22 @@ test('forms TKDflow does not have, misspellings and single words: the search say
  assert.match(noted('classes near me'),/no list of schools/);
 });
 
+test('a form that is not here, in any spelling or with a number, leads to what its own name finds: “pal gwe sam jang” to the answer about the older forms',()=>{
+ const urls=q=>find(q).groups.flatMap(g=>g.items.map(i=>i.href)),want=urls('palgwe');assert.equal(want[0],'/coming-back.html#cb-forms');
+ for(const q of ['palgue','pal gwe','pal gwe sam jang','palgwe sam jang','palgwe 3','palgwe forms','팔괘'])assert.deepEqual([urls(q),noted(q)],[want,'Palgwe is not in the library.'],q);
+ for(const q of ['pal gye','palgae'])assert.deepEqual([urls(q),noted(q)],[want,'Did you mean Palgwe? It is not in the library.'],q);
+ assert.deepEqual(urls('chungmu'),urls('Choong-Moo'));assert.ok(urls('chungmu').length);
+ assert.equal(find('pal gwe sam jang').asked.typed,'pal gwe sam jang','the page and the calendar go on with what was typed');
+ // Another word beside the name is asked for too, and what nothing is written about still finds nothing.
+ assert.equal(urls('palgwe tournament')[0],'/first-tournament.html#ft-traditional');assert.equal(find('in wha').total,0);
+});
+
+test('“hyong” is another spelling of “hyung”, and “pregnancy” the same question as “pregnant”',()=>{
+ const urls=q=>find(q).groups.flatMap(g=>g.items.map(i=>i.href));
+ for(const [q,same] of [['hyong','hyung'],['Hyongs','hyungs'],['hyong forms','hyung forms'],['what is a hyong','what is a hyung']]){assert.deepEqual(urls(q),urls(same),q);assert.ok(urls(q).length>5,q);}
+ assert.equal(urls('what is a hyong')[0],'/start-here.html#sh-form');assert.deepEqual(urls('pregnancy'),urls('pregnant'));
+});
+
 test('“Did you mean” offers names, not any word that looks alike; short words with a letter missing are helped too',()=>{
  const better=q=>betterSpelling(site,find(q).asked);
  for(const q of ['hook kick','thank you','breathing','hana','dark mode','shoes','lunch','plane'])assert.equal(better(q),null,q);
@@ -211,13 +229,13 @@ const ASKED={
  'test sheet':'/companions.html','exam questions':'/theory.html','slower':'/start-here.html#sh-tools','speed':'/start-here.html#sh-tools',
  'no sound':'/start-here.html#sh-tools','turn off the voice':'/start-here.html#sh-tools','from behind':'/start-here.html#sh-tools','see it from the back':'/start-here.html#sh-tools',
  'count out loud':'/start-here.html#sh-tools','order of the moves':'/next-move.html','names of the moves':'/move-quiz.html','phone to tv':'/start-here.html#sh-tv',
- 'cast from android':'/start-here.html#sh-tv','starting again':'/start-here.html#sh-path-returning','back after 20 years':'/start-here.html#sh-path-returning','what should i do today':'/practice-plan.html',
+ 'cast from android':'/start-here.html#sh-tv','starting again':'/coming-back.html','back after 20 years':'/coming-back.html','what should i do today':'/practice-plan.html',
  'no time':'/practice-plan.html','how long to learn a form':'/practice-plan.html','5 minute warm up':'/warm-up.html','stretch before practice':'/warm-up.html',
  'practice without a partner':'/drill.html','coach chair':'/first-tournament.html#ft-parents-ring','who can sit in the coach chair':'/first-tournament.html#ft-parents-ring','can i coach my child':'/first-tournament.html#ft-parents-ring',
  'video review':'/first-tournament.html#ft-parents-ring','local tournament rules':'/first-tournament.html#ft-levels-local','small tournament':'/first-tournament.html#ft-levels-local','taegeuk 4 12':'/taegeuk-4.html?moves=12-12#player',
  'what comes after movement 12 in koryo':'/koryo.html?moves=12-13#player','what comes before movement 5 in taegeuk 2':'/taegeuk-2.html?moves=4-5#player','second half of koryo':'/koryo.html?moves=16-30#player','last part of koryo':'/koryo.html?part=6#player',
  'end of taegeuk 3':'/taegeuk-3.html?part=4#player','beginning of taegeuk 5':'/taegeuk-5.html?part=1#player','my son is nervous':'/first-tournament.html#ft-match-nervous','what comes after low block in taegeuk 1':'/taegeuk-1.html#moves-title',
- 'how long is a round for kids':'/scoreboard.html#sb-rules','half an hour':'/practice.html#pr-today','practice now':'/practice.html#pr-today','20 minutes':'/practice.html#pr-today','hana dul set':'/glossary.html#g-counting','beside the mat':'/first-tournament.html#ft-parents-ring','large print with words':'/companions.html','koryo 40':'/koryo.html',
+ 'how long is a round for kids':'/scoreboard.html#sb-rules','half an hour':'/practice.html#pr-today','practice without kicks':'/practice.html#pr-today','no kicks':'/practice.html#pr-today','tournament day':'/first-tournament.html#ft-s5','competition day':'/first-tournament.html#ft-s5','practice now':'/practice.html#pr-today','20 minutes':'/practice.html#pr-today','hana dul set':'/glossary.html#g-counting','beside the mat':'/first-tournament.html#ft-parents-ring','large print with words':'/companions.html','koryo 40':'/koryo.html',
  'koryo move 12 to 15':'/koryo.html?moves=12-15#player','koryo 12-15':'/koryo.html?moves=12-15#player','last move of koryo':'/koryo.html?moves=30-30#player','chon-ji 3':'/chon-ji.html?moves=3-3#player',
  'taegeuk 1 to 8':'/taegeuk-1.html','songahm 2':'/songahm-2.html','movement 12':'/forms.html','nervous before a belt test':'/belt-test.html',
  'middle of a form':'/start-here.html#sh-tools',
@@ -398,7 +416,7 @@ test('several words, each as it sounds: the whole name is offered, as in the glo
 
 test('whole wishes: the best answer of the site comes first',()=>{
  const want={'belt test in three weeks':'/practice-plan.html','my tournament is in 10 days':'/practice-plan.html','belt test tomorrow':'/belt-test.html','exercise every other day':'/practice-plan.html','train 3 times a week':'/practice-plan.html',
-  'returning after a break':'/start-here.html#sh-path-returning','knee pain':'/first-class.html#fc-late',homework:'/practice-plan.html','take photos':'/belt-test.html#bt-parents-see',mistakes:'/first-tournament.html#ft-judged','common mistakes':'/first-tournament.html#ft-judged',
+  'returning after a break':'/coming-back.html','knee pain':'/first-class.html#fc-late',homework:'/practice-plan.html','take photos':'/belt-test.html#bt-parents-see',mistakes:'/first-tournament.html#ft-judged','common mistakes':'/first-tournament.html#ft-judged',
   sparring:'/first-tournament.html#ft-match','sparring rules':'/referee-guide.html',game:'/move-quiz.html',counting:'/glossary.html#g-counting',belt:'/belts.html'};
  for(const [q,href] of Object.entries(want))assert.equal(first(q),`pages ${href}`,q);
  assert.equal(find('belt test in three weeks').groups[0].items[1].href,'/belt-test.html','and the checklist after the plan');
@@ -418,4 +436,66 @@ test('a wish that no page has in these words: the nearest answers, and which wor
  const wall=near('kitchen wall');assert.equal(wall.groups[0].items[0].href,'/companions.html');assert.equal(wall.note.join(''),'No page has all of these words. These answers leave out “kitchen”.');
  assert.equal(wall.total,wall.groups.reduce((n,g)=>n+g.items.length,0));
  for(const q of ['jungle gym','korean new year party','zzzz qqqq'])assert.equal(near(q),null,q);
+});
+
+/* ── December 26, 2026: room in the index, and questions that found the wrong thing ── */
+test('the index has room again: a list of sources keeps its name only, and a place page says once what it is asked for',()=>{
+ const size=gzipSync(read(FILE),{level:9}).length;assert.ok(size<=112*1024-3000,`${size} bytes compressed: less than 3,000 are left`);
+ const sources=index.pages.flatMap(page=>page.parts.slice(1).filter(p=>SOURCES.test(p.title)).map(p=>({page,p})));
+ assert.ok(sources.length>5,`${sources.length}`);for(const {page,p} of sources)assert.equal(p.text,'',`${page.url}: ${p.title}`);
+ assert.ok(group('sources belts','pages'),'its name is still found');
+ const places=index.pages.filter(page=>page.place);assert.ok(places.length>10);
+ for(const page of places)assert.equal(page.parts[0].also,undefined,page.url);
+ for(const q of ['texas','texas tournaments','events in texas','texas calendar'])assert.equal(first(q),'pages /events/texas.html',q);
+});
+
+test('“geon” is the sign of Taegeuk 1, as in “Keon (also written Geon)”; the names of other forms that have it stay theirs',()=>{
+ for(const q of ['geon','geon trigram','gwae geon'])assert.equal(first(q),'lessons /taegeuk-1.html#about-form',q);
+ assert.equal(first('which form has the trigram geon'),'lessons /taegeuk-1.html');
+ assert.match(group('geon','lessons').items[0].note,/Its sign, Keon, stands for heaven and light/);assert.equal(first('keon'),first('geon'));
+ assert.match(json('data/glossary.json').terms.map(t=>t.plain||'').join(' '),/Keon \(also written Geon\)/,'the site says so itself');
+ for(const q of ['dan geon','joong geon'])assert.ok(!group(q,'lessons')?.items.some(i=>i.form.id==='taegeuk-1'),q);
+ assert.equal(find('gam').groups[0].id,'words','the other signs are short, and begin other words');
+});
+
+test('a number above eight counts on through the WT forms, also alone or as a word; belts, minutes and form 8 keep their answers',()=>{
+ const name=q=>{const item=group(q,'lessons')?.items[0];return item&&`${item.href} ${item.note}`;};
+ for(const q of ['10','tenth','number 10','form ten','what is the tenth form','which form is number 10','10th wt form'])assert.equal(name(q),'/keumgang.html Only Taegeuk 1 to 8 have a number. Counted on, Keumgang is the 10th WT form.',q);
+ assert.match(name('ninth'),/^\/koryo\.html /);assert.match(name('14'),/^\/jitae\.html /);
+ assert.equal(first('form 8'),'lessons /taegeuk-8.html');
+ for(const q of ['10th gup','15 minutes','20'])assert.ok(!/Counted on/.test(name(q)||''),q);
+});
+
+test('a number behind a technique that has none: the technique is found, and the note says that there is no such number',()=>{
+ for(const q of ['low block #2','#2 low block','low block number 2','low block 2']){
+  assert.equal(first(q),'pages /techniques/low-block.html',q);assert.ok(group(q,'techniques').items.some(i=>i.title==='Low block'),q);
+  assert.equal(noted(q),'There is no number 2 for “low block” here: only some kicks of the ATA forms are numbered.',q);
+ }
+ assert.equal(noted('#2 front kick'),'','ATA has this one');assert.ok(group('#2 front kick','techniques').items.some(i=>i.title==='#2 front kick'));
+ assert.equal(noted('koryo #2'),'');assert.equal(noted('taegeuk 2'),'');
+});
+
+test('“kick” shows the kicks, and each one leads to its page “How to do a …”, the same page as in the technique finder',()=>{
+ const finder=read('techniques.html'),steps=item=>item.more&&`${item.more.text} ${item.more.href}`;
+ const kicks=group('kick','techniques').items;assert.equal(find('kick').groups[0].id,'techniques');
+ assert.deepEqual(kicks.slice(0,3).map(steps),['How to do a front kick /techniques/front-kick.html','How to do a side kick /techniques/side-kick.html','How to do a roundhouse kick /techniques/roundhouse-kick.html']);
+ assert.equal(steps(kicks.find(i=>i.title==='Turning side kick')),undefined,'there is no page for it');
+ let same=0;
+ for(const q of ['kick','punch','block','strike','stance'])for(const item of group(q,'techniques').items){
+  if(!item.more)continue;
+  assert.ok(read(item.more.href.slice(1)).includes(`<title>${item.more.text} in taekwondo`),`${item.title}: ${item.more.text}`);
+  const there=finder.match(new RegExp(`<span class="tf-name">${item.title}</span>[^]*?</details>`))?.[0].match(/<p class="tf-word">Step by step: <a href="([^"]+)"/)?.[1];
+  if(there){same+=1;assert.equal(item.more.href,there,item.title);}
+ }
+ assert.ok(same>12,`${same} of them are in the finder too`);
+ for(const q of ['front kick','low block','#2 front kick'])assert.ok(group(q,'techniques').items.every(i=>!i.more),`${q}: its page stands above the card`);
+ for(const item of kicks.concat(group('block','techniques').items))if(item.title.startsWith('#'))assert.equal(item.more,undefined,item.title);
+});
+
+test('filming and photos: what to know at a belt test and at the ring; homework and “practice now” find practice',()=>{
+ const urls=q=>find(q).groups.flatMap(g=>g.items).slice(0,3).map(i=>i.href);
+ for(const q of ['film','filming','can i film'])assert.deepEqual(urls(q).slice(0,2),['/belt-test.html#bt-parents-see','/first-tournament.html#ft-parents-ring'],q);
+ assert.equal(urls('record a video')[0],'/first-tournament.html#ft-parents-ring');assert.equal(urls('take photos')[0],'/belt-test.html#bt-parents-see');
+ assert.match(read('belt-test.html'),/nobody may take pictures or film during the test/);assert.match(read('first-tournament.html'),/May you film\?/);
+ assert.equal(urls('homework')[0],'/practice-plan.html');assert.equal(urls('practice now')[0],'/practice.html#pr-today');
 });

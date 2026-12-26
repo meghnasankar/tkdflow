@@ -503,14 +503,15 @@ test('Library: clearing on a phone with the filters unfolded keeps the page wher
 });
 
 test('Library search: a form that is not here, a number no style has, and a technique each get their own answer',async()=>{
- const STYLES=['All WT / Kukkiwon forms (14)','All ITF forms (6)','All ATA / Songahm forms (3)','Clear search'];
+ const STYLES=['Search the whole website','All WT / Kukkiwon forms (14)','All ITF forms (6)','All ATA / Songahm forms (3)','Clear search'];
  for(const [search,answer,buttons] of [['?q=toi+gye',' Toi-Gye is not in the library.',STYLES],['?q=Taegeuk+9',' The library has Taegeuk 1 to 8.',STYLES],['?q=kicks','',['See every movement for “kick”',...STYLES]],
   ['?q=back+stance','',['See every movement for “back stance”',...STYLES]],
   ['?q=taegeuk+front+kick','',['See every movement for “front kick” in the Taegeuk forms',...STYLES]],['?q=which+itf+pattern+has+a+roundhouse+kick','',['See every movement for “roundhouse kick”',...STYLES]],['?q=tong+il',' Tong-Il is not in the library.',STYLES],['?q=you+shin',' Did you mean Yoo-Sin? It is not in the library.',STYLES],['?q=zzzz','',STYLES],['?q=toy+gay',' Toi-Gye is not in the library.',STYLES]]){
-  const p=await library({search}),$=id=>p.doc.getElementById(id);
+  const p=await library({search}),$=id=>p.doc.getElementById(id),site=`/search.html?q=${encodeURIComponent(new URLSearchParams(search).get('q'))}`;
   try{
    assert.equal($('results-summary').textContent.replace(/^.*?”\./,''),answer,search);assert.deepEqual($('forms-grid').querySelectorAll('button,a').map(b=>b.textContent.trim()),buttons,search);
-   assert.equal($('forms-grid').querySelector('a')?.getAttribute('href')??null,{'?q=kicks':'/techniques.html?q=kick','?q=back+stance':'/techniques.html?q=back+stance','?q=taegeuk+front+kick':'/techniques.html?q=Taegeuk+front+kick','?q=which+itf+pattern+has+a+roundhouse+kick':'/techniques.html?q=roundhouse+kick'}[search]??null,search);
+   assert.equal($('forms-grid').querySelector('a')?.getAttribute('href')??null,{'?q=kicks':'/techniques.html?q=kick','?q=back+stance':'/techniques.html?q=back+stance','?q=taegeuk+front+kick':'/techniques.html?q=Taegeuk+front+kick','?q=which+itf+pattern+has+a+roundhouse+kick':'/techniques.html?q=roundhouse+kick'}[search]??site,search);
+   assert.ok($('forms-grid').querySelectorAll('a').some(a=>a.getAttribute('href')===site),`${search}: other pages can have an answer, for “palgwe” the one about coming back`);
    assert.equal($('technique-hint').hidden,true,`${search}: the finder is offered once, in the empty list`);
   }finally{await done(p);}
  }

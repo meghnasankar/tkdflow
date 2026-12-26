@@ -69,11 +69,71 @@
     <div class="container hero-content">
       <p class="hero-eyebrow">Free · No ads</p>
       <h1 id="hero-title">Learn the forms.<br><span>Step by step.</span></h1>
-      <p class="hero-sub">A form is a set order of blocks, punches and kicks that you practice alone. Our free 3D lessons show each move of WT&nbsp;/&nbsp;Kukkiwon, ITF and ATA forms, as slowly as you like.</p>
+      <p class="hero-sub">A form is a set order of blocks, punches and kicks that you practice alone. Watch each move in 3D, as slowly as you like.</p>
       <div class="hero-actions">
         <a href="/taegeuk-1.html" class="btn btn-primary btn-lg" id="hero-main">Start with the first WT form: Taegeuk&nbsp;1</a>
       </div>
       <p class="hero-plan"><a href="/practice-plan.html" id="hero-plan">Open my practice plan</a></p>
+      <!-- js/home-early.js: whoever has chosen a belt before sees the second part instead of the first. The list has no name, so that no browser puts the belt into an address. -->
+      <form class="hero-belt" id="hero-belt-ask" action="/belts.html" autocomplete="off">
+        <label class="sr-only" for="hero-belt-list">Your belt</label>
+<!-- layout:belt-options -->
+          <select id="hero-belt-list">
+            <option value="">Which belt do you wear?</option>
+            <optgroup label="WT / Kukkiwon">
+            <option value="wt-white" data-page="/belts/wt-white.html" data-forms="taegeuk-1">White (WT)</option>
+            <option value="wt-white-yellow" data-page="/belts/wt-white-yellow.html" data-forms="taegeuk-1">White with a yellow stripe (WT)</option>
+            <option value="wt-yellow" data-page="/belts/wt-yellow.html" data-forms="taegeuk-1">Yellow (WT)</option>
+            <option value="wt-yellow-green" data-page="/belts/wt-yellow-green.html" data-forms="taegeuk-2">Yellow with a green stripe (WT)</option>
+            <option value="wt-green" data-page="/belts/wt-green.html" data-forms="taegeuk-3">Green (WT)</option>
+            <option value="wt-green-blue" data-page="/belts/wt-green-blue.html" data-forms="taegeuk-4">Green with a blue stripe (WT)</option>
+            <option value="wt-blue" data-page="/belts/wt-blue.html" data-forms="taegeuk-5">Blue (WT)</option>
+            <option value="wt-blue-red" data-page="/belts/wt-blue-red.html" data-forms="taegeuk-6">Blue with a red stripe (WT)</option>
+            <option value="wt-red" data-page="/belts/wt-red.html" data-forms="taegeuk-7">Red (WT)</option>
+            <option value="wt-red-black" data-page="/belts/wt-red-black.html" data-forms="taegeuk-8">Red with a black stripe (WT)</option>
+            <option value="wt-poom" data-page="/belts/wt-poom.html" data-forms="koryo keumgang taebaek">Red and black, poom (WT)</option>
+            <option value="wt-black" data-page="/belts/wt-black.html" data-forms="koryo keumgang taebaek pyongwon sipjin jitae" data-later="Chonkwon, Hansu, Ilyeo">Black (WT)</option>
+            </optgroup>
+            <optgroup label="ITF">
+            <option value="itf-white" data-page="/belts.html?org=itf#belt-itf-white" data-forms="">White (ITF)</option>
+            <option value="itf-white-yellow" data-page="/belts/itf-white-yellow.html" data-forms="chon-ji">White with a yellow stripe (ITF)</option>
+            <option value="itf-yellow" data-page="/belts/itf-yellow.html" data-forms="dan-gun">Yellow (ITF)</option>
+            <option value="itf-yellow-green" data-page="/belts/itf-yellow-green.html" data-forms="do-san">Yellow with a green stripe (ITF)</option>
+            <option value="itf-green" data-page="/belts/itf-green.html" data-forms="won-hyo">Green (ITF)</option>
+            <option value="itf-green-blue" data-page="/belts/itf-green-blue.html" data-forms="yul-gok">Green with a blue stripe (ITF)</option>
+            <option value="itf-blue" data-page="/belts/itf-blue.html" data-forms="joong-gun">Blue (ITF)</option>
+            <option value="itf-blue-red" data-page="/belts.html?org=itf#belt-itf-blue-red" data-forms="" data-later="Toi-Gye">Blue with a red stripe (ITF)</option>
+            <option value="itf-red" data-page="/belts.html?org=itf#belt-itf-red" data-forms="" data-later="Hwa-Rang">Red (ITF)</option>
+            <option value="itf-red-black" data-page="/belts.html?org=itf#belt-itf-red-black" data-forms="" data-later="Choong-Moo">Red with a black stripe (ITF)</option>
+            <option value="itf-black" data-page="/belts.html?org=itf#belt-itf-black" data-forms="" data-later="Kwang-Gae, Po-Eun, Ge-Baek">Black (ITF)</option>
+            </optgroup>
+            <optgroup label="ATA">
+            <option value="ata-white" data-page="/belts/ata-white.html" data-forms="songahm-1">White (ATA)</option>
+            <option value="ata-orange" data-page="/belts/ata-orange.html" data-forms="songahm-2">Orange (ATA)</option>
+            <option value="ata-yellow" data-page="/belts/ata-yellow.html" data-forms="songahm-3">Yellow (ATA)</option>
+            <option value="ata-camo" data-page="/belts.html?org=ata#belt-ata-camo" data-forms="" data-later="Songahm 4">Camo (ATA)</option>
+            <option value="ata-green" data-page="/belts.html?org=ata#belt-ata-green" data-forms="" data-later="Songahm 5">Green (ATA)</option>
+            <option value="ata-purple" data-page="/belts.html?org=ata#belt-ata-purple" data-forms="" data-later="In Wha 1">Purple (ATA)</option>
+            <option value="ata-blue" data-page="/belts.html?org=ata#belt-ata-blue" data-forms="" data-later="In Wha 2">Blue (ATA)</option>
+            <option value="ata-brown" data-page="/belts.html?org=ata#belt-ata-brown" data-forms="" data-later="Choong Jung 1">Brown (ATA)</option>
+            <option value="ata-red" data-page="/belts.html?org=ata#belt-ata-red" data-forms="" data-later="Choong Jung 2">Red (ATA)</option>
+            <option value="ata-red-and-black" data-page="/belts.html?org=ata#belt-ata-red-and-black" data-forms="">Red and black (ATA)</option>
+            <option value="ata-black" data-page="/belts.html?org=ata#belt-ata-black" data-forms="" data-later="Shim Jun">Black (ATA)</option>
+            </optgroup>
+          </select>
+<!-- /layout:belt-options -->
+        <button type="submit" class="hero-quiet">Show me what to learn</button>
+        <p class="hero-belt-note">Only this browser remembers your belt.</p>
+      </form>
+      <div class="hero-belt hero-belt-known" id="hero-belt-known" hidden>
+        <p class="hero-belt-line"><span id="hero-belt-name"></span> <button type="button" id="hero-belt-change">Change<span class="sr-only"> your belt</span></button></p>
+        <p class="hero-belt-note" id="hero-belt-later" hidden></p>
+        <ul class="hero-ways hero-belt-ways">
+          <li id="hero-belt-lesson" hidden><a href="/belts.html">Learn my form</a></li>
+          <li><a href="/belts.html" id="hero-belt-page">What this belt learns</a></li>
+          <li><a href="/practice.html#pr-today">Practice now</a></li>
+        </ul>
+      </div>
       <div class="hero-firsts">
         <p id="hero-firsts-title">The first form in your style:</p>
         <ul aria-labelledby="hero-firsts-title">
@@ -84,14 +144,14 @@
         <p class="hero-wt">WT has Olympic sparring. Not sure? Ask your teacher.</p>
       </div>
       <ul class="hero-ways" aria-label="Other ways in">
-        <li><a href="/forms.html">All forms by belt</a></li>
+        <li><a href="/belts.html" id="hero-by-belt">All forms by belt</a></li>
         <li><a href="/belt-test.html">My belt test</a></li>
         <li><a href="/start-here.html#sh-path-parent">I’m a parent</a></li>
         <li><a href="/start-here.html#sh-path-teacher">I teach a class</a></li>
       </ul>
       <p class="hero-start">New to taekwondo forms? <a href="/start-here.html">Start here: styles, choosing a form and using the lessons →</a></p>
       <p class="hero-start">Not in a school yet? <a href="/first-class.html">How to choose one, and your first class →</a></p>
-      <p class="hero-start">Back after years? <a href="/start-here.html#sh-path-returning">Where to begin again →</a></p>
+      <p class="hero-start">Back after years? <a href="/coming-back.html">Where to begin again →</a></p>
     </div>
   </section>
 
@@ -118,6 +178,7 @@
             <li><a class="feature-link" href="/words.html">Practice the words&nbsp;→</a></li>
             <li><a class="feature-link" href="/videos.html">Watch the video gallery&nbsp;→</a></li>
             <li><a class="feature-link" href="/techniques.html">Find a technique in the forms&nbsp;→</a></li>
+            <li><a class="feature-link" href="/practice.html#pr-now">Games: what comes next, find the mistake, which move is this?&nbsp;→</a></li>
           </ul>
         </li>
         <li class="feature-item">
@@ -125,6 +186,7 @@
           <ul class="feature-links">
             <li><a class="feature-link" href="/belts.html">See the belts in order&nbsp;→</a></li>
             <li><a class="feature-link" href="/belt-test.html#bt-plan">Open the checklist for your test&nbsp;→</a></li>
+            <li><a class="feature-link" href="/practice-plan.html">Plan the days before your test&nbsp;→</a></li>
             <li><a class="feature-link" href="/theory.html">Practice theory questions&nbsp;→</a></li>
             <li><a class="feature-link" href="/companions.html">Print a form&nbsp;→</a></li>
           </ul>
@@ -154,9 +216,11 @@ About 270 coming events in 71 countries, each with the organizer’s official pa
         <li class="feature-item">
           <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#clipboard"></use></svg> Teach a class</h3>
           <ul class="feature-links">
-            <li><a class="feature-link" href="/school-forms.html">My school’s forms: a list to share&nbsp;→</a></li>
+            <li><a class="feature-link" href="/warm-up.html">Warm up together, with a clock&nbsp;→</a></li>
+            <li><a class="feature-link" href="/next-move.html">What comes next? A game for the whole class&nbsp;→</a></li>
+            <li><a class="feature-link" href="/start-here.html#sh-class-tv">A form together on a TV&nbsp;→</a></li>
             <li><a class="feature-link" href="/scoreboard.html">Time a sparring round&nbsp;→</a></li>
-            <li><a class="feature-link" href="/start-here.html#sh-path-teacher">More for teachers&nbsp;→</a></li>
+            <li><a class="feature-link" href="/start-here.html#sh-path-teacher">Send families the page of their belt, and more for teachers&nbsp;→</a></li>
           </ul>
         </li>
       </ul>
@@ -225,6 +289,7 @@ About 270 coming events in 71 countries, each with the organizer’s official pa
         <ul>
           <li><a href="/start-here.html">Start here</a></li>
           <li><a href="/first-class.html">Your first class</a></li>
+          <li><a href="/coming-back.html">Back after years</a></li>
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/techniques.html#basics">Basic moves, step by step</a></li>

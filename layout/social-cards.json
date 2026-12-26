@@ -208,6 +208,17 @@
     "bottom": 553
    }
   },
+  "coming-back": {
+   "alt": "TKDflow: Back to taekwondo after years. Your old belt, and what is new. The figure of the lessons in ready stance, beside a card with the word 바로, Ba-ro: go back to the ready position.",
+   "inputsSha256": "26449ec0b3c9271bdee702813d04465eadd0ad0025298f5fb11c7171bf46438f",
+   "imageSha256": "0ae5b0ff74c2eed9543d57933c8303dd217b2858182edec58ae0f0d6ae3b6522",
+   "edges": {
+    "left": 719,
+    "top": 80,
+    "right": 883,
+    "bottom": 553
+   }
+  },
   "forms": {
    "alt": "TKDflow: Forms library. WT, ITF and ATA forms in 3D. Four pictures from the library, each with the figure in another pose.",
    "inputsSha256": "ea860e50e2c0e385fdb43b2ed1e213801dbd974dfae4f65c885269622b8c7901",
@@ -258,9 +269,9 @@
    }
   },
   "find-the-mistake": {
-   "alt": "TKDflow: Find the mistake. Two pictures: which one is right? The figure of the lessons in a front stance, beside a card with a question mark and the word “Right?”.",
-   "inputsSha256": "799f4ba9d3988ec47b2ca43f807df9981d2c096e84aee2c06ec1f3df2ffa41ba",
-   "imageSha256": "e19e9b9f04527615b928e88fdf907234f7b35a1a4de36c794a2e5892a6106710",
+   "alt": "TKDflow: Find the mistake. Two pictures: which has the mistake? The figure of the lessons in a front stance, beside a card with a question mark and the word “Mistake?”.",
+   "inputsSha256": "40b75db5ca142e48cdeed9aa27d5f63052f3025cef1107ad312e85f75053e072",
+   "imageSha256": "874b053b508a89d26ee73b730f8d4dcc0829b522f151e34e28ef2f7976e0210b",
    "edges": {
     "left": 722,
     "top": 80,

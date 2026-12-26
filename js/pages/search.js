@@ -40,7 +40,7 @@ const card = (item) => h('li', { class: 'ss-item' },
   item.page ? h('p', { class: 'ss-in' }, item.page) : null,
   item.note ? h('p', {}, item.note) : null,
   item.excerpt?.length ? excerptOf(item.excerpt) : null,
-  item.more ? h('a', { class: 'ss-more', href: item.more.href }, item.more.text, h('span', { class: 'sr-only' }, `: ${item.title}`)) : null);
+  item.more ? h('a', { class: 'ss-more', href: item.more.href }, item.more.text, item.more.text.toLowerCase().includes(item.title.toLowerCase()) ? null : h('span', { class: 'sr-only' }, `: ${item.title}`)) : null);
 
 function groupBox(g, cards) {
   const list = h('ul', { class: 'ss-list' }, ...cards.slice(0, SHOWN)), rest = cards.slice(SHOWN);
@@ -145,8 +145,8 @@ function say() {
 async function loadCalendar() {
   calendarState = 'loading';
   try {
-    const [lib, { validateEvents }, data] = await Promise.all([import('../lib/events.js'), import('../lib/validators.js'), loadJSON('/data/competitions.json', { timeoutMs: 20000 })]);
-    if (validateEvents(data)) throw new Error('unexpected format');
+    const [lib, data] = await Promise.all([import('../lib/events.js'), loadJSON('/data/competitions.json', { timeoutMs: 20000 })]);
+    if (lib.validateEvents(data)) throw new Error('unexpected format');
     calendar = { lib, events: data.events };
     calendarState = 'ready';
   } catch { calendarState = 'failed'; }

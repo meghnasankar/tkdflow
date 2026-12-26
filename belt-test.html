@@ -135,7 +135,11 @@
         <option value="songahm-3" data-org="ata">Songahm 3</option>
       </optgroup>
      </select></div>
-    <p class="field-help">The links below then lead to your form. Do you know only your belt? <a href="/belts.html">See which form goes with it</a>. If your form is not in the list, the checklist works without a choice too.</p>
+    <p class="field-help" id="bt-why" hidden></p>
+    <div class="ft-field bt-belt"><label for="bt-belt">Do you know only your belt?</label>
+     <select id="bt-belt" class="select-input"><option value="">Choose your belt</option></select></div>
+    <p class="field-help" id="bt-belt-note" role="status"></p>
+    <p class="field-help" id="bt-links">The links below then lead to your form. If your form is not in the list, the checklist works without a choice too.</p>
    </form>
    <noscript><p class="field-help bt-noscript">Turn on JavaScript to choose your form and keep your checkmarks.</p></noscript>
    <p class="ft-print-context" id="bt-for">This checklist is for any form.</p>
@@ -160,11 +164,12 @@
    </section>
 
    <section class="ft-stage" aria-labelledby="bt-s2"><h3 id="bt-s2"><span class="ft-step">2</span> Learn the form</h3>
+    <p class="field-help" id="bt-none" hidden>Learn the moves of your form in class. There is no lesson for it here yet.</p>
     <ul class="ft-items">
-     <li data-item="watch"><input type="checkbox" id="bt-i-watch"><label for="bt-i-watch" class="ft-item-label">Watch the lesson slowly. Speed 0.25× or 0.5× shows the path of each move.</label> <a class="ft-source" data-to="lesson" href="/forms.html">Find your form</a></li>
-     <li data-item="stop"><input type="checkbox" id="bt-i-stop"><label for="bt-i-stop" class="ft-item-label">In the lesson, turn on “One move at a time” and press Play. When the figure stops, do the move yourself. Then press “Next move”.</label></li>
-     <li data-item="parts"><input type="checkbox" id="bt-i-parts"><label for="bt-i-parts" class="ft-item-label">Learn it part by part. The lesson repeats the part you choose.</label> <a class="ft-source" data-to="parts" href="/forms.html">Choose a form to learn in parts</a></li>
-     <li data-item="turns"><input type="checkbox" id="bt-i-turns"><label for="bt-i-turns" class="ft-item-label">Learn the turns. Which way do you face after each move? The text version shows the floor pattern and names every turn.</label> <a class="ft-source" data-to="text" href="/companions.html">Find the text version</a></li>
+     <li data-item="watch" data-lesson><input type="checkbox" id="bt-i-watch"><label for="bt-i-watch" class="ft-item-label">Watch the lesson slowly. Speed 0.25× or 0.5× shows the path of each move.</label> <a class="ft-source" data-to="lesson" href="/forms.html">Find your form</a></li>
+     <li data-item="stop" data-lesson><input type="checkbox" id="bt-i-stop"><label for="bt-i-stop" class="ft-item-label">In the lesson, turn on “One move at a time” and press Play. When the figure stops, do the move yourself. Then press “Next move”.</label></li>
+     <li data-item="parts" data-lesson><input type="checkbox" id="bt-i-parts"><label for="bt-i-parts" class="ft-item-label">Learn it part by part. The lesson repeats the part you choose.</label> <a class="ft-source" data-to="parts" href="/forms.html">Choose a form to learn in parts</a></li>
+     <li data-item="turns" data-lesson><input type="checkbox" id="bt-i-turns"><label for="bt-i-turns" class="ft-item-label">Learn the turns. Which way do you face after each move? The text version shows the floor pattern and names every turn.</label> <a class="ft-source" data-to="text" href="/companions.html">Find the text version</a></li>
      <li data-item="meaning" data-org="itf"><input type="checkbox" id="bt-i-meaning"><label for="bt-i-meaning" class="ft-item-label">ITF: learn what the pattern is named after. If the lesson also gives a meaning for the number of moves, learn that too. Say it in your own words.</label> <a class="ft-source" data-to="meaning" href="/forms.html?org=itf">ITF lessons, each with its meaning</a></li>
      <li data-item="meaning-wt" data-org="wt" data-for="test"><input type="checkbox" id="bt-i-meaning-wt"><label for="bt-i-meaning-wt" class="ft-item-label">WT / Kukkiwon: learn what the sign or the name of your form stands for. Say it in your own words.</label> <a class="ft-source" data-to="meaning" href="/forms.html?org=wt">WT lessons, each with its meaning</a></li>
     </ul>
@@ -172,7 +177,7 @@
 
    <section class="ft-stage" aria-labelledby="bt-s3"><h3 id="bt-s3"><span class="ft-step">3</span> Check yourself</h3>
     <ul class="ft-items">
-     <li data-item="test"><input type="checkbox" id="bt-i-test"><label for="bt-i-test" class="ft-item-label">Turn on “Test yourself” in the text version. Say or do the next move, then tap its line to see it. Practice the ones you were not sure about.</label> <a class="ft-source" data-to="test" href="/companions.html">Choose a form to test yourself</a></li>
+     <li data-item="test" data-lesson><input type="checkbox" id="bt-i-test"><label for="bt-i-test" class="ft-item-label">Turn on “Test yourself” in the text version. Say or do the next move, then tap its line to see it. Practice the ones you were not sure about.</label> <a class="ft-source" data-to="test" href="/companions.html">Choose a form to test yourself</a></li>
      <li data-item="alone"><input type="checkbox" id="bt-i-alone"><label for="bt-i-alone" class="ft-item-label">Do the whole form without the lesson, at the speed of your class. Watch for the common mistakes.</label> <a class="ft-source" data-to="mistakes" href="/first-tournament.html#ft-judged">What judges look at</a> <a class="ft-source" data-to="draw" href="/form-draw.html?list=own">Let the page draw one of your forms</a></li>
      <li data-item="show"><input type="checkbox" id="bt-i-show"><label for="bt-i-show" class="ft-item-label">Show the form to someone at home. If you make a mistake, go on to the end.</label></li>
      <li data-item="whole-way" data-for="tournament" hidden><input type="checkbox" id="bt-i-whole-way"><label for="bt-i-whole-way" class="ft-item-label">Practice the whole way: hear your name, go in, stand still, wait for the command, do the form, wait, and go out.</label></li>
@@ -274,15 +279,16 @@
   <section class="content-section" id="bt-parents" aria-labelledby="bt-parents-title">
    <p class="section-label">Families</p>
    <h2 id="bt-parents-title">For parents</h2>
+   <nav class="ft-to-parents" aria-label="Also on this page">Also on this page: <a href="#bt-parts">what a test has</a>, <a href="#bt-plan">the checklist to print</a>, <a href="#bt-s4">the day before</a>, <a href="#bt-day">the test day</a>.</nav>
    <div class="pair-cards">
     <div class="pair-card"><h3 id="bt-parents-see">What you will see</h3>
      <p>Every school does this in its own way. Often students show their parts alone or in groups while one or more examiners watch. Your child may have to wait for a turn.</p>
      <p>Ask beforehand whether you may watch and take pictures. Some tests have strict rules: at the British national black belt test, one instructor for each student may watch from the back of the hall, and nobody may take pictures or film during the test (<a href="https://www.britishtaekwondo.org.uk/wp-content/uploads/2026/07/National-Dan-Grading-Entry-Pack-November-2026.1.pdf">British Taekwondo, pages 19 and 20</a>).</p></div>
     <div class="pair-card"><h3 id="bt-parents-help">How to help at home</h3>
      <p>You do not need to know the moves. Open the form’s <a data-to="test" href="/companions.html">text version</a>, turn on “Test yourself”, and let your child say or do the next move. Tap its line to see if it was right. If you are not sure about a detail, write it down for the instructor instead of correcting it.</p>
-     <p>Only ten minutes? <a href="/practice.html#pr-today">Practice now</a> puts a short practice together. Before kicks, do the <a href="/warm-up.html">warm-up</a> together.</p></div>
+     <p>Only ten minutes? <a href="/practice.html?minutes=10#pr-today">Practice now</a> puts a short practice together. Before kicks, do the <a href="/warm-up.html">warm-up</a> together.</p></div>
     <div class="pair-card"><h3 id="bt-parents-often">How often and how long to practice at home</h3>
-     <p>We found no official number of minutes or days. Ask the instructor what fits your child.</p>
+     <p>We found no official number of minutes or days. Ask the instructor what fits your child. You know the date? <a data-to="weeks" href="/practice-plan.html">Make a practice plan</a>.</p>
      <p>One thing is well studied: practice on several days usually works better than the same practice all in one day. That was seen for many skills, from golf to the piano (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5476736/">review of studies, 2017</a>). Most of the studies on skills were done with adults. So a little on several days is a good plan.</p></div>
     <div class="pair-card"><h3 id="bt-parents-what">What to practice at home</h3>
      <p>Ask which form and which moves come next in class. A white belt can begin with the <a href="/techniques.html#basics">basic moves, step by step</a>, and with the first form of the school’s style: <a href="/taegeuk-1.html">Taegeuk 1</a> (WT), <a href="/chon-ji.html">Chon-Ji</a> (ITF) or <a href="/songahm-1.html">Songahm 1</a> (ATA). In many ITF schools, a white belt first learns punches and blocks in four directions, and Chon-Ji after the first stripe.</p>
@@ -335,6 +341,7 @@
         <ul>
           <li><a href="/start-here.html">Start here</a></li>
           <li><a href="/first-class.html">Your first class</a></li>
+          <li><a href="/coming-back.html">Back after years</a></li>
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/techniques.html#basics">Basic moves, step by step</a></li>

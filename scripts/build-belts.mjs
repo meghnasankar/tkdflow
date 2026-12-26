@@ -1,5 +1,6 @@
 /* The belts of WT, ITF and ATA in order: renders data/belts.json into belts.html, and what the ITF colors stand for into belt-test.html too,
-   so that both pages say it in the same words. The names and lessons of the forms come from data/forms.json.
+   so that both pages say it in the same words. The names and lessons of the forms come from data/forms.json. It also writes js/lib/belt-list.js, the
+   short list for the pages that ask for a belt or remember one.
      node scripts/build-belts.mjs           write the parts between the marks
      node scripts/build-belts.mjs --check   fail if a page is stale */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -30,16 +31,28 @@ export function beltDrawing({ color, stripe, half, stripes = 1 }) {
   return `<svg class="bo-belt" viewBox="0 0 96 24" aria-hidden="true" focusable="false">${parts.join('')}<rect class="bo-edge" x=".6" y=".6" width="94.8" height="22.8"/></svg>`;
 }
 
-function learned(style, { text, forms = [], later = [] }, library) {
-  const lessons = forms.map((id) => { const form = library.find((f) => f.id === id); if (!form) throw new Error(`data/belts.json: no form “${id}”`); return `<a href="/${esc(form.lessonUrl)}">${esc(titleOf(form))}</a>`; });
-  const parts = [...lessons, ...(later.length ? [`${esc(later.join(', '))}<span class="bo-none"> (no lesson here yet)</span>`] : [])], names = parts.join(', ');
-  const count = forms.length + later.length, label = `${style.form}${count > 1 ? 's' : ''}: `;
-  return text ? `${esc(text)}${names && ` ${names}`}.` : label + names;
+/** Where the organization itself tells of a form that has no lesson here, and what one finds there: { url, short, title, has }. Only ATA has a sheet for a form, with every move. */
+export function elsewhere(org, name, data = JSON.parse(read('data/belts.json'))) {
+  const sheet = Object.values(data.sources).find((source) => source.sheet === name), other = data.styles.find(({ id }) => id === org).elsewhere;
+  return sheet ? { url: sheet.url, short: 'ATA’s sheet, PDF', title: `ATA’s sheet for ${name} (PDF)`, has: 'has every move.' } : { ...other, url: data.sources[other.source].url };
 }
 
-export function renderOrder(style, library) {
+function learned(style, belt, library, data) {
+  const { text, forms = [], later = [] } = belt, next = style.belts[style.belts.indexOf(belt) + 1];
+  const lesson = (id) => { const form = library.find((f) => f.id === id); if (!form) throw new Error(`data/belts.json: no form “${id}”`); return `<a href="/${esc(form.lessonUrl)}">${esc(titleOf(form))}</a>`; };
+  const none = () => { const { url, short } = elsewhere(style.id, later[0], data), names = later.join(', '); return `${esc(names)}<span class="bo-none"> (no lesson here yet: <a href="${esc(url)}" aria-label="${esc(`${short}: ${names}`)}">${esc(short)}</a>)</span>`; };
+  const parts = [...forms.map(lesson), ...(later.length ? [none()] : [])], names = parts.join(', ');
+  const count = forms.length + later.length, label = `${style.form}${count > 1 ? 's' : ''}: `;
+  // The white belt of ITF has no pattern and no page of its own, so its row says what comes and where to begin. Not on paper: there the next row says it.
+  const first = !count && next?.forms ? `<span class="bo-none"> The first ${style.form.toLowerCase()}, ${lesson(next.forms[0])}, comes with the next belt. Begin with <a href="/first-class.html">your first class</a>.</span>` : '';
+  return text ? `${esc(text)}${names && ` ${names}`}.${first}` : label + names;
+}
+
+/** The name of a belt opens its page (scripts/build-belt-pages.mjs), if there is a lesson for it. Every row has a name, so that a link can lead to one belt. */
+export function renderOrder(style, library, data) {
+  const name = (belt) => (belt.forms?.length ? link(`/belts/${beltId(style.id, belt)}.html`, capital(beltName(belt))) : capital(beltName(belt)));
   return `<ol class="bo-list bo-paper" role="list">
-${style.belts.map((belt) => `<li>${beltDrawing(belt)}<div><p class="bo-name"><strong>${capital(beltName(belt))}</strong> <span class="bo-grade">${together(belt.grade)}</span></p><p class="bo-form">${learned(style, belt, library)}</p></div></li>`).join('\n')}
+${style.belts.map((belt) => `<li id="belt-${beltId(style.id, belt)}">${beltDrawing(belt)}<div><p class="bo-name"><strong>${name(belt)}</strong> <span class="bo-grade">${together(belt.grade)}</span></p><p class="bo-form">${learned(style, belt, library, data)}</p></div></li>`).join('\n')}
 </ol>`;
 }
 
@@ -80,13 +93,31 @@ ${all.filter((s) => !s.sheet).map((s) => `<li>${link(s.url, s.title)}, ${esc(s.m
 export function parts(data = JSON.parse(read('data/belts.json')), library = JSON.parse(read('data/forms.json'))) {
   const out = { sources: renderSources(data.sources) };
   for (const style of data.styles) {
-    out[`order-${style.id}`] = renderOrder(style, library);
+    out[`order-${style.id}`] = renderOrder(style, library, data);
     if (style.others) out[`others-${style.id}`] = renderOthers(style, data.sources);
     if (style.meanings) out[`meanings-${style.id}`] = renderMeanings(style.meanings, data.sources);
   }
   for (const [id, table] of Object.entries(data.black)) out[`black-${id}`] = renderTable(table);
   return out;
 }
+
+/** `wt-green-blue`: green with a blue stripe. The pages of the belts, js/lib/my-belt.js and links that people keep use these names: never change one. */
+export const beltId = (org, { color, stripe, half }) => [org, ...(half ? [org === 'wt' ? 'poom' : `${color}-and-${half}`] : [color, stripe])].filter(Boolean).join('-');
+
+/** The belts for the browser. A belt has a page (belts/…) if there is a lesson for one of its forms. */
+export function beltList(data = JSON.parse(read('data/belts.json'))) {
+  return data.styles.flatMap(({ id: org, belts }) => belts.map((belt) => {
+    const id = beltId(org, belt), { color, stripe = '', half = '', grade, forms = [], later = [] } = belt;
+    return { id, org, name: capital(beltName(belt)), color, stripe, half, grade, forms, later, page: forms.length ? `/belts/${id}.html` : '' };
+  }));
+}
+const LIST = 'js/lib/belt-list.js';
+export const listFile = (list = beltList()) => `/* The belts of WT, ITF and ATA in order, with the forms that are usually learned while one wears them (\`later\`: no lesson here yet).
+   Written by scripts/build-belts.mjs from data/belts.json. Change it there. */
+export const BELTS = Object.freeze([
+${list.map((belt) => `  ${JSON.stringify(belt)},`).join('\n')}
+]);
+`;
 
 const PAGES = { 'belts.html': null, 'belt-test.html': ['meanings-itf'] };   // null: all of them
 
@@ -102,12 +133,14 @@ export function expected(file) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const stale = Object.keys(PAGES).filter((file) => expected(file) !== read(file));
+  const wanted = { ...Object.fromEntries(Object.keys(PAGES).map((file) => [file, expected(file)])), [LIST]: listFile() };
+  const now = (file) => { try { return read(file); } catch { return ''; } };
+  const stale = Object.keys(wanted).filter((file) => wanted[file] !== now(file));
   if (process.argv.includes('--check')) {
     if (stale.length) { console.error(`Belt lists out of date: ${stale.join(', ')} (run: npm run sync)`); process.exit(1); }
     console.log('Belt lists are in sync.');
   } else {
-    for (const file of stale) writeFileSync(new URL(file, ROOT), expected(file));
+    for (const file of stale) writeFileSync(new URL(file, ROOT), wanted[file]);
     console.log(stale.length ? `Updated: ${stale.join(', ')}` : 'Nothing to update.');
   }
 }

@@ -1,5 +1,6 @@
 /* Belt test page. Builds on content.css and tournament.css; on paper only the plan remains, on one page. */
 .ft-levels a, .bt-points a { color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+#bt-parents .ft-to-parents { margin-bottom: 16px; color: var(--gray-600); line-height: 1.75; }
 #bt-styles .ft-org p + p, #bt-styles .ft-org ul + p, #bt-parents .pair-card p + p { margin-top: 10px; }
 #bt-styles .ft-org h4 { margin: 18px 0 6px; font-size: 1rem; }
 .bt-points { gap: 10px; margin-top: 12px; line-height: 1.65; }
@@ -11,7 +12,8 @@
 #bt-choose .bt-mine { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 14px; font-weight: 600; color: var(--navy); }
 #bt-choose .bt-mine[hidden] { display: none; }
 .bt-mine .btn { min-height: 44px; }
-#bt-choose .field-help { margin-top: 8px; }
+#bt-choose .field-help { margin-top: 8px; } #bt-choose .field-help:empty { margin: 0; }
+#bt-choose .bt-belt { margin-top: 14px; }
 /* Only on paper, where the links are gone. */
 .bt-address { display: none; }
 

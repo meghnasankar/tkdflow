@@ -23,7 +23,16 @@
 .pt-pick b { font-size: 1.1rem; }
 .pt-pick input:checked + span { border-color: var(--navy); background: var(--navy); color: var(--white); }
 .pt-pick input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
-.pt-start .btn { min-height: 48px; }
+/* The checkbox stands beside the button, so that the button stays on the first screen of a phone. What it means comes after both: nothing moves when it is checked. */
+.pt-start { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; } .pt-start .btn { min-height: 48px; }
+.pt-start .pt-small { width: 0; } .pt-start.is-without .pt-small { width: 100%; min-height: 4.1em; }   /* the room for its two lines, or three on a small phone: they come with js/pages/practice.js */
+@media (max-width: 389px) { .pt-start.is-without .pt-small { min-height: 5.7em; } }
+.pt-check { display: flex; align-items: center; gap: 10px; min-height: 44px; width: fit-content; font-weight: 700; color: var(--navy); cursor: pointer; }
+.pt-check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--navy); }
+/* Its words come a moment later (js/pages/practice.js): there is room for two lines, and the button does not move. */
+.pt-last { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; max-width: 38rem; min-height: 52px; margin-bottom: 8px; color: var(--gray-800); }
+.pt-last span { flex: 1 1 9em; min-width: 0; } .pt-last .btn { flex: none; min-height: 44px; }   /* with large letters the button goes below the words */
+.pt-last.has-next span { flex-basis: 100%; }   /* two buttons, below the words */
 .pt-field { display: grid; min-width: 0; }
 .pt-field select { width: 100%; max-width: 26rem; min-width: 0; min-height: 48px; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background-color: var(--white); color: var(--navy); }
 .pt-field select:disabled { color: var(--gray-500); background-color: var(--gray-100); }
@@ -40,6 +49,7 @@
 .is-next .pt-number { border-color: var(--red); }
 .is-done .pt-number { border-color: var(--navy); background: var(--navy); color: var(--white); }
 .pt-steps a { display: inline-flex; align-items: center; min-height: 44px; color: var(--red-dark); font-weight: 700; text-decoration: underline; }
+.pt-mark { margin: 6px 0 4px; } .pt-mark .btn { min-height: 44px; }
 .pt-minutes { color: var(--gray-600); } .pt-done { margin-left: 4px; font-weight: 700; color: var(--navy); }
 .pt-small { max-width: 44rem; font-size: .9rem; color: var(--gray-600); }
 .pt-small:empty { display: none; }
@@ -47,9 +57,12 @@
 @media (max-width: 699px) { .pt-plan { min-height: 20rem; } }
 @media (min-width: 700px) {
   .pt { padding-top: 32px; }
-  .pt-make { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.1fr) auto; align-items: end; column-gap: 16px; } .pt-make .pt-lead { grid-column: 1 / -1; }
+  .pt-make { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; column-gap: 16px; } .pt-make .pt-lead, .pt-start { grid-column: 1 / -1; }
+  .pt-last span { flex: 0 1 auto; }   /* the button follows the sentence */
+  .pt-start.is-without .pt-small { min-height: 2.1em; }
+  .pt-other-form { grid-column: 1 / -1; }
 }
-@media (min-width: 700px) and (max-width: 999px) { .pt-make { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .pt-make { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.1fr); } }
 @media (forced-colors: active) { .pt-pick input:checked + span { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; } }
 @media (max-width: 860px) { .page-hero.pr-hero { padding: 24px 0 20px; } .pr-hero .section-label { display: none; } }
 @media (min-width: 700px) {

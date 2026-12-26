@@ -5,6 +5,8 @@ import { numberName } from './form-name.js';
 export const OWN = 'own';
 /** The list for an address that names none: the first belt whose list has more forms than one draw needs. */
 export const FIRST_LIST = 'usatkd-green';
+/** For somebody who has told a WT belt: the list of its color, if there is one. A black belt goes by age, which nobody has told. */
+export const listForBelt = (data, belt) => (belt?.org === 'wt' && allLists(data).find((l) => l.id === `usatkd-${belt.id.split('-')[1]}`)?.id) || FIRST_LIST;
 
 /** What is wrong with the file of lists, or null. */
 export function drawsProblem(data) {
@@ -82,10 +84,10 @@ export function progressWords(from, had, count) {
 
 /* ---------- the address ---------- */
 
-/** What the address asks for. Anything unknown is left out, so an old or a made-up address opens a page that works. */
-export function readAddress(search, data, lessonIds) {
+/** What the address asks for, and `first` if it names no list. Anything unknown is left out, so an old or a made-up address opens a page that works. */
+export function readAddress(search, data, lessonIds, first = FIRST_LIST) {
   const params = new URLSearchParams(search), asked = params.get('list');
-  const list = asked === OWN || allLists(data).some((l) => l.id === asked) ? asked : FIRST_LIST;
+  const list = asked === OWN || allLists(data).some((l) => l.id === asked) ? asked : first;
   const named = list === OWN ? (params.get('forms') || '').slice(0, 1000).split('.') : [];
   const forms = lessonIds.filter((id) => named.includes(id)), { counts } = listOf(data, { list, forms }), count = Number(params.get('n'));
   return { list, forms, count: counts.includes(count) ? count : counts[0], practice: params.get('draw') !== 'real' };

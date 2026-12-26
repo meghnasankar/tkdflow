@@ -1,12 +1,14 @@
 /* "Call the moves" (drill.html): what to call and how, the drill, which takes the whole window, and its end. The rules and the clock are in
    js/lib/drill.js, the voice in js/lib/say-korean.js. */
+import { sayOtherForm } from '../lib/belt-choice.js';
 import { createBeep } from '../lib/count-beep.js';
 import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
-import { STORE, choiceFrom, chosen, clock, createDrill, fromAddress, koreanCount, movementWords, movesFor, put, secondsFor, small, tally, toAddress, usualPace, wordsOf } from '../lib/drill.js';
+import { STORE, USUAL, choiceFrom, chosen, clock, createDrill, fromAddress, koreanCount, movementWords, movesFor, put, secondsFor, small, tally, toAddress, usualPace, wordsOf } from '../lib/drill.js';
 import { largest } from '../lib/hands-free.js';
 import { copyText } from '../lib/lesson-nav.js';
 import { sayLost } from '../lib/lost-files.js';
+import { beltForm, beltStyle, followBelt } from '../lib/my-belt.js';
 import { hasVoice, hush, onKoreanVoice, say } from '../lib/say-korean.js';
 import { createScreenLock } from '../lib/screen-lock.js';
 import { TODAY_KEY } from '../lib/today.js';
@@ -15,14 +17,17 @@ const $ = (id) => document.getElementById(id);
 const STYLES = { wt: 'WT / Kukkiwon', itf: 'ITF', ata: 'ATA' }, RATE = { ko: .85, en: .95 };
 const beep = createBeep(), lock = createScreenLock();
 let data = null, choice = null, moves = null;   // moves: what the choice can call (movesFor)
+let before = null;   // the choice of another day, if the page begins with the form of the belt instead
 let drill = null, ticking = 0;
 let shown = null, saidPhase = '';
+/** Whoever comes from a practice without kicks (js/lib/today.js) may have careful knees. */
+const withoutKicks = new URLSearchParams(location.search).get('kicks') === 'no';
 
 /* ── The choice ── */
 const picked = (name) => [...document.querySelectorAll(`input[name="${name}"]`)].find((radio) => radio.checked).value;
 function keep() {
   try { localStorage.setItem(STORE, JSON.stringify(choice)); } catch { /* it holds for this visit only */ }
-  history.replaceState(null, '', location.pathname + toAddress(choice));
+  history.replaceState(null, '', location.pathname + toAddress(choice) + (withoutKicks ? '&kicks=no' : ''));
 }
 function kept() { try { return JSON.parse(localStorage.getItem(STORE)); } catch { return null; } }
 
@@ -41,7 +46,8 @@ function readChoice() {
     next: $('dr-next-on').checked, screen: $('dr-light').checked ? 'light' : 'dark' };
   const same = ['set', 'part', 'form'].every((name) => now[name] === choice[name]);
   if (!same && Number(now.pace) === usualPace(choice)) now.pace = usualPace(now);   // who has not chosen a time gets the usual one of the new set
-  choice = choiceFrom({ ...now, without: same ? choice.without : [], with: same ? choice.with : [] }, data);
+  const own = same ? choice : before && ['set', 'part', 'form'].every((name) => now[name] === before[name]) ? before : null;   // back to the form of the last time: its moves are as they were then
+  choice = choiceFrom({ ...now, without: own?.without, with: own?.with }, data);
   putChoice(); drawChoice(!same); keep(); notTheStep();
 }
 
@@ -76,7 +82,12 @@ function drawCount() {
   replaceChildren($('dr-moves-title'), runs ? 'Choose single pieces' : 'Add or take out single moves', now && [': ', h('span', { class: 'dr-now' }, now)]);
   $('dr-few').textContent = choice.set === 'order' ? `${lastNumber()} movements, about ${Math.max(1, Math.round(list.reduce((s, move) => s + secondsFor(choice.pace, move.steps.length), 0) / 60))} minutes.`.replace(' 1 minutes', ' 1 minute') : n ? `${n} ${what[n > 1 ? 1 : 0]} in this drill.` : `Choose at least one ${what[0]} first.`;
   $('dr-start').disabled = !n;
+  // Only a kick needs that much room.
+  $('dr-space').textContent = list.some((move) => move.steps.some((step) => step.kind === 'kick')) ? 'room to kick on all sides' : 'room around you';
+  $('dr-knees').hidden = !stancesOnly(list);
 }
+/** In a practice without kicks a voice that asks for one deep stance after the other needs a word before it and one beside it. */
+const stancesOnly = (list) => withoutKicks && list.length > 0 && list.every((move) => move.kind === 'stance');
 const lastNumber = () => moves.own[moves.own.length - 1].numbers.slice(-1)[0];
 /** One sentence about what the device or the names can't do. */
 function voiceLine() {
@@ -96,7 +107,7 @@ const drawVoice = () => { const text = voicesKnown ? voiceLine() : ''; if ($('dr
 
 function drawChoice(anew = true) {
   if (anew) moves = movesFor(data, choice);
-  $('dr-part-field').hidden = choice.set !== 'first'; $('dr-form-field').hidden = choice.set === 'first';
+  $('dr-part-field').hidden = choice.set !== 'first'; $('dr-form-field').hidden = choice.set === 'first'; sayOtherForm($('dr-form-say'), choice.form);
   const runs = choice.set === 'runs', order = choice.set === 'order';   // a piece of a form has its sides already
   $('dr-count-choice').hidden = !order; $('dr-minutes-field').hidden = $('dr-sides').hidden = order;
   $('dr-turns-name').textContent = runs ? 'Not called' : 'By turns'; $('dr-turns-note').textContent = runs ? 'The sides are as in the form' : 'The picture changes sides each time';
@@ -182,8 +193,10 @@ function drawEntry({ entry, coming }) {
   const count = choice.say === 'count';
   replaceChildren($('dr-names'), count && numberLines(entry.numbers), h('ol', { class: count ? 'dr-under' : entry.steps.length > 1 ? 'dr-steps' : null, role: 'list' }, entry.steps.map(nameLines)));
   // A short word for those who think that a kick has to be high. Its room is kept while other moves are called, so that nothing jumps.
-  $('dr-low').hidden = choice.set !== 'first' || !chosen(moves, choice).some((move) => move.kind === 'kick');
-  $('dr-low').classList.toggle('is-quiet', entry.steps[0].kind !== 'kick');
+  const list = chosen(moves, choice), stances = stancesOnly(list);
+  $('dr-low').textContent = stances ? 'Stand as high as you like.' : 'Low is fine.';
+  $('dr-low').hidden = !stances && (choice.set !== 'first' || !list.some((move) => move.kind === 'kick'));
+  $('dr-low').classList.toggle('is-quiet', !stances && entry.steps[0].kind !== 'kick');
   for (const step of coming?.steps || []) new Image().src = step.img;   // the next picture is there when its name is called
   $('dr-coming').hidden = !choice.next;
   if (choice.next) $('dr-coming').textContent = !coming ? 'Next: back to ready' : `Next: ${inOneLine(coming.steps.map(({ names }) => (choice.say === 'ko' && names.roman) || names.en))}`;
@@ -201,7 +214,8 @@ function show(state) {
   const share = calm?.matches && phase === 'move' ? Math.min(1, state.seconds / secondsFor(choice.pace, entry.steps.length)) : state.share;
   $('dr-line').style.transform = `scaleX(${share.toFixed(4)})`;
   const time = toGo === null ? clock(total) : `${clock(toGo)} left`;
-  const text = [resting ? 'Paused' : count ? 'Get ready' : entry.numbers ? `${movementWords(entry.numbers)} of ${lastNumber()}` : `Move ${state.number}`, (count || !entry.numbers) && entry.form, time].filter(Boolean).join(' · ');
+  // Every form has its name here. A move without a form is one of the first moves, and those are WT moves.
+  const text = [resting ? 'Paused' : count ? 'Get ready' : entry.numbers ? `${movementWords(entry.numbers)} of ${lastNumber()}` : `Move ${state.number}`, (count || !entry.numbers) && (entry.form || 'WT moves'), time].filter(Boolean).join(' · ');
   if ($('dr-state').textContent !== text) $('dr-state').textContent = text;
   if (saidPhase === phase) return;
   saidPhase = phase; board.dataset.phase = phase;
@@ -243,6 +257,8 @@ function close({ finished }) {
 }
 function drawEnd(called, finished) {
   const n = called.length, runs = choice.set === 'runs', what = runs ? (n === 1 ? 'piece' : 'pieces') : n === 1 ? 'move' : 'moves';
+  // As a step of “Practice now” (js/today-line.js), an exercise that was ended early is not taken for done. Where no time was set, whoever ends it is through.
+  $('dr-end').querySelector('[data-today]')[!finished && (choice.set === 'order' || choice.minutes) ? 'setAttribute' : 'removeAttribute']('data-early', '');
   $('dr-room').hidden = n > 0; $('dr-end').hidden = !n;
   if (!n) { $('dr-start').focus(); return; }
   $('dr-again').textContent = choice.set === 'order' ? 'Once more' : 'Again';
@@ -311,15 +327,28 @@ function notTheStep() { if (asStep) { asStep = false; document.querySelector('.d
 const step = stepHere();
 if (step) drawStep(step);
 
+const hasForm = (id) => data.forms.some((form) => form.id === id);
+/** What was chosen on another day stays, but the form is the one of the visitor's belt: that belt may be new. The first moves are WT moves, so for a belt of
+ *  another style the page begins with the moves of its form instead. */
+function forBelt(last) {
+  const form = beltForm(hasForm), set = last.set === 'first' && beltStyle() !== 'wt' ? 'form' : last.set;
+  if (!form || (set === last.set && form === last.form)) return last;
+  before = last;
+  if (set === 'first') return { ...last, form };
+  return choiceFrom({ ...last, set, form, without: [], with: [], pace: last.pace === usualPace(last) ? undefined : last.pace }, data);
+}
 const problemOf = (json) => (json && [json.groups, json.first, json.forms].every((list) => Array.isArray(list) && list.length) && json.forms.every((form) => form.moves && form.runs) ? null : 'no moves');
 async function begin() {
   try { data = await loadJSON('/data/drill.json', { validate: problemOf, timeoutMs: 60000 }); } catch { sayLost($('dr-wait'), 'The moves could not load.'); return; }
   if (history.state?.drill) history.replaceState(null, '');   // reloaded in the middle of a drill
   fillLists();
-  choice = fromAddress(location.search, data) || choiceFrom(kept(), data);
+  choice = fromAddress(location.search, data) || forBelt(choiceFrom(kept(), data));
+  // An address with the first moves names no form. “Which form?” then begins with the one of the belt that somebody has chosen on this site.
+  if (choice.set === 'first' && choice.form === USUAL.form) choice.form = beltForm(hasForm) || choice.form;
   putChoice(); drawChoice(); wire();
   $('dr-wait').hidden = true; $('dr-setup').hidden = false;
   let answers = 0;
   for (const lang of ['ko', 'en']) onKoreanVoice(() => { answers++; if (answers > 1) voicesKnown = true; drawVoice(); }, lang);
 }
 begin();
+followBelt();

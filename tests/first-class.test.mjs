@@ -177,6 +177,12 @@ test('an adult’s age in the question changes nothing, whatever the number is; 
  for(const q of ['events starting February 27','start at move 22','taegeuk 8'])assert.notEqual(first(q),'/first-class.html#fc-late',q);
 });
 
+test('when to ask a doctor has an address of its own, clear of the header; who trained before does not read that everybody begins with a white belt',()=>{
+ const late=section('fc-late');assert.match(late,/<p id="fc-doctor"><strong>Ask a doctor first<\/strong> if you have/);assert.ok(Number(/#fc-doctor \{ scroll-margin-top: (\d+)px; \}/.exec(css)[1])>69);
+ assert.match(plain(late),/If you are new, you start with a white belt and the first form\. Did you train years ago\? Then your new school decides which belt you wear: read what is new, and if your belt still counts ?\./);
+ assert.match(read('coming-back.html'),/href="\/first-class\.html#fc-doctor">Who should ask a doctor</);
+});
+
 test('where to look for a school: official lists only, with what each one shows, and nobody has checked the schools',()=>{
  const part=section('fc-find'),links=[...part.matchAll(/href="https:\/\/([^/"]+)/g)].map(m=>m[1]);
  assert.deepEqual(links,['usataekwondo.sport80.com','atamartialarts.com','itftkd.sport','www.itf-administration.com','www.britishtaekwondo.org.uk','austkd.com.au']);

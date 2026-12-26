@@ -12,6 +12,13 @@ export const STORAGE_KEY = 'tkdflow.practicePlan.v1', MORE_KEY = 'tkdflow.practi
 /** How well somebody knows a form, as in the address: new, with gaps, known. */
 export const STATES = Object.freeze(['new', 'gaps', 'known']);
 export const AIMS = Object.freeze({ test: 'Belt test', tournament: 'Tournament', none: 'No date' });
+/** A test or a tournament whose day nobody knows yet is kept as a plan without a date that has a goal. A page from before there were goals (a tab that is still open)
+ *  takes it for a plan without a date; a test without a date would be no plan at all for it. */
+const GOALS = ['test', 'tournament'];
+/** What a choice is for, with or without a date. */
+export const aimOf = ({ aim, goal = aim }) => goal;
+/** The answers of the page as a plan keeps them: without a day the aim becomes the goal. */
+export const withGoal = ({ goal, ...choice }) => (choice.aim === 'none' || choice.date ? choice : { ...choice, aim: 'none', goal: choice.aim });
 export const MINUTES = Object.freeze([10, 20, 30]);
 /** So many plans this browser keeps, and so many letters a name has: it has to fit on one line of paper. */
 export const MOST_PLANS = 6, NAME_LENGTH = 40;
@@ -60,16 +67,16 @@ function readChoice(raw) {
   if (!raw || typeof raw !== 'object' || !raw.forms || typeof raw.forms !== 'object') return null;
   const forms = Object.fromEntries(sorted(raw.forms)), days = cleanDays(raw.days);
   if (!Object.keys(forms).length || !enoughDays(days) || !Object.hasOwn(AIMS, raw.aim) || !MINUTES.includes(raw.minutes) || !isDay(raw.from) || (raw.aim !== 'none' && !isDay(raw.date))) return null;
-  return named({ forms, aim: raw.aim, date: raw.aim === 'none' ? '' : raw.date, days, minutes: raw.minutes, from: raw.from, name: raw.name });
+  return named({ forms, aim: raw.aim, ...(raw.aim === 'none' && GOALS.includes(raw.goal) && { goal: raw.goal }), date: raw.aim === 'none' ? '' : raw.date, days, minutes: raw.minutes, from: raw.from, name: raw.name });
 }
 
 /* ---------- the address ---------- */
 
 /** A plan as an address: forms, date, days and minutes, and nothing about what is done. The name stands after the "#": browsers do not send that part to
  *  a server, so TKDflow never gets it. marks: the movements somebody was not sure about, "marks=taegeuk-3.1-4.14" for each form. The signs that a message can cut off at the end of a link are written as numbers. */
-export function addressOf({ forms, aim, date, days, minutes, from, name }, marks = null) {
+export function addressOf({ forms, aim, goal, date, days, minutes, from, name }, marks = null) {
   const list = sorted(forms), params = STATES.map((state) => [state, list.filter(([, s]) => s === state).map(([id]) => id).join('.')]).filter(([, ids]) => ids);
-  params.push(['for', aim], ...(aim === 'none' ? [] : [['date', date]]), ['days', days.join('')], ['minutes', minutes], ['from', from], ...Object.entries(marks || {}).filter(([id]) => forms[id]).map(([id, numbers]) => ['marks', [id, ...runsOf(numbers).map(([a, b]) => (a === b ? a : `${a}-${b}`))].join('.')]));
+  params.push(['for', aim], ...(aim !== 'none' ? [['date', date]] : goal ? [['goal', goal]] : []), ['days', days.join('')], ['minutes', minutes], ['from', from], ...Object.entries(marks || {}).filter(([id]) => forms[id]).map(([id, numbers]) => ['marks', [id, ...runsOf(numbers).map(([a, b]) => (a === b ? a : `${a}-${b}`))].join('.')]));
   const text = cleanName(name);
   return `?${params.map(([key, value]) => `${key}=${value}`).join('&')}${text && `#name=${encodeURIComponent(text).replace(/[!'()*.~_-]/g, (sign) => `%${sign.charCodeAt(0).toString(16).toUpperCase()}`)}`}`;
 }
@@ -86,7 +93,7 @@ export function readAddress(search, today) {
   if (!Object.keys(forms).length && !params.has('for')) return null;
   const aim = Object.hasOwn(AIMS, params.get('for') ?? '') ? params.get('for') : 'test', date = isDay(params.get('date')) && aim !== 'none' ? params.get('date') : '';
   const days = cleanDays((params.get('days') || '').split('').map(Number)), minutes = Number(params.get('minutes')), asked = params.get('from');
-  const choice = named({ forms, aim, date, name: new URLSearchParams(hash).get('name'), days: enoughDays(days) ? days : params.has('from') ? [...USUAL.days] : usualDays(today), minutes: MINUTES.includes(minutes) ? minutes : USUAL.minutes, from: isDay(asked) && asked > today && dayNumber(asked) - dayNumber(today) <= FARTHEST ? asked : today });
+  const choice = named({ forms, aim, ...(aim === 'none' && GOALS.includes(params.get('goal')) && { goal: params.get('goal') }), date, name: new URLSearchParams(hash).get('name'), days: enoughDays(days) ? days : params.has('from') ? [...USUAL.days] : usualDays(today), minutes: MINUTES.includes(minutes) ? minutes : USUAL.minutes, from: isDay(asked) && asked > today && dayNumber(asked) - dayNumber(today) <= FARTHEST ? asked : today });
   if (choice.date && choice.from >= choice.date) choice.from = today;
   const problem = choiceProblem(choice, today), over = problem === 'past' || problem === 'today';
   const whole = params.has('from') && !problem, last = aim === 'none' ? addDays(today, 1 - WITHOUT_DATE) : addDays(today, -FARTHEST);
@@ -268,7 +275,7 @@ function run(entries, { parts, orgs, kept, days, minutes, dated, aim, apart }) {
 export function workOut(choice, { start = choice.from, kept = [], apart = false, forms }) {
   const all = sorted(choice.forms), of = new Map(forms.map((f) => [f.id, f])), days = practiceDays(choice, start);
   if (!days.length) return { sessions: [], left: [], partly: null, late: null };
-  const from = { parts: Object.fromEntries(all.map(([id]) => [id, partsByNumber(id, of.get(id).moves)])), orgs: Object.fromEntries(all.map(([id]) => [id, of.get(id).category])), kept, days, minutes: choice.minutes, dated: choice.aim !== 'none', aim: choice.aim, apart };
+  const from = { parts: Object.fromEntries(all.map(([id]) => [id, partsByNumber(id, of.get(id).moves)])), orgs: Object.fromEntries(all.map(([id]) => [id, of.get(id).category])), kept, days, minutes: choice.minutes, dated: choice.aim !== 'none', aim: aimOf(choice), apart };
   /* A form that cannot be learned to its end helps nobody at a test, and takes the time from the others. So the last new form waits until all
      the rest fits. The only new form stays, as far as it goes, if nothing else suffers. */
   let taken = all, result;
@@ -563,7 +570,7 @@ export const plainWords = (pieces) => lasting(pieces).map((piece) => piece.text 
 
 /** The choice in one line: "Belt test on Saturday, February 6 · 9 forms · 4 days a week, up to 20 minutes". start: the first of the four weeks without a date.
  *  all: the list of forms, if the title of the plan (planTitle) stands above the line. The form is then named in one of the two. */
-export function choiceWords({ forms, aim, date, days, minutes, from, name }, start = from, all = null) {
-  const count = sorted(forms).length, which = all && name ? formsTitle({ forms }, all) : count > 1 ? `${count} forms` : all ? '' : '1 form';
-  return `${aim === 'none' ? `Four weeks from ${dayWords(start, { month: 'long', day: 'numeric' })}, no date` : `${AIMS[aim]} on ${dayWords(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}`}${which && ` · ${which}`} · ${days.length} days a week, up to ${minutes} minutes`;
+export function choiceWords({ forms, aim, goal, date, days, minutes, from, name }, start = from, all = null) {
+  const count = sorted(forms).length, which = all && name ? formsTitle({ forms }, all) : count > 1 ? `${count} forms` : all ? '' : '1 form', weeks = `weeks from ${dayWords(start, { month: 'long', day: 'numeric' })}`;
+  return `${goal ? `${AIMS[goal]}, no date yet · four ${weeks}` : aim === 'none' ? `Four ${weeks}, no date` : `${AIMS[aim]} on ${dayWords(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}`}${which && ` · ${which}`} · ${days.length} days a week, up to ${minutes} minutes`;
 }

@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs';
 import {
   zonedToUtc, eventStatus, registrationState, filterEvents, overlapsMonth, currentMonth, countdownParts, createTicker, eventRecordProblem,
   needsTicking, isCalendarDate, eventFacetCounts, eventStatuses, eventFiltersFromParams, eventFiltersToParams, DEFAULT_FILTERS,
-  matchesEventQuery,daysInWords, asksNearby, regionName, entryNote, otherNotes, unstatedCount, missedBy, eventPage, cheapestUntil, linkName, disciplinesTitle,
+  matchesEventQuery,daysInWords, asksNearby, regionName, entryNote, otherNotes, unstatedCount, missedBy, withoutMissed, asksLocal, eventPage, cheapestUntil, linkName, disciplinesTitle,
 } from '../js/lib/events.js';
-import { validateEvents } from '../js/lib/validators.js';
+import { validateEvents } from '../js/lib/events.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/competitions.json', import.meta.url), 'utf8'));
 const REVIEW_DATE = new Date('2026-11-15T12:00:00Z');
@@ -244,7 +244,10 @@ test('a search finds words that are still being typed, but not the middle of a s
  const e=ev({name:'World Poomsae Championships',location:'Philadelphia, PA, United States',countryCode:'US',country:'United States'});
  for(const q of ['champ','poom','philadel','penn'])assert.ok(matchesEventQuery(e,q),q);
  assert.ok(!matchesEventQuery(ev({location:'Little Rock, AR, United States',countryCode:'US',country:'United States'}),'kans'),'“kans” is not Arkansas');
- assert.match(readFileSync(new URL('../competitions.html',import.meta.url),'utf8'),/<input[^>]* id="ev-q"[^>]* placeholder="Event, city, state or country"|<input[^>]* placeholder="Event, city, state or country"[^>]* id="ev-q"/,'the box says that a state works');
+ assert.match(readFileSync(new URL('../competitions.html',import.meta.url),'utf8'),/<input[^>]* id="ev-q"[^>]* placeholder="Event, place, month"|<input[^>]* placeholder="Event, place, month"[^>]* id="ev-q"/,'the box says that a place and a month work, in words that fit on the smallest phone');
+ // And a month does, in the whole list and in that of one country.
+ const now=new Date('2026-12-26T12:00:00Z'),within=e=>e.start<='2027-02-28'&&(e.end||e.start)>='2027-02-01',found=filters=>filterEvents(data.events,filters,now);
+ for(const where of [{},{country:'United States'}]){const months=found({...where,q:'February'});assert.ok(months.length>5);assert.ok(months.every(within));assert.deepEqual(months.map(e=>e.id).sort(),found(where).filter(e=>e.start&&within(e)).map(e=>e.id).sort());}
 });
 
 test('plain words around a place find what the place alone finds; alone they find everything, or the tournaments',()=>{
@@ -577,4 +580,14 @@ test('a ZIP code and “beginner” are recognized; a year, a date and a name ar
  for(const q of ['43215','43215-1234','Columbus 43215','events near 90210, CA'])assert.equal(missedBy(q),'zip',q);
  for(const q of ['beginner','Beginners Ohio','first tournament','novice'])assert.equal(missedBy(q),'beginner',q);
  for(const q of ['','2027','Ohio','April 2027','World Championships','1234567'])assert.equal(missedBy(q),'',q);
+});
+test('the words of parents that the list cannot answer are known, and the rest of the search is kept for a second try',()=>{
+ const words={beginner:['white belt','yellow belts','color belt','Coloured belt Ohio','no experience','first competition'],age:['kids','kid','children','childrens tournament','children’s','my child','my son','teens','toddler','youth','juniors','5 year old','8-year-old','8 years old','age 7','ages 6-9','under 10','age groups','girls'],
+  cost:['free','cheap tournaments','price','cost','fee','how much'],size:['small tournament'],family:['parents','spectators','tickets','family','watch']};
+ for(const [key,queries] of Object.entries(words))for(const q of queries)assert.equal(missedBy(q),key,q);
+ for(const q of ['Costa Rica','Freeport','Childress, TX','Kidderminster','Sonoma','Smallville','Watchung','Pan Am Series','ATA','sparring'])assert.equal(missedBy(q),'',`${q} is a name`);
+ for(const [q,rest] of [['kids sparring Ohio','sparring Ohio'],['tournament for kids in Ohio','tournament in Ohio'],['beginner tournament Ohio','tournament Ohio'],['5 year old tournament Texas','tournament Texas'],['Columbus 43215','Columbus'],['kids',''],['tournaments for my child',''],['Ohio',''],['','']])assert.equal(withoutMissed(q),rest,q);
+ for(const [q,yes] of [['local',true],['local tournaments',true],['Local taekwondo events',true],['local Ohio',false],['location',false],['tournament',false],['',false]])assert.equal(asksLocal(q),yes,q);
+ // The page says that the list has no prices. If somebody adds one, the sentence has to go.
+ for(const e of data.events)assert.doesNotMatch(JSON.stringify(e),/[$€£]\s?\d/,e.id);
 });

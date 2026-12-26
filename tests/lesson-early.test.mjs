@@ -90,7 +90,8 @@ async function lesson({ broken = false, before = () => {} } = {}) {
   const { mountLesson } = await import(`../js/pages/lesson-player.js?early=${Math.random()}`);
   await mountLesson({ POSES: koryo.POSES, LESSON: koryo.LESSON, MOTION: koryo });
   return { env, t, $, loads, arrive, lose, click: (el) => el.dispatchEvent(env.event('click', { bubbles: true })), wait: async (ok) => { for (let i = 0; i < 600 && !ok(); i++) await new Promise((r) => setTimeout(r, 5)); return Boolean(ok()); },
-    async stop() { await settle(2); globalThis.fetch = web; env.restore(); } };
+    /* The page waits before it goes back to the view: 350 ms, and 1.5 s after a button that is pressed several times in a row. That clock must not ring after the page of the test is gone. */
+    async stop(clock = 360) { await new Promise((r) => setTimeout(r, clock)); await settle(2); globalThis.fetch = web; env.restore(); } };
 }
 
 test('while the 3D library is on its way the poses can be read and chosen; the sound waits for the performer', async () => {
@@ -120,7 +121,7 @@ test('the effects are fetched when the form plays, and not at all while they are
     p.click(p.$('btn-play')); assert.deepEqual(p.loads, ['lesson-audio'], 'off, and only the voice was asked for');
     p.click(p.$('effects-toggle')); assert.deepEqual(p.loads, ['lesson-audio', 'lesson-effects']); assert.match(p.$('lesson-effects').src, /koryo-effects/);
     p.click(p.$('btn-play')); p.click(p.$('btn-play')); assert.equal(p.loads.length, 2, 'once'); p.click(p.$('btn-play'));
-  } finally { await p.stop(); }
+  } finally { await p.stop(1520); }
 });
 
 test('a speed that was chosen before the script had arrived is used', async () => {

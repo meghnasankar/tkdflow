@@ -5,10 +5,21 @@ export const STORE_KEY = 'tkdflow.wordPractice.v1';
 /** The styles that have words here, by their name in an address (?org=). ATA has no list that is open to everyone. */
 export const STYLES = Object.freeze({ wt: 'WT / Kukkiwon', itf: 'ITF' });
 const STYLE_KEY = 'tkdflow.wordStyle.v1';
+/** “Both” in the word list is a choice too, so it is kept: the style of the visitor's belt must not take its place the next time. */
+export const BOTH = 'both';
+const kept = (storage) => { try { return storage.getItem(STYLE_KEY); } catch { return null; } };
 
 /** The style a visitor chose on one of the two word pages, or ''. A browser that keeps nothing has none. */
 export function savedStyle(storage) {
-  try { const org = storage.getItem(STYLE_KEY); return Object.hasOwn(STYLES, org) ? org : ''; } catch { return ''; }
+  const org = kept(storage);
+  return Object.hasOwn(STYLES, org) ? org : '';
+}
+/** The style that a word page begins with when its address names none: the one chosen there before, else that of the visitor's belt (js/lib/my-belt.js).
+    ATA has no words here, so its belts change nothing. `hasBoth`: the page can show both styles, as the word list does. */
+export function firstStyle(storage, belt, { hasBoth = false } = {}) {
+  const chosen = savedStyle(storage);
+  if (chosen || (hasBoth && kept(storage) === BOTH)) return chosen;
+  return Object.hasOwn(STYLES, belt) ? belt : '';
 }
 export function saveStyle(storage, org) {
   try { if (org) storage.setItem(STYLE_KEY, org); else storage.removeItem(STYLE_KEY); } catch { /* the address still has it */ }

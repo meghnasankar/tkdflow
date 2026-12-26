@@ -4,22 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find the mistake: taekwondo stances and kicks — TKDflow</title>
-<meta name="description" content="Two pictures of one taekwondo move: one is right, one has a mistake. Train your eye on WT (Kukkiwon) stances, blocks, punches and kicks.">
+<meta name="description" content="Two pictures of one taekwondo move. Which one has the mistake? Train your eye on WT (Kukkiwon) stances, blocks, punches and kicks.">
 <link rel="canonical" href="https://tkdflow.com/find-the-mistake.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TKDflow">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Find the mistake: taekwondo stances and kicks — TKDflow">
-<meta property="og:description" content="Two pictures of one taekwondo move: one is right, one has a mistake. Train your eye on WT (Kukkiwon) stances, blocks, punches and kicks.">
+<meta property="og:description" content="Two pictures of one taekwondo move. Which one has the mistake? Train your eye on WT (Kukkiwon) stances, blocks, punches and kicks.">
 <meta property="og:url" content="https://tkdflow.com/find-the-mistake.html">
 <meta property="og:image" content="https://tkdflow.com/assets/social/find-the-mistake.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TKDflow: Find the mistake. Two pictures: which one is right? The figure of the lessons in a front stance, beside a card with a question mark and the word “Right?”.">
+<meta property="og:image:alt" content="TKDflow: Find the mistake. Two pictures: which has the mistake? The figure of the lessons in a front stance, beside a card with a question mark and the word “Mistake?”.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tkdflow.com/assets/social/find-the-mistake.jpg">
-<meta name="twitter:image:alt" content="TKDflow: Find the mistake. Two pictures: which one is right? The figure of the lessons in a front stance, beside a card with a question mark and the word “Right?”.">
+<meta name="twitter:image:alt" content="TKDflow: Find the mistake. Two pictures: which has the mistake? The figure of the lessons in a front stance, beside a card with a question mark and the word “Mistake?”.">
 <meta name="theme-color" content="#0D1B2A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -30,6 +30,7 @@
 <!-- /layout:head -->
 <link rel="stylesheet" href="/css/mistake-pairs.css">
 <link rel="stylesheet" href="/css/find-the-mistake.css">
+<link rel="stylesheet" href="/css/full-view.css">
 <script defer src="/js/load-check.js"></script>
 <script type="module" src="/js/pages/find-the-mistake.js"></script>
 </head><body data-page="practice">
@@ -60,7 +61,7 @@
 </header>
 <!-- /layout:header -->
 <main id="main" tabindex="-1">
- <div class="page-hero fm-hero"><div class="container"><p class="section-label on-dark">Practice looking</p><h1>Find the mistake</h1><p>Two pictures of the same move, as WT (Kukkiwon) schools do it. One has a mistake. Which one is right?</p></div></div>
+ <div class="page-hero fm-hero"><div class="container"><p class="section-label on-dark">Practice looking</p><h1>Find the mistake</h1><p>Two pictures of the same move, as WT (Kukkiwon) schools do it. One has a mistake. Can you find it?</p></div></div>
 
  <div class="container content-narrow fm-page" id="fm-page">
   <div class="fm-room">
@@ -75,7 +76,7 @@
      <div class="fm-choice"><input type="radio" name="group" id="fm-hands" value="hands"><label for="fm-hands">Hands</label></div>
      <div class="fm-choice"><input type="radio" name="group" id="fm-kicks" value="kicks"><label for="fm-kicks">Kicks</label></div>
     </fieldset>
-    <p class="fm-submit"><button type="submit" class="btn btn-primary btn-lg" id="fm-start">Start</button></p>
+    <div class="fm-submit fv-row"><button type="submit" class="btn btn-primary btn-lg" id="fm-start">Start</button><button type="button" class="btn btn-secondary btn-lg fv-start" id="fm-start-full"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="sign-full" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fv-word">Start in full screen</span></button></div>
     <p class="fm-few" id="fm-few" role="status"></p>
    </form>
   </div>
@@ -87,6 +88,7 @@
     <li>Each wrong picture has one mistake. Other parts of the body may move a little with it.</li>
     <li>Each rule comes from a text by a taekwondo organization. The list of all pairs names the pages.</li>
     <li>This exercise is about looking. If you can’t see the pictures well, the <a href="/techniques.html#basics">pages of the basic moves</a> say in words what to check.</li>
+    <li>In class, “Full screen” makes the pictures large, and everybody can call out 1 or 2. With a remote for slides, one press shows the answer, and the next press goes on. At the end, one more press starts the next round. In full screen, the back key of the remote shows the last answer again.</li>
     <li>There are no points. Your round stays in this tab until you close it.</li>
    </ul>
    <p id="fm-show-line" hidden><button type="button" class="btn btn-secondary" id="fm-show" aria-expanded="false" aria-controls="fm-every">Show all pairs with their answers</button></p>
@@ -284,7 +286,7 @@
  </div>
 
  <section class="fm-quiz" id="fm-quiz" aria-labelledby="fm-question" hidden>
-  <div class="fm-bar"><p id="fm-count"></p><button type="button" class="fm-leave" id="fm-leave">Stop</button></div>
+  <div class="fm-bar"><p id="fm-count"></p><button type="button" class="fv-button" id="fm-full" data-full><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="sign-full" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path class="sign-close" d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="fv-word">Full screen</span></button><button type="button" class="fm-leave" id="fm-leave">Stop</button></div>
   <h2 id="fm-question" tabindex="-1"></h2>
   <div class="fm-picks" id="fm-picks" role="group" aria-labelledby="fm-question">
    <button type="button" class="fm-pick"><span class="fm-key" aria-hidden="true">1</span><img class="fm-img" width="360" height="450" alt=""><span class="fm-mark"></span></button>
@@ -292,13 +294,14 @@
   </div>
   <div class="fm-after">
    <div class="fm-said" id="fm-said" role="status"></div>
-   <div class="fm-hint" id="fm-hint"><p class="fm-keys">Keys: <kbd>1</kbd> or <kbd>2</kbd> answers, <kbd>Enter</kbd> goes on.</p><p>This exercise is about looking. In words: <a id="fm-words" href="/techniques.html#basics">what to check</a>.</p></div>
+   <div class="fm-hint" id="fm-hint"><p class="fm-keys">Keys: <kbd>1</kbd> or <kbd>2</kbd> answers, <kbd>Enter</kbd> goes on. A remote shows the answer, then goes on. In full screen, its back key shows the last answer again.</p><p>This exercise is about looking. In words: <a id="fm-words" href="/techniques.html#basics">what to check</a>.</p></div>
    <p class="fm-lost" id="fm-lost" hidden>A picture did not arrive. <button type="button" class="btn btn-secondary btn-sm" id="fm-again">Load it again</button></p>
    <div class="fm-told" id="fm-told" hidden><p class="fm-links" id="fm-links"></p><button type="button" class="btn btn-primary fm-next" id="fm-next">Next</button></div>
   </div>
  </section>
 
  <section class="container content-narrow fm-result" id="fm-result" aria-labelledby="fm-result-title" hidden>
+  <button type="button" class="fv-button fv-end" data-full="end"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="sign-close" d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="fv-word">Leave full screen</span></button>
   <h2 id="fm-result-title" tabindex="-1"></h2>
   <p id="fm-result-text"></p>
   <ul class="fm-missed" id="fm-missed" role="list"></ul>
@@ -319,6 +322,7 @@
         <ul>
           <li><a href="/start-here.html">Start here</a></li>
           <li><a href="/first-class.html">Your first class</a></li>
+          <li><a href="/coming-back.html">Back after years</a></li>
           <li><a href="/forms.html">Forms library</a></li>
           <li><a href="/techniques.html">Find a technique</a></li>
           <li><a href="/techniques.html#basics">Basic moves, step by step</a></li>

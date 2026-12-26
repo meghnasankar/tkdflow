@@ -11,12 +11,13 @@ import { copyText } from '../lib/lesson-nav.js';
 import { focusTarget, keepFocus, findKey } from '../lib/focus-keep.js';
 import { createPlannerStore } from '../lib/school-planner.js';
 import { formsUpTo } from '../lib/form-draw.js';
+import { createBeltStore, followBelt } from '../lib/my-belt.js';
 import { titleOf } from '../lib/form-name.js';
 import { downloadCalendar } from '../lib/event-calendar.js';
 import { planCalendar } from '../lib/practice-calendar.js';
 import { qrCode } from '../lib/qr.js';
 import { codePicture } from '../lib/qr-picture.js';
-import { AIMS, DAYS_A_WEEK, MINUTES, MORE_KEY, MOST_PLANS, STORAGE_KEY, USUAL, addDays, addressOf, afterwards, choiceProblem, choiceWords, cleanName, createPlanStore, dayWords, firstDay, isOver, keepsLink, lasting, linkCode, linkOf, listed, localDay, newCode, newPlan, planCode, planOf, planTitle, formsTitle, isDay, practiceDays, readAddress, sameDays, setDone, setLooked, setMarks, dayText, linesOf, shortName, spreadAgain, standWords, topLine, topMarks, usualDays, whereNow } from '../lib/practice-plan.js';
+import { AIMS, DAYS_A_WEEK, MINUTES, MORE_KEY, MOST_PLANS, STORAGE_KEY, USUAL, addDays, addressOf, afterwards, aimOf, choiceProblem, choiceWords, cleanName, createPlanStore, dayWords, firstDay, isOver, keepsLink, lasting, linkCode, linkOf, listed, localDay, newCode, newPlan, planCode, planOf, planTitle, formsTitle, isDay, practiceDays, readAddress, sameDays, setDone, setLooked, setMarks, dayText, linesOf, shortName, spreadAgain, standWords, topLine, topMarks, usualDays, whereNow, withGoal } from '../lib/practice-plan.js';
 
 const $ = (id) => document.getElementById(id);
 const store = createPlanStore();
@@ -65,11 +66,11 @@ let early = '';
 /** The tasks of the day that is due. What was marked in “Test yourself” comes first, also if the day is about something else. */
 function withMarks(view, session) {
   const top = topMarks(view, session);
-  return tasksOf(session, view.choice.aim, { top, line: topLine(top, view.marks || {}, forms) });
+  return tasksOf(session, aimOf(view.choice), { top, line: topLine(top, view.marks || {}, forms) });
 }
 function renderToday(view, plan) {
   const { choice } = view, now = whereNow(plan, today), parts = [];
-  const block = (title, session, ticked) => [h('h3', {}, title), h('p', { class: 'pp-small' }, minutes(session), !session.done && ['. ', h('a', { href: '/warm-up.html' }, 'Warm up'), ' first, and stop if something hurts.']), withMarks(view, session), ticked && !got && tick(session, 'today', 'Done')];
+  const block = (title, session, ticked) => [h('h3', {}, title), h('p', { class: 'pp-small' }, minutes(session), !session.done && !got && ['. ', h('a', { href: '/warm-up.html' }, 'Warm up'), ' first, and stop if something hurts.']), withMarks(view, session), ticked && !got && tick(session, 'today', 'Done')];
   if (choice.date === today) parts.push(h('h3', {}, `Today is your ${AIMS[choice.aim].toLowerCase()}`), h('p', {}, 'Do your form once if you like. If you slip later, go on with the next move.'));
   else if (choice.date && choice.date < today) parts.push(h('h3', {}, 'The day has passed'), h('p', {}, 'Make a new plan when you know what comes next. It takes the place of this one.'));
   else {
@@ -110,7 +111,7 @@ function renderWeeks(view, plan) {
       h('summary', { 'data-fk': `week:${week}` }, h('h3', {}, `Week ${week}`), h('span', {}, `${dayWords(start, { month: 'short', day: 'numeric' })} to ${dayWords(end, { month: 'short', day: 'numeric' })}`), !got && h('span', { class: 'pp-week-done' }, `${done} of ${days.length} done`)),
       h('ol', { class: 'pp-days-list' }, days.map((s, i) => h('li', { class: s.done ? 'pp-day is-done' : 'pp-day' },
         h('div', { class: 'pp-day-head' }, got ? [h('span', { class: 'pp-box', 'aria-hidden': 'true' }), h('strong', {}, short(s.day))] : tick(s, `day:${s.kept ? `kept-${week}-${i}` : s.day}`, [short(s.day), h('span', { class: 'sr-only' }, ', done')]), h('span', { class: 'pp-small' }, minutes(s))),
-        tasksOf(s, view.choice.aim))), week === weeks[weeks.length - 1] && view.choice.date && h('li', { class: 'pp-the-day' }, h('strong', {}, `${short(view.choice.date)}: ${AIMS[view.choice.aim].toLowerCase()}`))));
+        tasksOf(s, aimOf(view.choice)))), week === weeks[weeks.length - 1] && view.choice.date && h('li', { class: 'pp-the-day' }, h('strong', {}, `${short(view.choice.date)}: ${AIMS[view.choice.aim].toLowerCase()}`))));
   }));
 }
 
@@ -122,7 +123,7 @@ function renderPlans() {
   replaceChildren($('pp-plans-list'), kept.map(({ id, plan }) => {
     const { choice } = plan, name = title(plan), button = (words, key, on) => h('button', { type: 'button', class: 'btn btn-secondary btn-sm', 'data-fk': `plan:${id}:${key}`, 'aria-label': `${words}: ${name}`, on: { click: on } }, words);
     return h('li', { class: id === at ? 'pp-plans-one is-open' : 'pp-plans-one', 'aria-current': id === at ? 'true' : null },
-      h('p', {}, h('strong', {}, name), ' ', h('span', { class: 'pp-stands' }, standWords(plan, forms, today)), ' ', h('span', { class: 'pp-small' }, [id === at && 'Open below', choice.name && together(formsTitle(choice, forms)), AIMS[choice.aim] + (choice.date ? `, ${dayWords(choice.date, { month: 'short', day: 'numeric' })}` : '')].filter(Boolean).join(' · '))),
+      h('p', {}, h('strong', {}, name), ' ', h('span', { class: 'pp-stands' }, standWords(plan, forms, today)), ' ', h('span', { class: 'pp-small' }, [id === at && 'Open below', choice.name && together(formsTitle(choice, forms)), AIMS[aimOf(choice)] + (choice.date ? `, ${dayWords(choice.date, { month: 'short', day: 'numeric' })}` : choice.goal ? ', no date yet' : '')].filter(Boolean).join(' · '))),
       h('p', { class: 'pp-plans-do' }, id !== at && button('Open', 'open', () => openPlan(id)), button('Print', 'print', () => printOne(id)), button('Copy link', 'copy', (e) => copyLink(plan, name, e.target.closest('li'))), button('Delete', 'delete', () => remove(id))));
   }));
 }
@@ -140,7 +141,7 @@ function renderPaper(view, { sessions }) {
   const { choice } = view, link = location.origin + location.pathname + linkOf(view, { marks: false }), code = link === onPaper ? null : qrCode(link);
   if (link !== onPaper) replaceChildren($('pp-code'), code && code.length <= FINEST && [codePicture(code, 'pp-code-svg', 'QR code with the link to this plan'), h('p', {}, 'Point a phone’s camera here to open this plan.')]);
   onPaper = link;
-  const used = new Set(sessions.flatMap((s) => linesOf(s.tasks, forms, choice.aim).flatMap(lasting)).filter((piece) => piece.href).map((piece) => piece.href.split(/[?#]/)[0]));
+  const used = new Set(sessions.flatMap((s) => linesOf(s.tasks, forms, aimOf(choice)).flatMap(lasting)).filter((piece) => piece.href).map((piece) => piece.href.split(/[?#]/)[0]));
   const where = PLACES.filter(([page]) => [...used].some((path) => (page ? path.startsWith(page) : of(path.slice(1, -5))))).map(([, words]) => words);
   $('pp-paper').textContent = `This plan was made at tkdflow.com/practice-plan.html.${where.length ? ` Where to find what it names: ${where.join('; ')}.` : ''}`;
 }
@@ -154,6 +155,7 @@ function renderPlan() {
   shown = plan;
   replaceChildren($('pp-plan-title'), h('span', { class: 'pp-whose' }, got ? 'A plan somebody sent you: ' : 'Your plan: '), title(view));
   $('pp-sum').textContent = choiceWords(view.choice, plan.sessions.find((s) => !s.kept)?.day ?? view.start, forms).replace(/(\d) (forms?|days|minutes)/g, '$1\u00a0$2').replace(/(Taegeuk) (?=\d)/g, '$1\u00a0');
+  $('pp-warm').hidden = !got; $('pp-undated').hidden = Boolean(got) || !view.choice.goal || isOver(mine, today, forms);
   $('pp-blank').hidden = Boolean(view.choice.name);
   $('pp-got').hidden = !got;
   const moved = got && began && view.choice.from !== began;   // it starts today, although the one who sent it began before
@@ -219,6 +221,12 @@ function spread() {
 /* ---------- the choices ---------- */
 
 const emptyDraft = () => ({ forms: {}, aim: 'test', date: '', from: today, days: usualDays(today), minutes: USUAL.minutes });
+/** Without a plan and without a link the form of the belt that somebody has chosen on this site stands there first. It is a guess, and says so (sayCount).
+    For a belt whose form has no lesson nothing is chosen: a plan with the form before it as new would be a wrong one. */
+function firstDraft(begin = emptyDraft()) {
+  const id = Object.keys(begin.forms).length ? '' : createBeltStore().read()?.form;
+  return id && of(id) ? { ...begin, forms: { [id]: 'new' } } : begin;
+}
 const boxes = (id) => [...$(id).querySelectorAll('input')];
 
 /** Nobody has to answer: before the button stands what the plan does without an answer. */
@@ -240,8 +248,8 @@ function renderStates() {
 function renderAim() {
   $('pp-date-field').hidden = draft.aim === 'none'; $('pp-nodate').hidden = draft.aim !== 'none'; sayDate();
 }
-/** On an iPhone an empty date box shows nothing, not even day and month: until there is a day in it, words say what it is for. */
-function sayDate() { $('pp-date-hint').hidden = draft.aim === 'none' || Boolean($('pp-date').value); }
+/** On an iPhone an empty date box shows nothing, not even day and month: until there is a day in it, words say what it is for. A date that is only half there is not an empty box. */
+function sayDate() { $('pp-date-hint').hidden = draft.aim === 'none' || Boolean($('pp-date').value) || halfDate(); }
 /** How many days, and which one is the first. The day to start on may not be a practice day. */
 function sayDays() {
   const next = chosen(), usable = !goesOn() && isDay(next.from) && next.from >= today, first = usable && practiceDays(isDay(next.date) && next.date > next.from ? next : { ...next, aim: 'none' }, next.from)[0];
@@ -305,7 +313,7 @@ function chooseDay(box) {
   draft.days = days; ownDays = true; sayDays();
 }
 
-const PROBLEMS = { forms: ['Choose at least one form first.', 'pp-form'], date: ['Choose the date, or “No date”.', 'pp-date'], past: ['This day has passed. Choose a day that is still to come.', 'pp-date'], today: ['That is today. Choose a later day, or “No date”.', 'pp-date'], far: ['That is more than a year away. Choose “No date” for now.', 'pp-date'], days: ['Choose 2 to 6 days a week.', 'pp-day-1'],
+const PROBLEMS = { forms: ['Choose at least one form first.', 'pp-form'], date: ['This date is not complete. It needs the month, the day and all four numbers of the year. If you do not know the day yet, delete what is in the box.', 'pp-date'], past: ['This day has passed. Choose a day that is still to come.', 'pp-date'], today: ['That is today. Choose a later day, or “No date”.', 'pp-date'], far: ['That is more than a year away. Choose “No date” for now.', 'pp-date'], days: ['Choose 2 to 6 days a week.', 'pp-day-1'],
   begun: ['The first day has passed. Choose today or a later day.', 'pp-from'], late: ['That first day is more than a year away. Choose an earlier one.', 'pp-from'], order: ['The plan has to start before the day itself. Choose an earlier first day.', 'pp-from'] };
 /** Are the choices those of the open plan? Not for one more plan, and not when its day has passed. */
 const changing = () => Boolean(mine && !adding && !isOver(mine, today, forms));
@@ -315,11 +323,13 @@ const begun = () => changing() && planOf(mine, forms).sessions.some((s) => s.don
 const goesOn = () => begun() && mine.choice.from <= today;
 /** The first day of a plan that is being changed, if it has passed and nothing is checked off: it may stay. A teacher checks off nothing, and the class goes on. */
 const ownStart = () => (changing() && !begun() && firstDay(mine) < today ? firstDay(mine) : '');
-/** The choices as they stand in the fields. */
+/** The choices as they stand in the fields. Nobody has to give a date: a test or a tournament without one is a plan without a date that still says what it is for. */
 function chosen() {
   const { name, ...rest } = draft, typed = cleanName($('pp-name').value);
-  return { ...rest, date: draft.aim === 'none' ? '' : $('pp-date').value, from: goesOn() ? firstDay(mine) : $('pp-from').value || today, ...(typed && { name: typed }) };
+  return withGoal({ ...rest, date: draft.aim === 'none' ? '' : $('pp-date').value, from: goesOn() ? firstDay(mine) : $('pp-from').value || today, ...(typed && { name: typed }) });
 }
+/** A date that is typed only half has no value, like an empty box. The browser knows the difference, and whoever began to type wants a plan with a date. */
+const halfDate = () => draft.aim !== 'none' && Boolean($('pp-date').validity?.badInput);
 /** Before the button: what happens to the days, as soon as a choice changes them and some are checked off. */
 function sayAgain() {
   const next = begun() && chosen(), again = Boolean(next) && !sameDays(next, before);
@@ -336,8 +346,9 @@ function tellProblem(text, field) {
 function make(event) {
   event.preventDefault();
   today = localDay();
-  const next = chosen(), change = changing(), rename = change && sameDays(next, before), [text, field] = PROBLEMS[choiceProblem({ ...next, from: rename || goesOn() || next.from === ownStart() ? today : next.from }, today)] || [];
-  tellProblem(text || '', field);
+  const next = chosen(), change = changing(), rename = change && sameDays(next, before);
+  const [text, field] = PROBLEMS[choiceProblem({ ...next, from: rename || goesOn() || next.from === ownStart() ? today : next.from }, today) || (halfDate() ? 'date' : '')] || [];
+  tellProblem(text || '', field); sayDate();
   if (field) { $(field).focus(); return; }
   if (adding && !store.free()) { tellProblem('This browser already keeps six plans. Go back to the plan and delete one first.'); return; }
   let words = '';
@@ -369,17 +380,17 @@ function make(event) {
 function show(part, { focus = true } = {}) {
   $('pp-plan').hidden = part !== 'plan'; $('pp-setup').hidden = part !== 'setup'; $('pp-separate-row').hidden = true;
   if (part === 'plan') adding = false;
-  document.documentElement.classList.toggle('plan-kept', part === 'plan' && !got);   // js/plan-early.js
+  document.documentElement.classList.toggle('plan-kept', part === 'plan');   // js/plan-early.js
   forgetLink(); say('');
   if (part === 'plan') renderPlan(); else fillSetup();
   if (!focus) return;
   const heading = $(part === 'plan' ? 'pp-plan-title' : 'pp-setup-title');
   focusTarget(heading); heading.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
-/** The choices of the own plan, to change them. After its day they are the beginning of the next plan. */
+/** The choices of the own plan as the fields show them, to change them. After its day they are the beginning of the next plan. */
 function ownDraft() {
   const over = isOver(mine, today, forms);
-  return { ...mine.choice, forms: over ? afterwards(mine, forms) : { ...mine.choice.forms }, date: over ? '' : mine.choice.date, days: [...mine.choice.days], from: firstDay(mine) };
+  return { ...mine.choice, aim: aimOf(mine.choice), forms: over ? afterwards(mine, forms) : { ...mine.choice.forms }, date: over ? '' : mine.choice.date, days: [...mine.choice.days], from: firstDay(mine) };
 }
 /** A link that only names a form or a purpose, opened by somebody who has a plan: the plan stays, and a form that is not in it is offered in addition. */
 function besideOwn({ choice, over }) {
@@ -389,8 +400,8 @@ function besideOwn({ choice, over }) {
     say(over ? 'The day in the link has passed. This is your own plan.' : 'You already have a plan, and this is it. To plan for something else, press “Make another plan”.');
     return;
   }
-  const alone = { ...emptyDraft(), ...choice }, room = store.free() > 0;
-  draft = ownDraft(); before = ownDraft();
+  const alone = { ...emptyDraft(), ...choice, aim: aimOf(choice) }, room = store.free() > 0;
+  draft = ownDraft(); before = withGoal(ownDraft());
   for (const id of added) draft.forms[id] = choice.forms[id];
   guessed = new Set(added.filter((id) => choice.forms[id] === 'new'));
   $('pp-over').textContent = `You already have a plan. ${listed(added.map((id) => shortName(of(id))))} ${added.length === 1 ? 'is' : 'are'} added to its forms here. Press “Change my plan” to keep that,${room ? ' “Make a separate plan” to plan it by itself,' : ''} or “Back to the plan” to leave it as it was.`;
@@ -416,10 +427,15 @@ function openPlan(id, options) {
 function change() {
   if (mine) latest();
   adding = false;
-  draft = mine ? ownDraft() : emptyDraft(); before = mine && ownDraft();
-  guessed = new Set(); ownDays = Boolean(mine);
+  draft = mine ? ownDraft() : firstDraft(); before = mine && withGoal(ownDraft());
+  guessed = mine ? new Set() : guessOf(draft); ownDays = Boolean(mine);
   $('pp-over').hidden = true;
   show('setup');
+}
+/** The choices of a plan that has no date yet, at the box for it. */
+function addDate() {
+  change();
+  $('pp-date').focus({ preventScroll: true }); $('pp-date-field').scrollIntoView({ block: 'center', behavior: 'instant' });
 }
 function useGot() {
   if (!store.free() && store.state !== 'refused') { redraw(); return; }   // another tab has made the sixth plan in the meantime
@@ -490,7 +506,7 @@ function listen() {
   $('pp-days').addEventListener('change', ({ target }) => chooseDay(target));
   $('pp-minutes').addEventListener('change', ({ target }) => { draft.minutes = MINUTES.find((n) => n === Number(target.value)) || USUAL.minutes; });
   $('pp-back').addEventListener('click', () => show('plan'));
-  $('pp-change').addEventListener('click', change); $('pp-delete').addEventListener('click', () => remove()); $('pp-another').addEventListener('click', () => another()); $('pp-another-list').addEventListener('click', () => another()); $('pp-separate').addEventListener('click', () => another(separate));
+  $('pp-change').addEventListener('click', change); $('pp-add-date').addEventListener('click', addDate); $('pp-delete').addEventListener('click', () => remove()); $('pp-another').addEventListener('click', () => another()); $('pp-another-list').addEventListener('click', () => another()); $('pp-separate').addEventListener('click', () => another(separate));
   $('pp-got-began').addEventListener('click', () => {   // the days of the one who sent it, or from today
     const sent = got.choice.from === began;
     got = newPlan({ ...got.choice, from: sent ? today : began }, got); openWeeks = null; redraw();
@@ -513,7 +529,7 @@ function listen() {
       $('pp-back').hidden = !mine; sayAgain(); return;
     }
     if (at !== had) openWeeks = null;
-    if (got || mine) redraw(); else { draft = emptyDraft(); show('setup', { focus: false }); }
+    if (got || mine) redraw(); else { draft = firstDraft(); guessed = guessOf(draft); show('setup', { focus: false }); }
   });
   // The page was open over midnight, or comes back from the browser's memory.
   const again = () => {
@@ -536,7 +552,8 @@ async function start() {
   take(wanted);
   if (mine && wanted) { if (at !== kept[0].id) store.save(mine, at); history.replaceState(null, '', location.pathname); }
   const asked = readAddress(location.search + location.hash, today), notes = [store.state === 'broken' && 'The plan kept in this browser cannot be read. Make a new one, and it takes its place.', asked?.over && 'The day in this link has passed. Choose a new one.'].filter(Boolean);
-  draft = asked ? { ...emptyDraft(), ...asked.choice } : emptyDraft();
+  draft = asked ? { ...emptyDraft(), ...asked.choice, aim: aimOf(asked.choice) } : emptyDraft();
+  if (!kept.length) draft = firstDraft(draft);
   guessed = guessOf(draft);
   $('pp-over').textContent = notes.join(' '); $('pp-over').hidden = !notes.length;
   $('pp-wait').hidden = true;
@@ -561,3 +578,4 @@ async function start() {
   show(got || (mine && !asked) ? 'plan' : 'setup', { focus: false });
 }
 start();
+followBelt();

@@ -35,6 +35,7 @@ const full=()=>browser({
  'tkdflow.beltTestPlan.v1':{version:1,contexts:{any:['ask-form'],'tournament:koryo':['watch','stop']}},
  'tkdflow.tournamentChecklist.v1':{version:1,contexts:{'all:both':['bring-water']}},
  'tkdflow.schoolForms.v1':{version:1,rev:3,levels:[{id:'a',label:'White belt',forms:[{id:'b',lesson:'taegeuk-1'},{id:'c',name:'Our own form'}]}]},
+ 'tkdflow.myBelt.v1':{belt:'wt-green-blue',form:'taegeuk-3'},
  'tkdflow.player.v1':{speed:0.5},'tkdflow.wordStyle.v1':'itf','sb-xyz-auth-token':{access_token:'SECRET'},
 });
 const hashOf=link=>link.slice(link.indexOf('#'));
@@ -54,7 +55,7 @@ test('everything of one browser arrives in an empty one, and nothing of the acco
  assert.ok(results.every(r=>!r.failed&&!r.gone&&!r.full&&!r.same),JSON.stringify(results));
  assert.deepEqual([...to.map.keys()].sort(),[...TAKEN].sort());
  assert.deepEqual(to.get('tkdflow.learning.browser.v1'),from.get('tkdflow.learning.browser.v1'));
- for(const key of ['tkdflow.formDays.v1','tkdflow.wordPractice.v1','tkdflow.refereePractice.v1','tkdflow.beltTestPlan.v1','tkdflow.tournamentChecklist.v1'])assert.deepEqual(to.get(key),from.get(key),key);
+ for(const key of ['tkdflow.formDays.v1','tkdflow.wordPractice.v1','tkdflow.refereePractice.v1','tkdflow.beltTestPlan.v1','tkdflow.tournamentChecklist.v1','tkdflow.myBelt.v1'])assert.deepEqual(to.get(key),from.get(key),key);
  assert.deepEqual(createPlanStore(to.source).all(),createPlanStore(from.source).all());
  const names=b=>createPlannerStore(b.source).load().list.levels.map(l=>[l.label,l.forms.map(f=>f.lesson||f.name)]);assert.deepEqual(names(to),names(from));
  const saved=[...createSavedStore(to.source).read().values()];assert.deepEqual(saved.map(e=>[e.id,e.name,e.start]),[one,two].map(e=>[e.id,e.name,e.start]));
@@ -65,9 +66,26 @@ test('everything of one browser arrives in an empty one, and nothing of the acco
 });
 
 test('what the link holds is said part by part, and a browser with nothing has no part',()=>{
- assert.deepEqual(contents(sent(full()),forms).map(c=>c.text),['3 forms: Taegeuk 1, Koryo, Chon-Ji','Days checked off under “Learn it part by part” in 1 lesson','2 practice plans: “Ben”; Koryo, with gaps','2 saved events','2 Korean words to practice','Referee practice: 2 answers','Belt test checklist: 3 checkmarks','First tournament checklists: 1 checkmark','My school’s forms: 1 level, 2 forms']);
+ assert.deepEqual(contents(sent(full()),forms).map(c=>c.text),['3 forms: Taegeuk 1, Koryo, Chon-Ji','Days checked off under “Learn it part by part” in 1 lesson','2 practice plans: “Ben”; Koryo, with gaps','2 saved events','2 Korean words to practice','Referee practice: 2 answers','Belt test checklist: 3 checkmarks','First tournament checklists: 1 checkmark','My school’s forms: 1 level, 2 forms','Belt: green with a blue stripe (WT), with Taegeuk 3']);
  assert.deepEqual(collect(browser().source),{});
  assert.deepEqual(collect(()=>{throw new Error('SecurityError');}),{});
+});
+
+test('the belt goes along: alone it is enough for a link, another belt here stays, and nonsense is no belt',()=>{
+ const BELT='tkdflow.myBelt.v1',told=(belt)=>browser({[BELT]:belt}),lines=(from,to)=>resultLines(addAll(sent(from),lists,to.source)).map(l=>[l.name,l.href,l.text]);
+ const green=told({belt:'wt-green'});assert.deepEqual(collect(green.source),{wears:['wt-green']});assert.deepEqual(contents(sent(green),forms),[{part:'wears',text:'Belt: green (WT)'}]);
+ let to=browser();assert.deepEqual(lines(green,to),[['Belt',undefined,'remembered here now']]);assert.deepEqual(to.get(BELT),{belt:'wt-green'});assert.deepEqual(lines(green,to),[['Belt',undefined,'the same one is here already']]);
+ to=told({belt:'itf-blue'});assert.deepEqual(lines(green,to),[['Belt',undefined,'not changed, because this browser has another one']]);assert.deepEqual(to.get(BELT),{belt:'itf-blue'});
+ to=told({belt:'wt-green',form:'taegeuk-4'});lines(green,to);assert.deepEqual(to.get(BELT),{belt:'wt-green',form:'taegeuk-4'},'the form of this school stays');
+ // The school's own form goes along to the same belt, but it does not take the place of another own form.
+ const own=told({belt:'wt-green',form:'taegeuk-4'});assert.deepEqual(contents(sent(own),forms),[{part:'wears',text:'Belt: green (WT), with Taegeuk 4'}]);
+ for(const [here,text,after] of [[null,'remembered here now','taegeuk-4'],[{belt:'wt-green'},'the form that your school uses for it is remembered here now','taegeuk-4'],[{belt:'wt-green',form:'taegeuk-4'},'the same one is here already','taegeuk-4'],
+  [{belt:'wt-green',form:'taegeuk-2'},'not changed, because this browser has another one','taegeuk-2'],[{belt:'wt-blue'},'not changed, because this browser has another one',undefined]]){
+  to=here?told(here):browser();assert.deepEqual(lines(own,to),[['Belt',undefined,text]],JSON.stringify(here));assert.equal(to.get(BELT).form,after);
+ }
+ const camo=told({belt:'ata-camo'});assert.deepEqual(contents(sent(camo),forms).map(c=>c.text),['Belt: camo (ATA)'],'a belt without a lesson too');
+ for(const wears of [['wt-gold'],['__proto__'],'wt-green',7,[],[['wt-green']],{0:'wt-gold'}])assert.equal(tidy({wears}).wears,null,JSON.stringify(wears));assert.equal(tidy({wears:['wt-green','chon-ji']}).wears.form,'taegeuk-3');
+ const shut={source:()=>({getItem:()=>null,setItem(){throw new Error('full');},removeItem(){}})};assert.deepEqual(resultLines(addAll(sent(green),lists,shut.source)).map(l=>l.text),['this browser did not keep it']);
 });
 
 test('two different states: the later place and date win, marks and saved forms stay, and nothing here is lost',()=>{
@@ -155,8 +173,8 @@ test('what does not fit in a link goes into a file, and the file is read like a 
 
 test('a browser that keeps nothing says so for each part, and what is refused is not called added',()=>{
  const refused=()=>{throw new Error('SecurityError');},data=sent(full()),results=addAll(data,lists,refused);
- assert.equal(results.length,9);assert.ok(results.every(r=>r.failed),JSON.stringify(results.filter(r=>!r.failed)));
- assert.ok(resultLines(results).every(l=>l.text==='this browser did not keep them'));
+ assert.equal(results.length,10);assert.ok(results.every(r=>r.failed),JSON.stringify(results.filter(r=>!r.failed)));
+ assert.ok(resultLines(results).every(l=>l.text===`this browser did not keep ${l.name==='Belt'?'it':'them'}`));
  assert.deepEqual(resultLines([{part:'plans',added:1,updated:0,same:2,full:1,gone:0,failed:false}])[0].text,'1 added, 2 here already, 1 not added: a browser keeps 6 plans. Delete one, then take them along again');
 });
 

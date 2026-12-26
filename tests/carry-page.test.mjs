@@ -37,6 +37,14 @@ test('a link asks first and keeps nothing; “Add to this device” adds, says w
   assert.ok(env.doc.activeElement===env.got.querySelector('h2'),'the answer gets the focus');
  }finally{env.restore();}
 });
+test('a belt that is not taken, because this browser has another one: the heading does not say that everything is here',async()=>{
+ const belt=id=>PREFIX+lettersOf({wears:[id]}),KEPT='tkdflow.myBelt.v1';
+ for(const [here,title,line] of [['itf-green','Nothing was added',/Belt: not changed, because this browser has another one/],['wt-green','Everything is here already',/Belt: the same one is here already/]]){
+  const env=await open(belt('wt-green'));
+  try{localStorage.setItem(KEPT,JSON.stringify({belt:here}));await env.press('Add to this device');assert.equal(env.got.querySelector('h2').textContent,title);assert.match(env.got.textContent,line);assert.equal(JSON.parse(localStorage.getItem(KEPT)).belt,here);}
+  finally{env.restore();}
+ }
+});
 test('“No, thanks” keeps nothing, and the address no longer holds the data',async()=>{
  const env=await open(LINK);
  try{await env.press('No, thanks');assert.deepEqual(env.kept(),[]);assert.equal(localStorage.getItem('tkdflow.practicePlan.v1'),null);assert.equal(location.hash,'');assert.equal(env.got.hidden,true);assert.ok(!env.main.classList.contains('is-asked'));}

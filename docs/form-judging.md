@@ -1,6 +1,6 @@
 # Common mistakes, and what judges look at (`data/form-judging.json`)
 
-Each lesson has a closed part "Common mistakes, and what judges look at" (`#judged`), its text version has the same part below the poses, and the first-tournament guide has what counts in every form. All three are made from `data/form-judging.json` by `scripts/form-judging.mjs`, which `scripts/sync-layout.mjs` and `scripts/build-companions.mjs` use. `npm run sync` writes them, `npm run check` finds stale ones.
+Each lesson has a closed part "Common mistakes, and what judges look at" (`#judged`), its text version has the same part below the poses, and the first-tournament guide has what counts in every form (its ITF part only as long as no organization is chosen there, because ITF is none of its four). All three are made from `data/form-judging.json` by `scripts/form-judging.mjs`, which `scripts/sync-layout.mjs` and `scripts/build-companions.mjs` use. `npm run sync` writes them, `npm run check` finds stale ones.
 
 ## A point
 

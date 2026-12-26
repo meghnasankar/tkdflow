@@ -631,11 +631,28 @@ test('ATA and ATU have their full names on the card and in the filter; an event 
  for(const file of ['competitions.html','js/pages/events.js','js/pages/search.js','js/lib/saved-events.js','scripts/build-event-pages.mjs'])assert.doesNotMatch(readFileSync(new URL(`../${file}`,import.meta.url),'utf8'),/Dates TBA|[Dd]ates to be announced/,file);
 });
 
+test('“kids sparring” finds nothing, and one press searches without the word that the list cannot answer; “local” is not near you, and the page says so',async()=>{
+ const winter=()=>{clock=Date.parse('2026-12-26T12:00:00Z');};   // the last event with “Kids” in its name is over
+ winter();const env=await page({search:'?q=kids+sparring'});
+ try{
+  assert.equal(env.cards().length,0);const again=env.key('events:rest');assert.match(again.textContent,/^See \d+ events? for “sparring”$/);const count=Number(again.textContent.match(/\d+/)[0]);assert.ok(count>0);
+  assert.match(env.list.textContent,/which ages may enter\. Look without that word, and ask the organizer\./);
+  again.focus();again.click();await settle(4);
+  assert.ok(env.cards().length>0);assert.equal(env.doc.getElementById('ev-q').value,'sparring');assert.equal(env.location.search,'?q=sparring');assert.match(env.doc.getElementById('events-summary').textContent,new RegExp(`of ${count} matching`));
+  assert.notEqual(env.doc.activeElement,env.doc.body,'the button is gone, and the keyboard is still in the list');
+ }finally{await cleanup(env);}
+ for(const [q,said] of [['local+tournament',true],['tournament',false]]){const one=await page({search:`?q=${q}`});try{assert.ok(one.cards().length>0);assert.equal(/“Local” finds the local and regional events of every country\. For those near you, type your state or city\./.test(one.doc.getElementById('events-summary').textContent),said,q);}finally{await cleanup(one);}}
+});
 test('nothing found: the page says what was not found and what may help, and offers all dates only where they have more',async()=>{
  const at=async(search,then)=>{const env=await page({search});try{assert.equal(env.cards().length,0,search);await then(env,env.list.textContent);}finally{await cleanup(env);}};
  await at('?q=43215',(env,text)=>{assert.match(text,/Nothing found for “43215”\. The list has no ZIP codes\. Type a state or a city/);assert.equal(env.key('events:all-dates'),undefined);assert.ok(env.key('events:clear'));});
  await at('?q=beginner',(env,text)=>{assert.match(text,/doesn’t say which events take beginners/);assert.equal(env.key('events:beginner').getAttribute('href'),'/first-tournament.html#ft-parents-beginner');assert.equal(env.key('events:all-dates'),undefined);});
  assert.match(readFileSync(new URL('../first-tournament.html',import.meta.url),'utf8'),/<h3 id="ft-parents-beginner">May a beginner enter\?<\/h3>/);
+ // The other words of parents: what the list does not say, and the place in the guide that does.
+ const guide=readFileSync(new URL('../first-tournament.html',import.meta.url),'utf8');
+ for(const [q,said,key,id] of [['kids',/Nothing found for “kids”\. The list doesn’t say which ages may enter\. Search for a state or a city, and ask the organizer\./,'age','ft-parents'],['yellow+belt',/doesn’t say which events take beginners/,'beginner','ft-parents-beginner'],['free',/The list has no prices\./,'cost','ft-parents-cost'],
+  ['small+tournament',/doesn’t say how big an event is\. Ask your school/,'size','ft-levels-local'],['tickets',/has nothing for spectators\. The tournament guide has a part for parents\./,'family','ft-parents']])
+  {clock=Date.parse('2026-12-26T12:00:00Z');await at(`?q=${q}`,(env,text)=>{assert.match(text,said,q);assert.doesNotMatch(text,/Check the spelling|among these dates/,q);assert.equal(env.key(`events:${key}`).getAttribute('href'),`/first-tournament.html#${id}`,q);assert.ok(guide.includes(`id="${id}"`),id);assert.equal(env.key('events:rest'),undefined,'nothing else was asked');});}
  await at('?q=xyzzy',(env,text)=>{assert.match(text,/Nothing found for “xyzzy”\. Check the spelling/);assert.doesNotMatch(text,/combination|all dates/);});
  await at('?q=xyzzy&country=United+States',(env,text)=>assert.match(text,/with the filters you chose\. Remove a filter above\./));
  // Over already: all dates have it, and the button leads there.

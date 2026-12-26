@@ -6,6 +6,7 @@ import { CLASHES, EXTRA, KINDS, NOT_ASKED, ROUND, STANCES, STYLES, TECHNIQUES, c
 import { FILE, LEFT_OUT, buildMoveQuiz, render, saysName } from '../scripts/build-move-quiz.mjs';
 import { anglesOf, lessonMotion, loadClip, timeline } from '../js/animation/move-clip.js';
 import { createFormMotion } from '../js/animation/form-motion.js';
+import { IMPACT, driveStart } from '../js/animation/technique-timing.js';
 import { lessonPoses } from '../scripts/build-technique-index.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -129,17 +130,35 @@ test('a wrong name leads to a pose that shows it, in the same style and if possi
 });
 
 const lesson = async (id) => createFormMotion(JSON.parse(read(`data/lessons/${id}.json`)));
+const places = (pose) => JSON.stringify([pose.pelvis, pose.arms, pose.legs], (key, x) => (typeof x === 'number' ? Math.round(x * 1e6) + 0 : x));
 test('one movement by itself is exactly the lesson’s movement, and ends in its finished pose', async () => {
   const motion = await lesson('koryo');
-  for (const n of [2, 4, 16, 30]) {
-    const clip = await loadClip({ form: 'koryo', n, turn: 45 }, lesson), { start, duration } = motion.CHAPTERS[n - 1];
-    for (let i = 0; i <= 8; i++) {
-      const a = clip.sample(duration * i / 8), b = motion.poseAtTime(start + duration * i / 8);
-      const places = (pose) => JSON.stringify([pose.pelvis, pose.arms, pose.legs], (key, x) => (typeof x === 'number' ? Math.round(x * 1e6) + 0 : x));
-      assert.equal(places(a), places(b), `koryo ${n}, ${i}/8`);
-    }
-    assert.equal(clip.duration, duration); assert.equal(clip.facing, motion.referencePlans[n - 1].after.facing);
+  for (const n of [2, 4, 16, 30]) for (const landed of [false, true]) {   // 4 is a kick straight out of a kick: in the quiz it begins where the leg is folded
+    const clip = await loadClip({ form: 'koryo', n, turn: 45, landed }, lesson), { start, duration } = motion.CHAPTERS[n - 1];
+    for (let i = 0; i <= 8; i++) assert.equal(places(clip.sample(clip.duration * i / 8)), places(motion.poseAtTime(start + clip.from + clip.duration * i / 8)), `koryo ${n}, ${i}/8`);
+    assert.equal(clip.from > 0, landed && n === 4); assert.equal(clip.duration, duration - clip.from); assert.equal(clip.facing, motion.referencePlans[n - 1].after.facing);
   }
+});
+
+test('in the quiz no figure begins in the kick before: both feet are on the floor when a block, a strike or a stance is asked, and all of the technique is still to come', async () => {
+  const stands = ({ ankle, pitch = 0 }) => Math.min(ankle[1], ankle[1] - Math.sin(pitch * Math.PI / 180) * .16) < .1, long = ({ hip, ankle }) => Math.hypot(...hip.map((x, i) => x - ankle[i]));
+  let seen = 0, legs = 0;
+  for (const form of new Set(all.map((q) => q.move.form))) {
+    const motion = form === 'taegeuk-1' ? await import('../js/animation/taegeuk-1-motion.js') : await lesson(form), read = async () => motion;
+    for (const n of new Set(all.filter((q) => q.move.form === form).map((q) => q.move.n))) {
+      const plan = motion.referencePlans[n - 1]; if (!plan.lands && !plan.onOneLeg) continue;   // (the others begin on both feet anyway)
+      const clip = await loadClip({ form, n, landed: true }, read), first = clip.sample(0).legs, up = ['left', 'right'].filter((side) => !stands(first[side])), asked = all.filter((q) => q.move.form === form && q.move.n === n), { start, duration } = motion.CHAPTERS[n - 1]; seen++;
+      if (up.length) {
+        legs++; for (const q of asked) assert.ok(q.kind === 'kick' || q.answer === 'one-leg stance', `${q.id}: ${q.answer} begins on one leg`);
+        assert.ok(long(first[up[0]]) < .72, `${form}:${n} begins with a leg that is folded, not with the end of a kick`);
+      }
+      assert.equal(places(clip.sample(clip.duration)), places(motion.movementSampler(n - 1)(start + duration)), `${form}:${n} ends as in the lesson`);
+      assert.ok(clip.from <= duration * (plan.leap ? 1 : driveStart(duration, 1, !!plan.kick, IMPACT)), `${form}:${n} shows the technique from its start`); assert.ok(clip.time.finish > 2.5, 'and slowly');
+      for (let s = 0, last = null; s < .5; s += 1 / 30) { const { pelvis } = clip.sample(clip.time.at(s)); if (last) assert.ok(Math.hypot(...pelvis.map((x, i) => x - last[i])) < .06, `${form}:${n} no jump at ${s.toFixed(2)}`); last = pelvis; }
+    }
+  }
+  assert.ok(seen > 110, `${seen} of them`); assert.ok(legs < 20, `${legs} begin on one leg because that is the move`);
+  assert.match(read('js/pages/move-quiz.js'), /loadClip\(\{[^}]*landed: true \}\)/); assert.doesNotMatch(read('js/pages/basic.js'), /landed/, 'the page of a technique says in words what its figure comes from');
 });
 
 test('the technique runs at half speed, then the finished pose stands', () => {

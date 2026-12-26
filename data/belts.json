@@ -1,10 +1,11 @@
 {
-  "about": "The belts of three styles in order, from white to black. scripts/build-belts.mjs writes them into belts.html and the meanings of the ITF colors into belt-test.html too. A row has a color, the color of its stripe, the grade and what is learned at that belt: `forms` are ids of data/forms.json (tests/belts.test.mjs compares both), `later` are forms without a lesson here. `sources` of a style are the papers that give its order.",
+  "about": "The belts of three styles in order, from white to black. scripts/build-belts.mjs writes them into belts.html and the meanings of the ITF colors into belt-test.html too. A row has a color, the color of its stripe, the grade and what is learned at that belt: `forms` are ids of data/forms.json (tests/belts.test.mjs compares both), `later` are forms without a lesson here; `elsewhere` says where the organization tells of them and what one finds there, if a form has no `sheet` of its own among the sources. `sources` of a style are the papers that give its order.",
   "checked": "2026-12-24",
   "styles": [
     {
       "id": "wt",
       "form": "Form",
+      "elsewhere": { "source": "kukkiwon-poomsae", "short": "Kukkiwon’s pages", "title": "Kukkiwon’s poomsae pages", "has": "tell what their names mean." },
       "sources": ["british", "germany", "usatkd"],
       "belts": [
         { "color": "white", "grade": "10th geup", "text": "First movements. Some schools already start", "forms": ["taegeuk-1"] },
@@ -33,6 +34,7 @@
     {
       "id": "itf",
       "form": "Pattern",
+      "elsewhere": { "source": "itf-patterns", "short": "ITF’s table, PDF", "title": "ITF’s chapter on patterns (PDF)", "has": "explains its name, but not the movements." },
       "sources": ["itf-bylaws", "itf-patterns", "itf-ukraine"],
       "belts": [
         { "color": "white", "grade": "10th gup", "text": "No pattern yet: punches and blocks in four directions" },
@@ -62,6 +64,7 @@
     {
       "id": "ata",
       "form": "Form",
+      "elsewhere": { "source": "ata-rules", "short": "ATA’s rules", "title": "ATA’s tournament rules", "has": "name it." },
       "sources": ["ata-rules", "ata-kids", "ata-1", "ata-2", "ata-3", "ata-4", "ata-5", "ata-6", "ata-7", "ata-8", "ata-9"],
       "belts": [
         { "color": "white", "grade": "9th grade", "forms": ["songahm-1"] },
@@ -91,6 +94,7 @@
   "sources": {
     "kukkiwon-regulations": { "title": "Kukkiwon: Taekwondo Promotion Test Regulations", "more": "May 8, 2026, in Korean, Articles 3 and 5", "url": "https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=27&boardNo=966" },
     "kukkiwon-rules": { "title": "Kukkiwon: Promotion Test Rules", "more": "June 1, 2026, in Korean, Table 1 (page 21)", "url": "https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=27&boardNo=973" },
+    "kukkiwon-poomsae": { "title": "Kukkiwon: Poomsae", "more": "a page for each form, with what its name means", "url": "https://www.kukkiwon.or.kr/eng/board/list?boardManagementNo=55&page=1&menuLevel=3&menuNo=72" },
     "british": { "title": "British Taekwondo: Gradings", "more": "belts from 10th to 1st kup, and about how long a black belt takes", "url": "https://www.britishtaekwondo.org.uk/martial-art-gradings/" },
     "germany": { "title": "Deutsche Taekwondo Union: examination rules", "more": "September 12, 2026, in German, pages 4, 49 and 51", "url": "https://www.dtu.de/fileadmin/Downloads/Ordnungen/2026/10.1_PO_Stand_12.09.2026.pdf" },
     "denmark": { "title": "Danish Taekwondo Federation: rules for grading", "more": "2012, in Danish, pages 4 to 13", "url": "https://www.taekwondo.dk/files/Dokumenter/Statisk/Love_Politikker/Afsnit_8_regler_for_graduering_2012.pdf" },

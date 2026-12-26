@@ -96,13 +96,18 @@ test('ATA’s own sheets name the same new blocks, strikes, kicks and stances',(
 
 test('every link beside a technique leads to a page or a word that is there',()=>{
  let pages=0,words=0;
+ // Where the page has another name for the move than the lesson, the link says it, so that nobody thinks it is another move.
+ const other={'Inside block':'middle inward block','Outside block':'middle outward block','Cat stance':'tiger stance','Crescent kick':'target kick','One-leg stance':'crane stance'},said=new Set();
  for(const f of forms)for(const i of newIn(f)){
   if(!i.more)continue;
   const [file,id]=i.more.href.slice(1).split('#');assert.ok(existsSync(new URL('../'+file,import.meta.url)),i.more.href);
   if(id){words+=1;const t=glossary.find(t=>t.id===id);assert.ok(t&&read(file).includes(`id="${id}"`),i.more.href);assert.equal(t.org==='itf',f.category==='itf',`${f.id}: ${id} is a word of its style`);}
   else{pages+=1;assert.equal(f.category,'wt','the step-by-step pages show the WT way');}
-  assert.ok(about(f).includes(`<a class="form-news-more" href="${i.more.href}" aria-label="${i.name}: ${i.more.text}">${i.more.text}</a>`),i.name);
+  const text=i.more.text+(!id&&other[i.name]?` (${other[i.name]})`:'');if(text!==i.more.text)said.add(i.name);
+  assert.ok(about(f).includes(`<a class="form-news-more" href="${i.more.href}" aria-label="${i.name}: ${text}">${text}</a>`),i.name);
+  if(!id)assert.equal(other[i.name]||i.name.toLowerCase(),read(file).match(/<h1[^>]*>([^<(]+)/)[1].trim().toLowerCase().replace(/^spearhand thrust$/,'spearhand').replace(/^knifehand strike$/,'inward knifehand strike'),`${i.name}: the name on its page`);
  }
+ assert.deepEqual([...said].sort(),Object.keys(other).sort());
  assert.ok(pages>=8&&words>=30,`${pages} pages, ${words} words`);
 });
 

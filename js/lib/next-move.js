@@ -17,8 +17,15 @@ export function formsOf(data) {
 }
 export const moveAt = (form, n) => form.moves[n - 1];
 export const picture = (form, n) => `/assets/poses/${form.id}/${n}.webp`;
-/** “Left low block, turn left 90°”, with ATA's word first and ours in parentheses, as in the lessons. */
-export const inWords = ({ name, also, turn }) => name + (also ? ` (${also})` : '') + (turn ? `, ${turn.charAt(0).toLowerCase()}${turn.slice(1)}` : '');
+/** A turn for someone who has not learned degrees at school yet: “Quarter turn left” for “Turn left 90°”. The two turns that have no such name keep their degrees.
+ *  The lessons, the text versions and data/next-move.json say it in degrees. */
+const TURNS = { 45: 'Small turn', 90: 'Quarter turn', 135: 'More than a quarter turn', 180: 'Half turn', 270: 'Three-quarter turn', 360: 'Full turn' };
+export function turnWords(turn) {
+  const [, side, degrees] = /^Turn (left|right) (\d+)°$/.exec(turn) || [];
+  return TURNS[degrees] ? `${TURNS[degrees]} ${side}${degrees % 90 ? ` (${degrees}°)` : ''}` : turn;
+}
+/** “Left low block, quarter turn left”, with ATA's word first and ours in parentheses, as in the lessons. */
+export function inWords({ name, also, turn }) { const way = turnWords(turn); return name + (also ? ` (${also})` : '') + (way ? `, ${way.charAt(0).toLowerCase()}${way.slice(1)}` : ''); }
 
 /** The poses that are asked for: those of a part, or with part 0 all of them. The ready position at the start is given. */
 export function asked(form, part) {

@@ -1,6 +1,6 @@
 /* The practice plan as a calendar file: one all-day entry for each practice day that is still to come, and one for the test itself. */
 import { calendarEntry, calendarFile, stampOf } from './event-calendar.js';
-import { AIMS, lasting, linesOf, plainWords, planCode } from './practice-plan.js';
+import { AIMS, aimOf, lasting, linesOf, plainWords, planCode } from './practice-plan.js';
 
 const SITE = 'https://tkdflow.com', PAGE = `${SITE}/practice-plan.html`;
 
@@ -14,7 +14,7 @@ export function planCalendar({ sessions, code }, choice, forms, today, now = new
   const own = planCode({ code, choice });
   const day = (uid, date, summary, description) => calendarEntry({ uid: `practice-${own}-${uid}`, stamp, start: date, end: date, summary: whose + summary, link: PAGE, description });
   return calendarFile([], [
-    ...ahead.flatMap((s) => day(s.day, s.day, `Taekwondo practice, about ${s.minutes} minutes`, [...linesOf(s.tasks, forms, choice.aim).map(line), 'From your practice plan on TKDflow. This entry does not change when you change the plan.'])),
+    ...ahead.flatMap((s) => day(s.day, s.day, `Taekwondo practice, about ${s.minutes} minutes`, [...linesOf(s.tasks, forms, aimOf(choice)).map(line), 'From your practice plan on TKDflow. This entry does not change when you change the plan.'])),
     ...(choice.aim === 'none' ? [] : day(`day-${choice.date}`, choice.date, AIMS[choice.aim], ['The day you gave in your practice plan on TKDflow.'])),
   ]);
 }

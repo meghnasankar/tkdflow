@@ -8,21 +8,25 @@ const json = (path) => JSON.parse(readFileSync(new URL(`..${path}`, import.meta.
 const notes = json('/data/form-notes.json').forms;
 
 /** The library's belt label inside a sentence: “White Belt, Yellow Stripe (9th Gup)” is “white with a yellow stripe (9th gup)”,
- *  “1st Dan+” is “black (1st dan or higher)” and “Pre-Dan” is “red (pre-dan, the last grade before black belt)”. */
+ *  and “1st Dan+” is “black (1st dan or higher)”. tests/belts.test.mjs compares every label with data/belts.json. */
 export function typicalBelt(form) {
   if (/ Dan\+$/.test(form.beltLabel)) return `${form.belt} (${form.beltLabel.replace(' Dan+', ' dan or higher')})`;
-  if (form.beltLabel === 'Pre-Dan') return `${form.belt} (pre-dan, the last grade before black belt)`;
   return form.beltLabel.toLowerCase().replace(/ belt\b/, '').replace(/, (\w+) stripe/, ' with a $1 stripe');
 }
 
 /** The line about the belt: what it says, and the words. The first form of a style is named as that, so that a white belt sees “this one is mine”. */
 export const beltLine = (form) => (form.first ? [form.first.title, `usually learned as a ${form.first.learned}`] : ['Typical belt', typicalBelt(form)]);
 
-/** The same in as few words as fit on one line of a phone, after “usually”: “1st dan black belt”, “white belt, yellow stripe”, “red belt”. */
+/** The same in as few words as fit on one line of a phone, after “usually”: “1st dan black belt”, “white belt, yellow stripe”, “green belt”. */
 export function usualBelt(form) {
   if (/ Dan\+$/.test(form.beltLabel)) return `${form.beltLabel.replace(' Dan+', ' dan')} ${form.belt} belt`;
-  if (form.beltLabel === 'Pre-Dan') return `${form.belt} belt`;
   return form.beltLabel.toLowerCase().replace(/ \(.*\)$/, '');
+}
+
+/** The same for a list that a parent looks through who knows only the belt: “Yellow belt with a green stripe”, “Black belt, 1st dan or higher”. */
+export function beltInFull(form) {
+  const words = typicalBelt(form).replace(/^\w+(?: or \w+)?/, '$& belt').replace(/ \((\w+ dan or higher)\)$/, ', $1').replace(/ \(.*\)$/, '');
+  return words[0].toUpperCase() + words.slice(1);
 }
 
 /** What a form's name means, after the library's sentence about it, and where that is from. */

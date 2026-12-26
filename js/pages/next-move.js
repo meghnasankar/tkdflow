@@ -1,15 +1,19 @@
 /* "What comes next?" (next-move.html): the choice, one question at a time, and the end of a round. js/lib/next-move.js has the rounds.
    After each press the focus goes to the text that is new, so a screen reader reads it once and no live region is needed. */
+import { sayOtherForm } from '../lib/belt-choice.js';
 import { loadJSON } from '../lib/data.js';
 import { h, replaceChildren } from '../lib/dom.js';
+import { createFullView } from '../lib/full-view.js';
 import { sayLost } from '../lib/lost-files.js';
+import { beltForm, followBelt } from '../lib/my-belt.js';
 import { offerPlan } from '../lib/plan-marks.js';
-import { addressOf, answer, asked, formsOf, fromAddress, inWords, knownAtOnce, shownOnly, lastStudied, linkWords, makeRound, missed, moveAt, picture, placeWords, poseLink, question, ROUND, STYLES, stepLink, total, usable } from '../lib/next-move.js';
+import { addressOf, answer, asked, formsOf, fromAddress, inWords, knownAtOnce, shownOnly, lastStudied, linkWords, makeRound, missed, moveAt, picture, placeWords, poseLink, question, ROUND, STYLES, stepLink, total, turnWords, usable } from '../lib/next-move.js';
 
 const $ = (id) => document.getElementById(id);
 const STORE = 'tkdflow.next-move.v1', SHOWN = 1600;   // ms that a right answer stays, if the round goes on by itself
 let forms = [], round = null, changed = -Infinity, timer = 0;
 const formOf = (id) => forms.find((form) => form.id === id), form = () => formOf(round.choice.form), item = () => round?.items[round.at];
+const heading = () => (!$('nm-round').hidden ? $(item()?.picked ? 'nm-verdict' : 'nm-question') : $('nm-result').hidden ? null : $('nm-result-title')), full = createFullView({ part: heading });
 
 /** New buttons come to where the last ones were. The second tap of a double tap must not press them. Keys (detail 0) never land there by accident. */
 const press = (fn) => (event) => { if (!event.detail || performance.now() - changed > 400) fn(event); };
@@ -23,24 +27,37 @@ function fillParts(part) {
 }
 function putChoice({ form: id, part, way }) { $('nm-form').value = id; fillParts(part); $(`nm-way-${way}`).checked = true; sayLength(); }
 function sayLength() {
-  const { form: id, part, way } = choice(), all = asked(formOf(id), part).length, n = way === 'mixed' ? Math.min(ROUND, all) : all;
-  $('nm-length').textContent = `${n} questions${n > 25 ? '. That is a long round. A part is shorter' : ''}.`;
+  const { form: id, part, way } = choice(), f = formOf(id), all = asked(f, part).length, n = way === 'mixed' ? Math.min(ROUND, all) : all;
+  const what = $('nm-fold') ? `: ${f.name}, ${part ? `part ${part}` : 'the whole form'}, ${way === 'mixed' ? 'mixed' : 'move by move'}` : '';   // the choice itself is folded away
+  $('nm-length').textContent = `${n} questions${what}${n > 25 ? '. That is a long round. A part is shorter' : ''}.`;
+  sayOtherForm($('nm-form-say'), what ? '' : id);
+}
+
+/** Whether this address is the step of “Practice now” that the line under the header speaks of. (js/today-line.js puts it there. The key is that of
+    js/lib/today.js, which would bring the lists of all forms with it.) */
+function isStep() {
+  if (!document.querySelector('.today-line')) return false;
+  try { const { steps, at } = JSON.parse(localStorage.getItem('tkdflow.today.v1')); return steps[at].href === location.pathname + location.search; } catch { return false; }
+}
+/** Everything is chosen already then: what is asked about and Start come first, and the choice is folded below, as on the page that calls the moves. */
+function fold() {
+  const box = $('nm-setup'), start = $('nm-start').closest('.nm-submit'), rest = [...box.children].filter((el) => el !== start);
+  start.prepend($('nm-length'));
+  box.append(start, h('details', { class: 'nm-fold', id: 'nm-fold' }, h('summary', {}, 'Change something'), h('div', {}, rest)));
 }
 
 /* ── A question ── */
 const image = (n, more = {}) => h('img', { src: picture(form(), n), width: 320, height: 400, alt: '', on: { error: ({ target }) => target.classList.add('is-lost') }, ...more });
 const nameLines = (move) => [h('span', { class: 'nm-name' }, move.name, move.also && [' ', h('span', { class: 'nm-also' }, `(${move.also})`)]),
-  move.turn && [h('span', { class: 'sr-only' }, ', '), h('span', { class: 'nm-turn' }, move.turn)]];
+  move.turn && [h('span', { class: 'sr-only' }, ', '), h('span', { class: 'nm-turn' }, turnWords(move.turn))]];
 /** Gets the pictures of a question before it is asked. */
 const ahead = (next) => { for (const n of next ? [next.n - 1, ...next.options] : []) new Image().src = picture(form(), n); };
 
 function ask() {
-  const { n, options } = item(), before = moveAt(form(), n - 1), ready = n === 2, place = placeWords(round);
-  $('nm-count').textContent = place; $('nm-form-name').textContent = form().name;
-  $('nm-bar-fill').style.width = `${round.at / round.items.length * 100}%`;
+  const { n, options } = item(), before = moveAt(form(), n - 1), ready = n === 2;
   replaceChildren($('nm-before-picture'), image(n - 1));
   replaceChildren($('nm-before-words'), h('p', { class: 'nm-small' }, ready ? 'You start here' : 'You just did'), h('p', { class: 'nm-move' }, nameLines(before)), !ready && h('p', { class: 'nm-small' }, before.place));
-  replaceChildren($('nm-question'), h('span', { class: 'sr-only' }, `${place}. ${ready ? 'You start in the ready position' : `You just did: ${inWords(before)}`}. `), 'What comes next?');
+  replaceChildren($('nm-question'), h('span', { class: 'sr-only' }, `${placeWords(round)}. ${ready ? 'You start in the ready position' : `You just did: ${inWords(before)}`}. `), 'What comes next?');
   replaceChildren($('nm-answers'), options.map((x, i) => h('button', { type: 'button', class: 'nm-answer', dataset: { n: x }, on: { click: press(() => choose(x)) } },
     h('span', { class: 'nm-key', 'aria-hidden': 'true' }, String(i + 1)), image(x), h('span', { class: 'nm-words' }, nameLines(moveAt(form(), x))))));
   $('nm-ask').hidden = false; $('nm-told').hidden = true; ahead(round.items[round.at + 1]);
@@ -48,31 +65,41 @@ function ask() {
 /** After an answer the right move stands there large. */
 function tell() {
   const { n, picked, shown } = item(), move = moveAt(form(), n), good = picked === n;
-  replaceChildren($('nm-told-picture'), image(n));
+  replaceChildren($('nm-told-picture'), h('span', { class: 'nm-number' }, String(item().options.indexOf(n) + 1)), image(n));   // the number that the class called out
   replaceChildren($('nm-verdict'), h('span', { class: `nm-sign ${good ? 'is-right' : 'is-wrong'}` }, shown ? 'This comes next' : good ? 'Yes' : 'No, this comes next'), h('span', { class: 'sr-only' }, ': '),
     h('span', { class: 'nm-move' }, nameLines(move)), move.kihap && [h('span', { class: 'sr-only' }, ', '), h('span', { class: 'nm-kihap' }, 'Kihap')], h('span', { class: 'sr-only' }, '.'));
   replaceChildren($('nm-more'), !good && [h('p', {}, move.say), h('p', { class: 'nm-chosen' }, `You chose: ${inWords(moveAt(form(), picked))}. This question comes again.`),
     h('p', {}, h('a', { href: poseLink(form(), n) }, `See it in ${form().name}`))]);
-  $('nm-bar-fill').style.width = `${(round.at + 1) / round.items.length * 100}%`;
   $('nm-next').textContent = round.at + 1 < round.items.length ? 'Next' : 'See the end';
   $('nm-ask').hidden = true; $('nm-told').hidden = false;
 }
-function draw() { if (item().picked) tell(); else ask(); }
-function focusOn(target) { changed = performance.now(); scrollTo(0, 0); target.focus({ preventScroll: true }); }
+function draw() {
+  const { picked } = item(), done = round.at + (picked ? 1 : 0);
+  $('nm-count').textContent = placeWords(round); $('nm-form-name').textContent = form().name;
+  $('nm-bar-fill').style.width = `${done / round.items.length * 100}%`;
+  if (picked) tell(); else ask();
+}
+function focusOn(target) {
+  changed = performance.now(); scrollTo(0, 0);
+  if (document.activeElement === target) target.blur?.();   // from an answer back to the one before: the same line has other words, and a screen reader reads them only if the focus comes anew
+  target.focus({ preventScroll: true });
+}
 /** An answer; or `shown`, by a remote for slides: the class has called it out, and nobody pressed a picture. */
 function choose(picked, shown = false) {
   if (item().picked) return;
   const good = picked === item().n;
   if (shown) item().shown = true;
-  answer(round, form(), picked); save(); tell(); focusOn($('nm-verdict')); ahead(round.items[round.at + 1]);
+  answer(round, form(), picked); save(); draw(); focusOn(heading()); ahead(round.items[round.at + 1]);
   if (good && round.auto && !shown) timer = setTimeout(next, SHOWN);
 }
 function next() {
   clearTimeout(timer);
   if (!item()?.picked) return;
   round.at += 1; save();
-  if (item()) { ask(); focusOn($('nm-question')); } else show('result', true);
+  if (item()) { draw(); focusOn(heading()); } else show('result', true);
 }
+/** Page Up of a remote, in full screen: the answer before is shown once more, for a class that was gone on with too soon. From the end of the round too. */
+function back() { if (!round.at) return; round.at -= 1; save(); show('round', true); }
 
 /* ── The end ── */
 function drawResult() {
@@ -111,8 +138,7 @@ function show(part, focus = false) {
     $('nm-resume').hidden = !item();
     if (item()) $('nm-resume-text').textContent = `You have a round open: ${form().name}, ${placeWords(round).toLowerCase()}.`;
   }
-  const target = { setup: $('nm-form'), round: item()?.picked ? $('nm-verdict') : $('nm-question'), result: $('nm-result-title') }[part];
-  if (focus) focusOn(target); else scrollTo(0, 0);
+  if (focus) focusOn(heading() || $($('nm-fold') ? 'nm-start' : 'nm-form')); else scrollTo(0, 0);
 }
 /** The check mark can be changed while the choice is shown, also for a round that is open. */
 const showRound = (focus) => { round.auto = $('nm-auto').checked; save(); show(item() ? 'round' : 'result', focus); };
@@ -123,7 +149,7 @@ function begin(next, items = makeRound(formOf(next.form), next), only = false) {
   if (history.state?.next) history.replaceState(history.state, '', url); else { history.replaceState(history.state, '', url); history.pushState({ next: true }, ''); }
   ahead(items[0]); showRound(true);
 }
-function leave() { if (history.state?.next) history.back(); else show('setup', true); }
+function leave() { if (history.state?.study) history.go(-2); else if (history.state?.next) history.back(); else show('setup', true); }   // (full screen is a step on top of the round)
 
 function save() { try { sessionStorage.setItem(STORE, JSON.stringify({ v: 1, round })); } catch { /* the round goes on without it */ } }
 function saved() {
@@ -134,6 +160,7 @@ function listen() {
   $('nm-form').addEventListener('change', () => { fillParts(1); sayLength(); });
   $('nm-setup').addEventListener('change', sayLength);
   $('nm-setup').addEventListener('submit', (event) => { event.preventDefault(); begin(choice()); });
+  $('nm-start-full').addEventListener('click', () => { begin(choice()); full.enter(); });
   $('nm-back').addEventListener('click', () => { putChoice(round.choice); if (!history.state?.next) history.pushState({ next: true }, ''); showRound(true); });
   $('nm-stop').addEventListener('click', leave); $('nm-change').addEventListener('click', leave);
   $('nm-next').addEventListener('click', press(next));
@@ -147,26 +174,38 @@ function listen() {
     begin(part < form().parts.length ? { form: id, part: part + 1, way } : { form: id, part: 0, way: 'mixed' });
   }));
   addEventListener('popstate', () => {
-    if (history.state?.next && round) { showRound(false); return; }
+    if (history.state?.next && round) { if (!heading()) showRound(false); return; }   // (from full screen back to the page: the same question stands there)
     show('setup', true);
     // The browser goes back to where Start was pressed. The way back into the round stands above that.
     const back = $('nm-resume'); if (!back.hidden) setTimeout(() => back.scrollIntoView?.({ block: 'center', behavior: 'instant' }), 60);
   });
   document.addEventListener('keydown', (event) => {
+    if (!$('nm-result').hidden) { full.atEnd(event, { section: $('nm-result'), since: changed, remote: round.items.some((x) => x.shown), back }); return; }
     if ($('nm-round').hidden || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    const way = full.way(event);   // what a remote for slides sends: the answer, then the next question
     if (/^[1-3]$/.test(event.key) && !item().picked) choose(item().options[event.key - 1]);
-    else if (event.key === 'PageDown') { event.preventDefault(); if (item().picked) next(); else choose(item().n, true); }   // what a remote for slides sends: the answer, then the next question
+    else if (way) { event.preventDefault(); if (way === 'prev') back(); else if (item().picked) next(); else choose(item().n, true); }
     else if (event.key === 'Enter' && item().picked && !event.target.closest?.('a, button')) { event.preventDefault(); next(); }   // a button does it by itself
   });
 }
 
+/** What the page begins with: what the address names, else the choice of the round that is open in this tab, else the form of the visitor's belt, else that of
+    the round played last in this tab or the one studied last. */
+function firstChoice() {
+  const belt = beltForm((id) => forms.some((form) => form.id === id));
+  if (round && !new URLSearchParams(location.search).get('form') && (item() || !belt || belt === round.choice.form)) return round.choice;
+  return fromAddress(location.search, forms, belt || lastStudied());
+}
 async function start() {
   const valid = (data) => (data?.version === 1 && Array.isArray(data.forms) && data.forms.length ? null : 'not the list of moves');
   try { forms = formsOf(await loadJSON('/data/next-move.json', { validate: valid, timeoutMs: 60000 })); } catch { sayLost($('nm-wait'), 'The questions did not arrive.'); return; }
   replaceChildren($('nm-form'), Object.entries(STYLES).map(([style, label]) => h('optgroup', { label }, forms.filter((f) => f.style === style).map((f) => h('option', { value: f.id }, f.name)))));
-  round = saved(); listen(); putChoice(fromAddress(location.search, forms, lastStudied()));
+  if (isStep()) fold();
+  round = saved(); listen(); putChoice(firstChoice());
   if (round) $('nm-auto').checked = Boolean(round.auto);
   $('nm-wait').hidden = true; $('nm-setup').hidden = false;
   if (round && history.state?.next) { putChoice(round.choice); showRound(false); } else show('setup');
+  full.start();
 }
 start();
+followBelt();

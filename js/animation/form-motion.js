@@ -923,8 +923,9 @@ function buildMotion(form){
  function poseAtTime(t,{durationScale=1}={}){return solve(stateAtTime(t,durationScale),t,planeAt(t));}
  function narrationSampler(scales){const calibrated=buildPlanes(scales);return(t,{durationScale=1,legs=t}={})=>solve(stateAtTime(t,durationScale,true,legs),t,planeAt(legs,calibrated));}
  /* One movement by itself, for a page that shows nothing else of the form (js/animation/move-clip.js): poseAtTime from the end of the movement
-    before to the end of this one. Only the knees of these seconds are worked out; a whole lesson's take a slow phone up to a second. */
- function movementSampler(index){const planes=buildPlanes([],Math.max(0,index-1),index);return t=>solve(stateAtTime(t),t,planeAt(t,planes));}
+    before to the end of this one. Only the knees of these seconds are worked out; a whole lesson's take a slow phone up to a second.
+    `legs` may be ahead of the hands where a raised foot comes down, as in narrationSampler. */
+ function movementSampler(index){const planes=buildPlanes([],Math.max(0,index-1),index);return(t,legs=t)=>solve(stateAtTime(t,1,true,legs),t,planeAt(legs,planes));}
  const LESSON={id:form.id,officialMovements:form.movementCount??form.sequence.length,poseCount:POSES.length,mappingStatus:'draft',review:{status:'pending',reviewer:null,reviewedOn:null,openQuestions:[`Reference: ${form.referenceLabel||'the sources linked below'}.`,...(form.unresolved||[]),...(form.corrections||[]).map(c=>`Reference interpretation at count ${c.n}: ${c.chosen}`),...form.sequence.filter(e=>e.footworkVariant).map(e=>`Count ${e.n}: ${e.footworkVariant}`),'The modeled stance depths, hand shapes, paths, timing and closing transition need instructor review.','Belt mappings and teaching conventions vary by school.']}};
  return {POSES,LESSON,CHAPTERS,DURATION,indexAtTime,poseAtTime,referencePlans:plans,narrationSampler,movementSampler,poseAtIndex:i=>poseAtTime(CHAPTERS[clamp(Math.trunc(i),0,CHAPTERS.length-1)].at)};
 }

@@ -37,3 +37,18 @@
 .carry-file input { max-width: 100%; min-height: 44px; }
 /* The browser's own “Choose file” is 18px high on an iPhone. */
 .carry-file input::file-selector-button { min-height: 44px; margin-right: 10px; padding: 8px 14px; border: 1px solid var(--gray-400); border-radius: var(--radius-sm); background: var(--white); color: var(--navy); font: inherit; font-weight: 600; cursor: pointer; }
+
+/* “Your belt”: one line in the space above the forms, which is there before the script writes into it (js/pages/learning-belt.js). */
+.learning-belt { min-height: 44px; margin: -16px 0 -12px; }
+.learning-main.is-coming:not(.is-asked) > #learning-belt.learning-belt { display: block; }
+@media (scripting: none) { .learning-main > .learning-belt.learning-belt { display: none; } }
+.belt-line, .belt-line-ways { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; }
+.belt-line > p { font-weight: 700; color: var(--navy); }
+.belt-line > p a { padding-block: 3px; color: var(--red-dark); text-decoration: underline; text-underline-offset: 3px; }
+.belt-line .text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: inherit; color: var(--red-dark); text-underline-offset: 3px; }
+.belt-ask { max-width: 30rem; margin: 8px 0 20px; }
+.belt-ask label { display: block; margin-bottom: 6px; font-weight: 700; color: var(--navy); }
+.belt-ask select { width: 100%; min-height: 48px; }
+.belt-ask-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 10px 0 4px; }
+.belt-refused { font-weight: 600; color: var(--red-dark); }
+.has-problem > .learning-belt { margin-top: 0; }

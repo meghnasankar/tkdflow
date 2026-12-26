@@ -2,7 +2,8 @@
    reads them from there, keeps the chosen length, and leads through them in a view that fills the screen. The figure comes only when somebody presses
    Start. Until she is there, and where she can't come, each step shows its picture. */
 import { createRun, createTone } from '../lib/warm-up.js';
-import { largest } from '../lib/hands-free.js';
+import { createDarkScreen, largest } from '../lib/hands-free.js';
+import { slideKey } from '../lib/study-history.js';
 import { pageClock } from '../lib/scoreboard.js';
 import { createScreenLock } from '../lib/screen-lock.js';
 
@@ -19,7 +20,13 @@ const ALL = [...list.querySelectorAll('.wu-step')].map((item) => ({
 const kept = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
 const keep = (value) => { try { localStorage.setItem(KEY, value); } catch { /* it is chosen again next time */ } };
 const isShort = () => $('wu-short').checked;
-const steps = () => (isShort() ? ALL.filter((step) => step.short).map((step) => ({ ...step, seconds: SHORT_SECONDS })) : ALL);
+const link = new URLSearchParams(location.search), linked = link.get('length');   // a link can name the length (js/lib/today.js). It is not kept: nobody chose it here
+/** In a practice without kicks the step with the slow, low kicks is left out. The short form then has the heel lifts of the long one, so that it stays three minutes. */
+let noKicks = link.get('kicks') === 'no';
+const steps = () => {
+  const some = ALL.filter((step) => !noKicks || step.id !== 'kicks');
+  return isShort() ? some.filter((step) => step.short || (noKicks && step.id === 'heels')).map((step) => ({ ...step, seconds: SHORT_SECONDS })) : some;
+};
 /** The list below, and with it the sheet of paper, shows the chosen length. */
 function showLength() {
   const chosen = steps();
@@ -28,12 +35,13 @@ function showLength() {
     step.item.hidden = !now;
     if (now) step.item.querySelector('.wu-time').textContent = `${now.seconds} seconds`;
   }
-  $('wu-sum').textContent = isShort() ? 'Six steps, three minutes. Go from one to the next without a break.' : 'Ten steps, about six minutes. Go from one to the next without a break.';
+  $('wu-sum').textContent = `${isShort() ? 'Six steps, three minutes' : `${noKicks ? 'Nine' : 'Ten'} steps, about six minutes`}. Go from one to the next without a break.`;
+  $('wu-full').nextElementSibling.lastChild.textContent = ` ${noKicks ? 9 : 10} steps`; $('wu-no-kicks').hidden = !noKicks;
 }
-const linked = new URLSearchParams(location.search).get('length');   // a link can name the length (js/lib/today.js). It is not kept: nobody chose it here
 $('wu-short').checked = (['short', 'full'].includes(linked) ? linked : kept()) === 'short'; $('wu-full').checked = !isShort();
 showLength();
 for (const id of ['wu-full', 'wu-short']) $(id).addEventListener('change', () => { keep(isShort() ? 'short' : 'full'); showLength(); });
+$('wu-with-kicks').addEventListener('click', () => { noKicks = false; showLength(); $('wu-steps-title').focus({ preventScroll: true }); });   // the button is gone
 
 /* ── the figure ── */
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,15 +66,18 @@ const moveOn = (on) => { if (!calm()) view?.play(on); };
 /* ── one round ── */
 let run = null, now = [], shown = '', timer = 0;
 
-/** Name and sentence as large as the room between the clock and the buttons allows. Words stay whole. */
+/** Name and sentence as large as the room between the clock and the buttons allows. The easier way under them is read from the mat too: it is half as large as the
+    sentence, and never smaller than the style sheet has it. Words stay whole. */
 function fit() {
-  const box = $('wu-words'), name = $('wu-name'), does = $('wu-does');
+  const box = $('wu-words'), name = $('wu-name'), does = $('wu-does'), easy = $('wu-easy'), GAP = 8;
   if (!dialog.open || !box.clientHeight) return;
   const fits = (el, height) => el.offsetHeight <= height && el.scrollWidth <= el.clientWidth;
-  does.style.fontSize = '0px';
-  name.style.fontSize = `${largest(18, 150, (px) => { name.style.fontSize = `${px}px`; return fits(name, box.clientHeight * .44); })}px`;
-  const room = box.clientHeight - name.offsetHeight - 8, most = Math.round(parseFloat(name.style.fontSize) * .92);
-  does.style.fontSize = `${largest(16, Math.max(16, most), (px) => { does.style.fontSize = `${px}px`; return fits(does, room); })}px`;
+  does.style.fontSize = '0px'; easy.style.fontSize = '';
+  const least = parseFloat(getComputedStyle(easy).fontSize), high = box.clientHeight - easy.offsetHeight - GAP;
+  name.style.fontSize = `${largest(18, 150, (px) => { name.style.fontSize = `${px}px`; return fits(name, high * .44); })}px`;
+  const room = box.clientHeight - name.offsetHeight - 2 * GAP, most = Math.round(parseFloat(name.style.fontSize) * .92);
+  const sized = (px) => { does.style.fontSize = `${px}px`; easy.style.fontSize = `${Math.max(Math.min(least, px), Math.ceil(px / 2))}px`; return fits(does, room) && fits(easy, room - does.offsetHeight); };
+  sized(largest(16, Math.max(16, most), sized));
 }
 /** The words of a step change once, and are said once: only #wu-said speaks by itself. */
 function showStep({ phase, index }) {
@@ -108,7 +119,7 @@ function setPaused(paused) {
   $('wu-pause').textContent = paused ? 'Go on' : 'Pause'; dialog.classList.toggle('is-paused', paused);
   moveOn(!paused); lock.hold(!paused); tick();
 }
-/** When the view came or went. The second tap of a double tap lands on what stands there by then: the whole view is a pause button. */
+/** When the view came or went, or was light again. The second tap of a double tap lands on what stands there by then: the whole view is a pause button. */
 let changed = -Infinity;
 document.addEventListener('click', (event) => { if (event.detail && performance.now() - changed < 400) { event.preventDefault(); event.stopPropagation(); } }, true);
 // Enter that is still held down from “Start” would press Pause over and over.
@@ -125,7 +136,7 @@ function start() {
 /** Whichever way it was closed: End, Close, the link, or Escape. */
 function ended() {
   changed = performance.now();
-  run = null; stopTimer(); lock.hold(false); view?.rest(true); $('wu-said').textContent = '';
+  run = null; stopTimer(); lock.hold(false); view?.rest(true); $('wu-said').textContent = ''; sheet.light();
 }
 for (const id of ['wu-start', 'wu-more']) $(id).addEventListener('click', start);   // “Once more” begins again in the open view
 $('wu-pause').addEventListener('click', () => { tone.allow(); setPaused(!run.paused); });
@@ -135,10 +146,26 @@ for (const id of ['wu-end', 'wu-close', 'wu-to-after']) $(id).addEventListener('
 dialog.addEventListener('close', ended);
 // The whole view is one large button for whoever stands on the mat: the figure and the words too.
 dialog.addEventListener('click', (event) => {
-  if (!run || event.target.closest('button, a')) return;
+  if (!run || event.target.closest('button, a, .dark-screen')) return;
   tone.allow(); setPaused(!run.paused);
   if (!$('wu-tools').hidden) $('wu-pause').focus();   // the press took the focus away from the button, and the space key has to work on
 });
+/* A remote for slides, while the steps run: its keys go to the next step and back, and its black key makes the screen dark, as in a lesson with “Do it with me”.
+   No remote has a key for “Go on”, so the clock, which stands in the dark, goes on with the light. */
+let goOn = false;
+const sheet = createDarkScreen({ place: dialog, onDark() { goOn = !run.paused; setPaused(true); }, onLight() { changed = performance.now(); if (goOn) setPaused(false); goOn = false; } });
+document.addEventListener('keydown', (event) => {
+  if (sheet.on) {
+    if (['Shift', 'Control', 'Alt', 'Meta'].includes(event.key)) return;
+    event.preventDefault(); event.stopPropagation(); if (event.repeat) return;   // (the key that made it dark may be held a little too long)
+    sheet.light(); document.addEventListener('keyup', (up) => up.preventDefault(), { once: true, capture: true }); return;   // Firefox presses a button with the space bar only when it comes up
+  }
+  if (!run || run.at().phase === 'done') return;
+  const way = slideKey(event), black = ['.', 'b', 'B'].includes(event.key) && !event.defaultPrevented && !event.isComposing && !event.ctrlKey && !event.metaKey && !event.altKey;
+  if (!way && !black) return;
+  event.preventDefault(); if (event.repeat) return;
+  tone.allow(); if (black) sheet.dark(); else { if (way === 'next') run.next(); else run.back(); tick(); }
+}, true);
 /** Back from another app, or a phone that slept: the browser took the lock away, and the clock looks at once. */
 function back() {
   if (document.visibilityState === 'hidden' || !run) return;

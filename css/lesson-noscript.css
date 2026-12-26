@@ -1,5 +1,6 @@
 /* Loaded from inside <noscript> only: without JavaScript the player and the list of poses stay empty, so a line in their place says
    so and leads to the lesson's text version. (@media (scripting: none) does the same, but not in browsers of 2022.) */
 .player-region, .lesson-learn, .lesson-tips, .player-keys, .lesson-floor, .pose-share, .move-details, .move-list, .move-list-all { display: none; }
+.player-region { display: none !important; }   /* also in a low window, where css/lesson.css gives it a display of its own */
 .lesson-noscript { padding: 20px; display: grid; gap: 10px; }
 .lesson-noscript p { color: var(--navy); }

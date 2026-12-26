@@ -186,14 +186,18 @@ test('styles: each card first says in open text what the organization is, how it
  assert.doesNotMatch(plain(part),/\bbest\b|better than|traditional than|inferior/i,'no ranking');
 });
 
-test('four short buttons at the top lead to the four kinds of people; who comes back is told where to begin, and about Palgwe',()=>{
+test('four short buttons at the top lead to the four kinds of people; who comes back is told where to begin, and the rest is on a page of its own',()=>{
  const who=main.match(/<nav class="sh-who"[^]*?<\/nav>/)[0],to=[...who.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
  assert.deepEqual(to,['sh-path-student','sh-path-returning','sh-path-parent','sh-path-teacher']);for(const id of to)assert.match(main,new RegExp(`<h3 id="${id}"`));
  assert.ok(main.indexOf('class="sh-who"')<main.indexOf('class="sh-toc"'));
  const card=id=>main.slice(main.indexOf(`<h3 id="${id}"`),main.indexOf('</article>',main.indexOf(`<h3 id="${id}"`))),back=card('sh-path-returning');
- const first=back.slice(0,back.indexOf('<p>'));for(const f of forms.filter(x=>x.first))assert.ok(first.includes(`href="/${f.lessonUrl}"`),f.id);
- assert.match(plain(back),/Palgwe forms\? They are not here\./);assert.match(back,/href="https:\/\/www\.kukkiwon\.or\.kr\/[^"]+">Kukkiwon’s list of forms/);assert.ok(!forms.some(f=>/palgwe/i.test(f.name)));
- for(const href of ['/practice.html#pr-today','/first-class.html#fc-late','/first-class.html#fc-find','/first-class.html#fc-knees'])assert.ok(back.includes(`href="${href}"`),href);
- for(const href of ['/companions.html','/warm-up.html#wu-steps','/theory.html#th-print-title'])assert.ok(card('sh-path-parent').includes(`href="${href}"`),href);
- for(const [file,id] of [['first-class.html','fc-late'],['first-class.html','fc-find'],['first-class.html','fc-knees'],['practice.html','pr-today'],['warm-up.html','wu-steps'],['theory.html','th-print-title']])assert.ok(read(file).includes(`id="${id}"`),`${file}#${id}`);
+ for(const f of forms.filter(x=>x.first))assert.ok(back.includes(`href="/${f.lessonUrl}"`),f.id);
+ // Palgwe, the old belt, the new names, the way to a school and careful knees: tests/coming-back.test.mjs
+ assert.ok(back.indexOf('href="/coming-back.html"')<back.indexOf('href="/taegeuk-1.html"'),'the page for people who come back is named first');assert.ok(back.includes('href="/practice.html?minutes=10#pr-today"'));
+ assert.ok((back.match(/<li>/g)).length<=4&&plain(back).length<700,'the card is short');
+ // For the wall: the plan with a box for each day first, and the warm-up at its print button, which is clear of the header.
+ const wall=card('sh-path-parent').match(/<li>Something for the wall:[^]*?<\/li>/)[0];
+ assert.deepEqual([...wall.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['/practice-plan.html','/companions.html','/warm-up.html#wu-print','/theory.html#th-print-title']);assert.match(plain(wall).replace(/ ,/g,','),/a practice plan with a box for each day ?\. Print a form with a picture of every move, the warm-up, or theory questions with answers/);
+ assert.match(read('warm-up.html'),/<button type="button"[^>]* id="wu-print">Print it for the wall<\/button>/);assert.match(read('css/warm-up.css'),/#wu-print \{ scroll-margin-top: 84px; \}/);
+ for(const [file,id] of [['practice.html','pr-today'],['warm-up.html','wu-print'],['theory.html','th-print-title']])assert.ok(read(file).includes(`id="${id}"`),`${file}#${id}`);
 });

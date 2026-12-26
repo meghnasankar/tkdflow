@@ -7,9 +7,10 @@ import { h, replaceChildren } from '../lib/dom.js';
 import { sayLost } from '../lib/lost-files.js';
 import { ORGS } from '../lib/catalog.js';
 import { copyText } from '../lib/lesson-nav.js';
+import { createBeltStore } from '../lib/my-belt.js';
 import { numberName, titleOf } from '../lib/form-name.js';
 import { countText, createPlannerStore } from '../lib/school-planner.js';
-import { OWN, addressOf, drawForms, drawsProblem, formsById, formsUpTo, inWords, listOf, progressWords, readAddress, readShown, sameIn } from '../lib/form-draw.js';
+import { OWN, addressOf, drawForms, drawsProblem, formsById, formsUpTo, inWords, listForBelt, listOf, progressWords, readAddress, readShown, sameIn } from '../lib/form-draw.js';
 
 const $ = (id) => document.getElementById(id);
 const LOOK_UP = 'https://www.kukkiwon.or.kr/eng/board/list?boardManagementNo=55&page=1&menuLevel=3&menuNo=72';
@@ -120,7 +121,7 @@ async function copyLink() {
 }
 
 function fromAddress() {
-  const asked = readAddress(location.search, data, lessons.map((f) => f.id));
+  const asked = readAddress(location.search, data, lessons.map((f) => f.id), listForBelt(data, createBeltStore().read()));
   if (choice && asked.list !== OWN) asked.forms = choice.forms;   // an official list says nothing about my own: the ticks wait for it
   choice = asked; at = location.search;
   shown = readShown(history.state, list());

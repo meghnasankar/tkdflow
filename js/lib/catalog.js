@@ -52,17 +52,24 @@ export const signName = (form) => normalize(/\bIts sign, (\p{L}+),/u.exec(form.d
 /** The color of a stripe stands apart from the belt's own: “yellow belt” is not Chon-Ji, for a white belt with a yellow stripe, and “yellow stripe”
  *  is not Do-San, for a yellow belt with a green one. */
 const STRIPE = /, (\w+ Stripe)\b/;
-const stripe = (form) => normalize(STRIPE.exec(form.beltLabel)?.[1]);
+const stripe = (label) => normalize(STRIPE.exec(label)?.[1]);
 const STRIPE_COLOR = new RegExp(`^(?:${BELTS.slice(1).join('|')})str`);
-function haystack(form) {
+/** The belts of a form one by one, as its label has them, with the grade as plain() writes it in a search: “Geup” is WT’s spelling, “Gup” ITF’s. “White or
+ *  Yellow Belt (10th to 8th Geup)” are three: white, white with a yellow stripe, and yellow. So “white belt yellow stripe” finds Taegeuk 1, and “yellow
+ *  belt stripe” does not. */
+export function beltLabels({ beltLabel }) {
+  const label = beltLabel.replace('Geup', 'Gup'), [, one, two, grade] = /^(\w+) or (\w+) Belt \((\d+)th to \d+th Gup\)$/.exec(label) || [];
+  return one ? [`${one} Belt (${nth(grade)} Gup)`, `${one} Belt, ${two} Stripe (${nth(grade - 1)} Gup)`, `${two} Belt (${nth(grade - 2)} Gup)`] : [label];
+}
+function haystack(form, label) {
   return [form.id, form.name, form.koreanName, ...(form.aliases || []), form.meaning, form.series, form.organization,
     ...(STYLE_TERMS[form.category] || []),
-    'forms', form.beltLabel.replace(STRIPE, ', Stripe'), `${form.belt} belt`, `${form.difficultyLabel}s`, form.description, form.thumbnail?.alt, ...(form.tags || [])]
+    'forms', label.replace(STRIPE, ', Stripe'), / Belt\b/.test(label) ? '' : `${form.belt} belt`, `${form.difficultyLabel}s`, form.description, form.thumbnail?.alt, ...(form.tags || [])]
     .map(normalize).join('|');
 }
 
 /** “1st degree”, as well as “1st Dan”. Kept apart, because “gree”, on the way to “green”, would find every black belt form in it. */
-const degree = (form) => normalize(form.beltLabel.replace(/\bdan\b/i, 'degree'));
+const degree = (form) => [form.beltLabel, ...(form.tags || [])].map((text) => normalize(text.replace(/\bdan\b/i, 'degree'))).join('|');
 
 export const CARDINALS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
@@ -76,10 +83,11 @@ const SAID_SO = [
   [/\bwtf\b/gi, 'WT'],                                                           // its name until 2017
   [/\b(founder of )?(?:tae[\s-]*kwon[\s-]*do|tkd)\b(?!(?:['’]s)? founder)(?:['’]s\b)?|태권도/gi, (all, founder) => (founder ? all : ' ')],   // Dan-Gun is not its founder
   [/\b(soo|su|karate|hapki)[\s-]+do\b/gi, '$1do'],                              // another art, and no question: “tang soo do forms”
-  [/\bkatas?\b/gi, 'hyung'],
+  [/\b(?:kata|hyong)s?\b/gi, 'hyung'],
   [/\b(taegeuk|taeguk|taegook|songahm|songham|songam)s\b/gi, '$1 forms'],          // “the 8 taegeuks”
   [new RegExp(`\\b(${BELTS.slice(1).join('|')})[\\s-]+(str(?:i(?:pe?)?)?)[sd]?\\b`, 'gi'), '$1$2'], [/\bstripe[sd]\b/gi, 'stripe'],   // one word, also while it is typed: “yellow str”
   [/\b(?:8|eight)\s+(?=trigrams\b)/gi, ''],                                       // all of them, and not the one of Taegeuk 8
+  [/^\s*geon\s*$|\bgeon(?=\s+(?:trigrams?|signs?|gwae)\b)|\b((?:trigrams?|signs?|gwae)\s+)geon\b/gi, (_, before = '') => `${before}Keon`],   // “Keon (also written Geon)”, as the glossary says; not in “Joong Geon”
   [/\bpre\s+dan\b/gi, 'pre-dan'],                                                 // as on a card
   [/-(?=(?:belts?|gup|kup|geup|keup|gub|kub)\b)/gi, ' '], [/(\d|st|nd|rd|th)-(?=(?:dan|degree)\b)/gi, '$1 '],   // “the yellow-belt form”, “8th-gup”, “1st-dan”
   [/\b([a-z]*)belts\b|\b([a-z]+)belt\b/gi, (_, many = '', one = '') => `${many}${one} belt`],   // “yellow belts”, “blackbelt”
@@ -93,11 +101,14 @@ const SAID_SO = [
 ];
 const reworded = (text, rules) => rules.reduce((said, [what, so]) => said.replace(what, so), text);
 export const plain = (q) => reworded(String(q ?? '').normalize('NFC'), SAID_SO);
-/** On the way to a grade: “eigh”, “eighth”, “eighth ku” and “8th ku” come before “8th kup”. This is a second way to read a search, beside the plain
- *  one: “first k” is also on the way to “first kukkiwon form”. */
+/** On the way to a grade: “eigh”, “eighth”, “eighth ku” and “8th ku” come before “8th kup”; and to a stripe: “yellow belt gre” and “yellow belt with a
+ *  green” come before “yellow belt green stripe”. This is a second way to read a search, beside the plain one: “first k” is also on the way to “first
+ *  kukkiwon form”. */
+const onTheWayToStripe = (all, belt, typed) => { const word = typed.toLowerCase(), color = BELTS.slice(1).find((c) => c.startsWith(word)); return 'with'.startsWith(word) ? belt : color ? `${belt}${color}stripe` : all; };
 const ON_THE_WAY = [
   [/^\s*[a-z]{3,}\s*$/i, (word) => (CARDINALS.includes(word.trim().toLowerCase()) ? word : ORDINALS.find((whole) => whole.startsWith(word.trim().toLowerCase())) || word)],
   [/\b[a-z]+(?=\s+(?:[gk]e?u?|da?|de(?:gr?|gre)?)$)|^\s*[a-z]+\s*$/gi, asGrade],
+  [/\b((?:white|yellow|green|blue|red)\s+belt\s+)(?:with\s+)?(?:an?\s+)?([a-z]+)(?:\s+st?)?\s*$/i, onTheWayToStripe],
   [/(\d(?:st|nd|rd|th)?\s+)(?:ke?u?|geu?)$/i, '$1gu'],
 ];
 const figure = (word) => String(CARDINALS.indexOf(word) + 1);
@@ -148,18 +159,22 @@ function ownWords(form, telling) {
  *  other word would decide by chance: “what is the highest black belt form” would be Taebaek, whose text tells of the highest mountain in Korea. */
 export function matchesQuery(form, q) {
   const said = plain(q), grade = reworded(said, ON_THE_WAY);
-  return finds(form, said) || (grade !== said && finds(form, grade));
+  return beltLabels(form).some((label) => finds(form, label, said) || (grade !== said && finds(form, label, grade)));
 }
-function finds(form, q) {
-  const { all, telling } = termsOf(q), hay = haystack(form), asDegree = degree(form);
+function finds(form, label, q) {
+  const { all, telling } = termsOf(q), hay = haystack(form, label), asDegree = degree(form);
   // A number word after “form” or “belt” is a number (“black belt form one”), and one before a grade is that grade: “4 gup” is not any text with a 4,
   // and “8th dan” is not Dan-Gun, a pattern for the 8th gup.
+  // A number alone beside a word for a form counts the forms: “what belt is taegeuk 8” is not Taegeuk 1, for the 10th to 8th gup. A poom is the dan of
+  // a child: “1st poom” is Koryo, and not the 1st gup.
   // A style's short name is that style: “ata” is also in “Korea. Taebaek”.
   // “Poomsaes” and “poomsay” are in no text, and neither is “hyung”, the older word for a form: that one would make “yu” find them all.
   const says = (text) => hay.includes(text) || ((text === 'de' || text.includes('deg')) && asDegree.includes(text));
+  const counts = (t, i, terms) => /^\d{1,2}$/.test(t) && [terms[i - 1], terms[i + 1]].some((word) => saysStyle(word) || FILLER.has(word));
   const sign = signName(form), asksSign = all.some((t) => SIGN_WORDS.includes(t)), isSign = (t, next) => asksSign && SIGN_NAMES.includes(t) && !/^g[eu]+k$/.test(next);   // not “tae geuk”
-  const has = (t, i, terms) => (isSign(t, terms[i + 1]) ? sign === t : Object.hasOwn(STYLE_WORDS, t) ? form.category === STYLE_WORDS[t] : STRIPE_COLOR.test(t) ? stripe(form).startsWith(t)
-    : /^\d{1,2}(?:st|nd|rd|th)?$/.test(t) && ['gup', 'dan', 'degree'].includes(terms[i + 1]) && terms[i + 2] !== 'gun' ? says(nth(parseInt(t, 10)) + terms[i + 1])
+  const has = (t, i, terms) => (isSign(t, terms[i + 1]) ? sign === t : Object.hasOwn(STYLE_WORDS, t) ? form.category === STYLE_WORDS[t] : STRIPE_COLOR.test(t) ? stripe(label).startsWith(t)
+    : /^\d{1,2}(?:st|nd|rd|th)?$/.test(t) && ['gup', 'dan', 'degree', 'poom'].includes(terms[i + 1]) && terms[i + 2] !== 'gun' ? says(nth(parseInt(t, 10)) + (terms[i + 1] === 'poom' ? 'dan' : terms[i + 1]))
+    : counts(t, i, terms) ? haystack(form, '').includes(t)
     : says(CARDINALS.includes(t) && saysForm(terms[i - 1]) ? figure(t) : t) || STYLE_FORM_WORDS[t] === form.category || (t.length > 2 && ('hyungs'.startsWith(t) || (sign && SIGN_WORDS.some((word) => word.startsWith(t))))));
   if (all.every(has)) return true;
   if (telling.length === all.length || telling.every((t) => /^\d+$/.test(t))) return false;   // “1 to 3” says too little
@@ -331,8 +346,8 @@ function passes(form, state, skip, { exact, starts }) {
 /* The white belt's grade, also with others (“10th and 9th gup”) or as far as “10th”; and "white belt" as people type it, or that grade. */
 const TENTH_GUP = /\b10(?:th)?(?:\s*(?:[,&/-]|and|or|to)\s*\d(?:th)?)*\s*gup\b|^\s*10th\s*$/i;
 const WHITE_BELT = new RegExp(`\\bwhite(?:[\\s-]*belts?)?\\b|${TENTH_GUP.source}`, 'i');
-/** The words that some form's text has. */
-const knownWords = (forms, text) => text.split(/\s+/).filter((w) => forms.some((f) => matchesQuery(f, w))).join(' ');
+/** The words that some form's text has. The color of a stripe counts only if a first form has it: “white belt black stripe” is none of the belts here, and asks for the first forms all the same. */
+const knownWords = (forms, text) => text.split(/\s+/).filter((w) => (/stripe$/i.test(w) ? forms.filter((f) => f.first) : forms).some((f) => matchesQuery(f, w))).join(' ');
 
 /** Ids of the first forms that a search for white belts asks for, or null. The fact is in data/forms.json (“first”): the text of Taegeuk Il Jang says
  *  yellow, and that of Chon-Ji the 9th gup. The other words still count: only the ITF one for “white belt patterns”, none for “white belt kick”. Words
@@ -340,7 +355,7 @@ const knownWords = (forms, text) => text.split(/\s+/).filter((w) => forms.some((
 function startsFor(forms, q) {
   const said = plain(q), asked = WHITE_BELT.exec(said)?.[0];
   if (!asked) return null;
-  const others = said.replace(asked, ' ').replace(/\bcurriculum\b/gi, ' ').trim(), rest = /^white$/i.test(asked) ? others : knownWords(forms, others);
+  const others = said.replace(asked, ' ').replace(/\bcurriculum\b|\bwith(?:\s+an?)?(?=\s+\w+stripe\b)/gi, ' ').trim(), rest = /^white$/i.test(asked) ? others : knownWords(forms, others);
   const exact = exactNameMatches(forms, rest);
   return new Set(forms.filter((f) => f.first && (exact ? exact.has(f.id) : matchesQuery(f, rest))).map((f) => f.id));
 }

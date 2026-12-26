@@ -14,7 +14,7 @@ import {validateCommunity} from '../js/lib/validators.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const html=read('belt-test.html'),main=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7);
 const forms=JSON.parse(read('data/forms.json')),ids=forms.map(f=>f.id);
-const all=[...main.matchAll(/<li data-item="([^"]+)"(?: data-org="([^"]+)")?(?: data-for="(test|tournament)"( hidden)?)?><input type="checkbox" id="([^"]+)"><label for="([^"]+)" class="ft-item-label">([^<]+)<\/label>/g)].map(m=>({id:m[1],org:m[2]||'',only:m[3]||'',hidden:Boolean(m[4]),input:m[5],label:m[6],text:m[7]}));
+const all=[...main.matchAll(/<li data-item="([^"]+)"(?: data-org="([^"]+)")?(?: data-for="(test|tournament)"( hidden)?)?(?: data-lesson)?><input type="checkbox" id="([^"]+)"><label for="([^"]+)" class="ft-item-label">([^<]+)<\/label>/g)].map(m=>({id:m[1],org:m[2]||'',only:m[3]||'',hidden:Boolean(m[4]),input:m[5],label:m[6],text:m[7]}));
 const items=all.filter(i=>i.only!=='tournament');   // the plan for a belt test
 const text=main.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
 function memory(init={}){const data=new Map(Object.entries(init));return {data,getItem:k=>data.has(k)?data.get(k):null,setItem:(k,v)=>{data.set(k,String(v));},removeItem:k=>{data.delete(k);}};}
@@ -213,6 +213,15 @@ test('what is general, only for black belts or an example is marked as that',()=
  const see=main.slice(main.indexOf('id="bt-parents-see"'),main.indexOf('id="bt-parents-help"'));
  assert.match(see,/Every school does this in its own way\./);assert.match(see,/National-Dan-Grading-Entry-Pack[^"]*">British Taekwondo, pages 19 and 20</,'the rule about visitors and pictures has its source');
  assert.doesNotMatch(text,/Few have all/,'nobody has counted');
+});
+
+test('a parent who comes from “A belt test is coming” lands on a part whose first line leads to what stands above it; whoever knows the date gets a practice plan, with the chosen form',async()=>{
+ const part=main.slice(main.indexOf('id="bt-parents"'),main.indexOf('id="bt-sources"')),line=part.match(/<h2 id="bt-parents-title">For parents<\/h2>\s*<nav class="ft-to-parents"[^>]*>([^]*?)<\/nav>/)[1];
+ assert.equal(line.replace(/<[^>]+>/g,''),'Also on this page: what a test has, the checklist to print, the day before, the test day.');
+ const to=[...line.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(to,['bt-parts','bt-plan','bt-s4','bt-day']);for(const id of to)assert.ok(main.includes(` id="${id}"`),id);
+ const often=part.slice(part.indexOf('id="bt-parents-often"'),part.indexOf('id="bt-parents-what"'));assert.match(often,/You know the date\? <a data-to="weeks" href="\/practice-plan\.html">Make a practice plan<\/a>\./);
+ const p=await open('?form=do-san'),plan=()=>p.$('bt-parents').querySelectorAll('a[data-to="weeks"]').map(a=>[a.getAttribute('href'),a.textContent]);
+ try{assert.deepEqual(plan(),[['/practice-plan.html?new=do-san','Make a practice plan']]);p.choose('');assert.deepEqual(plan(),[['/practice-plan.html','Make a practice plan']]);}finally{p.done();}
 });
 
 test('rules have their source, schools decide, and nothing is promised',()=>{
