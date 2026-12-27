@@ -131,7 +131,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-burundi-technical-seminar-jan-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270104
 SUMMARY:Burundi Technical Seminar – Jan 2027
@@ -140,13 +140,13 @@ URL:https://itftkd.sport/event/burundi-technical-seminar-jan-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nOfficial ITF calendar lists a technical s
  eminar and national Umpire C Course with Master Niklas Enander.\n\nOfficia
  l event page: https://itftkd.sport/event/burundi-technical-seminar-jan-202
- 7/\n\nSource checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Ch
+ 7/\n\nSource checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Ch
  eck the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-international-do-course-es-february-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270222
 SUMMARY:International Do Course (ES) – February 2027
@@ -155,14 +155,14 @@ URL:https://itftkd.sport/event/international-do-course-es-february-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nDate window only\; venue/session schedule
   unannounced. Check the official event page for entry rules and schedule c
  hanges.\n\nOfficial event page: https://itftkd.sport/event/international-d
- o-course-es-february-2027/\n\nSource checked: 2026-12-20\n\nFrom the event
+ o-course-es-february-2027/\n\nSource checked: 2026-12-27\n\nFrom the event
   list on tkdflow.com. Check the official event page before you register or
   travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-kyrgyzstan-technical-and-sparring-seminar-2027@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270224
 DTEND;VALUE=DATE:20270226
 SUMMARY:Kyrgyzstan Technical and Sparring Seminar
@@ -173,14 +173,14 @@ DESCRIPTION:ITF (itftkd.sport)\n\nThe event header shows February 24 (all d
  is the range used. One of the two is about sparring\; other disciplines ar
  e not stated yet. Check the official event page for entry rules and schedu
  le changes.\n\nOfficial event page: https://itftkd.sport/event/kyrgyzstan-
- technical-and-sparring-seminar/\n\nSource checked: 2026-12-23\n\nFrom the 
+ technical-and-sparring-seminar/\n\nSource checked: 2026-12-27\n\nFrom the 
  event list on tkdflow.com. Check the official event page before you regist
  er or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-open-kyrgyzstan-cup-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270301
 SUMMARY:Open Kyrgyzstan Cup 2027
@@ -188,13 +188,13 @@ LOCATION:Bishkek\, Kyrgyzstan
 URL:https://itftkd.sport/event/open-kyrgyzstan-cup-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nThe February 24–25 seminars are listed 
  separately.\n\nOfficial event page: https://itftkd.sport/event/open-kyrgyz
- stan-cup-2027/\n\nSource checked: 2026-12-20\n\nFrom the event list on tkd
+ stan-cup-2027/\n\nSource checked: 2026-12-27\n\nFrom the event list on tkd
  flow.com. Check the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-iic-new-zealand-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270308
 SUMMARY:IIC New Zealand 2027
@@ -202,14 +202,14 @@ LOCATION:To be announced\, New Zealand
 URL:https://itftkd.sport/event/iic-new-zealand-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nCheck the official event page for entry r
  ules and schedule changes.\n\nOfficial event page: https://itftkd.sport/ev
- ent/iic-new-zealand-2027/\n\nSource checked: 2026-12-20\n\nFrom the event 
+ ent/iic-new-zealand-2027/\n\nSource checked: 2026-12-27\n\nFrom the event 
  list on tkdflow.com. Check the official event page before you register or 
  travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-iic-usa-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270315
 SUMMARY:IIC USA 2027
@@ -218,13 +218,13 @@ URL:https://itftkd.sport/event/iic-usa-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nOrlando\, Florida\; specific venue unanno
  unced. Check the official event page for entry rules and schedule changes.
  \n\nOfficial event page: https://itftkd.sport/event/iic-usa-2027/\n\nSourc
- e checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the off
+ e checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the off
  icial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-iic-200-buenos-aires-april-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270412
 SUMMARY:IIC Argentina 2027
@@ -233,13 +233,13 @@ URL:https://itftkd.sport/event/iic-200-buenos-aires-april-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nMEPA Stadium\, Buenos Aires\, explicitly 
  stated. Check the official event page for entry rules and schedule changes
  .\n\nOfficial event page: https://itftkd.sport/event/iic-200-buenos-aires-
- april-2027/\n\nSource checked: 2026-12-20\n\nFrom the event list on tkdflo
+ april-2027/\n\nSource checked: 2026-12-27\n\nFrom the event list on tkdflo
  w.com. Check the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-europeans-2027@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270412
 DTEND;VALUE=DATE:20270419
 SUMMARY:AETF European Championships 2027
@@ -247,14 +247,14 @@ LOCATION:Riccione\, Italy
 URL:https://itftkd.sport/event/aetf-european-championships-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nCheck the official event page for entry r
  ules and schedule changes.\n\nOfficial event page: https://itftkd.sport/ev
- ent/aetf-european-championships-2027/\n\nSource checked: 2026-12-23\n\nFro
+ ent/aetf-european-championships-2027/\n\nSource checked: 2026-12-27\n\nFro
  m the event list on tkdflow.com. Check the official event page before you 
  register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-iic-malaysia-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270503
 SUMMARY:IIC Malaysia 2027
@@ -263,13 +263,13 @@ URL:https://itftkd.sport/event/iic-malaysia-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nCity/venue unannounced. Check the officia
  l event page for entry rules and schedule changes.\n\nOfficial event page:
   https://itftkd.sport/event/iic-malaysia-2027/\n\nSource checked: 2026-12-
- 20\n\nFrom the event list on tkdflow.com. Check the official event page be
+ 27\n\nFrom the event list on tkdflow.com. Check the official event page be
  fore you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-international-do-course-en-may-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270517
 SUMMARY:International Do Course (EN) – May 2027
@@ -278,14 +278,14 @@ URL:https://itftkd.sport/event/international-do-course-en-may-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nDate window only\; venue/session schedule
   unannounced. Check the official event page for entry rules and schedule c
  hanges.\n\nOfficial event page: https://itftkd.sport/event/international-d
- o-course-en-may-2027/\n\nSource checked: 2026-12-20\n\nFrom the event list
+ o-course-en-may-2027/\n\nSource checked: 2026-12-27\n\nFrom the event list
   on tkdflow.com. Check the official event page before you register or trav
  el.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-iic-belgium-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270611
 DTEND;VALUE=DATE:20270614
 SUMMARY:IIC Belgium 2027
@@ -293,14 +293,14 @@ LOCATION:To be announced\, Belgium
 URL:https://itftkd.sport/event/iic-belgium-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nCheck the official event page for entry r
  ules and schedule changes.\n\nOfficial event page: https://itftkd.sport/ev
- ent/iic-belgium-2027/\n\nSource checked: 2026-12-20\n\nFrom the event list
+ ent/iic-belgium-2027/\n\nSource checked: 2026-12-27\n\nFrom the event list
   on tkdflow.com. Check the official event page before you register or trav
  el.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-iic-kingston-jamaica-july-2027@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270714
 DTEND;VALUE=DATE:20270717
 SUMMARY:IIC Jamaica 2027
@@ -309,7 +309,7 @@ URL:https://itftkd.sport/event/iic-kingston-jamaica-july-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nThe city is on the poster on the event pa
  ge\; no venue is named yet. Check the official event page for entry rules 
  and schedule changes.\n\nOfficial event page: https://itftkd.sport/event/i
- ic-kingston-jamaica-july-2027/\n\nSource checked: 2026-12-23\n\nFrom the e
+ ic-kingston-jamaica-july-2027/\n\nSource checked: 2026-12-27\n\nFrom the e
  vent list on tkdflow.com. Check the official event page before you registe
  r or travel.
 TRANSP:TRANSPARENT
@@ -317,7 +317,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:itfs-central-american-caribbean-ultimate-taekwon-do-championship-2027@e
  vents.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270719
 SUMMARY:Central American & Caribbean Ultimate Taekwon-Do Championship 2027
@@ -328,13 +328,13 @@ DESCRIPTION:ITF (itftkd.sport)\n\nThe place is on the poster on the event p
  age\; no venue is named yet. The instructor course in Kingston on July 14
  –16 is listed separately.\n\nOfficial event page: https://itftkd.sport/e
  vent/central-american-caribbean-ultimate-taekwon-do-championship-2027/\n\n
- Source checked: 2026-12-23\n\nFrom the event list on tkdflow.com. Check th
+ Source checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check th
  e official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-international-do-course-es-august-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270815
 DTEND;VALUE=DATE:20270830
 SUMMARY:International Do Course (ES) – August 2027
@@ -343,14 +343,14 @@ URL:https://itftkd.sport/event/international-do-course-es-august-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nDate window only\; venue/session schedule
   unannounced. Check the official event page for entry rules and schedule c
  hanges.\n\nOfficial event page: https://itftkd.sport/event/international-d
- o-course-es-august-2027/\n\nSource checked: 2026-12-20\n\nFrom the event l
+ o-course-es-august-2027/\n\nSource checked: 2026-12-27\n\nFrom the event l
  ist on tkdflow.com. Check the official event page before you register or t
  ravel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-iic-calgary-canada@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270903
 DTEND;VALUE=DATE:20270906
 SUMMARY:IIC Canada 2027
@@ -359,28 +359,28 @@ URL:https://itftkd.sport/event/iic-calgary-canada/
 DESCRIPTION:ITF (itftkd.sport)\n\nVenue in Calgary\, Alberta\, as listed on
   the event page\; the Banff trip follows the course. Check the official ev
  ent page for entry rules and schedule changes.\n\nOfficial event page: htt
- ps://itftkd.sport/event/iic-calgary-canada/\n\nSource checked: 2026-12-20\
+ ps://itftkd.sport/event/iic-calgary-canada/\n\nSource checked: 2026-12-27\
  n\nFrom the event list on tkdflow.com. Check the official event page befor
  e you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-iic-finland-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270903
 DTEND;VALUE=DATE:20270906
 SUMMARY:International Instructor Course Finland 2027
 LOCATION:City to be announced\, Finland
 URL:https://itftkd.sport/event/iic-finland-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nOfficial event page: https://itftkd.sport
- /event/iic-finland-2027/\n\nSource checked: 2026-12-20\n\nFrom the event l
+ /event/iic-finland-2027/\n\nSource checked: 2026-12-27\n\nFrom the event l
  ist on tkdflow.com. Check the official event page before you register or t
  ravel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-adapted-world-cup-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271017
 DTEND;VALUE=DATE:20271024
 SUMMARY:4th ITF Adapted Taekwon-Do World Cup
@@ -389,13 +389,13 @@ URL:https://itftkd.sport/event/4th-itf-adapted-taekwon-do-world-cup-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nCompetition is on October 20. The World C
  hampionships run in parallel with a separate schedule.\n\nOfficial event p
  age: https://itftkd.sport/event/4th-itf-adapted-taekwon-do-world-cup-2027/
- \n\nSource checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Chec
+ \n\nSource checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Chec
  k the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-worlds-2027@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271017
 DTEND;VALUE=DATE:20271025
 SUMMARY:ITF World Championships 2027
@@ -404,13 +404,13 @@ URL:https://itftkd.sport/event/itf-world-championships-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nRegistration closes September 17\, 2027.\
  n\nCheck the official event page for entry rules and schedule changes.\n\n
  Official event page: https://itftkd.sport/event/itf-world-championships-20
- 27/\n\nSource checked: 2026-12-23\n\nFrom the event list on tkdflow.com. C
+ 27/\n\nSource checked: 2026-12-27\n\nFrom the event list on tkdflow.com. C
  heck the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-worlds-2027-registration@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270917
 DTEND;VALUE=DATE:20270918
 SUMMARY:Registration closes: ITF World Championships 2027
@@ -418,14 +418,14 @@ URL:https://itftkd.sport/event/itf-world-championships-2027/
 DESCRIPTION:Last day to register\, as the organizer gives it. The event: Oc
  tober 17\, 2027\, Asunción\, Paraguay. Check the official page for the ti
  me of day and the fee.\n\nOfficial event page: https://itftkd.sport/event/
- itf-world-championships-2027/\n\nSource checked: 2026-12-23\n\nFrom the ev
+ itf-world-championships-2027/\n\nSource checked: 2026-12-27\n\nFrom the ev
  ent list on tkdflow.com. Check the official event page before you register
   or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfs-international-do-course-en-november-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271122
 SUMMARY:International Do Course (EN) – November 2027
@@ -434,7 +434,7 @@ URL:https://itftkd.sport/event/international-do-course-en-november-2027/
 DESCRIPTION:ITF (itftkd.sport)\n\nDate window only\; venue/session schedule
   unannounced. Check the official event page for entry rules and schedule c
  hanges.\n\nOfficial event page: https://itftkd.sport/event/international-d
- o-course-en-november-2027/\n\nSource checked: 2026-12-20\n\nFrom the event
+ o-course-en-november-2027/\n\nSource checked: 2026-12-27\n\nFrom the event
   list on tkdflow.com. Check the official event page before you register or
   travel.
 TRANSP:TRANSPARENT

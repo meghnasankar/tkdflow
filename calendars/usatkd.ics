@@ -232,7 +232,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-u-s-national-taekwondo-team-trials-2027@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270118
 SUMMARY:U.S. National Taekwondo Team Trials
@@ -241,41 +241,41 @@ URL:https://www.usatkd.org/2027-u-s-national-taekwondo-team-trials
 DESCRIPTION:USATKD\n\nUSATKD lists separate registration deadlines at noon 
  Mountain Standard Time. Coaches must register by December 24\, 2026\, and 
  athletes by January 2\, 2027.\n\nOfficial event page: https://www.usatkd.o
- rg/2027-u-s-national-taekwondo-team-trials\n\nSource checked: 2026-12-23\n
+ rg/2027-u-s-national-taekwondo-team-trials\n\nSource checked: 2026-12-27\n
  \nFrom the event list on tkdflow.com. Check the official event page before
   you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-aspiring-athlete-camp-2027-01@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270125
 SUMMARY:Aspiring Athlete Sparring & Poomsae Camp
 LOCATION:Charlotte\, NC\, United States
 URL:https://www.usatkd.org/aspiring-athlete-camp
 DESCRIPTION:USATKD\n\nOfficial event page: https://www.usatkd.org/aspiring-
- athlete-camp\n\nSource checked: 2026-12-20\n\nFrom the event list on tkdfl
+ athlete-camp\n\nSource checked: 2026-12-27\n\nFrom the event list on tkdfl
  ow.com. Check the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-level-up-sparring-camp-2027-02@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270215
 SUMMARY:Level Up Sparring Camp
 LOCATION:Chatsworth\, CA\, United States
 URL:https://www.usatkd.org/level-up-with-garethbrown-feb13
 DESCRIPTION:USATKD\n\nOfficial event page: https://www.usatkd.org/level-up-
- with-garethbrown-feb13\n\nSource checked: 2026-12-20\n\nFrom the event lis
+ with-garethbrown-feb13\n\nSource checked: 2026-12-27\n\nFrom the event lis
  t on tkdflow.com. Check the official event page before you register or tra
  vel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-florida-state-championship-2027@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Florida State Championship
@@ -285,14 +285,14 @@ DESCRIPTION:USATKD\n\nRegistration closes January 31\, 2027.\n\nSarasota Co
  unty Fairgrounds. USATKD lists a January 31 registration deadline at 11:59
   p.m. Eastern. The information packet lists all divisions of each discipli
  ne shown here.\n\nOfficial event page: https://www.usatkd.org/2027-florida
- -state-championship-feb-14-2027\n\nSource checked: 2026-12-23\n\nFrom the 
+ -state-championship-feb-14-2027\n\nSource checked: 2026-12-27\n\nFrom the 
  event list on tkdflow.com. Check the official event page before you regist
  er or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-florida-state-championship-2027-registration@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Registration closes: Florida State Championship
@@ -301,13 +301,13 @@ DESCRIPTION:Last day to register\, as the organizer gives it. The event: Fe
  bruary 14\, 2027\, Robarts Arena\, Sarasota\, FL\, United States. Check th
  e official page for the time of day and the fee.\n\nOfficial event page: h
  ttps://www.usatkd.org/2027-florida-state-championship-feb-14-2027\n\nSourc
- e checked: 2026-12-23\n\nFrom the event list on tkdflow.com. Check the off
+ e checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the off
  icial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-minnesota-state-championship-2027@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:Minnesota State Championship
@@ -317,14 +317,14 @@ DESCRIPTION:USATKD\n\nRegistration closes February 19\, 2027.\n\nUSATKD lis
  ts February 19 as the registration deadline. Its page gives a sparring wei
  gh-in on March 5\; other disciplines are not stated yet.\n\nOfficial event
   page: https://www.usatkd.org/2027-minnesota-state-championship-march-6\n\
- nSource checked: 2026-12-23\n\nFrom the event list on tkdflow.com. Check t
+ nSource checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check t
  he official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-minnesota-state-championship-2027-registration@events.tkdflow.co
  m
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Registration closes: Minnesota State Championship
@@ -333,13 +333,13 @@ DESCRIPTION:Last day to register\, as the organizer gives it. The event: Ma
  rch 6\, 2027\, Coon Rapids Middle School\, Coon Rapids\, MN\, United State
  s. Check the official page for the time of day and the fee.\n\nOfficial ev
  ent page: https://www.usatkd.org/2027-minnesota-state-championship-march-6
- \n\nSource checked: 2026-12-23\n\nFrom the event list on tkdflow.com. Chec
+ \n\nSource checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Chec
  k the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-u-s-open-championships-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270318
 DTEND;VALUE=DATE:20270322
 SUMMARY:U.S. Open Taekwondo Championships
@@ -349,13 +349,13 @@ DESCRIPTION:USATKD\n\nRegistration closes February 25\, 2027.\n\nUSATKD and
   WT G2 event. The organizer lists February 25 as the regular athlete and c
  oach registration deadline. See the separate poomsae\, kyorugi and para pa
  ckets.\n\nOfficial event page: https://www.usatkd.org/2027-u-s-open-taekwo
- ndo-championship\n\nSource checked: 2026-12-20\n\nFrom the event list on t
+ ndo-championship\n\nSource checked: 2026-12-27\n\nFrom the event list on t
  kdflow.com. Check the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-u-s-open-championships-2027-registration@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 SUMMARY:Registration closes: U.S. Open Taekwondo Championships
@@ -364,13 +364,13 @@ DESCRIPTION:Last day to register\, as the organizer gives it. The event: Ma
  rch 18\, 2027\, Westgate Event Center\, Las Vegas\, NV\, United States. Ch
  eck the official page for the time of day and the fee.\n\nOfficial event p
  age: https://www.usatkd.org/2027-u-s-open-taekwondo-championship\n\nSource
-  checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the offi
+  checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the offi
  cial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-american-open-east-2027@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270510
 SUMMARY:American Open East
@@ -382,14 +382,14 @@ DESCRIPTION:USATKD\n\nRegistration closes April 15\, 2027.\n\nNational qual
  ifier\, open to all belts. USATKD lists April 15 at noon (MST) as the athl
  ete and coach registration deadline. Poomsae includes freestyle and tradit
  ional divisions.\n\nOfficial event page: https://www.usatkd.org/2027-u-s-t
- aekwondo-american-open-qualifier---east\n\nSource checked: 2026-12-23\n\nF
+ aekwondo-american-open-qualifier---east\n\nSource checked: 2026-12-27\n\nF
  rom the event list on tkdflow.com. Check the official event page before yo
  u register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-american-open-east-2027-registration@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:Registration closes: American Open East
@@ -399,14 +399,14 @@ DESCRIPTION:Last day to register\, as the organizer gives it. The event: Ma
  y 7\, 2027\, Birmingham Jefferson Convention Complex\, Birmingham\, AL\, U
  nited States. Check the official page for the time of day and the fee.\n\n
  Official event page: https://www.usatkd.org/2027-u-s-taekwondo-american-op
- en-qualifier---east\n\nSource checked: 2026-12-23\n\nFrom the event list o
+ en-qualifier---east\n\nSource checked: 2026-12-27\n\nFrom the event list o
  n tkdflow.com. Check the official event page before you register or travel
  .
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-american-open-west-2027@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270618
 DTEND;VALUE=DATE:20270621
 SUMMARY:American Open West
@@ -417,14 +417,14 @@ DESCRIPTION:USATKD\n\nRegistration closes May 27\, 2027.\n\nNational qualif
  ier\, open to all belts. USATKD lists May 27 at noon (MST) as the athlete 
  and coach registration deadline. Poomsae includes freestyle and traditiona
  l divisions.\n\nOfficial event page: https://www.usatkd.org/2027-u-s-taekw
- ondo-american-open-qualifier---west\n\nSource checked: 2026-12-23\n\nFrom 
+ ondo-american-open-qualifier---west\n\nSource checked: 2026-12-27\n\nFrom 
  the event list on tkdflow.com. Check the official event page before you re
  gister or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-american-open-west-2027-registration@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270527
 DTEND;VALUE=DATE:20270528
 SUMMARY:Registration closes: American Open West
@@ -434,13 +434,13 @@ DESCRIPTION:Last day to register\, as the organizer gives it. The event: Ju
  ne 18\, 2027\, Albuquerque Convention Center\, Albuquerque\, NM\, United S
  tates. Check the official page for the time of day and the fee.\n\nOfficia
  l event page: https://www.usatkd.org/2027-u-s-taekwondo-american-open-qual
- ifier---west\n\nSource checked: 2026-12-23\n\nFrom the event list on tkdfl
+ ifier---west\n\nSource checked: 2026-12-27\n\nFrom the event list on tkdfl
  ow.com. Check the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-u-s-national-championships-2027@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270707
 DTEND;VALUE=DATE:20270712
 SUMMARY:U.S. National Championships
@@ -450,13 +450,13 @@ DESCRIPTION:USATKD\n\nHost city from USA Taekwondo’s 2027–28 pathways d
  ocument\; venue not published yet. Its American Open packets name sparring
   and poomsae for this edition\; other disciplines are not stated yet.\n\nO
  fficial event page: https://www.usatkd.org/2027-usa-taekwondo-competition-
- season\n\nSource checked: 2026-12-23\n\nFrom the event list on tkdflow.com
+ season\n\nSource checked: 2026-12-27\n\nFrom the event list on tkdflow.com
  . Check the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:usatkd-u-s-season-final-2027@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270903
 DTEND;VALUE=DATE:20270906
 SUMMARY:U.S. Season Final
@@ -466,7 +466,7 @@ DESCRIPTION:USATKD\n\nHost city from USA Taekwondo’s 2027–28 pathways d
  ocument\, which also places the under-21 sparring Team Trials here\; venue
   and full program not published yet.\n\nOfficial event page: https://www.u
  satkd.org/2027-usa-taekwondo-competition-season\n\nSource checked: 2026-12
- -23\n\nFrom the event list on tkdflow.com. Check the official event page b
+ -27\n\nFrom the event list on tkdflow.com. Check the official event page b
  efore you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT

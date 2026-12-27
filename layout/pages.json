@@ -692,7 +692,7 @@
       "path": "/events/california.html",
       "sitemap": true,
       "title": "Taekwondo tournaments in California, 2026–2027 — TKDflow",
-      "description": "Taekwondo tournaments in California by month, 2026–2027: dates, cities, organizations and links to the official event pages."
+      "description": "Taekwondo tournaments in California by month, 2026–2027: dates, cities, organizations (ATA, USA Taekwondo, AAU) and links to the official event pages."
     },
     {
       "file": "events/florida.html",
@@ -746,7 +746,7 @@
       "path": "/events/missouri.html",
       "sitemap": true,
       "title": "Taekwondo tournaments in Missouri, 2026–2027 — TKDflow",
-      "description": "Taekwondo tournaments in Missouri by month, 2026–2027: dates, cities, organizations (ATA) and links to the official event pages."
+      "description": "Taekwondo tournaments in Missouri by month, 2026–2027: dates, cities, organizations (ATA, AAU) and links to the official event pages."
     },
     {
       "file": "events/nevada.html",
@@ -764,7 +764,7 @@
       "path": "/events/north-carolina.html",
       "sitemap": true,
       "title": "Taekwondo tournaments in North Carolina, 2026–2027 — TKDflow",
-      "description": "Taekwondo tournaments in North Carolina by month, 2026–2027: dates, cities, organizations (ATA, USA Taekwondo) and links to the official event pages."
+      "description": "Taekwondo tournaments in North Carolina by month, 2026–2027: dates, cities, organizations (ATA, USA Taekwondo, AAU) and links to the official event pages."
     },
     {
       "file": "events/ohio.html",
@@ -791,7 +791,7 @@
       "path": "/events/pennsylvania.html",
       "sitemap": true,
       "title": "Taekwondo tournaments in Pennsylvania, 2026–2027 — TKDflow",
-      "description": "Taekwondo tournaments in Pennsylvania by month, 2026–2027: dates, cities, organizations (ATA, USA Taekwondo) and links to the official event pages."
+      "description": "Taekwondo tournaments in Pennsylvania by month, 2026–2027: dates, cities, organizations (ATA, USA Taekwondo, AAU) and links to the official event pages."
     },
     {
       "file": "events/tennessee.html",
@@ -837,6 +837,15 @@
       "sitemap": true,
       "title": "Taekwondo tournaments in Bulgaria, 2026–2027 — TKDflow",
       "description": "Taekwondo tournaments in Bulgaria by month, 2026–2027: dates, cities, organizations and links to the official event pages."
+    },
+    {
+      "file": "events/chile.html",
+      "card": "events",
+      "key": "events",
+      "path": "/events/chile.html",
+      "sitemap": true,
+      "title": "Taekwondo tournaments in Chile, 2026–2027 — TKDflow",
+      "description": "Taekwondo tournaments in Chile by month, 2026–2027: dates, cities, organizations and links to the official event pages."
     },
     {
       "file": "events/china.html",
@@ -891,6 +900,24 @@
       "sitemap": true,
       "title": "Taekwondo tournaments in Italy, 2026–2027 — TKDflow",
       "description": "Taekwondo tournaments in Italy by month, 2026–2027: dates, cities, organizations and links to the official event pages."
+    },
+    {
+      "file": "events/kyrgyzstan.html",
+      "card": "events",
+      "key": "events",
+      "path": "/events/kyrgyzstan.html",
+      "sitemap": true,
+      "title": "Taekwondo tournaments in Kyrgyzstan, 2026–2027 — TKDflow",
+      "description": "Taekwondo tournaments in Kyrgyzstan by month, 2026–2027: dates, cities, organizations and links to the official event pages."
+    },
+    {
+      "file": "events/malaysia.html",
+      "card": "events",
+      "key": "events",
+      "path": "/events/malaysia.html",
+      "sitemap": true,
+      "title": "Taekwondo events in Malaysia, 2026–2027 — TKDflow",
+      "description": "Taekwondo events in Malaysia by month, 2026–2027: dates, cities, organizations (ITF (Vienna), ITF (itftkd.sport)) and links to the official event pages."
     },
     {
       "file": "events/mali.html",
@@ -990,6 +1017,15 @@
       "sitemap": true,
       "title": "ITF (Vienna) tournaments, 2026–2027 — TKDflow",
       "description": "ITF (Vienna) tournaments by month, 2026–2027: dates, places, what you can compete in, and links to the official event pages."
+    },
+    {
+      "file": "events/pan-american-taekwondo-union.html",
+      "card": "events",
+      "key": "events",
+      "path": "/events/pan-american-taekwondo-union.html",
+      "sitemap": true,
+      "title": "Pan American Taekwondo Union events, 2026–2027 — TKDflow",
+      "description": "Pan American Taekwondo Union events by month, 2026–2027: dates, places, what you can compete in, and links to the official event pages."
     },
     {
       "file": "events/taekwondo-canada.html",

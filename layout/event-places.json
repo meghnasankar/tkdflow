@@ -110,6 +110,12 @@
    "name": "Bulgaria"
   },
   {
+   "slug": "chile",
+   "kind": "country",
+   "region": "South America",
+   "name": "Chile"
+  },
+  {
    "slug": "china",
    "kind": "country",
    "region": "Asia",
@@ -144,6 +150,18 @@
    "kind": "country",
    "region": "Europe",
    "name": "Italy"
+  },
+  {
+   "slug": "kyrgyzstan",
+   "kind": "country",
+   "region": "Asia",
+   "name": "Kyrgyzstan"
+  },
+  {
+   "slug": "malaysia",
+   "kind": "country",
+   "region": "Asia",
+   "name": "Malaysia"
   },
   {
    "slug": "mali",
@@ -206,6 +224,11 @@
    "slug": "itf-vienna",
    "kind": "organization",
    "name": "ITF (Vienna)"
+  },
+  {
+   "slug": "pan-american-taekwondo-union",
+   "kind": "organization",
+   "name": "PATU"
   },
   {
    "slug": "taekwondo-canada",

@@ -23,7 +23,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:atu-atu-national-championships-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270530
 SUMMARY:ATU National Championships
@@ -32,7 +32,7 @@ URL:https://www.joinatu.com/
 DESCRIPTION:ATU\n\nATU confirms May 28–29\, 2027. The linked daily schedu
  le still shows 2026. Check the 2027 packet for division times and entry in
  structions.\n\nOfficial event page: https://www.joinatu.com/\n\nSource che
- cked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official
+ cked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the official
   event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT

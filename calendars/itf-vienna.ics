@@ -2196,35 +2196,49 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-14012@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270111
 SUMMARY:International Technical Seminar
 LOCATION:Moscow\, Russia
 URL:https://data.taekwondo-itf.com/event/31682/14012/
 DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
- .com/event/31682/14012/\n\nSource checked: 2026-12-20\n\nFrom the event li
+ .com/event/31682/14012/\n\nSource checked: 2026-12-27\n\nFrom the event li
  st on tkdflow.com. Check the official event page before you register or tr
  avel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-14013@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:International Instructor Course
 LOCATION:Moscow\, Russia
 URL:https://data.taekwondo-itf.com/event/31682/14013/
 DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
- .com/event/31682/14013/\n\nSource checked: 2026-12-20\n\nFrom the event li
+ .com/event/31682/14013/\n\nSource checked: 2026-12-27\n\nFrom the event li
  st on tkdflow.com. Check the official event page before you register or tr
  avel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:itfv-14021@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270112
+SUMMARY:Uzgen Open ITF Taekwon-Do Championship 2027
+LOCATION:Uzgen\, Kyrgyzstan
+URL:https://data.taekwondo-itf.com/event/44657/14021/
+DESCRIPTION:ITF (Vienna)\n\nITF lists this event as a national championship
+ .\n\nOfficial event page: https://data.taekwondo-itf.com/event/44657/14021
+ /\n\nSource checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Che
+ ck the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:itfv-13000@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270118
 SUMMARY:Intl Technical Seminar ONLINE by GM Hwang Ho Yong
@@ -2232,14 +2246,14 @@ LOCATION:online\, Czechia
 URL:https://data.taekwondo-itf.com/event/31780/13000/
 DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
  bility and details are set by the organizer.\n\nOfficial event page: https
- ://data.taekwondo-itf.com/event/31780/13000/\n\nSource checked: 2026-12-20
+ ://data.taekwondo-itf.com/event/31780/13000/\n\nSource checked: 2026-12-27
  \n\nFrom the event list on tkdflow.com. Check the official event page befo
  re you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-13880@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:BLACK BELT TRAINING CAMP AND NATIONAL TEAM CAMP
@@ -2247,28 +2261,28 @@ LOCATION:Rajamäki\, Finland
 URL:https://data.taekwondo-itf.com/event/31971/13880/
 DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
  bility and details are set by the organizer.\n\nOfficial event page: https
- ://data.taekwondo-itf.com/event/31971/13880/\n\nSource checked: 2026-12-23
+ ://data.taekwondo-itf.com/event/31971/13880/\n\nSource checked: 2026-12-27
  \n\nFrom the event list on tkdflow.com. Check the official event page befo
  re you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-14000@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270118
 SUMMARY:Torneo de Verano
 LOCATION:Coquimbo\, Chile
 URL:https://data.taekwondo-itf.com/event/37683/14000/
 DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
- .com/event/37683/14000/\n\nSource checked: 2026-12-20\n\nFrom the event li
+ .com/event/37683/14000/\n\nSource checked: 2026-12-27\n\nFrom the event li
  st on tkdflow.com. Check the official event page before you register or tr
  avel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-13964@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270125
 SUMMARY:Rostov Region Championship and Junior Championship in Taekwondo
@@ -2276,14 +2290,28 @@ LOCATION:Rostov-on-Don\, Russia
 URL:https://data.taekwondo-itf.com/event/32223/13964/
 DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
  bility and details are set by the organizer.\n\nOfficial event page: https
- ://data.taekwondo-itf.com/event/32223/13964/\n\nSource checked: 2026-12-20
+ ://data.taekwondo-itf.com/event/32223/13964/\n\nSource checked: 2026-12-27
  \n\nFrom the event list on tkdflow.com. Check the official event page befo
  re you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:itfv-14015@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Lohjan salikisat
+LOCATION:Lohja\, Finland
+URL:https://data.taekwondo-itf.com/event/37228/14015/
+DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
+ .com/event/37228/14015/\n\nSource checked: 2026-12-27\n\nFrom the event li
+ st on tkdflow.com. Check the official event page before you register or tr
+ avel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:itfv-13961@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:ROMA OPEN 2027
@@ -2294,13 +2322,13 @@ DESCRIPTION:ITF (Vienna)\n\nRegistration closes January 31\, 2027.\n\nThe i
   techniques are still to be confirmed\, and other disciplines are not stat
  ed yet. Registration closes January 31\, 2027.\n\nOfficial event page: htt
  ps://data.taekwondo-itf.com/event/31773/13961/\n\nSource checked: 2026-12-
- 23\n\nFrom the event list on tkdflow.com. Check the official event page be
+ 27\n\nFrom the event list on tkdflow.com. Check the official event page be
  fore you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-13961-registration@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Registration closes: ROMA OPEN 2027
@@ -2308,13 +2336,13 @@ URL:https://data.taekwondo-itf.com/event/31773/13961/
 DESCRIPTION:Last day to register\, as the organizer gives it. The event: Fe
  bruary 7\, 2027\, Anagni\, Italy. Check the official page for the time of 
  day and the fee.\n\nOfficial event page: https://data.taekwondo-itf.com/ev
- ent/31773/13961/\n\nSource checked: 2026-12-23\n\nFrom the event list on t
+ ent/31773/13961/\n\nSource checked: 2026-12-27\n\nFrom the event list on t
  kdflow.com. Check the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-13640@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:Kansallinen tekniikka-seminaari
@@ -2322,14 +2350,14 @@ LOCATION:Lohja\, Finland
 URL:https://data.taekwondo-itf.com/event/31971/13640/
 DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
  bility and details are set by the organizer.\n\nOfficial event page: https
- ://data.taekwondo-itf.com/event/31971/13640/\n\nSource checked: 2026-12-20
+ ://data.taekwondo-itf.com/event/31971/13640/\n\nSource checked: 2026-12-27
  \n\nFrom the event list on tkdflow.com. Check the official event page befo
  re you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-13001@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270222
 SUMMARY:Intl Instructor Course ONLINE by GM Hwang Ho Yong
@@ -2337,28 +2365,28 @@ LOCATION:online\, Czechia
 URL:https://data.taekwondo-itf.com/event/31780/13001/
 DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
  bility and details are set by the organizer.\n\nOfficial event page: https
- ://data.taekwondo-itf.com/event/31780/13001/\n\nSource checked: 2026-12-20
+ ://data.taekwondo-itf.com/event/31780/13001/\n\nSource checked: 2026-12-27
  \n\nFrom the event list on tkdflow.com. Check the official event page befo
  re you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-13965@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Motion Lab: Taekwon-Do Fest | IWD2027 Edition
 LOCATION:Johor\, Malaysia
 URL:https://data.taekwondo-itf.com/event/42654/13965/
 DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
- .com/event/42654/13965/\n\nSource checked: 2026-12-20\n\nFrom the event li
+ .com/event/42654/13965/\n\nSource checked: 2026-12-27\n\nFrom the event li
  st on tkdflow.com. Check the official event page before you register or tr
  avel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-12741@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:National Championship and Charyot cup
@@ -2366,42 +2394,42 @@ LOCATION:Nurmijärvi\, Finland
 URL:https://data.taekwondo-itf.com/event/31971/12741/
 DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
  bility and details are set by the organizer.\n\nOfficial event page: https
- ://data.taekwondo-itf.com/event/31971/12741/\n\nSource checked: 2026-12-20
+ ://data.taekwondo-itf.com/event/31971/12741/\n\nSource checked: 2026-12-27
  \n\nFrom the event list on tkdflow.com. Check the official event page befo
  re you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-13956@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
 SUMMARY:United Kingdom International Instructors Course
 LOCATION:Kinghorn\, United Kingdom
 URL:https://data.taekwondo-itf.com/event/32304/13956/
 DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
- .com/event/32304/13956/\n\nSource checked: 2026-12-20\n\nFrom the event li
+ .com/event/32304/13956/\n\nSource checked: 2026-12-27\n\nFrom the event li
  st on tkdflow.com. Check the official event page before you register or tr
  avel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-13957@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270315
 SUMMARY:United Kingdom International Technical Seminar
 LOCATION:Kinghorn\, United Kingdom
 URL:https://data.taekwondo-itf.com/event/32304/13957/
 DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
- .com/event/32304/13957/\n\nSource checked: 2026-12-20\n\nFrom the event li
+ .com/event/32304/13957/\n\nSource checked: 2026-12-27\n\nFrom the event li
  st on tkdflow.com. Check the official event page before you register or tr
  avel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-13143@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:XXVIII Trofeo Action
@@ -2409,14 +2437,28 @@ LOCATION:Barletta\, Italy
 URL:https://data.taekwondo-itf.com/event/31773/13143/
 DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
  bility and details are set by the organizer.\n\nOfficial event page: https
- ://data.taekwondo-itf.com/event/31773/13143/\n\nSource checked: 2026-12-20
+ ://data.taekwondo-itf.com/event/31773/13143/\n\nSource checked: 2026-12-27
  \n\nFrom the event list on tkdflow.com. Check the official event page befo
  re you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:itfv-14016@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Motion Lab: Pre-Black Belt #1
+LOCATION:Johor\, Malaysia
+URL:https://data.taekwondo-itf.com/event/42654/14016/
+DESCRIPTION:ITF (Vienna)\n\nITF lists this session as a sport camp.\n\nOffi
+ cial event page: https://data.taekwondo-itf.com/event/42654/14016/\n\nSour
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
+ ficial event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:itfv-13981@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270411
 SUMMARY:XIV Benalmadena Cup 2027
@@ -2425,27 +2467,55 @@ URL:https://data.taekwondo-itf.com/event/31738/13981/
 DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org) as National Cup. En
  try eligibility and disciplines are set by the organizer.\n\nOfficial even
  t page: https://data.taekwondo-itf.com/event/31738/13981/\n\nSource checke
- d: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official ev
+ d: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the official ev
  ent page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-13990@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270426
 SUMMARY:2027 ITF Taekwon-Do European Championships
 LOCATION:Belgrade\, Serbia
 URL:https://data.taekwondo-itf.com/event/21663/13990/
 DESCRIPTION:ITF (Vienna)\n\nOfficial event page: https://data.taekwondo-itf
- .com/event/21663/13990/\n\nSource checked: 2026-12-20\n\nFrom the event li
+ .com/event/21663/13990/\n\nSource checked: 2026-12-27\n\nFrom the event li
  st on tkdflow.com. Check the official event page before you register or tr
  avel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:itfv-14017@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:Motion Lab: Pre-Black Belt #2
+LOCATION:Johor\, Malaysia
+URL:https://data.taekwondo-itf.com/event/42654/14017/
+DESCRIPTION:ITF (Vienna)\n\nITF lists this session as a sport camp.\n\nOffi
+ cial event page: https://data.taekwondo-itf.com/event/42654/14017/\n\nSour
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
+ ficial event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-14018@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Motion Lab: Pre-Black Belt #3
+LOCATION:Johor\, Malaysia
+URL:https://data.taekwondo-itf.com/event/42654/14018/
+DESCRIPTION:ITF (Vienna)\n\nITF lists this session as a sport camp.\n\nOffi
+ cial event page: https://data.taekwondo-itf.com/event/42654/14018/\n\nSour
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
+ ficial event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:itfv-13142@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270514
 DTEND;VALUE=DATE:20270516
 SUMMARY:Barletta Challenge 2027 International Cup
@@ -2453,14 +2523,14 @@ LOCATION:Barletta\, Italy
 URL:https://data.taekwondo-itf.com/event/31773/13142/
 DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
  bility and details are set by the organizer.\n\nOfficial event page: https
- ://data.taekwondo-itf.com/event/31773/13142/\n\nSource checked: 2026-12-23
+ ://data.taekwondo-itf.com/event/31773/13142/\n\nSource checked: 2026-12-27
  \n\nFrom the event list on tkdflow.com. Check the official event page befo
  re you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:itfv-13643@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270517
 SUMMARY:International Technical Seminar by Master Jean Feller VIII
@@ -2468,9 +2538,23 @@ LOCATION:Helsinki\, Finland
 URL:https://data.taekwondo-itf.com/event/31971/13643/
 DESCRIPTION:ITF (Vienna)\n\nListed by ITF (itf-tkd.org)\; event entry eligi
  bility and details are set by the organizer.\n\nOfficial event page: https
- ://data.taekwondo-itf.com/event/31971/13643/\n\nSource checked: 2026-12-20
+ ://data.taekwondo-itf.com/event/31971/13643/\n\nSource checked: 2026-12-27
  \n\nFrom the event list on tkdflow.com. Check the official event page befo
  re you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:itfv-14019@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:Motion Lab: Pre-Black Belt #4
+LOCATION:Johor\, Malaysia
+URL:https://data.taekwondo-itf.com/event/42654/14019/
+DESCRIPTION:ITF (Vienna)\n\nITF lists this session as a sport camp.\n\nOffi
+ cial event page: https://data.taekwondo-itf.com/event/42654/14019/\n\nSour
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
+ ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

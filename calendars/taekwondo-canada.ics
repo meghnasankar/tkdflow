@@ -37,6 +37,40 @@ DESCRIPTION:Taekwondo Canada\n\nOfficial event page: https://taekwondo-cana
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:tc-performance-coach-qc-2027@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270109
+SUMMARY:Performance Coach Workshop (In-Person)
+LOCATION:Club de Taekwondo Olympique Performance\, Trois-Rivières\, QC\, C
+ anada
+URL:https://taekwondo-canada.com/event/performance-coach-workshop-in-person
+ -qc/
+DESCRIPTION:Taekwondo Canada\n\nRegistration closes December 31\, 2026.\n\n
+ Registration closes at 5 p.m. Eastern on December 31\, 2026.\n\nOfficial e
+ vent page: https://taekwondo-canada.com/event/performance-coach-workshop-i
+ n-person-qc/\n\nSource checked: 2026-12-27\n\nFrom the event list on tkdfl
+ ow.com. Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tc-performance-coach-qc-2027-registration@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Registration closes: Performance Coach Workshop (In-Person)
+URL:https://taekwondo-canada.com/event/performance-coach-workshop-in-person
+ -qc/
+DESCRIPTION:Last day to register\, as the organizer gives it. The event: Ja
+ nuary 4\, 2027\, Club de Taekwondo Olympique Performance\, Trois-Rivières
+ \, QC\, Canada. Check the official page for the time of day and the fee.\n
+ \nOfficial event page: https://taekwondo-canada.com/event/performance-coac
+ h-workshop-in-person-qc/\n\nSource checked: 2026-12-27\n\nFrom the event l
+ ist on tkdflow.com. Check the official event page before you register or t
+ ravel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:taekwondo-canada-kukkiwon-itm-and-tpe-examiners-course-2027@events.tkdf
  low.com
 DTSTAMP:20261214T000000Z
@@ -54,6 +88,38 @@ DESCRIPTION:Taekwondo Canada\n\nRegistration deadline: December 18\, 2026 a
  a.com/event/kukkiwon-itm-and-tpe-examiners-course/\n\nSource checked: 2026
  -12-14\n\nFrom the event list on tkdflow.com. Check the official event pag
  e before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tc-kyorugi-referee-qc-2027@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:National Kyorugi Referee Seminar
+LOCATION:10601-B Avenue Hénault\, Montréal-Nord\, QC\, Canada
+URL:https://taekwondo-canada.com/event/national-kyorugi-referee-seminar-mon
+ treal-nord-qc/
+DESCRIPTION:Taekwondo Canada\n\nRegistration closes January 18\, 2027.\n\nR
+ egistration closes at 5 p.m. Eastern on January 18.\n\nOfficial event page
+ : https://taekwondo-canada.com/event/national-kyorugi-referee-seminar-mont
+ real-nord-qc/\n\nSource checked: 2026-12-27\n\nFrom the event list on tkdf
+ low.com. Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tc-kyorugi-referee-qc-2027-registration@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Registration closes: National Kyorugi Referee Seminar
+URL:https://taekwondo-canada.com/event/national-kyorugi-referee-seminar-mon
+ treal-nord-qc/
+DESCRIPTION:Last day to register\, as the organizer gives it. The event: Ja
+ nuary 24\, 2027\, 10601-B Avenue Hénault\, Montréal-Nord\, QC\, Canada. 
+ Check the official page for the time of day and the fee.\n\nOfficial event
+  page: https://taekwondo-canada.com/event/national-kyorugi-referee-seminar
+ -montreal-nord-qc/\n\nSource checked: 2026-12-27\n\nFrom the event list on
+  tkdflow.com. Check the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

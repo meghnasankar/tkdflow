@@ -293,34 +293,113 @@ DESCRIPTION:PATU\n\nOfficial event page: https://www.patutkd.org/en/event/f
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:patu-poomsae-workshop-2027@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270208
+SUMMARY:Pan American Taekwondo Poomsae Workshop
+LOCATION:Aguascalientes\, Mexico
+URL:https://www.patutkd.org/en/event/taller-panamericano-de-taekwondo-pooms
+ ae/
+DESCRIPTION:PATU\n\nRegistration closes February 2\, 2027.\n\nThe referee c
+ ongress in Aguascalientes on the same dates has separate registration.\n\n
+ Official event page: https://www.patutkd.org/en/event/taller-panamericano-
+ de-taekwondo-poomsae/\n\nSource checked: 2026-12-27\n\nFrom the event list
+  on tkdflow.com. Check the official event page before you register or trav
+ el.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-poomsae-workshop-2027-registration@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Registration closes: Pan American Taekwondo Poomsae Workshop
+URL:https://www.patutkd.org/en/event/taller-panamericano-de-taekwondo-pooms
+ ae/
+DESCRIPTION:Last day to register\, as the organizer gives it. The event: Fe
+ bruary 4\, 2027\, Aguascalientes\, Mexico. Check the official page for the
+  time of day and the fee.\n\nOfficial event page: https://www.patutkd.org/
+ en/event/taller-panamericano-de-taekwondo-poomsae/\n\nSource checked: 2026
+ -12-27\n\nFrom the event list on tkdflow.com. Check the official event pag
+ e before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:patu-referee-congress-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270208
 SUMMARY:PATU12 Pan American Referee Congress
 LOCATION:Aguascalientes\, Mexico
 URL:https://www.patutkd.org/en/event/congreso-panamericano-de-arbitraje-pat
  u12/
-DESCRIPTION:PATU\n\nIn-person referee education. The online PATU Congress i
- s a separate event.\n\nOfficial event page: https://www.patutkd.org/en/eve
- nt/congreso-panamericano-de-arbitraje-patu12/\n\nSource checked: 2026-12-2
- 0\n\nFrom the event list on tkdflow.com. Check the official event page bef
- ore you register or travel.
+DESCRIPTION:PATU\n\nRegistration closes February 2\, 2027.\n\nIn-person ref
+ eree education. The online PATU Congress is a separate event.\n\nOfficial 
+ event page: https://www.patutkd.org/en/event/congreso-panamericano-de-arbi
+ traje-patu12/\n\nSource checked: 2026-12-27\n\nFrom the event list on tkdf
+ low.com. Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-referee-congress-2027-registration@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Registration closes: PATU12 Pan American Referee Congress
+URL:https://www.patutkd.org/en/event/congreso-panamericano-de-arbitraje-pat
+ u12/
+DESCRIPTION:Last day to register\, as the organizer gives it. The event: Fe
+ bruary 4\, 2027\, Aguascalientes\, Mexico. Check the official page for the
+  time of day and the fee.\n\nOfficial event page: https://www.patutkd.org/
+ en/event/congreso-panamericano-de-arbitraje-patu12/\n\nSource checked: 202
+ 6-12-27\n\nFrom the event list on tkdflow.com. Check the official event pa
+ ge before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:patu-online-congress-2027@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270208
 SUMMARY:PATU 2027 Congress
 LOCATION:Online
 URL:https://www.patutkd.org/en/event/patu-2027-congress/
-DESCRIPTION:PATU\n\nOnline education. See the official English or Spanish o
- utline for session times.\n\nOfficial event page: https://www.patutkd.org/
- en/event/patu-2027-congress/\n\nSource checked: 2026-12-20\n\nFrom the eve
- nt list on tkdflow.com. Check the official event page before you register 
- or travel.
+DESCRIPTION:PATU\n\nRegistration closes February 3\, 2027.\n\nOnline educat
+ ion. See the official English or Spanish outline for session times.\n\nOff
+ icial event page: https://www.patutkd.org/en/event/patu-2027-congress/\n\n
+ Source checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check th
+ e official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-online-congress-2027-registration@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:Registration closes: PATU 2027 Congress
+URL:https://www.patutkd.org/en/event/patu-2027-congress/
+DESCRIPTION:Last day to register\, as the organizer gives it. The event: Fe
+ bruary 5\, 2027\, Online. Check the official page for the time of day and 
+ the fee.\n\nOfficial event page: https://www.patutkd.org/en/event/patu-202
+ 7-congress/\n\nSource checked: 2026-12-27\n\nFrom the event list on tkdflo
+ w.com. Check the official event page before you register or travel.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patu-pan-qualifier-2027@events.tkdflow.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270409
+SUMMARY:Lima 2027 Pan American Games Qualifier
+LOCATION:Santiago de Chile\, Chile
+URL:https://www.patutkd.org/en/event/clasificatorio-juegos-panamericanos-li
+ ma-2027/
+DESCRIPTION:PATU\n\nThe Parapan American Games qualifier is a separate even
+ t.\n\nOfficial event page: https://www.patutkd.org/en/event/clasificatorio
+ -juegos-panamericanos-lima-2027/\n\nSource checked: 2026-12-27\n\nFrom the
+  event list on tkdflow.com. Check the official event page before you regis
+ ter or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

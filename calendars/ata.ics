@@ -520,14 +520,12 @@ DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:ATA Class C Tournament — Kearns\, UT
 LOCATION:Kearns\, UT\, United States
-URL:https://atamartialarts.com/events/event-schedule/class-c/12192026-ut-cl
- ass-c/
+URL:https://atamartialarts.com/events/event-schedule/
 DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
   only if their school’s owner is hosting or co-hosting it. Ask your scho
- ol before planning.\n\nOfficial event page: https://atamartialarts.com/eve
- nts/event-schedule/class-c/12192026-ut-class-c/\n\nSource checked: 2026-12
- -14\n\nFrom the event list on tkdflow.com. Check the official event page b
- efore you register or travel.
+ ol before planning.\n\nCalendar source: https://atamartialarts.com/events/
+ event-schedule/\n\nSource checked: 2026-12-14\n\nFrom the event list on tk
+ dflow.com. Check the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -537,14 +535,12 @@ DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:ATA Class C Tournament — Omaha\, NE
 LOCATION:Omaha\, NE\, United States
-URL:https://atamartialarts.com/events/event-schedule/class-c/12192026-ne-cl
- ass-c/
+URL:https://atamartialarts.com/events/event-schedule/
 DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
   only if their school’s owner is hosting or co-hosting it. Ask your scho
- ol before planning.\n\nOfficial event page: https://atamartialarts.com/eve
- nts/event-schedule/class-c/12192026-ne-class-c/\n\nSource checked: 2026-12
- -14\n\nFrom the event list on tkdflow.com. Check the official event page b
- efore you register or travel.
+ ol before planning.\n\nCalendar source: https://atamartialarts.com/events/
+ event-schedule/\n\nSource checked: 2026-12-14\n\nFrom the event list on tk
+ dflow.com. Check the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -554,14 +550,12 @@ DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:ATA Class C Tournament — Parlin\, NJ
 LOCATION:Parlin\, NJ\, United States
-URL:https://atamartialarts.com/events/event-schedule/class-c/12192026-nj-cl
- ass-c/
+URL:https://atamartialarts.com/events/event-schedule/
 DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
   only if their school’s owner is hosting or co-hosting it. Ask your scho
- ol before planning.\n\nOfficial event page: https://atamartialarts.com/eve
- nts/event-schedule/class-c/12192026-nj-class-c/\n\nSource checked: 2026-12
- -14\n\nFrom the event list on tkdflow.com. Check the official event page b
- efore you register or travel.
+ ol before planning.\n\nCalendar source: https://atamartialarts.com/events/
+ event-schedule/\n\nSource checked: 2026-12-14\n\nFrom the event list on tk
+ dflow.com. Check the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -571,14 +565,12 @@ DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:ATA Class C Tournament — Royersford\, PA
 LOCATION:Royersford\, PA\, United States
-URL:https://atamartialarts.com/events/event-schedule/class-c/12192026-royer
- sford-pa-class-c/
+URL:https://atamartialarts.com/events/event-schedule/
 DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
   only if their school’s owner is hosting or co-hosting it. Ask your scho
- ol before planning.\n\nOfficial event page: https://atamartialarts.com/eve
- nts/event-schedule/class-c/12192026-royersford-pa-class-c/\n\nSource check
- ed: 2026-12-14\n\nFrom the event list on tkdflow.com. Check the official e
- vent page before you register or travel.
+ ol before planning.\n\nCalendar source: https://atamartialarts.com/events/
+ event-schedule/\n\nSource checked: 2026-12-14\n\nFrom the event list on tk
+ dflow.com. Check the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -588,19 +580,17 @@ DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:ATA Class C Tournament — West Chester\, PA
 LOCATION:West Chester\, PA\, United States
-URL:https://atamartialarts.com/events/event-schedule/class-c/12192026-pa-cl
- ass-c/
+URL:https://atamartialarts.com/events/event-schedule/
 DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
   only if their school’s owner is hosting or co-hosting it. Ask your scho
- ol before planning.\n\nOfficial event page: https://atamartialarts.com/eve
- nts/event-schedule/class-c/12192026-pa-class-c/\n\nSource checked: 2026-12
- -14\n\nFrom the event list on tkdflow.com. Check the official event page b
- efore you register or travel.
+ ol before planning.\n\nCalendar source: https://atamartialarts.com/events/
+ event-schedule/\n\nSource checked: 2026-12-14\n\nFrom the event list on tk
+ dflow.com. Check the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-sioux-falls-sd-2027-01-08@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270110
 SUMMARY:ATA Class B Tournament — Sioux Falls\, SD
@@ -609,14 +599,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/0108-092027-sd
  -class-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/0108-092027-sd-class-b/\n\nSource checked: 2026-12-20\
+ nt-schedule/class-b/0108-092027-sd-class-b/\n\nSource checked: 2026-12-27\
  n\nFrom the event list on tkdflow.com. Check the official event page befor
  e you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-franklin-tn-2027-01-09@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:ATA Class C Tournament — Franklin\, TN
@@ -627,13 +617,13 @@ DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
   only if their school’s owner is hosting or co-hosting it. Ask your scho
  ol before planning.\n\nOfficial event page: https://atamartialarts.com/eve
  nts/event-schedule/class-c/01092027-tn-class-c/\n\nSource checked: 2026-12
- -20\n\nFrom the event list on tkdflow.com. Check the official event page b
+ -27\n\nFrom the event list on tkdflow.com. Check the official event page b
  efore you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-glendale-az-2027-01-09@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270111
 SUMMARY:ATA Class B Tournament — Glendale\, AZ
@@ -642,14 +632,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/0109-102027-az
  -class-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/0109-102027-az-class-b/\n\nSource checked: 2026-12-20\
+ nt-schedule/class-b/0109-102027-az-class-b/\n\nSource checked: 2026-12-27\
  n\nFrom the event list on tkdflow.com. Check the official event page befor
  e you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-memphis-tn-2027-01-15@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270117
 SUMMARY:ATA Class A Tournament — Memphis\, TN
@@ -659,13 +649,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0115-162027-tn
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0115-162027-tn-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-frankfort-ky-2027-01-23@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:ATA Class B Tournament — Frankfort\, KY
@@ -674,14 +664,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/01232027-ky-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/01232027-ky-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/01232027-ky-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-ocala-fl-2027-01-23@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:ATA Class C Tournament — Ocala\, FL
@@ -692,13 +682,13 @@ DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
   only if their school’s owner is hosting or co-hosting it. Ask your scho
  ol before planning.\n\nOfficial event page: https://atamartialarts.com/eve
  nts/event-schedule/class-c/01232027-fl-class-c/\n\nSource checked: 2026-12
- -20\n\nFrom the event list on tkdflow.com. Check the official event page b
+ -27\n\nFrom the event list on tkdflow.com. Check the official event page b
  efore you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-santa-rosa-ca-2027-01-23@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:ATA Class B Tournament — Santa Rosa\, CA
@@ -707,14 +697,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/01232027-ca-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/01232027-ca-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/01232027-ca-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-san-diego-ca-2027-01-29@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270131
 SUMMARY:ATA Class A Tournament — San Diego\, CA
@@ -724,13 +714,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0129-302027-ca
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0129-302027-ca-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-everett-wa-2027-01-30@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:ATA Class B Tournament — Everett\, WA
@@ -739,14 +729,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/01302027-wa-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/01302027-wa-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/01302027-wa-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-lawrence-ks-2027-01-30@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:ATA Class C Tournament — Lawrence\, KS
@@ -757,13 +747,13 @@ DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
   only if their school’s owner is hosting or co-hosting it. Ask your scho
  ol before planning.\n\nOfficial event page: https://atamartialarts.com/eve
  nts/event-schedule/class-c/01302027-ks-class-c/\n\nSource checked: 2026-12
- -20\n\nFrom the event list on tkdflow.com. Check the official event page b
+ -27\n\nFrom the event list on tkdflow.com. Check the official event page b
  efore you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-valrico-fl-2027-01-30@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:ATA Class C Tournament — Valrico\, FL
@@ -774,13 +764,13 @@ DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
   only if their school’s owner is hosting or co-hosting it. Ask your scho
  ol before planning.\n\nOfficial event page: https://atamartialarts.com/eve
  nts/event-schedule/class-c/01302027-fl-class-c/\n\nSource checked: 2026-12
- -20\n\nFrom the event list on tkdflow.com. Check the official event page b
+ -27\n\nFrom the event list on tkdflow.com. Check the official event page b
  efore you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-coraopolis-pa-2027-02-05@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270207
 SUMMARY:ATA Class A Tournament — Coraopolis\, PA
@@ -790,13 +780,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0205-062027-pa
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0205-062027-pa-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-highland-in-2027-01-30@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:ATA Class C Tournament — Highland\, IN
@@ -809,13 +799,13 @@ DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
  ent official ATA schedule shows February 6\, 2027 (host: Ms. Ann Coglianes
  e). No separate rescheduling notice was found.\n\nOfficial event page: htt
  ps://atamartialarts.com/events/event-schedule/class-c/02062027-in-class-c/
- \n\nSource checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Chec
+ \n\nSource checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Chec
  k the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-santa-clarita-ca-2027-02-06@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:ATA Class C Tournament — Santa Clarita\, CA
@@ -826,13 +816,13 @@ DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
   only if their school’s owner is hosting or co-hosting it. Ask your scho
  ol before planning.\n\nOfficial event page: https://atamartialarts.com/eve
  nts/event-schedule/class-c/02062027-ca-class-c/\n\nSource checked: 2026-12
- -20\n\nFrom the event list on tkdflow.com. Check the official event page b
+ -27\n\nFrom the event list on tkdflow.com. Check the official event page b
  efore you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-orlando-fl-2027-02-12@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270214
 SUMMARY:ATA Class A Tournament — Orlando\, FL
@@ -842,13 +832,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0212-132027-fl
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0212-132027-fl-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-fayetteville-nc-2027-02-13@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:ATA Class B Tournament — Fayetteville\, NC
@@ -857,14 +847,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/02132027-nc-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/02132027-nc-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/02132027-nc-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-morgantown-pa-2027-02-13@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:ATA Class B Tournament — Morgantown\, PA
@@ -873,14 +863,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/02132027-pa-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/02132027-pa-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/02132027-pa-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-henderson-nv-2027-02-19@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270221
 SUMMARY:ATA Class A Tournament — Henderson\, NV
@@ -890,13 +880,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0219-202027-nv
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0219-202027-nv-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-langley-bc-2027-02-20@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:ATA Class B Tournament — Langley\, BC
@@ -905,14 +895,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/02202027-bc-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/02202027-bc-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/02202027-bc-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-saraland-al-2027-02-20@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:ATA Class B Tournament — Saraland\, AL
@@ -921,14 +911,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/02202027-al-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/02202027-al-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/02202027-al-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-allen-tx-2027-02-26@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270228
 SUMMARY:ATA Class A Tournament — Allen\, TX
@@ -938,13 +928,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0226-272027-tx
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0226-272027-tx-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-lebanon-mo-2027-02-26@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:ATA Class B Tournament — Lebanon\, MO
@@ -953,14 +943,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/02262027-mo-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/02262027-mo-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/02262027-mo-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-crown-point-in-2027-02-27@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 SUMMARY:ATA Class B Tournament — Crown Point\, IN
@@ -969,14 +959,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/02272027-in-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/02272027-in-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/02272027-in-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-fort-wayne-in-2027-02-27@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 SUMMARY:ATA Class B Tournament — Fort Wayne\, IN
@@ -986,13 +976,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/02272027-fort-
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
  nt-schedule/class-b/02272027-fort-wayne-in-class-b/\n\nSource checked: 202
- 6-12-20\n\nFrom the event list on tkdflow.com. Check the official event pa
+ 6-12-27\n\nFrom the event list on tkdflow.com. Check the official event pa
  ge before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-kansas-city-ks-2027-03-05@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270307
 SUMMARY:ATA Class A Tournament — Kansas City\, KS
@@ -1002,13 +992,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0305-062027-ks
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0305-062027-ks-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-brownsburg-in-2027-03-06@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:ATA Class B Tournament — Brownsburg\, IN
@@ -1017,14 +1007,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/03062027-in-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/03062027-in-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/03062027-in-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-valdosta-ga-2027-03-06@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:ATA Class B Tournament — Valdosta\, GA
@@ -1033,14 +1023,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/03062027-ga-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/03062027-ga-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/03062027-ga-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-allen-tx-2027-03-13@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:ATA Class C Tournament — Allen\, TX
@@ -1051,13 +1041,13 @@ DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
   only if their school’s owner is hosting or co-hosting it. Ask your scho
  ol before planning.\n\nOfficial event page: https://atamartialarts.com/eve
  nts/event-schedule/class-c/03132027-tx-class-c/\n\nSource checked: 2026-12
- -20\n\nFrom the event list on tkdflow.com. Check the official event page b
+ -27\n\nFrom the event list on tkdflow.com. Check the official event page b
  efore you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-spring-nationals-2027-03-17@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270317
 DTEND;VALUE=DATE:20270321
 SUMMARY:ATA Spring Nationals
@@ -1065,13 +1055,13 @@ LOCATION:Fort Worth\, TX\, United States
 URL:https://atamartialarts.com/events/spring-nationals/
 DESCRIPTION:ATA\n\nOnly for students of ATA schools.\n\nOfficial event page
  : https://atamartialarts.com/events/spring-nationals/\n\nSource checked: 2
- 026-12-20\n\nFrom the event list on tkdflow.com. Check the official event 
+ 026-12-27\n\nFrom the event list on tkdflow.com. Check the official event 
  page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-monroeville-pa-2027-03-26@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270328
 SUMMARY:ATA Class A Tournament — Monroeville\, PA
@@ -1081,13 +1071,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0326-272027-pa
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0326-272027-pa-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-highland-in-2027-03-27@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:ATA Class C Tournament — Highland\, IN
@@ -1098,13 +1088,13 @@ DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
   only if their school’s owner is hosting or co-hosting it. Ask your scho
  ol before planning.\n\nOfficial event page: https://atamartialarts.com/eve
  nts/event-schedule/class-c/03272027-in-class-c/\n\nSource checked: 2026-12
- -20\n\nFrom the event list on tkdflow.com. Check the official event page b
+ -27\n\nFrom the event list on tkdflow.com. Check the official event page b
  efore you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-south-bend-in-2027-03-27@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:ATA Class B Tournament — South Bend\, IN
@@ -1113,14 +1103,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/03272027-in-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/03272027-in-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/03272027-in-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-lincoln-ne-2027-04-02@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270404
 SUMMARY:ATA Class B Tournament — Lincoln\, NE
@@ -1129,14 +1119,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/0402-032027-ne
  -class-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/0402-032027-ne-class-b/\n\nSource checked: 2026-12-20\
+ nt-schedule/class-b/0402-032027-ne-class-b/\n\nSource checked: 2026-12-27\
  n\nFrom the event list on tkdflow.com. Check the official event page befor
  e you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-minneapolis-mn-2027-04-02@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270404
 SUMMARY:ATA Class B Tournament — Minneapolis\, MN
@@ -1145,14 +1135,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/0402-032027-mn
  -class-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/0402-032027-mn-class-b/\n\nSource checked: 2026-12-20\
+ nt-schedule/class-b/0402-032027-mn-class-b/\n\nSource checked: 2026-12-27\
  n\nFrom the event list on tkdflow.com. Check the official event page befor
  e you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-windsor-co-2027-04-02@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270404
 SUMMARY:ATA Class B Tournament — Windsor\, CO
@@ -1161,14 +1151,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/0402-032027-co
  -class-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/0402-032027-co-class-b/\n\nSource checked: 2026-12-20\
+ nt-schedule/class-b/0402-032027-co-class-b/\n\nSource checked: 2026-12-27\
  n\nFrom the event list on tkdflow.com. Check the official event page befor
  e you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-henderson-nv-2027-04-03@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270404
 SUMMARY:ATA Class B Tournament — Henderson\, NV
@@ -1177,14 +1167,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/04032027-nv-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/04032027-nv-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/04032027-nv-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-sarasota-fl-2027-04-03@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270404
 SUMMARY:ATA Class C Tournament — Sarasota\, FL
@@ -1195,13 +1185,13 @@ DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
   only if their school’s owner is hosting or co-hosting it. Ask your scho
  ol before planning.\n\nOfficial event page: https://atamartialarts.com/eve
  nts/event-schedule/class-c/04032027-fl-class-c/\n\nSource checked: 2026-12
- -20\n\nFrom the event list on tkdflow.com. Check the official event page b
+ -27\n\nFrom the event list on tkdflow.com. Check the official event page b
  efore you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-chesterfield-mo-2027-04-09@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270411
 SUMMARY:ATA Class A Tournament — Chesterfield\, MO
@@ -1211,13 +1201,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0409-102027-mo
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0409-102027-mo-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-hillsboro-or-2027-04-09@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270410
 SUMMARY:ATA Class B Tournament — Hillsboro\, OR
@@ -1226,14 +1216,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/04092027-or-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/04092027-or-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/04092027-or-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-galveston-tx-2027-04-09@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270411
 SUMMARY:ATA Class A Tournament — Galveston\, TX
@@ -1245,14 +1235,14 @@ DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  27\; the current official ATA schedule shows April 10\, 2027 (host: Master
   Kalob & Mrs. Charissa Cox). No separate rescheduling notice was found.\n\
  nOfficial event page: https://atamartialarts.com/events/event-schedule/cla
- ss-a/04102027-tx-class-a/\n\nSource checked: 2026-12-20\n\nFrom the event 
+ ss-a/04102027-tx-class-a/\n\nSource checked: 2026-12-27\n\nFrom the event 
  list on tkdflow.com. Check the official event page before you register or 
  travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-simpsonville-sc-2027-04-14@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270414
 DTEND;VALUE=DATE:20270415
 SUMMARY:ATA Class C Tournament — Simpsonville\, SC
@@ -1263,13 +1253,13 @@ DESCRIPTION:ATA\n\nClass C is an in-school tournament: students can compete
   only if their school’s owner is hosting or co-hosting it. Ask your scho
  ol before planning.\n\nOfficial event page: https://atamartialarts.com/eve
  nts/event-schedule/class-c/04142027-sc-class-c/\n\nSource checked: 2026-12
- -20\n\nFrom the event list on tkdflow.com. Check the official event page b
+ -27\n\nFrom the event list on tkdflow.com. Check the official event page b
  efore you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-jonesboro-ar-2027-04-17@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270417
 DTEND;VALUE=DATE:20270418
 SUMMARY:ATA Class B Tournament — Jonesboro\, AR
@@ -1278,14 +1268,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/04172027-ar-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/04172027-ar-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/04172027-ar-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-morgantown-pa-2027-04-17@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270417
 DTEND;VALUE=DATE:20270418
 SUMMARY:ATA Class A Tournament — Morgantown\, PA
@@ -1295,13 +1285,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/04172027-pa-cl
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/04172027-pa-class-a/\n\nSource 
- checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the offic
+ checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the offic
  ial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-ocala-fl-2027-04-17@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270417
 DTEND;VALUE=DATE:20270418
 SUMMARY:ATA Class B Tournament — Ocala\, FL
@@ -1310,14 +1300,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/04172027-fl-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/04172027-fl-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/04172027-fl-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-tempe-az-2027-04-17@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270417
 DTEND;VALUE=DATE:20270418
 SUMMARY:ATA Class B Tournament — Tempe\, AZ
@@ -1326,14 +1316,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/04172027-az-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/04172027-az-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/04172027-az-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-ata-euro-2027-04-23@events.tkdflow.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270426
 SUMMARY:ATA Euro
@@ -1342,13 +1332,13 @@ URL:https://atamartialarts.com/events/event-schedule/0423-252027-ata-euroca
  mp-lisbon-portugal/
 DESCRIPTION:ATA\n\nOnly for students of ATA schools.\n\nOfficial event page
  : https://atamartialarts.com/events/event-schedule/0423-252027-ata-eurocam
- p-lisbon-portugal/\n\nSource checked: 2026-12-23\n\nFrom the event list on
+ p-lisbon-portugal/\n\nSource checked: 2026-12-27\n\nFrom the event list on
   tkdflow.com. Check the official event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-baraboo-wi-2027-04-23@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270425
 SUMMARY:ATA Class A Tournament — Baraboo\, WI
@@ -1358,13 +1348,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0423-242027-wi
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0423-242027-wi-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-canal-winchester-oh-2027-04-23@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270425
 SUMMARY:ATA Class A Tournament — Canal Winchester\, OH
@@ -1374,13 +1364,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0423-242027-oh
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0423-242027-oh-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-raleigh-nc-2027-04-23@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270425
 SUMMARY:ATA Class A Tournament — Raleigh\, NC
@@ -1390,13 +1380,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0423-242027-nc
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0423-242027-nc-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-roswell-ga-2027-04-23@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270425
 SUMMARY:ATA Class A Tournament — Roswell\, GA
@@ -1406,13 +1396,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0423-242027-ga
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0423-242027-ga-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-ponchatoula-la-2027-04-24@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
 SUMMARY:ATA Class B Tournament — Ponchatoula\, LA
@@ -1421,14 +1411,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/04242027-la-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/04242027-la-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/04242027-la-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-2026-worlds-super-20-tournament-2027-07-19@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270725
 SUMMARY:ATA World Championships 2027
@@ -1437,13 +1427,13 @@ URL:https://atamartialarts.com/events/worlds/
 DESCRIPTION:ATA\n\nOnly for students of ATA schools.\n\n2027 date confirmed
   in official schedule\; Worlds detail page identifies the year as 2027.\n\
  nOfficial event page: https://atamartialarts.com/events/worlds/\n\nSource 
- checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the offic
+ checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the offic
  ial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-allen-tx-2027-08-13@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270813
 DTEND;VALUE=DATE:20270815
 SUMMARY:ATA Class A Tournament — Allen\, TX
@@ -1453,13 +1443,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0813-142027-tx
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0813-142027-tx-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-big-rapid-mi-2027-08-14@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270814
 DTEND;VALUE=DATE:20270815
 SUMMARY:ATA Class B Tournament — Big Rapid\, MI
@@ -1468,14 +1458,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/08142027-mi-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/08142027-mi-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/08142027-mi-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-tbd-b-2027-08-14@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270814
 DTEND;VALUE=DATE:20270815
 SUMMARY:ATA Class B Tournament — location TBD
@@ -1484,14 +1474,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/08142027-tbd-c
  lass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/08142027-tbd-class-b/\n\nSource checked: 2026-12-20\n\
+ nt-schedule/class-b/08142027-tbd-class-b/\n\nSource checked: 2026-12-27\n\
  nFrom the event list on tkdflow.com. Check the official event page before 
  you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-tbd-b-2027-08-21@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270821
 DTEND;VALUE=DATE:20270822
 SUMMARY:ATA Class B Tournament — location TBD
@@ -1500,14 +1490,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/08212027-tbd-c
  lass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/08212027-tbd-class-b/\n\nSource checked: 2026-12-20\n\
+ nt-schedule/class-b/08212027-tbd-class-b/\n\nSource checked: 2026-12-27\n\
  nFrom the event list on tkdflow.com. Check the official event page before 
  you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-lawrence-ks-2027-08-27@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270827
 DTEND;VALUE=DATE:20270829
 SUMMARY:ATA Class B Tournament — Lawrence\, KS
@@ -1516,14 +1506,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/0827-282027-ks
  -class-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/0827-282027-ks-class-b/\n\nSource checked: 2026-12-20\
+ nt-schedule/class-b/0827-282027-ks-class-b/\n\nSource checked: 2026-12-27\
  n\nFrom the event list on tkdflow.com. Check the official event page befor
  e you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-la-grange-il-2027-08-28@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270828
 DTEND;VALUE=DATE:20270829
 SUMMARY:ATA Class B Tournament — La Grange\, IL
@@ -1532,14 +1522,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/08282027-il-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/08282027-il-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/08282027-il-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-fenton-mo-2027-09-10@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270910
 DTEND;VALUE=DATE:20270912
 SUMMARY:ATA Class A Tournament — Fenton\, MO
@@ -1549,13 +1539,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0910-112027-mo
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0910-112027-mo-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-evansville-in-2027-09-18@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270918
 DTEND;VALUE=DATE:20270919
 SUMMARY:ATA Class A Tournament — Evansville\, IN
@@ -1565,13 +1555,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/09182027-in-cl
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/09182027-in-class-a/\n\nSource 
- checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the offic
+ checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the offic
  ial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-fort-wayne-in-2027-09-18@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270918
 DTEND;VALUE=DATE:20270919
 SUMMARY:ATA Class B Tournament — Fort Wayne\, IN
@@ -1581,13 +1571,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/09182027-fort-
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
  nt-schedule/class-b/09182027-fort-wayne-in-class-b/\n\nSource checked: 202
- 6-12-20\n\nFrom the event list on tkdflow.com. Check the official event pa
+ 6-12-27\n\nFrom the event list on tkdflow.com. Check the official event pa
  ge before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-eagan-mn-2027-09-25@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270926
 SUMMARY:ATA Class B Tournament — Eagan\, MN
@@ -1599,13 +1589,13 @@ DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of
  ent official ATA schedule shows September 24–25\, 2027. No separate resc
  heduling notice was found.\n\nOfficial event page: https://atamartialarts.
  com/events/event-schedule/class-b/0924-252027-mn-class-b/\n\nSource checke
- d: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official ev
+ d: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the official ev
  ent page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-greenville-sc-2027-09-25@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270926
 SUMMARY:ATA Class A Tournament — Greenville\, SC
@@ -1615,13 +1605,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/0924-252027-sc
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/0924-252027-sc-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-eugene-or-2027-10-01@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271001
 DTEND;VALUE=DATE:20271003
 SUMMARY:ATA Class A Tournament — Eugene\, OR
@@ -1631,13 +1621,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/1001-022027-or
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/1001-022027-or-class-a/\n\nSour
- ce checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the of
+ ce checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the of
  ficial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-fall-nationals-2027-10-06@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271006
 DTEND;VALUE=DATE:20271010
 SUMMARY:ATA Fall Nationals
@@ -1645,13 +1635,13 @@ LOCATION:St. Louis\, MO\, United States
 URL:https://atamartialarts.com/events/fall-nationals/
 DESCRIPTION:ATA\n\nOnly for students of ATA schools.\n\nOfficial event page
  : https://atamartialarts.com/events/fall-nationals/\n\nSource checked: 202
- 6-12-20\n\nFrom the event list on tkdflow.com. Check the official event pa
+ 6-12-27\n\nFrom the event list on tkdflow.com. Check the official event pa
  ge before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-sandusky-oh-2027-10-15@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271017
 SUMMARY:ATA Class B Tournament — Sandusky\, OH
@@ -1663,13 +1653,13 @@ DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of
  ign up. The event page and URL identify Class B\, while the schedule curre
  ntly places it under Class A.\n\nOfficial event page: https://atamartialar
  ts.com/events/event-schedule/class-b/1015-162027-oh-class-b/\n\nSource che
- cked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the official
+ cked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the official
   event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-naperville-il-2027-10-23@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271024
 SUMMARY:ATA Class A Tournament — Naperville\, IL
@@ -1679,13 +1669,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/10232027-il-cl
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/10232027-il-class-a/\n\nSource 
- checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the offic
+ checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the offic
  ial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-tbd-b-2027-10-23@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271024
 SUMMARY:ATA Class B Tournament — location TBD
@@ -1694,14 +1684,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/10232027-tbd-c
  lass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/10232027-tbd-class-b/\n\nSource checked: 2026-12-20\n\
+ nt-schedule/class-b/10232027-tbd-class-b/\n\nSource checked: 2026-12-27\n\
  nFrom the event list on tkdflow.com. Check the official event page before 
  you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-clear-lake-ia-2027-11-05@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271105
 DTEND;VALUE=DATE:20271107
 SUMMARY:ATA Class B Tournament — Clear Lake\, IA
@@ -1710,14 +1700,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/1105-062027-ia
  -class-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/1105-062027-ia-class-b/\n\nSource checked: 2026-12-20\
+ nt-schedule/class-b/1105-062027-ia-class-b/\n\nSource checked: 2026-12-27\
  n\nFrom the event list on tkdflow.com. Check the official event page befor
  e you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-cape-girardeau-mo-2027-11-06@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271106
 DTEND;VALUE=DATE:20271107
 SUMMARY:ATA Class B Tournament — Cape Girardeau\, MO
@@ -1726,14 +1716,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/11062027-mo-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/11062027-mo-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/11062027-mo-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-salem-or-2027-11-12@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271112
 DTEND;VALUE=DATE:20271113
 SUMMARY:ATA Class B Tournament — Salem\, OR
@@ -1742,14 +1732,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/11122027-or-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/11122027-or-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/11122027-or-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-south-bend-in-2027-11-12@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271112
 DTEND;VALUE=DATE:20271114
 SUMMARY:ATA Class B Tournament — South Bend\, IN
@@ -1758,14 +1748,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/1112-132027-in
  -class-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/1112-132027-in-class-b/\n\nSource checked: 2026-12-20\
+ nt-schedule/class-b/1112-132027-in-class-b/\n\nSource checked: 2026-12-27\
  n\nFrom the event list on tkdflow.com. Check the official event page befor
  e you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-chesterfield-mo-2027-11-19@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271119
 DTEND;VALUE=DATE:20271120
 SUMMARY:ATA Class A Tournament — Chesterfield\, MO
@@ -1775,13 +1765,13 @@ URL:https://atamartialarts.com/events/event-schedule/class-a/11192027-mo-cl
 DESCRIPTION:ATA\n\nClass A is a regional tournament\, usually a larger one\
  , only for students of ATA schools.\n\nOfficial event page: https://atamar
  tialarts.com/events/event-schedule/class-a/11192027-mo-class-a/\n\nSource 
- checked: 2026-12-20\n\nFrom the event list on tkdflow.com. Check the offic
+ checked: 2026-12-27\n\nFrom the event list on tkdflow.com. Check the offic
  ial event page before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-hammond-in-2027-11-20@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
 SUMMARY:ATA Class B Tournament — Hammond\, IN
@@ -1790,14 +1780,14 @@ URL:https://atamartialarts.com/events/event-schedule/class-b/11202027-in-cl
  ass-b/
 DESCRIPTION:ATA\n\nClass B is a regional tournament\, only for students of 
  ATA schools.\n\nOfficial event page: https://atamartialarts.com/events/eve
- nt-schedule/class-b/11202027-in-class-b/\n\nSource checked: 2026-12-20\n\n
+ nt-schedule/class-b/11202027-in-class-b/\n\nSource checked: 2026-12-27\n\n
  From the event list on tkdflow.com. Check the official event page before y
  ou register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ata-h-u-lee-classic-2027-12-10@events.tkdflow.com
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20271203
 DTEND;VALUE=DATE:20271205
 SUMMARY:ATA H.U. Lee Classic
@@ -1806,7 +1796,7 @@ URL:https://atamartialarts.com/events/hu-lee-classic/
 DESCRIPTION:ATA\n\nOnly for students of ATA schools.\n\nThe organizer moved
   the event from December 10–11 to December 3–4.\n\nOfficial event page
  : https://atamartialarts.com/events/hu-lee-classic/\n\nSource checked: 202
- 6-12-20\n\nFrom the event list on tkdflow.com. Check the official event pa
+ 6-12-27\n\nFrom the event list on tkdflow.com. Check the official event pa
  ge before you register or travel.
 TRANSP:TRANSPARENT
 END:VEVENT
