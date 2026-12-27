@@ -74,7 +74,7 @@ function showSaved(button,ev,saved){
 function card(ev,now,change){
  if(ev.gone)return goneCard(ev,now);
  const status=eventStatus(ev,now),href=safeHref(eventPage(ev,now)),source=safeHref(ev.source);
- const entry=status==='past'?'':entryNote(ev),notes=entry?otherNotes(ev):ev.notes;   // who may enter matters while someone can still plan
+ const entry=status==='past'?'':entryNote(ev),notes=status==='past'?ev.notes:otherNotes(ev);   // who may enter matters while someone can still plan
  const unstated=status==='past'?'not stated':'not stated yet';
  const closes=ev.registrationDeadline&&['upcoming','ongoing'].includes(status)&&registrationState(ev,now)==='see-organiser'?registration(ev,now):null;
  const over=['past','cancelled'].includes(status),guide=over||LEARNING.includes(ev.kind)?null:eventChecklist(ev);

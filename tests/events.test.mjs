@@ -554,8 +554,10 @@ test('the last day of the lowest fee stands beside a later last day to register,
  assert.equal(cheapestUntil({...e,status:'cancelled'},new Date('2028-01-01T00:00:00Z')),null);
  for(const bad of [{cheapestUntil:'2027-02-30'},{cheapestUntil:'2027-03-29'},{registrationDeadline:null}])assert.match(eventRecordProblem({...e,...bad}),/cheapestUntil/);
  assert.deepEqual(data.events.filter(e=>e.cheapestUntil).map(e=>[e.id,e.cheapestUntil,e.registrationDeadline]).sort(),[
-  ['aau-georgia-state-championship-2027','2027-01-05','2027-02-05'],['aau-indiana-state-championship-2027','2027-03-31','2027-04-25'],['aau-ohio-district-qualifier-2027','2027-02-28','2027-03-29'],
-  ['aau-super-regional-east-2027','2026-12-15','2027-02-10'],['aau-super-regional-south-2027','2026-12-25','2027-02-03']],'read on the flyers; a new one is added here with its flyer read');
+  ['aau-georgia-state-championship-2027','2027-01-05','2027-02-05'],['aau-indiana-state-championship-2027','2027-03-31','2027-04-25'],
+  ['aau-missouri-valley-qualifier-2027','2027-01-05','2027-05-05'],['aau-north-carolina-district-2027','2027-01-31','2027-03-09'],['aau-ohio-district-qualifier-2027','2027-02-28','2027-03-29'],
+  ['aau-super-regional-east-2027','2026-12-15','2027-02-10'],['aau-super-regional-south-2027','2026-12-25','2027-02-03'],
+  ['patu-online-congress-2027','2027-01-20','2027-02-03'],['patu-poomsae-workshop-2027','2027-01-15','2027-02-02'],['patu-referee-congress-2027','2027-01-15','2027-02-02']],'read on the flyers; a new one is added here with its flyer read');
 });
 test('a link to an event says what opens, and the words before the disciplines fit the event',()=>{
  for(const [href,want] of [['https://image.aausports.org/a%20b.pdf','Organizer’s flyer (PDF)'],['https://image.aausports.org/a.JPEG','Organizer’s flyer (picture)'],['https://assets.example.org/manual.pdf','Organizer’s information (PDF)'],['https://www.usatkd.org/x','Organizer’s page'],['https://www.worldtaekwondo.org/calendar/event-calendar/view?detailsKey=1','World Taekwondo’s page'],['https://data.taekwondo-itf.com/x','ITF’s page']])assert.equal(linkName(href),want);

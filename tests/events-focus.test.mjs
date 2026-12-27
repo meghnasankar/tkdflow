@@ -665,3 +665,17 @@ test('year and organization count among “More filters”, the discipline does 
  assert.deepEqual(await count('?type=sparring&country=United+States'),['',false,'all','sparring']);
  assert.deepEqual(await count('?level=national&organization=AAU'),['(2 active)',true,'AAU','all']);
 });
+
+test('a non-ATA card warns about conflicting dates before registration and omits internal review text',async()=>{
+ const clockBefore=clock;
+ clock=Date.parse('2026-12-27T12:00:00Z');
+ const sample={...data.events.find(e=>e.id==='aau-georgia-state-championship-2027'),notes:'AAU pages disagree (checked 2026-12-27). The flyer lists February 6. The directory lists February 6–7.'};
+ const env=await page({data:{...data,events:[sample]}});
+ try{
+  assert.equal(env.cards().length,1);
+  const note=env.cards()[0].querySelector('.event-notes').textContent;
+  assert.match(note,/^The organizer’s own pages do not agree: ask before you sign up\./);
+  assert.match(note,/February 6–7/);
+  assert.doesNotMatch(note,/checked 2026/);
+ }finally{clock=clockBefore;await cleanup(env);}
+});
